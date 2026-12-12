@@ -86,3 +86,16 @@ Guardado: `Partida.Sistema.VersionActual = 3`. Solo se escribe el `Perfil` (lo d
 - Inventario: panel ESTADO con hueco de pieza + barra por parte (también en el Santuario). Arrastrar pieza al hueco = equipar; objeto de reparación a la barra = reparar al cerrar.
 - Apuntado unificado `Input.ApuntarX/Y` (arma y flip ya no leen el cursor). Controles táctiles (`controles_tactiles.js`, al final de Sis_Input, capa `Controles`): joystick izquierdo + botones de `DatosGame.Config.Tactil.Botones`, auto-apuntado al enemigo más cercano. Interruptor `Toggle_Tactil` en Opciones (pausa y menú principal), guardado en `ConfigGlobal` `Controles/Tactil` → `ConfigGame.Input.Tactil`.
 - Guardado: `Perfil.Equipo` tiene todos los huecos; `carga_aplicar` carga solo lo que encaja en su hueco (guardados viejos sin huecos nuevos cargan bien). `VersionActual` sigue en 3 (cambio compatible).
+
+## Fase 9 (12-dic-2026): cierre del bucle en la base
+
+Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer con botín → **vender o convertir botín** en la base → mejor equipo → expedición más dura.
+
+- **Creditos**: `Perfil.Creditos` (se guarda). Iniciales en `DatosGame.Economia.CreditosIniciales` (150); moneda `cr`.
+- **Vendedores** (`DatosGame.Vendedores`): Chatarrero (compra casi todo a 0,4), Armero (armas y munición a 0,6), Mecánico (piezas, reparación y material a 0,6; vende piezas que cuestan créditos **y** Chatarra/Componentes = usar el botín).
+- **Tienda**: acércate a un vendedor (objeto `Vendedor`, variable `Id`) y pulsa Interactuar. Se abre el inventario con su panel a la derecha. Arrastrar a su panel = vender; desde su panel = comprar. Clic derecho = rápido. Solo mochila y equipo (el alijo se pasa antes a la mochila con Tab).
+- **Santuario** rehecho con los tiles existentes (`santuario.py`, vista en `Docs/santuario_vista.png`): almacén al oeste (cajas `Prueba_1`/`Prueba_2`), mercado al este (3 puestos), plaza, salida al sur con la TV de mapas. El jugador aparece siempre en la salida (se quitó cargar la posición).
+- **Enemigos**: patrullan en guardia (`DatosGame.Enemigos.<X>.Patrulla`: Radio, Espera, Velocidad); los de zona salen alerta hacia donde entraste; correr multiplica el oído (`Deteccion.FactorCorrer`); disparar alerta a los que estén a menos de `Config.IA.RuidoDisparo` (`Mapa.Combate.Ruido`, lo pone Sis_Armas).
+- **Plantilla de enemigo**: `Skorn`. Se borraron variables sin uso (`Stats.PuntosDano`, `Knockback.FuerzaResidual`, `Modificadores`). `val/enemigos.py` comprueba que cada enemigo tiene las mismas variables, Pathfinding, animaciones y datos.
+- **Renombres**: `Mapa_CentroComercial` → `Mapa_Gasolinera`; `TextoDaño`, `DañoJugador`, animación `Daño`, temporizador `AnimDaño`, recurso `DañoHitbox` → con `n`. Ningún PNG tocado ni borrado.
+- Archivos: project-files `lost-signal-base-comercio/` (fase9.py, santuario.py, js/, val/). Copia previa: `Backups/Lost_Signal_Extraction_antes_comercio.json`.

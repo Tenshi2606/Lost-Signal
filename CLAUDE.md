@@ -33,7 +33,9 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Objeto (item) | `DatosGame.Items.<Id>` (Tipo: arma, municion, reparacion, pieza, material, valor…) | `lsInv` (Sis_Objetos) |
 | Botín | `DatosGame.TablasLoot.<Tabla>.Entradas` | contenedores y enemigos |
 | Tipo de contenedor | `DatosGame.Contenedores.<Tipo>` | Sis_Contenedores |
-| Enemigo | objeto con el mismo nombre en el grupo `Enemys` + `DatosGame.Enemigos.<Obj>.Basico` y `.Deteccion` | `lsEnemigos`, ia_enemigos |
+| Enemigo | duplicar el objeto `Skorn` (plantilla: mismas variables y Pathfinding), cambiar animaciones, meterlo en el grupo `Enemys` + `DatosGame.Enemigos.<Obj>.Basico`, `.Deteccion` y `.Patrulla`. Comprobar con `val/enemigos.py` | `lsEnemigos`, ia_enemigos |
+| Vendedor | `DatosGame.Vendedores.<Id>` (Nombre, Color, Compra, FactorCompra, Ancho/Alto, Vende) + instancia de `Vendedor` (Santuario) con variable `Id` | `lsComercio` (Sis_Comercio), inventario |
+| Precio / moneda | `DatosGame.Items.<Id>.Valor` (venta = Valor × FactorCompra), `DatosGame.Economia` | `lsComercio` |
 | Parte del robot | `DatosGame.Jugador.Partes.<Parte>` (Maxima, Peso, Vital, Umbral/Efecto/Factor) | salud (Sis_Jugador), reparacion, inventario |
 | Hueco de equipo | `DatosGame.Jugador.Equipo.<Hueco>` (Acepta, Parte, Ancho, Alto) | inventario, expedicion, guardado |
 | Botón táctil | `DatosGame.Config.Tactil.Botones.<Nombre>` (X, Y, R, Texto, Accion = `Input.<Accion>`) | controles_tactiles (Sis_Input) |
@@ -41,9 +43,10 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Mapa | escena `Mapa_<Nombre>` con los externos de mapa + `DatosGame.Mapas` | Sis_Expedicion |
 
 Reglas:
-- Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla): `lsInv` (objetos, huecos), `lsEnemigos`. Nada de copiar lógica entre externos: se llama a la librería.
+- Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla): `lsInv` (objetos, huecos), `lsEnemigos`, `lsComercio` (creditos, tienda). Nada de copiar lógica entre externos: se llama a la librería.
 - Entrada solo por `Input.*` (Sis_Input). Ningún sistema lee teclas, ratón ni toques directamente; para apuntar se usa `Input.ApuntarX/ApuntarY`.
 - La salud del jugador solo la escribe `salud.js` (Sis_Jugador); el comportamiento Health es un espejo (`Vida.Actual/Maxima`). El daño entra por `Player.Dano.Pendiente`.
+- El dinero es `Perfil.Creditos` (se guarda). Las compras pueden costar material (`Coste`): sale del alijo y luego de la mochila.
 - Lo que se guarda solo está en `Perfil`; la run en `Expedicion`; `DatosGame` no se escribe en juego.
 - Un efecto nuevo de parte (además de `Velocidad` y `RegenStamina`) sí necesita código en `salud.js`: añadirlo allí, no en otro sitio.
 - Pruebas: `val/sim.js` (simulación sin motor, ejecuta el JS real) debe pasar tras cada cambio; ver `Docs/09_WORKFLOW.md`.
@@ -120,12 +123,14 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 
 1. Sin control de versiones: un solo JSON de 2,7 MB que también guarda el editor. Riesgo de pisar trabajo. Usar git (o copias en `Backups/`) antes de cada sesión.
 2. `Sis_Enemigos` hace 13 `ForEach` sobre enemigos por fotograma (ataque, hitbox, muerte, animación). Con muchos enemigos será lo primero en dar lag. Pasarlo poco a poco a `ia_enemigos.js` / `lsEnemigos`.
-3. Variables de enemigo duplicadas en cada objeto (`Vastago`, `Skorn`: ~7,8 KB cada uno). Un tipo nuevo = copiar el árbol a mano. Opción: un solo objeto enemigo con animaciones por tipo, o que `preparar` cree las variables.
-4. La escena se llama `Mapa_CentroComercial` pero es la Gasolinera. Renombrarla toca transiciones y `DatosGame.Mapas`; hacerlo con mapa de referencias.
+3. (Fase 9: mitigado) Variables de enemigo: `Skorn` es la plantilla; `val/enemigos.py` avisa si otro enemigo difiere. Sigue siendo una copia por objeto (GDevelop lo exige para el grupo).
+4. (Fase 9: hecho) Escena renombrada a `Mapa_Gasolinera` (`DatosGame.Mapas.Gasolinera`).
 5. 16 de 23 objetos sin icono (`Icono` vacío): el inventario muestra texto. Faltan sprites.
-6. Nombres heredados con ñ/tildes (`DañoJugador`, `TextoDaño`) y ~120 PNG sin referenciar en la raíz.
+6. (Fase 9: ñ quitadas de identificadores) Quedan tildes en nombres de recurso que son nombres de archivo PNG (`sin título…`): no tocar sin renombrar el PNG. ~120 PNG sin referenciar en la raíz: no borrar (petición del usuario).
 7. `Texto_Vida` del HUD es pequeño para el resumen de partes (`TV 30  Torso 60  Piernas 40`): revisar tamaño/posición en el editor.
 8. Táctil: no se activa solo en móvil; hay que encenderlo en Opciones. Sin probar en un dispositivo real.
+9. GDevelop guarda las estructuras en orden alfabético: `DatosGame.Jugador.Partes` sale Cabeza, Piernas, Torso en el inventario. Si importa el orden, añadir un campo `Orden`.
+10. Enemigos: el destino de persecución es el centro del jugador pero el pathfinding mueve la posición (esquina) del enemigo: unos px de desfase.
 
 ## 9. Procedimiento para futuras sesiones
 

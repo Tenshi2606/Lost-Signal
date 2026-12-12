@@ -7,7 +7,7 @@ Objetivo: cada sesión rinde al máximo sin re-auditar ni repetir lo ya document
 | Archivo | SHA-256 | Fecha auditoría |
 |---|---|---|
 | `Lost_Signal.json` | `1532fc2ace466bf20ca75c65d89ca5095b1fe4a78398cc6f5151808a3b0670a1` | 11-dic-2026 (Fase 0) |
-| `Lost_Signal_Extraction.json` | `ad762cb5a73cb5b58519f27241afb8c1884917965a6993783aa55764fff2e5b2` | 12-dic-2026 (fase 8: salud y equipo modulares, piernas, piezas internas, táctil; sin abrir en GDevelop) |
+| `Lost_Signal_Extraction.json` | `f66340fa5c394a7458402fba52e8c854492f18f88c09a001fd6b1e677e1973e4` | 12-dic-2026 (fase 9: comercio, Santuario con tiles, patrulla/ruido, Mapa_Gasolinera; sin abrir en GDevelop) |
 
 Si el hash actual coincide, `Docs/01`–`Docs/03` describen el proyecto real. Si no coincide, audita **solo** lo que cambió (comparar con la copia en `Backups/` o con git) y actualiza la fila.
 
