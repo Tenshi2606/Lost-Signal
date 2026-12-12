@@ -1,0 +1,88 @@
+# 10 — Base de extracción (`Lost_Signal_Extraction.json`)
+
+Archivo de trabajo desde el 11-dic-2026. `Lost_Signal.json` queda congelado como referencia (hash en `09`).
+- Fase 1 (`transform.py`, project-files `lost-signal-extraction/`): fuera Señal, perks, NPC, oleadas, puntos, compra en pared, tragaperras, altares, tránsito y debug.
+- Fase 2 (`fase2.py`, project-files `lost-signal-inventario/`): fuera el Látigo; inventario por cuadrícula; base de datos de objetos. Copia previa en `Backups/Lost_Signal_Extraction_antes_inventario.json`.
+- Fase 3 (`fase3.py`, project-files `lost-signal-objetos/`): sistema de objetos en 3 eventos externos (carpeta `5 Objetos`), tipos de contenedor, cajas de prueba en el Santuario, clic derecho, y arreglo de la carga (`CargaHecha` no se ponía a 1: no se guardaba nada y el inventario no abría en el Santuario). Copia previa en `Backups/Lost_Signal_Extraction_antes_objetos.json`.
+
+## Eventos externos (carpetas)
+
+| Carpeta | Externos |
+|---|---|
+| 1 Nucleo | Sis_Input, Sis_Escena_Transicion, Sis_Config_AudioVideo, Sis_Guardado_Carga, Sis_Guardado |
+| 2 Menus | Sis_Menu_Principal, Sis_Menu_Comun |
+| 3 Gameplay comun | Sis_EstadosGame, Sis_Jugador, Sis_UI_HUD, Sis_Mundo_Comun |
+| 4 Combate | Sis_Armas, Sis_Enemigos |
+| 5 Objetos | **Sis_Objetos** (librería `lsInv`: base de datos, cuadrículas, botín; va justo después de Sis_Input), **Sis_Contenedores** (contenedores y objetos del suelo), **Sis_Inventario** (interfaz y avisos) |
+| 6 Expedicion | Sis_Expedicion (inicio, arma equipada, extracción, cierre) |
+
+Regla: un sistema nuevo = un externo `Sis_<Dominio>` en su carpeta; la lógica compartida va en una librería JS como `lsInv` y los datos en `DatosGame`.
+
+## Loop
+
+1. **Santuario (`Base_Hub`)**: Tab abre el inventario: EQUIPO (Arma1, Arma2), MOCHILA (8×6) y ALIJO (10×12). Se prepara la mochila arrastrando objetos. Si no tienes ningún arma, recibes el kit (`DatosGame.Config.KitBasico`).
+2. **Entrar al mapa**: el equipo y la mochila salen del Perfil y pasan a `Expedicion` (se arriesgan). Se guarda.
+3. **En el mapa**: F en un contenedor lo registra (abre el inventario con su cuadrícula; el botín se tira la primera vez y queda en `Contenedor.Contenido`). F en un objeto del suelo lo mete en la mochila si cabe. Arrastrar fuera de los paneles = tirarlo al suelo. Recargar gasta munición de la mochila. `Sis_Director` sube la dificultad con el tiempo.
+4. **Fin**: *Extraído* (5 s en `PuntoExtraccion`): equipo y mochila vuelven al Perfil. *Muerto*, *Abandonado* o *juego cerrado a mitad*: se pierde todo lo que llevabas.
+
+## Inventario (Sis_Inventario)
+
+- Tab abre/cierra, Esc cierra. Abierto: escala de tiempo de la escena a 0, `EstadosGame.Pausa = 1`, `UIAbierta = 1` y zoom de cámara ×`ZoomFoco` sobre el jugador.
+- Ratón: arrastrar y soltar; clic derecho = mover rápido (mochila ↔ panel derecho; un arma va a un hueco libre). Celda verde/roja = cabe/no cabe. Soltar sobre una pila igual = apilar. Soltar un arma sobre un hueco ocupado = intercambio.
+- Dibujo: `UI_Inv_Dibujo` (rectángulos), `UI_Inv_Icono` (una animación por `Icono`), `UI_Inv_Texto` (nombres, cantidades, ficha). Capa `Interfaz`.
+- No hay todavía: rotar objetos, dividir pilas, mover rápido con clic derecho, contenedores dentro de la mochila.
+
+## Modelo de datos
+
+| Capa | Variable | Contenido |
+|---|---|---|
+| Base de datos (solo lectura) | `DatosGame.Items.<ItemId>` | `Nombre`, `Corto`, `Descripcion`, `Tipo` (arma/municion/llave/material/valor), `Rareza`, `Ancho`, `Alto`, `Apilable`, `MaxPila`, `Valor`, `Icono`, `ArmaId` o `Calibre` |
+| | `DatosGame.Armas` | stats de arma + `Calibre` (sin Látigo) |
+| | `DatosGame.TablasLoot` | `{Tiradas, Entradas:[{ItemId, Peso, Min, Max}]}`; `ItemId` vacío = sin premio |
+| | `DatosGame.Contenedores.<Tipo>` | `Nombre`, `TablaLoot`, `Ancho`, `Alto` (tipos: Caja, CajaArmas, Prueba) |
+| | `DatosGame.Config.Inventario` | `Celda`, `ZoomFoco`, tamaños `Mochila/Alijo`, `ColorTipo`, `ColorRareza` |
+| Persistente | `Perfil` (v3) | `Posicion`, `Equipo.Arma1/Arma2`, `Mochila[]`, `Alijo[]`, `Contenedores.<Id>{Tipo, Contenido[]}` (cajas del Santuario), `ExpedicionEnCurso`, `Estadisticas` |
+| Run | `Expedicion` | `Estado`, `Equipo`, `Mochila[]`, `ArmaActual{Uid,Cargador,Reserva,Consumir}`, `Director`, `Stats`, `Resultado` |
+
+Instancia: `{uid, ItemId, Cantidad, X, Y, Estado:{Cargador}}` (X/Y = celda superior izquierda). Solo `game.lsInv` crea o coloca instancias (`meter` apila y busca hueco; devuelve lo que no cupo).
+Guardado: `Partida.Sistema.VersionActual = 3`. Solo se escribe el `Perfil` (lo del Santuario); la expedición nunca se guarda. `Contenedores` es opcional en v3 (fase 4): un v3 anterior carga sin él; una caja de un tipo que ya no existe se descarta. Un guardado v2 recoloca equipo y alijo en la cuadrícula del alijo (lo que no cabe se pierde); v1 solo conserva la posición.
+
+## Cómo añadir contenido
+
+- **Objeto**: entrada en `DatosGame.Items` (tamaño en `Ancho`/`Alto`). Con imagen: añade una animación con ese nombre a `UI_Inv_Icono` y ponla en `Icono`; sin imagen se muestra `Corto` sobre el color del tipo. Para que aparezca, añádelo a una `TablasLoot`.
+- **Arma**: `DatosGame.Armas.<Id>` con `Calibre`, animación `<Id>` en `Arma` y en `UI_Inv_Icono`, item `Arma_<Id>` con `ArmaId`, y su munición.
+- **Contenedor**: instancia de `Contenedor` con variable `Tipo`. Tipo nuevo = entrada en `DatosGame.Contenedores` + su tabla en `TablasLoot`. En el Santuario hay 2 cajas `Prueba` (tabla `Prueba`: todos los objetos) (`Id` Prueba_1/Prueba_2) para probar. En el Santuario el contenido de una caja se guarda en `Perfil.Contenedores[Id]` (botín solo la primera vez; `Id` vacío = `Tipo_x_y`); en un mapa vive en la instancia y se pierde al salir.
+- **Mapa**: copiar `DatosGame.Mapas.CentroComercial`, escena con `Sis_Expedicion`, `Sis_Inventario`, `Sis_Mapa` y al menos un `PuntoExtraccion`. Comprobar con `python3 -I val/mapa.py Lost_Signal_Extraction.json` (todo sobre suelo libre, IDs de spawner únicos, cajas con Tipo válido).
+- **Enemigo a mano**: arrastra un `Vastago`/`Skorn` al mapa. Al empezar se prepara como guardia (`Estado.Colocado = 1`, stats de `DatosGame.Enemigos`, sin escalar): no cuenta en la población del director, no hace despawn y no persigue desde más de ~600 px. Enemigo nuevo = objeto en el grupo `Enemys` + entrada `DatosGame.Enemigos.<Objeto>.Basico` (+ `Mapa.Spawn.TiposEnemigos` si el director debe spawnearlo).
+- **Punto de extracción**: instancia de `PuntoExtraccion` con `Nombre` (sale en el aviso) y `Tiempo` en segundos (0 = `Mapa.Extraccion.Tiempo`).
+- **Zona de spawn**: `ZonaTrigger` con `IDZona` + `EnemySpawner` con `ZonaPertenece` igual y `IDSpawner` único.
+
+## Pendiente / conocido
+
+- Arte provisional: contenedores con el sprite de la pared de armas, objetos del suelo con el de la llave, munición y materiales sin icono.
+- Mapa de pruebas (fase 5): salas D (inicio), E, pasillo, A ("Salida norte" 10 s) y B ("Azotea" 5 s, caja de armas y 3 guardias). Puertas y llaves eliminadas.
+- Validado con scripts y con una simulación de la lógica (sin motor). Falta probar en GDevelop.
+
+## Fase 6 (11-dic-2026): Gasolinera, enemigos y curación
+
+- `Sis_Mapa` ya no existe: `Sis_Jugador_Mapa` (muerte + curación, carpeta 3), `Sis_Armas` y `Sis_Enemigos` (carpeta 4 Combate). La escena enlaza los tres donde estaba `Sis_Mapa`.
+- **Sin director ni spawn continuo.** Enemigos: colocados a mano (se preparan al empezar) o por zona: `ZonaTrigger` (`IDZona`, `Cantidad`, `Disparada`) saca `Cantidad` enemigos UNA vez al entrar, en los `EnemySpawner` con `ZonaPertenece` = `IDZona` (`Tipo` = objeto enemigo, vacío = al azar). Sin despawn.
+- **Enemigos independientes:** toda su config en `DatosGame.Enemigos.<Objeto>.Basico` (`lsEnemigos.preparar`). Enemigo nuevo = objeto en el grupo `Enemys` + esa entrada.
+- **Curación solo con objetos:** regeneración del comportamiento Health a 0. Tecla `Q` (`ConfigGame.Input.Curar`) usa el objeto `Tipo: "curacion"` que menos cura de la mochila (`Cura`, `TiempoUso`); correr o disparar cancela. Objetos: `Venda` (25 / 2 s), `Botiquin` (70 / 5 s).
+- **Mapa Gasolinera** (escena `Mapa_CentroComercial`, nombre visible "Gasolinera"): 40×30 tiles generados por `gasolinera.py` (project-files `lost-signal-gasolinera/`). Carretera, explanada con 4 surtidores bajo marquesina (`Traspasables`), tienda con almacén y aseo, taller (zona de spawn, 3 enemigos), callejón. Extracciones: Carretera 10 s, Callejón 6 s. `Obstacle_Pathfading` eliminado (el tilemap `Colisiones` ya es obstáculo).
+- Limpieza: vars `Player.Base`, `Stats.RoboVida`, `Vida.RegeneracionPorSegundo`, `Expedicion.Director`, `Mapa.Director/Spawn`, `Mundo.Zonas`, `Temporal.IDSpawnerElegido`; timers SpawnOleada/SpawnBurst; arreglado el detector de atasco (guardaba X en X).
+
+## Fase 7 (12-dic-2026): enemigos por detección, robot por partes
+
+- IA en un solo JS (`ia_enemigos.js`, Sis_Enemigos): `DatosGame.Enemigos.<Obj>.Deteccion` (Vision, Angulo, Oido, Perder, Olvido, Correa). Muros de `Colisiones` tapan la vista. Estados `IA.Estado`: guardia → persigue → busca → vuelve. `MiradaInicial` por instancia. `ConfigGame.Debug.ConosEnemigos = 1` dibuja los conos. Pathfinding celda 8.
+- Objetos de robot: Cinta, KitReparacion, PantallaRepuesto, PlacaBlindaje, Bateria (Tipo `reparacion`). Venda/Botiquin se convierten al cargar.
+- Mapa Gasolinera 52×30: almacén y patio al este, 10 guardias, 2 zonas de spawn.
+
+## Fase 8 (12-dic-2026): salud y equipo modulares, piernas, piezas internas, táctil
+
+- `DatosGame.Jugador.Partes`: Cabeza 30 (vital), Torso 60 (vital, <50 % = mitad de regen de stamina), Piernas 40 (no vital, <50 % = 65 % de velocidad). Peso = probabilidad de recibir el golpe.
+- `DatosGame.Jugador.Equipo`: huecos Arma1, Arma2 y uno por parte para piezas internas (Tipo `pieza`: `Parte`, `BonusMaxima`, `Armadura` 0-1). Piezas: BlindajePantalla, ChasisReforzado, PlacaTitanio, ServosCarga.
+- `salud.js` (Sis_Jugador, grupo "Salud modular") calcula `Player.Partes`, `Vida.Actual/Maxima/Resumen` y efectos; dos eventos copian a Health (SetMaxHealth / SetHealth). `reparacion.js` (Sis_Jugador_Mapa) reparte el daño (con armadura) y repara.
+- Inventario: panel ESTADO con hueco de pieza + barra por parte (también en el Santuario). Arrastrar pieza al hueco = equipar; objeto de reparación a la barra = reparar al cerrar.
+- Apuntado unificado `Input.ApuntarX/Y` (arma y flip ya no leen el cursor). Controles táctiles (`controles_tactiles.js`, al final de Sis_Input, capa `Controles`): joystick izquierdo + botones de `DatosGame.Config.Tactil.Botones`, auto-apuntado al enemigo más cercano. Interruptor `Toggle_Tactil` en Opciones (pausa y menú principal), guardado en `ConfigGlobal` `Controles/Tactil` → `ConfigGame.Input.Tactil`.
+- Guardado: `Perfil.Equipo` tiene todos los huecos; `carga_aplicar` carga solo lo que encaja en su hueco (guardados viejos sin huecos nuevos cargan bien). `VersionActual` sigue en 3 (cambio compatible).
