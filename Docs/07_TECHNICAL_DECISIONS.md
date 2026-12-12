@@ -108,3 +108,13 @@ Al aprobar o descartar, cambia el estado y añade fecha. No borres ADR: si cambi
 - **Decisión:** cuadrículas (Mochila 8×6, Alijo 10×12, Contenedor 6×4) con instancias `{uid, ItemId, Cantidad, X, Y, Estado}`; tamaños e iconos en `DatosGame.Items`. Interfaz en JS (`Sis_Inventario`) con arrastrar y soltar, dibujada con un Drawer, iconos y textos creados al vuelo. Pausa = escala de tiempo 0 + `EstadosGame.Pausa`; enfoque = zoom de la cámara base. La mochila se prepara en el Santuario y se pierde al morir. Perfil v3.
 - **Por qué JS:** colocación en cuadrícula y arrastre son bucles y geometría que en eventos serían muy repetitivos (ADR-008).
 - **Estado:** aprobada (pedida por el usuario) e implementada (11-dic-2026).
+
+## ADR-016 — Cimientos: expedición multi-mapa, búsqueda, cuerpos, ruido, armas armables, jefes (aceptado, 12-dic-2026)
+Decisiones del usuario: estado del mapa solo durante la expedición (nueva run = mapas y loot nuevos); cuerpos con loot toda la run; armas armables; jefes en zonas ricas o con % al entrar.
+- Una expedición cruza mapas: `Expedicion.Transito = 1` al pasar un `Portal` (no cuenta como abandono). Estado por mapa en `Expedicion.Mapas.<Id>` (`lsMapa`, mapa_estado.js).
+- Búsqueda con cuenta atrás (`Contenedores.<Tipo>.Busqueda`), progreso guardado; se corta al moverse, disparar o recibir daño.
+- Cuerpos = objeto `Cuerpo` buscable; botín de `Basico.TablaLoot` (o del jefe).
+- Ruido único `Player.Ruido.Nivel` (ruido.js); la IA oye `Oido × Nivel/100`. Paso lento con eventos (`Input.Sigilo`, Ctrl).
+- Armas: accesorios en `Estado.Piezas.<Ranura>` de la instancia; `lsInv.statsArma` → `Expedicion.ArmaActual.Stats`; los 20 eventos de Sis_Armas/HUD leen de ahí. Panel ARMADO en el inventario (clic en un arma).
+- Jefes como variante de un enemigo existente (no objeto nuevo): menos copias de variables; `Jefe` = variable de instancia. Tirada por mapa una vez por run.
+- Partidas viejas: se aceptó romperlas; aun así `carga_aplicar` conserva `Piezas` y no hizo falta Perfil v4.

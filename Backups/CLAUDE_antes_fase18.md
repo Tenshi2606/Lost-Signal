@@ -1,0 +1,157 @@
+# CLAUDE.md — Lost Signal
+
+Instrucciones permanentes para cualquier sesión que trabaje en este proyecto. Léelo entero antes de tocar nada.
+
+## 1. Identidad y dirección
+
+- **Proyecto:** Lost Signal, juego 2D top-down hecho en **GDevelop 5.6.289** (`gdVersion` del JSON). El jugador es un **robot con cabeza de televisor**.
+- **Estado actual (12-dic-2026, fase 8):** base de extracción jugable: Santuario (`Base_Hub`) con alijo y cajas, mapa de pruebas "Gasolinera" (escena `Mapa_CentroComercial`), inventario por cuadrícula, enemigos con detección por cono, salud por partes y piezas internas, reparación con objetos, controles táctiles opcionales. `Lost_Signal.json` (el shooter de oleadas original) está congelado.
+- **Dirección nueva:** **juego de extracción PvE**, single player primero, con arquitectura preparada para multijugador futuro (sin networking todavía).
+- **Loop objetivo:** Santuario → preparar → elegir mapa → expedición (explorar, combatir, lootear) → extraer → volver y gestionar recompensas.
+- **Regla de riesgo:** extraer = conservar lo transportado; morir = perder el botín de la expedición. La progresión permanente vive separada del inventario transportado.
+- Fase actual del proyecto y pendientes: ver `Docs/08_MIGRATION_ROADMAP.md`.
+- **Desde el 11-dic-2026 se trabaja en `Lost_Signal_Extraction.json`** (base de extracción: sin Señal, perks, NPC, oleadas ni puntos; inventario, alijo, contenedores, director y extracción). `Lost_Signal.json` queda congelado como referencia. Ver `Docs/10_BASE_EXTRACCION.md`; `Docs/01`–`03` describen el archivo original.
+
+## 2. Arquitectura general (resumen)
+
+Detalle real en `Docs/01_CURRENT_ARCHITECTURE.md`; objetivo en `Docs/05_TARGET_ARCHITECTURE.md`.
+
+- 1 archivo de proyecto: `Lost_Signal.json` (≈3,8 MB). No hay git.
+- 3 escenas: `Menu_Principal` (primera), `Base_Hub`, `Mapa_CentroComercial`.
+- 16 eventos externos `Sis_*` / `Perks_*` incluidos por `Link`. La lógica vive en ellos, no en las escenas.
+- 17 diseños externos `UI_*` para las interfaces.
+- 20 bloques JavaScript (≈80 K caracteres) en sistemas críticos (spawn, oleadas, perks, prompts, slot machine).
+- 9 variables globales raíz: `DatosGame`, `Partida`, `Perfil`, `ConfigGame`, `Temporal`, `Input`, `Menus`, `Mapa`, `Interaccion`.
+- Capas de estado objetivo: **Definiciones** (datos de diseño, solo lectura) / **Perfil** (persistente) / **Expedición** (estado de la run) / **Presentación** (UI).
+
+## 2b. Modularidad (regla de oro: contenido = datos, no código)
+
+Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos. Para añadir contenido **no se tocan eventos ni JS**:
+
+| Quiero añadir… | Dónde | Lo usa |
+|---|---|---|
+| Objeto (item) | `DatosGame.Items.<Id>` (Tipo: arma, municion, reparacion, pieza, material, valor…) | `lsInv` (Sis_Objetos) |
+| Botín | `DatosGame.TablasLoot.<Tabla>.Entradas` | contenedores y enemigos |
+| Tipo de contenedor | `DatosGame.Contenedores.<Tipo>` | Sis_Contenedores |
+| Enemigo | duplicar el objeto `Skorn` (plantilla: mismas variables y Pathfinding), cambiar animaciones, meterlo en el grupo `Enemys` + `DatosGame.Enemigos.<Obj>.Basico`, `.Deteccion` y `.Patrulla`. Comprobar con `val/enemigos.py` | `lsEnemigos`, ia_enemigos |
+| Vendedor | `DatosGame.Vendedores.<Id>` (Nombre, Color, Compra, FactorCompra, Ancho/Alto, Vende) + instancia de `Vendedor` (Santuario) con variable `Id` | `lsComercio` (Sis_Comercio), inventario |
+| Precio / moneda | `DatosGame.Items.<Id>.Valor` (venta = Valor × FactorCompra), `DatosGame.Economia` | `lsComercio` |
+| Parte del robot | `DatosGame.Jugador.Partes.<Parte>` (Maxima, Peso, Vital, Umbral/Efecto/Factor) | salud (Sis_Jugador), reparacion, inventario |
+| Hueco de equipo | `DatosGame.Jugador.Equipo.<Hueco>` (Acepta, Parte, Ancho, Alto) | inventario, expedicion, guardado |
+| Botón táctil | `DatosGame.Config.Tactil.Botones.<Nombre>` (X, Y, R, Texto, Accion = `Input.<Accion>`) | controles_tactiles (Sis_Input) |
+| Texto de interfaz | `DatosGame.Textos.<Pantalla>.<Clave>` | todos |
+| Mapa | duplicar la escena `Mapa_Mina` (o `Mapa_Gasolinera`), cambiar tiles e instancias + `DatosGame.Mapas.<Id>` con `Escena` = nombre de la escena. Cajas y enemigos con `Id` único. Comprobar con `val/mapa.py` | Sis_Expedicion (expedicion, mapa_estado) |
+| Paso entre mapas | instancia de `Portal` (`Id`, `Destino` = Id de mapa, `Llegada` = Id del portal de llegada en el otro mapa, `SalidaX/Y`) | portales.js |
+| Tiempo de búsqueda | `DatosGame.Contenedores.<Tipo>.Busqueda` (segundos; 0 = abre al momento). Cuerpos: `Contenedores.Cuerpo` | contenedores.js |
+| Cuerpo de un enemigo nuevo | animación con el nombre del enemigo en el objeto `Cuerpo` (último fotograma de su `death`) | loot_enemigos.js |
+| Ruido | `DatosGame.Config.Ruido` (andar, correr, sigilo, buscar, decae, medidor), `DatosGame.Armas.<X>.Ruido`, `Enemigos.<X>.Deteccion.Oido/Cerca` | ruido.js, ia_enemigos |
+| Accesorio de arma | `DatosGame.Items.<Id>` con `Tipo: "accesorio"`, `Ranura`, `Armas` ([] = todas), `Mult{Stat: x}`, `Suma{Stat: +}`. Ranuras de cada arma: `DatosGame.Armas.<X>.Ranuras`; nombres: `DatosGame.Ranuras` | `lsInv.statsArma`, inventario |
+| Stat de arma nuevo | campo en `DatosGame.Armas.<X>` y leerlo en eventos como `Expedicion.ArmaActual.Stats.<Campo>` (ya incluye accesorios) | Sis_Armas |
+| Jefe | `DatosGame.Jefes.<Id>` (Objeto = enemigo base, Vida/Dano multiplican, Escala, Color, TablaLoot, Nombre, Fases[{Umbral, Velocidad, Dano, Cadencia}]) + `DatosGame.Mapas.<Mapa>.Jefes` [{Jefe, Chance 0-1, X, Y}] | jefes.js |
+| Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
+
+Reglas:
+- Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla): `lsInv` (objetos, huecos, stats de arma), `lsEnemigos`, `lsComercio` (creditos, tienda), `lsMapa` (estado del mapa en la expedición). Nada de copiar lógica entre externos: se llama a la librería.
+- Entrada solo por `Input.*` (Sis_Input). Ningún sistema lee teclas, ratón ni toques directamente; para apuntar se usa `Input.ApuntarX/ApuntarY`.
+- La salud del jugador solo la escribe `salud.js` (Sis_Jugador); el comportamiento Health es un espejo (`Vida.Actual/Maxima`). El daño entra por `Player.Dano.Pendiente`.
+- El dinero es `Perfil.Creditos` (se guarda). Las compras pueden costar material (`Coste`): sale del alijo y luego de la mochila.
+- Lo que se guarda solo está en `Perfil`; la run en `Expedicion`; `DatosGame` no se escribe en juego.
+- Un efecto nuevo de parte (además de `Velocidad` y `RegenStamina`) sí necesita código en `salud.js`: añadirlo allí, no en otro sitio.
+- Pruebas: `val/sim.js` (simulación sin motor, ejecuta el JS real) debe pasar tras cada cambio; ver `Docs/09_WORKFLOW.md`.
+
+## 3. Reglas obligatorias de desarrollo
+
+1. Nunca inventes acciones, condiciones, expresiones, comportamientos ni APIs `gdjs`. Usa los tipos internos que ya aparecen en el JSON o en la documentación oficial (wiki.gdevelop.io). Si no puedes verificar algo, dilo.
+2. Distingue en todo informe: **hecho comprobado** / **hipótesis** / **no verificable estáticamente**.
+3. No reescribas sistemas funcionales sin justificarlo en un ADR (`Docs/07_TECHNICAL_DECISIONS.md`).
+4. No borres eventos, objetos, variables ni recursos sin mapear sus referencias (incluidas cadenas dinámicas como `DatosGame.Armas[Player.VariableString(...)]` y `runtimeScene.getObjects(nombre)` en JS).
+5. No crees extensiones salvo que un ADR lo apruebe. Si se crea una, debe ser pequeña y legible.
+6. No mezcles en una misma tarea refactorización, funcionalidad nueva y balance.
+7. Datos de configuración y estado de ejecución van en ramas de variables distintas (ver §5).
+8. Nativo primero: eventos GDevelop. JavaScript solo con motivo escrito (rendimiento medido, lógica imposible o muy repetitiva en eventos). El JS existente se conserva salvo ADR.
+9. No cambies convenciones existentes sin documentar la migración.
+10. Valida el JSON tras cada modificación (ver §6).
+11. Decisiones arquitectónicas importantes → ADR en estado *propuesta* → aprobación del usuario → implementación.
+12. Mantenible antes que ingenioso.
+
+## 4. Convenciones de nombres (existentes; respetarlas)
+
+- Eventos externos: `Sis_<Dominio>` (sistemas base), `Perks_<Escena>_<Parte>` (módulo perks). Nuevos: `Sis_<Dominio>` en PascalCase sin tildes.
+- Carpetas de eventos externos (en `Lost_Signal_Extraction.json`): `1 Nucleo`, `2 Menus`, `3 Gameplay comun`, `4 Combate`, `5 Objetos`, `6 Expedicion`. Cada externo nuevo va en su carpeta; ver `Docs/10_BASE_EXTRACCION.md`.
+- Grupos de eventos dentro de un externo: `Sis_<Dominio>_<Subsistema>` (p. ej. `Sis_Armas_Disparo`).
+- Diseños externos de interfaz: `UI_<Pantalla>` / `UI_Hub_<Pantalla>` / `UI_Menu_<Pantalla>`.
+- Objetos de interfaz: `UI_<Pantalla>_<Elemento>`. Escenas: `Menu_*`, `Base_Hub`, `Mapa_<Nombre>`.
+- Variables: PascalCase, sin tildes ni eñes en claves nuevas (hay legado: `UI_Señal`, `TextoDaño`, `DañoJugador`; no renombrar sin ADR).
+- Comentarios-ancla existentes: `[PERKS-HOOK]`, `[MAPA-CARGA]`, `[TRANSITO-GUARDAR]`, `[TRANSITO-RESTAURAR]`, `[TEXTOS]`. Úsalos para buscar acoples.
+- Ids de contenido: `Perk_<Nombre>`, armas por clave de `DatosGame.Armas` (`Pistola`, `Rifle`, `Escopeta`, `SKD9`, `SB24`, `SK9`, `Latigo`). El nombre de objeto de enemigo = clave en `DatosGame.Enemigos`.
+
+## 5. Organización de datos y archivos
+
+- `Lost_Signal.json`: proyecto. `Lost_Signal.json.autosave`: autoguardado del editor (no editar).
+- Recursos en la raíz y en `assets/`. Hay ~120 PNG sueltos sin referenciar (ver `Docs/02`); no borrar sin ADR.
+- `Docs/`: documentación técnica (este sistema documental). `CLAUDE.md`: este archivo.
+- Separación de estado (objetivo, ver ADR-002):
+  - `DatosGame.*` → **definiciones** (no se escribe en tiempo de juego). Hoy se viola: `DatosGame.Armas.*.Cargador/Reserva/Dano` y `DatosGame.Oleadas.Estado` son estado de ejecución.
+  - `Perfil.*` → **persistente** (único origen de lo que se guarda).
+  - `Expedicion.*` (nuevo) → estado de la run; se descarta o se liquida al terminar.
+  - `Temporal.*`, variables de escena `UI.*` → presentación/temporales.
+
+## 6. Protocolo de modificación del JSON
+
+1. Cierra GDevelop (o confirma que el usuario lo tiene cerrado) antes de escribir el archivo; si el editor guarda después, pisa los cambios.
+2. Copia de seguridad: `Lost_Signal.json` → `Backups/Lost_Signal_<AAAAMMDD-HHMM>.json` (fuera del alcance del editor).
+3. Edita con un parser JSON (Python `json`), nunca con regex sobre texto, salvo cambios triviales verificados.
+4. Escribe con `ensure_ascii=False`, misma indentación que el original (2 espacios), UTF-8, sin reordenar claves ni arrays (el orden de eventos es el orden de ejecución).
+5. Copia la forma de instrucciones y eventos de nodos hermanos ya existentes del mismo proyecto.
+6. Validación estática obligatoria (ver §7) y diff acotado a lo previsto.
+7. Informa: qué cambió (ruta de evento), qué se verificó y qué queda por probar en el editor.
+
+## 7. Reglas de validación
+
+Tras cada cambio, comprobar como mínimo:
+- El JSON parsea.
+- Todos los `Link.target` existen en `externalEvents`.
+- Todo objeto usado por un externo existe (global o de cada escena que lo incluye).
+- No hay nombres duplicados en el mismo ámbito.
+- Las variables nuevas están declaradas (el proyecto usa sintaxis simplificada).
+- Si se tocó persistencia: `Partida.Sistema.VersionActual` incrementado y migración escrita.
+- Prueba manual en GDevelop: abrir proyecto, previsualizar las escenas afectadas, revisar consola del depurador.
+Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`.
+
+## 8. Restricciones de rendimiento
+
+- Objetivo 60 FPS (`maxFPS` 60, `minFPS` 20). Ventana 1280×720, `scaleOuter`, pixel rounding.
+- Evitar `ForEach` sobre grupos grandes cada fotograma si una condición previa puede filtrar; hoy `Sis_Mapa` hace varios `ForEach Enemys` por frame.
+- Limitar `Create`/`Delete` por fotograma (balas, partículas, textos de daño). Considerar reutilización antes de añadir más efectos.
+- Pathfinding: recalcular destino con temporizador (patrón existente `ActualizarPath` > 0.6 s). Mantenerlo.
+- Iluminación (`Lighting::LightObject`, 16 luces de ambiente en el mapa) es cara: no añadir luces sin medir.
+- No serializar JSON (ToJSON / JSON.stringify) cada fotograma; solo en puntos estables (fin de expedición, salir del Santuario).
+
+## 8b. Problemas conocidos (12-dic-2026), por prioridad
+
+1. Sin control de versiones: un solo JSON de 2,7 MB que también guarda el editor. Riesgo de pisar trabajo. Usar git (o copias en `Backups/`) antes de cada sesión.
+2. `Sis_Enemigos` hace 13 `ForEach` sobre enemigos por fotograma (ataque, hitbox, muerte, animación). Con muchos enemigos será lo primero en dar lag. Pasarlo poco a poco a `ia_enemigos.js` / `lsEnemigos`.
+3. (Fase 9: mitigado) Variables de enemigo: `Skorn` es la plantilla; `val/enemigos.py` avisa si otro enemigo difiere. Sigue siendo una copia por objeto (GDevelop lo exige para el grupo).
+4. (Fase 9: hecho) Escena renombrada a `Mapa_Gasolinera` (`DatosGame.Mapas.Gasolinera`).
+5. 16 de 23 objetos sin icono (`Icono` vacío): el inventario muestra texto. Faltan sprites.
+6. (Fase 9: ñ quitadas de identificadores) Quedan tildes en nombres de recurso que son nombres de archivo PNG (`sin título…`): no tocar sin renombrar el PNG. ~120 PNG sin referenciar en la raíz: no borrar (petición del usuario).
+7. `Texto_Vida` del HUD es pequeño para el resumen de partes (`TV 30  Torso 60  Piernas 40`): revisar tamaño/posición en el editor.
+8. Táctil: no se activa solo en móvil; hay que encenderlo en Opciones. Sin probar en un dispositivo real.
+9. GDevelop guarda las estructuras en orden alfabético: `DatosGame.Jugador.Partes` sale Cabeza, Piernas, Torso en el inventario. Si importa el orden, añadir un campo `Orden`.
+11. Expedición multi-mapa: enemigos de ZONA (spawn) vivos al salir no se guardan. Colocados y jefes sí: `Muertos` (también si desaparecen sin pasar por Muriendo) y `Vivos` (posición y vida) vía `lsMapa.seguir`.
+12. Un arma con accesorios tirada al suelo suelta los accesorios aparte (el suelo solo guarda ItemId/Cantidad/Cargador). Vender un arma con accesorios los pierde: quitarlos antes.
+13. Jefe = mismo objeto que su enemigo base, más grande y teñido. Sin barra de vida propia en el HUD.
+10. Enemigos: el destino de persecución es el centro del jugador pero el pathfinding mueve la posición (esquina) del enemigo: unos px de desfase.
+
+## 9. Procedimiento para futuras sesiones
+
+1. Lee este archivo y `Docs/09_WORKFLOW.md`. Luego solo los documentos relevantes para la tarea.
+2. Comprueba si `Lost_Signal.json` cambió desde la última auditoría (hash en `Docs/09_WORKFLOW.md` §Estado). Si no cambió, **no re-audites**: confía en `Docs/01`–`Docs/03`.
+3. Una sesión = un objetivo concreto del roadmap (`Docs/08`). Trabaja en unidades pequeñas y verificables.
+4. Antes de decisiones arquitectónicas: ADR propuesto. Las técnicas rutinarias y reversibles no requieren aprobación.
+5. Al terminar: actualiza `Docs/08` (progreso), `Docs/07` (si hubo decisiones), los documentos afectados, el hash de `Docs/09` y §8b si cambian los problemas.
+6. Preferencias del usuario: cambios mínimos y completos (modo *ponytail*) y respuestas cortas y simples (modo *caveman*). Trabaja en español.
+
+> 12-dic-2026: `Lost_Signal.json` (original congelado) se borró del disco a petición del usuario. Sigue en el historial de git (commit `8dd703d`, `git show 8dd703d:Lost_Signal.json`). Las referencias a él en `Docs/` son históricas. Único archivo de trabajo: `Lost_Signal_Extraction.json`.
+
+> Teclas: no usar Ctrl con WASD (Ctrl+W cierra la ventana/pestaña, Ctrl+D es marcador). Paso lento = `c` (`ConfigGame.Input.Sigilo`). Diagnóstico de cajas: `ConfigGame.Debug.Cajas = 1` escribe en consola por qué se corta o no empieza una búsqueda.

@@ -99,3 +99,12 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Plantilla de enemigo**: `Skorn`. Se borraron variables sin uso (`Stats.PuntosDano`, `Knockback.FuerzaResidual`, `Modificadores`). `val/enemigos.py` comprueba que cada enemigo tiene las mismas variables, Pathfinding, animaciones y datos.
 - **Renombres**: `Mapa_CentroComercial` → `Mapa_Gasolinera`; `TextoDaño`, `DañoJugador`, animación `Daño`, temporizador `AnimDaño`, recurso `DañoHitbox` → con `n`. Ningún PNG tocado ni borrado.
 - Archivos: project-files `lost-signal-base-comercio/` (fase9.py, santuario.py, js/, val/). Copia previa: `Backups/Lost_Signal_Extraction_antes_comercio.json`.
+
+## Fases 11-16 (12-dic-2026): cimientos (ADR-016)
+- 11: expedición multi-mapa, `Portal`, `Expedicion.Mapas`, mapa `Mapa_Mina` (36x24, `mina.py`), Ids en cajas y enemigos.
+- 12: búsqueda con lupa y cuenta atrás. 13: cuerpos con botín. 14: ruido, paso lento (Ctrl), medidor RUIDO.
+- 15: 6 accesorios (Silenciador, Compensador, MiraHolo, CargadorAmpliado, CargadorRapido, CulataTactica); Armero los vende; `Contenedor_Armas` los suelta.
+- 16: jefes `VastagoAlfa` (Mina, 50 %) y `SkornCapataz` (Gasolinera, 30 %) con fases; `CajaRica` en su zona.
+- Scripts: project-files `lost-signal-cimientos/` (`fase11.py`, `fase12.py`, `fase15.py`, `fase16.py`, `val/`).
+- Fase 17 (arreglos): Sigilo en `c`; `lsMapa` v3 (`seguir`, `Vivos`); el pedido de abrir inventario se reintenta 30 fotogramas; `ConfigGame.Debug.Cajas`. Script `fase17.py`.
+- Fase 18 (sistemas): `Escena_Mapa` (mapas = 1 enlace), Id en cajas de la Gasolinera, parpadeo de tilemaps arreglado (Trigger Once), enemigos borrados solo con su animación death, sonidos vacíos quitados, Pathfinding celda 16 y sin obstáculo en enemigos, tweens v3, cadenas vacías, `SkornTirador` + `ProyectilEnemigo`. Script `fase18.py` en project-files `lost-signal-sistemas/`.

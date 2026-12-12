@@ -53,3 +53,5 @@ Depende de: Fase 3–4.
 - Decisiones de diseño: ADR-004, ADR-006, Fénix, ciclo día/noche, oleadas especiales como "alarma".
 - Verificar en ejecución (NV): guardado/carga real, coste del script de perks, comportamiento tras `Wait`.
 - Bug conocido del sistema actual (no se arregla porque se sustituye): items siempre comprueban `LlaveOro`.
+
+## 12-dic-2026: fases 11-16 hechas (ADR-016). Siguiente: fase 17 (rendimiento: pasar ForEach de Sis_Enemigos a JS; mina grande).
