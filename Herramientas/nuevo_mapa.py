@@ -1,0 +1,78 @@
+"""Crea o rehace un mapa desde un generador (ver mina.py como plantilla).
+Uso:  python nuevo_mapa.py proyecto.json salida.json generador.py [EscenaBase]
+- Si la escena del generador (ESCENA) no existe, la crea copiando EscenaBase (por defecto Mapa_Mina): capas, luz,
+  objetos de escena y eventos (solo 'Enlace a Escena_Mapa'). Si existe, REEMPLAZA todas sus instancias.
+- DatosGame.Mapas.<ID>: lo crea (copia del de la base) si falta; pone Config.Nombre, Escena y Jefes.
+- ENLACES: crea Portales en otras escenas hacia este mapa.
+El generador define: ID, ESCENA, NOMBRE, W, H, T, suelo, col, deco (listas de filas de tiles), TILE_HIT_COL, JUGADOR,
+PORTALES, EXTRACCION, CAJAS, GUARDIAS, ZONAS, SPAWNERS, JEFES, ENLACES, LUCES y comprobar() (todo alcanzable).
+Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nada quede en una pared y que los portales casen)."""
+import sys, os, copy, importlib.util
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gd import *
+src, dst, gen_path = sys.argv[1:4]
+base_name = sys.argv[4] if len(sys.argv) > 4 else "Mapa_Mina"
+spec = importlib.util.spec_from_file_location("gen_mapa", gen_path); M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
+M.comprobar()
+p = cargar(src)
+T = M.T
+dg = gvar(p, "DatosGame"); mapas = child(dg, "Mapas"); enemigos = set(to_py(child(dg, "Enemigos")))
+base = escena(p, base_name); assert base, "no existe la escena base " + base_name
+def mangle(n): return "".join(ch if ch.isalnum() else "_%d" % ord(ch) for ch in n)
+sc = escena(p, M.ESCENA)
+if sc is None:
+    sc = copy.deepcopy(base); nuevos_uuid(sc); sc["name"] = M.ESCENA; sc["mangledName"] = mangle(M.ESCENA)
+    p["layouts"].append(sc)
+    (carpeta_de(p["layoutsFolderStructure"], base_name, "itemName") or p["layoutsFolderStructure"])["children"].append({"itemName": M.ESCENA})
+    print("Escena nueva", M.ESCENA, "(copia de %s)" % base_name)
+if child(mapas, M.ID) is None:
+    de_base = next(c for c in mapas["children"] if to_py(child(c, "Escena")) == base_name)
+    nuevo = copy.deepcopy(de_base); nuevos_uuid(nuevo); nuevo["name"] = M.ID; mapas["children"].append(nuevo)
+dm = child(mapas, M.ID)
+child(child(dm, "Config"), "Nombre")["value"] = M.NOMBRE
+child(dm, "Escena")["value"] = M.ESCENA
+setchild(dm, "Jefes", [{"Jefe": j, "Chance": c, "X": x * T, "Y": y * T} for j, c, x, y in M.JEFES])
+
+def plantilla(n):
+    for lay in (base, sc, escena(p, "Mapa_Gasolinera")):
+        i = next((i for i in (lay or {}).get("instances", []) if (i["name"] in enemigos if n == "Enemigo" else i["name"] == n)), None)
+        if i: return i
+    raise SystemExit("sin instancia de ejemplo para " + n)
+def ivar(n, v): return {"name": n, "type": "number" if isinstance(v, (int, float)) else "string", "value": v}
+def nueva(n, x, y, vars_=None, b=None, **kw):
+    i = copy.deepcopy(b or plantilla(n)); i.update({"name": n, "persistentUuid": U(), "x": x, "y": y})
+    if vars_ is not None: i["initialVariables"] = vars_
+    i.update(kw); return i
+def tm(n, g):
+    i = copy.deepcopy(plantilla(n)); i.update({"persistentUuid": U(), "x": 0, "y": 0})
+    i["stringProperties"] = [{"name": "tilemap", "value": json.dumps({"tileWidth": T, "tileHeight": T, "dimX": M.W, "dimY": M.H, "layers": [{"id": 0, "alpha": 1, "tiles": g}]}, separators=(",", ":"))}]
+    return i
+jx, jy = M.JUGADOR[0] * T, M.JUGADOR[1] * T
+ins = [tm("Suelos", M.suelo), tm("Decoraciones", M.deco), tm("Colisiones", M.col), tm("Traspasables", [[-1] * M.W for _ in range(M.H)])]
+ins += [nueva("Player", jx, jy), nueva("Arma", jx, jy), nueva("PlayerCentro", jx, jy - 6), nueva("Polvo_Caminar", jx + 5, jy + 44), nueva("LuzJugador", jx + 28, jy - 8)]
+for k, (t, c, r) in enumerate(M.CAJAS):
+    ins.append(nueva("Contenedor", c * T + 4, r * T + 4, [ivar("Tipo", t), ivar("Id", "%s_Caja%d" % (M.ID, k + 1))]))
+for n, c, r, m in M.GUARDIAS:
+    assert n in enemigos, "enemigo sin datos: " + n
+    ins.append(nueva(n, c * T, r * T, [ivar("MiradaInicial", m)], b=plantilla("Enemigo")))
+for n, t, c, r in M.EXTRACCION:
+    ins.append(nueva("PuntoExtraccion", c * T, r * T, [ivar("Nombre", n), ivar("Tiempo", t)]))
+for pid, dest, lleg, nom, c, r in M.PORTALES:
+    ins.append(nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", dest), ivar("Llegada", lleg), ivar("Nombre", nom)]))
+for z, n, c, r, w, h in M.ZONAS:
+    ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", z), ivar("Cantidad", n)], width=w * T, height=h * T, customSize=True))
+for sid, z, tipo, c, r in M.SPAWNERS:
+    ins.append(nueva("EnemySpawner", c * T, r * T, [ivar("IDSpawner", sid), ivar("ZonaPertenece", z), ivar("Tipo", tipo)]))
+for c, r in M.LUCES:
+    ins.append(nueva("Ambiente", c * T + 16, r * T + 16))
+sc["instances"] = ins
+for o in sc["objects"]:
+    if o["name"] == "Colisiones":
+        o["content"]["tilesWithHitBox"] = ",".join(str(t) for t in sorted(set(int(x) for x in o["content"]["tilesWithHitBox"].split(",") if x) | set(M.TILE_HIT_COL)))
+for esc, pid, lleg, c, r in M.ENLACES:
+    otra = escena(p, esc); assert otra, "no existe la escena " + esc
+    otra["instances"] = [i for i in otra["instances"] if not (i["name"] == "Portal" and any(v["name"] == "Id" and v["value"] == pid for v in i["initialVariables"]))]
+    otra["instances"].append(nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", M.ID), ivar("Llegada", lleg), ivar("Nombre", M.NOMBRE)]))
+guardar(p, dst)
+print("Mapa %s (%s) %dx%d: %d cajas, %d guardias, %d extracciones, %d zonas, %d spawners, %d jefes, %d enlaces" % (
+    M.ID, M.ESCENA, M.W, M.H, len(M.CAJAS), len(M.GUARDIAS), len(M.EXTRACCION), len(M.ZONAS), len(M.SPAWNERS), len(M.JEFES), len(M.ENLACES)))

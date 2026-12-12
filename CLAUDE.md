@@ -33,14 +33,14 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Objeto (item) | `DatosGame.Items.<Id>` (Tipo: arma, municion, reparacion, pieza, material, valor…) | `lsInv` (Sis_Objetos) |
 | Botín | `DatosGame.TablasLoot.<Tabla>.Entradas` | contenedores y enemigos |
 | Tipo de contenedor | `DatosGame.Contenedores.<Tipo>` | Sis_Contenedores |
-| Enemigo | duplicar el objeto `Skorn` (plantilla: mismas variables y Pathfinding), cambiar animaciones, meterlo en el grupo `Enemys` + `DatosGame.Enemigos.<Obj>.Basico`, `.Deteccion` y `.Patrulla`. Comprobar con `val/enemigos.py` | `lsEnemigos`, ia_enemigos |
+| Enemigo | `python Herramientas/nuevo_enemigo.py` (variante de uno existente: objeto + grupo + Cuerpo + datos; `Basico.Color`/`Escala`). Para otro dibujo, cambiar sus animaciones en GDevelop. Comprobar con `Herramientas/val/enemigos.py` | `lsEnemigos`, ia_enemigos |
 | Vendedor | `DatosGame.Vendedores.<Id>` (Nombre, Color, Compra, FactorCompra, Ancho/Alto, Vende) + instancia de `Vendedor` (Santuario) con variable `Id` | `lsComercio` (Sis_Comercio), inventario |
 | Precio / moneda | `DatosGame.Items.<Id>.Valor` (venta = Valor × FactorCompra), `DatosGame.Economia` | `lsComercio` |
-| Parte del robot | `DatosGame.Jugador.Partes.<Parte>` (Maxima, Peso, Vital, Umbral/Efecto/Factor) | salud (Sis_Jugador), reparacion, inventario |
+| Módulo del robot (fila de piezas) | `DatosGame.Jugador.Partes.<Parte>` (Nombre, Corto) + hueco en `DatosGame.Jugador.Equipo` | inventario (no reciben daño) |
 | Hueco de equipo | `DatosGame.Jugador.Equipo.<Hueco>` (Acepta, Parte, Ancho, Alto) | inventario, expedicion, guardado |
 | Botón táctil | `DatosGame.Config.Tactil.Botones.<Nombre>` (X, Y, R, Texto, Accion = `Input.<Accion>`) | controles_tactiles (Sis_Input) |
 | Texto de interfaz | `DatosGame.Textos.<Pantalla>.<Clave>` | todos |
-| Mapa | duplicar la escena `Mapa_Mina` (sus eventos = solo `Enlace a Escena_Mapa` + lo propio, p. ej. su música), cambiar tiles e instancias + `DatosGame.Mapas.<Id>` con `Escena`. Cajas y enemigos con `Id` único. Comprobar con `val/mapa.py` | Escena_Mapa (carpeta "0 Escenas") |
+| Mapa | `python Herramientas/nuevo_mapa.py` con un generador (copia de `Herramientas/mina.py`; ver `Herramientas/LEEME.md`), o a mano: duplicar la escena `Mapa_Mina` (sus eventos = solo `Enlace a Escena_Mapa` + lo propio, p. ej. su música), cambiar tiles e instancias + `DatosGame.Mapas.<Id>` con `Escena`. Cajas y enemigos con `Id` único. Comprobar con `val/mapa.py` | Escena_Mapa (carpeta "0 Escenas") |
 | Sistema nuevo para todos los mapas | un externo nuevo + un enlace dentro de `Escena_Mapa` (en su orden) | todos los mapas |
 | Enemigo a distancia | `Basico.TipoAtaque = "distancia"`, `TipoMovimiento = "rango"`, `DatosGame.Enemigos.<Obj>.Disparo {Velocidad, Alcance, Radio}`; variante de color con `Basico.Color` | ataque_distancia.js (Sis_Enemigos) |
 | Paso entre mapas | instancia de `Portal` (`Id`, `Destino` = Id de mapa, `Llegada` = Id del portal de llegada en el otro mapa, `SalidaX/Y`) | portales.js |
@@ -50,15 +50,24 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Accesorio de arma | `DatosGame.Items.<Id>` con `Tipo: "accesorio"`, `Ranura`, `Armas` ([] = todas), `Mult{Stat: x}`, `Suma{Stat: +}`. Ranuras de cada arma: `DatosGame.Armas.<X>.Ranuras`; nombres: `DatosGame.Ranuras` | `lsInv.statsArma`, inventario |
 | Stat de arma nuevo | campo en `DatosGame.Armas.<X>` y leerlo en eventos como `Expedicion.ArmaActual.Stats.<Campo>` (ya incluye accesorios) | Sis_Armas |
 | Jefe | `DatosGame.Jefes.<Id>` (Objeto = enemigo base, Vida/Dano multiplican, Escala, Color, TablaLoot, Nombre, Fases[{Umbral, Velocidad, Dano, Cadencia}]) + `DatosGame.Mapas.<Mapa>.Jefes` [{Jefe, Chance 0-1, X, Y}] | jefes.js |
+| Mochila | `DatosGame.Items.<Id>` con `Tipo: "mochila"`, `CapAncho`/`CapAlto` (sin mochila: `Config.Inventario.Mochila` 4x3) | `lsInv.grid("Mochila")`, inventario |
+| Transición | `DatosGame.Transiciones.<Nombre>` (Estilo barras/fundido/cortina/glitch, Salida, Entrada, Color); se elige con la variable `Transicion` del Portal o `DatosGame.Mapas.<Id>.Transicion` | transiciones.js (Sis_Escena_Transicion) |
+| Sensación de un arma | `DatosGame.Armas.<X>.Feedback` (Sonido, Volumen, TonoMin/Max, Retroceso, Temblor, PausaImpacto); por defecto `Config.FeedbackArma` | feedback_arma.js (Sis_Armas) |
+| Sonido de un suceso | `DatosGame.Sonidos.<Nombre>` (Recurso, Volumen, TonoMin/Max) y `lsSonido.tocar(scene, nombre)` | sonidos.js (Sis_Objetos) |
+| Barra de vida del HUD | `DatosGame.Config.HUDVida` (posición, colores, zona gris, línea de armadura); texto en `Texto_Vida` | hud_vida.js (Sis_UI_HUD) |
+| Integridad / daño estructural | `DatosGame.Supervivencia` (IntegridadBase, IntegridadMinima, EstructuralMax, ProteccionMax, FactorMovTratando, DanoPorDefecto); estado en `Expedicion.Robot` (dura hasta el Santuario) | salud.js (`game.lsRobot`), supervivencia.js |
+| Estado negativo (fuga, …) | `DatosGame.Estados.<Id>` (Duracion, Intervalo, DanoTick, MaxApilado, Modo, Sonido) + `Enemigos.<X>.Dano.Estados` | supervivencia.js (efecto nuevo distinto de quitar integridad = código allí) |
+| Armadura | `DatosGame.Items` Tipo `armadura` (Proteccion, DurabilidadMax, Desgaste, Velocidad); hueco `Equipo.Armadura`; durabilidad en `Estado.Durabilidad` | supervivencia.js, salud.js |
+| Tratamiento | Tipo `reparacion` (Repara, Estructural, Quita[], TiempoUso, Energia) | supervivencia.js (Q y soltar sobre el robot) |
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
 
 Reglas:
 - Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla): `lsInv` (objetos, huecos, stats de arma), `lsEnemigos`, `lsComercio` (creditos, tienda), `lsMapa` (estado del mapa en la expedición). Nada de copiar lógica entre externos: se llama a la librería.
 - Entrada solo por `Input.*` (Sis_Input). Ningún sistema lee teclas, ratón ni toques directamente; para apuntar se usa `Input.ApuntarX/ApuntarY`.
-- La salud del jugador solo la escribe `salud.js` (Sis_Jugador); el comportamiento Health es un espejo (`Vida.Actual/Maxima`). El daño entra por `Player.Dano.Pendiente`.
+- La integridad solo la escriben `salud.js` (máxima, Santuario) y `supervivencia.js` (daño, estados, tratamientos) en `Expedicion.Robot`; Health es un espejo (`Vida.Actual/Maxima`), a 0 mueres (no hay muerte por cabeza). El daño entra en bruto por `Player.Dano.Pendiente` + `Dano.Fuente` (nombre del enemigo).
 - El dinero es `Perfil.Creditos` (se guarda). Las compras pueden costar material (`Coste`): sale del alijo y luego de la mochila.
 - Lo que se guarda solo está en `Perfil`; la run en `Expedicion`; `DatosGame` no se escribe en juego.
-- Un efecto nuevo de parte (además de `Velocidad` y `RegenStamina`) sí necesita código en `salud.js`: añadirlo allí, no en otro sitio.
+- Recoger del suelo: F, o clic/toque encima (`Input.Tocar/TocarX/TocarY` de controles_tactiles.js); efecto `Outline` "Contorno" en ItemRecolectable con el ratón encima.
 - Pruebas: `val/sim.js` (simulación sin motor, ejecuta el JS real) debe pasar tras cada cambio; ver `Docs/09_WORKFLOW.md`.
 
 ## 3. Reglas obligatorias de desarrollo
@@ -132,7 +141,7 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 ## 8b. Problemas conocidos (12-dic-2026), por prioridad
 
 1. Sin control de versiones: un solo JSON de 2,7 MB que también guarda el editor. Riesgo de pisar trabajo. Usar git (o copias en `Backups/`) antes de cada sesión.
-2. `Sis_Enemigos` hace 13 `ForEach` sobre enemigos por fotograma (ataque, hitbox, muerte, animación). Con muchos enemigos será lo primero en dar lag. Pasarlo poco a poco a `ia_enemigos.js` / `lsEnemigos`.
+2. `Sis_Enemigos` hace 13 `ForEach` sobre enemigos por fotograma. Revisado en fase 23: todos filtran por variable primero (coste lineal); lo caro es el Pathfinding, ya repartido. Medir con el profiler antes de tocarlo.
 3. (Fase 9: mitigado) Variables de enemigo: `Skorn` es la plantilla; `val/enemigos.py` avisa si otro enemigo difiere. Sigue siendo una copia por objeto (GDevelop lo exige para el grupo).
 4. (Fase 9: hecho) Escena renombrada a `Mapa_Gasolinera` (`DatosGame.Mapas.Gasolinera`).
 5. 16 de 23 objetos sin icono (`Icono` vacío): el inventario muestra texto. Faltan sprites.

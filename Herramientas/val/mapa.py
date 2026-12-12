@@ -1,0 +1,79 @@
+"""Comprobador de mapas: cada cosa colocada esta sobre suelo libre (no pared, dentro del tilemap Colisiones/Suelos),
+portales (Id unico, Destino en DatosGame.Mapas, Llegada existe en la otra escena, punto de llegada libre),
+Ids de enemigos/cajas unicos, cada DatosGame.Mapas.<Id>.Escena existe,
+vendedores con Id en DatosGame.Vendedores (Santuario: python3 -I val/mapa.py proyecto.json Base_Hub),
+IDs de spawner unicos, cada spawner tiene su zona, cajas con Tipo valido, puntos de extraccion con Tiempo >= 0.
+Uso: python3 -I val/mapa.py proyecto.json [Escena]"""
+import json, sys
+p = json.load(open(sys.argv[1], encoding="utf-8"))
+escenas = [l for l in p["layouts"] if any(i["name"] == "PuntoExtraccion" for i in l["instances"])] if len(sys.argv) < 3 else [l for l in p["layouts"] if l["name"] == sys.argv[2]]
+def to_py(v):
+    t = v.get("type")
+    if t == "structure": return {c["name"]: to_py(c) for c in v.get("children", [])}
+    if t == "array": return [to_py(c) for c in v.get("children", [])]
+    return v.get("value")
+D = to_py(next(v for v in p["variables"] if v["name"] == "DatosGame"))
+errores = 0
+def mal(*a):
+    global errores; errores += 1; print("  ERROR", *a)
+def tm(m, n):
+    i = next(i for i in m["instances"] if i["name"] == n)
+    t = json.loads(next(s for s in i["stringProperties"] if s["name"] == "tilemap")["value"])
+    return i["x"], i["y"], t
+COSAS = ("Player", "Portal", "Vendedor", "TV_MapaSelector", "Contenedor", "PuntoExtraccion", "EnemySpawner", "ItemRecolectable") + tuple(D["Enemigos"])
+for m in escenas:
+    print("Mapa", m["name"])
+    cx, cy, col = tm(m, "Colisiones"); sx, sy, su = tm(m, "Suelos"); ts = col["tileWidth"]
+    rows = col["layers"][0]["tiles"]
+    def libre(x, y):
+        c, r = int((x - cx) // ts), int((y - cy) // ts)
+        if not (sx <= x < sx + su["dimX"] * ts and sy <= y < sy + su["dimY"] * ts): return "fuera del suelo"
+        if 0 <= r < len(rows) and 0 <= c < len(rows[r]) and rows[r][c] != -1: return "encima de una pared (tile %d,%d)" % (c, r)
+        return ""
+    var = lambda i, n, d=None: next((v["value"] for v in i["initialVariables"] if v["name"] == n), d)
+    cuenta = {}
+    for i in m["instances"]:
+        if i["name"] not in COSAS: continue
+        cuenta[i["name"]] = cuenta.get(i["name"], 0) + 1
+        w = i["width"] if i.get("customSize") else 32; h = i["height"] if i.get("customSize") else 32
+        r = libre(i["x"] + w / 2, i["y"] + h / 2)
+        if r: mal(i["name"], (round(i["x"]), round(i["y"])), r)
+    zonas = {var(i, "IDZona") for i in m["instances"] if i["name"] == "ZonaTrigger"}
+    ids = [var(i, "IDSpawner") for i in m["instances"] if i["name"] == "EnemySpawner"]
+    for x in {x for x in ids if ids.count(x) > 1}: mal("IDSpawner repetido:", x)
+    for i in m["instances"]:
+        if i["name"] == "EnemySpawner" and var(i, "ZonaPertenece", 0) not in zonas: mal("spawner", var(i, "IDSpawner"), "sin zona", var(i, "ZonaPertenece"))
+        if i["name"] == "Contenedor" and var(i, "Tipo", "Caja") not in D["Contenedores"]: mal("caja con Tipo desconocido", var(i, "Tipo"))
+        if i["name"] == "Vendedor" and var(i, "Id", "") not in D.get("Vendedores", {}): mal("vendedor con Id desconocido", var(i, "Id"))
+        if i["name"] == "PuntoExtraccion" and (var(i, "Tiempo", 0) or 0) < 0: mal("extraccion con Tiempo negativo")
+    LAY = {l["name"]: l for l in p["layouts"]}
+    pids = [var(i, "Id", "") for i in m["instances"] if i["name"] == "Portal"]
+    for x in {x for x in pids if pids.count(x) > 1 or not x}: mal("Portal sin Id o repetido:", repr(x))
+    for i in m["instances"]:
+        if i["name"] != "Portal": continue
+        dest = var(i, "Destino", ""); md = D["Mapas"].get(dest)
+        if not md: mal("Portal", var(i, "Id"), "Destino desconocido", dest); continue
+        otra = LAY.get(md.get("Escena", ""))
+        if not otra: mal("Portal", var(i, "Id"), "escena destino inexistente", md.get("Escena")); continue
+        llega = [j for j in otra["instances"] if j["name"] == "Portal" and var(j, "Id", "") == var(i, "Llegada", "")]
+        if not llega: mal("Portal", var(i, "Id"), "Llegada", var(i, "Llegada"), "no existe en", otra["name"]); continue
+        r = libre(i["x"] + var(i, "SalidaX", 40) + 16, i["y"] + var(i, "SalidaY", 0) + 16)  # al llegar por este portal
+        if r: mal("llegada junto al portal", var(i, "Id"), r)
+    eids = [var(i, "Id", "") or "%s_%d_%d" % (i["name"], round(i["x"]), round(i["y"])) for i in m["instances"] if i["name"] in D["Enemigos"]]
+    eids += [var(i, "Id", "") or "%s_%d_%d" % (var(i, "Tipo", "Caja"), round(i["x"]), round(i["y"])) for i in m["instances"] if i["name"] == "Contenedor"]
+    for x in {x for x in eids if eids.count(x) > 1}: mal("Id repetido (enemigo/caja):", x)
+    mid = next((k for k, md in D["Mapas"].items() if md.get("Escena") == m["name"]), None)
+    for j in (D["Mapas"].get(mid, {}).get("Jefes") or []):  # jefes: Id valido, objeto enemigo, punto libre, 0 <= Chance <= 1
+        J = D.get("Jefes", {}).get(j.get("Jefe"))
+        if not J: mal("Jefe desconocido", j.get("Jefe")); continue
+        if J.get("Objeto") not in D["Enemigos"]: mal("Jefe", j["Jefe"], "Objeto no es un enemigo", J.get("Objeto"))
+        if not 0 <= j.get("Chance", -1) <= 1: mal("Jefe", j["Jefe"], "Chance fuera de 0-1")
+        r = libre(j["X"] + 16, j["Y"] + 16)
+        if r: mal("Jefe", j["Jefe"], "punto", r)
+        cuenta["Jefe"] = cuenta.get("Jefe", 0) + 1
+    if not cuenta.get("PuntoExtraccion") and m["name"] != "Base_Hub": mal("sin PuntoExtraccion")
+    print("  ", cuenta, "zonas", sorted(zonas))
+for k, md in D["Mapas"].items():
+    if md.get("Escena") not in {l["name"] for l in p["layouts"]}: mal("DatosGame.Mapas.%s.Escena no es una escena: %s" % (k, md.get("Escena")))
+print("SIN ERRORES" if not errores else "%d errores" % errores)
+sys.exit(1 if errores else 0)
