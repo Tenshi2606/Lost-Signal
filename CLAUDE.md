@@ -12,6 +12,8 @@ Instrucciones permanentes para cualquier sesión que trabaje en este proyecto. L
 - Fase actual del proyecto y pendientes: ver `Docs/08_MIGRATION_ROADMAP.md`.
 - **Desde el 11-dic-2026 se trabaja en `Lost_Signal_Extraction.json`** (base de extracción: sin Señal, perks, NPC, oleadas ni puntos; inventario, alijo, contenedores, director y extracción). `Lost_Signal.json` queda congelado como referencia. Ver `Docs/10_BASE_EXTRACCION.md`; `Docs/01`–`03` describen el archivo original.
 
+> **Corrección 13-dic-2026 (auditoría):** las cifras de §2 son del archivo original. Reales hoy: 4 escenas, 20 externos, 28 bloques JS (≈142 K caracteres), 35 objetos (28 sin icono), 95 PNG sin declarar. Inventario, dependencias, problemas y roadmap vigentes: `Docs/11_AUDITORIA_FASE0.md` y `Docs/08`. `val/sim.js` aún no está en el repo (ver ADR-017).
+
 ## 2. Arquitectura general (resumen)
 
 Detalle real en `Docs/01_CURRENT_ARCHITECTURE.md`; objetivo en `Docs/05_TARGET_ARCHITECTURE.md`.

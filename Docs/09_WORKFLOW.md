@@ -4,6 +4,8 @@ Objetivo: cada sesión rinde al máximo sin re-auditar ni repetir lo ya document
 
 ## Estado de la auditoría
 
+Auditoría vigente: `11_AUDITORIA_FASE0.md` (13-dic-2026, mismo hash que la fila de abajo: no se re-audita hasta que cambie).
+
 | Archivo | SHA-256 | Fecha auditoría |
 |---|---|---|
 | `Lost_Signal.json` | `1532fc2ace466bf20ca75c65d89ca5095b1fe4a78398cc6f5151808a3b0670a1` | 11-dic-2026 (Fase 0) |
@@ -37,9 +39,10 @@ Claude debe:
 | Tarea | Leer |
 |---|---|
 | Cualquier cambio en el JSON | CLAUDE.md, 03 |
-| Tocar un sistema concreto | 01 (sección del sistema), 02 (estado), 04 (decisión) |
+| Estado real del proyecto (inventario, dependencias, problemas) | **11**, luego 10 |
+| Tocar un sistema concreto | 11 §2–§3, 10; (01/02/04 solo si se mira el juego original) |
 | Diseñar sistema nuevo | 05, 06, 07 |
-| Planificar | 08 |
+| Planificar | 08 (sección "Roadmap por etapas"), 07 (ADR-017…023 en propuesta) |
 | Persistencia | 01 §7, 06 §2.9–2.10, ADR-007 |
 
 ## Herramientas de auditoría (Fase 0)
@@ -70,3 +73,4 @@ Fase 1 · tarea 2 los convierte en `Tools/validar.py` reutilizable. Hasta entonc
 | Fecha | Sesión | Resultado |
 |---|---|---|
 | 11-dic-2026 | Fase 0: auditoría y documentación | CLAUDE.md + Docs 00–09 creados. JSON intacto. |
+| 13-dic-2026 | Fase 0 (auditoría técnica y de diseño) | Solo documentación: `11` nuevo, `08` y `07` ampliados, banners en `01`–`06`. JSON sin cambios (hash `1ee10ea1…` verificado). `sim.js`, `val/mapa.py` y `val/enemigos.py` ejecutados: OK. Nada probado en el motor. |

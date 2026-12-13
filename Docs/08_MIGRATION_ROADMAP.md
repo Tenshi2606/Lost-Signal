@@ -1,4 +1,63 @@
-# 08 — Roadmap de migración
+# 08 — Roadmap
+
+> **Vigente: la sección "Roadmap por etapas" (auditoría 13-dic-2026, ver `11`).** Todo lo que sigue después es **histórico** (plan de migración desde `Lost_Signal.json`, fases 0–6 de ese plan; la mayoría quedó superada por las fases 1–25 del trabajo real, resumidas en `10`).
+> Ninguna tarea de abajo está aprobada ni iniciada. Las decisiones están en `07` (ADR-017 a ADR-023). Una etapa = una o varias sesiones pequeñas y verificables; no mezclar refactor, funcionalidad y balance (CLAUDE.md §3.6).
+> Campos: **Sis**=sistema · **Hoy**=estado actual · **Prob**=problema · **Obj**=objetivo · **Trab**=trabajo · **Dep**=dependencias · **Ries**=riesgos · **Prio** (P0 crítica … P3) · **Dif** (S/M/L) · **Acep**=criterios de aceptación · **Pruebas**.
+
+## Roadmap por etapas
+
+### Etapa 0 — Red de seguridad y documentación fiel (sin cambios de gameplay)
+**0.1 Pruebas y fuentes en el repo** — **Sis** herramientas. **Hoy** `val/sim.js`, validadores y fuentes `js/` solo en la carpeta compartida. **Prob** la prueba obligatoria no se puede ejecutar desde el repo. **Obj** que cualquier sesión corra la validación completa con `git clone`. **Trab** copiar `val/` a `Herramientas/val/`; `extraer_js.py` que vuelca el JS embebido (ADR-017). **Dep** ADR-017. **Ries** bajo. **Prio** P0 · **Dif** S. **Acep** `node Herramientas/val/sim.js Lost_Signal_Extraction.json` imprime OK y `python Herramientas/val/*.py` SIN ERRORES en un clon limpio. **Pruebas** ejecutarlos; romper a propósito un nombre de variable y ver que fallan.
+
+**0.2 Higiene del repo** — **Sis** git. **Hoy** el `.autosave` (1,3 MB) está versionado; no hay `.gitignore`. **Prob** el autosave del editor ensucia diffs y puede pisar trabajo. **Obj** historial limpio. **Trab** `.gitignore` con `*.autosave`; `git rm --cached` del autosave (no se borra del disco); **no** se tocan los PNG. **Dep** ADR-012 (aprobar/cerrar). **Ries** bajo. **Prio** P1 · **Dif** S. **Acep** `git status` limpio tras abrir y guardar en GDevelop. **Pruebas** abrir el proyecto en GDevelop y guardar.
+
+**0.3 Documentación y CLAUDE.md al día** — **Sis** docs. **Hoy** `01`–`06` describen el proyecto original; `CLAUDE.md` §1/§2/§8b desfasados. **Obj** que una sesión nueva no tenga que re-auditar. **Trab** (parcial hecho: banners en `01`–`03`, `11`, ADR, `09`) reescribir `CLAUDE.md` §1, §2 y §8b con cifras reales y condensar `01`–`06` cuando se apruebe archivarlos. **Dep** ninguna. **Ries** nulo. **Prio** P1 · **Dif** S. **Acep** cifras de `CLAUDE.md` = las de `11` §1. **Pruebas** revisión del usuario.
+
+### Etapa 1 — Verificar en el motor (antes de construir más)
+**1.1 Pasada manual completa y bugs abiertos** — **Sis** todo el bucle. **Hoy** sin abrir en GDevelop desde la fase 8 [NV]; bugs: "segunda caja no se lotea", "Skorn reaparece fuera de la Mina". **Prob** deuda de verificación acumulada de ~17 fases. **Obj** lista verde/roja real. **Trab** guion de prueba (Santuario → Gasolinera → Mina → extraer / morir / cerrar a mitad / guardar-cargar / táctil) con `Debug.Cajas` y `Debug.Mapa` activos; registrar consola. **Dep** el usuario abre el proyecto. **Ries** descubrir roturas. **Prio** P0 · **Dif** M. **Acep** guion ejecutado, cada fallo con log y reproducción. **Pruebas** manuales en editor y en el exportado web.
+
+**1.2 Línea base de rendimiento** — **Sis** rendimiento. **Hoy** sin mediciones. **Obj** cifras (fps, ms/fotograma) en Gasolinera, Mina y Santuario, escritorio y móvil. **Trab** profiler de GDevelop; anotar en `11`. **Dep** 1.1. **Ries** bajo. **Prio** P1 · **Dif** S. **Acep** tabla con fps mínimos y las 5 funciones más caras. **Pruebas** profiler.
+
+### Etapa 2 — Pulido de cimientos (sin funcionalidad nueva)
+**2.1 Convención y orden de librerías** — **Sis** `ls*`. **Prob** orden implícito, `v` vs `version`. **Trab** unificar nombre; test en `sim.js` de orden (ADR-020). **Dep** 0.1, ADR-020. **Ries** medio. **Prio** P2 · **Dif** S. **Acep** `sim.js` falla si una librería se usa antes de existir. **Pruebas** sim + previsualizar las 4 escenas.
+
+**2.2 Política de guardado y prueba real** — **Sis** persistencia. **Prob** versión ad hoc; guardado nunca probado en motor [NV]. **Trab** aplicar ADR-019, escribir en `06` el contrato de `Perfil`, prueba de ida y vuelta con partida real. **Dep** 1.1, ADR-019. **Ries** medio (pérdida de partida). **Prio** P1 · **Dif** S. **Acep** guardar, cerrar, cargar: mismo alijo, mochila, equipo, créditos, cajas. **Pruebas** manuales en 3 slots; sim.
+
+**2.3 Limpieza de restos de datos** — **Sis** `DatosGame`. **Prob** `Mapas.*.Combate/Temp`, rama `Mapa`, `Tarjeta`, `BalaExplosiva`/`TipoEfecto` sin uso aparente. **Trab** mapear referencias (incluidas cadenas dinámicas y `getChild`) y luego eliminar o documentar. **Dep** 0.1. **Ries** medio (referencia dinámica olvidada). **Prio** P3 · **Dif** S. **Acep** sim + validadores OK; 0 referencias rotas. **Pruebas** sim + previsualizar.
+
+**2.4 Iconos y HUD** — **Sis** UI. **Prob** 28/35 objetos sin icono; `Texto_Vida` pequeño. **Trab** animaciones en `UI_Inv_Icono` (sprites del usuario) y ajustes de HUD. **Dep** arte. **Ries** bajo. **Prio** P3 · **Dif** S. **Acep** inventario sin texto de relleno en objetos de loot. **Pruebas** visual.
+
+**2.5 Optimización dirigida** — **Sis** `lsRobot`, IA, `Sis_Inventario`. **Trab** solo lo que 1.2 señale (cache de `toJSObject`, filtros). **Dep** 1.2. **Ries** medio. **Prio** condicional · **Dif** M. **Acep** mejora medida; `sim.js` igual. **Pruebas** profiler antes/después.
+
+### Etapa 3 — Herramientas de contenido
+**3.1 Validador de datos cruzado `val/datos.py`** — **Sis** `DatosGame`. **Hoy** referencias comprobadas ad hoc (este documento lo hizo a mano). **Obj** detectar al instante ids rotos. **Trab** comprobar items↔armas↔munición↔loot↔vendedores↔contenedores↔enemigos↔jefes↔mapas↔transiciones↔sonidos↔iconos↔animaciones. **Dep** 0.1. **Ries** bajo. **Prio** P1 · **Dif** S. **Acep** falla con un id roto y pasa con el JSON actual. **Pruebas** inyectar 5 errores.
+
+**3.2 Scripts `nuevo_arma.py` / `nuevo_item.py`** — **Sis** armas, objetos. **Prob** un arma toca 4 sitios. **Trab** misma forma que `nuevo_enemigo.py`. **Dep** 3.1. **Ries** bajo. **Prio** P2 · **Dif** M. **Acep** arma nueva de ejemplo aparece en tienda, loot y HUD sin editar eventos. **Pruebas** 3.1 + sim + partida.
+
+**3.3 Flujo de mapas** — **Sis** mapas. **Trab** aplicar ADR-021; una sola guía "añadir X" que reúna `CLAUDE.md` §2b y `10`. **Dep** ADR-021. **Ries** bajo. **Prio** P2 · **Dif** S. **Acep** guía probada creando un mapa de prueba por un tercero. **Pruebas** `val/mapa.py`.
+
+**3.4 Encuentros como datos** — **Sis** spawns. **Prob** zonas y guardias solo como instancias. **Trab** `DatosGame.Encuentros` (composición, cantidad, chance, jefe) referenciado por `ZonaTrigger.Encuentro`; sin respawn. **Dep** 3.1, 1.1. **Ries** medio (toca `spawn_zona`). **Prio** P2 · **Dif** M. **Acep** cambiar un encuentro sin abrir el editor de escenas. **Pruebas** sim de spawn por zona + prueba en mapa.
+
+### Etapa 4 — Sistemas de diseño que faltan (requieren ADR-023: el usuario decide el alcance de la alfa)
+**4.1 Progresión permanente** — **Sis** Santuario/Perfil. **Hoy** ninguna. **Prob** sin motivo para volver más allá de comprar. **Trab** `Perfil.Progreso` + `DatosGame.Mejoras` (p. ej. tamaño de alijo, descuento, hueco extra), compra con créditos/material. **Dep** 2.2, 3.1, ADR-023. **Ries** medio (guardado). **Prio** P1 · **Dif** M. **Acep** una mejora comprada persiste y cambia una regla. **Pruebas** sim + guardado real.
+
+**4.2 Misiones y objetivos** — **Sis** nuevo `lsMisiones`. **Trab** `DatosGame.Misiones` (objetivo: extraer objeto, matar tipo, llegar a zona, extraer con X), estado en `Perfil.Misiones` / `Expedicion`, entrega en el Santuario. **Dep** 4.1 (recompensas), ADR-023. **Ries** medio. **Prio** P2 · **Dif** L. **Acep** misión de ejemplo completa de punta a punta sin eventos nuevos por misión. **Pruebas** sim + prueba manual.
+
+**4.3 Fabricación** — **Sis** nuevo `lsFabricacion`. **Trab** `DatosGame.Recetas`, UI en el panel del vendedor (reutiliza `Coste`). **Dep** 4.1, ADR-023. **Ries** medio. **Prio** P3 · **Dif** M. **Acep** receta convierte materiales en objeto, sin duplicar ni perder. **Pruebas** sim (invariantes de inventario).
+
+### Etapa 5 — Combate y enemigos
+**5.1 Arma cuerpo a cuerpo y tipos de proyectil/efecto** — **Sis** `Sis_Armas`. **Prob** todo `Bala`/`Ninguno`. **Dep** 3.2. **Ries** medio. **Prio** P3 · **Dif** M. **Acep** una arma melee y una con efecto jugables. **Pruebas** sim + manual.
+**5.2 Barra de vida de jefe y pulido de jefes** — **Sis** `jefes.js`/HUD. **Dep** 1.1. **Ries** bajo. **Prio** P3 · **Dif** S. **Acep** barra visible con fases. **Pruebas** manual.
+
+### Etapa 6 — Audio y alfa
+**6.1 Música/ambiente por mapa** — `DatosGame.Mapas.<Id>.Musica` + `lsSonido`. **Dep** 1.1. **Prio** P3 · **Dif** S. **Acep** cada escena con su pista y volumen del menú de opciones. **Pruebas** manual.
+**6.2 Pasada de contenido de alfa y balance** (sesión separada de cualquier refactor) — **Dep** etapas 3–4 según ADR-023. **Prio** P2 · **Dif** L. **Acep** 3–4 mapas, curva de armas/armaduras, economía sin callejones. **Pruebas** partidas completas.
+**6.3 Lista de publicación** — exportación, rendimiento móvil, créditos de recursos/licencias (fuentes y audios en `assets/`). **Dep** 1.2, 6.2. **Prio** P2 · **Dif** M. **Acep** build exportado jugable en el dispositivo objetivo.
+
+**Orden recomendado:** 0.1 → 0.2 → 1.1 → 1.2 → 3.1 → 2.2 → 2.1 → 3.3 → (aprobar ADR-023) → 4.1 → 3.4 → 4.2 → resto. Motivo: primero poder verificar (0.1, 1.1), luego medir (1.2), luego herramientas baratas de alto valor (3.1) y solo entonces ampliar contenido.
+
+---
+# Histórico (plan de migración original, 11-dic-2026; superado)
 
 Ordenado por dependencias. Cada tarea es una sesión pequeña y verificable. No mezclar refactor, funcionalidad y balance.
 Estado: ☐ pendiente · ◐ en curso · ☑ hecha.

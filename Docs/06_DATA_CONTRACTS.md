@@ -1,5 +1,7 @@
 # 06 — Contratos de datos entre sistemas
 
+> **Parcialmente vigente (13-dic-2026).** Los principios siguen; los detalles de Señal, perks, oleadas y director ya no existen en `Lost_Signal_Extraction.json`. Arquitectura objetivo concreta: `11_AUDITORIA_FASE0.md` §8.
+
 Contratos **objetivo** (estado: propuesta hasta aprobar ADR-002/003). Los contratos marcados *(existente)* ya funcionan así hoy y deben respetarse.
 
 Convención de "llamada" en GDevelop sin funciones: un sistema expone **solicitudes** (variables que otro sistema pone a 1 o rellena) y las **consume** en su propio externo, igual que hoy hace `Guardado.PedirX` y `EstadosGame.Flujo.Solicitud`. Si más adelante se aprueba usar funciones de extensión (ADR-008), los contratos se mantienen y solo cambia el mecanismo.
