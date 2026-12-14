@@ -9,11 +9,14 @@ Principio: lo mínimo para que el bucle Santuario → expedición → volver ten
 - Contenido inicial: Alijo I (+2 filas), Alijo II (+1, pide Alijo I), Contrato de proveedores (−10 %), Baliza de extracción (−25 %), Permiso de la Mina (la Mina pasa a estar cerrada hasta comprarlo), Licencia del Armero (la SB24 se vende solo con ella).
 - Añadir una mejora: `python3 Herramientas/nuevo_item.py … Mejora_X Mejora_Alijo1 '{...}'` + una entrada en `Vende` del Ingeniero. Sin experiencia, niveles ni árboles. La selección de mapa del Santuario (`Hub.Mapas`) no cambia: la Mina solo se alcanza por portal.
 
-## Misiones (`Perfil.Misiones`, `lsMisiones`)
-- `DatosGame.Misiones.<Id>` = { Nombre, Texto, NPC (Id de vendedor/NPC), Requiere [Ids], Objetivos [ { Tipo, ... , Cantidad } ], Recompensa { Creditos, Items [{ItemId, Cantidad}], Desbloquea [Ids] } }.
-- Tipos de objetivo de la alfa: `Matar` {Enemigo, Mapa?}, `Recoger` {ItemId} (se entrega desde el alijo), `Explorar` {Mapa, Zona (IDZona o Id de Portal/PuntoInteres)}, `Interactuar` {Mapa, Id de caja u objeto}. Progreso contado en la expedición y consolidado al **extraer** (morir = no cuenta, misma regla de riesgo).
-- Máximo 3 activas; seguimiento en el HUD (una línea) y en el panel del NPC; entrega en el NPC.
-- Eventos de zona: `ZonaTrigger`/`Portal`/`Contenedor` ya tienen Id estable: el objetivo los referencia, sin eventos nuevos por misión.
+## Misiones (B6, implementada en fase 34; `Perfil.Misiones`, `lsMisiones`)
+- `DatosGame.Misiones.<Id>` = { Nombre, Texto, Requiere [ids de **mejoras**], Objetivos [{Tipo, Cantidad, ...}], Recompensa { Creditos, Items [{ItemId, Cantidad}] } }. Las **ofrece un vendedor**: `DatosGame.Vendedores.<Id>.Misiones [ids]` (el **Encargado**, Santuario). Un vendedor con `Misiones` solo da encargos (no abre tienda). Misiones independientes: sin cadenas ni ramas; no se repiten.
+- Objetivos: `Matar` {Enemigo, Mapa?} (muerte registrada por `lsMapa`), `Recoger` {ItemId} (se entrega desde el alijo), `Explorar` {Mapa, Zona = IDZona de un ZonaTrigger, Nombre?} (jugador dentro de la zona) y `Interactuar` {Mapa, Id de caja, Nombre?} (caja abierta). Explorar e Interactuar = Cantidad 1. Sin lógica por misión: todo sale de los datos.
+- Máximo 3 activas (`Config.Misiones.MaxActivas`). F ante el Encargado: entrega la primera completa; si no, acepta la primera libre (en el orden de su lista).
+- **Riesgo**: el progreso de la expedición (`Expedicion.Misiones`) pasa al Perfil **solo al extraer**; morir o abandonar lo descarta. Recoger no se pierde: cuenta lo que hay en el alijo. Entrega: quita lo pedido del alijo, paga créditos y deja los objetos en el alijo (si no caben, `Perfil.Excedente`).
+- HUD discreto: una línea por misión activa dentro de una expedición (`Config.Misiones` X, Y, Tam, Linea).
+- Contenido inicial: Limpiar la Gasolinera (3 Vastagos), Material para el taller (10 chatarra), Reconocer la Mina (zona 2 + caja rica; pide el Permiso de la Mina).
+- Añadir una misión: entrada en `Misiones` + su id en `Misiones` de un vendedor; `val/datos.py` comprueba enemigos, ítems, mapas, zonas y cajas. Fuera: editor de misiones, cadenas, repetibles.
 
 ## Fabricación (`DatosGame.Recetas`, reutiliza `lsComercio`)
 - `DatosGame.Recetas.<Id>` = { Resultado, Cantidad, Coste {materiales y créditos}, Banco (Id de vendedor/NPC), Requiere [Ids de mejora] }.

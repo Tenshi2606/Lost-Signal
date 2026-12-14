@@ -17699,6 +17699,44 @@
                 }
               ],
               "persistentUuid": "2aa83a34-d3fc-42f4-aa70-ab48876f4e51"
+            },
+            {
+              "name": "Misiones",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "MaxActivas",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "29cc479d-afda-495d-aa1e-bacd60f8e8b6"
+                },
+                {
+                  "name": "X",
+                  "type": "number",
+                  "value": 880,
+                  "persistentUuid": "d0e9e8d5-3f33-4e4e-8b4c-b831a262be6f"
+                },
+                {
+                  "name": "Y",
+                  "type": "number",
+                  "value": 16,
+                  "persistentUuid": "e25fd8d6-367a-4f5f-90a1-610d814ebafc"
+                },
+                {
+                  "name": "Tam",
+                  "type": "number",
+                  "value": 12,
+                  "persistentUuid": "69973c82-8e69-4848-8e58-0de0d1d22c1f"
+                },
+                {
+                  "name": "Linea",
+                  "type": "number",
+                  "value": 16,
+                  "persistentUuid": "e581e5af-be64-4d08-acbd-cda4a3928a1d"
+                }
+              ],
+              "persistentUuid": "7bb89fc3-1244-4b4e-bfbb-980dc4b50609"
             }
           ]
         },
@@ -29107,9 +29145,83 @@
                   "type": "string",
                   "value": "Mejora instalada: {nombre}",
                   "persistentUuid": "eaba28a9-1db2-49f6-bdfc-07ce2d928e17"
+                },
+                {
+                  "name": "Hablar",
+                  "type": "string",
+                  "value": "Hablar con",
+                  "persistentUuid": "c0603e72-dcfa-4a47-81ee-1f89b3994811"
                 }
               ],
               "persistentUuid": "5e016184-db97-4c66-a516-0b2df494fd77"
+            },
+            {
+              "name": "Misiones",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Matar",
+                  "type": "string",
+                  "value": "Matar {x}",
+                  "persistentUuid": "03ac2b03-02a9-418f-bc04-a412ea40a5a7"
+                },
+                {
+                  "name": "Recoger",
+                  "type": "string",
+                  "value": "Entregar {x}",
+                  "persistentUuid": "ca175316-20c4-4460-9c50-9f25587ea97c"
+                },
+                {
+                  "name": "Explorar",
+                  "type": "string",
+                  "value": "Llegar a {x}",
+                  "persistentUuid": "17f186f1-562a-4402-9e5e-81c9bab71d8e"
+                },
+                {
+                  "name": "Interactuar",
+                  "type": "string",
+                  "value": "Abrir {x}",
+                  "persistentUuid": "4f696521-83aa-49d0-95f3-c19072ab8e3b"
+                },
+                {
+                  "name": "Completa",
+                  "type": "string",
+                  "value": "completa, entrega a {npc}",
+                  "persistentUuid": "bae05d4e-a95d-4252-8a0c-c0d46a031435"
+                },
+                {
+                  "name": "Aceptada",
+                  "type": "string",
+                  "value": "Encargo aceptado: {nombre}. {texto}",
+                  "persistentUuid": "ff28b7b1-afb1-4897-a379-657eb9a02f01"
+                },
+                {
+                  "name": "Entregada",
+                  "type": "string",
+                  "value": "Encargo cumplido: {nombre} (+{creditos} cr)",
+                  "persistentUuid": "f36df0fd-0652-442d-8d19-a92fb87b1c65"
+                },
+                {
+                  "name": "Lleno",
+                  "type": "string",
+                  "value": "Ya llevas el maximo de encargos",
+                  "persistentUuid": "c0de860f-540d-4d10-b447-0ccee93411b5"
+                },
+                {
+                  "name": "EnCurso",
+                  "type": "string",
+                  "value": "Sigue con tus encargos",
+                  "persistentUuid": "6e47b1fd-71fb-4198-80bd-942b29a6e5d4"
+                },
+                {
+                  "name": "SinEncargos",
+                  "type": "string",
+                  "value": "No hay encargos por ahora",
+                  "persistentUuid": "5ade2e1a-a2d3-4292-b484-8985e24f3c98"
+                }
+              ],
+              "persistentUuid": "7dd56a2a-3ce9-47dc-a61d-176acef81223"
             }
           ]
         },
@@ -30639,6 +30751,81 @@
                 }
               ],
               "persistentUuid": "15e0c67c-53bc-4701-8c29-262a4ee27a09"
+            },
+            {
+              "name": "Encargado",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Encargado",
+                  "persistentUuid": "08bea500-8cb4-45dd-a370-778073804c18"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "240;200;120",
+                  "persistentUuid": "fc5b8c85-fbef-406e-8e4e-0c51a9aef870"
+                },
+                {
+                  "name": "FactorCompra",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "e50fdf38-c7f1-4167-8dd3-1a962551497c"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "ecf09433-2891-42bd-866e-f2e2be0c5b68"
+                },
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "bb72d84f-10e7-4643-b6b7-6d7243f51ea1"
+                },
+                {
+                  "name": "Compra",
+                  "type": "array",
+                  "folded": true,
+                  "children": [],
+                  "persistentUuid": "f8d21470-9ff9-48ef-a8b0-b662b1de7879"
+                },
+                {
+                  "name": "Vende",
+                  "type": "array",
+                  "folded": true,
+                  "children": [],
+                  "persistentUuid": "64dbb98f-a775-476f-a462-d50e02a6fe17"
+                },
+                {
+                  "name": "Misiones",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mis_Limpieza",
+                      "persistentUuid": "e252c63c-1d73-4cfb-a420-1ca9c899f533"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Mis_Chatarra",
+                      "persistentUuid": "2bfe7af9-eb3b-4e33-a712-45d0f0027343"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Mis_Mina",
+                      "persistentUuid": "1f346180-8d69-47ed-9d48-e4e3befedd89"
+                    }
+                  ],
+                  "persistentUuid": "d01fc66b-285d-4ee8-ac28-bf50de45457f"
+                }
+              ],
+              "persistentUuid": "18be4140-b674-410f-b199-cd8895a3e46f"
             }
           ],
           "persistentUuid": "d9330401-6973-4ac7-83cb-d8e2802e87e8"
@@ -31524,6 +31711,338 @@
             }
           ],
           "persistentUuid": "8bc70d97-3a4a-49a0-b0e6-31bea2966fcf"
+        },
+        {
+          "name": "Misiones",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Mis_Limpieza",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Limpiar la Gasolinera",
+                  "persistentUuid": "efc5e492-491f-4a89-b38c-aebf6a6dd6b7"
+                },
+                {
+                  "name": "Texto",
+                  "type": "string",
+                  "value": "Hay Vastagos en el taller. Eliminalos.",
+                  "persistentUuid": "a7d3b317-4b5b-4fd9-9cd6-705ce545c2cc"
+                },
+                {
+                  "name": "Requiere",
+                  "type": "array",
+                  "folded": true,
+                  "children": [],
+                  "persistentUuid": "5c40754f-69d2-4dbe-8529-93de5fb7bf4e"
+                },
+                {
+                  "name": "Objetivos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Matar",
+                          "persistentUuid": "72ea6be8-fb6b-45d1-9938-300c3af4da4e"
+                        },
+                        {
+                          "name": "Enemigo",
+                          "type": "string",
+                          "value": "Vastago",
+                          "persistentUuid": "75c4f27f-40b2-4492-a07f-9eb1cec09448"
+                        },
+                        {
+                          "name": "Mapa",
+                          "type": "string",
+                          "value": "Gasolinera",
+                          "persistentUuid": "654a196f-485f-4a9d-8c5f-d3353812ba01"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "baf03f9e-055f-4c50-880d-096cfd80a17d"
+                        }
+                      ],
+                      "persistentUuid": "d32de4ba-28ba-459c-9a73-aacaed1bb043"
+                    }
+                  ],
+                  "persistentUuid": "c6939235-1fda-4a0b-98d1-0449988c1fee"
+                },
+                {
+                  "name": "Recompensa",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Creditos",
+                      "type": "number",
+                      "value": 150,
+                      "persistentUuid": "f8bccb0a-9646-450a-b9b3-2310d7dab256"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "array",
+                      "folded": true,
+                      "children": [],
+                      "persistentUuid": "f8fc9815-36d4-4e9f-9de5-2e2bb78e7e66"
+                    }
+                  ],
+                  "persistentUuid": "d2dfd19b-2447-42fd-a086-babc49b0db55"
+                }
+              ],
+              "persistentUuid": "1fbc126c-da5a-4487-b206-57de6262bc79"
+            },
+            {
+              "name": "Mis_Chatarra",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Material para el taller",
+                  "persistentUuid": "8daaf5dc-d74f-487b-8174-58912d4820e2"
+                },
+                {
+                  "name": "Texto",
+                  "type": "string",
+                  "value": "Trae chatarra al alijo y entregala aqui.",
+                  "persistentUuid": "e96c2a2a-54f8-4ec2-a394-67929057a8fd"
+                },
+                {
+                  "name": "Requiere",
+                  "type": "array",
+                  "folded": true,
+                  "children": [],
+                  "persistentUuid": "a62c84e6-679b-4fca-9936-d1e2487adde8"
+                },
+                {
+                  "name": "Objetivos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Recoger",
+                          "persistentUuid": "db71e32a-de51-41ba-bd59-be9110aacaf4"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Chatarra",
+                          "persistentUuid": "7fb36f13-bc68-4aa2-adb2-383655203ec6"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 10,
+                          "persistentUuid": "ae6a8532-e9f6-49b8-9ede-062bf8481363"
+                        }
+                      ],
+                      "persistentUuid": "c7c4ad56-f318-44e4-b30f-f19e22ef12a3"
+                    }
+                  ],
+                  "persistentUuid": "522c20d9-42c6-434a-94cc-e97f45f4055f"
+                },
+                {
+                  "name": "Recompensa",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Creditos",
+                      "type": "number",
+                      "value": 120,
+                      "persistentUuid": "70071009-e13e-4dd4-9bff-9be1f2a36946"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Cinta",
+                              "persistentUuid": "d697f0f3-83b5-4cf3-8f54-8d25274bc279"
+                            },
+                            {
+                              "name": "Cantidad",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "e05aa1f3-c649-4968-8fd2-f15e7e74d663"
+                            }
+                          ],
+                          "persistentUuid": "99268003-d40b-4751-af8c-ceecfd173f2a"
+                        }
+                      ],
+                      "persistentUuid": "a4ed11e6-c44c-4a35-b7a6-cb06f61ccf57"
+                    }
+                  ],
+                  "persistentUuid": "ae94ffa4-c900-4e42-95a8-680fcdef1d51"
+                }
+              ],
+              "persistentUuid": "f983e332-e853-496f-b78a-ebbfe7b4f85e"
+            },
+            {
+              "name": "Mis_Mina",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Reconocer la Mina",
+                  "persistentUuid": "bec1d3fc-100c-442e-9068-e266dd16430d"
+                },
+                {
+                  "name": "Texto",
+                  "type": "string",
+                  "value": "Llega al ascensor y abre la caja rica de la Mina. Extrae para asegurarlo.",
+                  "persistentUuid": "bb6fbfa4-dfc1-4a50-bc6b-93315a7e8bcb"
+                },
+                {
+                  "name": "Requiere",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mejora_AccesoMina",
+                      "persistentUuid": "6c96a431-0aea-488a-94f4-717055235b13"
+                    }
+                  ],
+                  "persistentUuid": "f9fe4cce-772f-4b84-bfa1-2434c8eb7b88"
+                },
+                {
+                  "name": "Objetivos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Explorar",
+                          "persistentUuid": "7d761fe6-1af2-429a-94cb-d39f5f503544"
+                        },
+                        {
+                          "name": "Mapa",
+                          "type": "string",
+                          "value": "Mina",
+                          "persistentUuid": "32157a6a-6588-4b47-90cc-db57d70bcb67"
+                        },
+                        {
+                          "name": "Zona",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "e6374c85-c38d-468e-9c02-5fd8fe6da4bc"
+                        },
+                        {
+                          "name": "Nombre",
+                          "type": "string",
+                          "value": "la zona del ascensor",
+                          "persistentUuid": "5f7d07a7-57b0-4130-b54f-c2189a02ce5f"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c3b9bc78-c343-44c3-85e3-ee63d09a7df1"
+                        }
+                      ],
+                      "persistentUuid": "5d8c0bdf-aee0-4cfb-bc86-ad933d5abcbd"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Interactuar",
+                          "persistentUuid": "012027e7-b9f2-49cd-86d6-b4990178155e"
+                        },
+                        {
+                          "name": "Mapa",
+                          "type": "string",
+                          "value": "Mina",
+                          "persistentUuid": "206e0799-c415-487b-8c00-8b0e54117b75"
+                        },
+                        {
+                          "name": "Id",
+                          "type": "string",
+                          "value": "Mina_Caja9",
+                          "persistentUuid": "613e0c3b-c175-4ef0-80b8-2ad583b5487a"
+                        },
+                        {
+                          "name": "Nombre",
+                          "type": "string",
+                          "value": "la caja rica",
+                          "persistentUuid": "34a4d143-2279-4724-afe5-5e610b1a853d"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c6302b39-6ae8-474b-a741-59fc2fe32751"
+                        }
+                      ],
+                      "persistentUuid": "f34d5a32-8171-4fb9-84ec-ef395e03b7b3"
+                    }
+                  ],
+                  "persistentUuid": "bcf09c2c-605a-470f-9754-636071bb4b87"
+                },
+                {
+                  "name": "Recompensa",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Creditos",
+                      "type": "number",
+                      "value": 300,
+                      "persistentUuid": "31fab59b-f553-44a2-aac7-45b3f4a67420"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "array",
+                      "folded": true,
+                      "children": [],
+                      "persistentUuid": "ca060b42-2478-4c7f-959b-a0a3e7eedef8"
+                    }
+                  ],
+                  "persistentUuid": "969dfcd0-632a-44a3-a9d0-98119eca111b"
+                }
+              ],
+              "persistentUuid": "2984bc58-4069-47da-90f3-e7406d00dbd3"
+            }
+          ],
+          "persistentUuid": "695f4a46-8f02-4cb3-ab06-3d90182fb112"
         }
       ]
     },
@@ -32220,6 +32739,28 @@
             }
           ],
           "persistentUuid": "a59be3c5-3464-478c-a17b-2b934feb6f24"
+        },
+        {
+          "name": "Misiones",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Activas",
+              "type": "structure",
+              "folded": true,
+              "children": [],
+              "persistentUuid": "4c3f85ed-b21f-4f7d-8364-984a322343f6"
+            },
+            {
+              "name": "Hechas",
+              "type": "structure",
+              "folded": true,
+              "children": [],
+              "persistentUuid": "ba53cc3b-cf4b-49a9-beaf-688721d48174"
+            }
+          ],
+          "persistentUuid": "a64fb7ee-114c-4ac5-8d91-73c64e2b8ee4"
         }
       ]
     },
@@ -35763,6 +36304,34 @@
               "name": "Id",
               "type": "string",
               "value": "Ingeniero"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 0,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Vendedor",
+          "persistentUuid": "6986eb9e-adfa-495f-87d9-8bc7a7a61ed2",
+          "width": 32,
+          "x": 512,
+          "y": 192,
+          "zOrder": 5,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 0
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Id",
+              "type": "string",
+              "value": "Encargado"
             }
           ]
         }
@@ -44505,6 +45074,11 @@
                     "    }",
                     "    // Progresion (B5): antes que el alijo, porque sus filas extra dependen de las mejoras. Partidas viejas: sin mejoras.",
                     "    { const m = {}, pm = c.Progreso && c.Progreso.Mejoras; if (pm && typeof pm === \"object\") Object.keys(pm).forEach(function (k) { if (pm[k] === 1) m[k] = 1; }); perfil.getChild(\"Progreso\").getChild(\"Mejoras\").fromJSObject(m); }",
+                    "    // Misiones (B6): activas con su progreso (solo misiones que siguen en los datos) y hechas. Partidas viejas: sin misiones.",
+                    "    { const md = g.get(\"DatosGame\").getChild(\"Misiones\"), cm = c.Misiones || {}, act = {}, hec = {};",
+                    "      Object.keys(cm.Activas || {}).forEach(function (k) { if (!md.hasChild(k)) return; const pr = {}, src = (cm.Activas[k] && cm.Activas[k].Progreso) || {}; Object.keys(src).forEach(function (i) { pr[i] = num(src[i], 0); }); act[k] = { Progreso: pr }; });",
+                    "      Object.keys(cm.Hechas || {}).forEach(function (k) { if (cm.Hechas[k] === 1) hec[k] = 1; });",
+                    "      perfil.getChild(\"Misiones\").getChild(\"Activas\").fromJSObject(act); perfil.getChild(\"Misiones\").getChild(\"Hechas\").fromJSObject(hec); }",
                     "    if (version >= 2) {",
                     "      let sobra = cargarCuadricula(perfil.getChild(\"Alijo\"), c.Alijo, \"Alijo\", version >= 3);",
                     "      // Huecos de equipo (DatosGame.Jugador.Equipo): solo se carga lo que encaja en su hueco. Antes que la mochila: la mochila equipada da su tamano.",
@@ -49247,6 +49821,32 @@
           "parameterObjects": "",
           "useStrict": true,
           "eventsSheetExpanded": false
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false,
+          "inlineCode": [
+            "// Misiones en el HUD (Sis_UI_HUD). Config: DatosGame.Config.Misiones { MaxActivas, X, Y, Tam, Linea }. Una linea de texto por mision activa, solo dentro de una expedicion.",
+            "(function (runtimeScene) {",
+            "  const game = runtimeScene.getGame(), g = game.getVariables(), M = game.lsMisiones;",
+            "  const H = runtimeScene.lsHudMisiones || (runtimeScene.lsHudMisiones = { t: [], n: 0, lineas: [] });",
+            "  const mostrar = !!M && !!runtimeScene.lsExpedicion && runtimeScene.hasLayer(\"Interfaz\") && g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\";",
+            "  if (!mostrar) { H.t.forEach(function (o) { o.hide(true); }); return; }",
+            "  if (H.n++ % 20 === 0) H.lineas = M.lineas(); // la lista cambia pocas veces: no se reconstruye cada fotograma",
+            "  const c = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Misiones\").toJSObject();",
+            "  const ui = runtimeScene.getLayer(\"Interfaz\"), X = ui.getCameraX() - game.getGameResolutionWidth() / 2 + c.X, Y = ui.getCameraY() - game.getGameResolutionHeight() / 2 + c.Y;",
+            "  H.t.forEach(function (o, i) { if (i >= H.lineas.length) o.hide(true); });",
+            "  H.lineas.forEach(function (s, i) {",
+            "    let o = H.t[i];",
+            "    if (!o) { o = H.t[i] = runtimeScene.createObject(\"UI_Inv_Texto\"); if (!o) return; o.setLayer(\"Interfaz\"); o.setZOrder(52); o.setCharacterSize(c.Tam); }",
+            "    o.hide(false);",
+            "    if (o.lsS !== s) { o.lsS = s; o.setText(s); }",
+            "    o.setPosition(X, Y + i * c.Linea);",
+            "  });",
+            "})(runtimeScene);"
+          ]
         }
       ]
     },
@@ -55898,7 +56498,7 @@
             "    } else {",
             "    const eq = perfil.getChild(\"Equipo\").toJSObject();",
             "    E.fromJSObject({",
-            "      Id: L.uid(), MapaId: mapaId, MapaActual: mapaId, Estado: \"EnCurso\", Transito: 0, Llegada: \"\", Mapas: {}, Rapido: { Sel: 0 },",
+            "      Id: L.uid(), MapaId: mapaId, MapaActual: mapaId, Estado: \"EnCurso\", Transito: 0, Llegada: \"\", Mapas: {}, Misiones: {}, Rapido: { Sel: 0 },",
             "      Mochila: [], Equipo: L.equipoDe(eq),",
             "      Stats: { Kills: 0 },",
             "      Robot: { Actual: -1, Estructural: 0, Estados: {} }, // integridad de esta expedicion (salud.js / supervivencia.js)",
@@ -55979,6 +56579,7 @@
             "      perfil.getChild(\"Equipo\").fromJSObject(equipo);",
             "      perfil.getChild(\"Mochila\").fromJSObject(lista);",
             "      est.getChild(\"Extracciones\").add(1);",
+            "      if (game.lsMisiones) game.lsMisiones.consolidar(); // el progreso de misiones solo se asegura al extraer",
             "    } else {",
             "      est.getChild(tipo === \"Muerto\" ? \"Muertes\" : \"Abandonos\").add(1);",
             "    }",
@@ -56169,7 +56770,10 @@
             "  runtimeScene.lsSeguidos = seguidos.filter(function (e) {",
             "    const v = e.o.getVariables();",
             "    if (runtimeScene.getObjects(e.n).indexOf(e.o) < 0 || v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) {",
-            "      if (!M.getChild(\"Muertos\").hasChild(e.id)) LM.log(\"muerto registrado\", e.id, e.n);",
+            "      if (!M.getChild(\"Muertos\").hasChild(e.id)) {",
+            "        LM.log(\"muerto registrado\", e.id, e.n);",
+            "        if (game.lsMisiones) game.lsMisiones.evento(\"Matar\", { Enemigo: e.n, Mapa: E.getChild(\"MapaActual\").getAsString() });",
+            "      }",
             "      M.getChild(\"Muertos\").getChild(e.id).setNumber(1); // desaparecer = morir (el borrado puede ocurrir en el mismo fotograma que Muriendo)",
             "      return false;",
             "    }",
@@ -56323,6 +56927,19 @@
           "parameterObjects": "",
           "useStrict": true,
           "eventsSheetExpanded": false
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false,
+          "inlineCode": [
+            "// Misiones (Sis_Expedicion): objetivos Explorar (el jugador dentro de una ZonaTrigger). Los demas objetivos los cuentan sus sistemas con lsMisiones.evento.",
+            "(function (runtimeScene) {",
+            "  const game = runtimeScene.getGame();",
+            "  if (game.lsMisiones && runtimeScene.lsExpedicion) game.lsMisiones.tick(runtimeScene);",
+            "})(runtimeScene);"
+          ]
         }
       ]
     },
@@ -56356,11 +56973,11 @@
             "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
             "(function (runtimeScene) {",
             "  const game = runtimeScene.getGame();",
-            "  if (game.lsInv && game.lsInv.version === 10) return;",
+            "  if (game.lsInv && game.lsInv.version === 11) return;",
             "  const G = function () { return game.getVariables(); };",
             "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
             "  const L = {",
-            "    version: 10,",
+            "    version: 11,",
             "    uid: function () {",
             "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
             "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -56565,7 +57182,7 @@
             "    perfilDefecto: function () {",
             "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {},",
             "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
-            "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
+            "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
             "    },",
             "    // Si el jugador no tiene ningun arma (equipo, mochila ni alijo) recibe el kit basico. Devuelve true si lo dio.",
             "    kitBasico: function (equipoVar, mochilaVar, alijoVar) {",
@@ -56675,6 +57292,142 @@
             "  };",
             "})(runtimeScene);"
           ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false,
+          "inlineCode": [
+            "// Misiones (Sis_Objetos): DatosGame.Misiones.<Id> { Nombre, Texto, Requiere[mejoras], Objetivos[{Tipo, Cantidad, ...}], Recompensa{Creditos, Items[{ItemId, Cantidad}]} }.",
+            "// Objetivos: Matar {Enemigo, Mapa?}, Recoger {ItemId} (se entrega desde el alijo), Explorar {Mapa, Zona = IDZona de un ZonaTrigger, Nombre?}, Interactuar {Mapa, Id de caja, Nombre?} (Explorar/Interactuar = Cantidad 1).",
+            "// Las ofrece un vendedor: DatosGame.Vendedores.<Id>.Misiones [ids]. Estado: Perfil.Misiones { Activas{Id:{Progreso{indice:n}}}, Hechas{Id:1} }.",
+            "// El progreso de la expedicion vive en Expedicion.Misiones{Id:{indice:n}} y se consolida SOLO al extraer (consolidar); morir o abandonar lo descarta.",
+            "(function (runtimeScene) {",
+            "  const game = runtimeScene.getGame();",
+            "  if (game.lsMisiones && game.lsMisiones.version === 1) return;",
+            "  const G = function () { return game.getVariables(); };",
+            "  const D = function () { return G().get(\"DatosGame\"); };",
+            "  const M = game.lsMisiones = {",
+            "    version: 1,",
+            "    def: function (id) { const m = D().getChild(\"Misiones\"); return m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
+            "    perfil: function () { return G().get(\"Perfil\").getChild(\"Misiones\"); },",
+            "    enCurso: function () { const E = G().get(\"Expedicion\"); return E.getChild(\"Estado\").getAsString() === \"EnCurso\" ? E.getChild(\"Misiones\") : null; },",
+            "    activas: function () { return Object.keys(M.perfil().getChild(\"Activas\").toJSObject() || {}); },",
+            "    hecha: function (id) { return M.perfil().getChild(\"Hechas\").hasChild(id); },",
+            "    max: function () { const c = D().getChild(\"Config\"); return c.hasChild(\"Misiones\") ? c.getChild(\"Misiones\").getChild(\"MaxActivas\").getAsNumber() : 3; },",
+            "    // Cuanto llevas de un objetivo (Recoger = lo que tienes en el alijo)",
+            "    cuanto: function (id, i) {",
+            "      const m = M.def(id), o = m && m.Objetivos[i]; if (!o) return 0;",
+            "      const tope = o.Cantidad || 1;",
+            "      if (o.Tipo === \"Recoger\") return Math.min(tope, game.lsInv.contar(G().get(\"Perfil\").getChild(\"Alijo\"), function (e) { return e.ItemId === o.ItemId; }));",
+            "      const a = M.perfil().getChild(\"Activas\"), pp = a.hasChild(id) ? a.getChild(id).getChild(\"Progreso\").toJSObject() || {} : {};",
+            "      const E = M.enCurso(), qq = E && E.hasChild(id) ? E.getChild(id).toJSObject() || {} : {};",
+            "      return Math.min(tope, (pp[i] || 0) + (qq[i] || 0));",
+            "    },",
+            "    completa: function (id) { const m = M.def(id); return !!m && m.Objetivos.every(function (o, i) { return M.cuanto(id, i) >= (o.Cantidad || 1); }); },",
+            "    // Un suceso de la expedicion: suma a los objetivos activos que coinciden (sin logica por mision: todo sale de los datos)",
+            "    evento: function (tipo, d) {",
+            "      const E = M.enCurso(); if (!E) return;",
+            "      M.activas().forEach(function (id) {",
+            "        const m = M.def(id); if (!m) return;",
+            "        m.Objetivos.forEach(function (o, i) {",
+            "          if (o.Tipo !== tipo || (o.Mapa && o.Mapa !== d.Mapa)) return;",
+            "          if (tipo === \"Matar\" && o.Enemigo && o.Enemigo !== d.Enemigo) return;",
+            "          if (tipo === \"Explorar\" && o.Zona !== d.Zona) return;",
+            "          if (tipo === \"Interactuar\" && o.Id !== d.Id) return;",
+            "          if (M.cuanto(id, i) >= (o.Cantidad || 1)) return;",
+            "          E.getChild(id).getChild(String(i)).add(1);",
+            "        });",
+            "      });",
+            "    },",
+            "    // Explorar: el jugador dentro de una ZonaTrigger pedida (solo mira zonas que algun objetivo pendiente necesita)",
+            "    tick: function (scene) {",
+            "      const E = M.enCurso(), player = scene.getObjects(\"Player\")[0]; if (!E || !player) return;",
+            "      const mapa = G().get(\"Expedicion\").getChild(\"MapaActual\").getAsString(), zonas = [];",
+            "      M.activas().forEach(function (id) { (M.def(id) || { Objetivos: [] }).Objetivos.forEach(function (o, i) { if (o.Tipo === \"Explorar\" && o.Mapa === mapa && M.cuanto(id, i) < 1) zonas.push(o.Zona); }); });",
+            "      if (!zonas.length) return;",
+            "      const px = player.getCenterXInScene(), py = player.getCenterYInScene();",
+            "      scene.getObjects(\"ZonaTrigger\").forEach(function (z) {",
+            "        const n = z.getVariables().get(\"IDZona\").getAsNumber();",
+            "        if (zonas.indexOf(n) >= 0 && px >= z.getX() && px <= z.getX() + z.getWidth() && py >= z.getY() && py <= z.getY() + z.getHeight()) M.evento(\"Explorar\", { Mapa: mapa, Zona: n });",
+            "      });",
+            "    },",
+            "    // Al extraer: el progreso de la expedicion pasa al Perfil",
+            "    consolidar: function () {",
+            "      const E = M.enCurso(); if (!E) return;",
+            "      const prog = E.toJSObject() || {}, a = M.perfil().getChild(\"Activas\");",
+            "      Object.keys(prog).forEach(function (id) {",
+            "        const m = M.def(id); if (!m || !a.hasChild(id)) return;",
+            "        const dest = a.getChild(id).getChild(\"Progreso\");",
+            "        Object.keys(prog[id]).forEach(function (i) {",
+            "          const o = m.Objetivos[i]; if (!o) return;",
+            "          dest.getChild(i).setNumber(Math.min(o.Cantidad || 1, (dest.hasChild(i) ? dest.getChild(i).getAsNumber() : 0) + prog[id][i]));",
+            "        });",
+            "      });",
+            "      E.fromJSObject({});",
+            "    },",
+            "    // Misiones de un vendedor que puedes aceptar ahora (libres y con sus mejoras)",
+            "    libres: function (npc) {",
+            "      const v = D().getChild(\"Vendedores\");",
+            "      const ids = v.hasChild(npc) && v.getChild(npc).hasChild(\"Misiones\") ? v.getChild(npc).getChild(\"Misiones\").toJSObject() || [] : [];",
+            "      return ids.filter(function (id) { const m = M.def(id); return m && !M.hecha(id) && M.activas().indexOf(id) < 0 && (!game.lsProgreso || game.lsProgreso.cumple(m.Requiere)); });",
+            "    },",
+            "    aceptar: function (id) {",
+            "      if (!M.def(id) || M.hecha(id) || M.activas().indexOf(id) >= 0 || M.activas().length >= M.max()) return false;",
+            "      M.perfil().getChild(\"Activas\").getChild(id).getChild(\"Progreso\").fromJSObject({}); return true;",
+            "    },",
+            "    // Entrega: quita lo que hay que entregar del alijo, paga y deja la mision hecha (lo que no cabe va a Perfil.Excedente, nunca se pierde)",
+            "    entregar: function (id) {",
+            "      const m = M.def(id), L = game.lsInv, pf = G().get(\"Perfil\"); if (!m || !M.completa(id)) return false;",
+            "      m.Objetivos.forEach(function (o) { if (o.Tipo === \"Recoger\") L.quitar(pf.getChild(\"Alijo\"), function (e) { return e.ItemId === o.ItemId; }, o.Cantidad || 1); });",
+            "      const r = m.Recompensa || {};",
+            "      if (r.Creditos) pf.getChild(\"Creditos\").add(r.Creditos);",
+            "      (r.Items || []).forEach(function (it) {",
+            "        const e = L.nueva(it.ItemId, it.Cantidad || 1); if (!e) return;",
+            "        const resto = L.meter(pf.getChild(\"Alijo\"), e, \"Alijo\");",
+            "        if (resto > 0) { const ex = pf.getChild(\"Excedente\"), l = ex.toJSObject() || []; l.push(Object.assign({}, e, { Cantidad: resto })); ex.fromJSObject(l); }",
+            "      });",
+            "      const a = M.perfil().getChild(\"Activas\"), t = a.toJSObject() || {}; delete t[id]; a.fromJSObject(t);",
+            "      M.perfil().getChild(\"Hechas\").getChild(id).setNumber(1); return true;",
+            "    },",
+            "    // Texto de un objetivo (\"Matar Skorn 1/3\")",
+            "    texto: function (id, i) {",
+            "      const o = M.def(id).Objetivos[i], T = D().getChild(\"Textos\").getChild(\"Misiones\"), L = game.lsInv;",
+            "      const x = o.Tipo === \"Matar\" ? (o.Enemigo || \"?\") : o.Tipo === \"Recoger\" ? L.nombre(o.ItemId) : (o.Nombre || String(o.Zona || o.Id));",
+            "      const n = o.Cantidad || 1;",
+            "      return T.getChild(o.Tipo).getAsString().replace(\"{x}\", x) + (n > 1 ? \" \" + M.cuanto(id, i) + \"/\" + n : (M.cuanto(id, i) >= 1 ? \" (hecho)\" : \"\"));",
+            "    },",
+            "    npcDe: function (id) {",
+            "      const v = D().getChild(\"Vendedores\").toJSObject() || {};",
+            "      const k = Object.keys(v).find(function (k) { return (v[k].Misiones || []).indexOf(id) >= 0; });",
+            "      return k ? v[k].Nombre : \"\";",
+            "    },",
+            "    // Una linea por mision activa para el HUD",
+            "    lineas: function () {",
+            "      const T = D().getChild(\"Textos\").getChild(\"Misiones\");",
+            "      return M.activas().filter(function (id) { return M.def(id); }).map(function (id) {",
+            "        const m = M.def(id);",
+            "        return m.Nombre + \": \" + (M.completa(id) ? T.getChild(\"Completa\").getAsString().replace(\"{npc}\", M.npcDe(id)) : m.Objetivos.map(function (o, i) { return M.texto(id, i); }).join(\", \"));",
+            "      });",
+            "    },",
+            "    // F ante un vendedor con Misiones: entrega la primera completa, si no acepta la primera libre",
+            "    hablar: function (scene, npc) {",
+            "      const T = D().getChild(\"Textos\").getChild(\"Misiones\"), L = game.lsInv, t = function (k) { return T.getChild(k).getAsString(); };",
+            "      const v = D().getChild(\"Vendedores\").getChild(npc).toJSObject(), suyas = v.Misiones || [];",
+            "      const lista = M.activas().filter(function (id) { return suyas.indexOf(id) >= 0 && M.completa(id); })[0];",
+            "      if (lista) { const m = M.def(lista); M.entregar(lista); L.aviso(scene, t(\"Entregada\").replace(\"{nombre}\", m.Nombre).replace(\"{creditos}\", String((m.Recompensa || {}).Creditos || 0)), 5); return; }",
+            "      const libre = M.libres(npc)[0];",
+            "      if (libre) {",
+            "        const m = M.def(libre);",
+            "        if (!M.aceptar(libre)) { L.aviso(scene, t(\"Lleno\"), 3); return; }",
+            "        L.aviso(scene, t(\"Aceptada\").replace(\"{nombre}\", m.Nombre).replace(\"{texto}\", m.Texto || \"\"), 6); return;",
+            "      }",
+            "      L.aviso(scene, M.activas().some(function (id) { return suyas.indexOf(id) >= 0; }) ? t(\"EnCurso\") : t(\"SinEncargos\"), 3);",
+            "    }",
+            "  };",
+            "})(runtimeScene);"
+          ]
         }
       ]
     },
@@ -56751,6 +57504,7 @@
             "    return { id: v.get(\"Id\").getAsString() || tipo + \"_\" + Math.round(o.getX()) + \"_\" + Math.round(o.getY()), tipo: tipo, def: def };",
             "  };",
             "  const abrir = function (b) {",
+            "    if (game.lsMisiones) game.lsMisiones.evento(\"Interactuar\", { Mapa: g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString(), Id: b.id });",
             "    const r = almacen.getChild(b.id), nuevo = !r.hasChild(\"Contenido\"), lista = r.getChild(\"Contenido\");",
             "    r.getChild(\"Tipo\").setString(b.tipo);",
             "    if (nuevo) { // botin tirado una sola vez",
@@ -63305,7 +64059,11 @@
             "  const id = mejor.getVariables().get(\"Id\").getAsString(), v = C.vendedor(id);",
             "  const ETQ = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"EtiquetaInteractuar\").getAsString();",
             "  const TX = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Comercio\");",
-            "  P.proponer(\"Comerciar\", dmin, \"[color=#ffdd00][b]［\" + ETQ + \"］[/b][/color] [color=#00ccff]\" + TX.getChild(\"Comerciar\").getAsString() + \"[/color] \" + v.Nombre);",
+            "  P.proponer(\"Comerciar\", dmin, \"[color=#ffdd00][b]［\" + ETQ + \"］[/b][/color] [color=#00ccff]\" + TX.getChild(v.Misiones ? \"Hablar\" : \"Comerciar\").getAsString() + \"[/color] \" + v.Nombre);",
+            "  if (g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === \"Comerciar\" && v.Misiones) { // vendedor con encargos: habla en vez de abrir tienda",
+            "    if (game.lsMisiones) game.lsMisiones.hablar(runtimeScene, id);",
+            "    return;",
+            "  }",
             "  if (g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === \"Comerciar\") {",
             "    const stock = runtimeScene.getVariables().get(\"Tienda\").getChild(\"Stock\");",
             "    stock.fromJSObject(C.stock(id));",

@@ -33,3 +33,16 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 7 | Expedición a la Gasolinera, ve al portal de la Mina sin el Permiso. | Prompt rojo "Cerrado. Falta: Permiso de la Mina"; F no viaja. Tras comprarlo (nueva expedición) sí viaja. | |
 | 8 | Compra la Baliza y extrae. | El contador de extracción empieza en 75 % del tiempo. | |
 | 9 | Muere en una expedición. | Las mejoras compradas se conservan (son permanentes). | |
+
+
+## Fase 34 (B6): misiones — pruebas en GDevelop (pendientes)
+
+| # | Haz esto | Esperado | Mira |
+|---|---|---|---|
+| 1 | Santuario: junto al Encargado (a la izquierda del Ingeniero) pulsa F. | Prompt "Hablar con Encargado"; aviso "Encargo aceptado: Limpiar la Gasolinera". Segunda F: acepta "Material para el taller". Tercera: "Sigue con tus encargos". | No abre tienda. |
+| 2 | Expedición a la Gasolinera. | Arriba a la derecha (X 880, Y 16) dos líneas de misión. Si tapan algo del HUD, cambia `DatosGame.Config.Misiones` X/Y. | Posición. |
+| 3 | Mata los 3 Vastagos del taller (zona 1) y extrae. | La línea sube 1/3, 2/3, 3/3 y pasa a "completa, entrega a Encargado". Tras extraer sigue igual. | |
+| 4 | Repite pero muere a mitad. | El progreso de esa expedición no cuenta (lo ya asegurado sí). | |
+| 5 | Lleva 10 chatarra al alijo y habla con el Encargado. | "Encargo cumplido"; sube el dinero; Cinta x2 en el alijo; las misiones no vuelven a salir. | Alijo. |
+| 6 | Compra el Permiso de la Mina, habla con el Encargado (acepta la 3ª), entra en la Mina, llega a la zona del ascensor y abre la Caja 9 (rica); extrae. | Ambos objetivos cuentan; entrega: +300 cr. | |
+| 7 | Guarda, sal y Continúa. | Activas con su progreso y las hechas, iguales. | |
