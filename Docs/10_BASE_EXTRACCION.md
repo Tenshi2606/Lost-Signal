@@ -179,3 +179,6 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 ## Fase 37 (14-dic-2026): parpadeo de tiles
 - `Sis_Mundo_Comun/Sis_Mundo_Transparencias`: el fundido de `Traspasables` (100) y `Decoraciones` (50) restauraba la opacidad en cuanto la colisión se perdía un fotograma; en el borde de un tile se relanzaba el tween sin parar. Ahora un temporizador (`TranspParedes`/`TranspDeco`) se reinicia mientras hay colisión y se restaura a 255 tras 0,25 s sin ella. Script `Herramientas/fases/fase37_transparencias.py`. Análisis y matriz: `Docs/15_MATRIZ_INTEGRACION.md`.
+
+## Fase 38 (14-dic-2026): z-order propio para Colisiones
+- El usuario vio que el parpadeo solo ocurre en la capa `Colisiones`, y desaparece con z mayor que el jugador o sin luces. En Gasolinera y Mina `Colisiones` (z 4) empataba con `Polvo_Caminar` (z 4); ahora z 2 (libre, bajo el jugador z 5). Hipótesis: empate de z + capa de luces. Script `fase38_z_colisiones.py`. Sin probar en el motor.

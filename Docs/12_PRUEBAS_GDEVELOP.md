@@ -66,3 +66,8 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 |---|---|---|---|
 | 1 | En la Gasolinera, camina pegado a paredes y árboles (tiles de `Traspasables`) y a la decoración. | La capa se funde suave al entrar y vuelve 0,25 s después de salir; sin parpadeo en el borde. | Desactiva el grupo "Z Indez ..." en `Sis_Mundo_Comun` para aislar; luego prueba `antialiasingMode` (ver `Docs/15`). |
 | 2 | Quédate quieto cerca de luces. | Los tiles no parpadean. | Apaga la capa `Lighting` para comprobar si son las luces. |
+
+## Fase 38: z de Colisiones
+| # | Pasos | Esperado | Si falla |
+|---|---|---|---|
+| 1 | Gasolinera y Mina: camina por todo el mapa con las luces encendidas. | Los tiles de Colisiones no parpadean y siguen por debajo del jugador. | Si parpadea: prueba otro z (p. ej. 1.5 o 4.5) en la instancia `Colisiones` del editor y dime cuál funciona. |
