@@ -11,6 +11,7 @@ Hecho también: **B2 = 3.1** `val/datos.py` (ids cruzados de items, armas, munic
 Hecho: **B3 = 3.4** (fase 32) `DatosGame.Encuentros` + `ZonaTrigger.Encuentro`; sin chance ni jefe (los jefes ya van por `Mapas.<Id>.Jefes`). Sin probar en GDevelop.
 Hecho: **B4 = 3.2** `nuevo_item.py` / `nuevo_arma.py` (copian uno existente, no sobrescriben, rechazan erratas, guardan solo si `val/datos.py` pasa; opción `--loot`).
 Hecho: **B5 = 4.1** progresión (fase 33): mejoras permanentes (alijo, descuento, extracción rápida), desbloqueo de mapas y de ventas. Sin probar en GDevelop.
+Hecho: **B6 = 4.2** misiones (fase 34): 4 tipos de objetivo, máx. 3, consolidación al extraer, Encargado, HUD. Sin probar en GDevelop.
 **Siguientes bloques (orden):** B4 = 3.2 `nuevo_item.py`/`nuevo_arma.py` → (alcance alfa confirmado) B5 = 4.1 progresión mínima → B6 = 4.2 misiones mínimas → B7 = 4.3 fabricación mínima. Cada bloque: un PR, con objetivo, contratos, criterios, validaciones, riesgos y estado de pruebas.
 
 ## Roadmap por etapas

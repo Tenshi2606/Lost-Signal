@@ -159,3 +159,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `lsComercio` v2: `stock` aplica el descuento, oculta mercancía con `Requiere` sin cumplir y mejoras ya compradas. `Sis_Inventario.comprar`: una mejora se instala (no pasa por la mochila) y se refresca el stock.
 - Portales: `DatosGame.Mapas.<Id>.Requiere`; la Mina requiere `Mejora_AccesoMina` (cambia el juego actual: la Mina queda cerrada hasta comprarlo). Extracción: tiempo × (1 − `extraccionRapida`).
 - Validador: `val/datos.py` conoce el Tipo `mejora` y sus `Efecto`, y comprueba `Requiere` de mapas y ventas. Script `Herramientas/fases/fase33_progresion.py`.
+
+
+## Fase 34 (14-dic-2026, B6): misiones mínimas
+
+- `lsMisiones` v1 (Sis_Objetos, 4.º bloque; `lsInv` v11 por `Perfil.Misiones` en `perfilDefecto`). Datos: `DatosGame.Misiones`, `Vendedores.Encargado.Misiones`, `Config.Misiones`, `Textos.Misiones`. Estado: `Perfil.Misiones {Activas{Id:{Progreso{i:n}}}, Hechas}` (aditivo, `Perfil.Version` sigue en 3; el cargador descarta activas cuya misión ya no existe) y `Expedicion.Misiones` (solo la run).
+- Ganchos (sin lógica por misión): Matar en `lsMapa` (muerte registrada), Interactuar en `abrir` de Sis_Contenedores, Explorar en un bloque nuevo de Sis_Expedicion (`lsMisiones.tick`), consolidar en `terminar("Extraido")`, F en Sis_Comercio (vendedor con `Misiones`), línea de HUD en Sis_UI_HUD.
+- Validador: `val/datos.py` comprueba misiones (tipos, enemigos, ítems, mapas, zonas y cajas existentes en la escena, recompensas, `Requiere` = mejoras). Script `Herramientas/fases/fase34_misiones.py`.
+- La simulación tiene una intermitencia previa (~1 de 30 ejecuciones, también en main): `andando no te oye` en la prueba de ruido.

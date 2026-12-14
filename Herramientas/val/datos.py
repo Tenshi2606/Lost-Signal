@@ -96,6 +96,33 @@ for k, v in D.get("Vendedores", {}).items():
             if I.get(r, {}).get("Tipo") != "mejora": err(f"Vendedores.{k}: Requiere '{r}' no es una mejora")
         for m in (e.get("Coste") or {}):
             if m not in I: err(f"Vendedores.{k}: Coste '{m}' inexistente")
+# Misiones (lsMisiones): ids de objetivos y recompensas; zonas y cajas existen en la escena del mapa; cada mision la ofrece un vendedor
+def inst(mapa, nombre, var):
+    esc = D["Mapas"].get(mapa, {}).get("Escena")
+    return {next((v.get("value") for v in i.get("initialVariables", []) if v["name"] == var), None) for l in p["layouts"] if l["name"] == esc for i in l["instances"] if i["name"] == nombre}
+OBJ = {"Matar", "Recoger", "Explorar", "Interactuar"}
+ofrecidas = {mid: v for v in D.get("Vendedores", {}).values() for mid in v.get("Misiones") or []}
+for vk, v in D.get("Vendedores", {}).items():
+    for mid in v.get("Misiones") or []:
+        if mid not in D.get("Misiones", {}): err(f"Vendedores.{vk}: Misiones incluye '{mid}' inexistente")
+for k, m in D.get("Misiones", {}).items():
+    if k not in ofrecidas: avisos.append(f"Misiones.{k}: ningun vendedor la ofrece")
+    if not m.get("Objetivos"): err(f"Misiones.{k}: sin Objetivos")
+    for r in m.get("Requiere") or []:
+        if I.get(r, {}).get("Tipo") != "mejora": err(f"Misiones.{k}: Requiere '{r}' no es una mejora (las misiones son independientes)")
+    for i, o in enumerate(m.get("Objetivos") or []):
+        t, w = o.get("Tipo"), f"Misiones.{k}.Objetivos[{i}]"
+        if t not in OBJ: err(f"{w}: Tipo '{t}' desconocido {sorted(OBJ)}"); continue
+        if not (o.get("Cantidad") or 0) >= 1: err(f"{w}: Cantidad debe ser >= 1")
+        if t in ("Explorar", "Interactuar") and o.get("Cantidad") != 1: err(f"{w}: {t} es de una sola vez (Cantidad 1)")
+        if t != "Recoger" and o.get("Mapa") and o["Mapa"] not in D["Mapas"]: err(f"{w}: Mapa '{o['Mapa']}' inexistente")
+        if t == "Matar" and o.get("Enemigo") not in EN: err(f"{w}: Enemigo '{o.get('Enemigo')}' inexistente")
+        if t == "Recoger" and o.get("ItemId") not in I: err(f"{w}: ItemId '{o.get('ItemId')}' inexistente")
+        if t in ("Explorar", "Interactuar") and o.get("Mapa") not in D["Mapas"]: err(f"{w}: necesita Mapa")
+        elif t == "Explorar" and o.get("Zona") not in inst(o["Mapa"], "ZonaTrigger", "IDZona"): err(f"{w}: la zona {o.get('Zona')} no existe en {o['Mapa']}")
+        elif t == "Interactuar" and o.get("Id") not in inst(o["Mapa"], "Contenedor", "Id"): err(f"{w}: la caja '{o.get('Id')}' no existe en {o['Mapa']}")
+    for it in (m.get("Recompensa") or {}).get("Items") or []:
+        if it.get("ItemId") not in I: err(f"Misiones.{k}: recompensa '{it.get('ItemId')}' inexistente")
 for k, s in D.get("Sonidos", {}).items():
     if s.get("Recurso") not in recursos: err(f"Sonidos.{k}: Recurso '{s.get('Recurso')}' no es un recurso del proyecto")
 for k, h in J["Equipo"].items():
