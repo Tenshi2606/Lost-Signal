@@ -348,7 +348,8 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const cuantas=id=>Lib.contar(moch,e=>e.ItemId===id), uso=()=>(moch.toJSObject().find(e=>e.uid===Cu().Uid)||{}).ItemId;
   assert.deepEqual(RB(),{Actual:-1,Estructural:0,Estados:{}},'la expedicion empieza con el robot entero');
   sinRep(); R(); assert.deepEqual([vida().Actual,vida().Maxima],[SV.IntegridadBase,SV.IntegridadBase],'sano = IntegridadBase'); assert.equal(RB().Actual,SV.IntegridadBase);
-  inp('Curar',1); R(); inp('Curar',0); assert(/No necesitas/.test(map.lsAviso.texto),'nada que reparar');
+  const ranura=(i,id)=>Lib.rapidoAsignar(i,id), RP=()=>G('Expedicion').getChild('Rapido').getChild('Sel').getAsNumber(); G('Expedicion').getChild('Rapido').fromJSObject({Sel:0});
+  inp('Curar',1); R(); inp('Curar',0); assert(/Ranura 1 vacia/.test(map.lsAviso.texto),'ranura vacia: no hace nada'); ranura(0,'Cinta'); inp('Curar',1); R(); inp('Curar',0); assert(/Sin existencias/.test(map.lsAviso.texto),'sin existencias'); Lib.meter(moch,Lib.nueva('Cinta',1),'Mochila'); inp('Curar',1); R(); inp('Curar',0); assert(/No hace nada/.test(map.lsAviso.texto),'integridad llena: no sirve'); assert.equal(Cu().Usando,0); assert.equal(cuantas('Cinta'),1,'no se gasta nada'); sinRep();
   const old=Math.random;
   const golpe=(d,fuente,r)=>{ Math.random=()=>r===undefined?0.99:r; pv.get('Dano').getChild('Pendiente').setNumber(d); pv.get('Dano').getChild('Fuente').setString(fuente||''); R(); Math.random=old; run(SAL,map); };
   golpe(20); assert.equal(vida().Actual,80,'golpe sin efectos'); assert.equal(RB().Estructural,0); assert.deepEqual(RB().Estados,{}); assert.equal(pv.get('Dano').getChild('Pendiente').getAsNumber(),0);
@@ -364,17 +365,20 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   golpe(999); assert.equal(vida().Actual,0,'integridad a 0 = caido (no hay muerte por cabeza)');
   // tratamientos: Q elige quitar estados > integridad > estructural; cortar no gasta
   RBv.fromJSObject({Actual:50,Estructural:20,Estados:{SangradoLeve:{Pilas:1,Resto:40,Tick:1}}}); run(SAL,map);
-  inp('Curar',1); R(); inp('Curar',0); assert.equal(Cu().Usando,0); assert(/nada que sirva/.test(map.lsAviso.texto),'sin objetos');
+  ranura(0,''); inp('Curar',1); R(); inp('Curar',0); assert.equal(Cu().Usando,0); assert(/vacia/.test(map.lsAviso.texto),'sin ranura: nada');
   Lib.meter(moch,Lib.nueva('KitReparacion',1),'Mochila'); Lib.meter(moch,Lib.nueva('Cinta',2),'Mochila'); Lib.meter(moch,Lib.nueva('PlacaBlindaje',1),'Mochila'); Lib.meter(moch,Lib.nueva('ChasisReforzado',1),'Mochila'); Lib.meter(moch,Lib.nueva('ChalecoEstandar',1),'Mochila');
-  inp('Curar',1); R(); inp('Curar',0); assert.equal(Cu().Usando,1); assert.equal(uso(),'Cinta','primero sellar la fuga');
+  inp('Curar',1); R(); inp('Curar',0); assert.equal(Cu().Usando,0,'E con ranura vacia: no elige solo');
+  ranura(0,'KitReparacion'); ranura(1,'Cinta'); ranura(2,'PlacaBlindaje'); assert.deepEqual(Lib.rapidoSlots(),['KitReparacion','Cinta','PlacaBlindaje']); assert(!Lib.rapidoAsignar(0,'Arma_Pistola')&&!Lib.rapidoAsignar(5,'Cinta'),'incompatible o fuera de rango');
+  inp('Rapido',1); R(); inp('Rapido',0); assert.equal(RP(),1,'Q: 1 -> 2'); inp('Rapido',1); R(); inp('Rapido',0); inp('Rapido',1); R(); inp('Rapido',0); assert.equal(RP(),0,'Q: vuelve a la 1'); assert.equal(Cu().Usando,0,'Q no usa nada'); assert.equal(cuantas('Cinta'),2);
+  inp('Rapido',1); R(); inp('Rapido',0); inp('Curar',1); R(); inp('Curar',0); assert.equal(Cu().Usando,1); assert.equal(uso(),'Cinta','E usa solo la ranura elegida');
   run(SAL,map); assert.equal(vel(),160*SV.FactorMovTratando,'tratando: mas lento');
   pv.get('Sprint').getChild('Activo').setNumber(1); R(); assert.equal(Cu().Usando,0,'correr corta'); pv.get('Sprint').getChild('Activo').setNumber(0); run(SAL,map); assert.equal(vel(),160);
   inp('Curar',1); R(); inp('Curar',0); golpe(1); assert.equal(Cu().Usando,0,'un golpe corta'); assert(/no se gasta/.test(map.lsAviso.texto)); assert.equal(cuantas('Cinta'),2,'el objeto no se gasta');
   inp('Curar',1); R(); inp('Curar',0); map.lsInteraccion.props=[]; R(); assert(map.lsInteraccion.props.some(x=>x.startsWith('Curar:')&&x.includes('Sellador')),'progreso en pantalla');
   { const a=vida().Actual; for(let i=0;i<70;i++) R(); assert.equal(Cu().Usando,0); assert(!RB().Estados.SangradoLeve,'fuga sellada'); assert.equal(cuantas('Cinta'),1,'gasta una'); assert(vida().Actual>a+3,'y repara 5'); }
-  inp('Curar',1); R(); inp('Curar',0); assert.equal(uso(),'Cinta','sin estados: la reparacion mas pequena que sirve');
+  inp('Curar',1); R(); inp('Curar',0); assert.equal(uso(),'Cinta','sin estados: Cinta repara 5');
   RBv.getChild('Actual').setNumber(vida().Maxima); run(SAL,map); R(); assert.equal(Cu().Usando,0,'ya no sirve: se corta');
-  inp('Curar',1); R(); inp('Curar',0); assert.equal(uso(),'PlacaBlindaje','integridad llena: dano estructural');
+  inp('Rapido',1); R(); inp('Rapido',0); assert.equal(RP(),2); inp('Curar',1); R(); inp('Curar',0); assert.equal(uso(),'PlacaBlindaje','integridad llena: dano estructural');
   for(let i=0;i<400;i++) R(); assert.equal(RB().Estructural,5,'kit estructural: -15'); assert.equal(vida().Maxima,SV.IntegridadBase-5);
   // inventario: piezas, armadura y tratamiento soltando sobre el robot
   RBv.fromJSObject({Actual:40,Estructural:0,Estados:{}}); run(SAL,map);
@@ -645,4 +649,40 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   cfgA.getChild('Ancho').setNumber(aw); cfgA.getChild('Alto').setNumber(ah); const c3=JSON.parse(JSON.stringify(ant)); c3.Excedente=ex; c3.Mochila=[]; carga(c3);
   assert.equal(P2().Excedente.length,0,'el excedente se reintenta al cargar'); assert.equal(contar(P2().Alijo,'KitReparacion'),contar(ex,'KitReparacion'));
   IM2.getChild('Ancho').setNumber(iw); IM2.getChild('Alto').setNumber(ih); G('Perfil').fromJSObject(snapP); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); hub.lsInvUI.sucio=true; }
+// fase 28: 3 ranuras de uso rapido (Q cicla, E usa): datos, interfaz, HUD, guardado
+{ const CAR=codeMarked('// Aplica Partida.Carga'), HUDR=codeMarked('// Uso rapido en el HUD'), S=G('Partida').getChild('Sistema');
+  const CI=G('ConfigGame').getChild('Input'); assert.equal(CI.getChild('Rapido').getAsString(),'q'); assert.equal(CI.getChild('Curar').getAsString(),'e'); assert.notEqual(CI.getChild('Rapido').getAsString(),CI.getChild('Curar').getAsString(),'ciclar y usar son teclas distintas');
+  assert(G('Input').hasChild('Rapido'),'Input.Rapido declarado');
+  { const ei=proj.externalEvents.find(e=>e.name==='Sis_Input'), txt=JSON.stringify(ei.events); assert(txt.includes('"Input.Rapido","=","1"')&&txt.includes('ConfigGame.Input.Rapido')&&txt.includes('"Input.Rapido","=","0"'),'Sis_Input lee y reinicia Input.Rapido'); }
+  assert.deepEqual(toJS(proj.variables.find(v=>v.name==='Perfil')).Rapido,['','',''],'Perfil.Rapido declarado'); assert.deepEqual(Lib.perfilDefecto().Rapido,['','','']);
+  // referencias: nada invalido, repetido ni incompatible
+  const PR=G('Perfil').getChild('Rapido'), snapP=G('Perfil').toJSObject();
+  PR.fromJSObject(['Cinta','Cinta','Arma_Pistola']); assert.deepEqual(Lib.rapidoSlots(),['Cinta','','']); PR.fromJSObject(['NoExiste','KitReparacion','Municion_9mm']); assert.deepEqual(Lib.rapidoSlots(),['','KitReparacion','']);
+  PR.fromJSObject(['Cinta','','']); assert(Lib.rapidoAsignar(2,'Cinta')); assert.deepEqual(Lib.rapidoSlots(),['','','Cinta'],'un objeto en una sola ranura'); assert(Lib.rapidoAsignar(2,'')); assert.deepEqual(Lib.rapidoSlots(),['','','']);
+  // interfaz del Santuario: soltar un consumible en la ranura lo enlaza (el objeto sigue en la mochila); el resto no entra; clic derecho vacia; no se arrastra desde la ranura
+  const PM=G('Perfil').getChild('Mochila'), PE=G('Perfil').getChild('Equipo'); PE.fromJSObject(Lib.equipoDe({})); PM.fromJSObject([]); run(codeMarked('// Integridad del robot'),hub);
+  Lib.meter(PM,Lib.nueva('Cinta',3),'Mochila'); Lib.meter(PM,Lib.nueva('KitReparacion',1),'Mochila'); Lib.meter(PM,Lib.nueva('Chatarra',1),'Mochila');
+  if(!hub.lsInvUI.abierto){ inp('Inventario',1); frame(hub,UI); } hub.lsInvUI.sucio=true; frame(hub,UI);
+  const pm=id=>{ const e=PM.toJSObject().find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5]; }, q=i=>[40+i*(2*C+14)+10,720-130+10], P2=()=>G('Perfil').toJSObject();
+  const arrastra=(a,b)=>{ mouse(hub,a[0],a[1],true); frame(hub,UI); mouse(hub,b[0],b[1],true); frame(hub,UI); mouse(hub,b[0],b[1],false); frame(hub,UI); };
+  const antes=JSON.stringify(P2().Mochila);
+  arrastra(pm('Cinta'),q(0)); assert.deepEqual(P2().Rapido,['Cinta','','']); assert.equal(JSON.stringify(P2().Mochila).length>0&&P2().Mochila.filter(e=>e.ItemId==='Cinta').reduce((s,e)=>s+e.Cantidad,0),3,'el objeto sigue en la mochila: sin duplicar ni perder'); assert.equal(P2().Mochila.length,3);
+  arrastra(pm('Chatarra'),q(1)); assert.deepEqual(P2().Rapido,['Cinta','',''],'un no consumible no entra'); assert.equal(P2().Mochila.length,3);
+  arrastra(pm('Cinta'),q(2)); assert.deepEqual(P2().Rapido,['','','Cinta'],'al moverlo a otra ranura deja la anterior');
+  arrastra(pm('KitReparacion'),q(0)); assert.deepEqual(P2().Rapido,['KitReparacion','','Cinta']);
+  hub.lsInvUI.sucio=true; frame(hub,UI); const tx=()=>hub.getObjects('UI_Inv_Texto').map(t=>t.text); assert(tx().some(t=>/USO RAPIDO/.test(t)),'titulo de las ranuras');
+  mouse(hub,...q(0),true); frame(hub,UI); mouse(hub,600,650,true); frame(hub,UI); mouse(hub,600,650,false); frame(hub,UI); assert.equal(hub.lsInvUI.drag,null,'desde la ranura no se arrastra'); assert.deepEqual(P2().Rapido,['KitReparacion','','Cinta']); assert.equal(P2().Mochila.length,3);
+  mouse(hub,...q(0),false); frame(hub,UI); hub.inputM.right=true; frame(hub,UI); hub.inputM.right=false; frame(hub,UI); assert.deepEqual(P2().Rapido,['','','Cinta'],'clic derecho: vacia la ranura'); assert.equal(P2().Mochila.length,3,'vaciar no toca la mochila');
+  inp('Atras',1); frame(hub,UI); inp('Atras',0); frame(hub,UI);
+  // guardado: sobrevive; una referencia invalida se descarta y partidas viejas (sin Rapido) quedan vacias
+  const ant=P2(), carga=c=>{ G('Partida').getChild('Carga').fromJSObject(c); S.getChild('Aplicable').setNumber(1); S.getChild('VersionLeida').setNumber(3); run(codeMarked('// Perfil v3 por defecto'),hub); run(CAR,hub); };
+  carga(JSON.parse(JSON.stringify(ant))); assert.deepEqual(P2().Rapido,['','','Cinta'],'cargado igual');
+  const c2=JSON.parse(JSON.stringify(ant)); c2.Rapido=['Cinta','Fantasma','Arma_Pistola']; carga(c2); assert.deepEqual(P2().Rapido,['Cinta','','']);
+  const c3=JSON.parse(JSON.stringify(ant)); delete c3.Rapido; carga(c3); assert.deepEqual(P2().Rapido,['','','']);
+  // HUD (solo en expedicion): casillas, cantidad real, seleccion
+  const Ex=G('Expedicion'), snapE=Ex.toJSObject(); G('Perfil').getChild('Rapido').fromJSObject(['Cinta','KitReparacion','']); Ex.getChild('Rapido').fromJSObject({Sel:1}); Ex.getChild('Estado').setString('EnCurso'); const mo=Ex.getChild('Mochila'); mo.fromJSObject([]); Lib.meter(mo,Lib.nueva('Cinta',3),'Mochila');
+  hub.hasLayer=map.hasLayer=()=>true; run(HUDR,hub); assert(!hub.lsHudRapido.dib,'fuera de una expedicion no se dibuja'); map.lsHudRapido=null; map.lsExpedicion=true; run(HUDR,map);
+  const HT=map.lsHudRapido.t.map(o=>o.text), HV=map.lsHudRapido.t.filter(o=>!o.hidden);
+  assert(HT.includes('x3')&&HT.includes('x0')&&HT.some(t=>/Cinta|Sellador/.test(t)),'cantidades reales (3 cintas, 0 kits)'); assert(HT.some(t=>/\[Q\].*\[E\]/.test(t)),'teclas marcadas'); assert(map.lsHudRapido.dib.rects>=3,'casillas');
+  Ex.fromJSObject(snapE); G('Perfil').fromJSObject(snapP); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); hub.lsInvUI.sucio=true; }
 console.log('OK simulacion: barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

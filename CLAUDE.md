@@ -62,7 +62,8 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Integridad / daño estructural | `DatosGame.Supervivencia` (IntegridadBase, IntegridadMinima, EstructuralMax, ProteccionMax, FactorMovTratando, DanoPorDefecto); estado en `Expedicion.Robot` (dura hasta el Santuario) | salud.js (`game.lsRobot`), supervivencia.js |
 | Estado negativo (fuga, …) | `DatosGame.Estados.<Id>` (Duracion, Intervalo, DanoTick, MaxApilado, Modo, Sonido) + `Enemigos.<X>.Dano.Estados` | supervivencia.js (efecto nuevo distinto de quitar integridad = código allí) |
 | Armadura | `DatosGame.Items` Tipo `armadura` (Proteccion, DurabilidadMax, Desgaste, Velocidad); hueco `Equipo.Armadura`; durabilidad en `Estado.Durabilidad` | supervivencia.js, salud.js |
-| Tratamiento | Tipo `reparacion` (Repara, Estructural, Quita[], TiempoUso, Energia) | supervivencia.js (Q y soltar sobre el robot) |
+| Tratamiento | Tipo `reparacion` (Repara, Estructural, Quita[], TiempoUso, Energia) | supervivencia.js (E usa la ranura de uso rápido elegida; también soltar sobre el robot) |
+| Objeto de uso rápido | Tipos permitidos: `DatosGame.Config.UsoRapido.Tipos` (hoy `reparacion`); nº de ranuras `Huecos`; posición del HUD en el mismo bloque. Las ranuras son referencias (`Perfil.Rapido[i]` = ItemId, sin duplicar objetos); la cantidad sale de la mochila; la elegida = `Expedicion.Rapido.Sel`. Un tipo nuevo (granada…) = añadirlo a `Tipos` y su efecto en supervivencia.js | `lsInv.rapido*`, hud_rapido (Sis_UI_HUD), Sis_Inventario |
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
 
 Reglas:
@@ -169,7 +170,7 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 
 > 12-dic-2026: `Lost_Signal.json` (original congelado) se borró del disco a petición del usuario. Sigue en el historial de git (commit `8dd703d`, `git show 8dd703d:Lost_Signal.json`). Las referencias a él en `Docs/` son históricas. Único archivo de trabajo: `Lost_Signal_Extraction.json`.
 
-> Teclas: no usar Ctrl con WASD (Ctrl+W cierra la ventana/pestaña, Ctrl+D es marcador). Paso lento = `c` (`ConfigGame.Input.Sigilo`). Diagnóstico de cajas: `ConfigGame.Debug.Cajas = 1` escribe en consola por qué se corta o no empieza una búsqueda.
+> Teclas: no usar Ctrl con WASD (Ctrl+W cierra la ventana/pestaña, Ctrl+D es marcador). Paso lento = `c` (`ConfigGame.Input.Sigilo`). Uso rápido: `q` cicla la ranura (`Input.Rapido`), `e` usa la elegida (`Input.Curar`, `EtiquetaCurar`). Diagnóstico de cajas: `ConfigGame.Debug.Cajas = 1` escribe en consola por qué se corta o no empieza una búsqueda.
 
 > Fase 18: variables de cadena sin valor = "" (no "0"). Tweens de opacidad = `AddObjectOpacityTween3` (capacidad `Opacity`); no usar los `...Tween2` ocultos. Un tween o sonido en un evento sin `Trigger Once` se relanza cada fotograma (causaba el parpadeo de tilemaps).
 
@@ -177,3 +178,5 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 
 
 > Fase 27: equipo = Cabeza, Brazos, Torso, Piernas (`pieza`), Mochila (aparte, junto al Torso), Armadura (chaleco, heredada) y 3 complementos. Todo lo que modifica al robot sale de `lsRobot.modulos(raiz)` (v2); no leer piezas por otro camino. Lo que no cabe al cargar (mochila más pequeña) pasa al Alijo y, si tampoco cabe, a `Perfil.Excedente`; nunca se borra. `Perfil.Version` sigue en 3 (cambios aditivos).
+
+> Fase 28: uso rápido = 3 ranuras (`Perfil.Rapido`, referencias por ItemId, se guardan). Q cambia de ranura, E usa solo la elegida; vacía, sin existencias o sin efecto no gasta nada. Ya no hay auto-elección de la mejor reparación. `Perfil.Rapido` es una preferencia: la edita el inventario también durante la expedición (excepción a "solo Sis_Expedicion escribe Perfil en la run"; no mueve objetos).

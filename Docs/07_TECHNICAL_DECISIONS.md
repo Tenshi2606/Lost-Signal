@@ -174,3 +174,10 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - **Decisión:** ampliar `DatosGame.Jugador.Equipo` (huecos con `Pos`) y un solo agregador de modificadores `lsRobot.modulos`. Tipo nuevo `complemento` (el `accesorio` ya es de armas). Se conserva el hueco `Armadura` (chaleco con durabilidad) por compatibilidad; no sale en la lista del usuario y puede retirarse en otra fase.
 - **Persistencia:** Perfil v3 sin subir versión (aditivo, ADR-019); carga tolerante y `Perfil.Excedente`.
 - **No hecho:** efectos especiales, requisitos y peso (campos reservados).
+
+
+### ADR-026 — Uso rápido por referencias (aceptada, 14-dic-2026)
+- **Decisión:** las 3 ranuras guardan solo un ItemId (`Perfil.Rapido`); no contienen objetos. Q cicla, E usa. La cantidad es la de la mochila.
+- **Por qué:** una ranura que guardara instancias duplicaría la propiedad y exigiría sincronizar mochila, suelo, venta y muerte.
+- **Coste:** una ranura enlaza todos los apilados de ese ItemId (no se elige un objeto concreto) y `Perfil.Rapido` se edita también en expedición (preferencia, no botín).
+- **Cambia:** Q ya no repara solo; la reparación automática se retiró (pedido del usuario: selección y uso separados).

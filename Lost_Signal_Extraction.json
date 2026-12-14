@@ -17171,7 +17171,7 @@
                           "name": "Texto",
                           "persistentUuid": "77831904-477d-4e42-84f6-b9e0ef79d8e6",
                           "type": "string",
-                          "value": "REP"
+                          "value": "ITEM"
                         },
                         {
                           "name": "X",
@@ -17242,6 +17242,62 @@
                           "value": 425
                         }
                       ]
+                    },
+                    {
+                      "name": "Rapido",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "Rapido",
+                          "persistentUuid": "b9a10b72-be7f-43e5-8a29-0a8f9fb42c1d"
+                        },
+                        {
+                          "name": "AccionMantener",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "f9314e32-132a-4c61-8dbf-1f2c720e9c4b"
+                        },
+                        {
+                          "name": "EnPausa",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "fffe470c-7af8-49f2-b580-db5c81d0e5ca"
+                        },
+                        {
+                          "name": "Mantener",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "9eaeab21-37df-4efa-86e7-a685f81bdb46"
+                        },
+                        {
+                          "name": "R",
+                          "type": "number",
+                          "value": 30,
+                          "persistentUuid": "eae9fe43-100f-46ad-8dea-f1cf7195ffcf"
+                        },
+                        {
+                          "name": "Texto",
+                          "type": "string",
+                          "value": "Q",
+                          "persistentUuid": "2f297870-8dfa-4e09-9631-70e68d6bdc41"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 1085,
+                          "persistentUuid": "6d244bcc-249b-4662-a576-96fb35c2a6f4"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 325,
+                          "persistentUuid": "ad6a79b0-930b-4541-a80a-6ee443b080a1"
+                        }
+                      ],
+                      "persistentUuid": "11ab9ee5-5dec-4f83-9072-0b34b19a4bf9"
                     }
                   ]
                 },
@@ -17525,6 +17581,87 @@
                 }
               ],
               "persistentUuid": "58f910a1-4943-438d-b21a-b0151974ece8"
+            },
+            {
+              "name": "UsoRapido",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Huecos",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "1047ec54-42c5-4bd7-b17a-7154e2599f79"
+                },
+                {
+                  "name": "Tipos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "reparacion",
+                      "persistentUuid": "2cfbc6f3-01b1-4714-ad71-eecdd687b39f"
+                    }
+                  ],
+                  "persistentUuid": "34d465f2-2603-4626-acf6-8d959726d731"
+                },
+                {
+                  "name": "X",
+                  "type": "number",
+                  "value": 36,
+                  "persistentUuid": "e2386865-2083-4c7f-8bb7-6cf434c92f8a"
+                },
+                {
+                  "name": "Y",
+                  "type": "number",
+                  "value": 584,
+                  "persistentUuid": "67d9ddab-b02e-4dd5-bd18-14e7918c0ed5"
+                },
+                {
+                  "name": "Lado",
+                  "type": "number",
+                  "value": 52,
+                  "persistentUuid": "fbe63433-4846-4485-a51d-947d875bab99"
+                },
+                {
+                  "name": "Separacion",
+                  "type": "number",
+                  "value": 8,
+                  "persistentUuid": "7c487304-fbd7-4d80-8b79-e6b2e4502fde"
+                },
+                {
+                  "name": "Fondo",
+                  "type": "string",
+                  "value": "14;14;18",
+                  "persistentUuid": "2602488f-2178-4818-a11f-e9f91c4b0f65"
+                },
+                {
+                  "name": "Borde",
+                  "type": "string",
+                  "value": "90;90;100",
+                  "persistentUuid": "2fc426ae-9974-4583-ac28-dcb33b6a0ba7"
+                },
+                {
+                  "name": "Seleccion",
+                  "type": "string",
+                  "value": "255;220;80",
+                  "persistentUuid": "909c09a5-ce11-4caa-b01a-4fd6cd32db9c"
+                },
+                {
+                  "name": "Vacio",
+                  "type": "string",
+                  "value": "60;60;70",
+                  "persistentUuid": "dee8b322-5dc3-4c54-8095-c60fe96ee2ab"
+                },
+                {
+                  "name": "Agotado",
+                  "type": "string",
+                  "value": "150;50;50",
+                  "persistentUuid": "56c09448-8c15-44a9-8058-4a7a98df1c96"
+                }
+              ],
+              "persistentUuid": "38a540f9-43ba-4070-a847-2711ff501df6"
             }
           ]
         },
@@ -28081,6 +28218,56 @@
                   "type": "string",
                   "value": "Hay objetos que no caben: quedan en el excedente del perfil",
                   "persistentUuid": "296de499-e645-449f-8387-2c1b61b5d02a"
+                },
+                {
+                  "name": "Rapido",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Titulo",
+                      "type": "string",
+                      "value": "USO RAPIDO",
+                      "persistentUuid": "a297538b-80e9-40de-9d20-32370238b7eb"
+                    },
+                    {
+                      "name": "Vacia",
+                      "type": "string",
+                      "value": "Ranura {n} vacia",
+                      "persistentUuid": "ba6522a0-50a1-40da-aab4-e68621f70768"
+                    },
+                    {
+                      "name": "Agotada",
+                      "type": "string",
+                      "value": "Sin existencias",
+                      "persistentUuid": "19fc6a1e-1ae3-463c-ae18-36b7da59ac73"
+                    },
+                    {
+                      "name": "SinEfecto",
+                      "type": "string",
+                      "value": "No hace nada ahora",
+                      "persistentUuid": "6694e33f-12d3-4456-8ff3-418f99043953"
+                    },
+                    {
+                      "name": "Ayuda",
+                      "type": "string",
+                      "value": "clic derecho: vaciar",
+                      "persistentUuid": "cab9086a-1961-4c88-864e-a262bcaaeb2a"
+                    },
+                    {
+                      "name": "Ciclar",
+                      "type": "string",
+                      "value": "ciclar",
+                      "persistentUuid": "7517bf22-b595-4804-aefb-707e44056eab"
+                    },
+                    {
+                      "name": "Usar",
+                      "type": "string",
+                      "value": "usar",
+                      "persistentUuid": "e4d39656-07c2-454c-bb37-ef5432c7af54"
+                    }
+                  ],
+                  "persistentUuid": "cf79b69c-5323-482a-89da-8e0412816e89"
                 }
               ]
             },
@@ -30687,7 +30874,7 @@
               "name": "Curar",
               "persistentUuid": "f6d435e2-dd70-47d8-95f8-8290f1518949",
               "type": "string",
-              "value": "q"
+              "value": "e"
             },
             {
               "name": "Derecha",
@@ -30705,7 +30892,7 @@
               "name": "EtiquetaCurar",
               "persistentUuid": "24a5dd01-bf54-47a3-8a5a-e16f99fafeba",
               "type": "string",
-              "value": "Q"
+              "value": "E"
             },
             {
               "name": "EtiquetaInteractuar",
@@ -30748,6 +30935,18 @@
               "type": "string",
               "value": "c",
               "persistentUuid": "263d75e9-0048-4b5b-ad9f-d4ca077dcbce"
+            },
+            {
+              "name": "Rapido",
+              "type": "string",
+              "value": "q",
+              "persistentUuid": "e7cf7c56-431f-4cbb-9b38-1b5312e7331d"
+            },
+            {
+              "name": "EtiquetaRapido",
+              "type": "string",
+              "value": "Q",
+              "persistentUuid": "d42e82ad-e7d1-4833-a411-731a916836ad"
             }
           ]
         },
@@ -31020,6 +31219,29 @@
           "folded": true,
           "children": [],
           "persistentUuid": "18640246-dc8e-47b6-91c8-77a9553edbe1"
+        },
+        {
+          "name": "Rapido",
+          "type": "array",
+          "folded": true,
+          "children": [
+            {
+              "type": "string",
+              "value": "",
+              "persistentUuid": "c5ac15ac-32a6-4558-8f0d-fa2410f9ffe2"
+            },
+            {
+              "type": "string",
+              "value": "",
+              "persistentUuid": "026f65b5-754f-4e30-9670-d072038c6272"
+            },
+            {
+              "type": "string",
+              "value": "",
+              "persistentUuid": "7ee6a3d4-dee1-41ba-a078-6c32bdeb3b4c"
+            }
+          ],
+          "persistentUuid": "48d396c0-3fb3-4607-9b9f-e21ac745bfcf"
         }
       ]
     },
@@ -31166,6 +31388,12 @@
           "type": "number",
           "value": 0,
           "persistentUuid": "db77f9e5-dc6b-42aa-a2bd-6c7dcf1fcbd7"
+        },
+        {
+          "name": "Rapido",
+          "type": "number",
+          "value": 0,
+          "persistentUuid": "1d2adf81-b645-4b55-b5a1-192359220a90"
         }
       ]
     },
@@ -43296,6 +43524,9 @@
                     "      }",
                     "      // Creditos (fase 9): las partidas de antes empiezan con DatosGame.Economia.CreditosIniciales",
                     "      perfil.getChild(\"Creditos\").setNumber(num(c.Creditos, g.get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber()));",
+                    "      // Uso rapido (fase 28): las partidas viejas no lo tienen; se descarta lo que ya no existe o no es compatible",
+                    "      perfil.getChild(\"Rapido\").fromJSObject(Array.isArray(c.Rapido) ? c.Rapido.map(function (x) { return typeof x === \"string\" ? x : \"\"; }) : []);",
+                    "      perfil.getChild(\"Rapido\").fromJSObject(L.rapidoSlots());",
                     "      if (typeof c.ExpedicionEnCurso === \"string\") perfil.getChild(\"ExpedicionEnCurso\").setString(c.ExpedicionEnCurso);",
                     "      const est = perfil.getChild(\"Estadisticas\");",
                     "      [\"Expediciones\", \"Extracciones\", \"Muertes\", \"Abandonos\"].forEach(function (k) {",
@@ -47953,6 +48184,57 @@
           "parameterObjects": "",
           "useStrict": true,
           "eventsSheetExpanded": false
+        },
+        {
+          "type": "BuiltinCommonInstructions::Comment",
+          "color": {
+            "b": 109,
+            "g": 230,
+            "r": 255,
+            "textB": 0,
+            "textG": 0,
+            "textR": 0
+          },
+          "comment": "Uso rapido: 3 casillas con el objeto de cada ranura (Q cambia, E usa)."
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "inlineCode": [
+            "// Uso rapido en el HUD (Sis_UI_HUD). Config: DatosGame.Config.UsoRapido { Huecos, X, Y, Lado, Separacion, colores }.",
+            "// Tres casillas con el objeto de cada ranura (Perfil.Rapido), su cantidad en la mochila y el numero de ranura; la elegida lleva marco amarillo.",
+            "// Teclas (ConfigGame.Input.EtiquetaRapido / EtiquetaCurar): Q cambia de ranura, E usa la elegida. Solo dentro de una expedicion.",
+            "(function (runtimeScene) {",
+            "  const game = runtimeScene.getGame(), g = game.getVariables(), L = game.lsInv;",
+            "  const H = runtimeScene.lsHudRapido || (runtimeScene.lsHudRapido = { dib: null, t: [], firma: \"\" });",
+            "  const mostrar = !!L && !!runtimeScene.lsExpedicion && runtimeScene.hasLayer(\"Interfaz\") && g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\";",
+            "  if (!mostrar) { if (H.dib) H.dib.clear(); H.t.forEach(function (o) { o.hide(true); }); return; }",
+            "  if (!H.dib) { H.dib = runtimeScene.createObject(\"UI_Inv_Dibujo\"); H.dib.setLayer(\"Interfaz\"); H.dib.setZOrder(50); }",
+            "  const c = L.rapidoCfg(), slots = L.rapidoSlots(), sel = L.rapidoElegida(), mochila = g.get(\"Expedicion\").getChild(\"Mochila\");",
+            "  const ui = runtimeScene.getLayer(\"Interfaz\"), X = ui.getCameraX() - game.getGameResolutionWidth() / 2 + c.X, Y = ui.getCameraY() - game.getGameResolutionHeight() / 2 + c.Y;",
+            "  const D = H.dib; D.clear();",
+            "  const caja = function (x, y, w, h, fill, op, borde, grosor) { D.setFillColor(fill); D.setFillOpacity(op); D.setOutlineSize(grosor || 0); D.setOutlineColor(borde || \"0;0;0\"); D.drawRectangle(x, y, x + w, y + h); };",
+            "  const texto = function (k, s, x, y, tam) {",
+            "    let o = H.t[k];",
+            "    if (!o) { o = H.t[k] = runtimeScene.createObject(\"UI_Inv_Texto\"); if (!o) return; o.setLayer(\"Interfaz\"); o.setZOrder(52); o.setCharacterSize(tam); }",
+            "    o.hide(false);",
+            "    if (o.lsS !== s) { o.lsS = s; o.setText(s); }",
+            "    o.setPosition(x, y);",
+            "  };",
+            "  const IN = g.get(\"ConfigGame\").getChild(\"Input\"), TR = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Rapido\").toJSObject();",
+            "  slots.forEach(function (id, i) {",
+            "    const x = X + i * (c.Lado + c.Separacion), q = L.rapidoCantidad(mochila, id), def = id ? L.def(id) : null, es = i === sel;",
+            "    caja(x, Y, c.Lado, c.Lado, c.Fondo, 215, es ? c.Seleccion : c.Borde, es ? 3 : 1);",
+            "    if (id && q <= 0) caja(x + 1, Y + 1, c.Lado - 2, c.Lado - 2, c.Agotado, 110);",
+            "    texto(i * 3, String(i + 1), x + 4, Y + 2, 12);",
+            "    texto(i * 3 + 1, def ? (def.Corto || def.Nombre) : \"\", x + 4, Y + c.Lado / 2 - 6, 12);",
+            "    texto(i * 3 + 2, def ? \"x\" + q : \"\", x + c.Lado - 30, Y + c.Lado - 17, 13);",
+            "  });",
+            "  texto(slots.length * 3, \"[\" + IN.getChild(\"EtiquetaRapido\").getAsString() + \"] \" + TR.Ciclar + \"   [\" + IN.getChild(\"EtiquetaCurar\").getAsString() + \"] \" + TR.Usar, X, Y + c.Lado + 4, 11);",
+            "})(runtimeScene);"
+          ],
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false
         }
       ]
     },
@@ -50865,6 +51147,16 @@
                 "=",
                 "0"
               ]
+            },
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Input.Rapido",
+                "=",
+                "0"
+              ]
             }
           ]
         },
@@ -51252,6 +51544,32 @@
               },
               "parameters": [
                 "Input.Curar",
+                "=",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [
+            {
+              "type": {
+                "value": "KeyFromTextJustPressed"
+              },
+              "parameters": [
+                "",
+                "GlobalVariableString(ConfigGame.Input.Rapido)"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": {
+                "value": "SetNumberVariable"
+              },
+              "parameters": [
+                "Input.Rapido",
                 "=",
                 "1"
               ]
@@ -54187,6 +54505,12 @@
             "  });",
             "  const mochilaP = { x: ox + 40, y: oy + 120 + 2 * C, w: gm.w, h: gm.h, v: raiz.getChild(\"Mochila\"), tipo: \"Mochila\", titulo: tx(\"Mochila\") };",
             "  paneles.push(mochilaP);",
+            "  // Uso rapido: panel por ranura. No guarda objetos (v es un adaptador de solo lectura sobre Perfil.Rapido): soltar un consumible lo enlaza y el objeto vuelve a su sitio.",
+            "  const TR = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Rapido\").toJSObject();",
+            "  L.rapidoSlots().forEach(function (id, i) {",
+            "    const v = { toJSObject: function () { const q = L.rapidoSlots()[i]; return q ? { uid: \"rapido\" + i, ItemId: q, Cantidad: L.rapidoCantidad(raiz.getChild(\"Mochila\"), q), X: 0, Y: 0, Estado: { Cargador: 0 } } : L.vacio(); }, fromJSObject: function () {} };",
+            "    paneles.push({ slot: true, rapido: i, hueco: \"Rapido\" + i, x: ox + 40 + i * (2 * C + 14), y: oy + H - 130, w: 2, h: 2, v: v, titulo: i === 0 ? TR.Titulo + \"   (\" + TR.Ayuda + \")\" : \"\", etiqueta: String(i + 1) });",
+            "  });",
             "  let otroP = null;",
             "  if (U.otro) {",
             "    const go = L.grid(U.otroTipo);",
@@ -54216,6 +54540,7 @@
             "  // Mochila: no se quita ni se cambia por una mas pequena si lo que llevas no cabe (cada cosa en su sitio)",
             "  const cabeMochila = function (def) { return L.cabeEn(mochilaP.v.toJSObject(), L.gridMochila(def)); };",
             "  const puedeSacar = function (p) {",
+            "    if (p.rapido !== undefined) return false; // las ranuras de uso rapido no se arrastran",
             "    if (p.hueco !== \"Mochila\" || cabeMochila(null)) return true;",
             "    L.aviso(runtimeScene, tx(\"MochilaLlena\"), 2); return false;",
             "  };",
@@ -54266,6 +54591,7 @@
             "  };",
             "  const destinoPanel = function (d, p) {",
             "    const def = L.def(d.e.ItemId), t = L.tam(d.e.ItemId);",
+            "    if (p.rapido !== undefined) return { x: p.x, y: p.y, w: p.w * C, h: p.h * C, ok: !d.tienda && L.rapidoCompat(def), hacer: function () { L.rapidoAsignar(p.rapido, d.e.ItemId); devolver(d); return true; } };",
             "    if (p.slot) {",
             "      const r = { x: p.x, y: p.y, w: p.w * C, h: p.h * C, ok: acepta(p, def) && (p.hueco !== \"Mochila\" || cabeMochila(def)) };",
             "      const actual = p.v.toJSObject();",
@@ -54365,6 +54691,7 @@
             "    else p.v.fromJSObject(p.v.toJSObject().filter(function (e) { return e.uid !== itemBajo.e.uid; }));",
             "    U.sucio = true;",
             "  }",
+            "  if (pulsaDer && !U.drag && panelBajo && panelBajo.rapido !== undefined) { L.rapidoAsignar(panelBajo.rapido, \"\"); U.sucio = true; }",
             "  const reparar = function (d) {",
             "    const def = L.def(d.e.ItemId);",
             "    let aviso = \"\";",
@@ -54552,7 +54879,7 @@
             "    } else {",
             "    const eq = perfil.getChild(\"Equipo\").toJSObject();",
             "    E.fromJSObject({",
-            "      Id: L.uid(), MapaId: mapaId, MapaActual: mapaId, Estado: \"EnCurso\", Transito: 0, Llegada: \"\", Mapas: {},",
+            "      Id: L.uid(), MapaId: mapaId, MapaActual: mapaId, Estado: \"EnCurso\", Transito: 0, Llegada: \"\", Mapas: {}, Rapido: { Sel: 0 },",
             "      Mochila: [], Equipo: L.equipoDe(eq),",
             "      Stats: { Kills: 0 },",
             "      Robot: { Actual: -1, Estructural: 0, Estados: {} }, // integridad de esta expedicion (salud.js / supervivencia.js)",
@@ -55141,6 +55468,31 @@
             "      const rs = armas.getChild(armaId).getChild(\"Ranuras\").toJSObject();",
             "      return Array.isArray(rs) && rs.indexOf(ranura) >= 0 && (!(def.Armas && def.Armas.length) || def.Armas.indexOf(armaId) >= 0);",
             "    },",
+            "    // ---------- Uso rapido (DatosGame.Config.UsoRapido): ranuras = referencias a un ItemId (Perfil.Rapido), nunca guardan objetos ----------",
+            "    // La cantidad es la de la mochila real; la ranura seleccionada vive en Expedicion.Rapido.Sel (Q la cambia, E usa).",
+            "    rapidoCfg: function () { return G().get(\"DatosGame\").getChild(\"Config\").getChild(\"UsoRapido\").toJSObject(); },",
+            "    rapidoCompat: function (def) { return !!def && L.rapidoCfg().Tipos.indexOf(def.Tipo) >= 0; },",
+            "    // Ranuras saneadas: lo invalido (objeto que ya no existe, no compatible o repetido) queda \"\"",
+            "    rapidoSlots: function () {",
+            "      const n = L.rapidoCfg().Huecos, a = arr(G().get(\"Perfil\").getChild(\"Rapido\")), r = [];",
+            "      for (let i = 0; i < n; i++) { const id = typeof a[i] === \"string\" ? a[i] : \"\"; r.push(id && L.rapidoCompat(L.def(id)) && r.indexOf(id) < 0 ? id : \"\"); }",
+            "      return r;",
+            "    },",
+            "    // Asigna (o vacia con \"\") la ranura i; un objeto va a una sola ranura. false si no es compatible.",
+            "    rapidoAsignar: function (i, itemId) {",
+            "      const r = L.rapidoSlots();",
+            "      if (!(i >= 0 && i < r.length)) return false;",
+            "      if (itemId) { if (!L.rapidoCompat(L.def(itemId))) return false; for (let j = 0; j < r.length; j++) if (r[j] === itemId) r[j] = \"\"; }",
+            "      r[i] = itemId || \"\";",
+            "      G().get(\"Perfil\").getChild(\"Rapido\").fromJSObject(r);",
+            "      return true;",
+            "    },",
+            "    rapidoCantidad: function (arrVar, itemId) { return itemId ? L.contar(arrVar, function (e) { return e.ItemId === itemId; }) : 0; },",
+            "    rapidoElegida: function () {",
+            "      const R = G().get(\"Expedicion\").getChild(\"Rapido\"), s = R.hasChild(\"Sel\") ? R.getChild(\"Sel\").getAsNumber() : 0;",
+            "      return s >= 0 && s < L.rapidoCfg().Huecos ? s : 0;",
+            "    },",
+            "    rapidoCiclar: function () { const n = L.rapidoCfg().Huecos, s = (L.rapidoElegida() + 1) % n; G().get(\"Expedicion\").getChild(\"Rapido\").getChild(\"Sel\").setNumber(s); return s; },",
             "    vacio: function () { return { uid: \"\", ItemId: \"\", Cantidad: 0, X: 0, Y: 0, Estado: { Cargador: 0 } }; },",
             "    // Donde vive lo que lleva el jugador ahora: Expedicion en un mapa (Sis_Expedicion la inicia), Perfil en el Santuario.",
             "    raiz: function (scene) { return G().get(scene.lsExpedicion ? \"Expedicion\" : \"Perfil\"); },",
@@ -55166,7 +55518,7 @@
             "    perfilDefecto: function () {",
             "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {},",
             "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
-            "        ExpedicionEnCurso: \"\", Excedente: [], Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
+            "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
             "    },",
             "    // Si el jugador no tiene ningun arma (equipo, mochila ni alijo) recibe el kit basico. Devuelve true si lo dio.",
             "    kitBasico: function (equipoVar, mochilaVar, alijoVar) {",
@@ -56049,7 +56401,7 @@
                     "// 2) Estados: DatosGame.Estados.<Id> { Nombre, Corto, Color, Duracion (s, 0 = hasta tratarlo), Intervalo (s), DanoTick (por pila),",
                     "//    MaxApilado, Modo \"acumula\" | \"actualiza\", Sonido }. En Expedicion.Robot.Estados.<Id> = { Pilas, Resto, Tick }.",
                     "// 3) Tratamientos: Tipo \"reparacion\" { Repara, Estructural, Quita [Ids de estado], TiempoUso, Energia (1 = llena stamina) }.",
-                    "//    Q (Input.Curar) elige solo: quitar estados > integridad > estructural. En el inventario se suelta sobre el robot (empieza al cerrar).",
+                    "//    Q (Input.Rapido) cambia la ranura de uso rapido y E (Input.Curar) usa el objeto de la ranura elegida (Perfil.Rapido, lsInv.rapido*). En el inventario se suelta sobre el robot (empieza al cerrar).",
                     "//    Uno a la vez, moverse va mas lento (salud.js). Correr, disparar o recibir dano lo corta y el objeto NO se gasta.",
                     "(function (runtimeScene) {",
                     "  const game = runtimeScene.getGame();",
@@ -56119,21 +56471,18 @@
                     "  const r = R.estado(E, player);",
                     "  r.Actual = A.getAsNumber(); r.Maxima = R.maxima(E, ES.getAsNumber());",
                     "  const trat = function (e) { const d = L.def(e.ItemId); return d && d.Tipo === \"reparacion\" ? d : null; };",
+                    "  // Uso rapido: Q (Input.Rapido) cambia de ranura; E (Input.Curar) usa SOLO la ranura elegida. Ranura vacia, sin existencias o sin efecto: no pasa nada y no se gasta nada.",
+                    "  if (inp.getChild(\"Rapido\").getAsNumber() === 1) L.rapidoCiclar();",
                     "  if (usando.getAsNumber() === 0) {",
                     "    if (inp.getChild(\"Curar\").getAsNumber() !== 1) return;",
-                    "    const activos = Object.keys(r.Estados);",
-                    "    const etapas = [",
-                    "      [function (d) { return (d.Quita || []).some(function (id) { return activos.indexOf(id) >= 0; }); }, \"TiempoUso\"],",
-                    "      [function (d) { return d.Repara > 0 && r.Actual < r.Maxima; }, \"Repara\"],",
-                    "      [function (d) { return d.Estructural > 0 && r.Estructural > 0; }, \"Estructural\"]",
-                    "    ];",
-                    "    if (!activos.length && r.Actual >= r.Maxima && r.Estructural <= 0) { L.aviso(runtimeScene, tx(\"VidaLlena\"), 1.5); return; }",
-                    "    for (let i = 0; i < etapas.length; i++) {",
-                    "      const vale = lista.filter(function (e) { const d = trat(e); return d && etapas[i][0](d); })",
-                    "        .sort(function (a, b) { return trat(a)[etapas[i][1]] - trat(b)[etapas[i][1]]; });",
-                    "      if (vale.length) { usando.setNumber(1); C.getChild(\"Progreso\").setNumber(0); C.getChild(\"Uid\").setString(vale[0].uid); return; }",
-                    "    }",
-                    "    L.aviso(runtimeScene, tx(\"SinReparacion\"), 1.5);",
+                    "    const i = L.rapidoElegida(), id = L.rapidoSlots()[i];",
+                    "    const T = DG.getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Rapido\").toJSObject();",
+                    "    if (!id) { L.aviso(runtimeScene, T.Vacia.replace(\"{n}\", String(i + 1)), 1.5); return; }",
+                    "    const e0 = lista.find(function (x) { return x.ItemId === id; });",
+                    "    if (!e0) { L.aviso(runtimeScene, T.Agotada, 1.5); return; }",
+                    "    const d0 = trat(e0);",
+                    "    if (!d0 || !R.sirve(d0, r)) { L.aviso(runtimeScene, T.SinEfecto, 1.5); return; }",
+                    "    usando.setNumber(1); C.getChild(\"Progreso\").setNumber(0); C.getChild(\"Uid\").setString(e0.uid);",
                     "    return;",
                     "  }",
                     "  const e = lista.find(function (x) { return x.uid === C.getChild(\"Uid\").getAsString(); });",

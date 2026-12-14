@@ -128,3 +128,13 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Ficha**: el tooltip muestra los modificadores y "Equipado: X (diferencias)".
 - Perfil sigue en v3 (campos nuevos aditivos: `Excedente`, huecos nuevos). Partidas viejas: los huecos nuevos salen vacíos.
 - Pruebas: `val/sim.js` (bloque "fase 27"). No probado en GDevelop.
+
+
+## Fase 28 (14-dic-2026): uso rápido (3 ranuras, Q)
+
+- **Datos**: `DatosGame.Config.UsoRapido` {Huecos 3, Tipos ["reparacion"], posición/colores del HUD}; textos en `Textos.Jugador.Rapido`; teclas `ConfigGame.Input.Rapido` = q (ciclar) y `Curar` = e (usar); botón táctil `Rapido` (Q) y `Reparar` (ITEM) en `Config.Tactil.Botones`.
+- **Estado**: `Perfil.Rapido` = 3 ItemId (guardado, se sanea al cargar: objeto inexistente, incompatible o repetido pasa a ""); `Expedicion.Rapido.Sel` = ranura elegida. La cantidad se cuenta en la mochila real (`lsInv.rapidoCantidad`): no hay copias ni propiedad duplicada. Partidas viejas: ranuras vacías.
+- **Uso** (supervivencia.js): Q cicla 1→2→3→1 (solo en juego, no en pausa); E empieza el tratamiento del objeto de la ranura elegida. Ranura vacía, sin existencias o sin efecto (p. ej. integridad llena) = aviso y no pasa nada; el objeto se gasta solo al terminar (cortarlo no lo gasta, como antes). Se quitó la auto-elección de la "mejor" reparación.
+- **Interfaz**: inventario con 3 ranuras abajo a la izquierda (arrastrar un consumible lo enlaza y el objeto vuelve a su sitio; clic derecho vacía; no se arrastra desde la ranura). HUD: 3 casillas con nombre, cantidad y marco amarillo en la elegida, con las teclas marcadas (`hud_rapido`, Sis_UI_HUD).
+- **Preparado**: un tipo nuevo (granada…) = añadirlo a `Tipos` + su efecto en supervivencia.js; los botones táctiles ya son datos.
+- Pruebas: `val/sim.js` (bloque "fase 28" y supervivencia). No probado en GDevelop.
