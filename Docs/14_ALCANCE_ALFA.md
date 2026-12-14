@@ -2,10 +2,12 @@
 
 Principio: lo mínimo para que el bucle Santuario → expedición → volver tenga objetivos y progreso. Todo es datos (`DatosGame.*`) leído por una librería por dominio; el estado persistente en `Perfil` (cambios aditivos, ADR-019). Nada de árboles, reputación ni misiones encadenadas complejas.
 
-## Progresión (`Perfil.Progreso`, `lsProgreso`)
-- `DatosGame.Mejoras.<Id>` = { Nombre, Descripcion, Coste {creditos y materiales, como `Coste` de los vendedores}, Requiere [Ids], Efecto { tipo, valor } }. Efectos de la alfa (solo los que ya tienen sistema donde engancharse): `AlijoFilas` (+filas al alijo), `Descuento` (precio de tiendas), `ExtraccionRapida` (-% tiempo de extracción), `DesbloqueaMapa` (Id), `DesbloqueaVenta` (ItemId que el vendedor empieza a vender).
-- `DatosGame.Mapas.<Id>.Requiere` (Ids de mejora o misión). El selector de expedición / portal del Santuario no deja entrar si falta.
-- Se compra en un NPC del Santuario (reutiliza el panel de tienda). Persistente en `Perfil.Progreso.Mejoras`.
+## Progresión (B5, implementada en fase 33; `Perfil.Progreso`, `lsProgreso`)
+- **Una mejora es un objeto** `DatosGame.Items.<Id>` con `Tipo: "mejora"` y `Efecto { AlijoFilas | Descuento | ExtraccionRapida: número }` (ya no existe una tabla `DatosGame.Mejoras` aparte: se reutilizan Items, tienda, precios y validador). Se compra al **Ingeniero** (vendedor del Santuario; precio en créditos y materiales con `Coste`) y se instala al momento (no va a la mochila). Persistente en `Perfil.Progreso.Mejoras { ItemId: 1 }` (aditivo: `Perfil.Version` sigue en 3; partidas viejas = sin mejoras).
+- Efectos: `AlijoFilas` (+filas al alijo, tope `Config.Progreso.AlijoFilasMax` = 3 por el tamaño de pantalla), `Descuento` (a todo lo que venden los vendedores, menos las mejoras; tope 0,5), `ExtraccionRapida` (−% del tiempo de cada punto de extracción; tope 0,5).
+- Desbloqueos: `DatosGame.Mapas.<Id>.Requiere [ItemId de mejora]` (el portal muestra "Cerrado. Falta: …" y no viaja) y `Vende[].Requiere [ItemId]` en cualquier vendedor (la mercancía no sale hasta tener la mejora). Una mejora de desbloqueo es una con `Efecto {}`.
+- Contenido inicial: Alijo I (+2 filas), Alijo II (+1, pide Alijo I), Contrato de proveedores (−10 %), Baliza de extracción (−25 %), Permiso de la Mina (la Mina pasa a estar cerrada hasta comprarlo), Licencia del Armero (la SB24 se vende solo con ella).
+- Añadir una mejora: `python3 Herramientas/nuevo_item.py … Mejora_X Mejora_Alijo1 '{...}'` + una entrada en `Vende` del Ingeniero. Sin experiencia, niveles ni árboles. La selección de mapa del Santuario (`Hub.Mapas`) no cambia: la Mina solo se alcanza por portal.
 
 ## Misiones (`Perfil.Misiones`, `lsMisiones`)
 - `DatosGame.Misiones.<Id>` = { Nombre, Texto, NPC (Id de vendedor/NPC), Requiere [Ids], Objetivos [ { Tipo, ... , Cantidad } ], Recompensa { Creditos, Items [{ItemId, Cantidad}], Desbloquea [Ids] } }.

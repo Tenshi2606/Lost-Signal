@@ -18,3 +18,18 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 10 | Nueva expedición (extrae o muere y vuelve a entrar). | Mapas y botín nuevos; enemigos otra vez. | `Expedicion.Mapas` solo con el mapa actual. |
 | 11 | Mira la consola 5 min en la Gasolinera. | Pocos o ningún `No path was found`. | Si salen muchos: anota posición del enemigo y destino. |
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
+
+
+## Fase 33 (B5): progresión — pruebas en GDevelop (pendientes)
+
+| # | Haz esto | Esperado | Mira |
+|---|---|---|---|
+| 1 | Santuario: acércate al cuarto vendedor (Ingeniero, a la izquierda del Chatarrero) y pulsa F. | Se abre su tienda con 5 mejoras (Alijo II aún no). | Consola sin errores. |
+| 2 | Compra Alijo I (clic derecho o arrastrando). | Pagas 120 cr; sale del stock y aparece Alijo II; aviso "Mejora instalada". No entra en la mochila. | Créditos. |
+| 3 | Cierra, abre el alijo (Tab). | Alijo con 14 filas y cabe en pantalla; con Alijo II, 15. Mueve un objeto a la última fila. | Que no se salga de la pantalla. |
+| 4 | Guarda y sal; abre el juego (Continuar). | Mejoras conservadas, objetos de las filas extra en su sitio (nada en `Perfil.Excedente`). | |
+| 5 | Compra Contrato de proveedores; mira el Armero. | Precios −10 % (80 → 72). Las mejoras del Ingeniero no cambian de precio. | |
+| 6 | Armero: antes de la Licencia no vende SB24; compra la Licencia y vuelve. | SB24 aparece. | |
+| 7 | Expedición a la Gasolinera, ve al portal de la Mina sin el Permiso. | Prompt rojo "Cerrado. Falta: Permiso de la Mina"; F no viaja. Tras comprarlo (nueva expedición) sí viaja. | |
+| 8 | Compra la Baliza y extrae. | El contador de extracción empieza en 75 % del tiempo. | |
+| 9 | Muere en una expedición. | Las mejoras compradas se conservan (son permanentes). | |
