@@ -53,3 +53,10 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 1 | Entra en una expedición. | Abajo-izq: texto de vida, barra de vida ancha, stamina debajo; nada se solapa. Abajo-centro: 3 ranuras de uso rápido. Arriba-izq: RUIDO. | Ajusta X/Y en `Config.HUDVida`, `UsoRapido`, `Ruido.Medidor` (stamina: instancia en el layout `UI_HUD`). |
 | 2 | Recibe daño y usa un tratamiento. | La barra baja, destella y cambia de color; los estados salen junto al número. | |
 | 3 | Mira el Santuario. | Mismo orden, sin ruido ni arma si no aplican. | |
+
+## Fase 36: fabricación
+| # | Pasos | Esperado | Si falla |
+|---|---|---|---|
+| 1 | En el Santuario ve al Banco de trabajo (x448, junto al Encargado) y pulsa F. | Se abre su tienda con 6 recetas; el precio es materiales (+ créditos en 2). | Posición: instancia `Vendedor` con Id `Fabricador`. |
+| 2 | Con 2 chatarra en el alijo, clic derecho en Cinta. | Salen 2 cintas a la mochila y se gasta la chatarra. | |
+| 3 | Intenta el Chaleco ligero sin materiales. | "Te falta dinero o material"; no se gasta nada. | |

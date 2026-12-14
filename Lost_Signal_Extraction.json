@@ -30826,6 +30826,58 @@
                 }
               ],
               "persistentUuid": "18be4140-b674-410f-b199-cd8895a3e46f"
+            },
+            {
+              "name": "Fabricador",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Banco de trabajo",
+                  "persistentUuid": "cdb82fef-b90f-471a-962b-a1f34e29db8b"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "255;190;90",
+                  "persistentUuid": "cc172e54-72a7-4bc1-9eb5-4aedcd72892b"
+                },
+                {
+                  "name": "FactorCompra",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "99d52771-4925-45fd-afd9-f7f3adb664be"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 4,
+                  "persistentUuid": "efe3a309-fc36-4e33-a1df-5f970ed556e2"
+                },
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "8399ad90-c95b-4fd2-94e8-e060f1d73367"
+                },
+                {
+                  "name": "Compra",
+                  "type": "array",
+                  "folded": true,
+                  "children": [],
+                  "persistentUuid": "b97ac9c2-2f7d-4a3d-9686-82736acd82ef"
+                },
+                {
+                  "name": "Vende",
+                  "type": "array",
+                  "folded": true,
+                  "children": [],
+                  "persistentUuid": "31bea36a-56d6-46d6-90ff-883a9767ade9"
+                }
+              ],
+              "persistentUuid": "2e861ba5-1924-4974-a035-ae83b65c6aab"
             }
           ],
           "persistentUuid": "d9330401-6973-4ac7-83cb-d8e2802e87e8"
@@ -32043,6 +32095,284 @@
             }
           ],
           "persistentUuid": "695f4a46-8f02-4cb3-ab06-3d90182fb112"
+        },
+        {
+          "name": "Recetas",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Rec_Cinta",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Resultado",
+                  "type": "string",
+                  "value": "Cinta",
+                  "persistentUuid": "d5f7504e-712c-45e4-a033-752b1e43ed93"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "92caaf5a-f3de-4296-84c8-a28406e0d1c6"
+                },
+                {
+                  "name": "Coste",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Chatarra",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "ed0687eb-af21-414b-b36c-e44b822414c4"
+                    }
+                  ],
+                  "persistentUuid": "6a007c37-d597-48fa-87dd-e8a957e247cd"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Fabricador",
+                  "persistentUuid": "9c74907e-32c8-4253-b0d4-101d53733aec"
+                }
+              ],
+              "persistentUuid": "40f32515-d6e5-4e18-8bdc-403d3fd8fb69"
+            },
+            {
+              "name": "Rec_Bateria",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Resultado",
+                  "type": "string",
+                  "value": "Bateria",
+                  "persistentUuid": "16f8826c-95a2-4e92-889b-5fffda24eebd"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "ba3fc293-a28f-4026-a1c0-771f1adccccc"
+                },
+                {
+                  "name": "Coste",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Componentes",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "e2e833af-636d-48c0-8247-e15a0bf6c848"
+                    }
+                  ],
+                  "persistentUuid": "c2a95a61-d8ab-4075-9d6a-8977c5f4d2a2"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Fabricador",
+                  "persistentUuid": "486be9dd-48b5-4bb8-a6da-d2507f8671f0"
+                }
+              ],
+              "persistentUuid": "bece60c0-842b-4ef1-995a-d5d19560455a"
+            },
+            {
+              "name": "Rec_KitReparacion",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Resultado",
+                  "type": "string",
+                  "value": "KitReparacion",
+                  "persistentUuid": "8708e880-12bf-4dba-8ed8-851fd99afa4d"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "86665cf9-38be-4d73-b31d-79323c5c7473"
+                },
+                {
+                  "name": "Coste",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Chatarra",
+                      "type": "number",
+                      "value": 4,
+                      "persistentUuid": "081ba1c9-aa21-4d18-8190-8ef77b79730d"
+                    },
+                    {
+                      "name": "Componentes",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "3b608351-ea53-4442-aec2-de05a270d23f"
+                    }
+                  ],
+                  "persistentUuid": "fd3160c2-bea3-4839-ab26-b911f64d4fe7"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Fabricador",
+                  "persistentUuid": "348be660-b4c8-490d-b94c-47d4643d6440"
+                }
+              ],
+              "persistentUuid": "388516a7-fc73-45d4-ba23-3e99befee6b3"
+            },
+            {
+              "name": "Rec_Municion9mm",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Resultado",
+                  "type": "string",
+                  "value": "Municion_9mm",
+                  "persistentUuid": "00d2d8c8-aa69-44a0-a797-9b7cb75c668a"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 15,
+                  "persistentUuid": "550c613e-5e3c-439b-88a1-23580ab25adb"
+                },
+                {
+                  "name": "Coste",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Chatarra",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "d521dbc8-64ae-48a1-8390-cda79f82f0a5"
+                    },
+                    {
+                      "name": "Componentes",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "b32fda36-6754-44d1-96a6-d466be0dafd1"
+                    }
+                  ],
+                  "persistentUuid": "8cf79fda-68d1-4559-b059-374b92b4a2ec"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Fabricador",
+                  "persistentUuid": "5e7db43c-f0b8-48e5-ae0a-53ce4b280218"
+                }
+              ],
+              "persistentUuid": "5bd4e854-a840-4192-b281-c29cd1ee72f3"
+            },
+            {
+              "name": "Rec_ChalecoLigero",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Resultado",
+                  "type": "string",
+                  "value": "ChalecoLigero",
+                  "persistentUuid": "bf355afb-b00a-4d0c-a0f1-7d781a646d1c"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "4faa8b22-28f3-45ee-a63b-790d2e053f10"
+                },
+                {
+                  "name": "Coste",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Chatarra",
+                      "type": "number",
+                      "value": 8,
+                      "persistentUuid": "b647e459-ea83-44c2-a549-edff0b180e1c"
+                    },
+                    {
+                      "name": "Componentes",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "b89d9ac1-5ab5-46c9-9f65-02401a94c4cd"
+                    },
+                    {
+                      "name": "Creditos",
+                      "type": "number",
+                      "value": 20,
+                      "persistentUuid": "70245db8-1b12-47c7-85e9-6fc4413e1163"
+                    }
+                  ],
+                  "persistentUuid": "935cbd7f-ccad-403f-b019-3b8892263e08"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Fabricador",
+                  "persistentUuid": "dc9e64f8-90c7-4948-8781-742de810805d"
+                }
+              ],
+              "persistentUuid": "a87ef8ad-0852-409c-aa0a-a795298da5dd"
+            },
+            {
+              "name": "Rec_FiltroSellante",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Resultado",
+                  "type": "string",
+                  "value": "FiltroSellante",
+                  "persistentUuid": "730fce5f-d607-4dbd-9234-ee136b01da49"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "b1102916-b68c-432a-8ef6-d4008b32f3cf"
+                },
+                {
+                  "name": "Coste",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Componentes",
+                      "type": "number",
+                      "value": 3,
+                      "persistentUuid": "ad51706f-5f18-489c-8107-ae88c11980b4"
+                    },
+                    {
+                      "name": "Creditos",
+                      "type": "number",
+                      "value": 15,
+                      "persistentUuid": "cacd4d08-a850-4cde-9467-a3c84aec89d9"
+                    }
+                  ],
+                  "persistentUuid": "be3d654a-f88e-4f46-9745-82c241daa991"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Fabricador",
+                  "persistentUuid": "49960ec0-5606-46c5-9786-9a927ba04094"
+                }
+              ],
+              "persistentUuid": "b8a250e3-29b9-4fc8-bdc1-3488fc4f84e1"
+            }
+          ],
+          "persistentUuid": "4dbbddbb-3a9d-4736-89a4-f7f853f69bc8"
         }
       ]
     },
@@ -36332,6 +36662,34 @@
               "name": "Id",
               "type": "string",
               "value": "Encargado"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 0,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Vendedor",
+          "persistentUuid": "44bdfb8b-7e11-4a1b-8284-331e1d8ea186",
+          "width": 32,
+          "x": 448,
+          "y": 192,
+          "zOrder": 5,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 0
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Id",
+              "type": "string",
+              "value": "Fabricador"
             }
           ]
         }
@@ -63966,6 +64324,7 @@
             "// Todo sale de datos:",
             "//   DatosGame.Vendedores.<Id>: Nombre, Color (\"r;g;b\", tinte del robot), Compra (Tipos de objeto que te compra),",
             "//     FactorCompra (paga Valor * factor), Ancho/Alto (cuadricula de su tienda), Vende [{ ItemId, Cantidad, Precio, Coste: { ItemId: n } }].",
+            "//   Fabricacion: DatosGame.Recetas.<Id> { Resultado, Cantidad, Coste { ItemId: n, Creditos: n }, Banco = Id de vendedor, Requiere [mejoras] }: se anaden a su Vende.",
             "//   Coste = materiales que gasta la compra (se sacan del alijo y luego de la mochila): asi se usa el botin.",
             "//   Dinero: Perfil.Creditos. Vendedor nuevo = entrada en DatosGame.Vendedores + instancia de Vendedor con ese Id.",
             "// La tienda se abre en el inventario (Sis_Inventario): arrastrar a su panel = vender; de su panel a tus paneles = comprar.",
@@ -63974,9 +64333,9 @@
             "  const L = game.lsInv;",
             "  if (!L) return;",
             "  const G = function () { return game.getVariables(); };",
-            "  if (!game.lsComercio || game.lsComercio.version !== 2) {",
+            "  if (!game.lsComercio || game.lsComercio.version !== 3) {",
             "    const C = game.lsComercio = {",
-            "      version: 2,",
+            "      version: 3,",
             "      vendedor: function (id) {",
             "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
             "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -63986,7 +64345,12 @@
             "      stock: function (id) {",
             "        const v = C.vendedor(id), lista = [], grid = { w: v.Ancho, h: v.Alto };",
             "        const PG = game.lsProgreso;",
-            "        (v.Vende || []).forEach(function (o) {",
+            "        const R = G().get(\"DatosGame\").getChild(\"Recetas\").toJSObject(); // fabricar = comprar con materiales (inmediato)",
+            "        const recetas = Object.keys(R).filter(function (k) { return R[k].Banco === id; }).map(function (k) {",
+            "          const c = Object.assign({}, R[k].Coste), cr = c.Creditos || 0; delete c.Creditos;",
+            "          return { ItemId: R[k].Resultado, Cantidad: R[k].Cantidad || 1, Precio: cr, Coste: c, Requiere: R[k].Requiere };",
+            "        });",
+            "        (v.Vende || []).concat(recetas).forEach(function (o) {",
             "          const mejora = PG && PG.esMejora(o.ItemId);",
             "          if (PG && (!PG.cumple(o.Requiere) || (mejora && PG.tiene(o.ItemId)))) return; // desbloqueo de venta / mejora ya instalada",
             "          const e = L.nueva(o.ItemId, o.Cantidad || 1);",

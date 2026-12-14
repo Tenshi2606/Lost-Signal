@@ -798,4 +798,21 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   base.Equipo.Torso=Lib.nueva('ChasisReforzado',1); carga(JSON.parse(JSON.stringify(base)));
   assert.equal(P2().Equipo.Torso.ItemId,'ChasisReforzado'); assert(P2().Alijo.some(e=>e.ItemId==='ChalecoPesado'),'torso ocupado: el chaleco va al alijo, no se pierde');
   G('Perfil').fromJSObject(snap); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); }
+// ---------- Fabricacion (B7): recetas del Banco de trabajo = compra con materiales ----------
+{ const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), cnt=(c,id)=>Lib.contar(PF().getChild(c),e=>e.ItemId===id);
+  PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(100);
+  Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo');
+  const ban=hub.createObject('Vendedor'); ban.getVariables().get('Id').setString('Fabricador'); ban.setPosition(530,400);
+  const stock=()=>hub.svars.get('Tienda').getChild('Stock').toJSObject(), VD=G('DatosGame').getChild('Vendedores').getChild('Fabricador').toJSObject();
+  hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI);
+  assert(hub.lsInvUI.abierto && hub.lsInvUI.tienda==='Fabricador','abre el banco');
+  assert.deepEqual(stock().map(e=>e.ItemId).sort(),['Bateria','ChalecoLigero','Cinta','FiltroSellante','KitReparacion','Municion_9mm'],'recetas del banco en su stock');
+  const TX=1280-40-VD.Ancho*C, at=id=>{const e=stock().find(e=>e.ItemId===id); return [TX+e.X*C+5,70+e.Y*C+5];};
+  const der=(x,y)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.right=true; frame(hub,COM,UI); hub.inputM.right=false; frame(hub,COM,UI); };
+  der(...at('Cinta')); assert.equal(cnt('Mochila','Cinta'),2,'fabrica 2 cintas'); assert.equal(cnt('Alijo','Chatarra'),3,'gasta 2 chatarra'); assert.equal(PF().getChild('Creditos').getAsNumber(),100,'sin creditos');
+  der(...at('ChalecoLigero')); assert.equal(cnt('Mochila','ChalecoLigero'),0,'faltan materiales (8 chatarra): no fabrica'); assert.equal(cnt('Alijo','Chatarra'),3,'no gasta nada');
+  der(...at('FiltroSellante')); assert.equal(cnt('Mochila','FiltroSellante'),0,'faltan 3 componentes');
+  PF().getChild('Alijo').fromJSObject([]); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',3),'Alijo'); hub.lsInvUI.sucio=true; frame(hub,COM,UI);
+  der(...at('FiltroSellante')); assert.equal(cnt('Mochila','FiltroSellante'),1,'fabrica el filtro'); assert.equal(PF().getChild('Creditos').getAsNumber(),85,'paga 15 cr'); assert.equal(cnt('Alijo','Componentes'),0);
+  G('Perfil').fromJSObject(snap); hub.lsInvUI.sucio=true; }
 console.log('OK simulacion: barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

@@ -96,6 +96,14 @@ for k, v in D.get("Vendedores", {}).items():
             if I.get(r, {}).get("Tipo") != "mejora": err(f"Vendedores.{k}: Requiere '{r}' no es una mejora")
         for m in (e.get("Coste") or {}):
             if m not in I: err(f"Vendedores.{k}: Coste '{m}' inexistente")
+# Recetas (lsComercio v3): resultado y materiales existen, el banco es un vendedor, Requiere = mejoras
+for k, r in D.get("Recetas", {}).items():
+    if r.get("Resultado") not in I: err(f"Recetas.{k}: Resultado '{r.get('Resultado')}' inexistente")
+    if r.get("Banco") not in D.get("Vendedores", {}): err(f"Recetas.{k}: Banco '{r.get('Banco')}' no es un vendedor")
+    for m in (r.get("Coste") or {}):
+        if m != "Creditos" and m not in I: err(f"Recetas.{k}: Coste '{m}' inexistente")
+    for q in r.get("Requiere") or []:
+        if I.get(q, {}).get("Tipo") != "mejora": err(f"Recetas.{k}: Requiere '{q}' no es una mejora")
 # Misiones (lsMisiones): ids de objetivos y recompensas; zonas y cajas existen en la escena del mapa; cada mision la ofrece un vendedor
 def inst(mapa, nombre, var):
     esc = D["Mapas"].get(mapa, {}).get("Escena")
@@ -138,7 +146,7 @@ for c in ("Arma", "Municion"):
 for k in TL:
     if k not in usadas: avisos.append(f"TablasLoot.{k}: ninguna fuente la usa")
 for k, d in I.items():
-    fuentes = any(e.get("ItemId") == k for t in TL.values() for e in t.get("Entradas", [])) or any(e.get("ItemId") == k for v in D.get("Vendedores", {}).values() for e in v.get("Vende") or []) or k in kb.values()
+    fuentes = any(e.get("ItemId") == k for t in TL.values() for e in t.get("Entradas", [])) or any(e.get("ItemId") == k for v in D.get("Vendedores", {}).values() for e in v.get("Vende") or []) or any(r.get('Resultado') == k for r in D.get('Recetas', {}).values()) or k in kb.values()
     if not fuentes: avisos.append(f"Items.{k}: no sale en loot ni tiendas (no se puede conseguir)")
 print("\n".join("AVISO " + a for a in avisos))
 print("\n".join(errores) if errores else "SIN ERRORES (%d avisos)" % len(avisos))
