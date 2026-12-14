@@ -69,7 +69,7 @@ const C=40;
 // ---------- Santuario ----------
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===8);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===9);
 run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
 run(codeMarked('// Aplica Partida.Carga'),hub);
@@ -82,7 +82,7 @@ const est=hub.svars.get('EstadosGame');
 assert.equal(est.getChild('Pausa').getAsNumber(),1); assert.equal(hub.tm.scale,0,'tiempo pausado');
 frame(hub,UI); assert(hub.cam.z>2.5,'zoom acercandose');
 // mochilas: sin mochila 4x3; equipada da su tamano; no se quita si lo de dentro no cabe (luego base 8x6 para el resto)
-{ const IM=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Mochila'), PM=G('Perfil').getChild('Mochila'), slot=[80+10*C+5,70+3*(2*C+26)+5];
+{ const IM=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Mochila'), PM=G('Perfil').getChild('Mochila'), slot=[80+10*C+2*(2*C+14)+5,70+1*(2*C+26)+5]; /* Mochila: Pos {Col 2, Fila 1} */
   assert.deepEqual(Lib.grid('Mochila'),{w:4,h:3},'sin mochila 4x3');
   Lib.meter(PM,Lib.nueva('MochilaMediana',1),'Mochila'); hub.lsInvUI.sucio=true; frame(hub,UI);
   const mm=P().Mochila.find(e=>e.ItemId==='MochilaMediana'); mouse(hub,40+mm.X*C+5,200+mm.Y*C+5,true); frame(hub,UI); mouse(hub,...slot,true); frame(hub,UI); mouse(hub,...slot,false); frame(hub,UI);
@@ -379,14 +379,14 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   // inventario: piezas, armadura y tratamiento soltando sobre el robot
   RBv.fromJSObject({Actual:40,Estructural:0,Estados:{}}); run(SAL,map);
   inp('Inventario',1); frame(map,EXP,CONT,UI); assert(map.lsInvUI.abierto);
-  const ip=n=>Object.keys(G('DatosGame').getChild('Jugador').getChild('Partes').toJSObject()).indexOf(n), nP=Object.keys(G('DatosGame').getChild('Jugador').getChild('Partes').toJSObject()).length;
-  const xP=80+10*C, fila=i=>70+i*(2*C+26), rob=[xP+2*C+12+20,fila(0)+30+20];
+  const EQ=G('DatosGame').getChild('Jugador').getChild('Equipo').toJSObject();
+  const xP=80+10*C, fila=i=>70+i*(2*C+26), rob=[xP+20,fila(4)+20+20], sl=k=>[xP+EQ[k].Pos.Col*(2*C+14)+10,fila(EQ[k].Pos.Fila)+10];
   const pos=id=>{ const e=moch.toJSObject().find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5,e.uid]; };
   const arrastra=(a,b)=>{ mouse(map,a[0],a[1],true); frame(map,EXP,CONT,UI); mouse(map,b[0],b[1],true); frame(map,EXP,CONT,UI); mouse(map,b[0],b[1],false); frame(map,EXP,CONT,UI); };
-  let [cx,cy]=pos('ChasisReforzado'); arrastra([cx,cy],[xP+10,fila(ip('Cabeza'))+10]); assert.equal(E().Equipo.Cabeza.ItemId,'','el chasis no va en la cabeza');
-  arrastra([cx,cy],[xP+10,fila(ip('Torso'))+10]); assert.equal(E().Equipo.Torso.ItemId,'ChasisReforzado','chasis en el torso');
+  let [cx,cy]=pos('ChasisReforzado'); arrastra([cx,cy],sl('Cabeza')); assert.equal(E().Equipo.Cabeza.ItemId,'','el chasis no va en la cabeza');
+  arrastra([cx,cy],sl('Torso')); assert.equal(E().Equipo.Torso.ItemId,'ChasisReforzado','chasis en el torso');
   run(SAL,map); assert.equal(vida().Maxima,SV.IntegridadBase+25,'la pieza sube la maxima');
-  [cx,cy]=pos('ChalecoEstandar'); arrastra([cx,cy],[xP+10,fila(nP+1)+10]); assert.equal(E().Equipo.Armadura.ItemId,'ChalecoEstandar','armadura equipada');
+  [cx,cy]=pos('ChalecoEstandar'); arrastra([cx,cy],sl('Armadura')); assert.equal(E().Equipo.Armadura.ItemId,'ChalecoEstandar','armadura equipada');
   run(SAL,map); assert.equal(vel(),160*0.95,'armadura estandar: algo mas lenta');
   frame(map,EXP,CONT,UI); const txts=()=>map.getObjects('UI_Inv_Texto').map(t=>t.text);
   assert(txts().some(t=>/INTEGRIDAD\s+40\/125/.test(t)),'integridad en el inventario'); assert(txts().some(t=>/Chaleco estandar\s+100\/100/.test(t)),'durabilidad'); assert(txts().some(t=>/blindaje \+10%/.test(t)),'blindaje de piezas');
@@ -579,4 +579,70 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   sc.tm.t=0; run(DBG,sc); assert.equal(logs.length,0,'espera al primer fotograma'); sc.tm.t=16; run(DBG,sc); run(DBG,sc); console.log=log0; assert.equal(logs.length,1,'un log por mapa'); assert(/\[Mapa\]/.test(logs[0][0]));
   G('ConfigGame').getChild('Debug').getChild('Mapa').setNumber(0);
   globalThis.gdjs=gdjsStub; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
+// fase 27: equipo (4 piezas + 3 complementos + mochila): huecos, modificadores, estados, armas, inventario y carga segura
+{ const SAL=codeMarked('// Integridad del robot'), SUP=codeMarked('// Supervivencia en expedicion'), CAR=codeMarked('// Aplica Partida.Carga'); run(SAL,map); const Rb=map.getGame().lsRobot;
+  const near=(a,b,m)=>assert(Math.abs(a-b)<1e-9,(m||'')+' '+a+' != '+b);
+  assert.equal(Rb.v,2); const H=Lib.huecos(), d=id=>Lib.def(id);
+  assert.deepEqual(Object.keys(H).filter(k=>H[k].Acepta==='pieza'),['Cabeza','Piernas','Torso','Brazos'].sort((a,b)=>Object.keys(H).indexOf(a)-Object.keys(H).indexOf(b)),'4 piezas');
+  assert.deepEqual(Object.keys(H).filter(k=>H[k].Acepta==='complemento'),['Acc1','Acc2','Acc3'],'3 complementos'); assert(H.Mochila&&H.Mochila.Acepta==='mochila','mochila aparte');
+  assert(Lib.encaja(d('BrazosReforzados'),'Brazos')&&!Lib.encaja(d('BrazosReforzados'),'Torso'),'brazos solo en Brazos');
+  assert(Lib.encaja(d('FiltroSellante'),'Acc3')&&!Lib.encaja(d('FiltroSellante'),'Brazos')&&!Lib.encaja(d('FiltroSellante'),'Mochila'),'complemento solo en Acc');
+  assert(!Lib.encaja(d('ChasisReforzado'),'Acc1')&&!Lib.encaja(d('MochilaPequena'),'Acc2')&&!Lib.encaja(d('ChalecoLigero'),'Acc1'),'incompatibles');
+  Object.keys(H).forEach(k=>{ if(H[k].Acepta!=='arma') assert(H[k].Pos&&H[k].Etiqueta,'hueco con Pos y Etiqueta: '+k); });
+  const pos=Object.keys(H).filter(k=>H[k].Pos).map(k=>H[k].Pos.Col+','+H[k].Pos.Fila); assert.equal(new Set(pos).size,pos.length,'ningun hueco comparte celda');
+  // modificadores
+  const Ex=G('Expedicion'), eqv=Ex.getChild('Equipo'), snapE=eqv.toJSObject(), snapR=Ex.getChild('Robot').toJSObject(), pl=map.getObjects('Player')[0], pv=pl.getVariables();
+  const vaciar=()=>Object.keys(H).forEach(k=>{ if(H[k].Acepta!=='arma') eqv.getChild(k).fromJSObject(Lib.vacio()); }); const poner=(k,id)=>eqv.getChild(k).fromJSObject(Lib.nueva(id,1));
+  vaciar(); let m=Rb.modulos(Ex); assert.deepEqual([m.bonus,m.prot,m.vel],[0,0,1],'sin piezas'); assert.deepEqual(m.resist,{});
+  poner('Brazos','BrazosReforzados'); poner('Acc1','DisipadorImpacto'); poner('Acc2','NucleoLigero'); poner('Acc3','FiltroSellante'); m=Rb.modulos(Ex);
+  assert.equal(m.bonus,25,'integridad +15 +10'); near(m.prot,0.1,'proteccion'); near(m.vel,1.05,'velocidad'); near(m.resist.SangradoLeve,0.5); near(m.resist.SangradoGrave,0.25);
+  poner('Torso','FiltroSellante'); assert.deepEqual(Rb.modulos(Ex),m,'un complemento en un hueco de pieza no cuenta'); vaciar(); poner('Brazos','BrazosReforzados'); poner('Acc1','DisipadorImpacto'); poner('Acc2','NucleoLigero'); poner('Acc3','FiltroSellante');
+  poner('Torso','ChasisReforzado'); assert.equal(Rb.modulos(Ex).bonus,50,'piezas viejas (BonusMaxima) siguen sumando'); eqv.getChild('Torso').fromJSObject(Lib.vacio());
+  const SV=G('DatosGame').getChild('Supervivencia').toJSObject(); assert.equal(Rb.maxima(Ex,0),SV.IntegridadBase+25,'maxima = base + piezas y complementos');
+  Ex.getChild('Robot').fromJSObject({Actual:-1,Estructural:0,Estados:{}}); run(SAL,map);
+  assert.equal(pv.get('Vida').getChild('Maxima').getAsNumber(),SV.IntegridadBase+25); near(pv.get('Movimiento').getChild('VelocidadActual').getAsNumber(),pv.get('Movimiento').getChild('VelocidadBase').getAsNumber()*1.05,'velocidad del jugador');
+  // resistencia a estados: sin filtro el golpe (azar 0.15 < 0.2) pone fuga leve; con filtro (0.2*0.5 = 0.1) no
+  const old=Math.random, golpe=(r)=>{ Math.random=()=>r; pv.get('Dano').getChild('Pendiente').setNumber(20); pv.get('Dano').getChild('Fuente').setString(''); run(SAL,map); run(SUP,map); Math.random=old; run(SAL,map); };
+  golpe(0.15); assert(!Ex.getChild('Robot').getChild('Estados').hasChild('SangradoLeve'),'con filtro: resiste');
+  eqv.getChild('Acc3').fromJSObject(Lib.vacio()); golpe(0.15); assert(Ex.getChild('Robot').getChild('Estados').hasChild('SangradoLeve'),'sin filtro: fuga');
+  // stats de arma con las piezas del robot
+  poner('Brazos','ActuadoresPrecision'); m=Rb.modulos(Ex); const pist=Lib.nueva('Arma_Pistola',1), base=Lib.statsArma(pist), con=Lib.statsArma(pist,m.arma);
+  near(con.TiempoRecarga,base.TiempoRecarga*0.9,'recarga'); assert(con.Spread>=0&&con.Dano===base.Dano,'solo lo indicado cambia'); assert.deepEqual(Lib.statsArma(pist,null),base);
+    { const AA=Ex.getChild('ArmaActual'); eqv.getChild('Arma1').fromJSObject(Lib.nueva('Arma_Pistola',1)); map.lsFirmaArma=null; frame(map,EXP); near(AA.getChild('Stats').getChild('TiempoRecarga').getAsNumber(),base.TiempoRecarga*0.9,'expedicion.js aplica las piezas del robot al arma');
+    vaciar(); map.lsFirmaArma=null; frame(map,EXP); near(AA.getChild('Stats').getChild('TiempoRecarga').getAsNumber(),base.TiempoRecarga,'sin piezas, stats base'); poner('Brazos','ActuadoresPrecision'); }
+  // fichas
+  assert(Rb.resumen(d('FiltroSellante')).some(t=>/Resiste Fuga leve 50%/.test(t)),'resumen: resistencia'); assert(Rb.resumen(d('ChasisReforzado')).some(t=>/Integridad \+25/.test(t)),'resumen: pieza vieja'); assert.deepEqual(Rb.resumen(d('Cinta')),[]);
+  poner('Brazos','BrazosReforzados'); assert(/Equipado: Brazos reforzados.*Integridad -15/.test(Rb.comparar(Lib.nueva('ActuadoresPrecision',1),Ex)),'comparacion'); assert.equal(Rb.comparar(eqv.getChild('Brazos').toJSObject(),Ex),'','no se compara consigo mismo');
+  eqv.fromJSObject(snapE); Ex.getChild('Robot').fromJSObject(snapR); run(SAL,map);
+  // inventario del Santuario: arrastrar a los huecos nuevos (posiciones por datos) y ficha con modificadores
+  const PM=G('Perfil').getChild('Mochila'), PE=G('Perfil').getChild('Equipo'), snapP=G('Perfil').toJSObject(), P2=()=>G('Perfil').toJSObject();
+  PE.fromJSObject(Lib.equipoDe({})); PM.fromJSObject([]); run(SAL,hub);
+  Lib.meter(PM,Lib.nueva('BrazosReforzados',1),'Mochila'); Lib.meter(PM,Lib.nueva('FiltroSellante',1),'Mochila'); Lib.meter(PM,Lib.nueva('ChasisReforzado',1),'Mochila');
+  if(!hub.lsInvUI||!hub.lsInvUI.abierto){ inp('Inventario',1); frame(hub,UI); } hub.lsInvUI.sucio=true; frame(hub,UI);
+  const xP=80+10*C, fila=i=>70+i*(2*C+26), sl=k=>[xP+H[k].Pos.Col*(2*C+14)+10,fila(H[k].Pos.Fila)+10], pm=id=>{ const e=PM.toJSObject().find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5]; };
+  const arrastra=(a,b)=>{ mouse(hub,a[0],a[1],true); frame(hub,UI); mouse(hub,b[0],b[1],true); frame(hub,UI); mouse(hub,b[0],b[1],false); frame(hub,UI); };
+  mouse(hub,...pm('BrazosReforzados'),false); frame(hub,UI); assert(/Integridad \+15/.test(hub.lsInvUI.tip.text)&&/Proteccion \+5%/.test(hub.lsInvUI.tip.text),'ficha con modificadores');
+  arrastra(pm('BrazosReforzados'),sl('Acc1')); assert.equal(P2().Equipo.Acc1.ItemId,'','brazos no entran en un complemento'); assert(P2().Mochila.some(e=>e.ItemId==='BrazosReforzados'),'vuelve a la mochila');
+  arrastra(pm('BrazosReforzados'),sl('Brazos')); assert.equal(P2().Equipo.Brazos.ItemId,'BrazosReforzados');
+  arrastra(pm('FiltroSellante'),sl('Brazos')); assert.equal(P2().Equipo.Brazos.ItemId,'BrazosReforzados','el complemento no entra en brazos');
+  arrastra(pm('FiltroSellante'),sl('Acc3')); assert.equal(P2().Equipo.Acc3.ItemId,'FiltroSellante');
+  arrastra(pm('ChasisReforzado'),sl('Acc2')); assert.equal(P2().Equipo.Acc2.ItemId,''); arrastra(pm('ChasisReforzado'),sl('Torso')); assert.equal(P2().Equipo.Torso.ItemId,'ChasisReforzado');
+  // la mochila queda junto al torso (columna siguiente, misma fila) y la barra del robot no se solapa con los huecos
+  assert.equal(H.Mochila.Pos.Fila,H.Torso.Pos.Fila,'mochila junto al torso'); assert.equal(H.Mochila.Pos.Col,H.Torso.Pos.Col+1);
+  hub.lsInvUI.sucio=true; frame(hub,UI); const mal=hub.getObjects('UI_Inv_Texto').filter(t=>t.text==='Mochila'); assert(mal.length>=1,'etiqueta de mochila');
+  // cerrar, guardar y cargar: el equipo nuevo sobrevive; Partida.Carga con una mochila mas pequena no pierde nada
+  inp('Atras',1); frame(hub,UI); inp('Atras',0); frame(hub,UI);
+  const ant=G('Perfil').toJSObject(), S=G('Partida').getChild('Sistema'), cfgA=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Alijo');
+  const carga=(c)=>{ G('Partida').getChild('Carga').fromJSObject(c); S.getChild('Aplicable').setNumber(1); S.getChild('VersionLeida').setNumber(3); run(codeMarked('// Perfil v3 por defecto'),hub); run(CAR,hub); };
+  carga(JSON.parse(JSON.stringify(ant))); assert.deepEqual([P2().Equipo.Brazos.ItemId,P2().Equipo.Acc3.ItemId,P2().Equipo.Torso.ItemId],['BrazosReforzados','FiltroSellante','ChasisReforzado'],'equipo nuevo guardado y cargado');
+  const kits=[...Array(8)].map((_,i)=>Object.assign(Lib.nueva('KitReparacion',1),{X:(i%2)*2,Y:Math.floor(i/2)})), contar=(l,id)=>l.filter(e=>e.ItemId===id).reduce((s,e)=>s+e.Cantidad,0);
+  const IM2=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Mochila'), iw=IM2.getChild('Ancho').getAsNumber(), ih=IM2.getChild('Alto').getAsNumber(); IM2.getChild('Ancho').setNumber(4); IM2.getChild('Alto').setNumber(3);
+  const c2=JSON.parse(JSON.stringify(ant)); c2.Mochila=kits; c2.Alijo=[]; c2.Equipo.Mochila=Lib.vacio(); carga(c2);
+  const tot=()=>contar(P2().Mochila,'KitReparacion')+contar(P2().Alijo,'KitReparacion')+contar(P2().Excedente,'KitReparacion');
+  assert.equal(tot(),8,'nada se pierde'); assert.equal(contar(P2().Mochila,'KitReparacion'),6,'mochila base 4x3'); assert.equal(P2().Excedente.length,0,'lo que sobra va al alijo');
+  const aw=cfgA.getChild('Ancho').getAsNumber(), ah=cfgA.getChild('Alto').getAsNumber(); cfgA.getChild('Ancho').setNumber(2); cfgA.getChild('Alto').setNumber(1); carga(c2);
+  assert.equal(tot(),8,'nada se pierde (alijo diminuto)'); assert(P2().Excedente.length>=1,'sin sitio en el alijo: excedente'); const ex=P2().Excedente;
+  cfgA.getChild('Ancho').setNumber(aw); cfgA.getChild('Alto').setNumber(ah); const c3=JSON.parse(JSON.stringify(ant)); c3.Excedente=ex; c3.Mochila=[]; carga(c3);
+  assert.equal(P2().Excedente.length,0,'el excedente se reintenta al cargar'); assert.equal(contar(P2().Alijo,'KitReparacion'),contar(ex,'KitReparacion'));
+  IM2.getChild('Ancho').setNumber(iw); IM2.getChild('Alto').setNumber(ih); G('Perfil').fromJSObject(snapP); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); hub.lsInvUI.sucio=true; }
 console.log('OK simulacion: barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

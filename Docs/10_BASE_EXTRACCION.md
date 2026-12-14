@@ -118,3 +118,13 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **`[Mapa] … visitado=1[object Object]`:** solo formato; el depurador concatena el segundo argumento de `console.log`. Ahora el diagnóstico escribe una única cadena JSON. `visitado=1` en la primera visita es correcto (se escribe al entrar y el diagnóstico va después).
 - `Herramientas/val/sim.js` entra en el repo (antes solo en la carpeta compartida) con pruebas nuevas de estas dos correcciones. Regla nueva en `CLAUDE.md`: nunca borrar recorriendo `getObjects()` directamente.
 
+
+
+## Fase 27 (14-dic-2026): modelo de equipo
+
+- **Huecos** (`DatosGame.Jugador.Equipo`): Arma1, Arma2, Cabeza, Brazos, Torso, Piernas (`pieza`), Mochila, Armadura (heredado), Acc1-3 (`complemento`). Cada uno lleva `Pos {Col, Fila}` y `Etiqueta` (el inventario los coloca por datos; sin `Pos` usa la disposición vieja). Mochila queda a la derecha del Torso.
+- **Modificadores** (`Items.<Id>.Mod`): Integridad, Proteccion, Velocidad, Resist, Arma. `lsRobot.modulos` (v2) los suma: integridad máxima y protección (salud.js / supervivencia.js), velocidad (salud.js), resistencia a estados (chance x (1-resist), supervivencia.js) y stats de arma (`lsInv.statsArma(inst, mods)` v9, usado en expedicion.js; la firma de caché incluye los mods). Se acumulan: Integridad/Proteccion suman, Velocidad y Resist se multiplican; topes Vel 0.5-1.5, Resist 0.9, `Supervivencia.ProteccionMax`.
+- **Mochila y capacidad**: sin mochila `Config.Inventario.Mochila` (4x3); con una, `CapAncho/CapAlto` del objeto (un solo origen). El inventario ya impide quitarla o cambiarla por una menor si lo que llevas no cabe. Al cargar una partida (o si se cambia la base) lo que no cabe pasa al Alijo y, si tampoco, a `Perfil.Excedente` (se guarda y se reintenta al cargar). Nada se borra.
+- **Ficha**: el tooltip muestra los modificadores y "Equipado: X (diferencias)".
+- Perfil sigue en v3 (campos nuevos aditivos: `Excedente`, huecos nuevos). Partidas viejas: los huecos nuevos salen vacíos.
+- Pruebas: `val/sim.js` (bloque "fase 27"). No probado en GDevelop.

@@ -167,3 +167,10 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - **Pendiente de decisión del usuario:** los enemigos de zona vivos al salir siguen sin guardarse (se pierden). Guardarlos exigiría Id estable por zona (`Zona<IDZona>_<n>`), tipo y posición en `Vivos` y recrearlos al volver.
 - **Estado:** aceptada (corrección de error dentro de la política existente).
 
+
+
+### ADR-025 — Modelo de equipo del robot (aceptada, 14-dic-2026)
+- **Contexto:** pedido de 4 piezas + 3 complementos + mochila independiente, sin tocar el arte del jugador.
+- **Decisión:** ampliar `DatosGame.Jugador.Equipo` (huecos con `Pos`) y un solo agregador de modificadores `lsRobot.modulos`. Tipo nuevo `complemento` (el `accesorio` ya es de armas). Se conserva el hueco `Armadura` (chaleco con durabilidad) por compatibilidad; no sale en la lista del usuario y puede retirarse en otra fase.
+- **Persistencia:** Perfil v3 sin subir versión (aditivo, ADR-019); carga tolerante y `Perfil.Excedente`.
+- **No hecho:** efectos especiales, requisitos y peso (campos reservados).

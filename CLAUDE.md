@@ -38,7 +38,9 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Enemigo | `python Herramientas/nuevo_enemigo.py` (variante de uno existente: objeto + grupo + Cuerpo + datos; `Basico.Color`/`Escala`). Para otro dibujo, cambiar sus animaciones en GDevelop. Comprobar con `Herramientas/val/enemigos.py` | `lsEnemigos`, ia_enemigos |
 | Vendedor | `DatosGame.Vendedores.<Id>` (Nombre, Color, Compra, FactorCompra, Ancho/Alto, Vende) + instancia de `Vendedor` (Santuario) con variable `Id` | `lsComercio` (Sis_Comercio), inventario |
 | Precio / moneda | `DatosGame.Items.<Id>.Valor` (venta = Valor × FactorCompra), `DatosGame.Economia` | `lsComercio` |
-| Módulo del robot (fila de piezas) | `DatosGame.Jugador.Partes.<Parte>` (Nombre, Corto) + hueco en `DatosGame.Jugador.Equipo` | inventario (no reciben daño) |
+| Pieza del robot (Cabeza/Brazos/Torso/Piernas) | `DatosGame.Items.<Id>` `Tipo:"pieza"`, `Parte`, y `Mod` = `{Integridad, Proteccion, Velocidad (x), Resist{Estado:0-1}, Arma{Mult{Stat:x},Suma{Stat:+}}}` (piezas viejas: `BonusMaxima`/`Armadura`). Reservados sin efecto: `Peso`, `Requisitos`, `Efectos` | `lsRobot.modulos/mod/resumen/comparar` (salud.js); no cambian el sprite |
+| Complemento (3 huecos Acc1-3) | `Items.<Id>` `Tipo:"complemento"` con el mismo `Mod`; hueco `Equipo.Acc<N>` (`Acepta:"complemento"`). No confundir con `accesorio` (mejora de arma) | igual que pieza |
+| Hueco de equipo en pantalla | `DatosGame.Jugador.Equipo.<Hueco>.Pos {Col, Fila}` y `Etiqueta` (sin `Pos`: disposición vieja) | Sis_Inventario |
 | Hueco de equipo | `DatosGame.Jugador.Equipo.<Hueco>` (Acepta, Parte, Ancho, Alto) | inventario, expedicion, guardado |
 | Botón táctil | `DatosGame.Config.Tactil.Botones.<Nombre>` (X, Y, R, Texto, Accion = `Input.<Accion>`) | controles_tactiles (Sis_Input) |
 | Texto de interfaz | `DatosGame.Textos.<Pantalla>.<Clave>` | todos |
@@ -173,3 +175,5 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 
 > Fase 26: `runtimeScene.getObjects(n)` devuelve la lista VIVA del motor y `deleteFromScene()` saca el objeto de ella al instante: nunca borrar dentro de `getObjects(n).forEach(...)` ni `for...of`; recorrer `getObjects(n).slice()`. `val/sim.js` (ahora en `Herramientas/val/`) imita ese comportamiento. Destinos de ruta: `ia_enemigos` comprueba que el destino cabe (caja 32x32 en la rejilla de 16 px) antes de llamar a `moveTo`; ver `Docs/10` fase 26.
 
+
+> Fase 27: equipo = Cabeza, Brazos, Torso, Piernas (`pieza`), Mochila (aparte, junto al Torso), Armadura (chaleco, heredada) y 3 complementos. Todo lo que modifica al robot sale de `lsRobot.modulos(raiz)` (v2); no leer piezas por otro camino. Lo que no cabe al cargar (mochila más pequeña) pasa al Alijo y, si tampoco cabe, a `Perfil.Excedente`; nunca se borra. `Perfil.Version` sigue en 3 (cambios aditivos).

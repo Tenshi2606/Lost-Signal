@@ -16714,6 +16714,12 @@
                       "type": "string",
                       "value": "84;96;120",
                       "persistentUuid": "691b55d4-932e-4d42-94a3-2ca6bcb3f917"
+                    },
+                    {
+                      "name": "complemento",
+                      "type": "string",
+                      "value": "120;96;70",
+                      "persistentUuid": "8ebfd9d0-531a-469e-babd-72cea9ef3906"
                     }
                   ]
                 },
@@ -22830,6 +22836,596 @@
                 }
               ],
               "persistentUuid": "56511e96-c87e-490a-8cf7-9aa39ed423a0"
+            },
+            {
+              "name": "BrazosReforzados",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "1d75c044-13a4-4230-8cdb-8561d46a6c20"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "1e8d3caf-b7f0-4710-90a3-2e4f5067e92f"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "a51af57b-a037-4937-8510-b29ddc0ccd85"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "c834d509-c669-486e-81bb-f48daaaf2136"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "d3c3073c-9ec8-4d11-aa66-2b18bded8147"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "39e62239-fc43-45b5-9f41-5a1d433be7eb"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "657c1b8a-f44b-4864-a961-2e7784ef04d9"
+                },
+                {
+                  "name": "Peso",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "c26571b5-9f6d-4993-88bb-448832aed8d5"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Brazos reforzados",
+                  "persistentUuid": "57891890-18e1-4684-95a7-2629aef77c8e"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Brazos+",
+                  "persistentUuid": "3f01a4d5-c842-4a2c-9f0a-32d88ac349ad"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "pieza",
+                  "persistentUuid": "0fc87ff4-f54b-4516-994f-14e9f19e8df5"
+                },
+                {
+                  "name": "Parte",
+                  "type": "string",
+                  "value": "Brazos",
+                  "persistentUuid": "4459c981-db6b-433d-b996-101f77dc43c8"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "db2477b4-8132-4db0-925e-278fe7e75e3b"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 45,
+                  "persistentUuid": "4da2a949-3526-4374-8a6a-9a546849c00c"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Pieza interna de brazos: +15 de integridad y 5% menos dano.",
+                  "persistentUuid": "bdd948f3-8959-44f0-9bbe-97fb045a7fa7"
+                },
+                {
+                  "name": "Mod",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Integridad",
+                      "type": "number",
+                      "value": 15,
+                      "persistentUuid": "00c0dacd-eff5-4e98-bd82-979663311ed6"
+                    },
+                    {
+                      "name": "Proteccion",
+                      "type": "number",
+                      "value": 0.05,
+                      "persistentUuid": "09327405-6127-49b7-972a-cd926ce77e27"
+                    }
+                  ],
+                  "persistentUuid": "8a438fdb-d639-4708-8883-feef0cff2631"
+                }
+              ],
+              "persistentUuid": "8a09bd2a-dc0f-4f64-8a42-22821ba3a94b"
+            },
+            {
+              "name": "ActuadoresPrecision",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "1edf8cb4-50ec-49d5-9a66-2d3942ece3f3"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "48d073e5-8338-4572-8104-b3b449e985bd"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ceb38abc-9f44-4ed2-8f47-3493d11127fb"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "ac0af07e-7292-4e9f-af2f-ca8db42ac512"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "8e7a2433-1638-4848-baac-e780082c9ef3"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "d83e978b-31cd-45b6-8427-3350be56f08f"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "ef04858a-cec8-41ae-85fe-26d13868a6f6"
+                },
+                {
+                  "name": "Peso",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9c8f92a5-16b4-4c35-b03a-f993cfb7c127"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Actuadores de precision",
+                  "persistentUuid": "bab69232-987b-4038-950d-f2174d0e480d"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Actuad.",
+                  "persistentUuid": "9c70e420-f889-469f-a705-cb337941c225"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "pieza",
+                  "persistentUuid": "deec3c92-81cc-47da-bf33-2a807409d594"
+                },
+                {
+                  "name": "Parte",
+                  "type": "string",
+                  "value": "Brazos",
+                  "persistentUuid": "fce7c849-fdf9-42dc-98ef-abb0a1be3fff"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "5c315da0-d978-4ad0-864f-8719220f89e9"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 90,
+                  "persistentUuid": "be319809-479d-45f0-a684-50e9e2b5b9a4"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Pieza interna de brazos: menos dispersion y recarga mas rapida en todas las armas.",
+                  "persistentUuid": "291c1587-46c4-49f6-b062-1d00cd0ecd6f"
+                },
+                {
+                  "name": "Mod",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Arma",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Mult",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Spread",
+                              "type": "number",
+                              "value": 0.7,
+                              "persistentUuid": "80146982-eb55-4391-b2f8-dab392200159"
+                            },
+                            {
+                              "name": "TiempoRecarga",
+                              "type": "number",
+                              "value": 0.9,
+                              "persistentUuid": "703ddade-e484-4c63-b75f-dce25072e1ce"
+                            }
+                          ],
+                          "persistentUuid": "a2a1e343-d2e5-4022-895a-5c25476d96b0"
+                        }
+                      ],
+                      "persistentUuid": "309f2a9a-8a40-42b9-a8c9-6c2d1071e379"
+                    }
+                  ],
+                  "persistentUuid": "eb853a96-9bd4-45ec-849d-76070eef6b8d"
+                }
+              ],
+              "persistentUuid": "2f2f7743-c7ac-4b75-805c-aa55e59392c7"
+            },
+            {
+              "name": "FiltroSellante",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "b0e450f7-a986-409a-a5cb-ed3f18fd9c77"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "988f387e-a966-4e7b-b398-827d716f7a4a"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "993c0316-a751-40c9-af86-d5789c187d8a"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "c736f838-0840-4437-b7b9-4590533bd4d2"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "6a03724b-b27f-47e0-b570-a5155ee8259c"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "0955f89f-c705-4d75-8510-e047f9642e6d"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "f461b802-3297-428e-9099-2dc874eb4b0c"
+                },
+                {
+                  "name": "Peso",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "68bf99e6-9ce9-4c67-936b-69c5ddb61402"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Filtro sellante",
+                  "persistentUuid": "e67aaeec-29ae-4d31-b60b-a30e481279e8"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Filtro",
+                  "persistentUuid": "762f3b4a-ed54-4d5f-a295-71c65bf0ed6f"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "complemento",
+                  "persistentUuid": "663e3008-abc3-45e4-87e2-81310e5cc716"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "332fbb4b-473c-4455-91e1-03d9adcc16c6"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 40,
+                  "persistentUuid": "a4cb42de-74b2-45db-9490-033ecbe10d59"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Complemento: resiste fugas (50% leves, 25% graves).",
+                  "persistentUuid": "e1e16c37-5888-48b6-9578-848dbea18275"
+                },
+                {
+                  "name": "Mod",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Resist",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "SangradoLeve",
+                          "type": "number",
+                          "value": 0.5,
+                          "persistentUuid": "661c4886-3a1b-4ddb-b02e-8a554b1d3e84"
+                        },
+                        {
+                          "name": "SangradoGrave",
+                          "type": "number",
+                          "value": 0.25,
+                          "persistentUuid": "6b939fc9-fa7d-4a44-b866-24bf976bbc5d"
+                        }
+                      ],
+                      "persistentUuid": "fb19d26f-9275-42e4-b842-a213fc00c5cd"
+                    }
+                  ],
+                  "persistentUuid": "5e4b8bf0-834e-421c-8bcb-9bdd53a39958"
+                }
+              ],
+              "persistentUuid": "bb9e2a01-5f78-4053-9593-6b267ee17712"
+            },
+            {
+              "name": "NucleoLigero",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "e3a242a7-364b-451b-95c9-9e34b646fa78"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "e61924fa-8fff-4aea-a448-b34e7855ee4a"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "39c36f6e-037f-4ea1-b6f9-1f4dc4cf1c9e"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "96de18a7-65cc-47fb-8060-1686efe26da0"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "c37cc51c-1af5-4690-858f-dd46cb4eeecd"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "a8ca5d45-e8d2-4ee3-8466-a2e32ae3f85a"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "492c5853-269e-4be9-b471-9412057760ba"
+                },
+                {
+                  "name": "Peso",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ea44d0b5-701d-43a7-a488-eade69ec1631"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Nucleo ligero",
+                  "persistentUuid": "126b1374-fa2d-4610-9f8f-3eadf6d36137"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Nucleo",
+                  "persistentUuid": "f4760775-53e2-4525-928a-899d12e07818"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "complemento",
+                  "persistentUuid": "aa78c30d-1259-431d-94fd-cdf45ea2e5cc"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "673ceae7-e60a-4457-84d4-61c224e87bd0"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 75,
+                  "persistentUuid": "a98cb94f-eed5-4785-bcbb-c5c3bb9f31a6"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Complemento: +5% de velocidad.",
+                  "persistentUuid": "f3005b3b-ab02-4642-b8e8-33d4844b64b6"
+                },
+                {
+                  "name": "Mod",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Velocidad",
+                      "type": "number",
+                      "value": 1.05,
+                      "persistentUuid": "69686e1c-70e7-4f18-852f-5526b6405ba5"
+                    }
+                  ],
+                  "persistentUuid": "a4cff2ef-d35b-40cf-8fd5-d096bd0c3592"
+                }
+              ],
+              "persistentUuid": "c19a81a6-7359-4f90-b01e-c10c58fd2e3e"
+            },
+            {
+              "name": "DisipadorImpacto",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "6f2772c2-41ae-4f0b-9bfc-44b19c361b63"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "8e170c9f-3c72-44d3-80db-178105c97137"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ece598cb-e022-48e3-af1f-cb19bc37e223"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "711b5e80-aca6-4c5d-a8dd-a1a294108704"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "34790384-5ac5-409b-bf42-7d0fb77fdfbb"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "299de030-b140-48de-9530-b8e10e1c3f73"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "d74f60b8-47a5-4011-93ff-63c04eec99bd"
+                },
+                {
+                  "name": "Peso",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "12888e6f-bd40-4875-a4a8-90e88f950fbb"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Disipador de impacto",
+                  "persistentUuid": "4277be41-de2a-4b6c-be33-60c26d32157e"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Disip.",
+                  "persistentUuid": "2b3475a6-8faa-4c24-9b12-1c425a10fb1e"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "complemento",
+                  "persistentUuid": "e7bb0bd3-3006-4c78-a0ca-1ad83ee55400"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "37e68e50-3b5b-4492-8979-a2d0d3f402b5"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 85,
+                  "persistentUuid": "0b3fa4cb-396f-4547-8474-45023470b15c"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Complemento: +10 de integridad y 5% menos dano.",
+                  "persistentUuid": "fdc90f74-1344-4c39-8334-a5b4e557dc31"
+                },
+                {
+                  "name": "Mod",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Integridad",
+                      "type": "number",
+                      "value": 10,
+                      "persistentUuid": "d3c96da2-cc0b-4b05-bee7-4a659ef1a105"
+                    },
+                    {
+                      "name": "Proteccion",
+                      "type": "number",
+                      "value": 0.05,
+                      "persistentUuid": "00e19a80-ed23-47c2-bc11-af935224af40"
+                    }
+                  ],
+                  "persistentUuid": "ddc09431-312d-472c-b740-0f55656a6061"
+                }
+              ],
+              "persistentUuid": "83ed8b78-da23-46e8-b6b9-de932f9ee3ea"
             }
           ]
         },
@@ -22910,100 +23506,236 @@
                   ]
                 },
                 {
-                  "folded": true,
                   "name": "Cabeza",
-                  "persistentUuid": "134bb805-30a3-47ef-b6fb-07a4d031b1ae",
                   "type": "structure",
+                  "folded": true,
                   "children": [
                     {
                       "name": "Acepta",
-                      "persistentUuid": "3c30cd44-266d-43eb-90a5-7325058363ae",
                       "type": "string",
-                      "value": "pieza"
+                      "value": "pieza",
+                      "persistentUuid": "0276f6f6-9423-4db5-ad95-87fc4cf182d9"
                     },
                     {
                       "name": "Alto",
-                      "persistentUuid": "56b1a592-8a92-47a0-b7cf-52d328724ed7",
                       "type": "number",
-                      "value": 2
+                      "value": 2,
+                      "persistentUuid": "96a2aa5b-e09f-4a48-a780-327844944ddb"
                     },
                     {
                       "name": "Ancho",
-                      "persistentUuid": "49d84733-7390-40b1-acd5-2c4cc09acaad",
                       "type": "number",
-                      "value": 2
+                      "value": 2,
+                      "persistentUuid": "fb5d1db1-c775-48b4-9e52-a2310c9dd481"
                     },
                     {
                       "name": "Parte",
-                      "persistentUuid": "35a39824-19a0-467a-a99c-1e0e14ab1096",
                       "type": "string",
-                      "value": "Cabeza"
+                      "value": "Cabeza",
+                      "persistentUuid": "8a30938b-3a94-4364-a813-5f19ddaa62ac"
+                    },
+                    {
+                      "name": "Pos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Col",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "3e8e08a1-1d19-4a48-bd59-b9826b6744fa"
+                        },
+                        {
+                          "name": "Fila",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "145c5002-be6f-4a53-a1f4-65bf8d5e4619"
+                        }
+                      ],
+                      "persistentUuid": "39523543-f3cc-41d5-ad7b-d019ff724ed1"
+                    },
+                    {
+                      "name": "Etiqueta",
+                      "type": "string",
+                      "value": "TV",
+                      "persistentUuid": "d13c95a3-a0e7-4b21-82b2-62701a603c63"
                     }
-                  ]
+                  ],
+                  "persistentUuid": "5bc8199d-f044-4877-9989-93846af256ac"
                 },
                 {
-                  "folded": true,
-                  "name": "Piernas",
-                  "persistentUuid": "1c6fb9c1-f326-44e8-b1c4-63b7515e6255",
+                  "name": "Brazos",
                   "type": "structure",
+                  "folded": true,
                   "children": [
                     {
                       "name": "Acepta",
-                      "persistentUuid": "079c1a73-e27d-47cc-9efe-dcb9b96f2386",
                       "type": "string",
-                      "value": "pieza"
+                      "value": "pieza",
+                      "persistentUuid": "b3c46e14-df71-4d64-9aa3-c9278674a2e6"
                     },
                     {
                       "name": "Alto",
-                      "persistentUuid": "9fa89ce7-00e4-4982-b602-2b96a1028dfb",
                       "type": "number",
-                      "value": 2
+                      "value": 2,
+                      "persistentUuid": "d10bfdef-79e9-40ed-9e69-cee8f60bc4a5"
                     },
                     {
                       "name": "Ancho",
-                      "persistentUuid": "7ac2ff93-c501-461f-b25b-b9fc596bb08d",
                       "type": "number",
-                      "value": 2
+                      "value": 2,
+                      "persistentUuid": "1ea8d5ec-27ab-467e-aeeb-1a77ce0306c4"
                     },
                     {
                       "name": "Parte",
-                      "persistentUuid": "ac80798b-d23e-47b6-a524-8d7e664fb0ec",
                       "type": "string",
-                      "value": "Piernas"
+                      "value": "Brazos",
+                      "persistentUuid": "4ae7e071-e6d9-4dc6-945e-f8ad548f5902"
+                    },
+                    {
+                      "name": "Pos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Col",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "4ba3c7cf-29e3-40f4-bb5f-78c002426741"
+                        },
+                        {
+                          "name": "Fila",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "3f96af1a-94db-4231-a91b-d5ba7424749f"
+                        }
+                      ],
+                      "persistentUuid": "b26f42cf-e1f3-47a0-8431-2b93b2072cb1"
+                    },
+                    {
+                      "name": "Etiqueta",
+                      "type": "string",
+                      "value": "Brazos",
+                      "persistentUuid": "c19b4d19-7f33-4077-841b-e6a19400cd98"
                     }
-                  ]
+                  ],
+                  "persistentUuid": "11c6a95e-a720-400c-a32a-1933fcebd910"
                 },
                 {
-                  "folded": true,
                   "name": "Torso",
-                  "persistentUuid": "e200804e-a9df-42b6-a2bc-1f0f4d3df028",
                   "type": "structure",
+                  "folded": true,
                   "children": [
                     {
                       "name": "Acepta",
-                      "persistentUuid": "0eb78404-c228-470f-ac5c-8e39c9e0b629",
                       "type": "string",
-                      "value": "pieza"
+                      "value": "pieza",
+                      "persistentUuid": "ad88b8b7-db62-48b2-a9d6-b10e1f835770"
                     },
                     {
                       "name": "Alto",
-                      "persistentUuid": "d2009752-ec3a-4e58-8cc9-41aab2e1dc3a",
                       "type": "number",
-                      "value": 2
+                      "value": 2,
+                      "persistentUuid": "d70a8358-9426-4f59-9037-274677e6163c"
                     },
                     {
                       "name": "Ancho",
-                      "persistentUuid": "4f716652-27c8-41af-943f-75410b5cbba7",
                       "type": "number",
-                      "value": 2
+                      "value": 2,
+                      "persistentUuid": "6c844623-6f0e-4bac-99a7-e4406c04f637"
                     },
                     {
                       "name": "Parte",
-                      "persistentUuid": "9545449d-7525-403f-8537-b00c237ae749",
                       "type": "string",
-                      "value": "Torso"
+                      "value": "Torso",
+                      "persistentUuid": "47906078-ec64-44cb-a06b-528aa23a5463"
+                    },
+                    {
+                      "name": "Pos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Col",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "f5ddc132-c6cd-47bf-8ce8-7a78583c5058"
+                        },
+                        {
+                          "name": "Fila",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d0ee4998-c411-42e3-a904-6afc5894cf6f"
+                        }
+                      ],
+                      "persistentUuid": "d0c2aaf6-0d94-49ca-87a7-3bb3ff8b40c1"
+                    },
+                    {
+                      "name": "Etiqueta",
+                      "type": "string",
+                      "value": "Torso",
+                      "persistentUuid": "52ff61e6-e698-42d3-987c-8804a31da8d0"
                     }
-                  ]
+                  ],
+                  "persistentUuid": "56c5ccbe-6d34-4aee-9162-b1574ac88137"
+                },
+                {
+                  "name": "Piernas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Acepta",
+                      "type": "string",
+                      "value": "pieza",
+                      "persistentUuid": "582a77d3-489c-438d-8b72-853c1b4e3b02"
+                    },
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "ad532bc3-9f5e-4b42-a712-832cebee7689"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "e1a7c6c6-6ce5-48f8-8340-557903a3ce8c"
+                    },
+                    {
+                      "name": "Parte",
+                      "type": "string",
+                      "value": "Piernas",
+                      "persistentUuid": "7fadb0fa-99f9-4181-80fa-7aca524b8c71"
+                    },
+                    {
+                      "name": "Pos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Col",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "5146603b-576b-43f4-8bc9-9bad0ac03f54"
+                        },
+                        {
+                          "name": "Fila",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "9a39bb1c-ffd2-4a41-8f08-5fcc55974b47"
+                        }
+                      ],
+                      "persistentUuid": "0423d87b-87a0-4123-8cc3-f322d9f5e42c"
+                    },
+                    {
+                      "name": "Etiqueta",
+                      "type": "string",
+                      "value": "Piernas",
+                      "persistentUuid": "db90d60a-4800-4a46-9613-f7ab640453c0"
+                    }
+                  ],
+                  "persistentUuid": "a5d24b9e-b0bc-44cf-80ab-862532642123"
                 },
                 {
                   "name": "Mochila",
@@ -23014,28 +23746,54 @@
                       "name": "Acepta",
                       "type": "string",
                       "value": "mochila",
-                      "persistentUuid": "190de066-b9b4-49c4-ad30-75b0eafbec33"
+                      "persistentUuid": "d7bcbe82-38a4-40d1-b37c-3532fe7f92df"
                     },
                     {
                       "name": "Alto",
                       "type": "number",
                       "value": 2,
-                      "persistentUuid": "67799b25-82e5-4076-95e1-99405954ab93"
+                      "persistentUuid": "df1e4923-8762-4dd9-96ab-9e90253de59f"
                     },
                     {
                       "name": "Ancho",
                       "type": "number",
                       "value": 2,
-                      "persistentUuid": "71b6e819-c242-498f-bb22-7c5c85742dd4"
+                      "persistentUuid": "8d3b52a0-062d-4667-9660-794f5bb71998"
                     },
                     {
                       "name": "Parte",
                       "type": "string",
                       "value": "",
-                      "persistentUuid": "ed626ada-08a9-4ca1-a5f3-acf2cbea4eeb"
+                      "persistentUuid": "71c993f6-25dc-4b23-bf27-a912ae2be72d"
+                    },
+                    {
+                      "name": "Pos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Col",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "6814cc45-d431-4118-a9de-16f4c200558f"
+                        },
+                        {
+                          "name": "Fila",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "56791918-5ac4-49a1-bdad-929d73b9029c"
+                        }
+                      ],
+                      "persistentUuid": "a1ee47a2-5a27-4efb-b799-78a7dd493b22"
+                    },
+                    {
+                      "name": "Etiqueta",
+                      "type": "string",
+                      "value": "Mochila",
+                      "persistentUuid": "2e481969-cd93-4eea-8d82-3bce3f6af90d"
                     }
                   ],
-                  "persistentUuid": "2310f148-a578-44b3-b8e6-6f6ecf728e9a"
+                  "persistentUuid": "6f6f11b4-4c0a-42ab-b49a-f0983beb74c7"
                 },
                 {
                   "name": "Armadura",
@@ -23046,28 +23804,228 @@
                       "name": "Acepta",
                       "type": "string",
                       "value": "armadura",
-                      "persistentUuid": "faac3f4e-3c48-4c6a-8c1e-1542af51fbf4"
+                      "persistentUuid": "ba359297-3ba8-4141-9806-c603c8ae4cf0"
                     },
                     {
                       "name": "Alto",
                       "type": "number",
                       "value": 2,
-                      "persistentUuid": "914cc5aa-ca01-47b6-a7a8-20fa8d933dc1"
+                      "persistentUuid": "19bfc914-65b1-4860-b77a-5f220640eb92"
                     },
                     {
                       "name": "Ancho",
                       "type": "number",
                       "value": 2,
-                      "persistentUuid": "84c78bd6-a07a-49c2-923b-82e9cd5abc30"
+                      "persistentUuid": "4173d26b-cc89-4c66-9b43-bb71627fa14d"
                     },
                     {
                       "name": "Parte",
                       "type": "string",
                       "value": "",
-                      "persistentUuid": "1ae50947-ee90-4bf1-8bcb-ddcf555409e8"
+                      "persistentUuid": "9238c075-5a93-49ed-9ef2-7fff10655413"
+                    },
+                    {
+                      "name": "Pos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Col",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "bb9fbb1e-9041-4990-a139-d2163f178d59"
+                        },
+                        {
+                          "name": "Fila",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "3475a5a4-3a46-421a-92fc-5122ce04cc7a"
+                        }
+                      ],
+                      "persistentUuid": "c36ca36e-43c5-43eb-902c-42d56a17eb1e"
+                    },
+                    {
+                      "name": "Etiqueta",
+                      "type": "string",
+                      "value": "Armadura",
+                      "persistentUuid": "01087d9c-8c87-49b4-b381-cb49c98f7f48"
                     }
                   ],
-                  "persistentUuid": "8fef0775-a052-4676-96bf-6fa95b63b06e"
+                  "persistentUuid": "be7ab0e4-eb83-42d3-b09b-c180e12ceb4e"
+                },
+                {
+                  "name": "Acc1",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Acepta",
+                      "type": "string",
+                      "value": "complemento",
+                      "persistentUuid": "07a92f70-0931-4724-8341-f1181c8dead0"
+                    },
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "f76199cb-b7af-44b6-b64d-85729f51d857"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "c9bb5665-e77b-4b81-84e2-b684463bb6d5"
+                    },
+                    {
+                      "name": "Parte",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "c49d2f7d-0041-4b64-a274-9659dceabaeb"
+                    },
+                    {
+                      "name": "Pos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Col",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "6a326632-a4eb-4734-a2a0-6b8b100364ee"
+                        },
+                        {
+                          "name": "Fila",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "15578ac0-2544-4d84-95a7-1c72f188dea5"
+                        }
+                      ],
+                      "persistentUuid": "a96eb3fb-152d-4d82-ac5e-ac9fcfd9612e"
+                    },
+                    {
+                      "name": "Etiqueta",
+                      "type": "string",
+                      "value": "Compl. 1",
+                      "persistentUuid": "180c6077-bda8-458a-b55a-33c8f541c4bd"
+                    }
+                  ],
+                  "persistentUuid": "a1b2d3f6-0ff6-4947-8c45-102eba0cfcc2"
+                },
+                {
+                  "name": "Acc2",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Acepta",
+                      "type": "string",
+                      "value": "complemento",
+                      "persistentUuid": "9e878720-3c6d-483d-a4f7-f2fb39509118"
+                    },
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "a4a3e0c4-7be9-48b3-998b-3f0088f96232"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "6da2d32b-3c02-458e-9ee3-eca7fc7fbb3d"
+                    },
+                    {
+                      "name": "Parte",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "6cafdf77-05cb-4c8f-90eb-d4c8c777b019"
+                    },
+                    {
+                      "name": "Pos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Col",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "51948d48-e863-495f-92f3-a5a14c9ede04"
+                        },
+                        {
+                          "name": "Fila",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "a3e6111c-83bf-4a04-aef4-3350d1c54946"
+                        }
+                      ],
+                      "persistentUuid": "22e24136-1198-4d42-83b8-caf0146a323f"
+                    },
+                    {
+                      "name": "Etiqueta",
+                      "type": "string",
+                      "value": "Compl. 2",
+                      "persistentUuid": "8fc10c43-96f9-4c3a-8eea-5349f26e4f69"
+                    }
+                  ],
+                  "persistentUuid": "7d081c51-d51b-41ce-8b97-2302cd7b1d70"
+                },
+                {
+                  "name": "Acc3",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Acepta",
+                      "type": "string",
+                      "value": "complemento",
+                      "persistentUuid": "ee2fc763-6cbb-488d-90a2-12cfb859b8f4"
+                    },
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "7eb890d4-1401-4432-9fef-22bb9a969c31"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "bbbc92a5-e9e7-463e-827f-42b0f287d72d"
+                    },
+                    {
+                      "name": "Parte",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "b0a68a38-e63e-4efc-afd7-691f4fe98274"
+                    },
+                    {
+                      "name": "Pos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Col",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "6a0d7e7d-406e-4389-9f12-49224852ccab"
+                        },
+                        {
+                          "name": "Fila",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "25bd6202-8fb7-44fb-a796-521021d6cbf4"
+                        }
+                      ],
+                      "persistentUuid": "9b62f6ac-ecd5-4abe-aaf2-4134bae9be74"
+                    },
+                    {
+                      "name": "Etiqueta",
+                      "type": "string",
+                      "value": "Compl. 3",
+                      "persistentUuid": "3afb45fd-b11e-4170-bc82-4ba73388cdd0"
+                    }
+                  ],
+                  "persistentUuid": "f032605a-3889-478f-a32b-2c04f09066f6"
                 }
               ]
             },
@@ -23136,6 +24094,26 @@
                       "value": "TORSO"
                     }
                   ]
+                },
+                {
+                  "name": "Brazos",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Nombre",
+                      "type": "string",
+                      "value": "BRAZOS",
+                      "persistentUuid": "1fa93aa1-ad44-4790-9bca-5610e34408aa"
+                    },
+                    {
+                      "name": "Corto",
+                      "type": "string",
+                      "value": "Brazos",
+                      "persistentUuid": "2bc31190-f651-4dd2-93ae-fbdf44b3d1cf"
+                    }
+                  ],
+                  "persistentUuid": "e0e5db40-ea67-445b-bec4-0392d01354ec"
                 }
               ]
             }
@@ -27047,6 +28025,62 @@
                   "type": "string",
                   "value": "No necesitas reparar nada",
                   "persistentUuid": "aa99fe59-e6a1-484c-a531-9fb35082f90e"
+                },
+                {
+                  "name": "Mod",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Integridad",
+                      "type": "string",
+                      "value": "Integridad",
+                      "persistentUuid": "d89e15fc-3b13-4a20-a739-a8bf008b0d68"
+                    },
+                    {
+                      "name": "Proteccion",
+                      "type": "string",
+                      "value": "Proteccion",
+                      "persistentUuid": "14ca4c40-2f72-4097-b820-ef14cdf6945c"
+                    },
+                    {
+                      "name": "Velocidad",
+                      "type": "string",
+                      "value": "Velocidad",
+                      "persistentUuid": "bf9bd59c-72d0-41c5-be4e-1d4b7565a9c1"
+                    },
+                    {
+                      "name": "Resiste",
+                      "type": "string",
+                      "value": "Resiste",
+                      "persistentUuid": "4909ca86-38dd-4ce3-a17f-af00185a8f5c"
+                    },
+                    {
+                      "name": "Arma",
+                      "type": "string",
+                      "value": "Arma",
+                      "persistentUuid": "84b6c145-4134-43a5-9209-99ff37c30a7c"
+                    },
+                    {
+                      "name": "Equipado",
+                      "type": "string",
+                      "value": "Equipado",
+                      "persistentUuid": "caac5368-1f8e-4b88-8ecb-f689df5eae7e"
+                    },
+                    {
+                      "name": "Igual",
+                      "type": "string",
+                      "value": "igual",
+                      "persistentUuid": "1cca5a1c-a304-4df1-854f-ffe79efd4809"
+                    }
+                  ],
+                  "persistentUuid": "31c8b44f-8900-4706-a14b-7665639525a7"
+                },
+                {
+                  "name": "Excedente",
+                  "type": "string",
+                  "value": "Hay objetos que no caben: quedan en el excedente del perfil",
+                  "persistentUuid": "296de499-e645-449f-8387-2c1b61b5d02a"
                 }
               ]
             },
@@ -27876,12 +28910,6 @@
                   "persistentUuid": "067a23f0-4a45-4ba0-9fcd-fa3f7a490e2d"
                 },
                 {
-                  "name": "Alto",
-                  "type": "number",
-                  "value": 6,
-                  "persistentUuid": "9515cdf5-1c1f-4c89-9cb1-5d2f405f65c9"
-                },
-                {
                   "name": "Compra",
                   "type": "array",
                   "folded": true,
@@ -27910,6 +28938,11 @@
                       "type": "string",
                       "value": "armadura",
                       "persistentUuid": "a80ef210-97d0-4903-a53b-8f2c2d39e892"
+                    },
+                    {
+                      "type": "string",
+                      "value": "complemento",
+                      "persistentUuid": "0f4666b7-7f9b-4a0c-9140-b1213fab83da"
                     }
                   ],
                   "persistentUuid": "17fa8be5-bec7-4571-bd59-caddf6d84d09"
@@ -28305,9 +29338,222 @@
                         }
                       ],
                       "persistentUuid": "4cde421b-f54d-4f7a-8798-2ac0187d49c4"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "BrazosReforzados",
+                          "persistentUuid": "eb9e3c40-aba6-4a49-a23a-fd58d4d93025"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "81832a82-11fd-4bf6-9355-a6f2d7e6cf79"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "4b3e3ef9-2992-4dc3-b1f1-f6854f5f2a2b"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Chatarra",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "dcd4ddbb-769c-486d-a88a-5670d11149d6"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "7cce3466-8bcf-40ec-9627-f92b872b968a"
+                            }
+                          ],
+                          "persistentUuid": "99a644a5-bb19-41c3-b4dc-3b25a795e7ae"
+                        }
+                      ],
+                      "persistentUuid": "731b1c38-deb9-41b6-a3cf-70b18791e737"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "ActuadoresPrecision",
+                          "persistentUuid": "b20ead85-083e-4857-a865-a72d7e10312a"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "2b829e8a-8b9b-4fa1-9d1f-fd3c0816a1ad"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 110,
+                          "persistentUuid": "78d06009-6e68-4064-8d00-207ddd71f522"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 5,
+                              "persistentUuid": "bb19db0a-c7a6-4aa9-ab29-f7d010e78788"
+                            }
+                          ],
+                          "persistentUuid": "ea6ea84e-cd0a-4635-beda-b6f42454e658"
+                        }
+                      ],
+                      "persistentUuid": "83590c1c-d270-45a0-ac30-caef096a2d27"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "FiltroSellante",
+                          "persistentUuid": "969a2984-e0e5-42f2-b5f2-772982ed4f88"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "ebb2b7a6-2bea-4441-a528-8bb72fcde9ea"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 45,
+                          "persistentUuid": "cbe4d5a1-bf71-4c93-a91b-dd2b915104b7"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "e2e0ecb4-da3e-48b8-94aa-63a3edb6a1db"
+                            }
+                          ],
+                          "persistentUuid": "881732d9-fa12-4d32-9a65-d596d5769ec8"
+                        }
+                      ],
+                      "persistentUuid": "7b14e512-023c-43c3-b7e4-3dfd5c28c5db"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "NucleoLigero",
+                          "persistentUuid": "5aa5261b-7b21-4d71-b637-93004f0ef3b0"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "96c26713-9c4c-463b-bdfa-15f1bca133c1"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 90,
+                          "persistentUuid": "22a62ee2-05ad-4c8a-a075-cd32daef3b7c"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "f3a0cf4b-9323-45de-90fd-78c768b132c2"
+                            }
+                          ],
+                          "persistentUuid": "28306532-22df-4cce-a556-d0584f9f3ff0"
+                        }
+                      ],
+                      "persistentUuid": "1cd22d35-6c8c-4735-aece-87436930a21b"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "DisipadorImpacto",
+                          "persistentUuid": "bd647491-f721-4bde-ad31-7434852194d4"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "4164c24e-6010-4789-9c5e-79f5ee16ca0a"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 100,
+                          "persistentUuid": "d9b54209-66af-432c-801e-2dad7779bf02"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Chatarra",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "0ac9b2b1-1706-4360-bb79-e17f5150e37c"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "d5dc7b39-7cde-45b5-90f3-27202e8b8de4"
+                            }
+                          ],
+                          "persistentUuid": "5b34de89-4d5c-4ca6-8722-dd9fb5ad7c2c"
+                        }
+                      ],
+                      "persistentUuid": "53d8ec4c-364d-4473-b423-8ce8f43db24b"
                     }
                   ],
                   "persistentUuid": "f05f7881-d306-4374-9240-23acd295c8f5"
+                },
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 8,
+                  "persistentUuid": "5fae051a-b7c2-49e8-be92-736915af07bb"
                 }
               ],
               "persistentUuid": "0fa8f660-c1ba-4876-b45c-f656422a7d9c"
@@ -29767,6 +31013,13 @@
           "type": "number",
           "value": 150,
           "persistentUuid": "96f59110-fa78-4b3a-9f30-3a97476b5272"
+        },
+        {
+          "name": "Excedente",
+          "type": "array",
+          "folded": true,
+          "children": [],
+          "persistentUuid": "18640246-dc8e-47b6-91c8-77a9553edbe1"
         }
       ]
     },
@@ -42005,7 +43258,9 @@
                     "      if (conPosicion && L.libre(colocados, t.w, t.h, e.X, e.Y, grid)) colocados.push(e); else sinSitio.push(e);",
                     "    });",
                     "    destVar.fromJSObject(colocados);",
-                    "    sinSitio.forEach(function (e) { L.meter(destVar, e, tipo); });",
+                    "    const sobra = [];",
+                    "    sinSitio.forEach(function (e) { const r = L.meter(destVar, e, tipo); if (r > 0) sobra.push(Object.assign({}, e, { Cantidad: r })); });",
+                    "    return sobra;",
                     "  };",
                     "  if (sis.getChild(\"Aplicable\").getAsNumber() === 1) {",
                     "    const c = g.get(\"Partida\").getChild(\"Carga\").toJSObject() || {};",
@@ -42015,14 +43270,20 @@
                     "      perfil.getChild(\"Posicion\").getChild(\"Y\").setNumber(num(c.Posicion.Y, 400));",
                     "    }",
                     "    if (version >= 2) {",
-                    "      cargarCuadricula(perfil.getChild(\"Alijo\"), c.Alijo, \"Alijo\", version >= 3);",
+                    "      let sobra = cargarCuadricula(perfil.getChild(\"Alijo\"), c.Alijo, \"Alijo\", version >= 3);",
                     "      // Huecos de equipo (DatosGame.Jugador.Equipo): solo se carga lo que encaja en su hueco. Antes que la mochila: la mochila equipada da su tamano.",
                     "      perfil.getChild(\"Equipo\").fromJSObject(L.equipoDe({}));",
                     "      Object.keys(L.huecos()).forEach(function (s) {",
                     "        const e = c.Equipo && c.Equipo[s];",
                     "        if (valida(e) && L.encaja(L.def(e.ItemId), s)) perfil.getChild(\"Equipo\").getChild(s).fromJSObject(limpia(e));",
                     "      });",
-                    "      if (version >= 3) cargarCuadricula(perfil.getChild(\"Mochila\"), c.Mochila, \"Mochila\", true);",
+                    "      if (version >= 3) sobra = sobra.concat(cargarCuadricula(perfil.getChild(\"Mochila\"), c.Mochila, \"Mochila\", true));",
+                    "      // Politica de seguridad: nada se borra. Lo que no cabe en la mochila (p. ej. mochila mas pequena) pasa al alijo; si el alijo tampoco puede, queda en Perfil.Excedente (se guarda y se reintenta al cargar).",
+                    "      const previo = (Array.isArray(c.Excedente) ? c.Excedente : []).map(renombra).filter(valida).map(limpia);",
+                    "      const resto = [];",
+                    "      sobra.concat(previo).forEach(function (e) { const r = L.meter(perfil.getChild(\"Alijo\"), e, \"Alijo\"); if (r > 0) resto.push(Object.assign({}, e, { Cantidad: r })); });",
+                    "      perfil.getChild(\"Excedente\").fromJSObject(resto);",
+                    "      if (resto.length) L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Excedente\").getAsString(), 6);",
                     "      // Contenedores del Santuario: se descartan los de un tipo que ya no existe en DatosGame.Contenedores",
                     "      if (version >= 3 && c.Contenedores && typeof c.Contenedores === \"object\") {",
                     "        const pc = perfil.getChild(\"Contenedores\");",
@@ -48795,17 +50056,61 @@
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!L || !player) return;",
                 "  const g = game.getVariables(), pv = player.getVariables();",
-                "  if (!game.lsRobot || game.lsRobot.v !== 1) game.lsRobot = {",
-                "    v: 1,",
+                "  if (!game.lsRobot || game.lsRobot.v !== 2) game.lsRobot = {",
+                "    v: 2,",
                 "    cfg: function () { return g.get(\"DatosGame\").getChild(\"Supervivencia\").toJSObject(); },",
-                "    // Piezas internas equipadas: { bonus: integridad extra, prot: proteccion fija 0-1 }",
+                "    // Modificadores de un objeto de equipo (Tipo \"pieza\" o \"complemento\"): DatosGame.Items.<Id>.Mod =",
+                "    //   { Integridad (+), Proteccion (+, 0-1), Velocidad (x), Resist { Estado: 0-1 }, Arma { Mult { Stat: x }, Suma { Stat: + } } }.",
+                "    // Las piezas viejas (BonusMaxima, Armadura) siguen valiendo. Reservados sin efecto: Peso, Requisitos, Efectos.",
+                "    mod: function (d) {",
+                "      const m = (d && d.Mod) || {}, vieja = d && d.Tipo === \"pieza\";",
+                "      return { Integridad: (m.Integridad || 0) + (vieja ? d.BonusMaxima || 0 : 0), Proteccion: (m.Proteccion || 0) + (vieja ? d.Armadura || 0 : 0),",
+                "        Velocidad: m.Velocidad > 0 ? m.Velocidad : 1, Resist: m.Resist || {}, Arma: m.Arma || {} };",
+                "    },",
+                "    // Suma de todo lo equipado en huecos \"pieza\" y \"complemento\": { bonus, prot, vel, resist { Estado: 0-0.9 }, arma { Mult, Suma } }",
                 "    modulos: function (raiz) {",
-                "      const eq = raiz.getChild(\"Equipo\").toJSObject() || {}, H = L.huecos(), r = { bonus: 0, prot: 0 };",
+                "      const eq = raiz.getChild(\"Equipo\").toJSObject() || {}, H = L.huecos(), R = game.lsRobot;",
+                "      const r = { bonus: 0, prot: 0, vel: 1, resist: {}, arma: { Mult: {}, Suma: {} } };",
                 "      Object.keys(H).forEach(function (k) {",
-                "        const d = H[k].Acepta === \"pieza\" && eq[k] && eq[k].ItemId ? L.def(eq[k].ItemId) : null;",
-                "        if (d && d.Tipo === \"pieza\") { r.bonus += d.BonusMaxima || 0; r.prot += d.Armadura || 0; }",
+                "        if (H[k].Acepta !== \"pieza\" && H[k].Acepta !== \"complemento\") return;",
+                "        const d = eq[k] && eq[k].ItemId ? L.def(eq[k].ItemId) : null;",
+                "        if (!d || d.Tipo !== H[k].Acepta) return;",
+                "        const m = R.mod(d);",
+                "        r.bonus += m.Integridad; r.prot += m.Proteccion; r.vel *= m.Velocidad;",
+                "        Object.keys(m.Resist).forEach(function (id) { r.resist[id] = 1 - (1 - (r.resist[id] || 0)) * (1 - m.Resist[id]); });",
+                "        Object.keys(m.Arma.Mult || {}).forEach(function (s) { r.arma.Mult[s] = (r.arma.Mult[s] || 1) * m.Arma.Mult[s]; });",
+                "        Object.keys(m.Arma.Suma || {}).forEach(function (s) { r.arma.Suma[s] = (r.arma.Suma[s] || 0) + m.Arma.Suma[s]; });",
                 "      });",
+                "      r.vel = Math.min(1.5, Math.max(0.5, r.vel));",
+                "      Object.keys(r.resist).forEach(function (id) { r.resist[id] = Math.min(0.9, r.resist[id]); });",
                 "      return r;",
+                "    },",
+                "    // Lineas de texto con lo que da un objeto (para la ficha del inventario)",
+                "    resumen: function (d) {",
+                "      if (!d || (d.Tipo !== \"pieza\" && d.Tipo !== \"complemento\")) return [];",
+                "      const T = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Mod\").toJSObject(), EST = g.get(\"DatosGame\").getChild(\"Estados\").toJSObject();",
+                "      const m = game.lsRobot.mod(d), l = [], n = function (x) { return Math.round(x * 100) / 100; };",
+                "      if (m.Integridad) l.push(T.Integridad + \" \" + (m.Integridad > 0 ? \"+\" : \"\") + m.Integridad);",
+                "      if (m.Proteccion) l.push(T.Proteccion + \" \" + (m.Proteccion > 0 ? \"+\" : \"\") + Math.round(m.Proteccion * 100) + \"%\");",
+                "      if (m.Velocidad !== 1) l.push(T.Velocidad + \" x\" + n(m.Velocidad));",
+                "      Object.keys(m.Resist).forEach(function (id) { l.push(T.Resiste + \" \" + (EST[id] ? EST[id].Nombre : id) + \" \" + Math.round(m.Resist[id] * 100) + \"%\"); });",
+                "      Object.keys(m.Arma.Mult || {}).forEach(function (s) { l.push(T.Arma + \" \" + s + \" x\" + n(m.Arma.Mult[s])); });",
+                "      Object.keys(m.Arma.Suma || {}).forEach(function (s) { l.push(T.Arma + \" \" + s + \" \" + (m.Arma.Suma[s] > 0 ? \"+\" : \"\") + n(m.Arma.Suma[s])); });",
+                "      return l;",
+                "    },",
+                "    // Compara una instancia 'e' con lo que hay equipado en el primer hueco compatible (otro objeto): \"Equipado: X (Integridad +5 ...)\" o \"\"",
+                "    comparar: function (e, raiz) {",
+                "      const d = e && L.def(e.ItemId);",
+                "      if (!d || (d.Tipo !== \"pieza\" && d.Tipo !== \"complemento\")) return \"\";",
+                "      const eq = raiz.getChild(\"Equipo\").toJSObject() || {}, H = L.huecos(), R = game.lsRobot;",
+                "      const k = Object.keys(H).find(function (s) { return L.encaja(d, s) && eq[s] && eq[s].ItemId && eq[s].uid !== e.uid; });",
+                "      if (!k) return \"\";",
+                "      const o = L.def(eq[k].ItemId), a = R.mod(d), b = R.mod(o), T = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Mod\").toJSObject(), l = [];",
+                "      const sg = function (x) { return (x > 0 ? \"+\" : \"\") + x; };",
+                "      if (a.Integridad !== b.Integridad) l.push(T.Integridad + \" \" + sg(a.Integridad - b.Integridad));",
+                "      if (Math.abs(a.Proteccion - b.Proteccion) > 1e-9) l.push(T.Proteccion + \" \" + sg(Math.round((a.Proteccion - b.Proteccion) * 100)) + \"%\");",
+                "      if (a.Velocidad !== b.Velocidad) l.push(T.Velocidad + \" \" + sg(Math.round((a.Velocidad / b.Velocidad - 1) * 100)) + \"%\");",
+                "      return T.Equipado + \": \" + o.Nombre + \" (\" + (l.length ? l.join(\"  \") : T.Igual) + \")\";",
                 "    },",
                 "    // Integridad maxima con un dano estructural dado",
                 "    maxima: function (raiz, estr) { const c = game.lsRobot.cfg(); return Math.max(c.IntegridadMinima, c.IntegridadBase + game.lsRobot.modulos(raiz).bonus - estr); },",
@@ -48850,7 +50155,7 @@
                 "  V.getChild(\"Actual\").setNumber(act);",
                 "  V.getChild(\"Maxima\").setNumber(max);",
                 "  const A = R.armadura(raiz);",
-                "  const mult = (A && A.def.Velocidad > 0 ? A.def.Velocidad : 1) * (pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 1 ? c.FactorMovTratando : 1);",
+                "  const mult = (A && A.def.Velocidad > 0 ? A.def.Velocidad : 1) * R.modulos(raiz).vel * (pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 1 ? c.FactorMovTratando : 1);",
                 "  const M = pv.get(\"Movimiento\");",
                 "  M.getChild(\"VelocidadActual\").setNumber(M.getChild(\"VelocidadBase\").getAsNumber() * mult);",
                 "})(runtimeScene);"
@@ -52874,6 +54179,7 @@
             "  Object.keys(J.Equipo).forEach(function (k) {",
             "    const h = J.Equipo[k], v = raiz.getChild(\"Equipo\").getChild(k);",
             "    if (h.Acepta === \"arma\") { paneles.push({ slot: true, hueco: k, x: xArma, y: oy + 70, w: h.Ancho, h: h.Alto, v: v, titulo: xArma === ox + 40 ? tx(\"Equipo\") : \"\", etiqueta: k.replace(\"Arma\", \"\") }); xArma += h.Ancho * C + 12; }",
+            "    else if (h.Pos) paneles.push({ slot: true, hueco: k, x: xPartes + h.Pos.Col * (2 * C + 14), y: fila(h.Pos.Fila), w: h.Ancho, h: h.Alto, v: v, titulo: \"\", etiqueta: h.Etiqueta || (J.Partes[h.Parte] || {}).Corto || k });",
             "    else if (h.Acepta === \"mochila\") paneles.push({ slot: true, hueco: k, x: xPartes, y: fila(nPartes.length), w: h.Ancho, h: h.Alto, v: v, titulo: \"\", etiqueta: tx(\"Mochila\") });",
             "    else if (h.Acepta === \"armadura\") paneles.push({ slot: true, hueco: k, x: xPartes, y: fila(nPartes.length + 1), w: h.Ancho, h: h.Alto, v: v, titulo: \"\", etiqueta: tx(\"Armadura\") });",
             "    else if (nPartes.indexOf(h.Parte) >= 0) paneles.push({ slot: true, hueco: k, x: xPartes, y: fila(nPartes.indexOf(h.Parte)), w: h.Ancho, h: h.Alto, v: v, titulo: \"\", etiqueta: J.Partes[h.Parte].Corto });",
@@ -52915,7 +54221,7 @@
             "  };",
             "  const RO = player ? game.lsRobot : null;",
             "  const TJ = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\");",
-            "  const robot = RO ? { x: xPartes + 2 * C + 12, y: fila(0) + 30, w: 5 * C, h: C, r: RO.estado(raiz, player), a: RO.armadura(raiz) } : null;",
+            "  const robot = RO ? { x: xPartes, y: fila(4) + 20, w: 3 * (2 * C + 14) - 14, h: C, r: RO.estado(raiz, player), a: RO.armadura(raiz) } : null;",
             "  const CO = U.tienda ? game.lsComercio : null;",
             "  const TC = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Comercio\");",
             "  const tc = function (k) { return TC.getChild(k).getAsString(); };",
@@ -53144,7 +54450,7 @@
             "    });",
             "    if (robot) {",
             "      const b = robot, EST = g.get(\"DatosGame\").getChild(\"Estados\").toJSObject();",
-            "      texto(TJ.getChild(\"Estado\").getAsString(), xPartes, fila(0) - 28, 16);",
+            "      texto(TJ.getChild(\"Estado\").getAsString(), xPartes, b.y - 44, 16);",
             "      texto(TJ.getChild(\"Integridad\").getAsString() + \"   \" + Math.ceil(b.r.Actual) + \"/\" + Math.round(b.r.Maxima), b.x, b.y - 22, 14);",
             "      const lineas = [];",
             "      if (b.r.Estructural > 0) lineas.push(TJ.getChild(\"Estructural\").getAsString() + \" -\" + b.r.Estructural);",
@@ -53179,9 +54485,10 @@
             "    if (e) {",
             "      const def = L.def(e.ItemId);",
             "      const pv = CO ? (e.Tienda ? tc(\"Precio\") + \" \" + CO.costeTexto(e.Tienda) : (CO.precioVenta(U.tienda, e) > 0 ? tc(\"TePaga\") + \" \" + CO.precioVenta(U.tienda, e) + \" \" + moneda : tc(\"NoCompra\"))) : \"\";",
-            "      const st = L.armaId(e) ? L.statsArma(e) : null;",
+            "      const st = L.armaId(e) ? L.statsArma(e, RO ? RO.modulos(raiz).arma : null) : null;",
+            "    const modTxt = RO ? RO.resumen(def).join(\"  \") : \"\", cmpTxt = RO ? RO.comparar(e, raiz) : \"\";",
             "      const stTxt = st ? \"\\n\" + tx(\"StatsArma\").replace(/\\{(\\w+)\\}/g, function (_, k) { return typeof st[k] === \"number\" ? String(Math.round(st[k] * 100) / 100) : \"-\"; }) : \"\";",
-            "      U.tip.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + (def.Descripcion || \"\") + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (pv ? \"\\n\" + pv : \"\"));",
+            "      U.tip.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + (def.Descripcion || \"\") + (modTxt ? \"\\n\" + modTxt : \"\") + (cmpTxt ? \"\\n\" + cmpTxt : \"\") + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (pv ? \"\\n\" + pv : \"\"));",
             "      U.tip.setPosition(Math.min(mx + 18, ox + W - U.tip.getWidth() - 12), Math.min(my + 18, oy + H - U.tip.getHeight() - 12));",
             "      if (!U.dibTip) { U.dibTip = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U.dibTip.setLayer(\"Interfaz\"); U.dibTip.setZOrder(1009); }",
             "      const T = U.dibTip; // segundo lienzo por encima de los iconos, solo para el fondo de la ficha",
@@ -53298,10 +54605,11 @@
             "    inst.getChild(\"Estado\").getChild(\"Cargador\").setNumber(A.getChild(\"Cargador\").getAsNumber());",
             "  }",
             "  // Stats del arma con sus accesorios (lsInv.statsArma): los eventos leen Expedicion.ArmaActual.Stats.<Campo>.",
-            "  const firmaArma = uidActual + \"|\" + (inst ? JSON.stringify(inst.getChild(\"Estado\").getChild(\"Piezas\").toJSObject()) : \"\");",
+            "  const modsArma = game.lsRobot ? game.lsRobot.modulos(E).arma : null;",
+            "  const firmaArma = uidActual + \"|\" + (inst ? JSON.stringify(inst.getChild(\"Estado\").getChild(\"Piezas\").toJSObject()) : \"\") + \"|\" + JSON.stringify(modsArma);",
             "  if (firmaArma !== runtimeScene.lsFirmaArma) {",
             "    runtimeScene.lsFirmaArma = firmaArma;",
-            "    const st = L.statsArma(inst ? inst.toJSObject() : null);",
+            "    const st = L.statsArma(inst ? inst.toJSObject() : null, modsArma);",
             "    A.getChild(\"Stats\").fromJSObject(st);",
             "    if (st.CapacidadCargador && A.getChild(\"Cargador\").getAsNumber() > st.CapacidadCargador) A.getChild(\"Cargador\").setNumber(st.CapacidadCargador);",
             "  }",
@@ -53675,11 +54983,11 @@
             "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
             "(function (runtimeScene) {",
             "  const game = runtimeScene.getGame();",
-            "  if (game.lsInv && game.lsInv.version === 8) return;",
+            "  if (game.lsInv && game.lsInv.version === 9) return;",
             "  const G = function () { return game.getVariables(); };",
             "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
             "  const L = {",
-            "    version: 8,",
+            "    version: 9,",
             "    uid: function () {",
             "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
             "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -53808,7 +55116,8 @@
             "    },",
             "    armaId: function (inst) { const d = inst && L.def(inst.ItemId); return d && d.Tipo === \"arma\" ? d.ArmaId : \"\"; },",
             "    // Stats del arma = DatosGame.Armas.<ArmaId> con los accesorios puestos (Mult multiplica, Suma suma).",
-            "    statsArma: function (inst) {",
+            "    // mods (opcional, de lsRobot.modulos().arma): { Mult: {Stat: x}, Suma: {Stat: +} } de las piezas del robot (brazos), encima de los accesorios.",
+            "    statsArma: function (inst, mods) {",
             "      const id = L.armaId(inst), armas = G().get(\"DatosGame\").getChild(\"Armas\");",
             "      if (!id || !armas.hasChild(id)) return {};",
             "      const s = armas.getChild(id).toJSObject(), piezas = (inst.Estado && inst.Estado.Piezas) || {};",
@@ -53818,6 +55127,10 @@
             "        Object.keys(d.Mult || {}).forEach(function (k) { if (typeof s[k] === \"number\") s[k] *= d.Mult[k]; });",
             "        Object.keys(d.Suma || {}).forEach(function (k) { if (typeof s[k] === \"number\") s[k] += d.Suma[k]; });",
             "      });",
+            "      if (mods) {",
+            "        Object.keys(mods.Mult || {}).forEach(function (k) { if (typeof s[k] === \"number\") s[k] *= mods.Mult[k]; });",
+            "        Object.keys(mods.Suma || {}).forEach(function (k) { if (typeof s[k] === \"number\") s[k] += mods.Suma[k]; });",
+            "      }",
             "      s.Spread = Math.max(0, s.Spread || 0);",
             "      s.CapacidadCargador = Math.max(1, Math.round(s.CapacidadCargador || 1));",
             "      return s;",
@@ -53853,7 +55166,7 @@
             "    perfilDefecto: function () {",
             "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {},",
             "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
-            "        ExpedicionEnCurso: \"\", Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
+            "        ExpedicionEnCurso: \"\", Excedente: [], Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
             "    },",
             "    // Si el jugador no tiene ningun arma (equipo, mochila ni alijo) recibe el kit basico. Devuelve true si lo dio.",
             "    kitBasico: function (equipoVar, mochilaVar, alijoVar) {",
@@ -54780,7 +56093,7 @@
                     "        const nuevo = Math.min(tope, ES.getAsNumber() + Math.round(ce.Min + Math.random() * (ce.Max - ce.Min)));",
                     "        if (nuevo > ES.getAsNumber()) { L.aviso(runtimeScene, tx(\"Estructural\") + \" -\" + (nuevo - ES.getAsNumber()), 2); ES.setNumber(nuevo); }",
                     "      }",
-                    "      (cg.Estados || []).forEach(function (s) { if (Math.random() < s.Chance) aplicar(s.Id); });",
+                    "      const rs = R.modulos(E).resist; (cg.Estados || []).forEach(function (s) { if (Math.random() < s.Chance * (1 - (rs[s.Id] || 0))) aplicar(s.Id); });",
                     "    }",
                     "    A.setNumber(Math.min(A.getAsNumber(), R.maxima(E, ES.getAsNumber())));",
                     "    if (usando.getAsNumber() === 1) { parar(); L.aviso(runtimeScene, tx(\"Interrumpido\"), 1.5); }",
