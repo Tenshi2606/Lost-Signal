@@ -814,5 +814,10 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   der(...at('FiltroSellante')); assert.equal(cnt('Mochila','FiltroSellante'),0,'faltan 3 componentes');
   PF().getChild('Alijo').fromJSObject([]); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',3),'Alijo'); hub.lsInvUI.sucio=true; frame(hub,COM,UI);
   der(...at('FiltroSellante')); assert.equal(cnt('Mochila','FiltroSellante'),1,'fabrica el filtro'); assert.equal(PF().getChild('Creditos').getAsNumber(),85,'paga 15 cr'); assert.equal(cnt('Alijo','Componentes'),0);
+  // el material de la mochila (botin recien extraido) tambien cuenta; si no cabe el resultado no se gasta nada
+  PF().getChild('Alijo').fromJSObject([]); PF().getChild('Mochila').fromJSObject([]); Lib.meter(PF().getChild('Mochila'),Lib.nueva('Chatarra',2),'Mochila'); hub.lsInvUI.sucio=true; frame(hub,COM,UI);
+  der(...at('Cinta')); assert.equal(cnt('Mochila','Cinta'),2,'paga con la chatarra de la mochila'); assert.equal(cnt('Mochila','Chatarra'),0);
+  PF().getChild('Mochila').fromJSObject([]); const gr=Lib.grid('Mochila'); for(let k=0;k<gr.w*gr.h;k++) Lib.meter(PF().getChild('Mochila'),Lib.nueva('KitReparacion',1),'Mochila'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',2),'Alijo');
+  const antes=cnt('Alijo','Chatarra'); hub.lsInvUI.sucio=true; frame(hub,COM,UI); der(...at('Cinta')); assert.equal(cnt('Mochila','Cinta'),0,'mochila llena: no cabe'); assert.equal(cnt('Alijo','Chatarra'),antes,'y no se cobra');
   G('Perfil').fromJSObject(snap); hub.lsInvUI.sucio=true; }
 console.log('OK simulacion: barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

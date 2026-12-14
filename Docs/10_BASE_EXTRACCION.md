@@ -176,3 +176,6 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `DatosGame.Recetas.<Id>` (Resultado, Cantidad, Coste con `Creditos` opcional, Banco, Requiere) y vendedor `Fabricador` (Banco de trabajo, instancia en el Santuario x448). `lsComercio` v3: `stock` añade a su `Vende` las recetas de ese banco; comprar = fabricar (mismo pago, mismo inventario, sin tiempos). Reparación aparte (no hay durabilidad de armas).
 - Recetas: Cinta x2, Batería, Kit de reparación, Munición 9mm x15, Chaleco ligero, Filtro sellante.
 - Validador: `val/datos.py` comprueba resultado, materiales, banco y Requiere. Sim: fabricar, falta de materiales y de créditos. Script `Herramientas/fases/fase36_fabricacion.py`.
+
+## Fase 37 (14-dic-2026): parpadeo de tiles
+- `Sis_Mundo_Comun/Sis_Mundo_Transparencias`: el fundido de `Traspasables` (100) y `Decoraciones` (50) restauraba la opacidad en cuanto la colisión se perdía un fotograma; en el borde de un tile se relanzaba el tween sin parar. Ahora un temporizador (`TranspParedes`/`TranspDeco`) se reinicia mientras hay colisión y se restaura a 255 tras 0,25 s sin ella. Script `Herramientas/fases/fase37_transparencias.py`. Análisis y matriz: `Docs/15_MATRIZ_INTEGRACION.md`.

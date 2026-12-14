@@ -52534,6 +52534,34 @@
                         "",
                         ""
                       ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "ResetTimer"
+                      },
+                      "parameters": [
+                        "",
+                        "\"TranspParedes\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "CollisionNP"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Traspasables",
+                        "10",
+                        "",
+                        ""
+                      ]
                     },
                     {
                       "type": {
@@ -52574,6 +52602,17 @@
                         "10",
                         "",
                         ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "CompareTimer"
+                      },
+                      "parameters": [
+                        "",
+                        "\"TranspParedes\"",
+                        ">=",
+                        "0.25"
                       ]
                     },
                     {
@@ -52640,6 +52679,34 @@
                         "",
                         ""
                       ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "ResetTimer"
+                      },
+                      "parameters": [
+                        "",
+                        "\"TranspDeco\""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "CollisionNP"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Decoraciones",
+                        "10",
+                        "",
+                        ""
+                      ]
                     },
                     {
                       "type": {
@@ -52680,6 +52747,17 @@
                         "10",
                         "",
                         ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "CompareTimer"
+                      },
+                      "parameters": [
+                        "",
+                        "\"TranspDeco\"",
+                        ">=",
+                        "0.25"
                       ]
                     },
                     {

@@ -60,3 +60,9 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 1 | En el Santuario ve al Banco de trabajo (x448, junto al Encargado) y pulsa F. | Se abre su tienda con 6 recetas; el precio es materiales (+ créditos en 2). | Posición: instancia `Vendedor` con Id `Fabricador`. |
 | 2 | Con 2 chatarra en el alijo, clic derecho en Cinta. | Salen 2 cintas a la mochila y se gasta la chatarra. | |
 | 3 | Intenta el Chaleco ligero sin materiales. | "Te falta dinero o material"; no se gasta nada. | |
+
+## Fase 37: parpadeo de tiles
+| # | Pasos | Esperado | Si falla |
+|---|---|---|---|
+| 1 | En la Gasolinera, camina pegado a paredes y árboles (tiles de `Traspasables`) y a la decoración. | La capa se funde suave al entrar y vuelve 0,25 s después de salir; sin parpadeo en el borde. | Desactiva el grupo "Z Indez ..." en `Sis_Mundo_Comun` para aislar; luego prueba `antialiasingMode` (ver `Docs/15`). |
+| 2 | Quédate quieto cerca de luces. | Los tiles no parpadean. | Apaga la capa `Lighting` para comprobar si son las luces. |
