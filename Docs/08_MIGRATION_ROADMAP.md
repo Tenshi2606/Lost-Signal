@@ -7,7 +7,8 @@
 ## Estado (14-dic-2026)
 Hecho: **0.1** (ADR-017), **0.2** (`.gitignore`: `*.autosave`, `__pycache__`), **0.3** (CLAUDE.md al día), **1.1** parcial: fases 26-30 probadas en GDevelop por el usuario (`Docs/12`); **2.1** (ADR-020, fase 31, `val/librerias.py`), **3.3** (ADR-021: `nuevo_mapa.py` no rehace mapas existentes). ADR-017..023 aceptadas.
 Pendiente que depende del usuario/motor: **1.2** línea base con el profiler (sin ella no se optimiza: 2.5), confirmar el alcance de la alfa (`Docs/14_ALCANCE_ALFA.md`, ADR-023).
-**Siguientes bloques (orden):** B2 = 3.1 validador cruzado `val/datos.py` → B3 = 3.4 encuentros como datos → B4 = 3.2 `nuevo_item.py`/`nuevo_arma.py` → (alcance alfa confirmado) B5 = 4.1 progresión mínima → B6 = 4.2 misiones mínimas → B7 = 4.3 fabricación mínima. Cada bloque: un PR, con objetivo, contratos, criterios, validaciones, riesgos y estado de pruebas.
+Hecho también: **B2 = 3.1** `val/datos.py` (ids cruzados de items, armas, munición, accesorios, piezas, loot, contenedores, vendedores, enemigos, jefes, mapas, estados, sonidos, iconos y huecos; probado con datos rotos a propósito).
+**Siguientes bloques (orden):** B3 = 3.4 encuentros como datos → B4 = 3.2 `nuevo_item.py`/`nuevo_arma.py` → (alcance alfa confirmado) B5 = 4.1 progresión mínima → B6 = 4.2 misiones mínimas → B7 = 4.3 fabricación mínima. Cada bloque: un PR, con objetivo, contratos, criterios, validaciones, riesgos y estado de pruebas.
 
 ## Roadmap por etapas
 

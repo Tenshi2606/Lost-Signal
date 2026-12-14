@@ -32,7 +32,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Quiero añadir… | Dónde | Lo usa |
 |---|---|---|
 | Objeto (item) | `DatosGame.Items.<Id>` (Tipo: arma, municion, reparacion, pieza, material, valor…) | `lsInv` (Sis_Objetos) |
-| Botín | `DatosGame.TablasLoot.<Tabla>.Entradas` | contenedores y enemigos |
+| Botín | `DatosGame.TablasLoot.<Tabla>.Entradas` (`ItemId: ""` = entrada "nada"). Comprobar ids con `val/datos.py` | contenedores y enemigos |
 | Tipo de contenedor | `DatosGame.Contenedores.<Tipo>` | Sis_Contenedores |
 | Enemigo | `python Herramientas/nuevo_enemigo.py` (variante de uno existente: objeto + grupo + Cuerpo + datos; `Basico.Color`/`Escala`). Para otro dibujo, cambiar sus animaciones en GDevelop. Comprobar con `Herramientas/val/enemigos.py` | `lsEnemigos`, ia_enemigos |
 | Vendedor | `DatosGame.Vendedores.<Id>` (Nombre, Color, Compra, FactorCompra, Ancho/Alto, Vende) + instancia de `Vendedor` (Santuario) con variable `Id` | `lsComercio` (Sis_Comercio), inventario |
@@ -72,7 +72,7 @@ Reglas:
 - El dinero es `Perfil.Creditos` (se guarda). Las compras pueden costar material (`Coste`): sale del alijo y luego de la mochila.
 - Lo que se guarda solo está en `Perfil`; la run en `Expedicion`; `DatosGame` no se escribe en juego.
 - Recoger del suelo: F, o clic/toque encima (`Input.Tocar/TocarX/TocarY` de controles_tactiles.js); efecto `Outline` "Contorno" en ItemRecolectable con el ratón encima.
-- Pruebas tras cada cambio (desde la raíz): `node Herramientas/val/sim.js Lost_Signal_Extraction.json` y `python3 -I Herramientas/val/{mapa,enemigos,librerias}.py Lost_Signal_Extraction.json`. Son pruebas sin motor: lo que dependa del motor se prueba en GDevelop (`Docs/12`).
+- Pruebas tras cada cambio (desde la raíz): `node Herramientas/val/sim.js Lost_Signal_Extraction.json` y `python3 -I Herramientas/val/{mapa,enemigos,librerias,datos}.py Lost_Signal_Extraction.json`. Son pruebas sin motor: lo que dependa del motor se prueba en GDevelop (`Docs/12`).
 
 ## 3. Reglas obligatorias de desarrollo
 

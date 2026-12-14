@@ -1,0 +1,99 @@
+"""Validador cruzado de DatosGame (roadmap 3.1): ids rotos entre objetos, armas, municion, accesorios, piezas, loot,
+contenedores, vendedores, enemigos, jefes, mapas, estados, transiciones, sonidos, iconos y huecos de equipo.
+Uso: python3 -I Herramientas/val/datos.py Lost_Signal_Extraction.json   (sale con 1 si hay errores; los avisos no fallan)"""
+import json, sys
+p = json.load(open(sys.argv[1], encoding="utf-8"))
+def py(v):
+    t = v.get("type")
+    if t == "structure": return {c["name"]: py(c) for c in v.get("children", [])}
+    if t == "array": return [py(c) for c in v.get("children", [])]
+    return v.get("value")
+D = py(next(v for v in p["variables"] if v["name"] == "DatosGame"))
+errores, avisos = [], []
+def err(m): errores.append(m)
+I, A, EN, J = D["Items"], D["Armas"], D["Enemigos"], D["Jugador"]
+TL, EST, CONT, RAN = D["TablasLoot"], D.get("Estados", {}), D["Contenedores"], D.get("Ranuras", {})
+TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave"}
+escenas = {l["name"] for l in p["layouts"]}
+objetos = {o["name"] for o in p["objects"]} | {o["name"] for l in p["layouts"] for o in l["objects"]}
+recursos = {r["name"] for r in p["resources"]["resources"]}
+icono = next((o for o in p["objects"] if o["name"] == "UI_Inv_Icono"), None)
+anim_icono = {a["name"] for a in (icono or {}).get("animations", [])}
+calibres = {a.get("Calibre") for a in A.values() if a.get("Calibre")}
+for k, d in I.items():
+    t = d.get("Tipo")
+    if t not in TIPOS: err(f"Items.{k}: Tipo desconocido '{t}'")
+    for c in ("Nombre", "Ancho", "Alto", "MaxPila", "Valor"):
+        if c not in d: err(f"Items.{k}: falta {c}")
+    if d.get("Ancho", 1) < 1 or d.get("Alto", 1) < 1 or d.get("MaxPila", 1) < 1: err(f"Items.{k}: Ancho/Alto/MaxPila < 1")
+    if d.get("Icono") and d["Icono"] not in anim_icono: err(f"Items.{k}: Icono '{d['Icono']}' no es animacion de UI_Inv_Icono")
+    if t == "arma" and d.get("ArmaId") not in A: err(f"Items.{k}: ArmaId '{d.get('ArmaId')}' no esta en Armas")
+    if t == "municion" and d.get("Calibre") not in calibres: avisos.append(f"Items.{k}: ningun arma usa el calibre '{d.get('Calibre')}'")
+    if t == "accesorio":
+        if d.get("Ranura") not in RAN: err(f"Items.{k}: Ranura '{d.get('Ranura')}' no esta en DatosGame.Ranuras")
+        for a in d.get("Armas") or []:
+            if a not in A: err(f"Items.{k}: Armas incluye '{a}' inexistente")
+    if t == "pieza" and d.get("Parte") not in J["Partes"]: err(f"Items.{k}: Parte '{d.get('Parte')}' no esta en Jugador.Partes")
+    if t == "mochila" and not (d.get("CapAncho", 0) > 0 and d.get("CapAlto", 0) > 0): err(f"Items.{k}: mochila sin CapAncho/CapAlto")
+    if t == "reparacion":
+        for e in d.get("Quita") or []:
+            if e not in EST: err(f"Items.{k}: Quita '{e}' no esta en Estados")
+    for e in ((d.get("Mod") or {}).get("Resist") or {}): 
+        if e not in EST: err(f"Items.{k}: Mod.Resist '{e}' no esta en Estados")
+for k, a in A.items():
+    if a.get("Calibre") and not any(d.get("Tipo") == "municion" and d.get("Calibre") == a["Calibre"] for d in I.values()): err(f"Armas.{k}: no hay municion de calibre {a['Calibre']}")
+    for r in a.get("Ranuras") or []:
+        if r not in RAN: err(f"Armas.{k}: ranura '{r}' no esta en Ranuras")
+    if not any(d.get("ArmaId") == k for d in I.values()): avisos.append(f"Armas.{k}: ningun objeto la usa (no se puede conseguir)")
+    s = (a.get("Feedback") or {}).get("Sonido")
+    if s and s not in recursos: err(f"Armas.{k}: Feedback.Sonido '{s}' no es un recurso")
+for k, t in TL.items():
+    for e in t.get("Entradas", []):
+        if e.get("ItemId") == "": continue  # entrada "nada" (con su Peso)
+        if e.get("ItemId") not in I: err(f"TablasLoot.{k}: ItemId '{e.get('ItemId')}' inexistente")
+        if e.get("Min", 1) > e.get("Max", 1) or e.get("Peso", 1) <= 0: err(f"TablasLoot.{k}: {e.get('ItemId')} Min>Max o Peso<=0")
+usadas = set()
+def tabla(origen, n):
+    usadas.add(n)
+    if n and n not in TL: err(f"{origen}: TablaLoot '{n}' no esta en TablasLoot")
+for k, c in CONT.items(): tabla(f"Contenedores.{k}", c.get("TablaLoot"))
+for k, e in EN.items():
+    if k not in objetos: err(f"Enemigos.{k}: no existe el objeto {k}")
+    tabla(f"Enemigos.{k}", (e.get("Basico") or {}).get("TablaLoot"))
+    for s in ((e.get("Dano") or {}).get("Estados") or []):
+        if s.get("Id") not in EST: err(f"Enemigos.{k}: Dano.Estados '{s.get('Id')}' no esta en Estados")
+for k, j in D.get("Jefes", {}).items():
+    if j.get("Objeto") not in EN: err(f"Jefes.{k}: Objeto '{j.get('Objeto')}' no esta en Enemigos")
+    tabla(f"Jefes.{k}", j.get("TablaLoot"))
+for k, m in D["Mapas"].items():
+    if m.get("Escena") not in escenas: err(f"Mapas.{k}: Escena '{m.get('Escena')}' no existe")
+    if m.get("Transicion") and m["Transicion"] not in D.get("Transiciones", {}): err(f"Mapas.{k}: Transicion '{m['Transicion']}' no existe")
+    for j in m.get("Jefes") or []:
+        if j.get("Jefe") not in D.get("Jefes", {}): err(f"Mapas.{k}: Jefe '{j.get('Jefe')}' no existe")
+for k, v in D.get("Vendedores", {}).items():
+    for t in v.get("Compra") or []:
+        if t not in TIPOS: err(f"Vendedores.{k}: Compra tipo '{t}' desconocido")
+    for e in v.get("Vende") or []:
+        if e.get("ItemId") not in I: err(f"Vendedores.{k}: vende '{e.get('ItemId')}' inexistente")
+        for m in (e.get("Coste") or {}):
+            if m not in I: err(f"Vendedores.{k}: Coste '{m}' inexistente")
+for k, s in D.get("Sonidos", {}).items():
+    if s.get("Recurso") not in recursos: err(f"Sonidos.{k}: Recurso '{s.get('Recurso')}' no es un recurso del proyecto")
+for k, h in J["Equipo"].items():
+    if h.get("Acepta") not in TIPOS: err(f"Jugador.Equipo.{k}: Acepta '{h.get('Acepta')}' desconocido")
+    if h.get("Parte") and h["Parte"] not in J["Partes"]: err(f"Jugador.Equipo.{k}: Parte '{h['Parte']}' no esta en Partes")
+pos = [(h["Pos"]["Col"], h["Pos"]["Fila"]) for h in J["Equipo"].values() if h.get("Pos")]
+if len(pos) != len(set(pos)): err("Jugador.Equipo: dos huecos en la misma Pos")
+for t in (D["Config"].get("UsoRapido") or {}).get("Tipos") or []:
+    if t not in TIPOS: err(f"Config.UsoRapido.Tipos: '{t}' desconocido")
+kb = D["Config"].get("KitBasico") or {}
+for c in ("Arma", "Municion"):
+    if kb.get(c) and kb[c] not in I: err(f"Config.KitBasico.{c}: '{kb[c]}' inexistente")
+for k in TL:
+    if k not in usadas: avisos.append(f"TablasLoot.{k}: ninguna fuente la usa")
+for k, d in I.items():
+    fuentes = any(e.get("ItemId") == k for t in TL.values() for e in t.get("Entradas", [])) or any(e.get("ItemId") == k for v in D.get("Vendedores", {}).values() for e in v.get("Vende") or []) or k in kb.values()
+    if not fuentes: avisos.append(f"Items.{k}: no sale en loot ni tiendas (no se puede conseguir)")
+print("\n".join("AVISO " + a for a in avisos))
+print("\n".join(errores) if errores else "SIN ERRORES (%d avisos)" % len(avisos))
+sys.exit(1 if errores else 0)
