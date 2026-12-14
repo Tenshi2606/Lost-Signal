@@ -167,3 +167,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Ganchos (sin lógica por misión): Matar en `lsMapa` (muerte registrada), Interactuar en `abrir` de Sis_Contenedores, Explorar en un bloque nuevo de Sis_Expedicion (`lsMisiones.tick`), consolidar en `terminar("Extraido")`, F en Sis_Comercio (vendedor con `Misiones`), línea de HUD en Sis_UI_HUD.
 - Validador: `val/datos.py` comprueba misiones (tipos, enemigos, ítems, mapas, zonas y cajas existentes en la escena, recompensas, `Requiere` = mejoras). Script `Herramientas/fases/fase34_misiones.py`.
 - La simulación tiene una intermitencia previa (~1 de 30 ejecuciones, también en main): `andando no te oye` en la prueba de ruido.
+
+## Fase 35 (14-dic-2026): HUD ordenado
+- Solo posiciones, sin JS ni eventos. Abajo-izquierda: texto de vida, barra de vida 260x20 (`Config.HUDVida` X36 Y668), armadura fina debajo y stamina (`UI_BarraStamina` en el layout `UI_HUD`, x36 y698, 140 ancho). Abajo-centro: uso rápido (`Config.UsoRapido` X554 Y630). Arriba-izquierda: medidor de ruido (`Config.Ruido.Medidor` X24 Y36). Arriba-derecha: misiones. Abajo-derecha: arma.
+- Script `Herramientas/fases/fase35_hud.py`. Sin probar en el motor: solo se ve en GDevelop (`Docs/12`).
