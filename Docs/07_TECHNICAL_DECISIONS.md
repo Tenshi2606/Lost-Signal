@@ -160,7 +160,7 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 ## ADR-023 — Alcance de misiones, progresión permanente y fabricación para la alfa
 - **Contexto:** los tres sistemas no existen (MISSING). Son decisiones de diseño, no técnicas.
 - **Recomendación:** definir primero el mínimo para la alfa y diseñarlo como datos (`DatosGame.Misiones`, `Recetas`, `Perfil.Progreso`) con una librería por dominio. El usuario debe decidir qué entra en la alfa (ver `08`, Etapa 4).
-- **Estado:** aceptada en principio (14-dic-2026): alcance mínimo funcional para misiones, progresión y fabricación. El alcance concreto de la alfa se fija en `Docs/14_ALCANCE_ALFA.md` (pendiente de que el usuario lo confirme).
+- **Estado:** aceptada en principio (14-dic-2026): alcance mínimo funcional para misiones, progresión y fabricación. El alcance concreto de la alfa se fija en `Docs/14_ALCANCE_ALFA.md` (aprobado el 14-dic-2026 con ajustes).
 
 ## ADR-024 — Corrección de la persistencia de enemigos y de las pruebas sin motor (aceptado, 14-dic-2026)
 - **Contexto:** enemigos muertos reaparecían al volver de otro mapa (causa: borrado mientras se recorre la lista viva de `getObjects`, ver `10`, fase 26). El simulador lo ocultaba porque devolvía una copia filtrada.

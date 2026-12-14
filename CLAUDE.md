@@ -31,7 +31,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 
 | Quiero añadir… | Dónde | Lo usa |
 |---|---|---|
-| Objeto (item) | `DatosGame.Items.<Id>` (Tipo: arma, municion, reparacion, pieza, material, valor…) | `lsInv` (Sis_Objetos) |
+| Objeto (item) | `python3 Herramientas/nuevo_item.py` (copia uno del mismo tipo; `--loot Tabla=Peso`) o `DatosGame.Items.<Id>` a mano (Tipo: arma, municion, reparacion, pieza, material, valor…) | `lsInv` (Sis_Objetos) |
 | Botín | `DatosGame.TablasLoot.<Tabla>.Entradas` (`ItemId: ""` = entrada "nada"). Comprobar ids con `val/datos.py` | contenedores y enemigos |
 | Tipo de contenedor | `DatosGame.Contenedores.<Tipo>` | Sis_Contenedores |
 | Enemigo | `python Herramientas/nuevo_enemigo.py` (variante de uno existente: objeto + grupo + Cuerpo + datos; `Basico.Color`/`Escala`). Para otro dibujo, cambiar sus animaciones en GDevelop. Comprobar con `Herramientas/val/enemigos.py` | `lsEnemigos`, ia_enemigos |
@@ -51,6 +51,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Cuerpo de un enemigo nuevo | animación con el nombre del enemigo en el objeto `Cuerpo` (último fotograma de su `death`) | loot_enemigos.js |
 | Ruido | `DatosGame.Config.Ruido` (andar, correr, sigilo, buscar, decae, medidor), `DatosGame.Armas.<X>.Ruido`, `Enemigos.<X>.Deteccion.Oido/Cerca` | ruido.js, ia_enemigos |
 | Accesorio de arma | `DatosGame.Items.<Id>` con `Tipo: "accesorio"`, `Ranura`, `Armas` ([] = todas), `Mult{Stat: x}`, `Suma{Stat: +}`. Ranuras de cada arma: `DatosGame.Armas.<X>.Ranuras`; nombres: `DatosGame.Ranuras` | `lsInv.statsArma`, inventario |
+| Arma nueva | `python3 Herramientas/nuevo_arma.py` (crea `Armas.<Id>` + `Items.Arma_<Id>` copiando otra; las armas son solo datos) | Sis_Armas, `lsInv` |
 | Stat de arma nuevo | campo en `DatosGame.Armas.<X>` y leerlo en eventos como `Expedicion.ArmaActual.Stats.<Campo>` (ya incluye accesorios) | Sis_Armas |
 | Jefe | `DatosGame.Jefes.<Id>` (Objeto = enemigo base, Vida/Dano multiplican, Escala, Color, TablaLoot, Nombre, Fases[{Umbral, Velocidad, Dano, Cadencia}]) + `DatosGame.Mapas.<Mapa>.Jefes` [{Jefe, Chance 0-1, X, Y}] | jefes.js |
 | Mochila | `DatosGame.Items.<Id>` con `Tipo: "mochila"`, `CapAncho`/`CapAlto` (sin mochila: `Config.Inventario.Mochila` 4x3) | `lsInv.grid("Mochila")`, inventario |

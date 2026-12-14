@@ -9,6 +9,7 @@ Hecho: **0.1** (ADR-017), **0.2** (`.gitignore`: `*.autosave`, `__pycache__`), *
 Pendiente que depende del usuario/motor: **1.2** línea base con el profiler (sin ella no se optimiza: 2.5), confirmar el alcance de la alfa (`Docs/14_ALCANCE_ALFA.md`, ADR-023).
 Hecho también: **B2 = 3.1** `val/datos.py` (ids cruzados de items, armas, munición, accesorios, piezas, loot, contenedores, vendedores, enemigos, jefes, mapas, estados, sonidos, iconos y huecos; probado con datos rotos a propósito).
 Hecho: **B3 = 3.4** (fase 32) `DatosGame.Encuentros` + `ZonaTrigger.Encuentro`; sin chance ni jefe (los jefes ya van por `Mapas.<Id>.Jefes`). Sin probar en GDevelop.
+Hecho: **B4 = 3.2** `nuevo_item.py` / `nuevo_arma.py` (copian uno existente, no sobrescriben, rechazan erratas, guardan solo si `val/datos.py` pasa; opción `--loot`).
 **Siguientes bloques (orden):** B4 = 3.2 `nuevo_item.py`/`nuevo_arma.py` → (alcance alfa confirmado) B5 = 4.1 progresión mínima → B6 = 4.2 misiones mínimas → B7 = 4.3 fabricación mínima. Cada bloque: un PR, con objetivo, contratos, criterios, validaciones, riesgos y estado de pruebas.
 
 ## Roadmap por etapas
