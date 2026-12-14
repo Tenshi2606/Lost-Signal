@@ -13,7 +13,8 @@ errores, avisos = [], []
 def err(m): errores.append(m)
 I, A, EN, J = D["Items"], D["Armas"], D["Enemigos"], D["Jugador"]
 TL, EST, CONT, RAN = D["TablasLoot"], D.get("Estados", {}), D["Contenedores"], D.get("Ranuras", {})
-TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave"}
+TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave", "mejora"}
+EFECTOS = {"AlijoFilas", "Descuento", "ExtraccionRapida"}  # Efecto de las mejoras (lsProgreso)
 escenas = {l["name"] for l in p["layouts"]}
 objetos = {o["name"] for o in p["objects"]} | {o["name"] for l in p["layouts"] for o in l["objects"]}
 recursos = {r["name"] for r in p["resources"]["resources"]}
@@ -33,6 +34,10 @@ for k, d in I.items():
         if d.get("Ranura") not in RAN: err(f"Items.{k}: Ranura '{d.get('Ranura')}' no esta en DatosGame.Ranuras")
         for a in d.get("Armas") or []:
             if a not in A: err(f"Items.{k}: Armas incluye '{a}' inexistente")
+    if t == "mejora":
+        for ef, n in (d.get("Efecto") or {}).items():
+            if ef not in EFECTOS: err(f"Items.{k}: Efecto '{ef}' desconocido (lsProgreso: {sorted(EFECTOS)})")
+            elif not isinstance(n, (int, float)) or n <= 0: err(f"Items.{k}: Efecto.{ef} debe ser > 0")
     if t == "pieza" and d.get("Parte") not in J["Partes"]: err(f"Items.{k}: Parte '{d.get('Parte')}' no esta en Jugador.Partes")
     if t == "mochila" and not (d.get("CapAncho", 0) > 0 and d.get("CapAlto", 0) > 0): err(f"Items.{k}: mochila sin CapAncho/CapAlto")
     if t == "reparacion":
@@ -78,6 +83,8 @@ for k, j in D.get("Jefes", {}).items():
 for k, m in D["Mapas"].items():
     if m.get("Escena") not in escenas: err(f"Mapas.{k}: Escena '{m.get('Escena')}' no existe")
     if m.get("Transicion") and m["Transicion"] not in D.get("Transiciones", {}): err(f"Mapas.{k}: Transicion '{m['Transicion']}' no existe")
+    for r in m.get("Requiere") or []:
+        if I.get(r, {}).get("Tipo") != "mejora": err(f"Mapas.{k}: Requiere '{r}' no es una mejora")
     for j in m.get("Jefes") or []:
         if j.get("Jefe") not in D.get("Jefes", {}): err(f"Mapas.{k}: Jefe '{j.get('Jefe')}' no existe")
 for k, v in D.get("Vendedores", {}).items():
@@ -85,6 +92,8 @@ for k, v in D.get("Vendedores", {}).items():
         if t not in TIPOS: err(f"Vendedores.{k}: Compra tipo '{t}' desconocido")
     for e in v.get("Vende") or []:
         if e.get("ItemId") not in I: err(f"Vendedores.{k}: vende '{e.get('ItemId')}' inexistente")
+        for r in e.get("Requiere") or []:
+            if I.get(r, {}).get("Tipo") != "mejora": err(f"Vendedores.{k}: Requiere '{r}' no es una mejora")
         for m in (e.get("Coste") or {}):
             if m not in I: err(f"Vendedores.{k}: Coste '{m}' inexistente")
 for k, s in D.get("Sonidos", {}).items():

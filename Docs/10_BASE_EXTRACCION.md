@@ -151,3 +151,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 - Causa de lo visto en la prueba del usuario (hecho comprobado en su PC): GDevelop abría `Lost_Signal_Extraction.json` de `main` (sha `1ee10ea1…`, fase 25), sin las fases 26-29; ahí sigue el fallo de la lista viva (fase 26) que revive enemigos.
 - Añadido: `lsMapa` v4 con `log` (`[Persist]`, solo con `ConfigGame.Debug.Mapa = 1`) en seguir/omitir/muerte/zona/volcar; `volcar` registra en `Muertos` a los que mueren en el mismo fotograma del portal.
+
+
+## Fase 33 (14-dic-2026, B5): progresión mínima
+
+- `lsProgreso` v1 (Sis_Objetos, 3er bloque). Mejoras = Items `Tipo "mejora"` con `Efecto`; vendedor **Ingeniero** (Santuario, instancia nueva en x=672). Guardado en `Perfil.Progreso.Mejoras` (aditivo; el cargador lo lee antes del alijo porque `lsInv.grid("Alijo")` suma las filas de las mejoras; `lsInv` v10).
+- `lsComercio` v2: `stock` aplica el descuento, oculta mercancía con `Requiere` sin cumplir y mejoras ya compradas. `Sis_Inventario.comprar`: una mejora se instala (no pasa por la mochila) y se refresca el stock.
+- Portales: `DatosGame.Mapas.<Id>.Requiere`; la Mina requiere `Mejora_AccesoMina` (cambia el juego actual: la Mina queda cerrada hasta comprarlo). Extracción: tiempo × (1 − `extraccionRapida`).
+- Validador: `val/datos.py` conoce el Tipo `mejora` y sus `Efecto`, y comprueba `Requiere` de mapas y ventas. Script `Herramientas/fases/fase33_progresion.py`.

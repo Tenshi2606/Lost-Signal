@@ -16725,6 +16725,12 @@
                       "type": "string",
                       "value": "120;96;70",
                       "persistentUuid": "8ebfd9d0-531a-469e-babd-72cea9ef3906"
+                    },
+                    {
+                      "name": "mejora",
+                      "type": "string",
+                      "value": "70;110;120",
+                      "persistentUuid": "a91fdbbb-b015-4918-88b4-25e8f5cbbb40"
                     }
                   ]
                 },
@@ -17667,6 +17673,32 @@
                 }
               ],
               "persistentUuid": "38a540f9-43ba-4070-a847-2711ff501df6"
+            },
+            {
+              "name": "Progreso",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "AlijoFilasMax",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "1e0ff31b-e372-4567-895e-59a076decc40"
+                },
+                {
+                  "name": "DescuentoMax",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "84c2175c-b69c-42f1-a05f-59b5264df48a"
+                },
+                {
+                  "name": "ExtraccionMax",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "55d23185-2268-404f-ba6b-5a8f4a7d8e4c"
+                }
+              ],
+              "persistentUuid": "2aa83a34-d3fc-42f4-aa70-ab48876f4e51"
             }
           ]
         },
@@ -23586,6 +23618,592 @@
                 }
               ],
               "persistentUuid": "83ed8b78-da23-46e8-b6b9-de932f9ee3ea"
+            },
+            {
+              "name": "Mejora_Alijo1",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "dbeb6e88-a880-463f-9937-eccb01ce82a5"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "d2939680-ea45-44cb-b078-912046e3b892"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9bf7b7fb-a7d9-42b2-b491-da1d82c318d3"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "fc9a4054-e0f6-4afb-8dd1-2e9bfa936dc3"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "35001ed6-e269-4f2c-a324-6d70700408ee"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Alijo I",
+                  "persistentUuid": "cfdaac36-8574-41d4-9de7-efafe6c9f394"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "+2 filas en el alijo del Santuario.",
+                  "persistentUuid": "92cb4ad6-9b78-4dae-80b5-a8df6f1f8186"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "b44ce60d-e60d-4d3e-8e18-f35fc875f97a"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "f54193f5-e365-4a02-af3e-f4872bb35652"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Alijo ampliado I",
+                  "persistentUuid": "7af9880c-9c31-426f-bc85-4d19d8a091bf"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "84ec5b2e-2f92-44fe-b77a-b9fbb3e62d0c"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "mejora",
+                  "persistentUuid": "7ffc6ea1-5c13-4491-977d-0fe2a44afe56"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "faf9856d-db58-46d2-9a0d-c34b092ac929"
+                },
+                {
+                  "name": "Efecto",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "AlijoFilas",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "06f6d386-1e58-4281-9f5f-53fed836b5fa"
+                    }
+                  ],
+                  "persistentUuid": "2477ac44-1fbb-409c-9aeb-9fd85e25a43f"
+                }
+              ],
+              "persistentUuid": "6b250f05-db04-49ab-ad83-9e7f2acc088a"
+            },
+            {
+              "name": "Mejora_Alijo2",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "b2d5ade0-2280-435b-958d-d0e10f054046"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "ccd20d9c-593b-491e-ae13-7e3871a5bcf4"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "323ce9a1-73ba-4abd-86be-83e6c2a0c30e"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "e799e1e9-a7cc-4e46-8ed4-ad91519fac94"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "8e1c2485-3240-493f-933e-d44f80a195d9"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Alijo II",
+                  "persistentUuid": "e10da4fe-e170-49c5-a946-8739d65b531a"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "+1 fila en el alijo (maximo +3 en total).",
+                  "persistentUuid": "ad1cbd1e-c410-4b09-bb84-afba10448ed0"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "f3fdea17-e75b-41de-963f-dee571e91b00"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "a72cf319-864f-4250-b488-1bb221dd9aa1"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Alijo ampliado II",
+                  "persistentUuid": "2d04c25e-807a-4721-bec8-eb34674dc5a4"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "d4a31d83-2043-4d0d-9ff5-34da9488ac2b"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "mejora",
+                  "persistentUuid": "ffbc5eb0-4e8b-40f7-8dbc-72681a5b6bf4"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "63b9e254-85f0-4093-b945-e4b18c4131de"
+                },
+                {
+                  "name": "Efecto",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "AlijoFilas",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "400a5cf9-8562-4c2c-928f-875ce4db3176"
+                    }
+                  ],
+                  "persistentUuid": "dd8978cb-b887-487e-9c43-b3595bebab20"
+                }
+              ],
+              "persistentUuid": "f95171a8-fafc-4404-a765-3e3c2bb79581"
+            },
+            {
+              "name": "Mejora_Descuento",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "74626aa8-5d7a-4cdf-8cbd-3f51b96fd767"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "da66b628-4f18-4deb-9715-f24c7378b79c"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "b5dedb30-9422-4378-93c6-acfac0b11476"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "e1b1de18-1ddf-4351-b42a-09358ebf4766"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "09d97abd-416a-411f-96b4-eb5ad92ffd3f"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Contrato",
+                  "persistentUuid": "29d718f5-0c99-4e4b-9d88-bedb212c4718"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "-10% en los precios de todos los vendedores.",
+                  "persistentUuid": "d8d2e950-f759-4892-8595-4bebb38c45ee"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "e826d23c-2071-47f9-b1f1-0db63c97eae9"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "bc02c63a-054b-4f58-9494-066c94b0b4da"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Contrato de proveedores",
+                  "persistentUuid": "16527f30-b5dd-4229-b532-141d12ddab30"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "e1a202e0-2d02-4983-b5a1-12becd631656"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "mejora",
+                  "persistentUuid": "882eb6a4-d916-468d-8886-750a054bb252"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ed252c82-8097-4a59-a4fa-e5f4b3d9f08b"
+                },
+                {
+                  "name": "Efecto",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Descuento",
+                      "type": "number",
+                      "value": 0.1,
+                      "persistentUuid": "c89c42c6-3ab8-4c11-a751-6588c3d4eb81"
+                    }
+                  ],
+                  "persistentUuid": "73d5eb85-fe75-4e60-aed0-1e4b9dfe2f7e"
+                }
+              ],
+              "persistentUuid": "900d5cae-efa5-463d-ba4e-730a404cb5ce"
+            },
+            {
+              "name": "Mejora_Extractor",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "9a515a14-a192-423b-85b6-f3dc0d77817f"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "1dacf810-3b77-4042-87a7-7c517b42a2f7"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "d5c5e6f9-0139-45fd-a0d0-b0aa5c990c16"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "0f50ea40-2c8a-486a-b403-0a8435495326"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "114710b5-e86b-4dbd-9aa3-109ed8125a06"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Baliza",
+                  "persistentUuid": "4ae538e1-d0c5-4631-8ff7-535ec06526c6"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "-25% del tiempo de extraccion en todos los mapas.",
+                  "persistentUuid": "a1a4cf5d-5703-4091-be49-d24278cba17b"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "df93e9ec-d1e7-4471-b67a-84911936955b"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "c356817a-f6f4-4edf-a572-783822a0323b"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Baliza de extraccion",
+                  "persistentUuid": "b4724504-7d7b-45c2-a7b9-85b360cf17cd"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "f86e10e3-8ff3-4ffd-abdf-b4780130bec1"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "mejora",
+                  "persistentUuid": "4e80f7ba-0409-43d1-bd59-f60e0c325ae4"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "d50ce2f9-d42b-4cea-926a-94ca19942a3a"
+                },
+                {
+                  "name": "Efecto",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "ExtraccionRapida",
+                      "type": "number",
+                      "value": 0.25,
+                      "persistentUuid": "16dcb11d-cfe9-473f-8957-b2e9c7a1cb6c"
+                    }
+                  ],
+                  "persistentUuid": "ba38ff07-64c2-471c-98e3-a77af8e3b4b7"
+                }
+              ],
+              "persistentUuid": "3250b6de-6c61-4863-a4e4-9f07b3cd5225"
+            },
+            {
+              "name": "Mejora_AccesoMina",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "2fe50e42-31eb-48ba-b889-4141e36d8c46"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "81cdd5cf-aca7-437c-8799-b11d4a8dd5c7"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ffc87b2a-a234-4997-9395-068c85e1055f"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "f61b7486-ce79-427d-a72d-1c06f4ee4dfb"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "6290e2eb-e638-45bb-8af5-fb59bdb06984"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Mina",
+                  "persistentUuid": "05e4b255-659a-4cca-bd01-2866f6a3ce6f"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Abre el paso a la Mina desde la Gasolinera.",
+                  "persistentUuid": "7e4d22dc-25bd-4c98-b86d-9e5867ef5286"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "f2aea2ed-7099-4f0f-8a73-158fca87dca7"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "3f07b342-ace1-4c07-b857-35b7d899efde"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Permiso de la Mina",
+                  "persistentUuid": "7ce3c358-1531-4e76-8f5e-373ef0fc1827"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "1e6c8106-b1c8-433c-b85e-23ec08317563"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "mejora",
+                  "persistentUuid": "b54f12a0-5fa1-4e68-8257-35491bd1e81f"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "7297af6d-9aab-4463-a5c3-062f2e2b60ba"
+                },
+                {
+                  "name": "Efecto",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [],
+                  "persistentUuid": "2a2ca1bb-a29f-4e3b-aa96-c545bc72e566"
+                }
+              ],
+              "persistentUuid": "e680b69e-2aa5-499f-acd1-96242cc12640"
+            },
+            {
+              "name": "Mejora_LicenciaArmero",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "4ae91ae8-0ba1-4638-ad32-0c3c8807a191"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "2f99bd28-3fb1-4c8d-8194-bd0f8e10c5ff"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "60620e2f-72cb-4bc4-af12-45a60fafb427"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "368fae49-b02f-415e-92dd-cb1de7273986"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "59ffe0ad-395e-4157-a9f7-4d41f852a143"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Licencia",
+                  "persistentUuid": "2bc249bf-dd22-40dc-8ebc-649399a7df52"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "El Armero empieza a vender la SB24.",
+                  "persistentUuid": "d654d2c9-755b-44ac-a515-9a26df8e196f"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "a267b077-d16e-47ea-8952-5da66db1197f"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "ef45c6cf-af40-49e2-aae6-4dcb3a049e62"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Licencia del Armero",
+                  "persistentUuid": "0401e49c-e1e9-4a2f-81a8-774e8d733d8e"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "90f1477a-ce8c-47ab-8c91-f649f0a8d120"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "mejora",
+                  "persistentUuid": "105ac4ec-7749-47f9-b1c2-1cfa498305b5"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ff82a169-8810-4c9c-a779-6af40dea4f72"
+                },
+                {
+                  "name": "Efecto",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [],
+                  "persistentUuid": "3e2966fb-ebaf-4020-8225-d22e40a6d9cc"
+                }
+              ],
+              "persistentUuid": "d0a5f019-67ca-4f06-9e95-cea550da4b68"
             }
           ]
         },
@@ -24518,6 +25136,19 @@
                   "type": "string",
                   "value": "Glitch",
                   "persistentUuid": "ae2db794-9a45-42f0-beb7-0e57c301d106"
+                },
+                {
+                  "name": "Requiere",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mejora_AccesoMina",
+                      "persistentUuid": "95f5ab01-d2dc-4159-890a-2e170bca9104"
+                    }
+                  ],
+                  "persistentUuid": "2218945c-9d49-41c0-a827-c5f4baad4c7b"
                 }
               ]
             }
@@ -27939,6 +28570,12 @@
                   "type": "string",
                   "value": "se enfurece!",
                   "persistentUuid": "ab38ad6c-5ae5-44d5-b7f4-b1dd3b139439"
+                },
+                {
+                  "name": "MapaBloqueado",
+                  "type": "string",
+                  "value": "Cerrado. Falta: {mejora}",
+                  "persistentUuid": "0f3a7a3c-9280-40c2-906c-f012162e5352"
                 }
               ]
             },
@@ -28464,6 +29101,12 @@
                   "type": "string",
                   "value": "Arrastra a su panel: vender   Desde su panel: comprar (paga creditos y material del alijo/mochila)   Clic derecho: rapido   Tab/Esc: cerrar",
                   "persistentUuid": "a98367c2-0e3d-48f5-aeb6-cac787ca9650"
+                },
+                {
+                  "name": "Mejora",
+                  "type": "string",
+                  "value": "Mejora instalada: {nombre}",
+                  "persistentUuid": "eaba28a9-1db2-49f6-bdfc-07ce2d928e17"
                 }
               ],
               "persistentUuid": "5e016184-db97-4c66-a516-0b2df494fd77"
@@ -28830,6 +29473,19 @@
                           "folded": true,
                           "children": [],
                           "persistentUuid": "2fc9d964-c03d-4cce-b0af-01d13398e1f9"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Mejora_LicenciaArmero",
+                              "persistentUuid": "ec56c804-b49c-4bee-8f1c-dce41467704e"
+                            }
+                          ],
+                          "persistentUuid": "516d06ff-07bc-4914-9fa5-5e0d2c95c169"
                         }
                       ],
                       "persistentUuid": "960988d1-0b88-42ec-9114-43b7618c395e"
@@ -29704,6 +30360,285 @@
                 }
               ],
               "persistentUuid": "0fa8f660-c1ba-4876-b45c-f656422a7d9c"
+            },
+            {
+              "name": "Ingeniero",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Ingeniero",
+                  "persistentUuid": "185b4f90-b428-40f9-a856-998fe1bd54cf"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "150;220;160",
+                  "persistentUuid": "df515112-3513-4383-ad88-e5d7071c0469"
+                },
+                {
+                  "name": "FactorCompra",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "b8eda899-f9b0-4a7c-be2d-e9a51f93a1d7"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 4,
+                  "persistentUuid": "65f1cba0-d3da-4bc8-b64e-c2e6e517e928"
+                },
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "39443d02-d779-480b-93bf-c95f735eea95"
+                },
+                {
+                  "name": "Compra",
+                  "type": "array",
+                  "folded": true,
+                  "children": [],
+                  "persistentUuid": "16e379f2-3aa1-45c3-ba7c-ce21e8815070"
+                },
+                {
+                  "name": "Vende",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Mejora_Alijo1",
+                          "persistentUuid": "6a377a26-d41f-4344-b2a9-9ff623eed28e"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "2f21eb58-119a-4aef-8b99-9481d55b4888"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 120,
+                          "persistentUuid": "3060702f-c00b-4295-80c9-ef7d7dab554a"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "bb2a5b26-d510-45b5-a638-fd3d06306ae3"
+                        }
+                      ],
+                      "persistentUuid": "5bce563d-e869-4d04-b26b-d73dcdb18ca7"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Mejora_Alijo2",
+                          "persistentUuid": "329e616d-85bb-4090-80a0-d7f92da777a1"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "06397f1b-5832-40f6-8aa8-6af8868ab1f0"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 250,
+                          "persistentUuid": "06edc3c8-cc27-41f5-96e4-6ff9763c8f4e"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "ed30f910-defd-41fe-bf43-88044d19619e"
+                            }
+                          ],
+                          "persistentUuid": "d1a0de48-efdd-49f5-8c4e-cedea565652a"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Mejora_Alijo1",
+                              "persistentUuid": "68b79ed5-3536-470d-b2ca-c13edb48b696"
+                            }
+                          ],
+                          "persistentUuid": "3d2641ea-32e8-43a7-a699-a94a90f3f0e8"
+                        }
+                      ],
+                      "persistentUuid": "851a479c-bba2-4fea-b64c-8f0c1aeb36d7"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Mejora_Descuento",
+                          "persistentUuid": "f5aec5b2-a0b2-4b76-b72b-621a49bae51e"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "4bf7343f-0441-4610-bb87-270487ef422c"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 250,
+                          "persistentUuid": "25e0fa97-e22d-498d-936d-4e30344d3b5d"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "e6d8dd87-b41d-456c-a730-362e7e084c79"
+                        }
+                      ],
+                      "persistentUuid": "d2031773-5848-421f-b1d7-d915f716a4e9"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Mejora_Extractor",
+                          "persistentUuid": "80f74cb8-f0c6-4e8f-9fd6-22a770ed40b6"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8782d427-c599-4557-bfc0-d2b8f1118534"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 200,
+                          "persistentUuid": "6355931d-b067-4e46-88eb-5e28f0ee4771"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "be5913ea-9030-4abc-b2a8-ec2188183a21"
+                            }
+                          ],
+                          "persistentUuid": "fa411509-e985-4d04-b9ca-058df1be3842"
+                        }
+                      ],
+                      "persistentUuid": "d096f548-1c4e-4e43-a3f3-5752afb65679"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Mejora_AccesoMina",
+                          "persistentUuid": "afe62f9b-b5e3-4109-bea5-fb04e37f00f4"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "cfa86fd8-8874-40f1-8445-e6076fbb0938"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 200,
+                          "persistentUuid": "7a81b1a3-180d-4b61-860b-2bc52748b5d7"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Chatarra",
+                              "type": "number",
+                              "value": 5,
+                              "persistentUuid": "4754a6e3-a1d5-4095-ac01-d5abf70fbf6e"
+                            }
+                          ],
+                          "persistentUuid": "7deb24fc-4d68-4dba-a1d2-188fe4ee3ba2"
+                        }
+                      ],
+                      "persistentUuid": "7ada40cd-ecd2-4099-be7a-6fccf59791c7"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Mejora_LicenciaArmero",
+                          "persistentUuid": "960987e0-ad67-4795-82c6-85699477618c"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d2cde366-3f03-42b9-b9bc-e04619d0b22f"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 150,
+                          "persistentUuid": "497d61fc-fb2a-48aa-b2e2-17a626a605e1"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "aff29b9c-e26a-476d-9b8f-3ecfb62ca72e"
+                        }
+                      ],
+                      "persistentUuid": "cd8bf1b7-d6f0-445f-b2d2-33f5596e0f03"
+                    }
+                  ],
+                  "persistentUuid": "9f998a8a-8c5d-4046-bc2d-597c4474792c"
+                }
+              ],
+              "persistentUuid": "15e0c67c-53bc-4701-8c29-262a4ee27a09"
             }
           ],
           "persistentUuid": "d9330401-6973-4ac7-83cb-d8e2802e87e8"
@@ -31270,6 +32205,21 @@
             }
           ],
           "persistentUuid": "48d396c0-3fb3-4607-9b9f-e21ac745bfcf"
+        },
+        {
+          "name": "Progreso",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Mejoras",
+              "type": "structure",
+              "folded": true,
+              "children": [],
+              "persistentUuid": "bd135735-4e2b-4f12-99b5-31d834b8d0f5"
+            }
+          ],
+          "persistentUuid": "a59be3c5-3464-478c-a17b-2b934feb6f24"
         }
       ]
     },
@@ -34785,6 +35735,34 @@
               "name": "Id",
               "type": "string",
               "value": "Mecanico"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 0,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Vendedor",
+          "persistentUuid": "4308e524-da70-4c4f-ad58-64c7f9435e51",
+          "width": 32,
+          "x": 672,
+          "y": 192,
+          "zOrder": 5,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 0
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Id",
+              "type": "string",
+              "value": "Ingeniero"
             }
           ]
         }
@@ -43525,6 +44503,8 @@
                     "      perfil.getChild(\"Posicion\").getChild(\"X\").setNumber(num(c.Posicion.X, 400));",
                     "      perfil.getChild(\"Posicion\").getChild(\"Y\").setNumber(num(c.Posicion.Y, 400));",
                     "    }",
+                    "    // Progresion (B5): antes que el alijo, porque sus filas extra dependen de las mejoras. Partidas viejas: sin mejoras.",
+                    "    { const m = {}, pm = c.Progreso && c.Progreso.Mejoras; if (pm && typeof pm === \"object\") Object.keys(pm).forEach(function (k) { if (pm[k] === 1) m[k] = 1; }); perfil.getChild(\"Progreso\").getChild(\"Mejoras\").fromJSObject(m); }",
                     "    if (version >= 2) {",
                     "      let sobra = cargarCuadricula(perfil.getChild(\"Alijo\"), c.Alijo, \"Alijo\", version >= 3);",
                     "      // Huecos de equipo (DatosGame.Jugador.Equipo): solo se carga lo que encaja en su hueco. Antes que la mochila: la mochila equipada da su tamano.",
@@ -54683,6 +55663,10 @@
             "    const t = e.Tienda;",
             "    delete e.Tienda;",
             "    if (!CO.puedePagar(t)) { L.aviso(runtimeScene, tc(\"NoDinero\"), 2); return; }",
+            "    if (game.lsProgreso && game.lsProgreso.esMejora(e.ItemId)) { // mejora permanente: se instala y sale del stock",
+            "      if (game.lsProgreso.comprar(e.ItemId)) { CO.pagar(t); U.otro.fromJSObject(CO.stock(U.tienda)); U.sucio = true; L.aviso(runtimeScene, tc(\"Mejora\").replace(\"{nombre}\", L.nombre(e.ItemId)), 3); }",
+            "      return;",
+            "    }",
             "    if (hacer(e)) CO.pagar(t);",
             "  };",
             "  const vender = function (e, origen) { // e ya quitado de origen",
@@ -55022,7 +56006,8 @@
             "  const prog = E.getChild(\"Extraccion\").getChild(\"Progreso\");",
             "  if (!ext) { prog.setNumber(0); return; }",
             "  const pv = ext.getVariables();",
-            "  const total = pv.get(\"Tiempo\").getAsNumber() > 0 ? pv.get(\"Tiempo\").getAsNumber() : g.get(\"Mapa\").getChild(\"Extraccion\").getChild(\"Tiempo\").getAsNumber();",
+            "  const base = pv.get(\"Tiempo\").getAsNumber() > 0 ? pv.get(\"Tiempo\").getAsNumber() : g.get(\"Mapa\").getChild(\"Extraccion\").getChild(\"Tiempo\").getAsNumber();",
+            "  const total = base * (1 - (game.lsProgreso ? game.lsProgreso.extraccionRapida() : 0)); // mejora Extractor",
             "  const nombre = pv.get(\"Nombre\").getAsString();",
             "  prog.setNumber(prog.getAsNumber() + dt);",
             "  const falta = Math.max(0, total - prog.getAsNumber());",
@@ -55240,6 +56225,11 @@
             "  if (!mapas.hasChild(destino)) { console.warn(\"[Portal] Destino desconocido: \" + destino); return; }",
             "  const ETQ = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"EtiquetaInteractuar\").getAsString();",
             "  const nombre = v.get(\"Nombre\").getAsString() || mapas.getChild(destino).getChild(\"Config\").getChild(\"Nombre\").getAsString();",
+            "  const faltan = game.lsProgreso ? game.lsProgreso.faltan(destino) : [];",
+            "  if (faltan.length) { // mapa sin desbloquear (DatosGame.Mapas.<Id>.Requiere)",
+            "    P.proponer(\"Viajar\", dmin, \"[color=#ff6666]\" + g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expedicion\").getChild(\"MapaBloqueado\").getAsString().replace(\"{mejora}\", faltan.join(\", \")) + \"[/color] \" + nombre);",
+            "    return;",
+            "  }",
             "  P.proponer(\"Viajar\", dmin, \"[color=#ffdd00][b]［\" + ETQ + \"］[/b][/color] [color=#00ccff]\" +",
             "    g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expedicion\").getChild(\"Viajar\").getAsString() + \"[/color] \" + nombre);",
             "  if (g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() !== 1 || g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() !== \"Viajar\") return;",
@@ -55366,11 +56356,11 @@
             "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
             "(function (runtimeScene) {",
             "  const game = runtimeScene.getGame();",
-            "  if (game.lsInv && game.lsInv.version === 9) return;",
+            "  if (game.lsInv && game.lsInv.version === 10) return;",
             "  const G = function () { return game.getVariables(); };",
             "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
             "  const L = {",
-            "    version: 9,",
+            "    version: 10,",
             "    uid: function () {",
             "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
             "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -55390,7 +56380,8 @@
             "        return L.gridMochila(eq.hasChild(\"Mochila\") ? L.def(eq.getChild(\"Mochila\").getChild(\"ItemId\").getAsString()) : null);",
             "      }",
             "      const c = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Inventario\").getChild(tipo);",
-            "      return { w: c.getChild(\"Ancho\").getAsNumber(), h: c.getChild(\"Alto\").getAsNumber() };",
+            "      const extra = tipo === \"Alijo\" && game.lsProgreso ? game.lsProgreso.filasAlijo() : 0; // mejoras de alijo",
+            "      return { w: c.getChild(\"Ancho\").getAsNumber(), h: c.getChild(\"Alto\").getAsNumber() + extra };",
             "    },",
             "    // Tamano de la mochila con esa mochila puesta (null = sin mochila).",
             "    gridMochila: function (def) {",
@@ -55574,7 +56565,7 @@
             "    perfilDefecto: function () {",
             "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {},",
             "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
-            "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
+            "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
             "    },",
             "    // Si el jugador no tiene ningun arma (equipo, mochila ni alijo) recibe el kit basico. Devuelve true si lo dio.",
             "    kitBasico: function (equipoVar, mochilaVar, alijoVar) {",
@@ -55636,6 +56627,54 @@
           "parameterObjects": "",
           "useStrict": true,
           "eventsSheetExpanded": false
+        },
+        {
+          "type": "BuiltinCommonInstructions::JsCode",
+          "parameterObjects": "",
+          "useStrict": true,
+          "eventsSheetExpanded": false,
+          "inlineCode": [
+            "// Progresion (Sis_Objetos): mejoras permanentes. Una mejora es un objeto DatosGame.Items.<Id> con Tipo \"mejora\" y Efecto { AlijoFilas, Descuento, ExtraccionRapida };",
+            "// se compra a un vendedor y se guarda en Perfil.Progreso.Mejoras { ItemId: 1 }. Topes: DatosGame.Config.Progreso.",
+            "// Desbloqueos: DatosGame.Mapas.<Id>.Requiere [ItemId] (portales) y DatosGame.Vendedores.<Id>.Vende[].Requiere [ItemId] (mercancia).",
+            "(function (runtimeScene) {",
+            "  const game = runtimeScene.getGame();",
+            "  if (game.lsProgreso && game.lsProgreso.version === 1) return;",
+            "  const G = function () { return game.getVariables(); };",
+            "  const P = game.lsProgreso = {",
+            "    version: 1,",
+            "    mejoras: function () { return G().get(\"Perfil\").getChild(\"Progreso\").getChild(\"Mejoras\"); },",
+            "    def: function (id) { const i = G().get(\"DatosGame\").getChild(\"Items\"); return i.hasChild(id) ? i.getChild(id).toJSObject() : null; },",
+            "    esMejora: function (id) { const d = P.def(id); return !!d && d.Tipo === \"mejora\"; },",
+            "    tiene: function (id) { const m = P.mejoras(); return m.hasChild(id) && m.getChild(id).getAsNumber() === 1; },",
+            "    cumple: function (req) { return (Array.isArray(req) ? req : []).every(function (id) { return P.tiene(id); }); },",
+            "    // Nombres de las mejoras que faltan para entrar a un mapa ([] = abierto)",
+            "    faltan: function (mapaId) {",
+            "      const ms = G().get(\"DatosGame\").getChild(\"Mapas\");",
+            "      if (!ms.hasChild(mapaId) || !ms.getChild(mapaId).hasChild(\"Requiere\")) return [];",
+            "      return (ms.getChild(mapaId).getChild(\"Requiere\").toJSObject() || []).filter(function (id) { return !P.tiene(id); })",
+            "        .map(function (id) { const d = P.def(id); return d ? d.Nombre : id; });",
+            "    },",
+            "    valor: function (clave) {",
+            "      const m = P.mejoras().toJSObject() || {};",
+            "      return Object.keys(m).reduce(function (s, id) {",
+            "        const d = m[id] === 1 && P.def(id);",
+            "        return s + (d && d.Tipo === \"mejora\" && d.Efecto && typeof d.Efecto[clave] === \"number\" ? d.Efecto[clave] : 0);",
+            "      }, 0);",
+            "    },",
+            "    tope: function (clave, defecto) { const c = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Progreso\"); return c.hasChild(clave) ? c.getChild(clave).getAsNumber() : defecto; },",
+            "    filasAlijo: function () { return Math.min(P.tope(\"AlijoFilasMax\", 3), P.valor(\"AlijoFilas\")); },",
+            "    descuento: function () { return Math.min(P.tope(\"DescuentoMax\", 0.5), P.valor(\"Descuento\")); },",
+            "    extraccionRapida: function () { return Math.min(P.tope(\"ExtraccionMax\", 0.5), P.valor(\"ExtraccionRapida\")); },",
+            "    precio: function (n) { return n > 0 ? Math.max(1, Math.round(n * (1 - P.descuento()))) : 0; },",
+            "    // Instala la mejora (el cobro lo hace quien llama). false si no existe o ya la tienes.",
+            "    comprar: function (id) {",
+            "      if (!P.esMejora(id) || P.tiene(id)) return false;",
+            "      P.mejoras().getChild(id).setNumber(1); return true;",
+            "    }",
+            "  };",
+            "})(runtimeScene);"
+          ]
         }
       ]
     },
@@ -62181,9 +63220,9 @@
             "  const L = game.lsInv;",
             "  if (!L) return;",
             "  const G = function () { return game.getVariables(); };",
-            "  if (!game.lsComercio || game.lsComercio.version !== 1) {",
+            "  if (!game.lsComercio || game.lsComercio.version !== 2) {",
             "    const C = game.lsComercio = {",
-            "      version: 1,",
+            "      version: 2,",
             "      vendedor: function (id) {",
             "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
             "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -62192,12 +63231,15 @@
             "      // Mercancia como instancias colocadas en su cuadricula; cada una lleva Tienda = { Precio, Coste }",
             "      stock: function (id) {",
             "        const v = C.vendedor(id), lista = [], grid = { w: v.Ancho, h: v.Alto };",
+            "        const PG = game.lsProgreso;",
             "        (v.Vende || []).forEach(function (o) {",
+            "          const mejora = PG && PG.esMejora(o.ItemId);",
+            "          if (PG && (!PG.cumple(o.Requiere) || (mejora && PG.tiene(o.ItemId)))) return; // desbloqueo de venta / mejora ya instalada",
             "          const e = L.nueva(o.ItemId, o.Cantidad || 1);",
             "          if (!e) return;",
             "          const t = L.tam(e.ItemId), pos = L.hueco(lista, t.w, t.h, grid);",
             "          if (!pos) { console.warn(\"[Comercio] no cabe en la tienda de \" + id + \": \" + o.ItemId); return; }",
-            "          e.X = pos.x; e.Y = pos.y; e.Tienda = { Precio: o.Precio, Coste: o.Coste || {} };",
+            "          e.X = pos.x; e.Y = pos.y; e.Tienda = { Precio: PG && !mejora ? PG.precio(o.Precio) : o.Precio, Coste: o.Coste || {} };",
             "          lista.push(e);",
             "        });",
             "        return lista;",

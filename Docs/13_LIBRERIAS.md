@@ -4,15 +4,16 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 
 | Librería | La crea | Versión | Responsable de | Funciones | Estado que toca |
 |---|---|---|---|---|---|
-| `lsInv` | Sis_Objetos (1er bloque) | 9 | instancias de objeto, cuadrículas, huecos de equipo, stats de arma, uso rápido | `def nombre tam maxPila uid nueva vacio grid gridMochila cabeEn libre hueco meter quitar contar tirar valor esItem esMunicion armaId statsArma encaja encajaPieza huecos equipoDe raiz contenedor perfilDefecto kitBasico aviso rapido*` | lee `DatosGame`; escribe las listas que recibe (Perfil/Expedicion), `Perfil.Rapido` |
+| `lsInv` | Sis_Objetos (1er bloque) | 10 | instancias de objeto, cuadrículas, huecos de equipo, stats de arma, uso rápido | `def nombre tam maxPila uid nueva vacio grid gridMochila cabeEn libre hueco meter quitar contar tirar valor esItem esMunicion armaId statsArma encaja encajaPieza huecos equipoDe raiz contenedor perfilDefecto kitBasico aviso rapido*` | lee `DatosGame`; escribe las listas que recibe (Perfil/Expedicion), `Perfil.Rapido` |
 | `lsSonido` | Sis_Objetos | 1 | sonidos por nombre | `tocar(scene, nombre)` | ninguno |
+| `lsProgreso` | Sis_Objetos (3er bloque) | 1 | mejoras permanentes (objetos Tipo `mejora`): efectos, desbloqueo de mapas y ventas | `tiene cumple faltan valor filasAlijo descuento extraccionRapida precio comprar esMejora` | `Perfil.Progreso.Mejoras` (lectura; `comprar` escribe) |
 | `lsMapa` | Sis_Expedicion (estado de mapa) | 4 | estado de cada mapa en la expedición: cajas, muertos, vivos, zonas, suelo, cuerpos | `estado seguir volcar idDe crearCuerpo log` | `Expedicion.Mapas.<Id>` (solo la run) |
 | `lsRobot` | Sis_Jugador | 3 | integridad, modificadores de piezas/complementos, chaleco | `cfg mod modulos maxima armadura estado sirve resumen comparar` | lee `Expedicion`/`Perfil.Equipo`; no escribe integridad (eso es salud.js / supervivencia.js) |
 | `lsEnemigos` | Sis_Enemigos | 6 | preparar enemigos desde `DatosGame.Enemigos` | `nombres preparar` | variables de la instancia |
-| `lsComercio` | Sis_Comercio | 1 | créditos, precios, stock de vendedores | `creditos puedePagar pagar cobrar precioVenta costeTexto materiales stock vendedor` | `Perfil.Creditos`, alijo/mochila (costes) |
+| `lsComercio` | Sis_Comercio | 2 | créditos, precios, stock de vendedores | `creditos puedePagar pagar cobrar precioVenta costeTexto materiales stock vendedor` | `Perfil.Creditos`, alijo/mochila (costes) |
 
 ## Orden de arranque (mapas: `Escena_Mapa`)
-Sis_Input → **Sis_Objetos** (`lsInv`, `lsSonido`) → [MAPA-INICIO] → **Sis_Expedicion** (`lsMapa`) → Sis_Contenedores → Sis_Inventario → **Sis_Jugador** (`lsRobot`) → Sis_EstadosGame → Sis_Escena_Transicion → Sis_UI_HUD (`runtimeScene.lsInteraccion`) → Sis_Jugador_Mapa → Sis_Armas → **Sis_Enemigos** (`lsEnemigos`) → Sis_Mundo_Comun → Sis_Guardado → debug.
+Sis_Input → **Sis_Objetos** (`lsInv`, `lsSonido`, `lsProgreso`) → [MAPA-INICIO] → **Sis_Expedicion** (`lsMapa`) → Sis_Contenedores → Sis_Inventario → **Sis_Jugador** (`lsRobot`) → Sis_EstadosGame → Sis_Escena_Transicion → Sis_UI_HUD (`runtimeScene.lsInteraccion`) → Sis_Jugador_Mapa → Sis_Armas → **Sis_Enemigos** (`lsEnemigos`) → Sis_Mundo_Comun → Sis_Guardado → debug.
 Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsComercio`).
 
 **Regla:** un bloque que corre antes que el creador de una librería (o en una escena sin ella) debe protegerse (`const L = game.lsInv; if (!L) return;` o `E ? … : …`). En el primer fotograma esos bloques no hacen nada; desde el segundo todo existe. El validador falla si falta la guarda.
