@@ -63,6 +63,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Chaleco (armadura con durabilidad) | `DatosGame.Items` Tipo `pieza`, `Parte:"Torso"`, `Proteccion`, `DurabilidadMax`, `Desgaste`, `Velocidad`; ocupa el hueco Torso; durabilidad en `Estado.Durabilidad` | supervivencia.js, salud.js |
 | Tratamiento | Tipo `reparacion` (Repara, Estructural, Quita[], TiempoUso, Energia) | supervivencia.js (E usa la ranura de uso rápido elegida; también soltar sobre el robot) |
 | Objeto de uso rápido | Tipos permitidos: `DatosGame.Config.UsoRapido.Tipos` (hoy `reparacion`); nº de ranuras `Huecos`; posición del HUD en el mismo bloque. Las ranuras son referencias (`Perfil.Rapido[i]` = ItemId, sin duplicar objetos); la cantidad sale de la mochila; la elegida = `Expedicion.Rapido.Sel`. Un tipo nuevo (granada…) = añadirlo a `Tipos` y su efecto en supervivencia.js | `lsInv.rapido*`, hud_rapido (Sis_UI_HUD), Sis_Inventario |
+| Encuentro de zona | `DatosGame.Encuentros.<Id>` = `{Cantidad, Tipos:[{Tipo, Peso}]}` y variable `Encuentro` en la instancia de `ZonaTrigger` (Cantidad de la zona > 0 manda; Tipo del spawner manda). Ids siguen `Zona<IDZona>_<n>`. Comprobar con `val/datos.py` | spawn por zona (Sis_Enemigos) |
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
 
 Reglas:

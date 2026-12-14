@@ -62,6 +62,16 @@ for k, e in EN.items():
     tabla(f"Enemigos.{k}", (e.get("Basico") or {}).get("TablaLoot"))
     for s in ((e.get("Dano") or {}).get("Estados") or []):
         if s.get("Id") not in EST: err(f"Enemigos.{k}: Dano.Estados '{s.get('Id')}' no esta en Estados")
+for k, e in D.get("Encuentros", {}).items():
+    if not e.get("Tipos"): err(f"Encuentros.{k}: sin Tipos")
+    for t in e.get("Tipos") or []:
+        if t.get("Tipo") not in EN: err(f"Encuentros.{k}: Tipo '{t.get('Tipo')}' no esta en Enemigos")
+        if not (t.get("Peso") or 0) > 0: err(f"Encuentros.{k}: Peso de '{t.get('Tipo')}' debe ser > 0")
+for l in p["layouts"]:
+    for i in l["instances"]:
+        if i["name"] != "ZonaTrigger": continue
+        enc = next((v.get("value") for v in i.get("initialVariables", []) if v["name"] == "Encuentro"), "")
+        if enc and enc not in D.get("Encuentros", {}): err(f"{l['name']}: ZonaTrigger con Encuentro '{enc}' inexistente")
 for k, j in D.get("Jefes", {}).items():
     if j.get("Objeto") not in EN: err(f"Jefes.{k}: Objeto '{j.get('Objeto')}' no esta en Enemigos")
     tabla(f"Jefes.{k}", j.get("TablaLoot"))

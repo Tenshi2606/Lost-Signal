@@ -5310,6 +5310,11 @@
           "name": "Disparada",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "Encuentro",
+          "type": "string",
+          "value": ""
         }
       ],
       "effects": [],
@@ -30516,6 +30521,74 @@
             }
           ],
           "persistentUuid": "05b0480a-3377-4bdd-924a-f6945ce905da"
+        },
+        {
+          "name": "Encuentros",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Patrulla_Skorn",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "a683fbb8-81f7-4b02-8d36-dbe1dec37e7c"
+                },
+                {
+                  "name": "Tipos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Skorn",
+                          "persistentUuid": "dfbf9fb3-60b6-4149-8d01-3cd6b8d7a682"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "96355094-e661-4fd4-b121-c8caf07ef7fc"
+                        }
+                      ],
+                      "persistentUuid": "0d35e0b1-d0b7-4c37-8483-60591595da0f"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "SkornTirador",
+                          "persistentUuid": "b4d1dd3e-f566-49b5-bfde-ad62399c9ef2"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "7edb0a72-e74d-4c48-8cce-c242d1f2e619"
+                        }
+                      ],
+                      "persistentUuid": "977f8e9e-8af3-487f-ae50-57547287c9fe"
+                    }
+                  ],
+                  "persistentUuid": "f35e0537-d62b-4520-98c9-c4b2e6e15311"
+                }
+              ],
+              "persistentUuid": "24e660a3-230f-40d4-aa6b-12d7d823c99a"
+            }
+          ],
+          "persistentUuid": "8bc70d97-3a4a-49a0-b0e6-31bea2966fcf"
         }
       ]
     },
@@ -61416,6 +61489,8 @@
                   "inlineCode": [
                     "// Spawn por zona: cuando el jugador entra en una ZonaTrigger con Cantidad > 0 salen Cantidad enemigos UNA sola vez,",
                     "// repartidos entre los EnemySpawner con ZonaPertenece = IDZona. Tipo del spawner = objeto enemigo (\"\" = uno al azar).",
+                    "// Encuentro (opcional) = Id de DatosGame.Encuentros {Cantidad, Tipos:[{Tipo, Peso}]}: da la Cantidad si la zona tiene 0 y elige por peso",
+                    "// el tipo de los spawners sin Tipo. Los Id de los enemigos siguen siendo Zona<IDZona>_<n>.",
                     "// Salen alerta (IA busca hacia donde entraste). Zonas y spawners son marcadores: se ocultan al empezar.",
                     "(function (runtimeScene) {",
                     "  const E = runtimeScene.getGame().lsEnemigos;",
@@ -61429,16 +61504,23 @@
                     "  const px = player.getCenterXInScene(), py = player.getCenterYInScene();",
                     "  zonas.forEach(function (z) {",
                     "    const v = z.getVariables(), n = v.get(\"Cantidad\").getAsNumber();",
-                    "    if (n <= 0 || v.get(\"Disparada\").getAsNumber() === 1) return;",
+                    "    const enc = v.get(\"Encuentro\").getAsString();",
+                    "    if ((n <= 0 && !enc) || v.get(\"Disparada\").getAsNumber() === 1) return;",
                     "    if (px < z.getX() || px > z.getX() + z.getWidth() || py < z.getY() || py > z.getY() + z.getHeight()) return;",
                     "    v.get(\"Disparada\").setNumber(1);",
                     "    const id = v.get(\"IDZona\").getAsNumber();",
                     "    const mios = spawners.filter(function (s) { return s.getVariables().get(\"ZonaPertenece\").getAsNumber() === id; });",
                     "    if (!mios.length) { console.warn(\"[Enemigos] zona \" + id + \" sin EnemySpawner\"); return; }",
                     "    const tipos = E.nombres();",
-                    "    for (let i = 0; i < n; i++) {",
+                    "    const ED = enc ? runtimeScene.getGame().getVariables().get(\"DatosGame\").getChild(\"Encuentros\").getChild(enc).toJSObject() : null;",
+                    "    if (enc && !(ED && ED.Tipos && ED.Tipos.length)) console.warn(\"[Enemigos] zona \" + id + \": encuentro inexistente o vacio: \" + enc);",
+                    "    const lista = ED && ED.Tipos && ED.Tipos.length ? ED.Tipos : tipos.map(function (t) { return { Tipo: t, Peso: 1 }; });",
+                    "    const total = lista.reduce(function (s, x) { return s + (x.Peso || 0); }, 0);",
+                    "    const alAzar = function () { let r = Math.random() * total; for (const x of lista) { r -= x.Peso || 0; if (r < 0) return x.Tipo; } return lista[0].Tipo; };",
+                    "    const cuantos = n > 0 ? n : (ED && ED.Cantidad) || 0;",
+                    "    for (let i = 0; i < cuantos; i++) {",
                     "      const s = mios[i % mios.length];",
-                    "      const tipo = s.getVariables().get(\"Tipo\").getAsString() || tipos[Math.floor(Math.random() * tipos.length)];",
+                    "      const tipo = s.getVariables().get(\"Tipo\").getAsString() || alAzar();",
                     "      const e = runtimeScene.createObject(tipo);",
                     "      if (!e) { console.warn(\"[Enemigos] objeto inexistente: \" + tipo); continue; }",
                     "      e.setPosition(s.getX() + Math.random() * 24 - 12, s.getY() + Math.random() * 24 - 12);",
