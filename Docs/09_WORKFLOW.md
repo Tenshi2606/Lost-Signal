@@ -9,7 +9,7 @@ Auditoría vigente: `11_AUDITORIA_FASE0.md` (13-dic-2026, mismo hash que la fila
 | Archivo | SHA-256 | Fecha auditoría |
 |---|---|---|
 | `Lost_Signal.json` | `1532fc2ace466bf20ca75c65d89ca5095b1fe4a78398cc6f5151808a3b0670a1` | 11-dic-2026 (Fase 0) |
-| `Lost_Signal_Extraction.json` | `e5c63a6369a6d73dc275c29cdec433388d4c118888f666a6fd61e76b095410ba` | 14-dic-2026 (fase 37: histéresis del fundido de tiles, sin probar en el motor). Anterior (fase 36 `918d9b30…`) (fase 36: fabricación, sin probar en el motor). Anterior (fase 35 `71ae7558…`) (fase 35: HUD ordenado, sin probar en el motor). Anterior (fase 34 `8d0f3cbc…`). Anterior (fase 33 `171cd7a6…`, sin probar en el motor). Anterior (fase 32 `e87df98c…`, sin probar en el motor) (fase 30, **probada en GDevelop por el usuario**): `e701095c…` |
+| `Lost_Signal_Extraction.json` | `08560ae482492dc64f509c83f65a08fdd3f8b2bb666b747f3361b95a9fcbbd69` | 14-dic-2026 (fase 38: z de Colisiones, sin probar en el motor). Anterior (fase 37 `e5c63a63…`) (fase 37: histéresis del fundido de tiles, sin probar en el motor). Anterior (fase 36 `918d9b30…`) (fase 36: fabricación, sin probar en el motor). Anterior (fase 35 `71ae7558…`) (fase 35: HUD ordenado, sin probar en el motor). Anterior (fase 34 `8d0f3cbc…`). Anterior (fase 33 `171cd7a6…`, sin probar en el motor). Anterior (fase 32 `e87df98c…`, sin probar en el motor) (fase 30, **probada en GDevelop por el usuario**): `e701095c…` |
 
 Si el hash actual coincide, `Docs/01`–`Docs/03` describen el proyecto real. Si no coincide, audita **solo** lo que cambió (comparar con la copia en `Backups/` o con git) y actualiza la fila.
 
