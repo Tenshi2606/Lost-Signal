@@ -155,7 +155,7 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 4. (Fase 9: hecho) Escena renombrada a `Mapa_Gasolinera` (`DatosGame.Mapas.Gasolinera`).
 5. 16 de 23 objetos sin icono (`Icono` vacío): el inventario muestra texto. Faltan sprites.
 6. (Fase 9: ñ quitadas de identificadores) Quedan tildes en nombres de recurso que son nombres de archivo PNG (`sin título…`): no tocar sin renombrar el PNG. ~120 PNG sin referenciar en la raíz: no borrar (petición del usuario).
-7. `Texto_Vida` del HUD es pequeño para el resumen de partes (`TV 30  Torso 60  Piernas 40`): revisar tamaño/posición en el editor.
+7. (Fase 35: HUD reordenado, sin probar en el motor) `Texto_Vida` sigue siendo pequeño; si el texto de estados no cabe, subir su tamaño en el editor.
 8. Táctil: no se activa solo en móvil; hay que encenderlo en Opciones. Sin probar en un dispositivo real.
 9. GDevelop guarda las estructuras en orden alfabético: `DatosGame.Jugador.Partes` sale Cabeza, Piernas, Torso en el inventario. Si importa el orden, añadir un campo `Orden`.
 11. Expedición multi-mapa (fase 29): los enemigos de zona también se guardan (Id `Zona<IDZona>_<n>`, `Vivos` con `Tipo`). Se conserva posición y vida; la IA vuelve a guardia. Colocados y jefes igual: `Muertos` (también si desaparecen sin pasar por Muriendo) y `Vivos` (posición y vida) vía `lsMapa.seguir`.

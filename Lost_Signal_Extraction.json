@@ -17401,7 +17401,7 @@
                     {
                       "name": "Y",
                       "type": "number",
-                      "value": 668,
+                      "value": 36,
                       "persistentUuid": "3c7df5dc-7dd9-442f-a4d4-c153a1efc0bb"
                     },
                     {
@@ -17486,19 +17486,19 @@
                 {
                   "name": "Y",
                   "type": "number",
-                  "value": 666,
+                  "value": 668,
                   "persistentUuid": "850c54ae-31c9-4195-970b-b1c582eaedd9"
                 },
                 {
                   "name": "Ancho",
                   "type": "number",
-                  "value": 220,
+                  "value": 260,
                   "persistentUuid": "fc55c8bc-b580-42e2-b7db-82f6b28a4c05"
                 },
                 {
                   "name": "Alto",
                   "type": "number",
-                  "value": 14,
+                  "value": 20,
                   "persistentUuid": "340ee899-e57b-4dc7-81c4-b600c179e96d"
                 },
                 {
@@ -17620,13 +17620,13 @@
                 {
                   "name": "X",
                   "type": "number",
-                  "value": 36,
+                  "value": 554,
                   "persistentUuid": "e2386865-2083-4c7f-8bb7-6cf434c92f8a"
                 },
                 {
                   "name": "Y",
                   "type": "number",
-                  "value": 584,
+                  "value": 630,
                   "persistentUuid": "67d9ddab-b02e-4dd5-bd18-14e7918c0ed5"
                 },
                 {
@@ -95001,9 +95001,9 @@
           "locked": true,
           "name": "UI_BarraStamina",
           "persistentUuid": "da9a34ce-fe61-48e1-8835-4c7c133f25f8",
-          "width": 120,
+          "width": 140,
           "x": 36,
-          "y": 689,
+          "y": 698,
           "zOrder": 46,
           "numberProperties": [],
           "stringProperties": [],

@@ -46,3 +46,10 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 5 | Lleva 10 chatarra al alijo y habla con el Encargado. | "Encargo cumplido"; sube el dinero; Cinta x2 en el alijo; las misiones no vuelven a salir. | Alijo. |
 | 6 | Compra el Permiso de la Mina, habla con el Encargado (acepta la 3ª), entra en la Mina, llega a la zona del ascensor y abre la Caja 9 (rica); extrae. | Ambos objetivos cuentan; entrega: +300 cr. | |
 | 7 | Guarda, sal y Continúa. | Activas con su progreso y las hechas, iguales. | |
+
+## Fase 35: HUD ordenado
+| # | Pasos | Esperado | Si falla |
+|---|---|---|---|
+| 1 | Entra en una expedición. | Abajo-izq: texto de vida, barra de vida ancha, stamina debajo; nada se solapa. Abajo-centro: 3 ranuras de uso rápido. Arriba-izq: RUIDO. | Ajusta X/Y en `Config.HUDVida`, `UsoRapido`, `Ruido.Medidor` (stamina: instancia en el layout `UI_HUD`). |
+| 2 | Recibe daño y usa un tratamiento. | La barra baja, destella y cambia de color; los estados salen junto al número. | |
+| 3 | Mira el Santuario. | Mismo orden, sin ruido ni arma si no aplican. | |
