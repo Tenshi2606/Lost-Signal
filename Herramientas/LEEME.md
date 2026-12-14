@@ -11,3 +11,8 @@ Trabajan sobre el JSON con GDevelop CERRADO (o recarga el proyecto despues). Esc
 | Comprobar enemigos | `python val/enemigos.py salida.json` |
 
 Un mapa nuevo necesita un portal para llegar: ponlo en `ENLACES` del generador (crea el Portal en la otra escena).
+
+## Objetos y armas (B4)
+- `python3 Herramientas/nuevo_item.py Lost_Signal_Extraction.json Lost_Signal_Extraction.json CintaDoble Cinta '{"Repara": 40, "Valor": 30}' --loot Contenedor_Basico=10`
+- `python3 Herramientas/nuevo_arma.py Lost_Signal_Extraction.json Lost_Signal_Extraction.json Revolver Pistola '{"Arma": {"Dano": 35}, "Item": {"Valor": 90}}' --loot Contenedor_Armas=8`
+- Copian un objeto/arma existente y cambian solo lo que pasas. No sobrescriben Ids existentes, rechazan claves que la base no tiene (erratas) y solo guardan si `val/datos.py` pasa. Cierra GDevelop antes.

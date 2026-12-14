@@ -1,5 +1,5 @@
 """Utilidades comunes de Herramientas/ (leer/escribir el JSON del proyecto GDevelop sin abrir el editor)."""
-import json, uuid, copy
+import json, uuid, copy, sys
 U = lambda: str(uuid.uuid4())
 def cargar(ruta): return json.load(open(ruta, encoding="utf-8"))
 def guardar(p, ruta): json.dump(p, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -39,3 +39,30 @@ def carpeta_de(node, nombre, clave="objectName"):
         if ch.get(clave) == nombre: return node
         r = carpeta_de(ch, nombre, clave)
         if r: return r
+def guardar_validado(p, dst):
+    """Guarda solo si val/datos.py no da errores (se escribe a un temporal y se renombra: el destino nunca queda a medias)."""
+    import os, sys, subprocess
+    tmp = dst + ".tmp"; guardar(p, tmp)
+    r = subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "val", "datos.py"), tmp])
+    if r.returncode: os.remove(tmp); sys.exit("No se guarda: corrige los errores de arriba.")
+    os.replace(tmp, dst)
+def sobrescribe(base, extra, donde):
+    """Base + extra; una clave de primer nivel que la base no tiene es casi siempre una errata: se rechaza."""
+    malas = [k for k in extra if k not in base]
+    if malas: sys.exit("%s: claves que la base no tiene (¿errata?): %s. Si son nuevas, añadelas a mano en GDevelop." % (donde, ", ".join(malas)))
+    return mezclar(base, extra)
+def anadir_loot(p, item, opciones):
+    """--loot Tabla=Peso (repetible): mete el objeto en esas tablas de botin con Min/Max 1."""
+    tl = child(gvar(p, "DatosGame"), "TablasLoot")
+    for o in opciones:
+        tabla, _, peso = o.partition("=")
+        t = child(tl, tabla)
+        if not t: sys.exit("No existe la tabla de botin %s. Hay: %s" % (tabla, ", ".join(c["name"] for c in tl["children"])))
+        child(t, "Entradas")["children"].append(V(None, {"ItemId": item, "Min": 1, "Max": 1, "Peso": float(peso) if peso and not peso.isdigit() else int(peso or 10)}))
+def args_loot():
+    """Separa los --loot Tabla=Peso del resto de argumentos."""
+    a, loot, i = sys.argv[1:], [], 0
+    while i < len(a):
+        if a[i] == "--loot": loot.append(a[i + 1]); del a[i:i + 2]
+        else: i += 1
+    return a, loot
