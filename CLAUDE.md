@@ -170,3 +170,6 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 > Teclas: no usar Ctrl con WASD (Ctrl+W cierra la ventana/pestaña, Ctrl+D es marcador). Paso lento = `c` (`ConfigGame.Input.Sigilo`). Diagnóstico de cajas: `ConfigGame.Debug.Cajas = 1` escribe en consola por qué se corta o no empieza una búsqueda.
 
 > Fase 18: variables de cadena sin valor = "" (no "0"). Tweens de opacidad = `AddObjectOpacityTween3` (capacidad `Opacity`); no usar los `...Tween2` ocultos. Un tween o sonido en un evento sin `Trigger Once` se relanza cada fotograma (causaba el parpadeo de tilemaps).
+
+> Fase 26: `runtimeScene.getObjects(n)` devuelve la lista VIVA del motor y `deleteFromScene()` saca el objeto de ella al instante: nunca borrar dentro de `getObjects(n).forEach(...)` ni `for...of`; recorrer `getObjects(n).slice()`. `val/sim.js` (ahora en `Herramientas/val/`) imita ese comportamiento. Destinos de ruta: `ia_enemigos` comprueba que el destino cabe (caja 32x32 en la rejilla de 16 px) antes de llamar a `moveTo`; ver `Docs/10` fase 26.
+

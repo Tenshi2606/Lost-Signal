@@ -161,3 +161,9 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - **Recomendación:** definir primero el mínimo para la alfa y diseñarlo como datos (`DatosGame.Misiones`, `Recetas`, `Perfil.Progreso`) con una librería por dominio. El usuario debe decidir qué entra en la alfa (ver `08`, Etapa 4).
 - **Estado:** propuesta.
 
+## ADR-024 — Corrección de la persistencia de enemigos y de las pruebas sin motor (aceptado, 14-dic-2026)
+- **Contexto:** enemigos muertos reaparecían al volver de otro mapa (causa: borrado mientras se recorre la lista viva de `getObjects`, ver `10`, fase 26). El simulador lo ocultaba porque devolvía una copia filtrada.
+- **Decisión:** (a) no se rediseña `lsMapa`: el modelo Id estable + `Muertos`/`Vivos` es correcto; solo se recorre una copia; (b) `sim.js` imita la lista viva del motor y se versiona en `Herramientas/val/` (adelanta ADR-017 solo para el simulador); (c) los destinos de ruta se validan antes de pedirlos al Pathfinding (`RepathFallo` en `DatosGame.Config.IA`).
+- **Pendiente de decisión del usuario:** los enemigos de zona vivos al salir siguen sin guardarse (se pierden). Guardarlos exigiría Id estable por zona (`Zona<IDZona>_<n>`), tipo y posición en `Vivos` y recrearlos al volver.
+- **Estado:** aceptada (corrección de error dentro de la política existente).
+
