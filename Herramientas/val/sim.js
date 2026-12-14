@@ -263,6 +263,10 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   assert(enem().every(o=>{const a=o.getVariables().get('IA').toJSObject(); return a.Estado==='busca' && a.UltX===500 && a.UltY===400;}),'salen alerta hacia el jugador');
   run(SZ,map); assert.equal(enem().length,3,'no infinitos'); assert.equal(z.getVariables().get('Disparada').getAsNumber(),1);
   sp.getVariables().get('Tipo').setString('Skorn'); z.getVariables().get('Disparada').setNumber(0); run(SZ,map); assert.equal(map.getObjects('Skorn').length>=3,true,'tipo fijo del spawner');
+  // encuentro por datos: la zona sin Cantidad toma la del encuentro y elige tipo por peso (solo tipos del encuentro)
+  enem().forEach(o=>o.deleteFromScene()); sp.getVariables().get('Tipo').setString(''); z.getVariables().get('Cantidad').setNumber(0); z.getVariables().get('Encuentro').setString('Patrulla_Skorn'); z.getVariables().get('Disparada').setNumber(0);
+  run(SZ,map); assert.equal(enem().length,3,'cantidad del encuentro'); assert(enem().every(o=>['Skorn','SkornTirador'].includes(o.getName())),'solo tipos del encuentro');
+  z.getVariables().get('Encuentro').setString(''); z.getVariables().get('Disparada').setNumber(0); run(SZ,map); assert.equal(enem().length,3,'sin encuentro ni Cantidad: nada');
   [gu,z,sp,sp2,...enem()].forEach(o=>o.deleteFromScene()); }
 // IA: cono, oido, muros, perseguir, perder y volver a su puesto
 { const IA=codeMarked('// IA de enemigos'), COL=codeMarked('// Enemigos colocados a mano'); const pl=map.getObjects('Player')[0];
