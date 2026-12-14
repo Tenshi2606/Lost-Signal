@@ -145,3 +145,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Persistencia** (qué existía): cajas, suelo, cuerpos, zonas disparadas, muertos y vivos colocados/jefes (posición y vida). **Añadido**: los enemigos de zona reciben Id estable `Zona<IDZona>_<n>` (zona.js → `lsMapa.seguir`); si siguen vivos al salir, `Vivos` guarda X, Y, Vida y `Tipo` y se recrean al volver; los muertos entran en `Muertos`. **No se conserva**: estado de IA (vuelven en guardia), cooldowns, animación. No hay simulación fuera de pantalla.
 - **Armadura**: sus tres funciones (protección × durabilidad, desgaste, velocidad) ya las lee `lsRobot.armadura`, que ahora busca la pieza equipada con `DurabilidadMax` (hoy en Torso). Los chalecos son `Tipo "pieza"`, `Parte "Torso"`: sustituyen al chasis (elección, no suma). Sin hueco visible. Migración en `carga_aplicar` (ver CLAUDE.md fase 29). Durabilidad no se guarda (igual que antes: `limpia` no conserva `Estado.Durabilidad`).
 - Pruebas en `val/sim.js`; guía para el motor: `Docs/12_PRUEBAS_GDEVELOP.md`.
+
+
+## Fase 30 (14-dic-2026): diagnóstico de persistencia
+
+- Causa de lo visto en la prueba del usuario (hecho comprobado en su PC): GDevelop abría `Lost_Signal_Extraction.json` de `main` (sha `1ee10ea1…`, fase 25), sin las fases 26-29; ahí sigue el fallo de la lista viva (fase 26) que revive enemigos.
+- Añadido: `lsMapa` v4 con `log` (`[Persist]`, solo con `ConfigGame.Debug.Mapa = 1`) en seguir/omitir/muerte/zona/volcar; `volcar` registra en `Muertos` a los que mueren en el mismo fotograma del portal.

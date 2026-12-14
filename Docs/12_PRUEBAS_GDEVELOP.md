@@ -1,4 +1,6 @@
-# Pruebas en GDevelop (fases 26-29)
+# Pruebas en GDevelop (fases 26-30)
+
+**Antes de nada:** comprueba que abres la versión de la rama. En la carpeta: `git log --oneline -1` debe dar la fase 30 y `DatosGame.Jugador.Equipo` debe tener Brazos y Acc1-3 (sin Armadura). Si GDevelop ofrece abrir el autoguardado (`.autosave`), di que no: es de la versión vieja.
 
 Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js Lost_Signal_Extraction.json`) y **no** se ha probado en el motor. Abre `Lost_Signal_Extraction.json`, previsualiza `Base_Hub` y pon `ConfigGame.Debug.Mapa = 1` (y `Debug.Cajas = 1` si falla una caja). Mira la consola del depurador (F12 / pestaña Debugger).
 
@@ -12,7 +14,7 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 6 | Guardar/cargar: con equipo y 3 ranuras asignadas, sal del juego y vuelve a abrir (Continuar). | Equipo, mochila, alijo y ranuras iguales. Con una partida anterior (chaleco en el viejo hueco Armadura): el chaleco aparece en el Torso o en el alijo. | `Perfil.Equipo`, `Perfil.Rapido`, `Perfil.Excedente` (vacío). |
 | 7 | Uso rápido: en el inventario arrastra Cinta, Kit de reparación y Kit estructural a las 3 casillas de abajo a la izquierda. Clic derecho en una = vacía. | El objeto sigue en la mochila (no se duplica). Un arma o chatarra no entra. | `Perfil.Rapido`. |
 | 8 | En un mapa: Q varias veces; E. | Marco amarillo pasa 1→2→3→1. E repara solo con la ranura elegida; con ranura vacía "Ranura N vacía"; sin existencias "Sin existencias"; con integridad llena "No hace nada ahora". Cortar (correr/disparar/golpe) no gasta. Al terminar baja la cantidad en el HUD y en la mochila. | `Expedicion.Rapido.Sel`, `Input.Rapido`, `Input.Curar`. |
-| 9 | Persistencia: Gasolinera → mata 2 enemigos colocados y deja uno herido; entra en la zona de spawn, deja uno vivo y mata otro; cruza a la Mina y vuelve (repite 2 veces). | Los muertos no reaparecen y su cuerpo sigue; los vivos están donde los dejaste y con su vida (el de zona reaparece donde estaba); la zona no vuelve a sacar enemigos; cajas abiertas y suelo igual. | Consola `[Mapa] … visitado=1 {…}`; `Expedicion.Mapas.Gasolinera.Muertos/Vivos` (ids `Zona<N>_<i>` para los de zona). |
+| 9 | Persistencia: Gasolinera → mata 2 enemigos colocados y deja uno herido; entra en la zona de spawn, deja uno vivo y mata otro; cruza a la Mina y vuelve (repite 2 veces). | Los muertos no reaparecen y su cuerpo sigue; los vivos están donde los dejaste y con su vida (el de zona reaparece donde estaba); la zona no vuelve a sacar enemigos; cajas abiertas y suelo igual. | Consola `[Mapa] … visitado=1 {…}` y líneas `[Persist] <mapa> …` (seguir nuevo/restaurado, omitido (en Muertos), muerto registrado, zona: spawn/recreado/no se recrea, volcar: vivos=… muertos=…); `Expedicion.Mapas.Gasolinera.Muertos/Vivos` (ids `Zona<N>_<i>` para los de zona). |
 | 10 | Nueva expedición (extrae o muere y vuelve a entrar). | Mapas y botín nuevos; enemigos otra vez. | `Expedicion.Mapas` solo con el mapa actual. |
 | 11 | Mira la consola 5 min en la Gasolinera. | Pocos o ningún `No path was found`. | Si salen muchos: anota posición del enemigo y destino. |
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |

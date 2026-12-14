@@ -463,7 +463,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
 // ---------- Portales: ir a la Mina y volver sin perder la expedicion ni el estado del mapa ----------
 { const pl=map.getObjects('Player')[0]; const moch0=JSON.stringify(E().Mochila); const runId=E().Id;
   const cajaId=Object.keys(E().Mapas.Gasolinera.Cajas)[0], cajaAntes=JSON.stringify(E().Mapas.Gasolinera.Cajas[cajaId]);
-  const LMs=map.getGame().lsMapa; assert.equal(LMs.version,3);
+  const LMs=map.getGame().lsMapa; assert.equal(LMs.version,4);
   const sk=map.createObject('Skorn'); sk.setPosition(800,800); LMs.seguir(map,sk,'Skorn_800_800');
   sk.getVariables().get('Estado').getChild('Muriendo').setNumber(1); frame(map,EXP); assert.equal(E().Mapas.Gasolinera.Muertos.Skorn_800_800,1,'muerte registrada');
   const sk3=map.createObject('Skorn'); sk3.setPosition(850,850); LMs.seguir(map,sk3,'Skorn_850_850'); sk3.deleteFromScene(); frame(map,EXP); assert.equal(E().Mapas.Gasolinera.Muertos.Skorn_850_850,1,'desaparecer = muerto (borrado sin pasar por Muriendo)');
@@ -522,7 +522,8 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     assert.deepEqual(en5.map(o=>o.getVariables().get('IdMapa').getAsString()).sort(),['Zona3_0','Zona3_1'],'ids estables de zona');
     en5.find(o=>o.getVariables().get('IdMapa').getAsString()==='Zona3_0').getVariables().get('Stats').getChild('VidaActual').setNumber(7); en5.find(o=>o.getVariables().get('IdMapa').getAsString()==='Zona3_0').setPosition(777,555);
     en5.find(o=>o.getVariables().get('IdMapa').getAsString()==='Zona3_1').getVariables().get('Estado').getChild('Muriendo').setNumber(1); frame(g5,EXP);
-    g5.getGame().lsMapa.volcar(g5); assert.equal(Mp.getChild('Muertos').toJSObject().Zona3_1,1,'el muerto de zona queda muerto'); assert.deepEqual(Mp.getChild('Vivos').toJSObject().Zona3_0,{X:777,Y:555,Vida:7,Tipo:'Skorn'},'el vivo se guarda con su vida y tipo');
+    const ult=g5.createObject('Skorn'); ult.setPosition(333,333); g5.getGame().lsMapa.seguir(g5,ult,'Skorn_333_333'); ult.getVariables().get('Estado').getChild('Muriendo').setNumber(1); // muere en el fotograma del portal
+    g5.getGame().lsMapa.volcar(g5); assert.equal(Mp.getChild('Muertos').toJSObject().Skorn_333_333,1,'muerto en el mismo fotograma que el portal: registrado'); assert.equal(Mp.getChild('Muertos').toJSObject().Zona3_1,1,'el muerto de zona queda muerto'); assert.deepEqual(Mp.getChild('Vivos').toJSObject().Zona3_0,{X:777,Y:555,Vida:7,Tipo:'Skorn'},'el vivo se guarda con su vida y tipo');
     G('Expedicion').getChild('Transito').setNumber(1);
     const g6=mkMapa('Mapa_Gasolinera'); run(SEN,g6); const z6=g6.createObject('ZonaTrigger'); z6.setPosition(480,380); z6.getVariables().get('IDZona').setNumber(3); z6.getVariables().get('Cantidad').setNumber(2); const s6=g6.createObject('EnemySpawner'); s6.setPosition(700,300); s6.getVariables().get('ZonaPertenece').setNumber(3); s6.getVariables().get('Tipo').setString('Skorn');
     frame(g6,LIB,EXP); frame(g6,EXP); run(SZ,g6); frame(g6,EXP);
