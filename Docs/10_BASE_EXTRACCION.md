@@ -171,3 +171,8 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 ## Fase 35 (14-dic-2026): HUD ordenado
 - Solo posiciones, sin JS ni eventos. Abajo-izquierda: texto de vida, barra de vida 260x20 (`Config.HUDVida` X36 Y668), armadura fina debajo y stamina (`UI_BarraStamina` en el layout `UI_HUD`, x36 y698, 140 ancho). Abajo-centro: uso rápido (`Config.UsoRapido` X554 Y630). Arriba-izquierda: medidor de ruido (`Config.Ruido.Medidor` X24 Y36). Arriba-derecha: misiones. Abajo-derecha: arma.
 - Script `Herramientas/fases/fase35_hud.py`. Sin probar en el motor: solo se ve en GDevelop (`Docs/12`).
+
+## Fase 36 (14-dic-2026, B7): fabricación mínima
+- `DatosGame.Recetas.<Id>` (Resultado, Cantidad, Coste con `Creditos` opcional, Banco, Requiere) y vendedor `Fabricador` (Banco de trabajo, instancia en el Santuario x448). `lsComercio` v3: `stock` añade a su `Vende` las recetas de ese banco; comprar = fabricar (mismo pago, mismo inventario, sin tiempos). Reparación aparte (no hay durabilidad de armas).
+- Recetas: Cinta x2, Batería, Kit de reparación, Munición 9mm x15, Chaleco ligero, Filtro sellante.
+- Validador: `val/datos.py` comprueba resultado, materiales, banco y Requiere. Sim: fabricar, falta de materiales y de créditos. Script `Herramientas/fases/fase36_fabricacion.py`.

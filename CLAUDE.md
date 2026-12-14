@@ -68,6 +68,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Mejora permanente | `DatosGame.Items.<Id>` `Tipo:"mejora"` con `Efecto {AlijoFilas\|Descuento\|ExtraccionRapida}` (o `{}` = solo desbloqueo) + entrada en `Vende` del Ingeniero (o de quien la venda). Tope en `Config.Progreso`. Se guarda en `Perfil.Progreso.Mejoras` | `lsProgreso` (Sis_Objetos), `lsComercio`, `lsInv.grid` |
 | Desbloquear un mapa / una venta | `DatosGame.Mapas.<Id>.Requiere [ItemId de mejora]` / `Vende[].Requiere [...]` | portales.js, `lsComercio.stock` |
 | Misión | `DatosGame.Misiones.<Id>` (Objetivos Matar/Recoger/Explorar/Interactuar, Recompensa) + su id en `Vendedores.<Npc>.Misiones`; progreso por expedición, se asegura al extraer. Comprobar con `val/datos.py` | `lsMisiones` (Sis_Objetos), Sis_Comercio, `lsMapa`, Sis_Contenedores, HUD |
+| Receta (fabricar) | `DatosGame.Recetas.<Id>` = `{Resultado, Cantidad, Coste {ItemId:n, Creditos:n}, Banco (Id de vendedor), Requiere [mejoras]}`. El banco es el vendedor `Fabricador` (Santuario); sus recetas salen en su tienda y se pagan como una compra (materiales alijo→mochila, créditos), al instante. Comprobar con `val/datos.py` | `lsComercio.stock` (v3) |
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
 
 Reglas:
