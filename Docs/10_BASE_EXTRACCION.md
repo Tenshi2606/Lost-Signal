@@ -138,3 +138,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Interfaz**: inventario con 3 ranuras abajo a la izquierda (arrastrar un consumible lo enlaza y el objeto vuelve a su sitio; clic derecho vacía; no se arrastra desde la ranura). HUD: 3 casillas con nombre, cantidad y marco amarillo en la elegida, con las teclas marcadas (`hud_rapido`, Sis_UI_HUD).
 - **Preparado**: un tipo nuevo (granada…) = añadirlo a `Tipos` + su efecto en supervivencia.js; los botones táctiles ya son datos.
 - Pruebas: `val/sim.js` (bloque "fase 28" y supervivencia). No probado en GDevelop.
+
+
+## Fase 29 (14-dic-2026): enemigos de zona y retirada del hueco Armadura
+
+- **Persistencia** (qué existía): cajas, suelo, cuerpos, zonas disparadas, muertos y vivos colocados/jefes (posición y vida). **Añadido**: los enemigos de zona reciben Id estable `Zona<IDZona>_<n>` (zona.js → `lsMapa.seguir`); si siguen vivos al salir, `Vivos` guarda X, Y, Vida y `Tipo` y se recrean al volver; los muertos entran en `Muertos`. **No se conserva**: estado de IA (vuelven en guardia), cooldowns, animación. No hay simulación fuera de pantalla.
+- **Armadura**: sus tres funciones (protección × durabilidad, desgaste, velocidad) ya las lee `lsRobot.armadura`, que ahora busca la pieza equipada con `DurabilidadMax` (hoy en Torso). Los chalecos son `Tipo "pieza"`, `Parte "Torso"`: sustituyen al chasis (elección, no suma). Sin hueco visible. Migración en `carga_aplicar` (ver CLAUDE.md fase 29). Durabilidad no se guarda (igual que antes: `limpia` no conserva `Estado.Durabilidad`).
+- Pruebas en `val/sim.js`; guía para el motor: `Docs/12_PRUEBAS_GDEVELOP.md`.

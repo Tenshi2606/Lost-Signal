@@ -181,3 +181,12 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - **Por qué:** una ranura que guardara instancias duplicaría la propiedad y exigiría sincronizar mochila, suelo, venta y muerte.
 - **Coste:** una ranura enlaza todos los apilados de ese ItemId (no se elige un objeto concreto) y `Perfil.Rapido` se edita también en expedición (preferencia, no botín).
 - **Cambia:** Q ya no repara solo; la reparación automática se retiró (pedido del usuario: selección y uso separados).
+
+
+### ADR-027 — Chalecos como piezas de Torso; persistencia de enemigos de zona (aceptada, 14-dic-2026)
+- **Decisión:** retirar el hueco `Armadura` (decisión del usuario: sin quinto hueco) y tratar el chaleco como pieza de Torso con durabilidad; guardar los enemigos de zona vivos con Id estable.
+- **Coste:** chasis y chaleco ya no se combinan; la durabilidad no sobrevive al guardado (como antes).
+
+### Estado de ADR-017..023 (14-dic-2026)
+- **Ejecutables sin cambiar el alcance:** ADR-017 (hecho: `Herramientas/val/`, `fases/`, `extraer_js.py`; las fuentes `js/` no se versionan) y ADR-020 (solo convención: unificar `lsRobot.v` a `version` y test de orden; sin mover código; aún no ejecutado).
+- **Necesitan tu aprobación:** ADR-018 (política JS), ADR-019 (versión de guardado: ya se aplica de hecho, pide formalizar), ADR-021 (mapas: generador vs editor), ADR-022 (partir Sis_Inventario: aplazada, recomiendo no hacerlo), ADR-023 (alcance de misiones/progresión/fabricación: decisión de diseño).

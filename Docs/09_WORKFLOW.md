@@ -9,7 +9,7 @@ Auditoría vigente: `11_AUDITORIA_FASE0.md` (13-dic-2026, mismo hash que la fila
 | Archivo | SHA-256 | Fecha auditoría |
 |---|---|---|
 | `Lost_Signal.json` | `1532fc2ace466bf20ca75c65d89ca5095b1fe4a78398cc6f5151808a3b0670a1` | 11-dic-2026 (Fase 0) |
-| `Lost_Signal_Extraction.json` | `ade5c8665aec7b990e30f7e1ba7a4835a864a15ce7db7e8535435d32773db930` | 14-dic-2026 (fase 27 equipo + fase 28 uso rápido; sin abrir en GDevelop). Anterior: `4a53eeb1…b70b`. Anterior (fase 26): `f5161991…62ae`; (fase 25): `1ee10ea1…90c3` |
+| `Lost_Signal_Extraction.json` | `cf4acbebf121248385acd4945d7d33f85e134e52ba9b5e52849998807513b4e6` | 14-dic-2026 (fase 29: enemigos de zona, sin hueco Armadura; sin abrir en GDevelop). Anterior (fases 27-28): `ade5c866…b930`; `4a53eeb1…b70b`. Anterior (fase 26): `f5161991…62ae`; (fase 25): `1ee10ea1…90c3` |
 
 Si el hash actual coincide, `Docs/01`–`Docs/03` describen el proyecto real. Si no coincide, audita **solo** lo que cambió (comparar con la copia en `Backups/` o con git) y actualiza la fila.
 

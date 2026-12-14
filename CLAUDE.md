@@ -61,7 +61,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Barra de vida del HUD | `DatosGame.Config.HUDVida` (posición, colores, zona gris, línea de armadura); texto en `Texto_Vida` | hud_vida.js (Sis_UI_HUD) |
 | Integridad / daño estructural | `DatosGame.Supervivencia` (IntegridadBase, IntegridadMinima, EstructuralMax, ProteccionMax, FactorMovTratando, DanoPorDefecto); estado en `Expedicion.Robot` (dura hasta el Santuario) | salud.js (`game.lsRobot`), supervivencia.js |
 | Estado negativo (fuga, …) | `DatosGame.Estados.<Id>` (Duracion, Intervalo, DanoTick, MaxApilado, Modo, Sonido) + `Enemigos.<X>.Dano.Estados` | supervivencia.js (efecto nuevo distinto de quitar integridad = código allí) |
-| Armadura | `DatosGame.Items` Tipo `armadura` (Proteccion, DurabilidadMax, Desgaste, Velocidad); hueco `Equipo.Armadura`; durabilidad en `Estado.Durabilidad` | supervivencia.js, salud.js |
+| Chaleco (armadura con durabilidad) | `DatosGame.Items` Tipo `pieza`, `Parte:"Torso"`, `Proteccion`, `DurabilidadMax`, `Desgaste`, `Velocidad`; ocupa el hueco Torso; durabilidad en `Estado.Durabilidad` | supervivencia.js, salud.js |
 | Tratamiento | Tipo `reparacion` (Repara, Estructural, Quita[], TiempoUso, Energia) | supervivencia.js (E usa la ranura de uso rápido elegida; también soltar sobre el robot) |
 | Objeto de uso rápido | Tipos permitidos: `DatosGame.Config.UsoRapido.Tipos` (hoy `reparacion`); nº de ranuras `Huecos`; posición del HUD en el mismo bloque. Las ranuras son referencias (`Perfil.Rapido[i]` = ItemId, sin duplicar objetos); la cantidad sale de la mochila; la elegida = `Expedicion.Rapido.Sel`. Un tipo nuevo (granada…) = añadirlo a `Tipos` y su efecto en supervivencia.js | `lsInv.rapido*`, hud_rapido (Sis_UI_HUD), Sis_Inventario |
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
@@ -154,7 +154,7 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 7. `Texto_Vida` del HUD es pequeño para el resumen de partes (`TV 30  Torso 60  Piernas 40`): revisar tamaño/posición en el editor.
 8. Táctil: no se activa solo en móvil; hay que encenderlo en Opciones. Sin probar en un dispositivo real.
 9. GDevelop guarda las estructuras en orden alfabético: `DatosGame.Jugador.Partes` sale Cabeza, Piernas, Torso en el inventario. Si importa el orden, añadir un campo `Orden`.
-11. Expedición multi-mapa: enemigos de ZONA (spawn) vivos al salir no se guardan. Colocados y jefes sí: `Muertos` (también si desaparecen sin pasar por Muriendo) y `Vivos` (posición y vida) vía `lsMapa.seguir`.
+11. Expedición multi-mapa (fase 29): los enemigos de zona también se guardan (Id `Zona<IDZona>_<n>`, `Vivos` con `Tipo`). Se conserva posición y vida; la IA vuelve a guardia. Colocados y jefes igual: `Muertos` (también si desaparecen sin pasar por Muriendo) y `Vivos` (posición y vida) vía `lsMapa.seguir`.
 12. Un arma con accesorios tirada al suelo suelta los accesorios aparte (el suelo solo guarda ItemId/Cantidad/Cargador). Vender un arma con accesorios los pierde: quitarlos antes.
 13. Jefe = mismo objeto que su enemigo base, más grande y teñido. Sin barra de vida propia en el HUD.
 10. Enemigos: el destino de persecución es el centro del jugador pero el pathfinding mueve la posición (esquina) del enemigo: unos px de desfase.
@@ -177,6 +177,8 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 > Fase 26: `runtimeScene.getObjects(n)` devuelve la lista VIVA del motor y `deleteFromScene()` saca el objeto de ella al instante: nunca borrar dentro de `getObjects(n).forEach(...)` ni `for...of`; recorrer `getObjects(n).slice()`. `val/sim.js` (ahora en `Herramientas/val/`) imita ese comportamiento. Destinos de ruta: `ia_enemigos` comprueba que el destino cabe (caja 32x32 en la rejilla de 16 px) antes de llamar a `moveTo`; ver `Docs/10` fase 26.
 
 
-> Fase 27: equipo = Cabeza, Brazos, Torso, Piernas (`pieza`), Mochila (aparte, junto al Torso), Armadura (chaleco, heredada) y 3 complementos. Todo lo que modifica al robot sale de `lsRobot.modulos(raiz)` (v2); no leer piezas por otro camino. Lo que no cabe al cargar (mochila más pequeña) pasa al Alijo y, si tampoco cabe, a `Perfil.Excedente`; nunca se borra. `Perfil.Version` sigue en 3 (cambios aditivos).
+> Fase 27: equipo = Cabeza, Brazos, Torso, Piernas (`pieza`), Mochila (aparte, junto al Torso), y 3 complementos (el hueco Armadura se retiró en la fase 29: los chalecos son piezas de Torso). Todo lo que modifica al robot sale de `lsRobot.modulos(raiz)` (v2); no leer piezas por otro camino. Lo que no cabe al cargar (mochila más pequeña) pasa al Alijo y, si tampoco cabe, a `Perfil.Excedente`; nunca se borra. `Perfil.Version` sigue en 3 (cambios aditivos).
 
 > Fase 28: uso rápido = 3 ranuras (`Perfil.Rapido`, referencias por ItemId, se guardan). Q cambia de ranura, E usa solo la elegida; vacía, sin existencias o sin efecto no gasta nada. Ya no hay auto-elección de la mejor reparación. `Perfil.Rapido` es una preferencia: la edita el inventario también durante la expedición (excepción a "solo Sis_Expedicion escribe Perfil en la run"; no mueve objetos).
+
+> Fase 29: sin hueco `Armadura` (migración en carga: chaleco viejo → Torso, o alijo si está ocupado; lo que no encaja en su hueco al cargar va al alijo, nunca se borra). Enemigos de zona vivos se conservan por expedición. Pruebas manuales en el motor: `Docs/12_PRUEBAS_GDEVELOP.md`.

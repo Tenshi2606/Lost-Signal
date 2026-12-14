@@ -22718,7 +22718,7 @@
                 {
                   "name": "Tipo",
                   "type": "string",
-                  "value": "armadura",
+                  "value": "pieza",
                   "persistentUuid": "e5a22e97-0570-4003-903b-e9d0231bb9d9"
                 },
                 {
@@ -22750,6 +22750,12 @@
                   "type": "number",
                   "value": 1,
                   "persistentUuid": "f19b6c88-5343-4f81-8519-8cf6a50d8e50"
+                },
+                {
+                  "name": "Parte",
+                  "type": "string",
+                  "value": "Torso",
+                  "persistentUuid": "09cdc72b-41d0-4a7c-ae2e-4c39cdf944eb"
                 }
               ],
               "persistentUuid": "6af48536-1907-42ff-85d7-306947f73e52"
@@ -22828,7 +22834,7 @@
                 {
                   "name": "Tipo",
                   "type": "string",
-                  "value": "armadura",
+                  "value": "pieza",
                   "persistentUuid": "43314bc7-b3aa-4c7b-8bce-80fa6dc2f8b3"
                 },
                 {
@@ -22860,6 +22866,12 @@
                   "type": "number",
                   "value": 0.95,
                   "persistentUuid": "eaa36851-0d5d-43b6-a1c0-cbbe75c2eee9"
+                },
+                {
+                  "name": "Parte",
+                  "type": "string",
+                  "value": "Torso",
+                  "persistentUuid": "f1cc2b8d-4081-4a42-a45a-49a464591812"
                 }
               ],
               "persistentUuid": "f438d96e-3f27-460d-9950-01af58ff873f"
@@ -22938,7 +22950,7 @@
                 {
                   "name": "Tipo",
                   "type": "string",
-                  "value": "armadura",
+                  "value": "pieza",
                   "persistentUuid": "3b10c912-47d8-4494-87e7-e46a7a5d98f3"
                 },
                 {
@@ -22970,6 +22982,12 @@
                   "type": "number",
                   "value": 0.85,
                   "persistentUuid": "37d518ed-094e-4edc-a1dc-4007a4b951bd"
+                },
+                {
+                  "name": "Parte",
+                  "type": "string",
+                  "value": "Torso",
+                  "persistentUuid": "addec07e-352e-49a3-96df-592f78155927"
                 }
               ],
               "persistentUuid": "56511e96-c87e-490a-8cf7-9aa39ed423a0"
@@ -23931,64 +23949,6 @@
                     }
                   ],
                   "persistentUuid": "6f6f11b4-4c0a-42ab-b49a-f0983beb74c7"
-                },
-                {
-                  "name": "Armadura",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "Acepta",
-                      "type": "string",
-                      "value": "armadura",
-                      "persistentUuid": "ba359297-3ba8-4141-9806-c603c8ae4cf0"
-                    },
-                    {
-                      "name": "Alto",
-                      "type": "number",
-                      "value": 2,
-                      "persistentUuid": "19bfc914-65b1-4860-b77a-5f220640eb92"
-                    },
-                    {
-                      "name": "Ancho",
-                      "type": "number",
-                      "value": 2,
-                      "persistentUuid": "4173d26b-cc89-4c66-9b43-bb71627fa14d"
-                    },
-                    {
-                      "name": "Parte",
-                      "type": "string",
-                      "value": "",
-                      "persistentUuid": "9238c075-5a93-49ed-9ef2-7fff10655413"
-                    },
-                    {
-                      "name": "Pos",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Col",
-                          "type": "number",
-                          "value": 2,
-                          "persistentUuid": "bb9fbb1e-9041-4990-a139-d2163f178d59"
-                        },
-                        {
-                          "name": "Fila",
-                          "type": "number",
-                          "value": 0,
-                          "persistentUuid": "3475a5a4-3a46-421a-92fc-5122ce04cc7a"
-                        }
-                      ],
-                      "persistentUuid": "c36ca36e-43c5-43eb-902c-42d56a17eb1e"
-                    },
-                    {
-                      "name": "Etiqueta",
-                      "type": "string",
-                      "value": "Armadura",
-                      "persistentUuid": "01087d9c-8c87-49b4-b381-cb49c98f7f48"
-                    }
-                  ],
-                  "persistentUuid": "be7ab0e4-eb83-42d3-b09b-c180e12ceb4e"
                 },
                 {
                   "name": "Acc1",
@@ -29120,11 +29080,6 @@
                       "type": "string",
                       "value": "mochila",
                       "persistentUuid": "14d586e3-6534-4980-8e03-69d30b6ac9cd"
-                    },
-                    {
-                      "type": "string",
-                      "value": "armadura",
-                      "persistentUuid": "a80ef210-97d0-4903-a53b-8f2c2d39e892"
                     },
                     {
                       "type": "string",
@@ -43501,9 +43456,13 @@
                     "      let sobra = cargarCuadricula(perfil.getChild(\"Alijo\"), c.Alijo, \"Alijo\", version >= 3);",
                     "      // Huecos de equipo (DatosGame.Jugador.Equipo): solo se carga lo que encaja en su hueco. Antes que la mochila: la mochila equipada da su tamano.",
                     "      perfil.getChild(\"Equipo\").fromJSObject(L.equipoDe({}));",
+                    "      // Migracion fase 29: el hueco Armadura ya no existe; su chaleco (ahora pieza de Torso) va al Torso si esta libre, si no al alijo.",
+                    "      const eqIn = Object.assign({}, c.Equipo || {});",
+                    "      if (valida(eqIn.Armadura)) { const a = renombra(eqIn.Armadura); if (!valida(eqIn.Torso)) eqIn.Torso = a; else sobra.push(limpia(a)); }",
                     "      Object.keys(L.huecos()).forEach(function (s) {",
-                    "        const e = c.Equipo && c.Equipo[s];",
+                    "        const e = eqIn[s];",
                     "        if (valida(e) && L.encaja(L.def(e.ItemId), s)) perfil.getChild(\"Equipo\").getChild(s).fromJSObject(limpia(e));",
+                    "        else if (valida(e)) sobra.push(limpia(e)); // no encaja (hueco o objeto cambiado): no se pierde",
                     "      });",
                     "      if (version >= 3) sobra = sobra.concat(cargarCuadricula(perfil.getChild(\"Mochila\"), c.Mochila, \"Mochila\", true));",
                     "      // Politica de seguridad: nada se borra. Lo que no cabe en la mochila (p. ej. mochila mas pequena) pasa al alijo; si el alijo tampoco puede, queda en Perfil.Excedente (se guarda y se reintenta al cargar).",
@@ -50396,12 +50355,15 @@
                 "    },",
                 "    // Integridad maxima con un dano estructural dado",
                 "    maxima: function (raiz, estr) { const c = game.lsRobot.cfg(); return Math.max(c.IntegridadMinima, c.IntegridadBase + game.lsRobot.modulos(raiz).bonus - estr); },",
-                "    // Armadura equipada (hueco Armadura): { v (variable del objeto), def, dur, max } o null",
+                "    // Pieza con durabilidad equipada (chaleco: pieza de Torso con DurabilidadMax): { v (variable del objeto), def, dur, max } o null",
                 "    armadura: function (raiz) {",
-                "      const eq = raiz.getChild(\"Equipo\");",
-                "      if (!eq.hasChild(\"Armadura\")) return null;",
-                "      const v = eq.getChild(\"Armadura\"), e = v.toJSObject(), d = e && e.ItemId ? L.def(e.ItemId) : null;",
-                "      if (!d || d.Tipo !== \"armadura\") return null;",
+                "      const eq = raiz.getChild(\"Equipo\"), H = L.huecos(), k = Object.keys(H).find(function (s) {",
+                "        if (H[s].Acepta !== \"pieza\" || !eq.hasChild(s)) return false;",
+                "        const e = eq.getChild(s).toJSObject(), d = e && e.ItemId ? L.def(e.ItemId) : null;",
+                "        return !!d && d.DurabilidadMax > 0;",
+                "      });",
+                "      if (!k) return null;",
+                "      const v = eq.getChild(k), e = v.toJSObject(), d = L.def(e.ItemId);",
                 "      const dur = e.Estado && typeof e.Estado.Durabilidad === \"number\" ? e.Estado.Durabilidad : d.DurabilidadMax;",
                 "      return { v: v, def: d, dur: dur, max: d.DurabilidadMax };",
                 "    },",
@@ -55028,7 +54990,7 @@
             "// - Enemigos colocados en el editor: Id = variable de instancia Id o <Objeto>_<x>_<y>. Si murio, no vuelve a aparecer.",
             "// - Zonas de spawn disparadas no se repiten. Objetos del suelo se guardan al salir por un Portal y se recrean al volver.",
             "// - Llegada por Portal: el jugador aparece junto al Portal con Id = Expedicion.Llegada.",
-            "// shortcut: los enemigos de zona que sigan vivos al salir del mapa no se guardan (la zona ya no se repite); guardarlos si hace falta.",
+            "// Enemigos de zona (spawn): Id \"Zona<IDZona>_<n>\" (zona.js); si siguen vivos al salir se guardan en Vivos con su Tipo y se recrean al volver (posicion y vida; la IA vuelve a empezar en guardia).",
             "(function (runtimeScene) {",
             "  const game = runtimeScene.getGame();",
             "  const g = game.getVariables();",
@@ -55070,7 +55032,7 @@
             "        const vivos = {};",
             "        (scene.lsSeguidos || []).forEach(function (e) {",
             "          if (scene.getObjects(e.n).indexOf(e.o) < 0 || e.o.getVariables().get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return;",
-            "          vivos[e.id] = { X: e.o.getX(), Y: e.o.getY(), Vida: e.o.getVariables().get(\"Stats\").getChild(\"VidaActual\").getAsNumber() };",
+            "          vivos[e.id] = { X: e.o.getX(), Y: e.o.getY(), Vida: e.o.getVariables().get(\"Stats\").getChild(\"VidaActual\").getAsNumber(), Tipo: e.n };",
             "        });",
             "        M.getChild(\"Vivos\").fromJSObject(vivos);",
             "        M.getChild(\"Suelo\").fromJSObject(scene.getObjects(\"ItemRecolectable\").filter(function (o) { return o.getVariables().get(\"Recogido\").getAsNumber() === 0; }).map(function (o) {",
@@ -55110,6 +55072,7 @@
             "        if (zonas.hasChild(String(z.getVariables().get(\"IDZona\").getAsNumber()))) z.getVariables().get(\"Disparada\").setNumber(1);",
             "      });",
             "    }",
+            "    runtimeScene.lsVisitaPrevia = M.getChild(\"Visitado\").getAsNumber() === 1;",
             "    M.getChild(\"Visitado\").setNumber(1);",
             "    const llegada = E.getChild(\"Llegada\").getAsString();",
             "    if (llegada) {",
@@ -55124,6 +55087,20 @@
             "    }",
             "  }",
             "",
+            "  // Enemigos de zona que seguian vivos al salir (Vivos con Tipo y Id \"Zona<IDZona>_<n>\"): se recrean donde estaban, con su vida. Esperan a que exista lsEnemigos.",
+            "  if (runtimeScene.lsVisitaPrevia && !runtimeScene.lsZonaRecreada && game.lsEnemigos) {",
+            "    runtimeScene.lsZonaRecreada = true;",
+            "    const vivos = M.getChild(\"Vivos\").toJSObject() || {}, muertos = M.getChild(\"Muertos\");",
+            "    Object.keys(vivos).forEach(function (id) {",
+            "      const v = vivos[id];",
+            "      if (!v.Tipo || muertos.hasChild(id) || (runtimeScene.lsSeguidos || []).some(function (s) { return s.id === id; })) return;",
+            "      const o = runtimeScene.createObject(v.Tipo);",
+            "      if (!o) return;",
+            "      o.setPosition(v.X, v.Y); o.setZOrder(6);",
+            "      if (!game.lsEnemigos.preparar(runtimeScene, o, v.Tipo, true)) { o.deleteFromScene(); return; }",
+            "      LM.seguir(runtimeScene, o, id);",
+            "    });",
+            "  }",
             "  // ---------- Cada fotograma: seguidos que mueren o desaparecen; vida guardada (tras preparar) ----------",
             "  const seguidos = runtimeScene.lsSeguidos || [];",
             "  runtimeScene.lsSeguidos = seguidos.filter(function (e) {",
@@ -61461,6 +61438,7 @@
                     "      e.setPosition(s.getX() + Math.random() * 24 - 12, s.getY() + Math.random() * 24 - 12);",
                     "      e.setZOrder(6);",
                     "      if (!E.preparar(runtimeScene, e, tipo, true)) { e.deleteFromScene(); continue; }",
+                    "      const LM = runtimeScene.getGame().lsMapa; if (LM && runtimeScene.lsExpedicion) LM.seguir(runtimeScene, e, \"Zona\" + id + \"_\" + i); // Id estable: muerto/vivo se conserva por mapa",
                     "      // Salen alerta: van a donde estabas al entrar en la zona (IA busca) mirando hacia ti",
                     "      const ia = e.getVariables().get(\"IA\");",
                     "      ia.getChild(\"Estado\").setString(\"busca\");",
