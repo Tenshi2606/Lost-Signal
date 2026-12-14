@@ -110,3 +110,44 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Fase 18 (sistemas): `Escena_Mapa` (mapas = 1 enlace), Id en cajas de la Gasolinera, parpadeo de tilemaps arreglado (Trigger Once), enemigos borrados solo con su animación death, sonidos vacíos quitados, Pathfinding celda 16 y sin obstáculo en enemigos, tweens v3, cadenas vacías, `SkornTirador` + `ProyectilEnemigo`. Script `fase18.py` en project-files `lost-signal-sistemas/`.
 - Fases 19-24 (contenido y sensación): Mina 64x44 (6 cámaras, 2 extracciones, 2 zonas, 12 cajas, 13 guardias); `SkornBruto`/`SkornAcechador` (`Basico.Escala`, lsEnemigos v6); fuga del jugador (`Jugador.Sangrado`); `Herramientas/` (nuevo_enemigo, nuevo_mapa); mochilas (hueco `Mochila`, base 4x3, lsInv v8); transiciones por datos (a la medida de la cámara, en la capa más alta, tiempo parado al cruzar); feedback por arma; silueta de partes en el HUD; `ConfigGame.Debug.Mapa`; `DatosGame.Sonidos`. Scripts en project-files `lost-signal-contenido/scripts/`.
 - Fase 25 (supervivencia): integridad única (`DatosGame.Supervivencia`, `Expedicion.Robot`, dura toda la expedición y se repara en el Santuario), daño estructural por enemigo (`Enemigos.<X>.Dano`), estados por datos (`DatosGame.Estados`: SangradoLeve/Grave), armaduras `Chaleco*` (hueco Armadura, desgaste), tratamientos (Cinta = sellador, KitReparacion, Kit avanzado, Kit estructural); sin muerte por cabeza; fuera silueta, cara `TV_Vida` y texto por partes; barra `hud_vida.js`; recoger con clic/toque + contorno amarillo. Script `fase25.py` en project-files `lost-signal-supervivencia/`.
+
+## Fase 26 (14-dic-2026): enemigos muertos que reaparecían, advertencias de ruta, log del mapa
+- **Causa de la reaparición [H, leído en el código del motor y reproducido en `sim.js`]:** `mapa_estado.js` borraba a los muertos con `getObjects(n).forEach(... o.deleteFromScene())`. En el motor `getObjects` devuelve la **lista viva** y `deleteFromScene` saca el objeto de ella al instante (`RuntimeInstanceContainer.markObjectForDeletion`), así que `forEach` se salta al elemento siguiente a cada borrado: ese vecino (muerto o vivo) no se borraba ni se seguía. Resultado: enemigos muertos de vuelta (sin `IdMapa`, así que si morían otra vez no se anotaban en `Muertos`) junto a sus cuerpos, que sí se restauran desde `Cuerpos`. Mismo fallo con los objetos de suelo del editor (se duplicaban al volver). Arreglo: recorrer una copia (`.slice()`). El simulador ya no filtraba `dead`: ahora imita la lista viva del motor y por eso antes no lo veía.
+- **Política vigente (sin cambios):** colocados y jefes: `Muertos` (por Id: variable `Id` o `<Objeto>_<x>_<y>` de su posición en el editor) y `Vivos` (posición y vida). Enemigos de zona: no se guardan vivos al salir y la zona no se repite; sus cuerpos sí.
+- **Advertencias "No path was found after covering N cells" [H]:** las escribe el A* del Pathfinding del motor cuando se agota (N = 50 × distancia en celdas al destino; 100 = destino a 2 celdas). El A* mueve la **caja del fotograma** (32×32) por la rejilla de 16 px; un destino pegado a un muro hace chocar la caja. Calculado sobre el mapa: 8,1 % (Gasolinera) y 3,7 % (Mina) de las celdas que el jugador pisa son inalcanzables para un enemigo. Eran destinos legítimos (huecos alrededor del jugador, última posición vista, puesto, patrulla), no un fallo de mapa ni causa de la reaparición. Ahora `ia_enemigos` hace la misma prueba que el motor (`cabe`/`destinoLibre`): si el destino no cabe retrocede hacia el enemigo (pasos de 8 px, máx. 64) y si no hay sitio no pide ruta y espera `Config.IA.RepathFallo` (3) × `Repath`. Dos spawners de la Gasolinera (`Patio_A`, `Patio_B`) y una caja en cada mapa están dentro de celdas bloqueadas: revisar en el editor [NV].
+- **`[Mapa] … visitado=1[object Object]`:** solo formato; el depurador concatena el segundo argumento de `console.log`. Ahora el diagnóstico escribe una única cadena JSON. `visitado=1` en la primera visita es correcto (se escribe al entrar y el diagnóstico va después).
+- `Herramientas/val/sim.js` entra en el repo (antes solo en la carpeta compartida) con pruebas nuevas de estas dos correcciones. Regla nueva en `CLAUDE.md`: nunca borrar recorriendo `getObjects()` directamente.
+
+
+
+## Fase 27 (14-dic-2026): modelo de equipo
+
+- **Huecos** (`DatosGame.Jugador.Equipo`): Arma1, Arma2, Cabeza, Brazos, Torso, Piernas (`pieza`), Mochila, Armadura (heredado), Acc1-3 (`complemento`). Cada uno lleva `Pos {Col, Fila}` y `Etiqueta` (el inventario los coloca por datos; sin `Pos` usa la disposición vieja). Mochila queda a la derecha del Torso.
+- **Modificadores** (`Items.<Id>.Mod`): Integridad, Proteccion, Velocidad, Resist, Arma. `lsRobot.modulos` (v2) los suma: integridad máxima y protección (salud.js / supervivencia.js), velocidad (salud.js), resistencia a estados (chance x (1-resist), supervivencia.js) y stats de arma (`lsInv.statsArma(inst, mods)` v9, usado en expedicion.js; la firma de caché incluye los mods). Se acumulan: Integridad/Proteccion suman, Velocidad y Resist se multiplican; topes Vel 0.5-1.5, Resist 0.9, `Supervivencia.ProteccionMax`.
+- **Mochila y capacidad**: sin mochila `Config.Inventario.Mochila` (4x3); con una, `CapAncho/CapAlto` del objeto (un solo origen). El inventario ya impide quitarla o cambiarla por una menor si lo que llevas no cabe. Al cargar una partida (o si se cambia la base) lo que no cabe pasa al Alijo y, si tampoco, a `Perfil.Excedente` (se guarda y se reintenta al cargar). Nada se borra.
+- **Ficha**: el tooltip muestra los modificadores y "Equipado: X (diferencias)".
+- Perfil sigue en v3 (campos nuevos aditivos: `Excedente`, huecos nuevos). Partidas viejas: los huecos nuevos salen vacíos.
+- Pruebas: `val/sim.js` (bloque "fase 27"). No probado en GDevelop.
+
+
+## Fase 28 (14-dic-2026): uso rápido (3 ranuras, Q)
+
+- **Datos**: `DatosGame.Config.UsoRapido` {Huecos 3, Tipos ["reparacion"], posición/colores del HUD}; textos en `Textos.Jugador.Rapido`; teclas `ConfigGame.Input.Rapido` = q (ciclar) y `Curar` = e (usar); botón táctil `Rapido` (Q) y `Reparar` (ITEM) en `Config.Tactil.Botones`.
+- **Estado**: `Perfil.Rapido` = 3 ItemId (guardado, se sanea al cargar: objeto inexistente, incompatible o repetido pasa a ""); `Expedicion.Rapido.Sel` = ranura elegida. La cantidad se cuenta en la mochila real (`lsInv.rapidoCantidad`): no hay copias ni propiedad duplicada. Partidas viejas: ranuras vacías.
+- **Uso** (supervivencia.js): Q cicla 1→2→3→1 (solo en juego, no en pausa); E empieza el tratamiento del objeto de la ranura elegida. Ranura vacía, sin existencias o sin efecto (p. ej. integridad llena) = aviso y no pasa nada; el objeto se gasta solo al terminar (cortarlo no lo gasta, como antes). Se quitó la auto-elección de la "mejor" reparación.
+- **Interfaz**: inventario con 3 ranuras abajo a la izquierda (arrastrar un consumible lo enlaza y el objeto vuelve a su sitio; clic derecho vacía; no se arrastra desde la ranura). HUD: 3 casillas con nombre, cantidad y marco amarillo en la elegida, con las teclas marcadas (`hud_rapido`, Sis_UI_HUD).
+- **Preparado**: un tipo nuevo (granada…) = añadirlo a `Tipos` + su efecto en supervivencia.js; los botones táctiles ya son datos.
+- Pruebas: `val/sim.js` (bloque "fase 28" y supervivencia). No probado en GDevelop.
+
+
+## Fase 29 (14-dic-2026): enemigos de zona y retirada del hueco Armadura
+
+- **Persistencia** (qué existía): cajas, suelo, cuerpos, zonas disparadas, muertos y vivos colocados/jefes (posición y vida). **Añadido**: los enemigos de zona reciben Id estable `Zona<IDZona>_<n>` (zona.js → `lsMapa.seguir`); si siguen vivos al salir, `Vivos` guarda X, Y, Vida y `Tipo` y se recrean al volver; los muertos entran en `Muertos`. **No se conserva**: estado de IA (vuelven en guardia), cooldowns, animación. No hay simulación fuera de pantalla.
+- **Armadura**: sus tres funciones (protección × durabilidad, desgaste, velocidad) ya las lee `lsRobot.armadura`, que ahora busca la pieza equipada con `DurabilidadMax` (hoy en Torso). Los chalecos son `Tipo "pieza"`, `Parte "Torso"`: sustituyen al chasis (elección, no suma). Sin hueco visible. Migración en `carga_aplicar` (ver CLAUDE.md fase 29). Durabilidad no se guarda (igual que antes: `limpia` no conserva `Estado.Durabilidad`).
+- Pruebas en `val/sim.js`; guía para el motor: `Docs/12_PRUEBAS_GDEVELOP.md`.
+
+
+## Fase 30 (14-dic-2026): diagnóstico de persistencia
+
+- Causa de lo visto en la prueba del usuario (hecho comprobado en su PC): GDevelop abría `Lost_Signal_Extraction.json` de `main` (sha `1ee10ea1…`, fase 25), sin las fases 26-29; ahí sigue el fallo de la lista viva (fase 26) que revive enemigos.
+- Añadido: `lsMapa` v4 con `log` (`[Persist]`, solo con `ConfigGame.Debug.Mapa = 1`) en seguir/omitir/muerte/zona/volcar; `volcar` registra en `Muertos` a los que mueren en el mismo fotograma del portal.

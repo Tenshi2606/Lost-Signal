@@ -1,5 +1,7 @@
 # 02 — Inventario de sistemas
 
+> **HISTÓRICO (13-dic-2026).** Describe `Lost_Signal.json` (shooter de oleadas, congelado y borrado del disco; `git show 8dd703d:Lost_Signal.json`). El estado vigente del proyecto está en `11_AUDITORIA_FASE0.md` y `10_BASE_EXTRACCION.md`.
+
 Generado a partir de `Lost_Signal.json` (SHA-256 `1532fc2a…70a1`). Las secciones A–H se generaron por script (ver `09_WORKFLOW.md`); la tabla de sistemas está escrita a mano tras leer los eventos.
 
 Estados: **IMPL** implementado · **PARCIAL** parcialmente implementado · **NO** no implementado (solo estructura) · **NV** no verificable estáticamente · **INACTIVO** implementado pero nunca se activa.

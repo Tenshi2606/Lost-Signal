@@ -118,3 +118,76 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - Armas: accesorios en `Estado.Piezas.<Ranura>` de la instancia; `lsInv.statsArma` → `Expedicion.ArmaActual.Stats`; los 20 eventos de Sis_Armas/HUD leen de ahí. Panel ARMADO en el inventario (clic en un arma).
 - Jefes como variante de un enemigo existente (no objeto nuevo): menos copias de variables; `Jefe` = variable de instancia. Tirada por mapa una vez por run.
 - Partidas viejas: se aceptó romperlas; aun así `carga_aplicar` conserva `Piezas` y no hizo falta Perfil v4.
+
+---
+## Propuestas de la auditoría del 13-dic-2026 (ver `11`). Todas en estado **propuesta**: no se implementa nada hasta que el usuario las apruebe.
+
+## ADR-017 — Pruebas, validadores y fuentes JS dentro del repo
+- **Contexto:** `val/sim.js`, `validate.py`, `vars.py`, `ovars.py` y las fuentes `js/*.js` solo existen en la carpeta compartida del proyecto; `CLAUDE.md` exige `sim.js` tras cada cambio pero el repo no lo contiene (`git ls-files`).
+- **Opciones:** (a) copiar `val/` y `js/` a `Herramientas/` (el JSON sigue siendo la fuente de verdad; los `.js` son copias de lectura); (b) dejar todo fuera; (c) extraer el JS del JSON en cada sesión con un script y no versionar copias.
+- **Recomendada:** (a) para `val/`; (c) para las fuentes `js/` (un script `extraer_js.py` evita copias que se desincronizan).
+- **Riesgo:** bajo (añade archivos, no toca gameplay).
+- **Estado:** aceptada (14-dic-2026). Hecho: `Herramientas/val/` (sim.js, mapa.py, enemigos.py, librerias.py), `Herramientas/fases/`, `Herramientas/extraer_js.py`; las fuentes `js/` no se versionan (se extraen del JSON).
+
+## ADR-018 — Política de JavaScript (sustituye en la práctica a ADR-008)
+- **Contexto:** ADR-008 nunca se aprobó y `CLAUDE.md` §3.8 dice "nativo primero", pero hay 28 bloques JS / 142 K caracteres y el usuario decidió "eventos para lógica simple, JS libre para lo complejo".
+- **Decisión recomendada:** eventos para decisiones de juego y lo que se toque a menudo; JS libre para geometría, bucles, estado complejo y librerías `ls*`, con comentario de cabecera y cobertura en `sim.js`; sin extensiones propias.
+- **Estado:** aceptada (14-dic-2026): eventos para decisiones de juego y lógica sencilla; JavaScript para algoritmos, geometría y sistemas complejos reutilizables (librerías `ls*`), con cabecera y cobertura en `sim.js`. ADR-008 queda sustituida.
+
+## ADR-019 — Política de versión del guardado
+- **Contexto:** `Perfil.Version` sigue en 3 pese a varios cambios compatibles; se usa carga tolerante.
+- **Opciones:** (a) cambios aditivos = sin subir versión, subir solo si cambia el significado o la forma de un campo existente, siempre con migración escrita; (b) subir versión en cada cambio de Perfil.
+- **Recomendada:** (a), y cambiar `CLAUDE.md` §7 en consecuencia. El usuario ya aceptó que partidas viejas se rompan (ADR-016).
+- **Estado:** aceptada (14-dic-2026): cambios aditivos compatibles no suben `Perfil.Version`; un cambio incompatible exige migración en `carga_aplicar` o una política escrita (p. ej. descartar el campo). CLAUDE.md §7 actualizado.
+
+## ADR-020 — Arranque y convención de librerías `ls*`
+- **Contexto:** cada librería se crea de forma perezosa dentro de un bloque que corre por fotograma; el orden de enlaces es una dependencia implícita; `lsRobot` usa `v` y el resto `version`.
+- **Propuesta:** unificar a `version`; documentar el orden obligatorio (Docs/11 §3) y añadir a `sim.js` una comprobación de que cada librería existe antes de su primer uso. No mover el código a otro sitio hasta que haga falta.
+- **Riesgo:** bajo si es solo convención y test; medio si se centraliza el arranque.
+- **Estado:** aceptada y hecha (14-dic-2026, fase 31): `lsRobot` pasa a `version: 3`; contratos y orden en `Docs/13_LIBRERIAS.md`; `val/librerias.py` comprueba orden, guardas y convención.
+
+## ADR-021 — Flujo de mapas: generador vs editor
+- **Contexto:** los mapas se generan con Python; regenerar pisa lo pulido a mano en GDevelop.
+- **Opciones:** (a) el generador es la fuente: nada se pule a mano en el tilemap (decoración sí, en capa propia no regenerada); (b) tras la primera generación, el editor es la fuente y el generador queda solo para mapas nuevos; (c) generador solo como esqueleto.
+- **Recomendada:** (b) con regla escrita: un mapa se genera una vez; después se edita en GDevelop y `val/mapa.py` lo comprueba.
+- **Estado:** aceptada (14-dic-2026): los mapas existentes y pulidos tienen como fuente el editor de GDevelop. Los generadores solo crean mapas nuevos y nunca sobrescriben una escena existente (fase 31: `nuevo_mapa.py` se niega).
+
+## ADR-022 — Partir `Sis_Inventario` (25 KB, un bloque)
+- **Propuesta:** no tocar ahora. Hacerlo solo cuando haya (1) medición, (2) pruebas de UI en `sim.js` y (3) una razón de producto (rotar objetos, dividir pilas) que lo exija. Entonces, partir en bloques por responsabilidad dentro del mismo externo.
+- **Riesgo:** alto.
+- **Estado:** aceptada (14-dic-2026): no se parte `Sis_Inventario` por tamaño; solo con justificación técnica medida y pruebas de UI en `sim.js`.
+
+## ADR-023 — Alcance de misiones, progresión permanente y fabricación para la alfa
+- **Contexto:** los tres sistemas no existen (MISSING). Son decisiones de diseño, no técnicas.
+- **Recomendación:** definir primero el mínimo para la alfa y diseñarlo como datos (`DatosGame.Misiones`, `Recetas`, `Perfil.Progreso`) con una librería por dominio. El usuario debe decidir qué entra en la alfa (ver `08`, Etapa 4).
+- **Estado:** aceptada en principio (14-dic-2026): alcance mínimo funcional para misiones, progresión y fabricación. El alcance concreto de la alfa se fija en `Docs/14_ALCANCE_ALFA.md` (pendiente de que el usuario lo confirme).
+
+## ADR-024 — Corrección de la persistencia de enemigos y de las pruebas sin motor (aceptado, 14-dic-2026)
+- **Contexto:** enemigos muertos reaparecían al volver de otro mapa (causa: borrado mientras se recorre la lista viva de `getObjects`, ver `10`, fase 26). El simulador lo ocultaba porque devolvía una copia filtrada.
+- **Decisión:** (a) no se rediseña `lsMapa`: el modelo Id estable + `Muertos`/`Vivos` es correcto; solo se recorre una copia; (b) `sim.js` imita la lista viva del motor y se versiona en `Herramientas/val/` (adelanta ADR-017 solo para el simulador); (c) los destinos de ruta se validan antes de pedirlos al Pathfinding (`RepathFallo` en `DatosGame.Config.IA`).
+- **Pendiente de decisión del usuario:** los enemigos de zona vivos al salir siguen sin guardarse (se pierden). Guardarlos exigiría Id estable por zona (`Zona<IDZona>_<n>`), tipo y posición en `Vivos` y recrearlos al volver.
+- **Estado:** aceptada (corrección de error dentro de la política existente).
+
+
+
+### ADR-025 — Modelo de equipo del robot (aceptada, 14-dic-2026)
+- **Contexto:** pedido de 4 piezas + 3 complementos + mochila independiente, sin tocar el arte del jugador.
+- **Decisión:** ampliar `DatosGame.Jugador.Equipo` (huecos con `Pos`) y un solo agregador de modificadores `lsRobot.modulos`. Tipo nuevo `complemento` (el `accesorio` ya es de armas). Se conserva el hueco `Armadura` (chaleco con durabilidad) por compatibilidad; no sale en la lista del usuario y puede retirarse en otra fase.
+- **Persistencia:** Perfil v3 sin subir versión (aditivo, ADR-019); carga tolerante y `Perfil.Excedente`.
+- **No hecho:** efectos especiales, requisitos y peso (campos reservados).
+
+
+### ADR-026 — Uso rápido por referencias (aceptada, 14-dic-2026)
+- **Decisión:** las 3 ranuras guardan solo un ItemId (`Perfil.Rapido`); no contienen objetos. Q cicla, E usa. La cantidad es la de la mochila.
+- **Por qué:** una ranura que guardara instancias duplicaría la propiedad y exigiría sincronizar mochila, suelo, venta y muerte.
+- **Coste:** una ranura enlaza todos los apilados de ese ItemId (no se elige un objeto concreto) y `Perfil.Rapido` se edita también en expedición (preferencia, no botín).
+- **Cambia:** Q ya no repara solo; la reparación automática se retiró (pedido del usuario: selección y uso separados).
+
+
+### ADR-027 — Chalecos como piezas de Torso; persistencia de enemigos de zona (aceptada, 14-dic-2026)
+- **Decisión:** retirar el hueco `Armadura` (decisión del usuario: sin quinto hueco) y tratar el chaleco como pieza de Torso con durabilidad; guardar los enemigos de zona vivos con Id estable.
+- **Coste:** chasis y chaleco ya no se combinan; la durabilidad no sobrevive al guardado (como antes).
+
+### Estado de ADR-017..023 (14-dic-2026)
+- **Ejecutables sin cambiar el alcance:** ADR-017 (hecho: `Herramientas/val/`, `fases/`, `extraer_js.py`; las fuentes `js/` no se versionan) y ADR-020 (solo convención: unificar `lsRobot.v` a `version` y test de orden; sin mover código; aún no ejecutado).
+- **Necesitan tu aprobación:** ADR-018 (política JS), ADR-019 (versión de guardado: ya se aplica de hecho, pide formalizar), ADR-021 (mapas: generador vs editor), ADR-022 (partir Sis_Inventario: aplazada, recomiendo no hacerlo), ADR-023 (alcance de misiones/progresión/fabricación: decisión de diseño).

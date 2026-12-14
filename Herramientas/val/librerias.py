@@ -1,0 +1,42 @@
+"""Orden de inicializacion de las librerias game.ls* / runtimeScene.ls* (ADR-020).
+Por cada escena expande los enlaces en orden y comprueba que todo bloque JS que usa una libreria antes de su
+bloque creador la proteja (p. ej. `const L = game.lsInv; if (!L) return;`). Tambien exige `version` (no `v`).
+Uso: python3 Herramientas/val/librerias.py Lost_Signal_Extraction.json   (sale con 1 si hay errores)"""
+import json, re, sys
+p = json.load(open(sys.argv[1], encoding="utf-8"))
+EXT = {e["name"]: e for e in p["externalEvents"]}
+def bloques(evs, vistos):
+    for e in evs:
+        if e.get("type") == "BuiltinCommonInstructions::Link":
+            t = e.get("target")
+            if t in EXT and t not in vistos: yield from bloques(EXT[t]["events"], vistos | {t})
+        if "inlineCode" in e: yield ("\n".join(e["inlineCode"]), "/".join(sorted(vistos)) or "escena")
+        yield from bloques(e.get("events", []), vistos)
+CREA = re.compile(r"(game|runtimeScene)\.(ls[A-Z]\w*) = ")
+errores, tabla, GAME = [], {}, set()
+for esc in p["layouts"]:
+    bl = list(bloques(esc["events"], frozenset()))
+    def_idx = {}
+    for i, (c, _) in enumerate(bl):
+        for m in CREA.finditer(c):
+            def_idx.setdefault(m.group(2), i)
+            if m.group(1) == "game": GAME.add(m.group(2))
+    for i, (c, origen) in enumerate(bl):
+        for lib in set(re.findall(r"(?:game|getGame\(\))\.(ls[A-Z]\w*)", c)):
+            d = def_idx.get(lib)
+            if d is not None and i >= d: continue
+            # usada antes de crearse (o nunca creada en esta escena): debe haber guarda en el bloque
+            alias = re.findall(r"const (\w+) = (?:game|runtimeScene\.getGame\(\))\." + lib + r"\b", c) + re.findall(r"(\w+) = game\." + lib + r"\b", c)
+            guard = any(re.search(r"!\s*" + re.escape(a) + r"\b", c) or re.search(r"\b" + re.escape(a) + r"\s*\?", c) for a in alias) or re.search(r"\?\s*(game|runtimeScene\.getGame\(\))\." + lib, c) or re.search(r"(if \(!|&& |\? |\|\| !)\s*(game|runtimeScene\.getGame\(\))\." + lib, c) or re.search(lib + r"\s*\?", c)
+            if not guard: errores.append(f"{esc['name']}: bloque {i} ({origen[:40]}) usa {lib} " + (f"antes de crearla (bloque {d})" if d is not None else "y la escena no la crea") + " sin guarda")
+    for lib, d in def_idx.items(): tabla.setdefault(lib, set()).add(bl[d][1].split("/")[-1])
+def propios(evs):
+    for e in evs:
+        if "inlineCode" in e: yield "\n".join(e["inlineCode"])
+        yield from propios(e.get("events", []))
+for e in EXT.values():
+    for c in propios(e["events"]):
+        if re.search(r"\b(ls[A-Z]\w*)\.v !==", c): errores.append(f"{e['name']}: usa .v en vez de .version")
+print("Creadores:", {k: sorted(v) for k, v in sorted(tabla.items()) if k in GAME})
+print("\n".join(errores) if errores else "SIN ERRORES")
+sys.exit(1 if errores else 0)
