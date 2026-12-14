@@ -5,24 +5,23 @@ Instrucciones permanentes para cualquier sesión que trabaje en este proyecto. L
 ## 1. Identidad y dirección
 
 - **Proyecto:** Lost Signal, juego 2D top-down hecho en **GDevelop 5.6.289** (`gdVersion` del JSON). El jugador es un **robot con cabeza de televisor**.
-- **Estado actual (12-dic-2026, fase 8):** base de extracción jugable: Santuario (`Base_Hub`) con alijo y cajas, mapa de pruebas "Gasolinera" (escena `Mapa_CentroComercial`), inventario por cuadrícula, enemigos con detección por cono, salud por partes y piezas internas, reparación con objetos, controles táctiles opcionales. `Lost_Signal.json` (el shooter de oleadas original) está congelado.
+- **Estado actual (14-dic-2026, fase 31, probado en GDevelop hasta la fase 30):** base de extracción jugable: Santuario (`Base_Hub`) con alijo, cajas y vendedores; mapas `Mapa_Gasolinera` y `Mapa_Mina` unidos por portales con estado por expedición; inventario por cuadrícula; equipo Cabeza/Brazos/Torso/Piernas + 3 complementos + mochila; 3 ranuras de uso rápido (Q/E); supervivencia (integridad, daño estructural, estados); enemigos con IA, jefes y loot; controles táctiles opcionales.
 - **Dirección nueva:** **juego de extracción PvE**, single player primero, con arquitectura preparada para multijugador futuro (sin networking todavía).
 - **Loop objetivo:** Santuario → preparar → elegir mapa → expedición (explorar, combatir, lootear) → extraer → volver y gestionar recompensas.
 - **Regla de riesgo:** extraer = conservar lo transportado; morir = perder el botín de la expedición. La progresión permanente vive separada del inventario transportado.
 - Fase actual del proyecto y pendientes: ver `Docs/08_MIGRATION_ROADMAP.md`.
 - **Desde el 11-dic-2026 se trabaja en `Lost_Signal_Extraction.json`** (base de extracción: sin Señal, perks, NPC, oleadas ni puntos; inventario, alijo, contenedores, director y extracción). `Lost_Signal.json` queda congelado como referencia. Ver `Docs/10_BASE_EXTRACCION.md`; `Docs/01`–`03` describen el archivo original.
 
-> **Corrección 13-dic-2026 (auditoría):** las cifras de §2 son del archivo original. Reales hoy: 4 escenas, 20 externos, 28 bloques JS (≈142 K caracteres), 35 objetos (28 sin icono), 95 PNG sin declarar. Inventario, dependencias, problemas y roadmap vigentes: `Docs/11_AUDITORIA_FASE0.md` y `Docs/08`. `val/sim.js` aún no está en el repo (ver ADR-017).
+> Inventario, dependencias y roadmap vigentes: `Docs/11_AUDITORIA_FASE0.md` y `Docs/08`. Herramientas y validadores en `Herramientas/` (ADR-017).
 
 ## 2. Arquitectura general (resumen)
 
 Detalle real en `Docs/01_CURRENT_ARCHITECTURE.md`; objetivo en `Docs/05_TARGET_ARCHITECTURE.md`.
 
-- 1 archivo de proyecto: `Lost_Signal.json` (≈3,8 MB). No hay git.
-- 3 escenas: `Menu_Principal` (primera), `Base_Hub`, `Mapa_CentroComercial`.
-- 16 eventos externos `Sis_*` / `Perks_*` incluidos por `Link`. La lógica vive en ellos, no en las escenas.
-- 17 diseños externos `UI_*` para las interfaces.
-- 20 bloques JavaScript (≈80 K caracteres) en sistemas críticos (spawn, oleadas, perks, prompts, slot machine).
+- 1 archivo de proyecto: `Lost_Signal_Extraction.json`, versionado con git (rama de trabajo + PR por bloque).
+- 4 escenas: `Menu_Principal` (primera), `Base_Hub`, `Mapa_Gasolinera`, `Mapa_Mina` (los mapas solo enlazan `Escena_Mapa`).
+- Eventos externos `Sis_*` incluidos por `Link`; la lógica vive en ellos, no en las escenas.
+- Bloques JavaScript para algoritmos y librerías `ls*` (contratos y orden de arranque: `Docs/13_LIBRERIAS.md`).
 - 9 variables globales raíz: `DatosGame`, `Partida`, `Perfil`, `ConfigGame`, `Temporal`, `Input`, `Menus`, `Mapa`, `Interaccion`.
 - Capas de estado objetivo: **Definiciones** (datos de diseño, solo lectura) / **Perfil** (persistente) / **Expedición** (estado de la run) / **Presentación** (UI).
 
@@ -44,7 +43,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Hueco de equipo | `DatosGame.Jugador.Equipo.<Hueco>` (Acepta, Parte, Ancho, Alto) | inventario, expedicion, guardado |
 | Botón táctil | `DatosGame.Config.Tactil.Botones.<Nombre>` (X, Y, R, Texto, Accion = `Input.<Accion>`) | controles_tactiles (Sis_Input) |
 | Texto de interfaz | `DatosGame.Textos.<Pantalla>.<Clave>` | todos |
-| Mapa | `python Herramientas/nuevo_mapa.py` con un generador (copia de `Herramientas/mina.py`; ver `Herramientas/LEEME.md`), o a mano: duplicar la escena `Mapa_Mina` (sus eventos = solo `Enlace a Escena_Mapa` + lo propio, p. ej. su música), cambiar tiles e instancias + `DatosGame.Mapas.<Id>` con `Escena`. Cajas y enemigos con `Id` único. Comprobar con `val/mapa.py` | Escena_Mapa (carpeta "0 Escenas") |
+| Mapa | (ADR-021: los mapas existentes se editan en GDevelop; el generador solo crea nuevos y se niega a rehacer uno existente salvo `--rehacer`) `python Herramientas/nuevo_mapa.py` con un generador (copia de `Herramientas/mina.py`; ver `Herramientas/LEEME.md`), o a mano: duplicar la escena `Mapa_Mina` (sus eventos = solo `Enlace a Escena_Mapa` + lo propio, p. ej. su música), cambiar tiles e instancias + `DatosGame.Mapas.<Id>` con `Escena`. Cajas y enemigos con `Id` único. Comprobar con `val/mapa.py` | Escena_Mapa (carpeta "0 Escenas") |
 | Sistema nuevo para todos los mapas | un externo nuevo + un enlace dentro de `Escena_Mapa` (en su orden) | todos los mapas |
 | Enemigo a distancia | `Basico.TipoAtaque = "distancia"`, `TipoMovimiento = "rango"`, `DatosGame.Enemigos.<Obj>.Disparo {Velocidad, Alcance, Radio}`; variante de color con `Basico.Color` | ataque_distancia.js (Sis_Enemigos) |
 | Paso entre mapas | instancia de `Portal` (`Id`, `Destino` = Id de mapa, `Llegada` = Id del portal de llegada en el otro mapa, `SalidaX/Y`) | portales.js |
@@ -67,13 +66,13 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
 
 Reglas:
-- Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla): `lsInv` (objetos, huecos, stats de arma), `lsEnemigos`, `lsComercio` (creditos, tienda), `lsMapa` (estado del mapa en la expedición). Nada de copiar lógica entre externos: se llama a la librería.
+- Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla; nunca `v`): `lsInv`, `lsSonido`, `lsMapa`, `lsRobot`, `lsEnemigos`, `lsComercio`. Contratos y orden: `Docs/13_LIBRERIAS.md`. Nada de copiar lógica entre externos: se llama a la librería. Quien la use antes de su creador, con guarda.
 - Entrada solo por `Input.*` (Sis_Input). Ningún sistema lee teclas, ratón ni toques directamente; para apuntar se usa `Input.ApuntarX/ApuntarY`.
 - La integridad solo la escriben `salud.js` (máxima, Santuario) y `supervivencia.js` (daño, estados, tratamientos) en `Expedicion.Robot`; Health es un espejo (`Vida.Actual/Maxima`), a 0 mueres (no hay muerte por cabeza). El daño entra en bruto por `Player.Dano.Pendiente` + `Dano.Fuente` (nombre del enemigo).
 - El dinero es `Perfil.Creditos` (se guarda). Las compras pueden costar material (`Coste`): sale del alijo y luego de la mochila.
 - Lo que se guarda solo está en `Perfil`; la run en `Expedicion`; `DatosGame` no se escribe en juego.
 - Recoger del suelo: F, o clic/toque encima (`Input.Tocar/TocarX/TocarY` de controles_tactiles.js); efecto `Outline` "Contorno" en ItemRecolectable con el ratón encima.
-- Pruebas: `val/sim.js` (simulación sin motor, ejecuta el JS real) debe pasar tras cada cambio; ver `Docs/09_WORKFLOW.md`.
+- Pruebas tras cada cambio (desde la raíz): `node Herramientas/val/sim.js Lost_Signal_Extraction.json` y `python3 -I Herramientas/val/{mapa,enemigos,librerias}.py Lost_Signal_Extraction.json`. Son pruebas sin motor: lo que dependa del motor se prueba en GDevelop (`Docs/12`).
 
 ## 3. Reglas obligatorias de desarrollo
 
@@ -84,7 +83,7 @@ Reglas:
 5. No crees extensiones salvo que un ADR lo apruebe. Si se crea una, debe ser pequeña y legible.
 6. No mezcles en una misma tarea refactorización, funcionalidad nueva y balance.
 7. Datos de configuración y estado de ejecución van en ramas de variables distintas (ver §5).
-8. Nativo primero: eventos GDevelop. JavaScript solo con motivo escrito (rendimiento medido, lógica imposible o muy repetitiva en eventos). El JS existente se conserva salvo ADR.
+8. (ADR-018) Eventos para decisiones de juego y lógica sencilla; JavaScript para algoritmos, geometría y sistemas complejos reutilizables (librerías `ls*`), con cabecera y prueba en `sim.js`. El JS existente se conserva salvo ADR.
 9. No cambies convenciones existentes sin documentar la migración.
 10. Valida el JSON tras cada modificación (ver §6).
 11. Decisiones arquitectónicas importantes → ADR en estado *propuesta* → aprobación del usuario → implementación.
@@ -115,7 +114,7 @@ Reglas:
 ## 6. Protocolo de modificación del JSON
 
 1. Cierra GDevelop (o confirma que el usuario lo tiene cerrado) antes de escribir el archivo; si el editor guarda después, pisa los cambios.
-2. Copia de seguridad: `Lost_Signal.json` → `Backups/Lost_Signal_<AAAAMMDD-HHMM>.json` (fuera del alcance del editor).
+2. Copia de seguridad: git (commit antes de tocar). No se usan copias en `Backups/` (petición del usuario).
 3. Edita con un parser JSON (Python `json`), nunca con regex sobre texto, salvo cambios triviales verificados.
 4. Escribe con `ensure_ascii=False`, misma indentación que el original (2 espacios), UTF-8, sin reordenar claves ni arrays (el orden de eventos es el orden de ejecución).
 5. Copia la forma de instrucciones y eventos de nodos hermanos ya existentes del mismo proyecto.
@@ -130,7 +129,7 @@ Tras cada cambio, comprobar como mínimo:
 - Todo objeto usado por un externo existe (global o de cada escena que lo incluye).
 - No hay nombres duplicados en el mismo ámbito.
 - Las variables nuevas están declaradas (el proyecto usa sintaxis simplificada).
-- Si se tocó persistencia: `Partida.Sistema.VersionActual` incrementado y migración escrita.
+- Si se tocó persistencia (ADR-019): cambio aditivo compatible = sin subir versión y con carga tolerante; cambio incompatible = migración en `carga_aplicar` o política escrita.
 - Prueba manual en GDevelop: abrir proyecto, previsualizar las escenas afectadas, revisar consola del depurador.
 Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`.
 
@@ -145,7 +144,7 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 
 ## 8b. Problemas conocidos (12-dic-2026), por prioridad
 
-1. Sin control de versiones: un solo JSON de 2,7 MB que también guarda el editor. Riesgo de pisar trabajo. Usar git (o copias en `Backups/`) antes de cada sesión.
+1. (Mitigado: git) El editor guarda el mismo JSON: no escribir el archivo con GDevelop abierto. El `.autosave` ya no se versiona (`.gitignore`).
 2. `Sis_Enemigos` hace 13 `ForEach` sobre enemigos por fotograma. Revisado en fase 23: todos filtran por variable primero (coste lineal); lo caro es el Pathfinding, ya repartido. Medir con el profiler antes de tocarlo.
 3. (Fase 9: mitigado) Variables de enemigo: `Skorn` es la plantilla; `val/enemigos.py` avisa si otro enemigo difiere. Sigue siendo una copia por objeto (GDevelop lo exige para el grupo).
 4. (Fase 9: hecho) Escena renombrada a `Mapa_Gasolinera` (`DatosGame.Mapas.Gasolinera`).

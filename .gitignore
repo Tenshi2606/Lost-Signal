@@ -1,0 +1,3 @@
+# Autoguardado del editor de GDevelop (lo regenera el editor; no se versiona, ADR-012/roadmap 0.2)
+*.autosave
+__pycache__/

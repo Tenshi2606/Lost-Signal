@@ -1,8 +1,13 @@
 # 08 — Roadmap
 
 > **Vigente: la sección "Roadmap por etapas" (auditoría 13-dic-2026, ver `11`).** Todo lo que sigue después es **histórico** (plan de migración desde `Lost_Signal.json`, fases 0–6 de ese plan; la mayoría quedó superada por las fases 1–25 del trabajo real, resumidas en `10`).
-> Ninguna tarea de abajo está aprobada ni iniciada. Las decisiones están en `07` (ADR-017 a ADR-023). Una etapa = una o varias sesiones pequeñas y verificables; no mezclar refactor, funcionalidad y balance (CLAUDE.md §3.6).
+> Decisiones en `07` (ADR-017 a ADR-023, aceptadas el 14-dic-2026). Una etapa = una o varias sesiones pequeñas y verificables; no mezclar refactor, funcionalidad y balance (CLAUDE.md §3.6).
 > Campos: **Sis**=sistema · **Hoy**=estado actual · **Prob**=problema · **Obj**=objetivo · **Trab**=trabajo · **Dep**=dependencias · **Ries**=riesgos · **Prio** (P0 crítica … P3) · **Dif** (S/M/L) · **Acep**=criterios de aceptación · **Pruebas**.
+
+## Estado (14-dic-2026)
+Hecho: **0.1** (ADR-017), **0.2** (`.gitignore`: `*.autosave`, `__pycache__`), **0.3** (CLAUDE.md al día), **1.1** parcial: fases 26-30 probadas en GDevelop por el usuario (`Docs/12`); **2.1** (ADR-020, fase 31, `val/librerias.py`), **3.3** (ADR-021: `nuevo_mapa.py` no rehace mapas existentes). ADR-017..023 aceptadas.
+Pendiente que depende del usuario/motor: **1.2** línea base con el profiler (sin ella no se optimiza: 2.5), confirmar el alcance de la alfa (`Docs/14_ALCANCE_ALFA.md`, ADR-023).
+**Siguientes bloques (orden):** B2 = 3.1 validador cruzado `val/datos.py` → B3 = 3.4 encuentros como datos → B4 = 3.2 `nuevo_item.py`/`nuevo_arma.py` → (alcance alfa confirmado) B5 = 4.1 progresión mínima → B6 = 4.2 misiones mínimas → B7 = 4.3 fabricación mínima. Cada bloque: un PR, con objetivo, contratos, criterios, validaciones, riesgos y estado de pruebas.
 
 ## Roadmap por etapas
 

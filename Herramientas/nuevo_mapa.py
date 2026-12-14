@@ -1,7 +1,8 @@
 """Crea o rehace un mapa desde un generador (ver mina.py como plantilla).
 Uso:  python nuevo_mapa.py proyecto.json salida.json generador.py [EscenaBase]
 - Si la escena del generador (ESCENA) no existe, la crea copiando EscenaBase (por defecto Mapa_Mina): capas, luz,
-  objetos de escena y eventos (solo 'Enlace a Escena_Mapa'). Si existe, REEMPLAZA todas sus instancias.
+  objetos de escena y eventos (solo 'Enlace a Escena_Mapa'). Si ya existe, SE NIEGA (ADR-021: un mapa existente se edita
+  en GDevelop). Solo con --rehacer (ultimo argumento) reemplaza todas sus instancias: perderias los retoques hechos a mano.
 - DatosGame.Mapas.<ID>: lo crea (copia del de la base) si falta; pone Config.Nombre, Escena y Jefes.
 - ENLACES: crea Portales en otras escenas hacia este mapa.
 El generador define: ID, ESCENA, NOMBRE, W, H, T, suelo, col, deco (listas de filas de tiles), TILE_HIT_COL, JUGADOR,
@@ -10,8 +11,10 @@ Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nad
 import sys, os, copy, importlib.util
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gd import *
-src, dst, gen_path = sys.argv[1:4]
-base_name = sys.argv[4] if len(sys.argv) > 4 else "Mapa_Mina"
+REHACER = "--rehacer" in sys.argv
+args = [a for a in sys.argv[1:] if a != "--rehacer"]
+src, dst, gen_path = args[:3]
+base_name = args[3] if len(args) > 3 else "Mapa_Mina"
 spec = importlib.util.spec_from_file_location("gen_mapa", gen_path); M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
 M.comprobar()
 p = cargar(src)
@@ -20,6 +23,8 @@ dg = gvar(p, "DatosGame"); mapas = child(dg, "Mapas"); enemigos = set(to_py(chil
 base = escena(p, base_name); assert base, "no existe la escena base " + base_name
 def mangle(n): return "".join(ch if ch.isalnum() else "_%d" % ord(ch) for ch in n)
 sc = escena(p, M.ESCENA)
+if sc is not None and not REHACER:
+    sys.exit("La escena %s ya existe: se edita en GDevelop (ADR-021). Para rehacerla desde el generador y PERDER los retoques a mano, anade --rehacer." % M.ESCENA)
 if sc is None:
     sc = copy.deepcopy(base); nuevos_uuid(sc); sc["name"] = M.ESCENA; sc["mangledName"] = mangle(M.ESCENA)
     p["layouts"].append(sc)

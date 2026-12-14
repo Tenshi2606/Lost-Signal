@@ -9,7 +9,7 @@ Auditoría vigente: `11_AUDITORIA_FASE0.md` (13-dic-2026, mismo hash que la fila
 | Archivo | SHA-256 | Fecha auditoría |
 |---|---|---|
 | `Lost_Signal.json` | `1532fc2ace466bf20ca75c65d89ca5095b1fe4a78398cc6f5151808a3b0670a1` | 11-dic-2026 (Fase 0) |
-| `Lost_Signal_Extraction.json` | `e701095c21bca1b31363b5a0244c58943c6f05b63e90ebe467db165369dee294` | 14-dic-2026 (fase 30: log [Persist] con Debug.Mapa; sin abrir en GDevelop). Anterior (fase 29): `cf4acbeb…`. OJO: la carpeta del usuario estaba en main (`1ee10ea1…`, fase 25) |
+| `Lost_Signal_Extraction.json` | `46007585aea702f3a85bef5f5c28759c05a4ad4e8d3dc81859c3aa0630a96804` | 14-dic-2026 (fase 31: lsRobot.version). Anterior (fase 30, **probada en GDevelop por el usuario**): `e701095c…` |
 
 Si el hash actual coincide, `Docs/01`–`Docs/03` describen el proyecto real. Si no coincide, audita **solo** lo que cambió (comparar con la copia en `Backups/` o con git) y actualiza la fila.
 

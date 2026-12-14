@@ -127,39 +127,40 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - **Opciones:** (a) copiar `val/` y `js/` a `Herramientas/` (el JSON sigue siendo la fuente de verdad; los `.js` son copias de lectura); (b) dejar todo fuera; (c) extraer el JS del JSON en cada sesión con un script y no versionar copias.
 - **Recomendada:** (a) para `val/`; (c) para las fuentes `js/` (un script `extraer_js.py` evita copias que se desincronizan).
 - **Riesgo:** bajo (añade archivos, no toca gameplay).
-- **Estado:** propuesta.
+- **Estado:** aceptada (14-dic-2026). Hecho: `Herramientas/val/` (sim.js, mapa.py, enemigos.py, librerias.py), `Herramientas/fases/`, `Herramientas/extraer_js.py`; las fuentes `js/` no se versionan (se extraen del JSON).
 
 ## ADR-018 — Política de JavaScript (sustituye en la práctica a ADR-008)
 - **Contexto:** ADR-008 nunca se aprobó y `CLAUDE.md` §3.8 dice "nativo primero", pero hay 28 bloques JS / 142 K caracteres y el usuario decidió "eventos para lógica simple, JS libre para lo complejo".
 - **Decisión recomendada:** eventos para decisiones de juego y lo que se toque a menudo; JS libre para geometría, bucles, estado complejo y librerías `ls*`, con comentario de cabecera y cobertura en `sim.js`; sin extensiones propias.
-- **Estado:** propuesta (al aprobar, ADR-008 pasa a "sustituida").
+- **Estado:** aceptada (14-dic-2026): eventos para decisiones de juego y lógica sencilla; JavaScript para algoritmos, geometría y sistemas complejos reutilizables (librerías `ls*`), con cabecera y cobertura en `sim.js`. ADR-008 queda sustituida.
 
 ## ADR-019 — Política de versión del guardado
 - **Contexto:** `Perfil.Version` sigue en 3 pese a varios cambios compatibles; se usa carga tolerante.
 - **Opciones:** (a) cambios aditivos = sin subir versión, subir solo si cambia el significado o la forma de un campo existente, siempre con migración escrita; (b) subir versión en cada cambio de Perfil.
 - **Recomendada:** (a), y cambiar `CLAUDE.md` §7 en consecuencia. El usuario ya aceptó que partidas viejas se rompan (ADR-016).
-- **Estado:** propuesta.
+- **Estado:** aceptada (14-dic-2026): cambios aditivos compatibles no suben `Perfil.Version`; un cambio incompatible exige migración en `carga_aplicar` o una política escrita (p. ej. descartar el campo). CLAUDE.md §7 actualizado.
 
 ## ADR-020 — Arranque y convención de librerías `ls*`
 - **Contexto:** cada librería se crea de forma perezosa dentro de un bloque que corre por fotograma; el orden de enlaces es una dependencia implícita; `lsRobot` usa `v` y el resto `version`.
 - **Propuesta:** unificar a `version`; documentar el orden obligatorio (Docs/11 §3) y añadir a `sim.js` una comprobación de que cada librería existe antes de su primer uso. No mover el código a otro sitio hasta que haga falta.
 - **Riesgo:** bajo si es solo convención y test; medio si se centraliza el arranque.
-- **Estado:** propuesta.
+- **Estado:** aceptada y hecha (14-dic-2026, fase 31): `lsRobot` pasa a `version: 3`; contratos y orden en `Docs/13_LIBRERIAS.md`; `val/librerias.py` comprueba orden, guardas y convención.
 
 ## ADR-021 — Flujo de mapas: generador vs editor
 - **Contexto:** los mapas se generan con Python; regenerar pisa lo pulido a mano en GDevelop.
 - **Opciones:** (a) el generador es la fuente: nada se pule a mano en el tilemap (decoración sí, en capa propia no regenerada); (b) tras la primera generación, el editor es la fuente y el generador queda solo para mapas nuevos; (c) generador solo como esqueleto.
 - **Recomendada:** (b) con regla escrita: un mapa se genera una vez; después se edita en GDevelop y `val/mapa.py` lo comprueba.
-- **Estado:** propuesta.
+- **Estado:** aceptada (14-dic-2026): los mapas existentes y pulidos tienen como fuente el editor de GDevelop. Los generadores solo crean mapas nuevos y nunca sobrescriben una escena existente (fase 31: `nuevo_mapa.py` se niega).
 
 ## ADR-022 — Partir `Sis_Inventario` (25 KB, un bloque)
 - **Propuesta:** no tocar ahora. Hacerlo solo cuando haya (1) medición, (2) pruebas de UI en `sim.js` y (3) una razón de producto (rotar objetos, dividir pilas) que lo exija. Entonces, partir en bloques por responsabilidad dentro del mismo externo.
-- **Riesgo:** alto. **Estado:** propuesta (aplazada).
+- **Riesgo:** alto.
+- **Estado:** aceptada (14-dic-2026): no se parte `Sis_Inventario` por tamaño; solo con justificación técnica medida y pruebas de UI en `sim.js`.
 
 ## ADR-023 — Alcance de misiones, progresión permanente y fabricación para la alfa
 - **Contexto:** los tres sistemas no existen (MISSING). Son decisiones de diseño, no técnicas.
 - **Recomendación:** definir primero el mínimo para la alfa y diseñarlo como datos (`DatosGame.Misiones`, `Recetas`, `Perfil.Progreso`) con una librería por dominio. El usuario debe decidir qué entra en la alfa (ver `08`, Etapa 4).
-- **Estado:** propuesta.
+- **Estado:** aceptada en principio (14-dic-2026): alcance mínimo funcional para misiones, progresión y fabricación. El alcance concreto de la alfa se fija en `Docs/14_ALCANCE_ALFA.md` (pendiente de que el usuario lo confirme).
 
 ## ADR-024 — Corrección de la persistencia de enemigos y de las pruebas sin motor (aceptado, 14-dic-2026)
 - **Contexto:** enemigos muertos reaparecían al volver de otro mapa (causa: borrado mientras se recorre la lista viva de `getObjects`, ver `10`, fase 26). El simulador lo ocultaba porque devolvía una copia filtrada.
