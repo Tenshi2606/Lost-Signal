@@ -182,3 +182,6 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 ## Fase 38 (14-dic-2026): z-order propio para Colisiones
 - El usuario vio que el parpadeo solo ocurre en la capa `Colisiones`, y desaparece con z mayor que el jugador o sin luces. En Gasolinera y Mina `Colisiones` (z 4) empataba con `Polvo_Caminar` (z 4); ahora z 2 (libre, bajo el jugador z 5). Hipótesis: empate de z + capa de luces. Script `fase38_z_colisiones.py`. Sin probar en el motor.
+
+## Fase 39 (14-dic-2026): eventos externos en grupos
+- Cada "comentario + eventos sueltos" de primer nivel de los externos (salvo `Escena_Mapa`) quedó dentro de un grupo plegado con el nombre del comentario: 28 grupos nuevos. Solo envuelve: mismo orden y mismo contenido (comprobado comparando la lista de eventos hoja antes/después). Script `fase39_orden_eventos.py`. Convención: un externo = grupos con nombre; un evento suelto sin grupo es la excepción.

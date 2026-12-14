@@ -99,7 +99,7 @@ Reglas:
 
 - Eventos externos: `Sis_<Dominio>` (sistemas base), `Perks_<Escena>_<Parte>` (módulo perks). Nuevos: `Sis_<Dominio>` en PascalCase sin tildes.
 - Carpetas de eventos externos (en `Lost_Signal_Extraction.json`): `1 Nucleo`, `2 Menus`, `3 Gameplay comun`, `4 Combate`, `5 Objetos`, `6 Expedicion`. Cada externo nuevo va en su carpeta; ver `Docs/10_BASE_EXTRACCION.md`.
-- Grupos de eventos dentro de un externo: `Sis_<Dominio>_<Subsistema>` (p. ej. `Sis_Armas_Disparo`).
+- Grupos de eventos dentro de un externo: `Sis_<Dominio>_<Subsistema>` (p. ej. `Sis_Armas_Disparo`). Todo evento de primer nivel va dentro de un grupo con nombre (fase 39); el comentario que lo explica es su primer evento.
 - Diseños externos de interfaz: `UI_<Pantalla>` / `UI_Hub_<Pantalla>` / `UI_Menu_<Pantalla>`.
 - Objetos de interfaz: `UI_<Pantalla>_<Elemento>`. Escenas: `Menu_*`, `Base_Hub`, `Mapa_<Nombre>`.
 - Variables: PascalCase, sin tildes ni eñes en claves nuevas (hay legado: `UI_Señal`, `TextoDaño`, `DañoJugador`; no renombrar sin ADR).
