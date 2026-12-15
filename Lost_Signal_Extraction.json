@@ -3106,16 +3106,19 @@
       "variables": [
         {
           "name": "IDSpawner",
+          "persistentUuid": "9c505e74-4050-45e9-8c5f-697bc2faf97e",
           "type": "string",
           "value": ""
         },
         {
           "name": "ZonaPertenece",
+          "persistentUuid": "1dba11da-17a7-4f2b-88c6-006ee99ed084",
           "type": "number",
           "value": 0
         },
         {
           "name": "Tipo",
+          "persistentUuid": "fa54a6cf-b3bb-456a-9b1b-83a3d5607cc5",
           "type": "string",
           "value": ""
         }
@@ -5219,21 +5222,25 @@
       "variables": [
         {
           "name": "IDZona",
+          "persistentUuid": "ae22ec9d-4345-457e-b021-7dfd9ae63666",
           "type": "number",
           "value": 0
         },
         {
           "name": "Cantidad",
+          "persistentUuid": "456e3af6-93fb-4797-aa0c-6de4d41a416e",
           "type": "number",
           "value": 0
         },
         {
           "name": "Disparada",
+          "persistentUuid": "2dd78929-d212-4711-8cd6-31bcfbea5fac",
           "type": "number",
           "value": 0
         },
         {
           "name": "Encuentro",
+          "persistentUuid": "d77e68a2-b5e2-4141-a66d-533ddb1ef824",
           "type": "string",
           "value": ""
         }
@@ -39352,7 +39359,7 @@
         "gridColor": 10401023,
         "gridAlpha": 0.8,
         "snap": false,
-        "zoomFactor": 0.5733272565486244,
+        "zoomFactor": 1.2293425495982726,
         "windowMask": false,
         "selectedLayer": "",
         "gameEditorMode": "instances-editor",
@@ -39579,15 +39586,18 @@
           "children": [
             {
               "name": "Flujo",
+              "persistentUuid": "76fd02c3-3434-4fcc-8f9a-cef41e072d10",
               "type": "structure",
               "children": [
                 {
                   "name": "Estado",
+                  "persistentUuid": "18501e73-493e-477a-8562-5c9119fb1374",
                   "type": "string",
                   "value": "Jugando"
                 },
                 {
                   "name": "Solicitud",
+                  "persistentUuid": "b7d547c6-338e-456b-b196-dc0c4e801b4e",
                   "type": "string",
                   "value": ""
                 }
@@ -39664,8 +39674,8 @@
           "name": "Player",
           "persistentUuid": "1b6ba2b5-cec7-4e74-8fd5-4e5df2b5b58b",
           "width": 32,
-          "x": 576,
-          "y": 704,
+          "x": 629,
+          "y": 690,
           "zOrder": 5,
           "numberProperties": [],
           "stringProperties": [],
@@ -39677,8 +39687,10 @@
           "height": 0,
           "keepRatio": true,
           "layer": "",
+          "locked": true,
           "name": "Suelos",
           "persistentUuid": "26d12518-9d8c-4c0f-8485-e76d34975d20",
+          "sealed": true,
           "width": 0,
           "x": 0,
           "y": 0,
@@ -39701,8 +39713,8 @@
           "name": "Polvo_Caminar",
           "persistentUuid": "0e6ed647-ac53-4151-af52-8a228216be55",
           "width": 0,
-          "x": 581,
-          "y": 748,
+          "x": 608,
+          "y": 960,
           "zOrder": 2,
           "numberProperties": [],
           "stringProperties": [],
@@ -39718,8 +39730,8 @@
           "name": "PlayerCentro",
           "persistentUuid": "d8f47803-78ed-4f02-ad86-c64b03269f9e",
           "width": 8,
-          "x": 576,
-          "y": 698,
+          "x": 629,
+          "y": 691,
           "zOrder": 2,
           "numberProperties": [],
           "stringProperties": [],
@@ -39727,15 +39739,16 @@
         },
         {
           "angle": 0,
-          "customSize": false,
-          "height": 0,
+          "customSize": true,
+          "depth": 1,
+          "height": 96,
           "keepRatio": true,
           "layer": "",
           "name": "TV_MapaSelector",
           "persistentUuid": "c241f6b2-3101-407c-9c36-9e5de335eb63",
-          "width": 0,
-          "x": 704,
-          "y": 704,
+          "width": 96,
+          "x": 711,
+          "y": 679,
           "zOrder": 7,
           "numberProperties": [],
           "stringProperties": [],
@@ -39747,8 +39760,10 @@
           "height": 0,
           "keepRatio": true,
           "layer": "",
+          "locked": true,
           "name": "Traspasables",
           "persistentUuid": "896e6db8-9692-42e2-9f8f-499c1e8e9814",
+          "sealed": true,
           "width": 0,
           "x": 0,
           "y": 0,
@@ -39769,8 +39784,10 @@
           "height": 0,
           "keepRatio": true,
           "layer": "",
+          "locked": true,
           "name": "Decoraciones",
           "persistentUuid": "beffade2-b455-441d-b4d2-2d169486635b",
+          "sealed": true,
           "width": 0,
           "x": 0,
           "y": 0,
@@ -39790,8 +39807,10 @@
           "height": 0,
           "keepRatio": true,
           "layer": "",
+          "locked": true,
           "name": "Colisiones",
           "persistentUuid": "2f210a01-51d3-47c6-b394-89aa985e536f",
+          "sealed": true,
           "width": 0,
           "x": 0,
           "y": 0,
@@ -39881,8 +39900,8 @@
           "name": "Vendedor",
           "persistentUuid": "79013fd7-789a-4e15-b169-dfb9fb43ba13",
           "width": 32,
-          "x": 832,
-          "y": 192,
+          "x": 853,
+          "y": 210,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -39909,8 +39928,8 @@
           "name": "Vendedor",
           "persistentUuid": "45ced800-f16d-4645-bce8-e24cf89bb93a",
           "width": 32,
-          "x": 992,
-          "y": 192,
+          "x": 1013,
+          "y": 210,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -39937,8 +39956,8 @@
           "name": "Vendedor",
           "persistentUuid": "026823a4-3057-4e1e-8c82-f023c995212d",
           "width": 32,
-          "x": 1152,
-          "y": 192,
+          "x": 1173,
+          "y": 210,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -39965,8 +39984,8 @@
           "name": "Vendedor",
           "persistentUuid": "4308e524-da70-4c4f-ad58-64c7f9435e51",
           "width": 32,
-          "x": 672,
-          "y": 192,
+          "x": 1013,
+          "y": 306,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -39993,8 +40012,8 @@
           "name": "Vendedor",
           "persistentUuid": "6986eb9e-adfa-495f-87d9-8bc7a7a61ed2",
           "width": 32,
-          "x": 512,
-          "y": 192,
+          "x": 853,
+          "y": 306,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -40021,8 +40040,8 @@
           "name": "MesaTrabajo",
           "persistentUuid": "8725ba3b-8cf0-47d9-b5be-617873e0d515",
           "width": 48,
-          "x": 424,
-          "y": 168,
+          "x": 336,
+          "y": 432,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -42392,7 +42411,7 @@
         "gridColor": 10401023,
         "gridAlpha": 0.8,
         "snap": false,
-        "zoomFactor": 0.7130377630690709,
+        "zoomFactor": 1.1726229638178156,
         "windowMask": false,
         "selectedLayer": "",
         "gameEditorMode": "instances-editor",
@@ -42603,8 +42622,10 @@
           "height": 960,
           "keepRatio": true,
           "layer": "",
+          "locked": true,
           "name": "Suelos",
           "persistentUuid": "e52f0546-3781-408f-9c91-02ac9d4238dc",
+          "sealed": true,
           "width": 1664,
           "x": 0,
           "y": 0,
@@ -42765,8 +42786,10 @@
           "height": 960,
           "keepRatio": true,
           "layer": "",
+          "locked": true,
           "name": "Decoraciones",
           "persistentUuid": "e577c04d-963f-4f66-b69f-c97090352520",
+          "sealed": true,
           "width": 1664,
           "x": 0,
           "y": 0,
@@ -43571,8 +43594,8 @@
           "name": "EnemySpawner",
           "persistentUuid": "69a6b87a-377a-49e2-9b30-273cfedc70ed",
           "width": 32,
-          "x": 1536,
-          "y": 768,
+          "x": 1457,
+          "y": 754,
           "zOrder": 1,
           "numberProperties": [],
           "stringProperties": [],
@@ -43604,8 +43627,8 @@
           "name": "EnemySpawner",
           "persistentUuid": "46fe13f3-3a42-43eb-b1cb-84d07f264de2",
           "width": 32,
-          "x": 1568,
-          "y": 832,
+          "x": 1585,
+          "y": 882,
           "zOrder": 1,
           "numberProperties": [],
           "stringProperties": [],
@@ -65561,6 +65584,7 @@
           "colorG": 176,
           "colorR": 74,
           "creationTime": 0,
+          "folded": true,
           "name": "Combate",
           "source": "",
           "type": "BuiltinCommonInstructions::Group",
@@ -65898,6 +65922,7 @@
                   "colorG": 83,
                   "colorR": 74,
                   "creationTime": 0,
+                  "folded": true,
                   "name": "Sistemas Continuos",
                   "source": "",
                   "type": "BuiltinCommonInstructions::Group",
@@ -67394,6 +67419,7 @@
                   "colorG": 176,
                   "colorR": 74,
                   "creationTime": 0,
+                  "folded": true,
                   "name": "IA enemigos (deteccion y movimiento)",
                   "source": "",
                   "type": "BuiltinCommonInstructions::Group",
@@ -68045,6 +68071,7 @@
                   "colorG": 83,
                   "colorR": 74,
                   "creationTime": 0,
+                  "folded": true,
                   "name": "Dano enemigos",
                   "source": "",
                   "type": "BuiltinCommonInstructions::Group",
@@ -68054,6 +68081,7 @@
                       "colorG": 108,
                       "colorR": 172,
                       "creationTime": 0,
+                      "folded": true,
                       "name": "Dano Armas General",
                       "source": "",
                       "type": "BuiltinCommonInstructions::Group",
@@ -68071,6 +68099,7 @@
                           "comment": "Daño global"
                         },
                         {
+                          "folded": true,
                           "type": "BuiltinCommonInstructions::ForEach",
                           "object": "Enemys",
                           "conditions": [
@@ -68192,6 +68221,7 @@
                               "comment": "Tipo Efecto \"Sangrado\" / Perk Flag_Sangrado"
                             },
                             {
+                              "folded": true,
                               "type": "BuiltinCommonInstructions::Standard",
                               "conditions": [
                                 {
