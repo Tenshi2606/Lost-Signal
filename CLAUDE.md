@@ -114,7 +114,7 @@ Reglas:
 ## 5. Organización de datos y archivos
 
 - `Lost_Signal.json`: proyecto. `Lost_Signal.json.autosave`: autoguardado del editor (no editar).
-- Recursos en la raíz y en `assets/`. Hay ~120 PNG sueltos sin referenciar (ver `Docs/02`); no borrar sin ADR.
+- Recursos en la raíz y en `assets/`. Fase 44: borrados los archivos y recursos sin uso (siguen en el historial de git). Todo archivo de recurso que quede está referenciado.
 - `Docs/`: documentación técnica (este sistema documental). `CLAUDE.md`: este archivo.
 - Separación de estado (objetivo, ver ADR-002):
   - `DatosGame.*` → **definiciones** (no se escribe en tiempo de juego). Hoy se viola: `DatosGame.Armas.*.Cargador/Reserva/Dano` y `DatosGame.Oleadas.Estado` son estado de ejecución.
@@ -160,7 +160,7 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 3. (Fase 9: mitigado) Variables de enemigo: `Skorn` es la plantilla; `val/enemigos.py` avisa si otro enemigo difiere. Sigue siendo una copia por objeto (GDevelop lo exige para el grupo).
 4. (Fase 9: hecho) Escena renombrada a `Mapa_Gasolinera` (`DatosGame.Mapas.Gasolinera`).
 5. 16 de 23 objetos sin icono (`Icono` vacío): el inventario muestra texto. Faltan sprites.
-6. (Fase 9: ñ quitadas de identificadores) Quedan tildes en nombres de recurso que son nombres de archivo PNG (`sin título…`): no tocar sin renombrar el PNG. ~120 PNG sin referenciar en la raíz: no borrar (petición del usuario).
+6. (Fase 9: ñ quitadas de identificadores) Quedan tildes en nombres de recurso que son nombres de archivo PNG (`sin título…`): no tocar sin renombrar el PNG. Los PNG sin referenciar se borraron en la fase 44 (petición del usuario).
 7. (Fase 35: HUD reordenado, sin probar en el motor) `Texto_Vida` sigue siendo pequeño; si el texto de estados no cabe, subir su tamaño en el editor.
 8. Táctil: no se activa solo en móvil; hay que encenderlo en Opciones. Sin probar en un dispositivo real.
 9. GDevelop guarda las estructuras en orden alfabético: `DatosGame.Jugador.Partes` sale Cabeza, Piernas, Torso en el inventario. Si importa el orden, añadir un campo `Orden`.
