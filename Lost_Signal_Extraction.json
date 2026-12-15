@@ -21102,7 +21102,7 @@
                               "name": "Texto",
                               "persistentUuid": "56bd2bd7-2f03-49b6-afae-8987dcf7818e",
                               "type": "string",
-                              "value": "LOST SIGNAL\n\nTENSHI2607\nDesign, programming and art\n\nMade with GDevelop\n\nThanks for playing"
+                              "value": "LOST SIGNAL\n\nTENSHI2607,Reaper\nDesign, programming and art\n\nMade with GDevelop\n\nThanks for playing"
                             }
                           ]
                         },
@@ -32597,7 +32597,7 @@
                   "name": "Texto",
                   "persistentUuid": "0b79b2a0-a357-4574-a20d-72f9c0e6b41c",
                   "type": "string",
-                  "value": "LOST SIGNAL\n\nTENSHI2607\nDiseno, programacion y arte\n\nHecho con GDevelop\n\nGracias por jugar"
+                  "value": "LOST SIGNAL\n\nTENSHI2607,Reaper\nDiseno, programacion y arte\n\nHecho con GDevelop\n\nGracias por jugar"
                 }
               ]
             },
