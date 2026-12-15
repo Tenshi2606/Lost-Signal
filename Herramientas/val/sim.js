@@ -851,4 +851,13 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   tap(); assert.equal(Lib.contar(PF().getChild('Mochila'),e=>e.ItemId==='Chatarra'),3,'un toque no mueve'); tap();
   assert.equal(Lib.contar(PF().getChild('Alijo'),e=>e.ItemId==='Chatarra'),3,'doble toque: al alijo'); inp('Atras',1); frame(hub,UI); frame(hub,UI);
   G('Perfil').fromJSObject(snap); U.sucio=true; }
-console.log('OK simulacion: barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
+// idiomas (lsIdioma): ingles por encima de la base, vuelta al espanol, numeros intactos, indice guardado en ConfigGame
+{ const IDI=codeMarked('// lsIdioma'), D=()=>G('DatosGame').toJSObject(); G('ConfigGame').getChild('Idioma').setNumber(0); run(IDI,hub); const L=hub.getGame().lsIdioma, d0=D();
+  assert.equal(L.version,1); assert.equal(L.actual,'es'); assert.equal(D().Textos.Botones.Atras,'Atras'); assert.equal(D().Textos.Botones.Idioma,'Idioma: Español');
+  assert.equal(L.siguiente(),'en'); assert.equal(G('ConfigGame').getChild('Idioma').getAsNumber(),1,'indice');
+  assert.equal(D().Textos.Botones.Atras,'Back'); assert.equal(Lib.nombre('Chatarra'),'Scrap'); assert.equal(D().Textos.Botones.Idioma,'Language: English');
+  assert.equal(D().Items.Arma_SB24.Nombre,'SB24','sin traduccion = base'); assert.equal(D().Items.Chatarra.Valor,d0.Items.Chatarra.Valor,'numeros intactos');
+  assert.equal(D().Misiones.Mis_Mina.Objetivos[1].Nombre,'the reinforced crate'); assert.equal(D().Misiones.Mis_Mina.Objetivos[1].Id,d0.Misiones.Mis_Mina.Objetivos[1].Id);
+  run(IDI,hub); assert.equal(L.actual,'en','cada escena reaplica solo si cambia');
+  assert.equal(L.aplicar('xx'),false); assert.equal(L.siguiente(),'es'); assert.deepEqual(D(),d0,'vuelta exacta a la base'); }
+console.log('OK simulacion: idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

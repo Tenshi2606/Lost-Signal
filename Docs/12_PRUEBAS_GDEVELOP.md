@@ -86,3 +86,11 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 3 | Encargado → F. | Lista de encargos con botones Aceptar / En curso / Entregar / Bloqueada. | |
 | 4 | Tienda de un vendedor. | Número de precio bajo cada objeto. | |
 | 5 | Con el ratón (o en móvil con el dedo), doble clic rápido sobre un objeto de la mochila. | Se mueve al alijo como con clic derecho. | Si no responde en móvil: comprobar que el juego simula ratón con toques (Propiedades del juego). |
+
+## Fase 42: idiomas
+| # | Pasos | Esperado | Si falla |
+|---|---|---|---|
+| 1 | Menú principal > Opciones > General. | Botón "Idioma: Español" debajo de "Atras". | Si se monta con los interruptores, cambiar `Menus.Data.Principal.GeneralOpciones.Inicio`. |
+| 2 | Púlsalo. | Los botones pasan a inglés ("Language: English", "Back"). | Consola: `lsIdioma`. |
+| 3 | Cierra y vuelve a abrir el juego. | Sigue en inglés. Entra al Santuario: inventario, tiendas, mesa y encargos en inglés. | Guardado `ConfigGlobal` `Idioma/Indice`. |
+| 4 | En inglés, cambia volumen y pulsa Back; reabre. | El volumen se guardó. | Condición "Atras" de Sis_Config_AudioVideo. |

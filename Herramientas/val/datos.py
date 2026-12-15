@@ -156,6 +156,17 @@ for t in (D["Config"].get("UsoRapido") or {}).get("Tipos") or []:
 kb = D["Config"].get("KitBasico") or {}
 for c in ("Arma", "Municion"):
     if kb.get(c) and kb[c] not in I: err(f"Config.KitBasico.{c}: '{kb[c]}' inexistente")
+IDI = D.get("Idiomas") or {}
+for cod in IDI.get("Orden", []):
+    if cod not in (IDI.get("Lista") or {}): err(f"Idiomas.Orden: '{cod}' no esta en Lista")
+def capa(base, ov, ruta):  # una traduccion solo puede tapar textos que existen en la base
+    for k, v in (enumerate(ov) if isinstance(ov, list) else ov.items()):
+        b = base[k] if isinstance(base, list) and isinstance(k, int) and k < len(base) else base.get(k) if isinstance(base, dict) else None
+        if isinstance(v, (dict, list)): capa(b, v, f"{ruta}.{k}") if isinstance(b, (dict, list)) else err(f"{ruta}.{k}: no existe en DatosGame")
+        elif not isinstance(b, str): err(f"{ruta}.{k}: no es un texto de DatosGame")
+for cod, tr in (IDI.get("Traducciones") or {}).items():
+    if cod not in (IDI.get("Lista") or {}): err(f"Idiomas.Traducciones.{cod}: no esta en Lista")
+    capa(D, tr, f"Idiomas.Traducciones.{cod}")
 for k in TL:
     if k not in usadas: avisos.append(f"TablasLoot.{k}: ninguna fuente la usa")
 for k, d in I.items():
