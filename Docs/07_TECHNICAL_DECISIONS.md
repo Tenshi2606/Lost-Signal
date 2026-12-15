@@ -191,3 +191,8 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 ### Estado de ADR-017..023 (14-dic-2026)
 - **Ejecutables sin cambiar el alcance:** ADR-017 (hecho: `Herramientas/val/`, `fases/`, `extraer_js.py`; las fuentes `js/` no se versionan) y ADR-020 (solo convención: unificar `lsRobot.v` a `version` y test de orden; sin mover código; aún no ejecutado).
 - **Necesitan tu aprobación:** ADR-018 (política JS), ADR-019 (versión de guardado: ya se aplica de hecho, pide formalizar), ADR-021 (mapas: generador vs editor), ADR-022 (partir Sis_Inventario: aplazada, recomiendo no hacerlo), ADR-023 (alcance de misiones/progresión/fabricación: decisión de diseño).
+
+### ADR-028 — Daño a enemigos centralizado y proyectiles por datos (aceptada, 15-dic-2026, pedida por el usuario)
+- **Decisión:** toda fuente de daño a un enemigo suma a `Enemys.Dano.Pendiente` y pone `Dano.Tipo`; el grupo `Sis_Combate_AplicarDano` (inicio de `Sis_Combate_Enemigos`, antes de la muerte) lo aplica una vez por fotograma (vida, número, color, flash, sangre). JS: `lsEnemigos.danar(obj, n, tipo)`. Igual que el jugador (`Player.Dano.Pendiente` → supervivencia.js).
+- **Proyectiles:** `DatosGame.Proyectiles.<Id>` {Objeto, Animacion, Velocidad ≤ 1000, Escala, Efecto}; `lsInv.statsArma` los copia a `Stats` (los accesorios pueden modificarlos).
+- **Coste:** el daño de la bala se aplica al principio del fotograma siguiente (1 fotograma). Velocidad máxima 1000 (StartingSpeed del comportamiento; subirla exige cambiar el comportamiento en el editor).

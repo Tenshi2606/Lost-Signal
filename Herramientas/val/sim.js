@@ -309,7 +309,10 @@ for(let i=0;i<20;i++) Lib.meter(G('Expedicion').getChild('Mochila'), Lib.nueva('
 frame(map,EXP,CONT,UI); inp('Interactuar',1); frame(map,EXP,CONT,UI);
 assert(!big.dead,'no cabe: sigue en el suelo');
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
-{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===6 && EL.nombres().includes('Vastago'));
+{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===7 && EL.nombres().includes('Vastago'));
+  { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Combate_AplicarDano
+    assert(EL.danar(d,10,'Fuego') && EL.danar(d,5)); assert.deepEqual(P(),{Pendiente:15,Tipo:'Normal'},'suma y el ultimo tipo manda');
+    assert(!EL.danar(d,0) && !EL.danar(null,5),'nada que danar'); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); assert(!EL.danar(d,5),'muriendo no recibe'); d.deleteFromScene(); }
   const gu=map.createObject('Vastago'); gu.setPosition(300,300); const COL=codeMarked('// Enemigos colocados a mano');
   run(COL,map); const GV=n=>gu.getVariables().get(n);
   assert.equal(GV('Stats').getChild('VidaActual').getAsNumber(),60,'vida del Vastago'); assert.equal(GV('Estado').getChild('SpawnAnimacion').getAsNumber(),0);
@@ -717,6 +720,9 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   // stats de arma con las piezas del robot
   poner('Brazos','ActuadoresPrecision'); m=Rb.modulos(Ex); const pist=Lib.nueva('Arma_Pistola',1), base=Lib.statsArma(pist), con=Lib.statsArma(pist,m.arma);
   near(con.TiempoRecarga,base.TiempoRecarga*0.9,'recarga'); assert(con.Spread>=0&&con.Dano===base.Dano,'solo lo indicado cambia'); assert.deepEqual(Lib.statsArma(pist,null),base);
+  { assert.equal(base.ObjetoProyectil,'Bala'); assert.equal(base.VelocidadProyectil,1000); assert.equal(base.EscalaProyectil,1); assert.equal(base.AnimProyectil,'Bala'); // proyectiles por datos
+    const A=G('DatosGame').getChild('Armas').getChild('Pistola').getChild('TipoProyectil'); A.setString('BalaExplosiva'); const ex=Lib.statsArma(pist);
+    assert.equal(ex.AnimProyectil,'BalaExplosiva'); assert.equal(ex.VelocidadProyectil,650); assert.equal(ex.TipoEfecto,'Explosion','el efecto del proyectil si el arma no trae'); A.setString('Bala'); }
     { const AA=Ex.getChild('ArmaActual'); eqv.getChild('Arma1').fromJSObject(Lib.nueva('Arma_Pistola',1)); map.lsFirmaArma=null; frame(map,EXP); near(AA.getChild('Stats').getChild('TiempoRecarga').getAsNumber(),base.TiempoRecarga*0.9,'expedicion.js aplica las piezas del robot al arma');
     vaciar(); map.lsFirmaArma=null; frame(map,EXP); near(AA.getChild('Stats').getChild('TiempoRecarga').getAsNumber(),base.TiempoRecarga,'sin piezas, stats base'); poner('Brazos','ActuadoresPrecision'); }
   // fichas

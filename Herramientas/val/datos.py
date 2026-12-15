@@ -50,6 +50,13 @@ for k, a in A.items():
     for r in a.get("Ranuras") or []:
         if r not in RAN: err(f"Armas.{k}: ranura '{r}' no esta en Ranuras")
     if not any(d.get("ArmaId") == k for d in I.values()): avisos.append(f"Armas.{k}: ningun objeto la usa (no se puede conseguir)")
+    if a.get("TipoProyectil") not in D.get("Proyectiles", {}): err(f"Armas.{k}: TipoProyectil '{a.get('TipoProyectil')}' no esta en Proyectiles")
+OBJS = {o["name"] for o in p["objects"]}
+for k, pr in D.get("Proyectiles", {}).items():
+    if pr.get("Objeto") not in OBJS: err(f"Proyectiles.{k}: Objeto '{pr.get('Objeto')}' no existe")
+    o = next((x for x in p["objects"] if x["name"] == pr.get("Objeto")), None)
+    if o and pr.get("Animacion") not in [an["name"] for an in o.get("animations", [])]: err(f"Proyectiles.{k}: el objeto {pr['Objeto']} no tiene la animacion '{pr.get('Animacion')}'")
+    if not 0 < pr.get("Velocidad", 0) <= 1000: err(f"Proyectiles.{k}: Velocidad entre 1 y 1000 (StartingSpeed del comportamiento)")
     s = (a.get("Feedback") or {}).get("Sonido")
     if s and s not in recursos: err(f"Armas.{k}: Feedback.Sonido '{s}' no es un recurso")
 for k, t in TL.items():
