@@ -196,3 +196,9 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - **Decisión:** toda fuente de daño a un enemigo suma a `Enemys.Dano.Pendiente` y pone `Dano.Tipo`; el grupo `Sis_Combate_AplicarDano` (inicio de `Sis_Combate_Enemigos`, antes de la muerte) lo aplica una vez por fotograma (vida, número, color, flash, sangre). JS: `lsEnemigos.danar(obj, n, tipo)`. Igual que el jugador (`Player.Dano.Pendiente` → supervivencia.js).
 - **Proyectiles:** `DatosGame.Proyectiles.<Id>` {Objeto, Animacion, Velocidad ≤ 1000, Escala, Efecto}; `lsInv.statsArma` los copia a `Stats` (los accesorios pueden modificarlos).
 - **Coste:** el daño de la bala se aplica al principio del fotograma siguiente (1 fotograma). Velocidad máxima 1000 (StartingSpeed del comportamiento; subirla exige cambiar el comportamiento en el editor).
+
+### ADR-029 — Idiomas por capa de datos (aceptada, 15-dic-2026, pedida por el usuario: "adaptar el sistema de idiomas de mi otro juego")
+- **Decisión:** como en Astraflare (base `es` + capa del idioma activo, solo textos no vacíos), pero la capa es un árbol parcial de `DatosGame` en `DatosGame.Idiomas.Traducciones.<cod>`. `lsIdioma` guarda la base la primera vez y reescribe los textos de `DatosGame` al cambiar: los ~60 lectores actuales (`DatosGame.Textos.*`, `Items.<Id>.Nombre`…) no cambian.
+- **Excepción:** `DatosGame` deja de ser de solo lectura para los textos (solo `lsIdioma` los escribe).
+- **Persistencia:** `ConfigGame.Idioma` (índice en `Orden`) en ConfigGlobal `Idioma/Indice`, como el resto de opciones (no va en la partida).
+- **Coste:** cambiar de idioma solo desde el menú principal (los textos puestos al empezar una escena se refrescan al cambiar de escena). Sin iconos de bandera (Astraflare los tiene): un botón que cicla.

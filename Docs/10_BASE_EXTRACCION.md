@@ -196,3 +196,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Tienda:** el número bajo cada objeto es su precio (`+` = también material).
 - **Móvil:** doble toque sobre un objeto = mover rápido (igual que clic derecho). Botones de la lista de 128×40 px.
 - Librerías: `lsComercio` v4 (`mesa receta recetas fabricar filasMesa`; el stock ya no lleva recetas), `lsMisiones` v2 (`filas`). `val/datos.py`: `Recetas.Banco` ∈ `Mesas`, cada `MesaTrabajo` con Id válido. Script `fase41_mesa_misiones.py`.
+
+## Fase 42 (15-dic-2026): idiomas
+- `DatosGame.Idiomas` {Base `es`, Orden [es, en], Lista, Traducciones.en} con inglés completo de textos, objetos, vendedores, mesas, mapas, encargos, jefes, estados, ranuras, huecos y botones táctiles.
+- `lsIdioma` v1 en `Sis_Config_AudioVideo` (grupo "Sistema Idioma"): carga `ConfigGlobal/Idioma/Indice` y aplica al empezar cada escena. Menú principal > Opciones > General: botón "Idioma: Español" que cambia al siguiente y lo guarda.
+- Arreglo: los "Atrás" de Opciones comparaban el texto literal "Atras" para guardar; ahora comparan `DatosGame.Textos.Botones.Atras` (en inglés no guardaba).
+- `val/datos.py`: cada texto traducido existe en `DatosGame` y es texto. Script `fase42_idiomas.py` + `fase42_en.json`.

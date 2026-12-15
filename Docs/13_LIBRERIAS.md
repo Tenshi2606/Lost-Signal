@@ -11,6 +11,7 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 | `lsMapa` | Sis_Expedicion (estado de mapa) | 4 | estado de cada mapa en la expedición: cajas, muertos, vivos, zonas, suelo, cuerpos | `estado seguir volcar idDe crearCuerpo log` | `Expedicion.Mapas.<Id>` (solo la run) |
 | `lsRobot` | Sis_Jugador | 3 | integridad, modificadores de piezas/complementos, chaleco | `cfg mod modulos maxima armadura estado sirve resumen comparar` | lee `Expedicion`/`Perfil.Equipo`; no escribe integridad (eso es salud.js / supervivencia.js) |
 | `lsEnemigos` | Sis_Enemigos | 7 | preparar enemigos desde `DatosGame.Enemigos`; daño centralizado | `nombres preparar danar` | variables de la instancia |
+| `lsIdioma` | Sis_Config_AudioVideo (grupo Sistema Idioma, al empezar cada escena) | 1 | idioma activo: base + capa de `DatosGame.Idiomas.Traducciones.<cod>` | `actual codigos nombre aplicar siguiente` | textos de `DatosGame` (ADR-029), `ConfigGame.Idioma` |
 | `lsComercio` | Sis_Comercio | 4 | créditos, precios, stock de vendedores | `creditos puedePagar pagar cobrar precioVenta costeTexto materiales stock vendedor mesa receta recetas fabricar filasMesa` | `Perfil.Creditos`, alijo/mochila (costes), `DatosGame.Recetas`, `DatosGame.Mesas` (v4: fabricar en mesas; el stock ya no lleva recetas) |
 
 ## Orden de arranque (mapas: `Escena_Mapa`)

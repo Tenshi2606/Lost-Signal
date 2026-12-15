@@ -28617,6 +28617,12 @@
                   "persistentUuid": "bac1c34f-cfb5-4c95-ae13-4e245a462061",
                   "type": "string",
                   "value": "Volver al Menú"
+                },
+                {
+                  "name": "Idioma",
+                  "type": "string",
+                  "value": "Idioma",
+                  "persistentUuid": "d69de88c-2eb7-45b7-938d-f2b68b5c232d"
                 }
               ]
             },
@@ -29187,6 +29193,12 @@
                   "persistentUuid": "f5212bc0-7574-4ea1-ad3d-232517858202",
                   "type": "string",
                   "value": "Modo Ventana:"
+                },
+                {
+                  "name": "Idioma",
+                  "type": "string",
+                  "value": "Idioma",
+                  "persistentUuid": "52145cd0-ff3c-44dd-aa52-56cdfbb79567"
                 }
               ]
             },
@@ -32652,6 +32664,2672 @@
             }
           ],
           "persistentUuid": "a78fb710-f8d0-4a02-b87d-e4f305a32362"
+        },
+        {
+          "name": "Idiomas",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Base",
+              "type": "string",
+              "value": "es",
+              "persistentUuid": "5bb885af-09ee-478b-95e5-05001f863852"
+            },
+            {
+              "name": "Orden",
+              "type": "array",
+              "folded": true,
+              "children": [
+                {
+                  "type": "string",
+                  "value": "es",
+                  "persistentUuid": "6b445f05-1651-4807-9072-848ec43e2377"
+                },
+                {
+                  "type": "string",
+                  "value": "en",
+                  "persistentUuid": "98561d0f-b4f5-4a4b-bdff-9f1434b8d9c1"
+                }
+              ],
+              "persistentUuid": "9cedb320-10a6-431c-b266-c9751dd0408d"
+            },
+            {
+              "name": "Lista",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "es",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Nombre",
+                      "type": "string",
+                      "value": "Español",
+                      "persistentUuid": "c586c8ec-7372-471c-8fca-83d30d2cff47"
+                    }
+                  ],
+                  "persistentUuid": "9aaee5a6-5415-478c-95de-349b7794fdab"
+                },
+                {
+                  "name": "en",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Nombre",
+                      "type": "string",
+                      "value": "English",
+                      "persistentUuid": "4a14c0cd-4768-4c4f-9c3b-dd931b917580"
+                    }
+                  ],
+                  "persistentUuid": "4ca51ca3-bd3b-4b27-b56a-589f08bd52b7"
+                }
+              ],
+              "persistentUuid": "8e993fd5-7681-428a-b788-5b28d25a7b64"
+            },
+            {
+              "name": "Traducciones",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "en",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Textos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Botones",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Atras",
+                              "type": "string",
+                              "value": "Back",
+                              "persistentUuid": "f2372207-8a40-4bd9-a0dd-b0ea364b5fe2"
+                            },
+                            {
+                              "name": "Cambiar",
+                              "type": "string",
+                              "value": "Change",
+                              "persistentUuid": "3a7b88ce-25de-4278-97df-95fdc4068410"
+                            },
+                            {
+                              "name": "Cancelar",
+                              "type": "string",
+                              "value": "Cancel",
+                              "persistentUuid": "c83f75b1-caa4-4830-b7f3-b664cc6b8e98"
+                            },
+                            {
+                              "name": "Confirmar",
+                              "type": "string",
+                              "value": "Confirm",
+                              "persistentUuid": "ad61b969-9a84-4d28-85e4-45d87de993c2"
+                            },
+                            {
+                              "name": "EmpezarAJugar",
+                              "type": "string",
+                              "value": "Start Game",
+                              "persistentUuid": "795e737e-746b-411a-b41f-784c8d602611"
+                            },
+                            {
+                              "name": "Extras",
+                              "type": "string",
+                              "value": "Extras",
+                              "persistentUuid": "1360f2a8-b644-4c3d-9849-ccdbf83a30c1"
+                            },
+                            {
+                              "name": "General",
+                              "type": "string",
+                              "value": "General",
+                              "persistentUuid": "d4595e2a-91b6-4f6c-93a0-c483b1739e6b"
+                            },
+                            {
+                              "name": "Jugar",
+                              "type": "string",
+                              "value": "Play",
+                              "persistentUuid": "8bd1f3a9-41dd-49ab-8946-bdd28955c615"
+                            },
+                            {
+                              "name": "Mejorar",
+                              "type": "string",
+                              "value": "Upgrade",
+                              "persistentUuid": "30835460-9684-4589-be12-e8aee55b44f1"
+                            },
+                            {
+                              "name": "No",
+                              "type": "string",
+                              "value": "No",
+                              "persistentUuid": "da060212-5475-4bb1-80e7-8d5f9a4e41f2"
+                            },
+                            {
+                              "name": "Opciones",
+                              "type": "string",
+                              "value": "Options",
+                              "persistentUuid": "dd401d3c-ab9d-4a77-8c57-60ef66b87d58"
+                            },
+                            {
+                              "name": "Reanudar",
+                              "type": "string",
+                              "value": "Resume",
+                              "persistentUuid": "7f2b4c52-91ee-4b51-9381-99431fce07d7"
+                            },
+                            {
+                              "name": "Salir",
+                              "type": "string",
+                              "value": "Quit",
+                              "persistentUuid": "62ea0b21-e30d-4a7c-9e17-09e8c3c2a2ea"
+                            },
+                            {
+                              "name": "Si",
+                              "type": "string",
+                              "value": "Yes",
+                              "persistentUuid": "2c515a26-7371-4515-913e-ed4b10a35679"
+                            },
+                            {
+                              "name": "SlotVacio1",
+                              "type": "string",
+                              "value": "[ Slot 1 — Empty ]",
+                              "persistentUuid": "7e591d18-ecfb-42cf-9b1b-2c2bac731c04"
+                            },
+                            {
+                              "name": "SlotVacio2",
+                              "type": "string",
+                              "value": "[ Slot 2 — Empty ]",
+                              "persistentUuid": "7e532c13-700b-43f1-8a6f-c319f26eb097"
+                            },
+                            {
+                              "name": "SlotVacio3",
+                              "type": "string",
+                              "value": "[ Slot 3 — Empty ]",
+                              "persistentUuid": "76af7f49-e1b0-4eab-bb23-d7173ced9b82"
+                            },
+                            {
+                              "name": "Sonido",
+                              "type": "string",
+                              "value": "Sound",
+                              "persistentUuid": "068f465d-3845-40d3-ad99-d83533118e9e"
+                            },
+                            {
+                              "name": "VolverBase",
+                              "type": "string",
+                              "value": "Back to Base",
+                              "persistentUuid": "e772af6b-db25-46d1-98d2-699726083757"
+                            },
+                            {
+                              "name": "VolverMenu",
+                              "type": "string",
+                              "value": "Back to Menu",
+                              "persistentUuid": "2adbbbf9-e7a4-4d61-a140-0941871d9d74"
+                            }
+                          ],
+                          "persistentUuid": "c4d6597a-41a2-4430-8657-0c84ccf4a6bf"
+                        },
+                        {
+                          "name": "Expedicion",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Abrir",
+                              "type": "string",
+                              "value": "Open container",
+                              "persistentUuid": "15602515-3e04-4099-bb0c-4c2f0961b98a"
+                            },
+                            {
+                              "name": "AvisoAbandono",
+                              "type": "string",
+                              "value": "The last expedition was abandoned: you lost what you carried.",
+                              "persistentUuid": "2d6decb8-0b21-469e-a654-0ed404a6c85c"
+                            },
+                            {
+                              "name": "Extrayendo",
+                              "type": "string",
+                              "value": "Extracting...",
+                              "persistentUuid": "4dc087fe-3493-4fe4-b200-2899a1870fe2"
+                            },
+                            {
+                              "name": "MochilaLlena",
+                              "type": "string",
+                              "value": "Backpack full",
+                              "persistentUuid": "e3e3d8c9-763f-4a46-9aa5-4e5c7097842f"
+                            },
+                            {
+                              "name": "Recoger",
+                              "type": "string",
+                              "value": "Pick up",
+                              "persistentUuid": "7a4ff643-fb19-4050-ad09-b605b98dfb27"
+                            },
+                            {
+                              "name": "Registrar",
+                              "type": "string",
+                              "value": "Search container",
+                              "persistentUuid": "02f673bb-ad14-4f6d-a08f-400c5cc3d37a"
+                            },
+                            {
+                              "name": "Viajar",
+                              "type": "string",
+                              "value": "Go to",
+                              "persistentUuid": "47a1fe49-0500-40af-8973-f04fc9d3d90c"
+                            },
+                            {
+                              "name": "Buscar",
+                              "type": "string",
+                              "value": "Search",
+                              "persistentUuid": "31a01624-cac8-4ff6-a319-896f734af3d6"
+                            },
+                            {
+                              "name": "Buscando",
+                              "type": "string",
+                              "value": "Searching",
+                              "persistentUuid": "703b356e-376e-4f2c-96df-c4b61495ac34"
+                            },
+                            {
+                              "name": "Restos",
+                              "type": "string",
+                              "value": "Remains of",
+                              "persistentUuid": "0fc3d2df-7076-4f96-8dc9-091c682f59d8"
+                            },
+                            {
+                              "name": "JefeAviso",
+                              "type": "string",
+                              "value": "Something big is roaming around...",
+                              "persistentUuid": "cc01ead6-d00d-4b9a-b658-e42a14143b11"
+                            },
+                            {
+                              "name": "JefeFase",
+                              "type": "string",
+                              "value": "is enraged!",
+                              "persistentUuid": "e269900f-60ec-46e8-812e-87b53676ac89"
+                            },
+                            {
+                              "name": "MapaBloqueado",
+                              "type": "string",
+                              "value": "Locked. Needs: {mejora}",
+                              "persistentUuid": "82859b21-4238-405d-a480-e44167125ec8"
+                            }
+                          ],
+                          "persistentUuid": "1da68184-94b3-4fad-8938-7a3effe2e80d"
+                        },
+                        {
+                          "name": "HUD",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Critico",
+                              "type": "string",
+                              "value": "Critical!",
+                              "persistentUuid": "567f92bc-167e-476f-8923-975f1276050a"
+                            },
+                            {
+                              "name": "Recargando",
+                              "type": "string",
+                              "value": "RELOADING... ",
+                              "persistentUuid": "7f8b947b-66ab-42a8-8f1b-aa5defd96841"
+                            },
+                            {
+                              "name": "Ruido",
+                              "type": "string",
+                              "value": "NOISE",
+                              "persistentUuid": "5b23eef5-4b24-429c-85f1-887a93ebcc02"
+                            }
+                          ],
+                          "persistentUuid": "20ce2a57-54f6-4f3b-9bd9-7b7f2a2d45bd"
+                        },
+                        {
+                          "name": "Hub",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Anterior",
+                              "type": "string",
+                              "value": "< Previous",
+                              "persistentUuid": "1ef4453a-e32e-491a-8bcb-a472bfc3a740"
+                            },
+                            {
+                              "name": "Siguiente",
+                              "type": "string",
+                              "value": "Next >",
+                              "persistentUuid": "df61a360-ecb5-4dd1-bbb5-3b31fe413db6"
+                            }
+                          ],
+                          "persistentUuid": "f93628fc-2dc4-442a-af6a-768c0d9033df"
+                        },
+                        {
+                          "name": "Inventario",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Alijo",
+                              "type": "string",
+                              "value": "STASH",
+                              "persistentUuid": "ee783bf7-804e-4261-8622-64ad1a83c2ec"
+                            },
+                            {
+                              "name": "Ayuda",
+                              "type": "string",
+                              "value": "Drag: move   Right click or double tap: quick move   Guns to slots 1 and 2, backpack to its slot   Outside the panels: drop (on expedition)   Repair: drop the item on a part or press Q   Click a gun: see its BUILD (drop attachments in its slots)   Tab/Esc: close",
+                              "persistentUuid": "a2e1c035-68a8-431b-8950-352b66c9da9a"
+                            },
+                            {
+                              "name": "Equipo",
+                              "type": "string",
+                              "value": "GEAR",
+                              "persistentUuid": "81e84f98-44ff-4b14-b660-4c0ced0bc444"
+                            },
+                            {
+                              "name": "Mochila",
+                              "type": "string",
+                              "value": "BACKPACK",
+                              "persistentUuid": "21ed3a44-0413-4611-90c0-b35b65bcf325"
+                            },
+                            {
+                              "name": "Valor",
+                              "type": "string",
+                              "value": "Value:",
+                              "persistentUuid": "13432881-f70c-455b-a234-05c119ff817e"
+                            },
+                            {
+                              "name": "Armado",
+                              "type": "string",
+                              "value": "BUILD",
+                              "persistentUuid": "1c337618-0bd1-4345-99d3-d8a12e641c12"
+                            },
+                            {
+                              "name": "StatsArma",
+                              "type": "string",
+                              "value": "Damage {Dano}  Fire rate {Cadencia}  Magazine {CapacidadCargador}  Reload {TiempoRecarga}  Spread {Spread}  Noise {Ruido}  Range {DistanciaMax}",
+                              "persistentUuid": "fb802a90-a397-4d7b-b35c-6f416d4dc424"
+                            },
+                            {
+                              "name": "MochilaLlena",
+                              "type": "string",
+                              "value": "Empty the backpack first: what you carry does not fit",
+                              "persistentUuid": "b96da3ab-0bdc-4a48-8511-f91fe45bde95"
+                            },
+                            {
+                              "name": "Armadura",
+                              "type": "string",
+                              "value": "Armor",
+                              "persistentUuid": "5c85a4f0-fb7f-4e7f-841f-8b782b5073c7"
+                            }
+                          ],
+                          "persistentUuid": "fdc94f25-6d36-45e4-b254-ebbbb2e7b376"
+                        },
+                        {
+                          "name": "Jugador",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "AlCerrar",
+                              "type": "string",
+                              "value": "- starts on close",
+                              "persistentUuid": "21102af6-4254-49f1-aa73-0f5bcf444c6f"
+                            },
+                            {
+                              "name": "Blindaje",
+                              "type": "string",
+                              "value": "plating",
+                              "persistentUuid": "c1c5cac1-2566-441e-8ea6-f0d2115a29a6"
+                            },
+                            {
+                              "name": "Estado",
+                              "type": "string",
+                              "value": "STATUS",
+                              "persistentUuid": "f862fdcf-2912-49ad-9345-9dfed62c3861"
+                            },
+                            {
+                              "name": "Reparando",
+                              "type": "string",
+                              "value": "Repairing",
+                              "persistentUuid": "5842435b-8bdf-430a-a709-a73df0d29061"
+                            },
+                            {
+                              "name": "SoloMochila",
+                              "type": "string",
+                              "value": "Move the item to the backpack first",
+                              "persistentUuid": "4b3d3d55-c6f4-4c77-ac18-23da3f3599dd"
+                            },
+                            {
+                              "name": "Integridad",
+                              "type": "string",
+                              "value": "INTEGRITY",
+                              "persistentUuid": "994d1951-b764-4326-bbeb-6fa2b11d610e"
+                            },
+                            {
+                              "name": "Estructural",
+                              "type": "string",
+                              "value": "Structural damage",
+                              "persistentUuid": "e2f2b240-f13b-41cb-8238-48e2392af44a"
+                            },
+                            {
+                              "name": "Interrumpido",
+                              "type": "string",
+                              "value": "Repair interrupted (not used up)",
+                              "persistentUuid": "52f6aa71-7068-4019-a05a-08c117f32637"
+                            },
+                            {
+                              "name": "NoSirve",
+                              "type": "string",
+                              "value": "That item does not repair",
+                              "persistentUuid": "c0a5fad3-701b-4f54-b243-ccf749449a31"
+                            },
+                            {
+                              "name": "SinReparacion",
+                              "type": "string",
+                              "value": "You carry nothing useful",
+                              "persistentUuid": "ecddaca1-5737-4c9f-984d-6b303e4fbcd0"
+                            },
+                            {
+                              "name": "VidaLlena",
+                              "type": "string",
+                              "value": "Nothing needs repair",
+                              "persistentUuid": "9d1bb9b8-6bbc-4e54-a4bc-ebab3b1b354e"
+                            },
+                            {
+                              "name": "Mod",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Integridad",
+                                  "type": "string",
+                                  "value": "Integrity",
+                                  "persistentUuid": "039a8ced-044f-4ca3-8872-5f3c78d097a6"
+                                },
+                                {
+                                  "name": "Proteccion",
+                                  "type": "string",
+                                  "value": "Protection",
+                                  "persistentUuid": "4af1919d-eba4-4fbd-8190-504e92cc6e29"
+                                },
+                                {
+                                  "name": "Velocidad",
+                                  "type": "string",
+                                  "value": "Speed",
+                                  "persistentUuid": "5c7a03e7-2634-44b1-9253-a2728cdf12ac"
+                                },
+                                {
+                                  "name": "Resiste",
+                                  "type": "string",
+                                  "value": "Resists",
+                                  "persistentUuid": "1ea693e6-82b0-4ef2-a8e8-02d8312e609b"
+                                },
+                                {
+                                  "name": "Arma",
+                                  "type": "string",
+                                  "value": "Gun",
+                                  "persistentUuid": "2b0991fb-0c81-4f80-81e9-358587b7efa4"
+                                },
+                                {
+                                  "name": "Equipado",
+                                  "type": "string",
+                                  "value": "Equipped",
+                                  "persistentUuid": "7603f17d-d53d-4f19-afe3-6eb09b2328f5"
+                                },
+                                {
+                                  "name": "Igual",
+                                  "type": "string",
+                                  "value": "same",
+                                  "persistentUuid": "44fe50a8-b407-4ea6-b443-8bb24cf55a5d"
+                                }
+                              ],
+                              "persistentUuid": "5f36f1a0-ee61-49a6-98e9-04616b424497"
+                            },
+                            {
+                              "name": "Excedente",
+                              "type": "string",
+                              "value": "Some items do not fit: they stay in the profile overflow",
+                              "persistentUuid": "6601a37e-5138-4bfb-bc5b-95bcc415f984"
+                            },
+                            {
+                              "name": "Rapido",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Titulo",
+                                  "type": "string",
+                                  "value": "QUICK USE",
+                                  "persistentUuid": "b3bacd57-e477-4171-ba34-9d03d7e91f95"
+                                },
+                                {
+                                  "name": "Vacia",
+                                  "type": "string",
+                                  "value": "Slot {n} empty",
+                                  "persistentUuid": "9da7f000-c367-4e0a-802a-3754cf65fba6"
+                                },
+                                {
+                                  "name": "Agotada",
+                                  "type": "string",
+                                  "value": "Out of stock",
+                                  "persistentUuid": "689315a2-08d9-43f0-8e11-084567f4883c"
+                                },
+                                {
+                                  "name": "SinEfecto",
+                                  "type": "string",
+                                  "value": "Does nothing now",
+                                  "persistentUuid": "78a428b9-4704-4dd5-859c-9ebb1b8db89e"
+                                },
+                                {
+                                  "name": "Ayuda",
+                                  "type": "string",
+                                  "value": "right click: clear",
+                                  "persistentUuid": "6861b498-e9ff-4b8a-837d-28ce259290c3"
+                                },
+                                {
+                                  "name": "Ciclar",
+                                  "type": "string",
+                                  "value": "cycle",
+                                  "persistentUuid": "9ad1e6b8-d54c-4dba-9dce-533ff2d9a2ec"
+                                },
+                                {
+                                  "name": "Usar",
+                                  "type": "string",
+                                  "value": "use",
+                                  "persistentUuid": "af7e06d2-24bf-4e9d-b89b-df3ba7bf3193"
+                                }
+                              ],
+                              "persistentUuid": "479ca3fa-8c42-4cb3-83e4-67583e0bacc6"
+                            }
+                          ],
+                          "persistentUuid": "bf5fb037-1e99-4f76-9f77-c7dfce4375b0"
+                        },
+                        {
+                          "name": "Mapa",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Bloqueado",
+                              "type": "string",
+                              "value": "Locked",
+                              "persistentUuid": "4136c206-d6c9-4cd7-9d79-f8556e93d07c"
+                            },
+                            {
+                              "name": "Disponible",
+                              "type": "string",
+                              "value": "Available",
+                              "persistentUuid": "6fc2bfdb-1e11-4e8a-b4c3-e6278c72c396"
+                            }
+                          ],
+                          "persistentUuid": "d04eb5c1-f991-44a1-b225-d3f4727c4398"
+                        },
+                        {
+                          "name": "Menu",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "BorrarArchivo",
+                              "type": "string",
+                              "value": "Delete file",
+                              "persistentUuid": "2ecbf5c3-6f7e-42db-a08a-32a36dbee6c7"
+                            },
+                            {
+                              "name": "BorrarSlotPost",
+                              "type": "string",
+                              "value": "?",
+                              "persistentUuid": "83ff582a-5dc8-43e1-bac2-af356aa3c787"
+                            },
+                            {
+                              "name": "BorrarSlotPre",
+                              "type": "string",
+                              "value": "Delete Slot ",
+                              "persistentUuid": "1e7e1558-7b4d-44aa-9a67-4621ebc32601"
+                            },
+                            {
+                              "name": "SalirJuego",
+                              "type": "string",
+                              "value": "Quit the game?",
+                              "persistentUuid": "26db60e8-e784-4add-9071-3341e12b5653"
+                            },
+                            {
+                              "name": "SlotContinuarPost",
+                              "type": "string",
+                              "value": " — Continue",
+                              "persistentUuid": "056fc3c6-43f9-41cb-a5af-491775da7e81"
+                            },
+                            {
+                              "name": "SlotPre",
+                              "type": "string",
+                              "value": "Slot ",
+                              "persistentUuid": "05cc3fb2-e269-4760-98d3-4b94e80fb5f5"
+                            },
+                            {
+                              "name": "VolverBase",
+                              "type": "string",
+                              "value": "Abandon the expedition? You will lose what you carry",
+                              "persistentUuid": "727f6c79-28e1-488c-8956-85544ad4304d"
+                            },
+                            {
+                              "name": "VolverMenu",
+                              "type": "string",
+                              "value": "Back to the menu?",
+                              "persistentUuid": "665d84d1-faaa-4557-a9f1-c23de90c76fe"
+                            }
+                          ],
+                          "persistentUuid": "a31e9eca-9b85-47d7-a6b3-343bea203f47"
+                        },
+                        {
+                          "name": "Muerte",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Bajas",
+                              "type": "string",
+                              "value": "Kills:",
+                              "persistentUuid": "71c42d5f-c579-48de-b44f-b2b6cd6c217a"
+                            },
+                            {
+                              "name": "Oleadas",
+                              "type": "string",
+                              "value": "Items lost:",
+                              "persistentUuid": "7700ba88-0812-4b5a-8eb9-2f12053451bb"
+                            },
+                            {
+                              "name": "Puntos",
+                              "type": "string",
+                              "value": "Value lost:",
+                              "persistentUuid": "788edbdd-fae8-4e7c-9cdd-9a83cd7656af"
+                            },
+                            {
+                              "name": "Tiempo",
+                              "type": "string",
+                              "value": "Time Survived:",
+                              "persistentUuid": "9de93f0c-253f-4f5e-a9d4-046d52d12a5f"
+                            },
+                            {
+                              "name": "Titulo",
+                              "type": "string",
+                              "value": "Expedition failed",
+                              "persistentUuid": "015596c4-6c8d-45ed-bffa-d76cf060b426"
+                            }
+                          ],
+                          "persistentUuid": "e6aa59a8-0db6-46ae-af3c-89df20c038b7"
+                        },
+                        {
+                          "name": "Opciones",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Master",
+                              "type": "string",
+                              "value": "Master: ",
+                              "persistentUuid": "3384b724-6d53-490d-806f-0698322cdf27"
+                            },
+                            {
+                              "name": "Musica",
+                              "type": "string",
+                              "value": "Music: ",
+                              "persistentUuid": "fa8af966-9a5d-425a-9ad4-cbc0a1a14a42"
+                            },
+                            {
+                              "name": "PantallaCompleta",
+                              "type": "string",
+                              "value": "Fullscreen:",
+                              "persistentUuid": "65229a37-9a0f-49e6-bf72-5d9f60c0b7c6"
+                            },
+                            {
+                              "name": "SFX",
+                              "type": "string",
+                              "value": "SFX: ",
+                              "persistentUuid": "fb3d291f-a94c-4385-a2da-64fb99adcf1a"
+                            },
+                            {
+                              "name": "TactilNo",
+                              "type": "string",
+                              "value": "Touch controls: OFF",
+                              "persistentUuid": "be1ce950-d8fb-4589-9afc-bbc31310f94b"
+                            },
+                            {
+                              "name": "TactilSi",
+                              "type": "string",
+                              "value": "Touch controls: ON",
+                              "persistentUuid": "894ea1c4-f150-4dfb-a794-8d59bc001931"
+                            },
+                            {
+                              "name": "Ventana",
+                              "type": "string",
+                              "value": "Windowed:",
+                              "persistentUuid": "a25bdd05-b445-4a06-bee8-d24a9315add0"
+                            },
+                            {
+                              "name": "Idioma",
+                              "type": "string",
+                              "value": "Language",
+                              "persistentUuid": "57f3c0fb-0103-4d1d-9e58-88c396777456"
+                            }
+                          ],
+                          "persistentUuid": "39b05d79-8e8e-4644-a9d5-07f7c153c36d"
+                        },
+                        {
+                          "name": "Comercio",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Comerciar",
+                              "type": "string",
+                              "value": "Trade with",
+                              "persistentUuid": "d79f8835-a385-47f9-9589-6aab1bdc0d34"
+                            },
+                            {
+                              "name": "Creditos",
+                              "type": "string",
+                              "value": "CREDITS:",
+                              "persistentUuid": "bc2747cd-c57d-4b2d-b1b5-5d12ae40ea46"
+                            },
+                            {
+                              "name": "Precio",
+                              "type": "string",
+                              "value": "Price:",
+                              "persistentUuid": "73e5805b-954e-48ea-b6a2-b4a9c6068f56"
+                            },
+                            {
+                              "name": "TePaga",
+                              "type": "string",
+                              "value": "Pays you:",
+                              "persistentUuid": "f35252ea-a440-464a-a522-1e83e371cf01"
+                            },
+                            {
+                              "name": "NoCompra",
+                              "type": "string",
+                              "value": "Does not buy this",
+                              "persistentUuid": "c2ee4571-a31b-4923-be3e-8cd5a788fefd"
+                            },
+                            {
+                              "name": "NoDinero",
+                              "type": "string",
+                              "value": "Not enough money or material",
+                              "persistentUuid": "e782ceab-f817-448c-8958-901912570826"
+                            },
+                            {
+                              "name": "SinSitio",
+                              "type": "string",
+                              "value": "Does not fit in the backpack",
+                              "persistentUuid": "11bbe487-74e5-4a6c-a23e-742e863cdb63"
+                            },
+                            {
+                              "name": "Ayuda",
+                              "type": "string",
+                              "value": "Drag to their panel: sell   From their panel: buy (pays credits and material from stash/backpack)   Right click or double tap: quick   Number under the item = price (+ = material too)   Tab/Esc: close",
+                              "persistentUuid": "a35b60a4-daa0-442d-a42c-e9e367f3d49e"
+                            },
+                            {
+                              "name": "Mejora",
+                              "type": "string",
+                              "value": "Upgrade installed: {nombre}",
+                              "persistentUuid": "9d5329f5-85f2-40c6-8dcb-ed3efbf7929f"
+                            },
+                            {
+                              "name": "Hablar",
+                              "type": "string",
+                              "value": "Talk to",
+                              "persistentUuid": "322c1f9f-25b3-4954-9727-0cb23ede8921"
+                            }
+                          ],
+                          "persistentUuid": "eba184c7-ffa9-4b19-a0d2-cd402b576953"
+                        },
+                        {
+                          "name": "Misiones",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Matar",
+                              "type": "string",
+                              "value": "Kill {x}",
+                              "persistentUuid": "7c16a9f8-9aac-4bf4-ac22-1594f6d767ec"
+                            },
+                            {
+                              "name": "Recoger",
+                              "type": "string",
+                              "value": "Deliver {x}",
+                              "persistentUuid": "b1e8b241-11b0-4b0d-bdf6-801a3807a11c"
+                            },
+                            {
+                              "name": "Explorar",
+                              "type": "string",
+                              "value": "Reach {x}",
+                              "persistentUuid": "8a74269c-1b52-4c1a-871e-fe4abebf5eb3"
+                            },
+                            {
+                              "name": "Interactuar",
+                              "type": "string",
+                              "value": "Open {x}",
+                              "persistentUuid": "53a014c9-3f06-4603-bbbe-c2e51ba78c9b"
+                            },
+                            {
+                              "name": "Completa",
+                              "type": "string",
+                              "value": "complete, deliver to {npc}",
+                              "persistentUuid": "99d7d6b0-ba40-4a6b-9678-f23c65ad55d3"
+                            },
+                            {
+                              "name": "Aceptada",
+                              "type": "string",
+                              "value": "Job accepted: {nombre}. {texto}",
+                              "persistentUuid": "42ce0edc-eec7-4510-bb1a-9dff98c20fe3"
+                            },
+                            {
+                              "name": "Entregada",
+                              "type": "string",
+                              "value": "Job done: {nombre} (+{creditos} cr)",
+                              "persistentUuid": "ecb3436b-9cee-435a-9568-f37e3c557164"
+                            },
+                            {
+                              "name": "Lleno",
+                              "type": "string",
+                              "value": "You already have the maximum jobs",
+                              "persistentUuid": "a12203fd-1abc-425d-9e2c-959de5565fb2"
+                            },
+                            {
+                              "name": "EnCurso",
+                              "type": "string",
+                              "value": "Keep going with your jobs",
+                              "persistentUuid": "e6ed8ea8-8fd2-4a3a-acb2-bdfbc908f503"
+                            },
+                            {
+                              "name": "SinEncargos",
+                              "type": "string",
+                              "value": "No jobs for now",
+                              "persistentUuid": "54ccd5b5-00cf-4698-acf5-c3c751cec954"
+                            },
+                            {
+                              "name": "Aceptar",
+                              "type": "string",
+                              "value": "Accept",
+                              "persistentUuid": "41a472bb-78ef-4289-8e4d-3c9e13bb747c"
+                            },
+                            {
+                              "name": "Entregar",
+                              "type": "string",
+                              "value": "Deliver",
+                              "persistentUuid": "fe759ba7-0c66-42f9-ad3e-064764b72161"
+                            },
+                            {
+                              "name": "BotonEnCurso",
+                              "type": "string",
+                              "value": "In progress",
+                              "persistentUuid": "3cbc4845-07a0-4447-aaf7-d428d7625296"
+                            },
+                            {
+                              "name": "Hecha",
+                              "type": "string",
+                              "value": "Done",
+                              "persistentUuid": "b0ed02a0-e8ab-454c-bbad-a827caa31b8b"
+                            },
+                            {
+                              "name": "Bloqueada",
+                              "type": "string",
+                              "value": "Locked",
+                              "persistentUuid": "4b76a751-75fe-4501-b7ba-7f0ad467b674"
+                            },
+                            {
+                              "name": "Requiere",
+                              "type": "string",
+                              "value": "Requires:",
+                              "persistentUuid": "a72e2a73-8243-4c1a-94d2-fa2b009ada7a"
+                            },
+                            {
+                              "name": "Maximo",
+                              "type": "string",
+                              "value": "Max {n}",
+                              "persistentUuid": "a64c021d-6e12-46c0-9334-6a9546d73ee9"
+                            },
+                            {
+                              "name": "Recompensa",
+                              "type": "string",
+                              "value": "Reward:",
+                              "persistentUuid": "418eca12-899c-462c-ad66-d5e766863d81"
+                            }
+                          ],
+                          "persistentUuid": "cc30ec91-1abd-46de-a8f0-9fe0218e1527"
+                        },
+                        {
+                          "name": "Fabricar",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Usar",
+                              "type": "string",
+                              "value": "Use",
+                              "persistentUuid": "b8396c8f-92bc-4e63-ada9-bcbe60285b9b"
+                            },
+                            {
+                              "name": "Fabricar",
+                              "type": "string",
+                              "value": "Craft",
+                              "persistentUuid": "87c7d431-39ca-4cbb-a5dc-a6dc2551359e"
+                            },
+                            {
+                              "name": "Falta",
+                              "type": "string",
+                              "value": "Missing material",
+                              "persistentUuid": "c2f8b714-5be8-4edc-b5a2-4d80120ec3ad"
+                            },
+                            {
+                              "name": "Bloqueada",
+                              "type": "string",
+                              "value": "Locked",
+                              "persistentUuid": "de37e976-f588-4906-b5ae-6688d99843ac"
+                            },
+                            {
+                              "name": "Requiere",
+                              "type": "string",
+                              "value": "Requires:",
+                              "persistentUuid": "54e903ae-2d51-4d72-9c8b-4d186b46eb4d"
+                            },
+                            {
+                              "name": "Hecho",
+                              "type": "string",
+                              "value": "Crafted: {nombre}",
+                              "persistentUuid": "864aa0a6-fb05-46b8-93f1-a85740277857"
+                            },
+                            {
+                              "name": "HechoAlijo",
+                              "type": "string",
+                              "value": "Crafted: {nombre} (backpack full: sent to stash)",
+                              "persistentUuid": "4dffbbc3-e594-4b75-a5a1-314608fe71c1"
+                            },
+                            {
+                              "name": "SinSitio",
+                              "type": "string",
+                              "value": "Does not fit in the backpack or the stash",
+                              "persistentUuid": "39968a69-69a0-4ad4-a675-047c208b4398"
+                            },
+                            {
+                              "name": "Error",
+                              "type": "string",
+                              "value": "Unknown recipe",
+                              "persistentUuid": "121bd7bc-6d89-46d3-9ce6-a4bba4835003"
+                            },
+                            {
+                              "name": "Vacia",
+                              "type": "string",
+                              "value": "This bench has no recipes",
+                              "persistentUuid": "2a3bfc1d-4f21-44b9-900c-22e36a52c1f1"
+                            },
+                            {
+                              "name": "Ayuda",
+                              "type": "string",
+                              "value": "Pick a recipe and press Craft: uses material from the stash, then the backpack; the result goes to the backpack (or the stash).   Tab/Esc: close",
+                              "persistentUuid": "948b0d65-63df-41c3-9d97-537c2bdb16c6"
+                            }
+                          ],
+                          "persistentUuid": "24a660bd-1fa9-4a87-8a3a-3962985641de"
+                        }
+                      ],
+                      "persistentUuid": "ac7c085c-d3e8-4103-bc36-64b8983fbf62"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Arma_Escopeta",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Shotgun",
+                              "persistentUuid": "29a738c7-c9a7-4d0b-9a8b-cd24bda22504"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Pump shotgun. 12g shells.",
+                              "persistentUuid": "96982978-a729-4d08-b777-d82baf68f0f6"
+                            }
+                          ],
+                          "persistentUuid": "b0699d48-d0c1-4473-94a2-7a603b6ceadc"
+                        },
+                        {
+                          "name": "Arma_Pistola",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Pistol",
+                              "persistentUuid": "78668492-25a4-4421-b8c5-4bd4080f5069"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Semi-automatic pistol. 9mm.",
+                              "persistentUuid": "fc223d4d-970d-440e-8783-b51296128c52"
+                            }
+                          ],
+                          "persistentUuid": "0ba9e02e-3746-421d-a077-36351024841c"
+                        },
+                        {
+                          "name": "Arma_Rifle",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Rifle",
+                              "persistentUuid": "bc5753cf-c59c-4e0e-9b5e-c890b4321d52"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Assault rifle. 5.56.",
+                              "persistentUuid": "7c5d3369-3e29-48ec-9485-235fa2d5776e"
+                            }
+                          ],
+                          "persistentUuid": "71f11717-6ec5-4c36-8c9a-2cb6390dd0f2"
+                        },
+                        {
+                          "name": "Arma_SB24",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Submachine gun. 9mm.",
+                              "persistentUuid": "e99aefd8-9143-4aa3-a3d2-93f3b6516e03"
+                            }
+                          ],
+                          "persistentUuid": "3e2a2d37-e031-490e-ade2-3c55a824ca9b"
+                        },
+                        {
+                          "name": "Arma_SK9",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Semi-automatic carbine. 9mm.",
+                              "persistentUuid": "172a86d1-97b4-4f1e-b846-0c2c890c985d"
+                            }
+                          ],
+                          "persistentUuid": "dd230127-7948-465e-80e0-666a23ebc648"
+                        },
+                        {
+                          "name": "Arma_SKD9",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Marksman rifle. 7.62.",
+                              "persistentUuid": "d65b4891-a964-4c84-914a-c5af60614b3f"
+                            }
+                          ],
+                          "persistentUuid": "bfa40e05-d096-4c88-9c4b-f32ee267a437"
+                        },
+                        {
+                          "name": "BlindajePantalla",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Screen plating",
+                              "persistentUuid": "9da96da1-1af0-4475-8abe-6ee9518006e7"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Internal head part: +10 head and 20% less damage there.",
+                              "persistentUuid": "158ab251-be92-4471-9593-8db1074abc51"
+                            }
+                          ],
+                          "persistentUuid": "80a830db-622f-4ea8-ad3c-0be2a19c3634"
+                        },
+                        {
+                          "name": "CargadorAmpliado",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Extended magazine",
+                              "persistentUuid": "ac6eb838-a5b9-482d-8c10-c6df9a33af8a"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Magazine. Capacity x1.5, reload x1.15.",
+                              "persistentUuid": "a94453c4-9324-49e6-be23-d3e8e3871f90"
+                            }
+                          ],
+                          "persistentUuid": "c696fcca-9855-4de6-bef4-475afe2049d3"
+                        },
+                        {
+                          "name": "CargadorRapido",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Quick magazine",
+                              "persistentUuid": "6c087ff1-a34c-425e-9565-85c20951fe0d"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Magazine. Reload x0.7.",
+                              "persistentUuid": "a750c9c5-1c4e-4dda-80aa-ed61f285ac22"
+                            }
+                          ],
+                          "persistentUuid": "d2d6d65e-bbd7-457e-bf41-0e6ea6d482a1"
+                        },
+                        {
+                          "name": "ChasisReforzado",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Reinforced chassis",
+                              "persistentUuid": "cfcc1de3-0c1a-4147-a5f2-f5119e773645"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Internal torso part: +25 torso and 10% less damage there.",
+                              "persistentUuid": "27d17e8c-ed63-4a84-9be6-c20f2594f63d"
+                            }
+                          ],
+                          "persistentUuid": "9480eaf2-f0e7-451e-a397-0699381244c0"
+                        },
+                        {
+                          "name": "Chatarra",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Scrap",
+                              "persistentUuid": "28b8652a-8aed-4caa-861d-aacfec0df8c6"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Basic material.",
+                              "persistentUuid": "759f048b-9146-402e-a771-c005597dd66d"
+                            }
+                          ],
+                          "persistentUuid": "20ca745e-84a1-4fb6-b78c-d4fca7dd8261"
+                        },
+                        {
+                          "name": "Compensador",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Compensator",
+                              "persistentUuid": "dda5bd51-1576-44f7-99a2-a22714837c18"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Muzzle. Spread -3, noise x1.1.",
+                              "persistentUuid": "d07f8beb-fa27-4059-943d-4fe48c954bc1"
+                            }
+                          ],
+                          "persistentUuid": "4dd55cd7-b506-46b0-a3cd-2acb97ce85cf"
+                        },
+                        {
+                          "name": "Componentes",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Components",
+                              "persistentUuid": "cb29a063-81e4-4029-b5a5-2d1c633f4a8e"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Electronic parts.",
+                              "persistentUuid": "e6ebfeba-7495-4e06-9907-a938bc5dbaad"
+                            }
+                          ],
+                          "persistentUuid": "698f0e4d-ab0b-4187-abf3-58f96e4a7860"
+                        },
+                        {
+                          "name": "CulataTactica",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Tactical stock",
+                              "persistentUuid": "b97698b5-d101-43a7-a964-671c1ff6ff95"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Stock. Fire rate x0.9 (faster), spread -1.",
+                              "persistentUuid": "948cda2c-3e38-47ed-a085-5c87ab896ed7"
+                            }
+                          ],
+                          "persistentUuid": "bc30ff84-8749-4040-8d03-a9fed1f4aa3a"
+                        },
+                        {
+                          "name": "DiscoDatos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Data disk",
+                              "persistentUuid": "018971c5-ba84-4104-8643-35fdbabd8d85"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Valuable information.",
+                              "persistentUuid": "e6809071-dc75-4252-bd36-cf8c157bfeae"
+                            }
+                          ],
+                          "persistentUuid": "8d5d9e1b-3780-446f-a40c-e3e911681fc4"
+                        },
+                        {
+                          "name": "MiraHolo",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Holo sight",
+                              "persistentUuid": "ac8d7506-2b80-415f-8727-e39d81d7eac0"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Sight. Spread -2, range x1.15.",
+                              "persistentUuid": "0f6f3f3f-eba1-4675-bddf-8d8bc3b046ae"
+                            }
+                          ],
+                          "persistentUuid": "564a1d92-3235-4940-8ded-c73f7b961efa"
+                        },
+                        {
+                          "name": "Municion_12g",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "12g shells",
+                              "persistentUuid": "2b733a29-3b08-4173-bab8-640a262a56d8"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "For the Shotgun.",
+                              "persistentUuid": "5f2b26c4-5f02-444b-a59a-3e13cca64b74"
+                            }
+                          ],
+                          "persistentUuid": "a78d6a81-5648-4307-9313-565fe2945ab2"
+                        },
+                        {
+                          "name": "Municion_556",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "5.56 ammo",
+                              "persistentUuid": "615afe20-c164-4d6e-9be2-e69a787db490"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "For the Rifle.",
+                              "persistentUuid": "c7441d21-3b1b-45ba-8f09-ef162a13b4e0"
+                            }
+                          ],
+                          "persistentUuid": "8c968430-785a-4869-8241-1447903150a1"
+                        },
+                        {
+                          "name": "Municion_762",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "7.62 ammo",
+                              "persistentUuid": "fb60b4dd-e144-4c10-bf0e-c66f4bbd15bb"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "For the SKD9.",
+                              "persistentUuid": "f2ba00cf-8c79-448a-adce-d4f30f7edefa"
+                            }
+                          ],
+                          "persistentUuid": "01c5e822-75cf-4e87-b374-f42400bf5077"
+                        },
+                        {
+                          "name": "Municion_9mm",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "9mm ammo",
+                              "persistentUuid": "d4ec5e35-2e17-4136-afc5-18772ec59177"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "For the Pistol, SB24 and SK9.",
+                              "persistentUuid": "d8ee0b5d-18c0-476e-8cac-d4812e9fe033"
+                            }
+                          ],
+                          "persistentUuid": "01116f37-8425-4a01-bb55-632a59584379"
+                        },
+                        {
+                          "name": "PlacaTitanio",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Titanium plate",
+                              "persistentUuid": "eb40a10d-c43f-4836-b45e-df45ef36f718"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Internal torso part: +15 torso and 30% less damage there.",
+                              "persistentUuid": "75301d3a-e13e-472b-81d5-4b2f5390c9f6"
+                            }
+                          ],
+                          "persistentUuid": "a4d32ecf-dbf2-4720-b109-70edaa241bdd"
+                        },
+                        {
+                          "name": "ServosCarga",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Load servos",
+                              "persistentUuid": "63fd247d-4b30-4f7e-a228-c194c9ffd516"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Internal legs part: +20 legs and 10% less damage there.",
+                              "persistentUuid": "03142116-2c7e-4c88-949c-79c2815737c2"
+                            }
+                          ],
+                          "persistentUuid": "08be794f-f9fb-4788-a0bf-7d78a309dc53"
+                        },
+                        {
+                          "name": "Silenciador",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Suppressor",
+                              "persistentUuid": "6c02632e-bf07-48ab-8658-83a31608bd2d"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Muzzle. Noise x0.45, range x0.9.",
+                              "persistentUuid": "55d3c5db-ed30-4c27-9b12-42be16724e33"
+                            }
+                          ],
+                          "persistentUuid": "41084a35-b39f-4acd-8572-363ab0a02043"
+                        },
+                        {
+                          "name": "Tarjeta",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Access card",
+                              "persistentUuid": "1a1ed2c9-a865-4426-9923-2ee700050517"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Opens electronic doors.",
+                              "persistentUuid": "905f8112-21a4-451e-87bc-85583286bedb"
+                            }
+                          ],
+                          "persistentUuid": "f7aa489b-524f-40f9-9aa7-c555300d18fb"
+                        },
+                        {
+                          "name": "MochilaPequena",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Small backpack",
+                              "persistentUuid": "ced2a322-da88-458d-bc71-7bc47b3f2fb5"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Canvas backpack. 5x4 grid.",
+                              "persistentUuid": "f5c9f894-bb49-48e4-9410-4d82eb8fccdb"
+                            }
+                          ],
+                          "persistentUuid": "2015bc2e-0d59-4c2f-95d8-96693d6e268c"
+                        },
+                        {
+                          "name": "MochilaMediana",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Medium backpack",
+                              "persistentUuid": "8ba9f949-dcd2-496b-a737-25799745ccc8"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Field backpack. 6x5 grid.",
+                              "persistentUuid": "3cec4a4e-336e-42b6-99bf-7cfcf5b8285f"
+                            }
+                          ],
+                          "persistentUuid": "ee15ddfe-7e61-4cee-93fc-93a5c2ee05fd"
+                        },
+                        {
+                          "name": "MochilaGrande",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Large backpack",
+                              "persistentUuid": "67597b18-ea51-4adf-a5e5-1bea5c74db46"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Expedition backpack. 8x6 grid.",
+                              "persistentUuid": "3445b7ed-ef69-4931-a35f-4d6760a1d389"
+                            }
+                          ],
+                          "persistentUuid": "706c5100-bb36-4f0e-bd40-90662ad1908a"
+                        },
+                        {
+                          "name": "Cinta",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Sealing tape",
+                              "persistentUuid": "381b3038-4145-410f-b95c-d3b2a9a5f5a9"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Seals leaks instantly and repairs 5 (1 s).",
+                              "persistentUuid": "9663f372-d26b-4ef1-90c8-044899e50610"
+                            }
+                          ],
+                          "persistentUuid": "cc146b98-0a58-44d0-97a4-e2265f2749df"
+                        },
+                        {
+                          "name": "KitReparacion",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Repair kit",
+                              "persistentUuid": "c1497c59-98b4-4998-a5a6-d9391f9008ff"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Basic kit: repairs 40 integrity (3 s). Does not seal leaks or structural damage.",
+                              "persistentUuid": "832ca323-4f24-498b-a62c-1cbb710437d5"
+                            }
+                          ],
+                          "persistentUuid": "8b5d8edc-de7a-4db5-95a6-4b10f189ecc8"
+                        },
+                        {
+                          "name": "Bateria",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Battery",
+                              "persistentUuid": "26c6d134-2a51-4a1f-9e5a-4586319076a3"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Recharge: repairs 10 and fills stamina (2 s).",
+                              "persistentUuid": "c7a5a80e-3cce-42db-a69e-381d57b56ca8"
+                            }
+                          ],
+                          "persistentUuid": "3bb4340c-d306-4c4d-8efd-59d0dc2c81a4"
+                        },
+                        {
+                          "name": "PantallaRepuesto",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Advanced kit",
+                              "persistentUuid": "0cd60c54-0422-4d4a-acfe-0ae16c58ad6a"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "New screen and circuits: repairs 70 and seals light leaks (5 s).",
+                              "persistentUuid": "c39ea173-70b6-44a7-b4e6-6e750a560238"
+                            }
+                          ],
+                          "persistentUuid": "e2e6b395-78d3-4b45-b8e7-7adb4173bf31"
+                        },
+                        {
+                          "name": "PlacaBlindaje",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Structural kit",
+                              "persistentUuid": "bca076ed-a348-414b-b6c6-1e2a624b6d9c"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Plate welded to the chassis: restores 15 lost max integrity (6 s).",
+                              "persistentUuid": "6bd3038f-5031-4b7f-b489-27a85c43f982"
+                            }
+                          ],
+                          "persistentUuid": "2e87e3b6-cea9-4e9c-9f15-c4f64a41c9f4"
+                        },
+                        {
+                          "name": "ChalecoLigero",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Light vest",
+                              "persistentUuid": "f1aa7ae1-5b6e-42aa-843a-5908bc525ab5"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Thin plates: 15% less damage, no weight. Wears out when blocking hits; repaired at the Sanctuary.",
+                              "persistentUuid": "c39b3592-bacc-46e6-b11e-2a260892e691"
+                            }
+                          ],
+                          "persistentUuid": "62939ef6-81be-4b06-acb4-8e13866fc2bb"
+                        },
+                        {
+                          "name": "ChalecoEstandar",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Standard vest",
+                              "persistentUuid": "82e4b221-844f-4b1e-b66f-28c88c08fb82"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Balanced protection: 30% less damage, a bit slower. Wears out when blocking hits; repaired at the Sanctuary.",
+                              "persistentUuid": "f7ad3749-8df3-4a43-ba3b-73930f5544a7"
+                            }
+                          ],
+                          "persistentUuid": "91830814-e57c-4f93-888e-2bcc413d5b50"
+                        },
+                        {
+                          "name": "ChalecoPesado",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Heavy vest",
+                              "persistentUuid": "e7a992e3-b4b3-439d-968b-3b0fdd24944e"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Thick armor: 45% less damage, much slower. Wears out when blocking hits; repaired at the Sanctuary.",
+                              "persistentUuid": "f654e101-fac9-4c91-adce-83fa86b36018"
+                            }
+                          ],
+                          "persistentUuid": "65ac377f-77d6-4de0-9b89-79780cdaef7f"
+                        },
+                        {
+                          "name": "BrazosReforzados",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Reinforced arms",
+                              "persistentUuid": "0a25a1ef-68cd-43f2-97db-c84b68af5870"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Internal arms part: +15 integrity and 5% less damage.",
+                              "persistentUuid": "9aae3679-bccf-495b-ac76-21fd0e670c85"
+                            }
+                          ],
+                          "persistentUuid": "73168cc0-f5be-44a3-b0c4-398cafaa8d80"
+                        },
+                        {
+                          "name": "ActuadoresPrecision",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Precision actuators",
+                              "persistentUuid": "b2a17f9f-5a1d-4d49-be46-732a629129ca"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Internal arms part: less spread and faster reload on all guns.",
+                              "persistentUuid": "187f0e46-cf56-4b4f-b2b4-c0316513b9f1"
+                            }
+                          ],
+                          "persistentUuid": "f288cf5e-e3e9-4a78-8d15-5e21b33b4399"
+                        },
+                        {
+                          "name": "FiltroSellante",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Sealing filter",
+                              "persistentUuid": "82355209-634b-46a4-bc43-b71126d64dc5"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Add-on: resists leaks (50% light, 25% severe).",
+                              "persistentUuid": "d6631e5c-d09f-478a-b2ae-17d49a014aee"
+                            }
+                          ],
+                          "persistentUuid": "b0a23f2a-fb36-41f7-b5a8-c7e604add0b7"
+                        },
+                        {
+                          "name": "NucleoLigero",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Light core",
+                              "persistentUuid": "90e509b3-51fe-400a-9733-04032e55c578"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Add-on: +5% speed.",
+                              "persistentUuid": "a86148ac-9f31-425f-b877-a2ba8368e0a6"
+                            }
+                          ],
+                          "persistentUuid": "964238b2-f4ff-4ecb-865b-fac0b4de8cb0"
+                        },
+                        {
+                          "name": "DisipadorImpacto",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Impact dissipator",
+                              "persistentUuid": "09087856-f1f8-4f6f-8a85-7beff61be665"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Add-on: +10 integrity and 5% less damage.",
+                              "persistentUuid": "7eaea1be-187a-449d-80e6-e73a5121b235"
+                            }
+                          ],
+                          "persistentUuid": "58b457b9-c1fa-4a04-8f74-ac5ce2d8b20f"
+                        },
+                        {
+                          "name": "Mejora_Alijo1",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Bigger stash I",
+                              "persistentUuid": "cdd07b14-e205-4435-b8fb-045f2ddff550"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "+2 rows in the Sanctuary stash.",
+                              "persistentUuid": "7066e091-389f-4ab7-b175-8f78905aecca"
+                            }
+                          ],
+                          "persistentUuid": "5e94a8c4-9957-4fd8-94b6-87014b88749b"
+                        },
+                        {
+                          "name": "Mejora_Alijo2",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Bigger stash II",
+                              "persistentUuid": "9336ab65-0671-43f6-b6b6-662a59b29f2d"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "+1 row in the stash (max +3 total).",
+                              "persistentUuid": "c535fa6b-c9e3-4108-9d86-297033c2a3b5"
+                            }
+                          ],
+                          "persistentUuid": "1cd06d77-d1f6-46e5-9492-8cec2f6de610"
+                        },
+                        {
+                          "name": "Mejora_Descuento",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Supplier contract",
+                              "persistentUuid": "fd760a88-d7f1-4ad5-9847-6efd732c25db"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "-10% on all vendor prices.",
+                              "persistentUuid": "683e0cb0-ec2c-480c-8051-6b4f503775e6"
+                            }
+                          ],
+                          "persistentUuid": "fe33e0a3-39ac-4ab0-9cae-ffb8a6ea1194"
+                        },
+                        {
+                          "name": "Mejora_Extractor",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Extraction beacon",
+                              "persistentUuid": "8b374e80-0bbe-480a-b560-d0ecc25d51ba"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "-25% extraction time on every map.",
+                              "persistentUuid": "0986f31a-2ce6-4084-b697-f82747538553"
+                            }
+                          ],
+                          "persistentUuid": "179b5da6-862f-43e7-aec4-c533f7b60fce"
+                        },
+                        {
+                          "name": "Mejora_AccesoMina",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Mine permit",
+                              "persistentUuid": "939eb27b-a595-4086-a4bc-b4b862f3c81d"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Opens the way to the Mine from the Gas Station.",
+                              "persistentUuid": "f8e694bb-eab5-47db-91f3-6e318c2f02f5"
+                            }
+                          ],
+                          "persistentUuid": "997418b4-30c6-45a4-89d4-0b0ae3f2db1b"
+                        },
+                        {
+                          "name": "Mejora_LicenciaArmero",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Gunsmith license",
+                              "persistentUuid": "f85e8e45-154d-48d9-a1f9-47bfbec5f754"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "The Gunsmith starts selling the SB24.",
+                              "persistentUuid": "ee00d237-9a5e-4ab7-a25c-acb2d99baba4"
+                            }
+                          ],
+                          "persistentUuid": "a8cbfff4-ddef-4f20-8c9b-5ef9d68b5175"
+                        }
+                      ],
+                      "persistentUuid": "057aa8fb-a150-48ba-bf9a-498512094763"
+                    },
+                    {
+                      "name": "Vendedores",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Chatarrero",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Scrapper",
+                              "persistentUuid": "ee394edf-a992-43e8-9dfc-f06c7df527f1"
+                            }
+                          ],
+                          "persistentUuid": "7094c313-51aa-44f0-9e55-f0d4bd00eac5"
+                        },
+                        {
+                          "name": "Armero",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Gunsmith",
+                              "persistentUuid": "80d8dc98-4e61-4ad6-847b-cee24e97de46"
+                            }
+                          ],
+                          "persistentUuid": "1a2a4e72-2914-4d01-a519-0ae5fd637b8e"
+                        },
+                        {
+                          "name": "Mecanico",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Mechanic",
+                              "persistentUuid": "134a3ec0-d08a-4939-a5b1-d5f623ce5618"
+                            }
+                          ],
+                          "persistentUuid": "7bea2285-b1ad-49ed-8645-fbbfc94ff323"
+                        },
+                        {
+                          "name": "Ingeniero",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Engineer",
+                              "persistentUuid": "4359b935-2e5c-4d29-92ff-1edc6cfc310d"
+                            }
+                          ],
+                          "persistentUuid": "d930d9d6-e598-4f93-bbcb-9d9c6c4cc343"
+                        },
+                        {
+                          "name": "Encargado",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Foreman",
+                              "persistentUuid": "42fa3fb7-6439-4d99-8809-8ba7514f9dba"
+                            }
+                          ],
+                          "persistentUuid": "af6b4d6f-fc6a-4f3e-a524-b73faa19e197"
+                        }
+                      ],
+                      "persistentUuid": "36951d29-8c82-4367-9f48-a0963c48cd3e"
+                    },
+                    {
+                      "name": "Mesas",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Fabricador",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Workbench",
+                              "persistentUuid": "6af9cf4a-fe7f-4f6f-8565-233c514d4446"
+                            }
+                          ],
+                          "persistentUuid": "e01033b4-0802-4302-a8e0-80e6dd0b566a"
+                        }
+                      ],
+                      "persistentUuid": "0c5688cd-e007-427c-bd0d-ea3dc6844ef2"
+                    },
+                    {
+                      "name": "Contenedores",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Caja",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Crate",
+                              "persistentUuid": "36fda7b1-e56e-4a7d-890a-c3026e9ab82d"
+                            }
+                          ],
+                          "persistentUuid": "8c282238-4108-4c7e-bb83-96008d89b212"
+                        },
+                        {
+                          "name": "CajaArmas",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Weapon crate",
+                              "persistentUuid": "0bd6282c-5f81-48c0-81e8-93964d460a34"
+                            }
+                          ],
+                          "persistentUuid": "770ec279-f37f-480f-b36d-5a1095b70794"
+                        },
+                        {
+                          "name": "Prueba",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Test crate",
+                              "persistentUuid": "f657ffb3-8cca-41f8-8f3e-39930ed60ced"
+                            }
+                          ],
+                          "persistentUuid": "3c38be57-f562-4c1f-ab87-7a8503937f8c"
+                        },
+                        {
+                          "name": "Cuerpo",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Remains",
+                              "persistentUuid": "64d33729-4032-4469-a605-37936a7d2c42"
+                            }
+                          ],
+                          "persistentUuid": "3fb093c5-74a8-427a-b568-5c4f1c2a7868"
+                        },
+                        {
+                          "name": "CajaRica",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Reinforced crate",
+                              "persistentUuid": "e32a73c3-5a31-45a9-ad34-e9a6aea43286"
+                            }
+                          ],
+                          "persistentUuid": "58ff5403-4dfc-4f79-a608-0c8b24862d50"
+                        }
+                      ],
+                      "persistentUuid": "6de45ef2-541a-46f5-a385-931dcba18994"
+                    },
+                    {
+                      "name": "Estados",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "SangradoLeve",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Light leak",
+                              "persistentUuid": "5d4ba808-31e2-464f-b700-3dab0cd112ae"
+                            }
+                          ],
+                          "persistentUuid": "4aaa5828-b756-426a-a8c6-b2982d941f1b"
+                        },
+                        {
+                          "name": "SangradoGrave",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Severe leak",
+                              "persistentUuid": "50e9e4be-d85c-4051-b980-168a279def4e"
+                            }
+                          ],
+                          "persistentUuid": "ca9ff95b-593a-4246-bc62-5b4be9541bef"
+                        }
+                      ],
+                      "persistentUuid": "ff523d3a-4cbf-40fc-b061-a73bf75bc4c2"
+                    },
+                    {
+                      "name": "Jefes",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "VastagoAlfa",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Alpha Vastago",
+                              "persistentUuid": "e4d206b7-b017-41f1-8a35-bbc6006c24b3"
+                            }
+                          ],
+                          "persistentUuid": "8d847ff9-2157-41cb-970e-e5fc4fe57b77"
+                        },
+                        {
+                          "name": "SkornCapataz",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Skorn Overseer",
+                              "persistentUuid": "2ddcf283-0f99-4c38-b2af-61d415b0f43a"
+                            }
+                          ],
+                          "persistentUuid": "3b5aa492-6f7a-4902-9ecb-7f5df0319ba3"
+                        }
+                      ],
+                      "persistentUuid": "c91f8ccb-a7a2-4aec-b91c-e2508263d1c2"
+                    },
+                    {
+                      "name": "Mapas",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Gasolinera",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Config",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "Gas Station",
+                                  "persistentUuid": "652dc03e-72ff-4dea-9e37-d913227f7032"
+                                }
+                              ],
+                              "persistentUuid": "eb53fb26-d278-4f9a-9777-89d296aa6ed9"
+                            }
+                          ],
+                          "persistentUuid": "905a9ecc-8614-421d-b9ee-dd006945b647"
+                        },
+                        {
+                          "name": "Mina",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Config",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "Mine",
+                                  "persistentUuid": "00f30fdb-89c5-465b-ac36-47a2c924f941"
+                                }
+                              ],
+                              "persistentUuid": "85530c84-82c3-4299-963d-c995c7840c3b"
+                            }
+                          ],
+                          "persistentUuid": "3dadb9bc-3697-4c54-b174-83aaa8496fbb"
+                        }
+                      ],
+                      "persistentUuid": "2e2b481d-bd6e-4d43-acc0-e0fcbb3ecbd1"
+                    },
+                    {
+                      "name": "Misiones",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Mis_Limpieza",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Clear the Gas Station",
+                              "persistentUuid": "a91ac9ad-f227-452a-9770-ea623852c105"
+                            },
+                            {
+                              "name": "Texto",
+                              "type": "string",
+                              "value": "There are Vastagos in the workshop. Take them out.",
+                              "persistentUuid": "908ca61f-f7e9-4cab-aeeb-8a17c039fa6c"
+                            }
+                          ],
+                          "persistentUuid": "7d4e11f1-d119-48f3-ac11-b3f58db29b9b"
+                        },
+                        {
+                          "name": "Mis_Chatarra",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Material for the workshop",
+                              "persistentUuid": "546fe347-864a-4f6e-84ca-981cf818ca36"
+                            },
+                            {
+                              "name": "Texto",
+                              "type": "string",
+                              "value": "Bring scrap to the stash and deliver it here.",
+                              "persistentUuid": "3c4fa494-9eff-4ce3-93e4-4caded734800"
+                            }
+                          ],
+                          "persistentUuid": "82987731-b7e0-4904-a92e-f353f1a20894"
+                        },
+                        {
+                          "name": "Mis_Mina",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Scout the Mine",
+                              "persistentUuid": "e0450e0f-9986-43f6-84a0-43d0ec66c638"
+                            },
+                            {
+                              "name": "Texto",
+                              "type": "string",
+                              "value": "Reach the elevator and open the Mine's reinforced crate. Extract to secure it.",
+                              "persistentUuid": "d33a2f1a-e282-425b-ad5b-e575058b530d"
+                            },
+                            {
+                              "name": "Objetivos",
+                              "type": "array",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Nombre",
+                                      "type": "string",
+                                      "value": "the elevator area",
+                                      "persistentUuid": "771f7f13-af63-4aff-a344-7d9093d1f0c3"
+                                    }
+                                  ],
+                                  "persistentUuid": "aa18a964-84c3-4400-b25e-19c2ad030548"
+                                },
+                                {
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Nombre",
+                                      "type": "string",
+                                      "value": "the reinforced crate",
+                                      "persistentUuid": "4bbb2898-fd4c-4108-bdb1-4f416b2dc7c5"
+                                    }
+                                  ],
+                                  "persistentUuid": "c338c0f7-4d5b-452a-a45d-461366b8c986"
+                                }
+                              ],
+                              "persistentUuid": "bcc3929b-80ab-46b8-b32e-2c28ae68f3c9"
+                            }
+                          ],
+                          "persistentUuid": "0b54f657-67e9-49ba-a8dd-28d206baab51"
+                        }
+                      ],
+                      "persistentUuid": "4464fb63-2db7-4a4e-b99c-3481e921d8a1"
+                    },
+                    {
+                      "name": "Ranuras",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Bocacha",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Muzzle",
+                              "persistentUuid": "41408fef-730f-4840-a5c3-c68710d328c1"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Muz.",
+                              "persistentUuid": "fbfb4779-3398-4bff-aed0-2a1f4efeb7fc"
+                            }
+                          ],
+                          "persistentUuid": "db84c157-0d22-44b3-93b5-d1ea686cf46c"
+                        },
+                        {
+                          "name": "Mira",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Sight",
+                              "persistentUuid": "d98adcb5-e2db-4c88-925b-08952874aaab"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Sight",
+                              "persistentUuid": "3945997d-d788-4bee-95fd-2a6445a768b3"
+                            }
+                          ],
+                          "persistentUuid": "c582afee-5739-4b78-a0a4-1edc2b9b31aa"
+                        },
+                        {
+                          "name": "Cargador",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Magazine",
+                              "persistentUuid": "b8f85ba4-0238-422e-b4a6-bb18a18e9848"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Mag.",
+                              "persistentUuid": "d476fdcf-18d8-4ba7-97f9-eca8b279e803"
+                            }
+                          ],
+                          "persistentUuid": "34dcc48a-34a1-452e-b992-7e58d28ce27f"
+                        },
+                        {
+                          "name": "Culata",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Stock",
+                              "persistentUuid": "8c24b381-48a0-4c81-b1b2-52f3b2ac6c76"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Stock",
+                              "persistentUuid": "6a43db97-9cbf-4b19-b340-66b98b8e858e"
+                            }
+                          ],
+                          "persistentUuid": "572c9703-0d76-4c74-9ad1-0b76f07a747f"
+                        }
+                      ],
+                      "persistentUuid": "35efc0c3-dc9c-468b-970c-0ec3cdc19066"
+                    },
+                    {
+                      "name": "Jugador",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Equipo",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Brazos",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Etiqueta",
+                                  "type": "string",
+                                  "value": "Arms",
+                                  "persistentUuid": "2db6d090-0636-494f-a7e1-a005b169b417"
+                                }
+                              ],
+                              "persistentUuid": "208f58a9-fffe-4803-b544-73ee419b9229"
+                            },
+                            {
+                              "name": "Piernas",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Etiqueta",
+                                  "type": "string",
+                                  "value": "Legs",
+                                  "persistentUuid": "a0e67565-1e0a-44ae-a0fd-049e63dad917"
+                                }
+                              ],
+                              "persistentUuid": "76b5337f-7231-4af0-b7e3-b10937be2c65"
+                            },
+                            {
+                              "name": "Mochila",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Etiqueta",
+                                  "type": "string",
+                                  "value": "Backpack",
+                                  "persistentUuid": "7ddabe22-5c35-4ebf-a388-5476f9139c17"
+                                }
+                              ],
+                              "persistentUuid": "a444650e-34d6-4c28-9dbb-dccbba4ff2bb"
+                            },
+                            {
+                              "name": "Acc1",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Etiqueta",
+                                  "type": "string",
+                                  "value": "Add-on 1",
+                                  "persistentUuid": "1b1f80c8-4f8c-45d0-915d-2c52734f36e1"
+                                }
+                              ],
+                              "persistentUuid": "8e03ae36-3c38-4309-b7f8-2b1b6288e75d"
+                            },
+                            {
+                              "name": "Acc2",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Etiqueta",
+                                  "type": "string",
+                                  "value": "Add-on 2",
+                                  "persistentUuid": "1aa40807-85bd-45bf-8b3d-6138c4510c18"
+                                }
+                              ],
+                              "persistentUuid": "75495f73-3802-4e49-ab80-b496ecd89c3e"
+                            },
+                            {
+                              "name": "Acc3",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Etiqueta",
+                                  "type": "string",
+                                  "value": "Add-on 3",
+                                  "persistentUuid": "be142d43-8239-43aa-b790-ebca475b0b62"
+                                }
+                              ],
+                              "persistentUuid": "697cac00-ffad-4c3c-a917-26bdd074e625"
+                            }
+                          ],
+                          "persistentUuid": "650fdd8e-404f-4fbd-a209-c71768b67c7e"
+                        },
+                        {
+                          "name": "Partes",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Cabeza",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "HEAD (TV)",
+                                  "persistentUuid": "fe09ebc8-517a-44fe-8a6b-bf98d39bf261"
+                                }
+                              ],
+                              "persistentUuid": "6ca4736b-466e-484e-a71d-7d8427c5eecc"
+                            },
+                            {
+                              "name": "Piernas",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Corto",
+                                  "type": "string",
+                                  "value": "Legs",
+                                  "persistentUuid": "7595215e-a00f-4d66-a7d0-3fbd4a952f4e"
+                                },
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "LEGS",
+                                  "persistentUuid": "d07018e8-659d-4a5a-b476-3a8d051c77d8"
+                                }
+                              ],
+                              "persistentUuid": "d53cefc7-b7b6-44af-926b-6cfe23ba91c0"
+                            },
+                            {
+                              "name": "Brazos",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "ARMS",
+                                  "persistentUuid": "569f87ce-61c0-4cc8-8201-56a958ef95e3"
+                                },
+                                {
+                                  "name": "Corto",
+                                  "type": "string",
+                                  "value": "Arms",
+                                  "persistentUuid": "05bc01db-3fc9-4ea1-9678-a72bf911514f"
+                                }
+                              ],
+                              "persistentUuid": "453364b4-b554-4406-b862-27891e7daa52"
+                            }
+                          ],
+                          "persistentUuid": "29b492ac-2e57-458e-a092-e540c4330eb3"
+                        }
+                      ],
+                      "persistentUuid": "ab129dea-a3d9-4a94-98d6-cc37cd8cc50b"
+                    },
+                    {
+                      "name": "Config",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tactil",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Botones",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Arma",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Texto",
+                                      "type": "string",
+                                      "value": "GUN",
+                                      "persistentUuid": "8ab4dd38-9e81-4c99-aa24-fe7759fab79b"
+                                    }
+                                  ],
+                                  "persistentUuid": "b7fa32db-22cf-4d4c-9508-4a30bb3b9c60"
+                                },
+                                {
+                                  "name": "Correr",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Texto",
+                                      "type": "string",
+                                      "value": "RUN",
+                                      "persistentUuid": "2590b3ae-84d0-4c47-9cbe-9b23a6e7dc5c"
+                                    }
+                                  ],
+                                  "persistentUuid": "bc1d4f2e-016d-4ffc-b814-bd45bc672abb"
+                                },
+                                {
+                                  "name": "Disparo",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Texto",
+                                      "type": "string",
+                                      "value": "FIRE",
+                                      "persistentUuid": "774c4688-a27e-4565-a0f7-c05e160b9698"
+                                    }
+                                  ],
+                                  "persistentUuid": "ecbed36e-786c-4e14-9a2f-fb9e00cbaf4f"
+                                },
+                                {
+                                  "name": "Usar",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Texto",
+                                      "type": "string",
+                                      "value": "USE",
+                                      "persistentUuid": "c3896257-f459-47c5-8f41-815ccd971e44"
+                                    }
+                                  ],
+                                  "persistentUuid": "ca503f8d-e5bc-4153-811d-0b05d3a08a5b"
+                                }
+                              ],
+                              "persistentUuid": "55f1f763-b2a0-4a78-afc2-c69720bc1d74"
+                            }
+                          ],
+                          "persistentUuid": "ff57487c-fc7f-4128-9b83-e7afe95ad10f"
+                        }
+                      ],
+                      "persistentUuid": "5b4ed1f2-b02d-461c-88f9-ab59cca1023d"
+                    }
+                  ],
+                  "persistentUuid": "4cb9dc86-51f8-4dcd-a00e-d86d1eb2afa5"
+                }
+              ],
+              "persistentUuid": "a2dfa8b6-7b14-4fda-b8c1-12dcad25d5de"
+            }
+          ],
+          "persistentUuid": "ec21ff88-23fd-49fe-85f9-df2b22fcc583"
         }
       ]
     },
@@ -33092,6 +35770,12 @@
               "value": 0
             }
           ]
+        },
+        {
+          "name": "Idioma",
+          "type": "number",
+          "value": 0,
+          "persistentUuid": "e8a7ae45-c924-4bc5-b866-a3ffde0a00aa"
         }
       ]
     },
@@ -34077,6 +36761,11 @@
                           "persistentUuid": "fb241f60-697f-41b6-b939-7b448d8cd0e0",
                           "type": "string",
                           "value": ""
+                        },
+                        {
+                          "type": "string",
+                          "value": "Idioma",
+                          "persistentUuid": "7d0b3da7-bcf3-42c1-917a-312a86184176"
                         }
                       ]
                     },
@@ -34084,7 +36773,7 @@
                       "name": "Cantidad",
                       "persistentUuid": "556459ab-b640-4c0f-ab29-46ced359f0ce",
                       "type": "number",
-                      "value": 1
+                      "value": 2
                     },
                     {
                       "folded": true,
@@ -34096,6 +36785,11 @@
                           "persistentUuid": "24422f30-00dd-4170-af3b-5cc355d2b622",
                           "type": "string",
                           "value": "MenuOpciones"
+                        },
+                        {
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "3afce076-cc3c-44bc-a79f-8727e831ff4a"
                         }
                       ]
                     },
@@ -34109,6 +36803,11 @@
                           "persistentUuid": "9a6f43db-6ad0-40ec-9d90-d57a32c33f29",
                           "type": "string",
                           "value": "Atras"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Idioma",
+                          "persistentUuid": "80ba0e77-450c-431e-ad84-6d2883490108"
                         }
                       ]
                     },
@@ -43496,6 +46195,150 @@
           "colorR": 74,
           "creationTime": 0,
           "folded": true,
+          "name": "Sistema Idioma",
+          "source": "",
+          "type": "BuiltinCommonInstructions::Group",
+          "parameters": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Idioma: carga el indice guardado y aplica los textos (lsIdioma). Traducciones en DatosGame.Idiomas."
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "SceneJustBegins"
+                  },
+                  "parameters": [
+                    ""
+                  ]
+                }
+              ],
+              "actions": [],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "ReadNumberFromStorage"
+                      },
+                      "parameters": [
+                        "\"ConfigGlobal\"",
+                        "\"Idioma/Indice\"",
+                        "",
+                        "Temporal.GuardarPartida.TempCargaValor"
+                      ]
+                    }
+                  ],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "GroupExists"
+                          },
+                          "parameters": [
+                            "\"ConfigGlobal\"",
+                            "\"Idioma/Indice\""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetNumberVariable"
+                          },
+                          "parameters": [
+                            "ConfigGame.Idioma",
+                            "=",
+                            "GlobalVariable(Temporal.GuardarPartida.TempCargaValor)"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::JsCode",
+                  "inlineCode": [
+                    "// lsIdioma (Sis_Config_AudioVideo): idiomas por datos (adaptado de Astraflare: base + capa del idioma activo).",
+                    "//   DatosGame.Idiomas = { Base: \"es\", Orden: [codigos], Lista.<cod>.Nombre, Traducciones.<cod> = arbol parcial de DatosGame }.",
+                    "//   Solo se aplican hojas de texto no vacias que ya existen en la base (lo que falta se queda en el idioma base).",
+                    "//   Excepcion documentada (ADR-029): esta libreria reescribe los textos de DatosGame; el resto del juego los lee como siempre.",
+                    "//   ConfigGame.Idioma = indice en Orden (se guarda en ConfigGlobal \"Idioma/Indice\" con eventos).",
+                    "//   API: version, actual, codigos(), aplicar(cod) -> bool, siguiente() -> cod, nombre(cod).",
+                    "(function (runtimeScene) {",
+                    "  const game = runtimeScene.getGame();",
+                    "  if (!game.lsIdioma || game.lsIdioma.version !== 1) {",
+                    "    const G = function () { return game.getVariables(); }, DG = function () { return G().get(\"DatosGame\"); };",
+                    "    const ant = game.lsIdioma;",
+                    "    const datos = function () { return DG().getChild(\"Idiomas\").toJSObject() || {}; };",
+                    "    const capa = function (dst, ov) { // pone ov encima de dst: solo textos no vacios sobre textos existentes",
+                    "      Object.keys(ov || {}).forEach(function (k) {",
+                    "        const v = ov[k];",
+                    "        if (typeof v === \"string\") { if (v !== \"\" && typeof dst[k] === \"string\") dst[k] = v; }",
+                    "        else if (v && typeof v === \"object\" && dst[k] && typeof dst[k] === \"object\") capa(dst[k], v);",
+                    "      });",
+                    "    };",
+                    "    const L = {",
+                    "      version: 1,",
+                    "      base: ant ? ant.base : {}, // copia original de cada rama tocada (se toma una vez, antes de traducir nada)",
+                    "      actual: ant ? ant.actual : \"\",",
+                    "      codigos: function () { const o = datos().Orden; return Array.isArray(o) && o.length ? o : [datos().Base || \"es\"]; },",
+                    "      nombre: function (cod) { const l = datos().Lista || {}; return l[cod] && l[cod].Nombre || cod; },",
+                    "      aplicar: function (cod) {",
+                    "        const D = datos(), tr = D.Traducciones || {}, ramas = {};",
+                    "        if (cod !== D.Base && !tr[cod]) return false;",
+                    "        Object.keys(tr).forEach(function (c) { Object.keys(tr[c] || {}).forEach(function (k) { ramas[k] = 1; }); });",
+                    "        ramas.Textos = 1;",
+                    "        Object.keys(ramas).forEach(function (k) {",
+                    "          if (!DG().hasChild(k)) return;",
+                    "          if (!L.base[k]) L.base[k] = DG().getChild(k).toJSObject();",
+                    "          const r = JSON.parse(JSON.stringify(L.base[k]));",
+                    "          if (cod !== D.Base) capa(r, (tr[cod] || {})[k]);",
+                    "          if (k === \"Textos\" && r.Botones) r.Botones.Idioma = ((r.Opciones && r.Opciones.Idioma) || \"Idioma\") + \": \" + L.nombre(cod);",
+                    "          DG().getChild(k).fromJSObject(r);",
+                    "        });",
+                    "        L.actual = cod;",
+                    "        G().get(\"ConfigGame\").getChild(\"Idioma\").setNumber(Math.max(0, L.codigos().indexOf(cod)));",
+                    "        return true;",
+                    "      },",
+                    "      siguiente: function () { const c = L.codigos(), i = c.indexOf(L.actual); L.aplicar(c[(i + 1) % c.length]); return L.actual; }",
+                    "    };",
+                    "    game.lsIdioma = L;",
+                    "  }",
+                    "  const L = game.lsIdioma, c = L.codigos(), cod = c[runtimeScene.getGame().getVariables().get(\"ConfigGame\").getChild(\"Idioma\").getAsNumber() | 0] || c[0];",
+                    "  if (L.actual !== cod) L.aplicar(cod);",
+                    "})(runtimeScene);"
+                  ],
+                  "parameterObjects": "",
+                  "useStrict": true,
+                  "eventsSheetExpanded": false
+                }
+              ],
+              "folded": true
+            }
+          ]
+        },
+        {
+          "colorB": 226,
+          "colorG": 144,
+          "colorR": 74,
+          "creationTime": 0,
+          "folded": true,
           "name": "Sistema Video",
           "source": "",
           "type": "BuiltinCommonInstructions::Group",
@@ -44042,7 +46885,7 @@
                     "BotonOpciones",
                     "Text",
                     "=",
-                    "\"Atras\""
+                    "GlobalVariableString(DatosGame.Textos.Botones.Atras)"
                   ]
                 },
                 {
@@ -44087,7 +46930,7 @@
                         "BotonOpciones",
                         "Text",
                         "=",
-                        "\"Atras\""
+                        "GlobalVariableString(DatosGame.Textos.Botones.Atras)"
                       ]
                     }
                   ],
@@ -44528,7 +47371,7 @@
                     "BotonOpciones",
                     "Text",
                     "=",
-                    "\"Atras\""
+                    "GlobalVariableString(DatosGame.Textos.Botones.Atras)"
                   ]
                 },
                 {
@@ -44573,7 +47416,7 @@
                         "BotonOpciones",
                         "Text",
                         "=",
-                        "\"Atras\""
+                        "GlobalVariableString(DatosGame.Textos.Botones.Atras)"
                       ]
                     }
                   ],
@@ -45085,7 +47928,7 @@
                         "BotonOpciones",
                         "Text",
                         "=",
-                        "\"Atras\""
+                        "GlobalVariableString(DatosGame.Textos.Botones.Atras)"
                       ]
                     }
                   ],
@@ -48608,6 +51451,91 @@
                           },
                           "parameters": [
                             "0.3"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "StringVariable"
+                          },
+                          "parameters": [
+                            "Menus.Estado.Click.Accion",
+                            "=",
+                            "\"Idioma\""
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "PickAllInstances"
+                          },
+                          "parameters": [
+                            "",
+                            "BotonTexto"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "Delete"
+                          },
+                          "parameters": [
+                            "BotonTexto",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetStringVariable"
+                          },
+                          "parameters": [
+                            "Menus.Estado.UI.Generada",
+                            "=",
+                            "\"\""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "PlaySound"
+                          },
+                          "parameters": [
+                            "",
+                            "6a486d1d6c372652defc4ef15b822c1998c51d13bdad20a1ad803eb6d6ef44c1_WaterV1_Walk_01.wav",
+                            "",
+                            "ConfigGame.Audio.VolumenSFX",
+                            ""
+                          ]
+                        }
+                      ],
+                      "events": [
+                        {
+                          "type": "BuiltinCommonInstructions::JsCode",
+                          "inlineCode": [
+                            "// Cambiar idioma (boton de Opciones > General)",
+                            "const L = runtimeScene.getGame().lsIdioma; if (L) L.siguiente();"
+                          ],
+                          "parameterObjects": "",
+                          "useStrict": true,
+                          "eventsSheetExpanded": false
+                        },
+                        {
+                          "type": "BuiltinCommonInstructions::Standard",
+                          "conditions": [],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "EcrireFichierExp"
+                              },
+                              "parameters": [
+                                "\"ConfigGlobal\"",
+                                "\"Idioma/Indice\"",
+                                "GlobalVariable(ConfigGame.Idioma)"
+                              ]
+                            }
                           ]
                         }
                       ]
