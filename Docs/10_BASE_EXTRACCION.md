@@ -189,3 +189,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 ## Fase 40 (15-dic-2026): daño a enemigos centralizado y proyectiles por datos (ADR-028)
 - Fuentes cambiadas: bala (`Sis_Combate_DanoArmas`), zona de explosión y sangrado (`Sis_Armas_Efectos`): ya no tocan `Stats.VidaActual`; suman a `Dano.Pendiente`. Grupo nuevo `Sis_Combate_AplicarDano`. Variable `Dano {Pendiente, Tipo}` en los 5 enemigos. `lsEnemigos` v7 (`danar`).
 - `DatosGame.Proyectiles` (Bala, BalaExplosiva). Disparo: objeto, animación, escala y velocidad salen de `Stats.ObjetoProyectil/AnimProyectil/EscalaProyectil/VelocidadProyectil`. `val/datos.py` comprueba proyectiles (objeto, animación, velocidad) y `TipoProyectil` de cada arma. Script `fase40_dano_proyectiles.py`.
+
+## Fase 41 (15-dic-2026): mesa de trabajo, lista de encargos, tienda y móvil
+- **Mesa de trabajo:** objeto nuevo `MesaTrabajo` (Santuario, en el sitio del antiguo vendedor Fabricador; dibujo provisional `Tragaperras.png`) + `DatosGame.Mesas`. F abre el inventario con un **panel de lista** a la derecha: una fila por receta con lo que tienes/necesitas y botón Fabricar (gris si falta material o está bloqueada). El resultado va a la mochila o, si está llena, al alijo; si no cabe en ninguno no se cobra. `Vendedores.Fabricador` eliminado (sus recetas ya apuntaban a `Banco: Fabricador`, que ahora es la mesa).
+- **Encargos:** el Encargado abre una lista con todos sus encargos: Aceptar / En curso (con progreso) / Entregar / Hecha / Bloqueada (dice qué falta) / Máximo 3. `lsMisiones.hablar` queda como atajo sin interfaz para las pruebas.
+- **Tienda:** el número bajo cada objeto es su precio (`+` = también material).
+- **Móvil:** doble toque sobre un objeto = mover rápido (igual que clic derecho). Botones de la lista de 128×40 px.
+- Librerías: `lsComercio` v4 (`mesa receta recetas fabricar filasMesa`; el stock ya no lleva recetas), `lsMisiones` v2 (`filas`). `val/datos.py`: `Recetas.Banco` ∈ `Mesas`, cada `MesaTrabajo` con Id válido. Script `fase41_mesa_misiones.py`.

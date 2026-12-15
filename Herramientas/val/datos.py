@@ -106,11 +106,17 @@ for k, v in D.get("Vendedores", {}).items():
 # Recetas (lsComercio v3): resultado y materiales existen, el banco es un vendedor, Requiere = mejoras
 for k, r in D.get("Recetas", {}).items():
     if r.get("Resultado") not in I: err(f"Recetas.{k}: Resultado '{r.get('Resultado')}' inexistente")
-    if r.get("Banco") not in D.get("Vendedores", {}): err(f"Recetas.{k}: Banco '{r.get('Banco')}' no es un vendedor")
+    if r.get("Banco") not in D.get("Mesas", {}): err(f"Recetas.{k}: Banco '{r.get('Banco')}' no esta en Mesas")
     for m in (r.get("Coste") or {}):
         if m != "Creditos" and m not in I: err(f"Recetas.{k}: Coste '{m}' inexistente")
     for q in r.get("Requiere") or []:
         if I.get(q, {}).get("Tipo") != "mejora": err(f"Recetas.{k}: Requiere '{q}' no es una mejora")
+# Mesas de trabajo: cada instancia de MesaTrabajo tiene un Id de DatosGame.Mesas
+for l in p["layouts"]:
+    for i in l["instances"]:
+        if i["name"] == "MesaTrabajo":
+            mid = next((v.get("value") for v in i.get("initialVariables", []) if v["name"] == "Id"), "")
+            if mid not in D.get("Mesas", {}): err(f"{l['name']}: MesaTrabajo con Id '{mid}' que no esta en Mesas")
 # Misiones (lsMisiones): ids de objetivos y recompensas; zonas y cajas existen en la escena del mapa; cada mision la ofrece un vendedor
 def inst(mapa, nombre, var):
     esc = D["Mapas"].get(mapa, {}).get("Escena")
