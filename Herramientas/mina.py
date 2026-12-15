@@ -48,7 +48,7 @@ SPAWNERS = [("Tuneles_A", 1, "", 4, 41), ("Tuneles_B", 1, "Skorn", 19, 24), ("Tu
             ("Ascensor_A", 2, "", 61, 24), ("Ascensor_B", 2, "SkornTirador", 44, 41), ("Ascensor_C", 2, "Vastago", 61, 42)]
 JEFES = [("VastagoAlfa", 0.5, 31, 32)]                                  # Jefe (DatosGame.Jefes), probabilidad, tile
 ENLACES = []   # portales a crear en OTRAS escenas hacia aqui: (escena, Id, Llegada, tile x, tile y)
-LUCES = [(5, 10), (31, 10), (52, 10), (10, 32), (31, 32), (54, 35), (58, 4), (60, 39)]
+
 
 def libre(c, r): return 0 <= c < W and 0 <= r < H and col[r][c] == -1
 def alcanzable():
