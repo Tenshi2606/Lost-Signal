@@ -150,7 +150,7 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 - Evitar `ForEach` sobre grupos grandes cada fotograma si una condición previa puede filtrar; hoy `Sis_Mapa` hace varios `ForEach Enemys` por frame.
 - Limitar `Create`/`Delete` por fotograma (balas, partículas, textos de daño). Considerar reutilización antes de añadir más efectos.
 - Pathfinding: recalcular destino con temporizador (patrón existente `ActualizarPath` > 0.6 s). Mantenerlo.
-- Iluminación (`Lighting::LightObject`, 16 luces de ambiente en el mapa) es cara: no añadir luces sin medir.
+- Sin iluminación desde la fase 43 (la capa `Lighting` hacía parpadear los tilemaps). No volver a añadir luces sin medir ni probar el parpadeo.
 - No serializar JSON (ToJSON / JSON.stringify) cada fotograma; solo en puntos estables (fin de expedición, salir del Santuario).
 
 ## 8b. Problemas conocidos (12-dic-2026), por prioridad

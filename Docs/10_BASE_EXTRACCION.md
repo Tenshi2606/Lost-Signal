@@ -202,3 +202,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `lsIdioma` v1 en `Sis_Config_AudioVideo` (grupo "Sistema Idioma"): carga `ConfigGlobal/Idioma/Indice` y aplica al empezar cada escena. Menú principal > Opciones > General: botón "Idioma: Español" que cambia al siguiente y lo guarda.
 - Arreglo: los "Atrás" de Opciones comparaban el texto literal "Atras" para guardar; ahora comparan `DatosGame.Textos.Botones.Atras` (en inglés no guardaba).
 - `val/datos.py`: cada texto traducido existe en `DatosGame` y es texto. Script `fase42_idiomas.py` + `fase42_en.json`.
+
+## Fase 43 (15-dic-2026): sin luces, inglés por defecto
+- Fuera la iluminación (petición del usuario: con la capa `Lighting` parpadeaban los tilemaps de Colisiones y del suelo): objetos `LuzJugador`, `Ambiente`, `TV_Selector`, sus instancias, las capas `Lighting` de los 3 escenarios, el comportamiento `LightObstacleBehavior` de `Suelos` (Santuario) y el evento que movía la luz en Sis_Jugador. `nuevo_mapa.py` ya no pone luces. Carpetas de objetos vacías borradas.
+- `ConfigGame.Idioma = 1` (inglés) mientras no haya opción guardada.

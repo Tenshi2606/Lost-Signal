@@ -6,7 +6,7 @@ Uso:  python nuevo_mapa.py proyecto.json salida.json generador.py [EscenaBase]
 - DatosGame.Mapas.<ID>: lo crea (copia del de la base) si falta; pone Config.Nombre, Escena y Jefes.
 - ENLACES: crea Portales en otras escenas hacia este mapa.
 El generador define: ID, ESCENA, NOMBRE, W, H, T, suelo, col, deco (listas de filas de tiles), TILE_HIT_COL, JUGADOR,
-PORTALES, EXTRACCION, CAJAS, GUARDIAS, ZONAS, SPAWNERS, JEFES, ENLACES, LUCES y comprobar() (todo alcanzable).
+PORTALES, EXTRACCION, CAJAS, GUARDIAS, ZONAS, SPAWNERS, JEFES, ENLACES y comprobar() (todo alcanzable).
 Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nada quede en una pared y que los portales casen)."""
 import sys, os, copy, importlib.util
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -54,7 +54,7 @@ def tm(n, g):
     return i
 jx, jy = M.JUGADOR[0] * T, M.JUGADOR[1] * T
 ins = [tm("Suelos", M.suelo), tm("Decoraciones", M.deco), tm("Colisiones", M.col), tm("Traspasables", [[-1] * M.W for _ in range(M.H)])]
-ins += [nueva("Player", jx, jy), nueva("Arma", jx, jy), nueva("PlayerCentro", jx, jy - 6), nueva("Polvo_Caminar", jx + 5, jy + 44), nueva("LuzJugador", jx + 28, jy - 8)]
+ins += [nueva("Player", jx, jy), nueva("Arma", jx, jy), nueva("PlayerCentro", jx, jy - 6), nueva("Polvo_Caminar", jx + 5, jy + 44)]
 for k, (t, c, r) in enumerate(M.CAJAS):
     ins.append(nueva("Contenedor", c * T + 4, r * T + 4, [ivar("Tipo", t), ivar("Id", "%s_Caja%d" % (M.ID, k + 1))]))
 for n, c, r, m in M.GUARDIAS:
@@ -68,8 +68,6 @@ for z, n, c, r, w, h in M.ZONAS:
     ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", z), ivar("Cantidad", n)], width=w * T, height=h * T, customSize=True))
 for sid, z, tipo, c, r in M.SPAWNERS:
     ins.append(nueva("EnemySpawner", c * T, r * T, [ivar("IDSpawner", sid), ivar("ZonaPertenece", z), ivar("Tipo", tipo)]))
-for c, r in M.LUCES:
-    ins.append(nueva("Ambiente", c * T + 16, r * T + 16))
 sc["instances"] = ins
 for o in sc["objects"]:
     if o["name"] == "Colisiones":

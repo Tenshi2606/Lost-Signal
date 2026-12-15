@@ -94,3 +94,9 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 2 | Púlsalo. | Los botones pasan a inglés ("Language: English", "Back"). | Consola: `lsIdioma`. |
 | 3 | Cierra y vuelve a abrir el juego. | Sigue en inglés. Entra al Santuario: inventario, tiendas, mesa y encargos en inglés. | Guardado `ConfigGlobal` `Idioma/Indice`. |
 | 4 | En inglés, cambia volumen y pulsa Back; reabre. | El volumen se guardó. | Condición "Atras" de Sis_Config_AudioVideo. |
+
+## Fase 43: sin luces
+| # | Pasos | Esperado | Si falla |
+|---|---|---|---|
+| 1 | Gasolinera, Mina y Santuario: muévete junto a paredes y decoración. | Nada parpadea; el mapa se ve sin oscuridad. | Si aún parpadea, no eran las luces: revisar z de `Colisiones`/`Decoraciones` (fase 38). |
+| 2 | Primer arranque sin opciones guardadas. | Menú en inglés. | `ConfigGame.Idioma`. |

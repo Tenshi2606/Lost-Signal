@@ -8850,36 +8850,6 @@
     },
     {
       "assetStoreId": "",
-      "name": "LuzJugador",
-      "persistentUuid": "733e815e-5799-4771-b5c8-55c333a904da",
-      "type": "Lighting::LightObject",
-      "variables": [],
-      "effects": [],
-      "behaviors": [],
-      "content": {
-        "radius": 100,
-        "color": "129;187;253",
-        "debugMode": false,
-        "texture": ""
-      }
-    },
-    {
-      "assetStoreId": "",
-      "name": "Ambiente",
-      "persistentUuid": "2e9bf2b9-d7fb-4e48-96b2-fdfef6b8e737",
-      "type": "Lighting::LightObject",
-      "variables": [],
-      "effects": [],
-      "behaviors": [],
-      "content": {
-        "radius": 150,
-        "color": "255;0;33",
-        "debugMode": false,
-        "texture": ""
-      }
-    },
-    {
-      "assetStoreId": "",
       "bold": false,
       "italic": false,
       "name": "TextoDano",
@@ -15013,27 +14983,10 @@
                 "folderName": "Efectos",
                 "children": [
                   {
-                    "objectName": "LuzJugador",
-                    "children": []
-                  },
-                  {
                     "objectName": "Polvo_Caminar",
                     "children": []
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "folderName": "Obstaculos",
-            "children": [
-              {
-                "folderName": "Colisiones Pathfinding",
-                "children": []
-              },
-              {
-                "folderName": "Puertas y Obstaculos",
-                "children": []
               }
             ]
           },
@@ -15049,15 +15002,6 @@
           {
             "folderName": "Zonas",
             "children": [
-              {
-                "folderName": "Luces",
-                "children": [
-                  {
-                    "objectName": "Ambiente",
-                    "children": []
-                  }
-                ]
-              },
               {
                 "folderName": "Triggers",
                 "children": [
@@ -15220,10 +15164,6 @@
                   {
                     "folderName": "Vida",
                     "children": [
-                      {
-                        "folderName": "Sprites",
-                        "children": []
-                      },
                       {
                         "folderName": "Texto",
                         "children": [
@@ -35774,7 +35714,7 @@
         {
           "name": "Idioma",
           "type": "number",
-          "value": 0,
+          "value": 1,
           "persistentUuid": "e8a7ae45-c924-4bc5-b866-a3ffde0a00aa"
         }
       ]
@@ -39299,102 +39239,6 @@
         {
           "angle": 0,
           "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "TV_Selector",
-          "persistentUuid": "4c528cad-2a86-4e3b-ab34-9835b9898127",
-          "width": 0,
-          "x": 709,
-          "y": 698,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "bbf0bbbb-3dc0-41ea-a2fe-c40b3331c90b",
-          "width": 0,
-          "x": 208,
-          "y": 304,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "ccc28763-f716-4670-b568-c5e9ee1462f9",
-          "width": 0,
-          "x": 1008,
-          "y": 304,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "f74bc4e7-e149-498c-a7e5-24bb11e1b1ae",
-          "width": 0,
-          "x": 592,
-          "y": 464,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "LuzJugador",
-          "persistentUuid": "a96a8fca-8315-409f-87a8-f6bf14d75859",
-          "width": 0,
-          "x": 604,
-          "y": 696,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "2defbfb5-2472-4494-9f33-a8e1690b6a61",
-          "width": 0,
-          "x": 624,
-          "y": 720,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
           "depth": 0,
           "height": 0,
           "keepRatio": true,
@@ -39680,12 +39524,7 @@
           "type": "TileMap::SimpleTileMap",
           "variables": [],
           "effects": [],
-          "behaviors": [
-            {
-              "name": "LightObstacleBehavior",
-              "type": "Lighting::LightObstacleBehavior"
-            }
-          ],
+          "behaviors": [],
           "content": {
             "atlasImage": "TX Tileset Grass.png",
             "rowCount": 8,
@@ -40102,21 +39941,6 @@
             "characterSize": 20,
             "lineHeight": 0,
             "color": "255;255;255"
-          }
-        },
-        {
-          "assetStoreId": "",
-          "name": "TV_Selector",
-          "persistentUuid": "a52e024f-e9eb-4427-afb7-e2a6701e5034",
-          "type": "Lighting::LightObject",
-          "variables": [],
-          "effects": [],
-          "behaviors": [],
-          "content": {
-            "radius": 150,
-            "color": "29;104;192",
-            "debugMode": false,
-            "texture": ""
           }
         },
         {
@@ -40541,14 +40365,6 @@
                     "objectName": "UI_Mapa_Imagen"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "folderName": "Lights",
-            "children": [
-              {
-                "objectName": "TV_Selector"
               }
             ]
           },
@@ -41875,24 +41691,6 @@
           "effects": []
         },
         {
-          "ambientLightColorB": 255,
-          "ambientLightColorG": 255,
-          "ambientLightColorR": 255,
-          "camera2DPlaneMaxDrawingDistance": 5000,
-          "camera3DFarPlaneDistance": 10000,
-          "camera3DFieldOfView": 45,
-          "camera3DNearPlaneDistance": 3,
-          "cameraType": "",
-          "followBaseLayerCamera": true,
-          "isLightingLayer": true,
-          "isLocked": false,
-          "name": "Lighting",
-          "renderingType": "",
-          "visibility": true,
-          "cameras": [],
-          "effects": []
-        },
-        {
           "ambientLightColorB": 200,
           "ambientLightColorG": 200,
           "ambientLightColorR": 200,
@@ -42005,10 +41803,6 @@
         {
           "name": "Health",
           "type": "Health::Health"
-        },
-        {
-          "name": "LightObstacleBehavior",
-          "type": "Lighting::LightObstacleBehavior"
         },
         {
           "name": "Opacity",
@@ -42375,22 +42169,6 @@
           "x": 96,
           "y": 416,
           "zOrder": 4,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "LuzJugador",
-          "persistentUuid": "01cbde73-3e3f-4401-bff2-0113d526b034",
-          "width": 0,
-          "x": 96,
-          "y": 416,
-          "zOrder": 9,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -43357,182 +43135,6 @@
         },
         {
           "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "f0946157-3c6d-447b-af05-ab0891d19db1",
-          "width": 0,
-          "x": 400,
-          "y": 400,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "b04bb383-213f-493a-9613-623d6e8db1c9",
-          "width": 0,
-          "x": 816,
-          "y": 368,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "f4cb90a9-f279-4740-b462-9d345db86de3",
-          "width": 0,
-          "x": 1040,
-          "y": 368,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "96adf4af-eca7-4d71-943b-3602ec9f2ea6",
-          "width": 0,
-          "x": 1040,
-          "y": 624,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "55599e6e-9d6d-4ba9-8f9d-aefbec42da74",
-          "width": 0,
-          "x": 240,
-          "y": 784,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "65fa4a15-ed0e-4c1d-a81e-4b20a6aea1c3",
-          "width": 0,
-          "x": 1200,
-          "y": 208,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "ebf4e0a5-97c8-4ff4-b12c-01d43cea1dc0",
-          "width": 0,
-          "x": 1200,
-          "y": 816,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "31303f0a-2887-4241-b1e3-890a8f5d0633",
-          "width": 0,
-          "x": 1456,
-          "y": 432,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "9de2a6a6-24c8-4454-af85-b12df46c6b40",
-          "width": 0,
-          "x": 1456,
-          "y": 560,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "d24b31eb-5cd9-4a65-a989-ce282f0e64f9",
-          "width": 0,
-          "x": 1456,
-          "y": 784,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "8efc1be0-fbbf-4ffd-b702-055ef27b658f",
-          "width": 0,
-          "x": 1584,
-          "y": 144,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
           "customSize": true,
           "depth": 1,
           "height": 32,
@@ -43832,24 +43434,6 @@
               "width": 0
             }
           ],
-          "effects": []
-        },
-        {
-          "ambientLightColorB": 116,
-          "ambientLightColorG": 116,
-          "ambientLightColorR": 117,
-          "camera2DPlaneMaxDrawingDistance": 5000,
-          "camera3DFarPlaneDistance": 10000,
-          "camera3DFieldOfView": 45,
-          "camera3DNearPlaneDistance": 3,
-          "cameraType": "",
-          "followBaseLayerCamera": true,
-          "isLightingLayer": true,
-          "isLocked": false,
-          "name": "Lighting",
-          "renderingType": "",
-          "visibility": true,
-          "cameras": [],
           "effects": []
         },
         {
@@ -44353,22 +43937,6 @@
           "x": 133,
           "y": 364,
           "zOrder": 4,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "LuzJugador",
-          "persistentUuid": "99f5a6c3-d4e7-4de8-9a26-5d71e2e33824",
-          "width": 0,
-          "x": 156,
-          "y": 312,
-          "zOrder": 9,
           "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
@@ -45418,134 +44986,6 @@
               "value": "Vastago"
             }
           ]
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "da582d31-f597-4d16-9b89-f7a99e251e90",
-          "width": 0,
-          "x": 176,
-          "y": 336,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "9907c1e4-45fa-4a9b-90bb-783aeb436e1f",
-          "width": 0,
-          "x": 1008,
-          "y": 336,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "e28e9d9c-617a-4e4b-b2b2-45d2cfeb4bdb",
-          "width": 0,
-          "x": 1680,
-          "y": 336,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "ff048aa1-a43f-40b9-a6ae-bbc5017d68c9",
-          "width": 0,
-          "x": 336,
-          "y": 1040,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "839f3e32-8430-47d7-bfa3-573025507dc4",
-          "width": 0,
-          "x": 1008,
-          "y": 1040,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "9826bf53-e6ad-4bbf-994c-e8efb2e6df46",
-          "width": 0,
-          "x": 1744,
-          "y": 1136,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "916aa145-d9aa-47f0-b0bd-8a4803c89a16",
-          "width": 0,
-          "x": 1872,
-          "y": 144,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "Ambiente",
-          "persistentUuid": "2d14d8e8-1fb2-4681-968e-f04104f9fdcc",
-          "width": 0,
-          "x": 1936,
-          "y": 1264,
-          "zOrder": 9,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
         }
       ],
       "objects": [
@@ -45758,24 +45198,6 @@
               "width": 0
             }
           ],
-          "effects": []
-        },
-        {
-          "ambientLightColorB": 116,
-          "ambientLightColorG": 116,
-          "ambientLightColorR": 117,
-          "camera2DPlaneMaxDrawingDistance": 5000,
-          "camera3DFarPlaneDistance": 10000,
-          "camera3DFieldOfView": 45,
-          "camera3DNearPlaneDistance": 3,
-          "cameraType": "",
-          "followBaseLayerCamera": true,
-          "isLightingLayer": true,
-          "isLocked": false,
-          "name": "Lighting",
-          "renderingType": "",
-          "visibility": true,
-          "cameras": [],
           "effects": []
         },
         {
@@ -55568,32 +54990,6 @@
               "source": "",
               "type": "BuiltinCommonInstructions::Group",
               "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetX"
-                      },
-                      "parameters": [
-                        "LuzJugador",
-                        "=",
-                        "Player.X()"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetY"
-                      },
-                      "parameters": [
-                        "LuzJugador",
-                        "=",
-                        "Player.Y()"
-                      ]
-                    }
-                  ]
-                },
                 {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [
