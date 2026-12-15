@@ -185,3 +185,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 ## Fase 39 (14-dic-2026): eventos externos en grupos
 - Cada "comentario + eventos sueltos" de primer nivel de los externos (salvo `Escena_Mapa`) quedó dentro de un grupo plegado con el nombre del comentario: 28 grupos nuevos. Solo envuelve: mismo orden y mismo contenido (comprobado comparando la lista de eventos hoja antes/después). Script `fase39_orden_eventos.py`. Convención: un externo = grupos con nombre; un evento suelto sin grupo es la excepción.
+
+## Fase 40 (15-dic-2026): daño a enemigos centralizado y proyectiles por datos (ADR-028)
+- Fuentes cambiadas: bala (`Sis_Combate_DanoArmas`), zona de explosión y sangrado (`Sis_Armas_Efectos`): ya no tocan `Stats.VidaActual`; suman a `Dano.Pendiente`. Grupo nuevo `Sis_Combate_AplicarDano`. Variable `Dano {Pendiente, Tipo}` en los 5 enemigos. `lsEnemigos` v7 (`danar`).
+- `DatosGame.Proyectiles` (Bala, BalaExplosiva). Disparo: objeto, animación, escala y velocidad salen de `Stats.ObjetoProyectil/AnimProyectil/EscalaProyectil/VelocidadProyectil`. `val/datos.py` comprueba proyectiles (objeto, animación, velocidad) y `TipoProyectil` de cada arma. Script `fase40_dano_proyectiles.py`.

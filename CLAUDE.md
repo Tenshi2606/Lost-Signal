@@ -52,6 +52,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Ruido | `DatosGame.Config.Ruido` (andar, correr, sigilo, buscar, decae, medidor), `DatosGame.Armas.<X>.Ruido`, `Enemigos.<X>.Deteccion.Oido/Cerca` | ruido.js, ia_enemigos |
 | Accesorio de arma | `DatosGame.Items.<Id>` con `Tipo: "accesorio"`, `Ranura`, `Armas` ([] = todas), `Mult{Stat: x}`, `Suma{Stat: +}`. Ranuras de cada arma: `DatosGame.Armas.<X>.Ranuras`; nombres: `DatosGame.Ranuras` | `lsInv.statsArma`, inventario |
 | Arma nueva | `python3 Herramientas/nuevo_arma.py` (crea `Armas.<Id>` + `Items.Arma_<Id>` copiando otra; las armas son solo datos) | Sis_Armas, `lsInv` |
+| Proyectil | `DatosGame.Proyectiles.<Id>` (Objeto con AdvancedProjectile, Animacion del objeto, Velocidad ≤ 1000, Escala, Efecto) y `Armas.<X>.TipoProyectil = <Id>`. Comprobar con `val/datos.py` | `lsInv.statsArma` → `Stats.*Proyectil`, Sis_Armas |
 | Stat de arma nuevo | campo en `DatosGame.Armas.<X>` y leerlo en eventos como `Expedicion.ArmaActual.Stats.<Campo>` (ya incluye accesorios) | Sis_Armas |
 | Jefe | `DatosGame.Jefes.<Id>` (Objeto = enemigo base, Vida/Dano multiplican, Escala, Color, TablaLoot, Nombre, Fases[{Umbral, Velocidad, Dano, Cadencia}]) + `DatosGame.Mapas.<Mapa>.Jefes` [{Jefe, Chance 0-1, X, Y}] | jefes.js |
 | Mochila | `DatosGame.Items.<Id>` con `Tipo: "mochila"`, `CapAncho`/`CapAlto` (sin mochila: `Config.Inventario.Mochila` 4x3) | `lsInv.grid("Mochila")`, inventario |
@@ -75,6 +76,7 @@ Reglas:
 - Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla; nunca `v`): `lsInv`, `lsSonido`, `lsProgreso`, `lsMisiones`, `lsMapa`, `lsRobot`, `lsEnemigos`, `lsComercio`. Contratos y orden: `Docs/13_LIBRERIAS.md`. Nada de copiar lógica entre externos: se llama a la librería. Quien la use antes de su creador, con guarda.
 - Entrada solo por `Input.*` (Sis_Input). Ningún sistema lee teclas, ratón ni toques directamente; para apuntar se usa `Input.ApuntarX/ApuntarY`.
 - La integridad solo la escriben `salud.js` (máxima, Santuario) y `supervivencia.js` (daño, estados, tratamientos) en `Expedicion.Robot`; Health es un espejo (`Vida.Actual/Maxima`), a 0 mueres (no hay muerte por cabeza). El daño entra en bruto por `Player.Dano.Pendiente` + `Dano.Fuente` (nombre del enemigo).
+- El daño a un enemigo entra solo por `Enemys.Dano.Pendiente` + `Dano.Tipo` (eventos) o `lsEnemigos.danar(obj, n, tipo)` (JS); nadie más resta `Stats.VidaActual` (ADR-028).
 - El dinero es `Perfil.Creditos` (se guarda). Las compras pueden costar material (`Coste`): sale del alijo y luego de la mochila.
 - Lo que se guarda solo está en `Perfil`; la run en `Expedicion`; `DatosGame` no se escribe en juego.
 - Recoger del suelo: F, o clic/toque encima (`Input.Tocar/TocarX/TocarY` de controles_tactiles.js); efecto `Outline` "Contorno" en ItemRecolectable con el ratón encima.

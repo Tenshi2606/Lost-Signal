@@ -3717,6 +3717,26 @@
           "type": "string",
           "value": "",
           "persistentUuid": "b265cd96-fa9d-4333-bd4a-99c21ea2aa30"
+        },
+        {
+          "name": "Dano",
+          "type": "structure",
+          "folded": true,
+          "persistentUuid": "02439e38-b333-473a-8edd-ea1e4aac5d24",
+          "children": [
+            {
+              "name": "Pendiente",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "ef248957-a2e5-4a44-a631-0d0dc837c831"
+            },
+            {
+              "name": "Tipo",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "f9145896-c5c5-4e66-b616-571612d7266b"
+            }
+          ]
         }
       ],
       "effects": [
@@ -5905,6 +5925,26 @@
           "type": "string",
           "value": "",
           "persistentUuid": "2fe2042f-5bb3-4878-b223-1b3553840075"
+        },
+        {
+          "name": "Dano",
+          "type": "structure",
+          "folded": true,
+          "persistentUuid": "ef4bbc86-d66e-46f8-abfc-c15aa65413d9",
+          "children": [
+            {
+              "name": "Pendiente",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "75c4b6d1-ed48-4962-8e07-432baf9dccda"
+            },
+            {
+              "name": "Tipo",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "8af1760a-0c39-43f8-b0fd-efabcc5a9418"
+            }
+          ]
         }
       ],
       "effects": [
@@ -10622,6 +10662,26 @@
           "type": "string",
           "value": "",
           "persistentUuid": "9c1abbe5-f649-42e0-b5de-39a6c0089755"
+        },
+        {
+          "name": "Dano",
+          "type": "structure",
+          "folded": true,
+          "persistentUuid": "8c2a8ec9-9211-40e2-a482-a7589d7d0a81",
+          "children": [
+            {
+              "name": "Pendiente",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "c376edf2-88df-4cf2-94e4-f2e6c692fe70"
+            },
+            {
+              "name": "Tipo",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "15f13cb4-070c-4720-bc9e-fe448a19827c"
+            }
+          ]
         }
       ],
       "effects": [
@@ -12214,6 +12274,26 @@
           "type": "string",
           "value": "",
           "persistentUuid": "11d617e3-9377-4b0f-8864-98989fe79fc4"
+        },
+        {
+          "name": "Dano",
+          "type": "structure",
+          "folded": true,
+          "persistentUuid": "5b6afd92-786e-4f45-a55c-609af4a82db7",
+          "children": [
+            {
+              "name": "Pendiente",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "d84c134d-1c86-4fe1-ae3f-40c90b13a966"
+            },
+            {
+              "name": "Tipo",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "9333aecf-7fe5-4056-8be2-d5e853337931"
+            }
+          ]
         }
       ],
       "effects": [
@@ -13764,6 +13844,26 @@
           "type": "string",
           "value": "",
           "persistentUuid": "22fb694e-734c-4681-b6c1-98a0891bd804"
+        },
+        {
+          "name": "Dano",
+          "type": "structure",
+          "folded": true,
+          "persistentUuid": "616934d0-f71d-488d-95ae-b516dbab73d6",
+          "children": [
+            {
+              "name": "Pendiente",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "da96611a-5e51-4a67-8279-04ba50a81be6"
+            },
+            {
+              "name": "Tipo",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "3c0cdf59-9131-4ba7-9458-443419df72fa"
+            }
+          ]
         }
       ],
       "effects": [
@@ -32373,6 +32473,90 @@
             }
           ],
           "persistentUuid": "4dbbddbb-3a9d-4736-89a4-f7f853f69bc8"
+        },
+        {
+          "name": "Proyectiles",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Bala",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Objeto",
+                  "type": "string",
+                  "value": "Bala",
+                  "persistentUuid": "982df83d-c7f8-461a-9f03-43d63b23612b"
+                },
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "Bala",
+                  "persistentUuid": "6dd4b6ef-822f-460f-b922-af4b1d784382"
+                },
+                {
+                  "name": "Velocidad",
+                  "type": "number",
+                  "value": 1000,
+                  "persistentUuid": "a271e302-c162-43d0-ba87-dd58da426add"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "bb72d4e3-76f9-4b2c-9dd4-efad27fb8171"
+                },
+                {
+                  "name": "Efecto",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "3fe1dc53-4e10-4631-a04a-6eb57c176419"
+                }
+              ],
+              "persistentUuid": "156a5f48-1d06-4962-9165-2b0e99de5327"
+            },
+            {
+              "name": "BalaExplosiva",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Objeto",
+                  "type": "string",
+                  "value": "Bala",
+                  "persistentUuid": "26a1ba74-5ece-451f-b113-1aaea38b5aa1"
+                },
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "BalaExplosiva",
+                  "persistentUuid": "522cdad7-b9fe-4f19-bc8e-8e0240dbf96a"
+                },
+                {
+                  "name": "Velocidad",
+                  "type": "number",
+                  "value": 650,
+                  "persistentUuid": "20f5e1b5-a51f-4b00-91a5-c4715d241cf7"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 1.2,
+                  "persistentUuid": "5961c1db-41e1-405a-8997-2b40b57ec869"
+                },
+                {
+                  "name": "Efecto",
+                  "type": "string",
+                  "value": "Explosion",
+                  "persistentUuid": "976e3ade-8c4a-43e2-a063-e85d96e7f402"
+                }
+              ],
+              "persistentUuid": "f0b14934-d4ec-4c43-aa0a-74eae91b451c"
+            }
+          ],
+          "persistentUuid": "50e3146b-24a6-466d-b4f8-8e59c551770b"
         }
       ]
     },
@@ -57844,6 +58028,11 @@
                 "      const id = L.armaId(inst), armas = G().get(\"DatosGame\").getChild(\"Armas\");",
                 "      if (!id || !armas.hasChild(id)) return {};",
                 "      const s = armas.getChild(id).toJSObject(), piezas = (inst.Estado && inst.Estado.Piezas) || {};",
+                "      // Proyectil por datos (DatosGame.Proyectiles.<TipoProyectil>) antes de los accesorios: asi pueden modificarlo",
+                "      const PR = G().get(\"DatosGame\").getChild(\"Proyectiles\"), pr = PR.hasChild(s.TipoProyectil) ? PR.getChild(s.TipoProyectil).toJSObject() : {};",
+                "      s.ObjetoProyectil = pr.Objeto || \"Bala\"; s.AnimProyectil = pr.Animacion || s.TipoProyectil || \"Bala\";",
+                "      s.VelocidadProyectil = pr.Velocidad || 1000; s.EscalaProyectil = pr.Escala || 1;",
+                "      if (pr.Efecto && (!s.TipoEfecto || s.TipoEfecto === \"Ninguno\")) s.TipoEfecto = pr.Efecto;",
                 "      Object.keys(piezas).forEach(function (r) {",
                 "        const d = piezas[r] && L.def(piezas[r].ItemId);",
                 "        if (!d || !L.encajaPieza(d, id, r)) return;",
@@ -57855,6 +58044,7 @@
                 "        Object.keys(mods.Suma || {}).forEach(function (k) { if (typeof s[k] === \"number\") s[k] += mods.Suma[k]; });",
                 "      }",
                 "      s.Spread = Math.max(0, s.Spread || 0);",
+                "      s.VelocidadProyectil = Math.min(1000, Math.max(50, s.VelocidadProyectil)); // shortcut: StartingSpeed del comportamiento = 1000 (solo se puede bajar con MaxSpeed)",
                 "      s.CapacidadCargador = Math.max(1, Math.round(s.CapacidadCargador || 1));",
                 "      return s;",
                 "    },",
@@ -60014,7 +60204,7 @@
                           "parameters": [
                             "",
                             "Bala",
-                            "GlobalVariableString(Expedicion.ArmaActual.Stats.TipoProyectil)",
+                            "GlobalVariableString(Expedicion.ArmaActual.Stats.ObjetoProyectil)",
                             "Arma.X(\"Disparo\")",
                             "Arma.Y(\"Disparo\")",
                             ""
@@ -60038,7 +60228,7 @@
                             "Bala",
                             "Animation",
                             "=",
-                            "GlobalVariableString(Expedicion.ArmaActual.Stats.TipoProyectil)"
+                            "GlobalVariableString(Expedicion.ArmaActual.Stats.AnimProyectil)"
                           ]
                         },
                         {
@@ -60110,13 +60300,24 @@
                         },
                         {
                           "type": {
+                            "value": "ScalableCapability::ScalableBehavior::SetValue"
+                          },
+                          "parameters": [
+                            "Bala",
+                            "Scale",
+                            "=",
+                            "GlobalVariable(Expedicion.ArmaActual.Stats.EscalaProyectil)"
+                          ]
+                        },
+                        {
+                          "type": {
                             "value": "AdvancedProjectile::AdvancedProjectile::SetMaxSpeed"
                           },
                           "parameters": [
                             "Bala",
                             "AdvancedProjectile",
                             "=",
-                            "1000",
+                            "GlobalVariable(Expedicion.ArmaActual.Stats.VelocidadProyectil)",
                             ""
                           ]
                         },
@@ -61099,14 +61300,24 @@
                               "actions": [
                                 {
                                   "type": {
-                                    "value": "Flash::FlashEffect::Flash"
+                                    "value": "SetNumberObjectVariable"
                                   },
                                   "parameters": [
                                     "Enemys",
-                                    "FlashEffect",
-                                    "0.08",
-                                    "\"Effect\"",
-                                    ""
+                                    "Dano.Pendiente",
+                                    "+",
+                                    "ZonaExplosion.Variable(DanoZona)"
+                                  ]
+                                },
+                                {
+                                  "type": {
+                                    "value": "SetStringObjectVariable"
+                                  },
+                                  "parameters": [
+                                    "Enemys",
+                                    "Dano.Tipo",
+                                    "=",
+                                    "\"Fuego\""
                                   ]
                                 },
                                 {
@@ -61123,51 +61334,6 @@
                                 },
                                 {
                                   "type": {
-                                    "value": "Create"
-                                  },
-                                  "parameters": [
-                                    "",
-                                    "SangreImpacto",
-                                    "Enemys.X()",
-                                    "Enemys.Y()",
-                                    ""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.VidaActual",
-                                    "-",
-                                    "ZonaExplosion.Variable(DanoZona)"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetStringObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.ColorDano",
-                                    "=",
-                                    "\"Fuego\""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.UltimoDano",
-                                    "=",
-                                    "ZonaExplosion.Variable(DanoZona)"
-                                  ]
-                                },
-                                {
-                                  "type": {
                                     "value": "SetNumberObjectVariable"
                                   },
                                   "parameters": [
@@ -61175,28 +61341,6 @@
                                     "Ataque.CooldownExplosion",
                                     "=",
                                     "0.5"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.MostrarDano",
-                                    "=",
-                                    "1"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.MostrarPuntos",
-                                    "=",
-                                    "1"
                                   ]
                                 },
                                 {
@@ -61299,14 +61443,24 @@
                               "actions": [
                                 {
                                   "type": {
-                                    "value": "Flash::FlashEffect::Flash"
+                                    "value": "SetNumberObjectVariable"
                                   },
                                   "parameters": [
                                     "Enemys",
-                                    "FlashEffect",
-                                    "0.08",
-                                    "\"Effect\"",
-                                    ""
+                                    "Dano.Pendiente",
+                                    "+",
+                                    "ZonaExplosion.Variable(DanoZona)"
+                                  ]
+                                },
+                                {
+                                  "type": {
+                                    "value": "SetStringObjectVariable"
+                                  },
+                                  "parameters": [
+                                    "Enemys",
+                                    "Dano.Tipo",
+                                    "=",
+                                    "\"Sangrado\""
                                   ]
                                 },
                                 {
@@ -61323,78 +61477,11 @@
                                 },
                                 {
                                   "type": {
-                                    "value": "Create"
-                                  },
-                                  "parameters": [
-                                    "",
-                                    "SangreImpacto",
-                                    "Enemys.X()",
-                                    "Enemys.Y()",
-                                    ""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.VidaActual",
-                                    "-",
-                                    "ZonaExplosion.Variable(DanoZona)"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetStringObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.ColorDano",
-                                    "=",
-                                    "\"Sangrado\""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.UltimoDano",
-                                    "=",
-                                    "ZonaExplosion.Variable(DanoZona)"
-                                  ]
-                                },
-                                {
-                                  "type": {
                                     "value": "SetNumberObjectVariable"
                                   },
                                   "parameters": [
                                     "Enemys",
                                     "Ataque.CooldownSangre",
-                                    "=",
-                                    "1"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.MostrarDano",
-                                    "=",
-                                    "1"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.MostrarPuntos",
                                     "=",
                                     "1"
                                   ]
@@ -61543,9 +61630,20 @@
                                   },
                                   "parameters": [
                                     "Enemys",
-                                    "Stats.VidaActual",
-                                    "-",
+                                    "Dano.Pendiente",
+                                    "+",
                                     "Enemys.Sangrado.SangradoDano"
+                                  ]
+                                },
+                                {
+                                  "type": {
+                                    "value": "SetStringObjectVariable"
+                                  },
+                                  "parameters": [
+                                    "Enemys",
+                                    "Dano.Tipo",
+                                    "=",
+                                    "\"Sangrado\""
                                   ]
                                 },
                                 {
@@ -61557,62 +61655,6 @@
                                     "Sangrado.SangradoTicks",
                                     "-",
                                     "1"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.UltimoDano",
-                                    "=",
-                                    "Enemys.Variable(Sangrado.SangradoDano)"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.MostrarDano",
-                                    "=",
-                                    "1"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.MostrarPuntos",
-                                    "=",
-                                    "1"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetStringObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Stats.ColorDano",
-                                    "=",
-                                    "\"Sangrado\""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "Flash::FlashEffect::Flash"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "FlashEffect",
-                                    "0.08",
-                                    "\"Effect\"",
-                                    ""
                                   ]
                                 },
                                 {
@@ -61910,6 +61952,193 @@
               "source": "",
               "type": "BuiltinCommonInstructions::Group",
               "events": [
+                {
+                  "colorB": 226,
+                  "colorG": 144,
+                  "colorR": 74,
+                  "creationTime": 0,
+                  "folded": true,
+                  "name": "Sis_Combate_AplicarDano",
+                  "source": "",
+                  "type": "BuiltinCommonInstructions::Group",
+                  "parameters": [],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Comment",
+                      "color": {
+                        "b": 109,
+                        "g": 230,
+                        "r": 255,
+                        "textB": 0,
+                        "textG": 0,
+                        "textR": 0
+                      },
+                      "comment": "Dano a enemigos centralizado: toda fuente suma a Enemys.Dano.Pendiente y pone Dano.Tipo (color del numero). Aqui se aplica una vez por fotograma. Desde JS: game.lsEnemigos.danar(obj, n, tipo)."
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::ForEach",
+                      "object": "Enemys",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "Dano.Pendiente",
+                            ">",
+                            "0"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "Estado.Muriendo",
+                            "=",
+                            "0"
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "Flash::FlashEffect::Flash"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "FlashEffect",
+                            "0.08",
+                            "\"Effect\"",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "Create"
+                          },
+                          "parameters": [
+                            "",
+                            "SangreImpacto",
+                            "Enemys.X()",
+                            "Enemys.Y()",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "Stats.VidaActual",
+                            "-",
+                            "Enemys.Variable(Dano.Pendiente)"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "Stats.UltimoDano",
+                            "=",
+                            "Enemys.Variable(Dano.Pendiente)"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "Stats.MostrarDano",
+                            "=",
+                            "1"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "Stats.MostrarPuntos",
+                            "=",
+                            "1"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetStringObjectVariable"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "Stats.ColorDano",
+                            "=",
+                            "Enemys.VariableString(Dano.Tipo)"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "Dano.Pendiente",
+                            "=",
+                            "0"
+                          ]
+                        }
+                      ],
+                      "events": []
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "Estado.Muriendo",
+                            "=",
+                            "1"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "Dano.Pendiente",
+                            ">",
+                            "0"
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetNumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Enemys",
+                            "Dano.Pendiente",
+                            "=",
+                            "0"
+                          ]
+                        }
+                      ],
+                      "events": []
+                    }
+                  ]
+                },
                 {
                   "colorB": 228,
                   "colorG": 83,
@@ -63966,9 +64195,14 @@
                     "// preparar() la aplica a una instancia. La usan los enemigos colocados a mano y el spawn por zona.",
                     "(function (runtimeScene) {",
                     "  const game = runtimeScene.getGame();",
-                    "  if (game.lsEnemigos && game.lsEnemigos.version === 6) return;",
+                    "  if (game.lsEnemigos && game.lsEnemigos.version === 7) return;",
                     "  game.lsEnemigos = {",
-                    "    version: 6,",
+                    "    version: 7,",
+                    "    // Dano centralizado: suma a Dano.Pendiente; lo aplica el grupo Sis_Combate_AplicarDano (vida, numero, color, flash).",
+                    "    danar: function (e, n, tipo) {",
+                    "      const v = e && e.getVariables(); if (!v || !(n > 0) || v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return false;",
+                    "      v.get(\"Dano\").getChild(\"Pendiente\").add(n); v.get(\"Dano\").getChild(\"Tipo\").setString(tipo || \"Normal\"); return true;",
+                    "    },",
                     "    // Objetos enemigo = claves de DatosGame.Enemigos (mismo nombre que el objeto en GDevelop y en el grupo Enemys)",
                     "    nombres: function () { return Object.keys(game.getVariables().get(\"DatosGame\").getChild(\"Enemigos\").toJSObject() || {}); },",
                     "    // conAnimacion = 1: aparece con la animacion \"spawn\" (bloqueado hasta que termina, Sistema Spawn Animacion)",
@@ -64268,37 +64502,24 @@
                           "actions": [
                             {
                               "type": {
-                                "value": "Flash::FlashEffect::Flash"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "FlashEffect",
-                                "0.08",
-                                "\"Effect\"",
-                                ""
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "Create"
-                              },
-                              "parameters": [
-                                "",
-                                "SangreImpacto",
-                                "Enemys.X()",
-                                "Enemys.Y()",
-                                ""
-                              ]
-                            },
-                            {
-                              "type": {
                                 "value": "SetNumberObjectVariable"
                               },
                               "parameters": [
                                 "Enemys",
-                                "Stats.VidaActual",
-                                "-",
+                                "Dano.Pendiente",
+                                "+",
                                 "Bala.Variable(DanoPropio)"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "SetStringObjectVariable"
+                              },
+                              "parameters": [
+                                "Enemys",
+                                "Dano.Tipo",
+                                "=",
+                                "\"Normal\""
                               ]
                             },
                             {
@@ -64310,50 +64531,6 @@
                                 "EnemigosAtravesados",
                                 "+",
                                 "1"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "SetNumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Stats.UltimoDano",
-                                "=",
-                                "Bala.Variable(DanoPropio)"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "SetNumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Stats.MostrarDano",
-                                "=",
-                                "1"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "SetNumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Stats.MostrarPuntos",
-                                "=",
-                                "1"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "SetStringObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Stats.ColorDano",
-                                "=",
-                                "\"Normal\""
                               ]
                             },
                             {
@@ -64567,7 +64744,7 @@
                                   },
                                   "parameters": [
                                     "Enemys",
-                                    "Stats.ColorDano",
+                                    "Dano.Tipo",
                                     "=",
                                     "\"Critico\""
                                   ]

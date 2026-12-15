@@ -71,3 +71,9 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | # | Pasos | Esperado | Si falla |
 |---|---|---|---|
 | 1 | Gasolinera y Mina: camina por todo el mapa con las luces encendidas. | Los tiles de Colisiones no parpadean y siguen por debajo del jugador. | Si parpadea: prueba otro z (p. ej. 1.5 o 4.5) en la instancia `Colisiones` del editor y dime cuál funciona. |
+
+## Fase 40: daño centralizado y proyectiles
+| # | Pasos | Esperado | Si falla |
+|---|---|---|---|
+| 1 | Dispara a un enemigo con cada arma. | Pierde vida, sale el número (amarillo en crítico), parpadea y sangra; muere al llegar a 0. | Grupo `Sis_Combate_AplicarDano` en Sis_Enemigos. |
+| 2 | Pon `DatosGame.Armas.Pistola.TipoProyectil = "BalaExplosiva"` y dispara. | Bala más lenta y grande con animación BalaExplosiva; explota (daño de fuego). Vuelve a ponerlo en "Bala". | `DatosGame.Proyectiles`. |
