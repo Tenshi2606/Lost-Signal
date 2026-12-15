@@ -15555,6 +15555,9 @@
         },
         {
           "name": "Vendedor"
+        },
+        {
+          "name": "MesaTrabajo"
         }
       ]
     },
@@ -28785,7 +28788,7 @@
                   "name": "Ayuda",
                   "persistentUuid": "722ba2fc-51f8-4504-93fe-e27f5a054f3d",
                   "type": "string",
-                  "value": "Arrastrar: mover   Clic derecho: mover rapido   Armas a los huecos 1 y 2, mochila a su hueco   Fuera de los paneles: tirar (en expedicion)   Reparar: suelta el objeto sobre una parte o pulsa Q   Clic en un arma: ver su ARMADO (suelta accesorios en sus ranuras)   Tab/Esc: cerrar"
+                  "value": "Arrastrar: mover   Clic derecho o doble toque: mover rapido   Armas a los huecos 1 y 2, mochila a su hueco   Fuera de los paneles: tirar (en expedicion)   Reparar: suelta el objeto sobre una parte o pulsa Q   Clic en un arma: ver su ARMADO (suelta accesorios en sus ranuras)   Tab/Esc: cerrar"
                 },
                 {
                   "name": "Equipo",
@@ -29237,7 +29240,7 @@
                 {
                   "name": "Ayuda",
                   "type": "string",
-                  "value": "Arrastra a su panel: vender   Desde su panel: comprar (paga creditos y material del alijo/mochila)   Clic derecho: rapido   Tab/Esc: cerrar",
+                  "value": "Arrastra a su panel: vender   Desde su panel: comprar (paga creditos y material del alijo/mochila)   Clic derecho o doble toque: rapido   Numero bajo el objeto = precio (+ = tambien material)   Tab/Esc: cerrar",
                   "persistentUuid": "a98367c2-0e3d-48f5-aeb6-cac787ca9650"
                 },
                 {
@@ -29319,9 +29322,131 @@
                   "type": "string",
                   "value": "No hay encargos por ahora",
                   "persistentUuid": "5ade2e1a-a2d3-4292-b484-8985e24f3c98"
+                },
+                {
+                  "name": "Aceptar",
+                  "type": "string",
+                  "value": "Aceptar",
+                  "persistentUuid": "abe43dca-4bae-490e-9000-5e56d6d592f5"
+                },
+                {
+                  "name": "Entregar",
+                  "type": "string",
+                  "value": "Entregar",
+                  "persistentUuid": "9c2b8148-4a91-4b2e-a3b7-ee49fda73465"
+                },
+                {
+                  "name": "BotonEnCurso",
+                  "type": "string",
+                  "value": "En curso",
+                  "persistentUuid": "ca1fd560-ff43-4e62-8c65-ac1e38d1c54f"
+                },
+                {
+                  "name": "Hecha",
+                  "type": "string",
+                  "value": "Hecha",
+                  "persistentUuid": "6b04a295-fc62-4bf3-b19d-a4043716d010"
+                },
+                {
+                  "name": "Bloqueada",
+                  "type": "string",
+                  "value": "Bloqueada",
+                  "persistentUuid": "f2ba3450-2216-42e6-8072-1db86b7e6f9e"
+                },
+                {
+                  "name": "Requiere",
+                  "type": "string",
+                  "value": "Requiere:",
+                  "persistentUuid": "c709accc-418b-42f7-bef8-24bbee4dc6f3"
+                },
+                {
+                  "name": "Maximo",
+                  "type": "string",
+                  "value": "Maximo {n}",
+                  "persistentUuid": "7b18eae1-f168-4ac4-ba65-6b1b2cfb539e"
+                },
+                {
+                  "name": "Recompensa",
+                  "type": "string",
+                  "value": "Recompensa:",
+                  "persistentUuid": "be570e7c-d253-4bbb-a4f8-af8e658d4e6f"
                 }
               ],
               "persistentUuid": "7dd56a2a-3ce9-47dc-a61d-176acef81223"
+            },
+            {
+              "name": "Fabricar",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Usar",
+                  "type": "string",
+                  "value": "Usar",
+                  "persistentUuid": "0e61562f-b6a0-4a0e-93a4-4e6e8ecc5412"
+                },
+                {
+                  "name": "Fabricar",
+                  "type": "string",
+                  "value": "Fabricar",
+                  "persistentUuid": "ac7eedff-78a7-4bcc-8fcb-7624d41722c4"
+                },
+                {
+                  "name": "Falta",
+                  "type": "string",
+                  "value": "Falta material",
+                  "persistentUuid": "6b6e7e8c-d19c-4ba9-991e-75ee918459e3"
+                },
+                {
+                  "name": "Bloqueada",
+                  "type": "string",
+                  "value": "Bloqueada",
+                  "persistentUuid": "726ab552-b327-4869-9d48-75abf1fa0a8d"
+                },
+                {
+                  "name": "Requiere",
+                  "type": "string",
+                  "value": "Requiere:",
+                  "persistentUuid": "89a350bd-5d6f-4b7a-b50f-688b0b7ccfdb"
+                },
+                {
+                  "name": "Hecho",
+                  "type": "string",
+                  "value": "Fabricado: {nombre}",
+                  "persistentUuid": "da6eb7a2-0b6b-4d54-9383-b75494fdc1fa"
+                },
+                {
+                  "name": "HechoAlijo",
+                  "type": "string",
+                  "value": "Fabricado: {nombre} (mochila llena: va al alijo)",
+                  "persistentUuid": "2bf14ba1-b28d-4c04-9702-f7cfa4d93d89"
+                },
+                {
+                  "name": "SinSitio",
+                  "type": "string",
+                  "value": "No cabe ni en la mochila ni en el alijo",
+                  "persistentUuid": "57017132-07c5-4b1f-bfef-1a714064c5e0"
+                },
+                {
+                  "name": "Error",
+                  "type": "string",
+                  "value": "Receta desconocida",
+                  "persistentUuid": "c19d5417-1eaa-4687-b440-20c23feacdf6"
+                },
+                {
+                  "name": "Vacia",
+                  "type": "string",
+                  "value": "Esta mesa no tiene recetas",
+                  "persistentUuid": "1526d107-cf43-41b3-a939-59a4059fe0e0"
+                },
+                {
+                  "name": "Ayuda",
+                  "type": "string",
+                  "value": "Elige una receta y pulsa Fabricar: gasta material del alijo y luego de la mochila; el resultado va a la mochila (o al alijo).   Tab/Esc: cerrar",
+                  "persistentUuid": "36134c4d-87d7-46c6-a901-944db1923bec"
+                }
+              ],
+              "persistentUuid": "c3c568db-4f7a-4d69-8693-e764435170f2"
             }
           ]
         },
@@ -30926,58 +31051,6 @@
                 }
               ],
               "persistentUuid": "18be4140-b674-410f-b199-cd8895a3e46f"
-            },
-            {
-              "name": "Fabricador",
-              "type": "structure",
-              "folded": true,
-              "children": [
-                {
-                  "name": "Nombre",
-                  "type": "string",
-                  "value": "Banco de trabajo",
-                  "persistentUuid": "cdb82fef-b90f-471a-962b-a1f34e29db8b"
-                },
-                {
-                  "name": "Color",
-                  "type": "string",
-                  "value": "255;190;90",
-                  "persistentUuid": "cc172e54-72a7-4bc1-9eb5-4aedcd72892b"
-                },
-                {
-                  "name": "FactorCompra",
-                  "type": "number",
-                  "value": 0,
-                  "persistentUuid": "99d52771-4925-45fd-afd9-f7f3adb664be"
-                },
-                {
-                  "name": "Ancho",
-                  "type": "number",
-                  "value": 4,
-                  "persistentUuid": "efe3a309-fc36-4e33-a1df-5f970ed556e2"
-                },
-                {
-                  "name": "Alto",
-                  "type": "number",
-                  "value": 3,
-                  "persistentUuid": "8399ad90-c95b-4fd2-94e8-e060f1d73367"
-                },
-                {
-                  "name": "Compra",
-                  "type": "array",
-                  "folded": true,
-                  "children": [],
-                  "persistentUuid": "b97ac9c2-2f7d-4a3d-9686-82736acd82ef"
-                },
-                {
-                  "name": "Vende",
-                  "type": "array",
-                  "folded": true,
-                  "children": [],
-                  "persistentUuid": "31bea36a-56d6-46d6-90ff-883a9767ade9"
-                }
-              ],
-              "persistentUuid": "2e861ba5-1924-4974-a035-ae83b65c6aab"
             }
           ],
           "persistentUuid": "d9330401-6973-4ac7-83cb-d8e2802e87e8"
@@ -32557,6 +32630,28 @@
             }
           ],
           "persistentUuid": "50e3146b-24a6-466d-b4f8-8e59c551770b"
+        },
+        {
+          "name": "Mesas",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Fabricador",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Mesa de trabajo",
+                  "persistentUuid": "9dc08eae-9373-4f53-9029-b8ed57742697"
+                }
+              ],
+              "persistentUuid": "5345923b-d6c2-40e6-8a04-70a78da17388"
+            }
+          ],
+          "persistentUuid": "a78fb710-f8d0-4a02-b87d-e4f305a32362"
         }
       ]
     },
@@ -36853,14 +36948,12 @@
           "angle": 0,
           "customSize": true,
           "depth": 0,
-          "height": 32,
           "keepRatio": true,
           "layer": "",
-          "name": "Vendedor",
-          "persistentUuid": "44bdfb8b-7e11-4a1b-8284-331e1d8ea186",
-          "width": 32,
-          "x": 448,
-          "y": 192,
+          "name": "MesaTrabajo",
+          "persistentUuid": "8725ba3b-8cf0-47d9-b5be-617873e0d515",
+          "x": 424,
+          "y": 168,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -36875,7 +36968,9 @@
               "type": "string",
               "value": "Fabricador"
             }
-          ]
+          ],
+          "width": 48,
+          "height": 48
         }
       ],
       "objects": [
@@ -37648,6 +37743,55 @@
                           }
                         ]
                       ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "adaptCollisionMaskAutomatically": false,
+          "assetStoreId": "",
+          "name": "MesaTrabajo",
+          "persistentUuid": "13061e07-00bf-4e49-b2ba-457060054f63",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [
+            {
+              "name": "Id",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "0bff8064-5816-40cf-8a6f-705115a9debc"
+            }
+          ],
+          "effects": [],
+          "behaviors": [],
+          "animations": [
+            {
+              "name": "idle",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": true,
+                  "timeBetweenFrames": 0.4,
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": false,
+                      "image": "Tragaperras.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": []
                     }
                   ]
                 }
@@ -56877,6 +57021,8 @@
                 "// soltar un objeto de reparacion de la mochila sobre la barra lo deja en Player.Curacion y empieza al cerrar (supervivencia.js).",
                 "// Tienda (Sis_Comercio pide abrir con tienda: Id): su panel es el de la derecha. Arrastrar ahi = vender (lsComercio.precioVenta);",
                 "// arrastrar desde ahi = comprar (clon: el stock no cambia; se paga al soltar). Solo se vende/compra con mochila y equipo.",
+                "// Panel de lista (U.menu = { tipo: fabricar|misiones, id }): filas con boton grande (mesas de trabajo, encargos). Las filas las dan lsComercio.filasMesa / lsMisiones.filas.",
+                "// Doble toque/clic sobre un objeto = mover rapido (lo mismo que clic derecho; pensado para movil).",
                 "// shortcut: sin rotar objetos ni dividir pilas; anadirlo cuando el juego lo necesite.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
@@ -56919,8 +57065,8 @@
                 "    return !U.abierto && !!player && est.getChild(\"Pausa\").getAsNumber() === 0 && est.getChild(\"UIAbierta\").getAsNumber() === 0 &&",
                 "      est.getChild(\"Muerte\").getAsNumber() === 0 && (enExp ? E.getChild(\"Estado\").getAsString() === \"EnCurso\" : g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() === 1);",
                 "  };",
-                "  const abrir = function (lista, tipo, titulo, tienda) {",
-                "    Object.assign(U, { abierto: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, drag: null, sucio: true, mAntes: true, dAntes: true });",
+                "  const abrir = function (lista, tipo, titulo, tienda, menu) {",
+                "    Object.assign(U, { abierto: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, menu: menu || null, pag: 0, botones: [], drag: null, sucio: true, mAntes: true, dAntes: true });",
                 "    est.getChild(\"Pausa\").setNumber(1);",
                 "    est.getChild(\"UIAbierta\").setNumber(1);",
                 "    menuMostrado.setString(\"\"); // sin esto Sis_EstadosGame generaria los botones del menu de pausa",
@@ -56932,7 +57078,7 @@
                 "    limpiar();",
                 "    [U.dib, U.dibTip].forEach(function (o) { if (o) o.deleteFromScene(); });",
                 "    U.dib = null; U.dibTip = null;",
-                "    Object.assign(U, { abierto: false, otro: null, tienda: null, drag: null, soltarUIA: true });",
+                "    Object.assign(U, { abierto: false, otro: null, tienda: null, menu: null, drag: null, soltarUIA: true });",
                 "    est.getChild(\"Pausa\").setNumber(0);",
                 "    menuMostrado.setString(\"MenuPausa\");",
                 "    runtimeScene.getTimeManager().setTimeScale(1);",
@@ -56942,7 +57088,7 @@
                 "  const inp = g.get(\"Input\");",
                 "  const tab = inp.getChild(\"Inventario\").getAsNumber() === 1;",
                 "  const esc = inp.getChild(\"Atras\").getAsNumber() === 1;",
-                "  if (U.pedir && puedeAbrir()) { const p = U.pedir; U.pedir = null; U.pedirN = 0; abrir(p.lista, p.tipo, p.titulo, p.tienda); }",
+                "  if (U.pedir && puedeAbrir()) { const p = U.pedir; U.pedir = null; U.pedirN = 0; abrir(p.lista, p.tipo, p.titulo, p.tienda, p.menu); }",
                 "  else if (U.pedir && (U.pedirN = (U.pedirN || 0) + 1) > 30) { console.warn(\"[Inventario] pedido de apertura descartado (no se pudo abrir en 30 fotogramas)\"); U.pedir = null; U.pedirN = 0; } // se reintenta unos fotogramas",
                 "  else if (tab && puedeAbrir()) abrir(enExp ? null : perfil.getChild(\"Alijo\"), enExp ? \"\" : \"Alijo\", tx(\"Alijo\"));",
                 "  else if ((tab || esc) && U.abierto) { cerrar(); return; }",
@@ -57016,8 +57162,15 @@
                 "  const CO = U.tienda ? game.lsComercio : null;",
                 "  const TC = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Comercio\");",
                 "  const tc = function (k) { return TC.getChild(k).getAsString(); };",
+                "  const MN = U.menu ? (U.menu.tipo === \"fabricar\" ? game.lsComercio : game.lsMisiones) : null;",
+                "  const filas = MN ? (U.menu.tipo === \"fabricar\" ? MN.filasMesa(U.menu.id) : MN.filas(U.menu.id)) : null;",
+                "  const TF = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Fabricar\");",
+                "  const LP = { w: 470, h: 68, gap: 6 }; // panel de lista: filas grandes (raton y dedo)",
+                "  LP.x = ox + W - 40 - LP.w; LP.y = oy + 70; LP.n = Math.max(1, Math.floor((H - 70 - 150) / (LP.h + LP.gap)));",
+                "  if (filas) U.pag = Math.max(0, Math.min(U.pag || 0, Math.ceil(filas.length / LP.n) - 1));",
+                "  const visibles = filas ? filas.slice(U.pag * LP.n, U.pag * LP.n + LP.n) : [];",
                 "  const creditos = perfil.getChild(\"Creditos\").getAsNumber(), moneda = g.get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
-                "  const firma = (robot ? JSON.stringify([robot.r, robot.a && Math.round(robot.a.dur)]) : \"\") + \"|\" + creditos + \"|\" + (armaSel ? armaSel.uid + JSON.stringify((armaSel.Estado && armaSel.Estado.Piezas) || {}) : \"\"); // se redibujan los textos si cambia el estado (p. ej. al poner una pieza)",
+                "  const firma = (robot ? JSON.stringify([robot.r, robot.a && Math.round(robot.a.dur)]) : \"\") + \"|\" + creditos + \"|\" + (armaSel ? armaSel.uid + JSON.stringify((armaSel.Estado && armaSel.Estado.Piezas) || {}) : \"\") + \"|\" + (filas ? (U.pag || 0) + JSON.stringify(visibles.map(function (f) { return [f.titulo, f.lineas, f.boton, f.ok]; })) : \"\"); // se redibujan los textos si cambia el estado (p. ej. al poner una pieza)",
                 "  if (firma !== U.firma) { U.firma = firma; U.sucio = true; }",
                 "  const items = function (p) {",
                 "    if (p.slot) { const e = p.v.toJSObject(); return e && e.ItemId ? [{ e: e, x: p.x, y: p.y, w: p.w * C, h: p.h * C }] : []; }",
@@ -57126,8 +57279,7 @@
                 "    else { L.aviso(runtimeScene, tc(\"NoCompra\"), 2); devolver(origen); }",
                 "  };",
                 "  const clon = function (e) { const c = JSON.parse(JSON.stringify(e)); c.uid = L.uid(); return c; };",
-                "  if (CO && pulsaDer && !U.drag && itemBajo && puedeSacar(panelBajo)) {",
-                "    const p = panelBajo, e = itemBajo.e;",
+                "  const rapidoTienda = function (p, e) {",
                 "    if (p.tienda) comprar(clon(e), function (c) {",
                 "      const m = mochilaP.v, antes = m.toJSObject();",
                 "      if (L.meter(m, c, \"Mochila\") === 0) return true;",
@@ -57139,9 +57291,9 @@
                 "      vender(e, { e: e, v: p.v, slot: !!p.slot });",
                 "    }",
                 "    U.sucio = true;",
-                "  }",
-                "  else if (pulsaDer && !U.drag && itemBajo && puedeSacar(panelBajo)) {",
-                "    const p = panelBajo, e = itemBajo.e;",
+                "  };",
+                "  if (CO && pulsaDer && !U.drag && itemBajo && puedeSacar(panelBajo)) rapidoTienda(panelBajo, itemBajo.e);",
+                "  const moverRapido = function (p, e) {",
                 "    const huecoLibre = p.slot ? null : paneles.find(function (s) { return s.slot && acepta(s, L.def(e.ItemId)) && !s.v.toJSObject().ItemId; });",
                 "    const hasta = huecoLibre || (p === mochilaP ? otroP : mochilaP);",
                 "    if (hasta) {",
@@ -57151,9 +57303,11 @@
                 "      if (resto > 0) { e.Cantidad = resto; devolver({ e: e, v: p.v, slot: !!p.slot }); }",
                 "      U.sucio = true;",
                 "    }",
-                "  }",
+                "  };",
+                "  if (!CO && pulsaDer && !U.drag && itemBajo && puedeSacar(panelBajo)) moverRapido(panelBajo, itemBajo.e);",
                 "  if (pulsa && !U.drag && itemBajo && puedeSacar(panelBajo)) {",
                 "    const p = panelBajo;",
+                "    U.toque = { uid: itemBajo.e.uid, x: mx, y: my };",
                 "    if (L.armaId(itemBajo.e)) U.armaSel = itemBajo.e.uid;",
                 "    U.drag = { e: p.tienda ? clon(itemBajo.e) : itemBajo.e, v: p.v, slot: !!p.slot, tipo: p.tipo, tienda: !!p.tienda, dx: mx - itemBajo.x, dy: my - itemBajo.y, w: itemBajo.w, h: itemBajo.h };",
                 "    if (p.tienda) { /* el stock no cambia */ }",
@@ -57182,6 +57336,27 @@
                 "    else if (d.tienda) { if (dest.ok) comprar(d.e, dest.hacer); }",
                 "    else if (dest.venta && !dest.ok) vender(d.e, d);",
                 "    else if (!(dest.ok && dest.hacer())) devolver(d);",
+                "    // Doble toque (sin mover): mover rapido el objeto, como el clic derecho",
+                "    if (U.toque && Math.hypot(mx - U.toque.x, my - U.toque.y) < 8) {",
+                "      const ahora = performance.now(), uid = U.toque.uid;",
+                "      if (U.ultToque && U.ultToque.uid === uid && ahora - U.ultToque.t < 350) {",
+                "        U.ultToque = null;",
+                "        const pB = paneles.find(function (q) { return dentro(q, q.w * C, q.h * C); });",
+                "        const iB = pB ? items(pB).find(function (r) { return dentro(r, r.w, r.h); }) : null;",
+                "        if (iB && puedeSacar(pB)) { if (CO) rapidoTienda(pB, iB.e); else moverRapido(pB, iB.e); }",
+                "      } else U.ultToque = { uid: uid, t: ahora };",
+                "    }",
+                "    U.toque = null;",
+                "  }",
+                "  // Panel de lista: botones de cada fila y paginas",
+                "  U.botones = [];",
+                "  if (filas) {",
+                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); U.botones.push({ x: LP.x + LP.w - 140, y: y + LP.h / 2 - 20, w: 128, h: 40, ok: f.ok, fila: f }); });",
+                "    if (U.pag > 0) U.botones.push({ x: LP.x + LP.w - 110, y: LP.y - 40, w: 50, h: 32, ok: true, pagina: -1 });",
+                "    if ((U.pag + 1) * LP.n < filas.length) U.botones.push({ x: LP.x + LP.w - 54, y: LP.y - 40, w: 50, h: 32, ok: true, pagina: 1 });",
+                "    const b = pulsa && !U.drag ? U.botones.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
+                "    if (b && b.pagina) { U.pag += b.pagina; U.sucio = true; }",
+                "    else if (b && b.ok && b.fila.hacer) { const msg = b.fila.hacer(); if (msg) L.aviso(runtimeScene, msg, 3); U.sucio = true; }",
                 "  }",
                 "",
                 "  // ---------- Dibujo ----------",
@@ -57203,6 +57378,11 @@
                 "    else for (let j = 0; j < p.h; j++) for (let i = 0; i < p.w; i++) rect(p.x + i * C, p.y + j * C, C, C, \"34;34;40\", 255, \"60;60;70\");",
                 "    items(p).forEach(function (r) { rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, color(L.def(r.e.ItemId)), 190, itemBajo && !U.drag && r.e.uid === itemBajo.e.uid ? \"255;255;255\" : borde(L.def(r.e.ItemId))); });",
                 "  });",
+                "  if (filas) {",
+                "    rect(LP.x - 6, LP.y - 6, LP.w + 12, LP.n * (LP.h + LP.gap) + 4, \"16;16;20\", 225, \"90;90;100\");",
+                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); rect(LP.x, y, LP.w, LP.h, \"34;34;40\", 255, \"60;60;70\"); });",
+                "    U.botones.forEach(function (k) { const sobre = dentro(k, k.w, k.h); rect(k.x, k.y, k.w, k.h, k.ok ? (sobre ? \"80;190;100\" : \"50;140;70\") : \"60;60;66\", 255, sobre ? \"255;255;255\" : \"20;20;20\"); });",
+                "  }",
                 "  if (robot) {",
                 "    const b = robot, base = Math.max(1, RO.maxima(raiz, 0)), k = Math.max(0, b.r.Actual / base), km = Math.min(1, b.r.Maxima / base), f = b.r.Actual / Math.max(1, b.r.Maxima);",
                 "    rect(b.x - 6, b.y - 6, b.w + 12, b.h + 12, \"16;16;20\", 225, U.drag && robotBajo ? \"255;255;255\" : \"90;90;100\");",
@@ -57232,7 +57412,7 @@
                 "      s.setPosition(r.x + (r.w - s.getWidth()) / 2, r.y + (r.h - s.getHeight()) / 2);",
                 "      U.objs.push(s); creados.push(s);",
                 "    } else creados.push(texto(def.Corto || def.Nombre, r.x + 3, r.y + 2, 11));",
-                "    const pie = L.armaId(e) ? String(e.Estado.Cargador) : (L.maxPila(def) > 1 ? \"x\" + e.Cantidad : \"\");",
+                "    const pie = e.Tienda ? String(e.Tienda.Precio) + (Object.keys(e.Tienda.Coste || {}).length ? \"+\" : \"\") : L.armaId(e) ? String(e.Estado.Cargador) : (L.maxPila(def) > 1 ? \"x\" + e.Cantidad : \"\");",
                 "    if (pie) { const t = texto(pie, 0, 0, 12); t.setPosition(r.x + r.w - t.getWidth() - 3, r.y + r.h - t.getHeight() - 1); creados.push(t); }",
                 "    return creados;",
                 "  };",
@@ -57262,7 +57442,17 @@
                 "      }",
                 "      lineas.forEach(function (l, i) { texto(l, b.x, b.y + b.h + 10 + i * 18, 13); });",
                 "    }",
-                "    texto(U.tienda ? tc(\"Ayuda\") : tx(\"Ayuda\"), ox + 40, oy + H - 44, 13);",
+                "    if (filas) {",
+                "      texto(U.otroTitulo || \"\", LP.x, LP.y - 34, 16);",
+                "      if (!filas.length) texto(U.menu.tipo === \"fabricar\" ? TF.getChild(\"Vacia\").getAsString() : g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Misiones\").getChild(\"SinEncargos\").getAsString(), LP.x + 10, LP.y + 10, 14);",
+                "      visibles.forEach(function (f, i) {",
+                "        const y = LP.y + i * (LP.h + LP.gap);",
+                "        texto(f.titulo, LP.x + 10, y + 6, 15);",
+                "        f.lineas.forEach(function (l, j) { if (l) texto(l.length > 62 ? l.slice(0, 60) + \"...\" : l, LP.x + 10, y + 28 + j * 18, 12); });",
+                "      });",
+                "      U.botones.forEach(function (k) { const t = texto(k.pagina ? (k.pagina < 0 ? \"<\" : \">\") : k.fila.boton, 0, 0, 14); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); });",
+                "    }",
+                "    texto(U.menu ? TF.getChild(\"Ayuda\").getAsString() : U.tienda ? tc(\"Ayuda\") : tx(\"Ayuda\"), ox + 40, oy + H - 44, 13);",
                 "    if (!enExp) texto(tc(\"Creditos\") + \" \" + creditos + \" \" + moneda, ox + 40, oy + 20, 18);",
                 "    U.tip = texto(\"\", 0, 0, 13); U.tip.setZOrder(1010);",
                 "    U.dragObjs = [];",
@@ -58240,11 +58430,11 @@
                 "// El progreso de la expedicion vive en Expedicion.Misiones{Id:{indice:n}} y se consolida SOLO al extraer (consolidar); morir o abandonar lo descarta.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsMisiones && game.lsMisiones.version === 1) return;",
+                "  if (game.lsMisiones && game.lsMisiones.version === 2) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const D = function () { return G().get(\"DatosGame\"); };",
                 "  const M = game.lsMisiones = {",
-                "    version: 1,",
+                "    version: 2,",
                 "    def: function (id) { const m = D().getChild(\"Misiones\"); return m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
                 "    perfil: function () { return G().get(\"Perfil\").getChild(\"Misiones\"); },",
                 "    enCurso: function () { const E = G().get(\"Expedicion\"); return E.getChild(\"Estado\").getAsString() === \"EnCurso\" ? E.getChild(\"Misiones\") : null; },",
@@ -58346,7 +58536,26 @@
                 "        return m.Nombre + \": \" + (M.completa(id) ? T.getChild(\"Completa\").getAsString().replace(\"{npc}\", M.npcDe(id)) : m.Objetivos.map(function (o, i) { return M.texto(id, i); }).join(\", \"));",
                 "      });",
                 "    },",
-                "    // F ante un vendedor con Misiones: entrega la primera completa, si no acepta la primera libre",
+                "    // Lista de encargos de un NPC para el panel de lista del inventario: { id, titulo, lineas[], boton, ok, hacer() -> aviso }",
+                "    filas: function (npc) {",
+                "      const T = D().getChild(\"Textos\").getChild(\"Misiones\"), t = function (k) { return T.getChild(k).getAsString(); }, L = game.lsInv;",
+                "      const v = D().getChild(\"Vendedores\"), ids = v.hasChild(npc) && v.getChild(npc).hasChild(\"Misiones\") ? v.getChild(npc).getChild(\"Misiones\").toJSObject() || [] : [];",
+                "      const moneda = D().getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
+                "      return ids.filter(function (id) { return M.def(id); }).map(function (id) {",
+                "        const m = M.def(id), r = m.Recompensa || {}, activa = M.activas().indexOf(id) >= 0;",
+                "        const premio = t(\"Recompensa\") + \" \" + [r.Creditos ? r.Creditos + \" \" + moneda : \"\"].concat((r.Items || []).map(function (it) { return L.nombre(it.ItemId) + (it.Cantidad > 1 ? \" x\" + it.Cantidad : \"\"); })).filter(Boolean).join(\", \");",
+                "        const objetivos = m.Objetivos.map(function (o, i) { return M.texto(id, i); }).join(\"   \");",
+                "        const f = { id: id, titulo: m.Nombre, lineas: [activa ? objetivos : (m.Texto || objetivos), premio], boton: \"\", ok: false, hacer: null };",
+                "        if (M.hecha(id)) { f.boton = t(\"Hecha\"); f.lineas = [m.Texto || \"\", premio]; }",
+                "        else if (activa && M.completa(id)) { f.boton = t(\"Entregar\"); f.ok = true; f.hacer = function () { M.entregar(id); return t(\"Entregada\").replace(\"{nombre}\", m.Nombre).replace(\"{creditos}\", String(r.Creditos || 0)); }; }",
+                "        else if (activa) f.boton = t(\"BotonEnCurso\");",
+                "        else if (game.lsProgreso && !game.lsProgreso.cumple(m.Requiere)) { f.boton = t(\"Bloqueada\"); f.lineas[1] = t(\"Requiere\") + \" \" + (m.Requiere || []).map(L.nombre).join(\", \"); }",
+                "        else if (M.activas().length >= M.max()) f.boton = t(\"Maximo\").replace(\"{n}\", String(M.max()));",
+                "        else { f.boton = t(\"Aceptar\"); f.ok = true; f.hacer = function () { return M.aceptar(id) ? t(\"Aceptada\").replace(\"{nombre}\", m.Nombre).replace(\"{texto}\", m.Texto || \"\") : t(\"Lleno\"); }; }",
+                "        return f;",
+                "      });",
+                "    },",
+                "    // Atajo sin interfaz (lo usan las pruebas): entrega la primera completa del NPC, si no acepta la primera libre",
                 "    hablar: function (scene, npc) {",
                 "      const T = D().getChild(\"Textos\").getChild(\"Misiones\"), L = game.lsInv, t = function (k) { return T.getChild(k).getAsString(); };",
                 "      const v = D().getChild(\"Vendedores\").getChild(npc).toJSObject(), suyas = v.Misiones || [];",
@@ -64940,7 +65149,8 @@
                 "// Todo sale de datos:",
                 "//   DatosGame.Vendedores.<Id>: Nombre, Color (\"r;g;b\", tinte del robot), Compra (Tipos de objeto que te compra),",
                 "//     FactorCompra (paga Valor * factor), Ancho/Alto (cuadricula de su tienda), Vende [{ ItemId, Cantidad, Precio, Coste: { ItemId: n } }].",
-                "//   Fabricacion: DatosGame.Recetas.<Id> { Resultado, Cantidad, Coste { ItemId: n, Creditos: n }, Banco = Id de vendedor, Requiere [mejoras] }: se anaden a su Vende.",
+                "//   Fabricacion: DatosGame.Recetas.<Id> { Resultado, Cantidad, Coste { ItemId: n, Creditos: n }, Banco = Id de mesa, Requiere [mejoras] }.",
+                "//     Mesas: DatosGame.Mesas.<Id> { Nombre } + instancia de MesaTrabajo con variable Id. F abre su lista de recetas (panel de lista del inventario).",
                 "//   Coste = materiales que gasta la compra (se sacan del alijo y luego de la mochila): asi se usa el botin.",
                 "//   Dinero: Perfil.Creditos. Vendedor nuevo = entrada en DatosGame.Vendedores + instancia de Vendedor con ese Id.",
                 "// La tienda se abre en el inventario (Sis_Inventario): arrastrar a su panel = vender; de su panel a tus paneles = comprar.",
@@ -64949,9 +65159,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 3) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 4) {",
                 "    const C = game.lsComercio = {",
-                "      version: 3,",
+                "      version: 4,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -64961,12 +65171,7 @@
                 "      stock: function (id) {",
                 "        const v = C.vendedor(id), lista = [], grid = { w: v.Ancho, h: v.Alto };",
                 "        const PG = game.lsProgreso;",
-                "        const R = G().get(\"DatosGame\").getChild(\"Recetas\").toJSObject(); // fabricar = comprar con materiales (inmediato)",
-                "        const recetas = Object.keys(R).filter(function (k) { return R[k].Banco === id; }).map(function (k) {",
-                "          const c = Object.assign({}, R[k].Coste), cr = c.Creditos || 0; delete c.Creditos;",
-                "          return { ItemId: R[k].Resultado, Cantidad: R[k].Cantidad || 1, Precio: cr, Coste: c, Requiere: R[k].Requiere };",
-                "        });",
-                "        (v.Vende || []).concat(recetas).forEach(function (o) {",
+                "        (v.Vende || []).forEach(function (o) {",
                 "          const mejora = PG && PG.esMejora(o.ItemId);",
                 "          if (PG && (!PG.cumple(o.Requiere) || (mejora && PG.tiene(o.ItemId)))) return; // desbloqueo de venta / mejora ya instalada",
                 "          const e = L.nueva(o.ItemId, o.Cantidad || 1);",
@@ -65005,6 +65210,45 @@
                 "        return true;",
                 "      },",
                 "      cobrar: function (n) { C.creditos().setNumber(C.creditos().getAsNumber() + n); },",
+                "      // ---------- Fabricacion (mesas) ----------",
+                "      mesa: function (id) { const m = G().get(\"DatosGame\").getChild(\"Mesas\"); return id && m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
+                "      receta: function (rid) { const R = G().get(\"DatosGame\").getChild(\"Recetas\"); return R.hasChild(rid) ? R.getChild(rid).toJSObject() : null; },",
+                "      recetas: function (mesaId) { const R = G().get(\"DatosGame\").getChild(\"Recetas\").toJSObject() || {}; return Object.keys(R).filter(function (k) { return R[k].Banco === mesaId; }); },",
+                "      pagoReceta: function (r) { const c = Object.assign({}, r.Coste), cr = c.Creditos || 0; delete c.Creditos; return { Precio: cr, Coste: c }; },",
+                "      // Fabrica al momento: el resultado va a la mochila y, si no cabe, al alijo. Si no cabe en ninguno no se cobra. Devuelve la clave de texto del resultado.",
+                "      fabricar: function (rid) {",
+                "        const r = C.receta(rid), PG = game.lsProgreso, pf = G().get(\"Perfil\");",
+                "        if (!r) return \"Error\";",
+                "        if (PG && !PG.cumple(r.Requiere)) return \"Bloqueada\";",
+                "        const t = C.pagoReceta(r);",
+                "        if (!C.puedePagar(t)) return \"Falta\";",
+                "        let donde = \"Hecho\";",
+                "        const m = pf.getChild(\"Mochila\"), m0 = m.toJSObject();",
+                "        if (L.meter(m, L.nueva(r.Resultado, r.Cantidad || 1), \"Mochila\") > 0) {",
+                "          m.fromJSObject(m0);",
+                "          const a = pf.getChild(\"Alijo\"), a0 = a.toJSObject();",
+                "          if (L.meter(a, L.nueva(r.Resultado, r.Cantidad || 1), \"Alijo\") > 0) { a.fromJSObject(a0); return \"SinSitio\"; }",
+                "          donde = \"HechoAlijo\";",
+                "        }",
+                "        C.pagar(t);",
+                "        return donde;",
+                "      },",
+                "      // Filas para el panel de lista: { id, titulo, lineas[], boton, ok, hacer() -> texto del aviso }",
+                "      filasMesa: function (mesaId) {",
+                "        const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Fabricar\"), t = function (k) { return T.getChild(k).getAsString(); };",
+                "        const PG = game.lsProgreso, moneda = G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
+                "        return C.recetas(mesaId).map(function (rid) {",
+                "          const r = C.receta(rid), pago = C.pagoReceta(r), d = L.def(r.Resultado) || {};",
+                "          const n = r.Cantidad || 1, nombre = L.nombre(r.Resultado) + (n > 1 ? \" x\" + n : \"\");",
+                "          const bloq = PG && !PG.cumple(r.Requiere);",
+                "          const mat = Object.keys(pago.Coste).map(function (k) { return L.nombre(k) + \" \" + C.materiales(k) + \"/\" + pago.Coste[k]; });",
+                "          if (pago.Precio) mat.push(moneda + \" \" + C.creditos().getAsNumber() + \"/\" + pago.Precio);",
+                "          const ok = !bloq && C.puedePagar(pago);",
+                "          return { id: rid, titulo: nombre, lineas: [bloq ? t(\"Requiere\") + \" \" + (r.Requiere || []).map(L.nombre).join(\", \") : mat.join(\"   \"), d.Descripcion || \"\"],",
+                "            boton: bloq ? t(\"Bloqueada\") : ok ? t(\"Fabricar\") : t(\"Falta\"), ok: ok,",
+                "            hacer: function () { const k = C.fabricar(rid); return (T.hasChild(k) ? t(k) : k).replace(\"{nombre}\", nombre); } };",
+                "        });",
+                "      },",
                 "      costeTexto: function (t) {",
                 "        const m = G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
                 "        return t.Precio + \" \" + m + Object.keys(t.Coste || {}).map(function (k) { return \" + \" + t.Coste[k] + \" \" + L.nombre(k); }).join(\"\");",
@@ -65017,7 +65261,7 @@
                 "  const P = runtimeScene.lsInteraccion;",
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!P || !player || runtimeScene.lsExpedicion) return;",
-                "  const vend = runtimeScene.getObjects(\"Vendedor\");",
+                "  const vend = runtimeScene.getObjects(\"Vendedor\"), mesas = runtimeScene.getObjects(\"MesaTrabajo\") || [];",
                 "  if (!runtimeScene.lsVendedores) {",
                 "    runtimeScene.lsVendedores = true;",
                 "    vend.forEach(function (o) {",
@@ -65035,13 +65279,27 @@
                 "    const d = Math.hypot(o.getCenterXInScene() - px, o.getCenterYInScene() - py);",
                 "    if (d < dmin && C.vendedor(o.getVariables().get(\"Id\").getAsString())) { dmin = d; mejor = o; }",
                 "  });",
+                "  let mesa = null;",
+                "  mesas.forEach(function (o) {",
+                "    const d = Math.hypot(o.getCenterXInScene() - px, o.getCenterYInScene() - py);",
+                "    if (d < dmin && C.mesa(o.getVariables().get(\"Id\").getAsString())) { dmin = d; mesa = o; }",
+                "  });",
+                "  const UI = runtimeScene.lsInvUI || (runtimeScene.lsInvUI = {});",
+                "  const pulsaF = g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === \"Comerciar\";",
+                "  if (mesa) { // mesa de trabajo: su propia interfaz de fabricacion (panel de lista del inventario)",
+                "    const mid = mesa.getVariables().get(\"Id\").getAsString(), md = C.mesa(mid);",
+                "    const ETQm = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"EtiquetaInteractuar\").getAsString();",
+                "    P.proponer(\"Comerciar\", dmin, \"[color=#ffdd00][b]［\" + ETQm + \"］[/b][/color] [color=#00ccff]\" + g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Fabricar\").getChild(\"Usar\").getAsString() + \"[/color] \" + md.Nombre);",
+                "    if (pulsaF) UI.pedir = { lista: null, tipo: \"\", titulo: md.Nombre, menu: { tipo: \"fabricar\", id: mid } };",
+                "    return;",
+                "  }",
                 "  if (!mejor) return;",
                 "  const id = mejor.getVariables().get(\"Id\").getAsString(), v = C.vendedor(id);",
                 "  const ETQ = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"EtiquetaInteractuar\").getAsString();",
                 "  const TX = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Comercio\");",
                 "  P.proponer(\"Comerciar\", dmin, \"[color=#ffdd00][b]［\" + ETQ + \"］[/b][/color] [color=#00ccff]\" + TX.getChild(v.Misiones ? \"Hablar\" : \"Comerciar\").getAsString() + \"[/color] \" + v.Nombre);",
                 "  if (g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === \"Comerciar\" && v.Misiones) { // vendedor con encargos: habla en vez de abrir tienda",
-                "    if (game.lsMisiones) game.lsMisiones.hablar(runtimeScene, id);",
+                "    if (game.lsMisiones) UI.pedir = { lista: null, tipo: \"\", titulo: v.Nombre, menu: { tipo: \"misiones\", id: id } }; // lista de encargos",
                 "    return;",
                 "  }",
                 "  if (g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === \"Comerciar\") {",

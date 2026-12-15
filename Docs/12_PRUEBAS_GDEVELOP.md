@@ -77,3 +77,12 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 |---|---|---|---|
 | 1 | Dispara a un enemigo con cada arma. | Pierde vida, sale el número (amarillo en crítico), parpadea y sangra; muere al llegar a 0. | Grupo `Sis_Combate_AplicarDano` en Sis_Enemigos. |
 | 2 | Pon `DatosGame.Armas.Pistola.TipoProyectil = "BalaExplosiva"` y dispara. | Bala más lenta y grande con animación BalaExplosiva; explota (daño de fuego). Vuelve a ponerlo en "Bala". | `DatosGame.Proyectiles`. |
+
+## Fase 41: mesa de trabajo, encargos, tienda, doble toque
+| # | Pasos | Esperado | Si falla |
+|---|---|---|---|
+| 1 | Santuario: acércate a la mesa (antes estaba el Fabricador) y pulsa F. | Inventario con tu mochila a la izquierda y la lista de recetas a la derecha (no una tienda). Cada fila: tienes/necesitas y botón. | Posición/tamaño de la instancia `MesaTrabajo` (48×48). |
+| 2 | Pulsa Fabricar en una receta con material y en una sin material. | La primera aparece en la mochila y gasta material; la segunda está gris y no hace nada. | |
+| 3 | Encargado → F. | Lista de encargos con botones Aceptar / En curso / Entregar / Bloqueada. | |
+| 4 | Tienda de un vendedor. | Número de precio bajo cada objeto. | |
+| 5 | Con el ratón (o en móvil con el dedo), doble clic rápido sobre un objeto de la mochila. | Se mueve al alijo como con clic derecho. | Si no responde en móvil: comprobar que el juego simula ratón con toques (Propiedades del juego). |

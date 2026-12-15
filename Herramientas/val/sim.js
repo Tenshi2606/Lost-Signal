@@ -208,14 +208,14 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   assert(P().Alijo.concat(P().Excedente).some(e=>e.ItemId==='KitReparacion'),'nada se pierde si el alijo vuelve a 12 filas'); assert(P().Alijo.every(e=>e.Y<12));
   G('Perfil').getChild('Alijo').fromJSObject([]); G('Perfil').getChild('Excedente').fromJSObject([]); G('Perfil').getChild('Progreso').getChild('Mejoras').fromJSObject({}); ing.deleteFromScene(); }
 // ---------- Misiones (B6): el Encargado del Santuario ----------
-{ const COM=codeMarked('// Sis_Comercio'), MI=hub.getGame().lsMisiones; assert.equal(MI.version,1);
+{ const COM=codeMarked('// Sis_Comercio'), MI=hub.getGame().lsMisiones; assert.equal(MI.version,2);
   const Pm=()=>P().Misiones, cr=()=>G('Perfil').getChild('Creditos').getAsNumber(), av=()=>hub.lsAviso&&hub.lsAviso.texto;
   G('Perfil').getChild('Mochila').fromJSObject([]); G('Perfil').getChild('Alijo').fromJSObject([]); G('Perfil').getChild('Creditos').setNumber(0);
   assert.deepEqual(Pm(),{Activas:{},Hechas:{}}); assert.deepEqual(MI.libres('Encargado'),['Mis_Limpieza','Mis_Chatarra'],'Mis_Mina pide el Permiso de la Mina');
   const npc=hub.createObject('Vendedor'); npc.getVariables().get('Id').setString('Encargado'); npc.setPosition(530,400);
-  const hablar=()=>{ hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); inp('Interactuar',1); frame(hub,COM,UI); };
+  const hablar=()=>{ hub.lsAviso=null; MI.hablar(hub,'Encargado'); }; // atajo sin interfaz; la lista se prueba abajo
   hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); assert(hub.lsInteraccion.props.some(x=>x.startsWith('Comerciar:')&&x.includes('Hablar con')&&x.includes('Encargado')),'prompt hablar');
-  hablar(); assert(/Encargo aceptado: Limpiar la Gasolinera/.test(av()),av()); assert.deepEqual(Object.keys(Pm().Activas),['Mis_Limpieza']); assert(!hub.lsInvUI.abierto,'no abre tienda');
+  hablar(); assert(/Encargo aceptado: Limpiar la Gasolinera/.test(av()),av()); assert.deepEqual(Object.keys(Pm().Activas),['Mis_Limpieza']);
   hablar(); assert.deepEqual(Object.keys(Pm().Activas).sort(),['Mis_Chatarra','Mis_Limpieza']);
   hablar(); assert(/Sigue con tus encargos/.test(av()),'nada nuevo que aceptar'); assert.equal(Object.keys(Pm().Activas).length,2);
   // tope de activas
@@ -804,26 +804,51 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   base.Equipo.Torso=Lib.nueva('ChasisReforzado',1); carga(JSON.parse(JSON.stringify(base)));
   assert.equal(P2().Equipo.Torso.ItemId,'ChasisReforzado'); assert(P2().Alijo.some(e=>e.ItemId==='ChalecoPesado'),'torso ocupado: el chaleco va al alijo, no se pierde');
   G('Perfil').fromJSObject(snap); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); }
-// ---------- Fabricacion (B7): recetas del Banco de trabajo = compra con materiales ----------
-{ const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), cnt=(c,id)=>Lib.contar(PF().getChild(c),e=>e.ItemId===id);
+// ---------- Fabricacion (B7 + fase 41): mesa de trabajo con su panel de lista; lista de encargos del NPC ----------
+{ const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), cnt=(c,id)=>Lib.contar(PF().getChild(c),e=>e.ItemId===id), CO=hub.getGame().lsComercio;
+  assert.equal(CO.version,4); assert.deepEqual(CO.recetas('Fabricador').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm']);
   PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(100);
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo');
-  const ban=hub.createObject('Vendedor'); ban.getVariables().get('Id').setString('Fabricador'); ban.setPosition(530,400);
-  const stock=()=>hub.svars.get('Tienda').getChild('Stock').toJSObject(), VD=G('DatosGame').getChild('Vendedores').getChild('Fabricador').toJSObject();
+  const mesa=hub.createObject('MesaTrabajo'); mesa.getVariables().get('Id').setString('Fabricador'); mesa.setPosition(530,400);
+  hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); assert(hub.lsInteraccion.props.some(x=>x.includes('Usar')&&x.includes('Mesa de trabajo')),'prompt de la mesa');
+  inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI);
+  const U=hub.lsInvUI; assert(U.abierto && U.menu && U.menu.tipo==='fabricar' && !U.tienda && !U.otro,'abre la interfaz de la mesa (no una tienda)');
+  const boton=id=>U.botones.find(b=>b.fila&&b.fila.id===id), click=b=>{ hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); };
+  assert(boton('Rec_Cinta').ok && !boton('Rec_ChalecoLigero').ok,'boton activo solo con material'); assert(/Chatarra 5\/2/.test(boton('Rec_Cinta').fila.lineas[0]),'tienes/necesitas: '+boton('Rec_Cinta').fila.lineas[0]);
+  click(boton('Rec_Cinta')); assert.equal(cnt('Mochila','Cinta'),2,'fabrica 2 cintas'); assert.equal(cnt('Alijo','Chatarra'),3,'gasta 2 chatarra'); assert(/Fabricado: Sellador de cinta x2/.test(hub.lsAviso.texto),hub.lsAviso.texto);
+  click(boton('Rec_ChalecoLigero')); assert.equal(cnt('Mochila','ChalecoLigero'),0,'sin material no fabrica'); assert.equal(cnt('Alijo','Chatarra'),3,'ni gasta');
+  assert.equal(CO.fabricar('Rec_FiltroSellante'),'Falta'); PF().getChild('Alijo').fromJSObject([]); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',3),'Alijo');
+  assert.equal(CO.fabricar('Rec_FiltroSellante'),'Hecho'); assert.equal(cnt('Mochila','FiltroSellante'),1); assert.equal(PF().getChild('Creditos').getAsNumber(),85,'paga 15 cr'); assert.equal(cnt('Alijo','Componentes'),0);
+  // el material de la mochila (botin recien extraido) tambien cuenta
+  PF().getChild('Alijo').fromJSObject([]); PF().getChild('Mochila').fromJSObject([]); Lib.meter(PF().getChild('Mochila'),Lib.nueva('Chatarra',2),'Mochila');
+  assert.equal(CO.fabricar('Rec_Cinta'),'Hecho'); assert.equal(cnt('Mochila','Cinta'),2,'paga con la chatarra de la mochila'); assert.equal(cnt('Mochila','Chatarra'),0);
+  // mochila llena: el resultado va al alijo; si tampoco cabe, no se cobra
+  PF().getChild('Mochila').fromJSObject([]); const gr=Lib.grid('Mochila'); for(let k=0;k<gr.w*gr.h;k++) Lib.meter(PF().getChild('Mochila'),Lib.nueva('KitReparacion',1),'Mochila');
+  Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo'); assert.equal(CO.fabricar('Rec_Bateria'),'HechoAlijo'); assert.equal(cnt('Alijo','Bateria'),1,'al alijo');
+  // paginas: con pocas filas no hay botones de pagina
+  assert(!U.botones.some(b=>b.pagina),'6 recetas caben en una pagina');
+  inp('Atras',1); frame(hub,COM,UI); frame(hub,UI); assert(!U.abierto); mesa.deleteFromScene();
+  // Encargado: F abre la lista de encargos; Aceptar desde el boton
+  const MI=hub.getGame().lsMisiones; G('Perfil').getChild('Misiones').fromJSObject({Activas:{},Hechas:{}});
+  const npc=hub.createObject('Vendedor'); npc.getVariables().get('Id').setString('Encargado'); npc.setPosition(530,400);
   hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI);
-  assert(hub.lsInvUI.abierto && hub.lsInvUI.tienda==='Fabricador','abre el banco');
-  assert.deepEqual(stock().map(e=>e.ItemId).sort(),['Bateria','ChalecoLigero','Cinta','FiltroSellante','KitReparacion','Municion_9mm'],'recetas del banco en su stock');
-  const TX=1280-40-VD.Ancho*C, at=id=>{const e=stock().find(e=>e.ItemId===id); return [TX+e.X*C+5,70+e.Y*C+5];};
-  const der=(x,y)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.right=true; frame(hub,COM,UI); hub.inputM.right=false; frame(hub,COM,UI); };
-  der(...at('Cinta')); assert.equal(cnt('Mochila','Cinta'),2,'fabrica 2 cintas'); assert.equal(cnt('Alijo','Chatarra'),3,'gasta 2 chatarra'); assert.equal(PF().getChild('Creditos').getAsNumber(),100,'sin creditos');
-  der(...at('ChalecoLigero')); assert.equal(cnt('Mochila','ChalecoLigero'),0,'faltan materiales (8 chatarra): no fabrica'); assert.equal(cnt('Alijo','Chatarra'),3,'no gasta nada');
-  der(...at('FiltroSellante')); assert.equal(cnt('Mochila','FiltroSellante'),0,'faltan 3 componentes');
-  PF().getChild('Alijo').fromJSObject([]); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',3),'Alijo'); hub.lsInvUI.sucio=true; frame(hub,COM,UI);
-  der(...at('FiltroSellante')); assert.equal(cnt('Mochila','FiltroSellante'),1,'fabrica el filtro'); assert.equal(PF().getChild('Creditos').getAsNumber(),85,'paga 15 cr'); assert.equal(cnt('Alijo','Componentes'),0);
-  // el material de la mochila (botin recien extraido) tambien cuenta; si no cabe el resultado no se gasta nada
-  PF().getChild('Alijo').fromJSObject([]); PF().getChild('Mochila').fromJSObject([]); Lib.meter(PF().getChild('Mochila'),Lib.nueva('Chatarra',2),'Mochila'); hub.lsInvUI.sucio=true; frame(hub,COM,UI);
-  der(...at('Cinta')); assert.equal(cnt('Mochila','Cinta'),2,'paga con la chatarra de la mochila'); assert.equal(cnt('Mochila','Chatarra'),0);
-  PF().getChild('Mochila').fromJSObject([]); const gr=Lib.grid('Mochila'); for(let k=0;k<gr.w*gr.h;k++) Lib.meter(PF().getChild('Mochila'),Lib.nueva('KitReparacion',1),'Mochila'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',2),'Alijo');
-  const antes=cnt('Alijo','Chatarra'); hub.lsInvUI.sucio=true; frame(hub,COM,UI); der(...at('Cinta')); assert.equal(cnt('Mochila','Cinta'),0,'mochila llena: no cabe'); assert.equal(cnt('Alijo','Chatarra'),antes,'y no se cobra');
+  assert(U.abierto && U.menu && U.menu.tipo==='misiones','abre la lista de encargos');
+  const fila=id=>U.botones.find(b=>b.fila&&b.fila.id===id);
+  assert.equal(fila('Mis_Mina').fila.boton,'Bloqueada'); assert(/Permiso de la Mina/.test(fila('Mis_Mina').fila.lineas[1]),'dice que falta');
+  assert.equal(fila('Mis_Limpieza').fila.boton,'Aceptar'); click(fila('Mis_Limpieza')); assert(MI.activas().includes('Mis_Limpieza'),'aceptada con el boton');
+  assert.equal(fila('Mis_Limpieza').fila.boton,'En curso'); assert(/Matar Vastago 0\/3/.test(fila('Mis_Limpieza').fila.lineas[0]),'progreso en la fila');
+  click(fila('Mis_Chatarra')); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',10),'Alijo'); hub.lsInvUI.sucio=true; frame(hub,COM,UI);
+  assert.equal(fila('Mis_Chatarra').fila.boton,'Entregar'); const c0=PF().getChild('Creditos').getAsNumber(); click(fila('Mis_Chatarra'));
+  assert.equal(PF().getChild('Creditos').getAsNumber(),c0+120,'entrega con el boton'); assert.equal(fila('Mis_Chatarra').fila.boton,'Hecha');
+  inp('Atras',1); frame(hub,COM,UI); frame(hub,UI); npc.deleteFromScene();
   G('Perfil').fromJSObject(snap); hub.lsInvUI.sucio=true; }
+// doble toque = mover rapido (movil): dos clics seguidos sin mover sobre un objeto de la mochila lo llevan al alijo
+{ const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil');
+  PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); Lib.meter(PF().getChild('Mochila'),Lib.nueva('Chatarra',3),'Mochila');
+  hub.lsAviso=null; inp('Inventario',1); frame(hub,UI); frame(hub,UI); const U=hub.lsInvUI; assert(U.abierto);
+  const C2=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Celda').getAsNumber(), x=40+5, y=120+2*C2+5;
+  const tap=()=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.down=true; frame(hub,UI); hub.inputM.down=false; frame(hub,UI); };
+  tap(); assert.equal(Lib.contar(PF().getChild('Mochila'),e=>e.ItemId==='Chatarra'),3,'un toque no mueve'); tap();
+  assert.equal(Lib.contar(PF().getChild('Alijo'),e=>e.ItemId==='Chatarra'),3,'doble toque: al alijo'); inp('Atras',1); frame(hub,UI); frame(hub,UI);
+  G('Perfil').fromJSObject(snap); U.sucio=true; }
 console.log('OK simulacion: barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
