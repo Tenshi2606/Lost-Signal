@@ -206,3 +206,6 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 ## Fase 43 (15-dic-2026): sin luces, inglés por defecto
 - Fuera la iluminación (petición del usuario: con la capa `Lighting` parpadeaban los tilemaps de Colisiones y del suelo): objetos `LuzJugador`, `Ambiente`, `TV_Selector`, sus instancias, las capas `Lighting` de los 3 escenarios, el comportamiento `LightObstacleBehavior` de `Suelos` (Santuario) y el evento que movía la luz en Sis_Jugador. `nuevo_mapa.py` ya no pone luces. Carpetas de objetos vacías borradas.
 - `ConfigGame.Idioma = 1` (inglés) mientras no haya opción guardada.
+
+## Fase 44 (15-dic-2026): limpieza
+- 28 recursos sin uso fuera del proyecto y 149 archivos (png/aac/wav/ttf) que ningún recurso usaba, borrados con git (recuperables del historial). Fuera el objeto `PausaTitulo`, `Temporal.Iter` y la variable de escena `Base_Hub.Mundo` (sin referencias). Script `fase44_limpieza.py`.
