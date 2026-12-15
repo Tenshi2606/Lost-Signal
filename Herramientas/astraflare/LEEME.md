@@ -1,0 +1,12 @@
+# Extracto de Astraflare (referencia para adaptar a Lost Signal)
+
+`extracto.json` = partes copiadas tal cual de `Astraflare.json` (solo lectura, JSON compacto): `intro`, `menu`, `creditos`, `transiciones`, `textos`, `propiedades`, `recursos`. No es parte del juego: borrar esta carpeta cuando ya no haga falta.
+
+- **Intro:** escena `Menu Principal`, grupos de eventos `1.5) Cinematica Logo Estudio` y `1.6) Pulsa para comenzar` (en `intro.grupos_eventos`). Config en `ConfigGame.UI.Intro` (escena): Ancho 720, Alto 1280, ColorFondo `0;0;0`, EsperaFinal 3, Efecto `Fundido`. Solo la primera vez (`Escenario.Intro.LogoMostrado`).
+- **Orden:** al empezar (`MenuEstado = "Intro"`) crea `FondoIntro` (PrimitiveDrawing, rectángulo negro redibujado cada fotograma, Z 9000) y `LogoEstudio` (Sprite, Z 9001, centrado) y toca `sfx_intro_solarin.wav` → animación de 16 fotogramas, 0,08 s cada uno, sin bucle (≈1,3 s) → al terminar espera `EsperaFinal` (3 s, temporizador `LogoEspera`) → pide transición `Fundido` al estado `Inicio` → borra logo y fondo.
+- **Inicio:** `TextoPulsaComenzar` con `Textos.Activo.UI_PulsaComenzar`, parpadeo (opacidad 175±80, escala +5 %), posición en `MenuData.Inicio.Layout`; al tocar (bloqueo 0,4 s) pasa a `Principal` con `sfx_ui_mapa.wav`.
+- **Sprites de la intro:** los 16 PNG `661 sin título_20261119185331.png` … `_185520.png` (600×600) son los fotogramas de `LogoEstudio`, en ese orden. El sonido `assets/sfx/sfx_intro_solarin.wav` NO está copiado en Lost Signal.
+- **Créditos:** externo `Menu_Creditos`: texto estilo Star Wars. Bloques en `MenuData.Creditos.Crawl.Bloques` (Clave de Textos, Color, Escala, Espacio); perspectiva falsa K = Focal/(Focal+distancia); crea un texto por bloque, los mide un fotograma después, avanza y repite; al salir borra los textos. Música `MusicaCreditos.ogg`.
+- **Transiciones:** externo `Sistema_Transiciones` con el objeto global `TransicionPintor` (PrimitiveDrawing). Petición en `Escenario.Transiciones.Solicitud {Destino, Modo (Escena/Menu), Efecto (Cortina/Fundido/Iris)}`; estados Reposo → Saliendo → cambio → Entrando; curva con suavizado.
+- **Menú:** `Interfaz_MotorMenus` (botones por datos en `MenuData.<Estado>.Botones[] {Accion, Clave, Destino, PosX/PosY}`), fondo por estado (`MenuData.<Estado>.AnimacionFondo`). Externos que enlaza la escena: ver `menu.externos_enlazados`.
+- **Textos/idioma:** globales `Textos` (`es/en/pt` + `Activo`) e `Idioma` (ver `textos`).
