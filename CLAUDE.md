@@ -73,6 +73,9 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Mesa de trabajo | `DatosGame.Mesas.<Id> {Nombre}` + instancia de `MesaTrabajo` (Santuario) con variable `Id` | Sis_Comercio (F), panel de lista |
 | Lista nueva en el inventario (otro tipo de panel con botones) | una función de librería que devuelva filas `{id, titulo, lineas[], boton, ok, hacer()}` y abrir con `lsInvUI.pedir = {titulo, menu: {tipo, id}}` | Sis_Inventario (panel de lista) |
 | Traducción / idioma nuevo | `DatosGame.Idiomas`: código en `Orden` y `Lista.<cod>.Nombre`; textos en `Traducciones.<cod>` = mismo árbol que `DatosGame` pero solo con los textos que cambian (lo que falta sale en español). Plantilla: `Herramientas/fases/fase42_en.json`. Comprobar con `val/datos.py`. Textos nuevos de interfaz: siempre en `DatosGame.Textos`, nunca escritos en eventos | `lsIdioma` (Sis_Config_AudioVideo); botón Idioma en Opciones > General del menú principal |
+| Menú principal (botones) | `Menus.Data.Principal.<Menu>` (Etiquetas = claves de `DatosGame.Textos.Botones`, Acciones, Destinos, Inicio/Paso) | Sis_Menu_Principal (generador único) |
+| Intro (logo + sintonía CRT) | Fotogramas en `assets/intro/` (objeto `LogoEstudio`); tiempos y CRT final en `Menus.Config.Intro` (EsperaFinal, Salida, Duracion, CRT {Ruido, Curvatura, Velocidad, Contraste}) | Sis_Menu_Principal, grupo Intro |
+| Créditos | `DatosGame.Textos.Creditos.Texto` (y su traducción) | Extras del menú principal |
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
 
 Reglas:

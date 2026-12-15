@@ -20,9 +20,9 @@
     "templateSlug": "",
     "useDeprecatedZeroAsDefaultStringVariable": false,
     "version": "1.0.0",
-    "name": "Lost SIgnal",
+    "name": "Lost Signal",
     "description": "",
-    "author": "",
+    "author": "TENSHI2607",
     "windowWidth": 1280,
     "windowHeight": 720,
     "latestCompilationDirectory": "",
@@ -71,12 +71,12 @@
       "progressBarMaxWidth": 200,
       "progressBarMinWidth": 40,
       "progressBarWidthPercent": 30,
-      "showGDevelopSplash": true,
-      "showProgressBar": true
+      "showGDevelopSplash": false,
+      "showProgressBar": false
     },
     "watermark": {
       "placement": "bottom-left",
-      "showWatermark": true
+      "showWatermark": false
     },
     "authorIds": [],
     "authorUsernames": [],
@@ -1174,6 +1174,134 @@
         "name": "projectil.png",
         "smoothed": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/intro/LogoEstudio_01.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_01.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_02.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_02.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_03.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_03.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_04.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_04.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_05.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_05.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_06.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_06.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_07.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_07.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_08.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_08.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_09.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_09.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_10.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_10.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_11.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_11.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_12.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_12.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_13.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_13.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_14.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_14.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_15.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_15.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/intro/LogoEstudio_16.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/intro/LogoEstudio_16.png",
+        "smoothed": false,
+        "userAdded": false
       }
     ]
   },
@@ -29110,6 +29238,20 @@
                 }
               ],
               "persistentUuid": "c3c568db-4f7a-4d69-8693-e764435170f2"
+            },
+            {
+              "name": "Creditos",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Texto",
+                  "type": "string",
+                  "value": "LOST SIGNAL\n\nTENSHI2607\nDiseno, programacion y arte\n\nHecho con GDevelop\n\nGracias por jugar",
+                  "persistentUuid": "0b79b2a0-a357-4574-a20d-72f9c0e6b41c"
+                }
+              ],
+              "persistentUuid": "5021ce2e-79bd-44d7-8e59-d2ecef33ae7d"
             }
           ]
         },
@@ -33325,6 +33467,20 @@
                             }
                           ],
                           "persistentUuid": "24a660bd-1fa9-4a87-8a3a-3962985641de"
+                        },
+                        {
+                          "name": "Creditos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Texto",
+                              "type": "string",
+                              "value": "LOST SIGNAL\n\nTENSHI2607\nDesign, programming and art\n\nMade with GDevelop\n\nThanks for playing",
+                              "persistentUuid": "56bd2bd7-2f03-49b6-afae-8987dcf7818e"
+                            }
+                          ],
+                          "persistentUuid": "0a4dfd4c-dad9-47ab-89c9-1b00e658b126"
                         }
                       ],
                       "persistentUuid": "ac7c085c-d3e8-4103-bc36-64b8983fbf62"
@@ -35863,6 +36019,62 @@
                   "persistentUuid": "984bd4b3-ebe9-494a-9181-2317f9ad5635",
                   "type": "number",
                   "value": 2.5
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 1280,
+                  "persistentUuid": "eb3bfd6d-871a-4697-b37d-c75ea62dbfe2"
+                },
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 720,
+                  "persistentUuid": "a751c60d-d220-41df-9360-afb8b02956b4"
+                },
+                {
+                  "name": "EsperaFinal",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "a4c758be-94e5-4aa5-93d9-ce23145459fb"
+                },
+                {
+                  "name": "Salida",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "61ca2798-17fb-48ff-91d3-5a6a2ab9ac3f"
+                },
+                {
+                  "name": "CRT",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 0.08,
+                      "persistentUuid": "2c876f5a-ff13-44a4-b883-f5c34c504e8f"
+                    },
+                    {
+                      "name": "Curvatura",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "60518c83-a6f3-497a-916e-f4f527c19ee9"
+                    },
+                    {
+                      "name": "Velocidad",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "14032dca-66a5-4dda-8887-58fc20262233"
+                    },
+                    {
+                      "name": "Contraste",
+                      "type": "number",
+                      "value": 0.15,
+                      "persistentUuid": "a6254501-292c-448c-801c-290c1f109168"
+                    }
+                  ],
+                  "persistentUuid": "5934c114-fe8b-4309-80ce-14e84ffdc7de"
                 }
               ]
             },
@@ -36312,55 +36524,16 @@
                   "type": "structure",
                   "children": [
                     {
-                      "folded": true,
-                      "name": "Acciones",
-                      "persistentUuid": "6a51af76-22b2-470e-b2cd-e2f1e15d01fa",
-                      "type": "array",
-                      "children": [
-                        {
-                          "persistentUuid": "07d4e566-620f-4bf8-bc6c-ba4c17728536",
-                          "type": "string",
-                          "value": ""
-                        }
-                      ]
-                    },
-                    {
                       "name": "Cantidad",
                       "persistentUuid": "04e1c621-616d-467e-a097-938495a39349",
                       "type": "number",
                       "value": 1
                     },
                     {
-                      "folded": true,
-                      "name": "Destinos",
-                      "persistentUuid": "ef770bd4-0b1c-48a2-9522-a3addd774be9",
-                      "type": "array",
-                      "children": [
-                        {
-                          "persistentUuid": "98d1d32b-8ec9-48ca-b786-92a54701eabb",
-                          "type": "string",
-                          "value": "MenuOpciones"
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "name": "Etiquetas",
-                      "persistentUuid": "d8dcae30-ce5d-422c-9e64-191220013e5a",
-                      "type": "array",
-                      "children": [
-                        {
-                          "persistentUuid": "58bd75c3-f9f5-4a54-8dfb-fba56d5cafd2",
-                          "type": "string",
-                          "value": "Atras"
-                        }
-                      ]
-                    },
-                    {
                       "name": "Inicio",
                       "persistentUuid": "4025d382-fe0a-4447-bd46-ff519fba6210",
                       "type": "number",
-                      "value": 160
+                      "value": 300
                     },
                     {
                       "name": "OffsetX",
@@ -36373,6 +36546,45 @@
                       "persistentUuid": "1e88a11d-d409-4502-aea2-8855a3d190f3",
                       "type": "number",
                       "value": 40
+                    },
+                    {
+                      "name": "Etiquetas",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Atras",
+                          "persistentUuid": "7f0fcdd9-80aa-440d-9fdc-e96480abffa8"
+                        }
+                      ],
+                      "persistentUuid": "0e3cdf65-a65f-49f8-abe3-c669efabd75c"
+                    },
+                    {
+                      "name": "Acciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "b739b130-ee02-4e44-8b5f-5911f61d701f"
+                        }
+                      ],
+                      "persistentUuid": "fe9cd778-e844-48d3-b43a-02af19789339"
+                    },
+                    {
+                      "name": "Destinos",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "MenuPrincipal",
+                          "persistentUuid": "b76e1804-4d7c-46c5-8518-d3e889526593"
+                        }
+                      ],
+                      "persistentUuid": "f119a43f-cc9f-4c54-bbc3-17472dcbad3b"
                     }
                   ]
                 },
@@ -36469,94 +36681,10 @@
                   "type": "structure",
                   "children": [
                     {
-                      "folded": true,
-                      "name": "Acciones",
-                      "persistentUuid": "ff343db9-e688-49fb-820f-4d39e6f22c42",
-                      "type": "array",
-                      "children": [
-                        {
-                          "persistentUuid": "118c9006-b20a-4b78-9401-89d87972df48",
-                          "type": "string",
-                          "value": ""
-                        },
-                        {
-                          "persistentUuid": "405734f2-8f4f-485f-835a-4f467f5ce8fd",
-                          "type": "string",
-                          "value": ""
-                        },
-                        {
-                          "persistentUuid": "d6c23c0b-0f82-4abb-bc83-7eb0a822fd9b",
-                          "type": "string",
-                          "value": ""
-                        },
-                        {
-                          "persistentUuid": "f25ec847-34da-4df6-87c8-403ad4173d61",
-                          "type": "string",
-                          "value": ""
-                        }
-                      ]
-                    },
-                    {
                       "name": "Cantidad",
                       "persistentUuid": "e2885eee-855b-4d36-966a-f69ded162a5e",
                       "type": "number",
-                      "value": 4
-                    },
-                    {
-                      "folded": true,
-                      "name": "Destinos",
-                      "persistentUuid": "28635cea-d70c-451e-909a-80004a0126ec",
-                      "type": "array",
-                      "children": [
-                        {
-                          "persistentUuid": "7c46534e-5aed-4c0f-82a5-65bb466baa59",
-                          "type": "string",
-                          "value": "GeneralOpciones"
-                        },
-                        {
-                          "persistentUuid": "438c95a2-f432-4b5b-8d30-83fa7465db65",
-                          "type": "string",
-                          "value": "SonidoOpciones"
-                        },
-                        {
-                          "persistentUuid": "a5429d0c-4088-4472-a142-79bae4048dc7",
-                          "type": "string",
-                          "value": "Extras"
-                        },
-                        {
-                          "persistentUuid": "3c203221-75f6-403f-b135-861127da54c1",
-                          "type": "string",
-                          "value": "MenuPrincipal"
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "name": "Etiquetas",
-                      "persistentUuid": "d6c1f0a6-6626-4d66-a06f-5e78353cb08c",
-                      "type": "array",
-                      "children": [
-                        {
-                          "persistentUuid": "e5de3f07-357d-4855-9d3f-6b7535ce5129",
-                          "type": "string",
-                          "value": "General"
-                        },
-                        {
-                          "persistentUuid": "b21b6394-708e-443a-8b76-936bdf969c85",
-                          "type": "string",
-                          "value": "Sonido"
-                        },
-                        {
-                          "persistentUuid": "f85c5ab0-25f5-4bc9-8f7e-edc6736dd2c5",
-                          "type": "string",
-                          "value": "Extras"
-                        },
-                        {
-                          "persistentUuid": "ab58fbae-186f-4f4f-8c36-87248e18e3de",
-                          "type": "string",
-                          "value": "Atras"
-                        }
-                      ]
+                      "value": 3
                     },
                     {
                       "name": "Inicio",
@@ -36575,6 +36703,75 @@
                       "persistentUuid": "2f1c8b78-3ddb-403c-a5dc-4460df34ac29",
                       "type": "number",
                       "value": 40
+                    },
+                    {
+                      "name": "Etiquetas",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "General",
+                          "persistentUuid": "898c1f8a-afd6-46f8-a528-e4b390274ec5"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Sonido",
+                          "persistentUuid": "4658eccd-51e5-43a1-8d77-bf3c45546298"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Atras",
+                          "persistentUuid": "51ca5d61-1b07-4c0f-b838-8fdb4f7c0935"
+                        }
+                      ],
+                      "persistentUuid": "84824119-bfaa-42ad-b916-ce30fe8a58a1"
+                    },
+                    {
+                      "name": "Acciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "38398c1b-1977-4aec-b27b-c5d36b0e249a"
+                        },
+                        {
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "a08dffdc-9bc2-4616-b7c3-780f65b9aae2"
+                        },
+                        {
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "f52cd90e-c6ed-40a0-96d9-5ca60deaa94c"
+                        }
+                      ],
+                      "persistentUuid": "e4ee9f07-cff9-4cfb-91fc-df53a3358e46"
+                    },
+                    {
+                      "name": "Destinos",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "GeneralOpciones",
+                          "persistentUuid": "a2f9364b-b1b7-45c1-a192-172f47a1518c"
+                        },
+                        {
+                          "type": "string",
+                          "value": "SonidoOpciones",
+                          "persistentUuid": "271c449c-d8ad-4aae-875d-7eb21ace7e69"
+                        },
+                        {
+                          "type": "string",
+                          "value": "MenuPrincipal",
+                          "persistentUuid": "0902ebdb-f6f3-4d2f-b34f-45e759d420e3"
+                        }
+                      ],
+                      "persistentUuid": "93f0785f-e561-4c34-8226-1324d443acca"
                     }
                   ]
                 },
@@ -36585,79 +36782,10 @@
                   "type": "structure",
                   "children": [
                     {
-                      "folded": true,
-                      "name": "Acciones",
-                      "persistentUuid": "d8a16484-36da-4470-aba7-c9e224d09ccf",
-                      "type": "array",
-                      "children": [
-                        {
-                          "persistentUuid": "ccc48dfc-6466-4a25-8603-54b2ca1888de",
-                          "type": "string",
-                          "value": ""
-                        },
-                        {
-                          "persistentUuid": "df2a4010-e8a3-4e61-8b88-c9585012aa20",
-                          "type": "string",
-                          "value": ""
-                        },
-                        {
-                          "persistentUuid": "ffaf7f5c-9281-4a82-96c7-da06d7d0509b",
-                          "type": "string",
-                          "value": "Salir"
-                        }
-                      ]
-                    },
-                    {
                       "name": "Cantidad",
                       "persistentUuid": "6511faa7-f688-42d3-9f24-1fb254d03fd3",
                       "type": "number",
-                      "value": 3
-                    },
-                    {
-                      "folded": true,
-                      "name": "Destinos",
-                      "persistentUuid": "eb69e2c1-bfa0-4f47-8736-c55238c26e78",
-                      "type": "array",
-                      "children": [
-                        {
-                          "persistentUuid": "ed6be566-526d-416d-9a65-21716128fc48",
-                          "type": "string",
-                          "value": "MenuSelecPartida"
-                        },
-                        {
-                          "persistentUuid": "6aa2711c-337e-40f1-a47f-c8486fceadc6",
-                          "type": "string",
-                          "value": "MenuOpciones"
-                        },
-                        {
-                          "persistentUuid": "c3688453-ca4f-4c8c-927b-15a5e8e1a6bd",
-                          "type": "string",
-                          "value": ""
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "name": "Etiquetas",
-                      "persistentUuid": "9c46e74d-217c-46c1-88dd-f84ff48de512",
-                      "type": "array",
-                      "children": [
-                        {
-                          "persistentUuid": "58b7329b-81c2-4122-8d52-cef9324475e9",
-                          "type": "string",
-                          "value": "EmpezarAJugar"
-                        },
-                        {
-                          "persistentUuid": "b96bff07-d4c2-4935-bc30-a97a003019c7",
-                          "type": "string",
-                          "value": "Opciones"
-                        },
-                        {
-                          "persistentUuid": "2f58614c-cd24-403b-8f47-80e21153a812",
-                          "type": "string",
-                          "value": "Salir"
-                        }
-                      ]
+                      "value": 4
                     },
                     {
                       "name": "Inicio",
@@ -36676,6 +36804,90 @@
                       "persistentUuid": "dfbeae7e-5d83-4d5e-b9a3-d023f05cd84e",
                       "type": "number",
                       "value": 40
+                    },
+                    {
+                      "name": "Etiquetas",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "EmpezarAJugar",
+                          "persistentUuid": "2a6c0da1-9049-42d4-8078-36fd8730e54b"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Opciones",
+                          "persistentUuid": "b78feae3-aef4-4949-894d-f64ad37e9d2b"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Extras",
+                          "persistentUuid": "16c46a64-6bde-45fd-aef9-c1c87d1e0e92"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Salir",
+                          "persistentUuid": "297082bf-db1e-488e-b9b2-4906064a7994"
+                        }
+                      ],
+                      "persistentUuid": "ccb5005d-d0a9-403d-b383-9099962c0aa0"
+                    },
+                    {
+                      "name": "Acciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "0697e5e2-a71e-40b5-b652-c1957cffad3c"
+                        },
+                        {
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "a95fc803-2b31-4719-99d1-45ee0438f953"
+                        },
+                        {
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "f282e606-60ce-4af9-ba9d-8f15786f7299"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Salir",
+                          "persistentUuid": "c51b3a4f-0d91-4dc1-af24-3424500cc010"
+                        }
+                      ],
+                      "persistentUuid": "2f2f7d9a-dcaa-49a4-b0c6-ada8f5d06565"
+                    },
+                    {
+                      "name": "Destinos",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "MenuSelecPartida",
+                          "persistentUuid": "a25da4f1-fb0b-4c80-8a88-153af2c6d05e"
+                        },
+                        {
+                          "type": "string",
+                          "value": "MenuOpciones",
+                          "persistentUuid": "b00fd567-b3f8-437b-a6ec-c8e815116f86"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Extras",
+                          "persistentUuid": "bf2dfdd4-d637-4f66-9f14-df700a69d9dd"
+                        },
+                        {
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "53cd54c7-6eb1-4056-8e5b-665fa61c6569"
+                        }
+                      ],
+                      "persistentUuid": "3787a128-c65a-46c1-9723-17e726916a73"
                     }
                   ]
                 },
@@ -36931,6 +37143,12 @@
                   "persistentUuid": "99d9f34d-8dd8-4da0-9640-97598d93e78c",
                   "type": "number",
                   "value": 0
+                },
+                {
+                  "name": "LogoMostrado",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ee48970d-2e37-4df7-a80c-98f4c1f9c2cf"
                 }
               ]
             },
@@ -38122,6 +38340,695 @@
             "lineHeight": 0,
             "color": "221;30;53"
           }
+        },
+        {
+          "adaptCollisionMaskAutomatically": true,
+          "assetStoreId": "",
+          "name": "LogoEstudio",
+          "persistentUuid": "cb81b9b7-0aca-4b79-8ff1-a684cc420626",
+          "type": "Sprite",
+          "updateIfNotVisible": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [
+            {
+              "name": "Tween",
+              "type": "Tween::TweenBehavior"
+            }
+          ],
+          "animations": [
+            {
+              "name": "",
+              "useMultipleDirections": false,
+              "directions": [
+                {
+                  "looping": false,
+                  "timeBetweenFrames": 0.08,
+                  "sprites": [
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_01.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_02.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_03.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_04.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_05.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_06.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_07.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_08.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_09.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_10.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_11.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_12.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_13.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_14.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_15.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "hasCustomCollisionMask": true,
+                      "image": "assets/intro/LogoEstudio_16.png",
+                      "points": [],
+                      "originPoint": {
+                        "name": "origine",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "centerPoint": {
+                        "automatic": true,
+                        "name": "centre",
+                        "x": 0,
+                        "y": 0
+                      },
+                      "customCollisionMask": [
+                        [
+                          {
+                            "x": 216,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 174
+                          },
+                          {
+                            "x": 384,
+                            "y": 340
+                          },
+                          {
+                            "x": 216,
+                            "y": 340
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "assetStoreId": "",
+          "name": "FondoIntro",
+          "persistentUuid": "aa1af366-eae7-4dcf-9e4e-a5ca049a9950",
+          "type": "PrimitiveDrawing::Drawer",
+          "variables": [],
+          "effects": [],
+          "behaviors": [],
+          "fillOpacity": 255,
+          "outlineSize": 1,
+          "outlineOpacity": 255,
+          "absoluteCoordinates": true,
+          "clearBetweenFrames": true,
+          "antialiasing": "none",
+          "fillColor": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          },
+          "outlineColor": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          }
+        },
+        {
+          "assetStoreId": "",
+          "bold": true,
+          "italic": false,
+          "name": "TextoCreditos",
+          "smoothed": true,
+          "type": "TextObject::Text",
+          "underlined": false,
+          "variables": [],
+          "effects": [],
+          "behaviors": [
+            {
+              "name": "Anchor",
+              "type": "AnchorBehavior::AnchorBehavior",
+              "bottomEdgeAnchor": 0,
+              "leftEdgeAnchor": 0,
+              "relativeToOriginalWindowSize": true,
+              "rightEdgeAnchor": 0,
+              "topEdgeAnchor": 0,
+              "useLegacyBottomAndRightAnchors": false
+            },
+            {
+              "name": "Tween",
+              "type": "Tween::TweenBehavior"
+            }
+          ],
+          "string": "",
+          "font": "VCR_OSD_MONO_1.001.ttf",
+          "textAlignment": "center",
+          "characterSize": 22,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          },
+          "content": {
+            "bold": true,
+            "isOutlineEnabled": false,
+            "isShadowEnabled": false,
+            "italic": false,
+            "outlineColor": "255;255;255",
+            "outlineThickness": 2,
+            "shadowAngle": 90,
+            "shadowBlurRadius": 2,
+            "shadowColor": "0;0;0",
+            "shadowDistance": 4,
+            "shadowOpacity": 127,
+            "smoothed": true,
+            "underlined": false,
+            "text": "",
+            "font": "VCR_OSD_MONO_1.001.ttf",
+            "textAlignment": "center",
+            "verticalTextAlignment": "top",
+            "characterSize": 22,
+            "lineHeight": 30,
+            "color": "255;255;255"
+          }
         }
       ],
       "objectsFolderStructure": {
@@ -38144,6 +39051,9 @@
                   },
                   {
                     "objectName": "BotonTexto"
+                  },
+                  {
+                    "objectName": "TextoCreditos"
                   }
                 ]
               },
@@ -38166,6 +39076,17 @@
                   },
                   {
                     "objectName": "PopupPanel"
+                  }
+                ]
+              },
+              {
+                "folderName": "Intro",
+                "children": [
+                  {
+                    "objectName": "LogoEstudio"
+                  },
+                  {
+                    "objectName": "FondoIntro"
                   }
                 ]
               }
@@ -38364,9 +39285,9 @@
                 "animationFrequency": 60,
                 "animationSpeed": 1,
                 "curvature": 1,
-                "lineContrast": 0.25,
+                "lineContrast": 0.15,
                 "lineWidth": 1,
-                "noise": 0.3,
+                "noise": 0.08,
                 "noiseSize": 1,
                 "padding": 0,
                 "vignetting": 0.3,
@@ -48052,15 +48973,253 @@
                   "parameters": [
                     ""
                   ]
+                }
+              ],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "Menus.Estado.Intro.LogoMostrado",
+                        "=",
+                        "0"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "Menus.Estado.Intro.LogoMostrado",
+                        "=",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "Menus.Estado.Intro.Estado",
+                        "=",
+                        "10"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Create"
+                      },
+                      "parameters": [
+                        "",
+                        "FondoIntro",
+                        "0",
+                        "0",
+                        "\"Layer\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetZOrder"
+                      },
+                      "parameters": [
+                        "FondoIntro",
+                        "=",
+                        "9000"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Create"
+                      },
+                      "parameters": [
+                        "",
+                        "LogoEstudio",
+                        "0",
+                        "0",
+                        "\"Layer\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetZOrder"
+                      },
+                      "parameters": [
+                        "LogoEstudio",
+                        "=",
+                        "9001"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetX"
+                      },
+                      "parameters": [
+                        "LogoEstudio",
+                        "=",
+                        "(GlobalVariable(Menus.Config.Intro.Ancho) - LogoEstudio.Width()) / 2"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetY"
+                      },
+                      "parameters": [
+                        "LogoEstudio",
+                        "=",
+                        "(GlobalVariable(Menus.Config.Intro.Alto) - LogoEstudio.Height()) / 2"
+                      ]
+                    }
+                  ]
                 },
+                {
+                  "type": "BuiltinCommonInstructions::Else",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "Menus.Estado.Intro.Estado",
+                        "=",
+                        "0"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Logo del estudio (como Astraflare): 10 anima, 11 espera, 12 se funde; luego 0 = arranca la sintonia CRT"
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.Intro.Estado",
+                    ">=",
+                    "10"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "PrimitiveDrawing::Rectangle"
+                  },
+                  "parameters": [
+                    "FondoIntro",
+                    "0",
+                    "0",
+                    "GlobalVariable(Menus.Config.Intro.Ancho)",
+                    "GlobalVariable(Menus.Config.Intro.Alto)"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.Intro.Estado",
+                    "=",
+                    "10"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "AnimatableCapability::AnimatableBehavior::HasAnimationEnded"
+                  },
+                  "parameters": [
+                    "LogoEstudio",
+                    "Animation"
+                  ]
+                }
+              ],
+              "actions": [
                 {
                   "type": {
                     "value": "SetNumberVariable"
                   },
                   "parameters": [
-                    "Menus.Estado.Intro.NoiseActual",
+                    "Menus.Estado.Intro.Estado",
                     "=",
-                    "1.0"
+                    "11"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "ResetTimer"
+                  },
+                  "parameters": [
+                    "",
+                    "\"LogoEspera\""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.Intro.Estado",
+                    "=",
+                    "11"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "CompareTimer"
+                  },
+                  "parameters": [
+                    "",
+                    "\"LogoEspera\"",
+                    ">=",
+                    "GlobalVariable(Menus.Config.Intro.EsperaFinal)"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
+                  },
+                  "parameters": [
+                    "LogoEstudio",
+                    "Tween",
+                    "Opacity",
+                    "\"Salida\"",
+                    "0",
+                    "\"linear\"",
+                    "GlobalVariable(Menus.Config.Intro.Salida)",
+                    "no"
                   ]
                 },
                 {
@@ -48070,7 +49229,111 @@
                   "parameters": [
                     "Menus.Estado.Intro.Estado",
                     "=",
-                    "1"
+                    "12"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "ResetTimer"
+                  },
+                  "parameters": [
+                    "",
+                    "\"LogoEspera\""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.Intro.Estado",
+                    "=",
+                    "12"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "CompareTimer"
+                  },
+                  "parameters": [
+                    "",
+                    "\"LogoEspera\"",
+                    ">=",
+                    "GlobalVariable(Menus.Config.Intro.Salida)"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Delete"
+                  },
+                  "parameters": [
+                    "LogoEstudio",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "Delete"
+                  },
+                  "parameters": [
+                    "FondoIntro",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.Intro.Estado",
+                    "=",
+                    "0"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Arranca la sintonia CRT (estatica -> sintoniza -> menu)"
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.Intro.Estado",
+                    "=",
+                    "0"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.Intro.NoiseActual",
+                    "=",
+                    "1.0"
                   ]
                 },
                 {
@@ -48128,6 +49391,16 @@
                   "parameters": [
                     "",
                     "\"TimerIntro\""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.Intro.Estado",
+                    "=",
+                    "1"
                   ]
                 }
               ]
@@ -48242,7 +49515,7 @@
                   "parameters": [
                     "",
                     "\"inter\"",
-                    "max(GlobalVariable(Menus.Estado.Intro.NoiseActual), 0.2)",
+                    "GlobalVariable(Menus.Config.Intro.CRT.Ruido)",
                     "",
                     "\"CRT\"",
                     "\"noise\"",
@@ -48274,7 +49547,7 @@
                       "parameters": [
                         "Menus.Estado.Intro.NoiseActual",
                         "<=",
-                        "0.3"
+                        "GlobalVariable(Menus.Config.Intro.CRT.Ruido) + 0.1"
                       ]
                     },
                     {
@@ -48338,6 +49611,54 @@
                   },
                   "parameters": [
                     ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetLayerEffectParameter"
+                  },
+                  "parameters": [
+                    "",
+                    "",
+                    "\"CRT\"",
+                    "\"noise\"",
+                    "GlobalVariable(Menus.Config.Intro.CRT.Ruido)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetLayerEffectParameter"
+                  },
+                  "parameters": [
+                    "",
+                    "",
+                    "\"CRT\"",
+                    "\"animationSpeed\"",
+                    "GlobalVariable(Menus.Config.Intro.CRT.Velocidad)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetLayerEffectParameter"
+                  },
+                  "parameters": [
+                    "",
+                    "",
+                    "\"CRT\"",
+                    "\"curvature\"",
+                    "GlobalVariable(Menus.Config.Intro.CRT.Curvatura)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetLayerEffectParameter"
+                  },
+                  "parameters": [
+                    "",
+                    "",
+                    "\"CRT\"",
+                    "\"lineContrast\"",
+                    "GlobalVariable(Menus.Config.Intro.CRT.Contraste)"
                   ]
                 }
               ]
@@ -48437,7 +49758,7 @@
                     "",
                     "\"CRT\"",
                     "\"noise\"",
-                    "0.3"
+                    "GlobalVariable(Menus.Config.Intro.CRT.Ruido)"
                   ]
                 },
                 {
@@ -48449,7 +49770,7 @@
                     "",
                     "\"CRT\"",
                     "\"animationSpeed\"",
-                    "1.0"
+                    "GlobalVariable(Menus.Config.Intro.CRT.Velocidad)"
                   ]
                 },
                 {
@@ -48461,13 +49782,196 @@
                     "",
                     "\"CRT\"",
                     "\"curvature\"",
-                    "1.0"
+                    "GlobalVariable(Menus.Config.Intro.CRT.Curvatura)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetLayerEffectParameter"
+                  },
+                  "parameters": [
+                    "",
+                    "",
+                    "\"CRT\"",
+                    "\"lineContrast\"",
+                    "GlobalVariable(Menus.Config.Intro.CRT.Contraste)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "Delete"
+                  },
+                  "parameters": [
+                    "LogoEstudio",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "Delete"
+                  },
+                  "parameters": [
+                    "FondoIntro",
+                    ""
                   ]
                 }
               ]
             }
           ],
           "parameters": []
+        },
+        {
+          "colorB": 226,
+          "colorG": 144,
+          "colorR": 74,
+          "creationTime": 0,
+          "folded": true,
+          "name": "Creditos (Extras)",
+          "source": "",
+          "type": "BuiltinCommonInstructions::Group",
+          "parameters": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Extras = creditos: texto en DatosGame.Textos.Creditos.Texto (se traduce). Se crea al entrar y se borra al salir."
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "StringVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.UI.MenuMostrado",
+                    "=",
+                    "\"Extras\""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.Intro.Estado",
+                    "=",
+                    "3"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::Once"
+                  },
+                  "parameters": []
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Create"
+                  },
+                  "parameters": [
+                    "",
+                    "TextoCreditos",
+                    "0",
+                    "0",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+                  },
+                  "parameters": [
+                    "TextoCreditos",
+                    "Text",
+                    "=",
+                    "GlobalVariableString(DatosGame.Textos.Creditos.Texto)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetCenterX"
+                  },
+                  "parameters": [
+                    "TextoCreditos",
+                    "=",
+                    "BotonIniciador.CenterX()"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetY"
+                  },
+                  "parameters": [
+                    "TextoCreditos",
+                    "=",
+                    "BotonIniciador.CenterY() - 150"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "OpacityCapability::OpacityBehavior::SetValue"
+                  },
+                  "parameters": [
+                    "TextoCreditos",
+                    "Opacity",
+                    "=",
+                    "0"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
+                  },
+                  "parameters": [
+                    "TextoCreditos",
+                    "Tween",
+                    "Opacity",
+                    "\"Creditos\"",
+                    "255",
+                    "\"linear\"",
+                    "0.4",
+                    "no"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "StringVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.UI.MenuMostrado",
+                    "!=",
+                    "\"Extras\""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Delete"
+                  },
+                  "parameters": [
+                    "TextoCreditos",
+                    ""
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "colorB": 126,
@@ -49480,7 +50984,7 @@
                                         "BotonTexto",
                                         "Text",
                                         "=",
-                                        "\"[ Slot \" + ToString(RecorrerArray + 1) + \" — Vacío ]\""
+                                        "DatosGame.Textos.Botones[\"SlotVacio\" + ToString(RecorrerArray + 1)]"
                                       ]
                                     },
                                     {
@@ -50922,26 +52426,6 @@
                     "Menus.Estado.Popup.Capa",
                     "=",
                     "\"\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "Menus.Estado.Intro.Estado",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "Menus.Estado.Intro.NoiseActual",
-                    "=",
-                    "0"
                   ]
                 },
                 {

@@ -100,3 +100,11 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 |---|---|---|---|
 | 1 | Gasolinera, Mina y Santuario: muévete junto a paredes y decoración. | Nada parpadea; el mapa se ve sin oscuridad. | Si aún parpadea, no eran las luces: revisar z de `Colisiones`/`Decoraciones` (fase 38). |
 | 2 | Primer arranque sin opciones guardadas. | Menú en inglés. | `ConfigGame.Idioma`. |
+
+## Fase 45: intro y menú
+| # | Pasos | Esperado | Si falla |
+|---|---|---|---|
+| 1 | Arranca el juego. | Fondo negro, logo animado, se funde; después estática CRT que se sintoniza y salen los botones; pantalla final limpia (poco ruido). | `Menus.Config.Intro`; capa `Layer` encima de la base. |
+| 2 | Pulsa una tecla durante el logo. | Salta directo al menú, sin logo pegado. | |
+| 3 | Menú: Extras. | Créditos en el centro y "Back" debajo. | Posición en el grupo "Creditos (Extras)". |
+| 4 | Con una partida guardada, en inglés: Start Game. | El slot dice "Slot 1 — Continue". | |

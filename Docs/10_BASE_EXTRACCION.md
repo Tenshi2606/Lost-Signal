@@ -209,3 +209,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 ## Fase 44 (15-dic-2026): limpieza
 - 28 recursos sin uso fuera del proyecto y 149 archivos (png/aac/wav/ttf) que ningún recurso usaba, borrados con git (recuperables del historial). Fuera el objeto `PausaTitulo`, `Temporal.Iter` y la variable de escena `Base_Hub.Mundo` (sin referencias). Script `fase44_limpieza.py`.
+
+## Fase 45 (15-dic-2026): menú principal e intro (adaptado de Astraflare)
+- Intro: logo del estudio (16 fotogramas de Astraflare en `assets/intro/`, objeto `LogoEstudio` sobre `FondoIntro` negro en la capa `Layer`), espera y fundido; después la sintonía CRT de siempre. Solo la primera vez por sesión (`Menus.Estado.Intro.LogoMostrado`). Cualquier tecla/clic salta todo.
+- CRT limpio al acabar: `Menus.Config.Intro.CRT`. Arreglo: Sis_Menu_Comun reiniciaba `Intro.Estado` después de que la intro arrancara (se quedaba en estática hasta pulsar algo).
+- Menú: Jugar / Opciones / Extras / Salir; Opciones: General / Sonido; Extras = créditos (`TextoCreditos`).
+- Arreglo: el texto "Slot N — Vacío" se comparaba en español (en inglés no ponía "Continuar"). Proyecto: nombre "Lost Signal", autor, sin splash, barra ni marca de agua.
