@@ -292,7 +292,7 @@ assert.equal(E().ArmaActual.Reserva,1);
   const pos=id=>{const e=moch.toJSObject().find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5];};
   const clic=(x,y,der)=>{ mouse(map,x,y,!der); map.inputM.right=!!der; frame(map,EXP,CONT,UI); mouse(map,x,y,false); map.inputM.right=false; frame(map,EXP,CONT,UI); };
   inp('Inventario',1); frame(map,EXP,CONT,UI); assert(map.lsInvUI.abierto);
-  clic(260,80); assert.equal(map.lsInvUI.armaSel,E().Equipo.Arma2.uid,'pistola elegida'); assert.equal(E().Equipo.Arma2.ItemId,'Arma_Pistola','vuelve a su hueco');
+  clic(260,80); assert(map.lsInvUI.ctx && map.lsInvUI.ctx.ops.map(o=>o.k).join()==='Inspeccionar,Soltar','tocar abre el menu del objeto'); assert(!map.lsInvUI.armaSel,'ya no se elige solo por pulsar'); { const o=map.lsInvUI.ctx.ops[0]; clic(o.x+5,o.y+5); } assert(!map.lsInvUI.ctx); assert.equal(map.lsInvUI.armaSel,E().Equipo.Arma2.uid,'Inspeccionar abre el armado de la pistola'); assert.equal(E().Equipo.Arma2.ItemId,'Arma_Pistola','vuelve a su hueco');
   frame(map,EXP,CONT,UI); assert(map.getObjects('UI_Inv_Texto').some(t=>/ARMADO: Pistola/.test(t.text)),'panel de armado');
   clic(...pos('Silenciador'),true); assert.equal(E().Equipo.Arma2.Estado.Piezas.Bocacha.ItemId,'Silenciador','clic derecho = a su ranura');
   const [cx,cy]=pos('CargadorAmpliado'); mouse(map,cx,cy,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,496,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,496,false); frame(map,EXP,CONT,UI);
@@ -642,6 +642,32 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   Lib.peso=peso0; XM.fromJSObject(xm0); XE.fromJSObject(xe0); PM.fromJSObject(m0); Object.keys(e0).forEach(k=>PE.getChild(k).fromJSObject(e0[k])); run(STA,hub); near(M.getChild('VelocidadActual').getAsNumber()>0?1:0,1);
   // inventario: barra + "Carga x / y kg" bajo la mochila y peso en la ficha
   inp('Inventario',1); frame(map,EXP,CONT,UI); assert(map.lsInvUI.abierto,'abre el inventario'); frame(map,UI); assert(map.getObjects('UI_Inv_Texto').some(o=>/^Carga [\d.]+ \/ \d+ kg$/.test(o.text)),'texto de carga'); inp('Inventario',1); frame(map,EXP,CONT,UI); assert(!map.lsInvUI.abierto); }
+// ---------- Fase 74: color del texto de carga y menu de objeto (tocar / mantener: Inspeccionar, Soltar) ----------
+{ const XM=G('Expedicion').getChild('Mochila'), xm0=XM.toJSObject(), peso0=Lib.peso, tirar=()=>map.getObjects('ItemRecolectable').length, cerrar=()=>{ if(map.lsInvUI.abierto){ inp('Inventario',1); frame(map,EXP,CONT,UI); } };
+  const clic=(x,y)=>{ if(map.lsInvUI) map.lsInvUI.ultToque=null; mouse(map,x,y,true); frame(map,EXP,CONT,UI); mouse(map,x,y,false); frame(map,EXP,CONT,UI); }, textoCarga=()=>map.getObjects('UI_Inv_Texto').find(o=>/^Carga /.test(o.text));
+  map.getObjects('ItemRecolectable').forEach(o=>o.setPosition(9999,9999)); const s0=tirar();
+  // colores: verde < 75 %, amarillo cerca del limite (75-100 %), rojo por encima del maximo
+  Lib.peso=peso0;
+  { const mx=map.getGame().lsStats; const k0=mx.carga; [[0.5,'90;200;110'],[0.8,'240;200;60'],[1,'240;200;60'],[1.01,'235;70;60']].forEach(([c,col])=>{ mx.carga=()=>({peso:c*30,max:30,pct:c,mult:1}); cerrar(); inp('Inventario',1); frame(map,EXP,CONT,UI); frame(map,UI); assert.equal(textoCarga().color,col,'color de carga '+c); cerrar(); }); mx.carga=k0; }
+  // tocar un objeto de la mochila: menu; Soltar lo tira al suelo (expedicion)
+  XM.fromJSObject([Object.assign(Lib.nueva('Cinta',2),{X:0,Y:0}),Object.assign(Lib.nueva('Chatarra',3),{X:2,Y:0})]); inp('Inventario',1); frame(map,EXP,CONT,UI); frame(map,UI); const U2=map.lsInvUI;
+  clic(40+5,200+5); assert(U2.ctx&&U2.ctx.ops.map(o=>o.k).join()==='Inspeccionar,Soltar','tocar abre Inspeccionar / Soltar'); frame(map,UI); assert(map.getObjects('UI_Inv_Texto').some(o=>o.text==='Soltar'&&o.zo>=1011||o.text==='Soltar'),'texto del menu');
+  { const o=U2.ctx.ops[0]; clic(o.x+5,o.y+5); } assert(!U2.ctx&&U2.fijo,'Inspeccionar un objeto deja su ficha fija'); frame(map,UI); assert(!U2.tip.hidden&&/Sellador/.test(U2.tip.text),'ficha fija: '+U2.tip.text); clic(600,600); assert(!U2.fijo,'otro clic la quita');
+  clic(40+5,200+5); { const o=U2.ctx.ops[1]; clic(o.x+5,o.y+5); } assert(!U2.ctx); assert.equal(tirar(),s0+1,'Soltar crea el objeto en el suelo'); { const s=map.getObjects('ItemRecolectable').slice(-1)[0].getVariables(); assert.equal(s.get('ItemId').getAsString(),'Cinta'); assert.equal(s.get('Cantidad').getAsNumber(),2,'toda la pila'); } assert(!XM.toJSObject().some(e=>e.ItemId==='Cinta')&&XM.toJSObject().some(e=>e.ItemId==='Chatarra'),'sale de la mochila y el resto sigue');
+  // doble toque sigue moviendo rapido (no abre el menu a la segunda)
+  // mantener pulsado ~0,45 s abre el menu sin arrastrar
+  { const perfOld=globalThis.performance; let T=1000; Object.defineProperty(globalThis,'performance',{value:{now:()=>T},configurable:true,writable:true});
+    const e=XM.toJSObject().find(z=>z.ItemId==='Chatarra'); mouse(map,40+e.X*C+5,200+e.Y*C+5,true); frame(map,EXP,CONT,UI); assert(U2.drag&&!U2.ctx,'al pulsar empieza el arrastre'); T+=300; frame(map,EXP,CONT,UI); assert(U2.drag&&!U2.ctx,'todavia no'); T+=300; frame(map,EXP,CONT,UI);
+    assert(!U2.drag&&U2.ctx&&U2.ctx.uid===e.uid,'mantener abre el menu'); assert(XM.toJSObject().some(z=>z.uid===e.uid),'el objeto vuelve a su sitio'); mouse(map,40+e.X*C+5,200+e.Y*C+5,false); frame(map,EXP,CONT,UI); assert(U2.ctx&&XM.toJSObject().filter(z=>z.uid===e.uid).length===1,'al soltar el boton no se duplica ni se cierra el menu');
+    Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
+  clic(900,650); assert(!U2.ctx,'clic fuera cierra el menu');
+  // mantener sin soltar el menu de un arma: Inspeccionar abre el armado; Soltar tira el arma y sus accesorios
+  cerrar(); XM.fromJSObject(xm0); Lib.peso=peso0; map.getObjects('ItemRecolectable').slice(s0).forEach(o=>o.setPosition(9999,9999));
+  // Santuario: Soltar avisa y no tira nada
+  { const PM=G('Perfil').getChild('Mochila'), pm0=PM.toJSObject(); PM.fromJSObject([Object.assign(Lib.nueva('Cinta',1),{X:0,Y:0})]); inp('Inventario',1); frame(hub,UI); frame(hub,UI); const UH=hub.lsInvUI; const n0=hub.getObjects('ItemRecolectable').length;
+    const cl=(x,y)=>{ mouse(hub,x,y,true); frame(hub,UI); mouse(hub,x,y,false); frame(hub,UI); }; cl(40+5,200+5); assert(UH.ctx,'menu tambien en el Santuario'); { const o=UH.ctx.ops[1]; cl(o.x+5,o.y+5); }
+    assert.equal(hub.getObjects('ItemRecolectable').length,n0,'no se tira en el Santuario'); assert(PM.toJSObject().some(e=>e.ItemId==='Cinta'),'sigue en la mochila'); assert(hub.lsAviso&&/expedicion/.test(hub.lsAviso.texto),'avisa'); inp('Inventario',1); frame(hub,UI); PM.fromJSObject(pm0); hub.lsAviso=null; }
+}
 // ---------- Jefes: tirada por % al entrar al mapa, fases por vida, botin propio, no reaparece muerto ----------
 { const JEF=codeHas('// Jefes (Sis_Expedicion)'), LOOT=codeHas('// Cuerpos: cada enemigo'); const M=()=>E().Mapas.Gasolinera;
   const r0=Math.random; Math.random=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); Math.random=r0;

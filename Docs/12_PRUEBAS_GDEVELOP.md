@@ -357,3 +357,21 @@ Nada de esto se ha visto aún en el motor.
 | 10 | Dejar cosas en el alijo | No cuenta para la carga |
 | 11 | Cambiar de mapa por portal y volver | La carga se calcula igual desde la expedición |
 | 12 | Tiendas, alijo, cajas y Tab | Se abren y funcionan igual que antes |
+
+## Fase 74: color de carga y menú de objeto
+Nada de esto se ha visto aún en el motor.
+
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Tab con poco peso / cerca del máximo / por encima | El texto «Carga x / y kg» y la barra salen verdes / amarillos / rojos (barra visible todo el rato) |
+| 2 | Tocar un objeto de la mochila (clic y soltar sin mover) | Junto a él salen «Inspeccionar» y «Soltar»; el objeto no se mueve |
+| 3 | Mantener pulsado un objeto ~0,5 s sin mover | Se cancela el arrastre, el objeto vuelve a su sitio y sale el menú; al soltar el botón el menú sigue |
+| 4 | Arrastrar un objeto, clic derecho y doble toque | Funcionan como antes (mover rápido); el doble toque no deja el menú abierto |
+| 5 | Menú de un arma → Inspeccionar | Se abre su panel de armado (accesorios); ya no se abre solo al pulsar el arma |
+| 6 | Menú de otro objeto → Inspeccionar | Ficha fija junto al ratón hasta el siguiente clic |
+| 7 | Soltar en expedición (mochila, equipo, caja abierta) | La pila entera cae junto al jugador y se puede volver a recoger; un arma suelta también sus accesorios; el peso baja |
+| 8 | Soltar en el Santuario | Avisa «Solo se puede soltar en expedición»; no tira nada |
+| 9 | Menú en una tienda | Solo «Inspeccionar» |
+| 10 | Clic fuera del menú / Esc / Tab | Se cierra el menú (Esc y Tab cierran el inventario) |
+| 11 | Objetos sin descubrir de una caja (casillas «?») | No abren menú |
+| 12 | Táctil | Tocar abre el menú; mantener también |

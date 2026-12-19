@@ -399,3 +399,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Datos de ejemplo (balance mío, editable): pesos por tipo, chalecos 3/5/9 kg, pistola 1 kg; mochila mediana +5, grande +10, `ServosCarga` +10.
 - No hecho: indicador de carga en el HUD de juego (solo en el inventario); la munición cargada en el arma no pesa.
 - Sin probar en GDevelop: tabla fase 73 de `Docs/12`.
+
+## Fase 74: menú de objeto (Inspeccionar / Soltar) y color de la carga
+
+- Pedido: texto de carga en verde / amarillo (cerca del límite) / rojo (pasado el máximo); tocar o mantener un objeto abre «Inspeccionar» y «Soltar»; Soltar para todos los objetos.
+- Carga: `colCarga`: verde < 75 %, amarillo de 75 % a 100 %, rojo > 100 %; la barra bajo la mochila ahora se dibuja por fotograma (antes se dibujaba junto a los textos, que solo se rehacen al cambiar, y desaparecía).
+- Menú (`U.ctx` en Sis_Inventario): tocar (soltar sin mover) o mantener ~0,45 s abre dos botones junto al objeto. Inspeccionar: un arma abre su panel de armado (antes se elegía solo al pulsarla); cualquier otro objeto deja su ficha fija (útil en táctil) hasta el siguiente clic. Soltar: tira la pila entera (con accesorios) al suelo en expedición; en el Santuario avisa (el suelo del Santuario no se guarda); en tiendas solo Inspeccionar. Arrastrar, clic derecho y doble toque no cambian (el doble toque no abre el menú).
+- Sin probar en GDevelop: tabla fase 74 de `Docs/12`.
