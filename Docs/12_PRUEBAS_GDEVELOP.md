@@ -235,3 +235,15 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 
 **Recorrido completo:** Santuario → almacén (Tab y terminal) → fabricar en la mesa → equiparse → tele → Gasolinera → portal → Mina → recoger botín (mirar el contador) → inventario → extraer → Santuario: el botín está en la mochila y la línea «Última expedición: extraído con N…» → guardarlo en el almacén → salir y volver a cargar: sigue ahí.
 **Muerte:** repetir hasta recoger botín y morir: «perdiste N objetos de botín»; ni el botín ni lo que llevabas vuelven al Santuario.
+
+## Fase 62 (bloque A): durabilidad y estado del equipo
+| Prueba | Esperado |
+|---|---|
+| Abrir el inventario con un chaleco y armas | Barra de color abajo en cada objeto con durabilidad; la ficha dice «Durabilidad x/y (z%) · estado» |
+| En la expedición, Tab | A la derecha «Estado del equipo»: una fila por hueco (armas, piezas, mochila con su capacidad, complementos); borde verde/amarillo/rojo |
+| Disparar un cargador con la pistola | La durabilidad baja 1 por bala; recargar no la baja |
+| Arma a 0 (bajar `Items.Arma_Pistola.DurabilidadMax` a 5 para probar) | No dispara (ni auto ni semi), aviso «Arma inutilizada»; el objeto sigue ahí en rojo |
+| Recibir golpes con chaleco + complemento con protección | El chaleco solo pierde lo que él absorbe; a 0 deja de proteger y no desaparece |
+| Tirar un arma gastada al suelo, cambiar de mapa por el portal, volver y recogerla | Conserva su durabilidad |
+| Extraer, guardar, cerrar y cargar | Las durabilidades siguen igual (equipo, mochila y alijo) |
+| Mesa de trabajo › Reparación | Salen armas y chalecos dañados (equipados, mochila, alijo); reparar cobra y deja al 100 % |
