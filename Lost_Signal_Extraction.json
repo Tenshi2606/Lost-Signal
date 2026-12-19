@@ -16378,6 +16378,135 @@
           "type": "structure",
           "children": [
             {
+              "name": "Almacen",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Categorias",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "accesorio",
+                      "type": "string",
+                      "value": "Armas",
+                      "persistentUuid": "c21cfe7a-caae-4e8e-ac55-a7be74fbd2e9"
+                    },
+                    {
+                      "name": "arma",
+                      "type": "string",
+                      "value": "Armas",
+                      "persistentUuid": "462a177c-82d4-4a41-97fb-2743f38adc9a"
+                    },
+                    {
+                      "name": "material",
+                      "type": "string",
+                      "value": "Materiales",
+                      "persistentUuid": "84881962-3c1a-479b-aecf-a8c5fa12dfe9"
+                    },
+                    {
+                      "name": "municion",
+                      "type": "string",
+                      "value": "Municion",
+                      "persistentUuid": "d2366daa-a7a5-4285-9123-a3be7b991c8b"
+                    },
+                    {
+                      "name": "reparacion",
+                      "type": "string",
+                      "value": "Medicina",
+                      "persistentUuid": "7098db46-85bd-441a-96e3-bbb0351dbae9"
+                    }
+                  ],
+                  "persistentUuid": "e0e0ce77-2dd3-4e28-9b96-da6c68aad497"
+                },
+                {
+                  "name": "Orden",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Armas",
+                      "persistentUuid": "e637914c-3043-452f-ab64-b8719c4eceb7"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Municion",
+                      "persistentUuid": "0a131ca8-2c22-4aa2-8d0d-559253d42612"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Medicina",
+                      "persistentUuid": "4ce86d11-30d2-42e9-b6de-3e9447457095"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Materiales",
+                      "persistentUuid": "6457dc5c-c22a-4e32-8c2c-0ef73025b8f1"
+                    },
+                    {
+                      "type": "string",
+                      "value": "General",
+                      "persistentUuid": "a680fc02-589e-4fd5-ab34-ecaa5e70b28f"
+                    }
+                  ],
+                  "persistentUuid": "ad5485ae-e60d-438e-81b3-70ec0fb50f69"
+                },
+                {
+                  "name": "Cupo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Armas",
+                      "type": "number",
+                      "value": 30,
+                      "persistentUuid": "42a84c3c-f17e-4ac2-93b0-ea605e3e6619"
+                    },
+                    {
+                      "name": "Municion",
+                      "type": "number",
+                      "value": 15,
+                      "persistentUuid": "24404b91-b6fa-4063-b485-dcb5fbe0b7b4"
+                    },
+                    {
+                      "name": "Medicina",
+                      "type": "number",
+                      "value": 15,
+                      "persistentUuid": "5bd14d81-7f19-40c8-bfec-bd8476d12491"
+                    },
+                    {
+                      "name": "Materiales",
+                      "type": "number",
+                      "value": 25,
+                      "persistentUuid": "87999c75-4544-4478-8bab-0ca9e1f58839"
+                    }
+                  ],
+                  "persistentUuid": "6cf1dd7e-f489-4e16-ab2d-bb1800d7e7ff"
+                },
+                {
+                  "name": "MigrarCajas",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Prueba_1",
+                      "persistentUuid": "56e9f6c8-b59d-4996-85d4-68f0e2c9df0d"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Prueba_2",
+                      "persistentUuid": "933a7c6f-cd32-4814-976b-432f7a3883bf"
+                    }
+                  ],
+                  "persistentUuid": "ee116534-8ead-4156-bb72-ee26ffbcda49"
+                }
+              ],
+              "persistentUuid": "a8311a54-fd79-455a-b2ae-2c48dba36bf0"
+            },
+            {
               "folded": true,
               "name": "FeedbackArma",
               "persistentUuid": "0b7b7747-24ee-4dda-8faa-f9af55fb4b8b",
@@ -17647,6 +17776,50 @@
           "persistentUuid": "60ffc149-babd-4e03-bbb3-fdf4450b3adc",
           "type": "structure",
           "children": [
+            {
+              "name": "Almacen",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "03402a2b-8a70-4510-85c9-4798f08b4e73"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "0e3573ba-029b-4508-bed3-4dd718cafb63"
+                },
+                {
+                  "name": "Almacen",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "b71a3868-2e41-4b22-b4b6-44d8742ebda6"
+                },
+                {
+                  "name": "Busqueda",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "2cbb575c-33f6-4c71-a17f-045fe5485f73"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Terminal de almacen",
+                  "persistentUuid": "94952160-a235-4733-81fb-7e22f4f6eaed"
+                },
+                {
+                  "name": "TablaLoot",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "afc249d1-14c9-461a-b985-7b5cf1b0c8ca"
+                }
+              ],
+              "persistentUuid": "ee649d98-cbe2-4c27-a1f2-7310fe2d5d72"
+            },
             {
               "folded": true,
               "name": "Caja",
@@ -19560,6 +19733,20 @@
                               "value": "Test crate"
                             }
                           ]
+                        },
+                        {
+                          "name": "Almacen",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Storage terminal",
+                              "persistentUuid": "af6e843a-68ec-44e3-82cf-f0ba95d3a8b9"
+                            }
+                          ],
+                          "persistentUuid": "1ea92d14-ca9c-401d-96d8-7bcc8317e650"
                         }
                       ]
                     },
@@ -21452,6 +21639,42 @@
                               "persistentUuid": "13432881-f70c-455b-a234-05c119ff817e",
                               "type": "string",
                               "value": "Value:"
+                            },
+                            {
+                              "name": "CatArmas",
+                              "type": "string",
+                              "value": "Weapons",
+                              "persistentUuid": "0ae92599-0f45-44aa-835b-e207b93c76f9"
+                            },
+                            {
+                              "name": "CatMateriales",
+                              "type": "string",
+                              "value": "Materials",
+                              "persistentUuid": "7dad0448-9513-4a60-9f4e-f1749e4d0f32"
+                            },
+                            {
+                              "name": "CatMedicina",
+                              "type": "string",
+                              "value": "Medicine",
+                              "persistentUuid": "6c9d58fe-4cbd-4af8-8b11-4f8e699deafd"
+                            },
+                            {
+                              "name": "CatMunicion",
+                              "type": "string",
+                              "value": "Ammo",
+                              "persistentUuid": "a42332f3-f6ff-4276-8b6b-13e55a655c1d"
+                            },
+                            {
+                              "name": "CatGeneral",
+                              "type": "string",
+                              "value": "General",
+                              "persistentUuid": "b8beca71-398a-4225-9245-4e6b7e445b07"
+                            },
+                            {
+                              "name": "CupoLleno",
+                              "type": "string",
+                              "value": "{cat} storage full ({n}/{max})",
+                              "persistentUuid": "cc2123a9-8713-4173-b0ab-03c64746b8cb"
                             }
                           ]
                         },
@@ -32953,6 +33176,42 @@
                   "persistentUuid": "0137df85-042f-4b79-80b2-b728d3092dba",
                   "type": "string",
                   "value": "Valor:"
+                },
+                {
+                  "name": "CatArmas",
+                  "type": "string",
+                  "value": "Armas",
+                  "persistentUuid": "3cbe0a0d-de23-4152-aa18-914dd9b8a704"
+                },
+                {
+                  "name": "CatMateriales",
+                  "type": "string",
+                  "value": "Material",
+                  "persistentUuid": "eb6f039b-7900-4d4d-92ac-845fa9e825d4"
+                },
+                {
+                  "name": "CatMedicina",
+                  "type": "string",
+                  "value": "Medicina",
+                  "persistentUuid": "9fd9504d-e0af-4cb2-809f-7cb7e4c6230e"
+                },
+                {
+                  "name": "CatMunicion",
+                  "type": "string",
+                  "value": "Municion",
+                  "persistentUuid": "069e51ab-58e1-443c-b034-c1c735def188"
+                },
+                {
+                  "name": "CatGeneral",
+                  "type": "string",
+                  "value": "General",
+                  "persistentUuid": "d30e0d66-c74a-4d69-bcc9-314a3a00b7c2"
+                },
+                {
+                  "name": "CupoLleno",
+                  "type": "string",
+                  "value": "Cupo de {cat} lleno ({n}/{max})",
+                  "persistentUuid": "2fde1be2-213b-4db3-b6c8-1d4bd7903423"
                 }
               ]
             },
@@ -35767,6 +36026,20 @@
           "persistentUuid": "f4392d0b-a47d-42ec-b62e-a398289d5c32",
           "type": "string",
           "value": ""
+        },
+        {
+          "name": "Migraciones",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "CajasSantuario",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "a1c12585-eb9a-4422-8c6a-1a8a827b757f"
+            }
+          ],
+          "persistentUuid": "44a18b74-16b7-4674-99fb-415f197ae213"
         },
         {
           "folded": true,
@@ -39927,7 +40200,7 @@
             {
               "name": "Tipo",
               "type": "string",
-              "value": "Prueba"
+              "value": "Almacen"
             }
           ]
         },
@@ -39960,7 +40233,7 @@
             {
               "name": "Tipo",
               "type": "string",
-              "value": "Prueba"
+              "value": "Almacen"
             }
           ]
         },
@@ -48673,9 +48946,10 @@
                         "    });",
                         "    destVar.fromJSObject(colocados);",
                         "    const sobra = [];",
-                        "    sinSitio.forEach(function (e) { const r = L.meter(destVar, e, tipo); if (r > 0) sobra.push(Object.assign({}, e, { Cantidad: r })); });",
+                        "    sinSitio.forEach(function (e) { const r = L.meter(destVar, e, tipo, true); if (r > 0) sobra.push(Object.assign({}, e, { Cantidad: r })); });",
                         "    return sobra;",
                         "  };",
+                        "  let migrado = false;",
                         "  if (sis.getChild(\"Aplicable\").getAsNumber() === 1) {",
                         "    const c = g.get(\"Partida\").getChild(\"Carga\").toJSObject() || {};",
                         "    const version = sis.getChild(\"VersionLeida\").getAsNumber();",
@@ -48719,6 +48993,26 @@
                         "          cargarCuadricula(pc.getChild(id).getChild(\"Contenido\"), r.Contenido, tipo, true);",
                         "        });",
                         "      }",
+                        "      // S3 (ADR-031): las cajas del Santuario pasan al alijo central. Se prueba sobre el alijo real con copia de seguridad y solo se confirma si el conteo por ItemId cuadra;",
+                        "      // entonces se vacian las cajas y se pone la marca (idempotente). Si algo falla queda todo como estaba y se reintenta al cargar. Sin cupos: nunca se rechaza nada.",
+                        "      if (version >= 3) {",
+                        "        const mig = perfil.getChild(\"Migraciones\").getChild(\"CajasSantuario\");",
+                        "        mig.setNumber(c.Migraciones && c.Migraciones.CajasSantuario === 1 ? 1 : 0);",
+                        "        if (mig.getAsNumber() !== 1) {",
+                        "          const pc = perfil.getChild(\"Contenedores\"), A = perfil.getChild(\"Alijo\"), X = perfil.getChild(\"Excedente\");",
+                        "          const ids = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Almacen\").getChild(\"MigrarCajas\").toJSObject().filter(function (id) { return pc.hasChild(id) && pc.getChild(id).hasChild(\"Contenido\"); });",
+                        "          const items = [].concat.apply([], ids.map(function (id) { const l = pc.getChild(id).getChild(\"Contenido\").toJSObject(); return Array.isArray(l) ? l : []; }));",
+                        "          const cuenta = function (ls) { const r = {}; ls.forEach(function (l) { l.forEach(function (e) { r[e.ItemId] = (r[e.ItemId] || 0) + e.Cantidad; }); }); return r; };",
+                        "          const igual = function (a, b) { const k = Object.keys(a); return k.length === Object.keys(b).length && k.every(function (i) { return a[i] === b[i]; }); };",
+                        "          const a0 = A.toJSObject(), x0 = X.toJSObject(), x1 = x0.slice(), antes = cuenta([a0, x0, items]);",
+                        "          items.forEach(function (e) { const r = L.meter(A, e, \"Alijo\", true); if (r > 0) x1.push(Object.assign({}, e, { Cantidad: r })); });",
+                        "          if (igual(antes, cuenta([A.toJSObject(), x1]))) {",
+                        "            X.fromJSObject(x1); ids.forEach(function (id) { pc.getChild(id).getChild(\"Contenido\").fromJSObject([]); });",
+                        "            mig.setNumber(1); migrado = true;",
+                        "            if (x1.length > x0.length) L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Excedente\").getAsString(), 6);",
+                        "          } else { A.fromJSObject(a0); console.warn(\"[Almacen] migracion de las cajas incompleta: no se toca nada y se reintenta al cargar\"); }",
+                        "        }",
+                        "      }",
                         "      // Creditos (fase 9): las partidas de antes empiezan con DatosGame.Economia.CreditosIniciales",
                         "      perfil.getChild(\"Creditos\").setNumber(num(c.Creditos, g.get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber()));",
                         "      // Uso rapido (fase 28): las partidas viejas no lo tienen; se descarta lo que ya no existe o no es compatible",
@@ -48731,7 +49025,7 @@
                         "      });",
                         "    }",
                         "  }",
-                        "  let guardar = false;",
+                        "  let guardar = migrado;",
                         "  if (perfil.getChild(\"ExpedicionEnCurso\").getAsString() !== \"\") {",
                         "    perfil.getChild(\"ExpedicionEnCurso\").setString(\"\");",
                         "    perfil.getChild(\"Estadisticas\").getChild(\"Expediciones\").add(1);",
@@ -60616,6 +60910,12 @@
                 "  const C = cfg.getChild(\"Celda\").getAsNumber();",
                 "  const TX = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\");",
                 "  const tx = function (k) { return TX.getChild(k).getAsString(); };",
+                "  // Almacen (ADR-031): aviso si el cupo de la categoria impide meter el objeto en el alijo",
+                "  const avisoCupo = function (lista, itemId) {",
+                "    if (L.admite(lista, itemId)) return;",
+                "    const c = L.categoria(itemId);",
+                "    L.aviso(runtimeScene, tx(\"CupoLleno\").replace(\"{cat}\", tx(\"Cat\" + c)).replace(\"{n}\", L.usado(lista, c)).replace(\"{max}\", L.cupo(c)), 2);",
+                "  };",
                 "  const camara = runtimeScene.getLayer(\"\");",
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  const enExp = !!runtimeScene.lsExpedicion;",
@@ -60799,7 +61099,7 @@
                 "          else {",
                 "            const lista = d.v.toJSObject(), tt = L.tam(actual.ItemId), grid = p.hueco === \"Mochila\" && d.tipo === \"Mochila\" ? L.gridMochila(def) : L.grid(d.tipo);",
                 "            const pos = L.libre(lista, tt.w, tt.h, d.e.X, d.e.Y, grid) ? { x: d.e.X, y: d.e.Y } : L.hueco(lista, tt.w, tt.h, grid);",
-                "            if (!pos) return false;",
+                "            if (!pos || (d.tipo === \"Alijo\" && !L.admite(lista, actual.ItemId))) return false;",
                 "            actual.X = pos.x; actual.Y = pos.y; lista.push(actual); d.v.fromJSObject(lista);",
                 "          }",
                 "        }",
@@ -60821,7 +61121,8 @@
                 "      } };",
                 "    }",
                 "    const cx = Math.round((mx - d.dx - p.x) / C), cy = Math.round((my - d.dy - p.y) / C);",
-                "    return { x: p.x + cx * C, y: p.y + cy * C, w: t.w * C, h: t.h * C, ok: L.libre(lista, t.w, t.h, cx, cy, grid), hacer: function () {",
+                "    const cupoOk = p.tipo !== \"Alijo\" || d.tipo === \"Alijo\" || L.admite(lista, d.e.ItemId), hay = L.libre(lista, t.w, t.h, cx, cy, grid);",
+                "    return { x: p.x + cx * C, y: p.y + cy * C, w: t.w * C, h: t.h * C, ok: hay && cupoOk, cupoLleno: hay && !cupoOk, hacer: function () {",
                 "      d.e.X = cx; d.e.Y = cy; lista.push(d.e); p.v.fromJSObject(lista); return true;",
                 "    } };",
                 "  };",
@@ -60879,7 +61180,7 @@
                 "      if (p.slot) p.v.fromJSObject(L.vacio());",
                 "      else p.v.fromJSObject(p.v.toJSObject().filter(function (x) { return x.uid !== e.uid; }));",
                 "      const resto = hasta.slot ? (hasta.v.fromJSObject(e), 0) : L.meter(hasta.v, e, hasta.tipo);",
-                "      if (resto > 0) { e.Cantidad = resto; devolver({ e: e, v: p.v, slot: !!p.slot }); }",
+                "      if (resto > 0) { e.Cantidad = resto; if (hasta.tipo === \"Alijo\") avisoCupo(hasta.v.toJSObject(), e.ItemId); devolver({ e: e, v: p.v, slot: !!p.slot }); }",
                 "      U.sucio = true;",
                 "    }",
                 "  };",
@@ -60914,7 +61215,7 @@
                 "    else if (!dest) { if (!(enExp && tirarAlSuelo(d.e))) devolver(d); }",
                 "    else if (d.tienda) { if (dest.ok) comprar(d.e, dest.hacer); }",
                 "    else if (dest.venta && !dest.ok) vender(d.e, d);",
-                "    else if (!(dest.ok && dest.hacer())) devolver(d);",
+                "    else if (!(dest.ok && dest.hacer())) { if (dest.cupoLleno) avisoCupo(panelBajo.v.toJSObject(), d.e.ItemId); devolver(d); }",
                 "    // Doble toque (sin mover): mover rapido el objeto, como el clic derecho",
                 "    if (U.toque && Math.hypot(mx - U.toque.x, my - U.toque.y) < 8) {",
                 "      const ahora = performance.now(), uid = U.toque.uid;",
@@ -61001,6 +61302,7 @@
                 "    paneles.forEach(function (p) {",
                 "      const lista = items(p);",
                 "      if (p.titulo) texto(p.titulo + (p.slot ? \"\" : \"   \" + lista.reduce(function (s, r) { return s + (r.w / C) * (r.h / C); }, 0) + \"/\" + p.w * p.h), p.x, p.y - 28, 16);",
+                "      if (p.tipo === \"Alijo\" && !p.tienda) { const A = p.v.toJSObject(); texto(L.almacenCfg().Orden.map(function (c) { return tx(\"Cat\" + c) + \" \" + L.usado(A, c) + \"/\" + L.cupo(c); }).join(\"  \"), p.x, p.y - 13, 10); }",
                 "      if (p.slot && !lista.length) texto(p.etiqueta, p.x + 4, p.y + 2, 12);",
                 "      lista.forEach(dibujarItem);",
                 "    });",
@@ -61658,11 +61960,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 11) return;",
+                "  if (game.lsInv && game.lsInv.version === 12) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 11,",
+                "    version: 12,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -61721,9 +62023,20 @@
                 "      for (let y = 0; y + h <= grid.h; y++) for (let x = 0; x + w <= grid.w; x++) if (L.libre(lista, w, h, x, y, grid)) return { x: x, y: y };",
                 "      return null;",
                 "    },",
-                "    // Mete una instancia en una cuadricula (array de variables): primero apila, luego busca hueco.",
+                "    // Almacen (ADR-031): categoria = Items.<Id>.Categoria o Config.Almacen.Categorias[Tipo] o \"General\". Cupo en celdas (Ancho x Alto de cada pila);",
+                "    // General = lo que queda del alijo (con las filas de las mejoras). Solo cuenta en el \"Alijo\"; lo que ya excede un cupo se queda (solo se frenan entradas nuevas).",
+                "    almacenCfg: function () { return G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Almacen\").toJSObject(); },",
+                "    categoria: function (itemId) { const d = L.def(itemId); return d ? d.Categoria || L.almacenCfg().Categorias[d.Tipo] || \"General\" : \"General\"; },",
+                "    cupo: function (cat) {",
+                "      const c = L.almacenCfg().Cupo, g = L.grid(\"Alijo\");",
+                "      return cat === \"General\" ? Math.max(0, g.w * g.h - Object.keys(c).reduce(function (s, k) { return s + c[k]; }, 0)) : c[cat] || 0;",
+                "    },",
+                "    usado: function (lista, cat) { return lista.reduce(function (s, e) { const t = L.tam(e.ItemId); return L.categoria(e.ItemId) === cat ? s + t.w * t.h : s; }, 0); },",
+                "    // true si cabe una pila nueva de ese objeto en el cupo de su categoria",
+                "    admite: function (lista, itemId) { const c = L.categoria(itemId), t = L.tam(itemId); return L.usado(lista, c) + t.w * t.h <= L.cupo(c); },",
+                "    // Mete una instancia en una cuadricula (array de variables): primero apila, luego busca hueco (en el Alijo, solo si hay cupo; sinCupo = migraciones y cargas).",
                 "    // Devuelve la cantidad que no cupo (0 = entro todo).",
-                "    meter: function (arrVar, inst, tipo) {",
+                "    meter: function (arrVar, inst, tipo, sinCupo) {",
                 "      const d = inst && L.def(inst.ItemId);",
                 "      if (!d || !(inst.Cantidad > 0)) return 0;",
                 "      const lista = arr(arrVar), grid = L.grid(tipo), t = L.tam(inst.ItemId), max = L.maxPila(d);",
@@ -61738,7 +62051,7 @@
                 "      let uid = inst.uid;",
                 "      while (resto > 0) {",
                 "        const p = L.hueco(lista, t.w, t.h, grid);",
-                "        if (!p) break;",
+                "        if (!p || (tipo === \"Alijo\" && !sinCupo && !L.admite(lista, inst.ItemId))) break;",
                 "        const n = Math.min(resto, max);",
                 "        lista.push({ uid: uid || L.uid(), ItemId: inst.ItemId, Cantidad: n, X: p.x, Y: p.y, Estado: JSON.parse(JSON.stringify(inst.Estado || { Cargador: 0 })) });",
                 "        uid = \"\"; resto -= n;",
@@ -61856,7 +62169,7 @@
                 "      const t = G().get(\"DatosGame\").getChild(\"Contenedores\");",
                 "      if (!t.hasChild(tipo)) { console.warn(\"[Objetos] tipo de contenedor desconocido: \" + tipo); return null; }",
                 "      const c = t.getChild(tipo).toJSObject();",
-                "      return { Nombre: c.Nombre, TablaLoot: c.TablaLoot, w: c.Ancho, h: c.Alto, Busqueda: c.Busqueda || 0 };",
+                "      return { Nombre: c.Nombre, TablaLoot: c.TablaLoot, w: c.Ancho, h: c.Alto, Busqueda: c.Busqueda || 0, Almacen: c.Almacen === 1 };",
                 "    },",
                 "    // Huecos de equipo (DatosGame.Jugador.Equipo): { Acepta: Tipo de objeto, Parte?: solo piezas de esa parte, Ancho, Alto }",
                 "    huecos: function () { return G().get(\"DatosGame\").getChild(\"Jugador\").getChild(\"Equipo\").toJSObject() || {}; },",
@@ -61871,7 +62184,7 @@
                 "      return r;",
                 "    },",
                 "    perfilDefecto: function () {",
-                "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {},",
+                "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
                 "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
                 "    },",
@@ -62240,6 +62553,10 @@
                 "    return { id: v.get(\"Id\").getAsString() || tipo + \"_\" + Math.round(o.getX()) + \"_\" + Math.round(o.getY()), tipo: tipo, def: def };",
                 "  };",
                 "  const abrir = function (b) {",
+                "    if (b.def.Almacen && !enExp) { // terminal del Santuario: el mismo alijo que Tab (ADR-031)",
+                "      (runtimeScene.lsInvUI || (runtimeScene.lsInvUI = {})).pedir = { lista: g.get(\"Perfil\").getChild(\"Alijo\"), tipo: \"Alijo\", titulo: g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\").getChild(\"Alijo\").getAsString() };",
+                "      return;",
+                "    }",
                 "    if (game.lsMisiones) game.lsMisiones.evento(\"Interactuar\", { Mapa: g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString(), Id: b.id });",
                 "    const r = almacen.getChild(b.id), nuevo = !r.hasChild(\"Contenido\"), lista = r.getChild(\"Contenido\");",
                 "    r.getChild(\"Tipo\").setString(b.tipo);",

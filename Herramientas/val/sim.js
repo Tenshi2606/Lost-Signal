@@ -72,7 +72,7 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); assert.equal(hub.getGame().lsProgreso.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===11);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===12);
 run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
 run(codeMarked('// Aplica Partida.Carga'),hub);
@@ -862,6 +862,57 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   assert.equal(D().Misiones.Mis_Mina.Objetivos[1].Nombre,'the reinforced crate'); assert.equal(D().Misiones.Mis_Mina.Objetivos[1].Id,d0.Misiones.Mis_Mina.Objetivos[1].Id);
   run(IDI,hub); assert.equal(L.actual,'en','cada escena reaplica solo si cambia');
   assert.equal(L.aplicar('xx'),false); assert.equal(L.siguiente(),'es'); assert.deepEqual(D(),d0,'vuelta exacta a la base'); }
+// fase 48 (S3, ADR-031): cupos por categoria en el alijo (una sola lista) y migracion segura de las cajas del Santuario
+{ const CFG=G('DatosGame').getChild('Config'), CU=CFG.getChild('Almacen').getChild('Cupo'), PM=G('Perfil').getChild('Mochila'), PA=G('Perfil').getChild('Alijo'), AL=CFG.getChild('Inventario').getChild('Alijo');
+  const cnt=ls=>ls.reduce((r,l)=>(l.forEach(e=>r[e.ItemId]=(r[e.ItemId]||0)+e.Cantidad),r),{});
+  // categorias y cupos
+  assert.deepEqual(['Arma_Pistola','CargadorAmpliado','Municion_9mm','KitReparacion','Chatarra','ChalecoLigero','MochilaGrande'].map(i=>Lib.categoria(i)),['Armas','Armas','Municion','Medicina','Materiales','General','General']);
+  const fijos=30+15+15+25, tot=AL.getChild('Ancho').getAsNumber()*AL.getChild('Alto').getAsNumber(); assert.equal(Lib.cupo('Armas'),30); assert.equal(Lib.cupo('General'),tot-fijos,'General = lo que sobra'); assert(Lib.cupo('General')>0);
+  // meter en el alijo respeta el cupo; sinCupo (migraciones/cargas) no; otra categoria sigue libre; la mochila no tiene cupos
+  PA.fromJSObject([]); const resto=Lib.meter(PA,Lib.nueva('Municion_9mm',9999),'Alijo'); assert(resto>0,'cupo de municion lleno'); assert(Lib.usado(PA.toJSObject(),'Municion')<=Lib.cupo('Municion'));
+  assert.equal(Lib.meter(PA,Lib.nueva('Chatarra',1),'Alijo'),0,'otra categoria sigue libre'); const antes=Lib.usado(PA.toJSObject(),'Municion');
+  assert(Lib.meter(PA,Lib.nueva('Municion_9mm',9999),'Alijo',true)<9999,'sinCupo ignora el cupo'); assert(Lib.usado(PA.toJSObject(),'Municion')>antes);
+  PM.fromJSObject([]); assert.equal(Lib.meter(PM,Lib.nueva('Municion_9mm',9999),'Mochila')>=0,true);
+  PA.fromJSObject([]); PM.fromJSObject([]);
+  // interfaz: soltar en el alijo un objeto cuya categoria no tiene cupo lo rechaza con aviso; con cupo entra
+  if(!hub.lsInvUI.abierto){ inp('Inventario',1); frame(hub,UI); inp('Inventario',0); frame(hub,UI); } assert(hub.lsInvUI.abierto);
+  const c0=CU.getChild('Medicina').getAsNumber(); CU.getChild('Medicina').setNumber(0); Lib.meter(PM,Lib.nueva('Cinta',1),'Mochila'); hub.lsInvUI.sucio=true; hub.lsAviso=null; frame(hub,UI);
+  const arrastra=()=>{ mouse(hub,45,205,true); frame(hub,UI); mouse(hub,1205,515,true); frame(hub,UI); mouse(hub,1205,515,false); frame(hub,UI); };
+  arrastra(); assert.equal(PA.toJSObject().length,0,'sin cupo no entra'); assert.equal(PM.toJSObject().length,1,'vuelve a la mochila'); assert(/Cupo de Medicina lleno \(0\/0\)/.test(hub.lsAviso.texto),hub.lsAviso&&hub.lsAviso.texto);
+  CU.getChild('Medicina').setNumber(c0); arrastra(); assert.equal(PA.toJSObject().length,1,'con cupo entra'); assert.equal(PM.toJSObject().length,0);
+  // intercambio con un hueco de equipo: la pieza que vuelve al alijo tambien respeta el cupo (cupo de armas 0: el arma del alijo no se cambia por la equipada)
+  const a0=CU.getChild('Armas').getAsNumber(), EQ1=G('Perfil').getChild('Equipo').getChild('Arma1'); PA.fromJSObject([]); PM.fromJSObject([]); CU.getChild('Armas').setNumber(0);
+  EQ1.fromJSObject(Lib.nueva('Arma_Pistola',1)); Lib.meter(PA,Lib.nueva('Arma_Rifle',1),'Alijo',true); hub.lsInvUI.sucio=true; frame(hub,UI);
+  mouse(hub,845,75,true); frame(hub,UI); mouse(hub,60,80,true); frame(hub,UI); mouse(hub,60,80,false); frame(hub,UI);
+  assert.equal(EQ1.toJSObject().ItemId,'Arma_Pistola','sin cupo no se intercambia'); assert.deepEqual(PA.toJSObject().map(e=>e.ItemId),['Arma_Rifle'],'el arma del alijo vuelve');
+  CU.getChild('Armas').setNumber(a0); mouse(hub,845,75,true); frame(hub,UI); mouse(hub,60,80,true); frame(hub,UI); mouse(hub,60,80,false); frame(hub,UI);
+  assert.equal(EQ1.toJSObject().ItemId,'Arma_Rifle','con cupo se intercambia'); assert.deepEqual(PA.toJSObject().map(e=>e.ItemId),['Arma_Pistola']);
+  EQ1.fromJSObject(Lib.vacio()); PA.fromJSObject([]); PM.fromJSObject([]); hub.lsInvUI.sucio=true; frame(hub,UI);
+  // terminal del Santuario (Contenedor Tipo Almacen) = el mismo alijo que Tab, sin crear una caja aparte
+  inp('Atras',1); frame(hub,UI); inp('Atras',0); frame(hub,UI); assert(!hub.lsInvUI.abierto,'cerrado'); Lib.meter(PA,Lib.nueva('Chatarra',3),'Alijo');
+  hub.lsAviso=null; const term=hub.createObject('Contenedor'); term.getVariables().get('Tipo').setString('Almacen'); term.setPosition(520,400); frame(hub,CONT,UI); inp('Interactuar',1); frame(hub,CONT,UI); inp('Interactuar',0);
+  assert(hub.lsInvUI.abierto&&hub.lsInvUI.otroTipo==='Alijo','la terminal abre el alijo'); assert.deepEqual(hub.lsInvUI.otro.toJSObject().map(e=>e.ItemId),['Chatarra'],'mismo contenido que el alijo'); assert(!G('Perfil').getChild('Contenedores').hasChild('Almacen_520_400'),'no crea caja');
+  inp('Atras',1); frame(hub,UI); inp('Atras',0); frame(hub,UI); term.deleteFromScene(); PA.fromJSObject([]);
+  // migracion de las cajas del Santuario (carga): conteo por ItemId invariante, idempotente, sin cupos, y no vacia las cajas si algo falla
+  const CAR=codeMarked('// Aplica Partida.Carga'), S=G('Partida').getChild('Sistema'), snap=G('Perfil').toJSObject(), Pf=()=>G('Perfil').toJSObject();
+  const carga=c=>{ G('Partida').getChild('Carga').fromJSObject(c); S.getChild('Aplicable').setNumber(1); S.getChild('VersionLeida').setNumber(3); run(codeMarked('// Perfil v3 por defecto'),hub); run(CAR,hub); };
+  const guardado=(extra)=>Object.assign({Posicion:{X:400,Y:400},Equipo:{},Mochila:[],Alijo:[Object.assign(Lib.nueva('Arma_Pistola',1),{X:0,Y:0})],Excedente:[],Creditos:10,Rapido:['','',''],
+    Contenedores:{Prueba_1:{Tipo:'Prueba',Contenido:[Object.assign(Lib.nueva('Municion_9mm',20),{X:0,Y:0}),Object.assign(Lib.nueva('KitReparacion',1),{X:1,Y:0})]},Prueba_2:{Tipo:'Prueba',Contenido:[Object.assign(Lib.nueva('Chatarra',5),{X:0,Y:0})]}}},extra||{});
+  const g0=guardado(), esperado=cnt([g0.Alijo,g0.Contenedores.Prueba_1.Contenido,g0.Contenedores.Prueba_2.Contenido]); G('Guardado').getChild('Pedir').setNumber(0);
+  carga(g0); let P1=Pf(); assert.deepEqual(cnt([P1.Alijo,P1.Excedente]),esperado,'nada se pierde ni se duplica'); assert.equal(P1.Migraciones.CajasSantuario,1); assert.deepEqual([P1.Contenedores.Prueba_1.Contenido,P1.Contenedores.Prueba_2.Contenido],[[],[]],'cajas vacias');
+  assert.equal(hub.getVariables().get('Guardado').getChild('Pedir').getAsNumber(),1,'se pide guardar'); assert.deepEqual(P1.Excedente,[]);
+  carga(P1); const P2=Pf(); assert.deepEqual(cnt([P2.Alijo,P2.Excedente]),esperado,'idempotente'); assert.equal(P2.Alijo.length,P1.Alijo.length);
+  // con la marca puesta no se vuelve a migrar aunque la caja tenga algo
+  const g1=guardado({Migraciones:{CajasSantuario:1}}); carga(g1); assert.equal(Pf().Contenedores.Prueba_1.Contenido.length,2,'con marca: no se toca'); assert.deepEqual(cnt([Pf().Alijo]),cnt([g1.Alijo]));
+  // alijo diminuto: lo que no cabe fisicamente va a Excedente (no se pierde)
+  const w=AL.getChild('Ancho').getAsNumber(), h=AL.getChild('Alto').getAsNumber(); AL.getChild('Ancho').setNumber(2); AL.getChild('Alto').setNumber(1);
+  const g2=guardado({Alijo:[]}); carga(g2); const P3=Pf(); assert.deepEqual(cnt([P3.Alijo,P3.Excedente]),cnt([g2.Contenedores.Prueba_1.Contenido,g2.Contenedores.Prueba_2.Contenido]),'sobrante al excedente'); assert(P3.Excedente.length>0); assert.equal(P3.Migraciones.CajasSantuario,1);
+  AL.getChild('Ancho').setNumber(w); AL.getChild('Alto').setNumber(h);
+  // si la comprobacion falla (meter pierde objetos) se restaura el alijo, las cajas siguen llenas y no hay marca
+  const meter0=Lib.meter; Lib.meter=function(a,e,t,sc){ return meter0.call(Lib,a,Object.assign({},e,{Cantidad:e.Cantidad-1}),t,sc); }; const warn0=console.warn; let avisos=0; console.warn=()=>{avisos++;};
+  carga(guardado()); Lib.meter=meter0; console.warn=warn0; const P4=Pf(); assert.equal(P4.Migraciones.CajasSantuario,0,'sin marca'); assert.equal(P4.Contenedores.Prueba_1.Contenido.length,2,'cajas intactas'); assert.equal(P4.Contenedores.Prueba_2.Contenido.length,1); assert(avisos>0); assert.equal(P4.Alijo.length,1,'alijo restaurado');
+  carga(guardado()); assert.equal(Pf().Migraciones.CajasSantuario,1,'se reintenta y funciona');
+  G('Perfil').fromJSObject(snap); G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0); }
 // fase 46 (S1, ADR-030): lsStats reproduce EXACTAMENTE los valores y la velocidad de antes; capas, resumen y proveedores sin ciclos
 { const STA=SALSTA(), pv=hub.getObjects('Player')[0].getVariables(), PE=G('Perfil').getChild('Equipo'), snap=PE.toJSObject(), M=pv.get('Movimiento'), SP=pv.get('Sprint');
   const poner=(k,id)=>PE.getChild(k).fromJSObject(id?Lib.nueva(id,1):Lib.vacio()); let n=0;

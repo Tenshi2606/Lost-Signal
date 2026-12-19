@@ -77,6 +77,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Intro (logo + sintonía CRT) | Fotogramas en `assets/intro/` (objeto `LogoEstudio`); tiempos y CRT final en `Menus.Config.Intro` (EsperaFinal, Salida, Duracion, CRT {Ruido, Curvatura, Velocidad, Contraste}) | Sis_Menu_Principal, grupo Intro |
 | Créditos | `DatosGame.Textos.Creditos.Texto` (y su traducción) | Extras del menú principal |
 | Atributo base del jugador (velocidad, correr, sigilo, energía) | `DatosGame.Config.Jugador.Base` (los valores salen de `lsStats`; `Player.Movimiento/Sprint` son espejo, no se editan a mano). Capas nuevas = proveedor `(raiz) => {Suma, Mult}` en `lsStats.proveedores` | `lsStats` (Sis_Jugador) |
+| Categoría o cupo del almacén (alijo) | `DatosGame.Config.Almacen` {Categorias por Tipo, Orden, Cupo en celdas; General = el resto} y `Items.<Id>.Categoria` para excepciones. Una sola lista `Perfil.Alijo`: nunca otro inventario por categoría. Terminal del Santuario = `Contenedor` con `Tipo` `Almacen` (abre el mismo alijo que Tab) | `lsInv.categoria/cupo/usado/admite` y `meter` (v12), Sis_Inventario |
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
 
 Reglas:
