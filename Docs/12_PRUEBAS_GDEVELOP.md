@@ -314,3 +314,28 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Rodar en el Santuario o en un mapa sin enemigos persiguiendo | La energía no baja; se puede rodar aunque esté vacía (respeta la espera de 0,8 s) |
 | Rodar con un enemigo persiguiendo | Cuesta 30; sin 30 de energía no rueda |
 | Salir del combate (6 s sin amenazas) y rodar | Vuelve a ser gratis |
+
+## Fase 70 (bloque A): búsqueda individual de botín (sin pausa)
+Probar en expedición (Gasolinera) con una caja de varios objetos. «Esperado» es el diseño; nada de esto se ha visto aún en el motor.
+
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | F junto a una caja con varios objetos | Abre al momento, sin espera ni lupa; objetos como casillas grises con «?» |
+| 2 | Mirar el panel unos segundos | Solo una casilla busca (borde amarillo, barra y segundos); las demás esperan |
+| 3 | Ver qué casilla busca primero | La de más arriba y, a igual fila, la de más a la izquierda |
+| 4 | Esperar a que se descubra una | Aparece el objeto y empieza sola la siguiente |
+| 5 | Cerrar (Tab, Esc o F) a medias y reabrir | Mismo contenido, sin duplicados; sigue por la misma casilla |
+| 6 | Cerrar, esperar y reabrir | No avanzó mientras estaba cerrado; el progreso de lo ya descubierto se conserva |
+| 7 | Clic derecho / doble toque en un objeto descubierto | Pasa a la mochila y sale de la caja; con mochila llena se queda en la caja |
+| 8 | Arrastrar, clic derecho o pasar el ratón por una casilla «?» | No se mueve, no se arrastra, sin ficha |
+| 9 | Recibir un golpe con el panel abierto | Se cierra; el contenido y el progreso siguen igual |
+| 10 | Pulsar WASD o rodar con el panel abierto | Se cierra al momento; un empujón o una animación no lo cierran |
+| 11 | Alejarte más de `Config.Saqueo.CierreDistancia` (64 px) | Se cierra |
+| 12 | Destruir o quitar la caja / el cuerpo con el panel abierto | Se cierra sin error |
+| 13 | Dejar un enemigo cerca con el panel abierto | Sigue moviéndose y puede atacar; el panel no pausa; disparar no hace nada |
+| 14 | Tab con el panel cerrado | Pausa como siempre; al cerrar, todo vuelve |
+| 15 | Tiendas, alijo (terminal y Tab), Mesa, médico, NPC en el Santuario | Igual que antes (abren con pausa y todo descubierto) |
+| 16 | Abrir parcialmente una caja, cruzar un portal, volver y abrirla | Mismo contenido y progreso; sin tirar otra vez |
+| 17 | Terminar la expedición (extraer o morir) y volver a salir | Cajas nuevas; nada de la run anterior |
+| 18 | Tocar el ruido con el panel buscando | Sube el medidor como «buscar» (`Config.Ruido.Buscar`) |
+| 19 | Táctil: con el panel abierto | No se puede mover con el joystick: cerrar con el botón de inventario (limitación conocida) |

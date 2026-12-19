@@ -374,3 +374,15 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Problema: rodar costaba 30 de energía siempre, también explorando y en el Santuario.
 - Cambio: `lsMovimiento` v2 con `coste(scene, cfg)`: `Rodar.Coste` solo en expedición con `Expedicion.Combate.Activo = 1` (la detección de siempre, `lsCombate`); si no, `Rodar.CosteFuera` (0). Gratis = rueda aunque no quede energía.
 - Sin cambiar: la espera de recuperación de energía se reinicia al rodar también fuera de combate (evento de Sprint); el bloque B (peso) multiplicará el coste en `coste()`.
+
+## Fase 70 (bloque A de la consolidación): búsqueda individual de botín, panel de saqueo sin pausa
+
+- Problema: abrir una caja o cuerpo hacía una espera con lupa de una sola cuenta atrás y abría el inventario, que pausa el mundo.
+- Causa técnica: `Sis_Inventario.abrir` siempre pone `EstadosGame.Pausa = 1`, `setTimeScale(0)`, vacía `menuMostrado` y hace zoom de cámara; el panel de lista de la caja era el mismo inventario.
+- Solución: `Sis_Contenedores` abre el panel con `lsInvUI.pedir.saqueo = {o}` (solo en expedición). `Sis_Inventario.abrir` con `saqueo` marca `UIAbierta` y vuelve antes de pausa, escala de tiempo y zoom; `cerrar` solo borra el contexto. Un único punto de decisión; Tab, tiendas, alijo y Santuario no pasan por ahí.
+- Búsqueda: cada objeto de `Cajas[Id].Contenido` sin descubrir lleva `Busqueda {Resto, Total}` (la crea `lsInv.preparaBusqueda` al tirar el botín). `lsInv.buscar(lista, dt)` descuenta del primero en orden Y, X; al llegar a 0 borra el campo (descubierto) y sigue el siguiente. Sin `Busqueda` = descubierto (cajas viejas, objetos del jugador). `meter` no apila sobre un objeto sin descubrir. El progreso vive en `Expedicion.Mapas.<Mapa>.Cajas[Id].Contenido`: sobrevive a portales y se borra al acabar la expedición.
+- Tiempo: `lsInv.tiempoSaqueo(id, cfg, campo)` = `(Base + (celdas-1)·PorCelda + Rareza·PorRareza + Valor·PorValor) × Categoria[cat]`, entre `Min` y `Max`; `Items.<Id>[campo]` manda. Búsqueda usa `Config.Saqueo.Revelar` / `TiempoBusqueda`; la recogida del suelo usa `Config.Saqueo.Recogida` / `TiempoRecogida` (mismo resultado que antes).
+- Cierre: Sis_Contenedores (antes de leer el resto) pone a cero disparo/recarga/armas y cierra por dirección o `Rodar`, `Rodar.Activo`, `Dano.Pendiente` o bajada de vida con la misma máxima, distancia > `Config.Saqueo.CierreDistancia`, objetivo perdido, muerte, pausa o F. Esc/Tab cierran como siempre.
+- `Contenedores.<Tipo>.Busqueda` (Caja 2,5, CajaArmas 4, CajaRica 6, Cuerpo 3, Almacen 0, Prueba 0): ya no se lee; se deja como dato inerte. Quedan también sin uso `Textos.Expedicion.Buscar/Buscando` y `Interaccion.Tipos.Buscando` (lo usa la recogida del suelo).
+- Limitación: con controles táctiles el joystick sigue desactivado con el panel abierto (`Sis_Input` lo trata como inventario); se cierra con el botón de inventario.
+- Sin probar en GDevelop: tabla fase 70 de `Docs/12`.

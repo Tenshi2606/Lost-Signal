@@ -255,7 +255,7 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 
 - **ADR-033 / S7 (fase 54):** panel de lista común dirigido por datos: `Config.UI.Lista` (tema) y `Config.UI.Paneles.<tipo> {Lib, Filas, Vacio}` (proveedor de filas por tipo). Un proveedor nuevo no toca Sis_Inventario. Panel de estadísticas (`lsStats.resumen`) sin punto de entrada: pendiente.
 
-## ADR-037 — Panel de saqueo sin pausa y búsqueda por objeto (aceptado, 19-dic-2026)
+## ADR-037 — Panel de saqueo sin pausa y búsqueda por objeto (aceptado, 19-dic-2026; implementado en la fase 70, pendiente de probar en GDevelop)
 - **Contexto:** abrir una caja o un cuerpo abre el inventario, que pausa el juego (escala de tiempo 0). Con pausa, revelar objetos uno a uno sería esperar sin riesgo.
 - **Decisión (del usuario):** en expedición el panel de saqueo no pausa el mundo. Se revela un objeto a la vez en orden de cuadrícula (`Busqueda` por objeto, progreso propio); al acabar uno empieza el siguiente; cerrar el panel para la búsqueda sin perder progreso; un desconocido no se recoge ni muestra su identidad. Se quita la cuenta atrás por caja (lupa). Tab y el Santuario siguen con pausa. Búsqueda ≠ recogida del suelo (comparten fórmula de tiempo, no estado).
 - **Consecuencias:** Sis_Inventario distingue panel de saqueo (sin pausa, cierra al moverte/rodar/recibir daño/alejarte) de inventario con pausa; Sis_Contenedores abre directamente; `Contenedores.<Tipo>.Busqueda` queda sin efecto. Detalle y política en `Docs/17` §A.

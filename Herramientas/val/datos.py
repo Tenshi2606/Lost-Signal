@@ -277,6 +277,19 @@ for k, m in MODS.items():
                 for a, o in val.items():
                     if a not in BASE: err(f"{w}: Stat.{a} no esta en Config.Jugador.Base")
                     if not set(o) <= {"Suma", "Mult"}: err(f"{w}: Stat.{a} solo admite Suma y Mult")
+SQ = D.get("Config", {}).get("Saqueo", {}) # fase 70: busqueda objeto a objeto
+for g_ in ("Recogida", "Revelar"):
+    c_ = SQ.get(g_) or {}
+    for k in ("Base", "PorCelda", "PorRareza", "Min", "Max"):
+        if not isinstance(c_.get(k), (int, float)) or c_[k] < 0: err(f"Config.Saqueo.{g_}.{k}: falta o es negativo")
+    if isinstance(c_.get("Min"), (int, float)) and isinstance(c_.get("Max"), (int, float)) and c_["Max"] and c_["Min"] > c_["Max"]: err(f"Config.Saqueo.{g_}: Min mayor que Max")
+if not isinstance(SQ.get("CierreDistancia"), (int, float)) or SQ["CierreDistancia"] <= 0: err("Config.Saqueo.CierreDistancia: falta o no es un numero > 0")
+for c_, f_ in ((SQ.get("Revelar") or {}).get("Categoria") or {}).items():
+    if c_ not in ORD: err(f"Config.Saqueo.Revelar.Categoria.{c_}: no esta en Config.Almacen.Orden")
+    if not isinstance(f_, (int, float)) or f_ <= 0: err(f"Config.Saqueo.Revelar.Categoria.{c_}: multiplicador > 0")
+for k, d in I.items():
+    if "TiempoBusqueda" in d and (not isinstance(d["TiempoBusqueda"], (int, float)) or d["TiempoBusqueda"] < 0): err(f"Items.{k}.TiempoBusqueda: numero >= 0")
+if "AyudaSaqueo" not in D["Textos"]["Inventario"]: err("Textos.Inventario.AyudaSaqueo: falta")
 for k, v in D.get("Vendedores", {}).items():
     if v.get("Modulos") and not MODS: err(f"Vendedores.{k}: Modulos = 1 pero no hay DatosGame.Modulos")
 for k, d in I.items():

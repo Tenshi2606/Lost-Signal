@@ -5,6 +5,7 @@ Base revisada: `main` en e1a2d82 (fase 68). Leyenda: **[H]** hecho comprobado en
 ## Diagnóstico por bloque
 
 ### A — Búsqueda individual de botín
+- **Estado (fase 70):** implementado y probado solo por simulación (`sim.js`); pendiente de probar en GDevelop (`Docs/12`, tabla fase 70). Ver `Docs/10`.
 - [H] Hoy hay **una cuenta atrás por caja/cuerpo** (`Contenedores.<Tipo>.Busqueda`: Caja 2,5 s, CajaArmas 4, CajaRica 6, Cuerpo 3) con lupa en el mundo; moverse, disparar o recibir daño la corta (el progreso se guarda en `Cajas[Id].Progreso`). Al acabar se abre el panel con **todo revelado**.
 - [H] El botín se tira una vez y vive en `Expedicion.Mapas.<Mapa>.Cajas[Id].Contenido` (lsMapa): sobrevive a portales, se borra al acabar la expedición. Santuario: se abre al momento.
 - [H] **Abrir el panel pausa el juego** (escala de tiempo 0, `EstadosGame.Pausa`). Con el panel abierto no puedes moverte ni recibir daño.

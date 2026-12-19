@@ -73,7 +73,7 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===18);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===19);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -130,8 +130,9 @@ inp('Atras',1); frame(hub,CONT,UI); frame(hub,CONT,UI);
 const cp=hub.createObject('Contenedor'); cp.getVariables().get('Tipo').setString('Prueba'); cp.setPosition(520,400);
 frame(hub,CONT,UI); assert(hub.lsInteraccion.props.some(x=>x.startsWith('Contenedor:')),'prompt caja');
 inp('Interactuar',1); frame(hub,CONT,UI);
-assert(hub.lsInvUI.abierto && hub.lsInvUI.otroTitulo==='Caja de prueba','abre la caja de prueba');
+assert(hub.lsInvUI.abierto && hub.lsInvUI.otroTitulo==='Caja de prueba','abre la caja de prueba'); assert(!hub.lsInvUI.saqueo && hub.svars.get('EstadosGame').getChild('Pausa').getAsNumber()===1 && hub.tm.scale===0,'Santuario: panel normal, con pausa (ADR-037 solo cambia las expediciones)');
 const cajaV=G('Perfil').getChild('Contenedores').getChild('Prueba_520_400').getChild('Contenido'); assert.equal(G('Perfil').getChild('Contenedores').getChild('Prueba_520_400').getChild('Tipo').getAsString(),'Prueba','caja del Santuario en el perfil'); const n0=cajaV.toJSObject().length; assert(n0>0,'loot generado');
+assert(!G('Perfil').getChild('Contenedores').getChild('Prueba_520_400').getChild('Contenido').toJSObject().some(e=>e.Busqueda),'Santuario: todo descubierto, sin busqueda');
 // clic derecho sobre el primer objeto de la caja (panel derecho 8x8: x=1280-40-320=920) -> mochila
 const primero=cajaV.toJSObject()[0]; const mochilaAntes=Lib.contar(G('Perfil').getChild('Mochila'),()=>true);
 hub.inputM.cx=920+primero.X*C+5; hub.inputM.cy=70+primero.Y*C+5; hub.inputM.right=true; frame(hub,CONT,UI); hub.inputM.right=false; frame(hub,CONT,UI);
@@ -307,13 +308,8 @@ assert.equal(E().ArmaActual.Reserva,1);
   assert.equal(st().Ruido,85); }
 // contenedor
 const c=map.createObject('Contenedor'); c.setPosition(510,400);
-frame(map,EXP,CONT,UI); assert(map.lsInteraccion.props.some(x=>x.startsWith('Contenedor:')&&/Buscar \(2\.5s\)/.test(x)),'hay que buscar');
-inp('Interactuar',1); frame(map,EXP,CONT,UI); assert(map.lsBusqueda && !map.lsInvUI.abierto,'buscando, sin abrir');
-for(let i=0;i<60;i++) frame(map,EXP,CONT,UI); assert(map.lsLupa && map.lsLupa.torus>0,'lupa'); assert(map.lsInteraccion.props.some(x=>x.startsWith('Buscando:')),'cuenta atras');
-const plB=map.getObjects('Player')[0]; plB.getVariables().get('Movimiento').getChild('EstaMoviendose').setNumber(1); frame(map,EXP,CONT,UI); plB.getVariables().get('Movimiento').getChild('EstaMoviendose').setNumber(0);
-assert(!map.lsBusqueda,'moverse corta la busqueda'); const progC=Object.values(E().Mapas.Gasolinera.Cajas)[0].Progreso; assert(progC>0.9&&progC<1.1,'progreso guardado '+progC);
-frame(map,EXP,CONT,UI); assert(map.lsInteraccion.props.some(x=>/Buscar \(1\.[45]s\)/.test(x)),'sigue donde lo dejo');
-inp('Interactuar',1); frame(map,EXP,CONT,UI); for(let i=0;i<100;i++) frame(map,EXP,CONT,UI);
+frame(map,EXP,CONT,UI); assert(map.lsInteraccion.props.some(x=>x.startsWith('Contenedor:')&&/Abrir contenedor/.test(x)),'F abre al momento: ya no hay busqueda previa');
+inp('Interactuar',1); frame(map,EXP,CONT,UI); assert(map.lsInvUI.abierto && map.lsInvUI.saqueo,'abre el panel de saqueo'); assert(!map.lsBusqueda && !map.lsLupa,'sin lupa ni cuenta atras en el mundo');
 assert(Object.keys(E().Mapas.Gasolinera.Cajas).length===1,'caja guardada en el estado del mapa'); assert(map.lsInvUI.abierto,'registrar abre el inventario'); assert.equal(map.lsInvUI.otroTipo.w,6); assert.equal(map.lsInvUI.otroTitulo,'Caja');
 const conten=c.getVariables().get('Contenido').toJSObject(); 
 // arma al suelo: arrastrar la pistola (Arma2) fuera de paneles
@@ -540,10 +536,86 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const cv=cs[0].getVariables(); assert.equal(cs[0].anim,'Vastago'); assert(cs[0].flip,'mira igual'); assert.equal(cv.get('TablaLoot').getAsString(),'Enemigo_Fuerte'); assert(/Restos de Vastago/.test(cv.get('Nombre').getAsString()));
   assert.equal(E().Mapas.Gasolinera.Cuerpos.length,1,'cuerpo apuntado en el mapa'); vg.deleteFromScene(); map.lsAviso=null;
   map.getObjects('Contenedor').forEach(o=>o.setPosition(9999,9999)); map.getObjects('ItemRecolectable').forEach(o=>o.setPosition(9999,9999));
-  frame(map,EXP,CONT,UI); assert(map.lsInteraccion.props.some(x=>x.startsWith('Contenedor:')&&x.includes('Restos de Vastago')&&/Buscar \(3\.0s\)/.test(x)),'se busca');
-  frame(map,EXP,CONT,UI); inp('Interactuar',1); frame(map,EXP,CONT,UI); for(let i=0;i<200;i++) frame(map,EXP,CONT,UI);
-  assert(map.lsInvUI.abierto && map.lsInvUI.otroTitulo.includes('Restos'),'abre el cuerpo'); const cid=cv.get('Id').getAsString(); assert.equal(E().Mapas.Gasolinera.Cajas[cid].Buscado,1);
+  frame(map,EXP,CONT,UI); assert(map.lsInteraccion.props.some(x=>x.startsWith('Contenedor:')&&x.includes('Restos de Vastago')&&/Abrir contenedor/.test(x)),'se abre al momento');
+  frame(map,EXP,CONT,UI); inp('Interactuar',1); frame(map,EXP,CONT,UI);
+  assert(map.lsInvUI.abierto && map.lsInvUI.saqueo && map.lsInvUI.otroTitulo.includes('Restos'),'abre el cuerpo (mismo panel de saqueo)'); const cid=cv.get('Id').getAsString(); assert.equal(E().Mapas.Gasolinera.Cajas[cid].Buscado,1);
   inp('Atras',1); frame(map,UI); frame(map,UI); cs[0].setPosition(9999,9999); }
+// ---------- Bloque A (fase 70, ADR-037): busqueda objeto a objeto en un panel de saqueo que no pausa el mundo ----------
+{ const LI=map.getGame().lsInv, pl=map.getObjects('Player')[0], pv=pl.getVariables(), est=map.svars.get('EstadosGame'), Cc=G('DatosGame').getChild('Config'), C=Cc.getChild('Inventario').getChild('Celda').getAsNumber();
+  const mochV=G('Expedicion').getChild('Mochila'), mochila0=mochV.toJSObject(), plPos=[pl.x,pl.y]; mochV.fromJSObject([]);
+  const ord=(a,b)=>a.Y-b.Y||a.X-b.X, cj=()=>E().Mapas.Gasolinera.Cajas.CajaA.Contenido, reveladas=()=>cj().filter(e=>!e.Busqueda).length;
+  // formula de tiempos: configurable y compartida con la recogida (que no cambia)
+  const R=Cc.getChild('Saqueo').getChild('Revelar').toJSObject(); assert.deepEqual(Object.keys(R).sort(),['Base','Categoria','Max','Min','PorCelda','PorRareza','PorValor']);
+  assert(Math.abs(LI.tiempoBusqueda('Municion_9mm')-0.804)<1e-9,'9mm: 0,8 + valor'); assert(Math.abs(LI.tiempoBusqueda('Arma_Pistola')-1.5625)<1e-9,'pistola: (0,8 + 1 celda x 0,25 + valor 0,2) x 1,25 armas'); assert.equal(LI.tiempoBusqueda('Arma_SKD9'),R.Max,'tope Max');
+  assert(LI.tiempoBusqueda('Municion_9mm')<LI.tiempoBusqueda('Arma_Pistola') && LI.tiempoBusqueda('Arma_Pistola')<LI.tiempoBusqueda('Arma_SKD9'),'lo pequeno y comun rapido; lo grande y valioso, mas');
+  { const RM=Cc.getChild('Saqueo').getChild('Recogida').getChild('Max'); RM.setNumber(REC0); assert.equal(LI.tiempoRecogida('Municion_9mm'),0.25); assert(Math.abs(LI.tiempoRecogida('Arma_Pistola')-0.31)<1e-9,'la recogida del suelo no cambia'); RM.setNumber(0); }
+  const IT=G('DatosGame').getChild('Items'); IT.getChild('Chatarra').getChild('TiempoBusqueda').setNumber(2.5); assert.equal(LI.tiempoBusqueda('Chatarra'),2.5,'Items.<Id>.TiempoBusqueda manda'); IT.getChild('Chatarra').removeChild('TiempoBusqueda');
+  // meter no apila sobre un objeto sin descubrir
+  { const v=G('Temporal').getChild('PruebaA'); v.fromJSObject([Object.assign(LI.nueva('Municion_9mm',10),{X:0,Y:0,Busqueda:{Resto:1,Total:1}})]); LI.meter(v,LI.nueva('Municion_9mm',5),{w:6,h:4}); const l=v.toJSObject(); assert.equal(l.length,2,'no se apila sobre lo oculto'); assert.equal(l[0].Cantidad,10); v.fromJSObject([]); }
+  // botin determinista: 9mm (0,0), pistola (1,0), chatarra (3,0)
+  const tirar0=LI.tirar; LI.tirar=()=>[LI.nueva('Municion_9mm',10),LI.nueva('Arma_Pistola',1),LI.nueva('Chatarra',3)];
+  const mkCaja=()=>{ const o=map.createObject('Contenedor'); o.getVariables().get('Tipo').setString('Caja'); o.getVariables().get('Id').setString('CajaA'); o.setPosition(plPos[0]+10,plPos[1]); return o; };
+  map.getObjects('Contenedor').forEach(o=>o.setPosition(9999,9999)); let cb=mkCaja();
+  const abre=()=>{ inp('Interactuar',1); frame(map,EXP,CONT,UI); };
+  frame(map,EXP,CONT,UI); const zb0=(map.lsInvUI||{}).zoomBase; abre(); LI.tirar=tirar0; const U1=map.lsInvUI;
+  // 1) abre al momento, sin pausar
+  assert(U1.abierto&&U1.saqueo,'panel de saqueo'); assert.equal(est.getChild('Pausa').getAsNumber(),0,'el mundo no se pausa'); assert.equal(map.tm.scale,1,'escala de tiempo intacta'); assert.equal(est.getChild('UIAbierta').getAsNumber(),1,'Esc no abre el menu de pausa'); assert.equal(U1.zoomBase,zb0,'abrir no toca la camara');
+  assert.equal(E().Mapas.Gasolinera.Cajas.CajaA.Buscado,1,'cuenta para el resumen');
+  assert.equal(cj().length,3); assert(cj().every(e=>e.Busqueda&&e.Busqueda.Resto===e.Busqueda.Total&&e.Busqueda.Total>0),'todo sin descubrir, cada uno con su tiempo');
+  const [a0,a1,a2]=cj().slice().sort(ord); assert.deepEqual([a0.ItemId,a1.ItemId,a2.ItemId],['Municion_9mm','Arma_Pistola','Chatarra'],'orden de cuadricula'); const T0=a0.Busqueda.Total,T1=a1.Busqueda.Total,T2=a2.Busqueda.Total;
+  assert(Math.abs(T0-LI.tiempoBusqueda('Municion_9mm'))<1e-9&&Math.abs(T1-LI.tiempoBusqueda('Arma_Pistola'))<1e-9,'tiempo por objeto');
+  const qs=()=>map.getObjects('UI_Inv_Texto').filter(o=>o.text==='?').length; assert.equal(qs(),3,'tres casillas con ?');
+  // 2) un objeto a la vez, en orden; el mundo (reloj real) es el que avanza
+  for(let i=0;i<20;i++) frame(map,EXP,CONT,UI); let c1=cj().slice().sort(ord);
+  assert(Math.abs(c1[0].Busqueda.Resto-(T0-0.32))<1e-6,'avanza el primero: '+c1[0].Busqueda.Resto); assert.equal(c1[1].Busqueda.Resto,T1,'el segundo espera'); assert.equal(c1[2].Busqueda.Resto,T2,'el tercero espera'); assert.equal(map.lsBuscando,true,'cuenta como Buscar para el ruido');
+  assert(map.getObjects('UI_Inv_Texto').some(o=>/^\d+s$/.test(o.text)),'segundos que faltan en la casilla activa');
+  for(let i=0;i<31;i++) frame(map,EXP,CONT,UI); c1=cj().slice().sort(ord);
+  assert(!c1[0].Busqueda,'el primero se descubre'); assert.equal(c1[1].Busqueda.Resto,T1,'y el siguiente empieza solo'); frame(map,EXP,CONT,UI); assert(Math.abs(cj().slice().sort(ord)[1].Busqueda.Resto-(T1-0.016))<1e-6,'el segundo ya avanza'); assert.equal(qs(),2);
+  // 3) un objeto sin descubrir no se arrastra, no se mueve, no se apila y no tiene ficha
+  const bx=1280-40-6*C, celda=e=>[bx+e.X*C+5,70+e.Y*C+5], oc=cj().slice().sort(ord)[2], [hx,hy]=celda(oc);
+  mouse(map,hx,hy,true); frame(map,EXP,CONT,UI); assert(!U1.drag,'no se arrastra'); mouse(map,hx,hy,false); frame(map,EXP,CONT,UI); assert(U1.tip.hidden,'sin ficha');
+  map.inputM.right=true; frame(map,EXP,CONT,UI); map.inputM.right=false; frame(map,EXP,CONT,UI); assert(cj().some(e=>e.uid===oc.uid&&e.Busqueda)&&!mochV.toJSObject().some(e=>e.uid===oc.uid),'clic derecho no lo mueve');
+  // 4) cerrar con Tab: se para y el progreso se conserva; reabrir = mismo contenido
+  inp('Inventario',1); frame(map,EXP,CONT,UI); assert(!U1.abierto&&!U1.saqueo,'Tab cierra'); assert.equal(est.getChild('Pausa').getAsNumber(),0); assert.equal(map.tm.scale,1);
+  const antes=JSON.stringify(cj()); for(let i=0;i<10;i++) frame(map,EXP,CONT,UI); assert.equal(JSON.stringify(cj()),antes,'cerrado no avanza ni cambia'); assert.equal(est.getChild('UIAbierta').getAsNumber(),0,'control normal');
+  abre(); assert(U1.abierto&&U1.saqueo); assert.equal(JSON.stringify(cj()),antes,'reabrir: sin duplicados y con el progreso'); frame(map,EXP,CONT,UI);
+  { const r=cj().slice().sort(ord)[1].Busqueda.Resto; const r0=JSON.parse(antes).find(e=>e.uid===cj().slice().sort(ord)[1].uid).Busqueda.Resto; assert(r<r0&&r0-r<0.05,'sigue por el mismo objeto'); }
+  // 5) sin combate con el panel abierto
+  ['Disparo','DisparoSoltar','Recargar','Arma1','Arma2'].forEach(k=>{ inp(k,1); frame(map,EXP,CONT,UI); assert.equal(G('Input').getChild(k).getAsNumber(),0,'apagado: '+k); }); assert(U1.abierto,'no se cierra por pulsar disparo');
+  // 6) inventario lleno: lo descubierto se queda en la caja (nada se pierde ni duplica)
+  const [gw,gh]=(g=>[g.w,g.h])(LI.grid('Mochila')), llena=[]; for(let y=0;y<gh;y++) for(let x=0;x<gw;x++) llena.push(Object.assign(LI.nueva('Compensador',1),{X:x,Y:y})); mochV.fromJSObject(llena);
+  const n9=cj().find(e=>e.ItemId==='Municion_9mm'); map.inputM.cx=celda(n9)[0]; map.inputM.cy=celda(n9)[1]; map.inputM.right=true; frame(map,EXP,CONT,UI); map.inputM.right=false; frame(map,EXP,CONT,UI);
+  assert(cj().some(e=>e.uid===n9.uid&&e.Cantidad===10)&&mochV.toJSObject().length===gw*gh,'mochila llena: se queda en la caja');
+  // 7) recoger lo descubierto: sale de la caja
+  mochV.fromJSObject([]); map.inputM.right=true; frame(map,EXP,CONT,UI); map.inputM.right=false; frame(map,EXP,CONT,UI);
+  assert(!cj().some(e=>e.uid===n9.uid),'recogido: sale del contenido'); assert.equal(LI.contar(mochV,e=>e.ItemId==='Municion_9mm'),10,'y entra en la mochila'); assert.equal(cj().length,2); assert(cj().every(e=>e.Busqueda),'los demas siguen sin descubrir');
+  // 8) cierre automatico por causa; sin falsos cierres
+  const cierra=(nombre,prep,deshaz)=>{ if(!U1.abierto){ frame(map,EXP,CONT,UI); abre(); } frame(map,EXP,CONT,UI); const a=JSON.stringify(cj()); prep(); frame(map,EXP,CONT,UI); assert(!U1.abierto&&!U1.saqueo,'cierra: '+nombre); assert.equal(JSON.stringify(cj()),a,nombre+': conserva contenido y progreso'); assert.equal(est.getChild('Pausa').getAsNumber(),0); assert.equal(map.tm.scale,1); if(deshaz) deshaz(); frame(map,EXP,CONT,UI); assert.equal(est.getChild('UIAbierta').getAsNumber(),0,nombre+': recupera el control'); };
+  cierra('movimiento',()=>inp('Derecha',1),()=>inp('Derecha',0));
+  cierra('rodar (tecla)',()=>inp('Rodar',1),()=>inp('Rodar',0));
+  cierra('rodando',()=>pv.get('Rodar').getChild('Activo').setNumber(1),()=>pv.get('Rodar').getChild('Activo').setNumber(0));
+  cierra('dano de un golpe',()=>pv.get('Dano').getChild('Pendiente').setNumber(5),()=>pv.get('Dano').getChild('Pendiente').setNumber(0));
+  pv.get('Vida').getChild('Actual').setNumber(100); pv.get('Vida').getChild('Maxima').setNumber(100);
+  cierra('dano continuo (vida baja con la misma maxima)',()=>pv.get('Vida').getChild('Actual').setNumber(97));
+  cierra('alejarte',()=>pl.setPosition(plPos[0]+200,plPos[1]),()=>pl.setPosition(plPos[0],plPos[1]));
+  { frame(map,EXP,CONT,UI); abre(); const a=JSON.stringify(cj()); est.getChild('Muerte').setNumber(1); frame(map,CONT,UI); est.getChild('Muerte').setNumber(0); assert(!U1.abierto&&!U1.saqueo,'cierra: muerte (sin Sis_Expedicion, que cerraria la run)'); assert.equal(JSON.stringify(cj()),a); }
+  cierra('F',()=>inp('Interactuar',1));
+  cierra('objetivo destruido',()=>cb.deleteFromScene(),()=>{ cb=mkCaja(); });
+  // sin falsos cierres: empuje (EstaMoviendose sin tecla), pequeno desplazamiento, cambio de pieza (baja la maxima y la vida) y vida que sube
+  frame(map,EXP,CONT,UI); abre(); frame(map,EXP,CONT,UI); assert(U1.abierto,'tras abrir'); pv.get('Movimiento').getChild('EstaMoviendose').setNumber(1); frame(map,EXP,CONT,UI); assert(U1.abierto,'empuje sin tecla'); pl.setPosition(plPos[0]+12,plPos[1]); frame(map,EXP,CONT,UI); assert(U1.abierto,'12 px'); pv.get('Vida').getChild('Maxima').setNumber(80); pv.get('Vida').getChild('Actual').setNumber(80); frame(map,EXP,CONT,UI); assert(U1.abierto,'cambio de maxima'); frame(map,EXP,CONT,UI);
+  pv.get('Vida').getChild('Actual').setNumber(90); frame(map,EXP,CONT,UI); assert(U1.abierto,'curacion'); pv.get('Movimiento').getChild('EstaMoviendose').setNumber(0); pl.setPosition(plPos[0],plPos[1]);
+  // 9) otra escena / portal: el contenido y el progreso viven en Expedicion y la caja no se vuelve a tirar
+  inp('Inventario',1); frame(map,EXP,CONT,UI); const snapCaja=JSON.stringify(cj()); cb.deleteFromScene(); cb=mkCaja(); frame(map,EXP,CONT,UI); LI.tirar=()=>{ throw new Error('no debe volver a tirar'); }; abre(); LI.tirar=tirar0;
+  assert(U1.abierto&&U1.saqueo); assert.equal(JSON.stringify(cj()),snapCaja,'misma caja, mismo contenido y progreso'); inp('Inventario',1); frame(map,EXP,CONT,UI);
+  // 10) cajas antiguas (sin Busqueda) = reveladas; lo que mete el jugador tambien
+  G('Expedicion').getChild('Mapas').getChild('Gasolinera').getChild('Cajas').getChild('Vieja').fromJSObject({Tipo:'Caja',Buscado:1,Progreso:2,Contenido:[Object.assign(LI.nueva('Cinta',1),{X:0,Y:0})]});
+  const cv=map.createObject('Contenedor'); cv.getVariables().get('Tipo').setString('Caja'); cv.getVariables().get('Id').setString('Vieja'); cv.setPosition(plPos[0]+5,plPos[1]); cb.setPosition(9999,9999); frame(map,EXP,CONT,UI); frame(map,EXP,CONT,UI); abre();
+  assert(U1.abierto&&U1.saqueo&&U1.otroTitulo==='Caja'); map.lsBuscando=true; frame(map,EXP,CONT,UI); assert.equal(map.lsBuscando,false,'nada que buscar'); assert.equal(qs(),0); assert(!E().Mapas.Gasolinera.Cajas.Vieja.Contenido[0].Busqueda); inp('Inventario',1); frame(map,EXP,CONT,UI); cv.deleteFromScene();
+  // 11) tiempo 0 = descubierto al tirar
+  IT.getChild('Chatarra').getChild('TiempoBusqueda').setNumber(0); { const v=G('Temporal').getChild('PruebaA'); v.fromJSObject([Object.assign(LI.nueva('Chatarra',1),{X:0,Y:0}),Object.assign(LI.nueva('Cinta',1),{X:1,Y:0})]); LI.preparaBusqueda(v); const l=v.toJSObject(); assert(!l[0].Busqueda&&l[1].Busqueda,'TiempoBusqueda 0: ya descubierto'); v.fromJSObject([]); } IT.getChild('Chatarra').removeChild('TiempoBusqueda');
+  // 12) Tab sigue siendo el inventario de siempre: pausa y vuelve
+  inp('Inventario',1); frame(map,EXP,CONT,UI); assert(U1.abierto&&!U1.saqueo,'Tab: inventario normal'); assert.equal(est.getChild('Pausa').getAsNumber(),1,'Tab pausa'); assert.equal(map.tm.scale,0); inp('Inventario',1); frame(map,EXP,CONT,UI); assert(!U1.abierto); assert.equal(est.getChild('Pausa').getAsNumber(),0); assert.equal(map.tm.scale,1);
+  frame(map,EXP,CONT,UI); cb.deleteFromScene(); delete E; mochV.fromJSObject(mochila0); pl.setPosition(plPos[0],plPos[1]); delete G('Expedicion').getChild('Mapas').getChild('Gasolinera').getChild('Cajas').x; }
 // ---------- Jefes: tirada por % al entrar al mapa, fases por vida, botin propio, no reaparece muerto ----------
 { const JEF=codeHas('// Jefes (Sis_Expedicion)'), LOOT=codeHas('// Cuerpos: cada enemigo'); const M=()=>E().Mapas.Gasolinera;
   const r0=Math.random; Math.random=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); Math.random=r0;
