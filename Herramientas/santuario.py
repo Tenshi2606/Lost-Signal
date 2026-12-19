@@ -55,7 +55,7 @@ for c, r in [(13, 31), (35, 38), (22, 41), (27, 41), (14, 18), (24, 16), (29, 20
 TILE_HIT_COL = sorted({8, 17, 21, 42, 43, 46, 58, 59, 62, 71, 87})
 JUGADOR = (26, 36)
 TV = (25, 7)                                          # 96x96 (3x3 tiles)
-CAJAS = [("Prueba_1", 15, 11), ("Prueba_2", 15, 13)]   # Id (Tipo Almacen); las dos cajas se retiran en S3b
+CAJAS = [("Prueba_1", 15, 11)]   # terminal del almacen (Contenedor Tipo Almacen = el alijo de Tab); fase 57: una sola
 VENDEDORES = [("Encargado", 28, 12), ("Chatarrero", 34, 13), ("Armero", 37, 13), ("Mecanico", 15, 25), ("Ingeniero", 35, 22)]
 MESAS = [("Fabricador", 13, 20), ("Taller", 17, 20)]    # 48x48
 def libre(c, r): return 0 <= c < W and 0 <= r < H and col[r][c] == -1
