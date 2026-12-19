@@ -1,300 +1,268 @@
-# 16 — Propuesta: Santuario, almacén, fabricación, expediciones y estadísticas del jugador
+# 16 — Plan técnico: Santuario, almacén, fabricación, expediciones y estadísticas del jugador
 
-> **Estado: PROPUESTA para revisión (19-dic-2026). No se ha cambiado el juego, ni el JSON, ni JS.** No sustituye a `CLAUDE.md`, `Docs/08` (roadmap técnico) ni `Docs/14` (alcance alfa). Si se aprueba, se pasa a ADR y se actualiza `Docs/08`.
-> Etiquetas: **[H]** hecho comprobado en el repo · **[Hip]** hipótesis · **[NV]** no verificable estáticamente (hay que probar en GDevelop).
-> Principio rector: **un solo estado, un solo inventario, contenido = datos.** Todo lo nuevo reutiliza `lsInv`, `lsComercio`, `lsProgreso`, `lsMapa`, `lsRobot` y el panel de lista del inventario.
+> **Estado: decisiones D1–D12 resueltas por el usuario (19-dic-2026). Plan técnico definitivo pendiente de aprobación. Nada implementado: el JSON y el gameplay no cambian en este documento.**
+> No sustituye a `CLAUDE.md`, `Docs/08` (roadmap técnico) ni `Docs/14` (alcance alfa). Al aprobarse: las ADR de §B pasan a `Docs/07` y los bloques de §E a `Docs/08` (bloque S0).
+> Etiquetas: **[H]** hecho comprobado en el repo · **[Hip]** hipótesis · **[NV]** no verificable estáticamente (probar en GDevelop).
+> Principio: **un solo estado, un solo inventario, contenido = datos.** Se reutiliza `lsInv`, `lsComercio`, `lsProgreso`, `lsMapa`, `lsRobot` y el panel de lista del inventario.
 
 ---
 
-## 0. Qué hay hoy (resumen de la inspección)
+## A. Decisiones consolidadas
 
-- **Santuario** `Base_Hub` [H]: 5 `Vendedor` (Armero, Chatarrero, Encargado, Ingeniero, Mecánico), 2 `Contenedor` (cajas), 1 `MesaTrabajo` (`Fabricador`), selector de mapa por UI propia (`TV_MapaSelector`, `UI_Mapa_*`, 8 usos de `Hub.Mapas`).
-- **Alijo** [H]: una lista `Perfil.Alijo` dibujada como cuadrícula 10×12 (`Config.Inventario.Alijo`); `Tab` abre el inventario con Equipo + Mochila + Alijo (en el Santuario). Las cajas del Santuario son aparte (`Perfil.Contenedores[Id]`). Una cuadrícula por lista: `lsInv.grid(...)`.
-- **Mejoras permanentes** [H] (`Docs/14`, `lsProgreso`): son objetos `Tipo:"mejora"` con `Efecto {AlijoFilas|Descuento|ExtraccionRapida}`, se compran al Ingeniero, persisten en `Perfil.Progreso.Mejoras {ItemId:1}`. Sin niveles ni estado: o la tienes o no. Desbloqueo por `Mapas.<Id>.Requiere` y `Vende[].Requiere`.
-- **Fabricación** [H] (`lsComercio` v4): `DatosGame.Recetas.<Id> {Resultado, Cantidad, Coste{ItemId|Creditos}, Banco}` + `DatosGame.Mesas.<Id>`; fabricar es inmediato, gasta alijo y luego mochila, resultado a mochila o alijo. Hay 6 recetas, **sin categorías, sin `Requiere` implementado en recetas** (el campo está en el contrato de `Docs/14` pero la receta de ejemplo no lo usa) [Hip: comprobar en `lsComercio.receta`].
-- **Reparación** [H]: solo objetos `Tipo:"reparacion"` (curan integridad del robot en la expedición) y chalecos con `DurabilidadMax` que se reparan solos en el Santuario. **No hay durabilidad de armas ni de otras piezas** y `Docs/14` la deja fuera de la alfa.
-- **Estadísticas del jugador** [H]: `lsRobot.modulos/mod/resumen` suma `Mod` de piezas y complementos (Integridad, Protección, Velocidad×, Resist, Arma). Los valores base viven **dispersos en variables del objeto `Player`**: `Movimiento` (VelocidadBase 160, MultiplicadorSigilo 0.5), `Sprint` (Mult 1.6, StaminaMax 100, Drenaje 20, Regen 20, RegenDelay 1.2, UmbralRecuperacion 25), `Vida`, `Stats`; y en `DatosGame.Supervivencia`.
-- **Movimiento** [H]: caminar, correr (LShift, **consume stamina siempre**), paso lento/sigilo (`c`, `Input.Sigilo`, ruido 10), apuntar y disparar. **No existe** rodar ni agacharse (no hay `Input.Rodar/Agachar`, ni animaciones asociadas verificadas [NV]).
-- **Combate/ruido** [H]: ruido único `Player.Ruido.Nivel` (`ruido.js`, `Config.Ruido`), IA con estados `guardia → persigue → busca → vuelve` (`Enemys.IA.Estado`), `Mapa.Combate.Ruido`. **No existe "estado de combate del jugador"**: solo la IA sabe si te persigue. El campo `Encombate` del enemigo es un resto sin uso claro [Hip].
-- **Mapas** [H]: `DatosGame.Mapas.<Id>` = `{Escena, Extraccion.Tiempo, Jefes[], Requiere[], Transicion}`; sin nombre largo, descripción, imagen ni peligro. El contenido real (enemigos, cajas, zonas, extracciones, portales) vive como **instancias en la escena** y en `DatosGame.Encuentros/Contenedores/TablasLoot/Enemigos`. Los portales ya enlazan mapas entre sí (`Portal.Destino`).
+| # | Decisión aprobada | Consecuencia principal |
+|---|---|---|
+| D1 | Los módulos **sustituyen** a las mejoras sueltas; `lsProgreso` queda como fachada de compatibilidad | §C.1: las `Mejora_*` dejan de venderse pero siguen definidas; partidas y `Requiere` antiguos siguen funcionando |
+| D2 | Máximo de niveles por datos; catálogo inicial de 1–3 | `Modulos.<Id>.Niveles` = lista; sin tope en código |
+| D3 | Una cuadrícula de almacén con cupos por categoría | `Perfil.Alijo` no cambia de formato |
+| D4 | General = capacidad restante | `cupo(General) = total − Σ cupo(otras)` |
+| D5 | Las 2 cajas del Santuario dejan de ser almacenes; su contenido pasa al almacén central sin pérdida | migración idempotente (§C.3); las instancias se quitan **en un PR posterior**, tras verificar |
+| D6 | La munición pertenece a la categoría **Armas** de fabricación | solo afecta a `Recetas.<Id>.Categoria`; en el almacén Munición sigue siendo categoría propia |
+| D7 | Reparación de chalecos = servicio de pago del Mecánico | se retira la reparación automática del Santuario (§C.5) |
+| D8 | Agacharse y sigilo son **una sola postura** | la postura es el "paso lento" actual (`Input.Sigilo`, tecla `c`); sin entrada nueva |
+| D9 | Rodar sin invulnerabilidad; configurable | `Config.Jugador.RodarInmune = 0` |
+| D10 | Índice de mapas generado desde el JSON y validado | script + `val/mapa.py` falla si está desactualizado |
+| D11 | Espacio = rodar; C = agacharse | `ConfigGame.Input.Rodar = "Space"` (hoy libre [H]); C ya es la tecla de sigilo [H] |
+| D12 | Efectos temporales en `lsStats` después de S1 | entran con S2 (§C.6: el factor "tratando" se queda donde está en S1) |
+
+---
+
+## B. ADR necesarias (se redactan en `Docs/07` en S0, estado *propuesta* → aprobación)
+
+| ADR | Tema | Cubre | Bloque |
+|---|---|---|---|
+| **ADR-030** | `lsStats`: cálculo central de atributos por capas y contrato de proveedores | D12, condición 3 y 4 | S1 |
+| **ADR-031** | Almacén único con cupos por categoría y migración de las cajas del Santuario | D3, D4, D5, condición 2 | S3 |
+| **ADR-032** | Módulos del Santuario con niveles; sustituyen a las mejoras; `lsProgreso` como fachada | D1, D2 | S4 |
+| **ADR-033** | Servicios del Santuario por datos (reparación de pago, panel común) | D7, §7 | S5 / S7 |
+| **ADR-034** | Índice de mapas generado (amplía ADR-021: tras editar un mapa en GDevelop hay que regenerar) | D10 | S6 |
+| **ADR-035** | Movimiento: postura agachado = sigilo, rodar con el pipeline de colisión propio, estado de combate | D8, D9, D11, condición 5 | S2 |
+
+Sin ADR (rutina): categorías de recetas, nuevos textos, catálogo de módulos y balance.
+
+---
+
+## C. Consecuencias sobre los sistemas actuales (revisión obligatoria antes de implementar)
+
+### C.1 Mejoras → módulos (D1)
+- **Hoy [H]:** `Perfil.Progreso.Mejoras {ItemId:1}`; requisitos por id de mejora en `Mapas.Mina.Requiere` (`Mejora_AccesoMina`), `Vende[].Requiere` (`Mejora_LicenciaArmero`), `Misiones.Mis_Mina.Requiere` y el contrato de `Recetas.Requiere`. Efectos `AlijoFilas`, `Descuento`, `ExtraccionRapida` leídos por `lsProgreso.valor/filasAlijo/descuento/extraccionRapida`.
+- **Plan:** cada nivel de módulo declara qué mejora antigua sustituye: `Niveles[n].Sustituye: ["Mejora_Alijo1"]`.
+  - Carga: `nivel(mod) = max(nivel guardado, nivel que sustituye a una mejora poseída)` → idempotente (es un `max`), no borra `Perfil.Progreso.Mejoras`.
+  - `lsProgreso.tiene(id)`: acepta un id de mejora antigua (verdadero si la posee **o** si un módulo instalado la sustituye) o `"Modulo:Nivel"`. Así `Requiere` antiguos y nuevos conviven sin tocar datos de mapas, ventas ni misiones.
+  - **Efectos solo desde módulos**: `lsProgreso.valor(efecto)` suma los `Efectos` de los niveles instalados y **deja de sumar** los de las mejoras (si no, Alijo I contaría dos veces). La mejora poseída aporta solo a través del nivel que la sustituye.
+  - El Ingeniero deja de vender `Mejora_*` (se quitan de `Vende`); los `Items` se conservan (los referencian partidas guardadas).
+- **Riesgo:** doble conteo o pérdida de un efecto ya comprado → prueba en `sim.js`: perfil con las 6 mejoras antiguas da los mismos valores de efecto antes y después.
+
+### C.2 `lsModulos` debe existir en todos los mapas
+- Los efectos `Stat` del Reactor se aplican **en la expedición**. `Sis_Comercio` solo está en el Santuario [H], así que `lsModulos` se crea en **`Sis_Objetos`** (presente en todas las escenas [H], ya crea `lsInv`/`lsProgreso`/`lsMisiones`). La compra y el panel sí viven en `Sis_Comercio`.
+
+### C.3 Migración de las cajas del Santuario (D5, condición 2)
+- **Hoy [H]:** 2 instancias `Contenedor` en `Base_Hub` (`Id` `Prueba_1`, `Prueba_2`, `Tipo` `Prueba`) persistidas en `Perfil.Contenedores[Id]` y cargadas en `Sis_Guardado_Carga`. Política existente: lo que no cabe → `Perfil.Excedente` (se guarda y se reintenta en cada carga) [H].
+- **Algoritmo** (en `carga_aplicar`, al cargar el Santuario, tras cargar alijo y excedente):
+  1. Si `Perfil.Migraciones.CajasSantuario == 1` → nada.
+  2. Para cada id de `DatosGame.Config.Almacen.MigrarCajas` (`["Prueba_1","Prueba_2"]`): sobre **copias** JS, mover cada entrada con `lsInv.meter(Alijo, e)` **sin aplicar cupos** (la migración nunca rechaza); el resto (`r > 0`) va a la copia de `Excedente`. Se conservan `uid` y `Estado`.
+  3. **Comprobación:** unidades por `ItemId` antes (alijo + excedente + cajas) == después (alijo + excedente). Si no cuadra: no se escribe nada, se registra en consola y se reintenta en la próxima carga.
+  4. Si cuadra: se escriben alijo y excedente, se vacían las cajas y se pone `Migraciones.CajasSantuario = 1`.
+- **Idempotente:** con la marca, no hace nada; sin la marca y con cajas vacías, tampoco. Como solo `Sis_Guardado` escribe el disco (a petición), si el juego se cierra antes de guardar, el guardado viejo conserva las cajas y la migración se repite entera.
+- **Las instancias no se borran en S3.** En S3 dejan de abrirse como almacén (si se interactúa, abren el almacén central). Se quitan del mapa y de `Perfil.Contenedores` en **S3b**, tras confirmar en GDevelop con un guardado real que todo llegó.
+- `Contenedores.Prueba` y `TablasLoot.Prueba` se revisan en S3b (mapear referencias antes de borrar, regla 4 de `CLAUDE.md`).
+
+### C.4 Cupos del almacén (D3, D4)
+- Total de celdas = `Alijo.Ancho × (Alijo.Alto + filas de módulos)`. Categoría de un objeto = `Config.Almacen.Categorias` por `Tipo` (+ `Items.<Id>.Categoria` opcional para excepciones). Categorías: Armas, Municion, Medicina, Materiales, General.
+- Entra un objeto si `usado(cat) + Ancho×Alto ≤ cupo(cat)`. `cupo(General) = total − Σ cupo(otras)`. No hay desbordamiento entre categorías.
+- **Una sola comprobación** `lsInv.admite(lista, item)` usada por `lsInv.meter` (con lista Alijo) **y** por el soltar con ratón de `Sis_Inventario` (si no, el arrastre se salta los cupos).
+- Lo que ya excede un cupo se queda (solo se bloquean entradas). La fabricación y las recompensas que no caben por cupo van a `Excedente` (existente).
+- `val/datos.py`: falla si `Σ cupos base > total base`.
+- **Riesgo:** `Config.Progreso.AlijoFilasMax = 3` existe por el tamaño de pantalla [H]: los cupos crecen, pero el total visible está limitado. Si hace falta más, es una decisión de UI (scroll) fuera de este plan.
+
+### C.5 Reparación de pago (D7)
+- **Hoy [H]:** `salud.js` repara al máximo el chaleco **equipado** al estar en el Santuario (`if (A && A.dur < A.max) … setNumber(A.max)`).
+- **Plan:** quitar esa línea; el Mecánico añade a su lista filas "Reparar <chaleco>" para cada pieza con `DurabilidadMax` dañada (equipada, mochila o alijo). Precio `ceil((max − dur) × Config.Reparacion.CreditosPorPunto)` + material opcional (`Config.Reparacion.Material`). Las filas se añaden a la tienda existente (sin pestañas ni panel nuevo).
+- **Consecuencia jugable:** un chaleco gastado ya no se repara gratis; actualizar `Docs/12` fila 4.
+- Sin durabilidad de armas (fuera de alcance).
+
+### C.6 Estadísticas: comportamiento actual que S1 debe reproducir exactamente (condición 4)
+- **Hoy [H]:**
+  - `salud.js`: `VelocidadActual = VelocidadBase(160) × (chaleco.Velocidad o 1) × lsRobot.modulos(raiz).vel × (Curacion.Usando ? FactorMovTratando : 1)`.
+  - Eventos de `Sis_Jugador_Control`: velocidad final = `VelocidadActual × MultiplicadorVelocidad` (1; 1,6 corriendo; 0,5 en sigilo), con `Aceleracion 15`, `Friccion 12`, `Tasa 15`; movimiento con `SetX/SetY` y `SeparateFromObjects` contra `Colisiones`, `Solidos` y `Enemys`.
+  - Stamina: máx 100, drena 20/s corriendo (siempre), regenera 20/s tras 1,2 s, se bloquea al agotarse hasta 25.
+  - Ninguna escena sobrescribe variables del `Player` en su instancia [H].
+- **S1:** esos números pasan a `DatosGame.Config.Jugador.Base` con **los mismos valores**; `lsStats` los calcula y escribe en las mismas variables del `Player` (espejo). Los eventos de movimiento y stamina **no cambian**. `FactorMovTratando` sigue aplicándose en `salud.js` en S1 (D12) y pasa a la capa temporal en S2.
+
+### C.7 Rodar y agacharse (D8, D9, D11, condición 5)
+- **Agacharse = sigilo actual** [H]: `Input.Sigilo` (C) pone `Movimiento.Sigilo = 1` y multiplicador 0,5; ruido `Config.Ruido.Sigilo` 10. S2 solo lo pasa por `lsStats` (`FactorAgachado`) y añade que mientras rueda o corre no se puede agachar (ya existe "correr cancela sigilo" [H]). Sin cambio de visión enemiga (no pedido). Sin sprite nuevo.
+- **Rodar** usa el **mismo pipeline de movimiento** (no un Tween): durante `RodarDuracion`, `Movimiento.VelocidadX/Y = dirección × RodarVelocidad` y se aplican los mismos `SetX/SetY` + `SeparateFromObjects` (Colisiones, Solidos, Enemys).
+  - Dirección: la de movimiento; quieto → hacia `Input.ApuntarX/Y`.
+  - **Túnel:** a `minFPS 20`, el paso por fotograma es `RodarVelocidad / 20`; debe ser < 32 px (celda de colisión) → `RodarVelocidad ≤ 600`. `val/datos.py` lo comprueba [Hip: el grosor mínimo de muro es 32 px; verificar en los mapas].
+  - **Estado** `Player.Rodar {Activo, Tiempo, Recuperacion}`. Bloquea: disparar, recargar, cambiar de arma, interactuar, usar uso rápido, correr y agacharse. Cancela un tratamiento en curso sin gastarlo (patrón actual de "cortar no gasta" [H]). No se puede iniciar con energía < `CosteRodar`, en recuperación, con el inventario abierto (pausa) o muerto.
+  - Sin invulnerabilidad (`RodarInmune = 0`); si se activa, el daño pendiente se descarta en `supervivencia.js` mientras `Rodar.Activo` (único punto de entrada de daño [H]).
+  - Animación: se reutiliza la de correr o la actual [NV]; una animación propia es arte del usuario, no requisito.
+  - Táctil: botón `Rodar` en `Config.Tactil.Botones` (regla de entrada existente).
+- **Validación real en GDevelop obligatoria** (§F, S2): esquinas, pasillos de 1 celda, contra enemigos, a 20 FPS forzados.
+
+### C.8 Centro de expediciones (D10)
+- **Hoy [H]:** selector con `Hub.Mapas` (8 usos), `UI_Mapa_Imagen`, `UI_Mapa_Nombre/Estado`, botones; `Mapas.<Id>` sin descripción ni peligro. El motor no puede leer instancias de una escena no cargada [Hip, NV].
+- **Plan:** `Herramientas/indice_mapas.py` lee el JSON (GDevelop cerrado) y escribe `DatosGame.Mapas.<Id>.Ficha` = `{Enemigos[], Jefes[], Botin[], Zonas[], Extracciones[], Portales[], Firma}`; `Firma` = hash de las instancias relevantes. `val/mapa.py` recalcula la firma y **falla** si no coincide. Presentación nueva (no derivable) en `Mapas.<Id>`: `Peligro`, `Imagen`; `Nombre`/`Descripcion` en `DatosGame.Textos.Mapas.<Id>` (traducibles).
+- **Consecuencia de flujo (ADR-034):** tras editar un mapa en GDevelop hay que cerrar el editor y ejecutar el script; los validadores lo recuerdan.
 
 ---
 
 ## 1. Diseño funcional del Santuario
 
-El Santuario deja de ser "una sala con NPC" y pasa a ser **cinco áreas fijas** del mismo `Base_Hub`, cada una con un punto de interacción físico que abre **la misma interfaz de lista** (§7):
+Cinco áreas fijas en `Base_Hub`, cada una con un punto físico que abre **el mismo panel de lista** (§7):
 
-| Área | Qué contiene | Punto físico | Ya existe |
+| Área | Contenido | Punto físico | Hoy |
 |---|---|---|---|
-| Almacenamiento | Almacén central (§2) | Terminal/cofre `Almacen` (sustituye a las 2 cajas `Contenedor` del Santuario) + `Tab` | Parcial: alijo + 2 cajas |
-| Fabricación y mantenimiento | Mesas por categoría (§3), reparación de piezas | `MesaTrabajo` (Fabricador, Taller, Laboratorio) + Mecánico | Parcial: 1 mesa, 6 recetas |
-| Módulos y mejoras | Instalaciones compradas (§4) | Terminal de ingeniería (el Ingeniero, o `TerminalModulos`) | Parcial: mejoras sueltas |
-| NPCs y servicios | Vendedores, Encargado (misiones), Mecánico | `Vendedor` | Sí |
-| Centro de expediciones | Selector de mapa + preparación (§5) | `TV_MapaSelector` | Parcial |
+| Almacenamiento | almacén central (§2) | terminal `TerminalAlmacen` + `Tab` | alijo + 2 cajas |
+| Fabricación y mantenimiento | mesas por estación (§3), reparación (Mecánico) | `MesaTrabajo` con `Id` | 1 mesa |
+| Módulos y mejoras | instalaciones (§4) | Ingeniero | mejoras sueltas |
+| NPCs y servicios | vendedores, Encargado, Mecánico | `Vendedor` | sí |
+| Centro de expediciones | selección y preparación (§5) | `TV_MapaSelector` | selector simple |
 
-**Regla de lugar:** acciones de gestión (fabricar, comprar módulo, mover del almacén a otra categoría, reparar chalecos) solo en el Santuario. Durante la expedición el almacén no es accesible (como hoy).
+Gestión (fabricar, módulos, reparar, cupos) **solo en el Santuario**. Cada módulo instalado se ve en su posición fija: instancia `ModuloSlot` con `Id` = slot, visible si su nivel ≥ 1 (mismo patrón que `Vendedor.Id` / `MesaTrabajo.Id`). Sin construcción ni colocación manual; no se tocan los sprites del robot.
 
-**Progresión visible:** cada módulo instalado aparece en su posición fija (sprite del propio módulo; **no** se tocan sprites del robot). Posición fija = instancia `ModuloSlot` en `Base_Hub` con variable `Id`; la instancia se muestra/oculta según `Perfil.Santuario.Modulos.<Id>.Nivel` (patrón ya usado con `Vendedor.Id` y `MesaTrabajo.Id`; sin colocación manual, sin construcción libre).
+## 2. Almacén
+Una lista (`Perfil.Alijo`), dos puertas (terminal y `Tab`) que llaman a la misma apertura del inventario; cupos por categoría según §C.4; migración según §C.3. UI: pestañas por categoría que **filtran** la misma cuadrícula + contador `usado/cupo`. La fabricación consume del almacén y luego de la mochila (ya existe [H]); se añade la guarda "solo en `Base_Hub`".
 
----
-
-## 2. Arquitectura del almacén
-
-### 2.1 Un único almacén, dos puertas
-- **Estado:** una sola lista, la actual `Perfil.Alijo`. El terminal físico y el inventario (`Tab`) abren **el mismo panel con la misma lista**; no hay copia. El terminal deja de ser un `Contenedor` con id propio: es un objeto `TerminalAlmacen` que llama a `lsInvUI.pedir` apuntando a `Alijo` (misma ruta que `Tab`). Las 2 cajas actuales del Santuario se migran al alijo (política de §2.4).
-- **Duplicación de objetos:** imposible por construcción (sigue siendo una lista; las operaciones son `lsInv.meter/quitar`, ya probadas en `sim.js`).
-
-### 2.2 Categorías y capacidades (propuesta recomendada: "cupos por categoría sobre una sola cuadrícula")
-- La **categoría** de un objeto **se deriva** de su `Tipo` con una tabla de datos `DatosGame.Config.Almacen.Categorias`: `{Armas: [arma, accesorio], Municion: [municion], Medicina: [reparacion con Repara/Quita…], Materiales: [material], General: [resto]}`. Sin campo nuevo en cada objeto (opcional `Categoria` en `Items.<Id>` para excepciones).
-- La cuadrícula del alijo **sigue siendo una** (10×12 + filas por mejoras). Cada categoría tiene un **cupo de celdas** `Config.Almacen.Cupo.<Cat>` (suma de `Ancho×Alto` de lo que guarda). Meter un objeto falla ("cupo de munición lleno") si la categoría supera su cupo, **aunque quede hueco físico**.
-- Los **módulos** suben los cupos (`Efectos.AlmacenCupo.<Cat>: +n`), p. ej. Depósito médico → Medicina, Depósito de munición → Munición, Armería → Armas. `General` recibe lo que sobre (cupo = celdas totales − cupos reservados, o cupo fijo; ver decisión D4).
-- **UI:** pestañas por categoría (filtro de la misma cuadrícula) + contador `usado/cupo` por pestaña. Colocación: la cuadrícula física sigue siendo libre (el jugador ordena como hoy).
-- **Por qué no inventarios independientes por categoría:** triplica la lógica de arrastre/`grid`/guardado y obliga a migrar `Perfil.Alijo`. Cupos = un contador derivado, sin tocar el formato guardado (cambio **aditivo**, `Perfil.Version` sigue 3, ADR-019).
-
-**Alternativa B (no recomendada):** una cuadrícula por categoría (`Perfil.Almacen.<Cat>`). Más fiel a "depósito", pero cambia `Perfil` (migración) y la UI. Solo si quieres que cada categoría se *vea* como un depósito distinto.
-
-### 2.3 Fabricación consume del almacén
-Ya ocurre en `lsComercio.fabricar/materiales` (alijo, luego mochila). Contrato nuevo: **solo con `Escena == Base_Hub`** (guarda explícita; hoy el banco solo existe en el Santuario, así que se vuelve regla y no solo hecho). El resultado va a la mochila y, si no cabe, al almacén **respetando cupo**; si el cupo está lleno, a `Perfil.Excedente` (existente, nunca se borra).
-
-### 2.4 Migración/persistencia
-- Aditivo: `Perfil.Alijo` no cambia. Los cupos se calculan al vuelo: `lsInv.cupo(cat)` y `lsInv.usado(cat)` (funciones nuevas en `lsInv` v12).
-- Cajas del Santuario existentes: sus contenidos se vuelcan al alijo en la carga (patrón ya usado: "lo que no cabe → Excedente"). **Decisión D5**: ¿eliminar las 2 cajas o dejarlas como cajas de escondite extra?
-- Objetos que ya excedan un cupo nuevo: se mantienen (el cupo solo bloquea *entradas nuevas*); nunca se borra nada.
-
----
-
-## 3. Categorías de fabricación y reparación
-
-### 3.1 Fabricación (contrato de receta v2, retrocompatible)
+## 3. Fabricación y reparación
 ```
-DatosGame.Recetas.<Id> = {
-  Resultado: ItemId, Cantidad: n,
-  Categoria: "Medicina|Armas|Reparacion|Consumibles|Componentes",   // NUEVO (pestañas)
-  Coste: { ItemId: n, Creditos: n },                                // existente
-  Banco: "<IdMesa>",                                                // existente: estación
-  Requiere: [ids de módulo con nivel mínimo]                        // NUEVO formato: ["Taller:1"]
-}
-DatosGame.Mesas.<Id> = { Nombre, Categorias: [..] }                 // qué pestañas ofrece esa estación
+DatosGame.Recetas.<Id> = { Resultado, Cantidad, Coste {ItemId:n, Creditos:n}, Banco,
+                           Categoria: Medicina|Armas|Reparacion|Consumibles|Componentes,   // nuevo; munición = Armas (D6)
+                           Requiere: ["Taller:1", "Mejora_X"] }                             // ahora sí comprobado
+DatosGame.Mesas.<Id>   = { Nombre, Categorias: [...] }                                       // pestañas de la estación
 ```
-- **Estaciones:** `Fabricador` (consumibles/componentes), `Taller` (armas, reparación), `Laboratorio` (medicina). Cada estación = instancia `MesaTrabajo` con `Id` **sólo si su módulo está instalado** (visible por `ModuloSlot`). Una receta aparece en la mesa cuyo `Banco` coincide; si falta `Requiere`, sale bloqueada con el motivo (patrón de "Cerrado. Falta: …" ya usado en portales).
-- **Desbloqueo de recetas:** por **nivel de módulo** (`Requiere`) y, opcionalmente, por objeto-plano (`Items` `Tipo:"mejora"` con `Efecto {}`, ya existente). Sin árbol de investigación.
-- **Categorías:** Medicina (vendas, botiquines), Armas (munición y armas simples; munición también puede ir a "Componentes", D6), Reparación (kits y filtros), Consumibles/un solo uso, Componentes (baterías, cinta…).
-- **Reutiliza:** `lsComercio.filasMesa` (añadir parámetro `categoria`) y el panel de lista (`lsInvUI.pedir {menu:{tipo:"mesa", id}}`). Implementación = filtrar filas, no UI nueva.
+- Estaciones: `Fabricador` (Consumibles, Componentes), `Taller` (Armas, Reparacion), `Laboratorio` (Medicina). Una estación aparece al instalar su módulo.
+- Receta con `Requiere` sin cumplir: visible y bloqueada con el motivo (patrón "Falta: …" [H]).
+- Implementación: `lsComercio.filasMesa(banco, categoria)` filtra; sin UI nueva.
+- Reparación ≠ fabricación: §C.5. Sin durabilidad de armas.
 
-### 3.2 Reparación (separada de fabricación)
-- **Fabricar** crea objetos nuevos desde materiales. **Reparar** restaura un objeto existente; no existe cola ni receta.
-- **Hoy:** reparación = consumibles (`Repara`, `Estructural`, `Quita[]`) usados en expedición, y chalecos que se reparan solos en el Santuario (`DurabilidadMax`).
-- **Propuesta (sin durabilidad de armas):** servicio "Reparar" del **Mecánico** sobre **piezas con `DurabilidadMax`** (hoy: chalecos): lista de piezas dañadas (equipadas, mochila o almacén), coste en créditos/material proporcional al daño (`Config.Reparacion {CreditosPorPunto, Material}`), usando el mismo panel de lista. Si D7 = "automático gratis", el servicio no hace falta y solo se documenta.
-- **Armas:** sin durabilidad (decisión actual de `Docs/14`). El diseño reserva `DurabilidadMax` en `Items` (ya es el campo de los chalecos), así que añadirla a armas después sería solo datos + guardado de `Estado.Durabilidad`, **fuera de esta propuesta**.
-
----
-
-## 4. Módulos fijos y mejoras
-
-### 4.1 Contrato de datos
+## 4. Módulos y mejoras
 ```
-DatosGame.Modulos.<Id> = {
-  Nombre, Descripcion, Slot: "<IdSlot>",          // posición fija en Base_Hub
-  Categoria: "Almacen|Fabricacion|Pasivo|Servicio|Expediciones",
-  Niveles: [                                      // índice 0 = nivel 1
-    { Coste: {Creditos, ItemId:n}, Requiere: ["OtroModulo:1", "Mejora_X"],
-      Efectos: { ... } , Servicios: [ ... ] }
-  ]
-}
-Perfil.Santuario.Modulos.<Id> = { Nivel: 0..N }   // 0 = no instalado
+DatosGame.Modulos.<Id> = { Nombre, Descripcion, Slot, Categoria,
+  Niveles: [ { Coste {Creditos, ItemId:n}, Requiere [...], Efectos {...}, Sustituye [Mejora_*] } ] }
+Perfil.Santuario.Modulos.<Id> = { Nivel }          // 0 o ausente = no instalado; aditivo (Perfil.Version 3)
 ```
-- **Estado** (derivado, no guardado salvo el nivel): `Bloqueado` (no cumple Requiere) → `Disponible` (comprable) → `Instalado nivel n` → `Máximo`. Opcional futuro: `Averiado` (no incluido).
-- **Instalación automática:** comprar el nivel 1 hace visible el `ModuloSlot` con ese `Slot`; no hay colocación. Subir de nivel = pagar el nivel siguiente.
-- **Compra:** en un panel de lista (el mismo de la tienda/mesa), filas `{titulo, lineas[], boton "Instalar/Mejorar", ok}`; cobra con `lsComercio.pagar` (créditos + materiales del almacén). Es una **tienda cuyas "mercancías" son módulos**, no una UI nueva.
-- **Persistencia:** `Perfil.Santuario.Modulos` aditivo (partidas viejas = nivel 0). **Migración de las mejoras actuales:** las 6 `Mejora_*` pasan a niveles de módulos (Alijo I/II → Almacén nivel 1/2; Descuento → Comunicaciones; Extractor → Comunicaciones/Centro de exp.; Acceso a la Mina y Licencia → desbloqueos del Centro de expediciones/Armería). `lsProgreso` se conserva como API: `tiene/cumple/faltan` leen niveles de módulo además de las mejoras antiguas (**compatibilidad**, sin romper `Requiere` existentes).
+- Estado derivado: Bloqueado → Disponible → Instalado n → Máximo.
+- Efectos admitidos (lista cerrada; ampliar = código): `Stat.<Atributo>{Suma|Mult}`, `AlmacenCupo.<Cat>`, `AlijoFilas`, `Descuento`, `ExtraccionRapida`, `Estacion`, `MisionesMax`. Los desbloqueos de mapas/ventas usan `Requiere: ["Modulo:n"]`.
+- Catálogo inicial (datos, balance aparte):
 
-### 4.2 Catálogo inicial propuesto (editable, solo datos)
-| Módulo | Slot | Niveles y efectos (ejemplo) | Habilita |
-|---|---|---|---|
-| Reactor | Sala central | N1..3: `Stat.EnergiaMax +10/+20/+30`, `EnergiaRegen ×1,1/1,2/1,3` | atributos pasivos (§6) |
-| Armería | Sala armas | cupo `Armas +n`; Lv2 desbloquea ranuras/accesorios en tienda | cupo Armas, `Vende.Requiere` |
-| Depósito médico | Sala médica | cupo `Medicina +n`; Lv2 fabrica botiquines | cupo Medicina, estación Laboratorio |
-| Depósito de munición | Sala munición | cupo `Municion +n` | cupo Munición |
-| Taller | Sala taller | N1 estación `Taller`; N2 recetas de piezas | fabricación armas/reparación |
-| Laboratorio | Sala lab | estación `Laboratorio` | fabricación medicina |
-| Comunicaciones | Sala com. | `Descuento` (existente), misiones extra (`MaxActivas +1`), `ExtraccionRapida` | desbloqueo de mapas, encargos |
-
-Efectos permitidos (cerrado, ampliable en datos): `Stat.<Atributo> {Suma|Mult}` (entra en `lsStats`, §6), `AlmacenCupo.<Cat>`, `AlijoFilas`, `Descuento`, `ExtraccionRapida`, `Estacion`, `DesbloqueaMapa`, `DesbloqueaVenta`, `MisionesMax`. **No** se admiten efectos con lógica propia: eso sería código (regla de oro §2b).
-
----
+| Módulo | Niveles | Sustituye |
+|---|---|---|
+| Almacén central | N1 +2 filas, N2 +1 fila | Mejora_Alijo1, Mejora_Alijo2 |
+| Armería | N1 cupo Armas; N2 desbloquea ventas | Mejora_LicenciaArmero (N1) |
+| Depósito de munición | N1–2 cupo Municion | — |
+| Depósito médico | N1–2 cupo Medicina | — |
+| Taller | N1 estación Taller; N2 recetas de piezas | — |
+| Laboratorio | N1 estación Laboratorio | — |
+| Reactor | N1–3 `Stat.EnergiaMax`, `Stat.EnergiaRegen` | — |
+| Comunicaciones | N1 Descuento; N2 ExtraccionRapida; N3 acceso a la Mina | Mejora_Descuento, Mejora_Extractor, Mejora_AccesoMina |
 
 ## 5. Centro de expediciones
+Panel de lista común: mapas a la izquierda (peligro, candado), ficha a la derecha (imagen, texto, peligro, enemigos, botín, zonas, extracciones, jefes con su probabilidad, requisitos que faltan, misiones activas del mapa), botones **Preparar equipo** (abre el inventario existente y vuelve) y **Partir**. Datos: §C.8. Imágenes: arte del usuario; provisional `Placeholder Selector mapas.png`.
 
-### 5.1 Datos: una sola fuente por mapa
-Se amplía `DatosGame.Mapas.<Id>` **solo con presentación** (lo que no puede salir de la escena); todo lo demás se **calcula** de lo que ya configura el mapa:
+## 6. Estadísticas y movimiento
 
-| Campo de la ficha | Origen (sin duplicar) |
+### 6.1 `lsStats` (ADR-030)
+```
+valor(a) = clamp( (Base[a] + ΣSuma[a]) × ΠMult[a], Min[a], Max[a] )
+```
+- **Contrato de proveedores:** función pura `(game, raiz) → { Suma:{a:n}, Mult:{a:x} }`. No escriben estado ni llaman a `lsStats`.
+  - Base: `DatosGame.Config.Jugador.Base` (datos).
+  - Equipo: `lsRobot.stats(raiz)` (nueva, envuelve `modulos()` y el chaleco; `lsRobot` no cambia su lógica).
+  - Santuario: `lsModulos.stats()` (S4).
+  - Temporal: `Expedicion.Efectos` / tratando (S2, D12).
+- **Dependencias en un solo sentido:** `lsStats → proveedores`. Nadie llama a `lsStats` salvo los consumidores (Sis_Jugador escribe espejos; HUD y panel de estadísticas leen `resumen`).
+- Recalcula al empezar la escena y cuando cambia el equipo, un módulo o un efecto (marca "sucio"), no cada fotograma. `resumen(a)` devuelve el desglose por capa.
+- Integridad: sigue en `lsRobot.maxima` (la escriben `salud.js`/`supervivencia.js`, regla actual); en S4 el Reactor podrá aportar `Stat.IntegridadMax` vía `lsRobot.stats`, sin mover la escritura.
+
+### 6.2 Reglas de movimiento (S2, parámetros en `Config.Jugador`)
+| Acción | Tecla | Energía |
+|---|---|---|
+| Caminar | WASD | 0 |
+| Correr | Shift | 0 fuera de combate; `CosteCorrerCombate`/s en combate |
+| Rodar | Espacio | `CosteRodar` al empezar; `RodarRecuperacion` s |
+| Agacharse/sigilo | C (mantener) | 0 |
+| Apuntar/disparar | ratón | — |
+
+### 6.3 Estado de combate (S2)
+`lsCombate.tick(dt)` escribe `Expedicion.Combate {Activo, Amenazas, Salida}`:
+- Amenaza = enemigo vivo con `IA.Estado ∈ Config.Combate.EstadosAmenaza` (por defecto `persigue`, `busca` [H]) **o** que te dañó en los últimos `VentanaAtaque` s (`Player.Dano.Fuente` [H]), y a menos de `DistMax` (tope, no causa).
+- Entra con ≥ 1 amenaza o al recibir daño. Sale tras `TiempoSalida` s sin amenazas; cualquier amenaza reinicia el contador. Guardias que no te han visto no cuentan.
+
+## 7. Interfaces
+Un **panel de lista** (existente [H]: `lsInvUI.pedir`, filas `{id, titulo, lineas[], boton, ok, hacer()}`) + pestañas + panel de detalle opcional. Proveedores de filas: `lsComercio.stock` (mercaderes, + filas de reparación), `filasMesa` (fabricación), `lsModulos.filas` (módulos), `lsStats.resumen` (estadísticas), `lsMisiones` (misiones), ficha de mapas (expediciones). Servicio de cada NPC por datos (`Vendedores.<Id>` con `Vende`/`Misiones`/`Servicio`); sin interfaz por NPC. Textos en `DatosGame.Textos`; tema común en `Config.UI` (S7).
+
+## 8. Dependencias (actualizadas)
+```
+Config.Jugador ─► lsStats ◄─ lsRobot.stats ◄─ Items (pieza, complemento)
+                    ▲   ▲
+  lsModulos.stats ──┘   └── temporales (S2: tratando, combate)
+lsModulos (Sis_Objetos, todas las escenas) ─► Perfil.Santuario.Modulos
+   ├─► lsProgreso (fachada: tiene/cumple/valor) ─► portales, Vende.Requiere, Misiones.Requiere, Recetas.Requiere
+   ├─► lsInv.admite (cupos, filas) ─► almacén / arrastre en Sis_Inventario / fabricar / recompensas
+   └─► estaciones ─► lsComercio.filasMesa
+indice_mapas.py ─► Mapas.<Id>.Ficha ─► centro de expediciones ; val/mapa.py comprueba la firma
+lsCombate ─► Expedicion.Combate ─► coste de correr (lsStats temporal) ; IA.Estado y Dano.Fuente ─► lsCombate
+```
+Orden de arranque (para `Docs/13`): Sis_Objetos: `lsInv` → `lsSonido` → `lsProgreso` → `lsMisiones` → **`lsModulos`**; Sis_Jugador: `lsRobot` → **`lsStats`**; Sis_Jugador_Mapa: **`lsCombate`**. `lsProgreso` usa `lsModulos` con guarda (se crea después en el mismo externo).
+
+## 9. Estado actual
+| Sistema | Estado |
 |---|---|
-| Nombre, Descripcion, Peligro (1-5), Imagen | **nuevo** en `Mapas.<Id>` (`Nombre`/`Texto` deberían ir por `DatosGame.Textos` para traducirse) |
-| Enemigos | tipos de `Encuentros` usados por las `ZonaTrigger` de la escena + `Jefes[]` + enemigos colocados (instancias) |
-| Recursos / botín | `Contenedor.Tipo` de las cajas de la escena → `Contenedores.<Tipo>` → `TablasLoot` |
-| Zonas y puntos de interés | `ZonaTrigger.IDZona`, `PuntoExtraccion`, `Contenedor` ricos (`CajaRica`), `Portal` |
-| Extracciones | instancias `PuntoExtraccion` (`Nombre`, `Tiempo`) |
-| Eventos y jefes | `Mapas.<Id>.Jefes` (Chance, Jefe) |
-| Requisitos | `Mapas.<Id>.Requiere` (existente) |
-| Misiones relacionadas | `DatosGame.Misiones` que mencionan el mapa |
-
-### 5.2 Cómo se lee sin duplicar [Hip: viabilidad por probar]
-GDevelop no puede leer las instancias de una escena **no cargada** en tiempo de juego [Hip, **NV**]. Dos formas:
-1. **Índice generado (recomendada):** un script del repo (`Herramientas/`, estilo `val/mapa.py`) lee el JSON y escribe `DatosGame.Mapas.<Id>.Ficha` = resumen **derivado** (conteos y listas de ids). Es una caché regenerable y **`val/mapa.py` falla si está desactualizada**: sigue habiendo una sola fuente (la escena) y el validador impide la deriva. Sin esto el Santuario no puede conocer lo que hay en `Mapa_Mina`.
-2. **Ficha manual:** el diseñador la escribe a mano → duplica información. No recomendada.
-
-### 5.3 Interfaz
-Reemplaza `TV_MapaSelector`/`UI_Mapa_*` por el **panel de lista común** (§7): lista de mapas a la izquierda (con candado y peligro), **ficha** a la derecha (imagen con `Imagen`, descripción, peligro, enemigos, botín, zonas, extracciones, jefe posible con su Chance, requisitos faltantes) y el botón **Preparar equipo**, que abre el inventario existente (Equipo + Mochila + Alijo) y vuelve a la ficha; botón **Partir**. La vista previa es la ficha: no hay segundo mapa en miniatura.
-- Imágenes: una por mapa en `assets/` (la actual `Placeholder Selector mapas.png` sirve de provisional); generarlas es trabajo de arte, **no** de código.
+| Alijo, inventario, equipo, mochila | Implementado (probado hasta fase 30; 31–45 sin probar en GDevelop) |
+| Almacén con terminal único | Parcial (Tab sí; cajas aparte) |
+| Cupos por categoría | Inexistente |
+| Mesa y recetas | Implementado sin probar; sin categorías ni `Requiere` comprobado |
+| Reparación de chalecos | Automática y gratis (a cambiar) |
+| Módulos con nivel | Inexistente (mejoras sin nivel implementadas, sin probar) |
+| Centro de expediciones | Parcial; ficha inexistente; UI pendiente de GDevelop |
+| Atributos | Parcial (`lsRobot` + valores en el `Player`) |
+| Caminar, correr, sigilo, disparar | Implementado (correr gasta siempre) |
+| Rodar, estado de combate | Inexistente |
+| Panel de lista | Implementado |
 
 ---
 
-## 6. Estadísticas y movimiento del jugador
+## E. Roadmap definitivo (un PR por bloque; no mezclar refactor, funcionalidad y balance)
 
-### 6.1 Sistema central: `lsStats` (nueva librería, v1)
-Un único cálculo por atributo, con capas:
-```
-valor(a) = clamp( (Base[a] + ΣSuma) × ΠMult , Min[a], Max[a] )
- capas: Base = DatosGame.Config.Jugador.Base  →  Equipo = lsRobot.modulos()  →
-        Santuario = Modulos[nivel].Efectos.Stat  →  Temporales = Expedicion.Efectos (estados/tratamientos)
-```
-- **Atributos** (todos configurables en `DatosGame.Config.Jugador`): `VelocidadAndar`, `FactorCorrer`, `FactorAgachado`, `EnergiaMax`, `EnergiaRegen`, `EnergiaRegenRetardo`, `CosteCorrerCombate`, `CosteRodar`, `RodarDistancia`, `RodarDuracion`, `RodarRecuperacion`, `IntegridadMax` (ya en `lsRobot.maxima`), `Ruido…`.
-- **Migración:** hoy los valores base están en variables del objeto `Player` (`Sprint.*`, `Movimiento.*`). `lsStats` los lee de `DatosGame`; los eventos/`Player.*` pasan a ser **espejos** (patrón igual al de `Health`, "mirror"). `lsRobot` **no se reescribe**: pasa a ser la capa "Equipo" de `lsStats`.
-- **Debug:** `lsStats.resumen(attr)` devuelve el desglose por capa (base+equipo+santuario+temporal) para la pantalla de Estadísticas y para balancear.
+Orden aprobado: **S0 → S1 → S3 → S4 → S5 → S6 → S2 → S7.**
 
-### 6.2 Acciones y reglas (todas parametrizadas)
-| Acción | Entrada | Energía | Notas |
+| Bloque | Tipo | Contenido | Depende de |
 |---|---|---|---|
-| Caminar | WASD | **0** | `VelocidadAndar` |
-| Correr | Shift | **0 fuera de combate; `CosteCorrerCombate`/s en combate** | hoy consume siempre: cambia solo `StaminaDrenaje` condicionado a `Combate.Activo` |
-| Rodar | `Input.Rodar` (nueva, p. ej. Espacio) | **`CosteRodar` al empezar** | dirección actual, `RodarDuracion`, **recuperación**: `RodarRecuperacion` s sin poder volver a rodar ni correr; sin invulnerabilidad salvo `Config.Jugador.RodarInmune` (D9) |
-| Agacharse | mantener `Input.Agachar` | **0** | reduce `VelocidadAndar×FactorAgachado`, ruido y visión (§6.3); no consume |
-| Sigilo | resultado de agacharse + quieto/lento | 0 | ya existe como "paso lento `c`"; **decisión D8**: unificar con Agachar o mantener ambos |
-| Apuntar/disparar | ratón/clic | — | sin cambios |
-- Rodar y agacharse **no requieren sprites nuevos**: se usan animaciones existentes + `Tween` de movimiento / escala del sprite del propio robot; **no se tocan los sprites ni se crean variantes de equipamiento** [NV: confirmar con las animaciones que tengas; si quieres una animación de rodar, es arte tuyo].
-- Nuevas teclas: se añaden a `ConfigGame.Input` y `Input.*` (Sis_Input), y botones táctiles en `Config.Tactil.Botones` (regla de entrada existente).
+| **S0** | docs | ADR-030..035 en `Docs/07`; `Docs/08` con S1–S7; `Docs/13` con el orden de arranque. **Prerrequisito del usuario:** probar fases 31–45 en GDevelop | aprobación |
+| **S1** | refactor (sin cambio de juego) | `Config.Jugador.Base`, `lsStats` v1 (Base + Equipo), `lsRobot.stats`, espejos en `Player` | S0 |
+| **S3** | funcionalidad | `Config.Almacen`, `lsInv.admite/usado/cupo`, pestañas, terminal = almacén, migración de cajas (sin borrar instancias) | S0 |
+| **S3b** | limpieza | quitar instancias `Prueba_1/2` y datos sin referencias | S3 probado en GDevelop con guardado real |
+| **S4** | funcionalidad | `Modulos`, `Perfil.Santuario`, `lsModulos`, fachada `lsProgreso`, panel del Ingeniero, `ModuloSlot`, efectos `Stat`/cupos/filas | S1, S3 |
+| **S5** | funcionalidad | `Recetas.Categoria/Requiere`, estaciones por módulo, guarda de Santuario, reparación de pago (quitar la automática) | S4 |
+| **S6** | funcionalidad + herramienta | `indice_mapas.py`, firma en `val/mapa.py`, textos/peligro/imagen, panel de expediciones, "Preparar equipo" | S4 (por `Requiere`) |
+| **S2** | funcionalidad | `lsCombate`, capa temporal de `lsStats` (tratando, combate), coste de correr en combate, rodar, postura agachado, teclas y botón táctil | S1 (S4 para el Reactor) |
+| **S7** | refactor de UI | tema `Config.UI`, mercader/módulos/estadísticas/misiones/expediciones en el mismo panel | S4–S6 |
 
-### 6.3 Detección de combate (basada en amenazas reales)
-Estado `Combate` del jugador (`Expedicion.Combate {Activo, Amenazas, Salida}` y espejo `Player.Combate`), actualizado una vez por fotograma por una función JS `lsCombate.tick(dt)` (nueva, pequeña) con **entradas reales**, no solo distancia:
-- **Amenaza activa** = enemigo vivo con `IA.Estado ∈ {persigue, busca}` **o** que te ha herido/disparado en los últimos `Config.Combate.VentanaAtaque` s, **y** a menos de `Config.Combate.DistMax` (tope de seguridad, no la causa).
-- **Entras en combate:** `Amenazas ≥ 1`, **o** recibes daño, **o** disparas con ruido ≥ `Ruido.Disparo` y hay enemigo en estado ≠ `guardia` cerca.
-- **Sales:** sin amenazas **durante `Config.Combate.TiempoSalida`** (p. ej. 4 s); cualquier evento de arriba reinicia el contador. Guardias que no te han visto **no** cuentan.
-- Parámetros: `DatosGame.Config.Combate {DistMax, VentanaAtaque, TiempoSalida, EstadosAmenaza[], MinAmenazas}`. Se prueba en `sim.js` (puro, sin motor).
-- **Reutiliza** `IA.Estado` y `Player.Dano.Fuente` ya existentes; coste = un recorrido por frame sobre los enemigos vivos que **ya filtra la IA** (usar su lista, no `ForEach` nuevo) [Hip: medir con profiler].
+## F. Criterios de aceptación y pruebas (tres niveles)
 
----
+Siempre: **Estática** = `python3 -I Herramientas/val/{mapa,enemigos,librerias,datos}.py Lost_Signal_Extraction.json` + diff acotado. **Simulación** = `node Herramientas/val/sim.js Lost_Signal_Extraction.json` (sin motor). **GDevelop** = prueba manual añadida a `Docs/12`.
 
-## 7. Arquitectura de interfaces
+| Bloque | Estática | Simulación (sim.js) | GDevelop |
+|---|---|---|---|
+| S1 | `Config.Jugador.Base` existe y sus valores = los del `Player`; `librerias.py` ve `lsStats` tras `lsRobot` con guardas | para todas las combinaciones de piezas/chalecos del JSON: `VelocidadActual` y Sprint calculados por `lsStats` == fórmula actual; proveedor que llama a `lsStats` → error | andar, correr, sigilo y stamina se sienten igual; HUD de stamina igual; con chaleco pesado igual que antes |
+| S3 | `Σ cupos base ≤ total`; toda categoría de `Tipo` existe | `admite` en `meter` y en soltar; cupo lleno rechaza y no pierde; migración: vacía, llena, alijo lleno → excedente, dos ejecuciones = mismo resultado, `uid` conservados, conteo por `ItemId` invariante; partida vieja carga igual | `Tab` y terminal muestran lo mismo; guardar/cargar tras migrar; cajas no abren otro almacén |
+| S3b | ninguna referencia a `Prueba_1/2` | carga de un perfil con `Contenedores.Prueba_*` sigue migrando | Santuario sin las cajas; partida previa a S3 carga sin pérdidas |
+| S4 | ids de módulos, slots, `Requiere` y `Sustituye` válidos; cada `Mejora_*` sustituida una vez | perfil con las 6 mejoras → mismos efectos y requisitos que antes; comprar nivel cobra exacto y persiste; no supera el máximo; efecto `Stat` llega a `lsStats` | módulo visible en su slot al comprar; persiste al recargar; Mina se abre con Comunicaciones 3 o con la mejora antigua |
+| S5 | toda receta con `Categoria` y `Banco` válidos | receta bloqueada por `Requiere`; fabricar fuera del Santuario no hace nada; resultado sin cupo → excedente; reparación cobra `ceil(falta × precio)` y deja la durabilidad al máximo | pestañas de la mesa; Mecánico repara; chaleco ya no se repara solo |
+| S6 | firma de la ficha = instancias del mapa (falla si se edita un mapa sin regenerar) | ficha generada de un mapa de prueba = lo esperado | ficha legible, imagen, mapa cerrado muestra requisitos, "Preparar" vuelve a la ficha |
+| S2 | `RodarVelocidad / 20 < 32`; teclas sin conflicto (sin Ctrl+WASD) | tabla de casos de `lsCombate` (guardia no cuenta; persigue entra; daño reinicia; sale tras `TiempoSalida`); energía de correr dentro/fuera de combate; rodar bloquea acciones y respeta recuperación | rodar contra muros, esquinas, pasillos de 1 celda y enemigos, también forzando 20 FPS; sin atravesar colisiones; tratamiento cortado no gasta; táctil |
+| S7 | textos solo en `DatosGame.Textos` | proveedor de filas nuevo funciona sin tocar el panel | todas las pantallas con el mismo marco y navegación |
 
-**Una sola estructura**: el *panel de lista* ya existente (`lsInvUI.pedir = {titulo, menu:{tipo,id}}`, filas `{id, titulo, lineas[], boton, ok, hacer()}`) se convierte en el **patrón común** y se completa con:
+## G. Riesgos pendientes
+1. **Fases 31–45 sin probar en GDevelop**: este plan se apoya en ellas (mesa, mejoras, misiones, idiomas). Probar antes de S1.
+2. **Doble conteo de efectos** al pasar de mejoras a módulos (§C.1). Mitigado con la prueba de equivalencia de S4.
+3. **`Sis_Inventario` es un bloque de 25 KB** (ADR-022 pendiente): añadir `admite` al soltar toca código delicado; cambio mínimo y prueba en GDevelop.
+4. **Espacio en pantalla del almacén** (`AlijoFilasMax = 3`): los cupos no pueden crecer sin límite visible.
+5. **Túnel al rodar** a FPS bajos y precisión de `SeparateFromObjects` a velocidad alta [NV]; solo se confirma en GDevelop.
+6. **Índice de mapas desactualizado** si se edita en GDevelop y no se regenera; el validador lo detecta, pero depende de ejecutar los validadores.
+7. **Excedente invisible**: hoy solo avisa y se reintenta al cargar [H]. Con cupos se usará más; mostrarlo sería trabajo de UI adicional (no incluido).
+8. **Coste por fotograma de `lsCombate`** sin medir (sin línea base del profiler, `Docs/08` 1.2).
+9. **Reparación de pago cambia el balance** de la economía (chalecos gratis hasta ahora).
 
-| Pieza común | Contenido |
-|---|---|
-| Marco | título, pestañas (categorías), saldo de créditos, botón volver (`Input.Atras`) |
-| Lista de filas | icono/color por `Config.Inventario.ColorTipo`/rareza, título, 1-3 líneas, botón de acción, estado `ok` / motivo de bloqueo |
-| Panel de detalle (opcional) | ficha a la derecha (imagen + texto + requisitos) |
-| Navegación | las mismas teclas/clics del inventario; arrastrar solo en cuadrículas |
-
-| Pantalla | Qué es | Proveedor de filas |
-|---|---|---|
-| Inventario y almacén | cuadrículas (existente) + pestañas por categoría | `lsInv` |
-| Fabricación | lista por categoría | `lsComercio.filasMesa(banco, cat)` |
-| Reparación | lista de piezas dañadas | `lsComercio.filasReparacion` (nuevo, pequeño) |
-| Mercaderes | lista compra/venta (existente) | `lsComercio.stock` |
-| Mejoras/Módulos | lista con niveles | `lsModulos.filas()` (nueva) |
-| Estadísticas | lista de atributos con desglose | `lsStats.resumen` |
-| Misiones | lista (existente en el Encargado) | `lsMisiones` |
-| Expediciones | lista + panel de detalle | `lsMapa.ficha` (derivado, §5) |
-
-**Regla:** un NPC = una instancia de `Vendedor` con `Id`; su **tipo de servicio** sale de datos (`Vendedores.<Id>.Servicio`: `tienda|misiones|reparacion|modulos`). Sin interfaz propia por NPC; solo textos, color y lista.
-**Textos:** todo en `DatosGame.Textos.*` (traducibles, `lsIdioma`). **Estilo visual:** un único tema en `Config.UI` (colores, márgenes, tamaño de fuente) leído por el panel; sin variantes por pantalla.
-
----
-
-## 8. Dependencias entre sistemas
-
-```
-Config.Jugador ──► lsStats ◄── lsRobot (equipo) ◄── Items.pieza/complemento
-                     ▲  ▲
-        Temporales ──┘  └── lsModulos (efectos Stat)
-lsModulos ──► Perfil.Santuario.Modulos ──► (cupos) lsInv  ──► almacén / UI inventario
-        └───► (estaciones, requisitos) lsComercio.fabricar / filasMesa
-        └───► (DesbloqueaMapa, Descuento…) lsProgreso (fachada de compatibilidad)
-lsMapa.ficha (índice generado) ──► Centro de expediciones ──► inventario (preparar) ──► Portal/Expedición
-lsCombate ──► lsStats (coste de correr) ──► Sis_Jugador (movimiento/energía) ; IA.Estado ──► lsCombate
-```
-Orden de construcción forzado: **lsStats antes que lsModulos** (los módulos escriben `Stat`), **lsModulos antes que cupos y estaciones**, el **índice de mapas** es independiente. Orden de arranque: `lsStats` tras `lsRobot` y `lsProgreso`, `lsModulos` tras `lsInv`/`lsComercio` (se anotará en `Docs/13`).
-
----
-
-## 9. Estado actual por sistema
-
-| Sistema | Estado | Detalle |
-|---|---|---|
-| Alijo, inventario, `Tab`, equipo, mochila | **Implementado** | Probado en GDevelop hasta la fase 30; 31-45 sin probar. |
-| Almacén único con 2 accesos (terminal) | **Parcial** | `Tab` sí; terminal = 2 cajas con lista aparte → hay que unificar. |
-| Categorías y cupos del almacén | **Inexistente** | Cambio aditivo en `lsInv`. |
-| Mesa de trabajo y recetas | **Implementado, sin probar** | 1 mesa, 6 recetas; sin categorías ni `Requiere`; sprite provisional. |
-| Reparación (servicio) | **Parcial** | consumibles + chalecos auto; sin servicio con coste. |
-| Módulos fijos con nivel | **Inexistente** | Hay mejoras sin nivel (`lsProgreso`). |
-| Mejoras permanentes | **Implementado, sin probar en motor** | migran a módulos. |
-| Centro de expediciones | **Parcial / pendiente de GDevelop** | selector con nombre+estado; ficha, imagen y preparar equipo no existen; el panel nuevo exige crear/ajustar objetos UI en el editor. |
-| Índice derivado de mapas | **Inexistente** | script del repo. |
-| Atributos centrales | **Parcial** | `lsRobot` (equipo) sí; base dispersa en `Player`; sin capas Santuario/temporales. |
-| Caminar / correr / sigilo / disparar | **Implementado** | correr gasta siempre. |
-| Rodar, agacharse | **Inexistente** | falta entrada, lógica y (opcional) animación [NV]. |
-| Detección de combate | **Inexistente** | solo IA y ruido. |
-| Panel de lista común | **Implementado** | extensiones pequeñas. |
-| Durabilidad de armas | **Fuera de alcance** | se mantiene así. |
-
----
-
-## 10. Roadmap por bloques (un PR por bloque, sin mezclar refactor/funcionalidad/balance)
-
-| Bloque | Contenido | Depende de |
-|---|---|---|
-| **S0** | Aprobación de este documento + ADR-030..033 + probar fases 31-45 en GDevelop | tú |
-| **S1 Stats** | `lsStats` v1 + `Config.Jugador` (valores iguales a los de hoy: **sin cambio de juego**); espejo en `Player.*` | S0 |
-| **S2 Movimiento** | `Input.Rodar/Agachar`, reglas de energía, `lsCombate`, `Config.Combate`; HUD de energía | S1 |
-| **S3 Almacén** | `lsInv` cupos/categoría, pestañas, terminal único (migrar cajas) | S0 |
-| **S4 Módulos** | `Modulos`, `Perfil.Santuario`, `lsModulos`, panel de módulos, `ModuloSlot`, migrar `Mejora_*`, efectos `Stat`/cupos | S1, S3 |
-| **S5 Fabricación** | `Categoria`/`Requiere` en recetas, estaciones por módulo, pestañas, guarda de Santuario, servicio de reparación | S4 |
-| **S6 Expediciones** | índice derivado + `val/mapa.py` lo exige, ficha, panel, "Preparar equipo" | S0 (independiente; mejor tras S4 por `Requiere`) |
-| **S7 UI común** | tema `Config.UI`, unificar mercader/mejoras/stats/misiones en el panel | S4-S6 |
-
----
-
-## 11. Criterios de aceptación y pruebas
-
-Todos los bloques: `node Herramientas/val/sim.js …` y `python3 -I Herramientas/val/{mapa,enemigos,librerias,datos}.py …` pasan; `Docs/12` se amplía con la prueba manual; `Docs/13` actualizado.
-
-- **S1:** con los valores actuales, velocidad, stamina y vida son **idénticas** a antes (prueba de regresión en `sim.js`); `resumen()` suma base+equipo+módulo+temporal; un `Stat` con `Mult` y `Suma` da el orden definido; clamp respeta Min/Max. *Manual:* partida normal sin diferencias.
-- **S2:** correr sin combate no baja energía; en combate sí; rodar baja `CosteRodar`, no se encadena durante `RodarRecuperacion`; agacharse no gasta. `lsCombate`: guardia que no ve → no combate; persigue → entra; sin amenaza `TiempoSalida` → sale; daño recibido reinicia. *Sim:* tablas de casos. *Manual:* HUD y 3 enemigos.
-- **S3:** el mismo objeto visto desde `Tab` y terminal es la misma lista (prueba: meter por una puerta, leer por la otra); cupo lleno rechaza entrada y **no** pierde el objeto; fabricar con cupo lleno → `Excedente`; contar objetos antes/después = invariante (sin duplicar ni perder). Partida vieja carga igual.
-- **S4:** comprar nivel 1 → `Slot` visible, estado persiste tras guardar/cargar; nivel máx. no se supera; `Requiere` bloquea con motivo; efecto `Stat`/cupo/`AlijoFilas` se aplica; partidas con `Mejora_*` conservan sus beneficios (compatibilidad `lsProgreso`). *Validador:* ids de módulos, slots y requisitos cruzados en `val/datos.py`.
-- **S5:** receta de otra categoría no sale en la pestaña; sin módulo → bloqueada con motivo; fabricar fuera del Santuario → imposible; reparar chaleco cobra y restaura exacto.
-- **S6:** cambiar un enemigo/caja/zona en el mapa y **no** regenerar la ficha → `val/mapa.py` falla; regenerada → pasa; mapa cerrado muestra requisitos; "Preparar" abre el inventario y regresa sin perder la selección. *Manual (NV):* diseño de UI y tamaño de imagen.
-- **S7:** una pantalla nueva (p. ej. de otro NPC) se crea solo con datos + un proveedor de filas.
-
----
-
-## 12. Decisiones que necesitan tu aprobación
-
-| # | Decisión | Recomendación |
-|---|---|---|
-| D1 | Los módulos **sustituyen** a las mejoras sueltas (migrar `Mejora_*`, `lsProgreso` queda como fachada) o conviven | Sustituir con compatibilidad |
-| D2 | Niveles por módulo: máximo 3, ¿o libre por módulo? | Libre por datos, 1-3 en el catálogo |
-| D3 | Almacén: **cupos por categoría** sobre una cuadrícula (A) o cuadrículas separadas (B) | A |
-| D4 | Cupo de `General`: ¿fijo o "lo que sobra"? | Lo que sobra (más fácil de balancear) |
-| D5 | Las 2 cajas del Santuario: ¿eliminar o mantener como escondite? | Eliminar (un solo almacén, dos puertas) |
-| D6 | Munición dentro de la categoría de fabricación "Armas" o en "Componentes" | Armas |
-| D7 | Reparación de chalecos: ¿automática y gratis (hoy) o servicio de pago del Mecánico? | Servicio de pago (da uso al crédito) |
-| D8 | Agacharse y Sigilo: ¿**una** postura (mantener `C`) o dos? | Una (sigilo = agachado) |
-| D9 | Rodar: ¿invulnerable durante el giro? | Sin invulnerabilidad al inicio (parámetro) |
-| D10 | Ficha de mapa: índice **generado** (recomendado) vs manual | Generado + validador |
-| D11 | Tecla de rodar (p. ej. Espacio) y de agacharse | Espacio / `C` |
-| D12 | ¿Los efectos temporales (estados, tratamientos) también entran en `lsStats` en S1 o después de S2? | Después (S1 solo base+equipo+módulo) |
-
-## Lo que esta propuesta no incluye
-Construcción libre, durabilidad de armas, networking, árbol de habilidades, experiencia, refactor general de `Sis_Inventario`, variantes de sprites por equipamiento.
+## Fuera de alcance
+Durabilidad de armas, construcción libre, networking, árboles de habilidades, experiencia, refactor general de `Sis_Inventario`, variantes de sprites por equipamiento, cambio de visión enemiga al agacharse, scroll del almacén.
