@@ -829,15 +829,18 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Perfil').fromJSObject(snap); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); }
 // ---------- Fabricacion (B7 + fase 41): mesa de trabajo con su panel de lista; lista de encargos del NPC ----------
 { const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), cnt=(c,id)=>Lib.contar(PF().getChild(c),e=>e.ItemId===id), CO=hub.getGame().lsComercio;
-  assert.equal(CO.version,5); assert.deepEqual(CO.recetas('Fabricador').sort(),['Rec_Bateria','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion']); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_ChalecoLigero','Rec_Municion9mm']);
+  assert.equal(CO.version,6); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm'],'una sola estacion con todas las recetas');
   PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(100);
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo');
-  const mesa=hub.createObject('MesaTrabajo'); mesa.getVariables().get('Id').setString('Fabricador'); mesa.setPosition(530,400);
+  const mesa=hub.createObject('MesaTrabajo'); mesa.getVariables().get('Id').setString('Taller'); mesa.setPosition(530,400);
   hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); assert(hub.lsInteraccion.props.some(x=>x.includes('Usar')&&x.includes('Mesa de trabajo')),'prompt de la mesa');
   inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI);
   const U=hub.lsInvUI; assert(U.abierto && U.menu && U.menu.tipo==='fabricar' && !U.tienda && !U.otro,'abre la interfaz de la mesa (no una tienda)');
   const boton=id=>U.botones.find(b=>b.fila&&b.fila.id===id), click=b=>{ hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); };
   assert(boton('Rec_Cinta').ok && !boton('Rec_FiltroSellante').ok,'boton activo solo con material'); assert(/Chatarra 5\/2/.test(boton('Rec_Cinta').fila.lineas[0]),'tienes/necesitas: '+boton('Rec_Cinta').fila.lineas[0]);
+  assert.deepEqual(U.pestL.map(k=>[k.cat,k.ok]),[['Medicina',true],['Armas',false],['Armaduras',false],['Consumibles',true],['Reparacion',false]],'B1: pestanas por categoria (Orden), las del Taller cerradas'); assert(!boton('Rec_Bateria'),'solo la categoria elegida');
+  { const tab=c=>U.pestL.find(k=>k.cat===c); const k=tab('Consumibles'); hub.inputM.cx=k.x+5; hub.inputM.cy=k.y+5; hub.inputM.down=true; frame(hub,COM,UI); assert(boton('Rec_Bateria')&&!boton('Rec_Cinta'),'B1: el clic cambia la lista'); assert(U.objs.some(o=>o.text===Lib.nombre('Bateria')),'B1: y sus textos en el mismo fotograma'); hub.inputM.down=false; frame(hub,COM,UI);
+    click(tab('Armas')); assert(U.botones.length===1&&/Requiere: Taller 1/.test(U.botones[0].fila.lineas[0])&&!U.botones[0].ok,'B1: categoria cerrada = motivo'); click(tab('Medicina')); }
   click(boton('Rec_Cinta')); assert.equal(cnt('Mochila','Cinta'),2,'fabrica 2 cintas'); assert.equal(cnt('Alijo','Chatarra'),3,'gasta 2 chatarra'); assert(/Fabricado: Sellador de cinta x2/.test(hub.lsAviso.texto),hub.lsAviso.texto);
   click(boton('Rec_FiltroSellante')); assert.equal(cnt('Mochila','FiltroSellante'),0,'sin material no fabrica'); assert.equal(cnt('Alijo','Chatarra'),3,'ni gasta');
   assert.equal(CO.fabricar('Rec_FiltroSellante'),'Falta'); PF().getChild('Alijo').fromJSObject([]); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',3),'Alijo');
@@ -961,7 +964,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   PE.fromJSObject(snap); assert(n===20); }
 // fase 50 (S5): pestanas del almacen, estacion Taller (modulo) y reparacion de chalecos de pago
 { const COM=codeMarked('// Sis_Comercio'), CO=hub.getGame().lsComercio, PF=()=>G('Perfil'), SM=()=>PF().getChild('Santuario').getChild('Modulos'), cr=()=>PF().getChild('Creditos').getAsNumber(), SAL50=SALSTA();
-  assert.equal(CO.version,5); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
+  assert.equal(CO.version,6); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
   // una categoria se abre con su modulo (solo la pestana)
   assert.deepEqual(['Armas','Municion','Medicina','Materiales','General'].map(c=>Lib.catAbierta(c)),[false,false,false,true,true]);
   SM().getChild('Armeria').getChild('Nivel').setNumber(1); assert.equal(Lib.catAbierta('Armas'),true,'Armeria 1 abre Armas'); SM().fromJSObject({});
@@ -974,7 +977,8 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   SM().getChild('Armeria').getChild('Nivel').setNumber(1); U.sucio=true; frame(hub,UI); click(tab('Armas')); assert.equal(U.cat,'Armas','con el modulo abre'); assert.equal(Lib.usado(PF().getChild('Alijo').toJSObject(),'Armas'),0,'lo que estaba en General se queda'); click(tab('General')); assert.equal(U.cat,'General');
   inp('Atras',1); frame(hub,UI); inp('Atras',0); frame(hub,UI); term.deleteFromScene(); SM().fromJSObject({}); PF().getChild('Alijo').fromJSObject([]);
   // Taller: bloqueada sin su modulo, con motivo; con el modulo trae sus recetas
-  let f=CO.filasMesa('Taller'); assert(f.length===1 && !f[0].ok && /Requiere: Taller 1/.test(f[0].lineas[0]),JSON.stringify(f));
+  let f=CO.filasMesa('Taller').filter(x=>x.catBloq); assert(f.length===3 && f.every(x=>!x.ok && /Requiere: Taller 1/.test(x.lineas[0])),JSON.stringify(f)); assert(CO.filasMesa('Taller').every(x=>x.cat),'toda fila con categoria');
+  assert(CO.filasMesa('Taller').some(x=>x.id==='nadaReparacion')===false,'cerrada: sin fila vacia');
   SM().getChild('Taller').getChild('Nivel').setNumber(1); assert(['Rec_Municion9mm','Rec_ChalecoLigero'].every(i=>CO.filasMesa('Taller').some(x=>x.id===i)));
   // reparacion de pago: equipado, mochila y alijo; precio = puntos que faltan x 0,3; no hay reparacion automatica
   PF().getChild('Equipo').getChild('Torso').fromJSObject(Object.assign(Lib.nueva('ChalecoEstandar',1),{Estado:{Durabilidad:40}}));

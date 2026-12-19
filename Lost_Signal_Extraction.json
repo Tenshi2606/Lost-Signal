@@ -21389,20 +21389,6 @@
                       "type": "structure",
                       "children": [
                         {
-                          "folded": true,
-                          "name": "Fabricador",
-                          "persistentUuid": "e01033b4-0802-4302-a8e0-80e6dd0b566a",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Nombre",
-                              "persistentUuid": "6af9cf4a-fe7f-4f6f-8565-233c514d4446",
-                              "type": "string",
-                              "value": "Workbench"
-                            }
-                          ]
-                        },
-                        {
                           "name": "Taller",
                           "type": "structure",
                           "folded": true,
@@ -21410,11 +21396,11 @@
                             {
                               "name": "Nombre",
                               "type": "string",
-                              "value": "Workshop",
-                              "persistentUuid": "8aa19777-fd67-4f4e-bd0e-1617b2b9cffe"
+                              "value": "Workbench",
+                              "persistentUuid": "8eca50b0-9f95-4254-b987-1e7a94da895d"
                             }
                           ],
-                          "persistentUuid": "b838f71f-d436-4f7d-ba21-916593c42aca"
+                          "persistentUuid": "4d03a0bd-e29c-4906-8d5f-f0e44b6b678f"
                         }
                       ]
                     },
@@ -21981,6 +21967,50 @@
                               "persistentUuid": "2a3bfc1d-4f21-44b9-900c-22e36a52c1f1",
                               "type": "string",
                               "value": "This bench has no recipes"
+                            },
+                            {
+                              "name": "Categorias",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Medicina",
+                                  "type": "string",
+                                  "value": "Medicine",
+                                  "persistentUuid": "e5801747-82be-4821-8fe2-2f106d0ff2fa"
+                                },
+                                {
+                                  "name": "Armas",
+                                  "type": "string",
+                                  "value": "Weapons",
+                                  "persistentUuid": "fcd40a6d-701b-4e88-a149-f88f36868e14"
+                                },
+                                {
+                                  "name": "Armaduras",
+                                  "type": "string",
+                                  "value": "Armor",
+                                  "persistentUuid": "9a0deec3-0df5-4037-8b54-272d5eab306a"
+                                },
+                                {
+                                  "name": "Consumibles",
+                                  "type": "string",
+                                  "value": "Consumables",
+                                  "persistentUuid": "92964a0b-096f-4707-81db-242c3b53d547"
+                                },
+                                {
+                                  "name": "Reparacion",
+                                  "type": "string",
+                                  "value": "Repair",
+                                  "persistentUuid": "c769a1c5-64e2-4ad4-969f-619b8b293872"
+                                }
+                              ],
+                              "persistentUuid": "cddf24c5-2321-4d3f-9cfb-8da77de5f776"
+                            },
+                            {
+                              "name": "NadaCat",
+                              "type": "string",
+                              "value": "Nothing here yet",
+                              "persistentUuid": "92fea386-35da-46aa-843b-ad9b75eb8572"
                             }
                           ]
                         },
@@ -30843,20 +30873,6 @@
           "type": "structure",
           "children": [
             {
-              "folded": true,
-              "name": "Fabricador",
-              "persistentUuid": "5345923b-d6c2-40e6-8a04-70a78da17388",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Nombre",
-                  "persistentUuid": "9dc08eae-9373-4f53-9029-b8ed57742697",
-                  "type": "string",
-                  "value": "Mesa de trabajo"
-                }
-              ]
-            },
-            {
               "name": "Taller",
               "type": "structure",
               "folded": true,
@@ -30864,30 +30880,134 @@
                 {
                   "name": "Nombre",
                   "type": "string",
-                  "value": "Taller",
-                  "persistentUuid": "0230ffa9-c2e3-4438-a419-692eec2e7b1e"
+                  "value": "Mesa de trabajo",
+                  "persistentUuid": "addaa30d-05b7-44bd-ba9b-2ebdbbdfc6ea"
                 },
                 {
-                  "name": "Requiere",
-                  "type": "array",
+                  "name": "Categorias",
+                  "type": "structure",
                   "folded": true,
                   "children": [
                     {
-                      "type": "string",
-                      "value": "Taller:1",
-                      "persistentUuid": "13d2fad2-6e5b-4d50-a66a-acd7b57d2ea1"
+                      "name": "Medicina",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Orden",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d30e1ff7-7b7f-4606-9018-154baf6be02c"
+                        }
+                      ],
+                      "persistentUuid": "9bde75f5-ad90-4adc-8435-7f9283ea537d"
+                    },
+                    {
+                      "name": "Armas",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Orden",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "ed48e1b1-4204-4a7c-ba51-fa0a35c2646c"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Taller:1",
+                              "persistentUuid": "75f1ff9f-bd4a-4dfd-b17b-4a54a4ff5f03"
+                            }
+                          ],
+                          "persistentUuid": "0683e18f-966f-4bd3-b805-ce8daf989d34"
+                        }
+                      ],
+                      "persistentUuid": "4098e568-2db8-4e99-b3c6-bf8d52df1c25"
+                    },
+                    {
+                      "name": "Armaduras",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Orden",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "c152150c-cdc4-4dd9-bf6e-0ef9b65ca1bc"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Taller:1",
+                              "persistentUuid": "f7be5674-c7b2-4c61-bfb6-869aaeac8bae"
+                            }
+                          ],
+                          "persistentUuid": "78f436df-d2c5-452d-bc8e-289fa47f6739"
+                        }
+                      ],
+                      "persistentUuid": "ef28455d-c0ec-438e-a897-8bfeb92a950c"
+                    },
+                    {
+                      "name": "Consumibles",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Orden",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "9b743751-b5ff-4fa3-b54d-3cf7c20030e0"
+                        }
+                      ],
+                      "persistentUuid": "d18c72c6-62e9-4c8d-9aeb-e6b256cbb5a5"
+                    },
+                    {
+                      "name": "Reparacion",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Orden",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "1fbcf396-242e-4287-98b0-8246d6a96f22"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Taller:1",
+                              "persistentUuid": "ef91e289-b3ed-4903-82b0-782485494b9a"
+                            }
+                          ],
+                          "persistentUuid": "72c14c5f-2342-42da-9ae8-cd73b6ab95d9"
+                        },
+                        {
+                          "name": "Reparar",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "a8f24f4a-495f-42ad-a63e-89598fc7ec50"
+                        }
+                      ],
+                      "persistentUuid": "267c525a-1b7d-4c86-9fc4-bdadcdf47433"
                     }
                   ],
-                  "persistentUuid": "4de4512f-98c7-4c38-b4a6-766b7044257d"
-                },
-                {
-                  "name": "Reparar",
-                  "type": "number",
-                  "value": 1,
-                  "persistentUuid": "5049b3ef-05ad-4b8e-980b-c1764979c2bf"
+                  "persistentUuid": "0903fb1b-6ff1-429b-9131-77ea5522d2e7"
                 }
               ],
-              "persistentUuid": "40829390-0016-45f9-b12a-3a79999005e7"
+              "persistentUuid": "729245df-77e6-491e-b37e-27fdd8883cee"
             }
           ]
         },
@@ -31408,12 +31528,6 @@
               "type": "structure",
               "children": [
                 {
-                  "name": "Banco",
-                  "persistentUuid": "486be9dd-48b5-4bb8-a6da-d2507f8671f0",
-                  "type": "string",
-                  "value": "Fabricador"
-                },
-                {
                   "name": "Cantidad",
                   "persistentUuid": "ba3fc293-a28f-4026-a1c0-771f1adccccc",
                   "type": "number",
@@ -31438,6 +31552,18 @@
                   "persistentUuid": "16f8826c-95a2-4e92-889b-5fffda24eebd",
                   "type": "string",
                   "value": "Bateria"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Taller",
+                  "persistentUuid": "16785955-04e4-4bee-9fbb-cb3c4d997e31"
+                },
+                {
+                  "name": "Categoria",
+                  "type": "string",
+                  "value": "Consumibles",
+                  "persistentUuid": "40f8f242-bf72-4500-830f-67e2e85999f6"
                 }
               ]
             },
@@ -31489,7 +31615,13 @@
                   "name": "Banco",
                   "type": "string",
                   "value": "Taller",
-                  "persistentUuid": "6dc9c2be-3ba8-446b-a650-46bf7978b41c"
+                  "persistentUuid": "404a3b0d-1f04-4a68-931d-02e34e690053"
+                },
+                {
+                  "name": "Categoria",
+                  "type": "string",
+                  "value": "Armaduras",
+                  "persistentUuid": "42cb4cdf-c08f-4676-a7d6-d1cbc4d019c2"
                 }
               ]
             },
@@ -31499,12 +31631,6 @@
               "persistentUuid": "40f32515-d6e5-4e18-8bdc-403d3fd8fb69",
               "type": "structure",
               "children": [
-                {
-                  "name": "Banco",
-                  "persistentUuid": "9c74907e-32c8-4253-b0d4-101d53733aec",
-                  "type": "string",
-                  "value": "Fabricador"
-                },
                 {
                   "name": "Cantidad",
                   "persistentUuid": "92caaf5a-f3de-4296-84c8-a28406e0d1c6",
@@ -31530,6 +31656,18 @@
                   "persistentUuid": "d5f7504e-712c-45e4-a033-752b1e43ed93",
                   "type": "string",
                   "value": "Cinta"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Taller",
+                  "persistentUuid": "7d0028b5-ea64-4f95-9aa2-e911a3f9f206"
+                },
+                {
+                  "name": "Categoria",
+                  "type": "string",
+                  "value": "Medicina",
+                  "persistentUuid": "efd447bb-dc9d-48bc-b729-34612e4dcf0c"
                 }
               ]
             },
@@ -31539,12 +31677,6 @@
               "persistentUuid": "b8a250e3-29b9-4fc8-bdc1-3488fc4f84e1",
               "type": "structure",
               "children": [
-                {
-                  "name": "Banco",
-                  "persistentUuid": "49960ec0-5606-46c5-9786-9a927ba04094",
-                  "type": "string",
-                  "value": "Fabricador"
-                },
                 {
                   "name": "Cantidad",
                   "persistentUuid": "b1102916-b68c-432a-8ef6-d4008b32f3cf",
@@ -31576,6 +31708,18 @@
                   "persistentUuid": "730fce5f-d607-4dbd-9234-ee136b01da49",
                   "type": "string",
                   "value": "FiltroSellante"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Taller",
+                  "persistentUuid": "3113e01a-5944-492d-a28d-7ce579cb4d4f"
+                },
+                {
+                  "name": "Categoria",
+                  "type": "string",
+                  "value": "Medicina",
+                  "persistentUuid": "c3e48a75-824c-4593-ae6c-c06d0e73252d"
                 }
               ]
             },
@@ -31585,12 +31729,6 @@
               "persistentUuid": "388516a7-fc73-45d4-ba23-3e99befee6b3",
               "type": "structure",
               "children": [
-                {
-                  "name": "Banco",
-                  "persistentUuid": "348be660-b4c8-490d-b94c-47d4643d6440",
-                  "type": "string",
-                  "value": "Fabricador"
-                },
                 {
                   "name": "Cantidad",
                   "persistentUuid": "86665cf9-38be-4d73-b31d-79323c5c7473",
@@ -31622,6 +31760,18 @@
                   "persistentUuid": "8708e880-12bf-4dba-8ed8-851fd99afa4d",
                   "type": "string",
                   "value": "KitReparacion"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Taller",
+                  "persistentUuid": "946342b0-6cdb-440a-a97f-77922f0368bc"
+                },
+                {
+                  "name": "Categoria",
+                  "type": "string",
+                  "value": "Medicina",
+                  "persistentUuid": "f80939d5-8166-4696-807c-f7e47037af9e"
                 }
               ]
             },
@@ -31667,7 +31817,13 @@
                   "name": "Banco",
                   "type": "string",
                   "value": "Taller",
-                  "persistentUuid": "d96ec5fb-0355-4a09-a1ae-95390d282086"
+                  "persistentUuid": "9958a1a1-60a4-43ee-a75c-fb332dbfdfc5"
+                },
+                {
+                  "name": "Categoria",
+                  "type": "string",
+                  "value": "Armas",
+                  "persistentUuid": "0318b53b-ee09-4f7f-ad31-9df887661db0"
                 }
               ]
             }
@@ -35498,6 +35654,50 @@
                   "persistentUuid": "1526d107-cf43-41b3-a939-59a4059fe0e0",
                   "type": "string",
                   "value": "Esta mesa no tiene recetas"
+                },
+                {
+                  "name": "Categorias",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Medicina",
+                      "type": "string",
+                      "value": "Medicina",
+                      "persistentUuid": "59309327-2988-428c-bd1f-f956ecfc5280"
+                    },
+                    {
+                      "name": "Armas",
+                      "type": "string",
+                      "value": "Armas",
+                      "persistentUuid": "d1ebd322-c527-4d65-8110-33caa84eb967"
+                    },
+                    {
+                      "name": "Armaduras",
+                      "type": "string",
+                      "value": "Armaduras",
+                      "persistentUuid": "76aa0a51-8fe3-4a0e-8c4b-7520023570b5"
+                    },
+                    {
+                      "name": "Consumibles",
+                      "type": "string",
+                      "value": "Consumibles",
+                      "persistentUuid": "f03e5356-3812-42f1-b654-6d89e18badeb"
+                    },
+                    {
+                      "name": "Reparacion",
+                      "type": "string",
+                      "value": "Reparación",
+                      "persistentUuid": "8153f722-06f3-425f-9a8e-eb4d0d212f8d"
+                    }
+                  ],
+                  "persistentUuid": "75b489f7-9b8d-4e21-a1a4-55fc12f577ed"
+                },
+                {
+                  "name": "NadaCat",
+                  "type": "string",
+                  "value": "Nada en esta categoría",
+                  "persistentUuid": "ef416d28-7d0a-4af0-9409-dadc7ea3be54"
                 }
               ]
             },
@@ -42843,38 +43043,10 @@
           "keepRatio": true,
           "layer": "",
           "name": "MesaTrabajo",
-          "persistentUuid": "8725ba3b-8cf0-47d9-b5be-617873e0d515",
-          "width": 48,
-          "x": 416,
-          "y": 640,
-          "zOrder": 5,
-          "numberProperties": [
-            {
-              "name": "animation",
-              "value": 0
-            }
-          ],
-          "stringProperties": [],
-          "initialVariables": [
-            {
-              "name": "Id",
-              "type": "string",
-              "value": "Fabricador"
-            }
-          ]
-        },
-        {
-          "angle": 0,
-          "customSize": true,
-          "depth": 0,
-          "height": 48,
-          "keepRatio": true,
-          "layer": "",
-          "name": "MesaTrabajo",
           "persistentUuid": "9b9889e1-be18-4eaf-8f12-9dba2d9a6baa",
           "width": 48,
           "x": 544,
-          "y": 640,
+          "y": 416,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -63666,8 +63838,14 @@
                 "  const TF = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Fabricar\");",
                 "  const TL = UIc.getChild(\"Lista\").toJSObject(), LP = { w: TL.Ancho, h: TL.Alto, gap: TL.Separacion }; // panel de lista: filas grandes (raton y dedo)",
                 "  LP.x = ox + W - 40 - LP.w; LP.y = oy + 70; LP.n = Math.max(1, Math.floor((H - 70 - 150) / (LP.h + LP.gap)));",
-                "  if (filas) U.pag = Math.max(0, Math.min(U.pag || 0, Math.ceil(filas.length / LP.n) - 1));",
-                "  const visibles = filas ? filas.slice(U.pag * LP.n, U.pag * LP.n + LP.n) : [];",
+                "  // Pestanas del panel de lista: si las filas traen `cat`, una por categoria (en el orden de las filas); la elegida va en U.menu.cat",
+                "  const catsL = []; (filas || []).forEach(function (f) { if (f.cat && catsL.indexOf(f.cat) < 0) catsL.push(f.cat); });",
+                "  LP.y0 = LP.y;",
+                "  if (catsL.length) { if (catsL.indexOf(U.menu.cat) < 0) U.menu.cat = catsL[0]; LP.y += 34; LP.n = Math.max(1, Math.floor((H - 104 - 150) / (LP.h + LP.gap))); }",
+                "  const enCat = function () { return catsL.length ? filas.filter(function (f) { return f.cat === U.menu.cat; }) : filas; };",
+                "  let lista = filas ? enCat() : null;",
+                "  if (lista) U.pag = Math.max(0, Math.min(U.pag || 0, Math.ceil(lista.length / LP.n) - 1));",
+                "  let visibles = lista ? lista.slice(U.pag * LP.n, U.pag * LP.n + LP.n) : [];",
                 "  const creditos = perfil.getChild(\"Creditos\").getAsNumber(), moneda = g.get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
                 "  const firma = (robot ? JSON.stringify([robot.r, robot.a && Math.round(robot.a.dur)]) : \"\") + \"|\" + creditos + \"|\" + (armaSel ? armaSel.uid + JSON.stringify((armaSel.Estado && armaSel.Estado.Piezas) || {}) : \"\") + \"|\" + (filas ? (U.pag || 0) + JSON.stringify(visibles.map(function (f) { return [f.titulo, f.lineas, f.boton, f.ok]; })) : \"\"); // se redibujan los textos si cambia el estado (p. ej. al poner una pieza)",
                 "  if (firma !== U.firma) { U.firma = firma; U.sucio = true; }",
@@ -63861,12 +64039,15 @@
                 "    if (t && t.ok && U.cat !== t.cat) { U.cat = t.cat; const go = L.gridAlijo(U.cat); pAl.sec = U.cat; pAl.w = go.w; pAl.h = go.h; pAl.x = ox + W - 40 - go.w * C; U.sucio = true; }",
                 "    else if (t && !t.ok) L.aviso(runtimeScene, tx(\"Bloqueada\").replace(\"{mod}\", game.lsModulos ? game.lsModulos.nombreReq(L.almacenCfg().Desbloqueo[t.cat]) : t.cat), 2);",
                 "  }",
-                "  // Panel de lista: botones de cada fila y paginas",
+                "  // Panel de lista: pestanas (el clic cambia la lista ya, antes de dibujar), botones de cada fila y paginas",
+                "  U.pestL = catsL.map(function (c, i) { const w = (LP.w + 4) / catsL.length, f = filas.find(function (x) { return x.cat === c; }); return { x: LP.x + i * w, y: LP.y0, w: w - 4, h: 28, cat: c, nombre: f.catNombre || c, ok: !f.catBloq }; });",
+                "  const tL = pulsa && !U.drag ? U.pestL.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
+                "  if (tL && tL.cat !== U.menu.cat) { U.menu.cat = tL.cat; U.pag = 0; lista = enCat(); visibles = lista.slice(0, LP.n); U.sucio = true; }",
                 "  U.botones = [];",
                 "  if (filas) {",
                 "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); U.botones.push({ x: LP.x + LP.w - 140, y: y + LP.h / 2 - 20, w: 128, h: 40, ok: f.ok, fila: f }); });",
-                "    if (U.pag > 0) U.botones.push({ x: LP.x + LP.w - 110, y: LP.y - 40, w: 50, h: 32, ok: true, pagina: -1 });",
-                "    if ((U.pag + 1) * LP.n < filas.length) U.botones.push({ x: LP.x + LP.w - 54, y: LP.y - 40, w: 50, h: 32, ok: true, pagina: 1 });",
+                "    if (U.pag > 0) U.botones.push({ x: LP.x + LP.w - 110, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: -1 });",
+                "    if ((U.pag + 1) * LP.n < lista.length) U.botones.push({ x: LP.x + LP.w - 54, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: 1 });",
                 "    const b = pulsa && !U.drag ? U.botones.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
                 "    if (b && b.pagina) { U.pag += b.pagina; U.sucio = true; }",
                 "    else if (b && b.ok && b.fila.hacer) { const msg = b.fila.hacer(); if (msg === \"@cerrar\") cerrar(); else { if (msg) L.aviso(runtimeScene, msg, 3); U.sucio = true; } }",
@@ -63892,6 +64073,7 @@
                 "    items(p).forEach(function (r) { rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, color(L.def(r.e.ItemId)), 190, itemBajo && !U.drag && r.e.uid === itemBajo.e.uid ? \"255;255;255\" : borde(L.def(r.e.ItemId))); });",
                 "  });",
                 "  U.pest.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
+                "  U.pestL.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.menu.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
                 "  if (filas) {",
                 "    rect(LP.x - 6, LP.y - 6, LP.w + 12, LP.n * (LP.h + LP.gap) + 4, TL.Fondo, TL.Opacidad, TL.Borde);",
                 "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); rect(LP.x, y, LP.w, LP.h, TL.FondoFila, 255, TL.BordeFila); });",
@@ -63958,8 +64140,9 @@
                 "      lineas.forEach(function (l, i) { texto(l, b.x, b.y + b.h + 10 + i * 18, 13); });",
                 "    }",
                 "    if (filas) {",
-                "      texto(U.otroTitulo || \"\", LP.x, LP.y - 34, 16);",
-                "      if (!filas.length) { const vc = String(PNL.Vacio).split(\".\"); texto(g.get(\"DatosGame\").getChild(\"Textos\").getChild(vc[0]).getChild(vc[1]).getAsString(), LP.x + 10, LP.y + 10, 14); }",
+                "      texto(U.otroTitulo || \"\", LP.x, LP.y0 - 34, 16);",
+                "      U.pestL.forEach(function (k) { const t = texto(k.nombre, 0, 0, 13); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); });",
+                "      if (!lista.length) { const vc = String(PNL.Vacio).split(\".\"); texto(g.get(\"DatosGame\").getChild(\"Textos\").getChild(vc[0]).getChild(vc[1]).getAsString(), LP.x + 10, LP.y + 10, 14); }",
                 "      visibles.forEach(function (f, i) {",
                 "        const y = LP.y + i * (LP.h + LP.gap);",
                 "        texto(f.titulo, LP.x + 10, y + 6, 15);",
@@ -71853,9 +72036,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 5) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 6) {",
                 "    const C = game.lsComercio = {",
-                "      version: 5,",
+                "      version: 6,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -71930,8 +72113,8 @@
                 "      // Filas para el panel de lista: { id, titulo, lineas[], boton, ok, hacer() -> texto del aviso }",
                 "      filasMesa: function (mesaId) {",
                 "        const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Fabricar\"), t = function (k) { return T.getChild(k).getAsString(); };",
-                "        const md = C.mesa(mesaId); // estacion sin su modulo: una sola fila bloqueada con el motivo",
-                "        if (md && game.lsProgreso && !game.lsProgreso.cumple(md.Requiere)) return [{ id: \"bloq\", titulo: md.Nombre, lineas: [t(\"Requiere\") + \" \" + (md.Requiere || []).map(function (r) { return game.lsModulos ? game.lsModulos.nombreReq(r) : r; }).join(\", \"), \"\"], boton: t(\"Bloqueada\"), ok: false, hacer: null }];",
+                "        const md = C.mesa(mesaId), req = function (rs) { return t(\"Requiere\") + \" \" + (rs || []).map(function (r) { return game.lsModulos ? game.lsModulos.nombreReq(r) : r; }).join(\", \"); };",
+                "        if (md && game.lsProgreso && !game.lsProgreso.cumple(md.Requiere)) return [{ id: \"bloq\", titulo: md.Nombre, lineas: [req(md.Requiere), \"\"], boton: t(\"Bloqueada\"), ok: false, hacer: null }]; // estacion sin su modulo: una fila con el motivo",
                 "        const PG = game.lsProgreso, moneda = G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
                 "        const filas = C.recetas(mesaId).map(function (rid) {",
                 "          const r = C.receta(rid), pago = C.pagoReceta(r), d = L.def(r.Resultado) || {};",
@@ -71944,7 +72127,17 @@
                 "            boton: bloq ? t(\"Bloqueada\") : ok ? t(\"Fabricar\") : t(\"Falta\"), ok: ok,",
                 "            hacer: function () { const k = C.fabricar(rid); return (T.hasChild(k) ? t(k) : k).replace(\"{nombre}\", nombre); } };",
                 "        });",
-                "        return md && md.Reparar ? filas.concat(C.filasReparacion()) : filas;",
+                "        if (!md || !md.Categorias) return md && md.Reparar ? filas.concat(C.filasReparacion()) : filas;",
+                "        // Estacion por categorias (fase 58): Mesas.<Id>.Categorias.<Cat> {Orden, Requiere[], Reparar}. Cada fila lleva cat/catNombre (pestanas del panel);",
+                "        // categoria bloqueada = una fila con el motivo (catBloq); categoria vacia = una fila informativa.",
+                "        const TC = T.getChild(\"Categorias\"), out = [];",
+                "        Object.keys(md.Categorias).sort(function (a, b) { return (md.Categorias[a].Orden || 0) - (md.Categorias[b].Orden || 0); }).forEach(function (c) {",
+                "          const k = md.Categorias[c], nom = TC.hasChild(c) ? TC.getChild(c).getAsString() : c, marca = function (f) { f.cat = c; f.catNombre = nom; out.push(f); };",
+                "          if (PG && !PG.cumple(k.Requiere)) return marca({ id: \"bloq\" + c, titulo: nom, lineas: [req(k.Requiere), \"\"], boton: t(\"Bloqueada\"), ok: false, hacer: null, catBloq: true });",
+                "          const fs = filas.filter(function (f) { return C.receta(f.id).Categoria === c; }).concat(k.Reparar ? C.filasReparacion() : []);",
+                "          (fs.length ? fs : [{ id: \"nada\" + c, titulo: t(\"NadaCat\"), lineas: [\"\", \"\"], boton: \"-\", ok: false, hacer: null }]).forEach(marca);",
+                "        });",
+                "        return out;",
                 "      },",
                 "      // ---------- Reparacion de chalecos (D7, ADR-033): equipado, mochila y alijo; precio = puntos que faltan x Config.Reparacion.CreditosPorPunto ----------",
                 "      reparables: function () {",

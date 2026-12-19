@@ -50,6 +50,10 @@ if not isinstance(_ppp, (int, float)) or _ppp <= 0: err("Config.Reparacion.Credi
 for k, m in D.get("Mesas", {}).items():
     for r in m.get("Requiere") or []:
         if not reqok(r): err(f"Mesas.{k}: Requiere '{r}' no es una mejora ni Modulo:Nivel valido")
+    for c, cd in (m.get("Categorias") or {}).items():
+        for r in cd.get("Requiere") or []:
+            if not reqok(r): err(f"Mesas.{k}.Categorias.{c}: Requiere '{r}' no es una mejora ni Modulo:Nivel valido")
+        if c not in ((D.get("Textos", {}).get("Fabricar") or {}).get("Categorias") or {}): err(f"Mesas.{k}.Categorias.{c}: falta Textos.Fabricar.Categorias.{c}")
 for id_ in ALM.get("MigrarCajas", []):
     if not isinstance(id_, str) or not id_: err("Config.Almacen.MigrarCajas: ids de caja (texto)")
 if not D["Contenedores"].get("Almacen", {}).get("Almacen"): err("Contenedores.Almacen: falta el tipo terminal (Almacen = 1)")
@@ -163,6 +167,8 @@ for k, v in D.get("Vendedores", {}).items():
 for k, r in D.get("Recetas", {}).items():
     if r.get("Resultado") not in I: err(f"Recetas.{k}: Resultado '{r.get('Resultado')}' inexistente")
     if r.get("Banco") not in D.get("Mesas", {}): err(f"Recetas.{k}: Banco '{r.get('Banco')}' no esta en Mesas")
+    _cm = (D.get("Mesas", {}).get(r.get("Banco")) or {}).get("Categorias")
+    if _cm and r.get("Categoria") not in _cm: err(f"Recetas.{k}: Categoria '{r.get('Categoria')}' no es una categoria de Mesas.{r.get('Banco')}")
     for m in (r.get("Coste") or {}):
         if m != "Creditos" and m not in I: err(f"Recetas.{k}: Coste '{m}' inexistente")
     for q in r.get("Requiere") or []:
