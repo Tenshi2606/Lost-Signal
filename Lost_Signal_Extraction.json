@@ -16761,6 +16761,70 @@
               ]
             },
             {
+              "name": "Jugador",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Base",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "VelocidadAndar",
+                      "type": "number",
+                      "value": 160,
+                      "persistentUuid": "53ea2ced-dcf3-4a4a-a9ab-e052b6fa4ef3"
+                    },
+                    {
+                      "name": "FactorCorrer",
+                      "type": "number",
+                      "value": 1.6,
+                      "persistentUuid": "afb0413c-87c0-4933-a00f-d15135e8d094"
+                    },
+                    {
+                      "name": "FactorAgachado",
+                      "type": "number",
+                      "value": 0.5,
+                      "persistentUuid": "33656cb1-41c6-460a-9717-44d06b0fed48"
+                    },
+                    {
+                      "name": "EnergiaMax",
+                      "type": "number",
+                      "value": 100,
+                      "persistentUuid": "e3b72b60-009b-48e1-9663-19592e720d7b"
+                    },
+                    {
+                      "name": "EnergiaDrenaje",
+                      "type": "number",
+                      "value": 20,
+                      "persistentUuid": "435e561e-c59d-4d0b-ab70-c96fda7d5784"
+                    },
+                    {
+                      "name": "EnergiaRegen",
+                      "type": "number",
+                      "value": 20,
+                      "persistentUuid": "456bfc77-1aea-402c-8b5f-7ba636b2f933"
+                    },
+                    {
+                      "name": "EnergiaRegenRetardo",
+                      "type": "number",
+                      "value": 1.2,
+                      "persistentUuid": "156b991a-709b-4e99-bf2b-27b807a2ad93"
+                    },
+                    {
+                      "name": "EnergiaUmbral",
+                      "type": "number",
+                      "value": 25,
+                      "persistentUuid": "cc4c09bc-0163-4795-9e55-b64f1be9c751"
+                    }
+                  ],
+                  "persistentUuid": "4960de57-a420-4d82-a2d1-e343b6a39bb3"
+                }
+              ],
+              "persistentUuid": "b808d02a-2b80-4bf5-8ad2-7d735cf17674"
+            },
+            {
               "folded": true,
               "name": "KitBasico",
               "persistentUuid": "577843d4-dcb3-45f5-9f79-68b3fff6f119",
@@ -56194,7 +56258,7 @@
                 "// Integridad del robot (Santuario y mapas, cada fotograma). Config: DatosGame.Supervivencia. Estado de la expedicion:",
                 "// Expedicion.Robot { Actual (-1 = llena), Estructural, Estados{} } (dura toda la expedicion, tambien al cruzar portales).",
                 "// Maxima = IntegridadBase + BonusMaxima de las piezas (huecos Acepta \"pieza\") - Estructural, nunca menos que IntegridadMinima.",
-                "// Deja Player.Vida.Actual/Maxima (los eventos de abajo lo pasan a Health: a 0 mueres) y la velocidad (armadura y tratamiento).",
+                "// Deja Player.Vida.Actual/Maxima (los eventos de abajo lo pasan a Health: a 0 mueres). La velocidad y el sprint los calcula el bloque \"Estadisticas del jugador\" (lsStats).",
                 "// En el Santuario el robot esta siempre entero y la armadura equipada se repara.",
                 "// game.lsRobot: utilidades que comparten supervivencia.js (dano, estados, tratamientos), el inventario y el HUD.",
                 "(function (runtimeScene) {",
@@ -56203,8 +56267,8 @@
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!L || !player) return;",
                 "  const g = game.getVariables(), pv = player.getVariables();",
-                "  if (!game.lsRobot || game.lsRobot.version !== 3) game.lsRobot = {",
-                "    version: 3,",
+                "  if (!game.lsRobot || game.lsRobot.version !== 4) game.lsRobot = {",
+                "    version: 4,",
                 "    cfg: function () { return g.get(\"DatosGame\").getChild(\"Supervivencia\").toJSObject(); },",
                 "    // Modificadores de un objeto de equipo (Tipo \"pieza\" o \"complemento\"): DatosGame.Items.<Id>.Mod =",
                 "    //   { Integridad (+), Proteccion (+, 0-1), Velocidad (x), Resist { Estado: 0-1 }, Arma { Mult { Stat: x }, Suma { Stat: + } } }.",
@@ -56231,6 +56295,11 @@
                 "      r.vel = Math.min(1.5, Math.max(0.5, r.vel));",
                 "      Object.keys(r.resist).forEach(function (id) { r.resist[id] = Math.min(0.9, r.resist[id]); });",
                 "      return r;",
+                "    },",
+                "    // Capa \"equipo\" de lsStats (ADR-030): { Suma{attr:n}, Mult{attr:x} }. Pura: no escribe nada ni llama a lsStats.",
+                "    stats: function (raiz) {",
+                "      const A = game.lsRobot.armadura(raiz);",
+                "      return { Suma: {}, Mult: { VelocidadAndar: (A && A.def.Velocidad > 0 ? A.def.Velocidad : 1) * game.lsRobot.modulos(raiz).vel } };",
                 "    },",
                 "    // Lineas de texto con lo que da un objeto (para la ficha del inventario)",
                 "    resumen: function (d) {",
@@ -56285,7 +56354,7 @@
                 "        (Array.isArray(d.Quita) && d.Quita.some(function (id) { return !!r.Estados[id]; }));",
                 "    }",
                 "  };",
-                "  const R = game.lsRobot, c = R.cfg();",
+                "  const R = game.lsRobot;",
                 "  const enExp = !!runtimeScene.lsExpedicion;",
                 "  const raiz = g.get(enExp ? \"Expedicion\" : \"Perfil\");",
                 "  let max, act;",
@@ -56304,10 +56373,61 @@
                 "  const V = pv.get(\"Vida\");",
                 "  V.getChild(\"Actual\").setNumber(act);",
                 "  V.getChild(\"Maxima\").setNumber(max);",
-                "  const A = R.armadura(raiz);",
-                "  const mult = (A && A.def.Velocidad > 0 ? A.def.Velocidad : 1) * R.modulos(raiz).vel * (pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 1 ? c.FactorMovTratando : 1);",
-                "  const M = pv.get(\"Movimiento\");",
-                "  M.getChild(\"VelocidadActual\").setNumber(M.getChild(\"VelocidadBase\").getAsNumber() * mult);",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Estadisticas del jugador (ADR-030, cada fotograma). game.lsStats calcula cada atributo por capas:",
+                "//   valor = (Base + suma de Suma) x producto de Mult. Base: DatosGame.Config.Jugador.Base. Proveedores = funciones puras (raiz) => { Suma{attr:n}, Mult{attr:x} } o null;",
+                "//   nunca llaman a lsStats (sin ciclos). Hoy solo lsRobot.stats (equipo); luego lsModulos (Santuario) y los temporales.",
+                "// Deja el resultado en las variables del Player que leen los eventos de movimiento y sprint (Movimiento.*, Sprint.*): son espejo, no se editan a mano.",
+                "// S1 = mismos valores que antes (160, x1,6, x0,5, 100/20/20, 1,2 s, 25). Una pasada por fotograma, como la velocidad de antes.",
+                "// El factor de tratamiento (Curacion.Usando) sigue aqui, aun no es una capa temporal.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), R = game.lsRobot;",
+                "  const player = runtimeScene.getObjects(\"Player\")[0];",
+                "  if (!R || !player) return;",
+                "  const g = game.getVariables(), pv = player.getVariables();",
+                "  if (!game.lsStats || game.lsStats.version !== 1) game.lsStats = {",
+                "    version: 1,",
+                "    // shortcut: Base cacheada al crear la libreria; si se edita en juego, recargar la escena.",
+                "    base: function () { return this._base || (this._base = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Jugador\").getChild(\"Base\").toJSObject()); },",
+                "    proveedores: [function (raiz) { return game.lsRobot && game.lsRobot.stats ? game.lsRobot.stats(raiz) : null; }],",
+                "    // Suma y Mult de todas las capas: { Suma{}, Mult{} }",
+                "    capas: function (raiz) {",
+                "      const r = { Suma: {}, Mult: {} };",
+                "      this.proveedores.forEach(function (f) {",
+                "        const c = f(raiz); if (!c) return;",
+                "        Object.keys(c.Suma || {}).forEach(function (a) { r.Suma[a] = (r.Suma[a] || 0) + c.Suma[a]; });",
+                "        Object.keys(c.Mult || {}).forEach(function (a) { r.Mult[a] = (r.Mult[a] === undefined ? 1 : r.Mult[a]) * c.Mult[a]; });",
+                "      });",
+                "      return r;",
+                "    },",
+                "    valor: function (a, raiz, capas) {",
+                "      const c = capas || this.capas(raiz), b = this.base();",
+                "      return (b[a] + (c.Suma[a] || 0)) * (c.Mult[a] === undefined ? 1 : c.Mult[a]);",
+                "    },",
+                "    todos: function (raiz) { const c = this.capas(raiz), b = this.base(), s = this, r = {}; Object.keys(b).forEach(function (a) { r[a] = s.valor(a, raiz, c); }); return r; },",
+                "    // Desglose para depurar o mostrar: { Base, Suma, Mult, Valor }",
+                "    resumen: function (a, raiz) { const c = this.capas(raiz); return { Base: this.base()[a], Suma: c.Suma[a] || 0, Mult: c.Mult[a] === undefined ? 1 : c.Mult[a], Valor: this.valor(a, raiz, c) }; }",
+                "  };",
+                "  const S = game.lsStats, raiz = g.get(runtimeScene.lsExpedicion ? \"Expedicion\" : \"Perfil\"), v = S.todos(raiz);",
+                "  const M = pv.get(\"Movimiento\"), SP = pv.get(\"Sprint\");",
+                "  M.getChild(\"VelocidadBase\").setNumber(S.base().VelocidadAndar);",
+                "  M.getChild(\"MultiplicadorSigilo\").setNumber(v.FactorAgachado);",
+                "  SP.getChild(\"MultiplicadorSprint\").setNumber(v.FactorCorrer);",
+                "  SP.getChild(\"StaminaMaxima\").setNumber(v.EnergiaMax);",
+                "  SP.getChild(\"StaminaDrenaje\").setNumber(v.EnergiaDrenaje);",
+                "  SP.getChild(\"StaminaRegen\").setNumber(v.EnergiaRegen);",
+                "  SP.getChild(\"RegenDelay\").setNumber(v.EnergiaRegenRetardo);",
+                "  SP.getChild(\"UmbralRecuperacion\").setNumber(v.EnergiaUmbral);",
+                "  const tratando = pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 1 ? R.cfg().FactorMovTratando : 1;",
+                "  M.getChild(\"VelocidadActual\").setNumber(v.VelocidadAndar * tratando);",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",

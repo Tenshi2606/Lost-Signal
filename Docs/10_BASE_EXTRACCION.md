@@ -215,3 +215,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - CRT limpio al acabar: `Menus.Config.Intro.CRT`. Arreglo: Sis_Menu_Comun reiniciaba `Intro.Estado` después de que la intro arrancara (se quedaba en estática hasta pulsar algo).
 - Menú: Jugar / Opciones / Extras / Salir; Opciones: General / Sonido; Extras = créditos (`TextoCreditos`).
 - Arreglo: el texto "Slot N — Vacío" se comparaba en español (en inglés no ponía "Continuar"). Proyecto: nombre "Lost Signal", autor, sin splash, barra ni marca de agua.
+
+## Fase 46 (19-dic-2026, S1): `lsStats` (ADR-030)
+- `DatosGame.Config.Jugador.Base` = {VelocidadAndar 160, FactorCorrer 1,6, FactorAgachado 0,5, EnergiaMax 100, EnergiaDrenaje 20, EnergiaRegen 20, EnergiaRegenRetardo 1,2, EnergiaUmbral 25}: los mismos números que tenía el `Player` (el script comprueba que coinciden). `val/datos.py` los exige.
+- `lsRobot` v4: `stats(raiz)` = capa Equipo ({Suma, Mult}: velocidad del chaleco × módulos). `lsStats` v1 en un bloque nuevo del grupo Integridad de Sis_Jugador (tras el de `lsRobot`): calcula `(Base + ΣSuma) × ΠMult` y deja el resultado en `Player.Movimiento.*` y `Player.Sprint.*`, que siguen siendo las variables que leen los eventos de movimiento y sprint (no cambian). La velocidad (`VelocidadActual`) ya no sale del bloque de integridad sino de este; el factor de tratamiento (`FactorMovTratando`) sigue allí hasta S2.
+- Sin cambio de juego: la prueba de `sim.js` compara 20 combinaciones de equipo con la fórmula anterior (igualdad exacta). Script `Herramientas/fases/fase46_lsstats.py`. Sin probar en GDevelop (`Docs/12`).
+

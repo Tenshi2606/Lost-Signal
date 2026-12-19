@@ -55,6 +55,8 @@ function codeOf(sheet, idx){ const e=proj.externalEvents.find(x=>x.name===sheet)
 function codeIncl(t){ let r=null; (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode.join('\n').includes(t))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...proj.externalEvents.map(e=>e.events))); assert(r,t); return r; }
 function codeMarked(marca){ let r=null; const all=[...proj.layouts.map(l=>l.events),...proj.externalEvents.map(e=>e.events)];
   (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode[0].includes(marca))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...all)); assert(r,marca); return r; }
+// Integridad del robot + Estadisticas del jugador (lsStats): el segundo bloque calcula la velocidad que antes salia del primero
+const SALSTA=()=>codeMarked('// Integridad del robot')+'\n'+codeMarked('// Estadisticas del jugador');
 const run=(code,sc)=>new Function('runtimeScene',code)(sc);
 function codeHas(t){ let r=null; const all=[...proj.layouts.map(l=>l.events),...proj.externalEvents.map(e=>e.events)];
   (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode.join('\n').includes(t))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...all)); assert(r,t); return r; }
@@ -408,7 +410,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   tv.get('IA').getChild('SinVer').setNumber(1); ti.lsCdDisparo=0; run(AD,map); assert.equal(map.getObjects('ProyectilEnemigo').length,0,'sin verte no dispara');
   mu.deleteFromScene(); ti.deleteFromScene(); }
 // integridad, dano estructural, estados, armadura y tratamientos
-{ const SUP=codeMarked('// Supervivencia en expedicion'), SAL=codeMarked('// Integridad del robot'); const pl=map.getObjects('Player')[0]; const pv=pl.getVariables();
+{ const SUP=codeMarked('// Supervivencia en expedicion'), SAL=SALSTA(); const pl=map.getObjects('Player')[0]; const pv=pl.getVariables();
   const Cu=()=>pv.get('Curacion').toJSObject(), RBv=G('Expedicion').getChild('Robot'), RB=()=>RBv.toJSObject(); const moch=G('Expedicion').getChild('Mochila');
   const R=()=>{ run(SAL,map); run(SUP,map); run(SAL,map); }; const vida=()=>pv.get('Vida').toJSObject(); const vel=()=>pv.get('Movimiento').getChild('VelocidadActual').getAsNumber();
   const SV=G('DatosGame').getChild('Supervivencia').toJSObject(), ES=G('DatosGame').getChild('Estados').toJSObject(), EB=G('DatosGame').getChild('Enemigos').getChild('SkornBruto').getChild('Dano').toJSObject();
@@ -673,7 +675,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   T0+=F.PausaImpacto*1000+1; run(FB,sc); assert.equal(sc.tm.scale,1,'vuelve el tiempo');
   globalThis.gdjs=gdjsStub; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // silueta del HUD, sonidos por datos, diagnostico de mapa
-{ const HUD=codeMarked('// Barra de integridad en el HUD'), SAL=codeMarked('// Integridad del robot'), SON=codeMarked('// Sonidos por datos'), DBG=codeMarked('// Diagnostico del mapa'); let T0=9000; const perfOld=globalThis.performance;
+{ const HUD=codeMarked('// Barra de integridad en el HUD'), SAL=SALSTA(), SON=codeMarked('// Sonidos por datos'), DBG=codeMarked('// Diagnostico del mapa'); let T0=9000; const perfOld=globalThis.performance;
   Object.defineProperty(globalThis,'performance',{value:{now:()=>T0},configurable:true,writable:true});
   const toc=[]; globalThis.gdjs={evtTools:{sound:{playSound:(sc,f,l,v,t)=>toc.push([f,v,t])}}};
   const sc=mkScene('Mapa_Mina'); sc.hasLayer=()=>true; sc.game.lsInv=Lib; sc.lsExpedicion={}; const sta=sc.createObject('UI_BarraStamina'), tx=sc.createObject('Texto_Vida');
@@ -692,9 +694,9 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('ConfigGame').getChild('Debug').getChild('Mapa').setNumber(0);
   globalThis.gdjs=gdjsStub; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // fase 27: equipo (4 piezas + 3 complementos + mochila): huecos, modificadores, estados, armas, inventario y carga segura
-{ const SAL=codeMarked('// Integridad del robot'), SUP=codeMarked('// Supervivencia en expedicion'), CAR=codeMarked('// Aplica Partida.Carga'); run(SAL,map); const Rb=map.getGame().lsRobot;
+{ const SAL=SALSTA(), SUP=codeMarked('// Supervivencia en expedicion'), CAR=codeMarked('// Aplica Partida.Carga'); run(SAL,map); const Rb=map.getGame().lsRobot;
   const near=(a,b,m)=>assert(Math.abs(a-b)<1e-9,(m||'')+' '+a+' != '+b);
-  assert.equal(Rb.version,3); const H=Lib.huecos(), d=id=>Lib.def(id);
+  assert.equal(Rb.version,4); const H=Lib.huecos(), d=id=>Lib.def(id);
   assert.deepEqual(Object.keys(H).filter(k=>H[k].Acepta==='pieza'),['Cabeza','Piernas','Torso','Brazos'].sort((a,b)=>Object.keys(H).indexOf(a)-Object.keys(H).indexOf(b)),'4 piezas');
   assert.deepEqual(Object.keys(H).filter(k=>H[k].Acepta==='complemento'),['Acc1','Acc2','Acc3'],'3 complementos'); assert(H.Mochila&&H.Mochila.Acepta==='mochila','mochila aparte');
   assert(Lib.encaja(d('BrazosReforzados'),'Brazos')&&!Lib.encaja(d('BrazosReforzados'),'Torso'),'brazos solo en Brazos');
@@ -771,7 +773,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   PR.fromJSObject(['Cinta','Cinta','Arma_Pistola']); assert.deepEqual(Lib.rapidoSlots(),['Cinta','','']); PR.fromJSObject(['NoExiste','KitReparacion','Municion_9mm']); assert.deepEqual(Lib.rapidoSlots(),['','KitReparacion','']);
   PR.fromJSObject(['Cinta','','']); assert(Lib.rapidoAsignar(2,'Cinta')); assert.deepEqual(Lib.rapidoSlots(),['','','Cinta'],'un objeto en una sola ranura'); assert(Lib.rapidoAsignar(2,'')); assert.deepEqual(Lib.rapidoSlots(),['','','']);
   // interfaz del Santuario: soltar un consumible en la ranura lo enlaza (el objeto sigue en la mochila); el resto no entra; clic derecho vacia; no se arrastra desde la ranura
-  const PM=G('Perfil').getChild('Mochila'), PE=G('Perfil').getChild('Equipo'); PE.fromJSObject(Lib.equipoDe({})); PM.fromJSObject([]); run(codeMarked('// Integridad del robot'),hub);
+  const PM=G('Perfil').getChild('Mochila'), PE=G('Perfil').getChild('Equipo'); PE.fromJSObject(Lib.equipoDe({})); PM.fromJSObject([]); run(SALSTA(),hub);
   Lib.meter(PM,Lib.nueva('Cinta',3),'Mochila'); Lib.meter(PM,Lib.nueva('KitReparacion',1),'Mochila'); Lib.meter(PM,Lib.nueva('Chatarra',1),'Mochila');
   if(!hub.lsInvUI.abierto){ inp('Inventario',1); frame(hub,UI); } hub.lsInvUI.sucio=true; frame(hub,UI);
   const pm=id=>{ const e=PM.toJSObject().find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5]; }, q=i=>[40+i*(2*C+14)+10,720-130+10], P2=()=>G('Perfil').toJSObject();
@@ -860,4 +862,23 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   assert.equal(D().Misiones.Mis_Mina.Objetivos[1].Nombre,'the reinforced crate'); assert.equal(D().Misiones.Mis_Mina.Objetivos[1].Id,d0.Misiones.Mis_Mina.Objetivos[1].Id);
   run(IDI,hub); assert.equal(L.actual,'en','cada escena reaplica solo si cambia');
   assert.equal(L.aplicar('xx'),false); assert.equal(L.siguiente(),'es'); assert.deepEqual(D(),d0,'vuelta exacta a la base'); }
+// fase 46 (S1, ADR-030): lsStats reproduce EXACTAMENTE los valores y la velocidad de antes; capas, resumen y proveedores sin ciclos
+{ const STA=SALSTA(), pv=hub.getObjects('Player')[0].getVariables(), PE=G('Perfil').getChild('Equipo'), snap=PE.toJSObject(), M=pv.get('Movimiento'), SP=pv.get('Sprint');
+  const poner=(k,id)=>PE.getChild(k).fromJSObject(id?Lib.nueva(id,1):Lib.vacio()); let n=0;
+  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,4); assert.equal(St.version,1);
+  // valores de Config.Jugador.Base = los que tenia el Player antes de S1
+  assert.deepEqual([M.getChild('VelocidadBase').getAsNumber(),M.getChild('MultiplicadorSigilo').getAsNumber(),SP.getChild('MultiplicadorSprint').getAsNumber(),SP.getChild('StaminaMaxima').getAsNumber(),SP.getChild('StaminaDrenaje').getAsNumber(),SP.getChild('StaminaRegen').getAsNumber(),SP.getChild('RegenDelay').getAsNumber(),SP.getChild('UmbralRecuperacion').getAsNumber()],[160,0.5,1.6,100,20,20,1.2,25],'S1 conserva los valores');
+  ['','ChalecoLigero','ChalecoEstandar','ChalecoPesado','ChasisReforzado'].forEach(t=>['','NucleoLigero'].forEach(a=>['','DisipadorImpacto'].forEach(c=>{
+    poner('Torso',t); poner('Acc2',a); poner('Acc1',c); run(STA,hub); const raiz=G('Perfil'), A=Rb.armadura(raiz);
+    assert.equal(M.getChild('VelocidadActual').getAsNumber(),160*((A&&A.def.Velocidad>0?A.def.Velocidad:1)*Rb.modulos(raiz).vel),'velocidad igual que la formula anterior: '+[t,a,c]); n++; })));
+  poner('Torso',''); poner('Acc2',''); poner('Acc1','');
+  // tratamiento (aun fuera de lsStats)
+  pv.get('Curacion').getChild('Usando').setNumber(1); run(STA,hub); assert.equal(M.getChild('VelocidadActual').getAsNumber(),160*Rb.cfg().FactorMovTratando); pv.get('Curacion').getChild('Usando').setNumber(0);
+  // resumen y capas
+  poner('Acc2','NucleoLigero'); const r=St.resumen('VelocidadAndar',G('Perfil')); assert.equal(r.Base,160); assert(Math.abs(r.Mult-1.05)<1e-9&&Math.abs(r.Valor-168)<1e-9,'resumen con Nucleo ligero'); assert.equal(St.resumen('EnergiaMax',G('Perfil')).Valor,100);
+  // proveedores: puros (no escriben el equipo) y sin ciclos (el de lsRobot no menciona lsStats); una capa nueva llega a las variables
+  const antes=JSON.stringify(PE.toJSObject()); St.capas(G('Perfil')); assert.equal(JSON.stringify(PE.toJSObject()),antes,'capas no escribe');
+  assert(!/lsStats/.test(Rb.stats.toString()),'lsRobot.stats no llama a lsStats');
+  St.proveedores.push(()=>({Suma:{EnergiaMax:10},Mult:{EnergiaMax:2}})); run(STA,hub); assert.equal(SP.getChild('StaminaMaxima').getAsNumber(),220,'(100+10)x2 llega al Player'); St.proveedores.pop(); run(STA,hub); assert.equal(SP.getChild('StaminaMaxima').getAsNumber(),100);
+  PE.fromJSObject(snap); assert(n===20); }
 console.log('OK simulacion: idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

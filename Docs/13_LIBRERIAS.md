@@ -9,7 +9,8 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 | `lsProgreso` | Sis_Objetos (3er bloque) | 1 | mejoras permanentes (objetos Tipo `mejora`): efectos, desbloqueo de mapas y ventas | `tiene cumple faltan valor filasAlijo descuento extraccionRapida precio comprar esMejora` | `Perfil.Progreso.Mejoras` (lectura; `comprar` escribe) |
 | `lsMisiones` | Sis_Objetos (4º bloque) | 2 | encargos: aceptar, contar objetivos, consolidar al extraer, entregar | `def activas libres aceptar entregar evento tick consolidar cuanto completa lineas hablar` | `Perfil.Misiones`; `Expedicion.Misiones` (solo la run) |
 | `lsMapa` | Sis_Expedicion (estado de mapa) | 4 | estado de cada mapa en la expedición: cajas, muertos, vivos, zonas, suelo, cuerpos | `estado seguir volcar idDe crearCuerpo log` | `Expedicion.Mapas.<Id>` (solo la run) |
-| `lsRobot` | Sis_Jugador | 3 | integridad, modificadores de piezas/complementos, chaleco | `cfg mod modulos maxima armadura estado sirve resumen comparar` | lee `Expedicion`/`Perfil.Equipo`; no escribe integridad (eso es salud.js / supervivencia.js) |
+| `lsRobot` | Sis_Jugador | 4 | integridad, modificadores de piezas/complementos, chaleco | `cfg mod modulos maxima armadura estado sirve resumen comparar stats` (`stats` = capa Equipo de `lsStats`) | lee `Expedicion`/`Perfil.Equipo`; no escribe integridad (eso es salud.js / supervivencia.js) |
+| `lsStats` | Sis_Jugador (2.º bloque del grupo Integridad, tras `lsRobot`) | 1 | atributos del jugador por capas (ADR-030): `(Base + ΣSuma) × ΠMult` | `base capas valor todos resumen`; `proveedores[]` | escribe solo espejos en `Player.Movimiento/Sprint` (cada fotograma); lee `Config.Jugador.Base` |
 | `lsEnemigos` | Sis_Enemigos | 7 | preparar enemigos desde `DatosGame.Enemigos`; daño centralizado | `nombres preparar danar` | variables de la instancia |
 | `lsIdioma` | Sis_Config_AudioVideo (grupo Sistema Idioma, al empezar cada escena) | 1 | idioma activo: base + capa de `DatosGame.Idiomas.Traducciones.<cod>` | `actual codigos nombre aplicar siguiente` | textos de `DatosGame` (ADR-029), `ConfigGame.Idioma` |
 | `lsComercio` | Sis_Comercio | 4 | créditos, precios, stock de vendedores | `creditos puedePagar pagar cobrar precioVenta costeTexto materiales stock vendedor mesa receta recetas fabricar filasMesa` | `Perfil.Creditos`, alijo/mochila (costes), `DatosGame.Recetas`, `DatosGame.Mesas` (v4: fabricar en mesas; el stock ya no lleva recetas) |
@@ -30,7 +31,6 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 | Librería | La crea | Bloque | Notas |
 |---|---|---|---|
 | `lsModulos` | Sis_Objetos (5.º bloque, tras `lsMisiones`) | S4 | niveles de módulos (`Perfil.Santuario.Modulos`), efectos, filas de la lista. `lsProgreso` la usa con guarda (se crea después en el mismo externo). |
-| `lsStats` | Sis_Jugador (tras `lsRobot`) | S1 | cálculo por capas; proveedores: `lsRobot.stats`, `lsModulos.stats` (con guarda). Los proveedores no llaman a `lsStats`. |
 | `lsCombate` | Sis_Jugador_Mapa | S2 | `Expedicion.Combate`; lee `IA.Estado` y `Player.Dano.Fuente`. |
-Cambios en librerías existentes: `lsInv` (`admite`, `usado`, `cupo`; sube versión), `lsProgreso` (fachada de módulos), `lsComercio` (`filasMesa` con categoría, filas de reparación), `lsRobot` (`stats`).
+Cambios en librerías existentes: `lsInv` (`admite`, `usado`, `cupo`; sube versión), `lsProgreso` (fachada de módulos), `lsComercio` (`filasMesa` con categoría, filas de reparación), `lsRobot` (`stats`, hecho en S1).
 

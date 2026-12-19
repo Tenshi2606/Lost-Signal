@@ -21,6 +21,9 @@ recursos = {r["name"] for r in p["resources"]["resources"]}
 icono = next((o for o in p["objects"] if o["name"] == "UI_Inv_Icono"), None)
 anim_icono = {a["name"] for a in (icono or {}).get("animations", [])}
 calibres = {a.get("Calibre") for a in A.values() if a.get("Calibre")}
+BASE = D.get("Config", {}).get("Jugador", {}).get("Base", {})  # lsStats (ADR-030): atributos base del jugador
+for k in ("VelocidadAndar", "FactorCorrer", "FactorAgachado", "EnergiaMax", "EnergiaDrenaje", "EnergiaRegen", "EnergiaRegenRetardo", "EnergiaUmbral"):
+    if not isinstance(BASE.get(k), (int, float)) or BASE[k] <= 0: err(f"Config.Jugador.Base.{k}: falta o no es un numero > 0")
 for k, d in I.items():
     t = d.get("Tipo")
     if t not in TIPOS: err(f"Items.{k}: Tipo desconocido '{t}'")
