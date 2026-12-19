@@ -16899,6 +16899,32 @@
                         }
                       ],
                       "persistentUuid": "cb352d9e-8505-4c93-821f-09b414aa4f8f"
+                    },
+                    {
+                      "name": "medico",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsComercio",
+                          "persistentUuid": "2cde1b18-5360-4a43-a96c-575cad492812"
+                        },
+                        {
+                          "name": "Filas",
+                          "type": "string",
+                          "value": "filasMedico",
+                          "persistentUuid": "68196816-a804-4345-8be3-b689d348390c"
+                        },
+                        {
+                          "name": "Vacio",
+                          "type": "string",
+                          "value": "Medico.Nada",
+                          "persistentUuid": "b5b2e2ce-eb13-4721-beea-6f1be044e7b4"
+                        }
+                      ],
+                      "persistentUuid": "905601ea-bc57-427d-bbfd-d329c93928d7"
                     }
                   ],
                   "persistentUuid": "af70794f-0b2e-4542-b181-ad2e6a1ac689"
@@ -18369,6 +18395,32 @@
                 }
               ],
               "persistentUuid": "2e8ebc05-cf24-4df6-bb98-aaced8532ee2"
+            },
+            {
+              "name": "Medico",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Parcial",
+                  "type": "number",
+                  "value": 25,
+                  "persistentUuid": "cc2432c5-0cdf-41ea-b2db-eab34fd1f438"
+                },
+                {
+                  "name": "CreditosPorPunto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "44d52413-163f-4b1f-b23f-321b7051f938"
+                },
+                {
+                  "name": "CreditosPorEstructural",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "f192646c-5686-4f36-95ae-08ba4719cd03"
+                }
+              ],
+              "persistentUuid": "450036b5-f6ef-44d1-8d28-213c97206817"
             }
           ]
         },
@@ -23159,6 +23211,104 @@
                             }
                           ],
                           "persistentUuid": "22d8e3b9-e20d-4351-a2b8-df3c60bccd0c"
+                        },
+                        {
+                          "name": "Medico",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Titulo",
+                              "type": "string",
+                              "value": "Medical service",
+                              "persistentUuid": "d8ad2050-b015-4a93-8350-ea473b5d9a60"
+                            },
+                            {
+                              "name": "Estado",
+                              "type": "string",
+                              "value": "Integrity {act}/{max}",
+                              "persistentUuid": "37465216-bd0b-4c54-bbdb-2774b6eeb00b"
+                            },
+                            {
+                              "name": "Estructural",
+                              "type": "string",
+                              "value": "Structural damage {n} (max integrity -{n})",
+                              "persistentUuid": "2f7be6d0-d2f2-41ab-8794-8e881547d58c"
+                            },
+                            {
+                              "name": "Sano",
+                              "type": "string",
+                              "value": "You are intact",
+                              "persistentUuid": "1b0bed65-13c7-42e9-84f4-1cc9c1544faa"
+                            },
+                            {
+                              "name": "Parcial",
+                              "type": "string",
+                              "value": "Partial repair (+{n})",
+                              "persistentUuid": "741550aa-d3f4-402a-908f-275f02c244f4"
+                            },
+                            {
+                              "name": "Completa",
+                              "type": "string",
+                              "value": "Full repair",
+                              "persistentUuid": "46794504-5a76-4d02-aa50-58dc4d8d372f"
+                            },
+                            {
+                              "name": "QuitaEstructural",
+                              "type": "string",
+                              "value": "Removes {n} structural damage",
+                              "persistentUuid": "73bc6e0b-db2d-48ce-b7ed-5c41f74061f5"
+                            },
+                            {
+                              "name": "Boton",
+                              "type": "string",
+                              "value": "Repair",
+                              "persistentUuid": "f9972a96-cb72-4ec6-bda6-4c0fc2af5450"
+                            },
+                            {
+                              "name": "Confirmar",
+                              "type": "string",
+                              "value": "Confirm",
+                              "persistentUuid": "9a1bd93c-e9d3-442b-bca1-485811c447d8"
+                            },
+                            {
+                              "name": "Cancelar",
+                              "type": "string",
+                              "value": "Cancel",
+                              "persistentUuid": "cd447e23-e4fa-42a9-810b-86d9fa2c37b6"
+                            },
+                            {
+                              "name": "CancelarTitulo",
+                              "type": "string",
+                              "value": "Cancel the service",
+                              "persistentUuid": "c698776b-a2a7-4df8-8987-59b6ee45b0bc"
+                            },
+                            {
+                              "name": "Falta",
+                              "type": "string",
+                              "value": "Not enough credits",
+                              "persistentUuid": "732cb1b2-b211-4259-a270-f8d9cc45d6fe"
+                            },
+                            {
+                              "name": "NoHace",
+                              "type": "string",
+                              "value": "You need no repair",
+                              "persistentUuid": "c3ed6cf6-a429-44b3-b712-7870e4a65b53"
+                            },
+                            {
+                              "name": "Hecho",
+                              "type": "string",
+                              "value": "Integrity {act}/{max}",
+                              "persistentUuid": "67a3fe95-28e7-47a4-82f5-edc0863cf54f"
+                            },
+                            {
+                              "name": "Nada",
+                              "type": "string",
+                              "value": "Nothing to repair",
+                              "persistentUuid": "db6d536a-731b-41a4-895f-37b3d83e3f15"
+                            }
+                          ],
+                          "persistentUuid": "646e1f93-bbce-46e6-b483-49aa28cebcc2"
                         }
                       ]
                     },
@@ -32489,6 +32639,26 @@
               "persistentUuid": "1917a06b-761d-46f4-aa32-4ea7e78662b8",
               "type": "number",
               "value": 0.8
+            },
+            {
+              "name": "TrasMuerte",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Actual",
+                  "type": "number",
+                  "value": -1,
+                  "persistentUuid": "5ff979da-42a6-4e84-a012-3b8bafe343d4"
+                },
+                {
+                  "name": "Estructural",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "a856ac51-db00-49dd-9007-6985f28f531d"
+                }
+              ],
+              "persistentUuid": "81cc6925-4557-4aa6-93cd-7d46158a5599"
             }
           ]
         },
@@ -37132,6 +37302,104 @@
                 }
               ],
               "persistentUuid": "a712fb35-ee7a-418e-a7eb-34d9c682cad3"
+            },
+            {
+              "name": "Medico",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Titulo",
+                  "type": "string",
+                  "value": "Servicio médico",
+                  "persistentUuid": "d1df8468-a232-4bd2-8631-19c64502b1d1"
+                },
+                {
+                  "name": "Estado",
+                  "type": "string",
+                  "value": "Integridad {act}/{max}",
+                  "persistentUuid": "625cfcd4-92bb-4a70-8e2e-7ac4bcb21bcd"
+                },
+                {
+                  "name": "Estructural",
+                  "type": "string",
+                  "value": "Daño estructural {n} (integridad máxima -{n})",
+                  "persistentUuid": "af76f46b-2028-4782-a0e8-f35519ff1e06"
+                },
+                {
+                  "name": "Sano",
+                  "type": "string",
+                  "value": "Estás entero",
+                  "persistentUuid": "1f5d87a3-cb53-48b6-810f-b7bf1619d764"
+                },
+                {
+                  "name": "Parcial",
+                  "type": "string",
+                  "value": "Reparación parcial (+{n})",
+                  "persistentUuid": "7d6819e9-74f9-46ef-a001-57e5816f72f7"
+                },
+                {
+                  "name": "Completa",
+                  "type": "string",
+                  "value": "Reparación completa",
+                  "persistentUuid": "0eb6b944-5f66-4a54-8dca-74faca49c303"
+                },
+                {
+                  "name": "QuitaEstructural",
+                  "type": "string",
+                  "value": "Quita {n} de daño estructural",
+                  "persistentUuid": "3c7fc27c-8e20-4559-af95-e42aac45da45"
+                },
+                {
+                  "name": "Boton",
+                  "type": "string",
+                  "value": "Reparar",
+                  "persistentUuid": "402390ab-6533-474b-bbbb-19cee68feaa1"
+                },
+                {
+                  "name": "Confirmar",
+                  "type": "string",
+                  "value": "Confirmar",
+                  "persistentUuid": "b3297b65-2938-4b89-a405-580e065cb17e"
+                },
+                {
+                  "name": "Cancelar",
+                  "type": "string",
+                  "value": "Cancelar",
+                  "persistentUuid": "07363299-c674-4712-beeb-6d08fcf2d9ad"
+                },
+                {
+                  "name": "CancelarTitulo",
+                  "type": "string",
+                  "value": "Cancelar el servicio",
+                  "persistentUuid": "f98f2938-055b-4fdb-9e1f-7108e4926b8e"
+                },
+                {
+                  "name": "Falta",
+                  "type": "string",
+                  "value": "Te faltan créditos",
+                  "persistentUuid": "4d74ca47-032c-473f-88f5-af21fc37f6dc"
+                },
+                {
+                  "name": "NoHace",
+                  "type": "string",
+                  "value": "No necesitas reparación",
+                  "persistentUuid": "0057ec42-67c0-400d-9c04-75e01c11a7ff"
+                },
+                {
+                  "name": "Hecho",
+                  "type": "string",
+                  "value": "Integridad {act}/{max}",
+                  "persistentUuid": "27a748e7-5d3a-4d5a-8766-9e2a11eb7f3a"
+                },
+                {
+                  "name": "Nada",
+                  "type": "string",
+                  "value": "Nada que reparar",
+                  "persistentUuid": "56c1358f-3991-4a2e-b1a9-07fa6594bb88"
+                }
+              ],
+              "persistentUuid": "e449c874-18ec-43db-ae06-353106b313d5"
             }
           ]
         },
@@ -39379,6 +39647,26 @@
           "persistentUuid": "af903d5c-cf54-431f-acc5-7c81de478475",
           "type": "number",
           "value": 3
+        },
+        {
+          "name": "Robot",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Actual",
+              "type": "number",
+              "value": -1,
+              "persistentUuid": "f177af0f-3f1a-4910-a5b2-6bf4cbdc0f34"
+            },
+            {
+              "name": "Estructural",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "80e5fc36-32b8-4901-855e-e9c9c1931098"
+            }
+          ],
+          "persistentUuid": "e95b2442-b364-4f23-8cdf-03ae59669e02"
         }
       ]
     },
@@ -52273,6 +52561,8 @@
                         "      perfil.getChild(\"Posicion\").getChild(\"X\").setNumber(num(c.Posicion.X, 400));",
                         "      perfil.getChild(\"Posicion\").getChild(\"Y\").setNumber(num(c.Posicion.Y, 400));",
                         "    }",
+                        "    // Integridad del Santuario (fase 63). Partidas viejas: entero.",
+                        "    { const rb = c.Robot || {}; perfil.getChild(\"Robot\").fromJSObject({ Actual: typeof rb.Actual === \"number\" && rb.Actual >= 0 ? rb.Actual : -1, Estructural: num(rb.Estructural, 0) }); }",
                         "    // Progresion (B5): antes que el alijo, porque sus filas extra dependen de las mejoras. Partidas viejas: sin mejoras.",
                         "    { const m = {}, pm = c.Progreso && c.Progreso.Mejoras; if (pm && typeof pm === \"object\") Object.keys(pm).forEach(function (k) { if (pm[k] === 1) m[k] = 1; }); perfil.getChild(\"Progreso\").getChild(\"Mejoras\").fromJSObject(m); }",
                         "    // Modulos del Santuario (S4): solo ids que siguen en los datos, nivel entero dentro del maximo. Partidas viejas: sin modulos.",
@@ -60001,7 +60291,7 @@
                 "// Expedicion.Robot { Actual (-1 = llena), Estructural, Estados{} } (dura toda la expedicion, tambien al cruzar portales).",
                 "// Maxima = IntegridadBase + BonusMaxima de las piezas (huecos Acepta \"pieza\") - Estructural, nunca menos que IntegridadMinima.",
                 "// Deja Player.Vida.Actual/Maxima (los eventos de abajo lo pasan a Health: a 0 mueres). La velocidad y el sprint los calcula el bloque \"Estadisticas del jugador\" (lsStats).",
-                "// En el Santuario el robot esta siempre entero y la armadura equipada se repara.",
+                "// En el Santuario la integridad es la de Perfil.Robot {Actual (-1 = llena), Estructural} (fase 63: no se cura sola; servicio medico).",
                 "// game.lsRobot: utilidades que comparten supervivencia.js (dano, estados, tratamientos), el inventario y el HUD.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
@@ -60127,7 +60417,9 @@
                 "    act = a < 0 ? max : Math.min(max, a);",
                 "    RB.getChild(\"Actual\").setNumber(act);",
                 "  } else {",
-                "    max = act = R.maxima(raiz, 0); // el chaleco ya no se repara solo: es un servicio de pago del Taller (lsComercio.filasReparacion)",
+                "    const PR = raiz.getChild(\"Robot\"), a = PR.getChild(\"Actual\").getAsNumber(); // el chaleco tampoco se repara solo (lsComercio.filasReparacion)",
+                "    max = R.maxima(raiz, PR.getChild(\"Estructural\").getAsNumber());",
+                "    act = a < 0 ? max : Math.min(max, a);",
                 "  }",
                 "  const V = pv.get(\"Vida\");",
                 "  V.getChild(\"Actual\").setNumber(act);",
@@ -65001,7 +65293,7 @@
                 "      Id: L.uid(), MapaId: mapaId, MapaActual: mapaId, Estado: \"EnCurso\", Transito: 0, Llegada: \"\", Mapas: {}, Misiones: {}, Rapido: { Sel: 0 },",
                 "      Mochila: [], Equipo: L.equipoDe(eq),",
                 "      Stats: { Kills: 0 },",
-                "      Robot: { Actual: -1, Estructural: 0, Estados: {} }, // integridad de esta expedicion (salud.js / supervivencia.js)",
+                "      Robot: Object.assign({ Actual: -1, Estructural: 0 }, perfil.getChild(\"Robot\").toJSObject(), { Estados: {} }), // sale con la integridad del perfil (fase 63)",
                 "      ArmaActual: { Uid: \"-\", Cargador: 0, Reserva: 0, Consumir: 0, Stats: {} },",
                 "      Extraccion: { Progreso: 0 },",
                 "      Resultado: { Tipo: \"\", Objetos: 0, Valor: 0, Botin: 0, BotinValor: 0 },",
@@ -65090,10 +65382,12 @@
                 "    if (tipo === \"Extraido\") {",
                 "      perfil.getChild(\"Equipo\").fromJSObject(equipo);",
                 "      perfil.getChild(\"Mochila\").fromJSObject(lista);",
+                "      const rb = E.getChild(\"Robot\").toJSObject() || {}; perfil.getChild(\"Robot\").fromJSObject({ Actual: typeof rb.Actual === \"number\" ? rb.Actual : -1, Estructural: rb.Estructural || 0 }); // sin curar; los estados no pasan",
                 "      est.getChild(\"Extracciones\").add(1);",
                 "      if (game.lsMisiones) game.lsMisiones.consolidar(); // el progreso de misiones solo se asegura al extraer",
                 "    } else {",
                 "      est.getChild(tipo === \"Muerto\" ? \"Muertes\" : \"Abandonos\").add(1);",
+                "      perfil.getChild(\"Robot\").fromJSObject(g.get(\"DatosGame\").getChild(\"Supervivencia\").getChild(\"TrasMuerte\").toJSObject()); // regla de muerte por datos (hoy: entero)",
                 "    }",
                 "    const bt = botin(false);",
                 "    E.getChild(\"Resultado\").fromJSObject({ Tipo: tipo, Objetos: llevado.length, Valor: L.valor(llevado), Botin: bt.Objetos, BotinValor: bt.Valor });",
@@ -65540,11 +65834,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 16) return;",
+                "  if (game.lsInv && game.lsInv.version === 17) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 16,",
+                "    version: 17,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -65783,7 +66077,7 @@
                 "      return r;",
                 "    },",
                 "    perfilDefecto: function () {",
-                "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0 }, Santuario: { Modulos: {} },",
+                "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0 }, Santuario: { Modulos: {} }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
                 "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
                 "    },",
@@ -72838,9 +73132,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 7) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 8) {",
                 "    const C = game.lsComercio = {",
-                "      version: 7,",
+                "      version: 8,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -72963,6 +73257,44 @@
                 "          return { id: \"rep\" + i, titulo: t(\"Titulo\").replace(\"{nombre}\", x.nombre) + \"  \" + Math.ceil(x.dur) + \"/\" + x.max, lineas: [C.costeTexto(pago), \"\"], boton: ok ? t(\"Boton\") : t(\"Falta\"), ok: ok,",
                 "            hacer: function () { if (!C.pagar(pago)) return t(\"Falta\"); x.poner(); return t(\"Hecho\").replace(\"{nombre}\", x.nombre); } };",
                 "        });",
+                "      },",
+                "      // ---------- Servicio medico (fase 63): integridad del Santuario (Perfil.Robot). Coste en Config.Medico; confirmar en dos pasos ----------",
+                "      salud: function () {",
+                "        const pf = G().get(\"Perfil\"), rb = pf.getChild(\"Robot\").toJSObject() || {}, est = rb.Estructural || 0;",
+                "        const R = game.lsRobot, max = R ? R.maxima(pf, est) : 100, base = R ? R.maxima(pf, 0) : 100;",
+                "        return { act: rb.Actual >= 0 ? Math.min(max, rb.Actual) : max, max: max, est: Math.min(est, base - max + est), base: base };",
+                "      },",
+                "      opcionMedico: function (tipo) {",
+                "        const s = C.salud(), M = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Medico\").toJSObject();",
+                "        if (tipo === \"Parcial\") { const n = Math.min(M.Parcial, s.max - s.act); return { n: n, e: 0, pago: { Precio: Math.ceil(n * M.CreditosPorPunto), Coste: {} } }; }",
+                "        const n = s.base - s.act; return { n: n, e: s.est, pago: { Precio: Math.ceil((s.max - s.act) * M.CreditosPorPunto + s.est * M.CreditosPorEstructural), Coste: {} } };",
+                "      },",
+                "      curar: function (tipo) {",
+                "        const o = C.opcionMedico(tipo), s = C.salud();",
+                "        if (o.n <= 0 && o.e <= 0) return false;",
+                "        if (!C.pagar(o.pago)) return false; // sin dinero no cobra ni cura",
+                "        const R = G().get(\"Perfil\").getChild(\"Robot\");",
+                "        if (tipo === \"Parcial\") R.fromJSObject({ Actual: Math.min(s.max, s.act + o.n), Estructural: s.est });",
+                "        else R.fromJSObject({ Actual: -1, Estructural: 0 });",
+                "        return true;",
+                "      },",
+                "      filasMedico: function () {",
+                "        const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Medico\").toJSObject(), s = C.salud(), M = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Medico\").toJSObject();",
+                "        const f = [{ id: \"estado\", titulo: T.Estado.replace(\"{act}\", Math.ceil(s.act)).replace(\"{max}\", s.max), lineas: [s.est > 0 ? T.Estructural.replace(/\\{n\\}/g, s.est) : (s.act >= s.max ? T.Sano : \"\"), \"\"], ok: false }];",
+                "        [\"Parcial\", \"Completa\"].forEach(function (tipo) {",
+                "          const o = C.opcionMedico(tipo), hace = o.n > 0 || o.e > 0, ok = hace && C.puedePagar(o.pago), conf = C.medicoPend === tipo;",
+                "          f.push({ id: tipo, titulo: tipo === \"Parcial\" ? T.Parcial.replace(\"{n}\", M.Parcial) : T.Completa,",
+                "            lineas: [hace ? C.costeTexto(o.pago) : T.NoHace, o.e > 0 ? T.QuitaEstructural.replace(\"{n}\", o.e) : \"\"],",
+                "            boton: !hace ? \"-\" : !ok ? T.Falta : conf ? T.Confirmar : T.Boton, ok: ok, color: conf ? \"220;180;60\" : null,",
+                "            hacer: function () {",
+                "              if (C.medicoPend !== tipo) { C.medicoPend = tipo; return \"\"; } // primer clic: pide confirmar",
+                "              C.medicoPend = null;",
+                "              if (!C.curar(tipo)) return T.Falta;",
+                "              const s2 = C.salud(); return T.Hecho.replace(\"{act}\", Math.ceil(s2.act)).replace(\"{max}\", s2.max);",
+                "            } });",
+                "        });",
+                "        if (C.medicoPend) f.push({ id: \"cancelar\", titulo: T.CancelarTitulo, lineas: [\"\", \"\"], boton: T.Cancelar, ok: true, hacer: function () { C.medicoPend = null; return \"\"; } });",
+                "        return f;",
                 "      },",
                 "      costeTexto: function (t) {",
                 "        const m = G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",

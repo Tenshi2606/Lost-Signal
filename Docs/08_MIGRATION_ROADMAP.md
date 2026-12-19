@@ -6,6 +6,7 @@
 
 ## Supervivencia, interacción y saqueo (19-dic-2026; un PR por bloque, ver `Docs/10`)
 - ☑ **A** durabilidad opcional por datos (armas por bala, chalecos por daño absorbido), rotos sin efecto, suelo/guardado, reparación de todo el equipo y panel «Estado del equipo» (fase 62; sin probar en GDevelop)
+- ☑ **B** integridad persistente (`Perfil.Robot`: extraer no cura, morir = `Supervivencia.TrasMuerte`, hoy entero) y servicio médico por datos (`lsComercio.filasMedico`, panel `medico`; se abre desde el NPC en C) (fase 63; sin probar en GDevelop)
 
 ## Estabilización y pulido (19-dic-2026; un PR por bloque, ver `Docs/10`)
 - ☑ **B3** pestañas del almacén: el clic recoloca el panel en el mismo fotograma (fase 56; sin probar en GDevelop)

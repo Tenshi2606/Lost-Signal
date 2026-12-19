@@ -247,3 +247,13 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Tirar un arma gastada al suelo, cambiar de mapa por el portal, volver y recogerla | Conserva su durabilidad |
 | Extraer, guardar, cerrar y cargar | Las durabilidades siguen igual (equipo, mochila y alijo) |
 | Mesa de trabajo › Reparación | Salen armas y chalecos dañados (equipados, mochila, alijo); reparar cobra y deja al 100 % |
+
+## Fase 63 (bloque B): integridad persistente y médico
+| Prueba | Esperado |
+|---|---|
+| Salir con 100, recibir daño hasta ~45, extraer | En el Santuario la barra sigue en ~45 (y la máxima baja si hubo daño estructural); las fugas no vuelven |
+| Volver a salir sin curarte | La expedición empieza con esa integridad |
+| Morir en una expedición | Vuelves entero (regla sin cambios, `Supervivencia.TrasMuerte`) |
+| Guardar dañado, cerrar y cargar | Sigue la misma integridad; una partida vieja carga entera |
+| Partida nueva | Empiezas entero (no muerto) |
+| Médico (se abre desde el NPC en el bloque C) | Estado, parcial y completa con coste; primer clic = «Confirmar» + fila «Cancelar»; sin créditos no cobra ni cura |

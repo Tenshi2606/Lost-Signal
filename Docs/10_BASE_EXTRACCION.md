@@ -323,3 +323,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **A 0:** el arma no dispara (`Input.Disparo` y `DisparoSoltar` = 0 antes de Sis_Armas, aviso); el chaleco no protege; una pieza/complemento no da nada (`lsRobot.modulos`). No se borra; la Mesa repara todo el equipo (`lsComercio.reparables` v7).
 - **Interfaz:** barra de color en cada objeto con durabilidad y borde rojo si está roto; línea en la ficha; en la expedición Tab abre «Estado del equipo» (panel de lista `equipo` → `lsRobot.filasEquipo`; filas sin botón y borde del color del estado). En el Santuario la vista es la barra + ficha (el panel derecho es el alijo).
 - **Muerte:** sin cambios (se pierde lo llevado).
+
+## Fase 63 — Integridad persistente y servicio médico (bloque B, 19-dic-2026)
+
+- **Antes:** en el Santuario `salud.js` ponía la integridad al máximo cada fotograma (curación automática al volver). La muerte devolvía entero y se perdía lo llevado.
+- **Ahora:** `Perfil.Robot {Actual (-1 = llena), Estructural}` (se guarda con el Perfil). Al extraer se copia `Expedicion.Robot` sin curar (los estados como la fuga no pasan). Al salir, `Expedicion.Robot` parte de `Perfil.Robot`. El daño estructural también persiste (baja la máxima hasta que lo cure el médico).
+- **Muerte/abandono:** regla sin cambios (vuelves entero), ahora por datos: `Supervivencia.TrasMuerte`. Cerrar el juego a mitad cuenta como abandono y conserva la integridad de antes de salir.
+- **Carga:** partidas viejas y nuevas sin `Robot` = entero (`perfilDefecto`, lsInv v17). Cambio aditivo, sin subir `Perfil.Version`.
+- **Médico:** `lsComercio` v8 `salud/opcionMedico/curar/filasMedico`; precios `Config.Medico` (parcial 25 puntos, 1 crédito/punto, 2/estructural); dos pasos (Reparar → Confirmar/Cancelar); `pagar` antes de curar (sin dinero, nada cambia). Panel `medico` de la lista; lo abre el diálogo del NPC (bloque C).
