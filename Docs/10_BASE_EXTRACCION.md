@@ -265,3 +265,8 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Combate:** `lsCombate` (Sis_Enemigos, tras la IA) escribe `Expedicion.Combate {Activo, Amenazas, Salida}`.
 - **lsStats v3:** capa temporal = tratamiento (antes en el bloque de stats), coste de correr según combate y `Expedicion.Efectos.<Id> {Suma{}, Mult{}}`. Valores por defecto = juego de antes.
 - Agacharse = sigilo (C), sin cambios.
+
+## Fase 54 (19-dic-2026, S7): panel de lista común por datos
+- `DatosGame.Config.UI.Lista` {Ancho, Alto, Separacion, Fondo, Opacidad, Borde, FondoFila, BordeFila}: aspecto de las filas.
+- `DatosGame.Config.UI.Paneles.<tipo>` {Lib, Filas, Vacio}: de quién salen las filas de cada `menu.tipo` (fabricar, modulos, misiones, expediciones). Sis_Inventario ya no los nombra. Nuevo proveedor = librería con `Filas(id)` + entrada aquí + `lsInvUI.pedir = {menu:{tipo,id}}`.
+- No hecho: panel de estadísticas y pestañas dentro del panel.

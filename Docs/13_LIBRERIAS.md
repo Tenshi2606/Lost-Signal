@@ -37,3 +37,4 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 | `lsCombate` | Sis_Jugador_Mapa | S2 | `Expedicion.Combate`; lee `IA.Estado` y `Player.Dano.Fuente`. |
 Cambios en librerías existentes: `lsInv` (`admite`, `usado`, `cupo`; v13 suma el bonus de módulos; v14 `catAbierta`; v15 secciones (`gridAlijo`, `seccion`, `sec`; `cupo/usado(sec)`); `lsComercio` v5: `reparables`, `filasReparacion`, mesa bloqueada por módulo), `lsProgreso` (fachada de módulos, v2), `lsComercio` (`filasMesa` con categoría, filas de reparación), `lsRobot` (`stats`, hecho en S1).
 
+Panel de lista (S7): `DatosGame.Config.UI.Paneles.<tipo> {Lib, Filas, Vacio}` dice qué librería da las filas de cada tipo de panel; la función recibe el `id` y devuelve filas `{id, titulo, lineas[], boton, ok, hacer()}` (`hacer` devuelve un aviso, o `"@cerrar"` para cerrar el panel).

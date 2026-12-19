@@ -1,7 +1,7 @@
 """Validador cruzado de DatosGame (roadmap 3.1): ids rotos entre objetos, armas, municion, accesorios, piezas, loot,
 contenedores, vendedores, enemigos, jefes, mapas, estados, transiciones, sonidos, iconos y huecos de equipo.
 Uso: python3 -I Herramientas/val/datos.py Lost_Signal_Extraction.json   (sale con 1 si hay errores; los avisos no fallan)"""
-import json, sys
+import json, re, sys
 p = json.load(open(sys.argv[1], encoding="utf-8"))
 def py(v):
     t = v.get("type")
@@ -61,6 +61,15 @@ for k in ("Velocidad", "Duracion", "Coste", "Recuperacion"):
     if not isinstance(RO.get(k), (int, float)) or RO[k] < 0: err(f"Config.Jugador.Rodar.{k}: falta o es negativo")
 if isinstance(RO.get("Velocidad"), (int, float)) and not 0 < RO["Velocidad"] <= 600: err("Config.Jugador.Rodar.Velocidad debe estar entre 1 y 600 (si no atraviesa muros a 20 FPS)")
 if RO.get("Inmune") not in (0, 1): err("Config.Jugador.Rodar.Inmune debe ser 0 o 1")
+UIc = D.get("Config", {}).get("UI", {})  # panel de lista comun (S7): tema y proveedores de filas
+for k in ("Ancho", "Alto", "Separacion", "Opacidad"):
+    if not isinstance(UIc.get("Lista", {}).get(k), (int, float)) or UIc["Lista"][k] <= 0: err(f"Config.UI.Lista.{k}: falta o no es > 0")
+for k in ("Fondo", "Borde", "FondoFila", "BordeFila"):
+    if len(str(UIc.get("Lista", {}).get(k, "")).split(";")) != 3: err(f"Config.UI.Lista.{k}: debe ser 'r;g;b'")
+for k, pn in (UIc.get("Paneles") or {}).items():
+    if not re.fullmatch(r"ls[A-Z]\w+", str(pn.get("Lib", ""))) or not pn.get("Filas"): err(f"Config.UI.Paneles.{k}: Lib (lsXxx) y Filas obligatorios")
+    a_, _, b_ = str(pn.get("Vacio", "")).partition(".")
+    if not D.get("Textos", {}).get(a_, {}).get(b_): err(f"Config.UI.Paneles.{k}: Vacio '{pn.get('Vacio')}' no esta en DatosGame.Textos")
 CBT = D.get("Config", {}).get("Combate", {})
 for k in ("TiempoSalida", "DistMax", "CosteCorrerCombate", "CosteCorrerFuera"):
     if not isinstance(CBT.get(k), (int, float)) or CBT[k] < 0: err(f"Config.Combate.{k}: falta o es negativo")

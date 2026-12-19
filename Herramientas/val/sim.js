@@ -1073,4 +1073,16 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Expedicion').getChild('Efectos').getChild('Prueba').fromJSObject({Mult:{VelocidadAndar:2},Suma:{}}); run(STA2,hub); assert.equal(pv.get('Movimiento').getChild('VelocidadActual').getAsNumber(),320,'un efecto temporal multiplica la velocidad');
   G('Expedicion').getChild('Efectos').fromJSObject({}); cfgC.getChild('CosteCorrerFuera').setNumber(cf); CB.getChild('Activo').setNumber(0); delete hub.lsExpedicion; run(STA2,hub); assert.equal(SP.getAsNumber(),20);
   G('Input').fromJSObject(snapI); mpv.get('Vida').getChild('Actual').setNumber(100); }
+// fase 54 (S7): el panel de lista es comun y sale de datos (Config.UI): un proveedor nuevo funciona sin tocar Sis_Inventario
+{ const UIc=G('DatosGame').getChild('Config').getChild('UI'), COM=codeMarked('// Sis_Comercio'), gm=hub.getGame();
+  assert.deepEqual(Object.keys(UIc.getChild('Paneles').toJSObject()).sort(),['expediciones','fabricar','misiones','modulos']);
+  let llamadas=0; gm.lsPrueba={ filas:(id)=>{ llamadas++; return [{id:'a'+id,titulo:'Fila de prueba',lineas:['uno','dos'],boton:'Pulsa',ok:true,hacer:()=>'hecho!'}]; } };
+  UIc.getChild('Paneles').getChild('prueba').fromJSObject({Lib:'lsPrueba',Filas:'filas',Vacio:'Fabricar.Vacia'});
+  hub.lsInvUI.pedir={lista:null,tipo:'',titulo:'Prueba',menu:{tipo:'prueba',id:'X'}}; frame(hub,COM,UI); frame(hub,COM,UI);
+  const U2=hub.lsInvUI; assert(U2.abierto && U2.menu.tipo==='prueba' && llamadas>0,'abre el panel con el proveedor nuevo'); const b=U2.botones.find(x=>x.fila&&x.fila.id==='aX'); assert(b&&b.ok,'su fila tiene boton');
+  hub.lsAviso=null; hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); assert(/hecho!/.test(hub.lsAviso.texto),'hacer() se ejecuta y su aviso sale');
+  // el tema viene de datos: otro alto de fila cambia la posicion de los botones
+  const y0=b.y; U2.sucio=true; UIc.getChild('Lista').getChild('Alto').setNumber(100); frame(hub,COM,UI); frame(hub,COM,UI); const b2=hub.lsInvUI.botones.find(x=>x.fila&&x.fila.id==='aX'); assert.equal(b2.y,y0+16,'Config.UI.Lista.Alto cambia la fila'); UIc.getChild('Lista').getChild('Alto').setNumber(68);
+  // tipo desconocido: no se rompe (sin filas)
+  gm.lsPrueba=null; U2.sucio=true; frame(hub,COM,UI); inp('Inventario',1); frame(hub,COM,UI); frame(hub,COM,UI); UIc.getChild('Paneles').removeChild('prueba'); }
 console.log('OK simulacion: idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
