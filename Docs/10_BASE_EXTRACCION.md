@@ -347,3 +347,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Recogida:** `lsInv.tiempoRecogida` (v18): `TiempoRecogida` del objeto o Base 0,25 + 0,06 por celda extra + 0,15 por rareza, entre 0,2 y 1,5 s. Anillo verde y cuenta atrás. Se mete con el `recoger()` de siempre al terminar (no cabe = se queda en el suelo con aviso; lo que no entra de una pila queda).
 - **Política de corte (decisión):** moverse, disparar, recibir daño, alejarse (> 1,5 × rango), rueda, abrir el inventario u objeto desaparecido → se cancela sin coste; repetir empieza de cero. Igual que la búsqueda de cajas, que sí conserva su progreso.
 - Táctil: el toque sobre un objeto usa la misma recogida; la rueda no tiene botón táctil todavía.
+
+## Fase 66 (bloque E): resumen de expedición
+
+- Al salir: `Expedicion.Inicio {T, Objetos, Valor}` (unidades y valor de mochila + equipo; reloj real).
+- Al terminar (`terminar()` de Sis_Expedicion): `Resultado` suma `Unidades` (lo que vuelve o se pierde), `Inicio/InicioValor`, `Duracion`, `Mapas` (visitados), `Kills` (`Stats.Kills`), `Jefes` (`Muertos` con Id `Jefe_*`), `Cajas` (`Buscado`), `Misiones` (con progreso en la run, foto antes de consolidar) y `Listas` (completas tras extraer). `Botin` (fase 61) = lo nuevo.
+- Panel de lista `resumen` (`lsExpediciones.filasResumen`): Sis_Comercio lo pide al volver si `Config.Expediciones.Resumen = 1` y `Resultado.Visto` != 1. Continuar = `@cerrar`.
+- No se muestran: recompensas (no se cobran al extraer), cuerpos saqueados (no se registra por separado), créditos (no cambian en la run).

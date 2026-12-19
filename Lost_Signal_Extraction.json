@@ -16694,6 +16694,12 @@
                     }
                   ],
                   "persistentUuid": "c6c154ef-a03c-4c47-a99a-e50f9924dc37"
+                },
+                {
+                  "name": "Resumen",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "9214c1cc-3893-45a6-a106-4abea857b5f1"
                 }
               ],
               "persistentUuid": "e3c122c8-52e6-4dc3-998f-f0eee13c1c5d"
@@ -16957,6 +16963,32 @@
                         }
                       ],
                       "persistentUuid": "3dd26a37-5652-45e3-a49a-be293c44a6bb"
+                    },
+                    {
+                      "name": "resumen",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsExpediciones",
+                          "persistentUuid": "a2e57d86-d4d7-4a7c-9c31-6579c766116b"
+                        },
+                        {
+                          "name": "Filas",
+                          "type": "string",
+                          "value": "filasResumen",
+                          "persistentUuid": "6a9b5d01-743a-43cd-87ca-70bbc8ed86be"
+                        },
+                        {
+                          "name": "Vacio",
+                          "type": "string",
+                          "value": "Resumen.Titulo",
+                          "persistentUuid": "a251a1d8-f5b9-4eaf-accc-7c69b553731d"
+                        }
+                      ],
+                      "persistentUuid": "1833643f-054e-463b-a97e-36e1c71ab662"
                     }
                   ],
                   "persistentUuid": "af70794f-0b2e-4542-b181-ad2e6a1ac689"
@@ -23803,6 +23835,128 @@
                             }
                           ],
                           "persistentUuid": "8e8da642-64c2-4fd2-bbff-d1b7d76e858e"
+                        },
+                        {
+                          "name": "Resumen",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Titulo",
+                              "type": "string",
+                              "value": "Expedition summary",
+                              "persistentUuid": "3a828f5b-63cc-41d3-9852-535643bab57f"
+                            },
+                            {
+                              "name": "Extraido",
+                              "type": "string",
+                              "value": "Extraction complete",
+                              "persistentUuid": "fa032f6d-16f6-4e04-a3dd-cf5ee987ed3d"
+                            },
+                            {
+                              "name": "Muerto",
+                              "type": "string",
+                              "value": "You fell",
+                              "persistentUuid": "aa560e93-b78d-4f24-baea-fc61e2d62f45"
+                            },
+                            {
+                              "name": "Abandonado",
+                              "type": "string",
+                              "value": "Expedition abandoned",
+                              "persistentUuid": "36a2b94e-5d2e-4827-afde-5ee9511e86bb"
+                            },
+                            {
+                              "name": "Mapas",
+                              "type": "string",
+                              "value": "Maps: {m}",
+                              "persistentUuid": "13f5a71a-f8a9-4765-801b-40ce58ec0185"
+                            },
+                            {
+                              "name": "Tiempo",
+                              "type": "string",
+                              "value": "Time: {t}",
+                              "persistentUuid": "fc84cbe9-6ea1-45a0-88fb-1126a61dab58"
+                            },
+                            {
+                              "name": "Objetos",
+                              "type": "string",
+                              "value": "Items",
+                              "persistentUuid": "91e177c5-27ed-4084-9737-4b1991c74f11"
+                            },
+                            {
+                              "name": "AlSalir",
+                              "type": "string",
+                              "value": "Carried out: {n} (value {v})",
+                              "persistentUuid": "fd5f716f-c5d0-4ae6-bddb-f283092ae59a"
+                            },
+                            {
+                              "name": "Botin",
+                              "type": "string",
+                              "value": "New loot: {n} (value {v})",
+                              "persistentUuid": "18573770-52d3-4618-8669-47852c995437"
+                            },
+                            {
+                              "name": "Extraidos",
+                              "type": "string",
+                              "value": "Brought back: {n} items (value {v})",
+                              "persistentUuid": "abad8742-384f-4574-920f-a579cf82d716"
+                            },
+                            {
+                              "name": "Perdidos",
+                              "type": "string",
+                              "value": "Lost: {n} items (value {v})",
+                              "persistentUuid": "40627f49-0af9-4d45-89c1-66147177df05"
+                            },
+                            {
+                              "name": "Combate",
+                              "type": "string",
+                              "value": "Combat and looting",
+                              "persistentUuid": "02a0a35f-a4ec-4453-bee8-196b65134607"
+                            },
+                            {
+                              "name": "Enemigos",
+                              "type": "string",
+                              "value": "Enemies killed: {n} · bosses: {j}",
+                              "persistentUuid": "f8d592f2-f047-467d-b5a9-594118191aab"
+                            },
+                            {
+                              "name": "Cajas",
+                              "type": "string",
+                              "value": "Containers searched: {n}",
+                              "persistentUuid": "1b0bf1ae-97c6-459c-8660-a8b421210a92"
+                            },
+                            {
+                              "name": "Misiones",
+                              "type": "string",
+                              "value": "Missions",
+                              "persistentUuid": "fe996e49-f628-4590-9098-878e0dfdcbab"
+                            },
+                            {
+                              "name": "MisionesProgreso",
+                              "type": "string",
+                              "value": "Progressed {n} · ready to hand in: {m}",
+                              "persistentUuid": "5a2c9827-fd80-440f-a01c-fe56602618f5"
+                            },
+                            {
+                              "name": "MisionesPerdidas",
+                              "type": "string",
+                              "value": "Progress lost in {n}",
+                              "persistentUuid": "b329137e-eeb9-442f-8b22-ab8e9ec74d05"
+                            },
+                            {
+                              "name": "Continuar",
+                              "type": "string",
+                              "value": "Back to the Sanctuary",
+                              "persistentUuid": "b94c8984-7817-4cda-a936-ae9d8a547458"
+                            },
+                            {
+                              "name": "Boton",
+                              "type": "string",
+                              "value": "Continue",
+                              "persistentUuid": "ddc8c19c-2025-4ad6-989a-689845aeee4e"
+                            }
+                          ],
+                          "persistentUuid": "cea49b07-c405-4e79-9daa-b1a298693153"
                         }
                       ]
                     },
@@ -38284,6 +38438,128 @@
                 }
               ],
               "persistentUuid": "5068105f-2983-4320-ac0f-2cdb12b6d0ae"
+            },
+            {
+              "name": "Resumen",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Titulo",
+                  "type": "string",
+                  "value": "Resumen de expedición",
+                  "persistentUuid": "60727da8-83f0-47cd-af7a-a2331c89c023"
+                },
+                {
+                  "name": "Extraido",
+                  "type": "string",
+                  "value": "Extracción completada",
+                  "persistentUuid": "d91bb025-480c-43be-bd83-8175aa652bcc"
+                },
+                {
+                  "name": "Muerto",
+                  "type": "string",
+                  "value": "Has caído",
+                  "persistentUuid": "1917ab1a-61fa-495b-86c5-d0b4c56a1e16"
+                },
+                {
+                  "name": "Abandonado",
+                  "type": "string",
+                  "value": "Expedición abandonada",
+                  "persistentUuid": "4056c9f2-a119-4b12-adb4-1beb03367bb8"
+                },
+                {
+                  "name": "Mapas",
+                  "type": "string",
+                  "value": "Mapas: {m}",
+                  "persistentUuid": "6bf8a8bc-dad0-4a46-bba1-e1235fcb2f96"
+                },
+                {
+                  "name": "Tiempo",
+                  "type": "string",
+                  "value": "Tiempo: {t}",
+                  "persistentUuid": "d9842d30-3fb1-4b85-9307-7d789c761a8a"
+                },
+                {
+                  "name": "Objetos",
+                  "type": "string",
+                  "value": "Objetos",
+                  "persistentUuid": "6793ab20-cd53-4038-9125-8da23d733903"
+                },
+                {
+                  "name": "AlSalir",
+                  "type": "string",
+                  "value": "Llevabas al salir: {n} (valor {v})",
+                  "persistentUuid": "3ec9bd97-d60d-4e88-b5e3-a492a7c11cee"
+                },
+                {
+                  "name": "Botin",
+                  "type": "string",
+                  "value": "Botín nuevo: {n} (valor {v})",
+                  "persistentUuid": "09919a26-8d58-4773-ad94-b0028e02a215"
+                },
+                {
+                  "name": "Extraidos",
+                  "type": "string",
+                  "value": "Vuelve contigo: {n} objetos (valor {v})",
+                  "persistentUuid": "9d228b8b-0b2e-477e-9274-543a972e02fd"
+                },
+                {
+                  "name": "Perdidos",
+                  "type": "string",
+                  "value": "Perdido: {n} objetos (valor {v})",
+                  "persistentUuid": "0531c070-fdbd-46f1-9f44-58ef711e2a3f"
+                },
+                {
+                  "name": "Combate",
+                  "type": "string",
+                  "value": "Combate y saqueo",
+                  "persistentUuid": "8b1f1204-d7e1-45cb-9bea-8737bef6b4cb"
+                },
+                {
+                  "name": "Enemigos",
+                  "type": "string",
+                  "value": "Enemigos eliminados: {n} · jefes: {j}",
+                  "persistentUuid": "02e8ce3c-9e41-42ad-a83f-282910ab235d"
+                },
+                {
+                  "name": "Cajas",
+                  "type": "string",
+                  "value": "Contenedores registrados: {n}",
+                  "persistentUuid": "07302c14-5e54-4eb1-81f3-73d4db10a9a0"
+                },
+                {
+                  "name": "Misiones",
+                  "type": "string",
+                  "value": "Misiones",
+                  "persistentUuid": "a1e6e7eb-5e89-4925-b829-fa3bcbdbf2da"
+                },
+                {
+                  "name": "MisionesProgreso",
+                  "type": "string",
+                  "value": "Avanzaste {n} · listas para entregar: {m}",
+                  "persistentUuid": "c066a988-da17-4686-a241-271627fe91b7"
+                },
+                {
+                  "name": "MisionesPerdidas",
+                  "type": "string",
+                  "value": "Progreso perdido en {n}",
+                  "persistentUuid": "aa5c5c09-93b6-4816-a58a-983df568940a"
+                },
+                {
+                  "name": "Continuar",
+                  "type": "string",
+                  "value": "Volver al Santuario",
+                  "persistentUuid": "4b0d6a05-f873-4bdc-a01a-6926a6ad2029"
+                },
+                {
+                  "name": "Boton",
+                  "type": "string",
+                  "value": "Continuar",
+                  "persistentUuid": "1fca00e6-ea50-4592-adb3-36763735d21a"
+                }
+              ],
+              "persistentUuid": "0310f3d9-435a-4757-adc2-3332bc8a57dc"
             }
           ]
         },
@@ -42787,6 +43063,73 @@
               "type": "number",
               "value": 0,
               "persistentUuid": "8ca90aaf-d2bb-4797-a9a7-0de6a49251b5"
+            },
+            {
+              "name": "Unidades",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "71aea41c-a5c6-44c0-9d1c-95625468f2e8"
+            },
+            {
+              "name": "Inicio",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "a79d791e-505c-4a9a-8b84-d99247355008"
+            },
+            {
+              "name": "InicioValor",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "b88f5f5d-f603-44bc-bdd2-174264bdd135"
+            },
+            {
+              "name": "Duracion",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "c4a7743d-a04c-436c-ac97-31eba08ffc80"
+            },
+            {
+              "name": "Mapas",
+              "type": "array",
+              "folded": true,
+              "children": [],
+              "persistentUuid": "32b558b6-774d-4769-ac4d-9c48e616c44a"
+            },
+            {
+              "name": "Kills",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "05ca438e-59bc-46a9-af63-f91fbe546af6"
+            },
+            {
+              "name": "Jefes",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "5503cea8-9beb-4773-9ebe-1463a266a6ac"
+            },
+            {
+              "name": "Cajas",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "6f6d019a-3b66-4120-be2a-5f8b3f4a13c7"
+            },
+            {
+              "name": "Misiones",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "9767c581-d909-4ccc-a95e-136ccf358007"
+            },
+            {
+              "name": "Listas",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "771bf4c7-69a5-40a3-91d3-82cbc47f4b9f"
+            },
+            {
+              "name": "Visto",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "83d792bb-9677-41a8-be56-959991b70a92"
             }
           ]
         },
@@ -42917,6 +43260,32 @@
             }
           ],
           "persistentUuid": "cb76a8bf-94aa-4778-9c78-2c7e57677059"
+        },
+        {
+          "name": "Inicio",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "T",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "990603c6-1886-4406-ab2d-3797028a7a4f"
+            },
+            {
+              "name": "Objetos",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "cd16a137-be52-477d-bc88-106ecc6b361e"
+            },
+            {
+              "name": "Valor",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "7e798a70-5942-4480-ad81-5e9b6e813871"
+            }
+          ],
+          "persistentUuid": "6ee0f24f-1418-4210-b3eb-319516c8f43e"
         }
       ]
     }
@@ -66532,6 +66901,10 @@
                 "    return r;",
                 "  };",
                 "",
+                "  // Unidades y valor de lo que llevas encima (mochila + equipo): resumen de la expedicion (fase 66)",
+                "  const cuenta = function () { const q = E.getChild(\"Equipo\").toJSObject() || {}, l = (E.getChild(\"Mochila\").toJSObject() || []).concat(Object.keys(q).map(function (k) { return q[k]; }).filter(function (e) { return e && e.ItemId; }));",
+                "    return { Objetos: l.reduce(function (s, e) { return s + (e.Cantidad || 1); }, 0), Valor: L.valor(l) }; };",
+                "",
                 "  // ---------- Inicio (una vez por carga de escena): lo equipado y la mochila salen del Perfil y se arriesgan ----------",
                 "  if (!runtimeScene.lsExpedicion) {",
                 "    runtimeScene.lsExpedicion = true;",
@@ -66562,6 +66935,7 @@
                 "      sv.get(\"Guardado\").getChild(\"Pedir\").setNumber(1);",
                 "    }",
                 "    botin(true); // lo que llevas al salir no es botin",
+                "    E.getChild(\"Inicio\").fromJSObject(Object.assign({ T: Date.now() }, cuenta()));",
                 "    }",
                 "  }",
                 "",
@@ -66631,6 +67005,10 @@
                 "    const llevado = (Array.isArray(lista) ? lista : []).concat(Object.keys(equipo).map(function (k) { return equipo[k]; }).filter(function (e) { return e && e.ItemId; }));",
                 "    const est = perfil.getChild(\"Estadisticas\");",
                 "    est.getChild(\"Expediciones\").add(1);",
+                "    const fin = cuenta(), ini = E.getChild(\"Inicio\").toJSObject() || {}, Mp = E.getChild(\"Mapas\").toJSObject() || {}, LM = game.lsMisiones;",
+                "    const mis = LM && LM.enCurso() ? LM.enCurso().toJSObject() || {} : {}, conProg = Object.keys(mis).filter(function (id) { return Object.keys(mis[id] || {}).some(function (i) { return mis[id][i] > 0; }); });",
+                "    let jefes = 0, cajas = 0; Object.keys(Mp).forEach(function (m) { jefes += Object.keys(Mp[m].Muertos || {}).filter(function (k) { return k.indexOf(\"Jefe_\") === 0; }).length;",
+                "      cajas += Object.keys(Mp[m].Cajas || {}).filter(function (k) { return Mp[m].Cajas[k].Buscado === 1; }).length; });",
                 "    if (tipo === \"Extraido\") {",
                 "      perfil.getChild(\"Equipo\").fromJSObject(equipo);",
                 "      perfil.getChild(\"Mochila\").fromJSObject(lista);",
@@ -66642,7 +67020,10 @@
                 "      perfil.getChild(\"Robot\").fromJSObject(g.get(\"DatosGame\").getChild(\"Supervivencia\").getChild(\"TrasMuerte\").toJSObject()); // regla de muerte por datos (hoy: entero)",
                 "    }",
                 "    const bt = botin(false);",
-                "    E.getChild(\"Resultado\").fromJSObject({ Tipo: tipo, Objetos: llevado.length, Valor: L.valor(llevado), Botin: bt.Objetos, BotinValor: bt.Valor });",
+                "    E.getChild(\"Resultado\").fromJSObject({ Tipo: tipo, Objetos: llevado.length, Valor: L.valor(llevado), Botin: bt.Objetos, BotinValor: bt.Valor,",
+                "      Unidades: fin.Objetos, Inicio: ini.Objetos || 0, InicioValor: ini.Valor || 0, Duracion: ini.T ? Math.round((Date.now() - ini.T) / 1000) : 0,",
+                "      Mapas: Object.keys(Mp).filter(function (m) { return Mp[m].Visitado === 1; }), Kills: E.getChild(\"Stats\").getChild(\"Kills\").getAsNumber(), Jefes: jefes, Cajas: cajas,",
+                "      Misiones: conProg.length, Listas: tipo === \"Extraido\" && LM ? conProg.filter(function (id) { return LM.completa(id); }).length : 0, Visto: 0 });",
                 "    E.getChild(\"Estado\").setString(\"Terminada\");",
                 "    perfil.getChild(\"ExpedicionEnCurso\").setString(\"\");",
                 "    sv.get(\"Guardado\").getChild(\"Pedir\").setNumber(1);",
@@ -67702,11 +68083,22 @@
                 "// v2 (fase 60): solo se parte a Config.Expediciones.Salidas; los demas mapas se alcanzan por Ficha.Portales (rutas()) y salen sin boton. ficha(id) = tarjeta del mapa elegido.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsExpediciones && game.lsExpediciones.version === 2) return;",
+                "  if (game.lsExpediciones && game.lsExpediciones.version === 3) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const X = game.lsExpediciones = {",
-                "    version: 2,",
+                "    version: 3,",
                 "    partirA: \"\",",
+                "    // v3 (fase 66): resumen de la ultima expedicion (Expedicion.Resultado); Continuar cierra",
+                "    filasResumen: function () {",
+                "      const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Resumen\").toJSObject(), R = G().get(\"Expedicion\").getChild(\"Resultado\").toJSObject(), ok = R.Tipo === \"Extraido\";",
+                "      const nv = function (s, n, v) { return s.replace(\"{n}\", n).replace(\"{v}\", v); }, d = R.Duracion || 0, mm = Math.floor(d / 60), ss = d % 60;",
+                "      const f = [{ id: \"resultado\", titulo: T[R.Tipo] || R.Tipo, lineas: [T.Mapas.replace(\"{m}\", (R.Mapas || []).map(X.nombre).join(\", \") || \"-\"), T.Tiempo.replace(\"{t}\", mm + \":\" + (ss < 10 ? \"0\" : \"\") + ss)], ok: false, color: ok ? \"80;180;90\" : \"200;70;60\" },",
+                "        { id: \"objetos\", titulo: nv(ok ? T.Extraidos : T.Perdidos, R.Unidades, R.Valor), lineas: [nv(T.AlSalir, R.Inicio, R.InicioValor), nv(T.Botin, R.Botin, R.BotinValor)], ok: false },",
+                "        { id: \"combate\", titulo: T.Combate, lineas: [T.Enemigos.replace(\"{n}\", R.Kills).replace(\"{j}\", R.Jefes), T.Cajas.replace(\"{n}\", R.Cajas)], ok: false }];",
+                "      if (R.Misiones > 0) f.push({ id: \"misiones\", titulo: T.Misiones, lineas: [ok ? T.MisionesProgreso.replace(\"{n}\", R.Misiones).replace(\"{m}\", R.Listas) : T.MisionesPerdidas.replace(\"{n}\", R.Misiones), \"\"], ok: false });",
+                "      f.push({ id: \"continuar\", titulo: T.Continuar, lineas: [\"\", \"\"], boton: T.Boton, ok: true, hacer: function () { return \"@cerrar\"; } });",
+                "      return f;",
+                "    },",
                 "    // { IdMapa: { desde: \"\" (sale el Santuario) | IdMapa del portal } } en orden de recorrido (salidas primero)",
                 "    rutas: function () {",
                 "      const DGv = G().get(\"DatosGame\"), Mp = DGv.getChild(\"Mapas\").toJSObject(), r = {}, cola = [];",
@@ -74662,6 +75054,11 @@
                 "    const q = C.pedido; C.pedido = null;",
                 "    if (q.tienda) abrirTienda(q.tienda, C.vendedor(q.tienda));",
                 "    else (runtimeScene.lsInvUI || (runtimeScene.lsInvUI = {})).pedir = { lista: null, tipo: \"\", titulo: q.titulo, menu: q.menu };",
+                "  }",
+                "  const Rs = G().get(\"Expedicion\").getChild(\"Resultado\"); // resumen de la expedicion al volver, una vez (fase 66)",
+                "  if (game.lsExpediciones && Rs.getChild(\"Tipo\").getAsString() && Rs.getChild(\"Visto\").getAsNumber() !== 1 && G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Expediciones\").getChild(\"Resumen\").getAsNumber() === 1 && !(runtimeScene.lsInvUI && runtimeScene.lsInvUI.abierto)) {",
+                "    Rs.getChild(\"Visto\").setNumber(1);",
+                "    (runtimeScene.lsInvUI || (runtimeScene.lsInvUI = {})).pedir = { lista: null, tipo: \"\", titulo: G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Resumen\").getChild(\"Titulo\").getAsString(), menu: { tipo: \"resumen\", id: \"\" } };",
                 "  }",
                 "  const est = runtimeScene.getVariables().get(\"EstadosGame\");",
                 "  if (est.getChild(\"Pausa\").getAsNumber() === 1) return;",
