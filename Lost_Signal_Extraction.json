@@ -16502,9 +16502,49 @@
                     }
                   ],
                   "persistentUuid": "ee116534-8ead-4156-bb72-ee26ffbcda49"
+                },
+                {
+                  "name": "Desbloqueo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Armas",
+                      "type": "string",
+                      "value": "Armeria:1",
+                      "persistentUuid": "4717d2ed-6745-4373-9cf5-a8f7e4048adb"
+                    },
+                    {
+                      "name": "Municion",
+                      "type": "string",
+                      "value": "DepMunicion:1",
+                      "persistentUuid": "8b27df9b-b57f-43b7-8cf6-716909565a25"
+                    },
+                    {
+                      "name": "Medicina",
+                      "type": "string",
+                      "value": "DepMedico:1",
+                      "persistentUuid": "dedd0f56-ab49-4f80-b28a-545c5c151eb3"
+                    }
+                  ],
+                  "persistentUuid": "fac3e616-c32a-4439-83da-2181162da4df"
                 }
               ],
               "persistentUuid": "a8311a54-fd79-455a-b2ae-2c48dba36bf0"
+            },
+            {
+              "name": "Reparacion",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "CreditosPorPunto",
+                  "type": "number",
+                  "value": 0.3,
+                  "persistentUuid": "6529dbd2-e7a7-45d5-9665-a344eb0ba560"
+                }
+              ],
+              "persistentUuid": "299b494a-823a-4a36-a8fe-1457f39cbcca"
             },
             {
               "folded": true,
@@ -20965,6 +21005,20 @@
                               "value": "Workbench"
                             }
                           ]
+                        },
+                        {
+                          "name": "Taller",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Workshop",
+                              "persistentUuid": "8aa19777-fd67-4f4e-bd0e-1617b2b9cffe"
+                            }
+                          ],
+                          "persistentUuid": "b838f71f-d436-4f7d-ba21-916593c42aca"
                         }
                       ]
                     },
@@ -21675,6 +21729,18 @@
                               "type": "string",
                               "value": "{cat} storage full ({n}/{max})",
                               "persistentUuid": "cc2123a9-8713-4173-b0ab-03c64746b8cb"
+                            },
+                            {
+                              "name": "Todo",
+                              "type": "string",
+                              "value": "All",
+                              "persistentUuid": "6925a7ac-81a9-4c3a-b225-1320b8dfc466"
+                            },
+                            {
+                              "name": "Bloqueada",
+                              "type": "string",
+                              "value": "Requires: {mod}",
+                              "persistentUuid": "250ad7be-2956-42bc-bff6-5098b7fb3446"
                             }
                           ]
                         },
@@ -22193,6 +22259,38 @@
                             }
                           ],
                           "persistentUuid": "09e23b6b-2971-4972-adf2-23bd5abfdcc3"
+                        },
+                        {
+                          "name": "Reparar",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Titulo",
+                              "type": "string",
+                              "value": "Repair {nombre}",
+                              "persistentUuid": "cf9c0e3e-4264-4424-bccb-ec33fd9f82dc"
+                            },
+                            {
+                              "name": "Boton",
+                              "type": "string",
+                              "value": "Repair",
+                              "persistentUuid": "931fab56-7429-4197-a4d9-808b20d33126"
+                            },
+                            {
+                              "name": "Falta",
+                              "type": "string",
+                              "value": "Not enough credits",
+                              "persistentUuid": "ea2c56e4-6f30-4d4b-b2cf-78488a4c3521"
+                            },
+                            {
+                              "name": "Hecho",
+                              "type": "string",
+                              "value": "Repaired: {nombre}",
+                              "persistentUuid": "4af73005-3341-41ac-af46-a5ef4aeab0ab"
+                            }
+                          ],
+                          "persistentUuid": "fddab87a-26aa-4008-8e6b-66a00e8b20d2"
                         }
                       ]
                     },
@@ -22398,6 +22496,26 @@
                             }
                           ],
                           "persistentUuid": "da2f1401-7fc2-4f68-ab5a-498043ab66d5"
+                        },
+                        {
+                          "name": "Taller",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Workshop",
+                              "persistentUuid": "40a779f5-823c-4b17-abeb-e6baf3c12e32"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Opens the Workshop: ammo, vests and vest repair.",
+                              "persistentUuid": "caccee68-314f-4d4f-bde0-cce0942bb3c1"
+                            }
+                          ],
+                          "persistentUuid": "e9771fff-f656-46a0-aee4-a03fc5a0896c"
                         }
                       ],
                       "persistentUuid": "93012ab4-2a5c-4feb-a532-4922cb602953"
@@ -29423,6 +29541,88 @@
                 }
               ],
               "persistentUuid": "5b3cfcd3-c4d7-4ba4-b8e1-0ae8e8fc7bc6"
+            },
+            {
+              "name": "Taller",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Orden",
+                  "type": "number",
+                  "value": 7,
+                  "persistentUuid": "d32ddc26-a74f-40af-8413-8b1b83c45352"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Taller",
+                  "persistentUuid": "e54fddbb-2876-4059-8d51-5734eca22b8c"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Abre el Taller: municion, chalecos y reparacion de chalecos.",
+                  "persistentUuid": "90bb3680-6f38-47cf-934d-8d052e886802"
+                },
+                {
+                  "name": "Niveles",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 250,
+                              "persistentUuid": "c73a97e4-0bf0-4f9c-92cf-c662efed854e"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "218d7740-ef48-4e62-89a2-b991078867a2"
+                            }
+                          ],
+                          "persistentUuid": "fe5177da-8b5c-462f-ac11-52ab8db3279c"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "4eb57f01-55c3-4e9f-af24-50237e5e9e25"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "4e5b2711-72f3-4034-9341-d3fd39907635"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "a1c7a59d-5e4e-430e-a965-f88544473a2c"
+                        }
+                      ],
+                      "persistentUuid": "d88a61c0-a6be-419d-97b9-51e10cb773b1"
+                    }
+                  ],
+                  "persistentUuid": "a04b3356-b619-4ac6-ad5d-cb980faae09f"
+                }
+              ],
+              "persistentUuid": "4d58871a-0061-47bc-9200-958e642312b3"
             }
           ],
           "persistentUuid": "b6305321-8d1c-44d9-b108-04ca8e42c5bf"
@@ -29761,6 +29961,39 @@
                   "value": "Mesa de trabajo"
                 }
               ]
+            },
+            {
+              "name": "Taller",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Taller",
+                  "persistentUuid": "0230ffa9-c2e3-4438-a419-692eec2e7b1e"
+                },
+                {
+                  "name": "Requiere",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Taller:1",
+                      "persistentUuid": "13d2fad2-6e5b-4d50-a66a-acd7b57d2ea1"
+                    }
+                  ],
+                  "persistentUuid": "4de4512f-98c7-4c38-b4a6-766b7044257d"
+                },
+                {
+                  "name": "Reparar",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "5049b3ef-05ad-4b8e-980b-c1764979c2bf"
+                }
+              ],
+              "persistentUuid": "40829390-0016-45f9-b12a-3a79999005e7"
             }
           ]
         },
@@ -30321,12 +30554,6 @@
               "type": "structure",
               "children": [
                 {
-                  "name": "Banco",
-                  "persistentUuid": "dc9e64f8-90c7-4948-8781-742de810805d",
-                  "type": "string",
-                  "value": "Fabricador"
-                },
-                {
                   "name": "Cantidad",
                   "persistentUuid": "4faa8b22-28f3-45ee-a63b-790d2e053f10",
                   "type": "number",
@@ -30363,6 +30590,12 @@
                   "persistentUuid": "bf355afb-b00a-4d0c-a0f1-7d781a646d1c",
                   "type": "string",
                   "value": "ChalecoLigero"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Taller",
+                  "persistentUuid": "6dc9c2be-3ba8-446b-a650-46bf7978b41c"
                 }
               ]
             },
@@ -30505,12 +30738,6 @@
               "type": "structure",
               "children": [
                 {
-                  "name": "Banco",
-                  "persistentUuid": "5e7db43c-f0b8-48e5-ae0a-53ce4b280218",
-                  "type": "string",
-                  "value": "Fabricador"
-                },
-                {
                   "name": "Cantidad",
                   "persistentUuid": "550c613e-5e3c-439b-88a1-23580ab25adb",
                   "type": "number",
@@ -30541,6 +30768,12 @@
                   "persistentUuid": "00d2d8c8-aa69-44a0-a797-9b7cb75c668a",
                   "type": "string",
                   "value": "Municion_9mm"
+                },
+                {
+                  "name": "Banco",
+                  "type": "string",
+                  "value": "Taller",
+                  "persistentUuid": "d96ec5fb-0355-4a09-a1ae-95390d282086"
                 }
               ]
             }
@@ -34521,6 +34754,18 @@
                   "type": "string",
                   "value": "Cupo de {cat} lleno ({n}/{max})",
                   "persistentUuid": "2fde1be2-213b-4db3-b6c8-1d4bd7903423"
+                },
+                {
+                  "name": "Todo",
+                  "type": "string",
+                  "value": "Todo",
+                  "persistentUuid": "2139a432-7953-4e94-8ad0-d561df5dc974"
+                },
+                {
+                  "name": "Bloqueada",
+                  "type": "string",
+                  "value": "Requiere: {mod}",
+                  "persistentUuid": "5ce7cb96-b7ec-4d27-8ddd-893b97690fe4"
                 }
               ]
             },
@@ -35051,6 +35296,38 @@
                 }
               ],
               "persistentUuid": "5ecc4c37-76ce-4600-b6b3-c358ca061489"
+            },
+            {
+              "name": "Reparar",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Titulo",
+                  "type": "string",
+                  "value": "Reparar {nombre}",
+                  "persistentUuid": "a51330ec-d17f-4975-8144-90d051b89fce"
+                },
+                {
+                  "name": "Boton",
+                  "type": "string",
+                  "value": "Reparar",
+                  "persistentUuid": "0eea2372-b13e-4f62-b236-f047c06f757d"
+                },
+                {
+                  "name": "Falta",
+                  "type": "string",
+                  "value": "Te faltan creditos",
+                  "persistentUuid": "26cb10b0-52e2-4dea-acd4-4b40aa4b6f22"
+                },
+                {
+                  "name": "Hecho",
+                  "type": "string",
+                  "value": "Reparado: {nombre}",
+                  "persistentUuid": "dd388135-c571-4ffc-8dbd-891216a4f0cf"
+                }
+              ],
+              "persistentUuid": "6fdf9cd7-e95e-451c-b2a0-9ca931b945af"
             }
           ]
         },
@@ -41555,6 +41832,34 @@
               "name": "Id",
               "type": "string",
               "value": "Fabricador"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 0,
+          "height": 48,
+          "keepRatio": true,
+          "layer": "",
+          "name": "MesaTrabajo",
+          "persistentUuid": "9b9889e1-be18-4eaf-8f12-9dba2d9a6baa",
+          "width": 48,
+          "x": 432,
+          "y": 432,
+          "zOrder": 5,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 0
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Id",
+              "type": "string",
+              "value": "Taller"
             }
           ]
         }
@@ -57837,9 +58142,7 @@
                 "    act = a < 0 ? max : Math.min(max, a);",
                 "    RB.getChild(\"Actual\").setNumber(act);",
                 "  } else {",
-                "    max = act = R.maxima(raiz, 0);",
-                "    const A = R.armadura(raiz);",
-                "    if (A && A.dur < A.max) A.v.getChild(\"Estado\").getChild(\"Durabilidad\").setNumber(A.max);",
+                "    max = act = R.maxima(raiz, 0); // el chaleco ya no se repara solo: es un servicio de pago del Taller (lsComercio.filasReparacion)",
                 "  }",
                 "  const V = pv.get(\"Vida\");",
                 "  V.getChild(\"Actual\").setNumber(act);",
@@ -62101,7 +62404,7 @@
                 "      est.getChild(\"Muerte\").getAsNumber() === 0 && (enExp ? E.getChild(\"Estado\").getAsString() === \"EnCurso\" : g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() === 1);",
                 "  };",
                 "  const abrir = function (lista, tipo, titulo, tienda, menu) {",
-                "    Object.assign(U, { abierto: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, menu: menu || null, pag: 0, botones: [], drag: null, sucio: true, mAntes: true, dAntes: true });",
+                "    Object.assign(U, { abierto: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, menu: menu || null, pag: 0, cat: \"\", botones: [], drag: null, sucio: true, mAntes: true, dAntes: true });",
                 "    est.getChild(\"Pausa\").setNumber(1);",
                 "    est.getChild(\"UIAbierta\").setNumber(1);",
                 "    menuMostrado.setString(\"\"); // sin esto Sis_EstadosGame generaria los botones del menu de pausa",
@@ -62384,6 +62687,16 @@
                 "    }",
                 "    U.toque = null;",
                 "  }",
+                "  // Pestanas del almacen (Todo + categorias): tocar una resalta esa categoria; una cerrada pide su modulo",
+                "  U.pest = [];",
+                "  const pAl = paneles.find(function (p) { return p.tipo === \"Alijo\" && !p.tienda && !p.slot; });",
+                "  if (pAl) {",
+                "    const cats = [\"\"].concat(L.almacenCfg().Orden), w = Math.floor(pAl.w * C / cats.length);",
+                "    cats.forEach(function (c, i) { U.pest.push({ x: pAl.x + i * w, y: pAl.y - 15, w: w - 2, h: 14, cat: c, ok: c === \"\" || L.catAbierta(c) }); });",
+                "    const t = pulsa && !U.drag ? U.pest.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
+                "    if (t && t.ok && U.cat !== t.cat) { U.cat = t.cat; U.sucio = true; }",
+                "    else if (t && !t.ok) L.aviso(runtimeScene, tx(\"Bloqueada\").replace(\"{mod}\", game.lsModulos ? game.lsModulos.nombreReq(L.almacenCfg().Desbloqueo[t.cat]) : t.cat), 2);",
+                "  }",
                 "  // Panel de lista: botones de cada fila y paginas",
                 "  U.botones = [];",
                 "  if (filas) {",
@@ -62412,8 +62725,9 @@
                 "    rect(p.x - 6, p.y - 6, p.w * C + 12, p.h * C + 12, \"16;16;20\", 225, \"90;90;100\");",
                 "    if (p.slot) rect(p.x, p.y, p.w * C, p.h * C, \"34;34;40\", 255, \"60;60;70\");",
                 "    else for (let j = 0; j < p.h; j++) for (let i = 0; i < p.w; i++) rect(p.x + i * C, p.y + j * C, C, C, \"34;34;40\", 255, \"60;60;70\");",
-                "    items(p).forEach(function (r) { rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, color(L.def(r.e.ItemId)), 190, itemBajo && !U.drag && r.e.uid === itemBajo.e.uid ? \"255;255;255\" : borde(L.def(r.e.ItemId))); });",
+                "    items(p).forEach(function (r) { rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, color(L.def(r.e.ItemId)), U.cat && p.tipo === \"Alijo\" && !p.tienda && L.categoria(r.e.ItemId) !== U.cat ? 50 : 190, itemBajo && !U.drag && r.e.uid === itemBajo.e.uid ? \"255;255;255\" : borde(L.def(r.e.ItemId))); });",
                 "  });",
+                "  U.pest.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
                 "  if (filas) {",
                 "    rect(LP.x - 6, LP.y - 6, LP.w + 12, LP.n * (LP.h + LP.gap) + 4, \"16;16;20\", 225, \"90;90;100\");",
                 "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); rect(LP.x, y, LP.w, LP.h, \"34;34;40\", 255, \"60;60;70\"); });",
@@ -62458,9 +62772,9 @@
                 "    paneles.forEach(function (p) {",
                 "      const lista = items(p);",
                 "      if (p.titulo) texto(p.titulo + (p.slot ? \"\" : \"   \" + lista.reduce(function (s, r) { return s + (r.w / C) * (r.h / C); }, 0) + \"/\" + p.w * p.h), p.x, p.y - 28, 16);",
-                "      if (p.tipo === \"Alijo\" && !p.tienda) { const A = p.v.toJSObject(); texto(L.almacenCfg().Orden.map(function (c) { return tx(\"Cat\" + c) + \" \" + L.usado(A, c) + \"/\" + L.cupo(c); }).join(\"  \"), p.x, p.y - 13, 10); }",
+                "      if (p.tipo === \"Alijo\" && !p.tienda) { const A = p.v.toJSObject(); U.pest.forEach(function (k) { texto(k.cat === \"\" ? tx(\"Todo\") : tx(\"Cat\" + k.cat) + \" \" + L.usado(A, k.cat) + \"/\" + L.cupo(k.cat), k.x + 3, k.y + 1, 10); }); }",
                 "      if (p.slot && !lista.length) texto(p.etiqueta, p.x + 4, p.y + 2, 12);",
-                "      lista.forEach(dibujarItem);",
+                "      lista.filter(function (r) { return !U.cat || p.tipo !== \"Alijo\" || p.tienda || L.categoria(r.e.ItemId) === U.cat; }).forEach(dibujarItem);",
                 "    });",
                 "    if (robot) {",
                 "      const b = robot, EST = g.get(\"DatosGame\").getChild(\"Estados\").toJSObject();",
@@ -63116,11 +63430,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 13) return;",
+                "  if (game.lsInv && game.lsInv.version === 14) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 13,",
+                "    version: 14,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -63187,6 +63501,8 @@
                 "      const c = L.almacenCfg().Cupo, g = L.grid(\"Alijo\"), b = function (k) { return (c[k] || 0) + (game.lsModulos ? game.lsModulos.cupo(k) : 0); }; // + bonus de modulos (ADR-032)",
                 "      return cat === \"General\" ? Math.max(0, g.w * g.h - Object.keys(c).reduce(function (s, k) { return s + b(k); }, 0)) : b(cat);",
                 "    },",
+                "    // Una categoria se abre con su modulo (Config.Almacen.Desbloqueo): solo cambia la pestana, no los cupos ni el contenido",
+                "    catAbierta: function (cat) { const d = L.almacenCfg().Desbloqueo || {}; return !d[cat] || !game.lsProgreso || game.lsProgreso.cumple([d[cat]]); },",
                 "    usado: function (lista, cat) { return lista.reduce(function (s, e) { const t = L.tam(e.ItemId); return L.categoria(e.ItemId) === cat ? s + t.w * t.h : s; }, 0); },",
                 "    // true si cabe una pila nueva de ese objeto en el cupo de su categoria",
                 "    admite: function (lista, itemId) { const c = L.categoria(itemId), t = L.tam(itemId); return L.usado(lista, c) + t.w * t.h <= L.cupo(c); },",
@@ -70293,9 +70609,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 4) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 5) {",
                 "    const C = game.lsComercio = {",
-                "      version: 4,",
+                "      version: 5,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -70370,8 +70686,10 @@
                 "      // Filas para el panel de lista: { id, titulo, lineas[], boton, ok, hacer() -> texto del aviso }",
                 "      filasMesa: function (mesaId) {",
                 "        const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Fabricar\"), t = function (k) { return T.getChild(k).getAsString(); };",
+                "        const md = C.mesa(mesaId); // estacion sin su modulo: una sola fila bloqueada con el motivo",
+                "        if (md && game.lsProgreso && !game.lsProgreso.cumple(md.Requiere)) return [{ id: \"bloq\", titulo: md.Nombre, lineas: [t(\"Requiere\") + \" \" + (md.Requiere || []).map(function (r) { return game.lsModulos ? game.lsModulos.nombreReq(r) : r; }).join(\", \"), \"\"], boton: t(\"Bloqueada\"), ok: false, hacer: null }];",
                 "        const PG = game.lsProgreso, moneda = G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
-                "        return C.recetas(mesaId).map(function (rid) {",
+                "        const filas = C.recetas(mesaId).map(function (rid) {",
                 "          const r = C.receta(rid), pago = C.pagoReceta(r), d = L.def(r.Resultado) || {};",
                 "          const n = r.Cantidad || 1, nombre = L.nombre(r.Resultado) + (n > 1 ? \" x\" + n : \"\");",
                 "          const bloq = PG && !PG.cumple(r.Requiere);",
@@ -70381,6 +70699,30 @@
                 "          return { id: rid, titulo: nombre, lineas: [bloq ? t(\"Requiere\") + \" \" + (r.Requiere || []).map(L.nombre).join(\", \") : mat.join(\"   \"), d.Descripcion || \"\"],",
                 "            boton: bloq ? t(\"Bloqueada\") : ok ? t(\"Fabricar\") : t(\"Falta\"), ok: ok,",
                 "            hacer: function () { const k = C.fabricar(rid); return (T.hasChild(k) ? t(k) : k).replace(\"{nombre}\", nombre); } };",
+                "        });",
+                "        return md && md.Reparar ? filas.concat(C.filasReparacion()) : filas;",
+                "      },",
+                "      // ---------- Reparacion de chalecos (D7, ADR-033): equipado, mochila y alijo; precio = puntos que faltan x Config.Reparacion.CreditosPorPunto ----------",
+                "      reparables: function () {",
+                "        const pf = G().get(\"Perfil\"), R = game.lsRobot, r = [], A = R && R.armadura(pf);",
+                "        if (A && A.dur < A.max) r.push({ nombre: A.def.Nombre, dur: A.dur, max: A.max, poner: function () { A.v.getChild(\"Estado\").getChild(\"Durabilidad\").setNumber(A.max); } });",
+                "        [\"Mochila\", \"Alijo\"].forEach(function (k) {",
+                "          const v = pf.getChild(k);",
+                "          (v.toJSObject() || []).forEach(function (e, i) {",
+                "            const d = L.def(e.ItemId); if (!d || !(d.DurabilidadMax > 0)) return;",
+                "            const dur = e.Estado && typeof e.Estado.Durabilidad === \"number\" ? e.Estado.Durabilidad : d.DurabilidadMax;",
+                "            if (dur < d.DurabilidadMax) r.push({ nombre: d.Nombre, dur: dur, max: d.DurabilidadMax, poner: function () { const l = v.toJSObject(); l[i].Estado = Object.assign({}, l[i].Estado, { Durabilidad: d.DurabilidadMax }); v.fromJSObject(l); } });",
+                "          });",
+                "        });",
+                "        return r;",
+                "      },",
+                "      filasReparacion: function () {",
+                "        const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Reparar\"), t = function (k) { return T.getChild(k).getAsString(); };",
+                "        const ppp = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Reparacion\").getChild(\"CreditosPorPunto\").getAsNumber();",
+                "        return C.reparables().map(function (x, i) {",
+                "          const pago = { Precio: Math.ceil((x.max - x.dur) * ppp), Coste: {} }, ok = C.puedePagar(pago);",
+                "          return { id: \"rep\" + i, titulo: t(\"Titulo\").replace(\"{nombre}\", x.nombre) + \"  \" + Math.ceil(x.dur) + \"/\" + x.max, lineas: [C.costeTexto(pago), \"\"], boton: ok ? t(\"Boton\") : t(\"Falta\"), ok: ok,",
+                "            hacer: function () { if (!C.pagar(pago)) return t(\"Falta\"); x.poner(); return t(\"Hecho\").replace(\"{nombre}\", x.nombre); } };",
                 "        });",
                 "      },",
                 "      costeTexto: function (t) {",

@@ -149,3 +149,15 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 6 | Compra Armería 1 y mira al Armero. | Ya vende la SB24. | |
 | 7 | Comunicaciones 1, 2 y 3. | Descuento 10 %, extracción 25 % más rápida y, con el 3, se abre el paso a la Mina. | |
 - Pendiente: las instancias `ModuloSlot` (módulo visible en el mapa) se colocan en el editor; no hay imágenes de módulos todavía.
+
+## Fase 50 (S5): pestañas del almacén, Taller y reparación de pago
+**Antes:** copia de tu guardado; GDevelop cerrado al actualizar el JSON.
+| # | Haz esto | Esperado | Mira |
+|---|---|---|---|
+| 1 | Abre el alijo (Tab o terminal). | Encima de la cuadrícula hay una fila de pestañas: Todo, Armas, Munición, Medicina, Material, General, cada una con `usado/cupo`. ¿Se leen bien y caben? | Tamaño/posición de las pestañas. |
+| 2 | Toca "Material". | Los objetos de otras categorías se ven atenuados; los de Material, normales. "Todo" lo quita. | Nada se mueve ni se pierde. |
+| 3 | Toca "Armas" sin el módulo Armería. | Aviso "Requiere: Armería 1" y no cambia. Con el módulo comprado sí abre. | |
+| 4 | Ve a la mesa nueva del Taller (junto a la de fabricar) y pulsa F sin el módulo. | Una fila bloqueada: "Requiere: Taller 1". Mueve la mesa en el editor si queda mal puesta. | Mesa `Taller` en Base_Hub. |
+| 5 | Compra Taller en el Ingeniero y vuelve a la mesa. | Salen Munición 9 mm y Chaleco ligero (ya no están en la otra mesa). | |
+| 6 | Sal con un chaleco, déjalo dañado, vuelve al Santuario. | El chaleco NO se repara solo. En el Taller hay una fila "Reparar …" (también para chalecos en mochila o alijo). | |
+| 7 | Pulsa Reparar. | Cobra `faltan × 0,3` créditos (redondeado arriba) y deja el chaleco al máximo. Sin créditos: "Te faltan créditos". | |

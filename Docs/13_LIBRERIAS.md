@@ -4,7 +4,7 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 
 | Librería | La crea | Versión | Responsable de | Funciones | Estado que toca |
 |---|---|---|---|---|---|
-| `lsInv` | Sis_Objetos (1er bloque) | 13 | instancias de objeto, cuadrículas, huecos de equipo, stats de arma, uso rápido | `def nombre tam maxPila uid nueva vacio grid gridMochila cabeEn libre hueco meter quitar contar tirar valor esItem esMunicion armaId statsArma encaja encajaPieza huecos equipoDe raiz contenedor perfilDefecto kitBasico aviso rapido*` | lee `DatosGame`; escribe las listas que recibe (Perfil/Expedicion), `Perfil.Rapido` |
+| `lsInv` | Sis_Objetos (1er bloque) | 14 | instancias de objeto, cuadrículas, huecos de equipo, stats de arma, uso rápido | `def nombre tam maxPila uid nueva vacio grid gridMochila cabeEn libre hueco meter quitar contar tirar valor esItem esMunicion armaId statsArma encaja encajaPieza huecos equipoDe raiz contenedor perfilDefecto kitBasico aviso rapido*` | lee `DatosGame`; escribe las listas que recibe (Perfil/Expedicion), `Perfil.Rapido` |
 | `lsSonido` | Sis_Objetos | 1 | sonidos por nombre | `tocar(scene, nombre)` | ninguno |
 | `lsProgreso` | Sis_Objetos (3er bloque) | 2 | fachada de módulos/mejoras antiguas (ADR-032): efectos (solo de módulos), desbloqueo de mapas y ventas; `tiene` acepta mejora antigua o `"Modulo:Nivel"` | `tiene cumple faltan valor filasAlijo descuento extraccionRapida precio comprar esMejora` | `Perfil.Progreso.Mejoras` (lectura; `comprar` escribe) |
 | `lsMisiones` | Sis_Objetos (4º bloque) | 2 | encargos: aceptar, contar objetivos, consolidar al extraer, entregar | `def activas libres aceptar entregar evento tick consolidar cuanto completa lineas hablar` | `Perfil.Misiones`; `Expedicion.Misiones` (solo la run) |
@@ -13,7 +13,7 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 | `lsStats` | Sis_Jugador (2.º bloque del grupo Integridad, tras `lsRobot`) | 2 | atributos del jugador por capas (ADR-030): `(Base + ΣSuma) × ΠMult` | `base capas valor todos resumen`; `proveedores[]` | escribe solo espejos en `Player.Movimiento/Sprint` (cada fotograma); lee `Config.Jugador.Base` |
 | `lsEnemigos` | Sis_Enemigos | 7 | preparar enemigos desde `DatosGame.Enemigos`; daño centralizado | `nombres preparar danar` | variables de la instancia |
 | `lsIdioma` | Sis_Config_AudioVideo (grupo Sistema Idioma, al empezar cada escena) | 1 | idioma activo: base + capa de `DatosGame.Idiomas.Traducciones.<cod>` | `actual codigos nombre aplicar siguiente` | textos de `DatosGame` (ADR-029), `ConfigGame.Idioma` |
-| `lsComercio` | Sis_Comercio | 4 | créditos, precios, stock de vendedores | `creditos puedePagar pagar cobrar precioVenta costeTexto materiales stock vendedor mesa receta recetas fabricar filasMesa` | `Perfil.Creditos`, alijo/mochila (costes), `DatosGame.Recetas`, `DatosGame.Mesas` (v4: fabricar en mesas; el stock ya no lleva recetas) |
+| `lsComercio` | Sis_Comercio | 5 | créditos, precios, stock de vendedores | `creditos puedePagar pagar cobrar precioVenta costeTexto materiales stock vendedor mesa receta recetas fabricar filasMesa` | `Perfil.Creditos`, alijo/mochila (costes), `DatosGame.Recetas`, `DatosGame.Mesas` (v4: fabricar en mesas; el stock ya no lleva recetas) |
 
 ## Orden de arranque (mapas: `Escena_Mapa`)
 Sis_Input → **Sis_Objetos** (`lsInv`, `lsSonido`, `lsProgreso`, `lsMisiones`) → [MAPA-INICIO] → **Sis_Expedicion** (`lsMapa`) → Sis_Contenedores → Sis_Inventario → **Sis_Jugador** (`lsRobot`) → Sis_EstadosGame → Sis_Escena_Transicion → Sis_UI_HUD (`runtimeScene.lsInteraccion`) → Sis_Jugador_Mapa → Sis_Armas → **Sis_Enemigos** (`lsEnemigos`) → Sis_Mundo_Comun → Sis_Guardado → debug.
@@ -32,5 +32,5 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 |---|---|---|---|
 | `lsModulos` | Sis_Objetos (4.º bloque, tras `lsMisiones`) | 1 | niveles de módulos (`Perfil.Santuario.Modulos`), efectos, proveedor de `lsStats`, filas del panel | `est def ids max nivel tiene sustituida efectos valor cupo stats pago cumple comprar filas` | `Perfil.Santuario.Modulos` (lectura; `comprar` escribe). `lsProgreso`, `lsInv` y `lsStats` la usan con guarda. |
 | `lsCombate` | Sis_Jugador_Mapa | S2 | `Expedicion.Combate`; lee `IA.Estado` y `Player.Dano.Fuente`. |
-Cambios en librerías existentes: `lsInv` (`admite`, `usado`, `cupo`; v13 suma el bonus de módulos), `lsProgreso` (fachada de módulos, v2), `lsComercio` (`filasMesa` con categoría, filas de reparación), `lsRobot` (`stats`, hecho en S1).
+Cambios en librerías existentes: `lsInv` (`admite`, `usado`, `cupo`; v13 suma el bonus de módulos; v14 `catAbierta`; `lsComercio` v5: `reparables`, `filasReparacion`, mesa bloqueada por módulo), `lsProgreso` (fachada de módulos, v2), `lsComercio` (`filasMesa` con categoría, filas de reparación), `lsRobot` (`stats`, hecho en S1).
 

@@ -72,7 +72,7 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===13);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===14);
 run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
 run(codeMarked('// Aplica Partida.Carga'),hub);
@@ -189,7 +189,7 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   const ing=hub.createObject('Vendedor'); ing.getVariables().get('Id').setString('Ingeniero'); ing.setPosition(530,400);
   hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI);
   const U=hub.lsInvUI; assert(U.abierto && U.menu && U.menu.tipo==='modulos' && !U.tienda,'el Ingeniero abre la lista de modulos');
-  assert.deepEqual(LM.ids(),['Almacen','Armeria','DepMunicion','DepMedico','Reactor','Comunicaciones']);
+  assert.deepEqual(LM.ids(),['Almacen','Armeria','DepMunicion','DepMedico','Reactor','Comunicaciones','Taller']);
   const boton=id=>U.botones.find(b=>b.fila&&b.fila.id===id), click=id=>{ const b=boton(id); hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); };
   assert(boton('Almacen').ok && /Almacen central/.test(boton('Almacen').fila.titulo) && /0\/2/.test(boton('Almacen').fila.titulo));
   click('Almacen'); assert.equal(cr(),880,'paga 120'); assert.equal(MO().Almacen.Nivel,1); assert.equal(P().Mochila.length,0,'el modulo no va a la mochila');
@@ -485,9 +485,9 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   for(let i=0;i<200;i++) R(); assert.equal(vida().Actual,80,'kit basico +40'); assert(!moch.toJSObject().some(e=>e.uid===kuid),'gastado');
   // armadura: absorbe y se desgasta (Proteccion * dur/max + piezas)
   golpe(20); assert.equal(vida().Actual,66,'20 * (1 - 0.3)'); assert.equal(E().Equipo.Torso.Estado.Durabilidad,97,'desgaste = absorbido * 0.5');
-  // Santuario: la armadura equipada se repara y el robot esta entero
+  // Santuario: el robot esta entero pero el chaleco ya NO se repara solo (servicio de pago del Taller, fase 50)
   const arm=E().Equipo.Torso; G('Perfil').getChild('Equipo').getChild('Torso').fromJSObject(arm); run(SAL,hub);
-  assert.equal(G('Perfil').getChild('Equipo').getChild('Torso').getChild('Estado').getChild('Durabilidad').getAsNumber(),100,'reparada en el Santuario');
+  assert.equal(G('Perfil').getChild('Equipo').getChild('Torso').getChild('Estado').getChild('Durabilidad').getAsNumber(),97,'sigue danada: no se repara gratis');
   G('Perfil').getChild('Equipo').getChild('Torso').fromJSObject(Lib.vacio());
   G('Expedicion').getChild('Equipo').getChild('Torso').fromJSObject(Lib.vacio());
   RBv.fromJSObject({Actual:-1,Estructural:0,Estados:{}}); sinRep(); run(SAL,map); }
@@ -823,7 +823,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Perfil').fromJSObject(snap); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); }
 // ---------- Fabricacion (B7 + fase 41): mesa de trabajo con su panel de lista; lista de encargos del NPC ----------
 { const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), cnt=(c,id)=>Lib.contar(PF().getChild(c),e=>e.ItemId===id), CO=hub.getGame().lsComercio;
-  assert.equal(CO.version,4); assert.deepEqual(CO.recetas('Fabricador').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm']);
+  assert.equal(CO.version,5); assert.deepEqual(CO.recetas('Fabricador').sort(),['Rec_Bateria','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion']); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_ChalecoLigero','Rec_Municion9mm']);
   PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(100);
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo');
   const mesa=hub.createObject('MesaTrabajo'); mesa.getVariables().get('Id').setString('Fabricador'); mesa.setPosition(530,400);
@@ -831,9 +831,9 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI);
   const U=hub.lsInvUI; assert(U.abierto && U.menu && U.menu.tipo==='fabricar' && !U.tienda && !U.otro,'abre la interfaz de la mesa (no una tienda)');
   const boton=id=>U.botones.find(b=>b.fila&&b.fila.id===id), click=b=>{ hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); };
-  assert(boton('Rec_Cinta').ok && !boton('Rec_ChalecoLigero').ok,'boton activo solo con material'); assert(/Chatarra 5\/2/.test(boton('Rec_Cinta').fila.lineas[0]),'tienes/necesitas: '+boton('Rec_Cinta').fila.lineas[0]);
+  assert(boton('Rec_Cinta').ok && !boton('Rec_FiltroSellante').ok,'boton activo solo con material'); assert(/Chatarra 5\/2/.test(boton('Rec_Cinta').fila.lineas[0]),'tienes/necesitas: '+boton('Rec_Cinta').fila.lineas[0]);
   click(boton('Rec_Cinta')); assert.equal(cnt('Mochila','Cinta'),2,'fabrica 2 cintas'); assert.equal(cnt('Alijo','Chatarra'),3,'gasta 2 chatarra'); assert(/Fabricado: Sellador de cinta x2/.test(hub.lsAviso.texto),hub.lsAviso.texto);
-  click(boton('Rec_ChalecoLigero')); assert.equal(cnt('Mochila','ChalecoLigero'),0,'sin material no fabrica'); assert.equal(cnt('Alijo','Chatarra'),3,'ni gasta');
+  click(boton('Rec_FiltroSellante')); assert.equal(cnt('Mochila','FiltroSellante'),0,'sin material no fabrica'); assert.equal(cnt('Alijo','Chatarra'),3,'ni gasta');
   assert.equal(CO.fabricar('Rec_FiltroSellante'),'Falta'); PF().getChild('Alijo').fromJSObject([]); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',3),'Alijo');
   assert.equal(CO.fabricar('Rec_FiltroSellante'),'Hecho'); assert.equal(cnt('Mochila','FiltroSellante'),1); assert.equal(PF().getChild('Creditos').getAsNumber(),85,'paga 15 cr'); assert.equal(cnt('Alijo','Componentes'),0);
   // el material de la mochila (botin recien extraido) tambien cuenta
@@ -843,7 +843,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   PF().getChild('Mochila').fromJSObject([]); const gr=Lib.grid('Mochila'); for(let k=0;k<gr.w*gr.h;k++) Lib.meter(PF().getChild('Mochila'),Lib.nueva('KitReparacion',1),'Mochila');
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo'); assert.equal(CO.fabricar('Rec_Bateria'),'HechoAlijo'); assert.equal(cnt('Alijo','Bateria'),1,'al alijo');
   // paginas: con pocas filas no hay botones de pagina
-  assert(!U.botones.some(b=>b.pagina),'6 recetas caben en una pagina');
+  assert(!U.botones.some(b=>b.pagina),'4 recetas caben en una pagina');
   inp('Atras',1); frame(hub,COM,UI); frame(hub,UI); assert(!U.abierto); mesa.deleteFromScene();
   // Encargado: F abre la lista de encargos; Aceptar desde el boton
   const MI=hub.getGame().lsMisiones; G('Perfil').getChild('Misiones').fromJSObject({Activas:{},Hechas:{}});
@@ -950,4 +950,30 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Perfil').getChild('Santuario').getChild('Modulos').fromJSObject({}); run(STA,hub); assert.equal(SP.getChild('StaminaMaxima').getAsNumber(),100);
   St.proveedores.push(()=>({Suma:{EnergiaMax:10},Mult:{EnergiaMax:2}})); run(STA,hub); assert.equal(SP.getChild('StaminaMaxima').getAsNumber(),220,'(100+10)x2 llega al Player'); St.proveedores.pop(); run(STA,hub); assert.equal(SP.getChild('StaminaMaxima').getAsNumber(),100);
   PE.fromJSObject(snap); assert(n===20); }
+// fase 50 (S5): pestanas del almacen, estacion Taller (modulo) y reparacion de chalecos de pago
+{ const COM=codeMarked('// Sis_Comercio'), CO=hub.getGame().lsComercio, PF=()=>G('Perfil'), SM=()=>PF().getChild('Santuario').getChild('Modulos'), cr=()=>PF().getChild('Creditos').getAsNumber(), SAL50=SALSTA();
+  assert.equal(CO.version,5); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
+  // una categoria se abre con su modulo (solo la pestana)
+  assert.deepEqual(['Armas','Municion','Medicina','Materiales','General'].map(c=>Lib.catAbierta(c)),[false,false,false,true,true]);
+  SM().getChild('Armeria').getChild('Nivel').setNumber(1); assert.equal(Lib.catAbierta('Armas'),true,'Armeria 1 abre Armas'); SM().fromJSObject({});
+  Lib.meter(PF().getChild('Alijo'),Lib.nueva('Arma_Pistola',1),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',3),'Alijo');
+  const term=hub.createObject('Contenedor'); term.getVariables().get('Tipo').setString('Almacen'); term.setPosition(520,400); hub.lsAviso=null; frame(hub,CONT,UI); inp('Interactuar',1); frame(hub,CONT,UI); inp('Interactuar',0); frame(hub,UI);
+  const U=hub.lsInvUI, tab=c=>U.pest.find(k=>k.cat===c), click=k=>{ hub.inputM.cx=k.x+3; hub.inputM.cy=k.y+3; hub.inputM.down=true; frame(hub,UI); hub.inputM.down=false; frame(hub,UI); };
+  assert.deepEqual(U.pest.map(k=>k.cat),['','Armas','Municion','Medicina','Materiales','General'],'Todo + una por categoria'); assert.equal(U.cat,'');
+  click(tab('Armas')); assert.equal(U.cat,'','cerrada: no cambia'); assert(/Requiere: Armeria 1/.test(hub.lsAviso.texto),hub.lsAviso&&hub.lsAviso.texto);
+  click(tab('Materiales')); assert.equal(U.cat,'Materiales','abierta: cambia la vista'); assert.equal(PF().getChild('Alijo').toJSObject().length,2,'el contenido no cambia');
+  SM().getChild('Armeria').getChild('Nivel').setNumber(1); U.sucio=true; frame(hub,UI); click(tab('Armas')); assert.equal(U.cat,'Armas','con el modulo abre'); click(tab('')); assert.equal(U.cat,'');
+  inp('Atras',1); frame(hub,UI); inp('Atras',0); frame(hub,UI); term.deleteFromScene(); SM().fromJSObject({}); PF().getChild('Alijo').fromJSObject([]);
+  // Taller: bloqueada sin su modulo, con motivo; con el modulo trae sus recetas
+  let f=CO.filasMesa('Taller'); assert(f.length===1 && !f[0].ok && /Requiere: Taller 1/.test(f[0].lineas[0]),JSON.stringify(f));
+  SM().getChild('Taller').getChild('Nivel').setNumber(1); assert(['Rec_Municion9mm','Rec_ChalecoLigero'].every(i=>CO.filasMesa('Taller').some(x=>x.id===i)));
+  // reparacion de pago: equipado, mochila y alijo; precio = puntos que faltan x 0,3; no hay reparacion automatica
+  PF().getChild('Equipo').getChild('Torso').fromJSObject(Object.assign(Lib.nueva('ChalecoEstandar',1),{Estado:{Durabilidad:40}}));
+  Lib.meter(PF().getChild('Mochila'),Object.assign(Lib.nueva('ChalecoLigero',1),{Estado:{Durabilidad:30}}),'Mochila'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('ChalecoPesado',1),'Alijo');
+  run(SAL50,hub); assert.equal(PF().getChild('Equipo').getChild('Torso').getChild('Estado').getChild('Durabilidad').getAsNumber(),40,'el Santuario ya no repara');
+  let rep=()=>CO.filasMesa('Taller').filter(x=>/^rep/.test(x.id)); assert.equal(rep().length,2,'el pesado entero no sale'); assert(/Reparar .*40\/100/.test(rep()[0].titulo) && /18 /.test(rep()[0].lineas[0]),rep()[0].titulo+rep()[0].lineas[0]);
+  assert.equal(rep()[0].hacer(),'Reparado: '+Lib.def('ChalecoEstandar').Nombre); assert.equal(cr(),482,'60 puntos x 0,3'); assert.equal(PF().getChild('Equipo').getChild('Torso').getChild('Estado').getChild('Durabilidad').getAsNumber(),100);
+  assert.equal(rep().length,1); rep()[0].hacer(); assert.equal(cr(),473,'30 puntos x 0,3'); assert.equal(PF().getChild('Mochila').toJSObject()[0].Estado.Durabilidad,60); assert.equal(rep().length,0);
+  PF().getChild('Equipo').getChild('Torso').getChild('Estado').getChild('Durabilidad').setNumber(10); PF().getChild('Creditos').setNumber(5); const r0=rep()[0]; assert(!r0.ok); assert.equal(r0.hacer(),'Te faltan creditos'); assert.equal(cr(),5,'sin dinero no cobra ni repara');
+  PF().getChild('Equipo').getChild('Torso').fromJSObject(Lib.vacio()); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); SM().fromJSObject({}); PF().getChild('Creditos').setNumber(0); }
 console.log('OK simulacion: idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
