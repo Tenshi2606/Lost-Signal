@@ -2,7 +2,7 @@
 Decoraciones y Colisiones (Tilemaps.png), Traspasables vacio. El boceto (1544 px, ~1 tile = 32 px) se leyo asi:
   - recinto ovalado (muro de 2 tiles); arriba, CINCO SALAS REDONDAS en arco alrededor de un vestibulo abierto:
       centro-arriba = EXPEDICIONES (tele de mapas + Encargado) | arriba-izq = ALMACEN (cajas del alijo) | arriba-der = COMERCIO (Chatarrero, Armero)
-      medio-izq = TALLER (Fabricador, Taller, Mecanico) | medio-der = INGENIERIA (Ingeniero, modulos)
+      medio-izq = TALLER (Mecanico); la mesa de trabajo esta en el ALMACEN (fase 58) | medio-der = INGENIERIA (Ingeniero, modulos)
   - un pasillo central baja del vestibulo a la PLAZA grande y abierta (aparicion del jugador); dos muros (izq/der) separan vestibulo y plaza
   - entrada oeste con escalera (adorno, sin destino todavia) y vegetacion/rocas en la esquina inferior derecha.
 Todo es un generador: cambia los datos de abajo y vuelve a aplicar con fases/fase55_santuario.py (ADR-021: pierde retoques a mano del Hub)."""
@@ -57,7 +57,7 @@ JUGADOR = (26, 36)
 TV = (25, 7)                                          # 96x96 (3x3 tiles)
 CAJAS = [("Prueba_1", 15, 11)]   # terminal del almacen (Contenedor Tipo Almacen = el alijo de Tab); fase 57: una sola
 VENDEDORES = [("Encargado", 28, 12), ("Chatarrero", 34, 13), ("Armero", 37, 13), ("Mecanico", 15, 25), ("Ingeniero", 35, 22)]
-MESAS = [("Fabricador", 13, 20), ("Taller", 17, 20)]    # 48x48
+MESAS = [("Taller", 17, 13)]    # 48x48; fase 58: una sola estacion (fabricar + reparar), en la sala del almacen
 def libre(c, r): return 0 <= c < W and 0 <= r < H and col[r][c] == -1
 def alcanzable():
     vis, pila = {JUGADOR}, [JUGADOR]

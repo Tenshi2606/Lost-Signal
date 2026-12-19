@@ -285,3 +285,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Las dos cajas del Santuario (`Contenedor` `Prueba_1`/`Prueba_2`, `Tipo` `Almacen`) ya abrían el mismo alijo que Tab: no había inventarios paralelos. Se quita la instancia `Prueba_2`; `Prueba_1` queda como terminal del almacén (sala Almacén, tile 15,11).
 - Partidas viejas: `Config.Almacen.MigrarCajas` sigue nombrando las dos, así que lo guardado en `Perfil.Contenedores.Prueba_1/2` se pasa al alijo como antes (marca `Migraciones.CajasSantuario`, idempotente, con comprobación por conteo). No cambia `Perfil`.
 - `santuario.py`: `CAJAS` con una sola caja.
+
+## Fase 58 (19-dic-2026, B1): una sola estación de trabajo
+- **Antes:** dos `MesaTrabajo` (`Fabricador` sin requisito, `Taller` con `Taller:1` y reparación) con las recetas repartidas por `Banco`.
+- **Ahora:** una sola, `Mesas.Taller` («Mesa de trabajo»), en la sala del almacén (tile 17,13). `Categorias.<Cat> {Orden, Requiere, Reparar}`: Medicina y Consumibles abiertas; Armas, Armaduras y Reparación piden `Taller:1` (lo que antes pedía la mesa entera). `Recetas.<Id>.Categoria`; `Banco` = Taller. Textos en `Textos.Fabricar.Categorias` (+ inglés).
+- `lsComercio` v6: `filasMesa` da filas con `cat`/`catNombre`; categoría cerrada = una fila con el motivo (`catBloq`); vacía = fila informativa. Fabricar y reparar siguen separados (`fabricar` / `filasReparacion`).
+- Panel de lista (Sis_Inventario): pestañas genéricas cuando las filas traen `cat`; el clic cambia la lista en el mismo fotograma. Cualquier proveedor de filas puede usarlas.
+- Guardado: sin cambios. `val/datos.py`: `Categoria` de cada receta existe en su mesa; requisitos y textos de cada categoría.
+- **Reparación de armas (propuesta, no implementada):** las armas no tienen estado de condición (`Estado` = `Cargador`, `Piezas`). Mínimo: `Items.Arma_*.DurabilidadMax` + `Estado.Durabilidad` (aditivo, la carga ya lo conserva desde el PR #27); `reparables()` ya acepta cualquier objeto con `DurabilidadMax`. Falta decidir qué la gasta (disparos) y qué pasa con poca (encasquillado, menos precisión).
