@@ -485,6 +485,12 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   for(let i=0;i<200;i++) R(); assert.equal(vida().Actual,80,'kit basico +40'); assert(!moch.toJSObject().some(e=>e.uid===kuid),'gastado');
   // armadura: absorbe y se desgasta (Proteccion * dur/max + piezas)
   golpe(20); assert.equal(vida().Actual,66,'20 * (1 - 0.3)'); assert.equal(E().Equipo.Torso.Estado.Durabilidad,97,'desgaste = absorbido * 0.5');
+  { // rodar: sin invulnerabilidad por defecto; con Inmune = 1 el dano pendiente se descarta mientras rueda (ADR-035)
+    const snapX=G('Expedicion').toJSObject(), snapV=pv.get('Vida').toJSObject(), RR=pv.get('Rodar').getChild('Activo'), IN=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar').getChild('Inmune'), v0=vida().Actual;
+    RR.setNumber(1); golpe(10); assert(vida().Actual<v0,'rodando sin Inmune: te hacen dano'); const v1=vida().Actual;
+    IN.setNumber(1); golpe(10); assert.equal(vida().Actual,v1,'rodando con Inmune: sin dano'); RR.setNumber(0); golpe(10); assert(vida().Actual<v1,'sin rodar: dano normal'); IN.setNumber(0);
+    G('Expedicion').fromJSObject(snapX); pv.get('Vida').fromJSObject(snapV); pv.get('Dano').getChild('Pendiente').setNumber(0);
+  }
   // Santuario: el robot esta entero pero el chaleco ya NO se repara solo (servicio de pago del Taller, fase 50)
   const arm=E().Equipo.Torso; G('Perfil').getChild('Equipo').getChild('Torso').fromJSObject(arm); run(SAL,hub);
   assert.equal(G('Perfil').getChild('Equipo').getChild('Torso').getChild('Estado').getChild('Durabilidad').getAsNumber(),97,'sigue danada: no se repara gratis');
@@ -934,7 +940,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 46 (S1, ADR-030): lsStats reproduce EXACTAMENTE los valores y la velocidad de antes; capas, resumen y proveedores sin ciclos
 { const STA=SALSTA(), pv=hub.getObjects('Player')[0].getVariables(), PE=G('Perfil').getChild('Equipo'), snap=PE.toJSObject(), M=pv.get('Movimiento'), SP=pv.get('Sprint');
   const poner=(k,id)=>PE.getChild(k).fromJSObject(id?Lib.nueva(id,1):Lib.vacio()); let n=0;
-  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,4); assert.equal(St.version,2);
+  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,4); assert.equal(St.version,3);
   // valores de Config.Jugador.Base = los que tenia el Player antes de S1
   assert.deepEqual([M.getChild('VelocidadBase').getAsNumber(),M.getChild('MultiplicadorSigilo').getAsNumber(),SP.getChild('MultiplicadorSprint').getAsNumber(),SP.getChild('StaminaMaxima').getAsNumber(),SP.getChild('StaminaDrenaje').getAsNumber(),SP.getChild('StaminaRegen').getAsNumber(),SP.getChild('RegenDelay').getAsNumber(),SP.getChild('UmbralRecuperacion').getAsNumber()],[160,0.5,1.6,100,20,20,1.2,25],'S1 conserva los valores');
   ['','ChalecoLigero','ChalecoEstandar','ChalecoPesado','ChasisReforzado'].forEach(t=>['','NucleoLigero'].forEach(a=>['','DisipadorImpacto'].forEach(c=>{
@@ -1029,4 +1035,42 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   assert.equal(G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').getAsString(),'Mapa_Mina'); assert.equal(hub.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').getAsNumber(),1); assert.equal(G('Partida').getChild('Actual').getChild('EscenaBase').getAsString(),'Base_Hub'); assert.equal(MA.partirA,'');
   MEJ.getChild('Mejora_AccesoMina').setNumber(0); assert.equal(MA.filas()[1].hacer,null,'cerrado: sin accion');
   tv.deleteFromScene(); G('Perfil').fromJSObject(snap); hub.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').setNumber(0); }
+// fase 53 (S2, ADR-035): rodar, estado de combate y capa temporal de lsStats
+{ const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'), STA2=codeMarked('// Estadisticas del jugador'), CMB=codeMarked('// Estado de combate (Sis_Enemigos'), COL2=codeMarked('// Enemigos colocados a mano');
+  const gm=hub.getGame(), pl=hub.getObjects('Player')[0], pv=pl.getVariables(), R=k=>pv.get('Rodar').getChild(k), I=k=>G('Input').getChild(k), M=k=>pv.get('Movimiento').getChild(k), ST=pv.get('Sprint').getChild('StaminaActual'), est2=hub.svars.get('EstadosGame');
+  const snapI=G('Input').toJSObject(); run(MOV,hub); const LM=gm.lsMovimiento; assert.equal(LM.version,1);
+  const CFG=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar'); assert.equal(CFG.getChild('Velocidad').getAsNumber(),420); assert(CFG.getChild('Velocidad').getAsNumber()<=600);
+  const reset=()=>{ ['Disparo','Recargar','Arma1','Arma2','Interactuar','InteractuarMantener','Curar','Rapido','Correr','Sigilo','Rodar','Derecha','Izquierda','Arriba','Abajo'].forEach(k=>inp(k,0)); R('Activo').setNumber(0); R('Tiempo').setNumber(0); R('Recuperacion').setNumber(0); ST.setNumber(100); est2.getChild('Muerte').setNumber(0); est2.getChild('Pausa').setNumber(0); pv.get('Curacion').getChild('Usando').setNumber(0); pv.get('Estado').getChild('Actual').setNumber(0); };
+  reset(); inp('Derecha',1); inp('Rodar',1); inp('Disparo',1); inp('Correr',1); inp('Sigilo',1); LM.entrada(hub);
+  assert.equal(R('Activo').getAsNumber(),1,'empieza a rodar'); assert.equal(ST.getAsNumber(),75,'cuesta 25 de energia'); assert.equal(R('DirX').getAsNumber(),1);
+  ['Disparo','Correr','Sigilo'].forEach(k=>assert.equal(I(k).getAsNumber(),0,'rodando se apaga '+k));
+  run(MOV,hub); assert.equal(M('VelocidadX').getAsNumber(),420,'velocidad fija mientras rueda'); assert.equal(M('VelocidadY').getAsNumber(),0);
+  inp('Rodar',0); for(let i=0;i<14;i++) LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),1,'0,25 s aun no han pasado (14 x 16 ms)'); for(let i=0;i<3;i++) LM.entrada(hub);
+  assert.equal(R('Activo').getAsNumber(),0,'termina a los 0,25 s'); assert(R('Recuperacion').getAsNumber()>0,'recuperacion'); assert.equal(M('VelocidadX').getAsNumber(),0,'frena al acabar');
+  inp('Rodar',1); LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),0,'no rueda en recuperacion'); R('Recuperacion').setNumber(0);
+  // sin direccion: hacia el raton; sin energia, tratando, muerto o en pausa: no
+  reset(); inp('Rodar',1); inp('ApuntarX',pl.getCenterXInScene()); inp('ApuntarY',pl.getCenterYInScene()-100); LM.entrada(hub); assert.equal(R('DirY').getAsNumber(),-1,'quieto rueda hacia donde apunta'); assert(Math.abs(R('DirX').getAsNumber())<1e-9);
+  [['energia',()=>ST.setNumber(24)],['tratando',()=>pv.get('Curacion').getChild('Usando').setNumber(1)],['muerto',()=>est2.getChild('Muerte').setNumber(1)],['pausa',()=>est2.getChild('Pausa').setNumber(1)]].forEach(([n,fn])=>{ reset(); fn(); inp('Rodar',1); inp('Derecha',1); LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),0,'no rueda: '+n); });
+  // diagonal normalizada
+  reset(); inp('Rodar',1); inp('Derecha',1); inp('Abajo',1); LM.entrada(hub); assert(Math.abs(Math.hypot(R('DirX').getAsNumber(),R('DirY').getAsNumber())-1)<1e-9,'diagonal normalizada');
+  reset();
+  // ---- combate ----
+  const mpl=map.getObjects('Player')[0], mpv=mpl.getVariables(); map.lsExpedicion=true; run(codeMarked('// Sis_Enemigos'),map);
+  const CB=G('Expedicion').getChild('Combate'), cfgC=G('DatosGame').getChild('Config').getChild('Combate'), TS=cfgC.getChild('TiempoSalida').getAsNumber();
+  const sk2=map.createObject('Skorn'); sk2.setPosition(mpl.getX()+100,mpl.getY()); sk2.getVariables().get('Estado').getChild('Inicializado').setNumber(1);
+  const act=()=>CB.getChild('Activo').getAsNumber(); run(CMB,map); assert.equal(act(),0,'guardia: no es amenaza'); assert.equal(CB.getChild('Amenazas').getAsNumber(),0);
+  sk2.getVariables().get('Estado').getChild('Encombate').setNumber(1); run(CMB,map); assert.equal(act(),1,'te persigue: combate'); assert.equal(CB.getChild('Amenazas').getAsNumber(),1);
+  sk2.getVariables().get('Estado').getChild('Encombate').setNumber(0); run(CMB,map); assert.equal(act(),1,'aun dentro: TiempoSalida'); assert.equal(CB.getChild('Amenazas').getAsNumber(),0);
+  for(let i=0;i<Math.ceil(TS*1000/16)+2;i++) run(CMB,map); assert.equal(act(),0,'sale tras TiempoSalida sin amenazas');
+  sk2.getVariables().get('Estado').getChild('Encombate').setNumber(1); sk2.setPosition(mpl.getX()+5000,mpl.getY()); run(CMB,map); assert.equal(act(),0,'fuera de DistMax no cuenta');
+  sk2.getVariables().get('Estado').getChild('Encombate').setNumber(0); mpv.get('Vida').getChild('Actual').setNumber(mpv.get('Vida').getChild('Actual').getAsNumber()-5); run(CMB,map); assert.equal(act(),1,'perder integridad entra en combate');
+  sk2.deleteFromScene();
+  // ---- capa temporal de lsStats: el coste de correr sale de la config segun el combate ----
+  const SP=pv.get('Sprint').getChild('StaminaDrenaje'), PV0=pv; hub.lsExpedicion=true; const cc=cfgC.getChild('CosteCorrerCombate').getAsNumber(), cf=cfgC.getChild('CosteCorrerFuera').getAsNumber();
+  assert.equal(cc,20); assert.equal(cf,20,'por defecto no cambia el juego');
+  CB.getChild('Activo').setNumber(0); cfgC.getChild('CosteCorrerFuera').setNumber(0); run(STA2,hub); assert.equal(SP.getAsNumber(),0,'fuera de combate correr gratis si se configura');
+  CB.getChild('Activo').setNumber(1); run(STA2,hub); assert.equal(SP.getAsNumber(),20,'en combate cuesta CosteCorrerCombate');
+  G('Expedicion').getChild('Efectos').getChild('Prueba').fromJSObject({Mult:{VelocidadAndar:2},Suma:{}}); run(STA2,hub); assert.equal(pv.get('Movimiento').getChild('VelocidadActual').getAsNumber(),320,'un efecto temporal multiplica la velocidad');
+  G('Expedicion').getChild('Efectos').fromJSObject({}); cfgC.getChild('CosteCorrerFuera').setNumber(cf); CB.getChild('Activo').setNumber(0); delete hub.lsExpedicion; run(STA2,hub); assert.equal(SP.getAsNumber(),20);
+  G('Input').fromJSObject(snapI); mpv.get('Vida').getChild('Actual').setNumber(100); }
 console.log('OK simulacion: idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
