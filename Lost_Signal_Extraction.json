@@ -50466,7 +50466,7 @@
                         "  const valida = function (e) { return e && typeof e.ItemId === \"string\" && L.def(e.ItemId) && num(e.Cantidad, 0) > 0; };",
                         "  const limpia = function (e) {",
                         "    return { uid: typeof e.uid === \"string\" && e.uid ? e.uid : L.uid(), ItemId: e.ItemId, Cantidad: e.Cantidad,",
-                        "      X: num(e.X, 0) | 0, Y: num(e.Y, 0) | 0, Estado: Object.assign({ Cargador: num(e.Estado && e.Estado.Cargador, 0) }, e.Estado && e.Estado.Piezas ? { Piezas: e.Estado.Piezas } : {}) };",
+                        "      X: num(e.X, 0) | 0, Y: num(e.Y, 0) | 0, Estado: Object.assign({ Cargador: num(e.Estado && e.Estado.Cargador, 0) }, e.Estado && e.Estado.Piezas ? { Piezas: e.Estado.Piezas } : {}, e.Estado && typeof e.Estado.Durabilidad === \"number\" ? { Durabilidad: e.Estado.Durabilidad } : {}) };",
                         "  };",
                         "  // Conserva la posicion guardada si sigue siendo valida; si no (o es v2), busca hueco. Lo que no cabe se pierde.",
                         "  const cargarCuadricula = function (destVar, origen, tipo, conPosicion) {",
