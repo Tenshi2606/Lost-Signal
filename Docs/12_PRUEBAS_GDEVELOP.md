@@ -161,3 +161,14 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 5 | Compra Taller en el Ingeniero y vuelve a la mesa. | Salen Munición 9 mm y Chaleco ligero (ya no están en la otra mesa). | |
 | 6 | Sal con un chaleco, déjalo dañado, vuelve al Santuario. | El chaleco NO se repara solo. En el Taller hay una fila "Reparar …" (también para chalecos en mochila o alijo). | |
 | 7 | Pulsa Reparar. | Cobra `faltan × 0,3` créditos (redondeado arriba) y deja el chaleco al máximo. Sin créditos: "Te faltan créditos". | |
+
+## Fase 51 (S3c): almacén por secciones
+| Prueba | Esperado |
+|---|---|
+| Guardar copia de la carpeta del proyecto y cargar una partida con alijo antiguo | Nada se pierde; Chatarra/Componentes pasan a Materiales; lo demás queda en General |
+| Abrir el inventario (Tab) | Abre en General; pestañas General/Armas/Munición/Medicina/Materiales a la derecha |
+| Pulsar una pestaña cerrada | Aviso "Requiere: …" y no cambia |
+| Soltar un objeto en una sección que no es la suya | Rechazado con aviso "Va en la sección …" |
+| Comprar Armería 1 y abrir Armas | Se ve su cuadrícula 8×5; lo que ya estaba en General se queda allí |
+| Cerrar y reabrir el juego | Objetos y posiciones iguales; leer consola: sin `[Almacen]` de aviso |
+| Legibilidad de las pestañas | Texto cabe (si no, subir el ancho en el editor) |

@@ -16421,71 +16421,6 @@
                   "persistentUuid": "e0e0ce77-2dd3-4e28-9b96-da6c68aad497"
                 },
                 {
-                  "name": "Orden",
-                  "type": "array",
-                  "folded": true,
-                  "children": [
-                    {
-                      "type": "string",
-                      "value": "Armas",
-                      "persistentUuid": "e637914c-3043-452f-ab64-b8719c4eceb7"
-                    },
-                    {
-                      "type": "string",
-                      "value": "Municion",
-                      "persistentUuid": "0a131ca8-2c22-4aa2-8d0d-559253d42612"
-                    },
-                    {
-                      "type": "string",
-                      "value": "Medicina",
-                      "persistentUuid": "4ce86d11-30d2-42e9-b6de-3e9447457095"
-                    },
-                    {
-                      "type": "string",
-                      "value": "Materiales",
-                      "persistentUuid": "6457dc5c-c22a-4e32-8c2c-0ef73025b8f1"
-                    },
-                    {
-                      "type": "string",
-                      "value": "General",
-                      "persistentUuid": "a680fc02-589e-4fd5-ab34-ecaa5e70b28f"
-                    }
-                  ],
-                  "persistentUuid": "ad5485ae-e60d-438e-81b3-70ec0fb50f69"
-                },
-                {
-                  "name": "Cupo",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "Armas",
-                      "type": "number",
-                      "value": 30,
-                      "persistentUuid": "42a84c3c-f17e-4ac2-93b0-ea605e3e6619"
-                    },
-                    {
-                      "name": "Municion",
-                      "type": "number",
-                      "value": 15,
-                      "persistentUuid": "24404b91-b6fa-4063-b485-dcb5fbe0b7b4"
-                    },
-                    {
-                      "name": "Medicina",
-                      "type": "number",
-                      "value": 15,
-                      "persistentUuid": "5bd14d81-7f19-40c8-bfec-bd8476d12491"
-                    },
-                    {
-                      "name": "Materiales",
-                      "type": "number",
-                      "value": 25,
-                      "persistentUuid": "87999c75-4544-4478-8bab-0ca9e1f58839"
-                    }
-                  ],
-                  "persistentUuid": "6cf1dd7e-f489-4e16-ab2d-bb1800d7e7ff"
-                },
-                {
                   "name": "MigrarCajas",
                   "type": "array",
                   "folded": true,
@@ -16528,6 +16463,127 @@
                     }
                   ],
                   "persistentUuid": "fac3e616-c32a-4439-83da-2181162da4df"
+                },
+                {
+                  "name": "Orden",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "General",
+                      "persistentUuid": "b3305770-cde5-4c9c-9c2d-cf70370b2f51"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Armas",
+                      "persistentUuid": "90ab4002-7d4a-465d-83a5-dd1d1e51c555"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Municion",
+                      "persistentUuid": "36eabf2f-b82a-4bc8-b121-c6db6bf7cf82"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Medicina",
+                      "persistentUuid": "23c04798-b36f-4a00-865e-2bff714ed052"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Materiales",
+                      "persistentUuid": "d3741d80-f69c-41bb-a1c0-5030fb29c212"
+                    }
+                  ],
+                  "persistentUuid": "a5480587-701f-472d-93d3-17d3b4c6bad9"
+                },
+                {
+                  "name": "Secciones",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Armas",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 8,
+                          "persistentUuid": "6a588f8b-4a74-4d60-9f16-6f5a000c5fe1"
+                        },
+                        {
+                          "name": "Alto",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "38c15512-b4b4-4c99-8b13-2f7288371433"
+                        }
+                      ],
+                      "persistentUuid": "ed058779-6e14-4c9f-9374-f762f89be47f"
+                    },
+                    {
+                      "name": "Municion",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "1f843526-5869-4331-bcf4-441cfdcf1160"
+                        },
+                        {
+                          "name": "Alto",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "83d06e07-08e9-48bc-af71-3239b0703211"
+                        }
+                      ],
+                      "persistentUuid": "7de6a58c-d03b-4612-a219-b7f5d7661b0d"
+                    },
+                    {
+                      "name": "Medicina",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "9c529075-fa80-4b11-8733-19edc82f7ba0"
+                        },
+                        {
+                          "name": "Alto",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "93a0e5c7-3dbf-4695-98a7-4dd89b1e590b"
+                        }
+                      ],
+                      "persistentUuid": "947cad9b-8b00-49cd-83f8-ecb7b04840a2"
+                    },
+                    {
+                      "name": "Materiales",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 8,
+                          "persistentUuid": "1b41dcb4-2d7a-4910-a1f6-d20cfaab7e8d"
+                        },
+                        {
+                          "name": "Alto",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "ee309c92-94a3-4660-96c4-90f5987fb76c"
+                        }
+                      ],
+                      "persistentUuid": "7e1c54fb-e272-40e8-b02c-19125468d38f"
+                    }
+                  ],
+                  "persistentUuid": "87fc2567-62d7-4718-a38f-70faa51c4b1d"
                 }
               ],
               "persistentUuid": "a8311a54-fd79-455a-b2ae-2c48dba36bf0"
@@ -21741,6 +21797,12 @@
                               "type": "string",
                               "value": "Requires: {mod}",
                               "persistentUuid": "250ad7be-2956-42bc-bff6-5098b7fb3446"
+                            },
+                            {
+                              "name": "VaEn",
+                              "type": "string",
+                              "value": "Goes in the {cat} section",
+                              "persistentUuid": "b0c99715-628b-4d30-a5b3-eb4d50cb76a5"
                             }
                           ]
                         },
@@ -34766,6 +34828,12 @@
                   "type": "string",
                   "value": "Requiere: {mod}",
                   "persistentUuid": "5ce7cb96-b7ec-4d27-8ddd-893b97690fe4"
+                },
+                {
+                  "name": "VaEn",
+                  "type": "string",
+                  "value": "Va en la seccion {cat}",
+                  "persistentUuid": "b807d889-9d6c-43b5-b926-e43003f47faf"
                 }
               ]
             },
@@ -37452,6 +37520,12 @@
               "type": "number",
               "value": 0,
               "persistentUuid": "a1c12585-eb9a-4422-8c6a-1a8a827b757f"
+            },
+            {
+              "name": "AlijoSecciones",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "de5addd1-7105-4d91-8841-d7afd83bd0a5"
             }
           ],
           "persistentUuid": "44a18b74-16b7-4674-99fb-415f197ae213"
@@ -50398,9 +50472,12 @@
                         "  const cargarCuadricula = function (destVar, origen, tipo, conPosicion) {",
                         "    const grid = L.grid(tipo);",
                         "    const colocados = [], sinSitio = [];",
-                        "    (Array.isArray(origen) ? origen : []).map(renombra).filter(valida).map(limpia).forEach(function (e) {",
-                        "      const t = L.tam(e.ItemId);",
-                        "      if (conPosicion && L.libre(colocados, t.w, t.h, e.X, e.Y, grid)) colocados.push(e); else sinSitio.push(e);",
+                        "    const SEC = L.almacenCfg().Secciones || {};",
+                        "    (Array.isArray(origen) ? origen : []).map(renombra).filter(valida).map(function (o) {",
+                        "      const e = limpia(o); if (tipo === \"Alijo\") e.Seccion = typeof o.Seccion === \"string\" && SEC[o.Seccion] ? o.Seccion : \"General\"; return e; // Seccion: solo las que siguen en los datos; sin ella = General",
+                        "    }).forEach(function (e) {",
+                        "      const t = L.tam(e.ItemId), S = e.Seccion, g = S ? L.gridAlijo(S) : grid;",
+                        "      if (conPosicion && L.libre(S ? colocados.filter(function (c) { return L.sec(c) === S; }) : colocados, t.w, t.h, e.X, e.Y, g)) colocados.push(e); else sinSitio.push(e);",
                         "    });",
                         "    destVar.fromJSObject(colocados);",
                         "    const sobra = [];",
@@ -50471,6 +50548,25 @@
                         "            mig.setNumber(1); migrado = true;",
                         "            if (x1.length > x0.length) L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Excedente\").getAsString(), 6);",
                         "          } else { A.fromJSObject(a0); console.warn(\"[Almacen] migracion de las cajas incompleta: no se toca nada y se reintenta al cargar\"); }",
+                        "        }",
+                        "      }",
+                        "      // S3c (ADR-036): el alijo pasa a secciones. Lo que esta en General y pertenece a una seccion abierta se recoloca en ella (lo demas no se mueve). Se comprueba por conteo de ItemId",
+                        "      // antes/despues; si no cuadra no se toca nada y se reintenta al cargar. Lo que no cabe va a Excedente (nunca se pierde). Idempotente por la marca.",
+                        "      if (version >= 3) {",
+                        "        const mk = perfil.getChild(\"Migraciones\").getChild(\"AlijoSecciones\");",
+                        "        mk.setNumber(c.Migraciones && c.Migraciones.AlijoSecciones === 1 ? 1 : 0);",
+                        "        if (mk.getAsNumber() !== 1) {",
+                        "          const A = perfil.getChild(\"Alijo\"), X = perfil.getChild(\"Excedente\");",
+                        "          const cuenta = function (ls) { const r = {}; ls.forEach(function (l) { l.forEach(function (e) { r[e.ItemId] = (r[e.ItemId] || 0) + e.Cantidad; }); }); return r; };",
+                        "          const igual = function (a, b) { const k = Object.keys(a); return k.length === Object.keys(b).length && k.every(function (i) { return a[i] === b[i]; }); };",
+                        "          const a0 = A.toJSObject(), x0 = X.toJSObject(), x1 = x0.slice(), antes = cuenta([a0, x0]);",
+                        "          const mueve = a0.filter(function (e) { return L.sec(e) === \"General\" && L.seccion(e.ItemId) !== \"General\"; });",
+                        "          A.fromJSObject(a0.filter(function (e) { return mueve.indexOf(e) < 0; }));",
+                        "          mueve.forEach(function (e) { const r = L.meter(A, e, \"Alijo\", true); if (r > 0) x1.push(Object.assign({}, e, { Cantidad: r })); });",
+                        "          if (igual(antes, cuenta([A.toJSObject(), x1]))) {",
+                        "            X.fromJSObject(x1); mk.setNumber(1); migrado = true;",
+                        "            if (x1.length > x0.length) L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Excedente\").getAsString(), 6);",
+                        "          } else { A.fromJSObject(a0); console.warn(\"[Almacen] migracion a secciones incompleta: no se toca nada y se reintenta al cargar\"); }",
                         "        }",
                         "      }",
                         "      // Creditos (fase 9): las partidas de antes empiezan con DatosGame.Economia.CreditosIniciales",
@@ -62372,7 +62468,7 @@
                 "  // Almacen (ADR-031): aviso si el cupo de la categoria impide meter el objeto en el alijo",
                 "  const avisoCupo = function (lista, itemId) {",
                 "    if (L.admite(lista, itemId)) return;",
-                "    const c = L.categoria(itemId);",
+                "    const c = L.seccion(itemId);",
                 "    L.aviso(runtimeScene, tx(\"CupoLleno\").replace(\"{cat}\", tx(\"Cat\" + c)).replace(\"{n}\", L.usado(lista, c)).replace(\"{max}\", L.cupo(c)), 2);",
                 "  };",
                 "  const camara = runtimeScene.getLayer(\"\");",
@@ -62404,7 +62500,7 @@
                 "      est.getChild(\"Muerte\").getAsNumber() === 0 && (enExp ? E.getChild(\"Estado\").getAsString() === \"EnCurso\" : g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() === 1);",
                 "  };",
                 "  const abrir = function (lista, tipo, titulo, tienda, menu) {",
-                "    Object.assign(U, { abierto: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, menu: menu || null, pag: 0, cat: \"\", botones: [], drag: null, sucio: true, mAntes: true, dAntes: true });",
+                "    Object.assign(U, { abierto: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, menu: menu || null, pag: 0, cat: \"General\", botones: [], drag: null, sucio: true, mAntes: true, dAntes: true });",
                 "    est.getChild(\"Pausa\").setNumber(1);",
                 "    est.getChild(\"UIAbierta\").setNumber(1);",
                 "    menuMostrado.setString(\"\"); // sin esto Sis_EstadosGame generaria los botones del menu de pausa",
@@ -62463,8 +62559,8 @@
                 "  });",
                 "  let otroP = null;",
                 "  if (U.otro) {",
-                "    const go = L.grid(U.otroTipo);",
-                "    otroP = { x: ox + W - 40 - go.w * C, y: oy + 70, w: go.w, h: go.h, v: U.otro, tipo: U.otroTipo, titulo: U.otroTitulo, tienda: U.tienda };",
+                "    const sec = U.otroTipo === \"Alijo\" && !U.tienda ? (U.cat || \"General\") : \"\", go = sec ? L.gridAlijo(sec) : L.grid(U.otroTipo); // alijo: la cuadricula de la seccion elegida",
+                "    otroP = { x: ox + W - 40 - go.w * C, y: oy + 70, w: go.w, h: go.h, v: U.otro, tipo: U.otroTipo, titulo: U.otroTitulo, tienda: U.tienda, sec: sec };",
                 "    paneles.push(otroP);",
                 "  }",
                 "  // Armado: clic en un arma la elige; sus ranuras (DatosGame.Armas.<X>.Ranuras) son huecos que guardan el accesorio en Estado.Piezas.<Ranura>.",
@@ -62513,7 +62609,7 @@
                 "  const items = function (p) {",
                 "    if (p.slot) { const e = p.v.toJSObject(); return e && e.ItemId ? [{ e: e, x: p.x, y: p.y, w: p.w * C, h: p.h * C }] : []; }",
                 "    const lista = p.v.toJSObject();",
-                "    return (Array.isArray(lista) ? lista : []).map(function (e) { const t = L.tam(e.ItemId); return { e: e, x: p.x + e.X * C, y: p.y + e.Y * C, w: t.w * C, h: t.h * C }; });",
+                "    return (Array.isArray(lista) ? lista : []).filter(function (e) { return !p.sec || L.sec(e) === p.sec; }).map(function (e) { const t = L.tam(e.ItemId); return { e: e, x: p.x + e.X * C, y: p.y + e.Y * C, w: t.w * C, h: t.h * C }; });",
                 "  };",
                 "",
                 "  // ---------- Raton ----------",
@@ -62556,18 +62652,20 @@
                 "        if (actual && actual.ItemId) { // intercambio: el arma que estaba vuelve al sitio de origen",
                 "          if (d.slot) d.v.fromJSObject(actual);",
                 "          else {",
-                "            const lista = d.v.toJSObject(), tt = L.tam(actual.ItemId), grid = p.hueco === \"Mochila\" && d.tipo === \"Mochila\" ? L.gridMochila(def) : L.grid(d.tipo);",
-                "            const pos = L.libre(lista, tt.w, tt.h, d.e.X, d.e.Y, grid) ? { x: d.e.X, y: d.e.Y } : L.hueco(lista, tt.w, tt.h, grid);",
+                "            const lista = d.v.toJSObject(), tt = L.tam(actual.ItemId), S = d.tipo === \"Alijo\" ? L.seccion(actual.ItemId) : \"\";",
+                "            const grid = p.hueco === \"Mochila\" && d.tipo === \"Mochila\" ? L.gridMochila(def) : S ? L.gridAlijo(S) : L.grid(d.tipo), mismos = S ? lista.filter(function (e) { return L.sec(e) === S; }) : lista;",
+                "            const pos = (!S || L.sec(d.e) === S) && L.libre(mismos, tt.w, tt.h, d.e.X, d.e.Y, grid) ? { x: d.e.X, y: d.e.Y } : L.hueco(mismos, tt.w, tt.h, grid);",
+                "            if (S) actual.Seccion = S;",
                 "            if (!pos || (d.tipo === \"Alijo\" && !L.admite(lista, actual.ItemId))) return false;",
                 "            actual.X = pos.x; actual.Y = pos.y; lista.push(actual); d.v.fromJSObject(lista);",
                 "          }",
                 "        }",
-                "        p.v.fromJSObject(d.e);",
+                "        delete d.e.Seccion; p.v.fromJSObject(d.e); // un hueco de equipo no es del alijo",
                 "        return true;",
                 "      };",
                 "      return r;",
                 "    }",
-                "    const lista = p.v.toJSObject(), grid = L.grid(p.tipo);",
+                "    const lista = p.v.toJSObject(), grid = p.sec ? L.gridAlijo(p.sec) : L.grid(p.tipo), propia = p.sec ? lista.filter(function (e) { return L.sec(e) === p.sec; }) : lista;",
                 "    const bajo = itemBajo && itemBajo.e.uid !== d.e.uid ? itemBajo.e : null;",
                 "    if (bajo && bajo.ItemId === d.e.ItemId && L.maxPila(def) > 1) { // apilar sobre una pila igual",
                 "      const n = Math.min(d.e.Cantidad, L.maxPila(def) - bajo.Cantidad);",
@@ -62580,9 +62678,10 @@
                 "      } };",
                 "    }",
                 "    const cx = Math.round((mx - d.dx - p.x) / C), cy = Math.round((my - d.dy - p.y) / C);",
-                "    const cupoOk = p.tipo !== \"Alijo\" || d.tipo === \"Alijo\" || L.admite(lista, d.e.ItemId), hay = L.libre(lista, t.w, t.h, cx, cy, grid);",
-                "    return { x: p.x + cx * C, y: p.y + cy * C, w: t.w * C, h: t.h * C, ok: hay && cupoOk, cupoLleno: hay && !cupoOk, hacer: function () {",
-                "      d.e.X = cx; d.e.Y = cy; lista.push(d.e); p.v.fromJSObject(lista); return true;",
+                "    const secOk = !p.sec || (d.tipo === \"Alijo\" ? L.sec(d.e) : L.seccion(d.e.ItemId)) === p.sec; // solo entran objetos de la seccion que se ve",
+                "    const cupoOk = p.tipo !== \"Alijo\" || d.tipo === \"Alijo\" || L.admite(lista, d.e.ItemId), hay = secOk && L.libre(propia, t.w, t.h, cx, cy, grid);",
+                "    return { x: p.x + cx * C, y: p.y + cy * C, w: t.w * C, h: t.h * C, ok: hay && cupoOk, cupoLleno: hay && !cupoOk, secMal: !secOk, hacer: function () {",
+                "      d.e.X = cx; d.e.Y = cy; if (p.sec) d.e.Seccion = p.sec; else delete d.e.Seccion; lista.push(d.e); p.v.fromJSObject(lista); return true;",
                 "    } };",
                 "  };",
                 "  const tirarAlSuelo = function (e) {",
@@ -62638,7 +62737,7 @@
                 "    if (hasta) {",
                 "      if (p.slot) p.v.fromJSObject(L.vacio());",
                 "      else p.v.fromJSObject(p.v.toJSObject().filter(function (x) { return x.uid !== e.uid; }));",
-                "      const resto = hasta.slot ? (hasta.v.fromJSObject(e), 0) : L.meter(hasta.v, e, hasta.tipo);",
+                "      const resto = hasta.slot ? (delete e.Seccion, hasta.v.fromJSObject(e), 0) : L.meter(hasta.v, e, hasta.tipo);",
                 "      if (resto > 0) { e.Cantidad = resto; if (hasta.tipo === \"Alijo\") avisoCupo(hasta.v.toJSObject(), e.ItemId); devolver({ e: e, v: p.v, slot: !!p.slot }); }",
                 "      U.sucio = true;",
                 "    }",
@@ -62674,7 +62773,7 @@
                 "    else if (!dest) { if (!(enExp && tirarAlSuelo(d.e))) devolver(d); }",
                 "    else if (d.tienda) { if (dest.ok) comprar(d.e, dest.hacer); }",
                 "    else if (dest.venta && !dest.ok) vender(d.e, d);",
-                "    else if (!(dest.ok && dest.hacer())) { if (dest.cupoLleno) avisoCupo(panelBajo.v.toJSObject(), d.e.ItemId); devolver(d); }",
+                "    else if (!(dest.ok && dest.hacer())) { if (dest.cupoLleno) avisoCupo(panelBajo.v.toJSObject(), d.e.ItemId); else if (dest.secMal) L.aviso(runtimeScene, tx(\"VaEn\").replace(\"{cat}\", tx(\"Cat\" + L.seccion(d.e.ItemId))), 2); devolver(d); }",
                 "    // Doble toque (sin mover): mover rapido el objeto, como el clic derecho",
                 "    if (U.toque && Math.hypot(mx - U.toque.x, my - U.toque.y) < 8) {",
                 "      const ahora = performance.now(), uid = U.toque.uid;",
@@ -62691,8 +62790,8 @@
                 "  U.pest = [];",
                 "  const pAl = paneles.find(function (p) { return p.tipo === \"Alijo\" && !p.tienda && !p.slot; });",
                 "  if (pAl) {",
-                "    const cats = [\"\"].concat(L.almacenCfg().Orden), w = Math.floor(pAl.w * C / cats.length);",
-                "    cats.forEach(function (c, i) { U.pest.push({ x: pAl.x + i * w, y: pAl.y - 15, w: w - 2, h: 14, cat: c, ok: c === \"\" || L.catAbierta(c) }); });",
+                "    const cats = L.almacenCfg().Orden, w = 74;",
+                "    cats.forEach(function (c, i) { U.pest.push({ x: ox + W - 40 - (cats.length - i) * w, y: pAl.y - 15, w: w - 2, h: 14, cat: c, ok: L.catAbierta(c) }); });",
                 "    const t = pulsa && !U.drag ? U.pest.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
                 "    if (t && t.ok && U.cat !== t.cat) { U.cat = t.cat; U.sucio = true; }",
                 "    else if (t && !t.ok) L.aviso(runtimeScene, tx(\"Bloqueada\").replace(\"{mod}\", game.lsModulos ? game.lsModulos.nombreReq(L.almacenCfg().Desbloqueo[t.cat]) : t.cat), 2);",
@@ -62725,7 +62824,7 @@
                 "    rect(p.x - 6, p.y - 6, p.w * C + 12, p.h * C + 12, \"16;16;20\", 225, \"90;90;100\");",
                 "    if (p.slot) rect(p.x, p.y, p.w * C, p.h * C, \"34;34;40\", 255, \"60;60;70\");",
                 "    else for (let j = 0; j < p.h; j++) for (let i = 0; i < p.w; i++) rect(p.x + i * C, p.y + j * C, C, C, \"34;34;40\", 255, \"60;60;70\");",
-                "    items(p).forEach(function (r) { rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, color(L.def(r.e.ItemId)), U.cat && p.tipo === \"Alijo\" && !p.tienda && L.categoria(r.e.ItemId) !== U.cat ? 50 : 190, itemBajo && !U.drag && r.e.uid === itemBajo.e.uid ? \"255;255;255\" : borde(L.def(r.e.ItemId))); });",
+                "    items(p).forEach(function (r) { rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, color(L.def(r.e.ItemId)), 190, itemBajo && !U.drag && r.e.uid === itemBajo.e.uid ? \"255;255;255\" : borde(L.def(r.e.ItemId))); });",
                 "  });",
                 "  U.pest.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
                 "  if (filas) {",
@@ -62772,9 +62871,9 @@
                 "    paneles.forEach(function (p) {",
                 "      const lista = items(p);",
                 "      if (p.titulo) texto(p.titulo + (p.slot ? \"\" : \"   \" + lista.reduce(function (s, r) { return s + (r.w / C) * (r.h / C); }, 0) + \"/\" + p.w * p.h), p.x, p.y - 28, 16);",
-                "      if (p.tipo === \"Alijo\" && !p.tienda) { const A = p.v.toJSObject(); U.pest.forEach(function (k) { texto(k.cat === \"\" ? tx(\"Todo\") : tx(\"Cat\" + k.cat) + \" \" + L.usado(A, k.cat) + \"/\" + L.cupo(k.cat), k.x + 3, k.y + 1, 10); }); }",
+                "      if (p.tipo === \"Alijo\" && !p.tienda) { const A = p.v.toJSObject(); U.pest.forEach(function (k) { texto(tx(\"Cat\" + k.cat) + \" \" + L.usado(A, k.cat) + \"/\" + L.cupo(k.cat), k.x + 3, k.y + 1, 10); }); }",
                 "      if (p.slot && !lista.length) texto(p.etiqueta, p.x + 4, p.y + 2, 12);",
-                "      lista.filter(function (r) { return !U.cat || p.tipo !== \"Alijo\" || p.tienda || L.categoria(r.e.ItemId) === U.cat; }).forEach(dibujarItem);",
+                "      lista.forEach(dibujarItem);",
                 "    });",
                 "    if (robot) {",
                 "      const b = robot, EST = g.get(\"DatosGame\").getChild(\"Estados\").toJSObject();",
@@ -63430,11 +63529,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 14) return;",
+                "  if (game.lsInv && game.lsInv.version === 15) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 14,",
+                "    version: 15,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -63497,21 +63596,27 @@
                 "    // General = lo que queda del alijo (con las filas de las mejoras). Solo cuenta en el \"Alijo\"; lo que ya excede un cupo se queda (solo se frenan entradas nuevas).",
                 "    almacenCfg: function () { return G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Almacen\").toJSObject(); },",
                 "    categoria: function (itemId) { const d = L.def(itemId); return d ? d.Categoria || L.almacenCfg().Categorias[d.Tipo] || \"General\" : \"General\"; },",
-                "    cupo: function (cat) {",
-                "      const c = L.almacenCfg().Cupo, g = L.grid(\"Alijo\"), b = function (k) { return (c[k] || 0) + (game.lsModulos ? game.lsModulos.cupo(k) : 0); }; // + bonus de modulos (ADR-032)",
-                "      return cat === \"General\" ? Math.max(0, g.w * g.h - Object.keys(c).reduce(function (s, k) { return s + b(k); }, 0)) : b(cat);",
+                "    // ADR-036: el alijo son secciones, cada una con su cuadricula (Config.Almacen.Secciones; General = Config.Inventario.Alijo + filas de mejoras).",
+                "    // AlmacenCupo de un modulo = celdas extra de esa seccion -> filas.",
+                "    gridAlijo: function (sec) {",
+                "      const S = L.almacenCfg().Secciones || {}; if (sec === \"General\" || !S[sec]) return L.grid(\"Alijo\");",
+                "      return { w: S[sec].Ancho, h: S[sec].Alto + (game.lsModulos ? Math.ceil(game.lsModulos.cupo(sec) / S[sec].Ancho) : 0) };",
                 "    },",
+                "    // Seccion donde entra un objeto nuevo: la de su categoria si esta abierta; si no, General. Lo ya guardado conserva su Seccion (sin ella = General).",
+                "    seccion: function (itemId) { const c = L.categoria(itemId); return c !== \"General\" && (L.almacenCfg().Secciones || {})[c] && L.catAbierta(c) ? c : \"General\"; },",
+                "    sec: function (e) { return e.Seccion || \"General\"; },",
+                "    cupo: function (sec) { const g = L.gridAlijo(sec); return g.w * g.h; },",
                 "    // Una categoria se abre con su modulo (Config.Almacen.Desbloqueo): solo cambia la pestana, no los cupos ni el contenido",
                 "    catAbierta: function (cat) { const d = L.almacenCfg().Desbloqueo || {}; return !d[cat] || !game.lsProgreso || game.lsProgreso.cumple([d[cat]]); },",
-                "    usado: function (lista, cat) { return lista.reduce(function (s, e) { const t = L.tam(e.ItemId); return L.categoria(e.ItemId) === cat ? s + t.w * t.h : s; }, 0); },",
+                "    usado: function (lista, sec) { return lista.reduce(function (s, e) { const t = L.tam(e.ItemId); return L.sec(e) === sec ? s + t.w * t.h : s; }, 0); },",
                 "    // true si cabe una pila nueva de ese objeto en el cupo de su categoria",
-                "    admite: function (lista, itemId) { const c = L.categoria(itemId), t = L.tam(itemId); return L.usado(lista, c) + t.w * t.h <= L.cupo(c); },",
+                "    admite: function (lista, itemId) { const c = L.seccion(itemId), t = L.tam(itemId); return L.usado(lista, c) + t.w * t.h <= L.cupo(c); },",
                 "    // Mete una instancia en una cuadricula (array de variables): primero apila, luego busca hueco (en el Alijo, solo si hay cupo; sinCupo = migraciones y cargas).",
                 "    // Devuelve la cantidad que no cupo (0 = entro todo).",
                 "    meter: function (arrVar, inst, tipo, sinCupo) {",
                 "      const d = inst && L.def(inst.ItemId);",
                 "      if (!d || !(inst.Cantidad > 0)) return 0;",
-                "      const lista = arr(arrVar), grid = L.grid(tipo), t = L.tam(inst.ItemId), max = L.maxPila(d);",
+                "      const S = tipo === \"Alijo\" ? L.seccion(inst.ItemId) : \"\", lista = arr(arrVar), grid = S ? L.gridAlijo(S) : L.grid(tipo), t = L.tam(inst.ItemId), max = L.maxPila(d);",
                 "      let resto = inst.Cantidad;",
                 "      if (max > 1) {",
                 "        for (const e of lista) {",
@@ -63522,10 +63627,12 @@
                 "      }",
                 "      let uid = inst.uid;",
                 "      while (resto > 0) {",
-                "        const p = L.hueco(lista, t.w, t.h, grid);",
+                "        const p = L.hueco(S ? lista.filter(function (e) { return L.sec(e) === S; }) : lista, t.w, t.h, grid);",
                 "        if (!p || (tipo === \"Alijo\" && !sinCupo && !L.admite(lista, inst.ItemId))) break;",
                 "        const n = Math.min(resto, max);",
-                "        lista.push({ uid: uid || L.uid(), ItemId: inst.ItemId, Cantidad: n, X: p.x, Y: p.y, Estado: JSON.parse(JSON.stringify(inst.Estado || { Cargador: 0 })) });",
+                "        const o = { uid: uid || L.uid(), ItemId: inst.ItemId, Cantidad: n, X: p.x, Y: p.y, Estado: JSON.parse(JSON.stringify(inst.Estado || { Cargador: 0 })) };",
+                "        if (S) o.Seccion = S;",
+                "        lista.push(o);",
                 "        uid = \"\"; resto -= n;",
                 "      }",
                 "      arrVar.fromJSObject(lista);",
@@ -63656,7 +63763,7 @@
                 "      return r;",
                 "    },",
                 "    perfilDefecto: function () {",
-                "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0 }, Santuario: { Modulos: {} },",
+                "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0 }, Santuario: { Modulos: {} },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
                 "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
                 "    },",
