@@ -202,3 +202,32 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - **Excepción:** `DatosGame` deja de ser de solo lectura para los textos (solo `lsIdioma` los escribe).
 - **Persistencia:** `ConfigGame.Idioma` (índice en `Orden`) en ConfigGlobal `Idioma/Indice`, como el resto de opciones (no va en la partida).
 - **Coste:** cambiar de idioma solo desde el menú principal (los textos puestos al empezar una escena se refrescan al cambiar de escena). Sin iconos de bandera (Astraflare los tiene): un botón que cicla.
+
+## Rediseño del Santuario (propuestas del 19-dic-2026, plan en `Docs/16`; estado: **propuesta** hasta que el usuario las apruebe)
+Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se implementa en su bloque (`Docs/08`, S1–S7), un PR por bloque.
+
+### ADR-030 — `lsStats`: cálculo central de atributos del jugador (hecho en S1, fase 46; pendiente de aprobación formal)
+- **Decisión:** `valor(a) = clamp((Base[a] + ΣSuma[a]) × ΠMult[a], Min[a], Max[a])`. Base en `DatosGame.Config.Jugador.Base`. Proveedores = funciones puras `(game, raiz) → {Suma, Mult}`: `lsRobot.stats` (equipo), `lsModulos.stats` (Santuario, S4) y temporales (S2). Los proveedores no llaman a `lsStats`; solo lo llaman los consumidores (Sis_Jugador escribe espejos en `Player.*`, HUD, panel de estadísticas). S1 recalcula una vez por fotograma (lo mismo que ya hacía `salud.js` con la velocidad); la marca "sucio" se añade solo si el profiler lo pide. `clamp` con `Limites` no se usa todavía (`lsRobot` ya acota la velocidad de módulos a 0,5–1,5); se añade con el primer atributo que lo necesite.
+- **S1 no cambia el juego:** mismos números que hoy (VelocidadBase 160, Sprint ×1,6, Stamina 100/20/20, 1,2 s, umbral 25, sigilo ×0,5). `FactorMovTratando` sigue en `salud.js` hasta S2 (D12). La integridad sigue escribiéndola solo `salud.js`/`supervivencia.js`.
+- **Coste:** los valores base pasan de variables del objeto `Player` a `DatosGame`; las variables del `Player` quedan como espejo (patrón de `Health`).
+
+### ADR-031 — Almacén único con cupos por categoría y migración de las cajas (hecho en S3, fase 48; pendiente de aprobación formal)
+- **Decisión:** `Perfil.Alijo` sigue siendo una lista (formato intacto, `Perfil.Version` 3). Categorías por `Tipo` en `Config.Almacen.Categorias`; cupo en celdas por categoría; `General = total − Σ resto`. Una sola comprobación `lsInv.admite` en `meter` y en el soltar de `Sis_Inventario`. Lo que ya excede un cupo se queda; la fabricación y las recompensas que no caben van a `Perfil.Excedente`.
+- **Migración de las 2 cajas del Santuario (D5):** sobre copias, sin aplicar cupos, comprobando que el conteo por `ItemId` antes = después; marca `Perfil.Migraciones.CajasSantuario`; idempotente; las instancias se quitan en S3b, tras probarlo en GDevelop.
+- **Hecho:** `Config.Almacen` {Categorias por Tipo, Orden, Cupo en celdas, MigrarCajas}; `lsInv` v12 (`categoria cupo usado admite`, `meter(..., sinCupo)`); terminal = `Contenedores.Almacen` (Almacen 1) que abre el mismo alijo que Tab; contadores y aviso de cupo en el panel del alijo. **Decisión tomada al implementar:** la munición es categoría propia en el almacén (D6 se aplica a la fabricación); si prefieres Armas, es cambiar `Categorias.municion`. **Sin filtro por pestañas** todavía (solo contadores): añadirlo es trabajo de UI aparte.
+
+### ADR-032 — Módulos del Santuario con niveles; `lsProgreso` como fachada (hecho en S4, fase 49; pendiente de aprobación formal)
+- **Decisión:** `DatosGame.Modulos.<Id>` {Slot, Niveles[{Coste, Requiere, Efectos, Sustituye}]} y `Perfil.Santuario.Modulos.<Id>.Nivel`. Posición fija = instancia `ModuloSlot` con `Id`. `lsModulos` se crea en `Sis_Objetos` (existe en todas las escenas). Efectos admitidos: lista cerrada (`Stat`, `AlmacenCupo`, `AlijoFilas`, `Descuento`, `ExtraccionRapida`, `Estacion`, `MisionesMax`).
+- **Compatibilidad (D1):** `lsProgreso.tiene(id)` acepta ids de mejora antigua (poseída o sustituida por un módulo instalado) y `"Modulo:Nivel"`. Los efectos solo se suman desde módulos (nunca doble). `Perfil.Progreso.Mejoras` no se borra; los `Mejora_*` se quitan de `Vende` pero siguen en `Items`.
+- **Hecho (S4):** `DatosGame.Modulos` (Almacén, Armería, Depósito de munición, Depósito médico, Reactor, Comunicaciones; precios de las mejoras antiguas conservados), `Perfil.Santuario.Modulos`, `lsModulos` v1, `lsProgreso` v2, `lsInv` v13 (bonus `AlmacenCupo`), `lsStats` v2 (proveedor de módulos). El Ingeniero abre la lista de módulos (`Vendedores.Ingeniero.Modulos`). **Límites:** sin instancias `ModuloSlot` (hay que colocarlas en el editor); sin `Estacion`/`MisionesMax` (S5). Con solo una mejora antigua suelta el nivel que la sustituye arrastra los inferiores (p. ej. solo `Mejora_AccesoMina` → Comunicaciones 3 regala los niveles 1-2); las mejoras se compraban por separado, así que es una bonificación puntual.
+
+### ADR-033 — Servicios del Santuario por datos (propuesta; bloques S5 y S7)
+- **Decisión:** reparación de chalecos = filas de pago en la lista del Mecánico (`Config.Reparacion`), se retira la reparación automática de `salud.js` (D7). Estaciones de fabricación = módulos (`Taller`, `Laboratorio`). Todas las pantallas usan el panel de lista existente; un NPC nuevo es datos + proveedor de filas. Sin durabilidad de armas.
+
+### ADR-034 — Índice de mapas generado (propuesta; bloque S6; amplía ADR-021)
+- **Decisión:** `Herramientas/indice_mapas.py` escribe `DatosGame.Mapas.<Id>.Ficha` desde las instancias de la escena, con una `Firma`; `val/mapa.py` falla si no coincide. Presentación (`Peligro`, `Imagen`; nombre y descripción en `Textos`) a mano. Flujo: editar el mapa en GDevelop → cerrar → regenerar.
+
+### ADR-035 — Movimiento: postura, rodar y estado de combate (propuesta; bloque S2)
+- **Decisión:** agacharse = el sigilo actual (C, `Input.Sigilo`), sin entrada nueva (D8). Rodar (Espacio, `Input.Rodar`) reutiliza el movimiento actual (`SetX/SetY` + `SeparateFromObjects`), no un Tween; velocidad ≤ 600 para no atravesar muros de 32 px a 20 FPS; bloquea disparar, recargar, cambiar arma, interactuar, uso rápido, correr y agacharse; sin invulnerabilidad salvo `Config.Jugador.RodarInmune`. Combate = `lsCombate.tick` con amenazas reales (`IA.Estado`, `Dano.Fuente`) y `TiempoSalida`.
+- **Riesgo:** la colisión a velocidad alta solo se valida en GDevelop.
+

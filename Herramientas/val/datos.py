@@ -15,12 +15,37 @@ I, A, EN, J = D["Items"], D["Armas"], D["Enemigos"], D["Jugador"]
 TL, EST, CONT, RAN = D["TablasLoot"], D.get("Estados", {}), D["Contenedores"], D.get("Ranuras", {})
 TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave", "mejora"}
 EFECTOS = {"AlijoFilas", "Descuento", "ExtraccionRapida"}  # Efecto de las mejoras (lsProgreso)
+MODS = D.get("Modulos", {})  # modulos del Santuario (ADR-032, lsModulos)
+def reqok(r):  # un Requiere es una mejora antigua o "Modulo:Nivel"
+    k = str(r).split(":")
+    if len(k) == 2: return k[0] in MODS and k[1].isdigit() and 1 <= int(k[1]) <= len(MODS[k[0]].get("Niveles", []))
+    return I.get(r, {}).get("Tipo") == "mejora"
 escenas = {l["name"] for l in p["layouts"]}
 objetos = {o["name"] for o in p["objects"]} | {o["name"] for l in p["layouts"] for o in l["objects"]}
 recursos = {r["name"] for r in p["resources"]["resources"]}
 icono = next((o for o in p["objects"] if o["name"] == "UI_Inv_Icono"), None)
 anim_icono = {a["name"] for a in (icono or {}).get("animations", [])}
 calibres = {a.get("Calibre") for a in A.values() if a.get("Calibre")}
+ALM = D.get("Config", {}).get("Almacen", {})  # almacen con cupos por categoria (ADR-031)
+ORD = ALM.get("Orden", [])
+if not ORD or ORD[-1] != "General": err("Config.Almacen.Orden: debe acabar en General")
+for t, c in ALM.get("Categorias", {}).items():
+    if c not in ORD or c == "General": err(f"Config.Almacen.Categorias.{t}: categoria '{c}' no esta en Orden (o es General)")
+for c, n in ALM.get("Cupo", {}).items():
+    if c not in ORD or c == "General": err(f"Config.Almacen.Cupo.{c}: no es una categoria de Orden (General = lo que sobra)")
+    elif not isinstance(n, (int, float)) or n < 0: err(f"Config.Almacen.Cupo.{c}: debe ser un numero >= 0")
+_g = D.get("Config", {}).get("Inventario", {}).get("Alijo", {})
+if sum(ALM.get("Cupo", {}).values()) >= _g.get("Ancho", 0) * _g.get("Alto", 0): err("Config.Almacen.Cupo: la suma deja sin celdas a General")
+for k, d in I.items():
+    if d.get("Categoria") and d["Categoria"] not in ORD: err(f"Items.{k}: Categoria '{d['Categoria']}' no esta en Config.Almacen.Orden")
+for c in ORD:
+    if ("Cat" + c) not in D["Textos"]["Inventario"]: err(f"Textos.Inventario.Cat{c}: falta")
+for id_ in ALM.get("MigrarCajas", []):
+    if not isinstance(id_, str) or not id_: err("Config.Almacen.MigrarCajas: ids de caja (texto)")
+if not D["Contenedores"].get("Almacen", {}).get("Almacen"): err("Contenedores.Almacen: falta el tipo terminal (Almacen = 1)")
+BASE = D.get("Config", {}).get("Jugador", {}).get("Base", {})  # lsStats (ADR-030): atributos base del jugador
+for k in ("VelocidadAndar", "FactorCorrer", "FactorAgachado", "EnergiaMax", "EnergiaDrenaje", "EnergiaRegen", "EnergiaRegenRetardo", "EnergiaUmbral"):
+    if not isinstance(BASE.get(k), (int, float)) or BASE[k] <= 0: err(f"Config.Jugador.Base.{k}: falta o no es un numero > 0")
 for k, d in I.items():
     t = d.get("Tipo")
     if t not in TIPOS: err(f"Items.{k}: Tipo desconocido '{t}'")
@@ -91,7 +116,7 @@ for k, m in D["Mapas"].items():
     if m.get("Escena") not in escenas: err(f"Mapas.{k}: Escena '{m.get('Escena')}' no existe")
     if m.get("Transicion") and m["Transicion"] not in D.get("Transiciones", {}): err(f"Mapas.{k}: Transicion '{m['Transicion']}' no existe")
     for r in m.get("Requiere") or []:
-        if I.get(r, {}).get("Tipo") != "mejora": err(f"Mapas.{k}: Requiere '{r}' no es una mejora")
+        if not reqok(r): err(f"Mapas.{k}: Requiere '{r}' no es una mejora")
     for j in m.get("Jefes") or []:
         if j.get("Jefe") not in D.get("Jefes", {}): err(f"Mapas.{k}: Jefe '{j.get('Jefe')}' no existe")
 for k, v in D.get("Vendedores", {}).items():
@@ -100,7 +125,7 @@ for k, v in D.get("Vendedores", {}).items():
     for e in v.get("Vende") or []:
         if e.get("ItemId") not in I: err(f"Vendedores.{k}: vende '{e.get('ItemId')}' inexistente")
         for r in e.get("Requiere") or []:
-            if I.get(r, {}).get("Tipo") != "mejora": err(f"Vendedores.{k}: Requiere '{r}' no es una mejora")
+            if not reqok(r): err(f"Vendedores.{k}: Requiere '{r}' no es una mejora")
         for m in (e.get("Coste") or {}):
             if m not in I: err(f"Vendedores.{k}: Coste '{m}' inexistente")
 # Recetas (lsComercio v3): resultado y materiales existen, el banco es un vendedor, Requiere = mejoras
@@ -110,7 +135,7 @@ for k, r in D.get("Recetas", {}).items():
     for m in (r.get("Coste") or {}):
         if m != "Creditos" and m not in I: err(f"Recetas.{k}: Coste '{m}' inexistente")
     for q in r.get("Requiere") or []:
-        if I.get(q, {}).get("Tipo") != "mejora": err(f"Recetas.{k}: Requiere '{q}' no es una mejora")
+        if not reqok(q): err(f"Recetas.{k}: Requiere '{q}' no es una mejora")
 # Mesas de trabajo: cada instancia de MesaTrabajo tiene un Id de DatosGame.Mesas
 for l in p["layouts"]:
     for i in l["instances"]:
@@ -130,7 +155,7 @@ for k, m in D.get("Misiones", {}).items():
     if k not in ofrecidas: avisos.append(f"Misiones.{k}: ningun vendedor la ofrece")
     if not m.get("Objetivos"): err(f"Misiones.{k}: sin Objetivos")
     for r in m.get("Requiere") or []:
-        if I.get(r, {}).get("Tipo") != "mejora": err(f"Misiones.{k}: Requiere '{r}' no es una mejora (las misiones son independientes)")
+        if not reqok(r): err(f"Misiones.{k}: Requiere '{r}' no es una mejora (las misiones son independientes)")
     for i, o in enumerate(m.get("Objetivos") or []):
         t, w = o.get("Tipo"), f"Misiones.{k}.Objetivos[{i}]"
         if t not in OBJ: err(f"{w}: Tipo '{t}' desconocido {sorted(OBJ)}"); continue
@@ -167,11 +192,39 @@ def capa(base, ov, ruta):  # una traduccion solo puede tapar textos que existen 
 for cod, tr in (IDI.get("Traducciones") or {}).items():
     if cod not in (IDI.get("Lista") or {}): err(f"Idiomas.Traducciones.{cod}: no esta en Lista")
     capa(D, tr, f"Idiomas.Traducciones.{cod}")
+EFMOD = {"AlijoFilas", "Descuento", "ExtraccionRapida", "AlmacenCupo", "Stat"}
+SUST = {}
+for k, m in MODS.items():
+    if not m.get("Nombre") or not m.get("Niveles"): err(f"Modulos.{k}: faltan Nombre o Niveles")
+    for n, nv in enumerate(m.get("Niveles", []), 1):
+        w = f"Modulos.{k}.N{n}"
+        for it, c in (nv.get("Coste") or {}).items():
+            if it != "Creditos" and it not in I: err(f"{w}: Coste '{it}' inexistente")
+            if not isinstance(c, (int, float)) or c < 0: err(f"{w}: Coste.{it} debe ser un numero >= 0")
+        for r in nv.get("Requiere") or []:
+            if not reqok(r): err(f"{w}: Requiere '{r}' no es una mejora ni Modulo:Nivel valido")
+        for s_ in nv.get("Sustituye") or []:
+            if I.get(s_, {}).get("Tipo") != "mejora": err(f"{w}: Sustituye '{s_}' no es una mejora")
+            elif s_ in SUST: err(f"{w}: la mejora '{s_}' ya la sustituye {SUST[s_]}")
+            SUST[s_] = w
+        for e, val in (nv.get("Efectos") or {}).items():
+            if e not in EFMOD: err(f"{w}: efecto '{e}' desconocido ({sorted(EFMOD)})")
+            if e == "AlmacenCupo":
+                for c in val:
+                    if c not in ALM.get("Cupo", {}): err(f"{w}: AlmacenCupo.{c} no es una categoria con cupo")
+            if e == "Stat":
+                for a, o in val.items():
+                    if a not in BASE: err(f"{w}: Stat.{a} no esta en Config.Jugador.Base")
+                    if not set(o) <= {"Suma", "Mult"}: err(f"{w}: Stat.{a} solo admite Suma y Mult")
+for k, v in D.get("Vendedores", {}).items():
+    if v.get("Modulos") and not MODS: err(f"Vendedores.{k}: Modulos = 1 pero no hay DatosGame.Modulos")
+for k, d in I.items():
+    if d.get("Tipo") == "mejora" and k not in SUST and MODS: avisos.append(f"Items.{k}: mejora sin modulo que la sustituya")
 for k in TL:
     if k not in usadas: avisos.append(f"TablasLoot.{k}: ninguna fuente la usa")
 for k, d in I.items():
     fuentes = any(e.get("ItemId") == k for t in TL.values() for e in t.get("Entradas", [])) or any(e.get("ItemId") == k for v in D.get("Vendedores", {}).values() for e in v.get("Vende") or []) or any(r.get('Resultado') == k for r in D.get('Recetas', {}).values()) or k in kb.values()
-    if not fuentes: avisos.append(f"Items.{k}: no sale en loot ni tiendas (no se puede conseguir)")
+    if not fuentes and not (d.get("Tipo") == "mejora" and MODS): avisos.append(f"Items.{k}: no sale en loot ni tiendas (no se puede conseguir)")
 print("\n".join("AVISO " + a for a in avisos))
 print("\n".join(errores) if errores else "SIN ERRORES (%d avisos)" % len(avisos))
 sys.exit(1 if errores else 0)

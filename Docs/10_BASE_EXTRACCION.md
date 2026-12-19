@@ -215,3 +215,27 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - CRT limpio al acabar: `Menus.Config.Intro.CRT`. Arreglo: Sis_Menu_Comun reiniciaba `Intro.Estado` después de que la intro arrancara (se quedaba en estática hasta pulsar algo).
 - Menú: Jugar / Opciones / Extras / Salir; Opciones: General / Sonido; Extras = créditos (`TextoCreditos`).
 - Arreglo: el texto "Slot N — Vacío" se comparaba en español (en inglés no ponía "Continuar"). Proyecto: nombre "Lost Signal", autor, sin splash, barra ni marca de agua.
+
+## Fase 46 (19-dic-2026, S1): `lsStats` (ADR-030)
+- `DatosGame.Config.Jugador.Base` = {VelocidadAndar 160, FactorCorrer 1,6, FactorAgachado 0,5, EnergiaMax 100, EnergiaDrenaje 20, EnergiaRegen 20, EnergiaRegenRetardo 1,2, EnergiaUmbral 25}: los mismos números que tenía el `Player` (el script comprueba que coinciden). `val/datos.py` los exige.
+- `lsRobot` v4: `stats(raiz)` = capa Equipo ({Suma, Mult}: velocidad del chaleco × módulos). `lsStats` v1 en un bloque nuevo del grupo Integridad de Sis_Jugador (tras el de `lsRobot`): calcula `(Base + ΣSuma) × ΠMult` y deja el resultado en `Player.Movimiento.*` y `Player.Sprint.*`, que siguen siendo las variables que leen los eventos de movimiento y sprint (no cambian). La velocidad (`VelocidadActual`) ya no sale del bloque de integridad sino de este; el factor de tratamiento (`FactorMovTratando`) sigue allí hasta S2.
+- Sin cambio de juego: la prueba de `sim.js` compara 20 combinaciones de equipo con la fórmula anterior (igualdad exacta). Script `Herramientas/fases/fase46_lsstats.py`. Sin probar en GDevelop (`Docs/12`).
+
+## Fase 47 (19-dic-2026): sonido del logo de la intro
+- `sfx_intro_solarin.wav` (3,9 s, ya estaba en la raíz del repo sin usar) = recurso de audio + una acción `PlaySound` (volumen `ConfigGame.Audio.VolumenSFX`) en el evento que arranca el logo (Estado 10: solo la primera vez por sesión). Script `Herramientas/fases/fase47_sonido_intro.py`.
+- Límite: `PlaySound` no se corta; si se salta la intro con una tecla, el sonido termina solo. Si el navegador bloquea el audio antes del primer clic (política de autoplay), el logo sonará sin sonido; el CRT ya dependía de lo mismo.
+
+## Fase 48 (19-dic-2026, S3): almacén con cupos por categoría (ADR-031)
+- Una sola lista (`Perfil.Alijo`). `DatosGame.Config.Almacen`: categoría por `Tipo` (arma/accesorio → Armas, municion → Municion, reparacion → Medicina, material → Materiales, resto → General; `Items.<Id>.Categoria` lo fuerza), `Cupo` en celdas (Armas 30, Municion 15, Medicina 15, Materiales 25) y General = lo que sobra del alijo (suben con las filas de las mejoras). `lsInv` v12: `categoria`, `cupo`, `usado`, `admite`; `meter(..., sinCupo)` frena en el "Alijo" lo que supere el cupo (tienda, fabricación, entregas y mover rápido ya usan `meter`: no hacen falta cambios). Lo que ya supera un cupo se queda: solo se frenan entradas nuevas; cargar un guardado no aplica cupos.
+- Interfaz: soltar (o intercambiar con un hueco de equipo) en el alijo respeta el cupo y avisa "Cupo de X lleno (n/max)"; una línea de contadores bajo el título del alijo. Sin pestañas de filtro (queda para S7).
+- Terminal: `Contenedores.Almacen` (`Almacen: 1`) abre el mismo alijo que Tab. Las 2 cajas del Santuario (`Prueba_1/2`) ahora son de ese tipo; sus instancias siguen hasta S3b.
+- Migración (en `carga_aplicar`, solo guardados v3): copia el contenido de las cajas `Config.Almacen.MigrarCajas` al alijo (sin cupos), y solo si el conteo por `ItemId` cuadra vacía las cajas, pone `Perfil.Migraciones.CajasSantuario = 1` y pide guardar. Lo que no cabe físicamente va a `Perfil.Excedente`. Si no cuadra, restaura el alijo y reintenta en la próxima carga. Aditivo (`Perfil.Version` sigue en 3).
+- Script `Herramientas/fases/fase48_almacen.py`. `val/datos.py` comprueba categorías, cupos (la suma deja celdas a General), textos y el tipo terminal. Sin probar en GDevelop (`Docs/12`).
+
+
+## Fase 49 (19-dic-2026, S4): módulos del Santuario (ADR-032)
+- `DatosGame.Modulos` (Almacén central, Armería, Depósito de munición, Depósito médico, Reactor, Comunicaciones) con `Niveles[{Coste, Requiere, Efectos, Sustituye}]`; estado en `Perfil.Santuario.Modulos.<Id>.Nivel` (aditivo, `Perfil.Version` sigue en 3; carga tolerante: ids que ya no existen y niveles fuera de rango se descartan).
+- `lsModulos` v1 (Sis_Objetos): `nivel = max(guardado, nivel que sustituye a una mejora antigua poseída)`, así que un perfil con las 6 mejoras antiguas da los mismos efectos que antes (prueba de equivalencia en `sim.js`) y `Perfil.Progreso.Mejoras` no se toca. Efectos solo desde módulos (nunca doble). `lsProgreso` v2 es la fachada (`tiene` acepta mejora antigua o `"Modulo:Nivel"`); `lsInv` v13 suma `AlmacenCupo` al cupo; `lsStats` v2 recibe el proveedor `lsModulos.stats()` (Reactor: +20 `EnergiaMax`, +4 `EnergiaRegen` por nivel).
+- El Ingeniero ya no vende `Mejora_*` (los objetos se conservan) y abre la lista de módulos (panel de lista del inventario, `Vendedores.Ingeniero.Modulos = 1`). Compra = créditos + material, sin descuento.
+- No incluido: instancias `ModuloSlot` (colocarlas en el editor), `Estacion`/`MisionesMax` (S5), imágenes. Límite: con una sola mejora antigua suelta, su nivel arrastra los inferiores (ver ADR-032).
+- Script `Herramientas/fases/fase49_modulos.py`. `val/datos.py` valida módulos (costes, `Requiere`, `Sustituye` único, efectos, cupos, stats). Sin probar en GDevelop (`Docs/12`).
