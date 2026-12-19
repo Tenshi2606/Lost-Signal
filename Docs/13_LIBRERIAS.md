@@ -4,7 +4,7 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 
 | Librería | La crea | Versión | Responsable de | Funciones | Estado que toca |
 |---|---|---|---|---|---|
-| `lsInv` | Sis_Objetos (1er bloque) | 11 | instancias de objeto, cuadrículas, huecos de equipo, stats de arma, uso rápido | `def nombre tam maxPila uid nueva vacio grid gridMochila cabeEn libre hueco meter quitar contar tirar valor esItem esMunicion armaId statsArma encaja encajaPieza huecos equipoDe raiz contenedor perfilDefecto kitBasico aviso rapido*` | lee `DatosGame`; escribe las listas que recibe (Perfil/Expedicion), `Perfil.Rapido` |
+| `lsInv` | Sis_Objetos (1er bloque) | 12 | instancias de objeto, cuadrículas, huecos de equipo, stats de arma, uso rápido | `def nombre tam maxPila uid nueva vacio grid gridMochila cabeEn libre hueco meter quitar contar tirar valor esItem esMunicion armaId statsArma encaja encajaPieza huecos equipoDe raiz contenedor perfilDefecto kitBasico aviso rapido*` | lee `DatosGame`; escribe las listas que recibe (Perfil/Expedicion), `Perfil.Rapido` |
 | `lsSonido` | Sis_Objetos | 1 | sonidos por nombre | `tocar(scene, nombre)` | ninguno |
 | `lsProgreso` | Sis_Objetos (3er bloque) | 1 | mejoras permanentes (objetos Tipo `mejora`): efectos, desbloqueo de mapas y ventas | `tiene cumple faltan valor filasAlijo descuento extraccionRapida precio comprar esMejora` | `Perfil.Progreso.Mejoras` (lectura; `comprar` escribe) |
 | `lsMisiones` | Sis_Objetos (4º bloque) | 2 | encargos: aceptar, contar objetivos, consolidar al extraer, entregar | `def activas libres aceptar entregar evento tick consolidar cuanto completa lineas hablar` | `Perfil.Misiones`; `Expedicion.Misiones` (solo la run) |

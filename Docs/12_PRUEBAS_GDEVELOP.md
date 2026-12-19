@@ -124,3 +124,15 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 2 | Pulsa una tecla durante el logo. | Se salta la intro; el sonido termina solo (no se puede cortar). | |
 | 3 | Vuelve al menú desde una partida. | El logo no se repite ni suena (solo la primera vez por sesión). | |
 
+## Fase 48 (S3): almacén con cupos y terminal
+**Antes:** guarda una copia de tu partida (el archivo de guardado) por si quieres comparar. Cierra GDevelop antes de actualizar el JSON.
+| # | Haz esto | Esperado | Mira |
+|---|---|---|---|
+| 1 | Abre una partida guardada que tenga cosas en las 2 cajas del Santuario. Entra al Santuario. | Aviso de "excedente" solo si algo no cupo. Las 2 cajas ahora son terminales. | Consola sin `[Almacen] migracion... incompleta`. |
+| 2 | Pulsa F en una terminal. | Se abre el mismo alijo que con Tab; allí están los objetos que había en las cajas. Nada duplicado ni perdido. | `Perfil.Contenedores.Prueba_1.Contenido` vacío y `Perfil.Migraciones.CajasSantuario = 1`. |
+| 3 | Guarda, sal, vuelve a abrir (Continuar). | Igual; no vuelve a migrar. | |
+| 4 | Mira el título del alijo. | Una línea pequeña con `Armas n/30  Municion n/15  Medicina n/15  Material n/25  General n/…`. Si no se lee bien, dímelo (tamaño/posición). | |
+| 5 | Llena la categoría Municion (arrastra cargadores del mochila al alijo hasta 15 celdas). | El siguiente no entra: vuelve a la mochila y sale "Cupo de Municion lleno (15/15)". Otras categorías siguen libres. | |
+| 6 | Compra o fabrica algo de una categoría llena. | Va a la mochila (o "no hay sitio"), no se pierde dinero ni material. | |
+| 7 | Cambia un arma del hueco por una del alijo con el cupo de Armas lleno. | Se intercambia sin perder ninguna. | |
+

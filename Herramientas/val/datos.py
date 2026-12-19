@@ -21,6 +21,23 @@ recursos = {r["name"] for r in p["resources"]["resources"]}
 icono = next((o for o in p["objects"] if o["name"] == "UI_Inv_Icono"), None)
 anim_icono = {a["name"] for a in (icono or {}).get("animations", [])}
 calibres = {a.get("Calibre") for a in A.values() if a.get("Calibre")}
+ALM = D.get("Config", {}).get("Almacen", {})  # almacen con cupos por categoria (ADR-031)
+ORD = ALM.get("Orden", [])
+if not ORD or ORD[-1] != "General": err("Config.Almacen.Orden: debe acabar en General")
+for t, c in ALM.get("Categorias", {}).items():
+    if c not in ORD or c == "General": err(f"Config.Almacen.Categorias.{t}: categoria '{c}' no esta en Orden (o es General)")
+for c, n in ALM.get("Cupo", {}).items():
+    if c not in ORD or c == "General": err(f"Config.Almacen.Cupo.{c}: no es una categoria de Orden (General = lo que sobra)")
+    elif not isinstance(n, (int, float)) or n < 0: err(f"Config.Almacen.Cupo.{c}: debe ser un numero >= 0")
+_g = D.get("Config", {}).get("Inventario", {}).get("Alijo", {})
+if sum(ALM.get("Cupo", {}).values()) >= _g.get("Ancho", 0) * _g.get("Alto", 0): err("Config.Almacen.Cupo: la suma deja sin celdas a General")
+for k, d in I.items():
+    if d.get("Categoria") and d["Categoria"] not in ORD: err(f"Items.{k}: Categoria '{d['Categoria']}' no esta en Config.Almacen.Orden")
+for c in ORD:
+    if ("Cat" + c) not in D["Textos"]["Inventario"]: err(f"Textos.Inventario.Cat{c}: falta")
+for id_ in ALM.get("MigrarCajas", []):
+    if not isinstance(id_, str) or not id_: err("Config.Almacen.MigrarCajas: ids de caja (texto)")
+if not D["Contenedores"].get("Almacen", {}).get("Almacen"): err("Contenedores.Almacen: falta el tipo terminal (Almacen = 1)")
 BASE = D.get("Config", {}).get("Jugador", {}).get("Base", {})  # lsStats (ADR-030): atributos base del jugador
 for k in ("VelocidadAndar", "FactorCorrer", "FactorAgachado", "EnergiaMax", "EnergiaDrenaje", "EnergiaRegen", "EnergiaRegenRetardo", "EnergiaUmbral"):
     if not isinstance(BASE.get(k), (int, float)) or BASE[k] <= 0: err(f"Config.Jugador.Base.{k}: falta o no es un numero > 0")
