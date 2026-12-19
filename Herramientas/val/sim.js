@@ -72,7 +72,7 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===16);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===17);
 run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
 run(codeMarked('// Aplica Partida.Carga'),hub);
@@ -847,7 +847,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Perfil').fromJSObject(snap); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); }
 // ---------- Fabricacion (B7 + fase 41): mesa de trabajo con su panel de lista; lista de encargos del NPC ----------
 { const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), cnt=(c,id)=>Lib.contar(PF().getChild(c),e=>e.ItemId===id), CO=hub.getGame().lsComercio;
-  assert.equal(CO.version,7); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm'],'una sola estacion con todas las recetas');
+  assert.equal(CO.version,8); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm'],'una sola estacion con todas las recetas');
   PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(100);
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo');
   const mesa=hub.createObject('MesaTrabajo'); mesa.getVariables().get('Id').setString('Taller'); mesa.setPosition(530,400);
@@ -982,7 +982,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   PE.fromJSObject(snap); assert(n===20); }
 // fase 50 (S5): pestanas del almacen, estacion Taller (modulo) y reparacion de chalecos de pago
 { const COM=codeMarked('// Sis_Comercio'), CO=hub.getGame().lsComercio, PF=()=>G('Perfil'), SM=()=>PF().getChild('Santuario').getChild('Modulos'), cr=()=>PF().getChild('Creditos').getAsNumber(), SAL50=SALSTA();
-  assert.equal(CO.version,7); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
+  assert.equal(CO.version,8); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
   // una categoria se abre con su modulo (solo la pestana)
   assert.deepEqual(['Armas','Municion','Medicina','Materiales','General'].map(c=>Lib.catAbierta(c)),[false,false,false,true,true]);
   SM().getChild('Armeria').getChild('Nivel').setNumber(1); assert.equal(Lib.catAbierta('Armas'),true,'Armeria 1 abre Armas'); SM().fromJSObject({});
@@ -1038,7 +1038,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 { const S=G('Partida').getChild('Sistema'), snap=G('Perfil').toJSObject();
   G('Partida').getChild('Carga').fromJSObject({Posicion:{X:400,Y:400},Equipo:{},Mochila:[Object.assign(Lib.nueva('ChalecoLigero',1),{X:0,Y:0,Estado:{Durabilidad:12}})],Excedente:[],Creditos:1,Rapido:['','',''],Migraciones:{CajasSantuario:1,AlijoSecciones:1},Alijo:[Object.assign(Lib.nueva('ChalecoLigero',1),{X:0,Y:0,Seccion:'General',Estado:{Durabilidad:7}})]});
   S.getChild('Aplicable').setNumber(1); S.getChild('VersionLeida').setNumber(3); run(codeMarked('// Perfil v3 por defecto'),hub); run(codeMarked('// Aplica Partida.Carga'),hub);
-  assert.equal(G('Perfil').toJSObject().Mochila[0].Estado.Durabilidad,12,'mochila'); assert.equal(G('Perfil').toJSObject().Alijo[0].Estado.Durabilidad,7,'alijo');
+  assert.equal(G('Perfil').toJSObject().Mochila[0].Estado.Durabilidad,12,'mochila'); assert.deepEqual(G('Perfil').toJSObject().Robot,{Actual:-1,Estructural:0},'guardado viejo sin Robot = entero'); assert.equal(G('Perfil').toJSObject().Alijo[0].Estado.Durabilidad,7,'alijo');
   G('Perfil').fromJSObject(snap); S.getChild('Aplicable').setNumber(0); }
 // fase 52 (S6, ADR-034) + fase 60 (B5): centro de expediciones por conexiones (Config.Expediciones.Salidas + portales), ficha y Partir
 { let MEJ; const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), MA=hub.getGame().lsExpediciones, est=hub.svars.get('EstadosGame'), SAL=G('DatosGame').getChild('Config').getChild('Expediciones').getChild('Salidas');
@@ -1106,7 +1106,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Input').fromJSObject(snapI); mpv.get('Vida').getChild('Actual').setNumber(100); }
 // fase 54 (S7): el panel de lista es comun y sale de datos (Config.UI): un proveedor nuevo funciona sin tocar Sis_Inventario
 { const UIc=G('DatosGame').getChild('Config').getChild('UI'), COM=codeMarked('// Sis_Comercio'), gm=hub.getGame();
-  assert.deepEqual(Object.keys(UIc.getChild('Paneles').toJSObject()).sort(),['equipo','expediciones','fabricar','misiones','modulos']); assert.equal(UIc.getChild('Paneles').getChild('expediciones').getChild('Ficha').getAsString(),'ficha');
+  assert.deepEqual(Object.keys(UIc.getChild('Paneles').toJSObject()).sort(),['equipo','expediciones','fabricar','medico','misiones','modulos']); assert.equal(UIc.getChild('Paneles').getChild('expediciones').getChild('Ficha').getAsString(),'ficha');
   let llamadas=0; gm.lsPrueba={ filas:(id)=>{ llamadas++; return [{id:'a'+id,titulo:'Fila de prueba',lineas:['uno','dos'],boton:'Pulsa',ok:true,hacer:()=>'hecho!'}]; } };
   UIc.getChild('Paneles').getChild('prueba').fromJSObject({Lib:'lsPrueba',Filas:'filas',Vacio:'Fabricar.Vacia'});
   hub.lsInvUI.pedir={lista:null,tipo:'',titulo:'Prueba',menu:{tipo:'prueba',id:'X'}}; frame(hub,COM,UI); frame(hub,COM,UI);
@@ -1158,4 +1158,30 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Perfil').getChild('Equipo').getChild('Arma1').fromJSObject(con('Arma_Pistola',100)); const rp=hub.getGame().lsComercio.reparables(); const x=rp.find(r=>r.nombre==='Pistola'); assert(x && x.dur===100 && x.max===400,'arma equipada reparable');
   x.poner(); assert.equal(G('Perfil').getChild('Equipo').getChild('Arma1').getChild('Estado').getChild('Durabilidad').getAsNumber(),400);
   G('Expedicion').fromJSObject(snapE); G('Perfil').fromJSObject(snapP); run(SAL,map); }
-console.log('OK simulacion: durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
+// fase 63 (bloque B): integridad persistente (extraer no cura, morir = Supervivencia.TrasMuerte), carga y servicio medico
+{ const SAL=SALSTA(), PFv=G('Perfil'), snapP=PFv.toJSObject(), CH=G('Partida').getChild('Sistema').getChild('CargaHecha'), ch0=CH.getAsNumber(), EG=G('Expedicion'), snapE=EG.toJSObject();
+  const nueva=()=>{ const sc=mkScene('Mapa_Mina'); sc.game.lsInv=Lib; sc.lsInteraccion={rango:()=>200,proponer:()=>{}}; EG.getChild('Estado').setString(''); run(EXP,sc); return sc; };
+  CH.setNumber(1); PFv.getChild('Robot').fromJSObject({Actual:60,Estructural:10}); let sc=nueva();
+  assert.deepEqual(EG.getChild('Robot').toJSObject(),{Actual:60,Estructural:10,Estados:{}},'sale con la integridad del perfil');
+  EG.getChild('Robot').fromJSObject({Actual:45,Estructural:12,Estados:{SangradoLeve:{Pilas:1,Resto:5,Tick:1}}});
+  const pe=sc.createObject('PuntoExtraccion'), pl=sc.getObjects('Player')[0]; pe.setPosition(pl.x,pl.y); pe.getVariables().get('Tiempo').setNumber(0.001); run(EXP,sc); run(EXP,sc);
+  assert.equal(EG.getChild('Resultado').getChild('Tipo').getAsString(),'Extraido'); assert.deepEqual(PFv.getChild('Robot').toJSObject(),{Actual:45,Estructural:12},'extraer: vuelve con 45, sin curar ni estados');
+  // Santuario: salud.js muestra la del perfil (no cura sola)
+  run(SAL,hub); const hv=hub.getObjects('Player')[0].getVariables().get('Vida').toJSObject(); assert.deepEqual([hv.Actual,hv.Maxima],[45,88],'Santuario 45/88 (100 - 12 estructural)');
+  // morir: regla por datos (hoy entero)
+  sc=nueva(); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(1); run(EXP,sc); assert.deepEqual(PFv.getChild('Robot').toJSObject(),{Actual:-1,Estructural:0},'morir: Supervivencia.TrasMuerte');
+  // medico: estado, parcial, completa, confirmar en dos pasos, sin dinero no cobra
+  const CO=hub.getGame().lsComercio, cr=()=>PFv.getChild('Creditos').getAsNumber(), f=id=>CO.filasMedico().find(x=>x.id===id), M=G('DatosGame').getChild('Config').getChild('Medico').toJSObject();
+  PFv.getChild('Robot').fromJSObject({Actual:45,Estructural:12}); PFv.getChild('Creditos').setNumber(10); CO.medicoPend=null;
+  assert.equal(f('estado').titulo,'Integridad 45/88'); assert(!f('Parcial').ok && f('Parcial').boton==='Te faltan créditos','sin dinero');
+  assert.equal(f('Parcial').hacer(),''); assert.equal(f('Parcial').hacer(),'Te faltan créditos'); assert.equal(cr(),10,'no cobra'); assert.equal(PFv.getChild('Robot').getChild('Actual').getAsNumber(),45,'no cura');
+  PFv.getChild('Creditos').setNumber(500); assert.equal(f('Parcial').hacer(),'','primer clic: pide confirmar'); assert.equal(f('Parcial').boton,'Confirmar'); assert(f('cancelar'),'fila cancelar');
+  f('cancelar').hacer(); assert.equal(f('Parcial').boton,'Reparar','cancelado'); assert.equal(cr(),500);
+  f('Parcial').hacer(); assert.equal(f('Parcial').hacer(),'Integridad 70/88'); assert.equal(cr(),500-M.Parcial*M.CreditosPorPunto,'cobra la parcial');
+  const pc=CO.opcionMedico('Completa').pago.Precio; assert.equal(pc,18*M.CreditosPorPunto+12*M.CreditosPorEstructural); f('Completa').hacer(); f('Completa').hacer();
+  assert.deepEqual(PFv.getChild('Robot').toJSObject(),{Actual:-1,Estructural:0},'completa: entero'); assert.equal(cr(),500-25-pc);
+  assert(!f('Parcial').ok && f('Parcial').boton==='-','entero: no hay nada que curar'); f('Parcial').hacer(); assert.equal(cr(),500-25-pc,'no cobra si no hace nada');
+  // partida nueva y partidas viejas sin Robot = entero
+  assert.deepEqual(Lib.perfilDefecto().Robot,{Actual:-1,Estructural:0},'partida nueva: entero');
+  CH.setNumber(ch0); PFv.fromJSObject(snapP); EG.fromJSObject(snapE); run(SAL,hub); }
+console.log('OK simulacion: salud persistente y medico, durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
