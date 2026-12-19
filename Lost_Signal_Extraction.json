@@ -1301,6 +1301,16 @@
         "name": "assets/intro/LogoEstudio_16.png",
         "smoothed": false,
         "userAdded": false
+      },
+      {
+        "file": "sfx_intro_solarin.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sfx_intro_solarin.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
       }
     ]
   },
@@ -49097,6 +49107,18 @@
                         "LogoEstudio",
                         "=",
                         "(GlobalVariable(Menus.Config.Intro.Alto) - LogoEstudio.Height()) / 2"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PlaySound"
+                      },
+                      "parameters": [
+                        "",
+                        "sfx_intro_solarin.wav",
+                        "",
+                        "ConfigGame.Audio.VolumenSFX",
+                        "1"
                       ]
                     }
                   ]

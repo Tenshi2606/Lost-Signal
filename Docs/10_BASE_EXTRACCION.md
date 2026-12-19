@@ -221,3 +221,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `lsRobot` v4: `stats(raiz)` = capa Equipo ({Suma, Mult}: velocidad del chaleco × módulos). `lsStats` v1 en un bloque nuevo del grupo Integridad de Sis_Jugador (tras el de `lsRobot`): calcula `(Base + ΣSuma) × ΠMult` y deja el resultado en `Player.Movimiento.*` y `Player.Sprint.*`, que siguen siendo las variables que leen los eventos de movimiento y sprint (no cambian). La velocidad (`VelocidadActual`) ya no sale del bloque de integridad sino de este; el factor de tratamiento (`FactorMovTratando`) sigue allí hasta S2.
 - Sin cambio de juego: la prueba de `sim.js` compara 20 combinaciones de equipo con la fórmula anterior (igualdad exacta). Script `Herramientas/fases/fase46_lsstats.py`. Sin probar en GDevelop (`Docs/12`).
 
+## Fase 47 (19-dic-2026): sonido del logo de la intro
+- `sfx_intro_solarin.wav` (3,9 s, ya estaba en la raíz del repo sin usar) = recurso de audio + una acción `PlaySound` (volumen `ConfigGame.Audio.VolumenSFX`) en el evento que arranca el logo (Estado 10: solo la primera vez por sesión). Script `Herramientas/fases/fase47_sonido_intro.py`.
+- Límite: `PlaySound` no se corta; si se salta la intro con una tecla, el sonido termina solo. Si el navegador bloquea el audio antes del primer clic (política de autoplay), el logo sonará sin sonido; el CRT ya dependía de lo mismo.
+
