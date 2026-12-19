@@ -117,3 +117,10 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 3 | Equipa un chaleco pesado y el Núcleo ligero (+5 % velocidad); sal a un mapa. | Velocidad algo menor con el chaleco y algo mayor con el núcleo, como antes. | `Player.Movimiento.VelocidadActual`. |
 | 4 | Usa un kit de reparación (tarda 3 s). | Mientras tratas te mueves más lento (×0,5) y recuperas al acabar. | |
 
+## Fase 47: sonido del logo
+| # | Haz esto | Esperado | Mira |
+|---|---|---|---|
+| 1 | Abre el juego desde cero (preview de `Menu_Principal`). | Suena `sfx_intro_solarin` junto al logo del estudio; después la sintonía CRT con su sonido de siempre. | Volumen: Opciones > Sonido (SFX) lo cambia. |
+| 2 | Pulsa una tecla durante el logo. | Se salta la intro; el sonido termina solo (no se puede cortar). | |
+| 3 | Vuelve al menú desde una partida. | El logo no se repite ni suena (solo la primera vez por sesión). | |
+
