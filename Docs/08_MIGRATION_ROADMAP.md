@@ -12,6 +12,8 @@
 - ☑ **B5** selector por conexiones (Santuario → Salidas, resto por portales) y ficha del mapa (fase 60; sin probar en GDevelop)
 - ☑ **B6** contador del botín de la expedición en el inventario (fase 61; sin probar en GDevelop)
 
+- ☐ **C** pulido visual: pendiente de que el usuario pruebe B1–B6 en GDevelop y diga qué textos o paneles se ven mal (sin captura no se puede medir el texto real). Candidatos: indicador visible del sigilo en el HUD, imágenes de los mapas (`Mapas.<Id>.Imagen`), panel de estadísticas.
+- ☑ **D** pruebas manuales de B1–B6, recorrido completo y muerte en `Docs/12`.
 ## Rediseño del Santuario (19-dic-2026; plan completo en `Docs/16`, ADR-030..035 en `Docs/07`, estado: propuesta hasta aprobación)
 Orden aprobado por el usuario: **S0 → S1 → S3 → S3b → S4 → S5 → S6 → S2 → S7.** Un PR por bloque; pruebas en tres niveles (estática = validadores, simulación = `sim.js`, GDevelop = `Docs/12`). Criterios y pruebas por bloque: `Docs/16` §F.
 - ☑ **S0** documentación: ADR-030..035, este roadmap, orden de arranque en `Docs/13`. Sin cambios de juego. Prerrequisito de S1: probar en GDevelop las fases 31–45 (tabla de abajo).
