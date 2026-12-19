@@ -210,3 +210,28 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Tele de mapas, vendedores, mesas y cajas | Cada uno en su sala y se pueden usar (F) |
 | Pasillo central y muros | Sin huecos por los que escapar del recinto |
 | Cámara y zoom | La cámara sigue al jugador; revisar los bordes del mapa |
+
+## Fases 56–61: estabilización (B1–B6)
+| Prueba | Esperado |
+|---|---|
+| **B3** Tab en el Santuario y tocar cada pestaña abierta, rápido y varias veces | Cambia cuadrícula, objetos y textos al primer toque; sin textos de la sección anterior; título con «usadas/total» de la sección |
+| B3 con táctil (pantalla) | Igual que con ratón |
+| **B2** Sala del almacén | Una sola terminal; abre el mismo almacén que Tab (mismo contenido) |
+| B2 con una partida vieja que tuviera cosas en las cajas de prueba | Todo aparece en el almacén; cargar otra vez no duplica |
+| **B1** F en la mesa de trabajo (sala del almacén) | Lista con pestañas Medicina, Armas, Armaduras, Consumibles, Reparación; sin el módulo Taller, las tres últimas muestran «Requiere: Taller 1» |
+| B1 Fabricar una cinta y una batería | Gasta material (almacén y luego mochila); el resultado va a la mochila (o al almacén si no cabe) |
+| B1 Reparación con un chaleco dañado y el módulo Taller | Cobra los puntos que faltan × 0,3 y deja la durabilidad al máximo |
+| **B4** Correr fuera de combate | La energía no baja y sigue recuperándose |
+| B4 Correr con un enemigo persiguiéndote | La energía baja; al dejar de correr se recupera tras ~1,2 s |
+| B4 Pulsar C | Alterna sigilo (más lento, menos ruido); otra C lo quita; correr lo quita |
+| B4 Espacio | Rueda ~85 px en 0,18 s, cuesta 30; con energía llena salen 3 seguidos y luego hay que esperar |
+| B4 Rodar contra pared, esquina y pasillo estrecho (también a FPS bajos) | No atraviesa ni se encaja |
+| **B5** F en la tele de expediciones | Gasolinera con «Partir»; Mina con «Por portal» y «Se llega desde Gasolinera» |
+| B5 Tocar la fila de cada mapa | La ficha de abajo cambia al momento (peligro, enemigos, jefe, botín, salidas con tiempo, portales, requisitos); recuadro «Sin vista previa» |
+| B5 Partir | Va a la Gasolinera; el portal a la Mina sigue pidiendo su requisito |
+| **B6** En la Gasolinera abrir el inventario | «Botín de esta expedición: 0 objetos» |
+| B6 Recoger de una caja, del suelo y de un cuerpo; tirar algo de lo recogido | Sube al recoger y baja al tirar; lo que llevabas al salir nunca cuenta |
+| B6 Pasar a la Mina por el portal | El contador se conserva |
+
+**Recorrido completo:** Santuario → almacén (Tab y terminal) → fabricar en la mesa → equiparse → tele → Gasolinera → portal → Mina → recoger botín (mirar el contador) → inventario → extraer → Santuario: el botín está en la mochila y la línea «Última expedición: extraído con N…» → guardarlo en el almacén → salir y volver a cargar: sigue ahí.
+**Muerte:** repetir hasta recoger botín y morir: «perdiste N objetos de botín»; ni el botín ni lo que llevabas vuelven al Santuario.
