@@ -4,6 +4,9 @@
 > Decisiones en `07` (ADR-017 a ADR-023, aceptadas el 14-dic-2026). Una etapa = una o varias sesiones pequeñas y verificables; no mezclar refactor, funcionalidad y balance (CLAUDE.md §3.6).
 > Campos: **Sis**=sistema · **Hoy**=estado actual · **Prob**=problema · **Obj**=objetivo · **Trab**=trabajo · **Dep**=dependencias · **Ries**=riesgos · **Prio** (P0 crítica … P3) · **Dif** (S/M/L) · **Acep**=criterios de aceptación · **Pruebas**.
 
+## Supervivencia, interacción y saqueo (19-dic-2026; un PR por bloque, ver `Docs/10`)
+- ☑ **A** durabilidad opcional por datos (armas por bala, chalecos por daño absorbido), rotos sin efecto, suelo/guardado, reparación de todo el equipo y panel «Estado del equipo» (fase 62; sin probar en GDevelop)
+
 ## Estabilización y pulido (19-dic-2026; un PR por bloque, ver `Docs/10`)
 - ☑ **B3** pestañas del almacén: el clic recoloca el panel en el mismo fotograma (fase 56; sin probar en GDevelop)
 - ☑ **B2** un solo almacén físico: fuera la caja Prueba_2; Prueba_1 abre el alijo de Tab (fase 57; sin probar en GDevelop)

@@ -5374,6 +5374,11 @@
           "name": "Cargador",
           "type": "number",
           "value": -1
+        },
+        {
+          "name": "Durabilidad",
+          "type": "number",
+          "value": -1
         }
       ],
       "effects": [
@@ -16868,6 +16873,32 @@
                         }
                       ],
                       "persistentUuid": "e7f57587-bc01-4705-b847-d2523b48e92f"
+                    },
+                    {
+                      "name": "equipo",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsRobot",
+                          "persistentUuid": "4054bc44-1915-4283-90a3-43e061acad43"
+                        },
+                        {
+                          "name": "Filas",
+                          "type": "string",
+                          "value": "filasEquipo",
+                          "persistentUuid": "dc3dcfb7-37a9-4bfe-a74a-f164edab07d1"
+                        },
+                        {
+                          "name": "Vacio",
+                          "type": "string",
+                          "value": "Inventario.EquipoVacio",
+                          "persistentUuid": "b62b7c0e-0103-40f0-a897-8625401601f3"
+                        }
+                      ],
+                      "persistentUuid": "cb352d9e-8505-4c93-821f-09b414aa4f8f"
                     }
                   ],
                   "persistentUuid": "af70794f-0b2e-4542-b181-ad2e6a1ac689"
@@ -18286,6 +18317,58 @@
                   "value": 630
                 }
               ]
+            },
+            {
+              "name": "Durabilidad",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Danado",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "9b2188de-f19f-4306-b000-b7b6c36365da"
+                },
+                {
+                  "name": "Critico",
+                  "type": "number",
+                  "value": 0.2,
+                  "persistentUuid": "2be386d3-bdc6-4d1b-a1b4-f67b979edf56"
+                },
+                {
+                  "name": "Colores",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Bueno",
+                      "type": "string",
+                      "value": "70;180;90",
+                      "persistentUuid": "ea21378c-94e0-45ed-8f89-abc2a10ac568"
+                    },
+                    {
+                      "name": "Danado",
+                      "type": "string",
+                      "value": "220;180;60",
+                      "persistentUuid": "b4e2fd3c-7974-4673-8b85-2001ab34230e"
+                    },
+                    {
+                      "name": "Critico",
+                      "type": "string",
+                      "value": "220;90;50",
+                      "persistentUuid": "c7962d08-b993-4b55-9bce-7936e0a3b9e0"
+                    },
+                    {
+                      "name": "Roto",
+                      "type": "string",
+                      "value": "200;40;40",
+                      "persistentUuid": "4860e565-4e90-4cfc-bdc8-f211751f679a"
+                    }
+                  ],
+                  "persistentUuid": "beffb95c-f848-4246-a232-5d5cf71fef6f"
+                }
+              ],
+              "persistentUuid": "2e8ebc05-cf24-4df6-bb98-aaced8532ee2"
             }
           ]
         },
@@ -22280,6 +22363,106 @@
                               "type": "string",
                               "value": "Last expedition: you lost {n} loot items",
                               "persistentUuid": "b6b799e1-95cc-4819-b6be-a8c443017995"
+                            },
+                            {
+                              "name": "Durabilidad",
+                              "type": "string",
+                              "value": "Durability {dur}/{max} ({pct}%) · {estado}",
+                              "persistentUuid": "43313714-0f5e-4ab3-8b04-7bcb20cbecb8"
+                            },
+                            {
+                              "name": "EstadoDur",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Bueno",
+                                  "type": "string",
+                                  "value": "Good",
+                                  "persistentUuid": "ec122a3f-de4c-4d5e-866a-ad86a219f1c3"
+                                },
+                                {
+                                  "name": "Danado",
+                                  "type": "string",
+                                  "value": "Damaged",
+                                  "persistentUuid": "86b298e0-a4cf-403a-97c3-7f187a28e8e1"
+                                },
+                                {
+                                  "name": "Critico",
+                                  "type": "string",
+                                  "value": "Critical",
+                                  "persistentUuid": "5abaa160-9f90-46d7-a3ef-2414383b548b"
+                                },
+                                {
+                                  "name": "Roto",
+                                  "type": "string",
+                                  "value": "BROKEN",
+                                  "persistentUuid": "e02151c2-963f-4477-b204-6bd7f2ff9dda"
+                                }
+                              ],
+                              "persistentUuid": "9bdd9e69-0701-4e71-b4b2-d3400c7be3c9"
+                            },
+                            {
+                              "name": "EstadoEquipo",
+                              "type": "string",
+                              "value": "Equipment status",
+                              "persistentUuid": "e5f0a2a4-d8f5-4869-ba6d-c90910b9db2c"
+                            },
+                            {
+                              "name": "EquipoVacio",
+                              "type": "string",
+                              "value": "empty",
+                              "persistentUuid": "1bf0a0f2-5fc1-482f-a0c5-d4f1ad84375f"
+                            },
+                            {
+                              "name": "SinDesgaste",
+                              "type": "string",
+                              "value": "Does not wear",
+                              "persistentUuid": "668050cb-89ff-4d94-b335-7780d2bdcdef"
+                            },
+                            {
+                              "name": "SinEfecto",
+                              "type": "string",
+                              "value": "No effect:",
+                              "persistentUuid": "ad9d56cd-2489-49a6-aa64-723041d1ef2f"
+                            },
+                            {
+                              "name": "Capacidad",
+                              "type": "string",
+                              "value": "Capacity {w}x{h}",
+                              "persistentUuid": "c7350c16-bf13-4584-9039-c2e5e5ddd43a"
+                            },
+                            {
+                              "name": "ArmaRota",
+                              "type": "string",
+                              "value": "Weapon broken: repair it at the Workbench",
+                              "persistentUuid": "42e754de-523b-4415-92be-77942dc08cf5"
+                            },
+                            {
+                              "name": "Huecos",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Arma1",
+                                  "type": "string",
+                                  "value": "Weapon 1",
+                                  "persistentUuid": "584c922e-b28a-4164-b658-159cc310382f"
+                                },
+                                {
+                                  "name": "Arma2",
+                                  "type": "string",
+                                  "value": "Weapon 2",
+                                  "persistentUuid": "6303ce9c-a4cf-4e47-bcde-7f1ae1097c10"
+                                }
+                              ],
+                              "persistentUuid": "3b28a2e9-c5df-4366-a3db-2e4ff69e91fa"
+                            },
+                            {
+                              "name": "AyudaEquipo",
+                              "type": "string",
+                              "value": "Real status of your equipped gear (red = broken, no effect). Drag outside to drop.   Tab/Esc: close",
+                              "persistentUuid": "69a923e6-468b-48aa-a8e7-7ebd49cd84da"
                             }
                           ]
                         },
@@ -23672,6 +23855,18 @@
                   "persistentUuid": "36e9057e-0a85-4424-841b-9a51b372f699",
                   "type": "number",
                   "value": 150
+                },
+                {
+                  "name": "DurabilidadMax",
+                  "type": "number",
+                  "value": 200,
+                  "persistentUuid": "ad738aee-ea25-4ec5-b3c7-d3b23c6ecdb9"
+                },
+                {
+                  "name": "Desgaste",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "82589fc8-edef-4abb-9fba-443ed250c50e"
                 }
               ]
             },
@@ -23758,6 +23953,18 @@
                   "persistentUuid": "58ecb568-c5c1-4f61-9abe-ad6e55c461f9",
                   "type": "number",
                   "value": 50
+                },
+                {
+                  "name": "DurabilidadMax",
+                  "type": "number",
+                  "value": 400,
+                  "persistentUuid": "30ea0616-cda2-4ecf-b59a-76373ee7b55c"
+                },
+                {
+                  "name": "Desgaste",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "85bc34c0-0495-4f31-b9f8-ad239324e75a"
                 }
               ]
             },
@@ -23844,6 +24051,18 @@
                   "persistentUuid": "577fc402-7a2c-40e7-a827-721282aea534",
                   "type": "number",
                   "value": 200
+                },
+                {
+                  "name": "DurabilidadMax",
+                  "type": "number",
+                  "value": 600,
+                  "persistentUuid": "8f103dab-29c0-4642-9675-98bf248d8e82"
+                },
+                {
+                  "name": "Desgaste",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "e135fadb-87e7-4f19-bca3-b4493a83f058"
                 }
               ]
             },
@@ -23930,6 +24149,18 @@
                   "persistentUuid": "ace25f46-c0a0-4d6f-9c6f-56b262bdf9e5",
                   "type": "number",
                   "value": 300
+                },
+                {
+                  "name": "DurabilidadMax",
+                  "type": "number",
+                  "value": 700,
+                  "persistentUuid": "90fcb167-af7b-465d-bcfe-eea4199c1187"
+                },
+                {
+                  "name": "Desgaste",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "47b06582-6e55-425a-8ca9-f3f5192c9812"
                 }
               ]
             },
@@ -24016,6 +24247,18 @@
                   "persistentUuid": "c6a7a759-fb19-4a64-a33b-0a10d6956e7d",
                   "type": "number",
                   "value": 180
+                },
+                {
+                  "name": "DurabilidadMax",
+                  "type": "number",
+                  "value": 450,
+                  "persistentUuid": "f5736c21-2670-44bd-a12b-81de58db5b90"
+                },
+                {
+                  "name": "Desgaste",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "1315bc32-86da-4851-9155-30c052061844"
                 }
               ]
             },
@@ -24102,6 +24345,18 @@
                   "persistentUuid": "56ccfcb8-d0de-4f36-a537-5861063ccc9b",
                   "type": "number",
                   "value": 450
+                },
+                {
+                  "name": "DurabilidadMax",
+                  "type": "number",
+                  "value": 300,
+                  "persistentUuid": "81b70fb3-6472-4f63-b31d-d2ffacfd4cb8"
+                },
+                {
+                  "name": "Desgaste",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "2a07c049-b7ea-4842-8251-6b51d3110a9f"
                 }
               ]
             },
@@ -36057,6 +36312,106 @@
                   "type": "string",
                   "value": "Última expedición: perdiste {n} objetos de botín",
                   "persistentUuid": "bddababb-b177-4b9a-b745-bc6f404d1933"
+                },
+                {
+                  "name": "Durabilidad",
+                  "type": "string",
+                  "value": "Durabilidad {dur}/{max} ({pct}%) · {estado}",
+                  "persistentUuid": "258609b4-3650-4405-bc0d-1d50766d7e26"
+                },
+                {
+                  "name": "EstadoDur",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Bueno",
+                      "type": "string",
+                      "value": "Bueno",
+                      "persistentUuid": "ab33de76-5e35-4f62-a962-98e5acaec5b8"
+                    },
+                    {
+                      "name": "Danado",
+                      "type": "string",
+                      "value": "Dañado",
+                      "persistentUuid": "f1e88354-18b7-4734-a80b-4ca621206999"
+                    },
+                    {
+                      "name": "Critico",
+                      "type": "string",
+                      "value": "Crítico",
+                      "persistentUuid": "3b7a851b-152f-4806-a86e-8403ad9d43f0"
+                    },
+                    {
+                      "name": "Roto",
+                      "type": "string",
+                      "value": "INUTILIZADO",
+                      "persistentUuid": "d411eca5-4e32-4bfc-ad56-223a8a0f9ad9"
+                    }
+                  ],
+                  "persistentUuid": "e6200f9f-3527-4afe-9cb9-170084cb0b0d"
+                },
+                {
+                  "name": "EstadoEquipo",
+                  "type": "string",
+                  "value": "Estado del equipo",
+                  "persistentUuid": "f485d356-fc19-41ac-993e-2fb8a331cea5"
+                },
+                {
+                  "name": "EquipoVacio",
+                  "type": "string",
+                  "value": "vacío",
+                  "persistentUuid": "77fadf22-188d-49d8-bcec-e7eac9466cd1"
+                },
+                {
+                  "name": "SinDesgaste",
+                  "type": "string",
+                  "value": "Sin desgaste",
+                  "persistentUuid": "054057d4-242a-4bd8-b373-953be234dd86"
+                },
+                {
+                  "name": "SinEfecto",
+                  "type": "string",
+                  "value": "Sin efecto:",
+                  "persistentUuid": "420acef2-d968-4d18-9438-6c067b5b151e"
+                },
+                {
+                  "name": "Capacidad",
+                  "type": "string",
+                  "value": "Capacidad {w}x{h}",
+                  "persistentUuid": "79eb5d93-997f-4d57-b761-e0beb9c4d382"
+                },
+                {
+                  "name": "ArmaRota",
+                  "type": "string",
+                  "value": "Arma inutilizada: repárala en la Mesa de trabajo",
+                  "persistentUuid": "ca437ea5-eebe-4739-9b80-ba14e8725ea6"
+                },
+                {
+                  "name": "Huecos",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Arma1",
+                      "type": "string",
+                      "value": "Arma 1",
+                      "persistentUuid": "142ac11b-9911-4bee-be63-b20b9237f66e"
+                    },
+                    {
+                      "name": "Arma2",
+                      "type": "string",
+                      "value": "Arma 2",
+                      "persistentUuid": "1d7bc09e-6fc9-46da-9206-4187debfbdcb"
+                    }
+                  ],
+                  "persistentUuid": "9e1ecd3e-abd5-41da-991e-5d715d9daa1b"
+                },
+                {
+                  "name": "AyudaEquipo",
+                  "type": "string",
+                  "value": "Estado real de lo que llevas equipado (rojo = inutilizado, no da efecto). Arrastra fuera para tirar.   Tab/Esc: cerrar",
+                  "persistentUuid": "741ee9e8-143e-45e5-b2fc-51ab2b6dc6cb"
                 }
               ]
             },
@@ -59654,8 +60009,8 @@
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!L || !player) return;",
                 "  const g = game.getVariables(), pv = player.getVariables();",
-                "  if (!game.lsRobot || game.lsRobot.version !== 4) game.lsRobot = {",
-                "    version: 4,",
+                "  if (!game.lsRobot || game.lsRobot.version !== 5) game.lsRobot = {",
+                "    version: 5,",
                 "    cfg: function () { return g.get(\"DatosGame\").getChild(\"Supervivencia\").toJSObject(); },",
                 "    // Modificadores de un objeto de equipo (Tipo \"pieza\" o \"complemento\"): DatosGame.Items.<Id>.Mod =",
                 "    //   { Integridad (+), Proteccion (+, 0-1), Velocidad (x), Resist { Estado: 0-1 }, Arma { Mult { Stat: x }, Suma { Stat: + } } }.",
@@ -59673,6 +60028,7 @@
                 "        if (H[k].Acepta !== \"pieza\" && H[k].Acepta !== \"complemento\") return;",
                 "        const d = eq[k] && eq[k].ItemId ? L.def(eq[k].ItemId) : null;",
                 "        if (!d || d.Tipo !== H[k].Acepta) return;",
+                "        const du = L.dur(eq[k]); if (du && du.dur <= 0) return; // inutilizada: no da nada (fase 62)",
                 "        const m = R.mod(d);",
                 "        r.bonus += m.Integridad; r.prot += m.Proteccion; r.vel *= m.Velocidad;",
                 "        Object.keys(m.Resist).forEach(function (id) { r.resist[id] = 1 - (1 - (r.resist[id] || 0)) * (1 - m.Resist[id]); });",
@@ -59728,6 +60084,24 @@
                 "      const v = eq.getChild(k), e = v.toJSObject(), d = L.def(e.ItemId);",
                 "      const dur = e.Estado && typeof e.Estado.Durabilidad === \"number\" ? e.Estado.Durabilidad : d.DurabilidadMax;",
                 "      return { v: v, def: d, dur: dur, max: d.DurabilidadMax };",
+                "    },",
+                "    // Panel \"equipo\" del inventario (fase 62): una fila por hueco con el estado real del objeto equipado. id = \"Expedicion\" o \"Perfil\".",
+                "    filasEquipo: function (id) {",
+                "      const raiz = g.get(id === \"Perfil\" ? \"Perfil\" : \"Expedicion\"), eq = raiz.getChild(\"Equipo\").toJSObject() || {}, H = L.huecos(), R = game.lsRobot;",
+                "      const T = g.get(\"DatosGame\").getChild(\"Textos\"), TI = T.getChild(\"Inventario\").toJSObject(), TM = T.getChild(\"Jugador\").getChild(\"Mod\").toJSObject();",
+                "      const orden = [\"Arma1\", \"Arma2\", \"Cabeza\", \"Torso\", \"Brazos\", \"Piernas\", \"Mochila\", \"Acc1\", \"Acc2\", \"Acc3\"];",
+                "      return orden.filter(function (k) { return H[k]; }).concat(Object.keys(H).filter(function (k) { return orden.indexOf(k) < 0; })).map(function (k) {",
+                "        const e = eq[k] && eq[k].ItemId ? eq[k] : null, d = e ? L.def(e.ItemId) : null, du = d ? L.dur(e) : null;",
+                "        const et = (TI.Huecos || {})[k] || H[k].Etiqueta || k;",
+                "        if (!d) { const mb = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Inventario\").getChild(\"Mochila\").toJSObject();",
+                "          return { id: k, titulo: et + \": \" + TI.EquipoVacio, lineas: [H[k].Acepta === \"mochila\" ? TI.Capacidad.replace(\"{w}\", mb.Ancho).replace(\"{h}\", mb.Alto) : \"\", \"\"], ok: false }; }",
+                "        let bon;",
+                "        if (d.Tipo === \"arma\") { const st = L.statsArma(e, R.modulos(raiz).arma); bon = TI.StatsArma.replace(/\\{(\\w+)\\}/g, function (_, s) { return typeof st[s] === \"number\" ? String(Math.round(st[s] * 100) / 100) : \"-\"; }); }",
+                "        else if (d.Tipo === \"mochila\") bon = TI.Capacidad.replace(\"{w}\", d.CapAncho).replace(\"{h}\", d.CapAlto);",
+                "        else bon = (d.Proteccion ? [TM.Proteccion + \" \" + Math.round(d.Proteccion * (du ? du.frac : 1) * 100) + \"%\"] : []).concat(R.resumen(d)).join(\"  \");",
+                "        const l1 = du ? TI.Durabilidad.replace(\"{dur}\", Math.ceil(du.dur)).replace(\"{max}\", du.max).replace(\"{pct}\", Math.round(du.frac * 100)).replace(\"{estado}\", TI.EstadoDur[du.estado]) : TI.SinDesgaste;",
+                "        return { id: k, titulo: et + \": \" + d.Nombre, lineas: [l1, (du && du.dur <= 0 ? TI.SinEfecto + \" \" : \"\") + bon], ok: false, color: du ? du.color : null };",
+                "      });",
                 "    },",
                 "    // Estado del robot ahora: { Actual, Maxima, Estructural, Estados }",
                 "    estado: function (raiz, player) {",
@@ -64094,7 +64468,7 @@
                 "  const esc = inp.getChild(\"Atras\").getAsNumber() === 1;",
                 "  if (U.pedir && puedeAbrir()) { const p = U.pedir; U.pedir = null; U.pedirN = 0; abrir(p.lista, p.tipo, p.titulo, p.tienda, p.menu); }",
                 "  else if (U.pedir && (U.pedirN = (U.pedirN || 0) + 1) > 30) { console.warn(\"[Inventario] pedido de apertura descartado (no se pudo abrir en 30 fotogramas)\"); U.pedir = null; U.pedirN = 0; } // se reintenta unos fotogramas",
-                "  else if (tab && puedeAbrir()) abrir(enExp ? null : perfil.getChild(\"Alijo\"), enExp ? \"\" : \"Alijo\", tx(\"Alijo\"));",
+                "  else if (tab && puedeAbrir()) abrir(enExp ? null : perfil.getChild(\"Alijo\"), enExp ? \"\" : \"Alijo\", tx(enExp ? \"EstadoEquipo\" : \"Alijo\"), null, enExp ? { tipo: \"equipo\", id: \"Expedicion\" } : null); // en la expedicion: estado del equipo (fase 62)",
                 "  else if ((tab || esc) && U.abierto) { cerrar(); return; }",
                 "  if (!U.abierto) return;",
                 "",
@@ -64276,6 +64650,7 @@
                 "    v.get(\"Cantidad\").setNumber(e.Cantidad);",
                 "    v.get(\"Recogido\").setNumber(0);",
                 "    v.get(\"Cargador\").setNumber(L.armaId(e) ? e.Estado.Cargador : -1);",
+                "    v.get(\"Durabilidad\").setNumber(e.Estado && typeof e.Estado.Durabilidad === \"number\" ? e.Estado.Durabilidad : -1);",
                 "    // shortcut: el suelo solo guarda ItemId/Cantidad/Cargador, asi que los accesorios del arma caen sueltos al lado.",
                 "    const pz = (e.Estado && e.Estado.Piezas) || {};",
                 "    Object.keys(pz).forEach(function (r) { if (pz[r] && pz[r].ItemId) tirarAlSuelo(pz[r]); });",
@@ -64384,7 +64759,7 @@
                 "  if (tL && tL.cat !== U.menu.cat) { U.menu.cat = tL.cat; U.pag = 0; lista = enCat(); visibles = lista.slice(0, LP.n); U.sucio = true; }",
                 "  U.botones = [];",
                 "  if (filas) {",
-                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); U.botones.push({ x: LP.x + LP.w - 140, y: y + LP.h / 2 - 20, w: 128, h: 40, ok: f.ok, fila: f }); });",
+                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); if (f.boton) U.botones.push({ x: LP.x + LP.w - 140, y: y + LP.h / 2 - 20, w: 128, h: 40, ok: f.ok, fila: f }); });",
                 "    if (U.pag > 0) U.botones.push({ x: LP.x + LP.w - 110, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: -1 });",
                 "    if ((U.pag + 1) * LP.n < lista.length) U.botones.push({ x: LP.x + LP.w - 54, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: 1 });",
                 "    const b = pulsa && !U.drag ? U.botones.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
@@ -64410,13 +64785,17 @@
                 "    rect(p.x - 6, p.y - 6, p.w * C + 12, p.h * C + 12, \"16;16;20\", 225, \"90;90;100\");",
                 "    if (p.slot) rect(p.x, p.y, p.w * C, p.h * C, \"34;34;40\", 255, \"60;60;70\");",
                 "    else for (let j = 0; j < p.h; j++) for (let i = 0; i < p.w; i++) rect(p.x + i * C, p.y + j * C, C, C, \"34;34;40\", 255, \"60;60;70\");",
-                "    items(p).forEach(function (r) { rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, color(L.def(r.e.ItemId)), 190, itemBajo && !U.drag && r.e.uid === itemBajo.e.uid ? \"255;255;255\" : borde(L.def(r.e.ItemId))); });",
+                "    items(p).forEach(function (r) {",
+                "      const du = L.dur(r.e); // barra de durabilidad abajo; borde rojo si esta inutilizado (fase 62)",
+                "      rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, color(L.def(r.e.ItemId)), 190, itemBajo && !U.drag && r.e.uid === itemBajo.e.uid ? \"255;255;255\" : du && du.dur <= 0 ? du.color : borde(L.def(r.e.ItemId)));",
+                "      if (du) { rect(r.x + 3, r.y + r.h - 6, r.w - 6, 3, \"20;20;20\", 255, null); if (du.dur > 0) rect(r.x + 3, r.y + r.h - 6, (r.w - 6) * du.frac, 3, du.color, 255, null); }",
+                "    });",
                 "  });",
                 "  U.pest.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
                 "  U.pestL.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === (U.menu || {}).cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
                 "  if (filas) {",
                 "    rect(LP.x - 6, LP.y - 6, LP.w + 12, LP.n * (LP.h + LP.gap) + 4, TL.Fondo, TL.Opacidad, TL.Borde);",
-                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); rect(LP.x, y, LP.w, LP.h, TL.FondoFila, 255, FI && f.id === (U.menu || {}).sel ? \"255;255;255\" : TL.BordeFila); });",
+                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); rect(LP.x, y, LP.w, LP.h, TL.FondoFila, 255, FI && f.id === (U.menu || {}).sel ? \"255;255;255\" : f.color || TL.BordeFila); });",
                 "    if (FI) { LP.fy = LP.y + LP.n * (LP.h + LP.gap) + 10; LP.fh = Math.max(140, oy + H - 60 - LP.fy); rect(LP.x - 6, LP.fy, LP.w + 12, LP.fh, TL.Fondo, TL.Opacidad, TL.Borde); rect(LP.x + 6, LP.fy + 10, 160, 90, \"34;34;40\", 255, TL.BordeFila); }",
                 "    U.botones.forEach(function (k) { const sobre = dentro(k, k.w, k.h); rect(k.x, k.y, k.w, k.h, k.ok ? (sobre ? \"80;190;100\" : \"50;140;70\") : \"60;60;66\", 255, sobre ? \"255;255;255\" : \"20;20;20\"); });",
                 "  }",
@@ -64498,7 +64877,7 @@
                 "      }",
                 "      U.botones.forEach(function (k) { const t = texto(k.pagina ? (k.pagina < 0 ? \"<\" : \">\") : k.fila.boton, 0, 0, 14); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); });",
                 "    }",
-                "    texto(U.menu ? TF.getChild(\"Ayuda\").getAsString() : U.tienda ? tc(\"Ayuda\") : tx(\"Ayuda\"), ox + 40, oy + H - 44, 13);",
+                "    texto(U.menu && U.menu.tipo === \"equipo\" ? tx(\"AyudaEquipo\") : U.menu ? TF.getChild(\"Ayuda\").getAsString() : U.tienda ? tc(\"Ayuda\") : tx(\"Ayuda\"), ox + 40, oy + H - 44, 13);",
                 "    if (!enExp) texto(tc(\"Creditos\") + \" \" + creditos + \" \" + moneda, ox + 40, oy + 20, 18);",
                 "    const rep = function (s, n, v) { return s.replace(\"{n}\", n).replace(\"{v}\", Math.round(v)).replace(\"{moneda}\", moneda); };",
                 "    if (enExp) texto(rep(tx(\"Botin\"), BT.Objetos, BT.Valor) + (BT.SinValor ? tx(\"BotinSinValor\").replace(\"{k}\", BT.SinValor) : \"\"), ox + 40, oy + 20, 16);",
@@ -64523,8 +64902,9 @@
                 "      const pv = CO ? (e.Tienda ? tc(\"Precio\") + \" \" + CO.costeTexto(e.Tienda) : (CO.precioVenta(U.tienda, e) > 0 ? tc(\"TePaga\") + \" \" + CO.precioVenta(U.tienda, e) + \" \" + moneda : tc(\"NoCompra\"))) : \"\";",
                 "      const st = L.armaId(e) ? L.statsArma(e, RO ? RO.modulos(raiz).arma : null) : null;",
                 "    const modTxt = RO ? RO.resumen(def).join(\"  \") : \"\", cmpTxt = RO ? RO.comparar(e, raiz) : \"\";",
+                "      const du = L.dur(e), durTxt = du ? \"\\n\" + tx(\"Durabilidad\").replace(\"{dur}\", Math.ceil(du.dur)).replace(\"{max}\", du.max).replace(\"{pct}\", Math.round(du.frac * 100)).replace(\"{estado}\", g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\").getChild(\"EstadoDur\").getChild(du.estado).getAsString()) : \"\";",
                 "      const stTxt = st ? \"\\n\" + tx(\"StatsArma\").replace(/\\{(\\w+)\\}/g, function (_, k) { return typeof st[k] === \"number\" ? String(Math.round(st[k] * 100) / 100) : \"-\"; }) : \"\";",
-                "      U.tip.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + (def.Descripcion || \"\") + (modTxt ? \"\\n\" + modTxt : \"\") + (cmpTxt ? \"\\n\" + cmpTxt : \"\") + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (pv ? \"\\n\" + pv : \"\"));",
+                "      U.tip.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + (def.Descripcion || \"\") + (modTxt ? \"\\n\" + modTxt : \"\") + (cmpTxt ? \"\\n\" + cmpTxt : \"\") + durTxt + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (pv ? \"\\n\" + pv : \"\"));",
                 "      U.tip.setPosition(Math.min(mx + 18, ox + W - U.tip.getWidth() - 12), Math.min(my + 18, oy + H - U.tip.getHeight() - 12));",
                 "      if (!U.dibTip) { U.dibTip = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U.dibTip.setLayer(\"Interfaz\"); U.dibTip.setZOrder(1009); }",
                 "      const T = U.dibTip; // segundo lienzo por encima de los iconos, solo para el fondo de la ficha",
@@ -64670,7 +65050,17 @@
                 "    A.getChild(\"Uid\").setString(uidActual);",
                 "    A.getChild(\"Cargador\").setNumber(inst ? inst.getChild(\"Estado\").getChild(\"Cargador\").getAsNumber() : 0);",
                 "  } else if (inst) {",
-                "    inst.getChild(\"Estado\").getChild(\"Cargador\").setNumber(A.getChild(\"Cargador\").getAsNumber());",
+                "    const ie = inst.getChild(\"Estado\"), tiros = ie.getChild(\"Cargador\").getAsNumber() - A.getChild(\"Cargador\").getAsNumber();",
+                "    const du = tiros > 0 ? L.dur(inst.toJSObject()) : null; // desgaste por bala gastada: Items.<Id>.Desgaste (fase 62)",
+                "    if (du) ie.getChild(\"Durabilidad\").setNumber(Math.max(0, du.dur - tiros * (du.def.Desgaste || 0)));",
+                "    ie.getChild(\"Cargador\").setNumber(A.getChild(\"Cargador\").getAsNumber());",
+                "  }",
+                "  // Arma inutilizada (durabilidad 0): no dispara. Sis_Armas va despues y dispara con Input.Disparo (Auto) o Input.DisparoSoltar (semi); aviso al apretar",
+                "  const duA = inst ? L.dur(inst.toJSObject()) : null, IA = g.get(\"Input\"), disp = IA.getChild(\"Disparo\");",
+                "  if (duA && duA.dur <= 0) {",
+                "    if (disp.getAsNumber() === 1 && !runtimeScene.lsAvisoRota) L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\").getChild(\"ArmaRota\").getAsString(), 2);",
+                "    runtimeScene.lsAvisoRota = disp.getAsNumber() === 1;",
+                "    disp.setNumber(0); IA.getChild(\"DisparoSoltar\").setNumber(0);",
                 "  }",
                 "  // Stats del arma con sus accesorios (lsInv.statsArma): los eventos leen Expedicion.ArmaActual.Stats.<Campo>.",
                 "  const modsArma = game.lsRobot ? game.lsRobot.modulos(E).arma : null;",
@@ -64679,7 +65069,7 @@
                 "    runtimeScene.lsFirmaArma = firmaArma;",
                 "    const st = L.statsArma(inst ? inst.toJSObject() : null, modsArma);",
                 "    A.getChild(\"Stats\").fromJSObject(st);",
-                "    if (st.CapacidadCargador && A.getChild(\"Cargador\").getAsNumber() > st.CapacidadCargador) A.getChild(\"Cargador\").setNumber(st.CapacidadCargador);",
+                "    if (st.CapacidadCargador && A.getChild(\"Cargador\").getAsNumber() > st.CapacidadCargador) { A.getChild(\"Cargador\").setNumber(st.CapacidadCargador); if (inst) inst.getChild(\"Estado\").getChild(\"Cargador\").setNumber(st.CapacidadCargador); } // no cuenta como disparo",
                 "  }",
                 "  const armasDef = g.get(\"DatosGame\").getChild(\"Armas\");",
                 "  const calibre = nombreArma && armasDef.hasChild(nombreArma) ? armasDef.getChild(nombreArma).getChild(\"Calibre\").getAsString() : \"\";",
@@ -64838,7 +65228,7 @@
                 "        game.lsMapa.log(\"volcar: vivos=\" + JSON.stringify(Object.keys(vivos)) + \" muertos=\" + JSON.stringify(Object.keys(M.getChild(\"Muertos\").toJSObject() || {})));",
                 "        M.getChild(\"Suelo\").fromJSObject(scene.getObjects(\"ItemRecolectable\").filter(function (o) { return o.getVariables().get(\"Recogido\").getAsNumber() === 0; }).map(function (o) {",
                 "          const v = o.getVariables();",
-                "          return { ItemId: v.get(\"ItemId\").getAsString(), Cantidad: v.get(\"Cantidad\").getAsNumber(), Cargador: v.get(\"Cargador\").getAsNumber(), X: o.getX(), Y: o.getY() };",
+                "          return { ItemId: v.get(\"ItemId\").getAsString(), Cantidad: v.get(\"Cantidad\").getAsNumber(), Cargador: v.get(\"Cargador\").getAsNumber(), Durabilidad: v.get(\"Durabilidad\").getAsNumber(), X: o.getX(), Y: o.getY() };",
                 "        }));",
                 "        scene.getObjects(\"ZonaTrigger\").forEach(function (z) {",
                 "          if (z.getVariables().get(\"Disparada\").getAsNumber() === 1) M.getChild(\"Zonas\").getChild(String(z.getVariables().get(\"IDZona\").getAsNumber())).setNumber(1);",
@@ -64865,7 +65255,7 @@
                 "        if (!o) return;",
                 "        o.setPosition(s.X, s.Y); o.setZOrder(4);",
                 "        const v = o.getVariables();",
-                "        v.get(\"ItemId\").setString(s.ItemId); v.get(\"Cantidad\").setNumber(s.Cantidad); v.get(\"Cargador\").setNumber(s.Cargador); v.get(\"Recogido\").setNumber(0);",
+                "        v.get(\"ItemId\").setString(s.ItemId); v.get(\"Cantidad\").setNumber(s.Cantidad); v.get(\"Cargador\").setNumber(s.Cargador); v.get(\"Durabilidad\").setNumber(typeof s.Durabilidad === \"number\" ? s.Durabilidad : -1); v.get(\"Recogido\").setNumber(0);",
                 "      });",
                 "      (M.getChild(\"Cuerpos\").toJSObject() || []).forEach(function (c) { LM.crearCuerpo(runtimeScene, c); });",
                 "      const zonas = M.getChild(\"Zonas\");",
@@ -65150,11 +65540,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 15) return;",
+                "  if (game.lsInv && game.lsInv.version === 16) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 15,",
+                "    version: 16,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -65186,6 +65576,15 @@
                 "    // true si todo lo de la lista cabe (en su sitio) en esa cuadricula",
                 "    cabeEn: function (lista, grid) {",
                 "      return (Array.isArray(lista) ? lista : []).every(function (e) { const t = L.tam(e.ItemId); return e.X + t.w <= grid.w && e.Y + t.h <= grid.h; });",
+                "    },",
+                "    // Durabilidad (fase 62): { dur, max, frac, estado: Bueno|Danado|Critico|Roto, color, def } o null si el objeto no se desgasta (sin DurabilidadMax).",
+                "    dur: function (e) {",
+                "      const d = e && e.ItemId ? L.def(e.ItemId) : null;",
+                "      if (!d || !(d.DurabilidadMax > 0)) return null;",
+                "      const c = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Durabilidad\").toJSObject();",
+                "      const dur = e.Estado && typeof e.Estado.Durabilidad === \"number\" ? Math.max(0, e.Estado.Durabilidad) : d.DurabilidadMax, f = dur / d.DurabilidadMax;",
+                "      const est = dur <= 0 ? \"Roto\" : f <= c.Critico ? \"Critico\" : f <= c.Danado ? \"Danado\" : \"Bueno\";",
+                "      return { dur: dur, max: d.DurabilidadMax, frac: f, estado: est, color: c.Colores[est], def: d };",
                 "    },",
                 "    maxPila: function (d) { return d.Apilable === 1 && d.MaxPila > 0 ? d.MaxPila : 1; },",
                 "    // Instancia nueva (sin colocar). Las armas nacen con el cargador lleno.",
@@ -65961,6 +66360,8 @@
                 "    const nueva = L.nueva(ov.get(\"ItemId\").getAsString(), Math.max(1, ov.get(\"Cantidad\").getAsNumber()));",
                 "    const cargador = ov.get(\"Cargador\").getAsNumber();",
                 "    if (nueva && cargador >= 0) nueva.Estado.Cargador = cargador; // arma tirada antes: conserva su cargador",
+                "    const durS = ov.get(\"Durabilidad\").getAsNumber();",
+                "    if (nueva && durS >= 0) nueva.Estado.Durabilidad = durS; // y su durabilidad (fase 62)",
                 "    const resto = nueva ? L.meter(L.raiz(runtimeScene).getChild(\"Mochila\"), nueva, \"Mochila\") : 0;",
                 "    if (resto > 0) {",
                 "      ov.get(\"Cantidad\").setNumber(resto);",
@@ -66678,9 +67079,9 @@
                     "    const f = D.getChild(\"Fuente\").getAsString(), EN = DG.getChild(\"Enemigos\");",
                     "    const cg = f && EN.hasChild(f) && EN.getChild(f).hasChild(\"Dano\") ? EN.getChild(f).getChild(\"Dano\").toJSObject() : S.DanoPorDefecto;",
                     "    const dano = DP.getAsNumber(), arm = R.armadura(E);",
-                    "    const prot = Math.min(S.ProteccionMax, R.modulos(E).prot + (arm ? arm.def.Proteccion * arm.dur / arm.max : 0));",
+                    "    const pa = arm ? arm.def.Proteccion * Math.max(0, arm.dur) / arm.max : 0, prot = Math.min(S.ProteccionMax, R.modulos(E).prot + pa);",
                     "    const llega = dano * (1 - prot);",
-                    "    if (arm && arm.dur > 0) arm.v.getChild(\"Estado\").getChild(\"Durabilidad\").setNumber(Math.max(0, arm.dur - dano * prot * arm.def.Desgaste));",
+                    "    if (arm && arm.dur > 0) arm.v.getChild(\"Estado\").getChild(\"Durabilidad\").setNumber(Math.max(0, arm.dur - dano * Math.min(pa, prot) * arm.def.Desgaste)); // solo lo que absorbe el chaleco (fase 62)",
                     "    A.setNumber(Math.max(0, A.getAsNumber() - llega));",
                     "    if (llega >= (cg.DanoMin || 0)) {",
                     "      const ce = cg.Estructural;",
@@ -72437,9 +72838,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 6) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 7) {",
                 "    const C = game.lsComercio = {",
-                "      version: 6,",
+                "      version: 7,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -72540,10 +72941,10 @@
                 "        });",
                 "        return out;",
                 "      },",
-                "      // ---------- Reparacion de chalecos (D7, ADR-033): equipado, mochila y alijo; precio = puntos que faltan x Config.Reparacion.CreditosPorPunto ----------",
+                "      // ---------- Reparacion (D7, ADR-033; fase 62: todo lo que tenga DurabilidadMax, armas incluidas): equipado, mochila y alijo; precio = puntos que faltan x Config.Reparacion.CreditosPorPunto ----------",
                 "      reparables: function () {",
-                "        const pf = G().get(\"Perfil\"), R = game.lsRobot, r = [], A = R && R.armadura(pf);",
-                "        if (A && A.dur < A.max) r.push({ nombre: A.def.Nombre, dur: A.dur, max: A.max, poner: function () { A.v.getChild(\"Estado\").getChild(\"Durabilidad\").setNumber(A.max); } });",
+                "        const pf = G().get(\"Perfil\"), r = [], eqv = pf.getChild(\"Equipo\"), eq = eqv.toJSObject() || {};",
+                "        Object.keys(eq).forEach(function (k) { const du = L.dur(eq[k]); if (du && du.dur < du.max) r.push({ nombre: du.def.Nombre, dur: du.dur, max: du.max, poner: function () { eqv.getChild(k).getChild(\"Estado\").getChild(\"Durabilidad\").setNumber(du.max); } }); });",
                 "        [\"Mochila\", \"Alijo\"].forEach(function (k) {",
                 "          const v = pf.getChild(k);",
                 "          (v.toJSObject() || []).forEach(function (e, i) {",

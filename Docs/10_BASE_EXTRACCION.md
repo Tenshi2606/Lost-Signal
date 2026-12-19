@@ -314,3 +314,12 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Se calcula en Sis_Expedicion cada 0,25 s (cada fotograma con el inventario abierto) y al terminar: `Resultado.Botin/BotinValor` (extraer o morir).
 - Inventario: en la expedición, línea «Botín de esta expedición…» arriba a la izquierda; en el Santuario, «Última expedición: extraído con… / perdiste…». Textos en `Textos.Inventario` (+ inglés).
 - Límite conocido: un objeto de pila propio que sueltas y vuelves a coger cuenta como botín (las pilas no tienen identidad). Estado de la run: no toca `Perfil`.
+
+## Fase 62 — Durabilidad y estado del equipo (bloque A, 19-dic-2026)
+
+- **Datos:** `Items.<Id>.DurabilidadMax` + `Desgaste` (opcional; sin `DurabilidadMax` no hay desgaste). Armas: 400/600/200/450/700/300 (Pistola/Rifle/Escopeta/SK9/SB24/SKD9), 1 por bala. Umbrales/colores en `Config.Durabilidad` (Dañado ≤ 50 %, Crítico ≤ 20 %, Roto = 0).
+- **Estado:** `Estado.Durabilidad` en la instancia (falta = llena). Viaja con el objeto entre mochila/equipo/alijo y en el guardado (ya lo conservaba `carga_aplicar`). Suelo: variable `Durabilidad` de `ItemRecolectable` (-1 = sin dato) al tirar, en `Expedicion.Mapas.<Id>.Suelo` y al recoger.
+- **Desgaste:** armas en Sis_Expedicion al bajar el cargador (recargar o recortar el cargador por accesorios no cuenta). Chaleco: solo la parte del daño que absorbe él (antes contaba también la protección de piezas/complementos).
+- **A 0:** el arma no dispara (`Input.Disparo` y `DisparoSoltar` = 0 antes de Sis_Armas, aviso); el chaleco no protege; una pieza/complemento no da nada (`lsRobot.modulos`). No se borra; la Mesa repara todo el equipo (`lsComercio.reparables` v7).
+- **Interfaz:** barra de color en cada objeto con durabilidad y borde rojo si está roto; línea en la ficha; en la expedición Tab abre «Estado del equipo» (panel de lista `equipo` → `lsRobot.filasEquipo`; filas sin botón y borde del color del estado). En el Santuario la vista es la barra + ficha (el panel derecho es el alijo).
+- **Muerte:** sin cambios (se pierde lo llevado).

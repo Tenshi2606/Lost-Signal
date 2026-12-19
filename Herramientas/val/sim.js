@@ -72,7 +72,7 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===15);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===16);
 run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
 run(codeMarked('// Aplica Partida.Carga'),hub);
@@ -735,7 +735,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 27: equipo (4 piezas + 3 complementos + mochila): huecos, modificadores, estados, armas, inventario y carga segura
 { const SAL=SALSTA(), SUP=codeMarked('// Supervivencia en expedicion'), CAR=codeMarked('// Aplica Partida.Carga'); run(SAL,map); const Rb=map.getGame().lsRobot;
   const near=(a,b,m)=>assert(Math.abs(a-b)<1e-9,(m||'')+' '+a+' != '+b);
-  assert.equal(Rb.version,4); const H=Lib.huecos(), d=id=>Lib.def(id);
+  assert.equal(Rb.version,5); const H=Lib.huecos(), d=id=>Lib.def(id);
   assert.deepEqual(Object.keys(H).filter(k=>H[k].Acepta==='pieza'),['Cabeza','Piernas','Torso','Brazos'].sort((a,b)=>Object.keys(H).indexOf(a)-Object.keys(H).indexOf(b)),'4 piezas');
   assert.deepEqual(Object.keys(H).filter(k=>H[k].Acepta==='complemento'),['Acc1','Acc2','Acc3'],'3 complementos'); assert(H.Mochila&&H.Mochila.Acepta==='mochila','mochila aparte');
   assert(Lib.encaja(d('BrazosReforzados'),'Brazos')&&!Lib.encaja(d('BrazosReforzados'),'Torso'),'brazos solo en Brazos');
@@ -847,7 +847,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Perfil').fromJSObject(snap); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); }
 // ---------- Fabricacion (B7 + fase 41): mesa de trabajo con su panel de lista; lista de encargos del NPC ----------
 { const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), cnt=(c,id)=>Lib.contar(PF().getChild(c),e=>e.ItemId===id), CO=hub.getGame().lsComercio;
-  assert.equal(CO.version,6); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm'],'una sola estacion con todas las recetas');
+  assert.equal(CO.version,7); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm'],'una sola estacion con todas las recetas');
   PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(100);
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo');
   const mesa=hub.createObject('MesaTrabajo'); mesa.getVariables().get('Id').setString('Taller'); mesa.setPosition(530,400);
@@ -961,7 +961,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 46 (S1, ADR-030): lsStats reproduce EXACTAMENTE los valores y la velocidad de antes; capas, resumen y proveedores sin ciclos
 { const STA=SALSTA(), pv=hub.getObjects('Player')[0].getVariables(), PE=G('Perfil').getChild('Equipo'), snap=PE.toJSObject(), M=pv.get('Movimiento'), SP=pv.get('Sprint');
   const poner=(k,id)=>PE.getChild(k).fromJSObject(id?Lib.nueva(id,1):Lib.vacio()); let n=0;
-  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,4); assert.equal(St.version,3);
+  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,5); assert.equal(St.version,3);
   // valores de Config.Jugador.Base = los que tenia el Player antes de S1
   assert.deepEqual([M.getChild('VelocidadBase').getAsNumber(),M.getChild('MultiplicadorSigilo').getAsNumber(),SP.getChild('MultiplicadorSprint').getAsNumber(),SP.getChild('StaminaMaxima').getAsNumber(),SP.getChild('StaminaDrenaje').getAsNumber(),SP.getChild('StaminaRegen').getAsNumber(),SP.getChild('RegenDelay').getAsNumber(),SP.getChild('UmbralRecuperacion').getAsNumber()],[160,0.5,1.6,100,0,20,1.2,25],'S1 conserva los valores (B4: correr fuera de combate no gasta: drenaje 0)');
   ['','ChalecoLigero','ChalecoEstandar','ChalecoPesado','ChasisReforzado'].forEach(t=>['','NucleoLigero'].forEach(a=>['','DisipadorImpacto'].forEach(c=>{
@@ -982,7 +982,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   PE.fromJSObject(snap); assert(n===20); }
 // fase 50 (S5): pestanas del almacen, estacion Taller (modulo) y reparacion de chalecos de pago
 { const COM=codeMarked('// Sis_Comercio'), CO=hub.getGame().lsComercio, PF=()=>G('Perfil'), SM=()=>PF().getChild('Santuario').getChild('Modulos'), cr=()=>PF().getChild('Creditos').getAsNumber(), SAL50=SALSTA();
-  assert.equal(CO.version,6); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
+  assert.equal(CO.version,7); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
   // una categoria se abre con su modulo (solo la pestana)
   assert.deepEqual(['Armas','Municion','Medicina','Materiales','General'].map(c=>Lib.catAbierta(c)),[false,false,false,true,true]);
   SM().getChild('Armeria').getChild('Nivel').setNumber(1); assert.equal(Lib.catAbierta('Armas'),true,'Armeria 1 abre Armas'); SM().fromJSObject({});
@@ -1106,7 +1106,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Input').fromJSObject(snapI); mpv.get('Vida').getChild('Actual').setNumber(100); }
 // fase 54 (S7): el panel de lista es comun y sale de datos (Config.UI): un proveedor nuevo funciona sin tocar Sis_Inventario
 { const UIc=G('DatosGame').getChild('Config').getChild('UI'), COM=codeMarked('// Sis_Comercio'), gm=hub.getGame();
-  assert.deepEqual(Object.keys(UIc.getChild('Paneles').toJSObject()).sort(),['expediciones','fabricar','misiones','modulos']); assert.equal(UIc.getChild('Paneles').getChild('expediciones').getChild('Ficha').getAsString(),'ficha');
+  assert.deepEqual(Object.keys(UIc.getChild('Paneles').toJSObject()).sort(),['equipo','expediciones','fabricar','misiones','modulos']); assert.equal(UIc.getChild('Paneles').getChild('expediciones').getChild('Ficha').getAsString(),'ficha');
   let llamadas=0; gm.lsPrueba={ filas:(id)=>{ llamadas++; return [{id:'a'+id,titulo:'Fila de prueba',lineas:['uno','dos'],boton:'Pulsa',ok:true,hacer:()=>'hecho!'}]; } };
   UIc.getChild('Paneles').getChild('prueba').fromJSObject({Lib:'lsPrueba',Filas:'filas',Vacio:'Fabricar.Vacia'});
   hub.lsInvUI.pedir={lista:null,tipo:'',titulo:'Prueba',menu:{tipo:'prueba',id:'X'}}; frame(hub,COM,UI); frame(hub,COM,UI);
@@ -1116,4 +1116,46 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const y0=b.y; U2.sucio=true; UIc.getChild('Lista').getChild('Alto').setNumber(100); frame(hub,COM,UI); frame(hub,COM,UI); const b2=hub.lsInvUI.botones.find(x=>x.fila&&x.fila.id==='aX'); assert.equal(b2.y,y0+16,'Config.UI.Lista.Alto cambia la fila'); UIc.getChild('Lista').getChild('Alto').setNumber(68);
   // tipo desconocido: no se rompe (sin filas)
   gm.lsPrueba=null; U2.sucio=true; frame(hub,COM,UI); inp('Inventario',1); frame(hub,COM,UI); frame(hub,COM,UI); UIc.getChild('Paneles').removeChild('prueba'); }
-console.log('OK simulacion: idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
+// fase 62 (bloque A): durabilidad opcional, desgaste de armas y chalecos, rotos sin efecto, suelo, reparacion y panel de estado del equipo
+{ const SUP=codeMarked('// Supervivencia en expedicion'), SAL=SALSTA(), Rb=map.getGame().lsRobot, EQv=G('Expedicion').getChild('Equipo'), IT=G('DatosGame').getChild('Items'), pv=map.getObjects('Player')[0].getVariables();
+  const snapE=G('Expedicion').toJSObject(), snapP=G('Perfil').toJSObject(), old=Math.random, vida=()=>pv.get('Vida').getChild('Actual').getAsNumber();
+  const con=(id,d)=>Object.assign(Lib.nueva(id,1),d===undefined?{}:{Estado:Object.assign(Lib.nueva(id,1).Estado||{},{Durabilidad:d})});
+  // umbrales de datos
+  assert.equal(Lib.dur(Lib.nueva('Chatarra',1)),null,'sin DurabilidadMax no hay durabilidad'); assert.equal(Lib.dur(con('ChalecoEstandar')).estado,'Bueno','sin dato = llena');
+  assert.deepEqual(['ChalecoEstandar',51,50,20,0].slice(1).map(d=>Lib.dur(con('ChalecoEstandar',d)).estado),['Bueno','Danado','Critico','Roto']);
+  assert.equal(Lib.dur(con('ChalecoEstandar',0)).color,G('DatosGame').getChild('Config').getChild('Durabilidad').getChild('Colores').getChild('Roto').getAsString());
+  // pieza rota: no da nada
+  ['Cabeza','Brazos','Torso','Piernas','Acc1','Acc2','Acc3'].forEach(k=>EQv.getChild(k).fromJSObject(Lib.vacio()));
+  IT.getChild('BrazosReforzados').getChild('DurabilidadMax').setNumber(50); EQv.getChild('Brazos').fromJSObject(con('BrazosReforzados',10));
+  assert.equal(Rb.modulos(G('Expedicion')).bonus,15,'pieza con durabilidad: da su bonus'); EQv.getChild('Brazos').fromJSObject(con('BrazosReforzados',0));
+  assert.deepEqual([Rb.modulos(G('Expedicion')).bonus,Rb.modulos(G('Expedicion')).prot],[0,0],'pieza rota: sin efecto'); IT.getChild('BrazosReforzados').removeChild('DurabilidadMax'); EQv.getChild('Brazos').fromJSObject(Lib.vacio());
+  // chaleco: solo se desgasta por lo que absorbe el (no por la proteccion de los complementos)
+  const golpe=d=>{ Math.random=()=>0.99; pv.get('Dano').getChild('Pendiente').setNumber(d); pv.get('Dano').getChild('Fuente').setString(''); run(SAL,map); run(SUP,map); Math.random=old; run(SAL,map); };
+  G('Expedicion').getChild('Robot').fromJSObject({Actual:-1,Estructural:0,Estados:{}}); EQv.getChild('Torso').fromJSObject(con('ChalecoEstandar',100)); EQv.getChild('Acc1').fromJSObject(con('DisipadorImpacto')); run(SAL,map);
+  let v0=vida(); golpe(20); assert.equal(Math.round((v0-vida())*100)/100,20*(1-0.35),'protege chaleco + complemento'); assert.equal(E().Equipo.Torso.Estado.Durabilidad,97,'desgaste = 20 x 0,3 (lo del chaleco) x 0,5');
+  EQv.getChild('Acc1').fromJSObject(Lib.vacio()); EQv.getChild('Torso').fromJSObject(con('ChalecoEstandar',0)); run(SAL,map); v0=vida(); golpe(20); assert.equal(v0-vida(),20,'chaleco roto: no protege'); assert.equal(E().Equipo.Torso.Estado.Durabilidad,0,'no baja de 0 ni desaparece');
+  EQv.getChild('Torso').fromJSObject(Lib.vacio());
+  // arma: se desgasta por bala gastada (Items.<Id>.Desgaste), rota no dispara; recargar no desgasta
+  const AA=G('Expedicion').getChild('ArmaActual'), sl=map.getObjects('Player')[0].getVariables().get('Armas').getChild('Slots'), pis=con('Arma_Pistola');
+  EQv.getChild('Arma1').fromJSObject(pis); sl.getChild('ArmaActual').setNumber(1); frame(map,EXP); const du=()=>Lib.dur(EQv.getChild('Arma1').toJSObject()).dur;
+  assert.equal(AA.getChild('Uid').getAsString(),pis.uid); assert.equal(du(),400);
+  AA.getChild('Cargador').setNumber(AA.getChild('Cargador').getAsNumber()-3); frame(map,EXP); assert.equal(du(),397,'3 balas = 3 de desgaste');
+  AA.getChild('Cargador').setNumber(12); frame(map,EXP); assert.equal(du(),397,'recargar no desgasta');
+  EQv.getChild('Arma1').getChild('Estado').getChild('Durabilidad').setNumber(0); map.lsAviso=null; inp('Disparo',1); inp('DisparoSoltar',1); run(EXP,map);
+  assert.deepEqual([G('Input').getChild('Disparo').getAsNumber(),G('Input').getChild('DisparoSoltar').getAsNumber()],[0,0],'arma rota: no dispara (auto ni semi)'); assert(/inutilizada/.test(map.lsAviso.texto),'aviso'); inp('Disparo',0);
+  // panel "Estado del equipo" (Tab en la expedicion): filas reales, rota en rojo, sin botones
+  G('Expedicion').getChild('Estado').setString('EnCurso'); inp('Inventario',1); frame(map,UI); frame(map,UI); const U=map.lsInvUI; assert(U.abierto && U.menu.tipo==='equipo','Tab abre el estado del equipo');
+  const fs=Rb.filasEquipo('Expedicion'); assert.equal(fs[0].titulo,'Arma 1: Pistola'); assert(/Durabilidad 0\/400 \(0%\) · INUTILIZADO/.test(fs[0].lineas[0]),fs[0].lineas[0]); assert.equal(fs[0].color,'200;40;40');
+  assert(fs.some(f=>f.id==='Mochila'&&/Capacidad/.test(f.lineas[0]+f.lineas[1])),'capacidad de mochila'); assert.equal(U.botones.filter(b=>b.fila).length,0,'sin botones');
+  assert(map.getObjects('UI_Inv_Texto').some(t=>/Arma 1: Pistola/.test(t.text)),'se dibuja');
+  inp('Inventario',1); frame(map,UI); assert(!U.abierto); frame(map,UI);
+  // suelo: recoger conserva la durabilidad
+  const pl=map.getObjects('Player')[0]; map.getObjects('ItemRecolectable').forEach(o=>o.deleteFromScene()); const it=map.createObject('ItemRecolectable'); it.setPosition(pl.x+10,pl.y);
+  assert.equal(it.getVariables().get('Durabilidad').getAsNumber(),-1,'por defecto sin dato'); it.getVariables().get('ItemId').setString('Arma_Rifle'); it.getVariables().get('Durabilidad').setNumber(123);
+  G('Expedicion').getChild('Mochila').fromJSObject([]); inp('TocarX',it.getCenterXInScene()); inp('TocarY',it.getCenterYInScene()); inp('Tocar',1); frame(map,CONT); inp('Tocar',0);
+  const rif=G('Expedicion').getChild('Mochila').toJSObject().find(e=>e.ItemId==='Arma_Rifle'); assert(rif && rif.Estado.Durabilidad===123,'recogido con su durabilidad');
+  // reparacion: el arma equipada tambien
+  G('Perfil').getChild('Equipo').getChild('Arma1').fromJSObject(con('Arma_Pistola',100)); const rp=hub.getGame().lsComercio.reparables(); const x=rp.find(r=>r.nombre==='Pistola'); assert(x && x.dur===100 && x.max===400,'arma equipada reparable');
+  x.poner(); assert.equal(G('Perfil').getChild('Equipo').getChild('Arma1').getChild('Estado').getChild('Durabilidad').getAsNumber(),400);
+  G('Expedicion').fromJSObject(snapE); G('Perfil').fromJSObject(snapP); run(SAL,map); }
+console.log('OK simulacion: durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
