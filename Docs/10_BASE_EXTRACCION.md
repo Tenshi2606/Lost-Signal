@@ -354,3 +354,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Al terminar (`terminar()` de Sis_Expedicion): `Resultado` suma `Unidades` (lo que vuelve o se pierde), `Inicio/InicioValor`, `Duracion`, `Mapas` (visitados), `Kills` (`Stats.Kills`), `Jefes` (`Muertos` con Id `Jefe_*`), `Cajas` (`Buscado`), `Misiones` (con progreso en la run, foto antes de consolidar) y `Listas` (completas tras extraer). `Botin` (fase 61) = lo nuevo.
 - Panel de lista `resumen` (`lsExpediciones.filasResumen`): Sis_Comercio lo pide al volver si `Config.Expediciones.Resumen = 1` y `Resultado.Visto` != 1. Continuar = `@cerrar`.
 - No se muestran: recompensas (no se cobran al extraer), cuerpos saqueados (no se registra por separado), créditos (no cambian en la run).
+
+## Fase 67 (bloque F): textos largos
+
+- Raíz: Sis_Inventario dibujaba textos sin ancho y los recortaba por número de letras (62/70), con alturas fijas (18 px). Los botones de 128 px no tenían límite; fichaNPC repartía el texto a mano.
+- Patrón único: `texto(s, x, y, tam, ancho, alto)` usa `setWrapping/setWrappingWidth` (Text de gdjs) y, si se pasa de `alto`, quita palabras del final y pone "...". `apila(lineas, ...)` coloca por altura real hasta `yMax`.
+- Usado en filas (deja 164 px al botón), botones (centrado, 2 líneas), ficha (título, junto a la imagen, líneas), ayuda inferior, lista vacía, nombre corto en la cuadrícula y ficha flotante (`Config.UI.Texto.AnchoTip` 320, alto adaptable).
+- Sin scroll: las listas ya paginan; la ficha corta con "...". HUD (barra, uso rápido, avisos) sin cambios.

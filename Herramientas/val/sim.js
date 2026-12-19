@@ -25,9 +25,10 @@ class Obj{ constructor(name){ this.name=name; this.vars=container((objDefs[name]
   getVariables(){return this.vars} setLayer(l){this.layer=l} setZOrder(z){this.z=z} getZOrder(){return this.z||0}
   setPosition(x,y){this.x=x;this.y=y} getX(){return this.x} getY(){return this.y}
   getCenterXInScene(){return this.x} getCenterYInScene(){return this.y}
-  setText(t){this.text=t} setCharacterSize(){} hide(b){this.hidden=!!b} isHidden(){return this.hidden} setOpacity(){}
+  setText(t){this.text=t} setCharacterSize(n){this.tam=n} setWrapping(b){this.wrap=!!b} setWrappingWidth(w){this.ww=Math.max(1,w)} setTextAlignment(a){this.align=a} hide(b){this.hidden=!!b} isHidden(){return this.hidden} setOpacity(){}
   setAnimationName(a){ if(this.name==='UI_Inv_Icono') assert(objDefs.UI_Inv_Icono.animations.some(x=>x.name===a),'anim '+a); this.anim=a}
-  setScale(s){this.s=s} getWidth(){return this.name==='UI_Inv_Texto'?this.text.length*7:(/^(Skorn|Vastago)/.test(this.name)?32:64)*this.s} getHeight(){return this.name==='UI_Inv_Texto'?14:32*this.s}
+  setScale(s){this.s=s} lineasTxt(){ const n=Math.max(1,Math.floor((this.ww||1)/7)), out=[]; String(this.text).split('\n').forEach(par=>{ let l=''; par.split(' ').forEach(w=>{ if(l&&(l+' '+w).length>n){ out.push(l); l=w; } else l=l?l+' '+w:w; }); out.push(l); }); return out; }
+  getWidth(){return this.name==='UI_Inv_Texto'?(this.wrap?Math.max(...this.lineasTxt().map(l=>l.length))*7:this.text.length*7):(/^(Skorn|Vastago)/.test(this.name)?32:64)*this.s} getHeight(){return this.name==='UI_Inv_Texto'?(this.wrap?this.lineasTxt().length*14:14):32*this.s}
   deleteFromScene(){ if(this.dead) return; this.dead=true; const a=this.sc&&this.sc.objs[this.name]; if(a){const i=a.indexOf(this); if(i>=0) a.splice(i,1);} } getName(){return this.name} setX(x){this.x=x} setY(y){this.y=y} getBehavior(n){ return n==='Pathfinding'?(this.pf=this.pf||{v:0,dest:null,n:0,setMaxSpeed(v){this.v=v},getCellWidth(){return 16},getCellHeight(){return 16},getGridOffsetX(){return 0},getGridOffsetY(){return 0},getExtraBorder(){return 0},moveTo(sc,x,y){this.dest=[x,y];this.n++},pathFound(){return true},getSpeed(){return this.sp||0},destinationReached(){return !this.dest},getMovementAngle(){return 0}}):null }
   flipX(b){this.flip=b} isFlippedX(){return !!this.flip} getAnimationName(){return this.anim} drawTorus(){this.torus=(this.torus||0)+1} drawLineV2(){} setColor(c){this.color=c} getDrawableX(){return this.x-16*this.s} getDrawableY(){return this.y-18*this.s} getHitBoxesAround(l,t,r,b){return (this.muro&&r>=this.muro[0]&&l<=this.muro[1])?[{}]:[]} isCollidingWithPoint(x,y){return !!(this.muro&&x>=this.muro[0]&&x<=this.muro[1])}
   beginFillPath(){} drawPathLineTo(){} endFillPath(){} drawCircle(){}
@@ -852,7 +853,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Perfil').fromJSObject(snap); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); }
 // ---------- Fabricacion (B7 + fase 41): mesa de trabajo con su panel de lista; lista de encargos del NPC ----------
 { const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), cnt=(c,id)=>Lib.contar(PF().getChild(c),e=>e.ItemId===id), CO=hub.getGame().lsComercio;
-  assert.equal(CO.version,9); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm'],'una sola estacion con todas las recetas');
+  assert.equal(CO.version,10); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm'],'una sola estacion con todas las recetas');
   PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(100);
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo');
   const mesa=hub.createObject('MesaTrabajo'); mesa.getVariables().get('Id').setString('Taller'); mesa.setPosition(530,400);
@@ -987,7 +988,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   PE.fromJSObject(snap); assert(n===20); }
 // fase 50 (S5): pestanas del almacen, estacion Taller (modulo) y reparacion de chalecos de pago
 { const COM=codeMarked('// Sis_Comercio'), CO=hub.getGame().lsComercio, PF=()=>G('Perfil'), SM=()=>PF().getChild('Santuario').getChild('Modulos'), cr=()=>PF().getChild('Creditos').getAsNumber(), SAL50=SALSTA();
-  assert.equal(CO.version,9); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
+  assert.equal(CO.version,10); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
   // una categoria se abre con su modulo (solo la pestana)
   assert.deepEqual(['Armas','Municion','Medicina','Materiales','General'].map(c=>Lib.catAbierta(c)),[false,false,false,true,true]);
   SM().getChild('Armeria').getChild('Nivel').setNumber(1); assert.equal(Lib.catAbierta('Armas'),true,'Armeria 1 abre Armas'); SM().fromJSObject({});
@@ -1269,4 +1270,24 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   assert.deepEqual([R.Tipo,R.Inicio,R.Botin,R.Unidades,R.Kills,R.Jefes,R.Misiones,R.Listas],['Muerto',2,0,2,0,0,1,0],'muerte: '+JSON.stringify(R));
   const f2=X.filasResumen(); assert(/Perdido: 2/.test(f2.find(f=>f.id==='objetos').titulo) && /perdido en 1/.test(f2.find(f=>f.id==='misiones').lineas[0]),'muerte: perdidas');
   CH.setNumber(ch0); PFv.fromJSObject(snapP); EG.fromJSObject(snapE); RES0().setNumber(0); }
-console.log('OK simulacion: resumen de expedicion, saqueo contextual y recogida, dialogo de NPC, salud persistente y medico, durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
+// fase 67 (bloque F): textos largos envueltos y cortados con "…" dentro de su caja (filas, botones, ficha, ficha flotante), sin reducir la letra
+{ const UIc=G('DatosGame').getChild('Config').getChild('UI'), COM=codeMarked('// Sis_Comercio'), gm=hub.getGame(), largo=n=>Array.from({length:n},(_,i)=>'palabra'+i).join(' ');
+  gm.lsPrueba={ filas:()=>[{id:'a',titulo:largo(30),lineas:[largo(40),largo(40)],boton:'Te faltan muchísimos créditos',ok:true,hacer:()=>''},{id:'b',titulo:'Corta',lineas:['uno',''],ok:false}],
+    ficha:()=>({titulo:largo(20),lado:[largo(60)],lineas:[largo(80),largo(80)],imagen:'',sinImagen:'-'}) };
+  UIc.getChild('Paneles').getChild('prueba').fromJSObject({Lib:'lsPrueba',Filas:'filas',Vacio:'Fabricar.Vacia',Ficha:'ficha'});
+  if(hub.lsInvUI&&hub.lsInvUI.abierto){ inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); }
+  hub.lsInvUI.pedir={lista:null,tipo:'',titulo:'Prueba',menu:{tipo:'prueba',id:'X'}}; frame(hub,COM,UI); frame(hub,COM,UI);
+  const U=hub.lsInvUI, T=()=>U.objs.filter(o=>o.name==='UI_Inv_Texto'&&!o.dead), b=U.botones.find(x=>x.fila&&x.fila.id==='a'); assert(U.abierto&&b);
+  const dentro=(o,x0,y0,x1,y1)=>o.x>=x0-1&&o.y>=y0-1&&o.x+o.getWidth()<=x1+1&&o.y+o.getHeight()<=y1+1;
+  const fila=T().filter(o=>/palabra/.test(o.text)&&o.y>=b.y+b.h/2-34&&o.y<b.y+b.h/2+34&&o.x<b.x); assert(fila.length>=2,'textos de la fila');
+  fila.forEach(o=>assert(dentro(o,b.x-1000,b.y+b.h/2-34,b.x,b.y+b.h/2+34),'fila: no pisa el boton ni sale de la fila: '+o.text.slice(0,30)+' '+o.x+','+o.y+' '+o.getWidth()+'x'+o.getHeight()));
+  assert(fila.some(o=>/\.\.\.$/.test(o.text)),'lo que no cabe acaba en ...'); assert(fila.every(o=>o.tam>=12),'no se reduce la letra');
+  const bt=T().find(o=>/créditos|Te faltan/.test(o.text)); assert(bt&&bt.align==='center'&&dentro(bt,b.x,b.y,b.x+b.w,b.y+b.h),'texto del boton dentro del boton');
+  const fi=T().filter(o=>/palabra/.test(o.text)&&o.y>b.y+b.h+20); assert(fi.length>=3,'ficha con textos');
+  assert(fi.every(o=>o.wrap),'ficha envuelta'); assert(fi.some(o=>o.lineasTxt().length>1),'varias lineas');
+  // sin solaparse: cada texto de la ficha empieza debajo del anterior de su columna
+  const col=fi.filter(o=>o.x===Math.min(...fi.map(q=>q.x))).sort((a,b2)=>a.y-b2.y); for(let i=1;i<col.length;i++) assert(col[i].y>=col[i-1].y+col[i-1].getHeight(),'ficha: sin solapes');
+  // ficha flotante: ancho fijo por datos, alto adaptable
+  assert(U.tip.wrap && U.tip.ww===UIc.getChild('Texto').getChild('AnchoTip').getAsNumber(),'tooltip envuelto a Config.UI.Texto.AnchoTip');
+  inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); frame(hub,COM,UI); gm.lsPrueba=null; UIc.getChild('Paneles').removeChild('prueba'); }
+console.log('OK simulacion: textos largos, resumen de expedicion, saqueo contextual y recogida, dialogo de NPC, salud persistente y medico, durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
