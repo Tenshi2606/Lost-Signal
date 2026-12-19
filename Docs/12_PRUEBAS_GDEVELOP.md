@@ -194,3 +194,10 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Dos Espacios seguidos | El segundo espera la recuperación (0,6 s) |
 | Entrar en combate (enemigo te persigue o te hiere) y salir | Con `CosteCorrerFuera = 0` correr no gasta fuera de combate |
 | Botón táctil ROLL | Rueda (activar táctil en Opciones) |
+
+## Fase 54 (S7): panel de lista por datos
+| Prueba | Esperado |
+|---|---|
+| Abrir mesa, Ingeniero, encargos y expediciones | Se ven igual que antes, con su lista y sus botones |
+| Lista vacía (mesa sin recetas, sin encargos) | Texto de lista vacía |
+| Cambiar `Config.UI.Lista.Alto` en el editor | Las filas cambian de alto |

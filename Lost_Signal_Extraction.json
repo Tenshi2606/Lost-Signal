@@ -16673,6 +16673,182 @@
               "persistentUuid": "2b627648-5a92-4dd8-b7ea-89b9b05ed89c"
             },
             {
+              "name": "UI",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Lista",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 470,
+                      "persistentUuid": "2eecfcb9-0ddc-42ad-a4b6-f1207457d97d"
+                    },
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 68,
+                      "persistentUuid": "9966a6b6-22ce-459e-b2c3-8f2502bc4fc4"
+                    },
+                    {
+                      "name": "Separacion",
+                      "type": "number",
+                      "value": 6,
+                      "persistentUuid": "f1f10677-5cf9-4759-b32f-78e624a37926"
+                    },
+                    {
+                      "name": "Fondo",
+                      "type": "string",
+                      "value": "16;16;20",
+                      "persistentUuid": "14cdd301-eb6c-41de-ae47-236ebf634f76"
+                    },
+                    {
+                      "name": "Opacidad",
+                      "type": "number",
+                      "value": 225,
+                      "persistentUuid": "b209e74f-0799-4625-9510-00a91555fc9a"
+                    },
+                    {
+                      "name": "Borde",
+                      "type": "string",
+                      "value": "90;90;100",
+                      "persistentUuid": "df46c0a0-a2fe-4012-bb5f-adea2806770d"
+                    },
+                    {
+                      "name": "FondoFila",
+                      "type": "string",
+                      "value": "34;34;40",
+                      "persistentUuid": "68e3aa77-40af-4529-8578-1e98bdc08397"
+                    },
+                    {
+                      "name": "BordeFila",
+                      "type": "string",
+                      "value": "60;60;70",
+                      "persistentUuid": "b1e9be59-632e-430e-8a21-9a7039d89593"
+                    }
+                  ],
+                  "persistentUuid": "0592688b-bd67-4a3f-be52-42174bed4302"
+                },
+                {
+                  "name": "Paneles",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "fabricar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsComercio",
+                          "persistentUuid": "472321d7-7e5e-4a84-9e25-541625767307"
+                        },
+                        {
+                          "name": "Filas",
+                          "type": "string",
+                          "value": "filasMesa",
+                          "persistentUuid": "7d193236-ca43-49a4-91e4-32d26a0f6628"
+                        },
+                        {
+                          "name": "Vacio",
+                          "type": "string",
+                          "value": "Fabricar.Vacia",
+                          "persistentUuid": "7bff1ec9-b7e8-4901-9609-08ab85cec178"
+                        }
+                      ],
+                      "persistentUuid": "9439705d-f072-45e2-b307-55df31d2ed48"
+                    },
+                    {
+                      "name": "modulos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsModulos",
+                          "persistentUuid": "b07fae13-eb78-44b4-a4f3-52b8e0e4c64d"
+                        },
+                        {
+                          "name": "Filas",
+                          "type": "string",
+                          "value": "filas",
+                          "persistentUuid": "68ddd31b-5bbe-4c78-a327-5c3dd035d4d8"
+                        },
+                        {
+                          "name": "Vacio",
+                          "type": "string",
+                          "value": "Misiones.SinEncargos",
+                          "persistentUuid": "cccc256c-e942-4492-8bc5-8184c60b6527"
+                        }
+                      ],
+                      "persistentUuid": "94fd11b1-3e7a-4940-9d9f-532cfa5d00d7"
+                    },
+                    {
+                      "name": "misiones",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsMisiones",
+                          "persistentUuid": "093530e7-d560-49d6-9127-af8647b11087"
+                        },
+                        {
+                          "name": "Filas",
+                          "type": "string",
+                          "value": "filas",
+                          "persistentUuid": "ab952279-5279-4947-bc22-1eefff2b0053"
+                        },
+                        {
+                          "name": "Vacio",
+                          "type": "string",
+                          "value": "Misiones.SinEncargos",
+                          "persistentUuid": "7d4e9b10-bd17-4141-ae0b-1b60547b87fd"
+                        }
+                      ],
+                      "persistentUuid": "589f7c00-3d2a-41a9-af71-e89369eb823b"
+                    },
+                    {
+                      "name": "expediciones",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsExpediciones",
+                          "persistentUuid": "be64ec31-2987-461b-9cf9-c99e0703bcc5"
+                        },
+                        {
+                          "name": "Filas",
+                          "type": "string",
+                          "value": "filas",
+                          "persistentUuid": "ae53405c-5891-4254-a92f-8a87b621c17e"
+                        },
+                        {
+                          "name": "Vacio",
+                          "type": "string",
+                          "value": "Misiones.SinEncargos",
+                          "persistentUuid": "32561f45-e26c-47bf-9125-01e88d3cf0e4"
+                        }
+                      ],
+                      "persistentUuid": "d77ab127-7cbd-4e82-82f2-490f857bfb4b"
+                    }
+                  ],
+                  "persistentUuid": "af70794f-0b2e-4542-b181-ad2e6a1ac689"
+                }
+              ],
+              "persistentUuid": "5be9f711-2a32-4ccb-9295-b2d124a2c291"
+            },
+            {
               "folded": true,
               "name": "FeedbackArma",
               "persistentUuid": "0b7b7747-24ee-4dda-8faa-f9af55fb4b8b",
@@ -63516,10 +63692,12 @@
                 "  const CO = U.tienda ? game.lsComercio : null;",
                 "  const TC = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Comercio\");",
                 "  const tc = function (k) { return TC.getChild(k).getAsString(); };",
-                "  const MN = U.menu ? (U.menu.tipo === \"fabricar\" ? game.lsComercio : U.menu.tipo === \"modulos\" ? game.lsModulos : U.menu.tipo === \"expediciones\" ? game.lsExpediciones : game.lsMisiones) : null;",
-                "  const filas = MN ? (U.menu.tipo === \"fabricar\" ? MN.filasMesa(U.menu.id) : MN.filas(U.menu.id)) : null;",
+                "  // Panel de lista dirigido por datos (Config.UI): quien da las filas de cada tipo sale de Config.UI.Paneles.<tipo> {Lib, Filas, Vacio}",
+                "  const UIc = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"UI\"), PNL = U.menu && UIc.getChild(\"Paneles\").hasChild(U.menu.tipo) ? UIc.getChild(\"Paneles\").getChild(U.menu.tipo).toJSObject() : null;",
+                "  const MN = PNL ? game[PNL.Lib] : null;",
+                "  const filas = MN && typeof MN[PNL.Filas] === \"function\" ? MN[PNL.Filas](U.menu.id) : null;",
                 "  const TF = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Fabricar\");",
-                "  const LP = { w: 470, h: 68, gap: 6 }; // panel de lista: filas grandes (raton y dedo)",
+                "  const TL = UIc.getChild(\"Lista\").toJSObject(), LP = { w: TL.Ancho, h: TL.Alto, gap: TL.Separacion }; // panel de lista: filas grandes (raton y dedo)",
                 "  LP.x = ox + W - 40 - LP.w; LP.y = oy + 70; LP.n = Math.max(1, Math.floor((H - 70 - 150) / (LP.h + LP.gap)));",
                 "  if (filas) U.pag = Math.max(0, Math.min(U.pag || 0, Math.ceil(filas.length / LP.n) - 1));",
                 "  const visibles = filas ? filas.slice(U.pag * LP.n, U.pag * LP.n + LP.n) : [];",
@@ -63748,8 +63926,8 @@
                 "  });",
                 "  U.pest.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
                 "  if (filas) {",
-                "    rect(LP.x - 6, LP.y - 6, LP.w + 12, LP.n * (LP.h + LP.gap) + 4, \"16;16;20\", 225, \"90;90;100\");",
-                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); rect(LP.x, y, LP.w, LP.h, \"34;34;40\", 255, \"60;60;70\"); });",
+                "    rect(LP.x - 6, LP.y - 6, LP.w + 12, LP.n * (LP.h + LP.gap) + 4, TL.Fondo, TL.Opacidad, TL.Borde);",
+                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); rect(LP.x, y, LP.w, LP.h, TL.FondoFila, 255, TL.BordeFila); });",
                 "    U.botones.forEach(function (k) { const sobre = dentro(k, k.w, k.h); rect(k.x, k.y, k.w, k.h, k.ok ? (sobre ? \"80;190;100\" : \"50;140;70\") : \"60;60;66\", 255, sobre ? \"255;255;255\" : \"20;20;20\"); });",
                 "  }",
                 "  if (robot) {",
@@ -63814,7 +63992,7 @@
                 "    }",
                 "    if (filas) {",
                 "      texto(U.otroTitulo || \"\", LP.x, LP.y - 34, 16);",
-                "      if (!filas.length) texto(U.menu.tipo === \"fabricar\" ? TF.getChild(\"Vacia\").getAsString() : g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Misiones\").getChild(\"SinEncargos\").getAsString(), LP.x + 10, LP.y + 10, 14);",
+                "      if (!filas.length) { const vc = String(PNL.Vacio).split(\".\"); texto(g.get(\"DatosGame\").getChild(\"Textos\").getChild(vc[0]).getChild(vc[1]).getAsString(), LP.x + 10, LP.y + 10, 14); }",
                 "      visibles.forEach(function (f, i) {",
                 "        const y = LP.y + i * (LP.h + LP.gap);",
                 "        texto(f.titulo, LP.x + 10, y + 6, 15);",
