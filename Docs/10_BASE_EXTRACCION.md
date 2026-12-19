@@ -307,3 +307,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Ficha** (`lsExpediciones.ficha(id)`, v2): nombre y peligro, desde dónde se llega, requisitos (con «cumplido»), enemigos con cantidad (+ zonas), jefes con probabilidad, botín característico (objetos con más peso en las `TablasLoot` de sus cajas, ponderado por número de cajas), extracciones con tiempo y portales. Imagen = `Mapas.<Id>.Imagen` (animación de `UI_Inv_Icono`); vacía = recuadro «Sin vista previa». Hoy ningún mapa tiene imagen.
 - **Panel de lista (genérico):** `Config.UI.Paneles.<tipo>.Ficha` = función de la librería. Clic en una fila la elige (`U.menu.sel`, borde blanco) y la ficha se pinta debajo de la lista en el mismo fotograma. Arreglado de paso: dibujar con `U.menu` nulo cuando una fila cierra el panel.
 - `val/datos.py`: `Salidas` no vacío y existente; aviso si un mapa no se alcanza; `Imagen` texto.
+
+## Fase 61 (19-dic-2026, B6): botín de la expedición
+- **Antes:** solo `Expedicion.Resultado {Objetos, Valor}` al terminar, que cuenta todo lo que llevas (también lo que saliste llevando).
+- **Ahora:** `Expedicion.Botin {Objetos, Valor, SinValor}` y `Expedicion.BotinBase {Pilas, Unicos}` (lo que llevabas al salir, fijado al iniciar la expedición; los portales no lo reinician). Objetos de pila 1 por `uid` (lo tuyo nunca cuenta, aunque lo sueltes y lo recojas); pilas por `ItemId` con base = mínimo visto (gastar munición propia y recoger más cuenta lo recogido). Soltar o devolver descuenta. Valor solo con `Items.<Id>.Valor > 0`; el resto se cuenta aparte (`SinValor`), sin inventar precios.
+- Se calcula en Sis_Expedicion cada 0,25 s (cada fotograma con el inventario abierto) y al terminar: `Resultado.Botin/BotinValor` (extraer o morir).
+- Inventario: en la expedición, línea «Botín de esta expedición…» arriba a la izquierda; en el Santuario, «Última expedición: extraído con… / perdiste…». Textos en `Textos.Inventario` (+ inglés).
+- Límite conocido: un objeto de pila propio que sueltas y vuelves a coger cuenta como botín (las pilas no tienen identidad). Estado de la run: no toca `Perfil`.

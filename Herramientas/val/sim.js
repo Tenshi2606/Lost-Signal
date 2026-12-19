@@ -657,6 +657,24 @@ assert(P().Mochila.some(e=>e.ItemId==='Arma_Pistola'),'mochila vuelve al perfil'
   G('Expedicion').getChild('Estado').setString('EnCurso'); G('Expedicion').getChild('Misiones').getChild('Mis_Test').getChild('0').setNumber(1); map.svars.get('EstadosGame').getChild('Muerte').setNumber(1); frame(map,EXP,CONT,UI);
   assert.equal(E().Resultado.Tipo,'Muerto'); assert.deepEqual(P().Misiones.Activas.Mis_Test.Progreso,{0:1,1:1,2:1},'morir descarta'); map.svars.get('EstadosGame').getChild('Muerte').setNumber(0);
   G('DatosGame').getChild('Misiones').fromJSObject(Object.fromEntries(Object.entries(G('DatosGame').getChild('Misiones').toJSObject()).filter(([k])=>k!=='Mis_Test'))); G('Perfil').getChild('Misiones').fromJSObject({Activas:{},Hechas:{}}); }
+// fase 61 (B6): botin de la expedicion = lo que entra durante la run (no lo que llevabas), sin precios inventados, se reinicia al empezar
+{ const sc=mkScene('Mapa_Mina'); sc.game.lsInv=Lib; const PFv=G('Perfil'), snapP=PFv.toJSObject(), CH=G('Partida').getChild('Sistema').getChild('CargaHecha'), ch0=CH.getAsNumber(), EG=G('Expedicion');
+  CH.setNumber(1); PFv.getChild('Mochila').fromJSObject([]); Lib.meter(PFv.getChild('Mochila'),Lib.nueva('Municion_9mm',30),'Mochila'); Lib.meter(PFv.getChild('Mochila'),Lib.nueva('ChalecoLigero',1),'Mochila');
+  EG.getChild('Estado').setString(''); EG.getChild('Botin').fromJSObject({Objetos:9,Valor:9,SinValor:9}); run(EXP,sc);
+  const B=()=>EG.getChild('Botin').toJSObject(), EM=EG.getChild('Mochila'), tick=()=>{ sc.lsBotinT=0; run(EXP,sc); }, val=id=>Lib.def(id).Valor;
+  assert.deepEqual(B(),{Objetos:0,Valor:0,SinValor:0},'B6: al salir el contador empieza en 0 y lo que llevas no cuenta');
+  const own=EM.toJSObject().find(e=>e.ItemId==='ChalecoLigero'); Lib.quitar(EM,e=>e.uid===own.uid,1); tick(); assert.equal(B().Objetos,0,'soltar lo tuyo no cuenta');
+  EM.fromJSObject(EM.toJSObject().concat([own])); tick(); assert.equal(B().Objetos,0,'recuperar lo tuyo (mismo uid) no es botin');
+  Lib.quitar(EM,Lib.esMunicion(Lib.def('Municion_9mm').Calibre),10); tick(); assert.equal(B().Objetos,0,'gastar municion no cuenta');
+  Lib.meter(EM,Lib.nueva('Municion_9mm',15),'Mochila'); tick(); assert.equal(B().Objetos,15,'recoger 15 tras gastar 10 = 15 de botin');
+  Lib.meter(EM,Lib.nueva('ChalecoLigero',1),'Mochila'); tick(); assert.equal(B().Objetos,16,'un chaleco recogido');
+  const vEsp=15*(val('Municion_9mm')||0)+(val('ChalecoLigero')||0); assert.equal(B().Valor,vEsp,'valor = Items.Valor x cantidad'); assert.equal(B().SinValor,[['Municion_9mm',15],['ChalecoLigero',1]].reduce((s,[id,n])=>s+(val(id)>0?0:n),0),'sin precio aparte');
+  Lib.quitar(EM,e=>e.ItemId==='Municion_9mm',5); tick(); assert.equal(B().Objetos,11,'tirar parte del botin lo descuenta');
+  sc.svars.get('EstadosGame').getChild('Muerte').setNumber(1); run(EXP,sc); const R=EG.getChild('Resultado').toJSObject(); assert.equal(R.Tipo,'Muerto'); assert.deepEqual([R.Botin,R.BotinValor],[11,B().Valor],'el resultado refleja el botin (perdido al morir)'); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(0);
+  assert.equal(PFv.getChild('Mochila').toJSObject().length,0,'morir: el botin no vuelve al perfil');
+  // el inventario lo muestra (en la expedicion) y el Santuario el de la ultima
+  const U=hub.lsInvUI; inp('Inventario',1); frame(hub,UI); inp('Inventario',0); assert(U.objs.some(o=>/perdiste 11 objetos de botin|perdiste 11 objetos de botín/.test(o.text)),'Santuario: ultima expedicion '+U.objs.map(o=>o.text).filter(t=>/xpedici/.test(t)).join('|')); inp('Inventario',1); frame(hub,UI); inp('Inventario',0); frame(hub,UI);
+  CH.setNumber(ch0); PFv.fromJSObject(snapP); }
 // tablas de loot: todo cabe o se descarta, ids validos
 for(const t of Object.keys(G('DatosGame').getChild('TablasLoot').toJSObject())) for(let i=0;i<500;i++){ const v=new V({a:[]},'a'); Lib.tirar(t).forEach(e=>Lib.meter(v,e,{w:6,h:4})); const l=v.toJSObject(); 
   for(const a of l) for(const b of l) if(a!==b){ const ta=Lib.tam(a.ItemId),tb=Lib.tam(b.ItemId); assert(a.X+ta.w<=b.X||b.X+tb.w<=a.X||a.Y+ta.h<=b.Y||b.Y+tb.h<=a.Y,'solape'); } }

@@ -10,6 +10,7 @@
 - ☑ **B1** una sola estación de trabajo con categorías (Medicina, Armas, Armaduras, Consumibles, Reparación) en el almacén (fase 58; sin probar en GDevelop). Reparación de armas: propuesta, sin implementar
 - ☑ **B4** movilidad: correr gratis fuera de combate, sigilo alterna con C, rodar ~85 px sin encadenar (fase 59; sin probar en GDevelop)
 - ☑ **B5** selector por conexiones (Santuario → Salidas, resto por portales) y ficha del mapa (fase 60; sin probar en GDevelop)
+- ☑ **B6** contador del botín de la expedición en el inventario (fase 61; sin probar en GDevelop)
 
 ## Rediseño del Santuario (19-dic-2026; plan completo en `Docs/16`, ADR-030..035 en `Docs/07`, estado: propuesta hasta aprobación)
 Orden aprobado por el usuario: **S0 → S1 → S3 → S3b → S4 → S5 → S6 → S2 → S7.** Un PR por bloque; pruebas en tres niveles (estática = validadores, simulación = `sim.js`, GDevelop = `Docs/12`). Criterios y pruebas por bloque: `Docs/16` §F.
