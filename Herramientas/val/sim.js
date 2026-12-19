@@ -71,7 +71,7 @@ const C=40;
 // ---------- Santuario ----------
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
-const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
+const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
 const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===15);
 run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
@@ -1012,4 +1012,21 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   S.getChild('Aplicable').setNumber(1); S.getChild('VersionLeida').setNumber(3); run(codeMarked('// Perfil v3 por defecto'),hub); run(codeMarked('// Aplica Partida.Carga'),hub);
   assert.equal(G('Perfil').toJSObject().Mochila[0].Estado.Durabilidad,12,'mochila'); assert.equal(G('Perfil').toJSObject().Alijo[0].Estado.Durabilidad,7,'alijo');
   G('Perfil').fromJSObject(snap); S.getChild('Aplicable').setNumber(0); }
+// fase 52 (S6, ADR-034): centro de expediciones (panel de lista) y Partir
+{ let MEJ; const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), MA=hub.getGame().lsExpediciones, est=hub.svars.get('EstadosGame');
+  assert.equal(MA.version,1); MEJ=PF().getChild('Progreso').getChild('Mejoras'); MEJ.getChild('Mejora_AccesoMina').setNumber(0); PF().getChild('Santuario').getChild('Modulos').fromJSObject({});
+  let f=MA.filas(); assert.deepEqual(f.map(x=>x.id),['Gasolinera','Mina']);
+  const g0=f[0], m0=f[1]; assert(g0.ok && /Peligro 1\/3/.test(g0.titulo) && /Enemigos 18 +Cajas 12 +Salidas 2/.test(g0.lineas[1]),'ficha: '+g0.titulo+' | '+g0.lineas[1]);
+  assert(!m0.ok && !m0.hacer && /Requiere/.test(m0.lineas[1]) && /Bloqueado/.test(m0.boton),'Mina cerrada muestra lo que falta: '+m0.lineas[1]);
+  MEJ.getChild('Mejora_AccesoMina').setNumber(1); f=MA.filas(); assert(f[1].ok && /Peligro 2\/3/.test(f[1].titulo) && f[1].boton==='Partir','con la mejora se abre');
+  const pl=hub.getObjects('Player')[0], tv=hub.createObject('TV_MapaSelector'); tv.setPosition(pl.getX()+10,pl.getY());
+  hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); assert(hub.lsInteraccion.props.some(x=>x.includes('Expediciones')),'prompt de la tele');
+  inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI); inp('Interactuar',0);
+  const U=hub.lsInvUI; assert(U.abierto && U.menu && U.menu.tipo==='expediciones','F abre el centro de expediciones');
+  const b=U.botones.find(x=>x.fila&&x.fila.id==='Mina'); assert(b && b.ok,'boton Partir de la Mina');
+  hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); frame(hub,COM,UI);
+  assert(!U.abierto,'Partir cierra el panel'); assert.equal(est.getChild('Pausa').getAsNumber(),0,'y quita la pausa');
+  assert.equal(G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').getAsString(),'Mapa_Mina'); assert.equal(hub.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').getAsNumber(),1); assert.equal(G('Partida').getChild('Actual').getChild('EscenaBase').getAsString(),'Base_Hub'); assert.equal(MA.partirA,'');
+  MEJ.getChild('Mejora_AccesoMina').setNumber(0); assert.equal(MA.filas()[1].hacer,null,'cerrado: sin accion');
+  tv.deleteFromScene(); G('Perfil').fromJSObject(snap); hub.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').setNumber(0); }
 console.log('OK simulacion: idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

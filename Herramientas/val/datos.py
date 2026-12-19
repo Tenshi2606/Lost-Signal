@@ -124,6 +124,9 @@ for k, j in D.get("Jefes", {}).items():
     tabla(f"Jefes.{k}", j.get("TablaLoot"))
 for k, m in D["Mapas"].items():
     if m.get("Escena") not in escenas: err(f"Mapas.{k}: Escena '{m.get('Escena')}' no existe")
+    if not isinstance(m.get("Peligro"), (int, float)) or not 1 <= m["Peligro"] <= 3: err(f"Mapas.{k}: Peligro debe ser 1-3")
+    for c in ("Nombre", "Descripcion"):
+        if not D.get("Textos", {}).get("Expediciones", {}).get("Mapas", {}).get(k, {}).get(c): err(f"Textos.Expediciones.Mapas.{k}.{c} vacio")
     if m.get("Transicion") and m["Transicion"] not in D.get("Transiciones", {}): err(f"Mapas.{k}: Transicion '{m['Transicion']}' no existe")
     for r in m.get("Requiere") or []:
         if not reqok(r): err(f"Mapas.{k}: Requiere '{r}' no es una mejora")

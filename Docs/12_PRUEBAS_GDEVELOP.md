@@ -172,3 +172,12 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Comprar Armería 1 y abrir Armas | Se ve su cuadrícula 8×5; lo que ya estaba en General se queda allí |
 | Cerrar y reabrir el juego | Objetos y posiciones iguales; leer consola: sin `[Almacen]` de aviso |
 | Legibilidad de las pestañas | Texto cabe (si no, subir el ancho en el editor) |
+
+## Fase 52 (S6): centro de expediciones
+| Prueba | Esperado |
+|---|---|
+| Acercarse a la tele de mapas | Aviso «Expediciones» con la tecla de interactuar |
+| Pulsar F | Panel con Gasolinera y Mina; peligro, enemigos, cajas y salidas |
+| Mina sin la mejora de acceso | Botón «Bloqueado» y la línea de requisitos |
+| Partir | Se cierra el panel y entra la transición al mapa; la expedición empieza como antes |
+| El selector antiguo (botones de flechas) | Ya no aparece |

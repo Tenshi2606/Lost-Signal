@@ -72,6 +72,11 @@ for m in escenas:
         if r: mal("Jefe", j["Jefe"], "punto", r)
         cuenta["Jefe"] = cuenta.get("Jefe", 0) + 1
     if not cuenta.get("PuntoExtraccion") and m["name"] != "Base_Hub": mal("sin PuntoExtraccion")
+    if mid and "Ficha" in D["Mapas"][mid]:  # ADR-034: la ficha (y su firma) sale de las instancias; si se edito el mapa hay que regenerarla
+        import importlib.util, os
+        sp = importlib.util.spec_from_file_location("indice_mapas", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "indice_mapas.py")); im = importlib.util.module_from_spec(sp); sp.loader.exec_module(im)
+        if im.ficha(p, D, mid) != D["Mapas"][mid]["Ficha"]: mal("la ficha de", mid, "esta desactualizada: python3 Herramientas/indice_mapas.py proyecto.json (con GDevelop cerrado)")
+    elif mid: mal("Mapas." + mid, "sin Ficha: python3 Herramientas/indice_mapas.py proyecto.json")
     print("  ", cuenta, "zonas", sorted(zonas))
 for k, md in D["Mapas"].items():
     if md.get("Escena") not in {l["name"] for l in p["layouts"]}: mal("DatosGame.Mapas.%s.Escena no es una escena: %s" % (k, md.get("Escena")))
