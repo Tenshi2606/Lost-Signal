@@ -8,6 +8,7 @@
 - ☑ **B3** pestañas del almacén: el clic recoloca el panel en el mismo fotograma (fase 56; sin probar en GDevelop)
 - ☑ **B2** un solo almacén físico: fuera la caja Prueba_2; Prueba_1 abre el alijo de Tab (fase 57; sin probar en GDevelop)
 - ☑ **B1** una sola estación de trabajo con categorías (Medicina, Armas, Armaduras, Consumibles, Reparación) en el almacén (fase 58; sin probar en GDevelop). Reparación de armas: propuesta, sin implementar
+- ☑ **B4** movilidad: correr gratis fuera de combate, sigilo alterna con C, rodar ~85 px sin encadenar (fase 59; sin probar en GDevelop)
 
 ## Rediseño del Santuario (19-dic-2026; plan completo en `Docs/16`, ADR-030..035 en `Docs/07`, estado: propuesta hasta aprobación)
 Orden aprobado por el usuario: **S0 → S1 → S3 → S3b → S4 → S5 → S6 → S2 → S7.** Un PR por bloque; pruebas en tres niveles (estática = validadores, simulación = `sim.js`, GDevelop = `Docs/12`). Criterios y pruebas por bloque: `Docs/16` §F.

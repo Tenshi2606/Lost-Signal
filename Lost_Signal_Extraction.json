@@ -16666,8 +16666,8 @@
                 {
                   "name": "CosteCorrerFuera",
                   "type": "number",
-                  "value": 20,
-                  "persistentUuid": "41d657e1-9bf5-479a-ad81-0b467d7637b8"
+                  "value": 0,
+                  "persistentUuid": "b049b02a-138c-49ac-ac1b-8336de9ac17c"
                 }
               ],
               "persistentUuid": "2b627648-5a92-4dd8-b7ea-89b9b05ed89c"
@@ -17308,34 +17308,34 @@
                   "folded": true,
                   "children": [
                     {
-                      "name": "Velocidad",
-                      "type": "number",
-                      "value": 420,
-                      "persistentUuid": "376e1e6a-336a-4bf4-804d-aacf6366e8c7"
-                    },
-                    {
-                      "name": "Duracion",
-                      "type": "number",
-                      "value": 0.25,
-                      "persistentUuid": "947aad04-7b91-459f-b968-2112f405eb96"
-                    },
-                    {
-                      "name": "Coste",
-                      "type": "number",
-                      "value": 25,
-                      "persistentUuid": "9ae9c05c-d0a4-41d7-9b32-41ed2120b842"
-                    },
-                    {
-                      "name": "Recuperacion",
-                      "type": "number",
-                      "value": 0.6,
-                      "persistentUuid": "a181253c-eed4-4822-a6a2-a72033fe2d0b"
-                    },
-                    {
                       "name": "Inmune",
                       "type": "number",
                       "value": 0,
                       "persistentUuid": "1b0f2b23-40c6-4dc4-b4e9-55a06f0d2b1b"
+                    },
+                    {
+                      "name": "Velocidad",
+                      "type": "number",
+                      "value": 470,
+                      "persistentUuid": "143b473b-3498-4f8e-a64a-560c4c5b27a6"
+                    },
+                    {
+                      "name": "Duracion",
+                      "type": "number",
+                      "value": 0.18,
+                      "persistentUuid": "a132a72c-0522-4b8d-8cf5-2638c1fb6fa9"
+                    },
+                    {
+                      "name": "Coste",
+                      "type": "number",
+                      "value": 30,
+                      "persistentUuid": "3f9c6759-e72d-4c18-9d77-bf2d016d1019"
+                    },
+                    {
+                      "name": "Recuperacion",
+                      "type": "number",
+                      "value": 0.8,
+                      "persistentUuid": "cfb5f20d-164a-4aff-9ce2-8ac029c8ef88"
                     }
                   ],
                   "persistentUuid": "f476c285-8331-48f2-9496-61f339838618"
@@ -18092,6 +18092,62 @@
                         }
                       ],
                       "persistentUuid": "7aadb97b-35d1-4df9-9518-0039b46d15a5"
+                    },
+                    {
+                      "name": "Sigilo",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "AccionMantener",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "93d89750-c046-418c-ae60-6be4dfcab017"
+                        },
+                        {
+                          "name": "EnPausa",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "8663ebfb-c2d3-4612-aa1e-c475e3eb619f"
+                        },
+                        {
+                          "name": "Mantener",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "04e54d27-23ab-4afe-9c80-2bd29eae01a3"
+                        },
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "Sigilo",
+                          "persistentUuid": "47a941e5-d5b2-4424-af9d-d9962d787f48"
+                        },
+                        {
+                          "name": "Texto",
+                          "type": "string",
+                          "value": "SIGILO",
+                          "persistentUuid": "02c03454-7df0-4332-9c66-248421a0a2ed"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 790,
+                          "persistentUuid": "5cf3a877-bd68-4448-a6f9-72564ebde059"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 640,
+                          "persistentUuid": "0f26db50-a9ed-4c3f-a4c5-b09b3624a965"
+                        },
+                        {
+                          "name": "R",
+                          "type": "number",
+                          "value": 34,
+                          "persistentUuid": "69202b71-600a-4d96-8a00-910dea3e05ad"
+                        }
+                      ],
+                      "persistentUuid": "6ccc639c-a4c9-4d80-b4b4-b60261cd4fe1"
                     }
                   ]
                 },
@@ -57456,7 +57512,7 @@
                         "// Movimiento (Sis_Jugador_Control, ADR-035): game.lsMovimiento. Rodar = Config.Jugador.Rodar {Velocidad (<= 600: a 20 FPS el paso es < 32 px), Duracion s, Coste (energia), Recuperacion s, Inmune 0/1}.",
                         "// Estado en Player.Rodar {Activo, Tiempo, Recuperacion, DirX, DirY}. entrada() (desde Sis_Input) lo gestiona y, mientras rueda, apaga las entradas de disparar, recargar, armas,",
                         "// interactuar, uso rapido, correr y sigilo. velocidad() (aqui, tras el suavizado y antes del SetX/SetY) fija la velocidad: las colisiones son las de siempre.",
-                        "// No se rueda con tratamiento en curso, muerto, en pausa, en recuperacion o sin energia. Agacharse = sigilo (C): sin cambios.",
+                        "// No se rueda con tratamiento en curso, muerto, en pausa, en recuperacion o sin energia. Sigilo: C alterna (Sis_Jugador). Rodar reinicia la espera de recuperacion de energia (evento en Sprint del Jugador).",
                         "(function (runtimeScene) {",
                         "  const game = runtimeScene.getGame();",
                         "  const player = runtimeScene.getObjects(\"Player\")[0];",
@@ -58346,14 +58402,34 @@
                         "=",
                         "max(   Player.Variable(Sprint.StaminaActual)-Player.Variable(Sprint.StaminaDrenaje) * TimeDelta(),0)"
                       ]
-                    },
+                    }
+                  ],
+                  "events": [
                     {
-                      "type": {
-                        "value": "ResetTimer"
-                      },
-                      "parameters": [
-                        "",
-                        "\"RegenStamina\""
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Player",
+                            "Sprint.StaminaDrenaje",
+                            ">",
+                            "0"
+                          ]
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "ResetTimer"
+                          },
+                          "parameters": [
+                            "",
+                            "\"RegenStamina\""
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -58668,11 +58744,10 @@
                   "conditions": [
                     {
                       "type": {
-                        "value": "NumberObjectVariable"
+                        "value": "BuiltinCommonInstructions::CompareNumbers"
                       },
                       "parameters": [
-                        "Player",
-                        "Sprint.Activo",
+                        "Player.Variable(Sprint.Activo) * Player.Variable(Sprint.StaminaDrenaje)",
                         "=",
                         "0"
                       ]
@@ -58776,7 +58851,7 @@
                     "textG": 0,
                     "textR": 0
                   },
-                  "comment": "Paso lento (Input.Sigilo, Ctrl): mas despacio (Movimiento.MultiplicadorSigilo) y menos ruido (Config.Ruido.Sigilo, ruido.js). No mientras corres."
+                  "comment": "Sigilo (C alterna, Input.Sigilo = pulso): mas despacio (Movimiento.MultiplicadorSigilo) y menos ruido (Config.Ruido.Sigilo, ruido.js). Correr lo quita. Rodar reinicia la espera de recuperacion de energia (no se encadena gratis)."
                 },
                 {
                   "type": "BuiltinCommonInstructions::Standard",
@@ -58823,7 +58898,7 @@
                         "Player",
                         "Movimiento.Sigilo",
                         "=",
-                        "1"
+                        "1 - Player.Variable(Movimiento.Sigilo)"
                       ]
                     },
                     {
@@ -58834,7 +58909,7 @@
                         "Player",
                         "Movimiento.MultiplicadorVelocidad",
                         "=",
-                        "Player.Variable(Movimiento.MultiplicadorSigilo)"
+                        "1"
                       ]
                     }
                   ]
@@ -58842,16 +58917,6 @@
                 {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [
-                    {
-                      "type": {
-                        "value": "NumberVariable"
-                      },
-                      "parameters": [
-                        "Input.Sigilo",
-                        "=",
-                        "0"
-                      ]
-                    },
                     {
                       "type": {
                         "value": "NumberObjectVariable"
@@ -58862,6 +58927,17 @@
                         "=",
                         "1"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Sprint.Activo",
+                        "=",
+                        "0"
+                      ]
                     }
                   ],
                   "actions": [
@@ -58871,20 +58947,9 @@
                       },
                       "parameters": [
                         "Player",
-                        "Movimiento.Sigilo",
-                        "=",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "SetNumberObjectVariable"
-                      },
-                      "parameters": [
-                        "Player",
                         "Movimiento.MultiplicadorVelocidad",
                         "=",
-                        "1"
+                        "Player.Variable(Movimiento.MultiplicadorSigilo)"
                       ]
                     }
                   ]
@@ -58925,6 +58990,33 @@
                         "Movimiento.Sigilo",
                         "=",
                         "0"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Rodar.Activo",
+                        "=",
+                        "1"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "ResetTimer"
+                      },
+                      "parameters": [
+                        "",
+                        "\"RegenStamina\""
                       ]
                     }
                   ]
@@ -60584,7 +60676,7 @@
               "conditions": [
                 {
                   "type": {
-                    "value": "KeyFromTextPressed"
+                    "value": "KeyFromTextJustPressed"
                   },
                   "parameters": [
                     "",
