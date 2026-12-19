@@ -386,3 +386,8 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `Contenedores.<Tipo>.Busqueda` (Caja 2,5, CajaArmas 4, CajaRica 6, Cuerpo 3, Almacen 0, Prueba 0): ya no se lee; se deja como dato inerte. Quedan también sin uso `Textos.Expedicion.Buscar/Buscando` y `Interaccion.Tipos.Buscando` (lo usa la recogida del suelo).
 - Limitación: con controles táctiles el joystick sigue desactivado con el panel abierto (`Sis_Input` lo trata como inventario); se cierra con el botón de inventario.
 - Sin probar en GDevelop: tabla fase 70 de `Docs/12`.
+
+## Fase 71: cuerpos más rápidos de inspeccionar
+
+- Petición: mantener la búsqueda por objeto, pero que un cuerpo no sea tedioso.
+- Cambio: `Contenedores.<Tipo>.FactorBusqueda` (falta = 1) multiplica el tiempo de cada objeto al tirar el botín; `Cuerpo` = 0,25 (la fórmula y las cajas no cambian). `lsInv` v20: `preparaBusqueda(lista, factor)` y `contenedor()` devuelve `FactorBusqueda`. Script `Herramientas/fases/fase71_cuerpo_rapido.py`. Sin probar en GDevelop.
