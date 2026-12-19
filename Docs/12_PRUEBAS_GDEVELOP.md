@@ -136,3 +136,16 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 6 | Compra o fabrica algo de una categoría llena. | Va a la mochila (o "no hay sitio"), no se pierde dinero ni material. | |
 | 7 | Cambia un arma del hueco por una del alijo con el cupo de Armas lleno. | Se intercambia sin perder ninguna. | |
 
+
+## Fase 49 (S4): módulos del Santuario
+**Antes:** haz copia de tu guardado. Cierra GDevelop antes de actualizar el JSON. Si ya tenías mejoras compradas, apunta cuáles.
+| # | Haz esto | Esperado | Mira |
+|---|---|---|---|
+| 1 | Abre tu partida y habla con el Ingeniero (F). | Se abre una lista de 6 módulos (no una tienda). Si tenías mejoras antiguas, los niveles ya salen puestos (Alijo I/II → Almacén 2/2, Contrato → Comunicaciones 1, etc.). | Alijo con las mismas filas que antes, mismo descuento. |
+| 2 | Compra Almacén central nivel 1. | Se cobran 120 créditos, el alijo gana 2 filas, aviso "Módulo instalado". Nivel 2 cuesta 250 + 3 Componentes y da 1 fila. | Créditos y material bajan exactos. |
+| 3 | Guarda, sal y vuelve a abrir (Continuar). | Los niveles siguen. | `Perfil.Santuario.Modulos`. |
+| 4 | Compra Depósito de munición 1. | El contador de Munición del alijo sube (15 → 20) y General baja 5. | Línea de contadores bajo el título del alijo. |
+| 5 | Compra Reactor 1 y sal a una expedición; corre hasta agotar la energía. | La barra de energía dura más (120 en vez de 100) y se recupera algo más rápido. | |
+| 6 | Compra Armería 1 y mira al Armero. | Ya vende la SB24. | |
+| 7 | Comunicaciones 1, 2 y 3. | Descuento 10 %, extracción 25 % más rápida y, con el 3, se abre el paso a la Mina. | |
+- Pendiente: las instancias `ModuloSlot` (módulo visible en el mapa) se colocan en el editor; no hay imágenes de módulos todavía.

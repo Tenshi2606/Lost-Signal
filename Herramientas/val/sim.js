@@ -71,8 +71,8 @@ const C=40;
 // ---------- Santuario ----------
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
-const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); assert.equal(hub.getGame().lsProgreso.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===12);
+const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===13);
 run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
 run(codeMarked('// Aplica Partida.Carga'),hub);
@@ -181,34 +181,49 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   // comprar arma al hueco de equipo ocupado: no (sin intercambio)
   inp('Atras',1); frame(hub,COM,UI); frame(hub,COM,UI); assert(!U.abierto && !U.tienda,'cierra la tienda');
   v.deleteFromScene(); }
-// ---------- Progresion (B5): mejoras del Ingeniero ----------
-{ const COM=codeMarked('// Sis_Comercio'); const cr=()=>G('Perfil').getChild('Creditos').getAsNumber(), M=()=>P().Progreso.Mejoras;
-  assert.deepEqual(M(),{}); assert.deepEqual(Lib.grid('Alijo'),{w:10,h:12});
+// ---------- Progresion (B5) -> Modulos (S4, ADR-032): el Ingeniero abre la lista de modulos; lsProgreso es la fachada ----------
+{ const COM=codeMarked('// Sis_Comercio'); const cr=()=>G('Perfil').getChild('Creditos').getAsNumber(), M=()=>P().Progreso.Mejoras, MO=()=>P().Santuario.Modulos, LM=hub.getGame().lsModulos, PG=hub.getGame().lsProgreso, St=null;
+  assert.deepEqual(M(),{}); assert.deepEqual(MO(),{}); assert.deepEqual(Lib.grid('Alijo'),{w:10,h:12});
   G('Perfil').getChild('Mochila').fromJSObject([]); G('Perfil').getChild('Alijo').fromJSObject([]); G('Perfil').getChild('Creditos').setNumber(1000);
   Lib.meter(G('Perfil').getChild('Alijo'),Lib.nueva('Componentes',5),'Alijo');
   const ing=hub.createObject('Vendedor'); ing.getVariables().get('Id').setString('Ingeniero'); ing.setPosition(530,400);
-  const stock=()=>hub.svars.get('Tienda').getChild('Stock').toJSObject(), VD=G('DatosGame').getChild('Vendedores').getChild('Ingeniero').toJSObject();
   hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI);
-  const U=hub.lsInvUI; assert(U.abierto && U.tienda==='Ingeniero','abre la tienda del Ingeniero');
-  assert.deepEqual(stock().map(e=>e.ItemId).sort(),['Mejora_AccesoMina','Mejora_Alijo1','Mejora_Descuento','Mejora_Extractor','Mejora_LicenciaArmero'],'Alijo II espera a Alijo I');
-  const TX=1280-40-VD.Ancho*C, at=id=>{const e=stock().find(e=>e.ItemId===id); return [TX+e.X*C+5,70+e.Y*C+5];};
-  const der=(x,y)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.right=true; frame(hub,COM,UI); hub.inputM.right=false; frame(hub,COM,UI); };
-  der(...at('Mejora_Alijo1')); assert.equal(cr(),880,'paga 120'); assert.equal(M().Mejora_Alijo1,1); assert.equal(P().Mochila.length,0,'la mejora no va a la mochila');
-  assert.deepEqual(Lib.grid('Alijo'),{w:10,h:14},'+2 filas'); assert(stock().some(e=>e.ItemId==='Mejora_Alijo2') && !stock().some(e=>e.ItemId==='Mejora_Alijo1'),'Alijo I sale del stock y desbloquea Alijo II');
-  der(...at('Mejora_Alijo2')); assert.equal(cr(),630); assert.equal(Lib.grid('Alijo').h,15,'tope +3 filas'); assert.equal(Lib.contar(G('Perfil').getChild('Alijo'),e=>e.ItemId==='Componentes'),2,'gasta 3 componentes');
-  G('Perfil').getChild('Creditos').setNumber(10); der(...at('Mejora_Descuento')); assert(!M().Mejora_Descuento && cr()===10 && /falta/.test(hub.lsAviso.texto),'sin dinero no compra'); G('Perfil').getChild('Creditos').setNumber(1000);
+  const U=hub.lsInvUI; assert(U.abierto && U.menu && U.menu.tipo==='modulos' && !U.tienda,'el Ingeniero abre la lista de modulos');
+  assert.deepEqual(LM.ids(),['Almacen','Armeria','DepMunicion','DepMedico','Reactor','Comunicaciones']);
+  const boton=id=>U.botones.find(b=>b.fila&&b.fila.id===id), click=id=>{ const b=boton(id); hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); };
+  assert(boton('Almacen').ok && /Almacen central/.test(boton('Almacen').fila.titulo) && /0\/2/.test(boton('Almacen').fila.titulo));
+  click('Almacen'); assert.equal(cr(),880,'paga 120'); assert.equal(MO().Almacen.Nivel,1); assert.equal(P().Mochila.length,0,'el modulo no va a la mochila');
+  assert.deepEqual(Lib.grid('Alijo'),{w:10,h:14},'+2 filas'); assert(/Modulo instalado: Almacen central 1/.test(hub.lsAviso.texto),hub.lsAviso.texto);
+  click('Almacen'); assert.equal(cr(),630); assert.equal(Lib.grid('Alijo').h,15,'tope +3 filas'); assert.equal(Lib.contar(G('Perfil').getChild('Alijo'),e=>e.ItemId==='Componentes'),2,'gasta 3 componentes');
+  assert(!boton('Almacen').ok && boton('Almacen').fila.hacer===null,'nivel maximo: sin boton'); click('Almacen'); assert.equal(cr(),630); assert.equal(MO().Almacen.Nivel,2,'no pasa del maximo');
+  G('Perfil').getChild('Creditos').setNumber(10); click('Comunicaciones'); assert(!MO().Comunicaciones && cr()===10,'sin dinero no compra'); G('Perfil').getChild('Creditos').setNumber(1000);
+  // requisito de nivel (Modulo:Nivel) bloquea
+  LM.est().Reactor.Niveles[0].Requiere=['Armeria:1']; U.sucio=true; frame(hub,COM,UI); assert(!boton('Reactor').ok && /Requiere Armeria 1/.test(boton('Reactor').fila.lineas[1]) && LM.comprar('Reactor')===false,'bloqueado por Armeria 1'); LM.est().Reactor.Niveles[0].Requiere=[]; U.sucio=true; frame(hub,COM,UI);
   const CO=hub.getGame().lsComercio, precio=(v,id)=>CO.stock(v).find(e=>e.ItemId===id).Tienda.Precio;
-  assert.equal(precio('Armero','Arma_Pistola'),80); der(...at('Mejora_Descuento')); assert.equal(precio('Armero','Arma_Pistola'),72,'-10%'); assert.equal(precio('Ingeniero','Mejora_Extractor'),200,'las mejoras no llevan descuento');
-  const arm=()=>CO.stock('Armero').map(e=>e.ItemId); assert(!arm().includes('Arma_SB24'),'SB24 sin licencia'); der(...at('Mejora_LicenciaArmero')); assert(arm().includes('Arma_SB24'),'licencia -> SB24');
+  assert.equal(precio('Armero','Arma_Pistola'),80); click('Comunicaciones'); assert.equal(precio('Armero','Arma_Pistola'),72,'-10%'); assert.equal(PG.tiene('Mejora_Descuento'),true,'fachada: la mejora antigua cuenta como puesta');
+  const arm=()=>CO.stock('Armero').map(e=>e.ItemId); assert(!arm().includes('Arma_SB24'),'SB24 sin licencia'); click('Armeria'); assert(arm().includes('Arma_SB24'),'Armeria 1 = licencia -> SB24');
+  G('Perfil').getChild('Creditos').setNumber(5000); Lib.meter(G('Perfil').getChild('Alijo'),Lib.nueva('Componentes',20),'Alijo'); Lib.meter(G('Perfil').getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); assert.equal(Lib.cupo('Armas'),35,'cupo de armas +5'); click('DepMunicion'); click('DepMunicion'); assert.equal(Lib.cupo('Municion'),25); assert.equal(Lib.cupo('General'),150-(35+25+15+25),'General = lo que queda');
+  // Reactor: llega a lsStats (capa de modulos) y no cambia nada mas
+  const R=G('Perfil'); assert.deepEqual(LM.stats(),{Suma:{},Mult:{}}); click('Reactor'); assert.deepEqual(LM.stats(),{Suma:{EnergiaMax:20,EnergiaRegen:4},Mult:{}}); assert.deepEqual(LM.stats(),LM.stats(),'proveedor puro (sin estado)');
+  click('Comunicaciones'); click('Comunicaciones'); assert.equal(MO().Comunicaciones.Nivel,3); assert.equal(PG.extraccionRapida(),0.25); assert.equal(PG.tiene('Mejora_AccesoMina'),true,'Comunicaciones 3 abre la Mina'); assert.equal(PG.tiene('Comunicaciones:3'),true); assert.equal(PG.tiene('Comunicaciones:4'),false);
   inp('Atras',1); frame(hub,COM,UI); frame(hub,COM,UI); assert(!U.abierto);
-  // guardar/cargar: mejoras y fila extra del alijo se conservan; una partida vieja (sin Progreso) no pierde el objeto de la fila extra
+  // guardar/cargar: modulos y fila extra del alijo se conservan; una partida vieja (sin Santuario) no pierde el objeto de la fila extra
   G('Perfil').getChild('Alijo').fromJSObject([...P().Alijo,Object.assign(Lib.nueva('KitReparacion',1),{X:0,Y:14})]);
   const g0=G('Perfil').toJSObject(), carga=d=>{ G('Partida').getChild('Carga').fromJSObject(d); G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(1); G('Partida').getChild('Sistema').getChild('VersionLeida').setNumber(3); run(codeMarked('// Aplica Partida.Carga'),hub); };
-  const antes=Object.keys(M()).sort(); G('Perfil').getChild('Progreso').getChild('Mejoras').fromJSObject({}); carga(g0);
-  assert.deepEqual(Object.keys(M()).sort(),antes,'mejoras recargadas'); assert(P().Alijo.some(e=>e.ItemId==='KitReparacion'&&e.Y===14),'fila extra: el objeto sigue en su sitio'); assert.equal(P().Excedente.length,0);
-  const viejo=JSON.parse(JSON.stringify(g0)); delete viejo.Progreso; carga(viejo); assert.deepEqual(M(),{},'partida vieja: sin mejoras');
+  const antes=JSON.stringify(MO()); G('Perfil').getChild('Santuario').getChild('Modulos').fromJSObject({}); carga(g0);
+  assert.equal(JSON.stringify(MO()),antes,'modulos recargados'); assert(P().Alijo.some(e=>e.ItemId==='KitReparacion'&&e.Y===14),'fila extra: el objeto sigue en su sitio'); assert.equal(P().Excedente.length,0);
+  const malo=JSON.parse(JSON.stringify(g0)); malo.Santuario.Modulos={Almacen:{Nivel:99},Fantasma:{Nivel:1},Reactor:{Nivel:'x'}}; carga(malo); assert.deepEqual(MO(),{Almacen:{Nivel:2}},'tolerante: tope, ids que ya no existen y basura');
+  const viejo=JSON.parse(JSON.stringify(g0)); delete viejo.Progreso; delete viejo.Santuario; carga(viejo); assert.deepEqual(M(),{}); assert.deepEqual(MO(),{},'partida vieja: sin modulos');
   assert(P().Alijo.concat(P().Excedente).some(e=>e.ItemId==='KitReparacion'),'nada se pierde si el alijo vuelve a 12 filas'); assert(P().Alijo.every(e=>e.Y<12));
-  G('Perfil').getChild('Alijo').fromJSObject([]); G('Perfil').getChild('Excedente').fromJSObject([]); G('Perfil').getChild('Progreso').getChild('Mejoras').fromJSObject({}); ing.deleteFromScene(); }
+  // Equivalencia (D1, riesgo de doble conteo): un perfil con las 6 mejoras antiguas y sin modulos da los MISMOS efectos que antes
+  const IT=G('DatosGame').getChild('Items'), viejoValor=(k,tope)=>Math.min(tope,['Mejora_AccesoMina','Mejora_Alijo1','Mejora_Alijo2','Mejora_Descuento','Mejora_Extractor','Mejora_LicenciaArmero'].reduce((s,id)=>s+((IT.getChild(id).toJSObject().Efecto||{})[k]||0),0));
+  G('Perfil').getChild('Santuario').getChild('Modulos').fromJSObject({}); G('Perfil').getChild('Alijo').fromJSObject([]); G('Perfil').getChild('Excedente').fromJSObject([]);
+  ['Mejora_AccesoMina','Mejora_Alijo1','Mejora_Alijo2','Mejora_Descuento','Mejora_Extractor','Mejora_LicenciaArmero'].forEach(id=>G('Perfil').getChild('Progreso').getChild('Mejoras').getChild(id).setNumber(1));
+  assert.equal(PG.filasAlijo(),viejoValor('AlijoFilas',3)); assert.equal(PG.descuento(),viejoValor('Descuento',0.5)); assert.equal(PG.extraccionRapida(),viejoValor('ExtraccionRapida',0.5));
+  assert.deepEqual(['Almacen','Armeria','Comunicaciones'].map(i=>LM.nivel(i)),[2,1,3],'cada mejora cuenta una sola vez');
+  ['Mejora_AccesoMina','Mejora_Alijo1','Mejora_Alijo2','Mejora_Descuento','Mejora_Extractor','Mejora_LicenciaArmero'].forEach(id=>assert(PG.tiene(id),id)); assert.deepEqual(PG.faltan('Mina'),[]);
+  assert.deepEqual(LM.stats(),{Suma:{},Mult:{}},'las mejoras antiguas no tocan los stats'); assert.deepEqual(MO(),{},'no se escribe nada: idempotente');
+  G('Perfil').getChild('Alijo').fromJSObject([]); G('Perfil').getChild('Excedente').fromJSObject([]); G('Perfil').getChild('Progreso').getChild('Mejoras').fromJSObject({}); G('Perfil').getChild('Santuario').getChild('Modulos').fromJSObject({}); ing.deleteFromScene(); }
 // ---------- Misiones (B6): el Encargado del Santuario ----------
 { const COM=codeMarked('// Sis_Comercio'), MI=hub.getGame().lsMisiones; assert.equal(MI.version,2);
   const Pm=()=>P().Misiones, cr=()=>G('Perfil').getChild('Creditos').getAsNumber(), av=()=>hub.lsAviso&&hub.lsAviso.texto;
@@ -916,7 +931,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 46 (S1, ADR-030): lsStats reproduce EXACTAMENTE los valores y la velocidad de antes; capas, resumen y proveedores sin ciclos
 { const STA=SALSTA(), pv=hub.getObjects('Player')[0].getVariables(), PE=G('Perfil').getChild('Equipo'), snap=PE.toJSObject(), M=pv.get('Movimiento'), SP=pv.get('Sprint');
   const poner=(k,id)=>PE.getChild(k).fromJSObject(id?Lib.nueva(id,1):Lib.vacio()); let n=0;
-  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,4); assert.equal(St.version,1);
+  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,4); assert.equal(St.version,2);
   // valores de Config.Jugador.Base = los que tenia el Player antes de S1
   assert.deepEqual([M.getChild('VelocidadBase').getAsNumber(),M.getChild('MultiplicadorSigilo').getAsNumber(),SP.getChild('MultiplicadorSprint').getAsNumber(),SP.getChild('StaminaMaxima').getAsNumber(),SP.getChild('StaminaDrenaje').getAsNumber(),SP.getChild('StaminaRegen').getAsNumber(),SP.getChild('RegenDelay').getAsNumber(),SP.getChild('UmbralRecuperacion').getAsNumber()],[160,0.5,1.6,100,20,20,1.2,25],'S1 conserva los valores');
   ['','ChalecoLigero','ChalecoEstandar','ChalecoPesado','ChasisReforzado'].forEach(t=>['','NucleoLigero'].forEach(a=>['','DisipadorImpacto'].forEach(c=>{
@@ -930,6 +945,9 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   // proveedores: puros (no escriben el equipo) y sin ciclos (el de lsRobot no menciona lsStats); una capa nueva llega a las variables
   const antes=JSON.stringify(PE.toJSObject()); St.capas(G('Perfil')); assert.equal(JSON.stringify(PE.toJSObject()),antes,'capas no escribe');
   assert(!/lsStats/.test(Rb.stats.toString()),'lsRobot.stats no llama a lsStats');
+  // S4: el Reactor (lsModulos.stats) llega a lsStats y al Player; sin modulos todo sigue igual
+  G('Perfil').getChild('Santuario').getChild('Modulos').getChild('Reactor').getChild('Nivel').setNumber(2); run(STA,hub); assert.equal(St.valor('EnergiaMax',G('Perfil')),140); assert.equal(SP.getChild('StaminaMaxima').getAsNumber(),140); assert.equal(St.resumen('EnergiaRegen',G('Perfil')).Suma,8);
+  G('Perfil').getChild('Santuario').getChild('Modulos').fromJSObject({}); run(STA,hub); assert.equal(SP.getChild('StaminaMaxima').getAsNumber(),100);
   St.proveedores.push(()=>({Suma:{EnergiaMax:10},Mult:{EnergiaMax:2}})); run(STA,hub); assert.equal(SP.getChild('StaminaMaxima').getAsNumber(),220,'(100+10)x2 llega al Player'); St.proveedores.pop(); run(STA,hub); assert.equal(SP.getChild('StaminaMaxima').getAsNumber(),100);
   PE.fromJSObject(snap); assert(n===20); }
 console.log('OK simulacion: idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
