@@ -40,7 +40,7 @@ function mkScene(layout){
   const objs = {};
   const tm = { scale:1, t:1000, setTimeScale(s){this.scale=s}, getTimeScale(){return this.scale}, getTimeFromStart(){return this.t}, getElapsedTime(){return 16*this.scale} };
   const cam = { z:2.5, getCameraZoom(){return this.z}, setCameraZoom(z){this.z=z}, getCameraX(){return 640}, getCameraY(){return 360}, getCameraWidth(){return 1280}, getCameraHeight(){return 720}, isVisible(){return true}, convertCoords(x,y,c,r){r[0]=x;r[1]=y;return r} };
-  const inputM = { cx:0, cy:0, down:false, getCursorX(){return this.cx}, getCursorY(){return this.cy}, isMouseButtonPressed(b){return b===0?this.down:!!this.right}, toques:{}, getAllTouchIdentifiers(){return Object.keys(this.toques).map(Number)}, hasTouchEnded(){return false}, getTouchX(i){return this.toques[i][0]}, getTouchY(i){return this.toques[i][1]} };
+  const inputM = { cx:0, cy:0, down:false, getCursorX(){return this.cx}, getCursorY(){return this.cy}, isMouseButtonPressed(b){return b===0?this.down:!!this.right}, toques:{}, getAllTouchIdentifiers(){return Object.keys(this.toques).map(Number)}, hasTouchEnded(){return false}, getTouchX(i){return this.toques[i][0]}, getTouchY(i){return this.toques[i][1]}, wheel:0, getMouseWheelDelta(){return this.wheel} };
   const game = { getVariables:()=>globals, getInputManager:()=>inputM, getGameResolutionWidth:()=>1280, getGameResolutionHeight:()=>720 };
   const sc = { game, svars, objs, tm, cam, inputM,
     getGame:()=>game, hasLayer:()=>true, getVariables:()=>svars, getName:()=>layout, getTimeManager:()=>tm, getLayer:()=>cam,
@@ -72,8 +72,9 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===17);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===18);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
+const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 const DLG0={}; ['Armero','Chatarrero','Encargado','Ingeniero','Mecanico'].forEach(k=>{ const v=G('DatosGame').getChild('Vendedores').getChild(k); DLG0[k]=v.getChild('Dialogo').toJSObject(); v.removeChild('Dialogo'); });
 run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
@@ -1208,4 +1209,35 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   VE.getChild('Mecanico').getChild('Dialogo').fromJSObject(DLG0.Mecanico); v.getVariables().get('Id').setString('Encargado');
   hablarCon(); clic(boton('Encargos')); frame(hub,COM,UI); frame(hub,COM,UI); assert(U().menu && U().menu.tipo==='misiones' && U().menu.id==='Encargado','Encargado: encargos');
   inp('Inventario',1); frame(hub,COM,UI); v.deleteFromScene(); frame(hub,COM,UI); }
-console.log('OK simulacion: dialogo de NPC, salud persistente y medico, durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
+// fase 65 (bloque D): saqueo contextual (varios objetivos, rueda, seleccion estable) y recogida con tiempo (sin duplicar ni perder)
+{ const RMax=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max'); RMax.setNumber(REC0);
+  const snapE=G('Expedicion').toJSObject(), pl=map.getObjects('Player')[0], pv=pl.getVariables(), moch=G('Expedicion').getChild('Mochila'), est=map.svars.get('EstadosGame');
+  G('Expedicion').getChild('Estado').setString('EnCurso'); est.getChild('Pausa').setNumber(0); est.getChild('Muerte').setNumber(0); map.lsBusqueda=null; map.lsRecogida=null; map.lsAviso=null;
+  ['Contenedor','Cuerpo','ItemRecolectable','PuntoExtraccion','Portal'].forEach(n=>(map.getObjects(n)||[]).slice().forEach(o=>o.setPosition(9000,9000)));
+  const cx=pl.getCenterXInScene(), cy=pl.getCenterYInScene(), suelo=(id,dx)=>{ const o=map.createObject('ItemRecolectable'); o.setPosition(0,0); o.setPosition(cx+dx-o.getCenterXInScene(),cy-o.getCenterYInScene()); o.getVariables().get('ItemId').setString(id); o.getVariables().get('Cantidad').setNumber(1); o.getVariables().get('Recogido').setNumber(0); return o; };
+  const caja=map.createObject('Contenedor'); caja.getVariables().get('Tipo').setString('Caja'); caja.getVariables().get('Id').setString('SaqueoTest'); caja.setPosition(0,0); caja.setPosition(cx-14-caja.getCenterXInScene(),cy-caja.getCenterYInScene());
+  const a=suelo('Chatarra',6), b=suelo('Arma_Rifle',-4); moch.fromJSObject([]);
+  const f=()=>{ map.lsInteraccion.props=[]; frame(map,CONT); }, sel=()=>map.lsSaqueo.sel, prompt=()=>map.lsInteraccion.props.find(x=>/^(Contenedor|Recoger):/.test(x))||'';
+  f(); assert.equal(map.lsSaqueo.n,3,'3 objetivos a tu alcance'); assert.equal(sel(),b,'empieza por el mas cercano'); assert(/Rifle .*suelo.*\/3 · rueda/.test(prompt()),'aviso: nombre, tipo, i/n y rueda: '+prompt());
+  b.setPosition(b.x-10,b.y); f(); assert.equal(sel(),b,'histeresis: un poco mas lejos no cambia');
+  inp('Rueda',-1); f(); inp('Rueda',0); const s1=sel(); assert.notEqual(s1,b,'la rueda cambia'); const HS=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Histeresis'), h0=HS.getAsNumber(); HS.setNumber(1); f(); assert.equal(sel(),s1,'se queda (manual) aunque otro este mas cerca'); HS.setNumber(h0);
+  inp('Rueda',-1); f(); inp('Rueda',0); inp('Rueda',-1); f(); inp('Rueda',0); assert.equal(sel(),s1===a?caja:(s1===caja?b:a),'recorre en orden fijo y vuelve'); 
+  while(sel()!==caja){ inp('Rueda',-1); f(); inp('Rueda',0); } assert(/caja/.test(prompt()),'caja: '+prompt());
+  caja.deleteFromScene(); f(); assert(sel()===a||sel()===b,'si desaparece, elige otro valido'); assert.equal(map.lsSaqueo.n,2);
+  // recogida con tiempo: entra al terminar, una sola vez
+  while(sel()!==b){ inp('Rueda',-1); f(); inp('Rueda',0); } const tR=Lib.tiempoRecogida('Arma_Rifle'); assert(tR>Lib.tiempoRecogida('Chatarra'),'objeto grande/raro tarda mas'); 
+  inp('Interactuar',1); f(); assert(map.lsRecogida && map.lsRecogida.o===b,'empieza la recogida'); assert.equal(moch.toJSObject().length,0,'no entra antes de tiempo');
+  f(); assert(map.lsInteraccion.props.some(x=>/Recogiendo Rifle \d\.\ds/.test(x)),'cuenta atras');
+  for(let i=0;i<Math.ceil(tR*1000/16)+2;i++) f(); assert(!map.lsRecogida,'termina'); assert.equal(moch.toJSObject().filter(e=>e.ItemId==='Arma_Rifle').length,1,'entra una vez'); assert(b.dead,'sale del suelo');
+  for(let i=0;i<5;i++) f(); assert.equal(moch.toJSObject().filter(e=>e.ItemId==='Arma_Rifle').length,1,'sin duplicar');
+  // cortes: moverse, abrir el inventario, objeto que desaparece (nada se pierde)
+  inp('Interactuar',1); f(); assert(map.lsRecogida); pv.get('Movimiento').getChild('EstaMoviendose').setNumber(1); f(); pv.get('Movimiento').getChild('EstaMoviendose').setNumber(0); assert(!map.lsRecogida && !a.dead,'moverse corta; sigue en el suelo');
+  inp('Interactuar',1); f(); est.getChild('Pausa').setNumber(1); f(); est.getChild('Pausa').setNumber(0); assert(!map.lsRecogida,'abrir el inventario corta');
+  inp('Interactuar',1); f(); a.deleteFromScene(); f(); assert(!map.lsRecogida,'objeto desaparecido: corta'); const n0=moch.toJSObject().length;
+  // mochila llena: se queda en el suelo con aviso
+  const c=suelo('Arma_SKD9',2); while(Lib.meter(moch,Lib.nueva('Arma_Pistola',1),'Mochila')===0); const n1=moch.toJSObject().length; f(); inp('Interactuar',1); f(); for(let i=0;i<120;i++) f();
+  assert(!c.dead && moch.toJSObject().length===n1,'no cabe: no se pierde ni entra'); assert(/Mochila llena/.test((map.lsAviso||{}).texto||''),'aviso');
+  // tiempo por datos
+  G('DatosGame').getChild('Items').getChild('Chatarra').getChild('TiempoRecogida').setNumber(0); assert.equal(Lib.tiempoRecogida('Chatarra'),0,'TiempoRecogida del objeto manda'); G('DatosGame').getChild('Items').getChild('Chatarra').removeChild('TiempoRecogida');
+  c.deleteFromScene(); G('Expedicion').fromJSObject(snapE); map.lsAviso=null; map.lsSaqueo=null; }
+console.log('OK simulacion: saqueo contextual y recogida, dialogo de NPC, salud persistente y medico, durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

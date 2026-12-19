@@ -86,6 +86,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Durabilidad (fase 62) | `Items.<Id>.DurabilidadMax` (> 0) y `Desgaste` (armas: por bala gastada; chalecos: por daño absorbido). Sin `DurabilidadMax` = no se desgasta. Estado en `Estado.Durabilidad` de la instancia (falta = llena). Umbrales/colores: `DatosGame.Config.Durabilidad`. A 0: no dispara / no protege / sin efecto; no desaparece; se repara en la Mesa (Reparación) | `lsInv.dur`, `lsRobot.modulos`, supervivencia.js, expedicion.js, `lsComercio.reparables`, panel `equipo` (Tab en la expedición) |
 | Servicio médico (fase 63) | Precios en `DatosGame.Config.Medico` {Parcial (puntos), CreditosPorPunto, CreditosPorEstructural}; textos `Textos.Medico`. Panel de lista `medico` (`lsComercio.filasMedico`, confirmar en dos pasos, sin dinero no cobra) | `lsComercio.salud/opcionMedico/curar` |
 | NPC con diálogo (fase 64) | `DatosGame.Vendedores.<Id>.Dialogo {Descripcion, Saludo, Retrato (animación de `UI_Inv_Icono`), Charla[], Opciones[Id \| {Id, Requiere[]}]}`; opciones en `Config.NPC.Opciones.<Id> {Accion tienda\|panel\|hablar\|salir, Panel, Id, Cat}` y textos `Textos.NPC`. Opción nueva = entrada en el catálogo (+ texto); servicio nuevo = un panel de lista. Comprobar con `val/datos.py` | `lsComercio.filasNPC/opcionNPC/fichaNPC` (v9), Sis_Comercio, panel `npc` |
+| Saqueo / recogida (fase 65) | Tiempo: `Items.<Id>.TiempoRecogida` o `DatosGame.Config.Saqueo.Recogida {Base, PorCelda, PorRareza, Min, Max}` (Max 0 = al momento); `Config.Saqueo.Histeresis` (px). Interactuable de saqueo nuevo = una entrada en `FUENTES` de Sis_Contenedores `{obj, tipo, clase, rango, info(o)}` + `Textos.Expedicion.Clase.<clase>` | Sis_Contenedores, `lsInv.tiempoRecogida` |
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
 
 Reglas:
@@ -95,7 +96,7 @@ Reglas:
 - El daño a un enemigo entra solo por `Enemys.Dano.Pendiente` + `Dano.Tipo` (eventos) o `lsEnemigos.danar(obj, n, tipo)` (JS); nadie más resta `Stats.VidaActual` (ADR-028).
 - El dinero es `Perfil.Creditos` (se guarda). Las compras pueden costar material (`Coste`): sale del alijo y luego de la mochila.
 - Lo que se guarda solo está en `Perfil`; la run en `Expedicion`; `DatosGame` no se escribe en juego (única excepción: `lsIdioma` cambia sus textos, ADR-029). No comparar textos visibles en eventos (se traducen): comparar claves o `DatosGame.Textos.*`.
-- Recoger del suelo: F, o clic/toque encima (`Input.Tocar/TocarX/TocarY` de controles_tactiles.js); efecto `Outline` "Contorno" en ItemRecolectable con el ratón encima.
+- Saqueo (fase 65): cajas, cuerpos y suelo pasan por un solo selector en Sis_Contenedores (`FUENTES`); la rueda (`Input.Rueda`) cambia de objetivo y F lo usa. Recoger del suelo (F o clic/toque encima, contorno "Contorno") tarda `lsInv.tiempoRecogida` y se corta al moverte, disparar, recibir daño, alejarte, usar la rueda o abrir el inventario; el objeto entra solo al terminar.
 - Pruebas tras cada cambio (desde la raíz): `node Herramientas/val/sim.js Lost_Signal_Extraction.json` y `python3 -I Herramientas/val/{mapa,enemigos,librerias,datos}.py Lost_Signal_Extraction.json`. Son pruebas sin motor: lo que dependa del motor se prueba en GDevelop (`Docs/12`).
 
 ## 3. Reglas obligatorias de desarrollo

@@ -4,7 +4,7 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 
 | Librería | La crea | Versión | Responsable de | Funciones | Estado que toca |
 |---|---|---|---|---|---|
-| `lsInv` | Sis_Objetos (1er bloque) | 17 | instancias de objeto, cuadrículas, huecos de equipo, stats de arma, uso rápido | `dur def nombre tam maxPila uid nueva vacio grid gridMochila cabeEn libre hueco meter quitar contar tirar valor esItem esMunicion armaId statsArma encaja encajaPieza huecos equipoDe raiz contenedor perfilDefecto kitBasico aviso rapido*` | lee `DatosGame`; escribe las listas que recibe (Perfil/Expedicion), `Perfil.Rapido` |
+| `lsInv` | Sis_Objetos (1er bloque) | 18 | instancias de objeto, cuadrículas, huecos de equipo, stats de arma, uso rápido | `dur tiempoRecogida def nombre tam maxPila uid nueva vacio grid gridMochila cabeEn libre hueco meter quitar contar tirar valor esItem esMunicion armaId statsArma encaja encajaPieza huecos equipoDe raiz contenedor perfilDefecto kitBasico aviso rapido*` | lee `DatosGame`; escribe las listas que recibe (Perfil/Expedicion), `Perfil.Rapido` |
 | `lsSonido` | Sis_Objetos | 1 | sonidos por nombre | `tocar(scene, nombre)` | ninguno |
 | `lsProgreso` | Sis_Objetos (3er bloque) | 2 | fachada de módulos/mejoras antiguas (ADR-032): efectos (solo de módulos), desbloqueo de mapas y ventas; `tiene` acepta mejora antigua o `"Modulo:Nivel"` | `tiene cumple faltan valor filasAlijo descuento extraccionRapida precio comprar esMejora` | `Perfil.Progreso.Mejoras` (lectura; `comprar` escribe) |
 | `lsMisiones` | Sis_Objetos (4º bloque) | 2 | encargos: aceptar, contar objetivos, consolidar al extraer, entregar | `def activas libres aceptar entregar evento tick consolidar cuanto completa lineas hablar` | `Perfil.Misiones`; `Expedicion.Misiones` (solo la run) |
@@ -44,3 +44,5 @@ Fase 62 (durabilidad): `lsInv.dur(e)` v16 = `{dur, max, frac, estado, color, def
 Fase 63 (salud): `lsInv` v17 (`perfilDefecto` con `Robot`); `lsComercio` v8 servicio médico sobre `Perfil.Robot`.
 
 Fase 64 (NPC): `lsComercio` v9 diálogo común; la ficha del panel de lista acepta `lado` (líneas cortas junto a la imagen).
+
+Fase 65 (saqueo): `lsInv` v18 `tiempoRecogida(id)`; estado del selector en `runtimeScene.lsSaqueo {sel, manual, n}` y de la recogida en `runtimeScene.lsRecogida {o, t, total}` (no son librerías).

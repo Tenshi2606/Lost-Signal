@@ -339,3 +339,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Flujo:** F en el NPC → diálogo; una opción de servicio cierra el diálogo y deja `lsComercio.pedido`, que Sis_Comercio convierte en `lsInvUI.pedir` (tienda, médico, encargos, módulos, mesa en Reparación). Hablar = siguiente frase de `Charla`. Sin `Dialogo` el NPC se comporta como antes.
 - **Reparto actual:** Armero y Chatarrero (comprar/vender), Encargado (encargos), Ingeniero (módulos), Mecánico (comprar, vender, curarme, reparar). Médico = Mecánico (vende las curas); sin NPC nuevo.
 - `val/datos.py` comprueba opciones, paneles, textos y requisitos.
+
+## Fase 65 — Saqueo contextual y tiempo de recogida (bloque D, 19-dic-2026)
+
+- **Selector común** (Sis_Contenedores): `FUENTES` = contrato `{obj, tipo, clase, rango, info(o) → {nombre, accion, vacio, usar()} | null}`. Caja y cuerpo conservan búsqueda/apertura; el suelo inicia la recogida. Otro interactuable = otra entrada.
+- **Selección:** se queda el elegido mientras sea válido; sin rueda solo cambia al más cercano si está `Config.Saqueo.Histeresis` (24 px) más cerca; la rueda (`Input.Rueda` desde `InputManager.getMouseWheelDelta`, comprobado en el código de GDJS) recorre en orden fijo (orden de aparición; vaciados al final) y fija la elección hasta que desaparezca. Un solo aviso: acción, nombre, tipo, (vacío), i/n · rueda; punto amarillo sobre el elegido si hay varios.
+- **Recogida:** `lsInv.tiempoRecogida` (v18): `TiempoRecogida` del objeto o Base 0,25 + 0,06 por celda extra + 0,15 por rareza, entre 0,2 y 1,5 s. Anillo verde y cuenta atrás. Se mete con el `recoger()` de siempre al terminar (no cabe = se queda en el suelo con aviso; lo que no entra de una pila queda).
+- **Política de corte (decisión):** moverse, disparar, recibir daño, alejarse (> 1,5 × rango), rueda, abrir el inventario u objeto desaparecido → se cancela sin coste; repetir empieza de cero. Igual que la búsqueda de cajas, que sí conserva su progreso.
+- Táctil: el toque sobre un objeto usa la misma recogida; la rueda no tiene botón táctil todavía.
