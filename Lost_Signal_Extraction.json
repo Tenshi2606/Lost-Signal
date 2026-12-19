@@ -1301,6 +1301,16 @@
         "name": "assets/intro/LogoEstudio_16.png",
         "smoothed": false,
         "userAdded": false
+      },
+      {
+        "file": "sfx_intro_solarin.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "sfx_intro_solarin.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
       }
     ]
   },
@@ -16368,6 +16378,135 @@
           "type": "structure",
           "children": [
             {
+              "name": "Almacen",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Categorias",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "accesorio",
+                      "type": "string",
+                      "value": "Armas",
+                      "persistentUuid": "c21cfe7a-caae-4e8e-ac55-a7be74fbd2e9"
+                    },
+                    {
+                      "name": "arma",
+                      "type": "string",
+                      "value": "Armas",
+                      "persistentUuid": "462a177c-82d4-4a41-97fb-2743f38adc9a"
+                    },
+                    {
+                      "name": "material",
+                      "type": "string",
+                      "value": "Materiales",
+                      "persistentUuid": "84881962-3c1a-479b-aecf-a8c5fa12dfe9"
+                    },
+                    {
+                      "name": "municion",
+                      "type": "string",
+                      "value": "Municion",
+                      "persistentUuid": "d2366daa-a7a5-4285-9123-a3be7b991c8b"
+                    },
+                    {
+                      "name": "reparacion",
+                      "type": "string",
+                      "value": "Medicina",
+                      "persistentUuid": "7098db46-85bd-441a-96e3-bbb0351dbae9"
+                    }
+                  ],
+                  "persistentUuid": "e0e0ce77-2dd3-4e28-9b96-da6c68aad497"
+                },
+                {
+                  "name": "Orden",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Armas",
+                      "persistentUuid": "e637914c-3043-452f-ab64-b8719c4eceb7"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Municion",
+                      "persistentUuid": "0a131ca8-2c22-4aa2-8d0d-559253d42612"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Medicina",
+                      "persistentUuid": "4ce86d11-30d2-42e9-b6de-3e9447457095"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Materiales",
+                      "persistentUuid": "6457dc5c-c22a-4e32-8c2c-0ef73025b8f1"
+                    },
+                    {
+                      "type": "string",
+                      "value": "General",
+                      "persistentUuid": "a680fc02-589e-4fd5-ab34-ecaa5e70b28f"
+                    }
+                  ],
+                  "persistentUuid": "ad5485ae-e60d-438e-81b3-70ec0fb50f69"
+                },
+                {
+                  "name": "Cupo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Armas",
+                      "type": "number",
+                      "value": 30,
+                      "persistentUuid": "42a84c3c-f17e-4ac2-93b0-ea605e3e6619"
+                    },
+                    {
+                      "name": "Municion",
+                      "type": "number",
+                      "value": 15,
+                      "persistentUuid": "24404b91-b6fa-4063-b485-dcb5fbe0b7b4"
+                    },
+                    {
+                      "name": "Medicina",
+                      "type": "number",
+                      "value": 15,
+                      "persistentUuid": "5bd14d81-7f19-40c8-bfec-bd8476d12491"
+                    },
+                    {
+                      "name": "Materiales",
+                      "type": "number",
+                      "value": 25,
+                      "persistentUuid": "87999c75-4544-4478-8bab-0ca9e1f58839"
+                    }
+                  ],
+                  "persistentUuid": "6cf1dd7e-f489-4e16-ab2d-bb1800d7e7ff"
+                },
+                {
+                  "name": "MigrarCajas",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Prueba_1",
+                      "persistentUuid": "56e9f6c8-b59d-4996-85d4-68f0e2c9df0d"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Prueba_2",
+                      "persistentUuid": "933a7c6f-cd32-4814-976b-432f7a3883bf"
+                    }
+                  ],
+                  "persistentUuid": "ee116534-8ead-4156-bb72-ee26ffbcda49"
+                }
+              ],
+              "persistentUuid": "a8311a54-fd79-455a-b2ae-2c48dba36bf0"
+            },
+            {
               "folded": true,
               "name": "FeedbackArma",
               "persistentUuid": "0b7b7747-24ee-4dda-8faa-f9af55fb4b8b",
@@ -16759,6 +16898,70 @@
                   "value": 1.4
                 }
               ]
+            },
+            {
+              "name": "Jugador",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Base",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "VelocidadAndar",
+                      "type": "number",
+                      "value": 160,
+                      "persistentUuid": "53ea2ced-dcf3-4a4a-a9ab-e052b6fa4ef3"
+                    },
+                    {
+                      "name": "FactorCorrer",
+                      "type": "number",
+                      "value": 1.6,
+                      "persistentUuid": "afb0413c-87c0-4933-a00f-d15135e8d094"
+                    },
+                    {
+                      "name": "FactorAgachado",
+                      "type": "number",
+                      "value": 0.5,
+                      "persistentUuid": "33656cb1-41c6-460a-9717-44d06b0fed48"
+                    },
+                    {
+                      "name": "EnergiaMax",
+                      "type": "number",
+                      "value": 100,
+                      "persistentUuid": "e3b72b60-009b-48e1-9663-19592e720d7b"
+                    },
+                    {
+                      "name": "EnergiaDrenaje",
+                      "type": "number",
+                      "value": 20,
+                      "persistentUuid": "435e561e-c59d-4d0b-ab70-c96fda7d5784"
+                    },
+                    {
+                      "name": "EnergiaRegen",
+                      "type": "number",
+                      "value": 20,
+                      "persistentUuid": "456bfc77-1aea-402c-8b5f-7ba636b2f933"
+                    },
+                    {
+                      "name": "EnergiaRegenRetardo",
+                      "type": "number",
+                      "value": 1.2,
+                      "persistentUuid": "156b991a-709b-4e99-bf2b-27b807a2ad93"
+                    },
+                    {
+                      "name": "EnergiaUmbral",
+                      "type": "number",
+                      "value": 25,
+                      "persistentUuid": "cc4c09bc-0163-4795-9e55-b64f1be9c751"
+                    }
+                  ],
+                  "persistentUuid": "4960de57-a420-4d82-a2d1-e343b6a39bb3"
+                }
+              ],
+              "persistentUuid": "b808d02a-2b80-4bf5-8ad2-7d735cf17674"
             },
             {
               "folded": true,
@@ -17573,6 +17776,50 @@
           "persistentUuid": "60ffc149-babd-4e03-bbb3-fdf4450b3adc",
           "type": "structure",
           "children": [
+            {
+              "name": "Almacen",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "03402a2b-8a70-4510-85c9-4798f08b4e73"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "0e3573ba-029b-4508-bed3-4dd718cafb63"
+                },
+                {
+                  "name": "Almacen",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "b71a3868-2e41-4b22-b4b6-44d8742ebda6"
+                },
+                {
+                  "name": "Busqueda",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "2cbb575c-33f6-4c71-a17f-045fe5485f73"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Terminal de almacen",
+                  "persistentUuid": "94952160-a235-4733-81fb-7e22f4f6eaed"
+                },
+                {
+                  "name": "TablaLoot",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "afc249d1-14c9-461a-b985-7b5cf1b0c8ca"
+                }
+              ],
+              "persistentUuid": "ee649d98-cbe2-4c27-a1f2-7310fe2d5d72"
+            },
             {
               "folded": true,
               "name": "Caja",
@@ -19486,6 +19733,20 @@
                               "value": "Test crate"
                             }
                           ]
+                        },
+                        {
+                          "name": "Almacen",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Storage terminal",
+                              "persistentUuid": "af6e843a-68ec-44e3-82cf-f0ba95d3a8b9"
+                            }
+                          ],
+                          "persistentUuid": "1ea92d14-ca9c-401d-96d8-7bcc8317e650"
                         }
                       ]
                     },
@@ -21378,6 +21639,42 @@
                               "persistentUuid": "13432881-f70c-455b-a234-05c119ff817e",
                               "type": "string",
                               "value": "Value:"
+                            },
+                            {
+                              "name": "CatArmas",
+                              "type": "string",
+                              "value": "Weapons",
+                              "persistentUuid": "0ae92599-0f45-44aa-835b-e207b93c76f9"
+                            },
+                            {
+                              "name": "CatMateriales",
+                              "type": "string",
+                              "value": "Materials",
+                              "persistentUuid": "7dad0448-9513-4a60-9f4e-f1749e4d0f32"
+                            },
+                            {
+                              "name": "CatMedicina",
+                              "type": "string",
+                              "value": "Medicine",
+                              "persistentUuid": "6c9d58fe-4cbd-4af8-8b11-4f8e699deafd"
+                            },
+                            {
+                              "name": "CatMunicion",
+                              "type": "string",
+                              "value": "Ammo",
+                              "persistentUuid": "a42332f3-f6ff-4276-8b6b-13e55a655c1d"
+                            },
+                            {
+                              "name": "CatGeneral",
+                              "type": "string",
+                              "value": "General",
+                              "persistentUuid": "b8beca71-398a-4225-9245-4e6b7e445b07"
+                            },
+                            {
+                              "name": "CupoLleno",
+                              "type": "string",
+                              "value": "{cat} storage full ({n}/{max})",
+                              "persistentUuid": "cc2123a9-8713-4173-b0ab-03c64746b8cb"
                             }
                           ]
                         },
@@ -21846,6 +22143,56 @@
                               "value": "Windowed:"
                             }
                           ]
+                        },
+                        {
+                          "name": "Modulos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Maximo",
+                              "type": "string",
+                              "value": "Max level",
+                              "persistentUuid": "185efe5c-24c3-4fdb-aef6-1f576f22a0cc"
+                            },
+                            {
+                              "name": "Requiere",
+                              "type": "string",
+                              "value": "Requires",
+                              "persistentUuid": "50cbf44d-8ace-47d8-ba51-cf7954f98938"
+                            },
+                            {
+                              "name": "Instalar",
+                              "type": "string",
+                              "value": "Install",
+                              "persistentUuid": "ce91512c-c7a2-4864-b294-e598c427a334"
+                            },
+                            {
+                              "name": "Falta",
+                              "type": "string",
+                              "value": "Not enough money or material",
+                              "persistentUuid": "ac3afbc7-6cc2-4f4b-ada3-32c24cd7828d"
+                            },
+                            {
+                              "name": "Bloqueada",
+                              "type": "string",
+                              "value": "Locked",
+                              "persistentUuid": "23751989-64d0-4171-9eff-bf4b9f859be7"
+                            },
+                            {
+                              "name": "Instalado",
+                              "type": "string",
+                              "value": "Module installed: {nombre} {n}",
+                              "persistentUuid": "14f3d501-7328-4cbe-96ab-1f5af48517d4"
+                            },
+                            {
+                              "name": "Nivel",
+                              "type": "string",
+                              "value": "Level",
+                              "persistentUuid": "c539ca40-fea5-40f6-9838-41ec6fed3e83"
+                            }
+                          ],
+                          "persistentUuid": "09e23b6b-2971-4972-adf2-23bd5abfdcc3"
                         }
                       ]
                     },
@@ -21926,6 +22273,134 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "name": "Modulos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Almacen",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Central storage",
+                              "persistentUuid": "e79892b1-185e-425f-aaa8-dcfb0fe75b75"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "More rows in the stash.",
+                              "persistentUuid": "2d37524e-b6a5-462f-952c-7d4cae9b2c31"
+                            }
+                          ],
+                          "persistentUuid": "009711a4-a4d4-4006-83f7-4daaf8a0c247"
+                        },
+                        {
+                          "name": "Armeria",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Armory",
+                              "persistentUuid": "ad2a9f51-7571-433b-b712-8def1ad7d114"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Armorer licence and more weapon storage.",
+                              "persistentUuid": "c1ce8961-c589-4c80-91f9-8b91c1257024"
+                            }
+                          ],
+                          "persistentUuid": "f121023c-633d-4cfd-8f02-350e4535098e"
+                        },
+                        {
+                          "name": "DepMunicion",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Ammo depot",
+                              "persistentUuid": "f3a6f982-3f9c-4bba-bfb1-1565d80cd430"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "More ammo storage in the stash.",
+                              "persistentUuid": "89a0765b-e160-413a-b197-c5250172f242"
+                            }
+                          ],
+                          "persistentUuid": "bc170788-4353-4b04-8e86-6f268a26833a"
+                        },
+                        {
+                          "name": "DepMedico",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Medical depot",
+                              "persistentUuid": "6103059b-df5d-4e74-b73d-e69c13f19ae3"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "More medicine storage in the stash.",
+                              "persistentUuid": "31e07c51-a2ea-4990-b7f6-bfcc93af58a5"
+                            }
+                          ],
+                          "persistentUuid": "08800745-f54b-4409-a613-8428c53fdcbd"
+                        },
+                        {
+                          "name": "Reactor",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Reactor",
+                              "persistentUuid": "d5289200-dac3-4e5f-82b0-2966f98ea7da"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "More energy to sprint and recover sooner.",
+                              "persistentUuid": "4990a2a7-e621-41f2-9d29-10a5c1ec659b"
+                            }
+                          ],
+                          "persistentUuid": "7d5c0ca4-fdd2-4f36-97e7-3ca4ef909935"
+                        },
+                        {
+                          "name": "Comunicaciones",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Communications",
+                              "persistentUuid": "db3e3b35-3d1d-43d4-94ce-85df0761f7f0"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Discount, faster extraction and access to the Mine.",
+                              "persistentUuid": "ed85fb16-5f6c-4c91-8ebd-a8e865910f17"
+                            }
+                          ],
+                          "persistentUuid": "da2f1401-7fc2-4f68-ab5a-498043ab66d5"
+                        }
+                      ],
+                      "persistentUuid": "93012ab4-2a5c-4feb-a532-4922cb602953"
                     }
                   ]
                 }
@@ -27822,6 +28297,1137 @@
           ]
         },
         {
+          "name": "Modulos",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Almacen",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Orden",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "6fdda7ab-6e7e-4c65-8828-ef11557cdaf6"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Almacen central",
+                  "persistentUuid": "fb1f6361-8705-4cf2-98dd-826a2831e5d5"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Mas filas en el alijo.",
+                  "persistentUuid": "597ef103-ca16-433c-a32d-c63ae3afb935"
+                },
+                {
+                  "name": "Niveles",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 120,
+                              "persistentUuid": "c0716e8c-ac9f-4796-ac38-c5f9285ad028"
+                            }
+                          ],
+                          "persistentUuid": "68c41381-c126-4fc3-b65f-25963e6b32b9"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "2b353c26-9b82-46a6-aa6c-47293edec4c4"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "AlijoFilas",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "f74a6894-ede7-4582-b0dd-8d4770194403"
+                            }
+                          ],
+                          "persistentUuid": "e0555a92-da0e-4d69-b3c3-7676871e19ad"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Mejora_Alijo1",
+                              "persistentUuid": "fb3b2af8-53ad-425b-ae25-e79090561bbd"
+                            }
+                          ],
+                          "persistentUuid": "dbd7f871-be34-40e7-9820-58793fbf965a"
+                        }
+                      ],
+                      "persistentUuid": "f5e28f54-9001-4afe-b794-9c9f9566cbcd"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 250,
+                              "persistentUuid": "c0e3a291-82ff-4b5a-8a7f-3e5006e1ce06"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "f8ec76e0-9f92-4856-9827-e735d6423197"
+                            }
+                          ],
+                          "persistentUuid": "a9ac4f99-2714-4fca-809e-0e633cc2f50a"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "6e86ef60-f3bd-4a05-8db7-59618a01fe27"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "AlijoFilas",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "5ac086c7-da5e-4b88-b525-a16eceb2605b"
+                            }
+                          ],
+                          "persistentUuid": "2feaf2a1-8a78-472e-8c07-1e02a49bffe1"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Mejora_Alijo2",
+                              "persistentUuid": "86c3bdd3-8f38-42f2-9f84-48e7573cc8f9"
+                            }
+                          ],
+                          "persistentUuid": "b1a9964a-ca3b-4096-aa36-c48832cd4b2c"
+                        }
+                      ],
+                      "persistentUuid": "62b7299f-2bf5-4c59-b496-02eb55a2d524"
+                    }
+                  ],
+                  "persistentUuid": "4f16a1ce-188c-46e1-960b-4f0e0b24bdc1"
+                }
+              ],
+              "persistentUuid": "ce90dd74-fc70-4ea6-a15f-0b130867f65a"
+            },
+            {
+              "name": "Armeria",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Orden",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "fd579ff6-5d1f-4a79-93aa-ead804eff539"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Armeria",
+                  "persistentUuid": "6447d7a1-0297-4b1d-a1e4-ced64bd81f9b"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Licencia del Armero y mas cupo de armas.",
+                  "persistentUuid": "8b4f1492-dd32-4565-a20f-9ea4c1f70583"
+                },
+                {
+                  "name": "Niveles",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 150,
+                              "persistentUuid": "91004163-c063-49c8-b525-d385b46a270e"
+                            }
+                          ],
+                          "persistentUuid": "d534c78f-8f39-49ea-8c2d-b1501a5f9f28"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "80d2ace8-b2f9-493a-893b-6e53639a48c9"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "AlmacenCupo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Armas",
+                                  "type": "number",
+                                  "value": 5,
+                                  "persistentUuid": "bb952e95-5d97-46da-8ac2-dd2dabd863d8"
+                                }
+                              ],
+                              "persistentUuid": "86fffb0f-d042-47e3-a9fd-f5e340d92567"
+                            }
+                          ],
+                          "persistentUuid": "98e4a30a-3406-4b0d-9b4b-e97dc92aa700"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Mejora_LicenciaArmero",
+                              "persistentUuid": "3b22859d-e0d1-46cf-9c57-e2c64ddb46c3"
+                            }
+                          ],
+                          "persistentUuid": "ccc37acd-e17c-4537-a663-4fdcfbd73ee3"
+                        }
+                      ],
+                      "persistentUuid": "cbf297d2-6f1c-41c1-8824-4095794c3906"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 300,
+                              "persistentUuid": "6d5bea32-025b-4121-985d-24de095eabe0"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "7e42047f-2920-4be0-a7a9-f22115421855"
+                            }
+                          ],
+                          "persistentUuid": "c0f2ccf6-54e3-4bcf-aea3-864537f68a96"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "08e3732b-dadf-4c8c-b2ba-217851e6c84d"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "AlmacenCupo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Armas",
+                                  "type": "number",
+                                  "value": 5,
+                                  "persistentUuid": "f595f9ce-335b-44f7-96b9-d9a19f60fa38"
+                                }
+                              ],
+                              "persistentUuid": "47f2147a-a999-49ff-8091-08c704ee45cf"
+                            }
+                          ],
+                          "persistentUuid": "00c68ec5-83df-4c12-b2e4-98b8c3634775"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "b7620aa1-6af2-4927-b6c0-7283dd66a002"
+                        }
+                      ],
+                      "persistentUuid": "e170fd46-3ed9-4956-8808-d17ceb01e205"
+                    }
+                  ],
+                  "persistentUuid": "b2e6e20c-05ea-431a-be39-96d4e0d6ed7d"
+                }
+              ],
+              "persistentUuid": "e6ec8af6-56df-49b7-be2e-d2dc45985ea0"
+            },
+            {
+              "name": "DepMunicion",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Orden",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "f7df0cc9-5108-497a-b0ef-44c1b00b8d43"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Deposito de municion",
+                  "persistentUuid": "e49cf23a-e38c-458e-860a-03a421af0d1f"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Mas cupo de municion en el alijo.",
+                  "persistentUuid": "cab2c730-1e4d-4a9e-aa60-9abad778def6"
+                },
+                {
+                  "name": "Niveles",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 150,
+                              "persistentUuid": "d73de764-3b7c-48cb-961a-dc46053ac40c"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "72aba077-bf68-42c3-8e9a-3302fdedb972"
+                            }
+                          ],
+                          "persistentUuid": "ce3769ff-5da7-43b0-a107-094fb185fdd6"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "e6b66756-0e3b-4c2e-9fe8-2f265c4ac753"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "AlmacenCupo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Municion",
+                                  "type": "number",
+                                  "value": 5,
+                                  "persistentUuid": "aa2966fd-41eb-4619-b717-1b031db735c2"
+                                }
+                              ],
+                              "persistentUuid": "50dcb17e-78b4-40cc-bc21-98361017d199"
+                            }
+                          ],
+                          "persistentUuid": "56eddf41-5248-48ec-ab6c-e10b1ce134b8"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "9e8c9e8a-b6a5-4be5-8832-46abe6ff0801"
+                        }
+                      ],
+                      "persistentUuid": "3a4ea087-db48-489e-80e1-a9225bb8e29f"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 250,
+                              "persistentUuid": "13434322-c013-4a3e-9918-de0c75c08ab0"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "88e9df67-433d-4fcd-9e8e-827b56b3a866"
+                            }
+                          ],
+                          "persistentUuid": "5293a7c1-64d5-4980-9c1e-7e563e2970a6"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "d621dd53-7658-4a2e-93a0-5a4b28d46aa2"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "AlmacenCupo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Municion",
+                                  "type": "number",
+                                  "value": 5,
+                                  "persistentUuid": "6232936b-e3ba-4ca7-aff2-7b4ae206aa5e"
+                                }
+                              ],
+                              "persistentUuid": "e78e398a-9984-452e-b2bc-63006f17601b"
+                            }
+                          ],
+                          "persistentUuid": "bdb22f16-75ca-4464-b310-5178089959b0"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "ef5cc72c-5489-4dc8-ab64-3d57f9efd68e"
+                        }
+                      ],
+                      "persistentUuid": "67e51b2d-d3bf-4f35-98db-bd276d79e690"
+                    }
+                  ],
+                  "persistentUuid": "e062e434-7460-4f17-954c-f310b25926a8"
+                }
+              ],
+              "persistentUuid": "63bad648-32cc-4c1f-ae1f-89b6c91c0c08"
+            },
+            {
+              "name": "DepMedico",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Orden",
+                  "type": "number",
+                  "value": 4,
+                  "persistentUuid": "c52e2291-62d4-4e75-89d8-38a977ac699e"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Deposito medico",
+                  "persistentUuid": "47733fb0-e10d-4d89-810a-d3dd4d1b2bbb"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Mas cupo de medicina en el alijo.",
+                  "persistentUuid": "82aaa5e2-496d-4812-a253-86741cd6484b"
+                },
+                {
+                  "name": "Niveles",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 150,
+                              "persistentUuid": "0d51d3b3-798c-43cc-8ae0-d12469784abc"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "a8ca617a-9c87-4bc6-a14c-9dbefeb8bf8f"
+                            }
+                          ],
+                          "persistentUuid": "2fa469d7-79db-42aa-966e-fda7626d4037"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "2fd017ad-93a3-41ed-932e-acc1fa467cf4"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "AlmacenCupo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Medicina",
+                                  "type": "number",
+                                  "value": 5,
+                                  "persistentUuid": "25b06acd-22fe-43ae-93de-cedb37725535"
+                                }
+                              ],
+                              "persistentUuid": "65717b71-56e7-4523-a53d-e903a048e48b"
+                            }
+                          ],
+                          "persistentUuid": "b5f2e2ba-66c0-4eaf-a1e6-f2907d998786"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "ae1e3c95-0416-4512-ab11-fec5a4785120"
+                        }
+                      ],
+                      "persistentUuid": "d0c618d0-d76c-4ae3-b52f-a68a7b5795e8"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 250,
+                              "persistentUuid": "e0ffbc34-dd03-478c-8790-2ca5b84a79b3"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "738e6457-fa6e-45e5-9559-0f64566d4cea"
+                            }
+                          ],
+                          "persistentUuid": "16dec42f-18e8-48e7-9175-a7766f1cb8c7"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "c7ead768-20d2-40ef-a711-1db36264bebe"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "AlmacenCupo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Medicina",
+                                  "type": "number",
+                                  "value": 5,
+                                  "persistentUuid": "9b5a4698-7f8a-4c15-badf-a744b0fb8670"
+                                }
+                              ],
+                              "persistentUuid": "389d3c59-1d25-4974-9463-9d035e0478d6"
+                            }
+                          ],
+                          "persistentUuid": "eb020550-5eee-4c44-9736-c2617a004331"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "4a142e3e-a7bc-4eb5-8ad3-a08f5b508387"
+                        }
+                      ],
+                      "persistentUuid": "5cf0c58a-c799-4739-adbf-dcdc8cc5ce84"
+                    }
+                  ],
+                  "persistentUuid": "875e8f05-12fe-43b0-8672-7f4af4ee4827"
+                }
+              ],
+              "persistentUuid": "cd72a956-177b-4d34-b417-283441fbafb2"
+            },
+            {
+              "name": "Reactor",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Orden",
+                  "type": "number",
+                  "value": 5,
+                  "persistentUuid": "d4346ce3-6f63-43eb-b01c-5c3e5542cb99"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Reactor",
+                  "persistentUuid": "931eb5c9-a1b8-4812-8b6b-b3e5c6e3a15b"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Mas energia para correr y recuperarla antes.",
+                  "persistentUuid": "b2522014-c47a-4016-b25b-0371bf89df7b"
+                },
+                {
+                  "name": "Niveles",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 300,
+                              "persistentUuid": "d8605d31-b024-4423-80d5-307ae9fbaeff"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "df7eb23c-a8de-45c8-9845-daded0da5d3c"
+                            }
+                          ],
+                          "persistentUuid": "6e62d868-56e8-49b2-a27b-4142fd12b952"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "87388145-0f27-471e-b3e2-eed28ff05b96"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Stat",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "EnergiaMax",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Suma",
+                                      "type": "number",
+                                      "value": 20,
+                                      "persistentUuid": "6d25250d-9e73-4d49-903f-e491b1e58066"
+                                    }
+                                  ],
+                                  "persistentUuid": "7469ccb7-96f6-43f0-b003-281525477711"
+                                },
+                                {
+                                  "name": "EnergiaRegen",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Suma",
+                                      "type": "number",
+                                      "value": 4,
+                                      "persistentUuid": "9c652667-d6c8-4a05-b8b7-7f43dc127cb5"
+                                    }
+                                  ],
+                                  "persistentUuid": "0ab525c7-4ebe-4237-a8c2-93f0dfe39708"
+                                }
+                              ],
+                              "persistentUuid": "37f4819f-0d4f-45b2-a691-8140c68ce4fe"
+                            }
+                          ],
+                          "persistentUuid": "844dd9eb-9670-47e7-b55f-d76923fa665c"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "119468ea-a7c6-49cb-ac04-59d68e2d187d"
+                        }
+                      ],
+                      "persistentUuid": "203d022d-db74-48d3-a0f2-115dc3876995"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 450,
+                              "persistentUuid": "4f6e2e44-b8ec-434d-8614-dc342238a874"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "b68f17a2-6066-4d8f-bcea-917975147dde"
+                            }
+                          ],
+                          "persistentUuid": "4e03f4cc-dc2d-41a4-b6cf-ce941823306d"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "2b5f3779-1e0b-4ef0-bbae-1781e9d0cefe"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Stat",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "EnergiaMax",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Suma",
+                                      "type": "number",
+                                      "value": 20,
+                                      "persistentUuid": "f2646797-1904-4729-a4a9-240ca7edd7f4"
+                                    }
+                                  ],
+                                  "persistentUuid": "3877e6f6-d8d0-4b34-bf54-2855efc8479e"
+                                },
+                                {
+                                  "name": "EnergiaRegen",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Suma",
+                                      "type": "number",
+                                      "value": 4,
+                                      "persistentUuid": "571e9869-eed1-4780-9b0d-8a41cf938935"
+                                    }
+                                  ],
+                                  "persistentUuid": "2f738f4e-a90b-4684-9767-2ac8bf150623"
+                                }
+                              ],
+                              "persistentUuid": "e924cec3-49a6-4d04-93d8-98512d3c3c7f"
+                            }
+                          ],
+                          "persistentUuid": "97ae67d2-f25e-414f-8b3b-fe1452784f1b"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "8eabe05c-d625-4fe9-9833-75eba49b5cd4"
+                        }
+                      ],
+                      "persistentUuid": "1e4a0a43-3c44-49fc-bc79-191d6d064b30"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 700,
+                              "persistentUuid": "4647c4ee-3356-4cd1-b936-6340bcf43f63"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 6,
+                              "persistentUuid": "754e089e-e7f3-4a36-bbfd-7bf0007fbfed"
+                            }
+                          ],
+                          "persistentUuid": "7d2ad33d-558a-44c0-a824-c20b2c849535"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "bd2efbd5-a7b8-471c-967c-df0eb446ebef"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Stat",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "EnergiaMax",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Suma",
+                                      "type": "number",
+                                      "value": 20,
+                                      "persistentUuid": "5b2170c0-39f0-4b5c-babf-509a3c29e514"
+                                    }
+                                  ],
+                                  "persistentUuid": "4e7ac457-3224-4d32-acfc-336063419d69"
+                                },
+                                {
+                                  "name": "EnergiaRegen",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Suma",
+                                      "type": "number",
+                                      "value": 4,
+                                      "persistentUuid": "9390a802-2982-4848-972c-ea35baebe956"
+                                    }
+                                  ],
+                                  "persistentUuid": "e0ec0c52-d9e7-4fe9-a37b-f4de15bd1b40"
+                                }
+                              ],
+                              "persistentUuid": "9553148d-2ffc-4416-bcf3-bb92b30eac41"
+                            }
+                          ],
+                          "persistentUuid": "61931e49-25d6-438b-9af7-5f5872d47cc1"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "2bcd5ef7-d15a-4b31-84cc-c6a0560ac724"
+                        }
+                      ],
+                      "persistentUuid": "f4b6c8fa-e7e8-45b1-ad04-c4128140a723"
+                    }
+                  ],
+                  "persistentUuid": "95ef3d9c-b7fb-4361-bc7c-b7681b5cee7e"
+                }
+              ],
+              "persistentUuid": "50dbd454-03eb-40d6-8965-e13e3cb5c1c4"
+            },
+            {
+              "name": "Comunicaciones",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Orden",
+                  "type": "number",
+                  "value": 6,
+                  "persistentUuid": "15759186-5aa9-488d-a55e-7f3f7529534c"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Comunicaciones",
+                  "persistentUuid": "6ccc8ab3-37fe-4e26-aca9-918b9e2f79b6"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Descuento, extraccion rapida y acceso a la Mina.",
+                  "persistentUuid": "71578ebb-9565-4223-bbb6-6790dc57137b"
+                },
+                {
+                  "name": "Niveles",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 250,
+                              "persistentUuid": "dcc819a2-6470-4d1d-99eb-48a057da642a"
+                            }
+                          ],
+                          "persistentUuid": "5b4d4ecd-6512-4968-9180-db125d69632d"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "7930c586-9536-4807-9b84-fd9ca412b360"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Descuento",
+                              "type": "number",
+                              "value": 0.1,
+                              "persistentUuid": "baedb9b6-6830-4697-a88d-1e5c95ca4729"
+                            }
+                          ],
+                          "persistentUuid": "ba43a43b-9853-4c0d-bb96-19f8e226e5af"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Mejora_Descuento",
+                              "persistentUuid": "a05a796b-c55e-4ecf-a8a1-37e607bda753"
+                            }
+                          ],
+                          "persistentUuid": "5525611a-a345-4882-a610-d1607a011695"
+                        }
+                      ],
+                      "persistentUuid": "33f794c2-1703-422b-b1fd-b1b2b1406ca3"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 200,
+                              "persistentUuid": "7ebc2d22-633e-480a-821a-59637024fbac"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "cf79a33d-427f-400b-bf81-8f4c35d26809"
+                            }
+                          ],
+                          "persistentUuid": "f1a08fb7-4a42-4282-83f2-dbb6330857a1"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "46a4570c-a431-468d-b85a-067a2d4aa02a"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ExtraccionRapida",
+                              "type": "number",
+                              "value": 0.25,
+                              "persistentUuid": "88879e3d-20b8-4170-929d-70a7f6332b2b"
+                            }
+                          ],
+                          "persistentUuid": "fc0fb65e-cb16-46a4-a619-53ba837c5f17"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Mejora_Extractor",
+                              "persistentUuid": "e3f0d83e-f419-4a12-a8b8-196e888ca478"
+                            }
+                          ],
+                          "persistentUuid": "1e19776b-3fd3-430f-96a4-4e86b72de418"
+                        }
+                      ],
+                      "persistentUuid": "6b503200-92fc-44d4-9501-f0d78092aa91"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 200,
+                              "persistentUuid": "8a066b4b-6bda-437a-bceb-d1581e46c04c"
+                            },
+                            {
+                              "name": "Chatarra",
+                              "type": "number",
+                              "value": 5,
+                              "persistentUuid": "b3d95eca-52af-406f-b648-69fd900a735e"
+                            }
+                          ],
+                          "persistentUuid": "5bbf5002-7b28-4ce7-ad39-5046653d6d85"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "15b0f898-1d9d-4ae6-b3a9-09ffa181d560"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "13b0e16c-4a38-462f-9f22-9f532a647536"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Mejora_AccesoMina",
+                              "persistentUuid": "aa5d72c9-e53f-4107-996e-a1cf50433ee5"
+                            }
+                          ],
+                          "persistentUuid": "09128915-eca3-4b7b-8648-66ec973469b5"
+                        }
+                      ],
+                      "persistentUuid": "689c7c99-801d-42a3-ab90-c718c49b7032"
+                    }
+                  ],
+                  "persistentUuid": "16b719e4-0f56-48c0-b8ec-44fbb571c49b"
+                }
+              ],
+              "persistentUuid": "5b3cfcd3-c4d7-4ba4-b8e1-0ae8e8fc7bc6"
+            }
+          ],
+          "persistentUuid": "b6305321-8d1c-44d9-b108-04ca8e42c5bf"
+        },
+        {
           "folded": true,
           "name": "Mapas",
           "persistentUuid": "4e0de54b-9ca8-4404-9afe-8af2ee89cc62",
@@ -32879,6 +34485,42 @@
                   "persistentUuid": "0137df85-042f-4b79-80b2-b728d3092dba",
                   "type": "string",
                   "value": "Valor:"
+                },
+                {
+                  "name": "CatArmas",
+                  "type": "string",
+                  "value": "Armas",
+                  "persistentUuid": "3cbe0a0d-de23-4152-aa18-914dd9b8a704"
+                },
+                {
+                  "name": "CatMateriales",
+                  "type": "string",
+                  "value": "Material",
+                  "persistentUuid": "eb6f039b-7900-4d4d-92ac-845fa9e825d4"
+                },
+                {
+                  "name": "CatMedicina",
+                  "type": "string",
+                  "value": "Medicina",
+                  "persistentUuid": "9fd9504d-e0af-4cb2-809f-7cb7e4c6230e"
+                },
+                {
+                  "name": "CatMunicion",
+                  "type": "string",
+                  "value": "Municion",
+                  "persistentUuid": "069e51ab-58e1-443c-b034-c1c735def188"
+                },
+                {
+                  "name": "CatGeneral",
+                  "type": "string",
+                  "value": "General",
+                  "persistentUuid": "d30e0d66-c74a-4d69-bcc9-314a3a00b7c2"
+                },
+                {
+                  "name": "CupoLleno",
+                  "type": "string",
+                  "value": "Cupo de {cat} lleno ({n}/{max})",
+                  "persistentUuid": "2fde1be2-213b-4db3-b6c8-1d4bd7903423"
                 }
               ]
             },
@@ -33359,6 +35001,56 @@
                   "value": "Modo Ventana:"
                 }
               ]
+            },
+            {
+              "name": "Modulos",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Maximo",
+                  "type": "string",
+                  "value": "Nivel maximo",
+                  "persistentUuid": "23e53e13-5b59-410e-8ff5-a7b7c84d91e3"
+                },
+                {
+                  "name": "Requiere",
+                  "type": "string",
+                  "value": "Requiere",
+                  "persistentUuid": "da270636-250a-4b41-874e-7b788899a029"
+                },
+                {
+                  "name": "Instalar",
+                  "type": "string",
+                  "value": "Instalar",
+                  "persistentUuid": "c2ea1e9b-9b41-4877-ace6-594dcbabbcfd"
+                },
+                {
+                  "name": "Falta",
+                  "type": "string",
+                  "value": "Falta dinero o material",
+                  "persistentUuid": "cf48c8b2-7d3e-4b69-9e05-8e0dfd404117"
+                },
+                {
+                  "name": "Bloqueada",
+                  "type": "string",
+                  "value": "Bloqueado",
+                  "persistentUuid": "82ff97aa-cd82-4b6f-ab5c-3859f321c469"
+                },
+                {
+                  "name": "Instalado",
+                  "type": "string",
+                  "value": "Modulo instalado: {nombre} {n}",
+                  "persistentUuid": "8b062dfa-75f3-4b0f-9493-e9c0e8472de6"
+                },
+                {
+                  "name": "Nivel",
+                  "type": "string",
+                  "value": "Nivel",
+                  "persistentUuid": "53f229d5-8b08-46bd-a6a0-1e08ce211a64"
+                }
+              ],
+              "persistentUuid": "5ecc4c37-76ce-4600-b6b3-c358ca061489"
             }
           ]
         },
@@ -34177,234 +35869,13 @@
                   "name": "Vende",
                   "persistentUuid": "9f998a8a-8c5d-4046-bc2d-597c4474792c",
                   "type": "array",
-                  "children": [
-                    {
-                      "folded": true,
-                      "persistentUuid": "5bce563d-e869-4d04-b26b-d73dcdb18ca7",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "2f21eb58-119a-4aef-8b99-9481d55b4888",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "bb2a5b26-d510-45b5-a638-fd3d06306ae3",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "6a377a26-d41f-4344-b2a9-9ff623eed28e",
-                          "type": "string",
-                          "value": "Mejora_Alijo1"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "3060702f-c00b-4295-80c9-ef7d7dab554a",
-                          "type": "number",
-                          "value": 120
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "851a479c-bba2-4fea-b64c-8f0c1aeb36d7",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "06397f1b-5832-40f6-8aa8-6af8868ab1f0",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "d1a0de48-efdd-49f5-8c4e-cedea565652a",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Componentes",
-                              "persistentUuid": "ed30f910-defd-41fe-bf43-88044d19619e",
-                              "type": "number",
-                              "value": 3
-                            }
-                          ]
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "329e616d-85bb-4090-80a0-d7f92da777a1",
-                          "type": "string",
-                          "value": "Mejora_Alijo2"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "06edc3c8-cc27-41f5-96e4-6ff9763c8f4e",
-                          "type": "number",
-                          "value": 250
-                        },
-                        {
-                          "folded": true,
-                          "name": "Requiere",
-                          "persistentUuid": "3d2641ea-32e8-43a7-a699-a94a90f3f0e8",
-                          "type": "array",
-                          "children": [
-                            {
-                              "persistentUuid": "68b79ed5-3536-470d-b2ca-c13edb48b696",
-                              "type": "string",
-                              "value": "Mejora_Alijo1"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "d2031773-5848-421f-b1d7-d915f716a4e9",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "4bf7343f-0441-4610-bb87-270487ef422c",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "e6d8dd87-b41d-456c-a730-362e7e084c79",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "f5aec5b2-a0b2-4b76-b72b-621a49bae51e",
-                          "type": "string",
-                          "value": "Mejora_Descuento"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "25e0fa97-e22d-498d-936d-4e30344d3b5d",
-                          "type": "number",
-                          "value": 250
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "d096f548-1c4e-4e43-a3f3-5752afb65679",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "8782d427-c599-4557-bfc0-d2b8f1118534",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "fa411509-e985-4d04-b9ca-058df1be3842",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Componentes",
-                              "persistentUuid": "be5913ea-9030-4abc-b2a8-ec2188183a21",
-                              "type": "number",
-                              "value": 2
-                            }
-                          ]
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "80f74cb8-f0c6-4e8f-9fd6-22a770ed40b6",
-                          "type": "string",
-                          "value": "Mejora_Extractor"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "6355931d-b067-4e46-88eb-5e28f0ee4771",
-                          "type": "number",
-                          "value": 200
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "7ada40cd-ecd2-4099-be7a-6fccf59791c7",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "cfa86fd8-8874-40f1-8445-e6076fbb0938",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "7deb24fc-4d68-4dba-a1d2-188fe4ee3ba2",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Chatarra",
-                              "persistentUuid": "4754a6e3-a1d5-4095-ac01-d5abf70fbf6e",
-                              "type": "number",
-                              "value": 5
-                            }
-                          ]
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "afe62f9b-b5e3-4109-bea5-fb04e37f00f4",
-                          "type": "string",
-                          "value": "Mejora_AccesoMina"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "7a81b1a3-180d-4b61-860b-2bc52748b5d7",
-                          "type": "number",
-                          "value": 200
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "cd8bf1b7-d6f0-445f-b2d2-33f5596e0f03",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "d2cde366-3f03-42b9-b9bc-e04619d0b22f",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "aff29b9c-e26a-476d-9b8f-3ecfb62ca72e",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "960987e0-ad67-4795-82c6-85699477618c",
-                          "type": "string",
-                          "value": "Mejora_LicenciaArmero"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "497d61fc-fb2a-48aa-b2e2-17a626a605e1",
-                          "type": "number",
-                          "value": 150
-                        }
-                      ]
-                    }
-                  ]
+                  "children": []
+                },
+                {
+                  "name": "Modulos",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "96172e1f-6420-42b2-bedd-b0af3dd900b1"
                 }
               ]
             },
@@ -35695,6 +37166,20 @@
           "value": ""
         },
         {
+          "name": "Migraciones",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "CajasSantuario",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "a1c12585-eb9a-4422-8c6a-1a8a827b757f"
+            }
+          ],
+          "persistentUuid": "44a18b74-16b7-4674-99fb-415f197ae213"
+        },
+        {
           "folded": true,
           "name": "Misiones",
           "persistentUuid": "a64fb7ee-114c-4ac5-8d91-73c64e2b8ee4",
@@ -35757,6 +37242,21 @@
               "children": []
             }
           ]
+        },
+        {
+          "name": "Santuario",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Modulos",
+              "type": "structure",
+              "folded": true,
+              "children": [],
+              "persistentUuid": "3db1bf12-8c41-4458-b4e0-7b20cfdf01d3"
+            }
+          ],
+          "persistentUuid": "1edcb258-81f9-411c-b851-27c443101433"
         },
         {
           "folded": true,
@@ -39853,7 +41353,7 @@
             {
               "name": "Tipo",
               "type": "string",
-              "value": "Prueba"
+              "value": "Almacen"
             }
           ]
         },
@@ -39886,7 +41386,7 @@
             {
               "name": "Tipo",
               "type": "string",
-              "value": "Prueba"
+              "value": "Almacen"
             }
           ]
         },
@@ -48599,9 +50099,10 @@
                         "    });",
                         "    destVar.fromJSObject(colocados);",
                         "    const sobra = [];",
-                        "    sinSitio.forEach(function (e) { const r = L.meter(destVar, e, tipo); if (r > 0) sobra.push(Object.assign({}, e, { Cantidad: r })); });",
+                        "    sinSitio.forEach(function (e) { const r = L.meter(destVar, e, tipo, true); if (r > 0) sobra.push(Object.assign({}, e, { Cantidad: r })); });",
                         "    return sobra;",
                         "  };",
+                        "  let migrado = false;",
                         "  if (sis.getChild(\"Aplicable\").getAsNumber() === 1) {",
                         "    const c = g.get(\"Partida\").getChild(\"Carga\").toJSObject() || {};",
                         "    const version = sis.getChild(\"VersionLeida\").getAsNumber();",
@@ -48611,6 +50112,8 @@
                         "    }",
                         "    // Progresion (B5): antes que el alijo, porque sus filas extra dependen de las mejoras. Partidas viejas: sin mejoras.",
                         "    { const m = {}, pm = c.Progreso && c.Progreso.Mejoras; if (pm && typeof pm === \"object\") Object.keys(pm).forEach(function (k) { if (pm[k] === 1) m[k] = 1; }); perfil.getChild(\"Progreso\").getChild(\"Mejoras\").fromJSObject(m); }",
+                        "    // Modulos del Santuario (S4): solo ids que siguen en los datos, nivel entero dentro del maximo. Partidas viejas: sin modulos.",
+                        "    { const sm = c.Santuario && c.Santuario.Modulos, o = {}, LM = game.lsModulos; if (LM && sm && typeof sm === \"object\") Object.keys(sm).forEach(function (k) { const n = Math.floor(Number(sm[k] && sm[k].Nivel) || 0); if (LM.max(k) > 0 && n > 0) o[k] = { Nivel: Math.min(n, LM.max(k)) }; }); perfil.getChild(\"Santuario\").getChild(\"Modulos\").fromJSObject(o); }",
                         "    // Misiones (B6): activas con su progreso (solo misiones que siguen en los datos) y hechas. Partidas viejas: sin misiones.",
                         "    { const md = g.get(\"DatosGame\").getChild(\"Misiones\"), cm = c.Misiones || {}, act = {}, hec = {};",
                         "      Object.keys(cm.Activas || {}).forEach(function (k) { if (!md.hasChild(k)) return; const pr = {}, src = (cm.Activas[k] && cm.Activas[k].Progreso) || {}; Object.keys(src).forEach(function (i) { pr[i] = num(src[i], 0); }); act[k] = { Progreso: pr }; });",
@@ -48645,6 +50148,26 @@
                         "          cargarCuadricula(pc.getChild(id).getChild(\"Contenido\"), r.Contenido, tipo, true);",
                         "        });",
                         "      }",
+                        "      // S3 (ADR-031): las cajas del Santuario pasan al alijo central. Se prueba sobre el alijo real con copia de seguridad y solo se confirma si el conteo por ItemId cuadra;",
+                        "      // entonces se vacian las cajas y se pone la marca (idempotente). Si algo falla queda todo como estaba y se reintenta al cargar. Sin cupos: nunca se rechaza nada.",
+                        "      if (version >= 3) {",
+                        "        const mig = perfil.getChild(\"Migraciones\").getChild(\"CajasSantuario\");",
+                        "        mig.setNumber(c.Migraciones && c.Migraciones.CajasSantuario === 1 ? 1 : 0);",
+                        "        if (mig.getAsNumber() !== 1) {",
+                        "          const pc = perfil.getChild(\"Contenedores\"), A = perfil.getChild(\"Alijo\"), X = perfil.getChild(\"Excedente\");",
+                        "          const ids = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Almacen\").getChild(\"MigrarCajas\").toJSObject().filter(function (id) { return pc.hasChild(id) && pc.getChild(id).hasChild(\"Contenido\"); });",
+                        "          const items = [].concat.apply([], ids.map(function (id) { const l = pc.getChild(id).getChild(\"Contenido\").toJSObject(); return Array.isArray(l) ? l : []; }));",
+                        "          const cuenta = function (ls) { const r = {}; ls.forEach(function (l) { l.forEach(function (e) { r[e.ItemId] = (r[e.ItemId] || 0) + e.Cantidad; }); }); return r; };",
+                        "          const igual = function (a, b) { const k = Object.keys(a); return k.length === Object.keys(b).length && k.every(function (i) { return a[i] === b[i]; }); };",
+                        "          const a0 = A.toJSObject(), x0 = X.toJSObject(), x1 = x0.slice(), antes = cuenta([a0, x0, items]);",
+                        "          items.forEach(function (e) { const r = L.meter(A, e, \"Alijo\", true); if (r > 0) x1.push(Object.assign({}, e, { Cantidad: r })); });",
+                        "          if (igual(antes, cuenta([A.toJSObject(), x1]))) {",
+                        "            X.fromJSObject(x1); ids.forEach(function (id) { pc.getChild(id).getChild(\"Contenido\").fromJSObject([]); });",
+                        "            mig.setNumber(1); migrado = true;",
+                        "            if (x1.length > x0.length) L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Excedente\").getAsString(), 6);",
+                        "          } else { A.fromJSObject(a0); console.warn(\"[Almacen] migracion de las cajas incompleta: no se toca nada y se reintenta al cargar\"); }",
+                        "        }",
+                        "      }",
                         "      // Creditos (fase 9): las partidas de antes empiezan con DatosGame.Economia.CreditosIniciales",
                         "      perfil.getChild(\"Creditos\").setNumber(num(c.Creditos, g.get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber()));",
                         "      // Uso rapido (fase 28): las partidas viejas no lo tienen; se descarta lo que ya no existe o no es compatible",
@@ -48657,7 +50180,7 @@
                         "      });",
                         "    }",
                         "  }",
-                        "  let guardar = false;",
+                        "  let guardar = migrado;",
                         "  if (perfil.getChild(\"ExpedicionEnCurso\").getAsString() !== \"\") {",
                         "    perfil.getChild(\"ExpedicionEnCurso\").setString(\"\");",
                         "    perfil.getChild(\"Estadisticas\").getChild(\"Expediciones\").add(1);",
@@ -49033,6 +50556,18 @@
                         "LogoEstudio",
                         "=",
                         "(GlobalVariable(Menus.Config.Intro.Alto) - LogoEstudio.Height()) / 2"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PlaySound"
+                      },
+                      "parameters": [
+                        "",
+                        "sfx_intro_solarin.wav",
+                        "",
+                        "ConfigGame.Audio.VolumenSFX",
+                        "1"
                       ]
                     }
                   ]
@@ -56194,7 +57729,7 @@
                 "// Integridad del robot (Santuario y mapas, cada fotograma). Config: DatosGame.Supervivencia. Estado de la expedicion:",
                 "// Expedicion.Robot { Actual (-1 = llena), Estructural, Estados{} } (dura toda la expedicion, tambien al cruzar portales).",
                 "// Maxima = IntegridadBase + BonusMaxima de las piezas (huecos Acepta \"pieza\") - Estructural, nunca menos que IntegridadMinima.",
-                "// Deja Player.Vida.Actual/Maxima (los eventos de abajo lo pasan a Health: a 0 mueres) y la velocidad (armadura y tratamiento).",
+                "// Deja Player.Vida.Actual/Maxima (los eventos de abajo lo pasan a Health: a 0 mueres). La velocidad y el sprint los calcula el bloque \"Estadisticas del jugador\" (lsStats).",
                 "// En el Santuario el robot esta siempre entero y la armadura equipada se repara.",
                 "// game.lsRobot: utilidades que comparten supervivencia.js (dano, estados, tratamientos), el inventario y el HUD.",
                 "(function (runtimeScene) {",
@@ -56203,8 +57738,8 @@
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!L || !player) return;",
                 "  const g = game.getVariables(), pv = player.getVariables();",
-                "  if (!game.lsRobot || game.lsRobot.version !== 3) game.lsRobot = {",
-                "    version: 3,",
+                "  if (!game.lsRobot || game.lsRobot.version !== 4) game.lsRobot = {",
+                "    version: 4,",
                 "    cfg: function () { return g.get(\"DatosGame\").getChild(\"Supervivencia\").toJSObject(); },",
                 "    // Modificadores de un objeto de equipo (Tipo \"pieza\" o \"complemento\"): DatosGame.Items.<Id>.Mod =",
                 "    //   { Integridad (+), Proteccion (+, 0-1), Velocidad (x), Resist { Estado: 0-1 }, Arma { Mult { Stat: x }, Suma { Stat: + } } }.",
@@ -56231,6 +57766,11 @@
                 "      r.vel = Math.min(1.5, Math.max(0.5, r.vel));",
                 "      Object.keys(r.resist).forEach(function (id) { r.resist[id] = Math.min(0.9, r.resist[id]); });",
                 "      return r;",
+                "    },",
+                "    // Capa \"equipo\" de lsStats (ADR-030): { Suma{attr:n}, Mult{attr:x} }. Pura: no escribe nada ni llama a lsStats.",
+                "    stats: function (raiz) {",
+                "      const A = game.lsRobot.armadura(raiz);",
+                "      return { Suma: {}, Mult: { VelocidadAndar: (A && A.def.Velocidad > 0 ? A.def.Velocidad : 1) * game.lsRobot.modulos(raiz).vel } };",
                 "    },",
                 "    // Lineas de texto con lo que da un objeto (para la ficha del inventario)",
                 "    resumen: function (d) {",
@@ -56285,7 +57825,7 @@
                 "        (Array.isArray(d.Quita) && d.Quita.some(function (id) { return !!r.Estados[id]; }));",
                 "    }",
                 "  };",
-                "  const R = game.lsRobot, c = R.cfg();",
+                "  const R = game.lsRobot;",
                 "  const enExp = !!runtimeScene.lsExpedicion;",
                 "  const raiz = g.get(enExp ? \"Expedicion\" : \"Perfil\");",
                 "  let max, act;",
@@ -56304,10 +57844,62 @@
                 "  const V = pv.get(\"Vida\");",
                 "  V.getChild(\"Actual\").setNumber(act);",
                 "  V.getChild(\"Maxima\").setNumber(max);",
-                "  const A = R.armadura(raiz);",
-                "  const mult = (A && A.def.Velocidad > 0 ? A.def.Velocidad : 1) * R.modulos(raiz).vel * (pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 1 ? c.FactorMovTratando : 1);",
-                "  const M = pv.get(\"Movimiento\");",
-                "  M.getChild(\"VelocidadActual\").setNumber(M.getChild(\"VelocidadBase\").getAsNumber() * mult);",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Estadisticas del jugador (ADR-030, cada fotograma). game.lsStats calcula cada atributo por capas:",
+                "//   valor = (Base + suma de Suma) x producto de Mult. Base: DatosGame.Config.Jugador.Base. Proveedores = funciones puras (raiz) => { Suma{attr:n}, Mult{attr:x} } o null;",
+                "//   nunca llaman a lsStats (sin ciclos). Hoy solo lsRobot.stats (equipo); luego lsModulos (Santuario) y los temporales.",
+                "// Deja el resultado en las variables del Player que leen los eventos de movimiento y sprint (Movimiento.*, Sprint.*): son espejo, no se editan a mano.",
+                "// S1 = mismos valores que antes (160, x1,6, x0,5, 100/20/20, 1,2 s, 25). Una pasada por fotograma, como la velocidad de antes.",
+                "// El factor de tratamiento (Curacion.Usando) sigue aqui, aun no es una capa temporal.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), R = game.lsRobot;",
+                "  const player = runtimeScene.getObjects(\"Player\")[0];",
+                "  if (!R || !player) return;",
+                "  const g = game.getVariables(), pv = player.getVariables();",
+                "  if (!game.lsStats || game.lsStats.version !== 2) game.lsStats = {",
+                "    version: 2,",
+                "    // shortcut: Base cacheada al crear la libreria; si se edita en juego, recargar la escena.",
+                "    base: function () { return this._base || (this._base = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Jugador\").getChild(\"Base\").toJSObject()); },",
+                "    proveedores: [function (raiz) { return game.lsRobot && game.lsRobot.stats ? game.lsRobot.stats(raiz) : null; },",
+                "      function () { return game.lsModulos ? game.lsModulos.stats() : null; }], // Santuario (S4)",
+                "    // Suma y Mult de todas las capas: { Suma{}, Mult{} }",
+                "    capas: function (raiz) {",
+                "      const r = { Suma: {}, Mult: {} };",
+                "      this.proveedores.forEach(function (f) {",
+                "        const c = f(raiz); if (!c) return;",
+                "        Object.keys(c.Suma || {}).forEach(function (a) { r.Suma[a] = (r.Suma[a] || 0) + c.Suma[a]; });",
+                "        Object.keys(c.Mult || {}).forEach(function (a) { r.Mult[a] = (r.Mult[a] === undefined ? 1 : r.Mult[a]) * c.Mult[a]; });",
+                "      });",
+                "      return r;",
+                "    },",
+                "    valor: function (a, raiz, capas) {",
+                "      const c = capas || this.capas(raiz), b = this.base();",
+                "      return (b[a] + (c.Suma[a] || 0)) * (c.Mult[a] === undefined ? 1 : c.Mult[a]);",
+                "    },",
+                "    todos: function (raiz) { const c = this.capas(raiz), b = this.base(), s = this, r = {}; Object.keys(b).forEach(function (a) { r[a] = s.valor(a, raiz, c); }); return r; },",
+                "    // Desglose para depurar o mostrar: { Base, Suma, Mult, Valor }",
+                "    resumen: function (a, raiz) { const c = this.capas(raiz); return { Base: this.base()[a], Suma: c.Suma[a] || 0, Mult: c.Mult[a] === undefined ? 1 : c.Mult[a], Valor: this.valor(a, raiz, c) }; }",
+                "  };",
+                "  const S = game.lsStats, raiz = g.get(runtimeScene.lsExpedicion ? \"Expedicion\" : \"Perfil\"), v = S.todos(raiz);",
+                "  const M = pv.get(\"Movimiento\"), SP = pv.get(\"Sprint\");",
+                "  M.getChild(\"VelocidadBase\").setNumber(S.base().VelocidadAndar);",
+                "  M.getChild(\"MultiplicadorSigilo\").setNumber(v.FactorAgachado);",
+                "  SP.getChild(\"MultiplicadorSprint\").setNumber(v.FactorCorrer);",
+                "  SP.getChild(\"StaminaMaxima\").setNumber(v.EnergiaMax);",
+                "  SP.getChild(\"StaminaDrenaje\").setNumber(v.EnergiaDrenaje);",
+                "  SP.getChild(\"StaminaRegen\").setNumber(v.EnergiaRegen);",
+                "  SP.getChild(\"RegenDelay\").setNumber(v.EnergiaRegenRetardo);",
+                "  SP.getChild(\"UmbralRecuperacion\").setNumber(v.EnergiaUmbral);",
+                "  const tratando = pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 1 ? R.cfg().FactorMovTratando : 1;",
+                "  M.getChild(\"VelocidadActual\").setNumber(v.VelocidadAndar * tratando);",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",
@@ -60458,7 +62050,7 @@
                 "// soltar un objeto de reparacion de la mochila sobre la barra lo deja en Player.Curacion y empieza al cerrar (supervivencia.js).",
                 "// Tienda (Sis_Comercio pide abrir con tienda: Id): su panel es el de la derecha. Arrastrar ahi = vender (lsComercio.precioVenta);",
                 "// arrastrar desde ahi = comprar (clon: el stock no cambia; se paga al soltar). Solo se vende/compra con mochila y equipo.",
-                "// Panel de lista (U.menu = { tipo: fabricar|misiones, id }): filas con boton grande (mesas de trabajo, encargos). Las filas las dan lsComercio.filasMesa / lsMisiones.filas.",
+                "// Panel de lista (U.menu = { tipo: fabricar|misiones|modulos, id }): filas con boton grande (mesas de trabajo, encargos). Las filas las dan lsComercio.filasMesa / lsMisiones.filas.",
                 "// Doble toque/clic sobre un objeto = mover rapido (lo mismo que clic derecho; pensado para movil).",
                 "// shortcut: sin rotar objetos ni dividir pilas; anadirlo cuando el juego lo necesite.",
                 "(function (runtimeScene) {",
@@ -60474,6 +62066,12 @@
                 "  const C = cfg.getChild(\"Celda\").getAsNumber();",
                 "  const TX = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\");",
                 "  const tx = function (k) { return TX.getChild(k).getAsString(); };",
+                "  // Almacen (ADR-031): aviso si el cupo de la categoria impide meter el objeto en el alijo",
+                "  const avisoCupo = function (lista, itemId) {",
+                "    if (L.admite(lista, itemId)) return;",
+                "    const c = L.categoria(itemId);",
+                "    L.aviso(runtimeScene, tx(\"CupoLleno\").replace(\"{cat}\", tx(\"Cat\" + c)).replace(\"{n}\", L.usado(lista, c)).replace(\"{max}\", L.cupo(c)), 2);",
+                "  };",
                 "  const camara = runtimeScene.getLayer(\"\");",
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  const enExp = !!runtimeScene.lsExpedicion;",
@@ -60599,7 +62197,7 @@
                 "  const CO = U.tienda ? game.lsComercio : null;",
                 "  const TC = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Comercio\");",
                 "  const tc = function (k) { return TC.getChild(k).getAsString(); };",
-                "  const MN = U.menu ? (U.menu.tipo === \"fabricar\" ? game.lsComercio : game.lsMisiones) : null;",
+                "  const MN = U.menu ? (U.menu.tipo === \"fabricar\" ? game.lsComercio : U.menu.tipo === \"modulos\" ? game.lsModulos : game.lsMisiones) : null;",
                 "  const filas = MN ? (U.menu.tipo === \"fabricar\" ? MN.filasMesa(U.menu.id) : MN.filas(U.menu.id)) : null;",
                 "  const TF = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Fabricar\");",
                 "  const LP = { w: 470, h: 68, gap: 6 }; // panel de lista: filas grandes (raton y dedo)",
@@ -60657,7 +62255,7 @@
                 "          else {",
                 "            const lista = d.v.toJSObject(), tt = L.tam(actual.ItemId), grid = p.hueco === \"Mochila\" && d.tipo === \"Mochila\" ? L.gridMochila(def) : L.grid(d.tipo);",
                 "            const pos = L.libre(lista, tt.w, tt.h, d.e.X, d.e.Y, grid) ? { x: d.e.X, y: d.e.Y } : L.hueco(lista, tt.w, tt.h, grid);",
-                "            if (!pos) return false;",
+                "            if (!pos || (d.tipo === \"Alijo\" && !L.admite(lista, actual.ItemId))) return false;",
                 "            actual.X = pos.x; actual.Y = pos.y; lista.push(actual); d.v.fromJSObject(lista);",
                 "          }",
                 "        }",
@@ -60679,7 +62277,8 @@
                 "      } };",
                 "    }",
                 "    const cx = Math.round((mx - d.dx - p.x) / C), cy = Math.round((my - d.dy - p.y) / C);",
-                "    return { x: p.x + cx * C, y: p.y + cy * C, w: t.w * C, h: t.h * C, ok: L.libre(lista, t.w, t.h, cx, cy, grid), hacer: function () {",
+                "    const cupoOk = p.tipo !== \"Alijo\" || d.tipo === \"Alijo\" || L.admite(lista, d.e.ItemId), hay = L.libre(lista, t.w, t.h, cx, cy, grid);",
+                "    return { x: p.x + cx * C, y: p.y + cy * C, w: t.w * C, h: t.h * C, ok: hay && cupoOk, cupoLleno: hay && !cupoOk, hacer: function () {",
                 "      d.e.X = cx; d.e.Y = cy; lista.push(d.e); p.v.fromJSObject(lista); return true;",
                 "    } };",
                 "  };",
@@ -60737,7 +62336,7 @@
                 "      if (p.slot) p.v.fromJSObject(L.vacio());",
                 "      else p.v.fromJSObject(p.v.toJSObject().filter(function (x) { return x.uid !== e.uid; }));",
                 "      const resto = hasta.slot ? (hasta.v.fromJSObject(e), 0) : L.meter(hasta.v, e, hasta.tipo);",
-                "      if (resto > 0) { e.Cantidad = resto; devolver({ e: e, v: p.v, slot: !!p.slot }); }",
+                "      if (resto > 0) { e.Cantidad = resto; if (hasta.tipo === \"Alijo\") avisoCupo(hasta.v.toJSObject(), e.ItemId); devolver({ e: e, v: p.v, slot: !!p.slot }); }",
                 "      U.sucio = true;",
                 "    }",
                 "  };",
@@ -60772,7 +62371,7 @@
                 "    else if (!dest) { if (!(enExp && tirarAlSuelo(d.e))) devolver(d); }",
                 "    else if (d.tienda) { if (dest.ok) comprar(d.e, dest.hacer); }",
                 "    else if (dest.venta && !dest.ok) vender(d.e, d);",
-                "    else if (!(dest.ok && dest.hacer())) devolver(d);",
+                "    else if (!(dest.ok && dest.hacer())) { if (dest.cupoLleno) avisoCupo(panelBajo.v.toJSObject(), d.e.ItemId); devolver(d); }",
                 "    // Doble toque (sin mover): mover rapido el objeto, como el clic derecho",
                 "    if (U.toque && Math.hypot(mx - U.toque.x, my - U.toque.y) < 8) {",
                 "      const ahora = performance.now(), uid = U.toque.uid;",
@@ -60859,6 +62458,7 @@
                 "    paneles.forEach(function (p) {",
                 "      const lista = items(p);",
                 "      if (p.titulo) texto(p.titulo + (p.slot ? \"\" : \"   \" + lista.reduce(function (s, r) { return s + (r.w / C) * (r.h / C); }, 0) + \"/\" + p.w * p.h), p.x, p.y - 28, 16);",
+                "      if (p.tipo === \"Alijo\" && !p.tienda) { const A = p.v.toJSObject(); texto(L.almacenCfg().Orden.map(function (c) { return tx(\"Cat\" + c) + \" \" + L.usado(A, c) + \"/\" + L.cupo(c); }).join(\"  \"), p.x, p.y - 13, 10); }",
                 "      if (p.slot && !lista.length) texto(p.etiqueta, p.x + 4, p.y + 2, 12);",
                 "      lista.forEach(dibujarItem);",
                 "    });",
@@ -61516,11 +63116,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 11) return;",
+                "  if (game.lsInv && game.lsInv.version === 13) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 11,",
+                "    version: 13,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -61579,9 +63179,20 @@
                 "      for (let y = 0; y + h <= grid.h; y++) for (let x = 0; x + w <= grid.w; x++) if (L.libre(lista, w, h, x, y, grid)) return { x: x, y: y };",
                 "      return null;",
                 "    },",
-                "    // Mete una instancia en una cuadricula (array de variables): primero apila, luego busca hueco.",
+                "    // Almacen (ADR-031): categoria = Items.<Id>.Categoria o Config.Almacen.Categorias[Tipo] o \"General\". Cupo en celdas (Ancho x Alto de cada pila);",
+                "    // General = lo que queda del alijo (con las filas de las mejoras). Solo cuenta en el \"Alijo\"; lo que ya excede un cupo se queda (solo se frenan entradas nuevas).",
+                "    almacenCfg: function () { return G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Almacen\").toJSObject(); },",
+                "    categoria: function (itemId) { const d = L.def(itemId); return d ? d.Categoria || L.almacenCfg().Categorias[d.Tipo] || \"General\" : \"General\"; },",
+                "    cupo: function (cat) {",
+                "      const c = L.almacenCfg().Cupo, g = L.grid(\"Alijo\"), b = function (k) { return (c[k] || 0) + (game.lsModulos ? game.lsModulos.cupo(k) : 0); }; // + bonus de modulos (ADR-032)",
+                "      return cat === \"General\" ? Math.max(0, g.w * g.h - Object.keys(c).reduce(function (s, k) { return s + b(k); }, 0)) : b(cat);",
+                "    },",
+                "    usado: function (lista, cat) { return lista.reduce(function (s, e) { const t = L.tam(e.ItemId); return L.categoria(e.ItemId) === cat ? s + t.w * t.h : s; }, 0); },",
+                "    // true si cabe una pila nueva de ese objeto en el cupo de su categoria",
+                "    admite: function (lista, itemId) { const c = L.categoria(itemId), t = L.tam(itemId); return L.usado(lista, c) + t.w * t.h <= L.cupo(c); },",
+                "    // Mete una instancia en una cuadricula (array de variables): primero apila, luego busca hueco (en el Alijo, solo si hay cupo; sinCupo = migraciones y cargas).",
                 "    // Devuelve la cantidad que no cupo (0 = entro todo).",
-                "    meter: function (arrVar, inst, tipo) {",
+                "    meter: function (arrVar, inst, tipo, sinCupo) {",
                 "      const d = inst && L.def(inst.ItemId);",
                 "      if (!d || !(inst.Cantidad > 0)) return 0;",
                 "      const lista = arr(arrVar), grid = L.grid(tipo), t = L.tam(inst.ItemId), max = L.maxPila(d);",
@@ -61596,7 +63207,7 @@
                 "      let uid = inst.uid;",
                 "      while (resto > 0) {",
                 "        const p = L.hueco(lista, t.w, t.h, grid);",
-                "        if (!p) break;",
+                "        if (!p || (tipo === \"Alijo\" && !sinCupo && !L.admite(lista, inst.ItemId))) break;",
                 "        const n = Math.min(resto, max);",
                 "        lista.push({ uid: uid || L.uid(), ItemId: inst.ItemId, Cantidad: n, X: p.x, Y: p.y, Estado: JSON.parse(JSON.stringify(inst.Estado || { Cargador: 0 })) });",
                 "        uid = \"\"; resto -= n;",
@@ -61714,7 +63325,7 @@
                 "      const t = G().get(\"DatosGame\").getChild(\"Contenedores\");",
                 "      if (!t.hasChild(tipo)) { console.warn(\"[Objetos] tipo de contenedor desconocido: \" + tipo); return null; }",
                 "      const c = t.getChild(tipo).toJSObject();",
-                "      return { Nombre: c.Nombre, TablaLoot: c.TablaLoot, w: c.Ancho, h: c.Alto, Busqueda: c.Busqueda || 0 };",
+                "      return { Nombre: c.Nombre, TablaLoot: c.TablaLoot, w: c.Ancho, h: c.Alto, Busqueda: c.Busqueda || 0, Almacen: c.Almacen === 1 };",
                 "    },",
                 "    // Huecos de equipo (DatosGame.Jugador.Equipo): { Acepta: Tipo de objeto, Parte?: solo piezas de esa parte, Ancho, Alto }",
                 "    huecos: function () { return G().get(\"DatosGame\").getChild(\"Jugador\").getChild(\"Equipo\").toJSObject() || {}; },",
@@ -61729,7 +63340,7 @@
                 "      return r;",
                 "    },",
                 "    perfilDefecto: function () {",
-                "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {},",
+                "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0 }, Santuario: { Modulos: {} },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
                 "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
                 "    },",
@@ -61812,26 +63423,31 @@
               "inlineCode": [
                 "// Progresion (Sis_Objetos): mejoras permanentes. Una mejora es un objeto DatosGame.Items.<Id> con Tipo \"mejora\" y Efecto { AlijoFilas, Descuento, ExtraccionRapida };",
                 "// se compra a un vendedor y se guarda en Perfil.Progreso.Mejoras { ItemId: 1 }. Topes: DatosGame.Config.Progreso.",
+                "// v2 (ADR-032): fachada de DatosGame.Modulos. Los efectos salen SOLO de los modulos; tiene() acepta una mejora antigua (poseida o sustituida por un modulo) o \"Modulo:Nivel\".",
                 "// Desbloqueos: DatosGame.Mapas.<Id>.Requiere [ItemId] (portales) y DatosGame.Vendedores.<Id>.Vende[].Requiere [ItemId] (mercancia).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsProgreso && game.lsProgreso.version === 1) return;",
+                "  if (game.lsProgreso && game.lsProgreso.version === 2) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const P = game.lsProgreso = {",
-                "    version: 1,",
+                "    version: 2,",
                 "    mejoras: function () { return G().get(\"Perfil\").getChild(\"Progreso\").getChild(\"Mejoras\"); },",
                 "    def: function (id) { const i = G().get(\"DatosGame\").getChild(\"Items\"); return i.hasChild(id) ? i.getChild(id).toJSObject() : null; },",
                 "    esMejora: function (id) { const d = P.def(id); return !!d && d.Tipo === \"mejora\"; },",
-                "    tiene: function (id) { const m = P.mejoras(); return m.hasChild(id) && m.getChild(id).getAsNumber() === 1; },",
+                "    tiene: function (id) {",
+                "      const M = game.lsModulos; if (String(id).indexOf(\":\") > 0) return !!M && M.tiene(id);",
+                "      const m = P.mejoras(); return (m.hasChild(id) && m.getChild(id).getAsNumber() === 1) || (!!M && M.sustituida(id));",
+                "    },",
                 "    cumple: function (req) { return (Array.isArray(req) ? req : []).every(function (id) { return P.tiene(id); }); },",
                 "    // Nombres de las mejoras que faltan para entrar a un mapa ([] = abierto)",
                 "    faltan: function (mapaId) {",
                 "      const ms = G().get(\"DatosGame\").getChild(\"Mapas\");",
                 "      if (!ms.hasChild(mapaId) || !ms.getChild(mapaId).hasChild(\"Requiere\")) return [];",
                 "      return (ms.getChild(mapaId).getChild(\"Requiere\").toJSObject() || []).filter(function (id) { return !P.tiene(id); })",
-                "        .map(function (id) { const d = P.def(id); return d ? d.Nombre : id; });",
+                "        .map(function (id) { const d = P.def(id); return d ? d.Nombre : game.lsModulos ? game.lsModulos.nombreReq(id) : id; });",
                 "    },",
                 "    valor: function (clave) {",
+                "      if (game.lsModulos) return game.lsModulos.valor(clave);",
                 "      const m = P.mejoras().toJSObject() || {};",
                 "      return Object.keys(m).reduce(function (s, id) {",
                 "        const d = m[id] === 1 && P.def(id);",
@@ -62009,6 +63625,78 @@
               "parameterObjects": "",
               "useStrict": true,
               "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Modulos del Santuario (Sis_Objetos, ADR-032): DatosGame.Modulos.<Id> { Orden, Nombre, Descripcion, Niveles[{ Coste{Creditos, ItemId:n}, Requiere[], Efectos{}, Sustituye[Mejora_*] }] }.",
+                "// Estado: Perfil.Santuario.Modulos.<Id>.Nivel. nivel = max(guardado, nivel que sustituye a una mejora antigua poseida) (idempotente; Perfil.Progreso.Mejoras no se toca).",
+                "// Efectos (lista cerrada): AlijoFilas, Descuento, ExtraccionRapida, AlmacenCupo{Cat:n}, Stat{Atributo:{Suma|Mult}}. Se suman los de los niveles 1..nivel. lsProgreso es la fachada de las mejoras antiguas.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame();",
+                "  if (game.lsModulos && game.lsModulos.version === 1) return;",
+                "  const G = function () { return game.getVariables(); };",
+                "  const D = function () { return G().get(\"DatosGame\"); };",
+                "  const Mo = game.lsModulos = {",
+                "    version: 1,",
+                "    // shortcut: estructura (niveles, efectos, costes) cacheada; los textos se leen frescos. Si se editan los datos en juego, recargar la escena.",
+                "    est: function () { return Mo._est || (Mo._est = D().getChild(\"Modulos\").toJSObject() || {}); },",
+                "    def: function (id) { const m = D().getChild(\"Modulos\"); return m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
+                "    ids: function () { const t = Mo.est(); return Object.keys(t).sort(function (a, b) { return (t[a].Orden || 0) - (t[b].Orden || 0); }); },",
+                "    max: function (id) { const d = Mo.est()[id]; return d ? d.Niveles.length : 0; },",
+                "    poseida: function (m) { const mj = G().get(\"Perfil\").getChild(\"Progreso\").getChild(\"Mejoras\"); return mj.hasChild(m) && mj.getChild(m).getAsNumber() === 1; },",
+                "    nivel: function (id) {",
+                "      const d = Mo.est()[id]; if (!d) return 0;",
+                "      const ms = G().get(\"Perfil\").getChild(\"Santuario\").getChild(\"Modulos\");",
+                "      let n = Math.min(d.Niveles.length, ms.hasChild(id) ? ms.getChild(id).getChild(\"Nivel\").getAsNumber() : 0);",
+                "      d.Niveles.forEach(function (nv, i) { if ((nv.Sustituye || []).some(Mo.poseida)) n = Math.max(n, i + 1); });",
+                "      return n;",
+                "    },",
+                "    // \"Id:n\" = el modulo esta al menos en el nivel n",
+                "    tiene: function (ref) { const k = String(ref).split(\":\"); return k.length === 2 && Mo.nivel(k[0]) >= Number(k[1]); },",
+                "    // la mejora antigua cuenta como puesta si un nivel instalado la sustituye",
+                "    sustituida: function (mejora) { const t = Mo.est(); return Object.keys(t).some(function (id) { const n = Mo.nivel(id); return t[id].Niveles.some(function (nv, i) { return i < n && (nv.Sustituye || []).indexOf(mejora) >= 0; }); }); },",
+                "    efectos: function () { const t = Mo.est(), r = []; Object.keys(t).forEach(function (id) { const n = Mo.nivel(id); for (let i = 0; i < n; i++) r.push(t[id].Niveles[i].Efectos || {}); }); return r; },",
+                "    valor: function (clave) { return Mo.efectos().reduce(function (s, e) { return s + (typeof e[clave] === \"number\" ? e[clave] : 0); }, 0); },",
+                "    cupo: function (cat) { return Mo.efectos().reduce(function (s, e) { return s + (e.AlmacenCupo && typeof e.AlmacenCupo[cat] === \"number\" ? e.AlmacenCupo[cat] : 0); }, 0); },",
+                "    // Proveedor de lsStats: { Suma{atributo:n}, Mult{atributo:x} } (funcion pura de lectura)",
+                "    stats: function () {",
+                "      const r = { Suma: {}, Mult: {} };",
+                "      Mo.efectos().forEach(function (e) { Object.keys(e.Stat || {}).forEach(function (a) {",
+                "        if (typeof e.Stat[a].Suma === \"number\") r.Suma[a] = (r.Suma[a] || 0) + e.Stat[a].Suma;",
+                "        if (typeof e.Stat[a].Mult === \"number\") r.Mult[a] = (r.Mult[a] === undefined ? 1 : r.Mult[a]) * e.Stat[a].Mult;",
+                "      }); });",
+                "      return r;",
+                "    },",
+                "    pago: function (nv) { const c = Object.assign({}, nv.Coste || {}), cr = c.Creditos || 0; delete c.Creditos; return { Precio: cr, Coste: c }; },",
+                "    nombreReq: function (r) { const k = String(r).split(\":\"); const d = k.length === 2 && Mo.def(k[0]); return d ? d.Nombre + \" \" + k[1] : game.lsInv.nombre(r); },",
+                "    cumple: function (nv) { return !game.lsProgreso || game.lsProgreso.cumple(nv.Requiere); },",
+                "    // Instala el siguiente nivel (el cobro lo hace quien llama). false si es el maximo o faltan requisitos.",
+                "    comprar: function (id) {",
+                "      const d = Mo.est()[id], n = Mo.nivel(id); if (!d || n >= d.Niveles.length || !Mo.cumple(d.Niveles[n])) return false;",
+                "      G().get(\"Perfil\").getChild(\"Santuario\").getChild(\"Modulos\").getChild(id).getChild(\"Nivel\").setNumber(n + 1); return true;",
+                "    },",
+                "    // Lista para el panel de lista del inventario: { id, titulo, lineas[], boton, ok, hacer() -> aviso }",
+                "    filas: function () {",
+                "      const T = D().getChild(\"Textos\").getChild(\"Modulos\"), t = function (k) { return T.getChild(k).getAsString(); }, C = game.lsComercio;",
+                "      return Mo.ids().map(function (id) {",
+                "        const d = Mo.def(id), n = Mo.nivel(id), mx = d.Niveles.length;",
+                "        const f = { id: id, titulo: d.Nombre + \"  \" + t(\"Nivel\") + \" \" + n + \"/\" + mx, lineas: [d.Descripcion || \"\", \"\"], boton: t(\"Maximo\"), ok: false, hacer: null };",
+                "        if (n >= mx) return f;",
+                "        const nv = Mo.est()[id].Niveles[n], pago = Mo.pago(nv); // niveles de la estructura cacheada; de def() solo los textos",
+                "        if (!Mo.cumple(nv)) { f.boton = t(\"Bloqueada\"); f.lineas[1] = t(\"Requiere\") + \" \" + (nv.Requiere || []).map(Mo.nombreReq).join(\", \"); return f; }",
+                "        f.lineas[1] = C ? C.costeTexto(pago) : \"\";",
+                "        f.ok = !!C && C.puedePagar(pago); f.boton = f.ok ? t(\"Instalar\") : t(\"Falta\");",
+                "        if (f.ok) f.hacer = function () { return C.pagar(pago) && Mo.comprar(id) ? t(\"Instalado\").replace(\"{nombre}\", d.Nombre).replace(\"{n}\", String(n + 1)) : t(\"Falta\"); };",
+                "        return f;",
+                "      });",
+                "    }",
+                "  };",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
             }
           ],
           "parameters": []
@@ -62098,6 +63786,10 @@
                 "    return { id: v.get(\"Id\").getAsString() || tipo + \"_\" + Math.round(o.getX()) + \"_\" + Math.round(o.getY()), tipo: tipo, def: def };",
                 "  };",
                 "  const abrir = function (b) {",
+                "    if (b.def.Almacen && !enExp) { // terminal del Santuario: el mismo alijo que Tab (ADR-031)",
+                "      (runtimeScene.lsInvUI || (runtimeScene.lsInvUI = {})).pedir = { lista: g.get(\"Perfil\").getChild(\"Alijo\"), tipo: \"Alijo\", titulo: g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\").getChild(\"Alijo\").getAsString() };",
+                "      return;",
+                "    }",
                 "    if (game.lsMisiones) game.lsMisiones.evento(\"Interactuar\", { Mapa: g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString(), Id: b.id });",
                 "    const r = almacen.getChild(b.id), nuevo = !r.hasChild(\"Contenido\"), lista = r.getChild(\"Contenido\");",
                 "    r.getChild(\"Tipo\").setString(b.tipo);",
@@ -68739,7 +70431,11 @@
                 "  const id = mejor.getVariables().get(\"Id\").getAsString(), v = C.vendedor(id);",
                 "  const ETQ = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"EtiquetaInteractuar\").getAsString();",
                 "  const TX = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Comercio\");",
-                "  P.proponer(\"Comerciar\", dmin, \"[color=#ffdd00][b]［\" + ETQ + \"］[/b][/color] [color=#00ccff]\" + TX.getChild(v.Misiones ? \"Hablar\" : \"Comerciar\").getAsString() + \"[/color] \" + v.Nombre);",
+                "  P.proponer(\"Comerciar\", dmin, \"[color=#ffdd00][b]［\" + ETQ + \"］[/b][/color] [color=#00ccff]\" + TX.getChild(v.Misiones || v.Modulos ? \"Hablar\" : \"Comerciar\").getAsString() + \"[/color] \" + v.Nombre);",
+                "  if (g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === \"Comerciar\" && v.Modulos) { // Ingeniero: lista de modulos (ADR-032)",
+                "    if (game.lsModulos) UI.pedir = { lista: null, tipo: \"\", titulo: v.Nombre, menu: { tipo: \"modulos\", id: id } };",
+                "    return;",
+                "  }",
                 "  if (g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === \"Comerciar\" && v.Misiones) { // vendedor con encargos: habla en vez de abrir tienda",
                 "    if (game.lsMisiones) UI.pedir = { lista: null, tipo: \"\", titulo: v.Nombre, menu: { tipo: \"misiones\", id: id } }; // lista de encargos",
                 "    return;",
