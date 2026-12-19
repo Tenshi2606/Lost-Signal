@@ -250,4 +250,5 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `Perfil.Alijo` sigue siendo una lista; cada objeto lleva `Seccion` (falta = General) y X,Y relativos a la cuadrícula de su sección. Tamaños en `Config.Almacen.Secciones` (se quitan `Cupo`; `Orden` empieza por General). `lsInv` v15: `gridAlijo`, `seccion`, `sec`; `hueco/libre/usado/meter` filtran por sección.
 - Carga: `Seccion` tolerante (inválida = General) y migración `AlijoSecciones` (mueve de General lo que tiene sección abierta; comprueba conteos; sobrante a `Excedente`; reintenta si falla).
 - Inventario: pestañas = secciones (General primero y por defecto); soltar solo admite objetos de la sección vista (aviso `Textos.Inventario.VaEn`); el equipo no lleva `Seccion`.
+- Corrección posterior: la carga conservaba solo Cargador/Piezas del `Estado` y perdía `Durabilidad` de los chalecos; ahora la conserva.
 - Pruebas: `sim.js` (secciones, migración, idempotencia, fallo forzado, mutaciones) y `val/datos.py`. Script: `Herramientas/fases/fase51_secciones.py`.

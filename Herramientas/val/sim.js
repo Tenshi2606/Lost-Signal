@@ -1006,4 +1006,10 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   carga(guardado({Migraciones:{CajasSantuario:1,AlijoSecciones:1},Alijo:[Object.assign(at('Cinta',1,0,0),{Seccion:'Fantasma'}),Object.assign(at('Chatarra',1,1,0),{Seccion:'Materiales'}),Object.assign(at('Cinta',1,0,0),{Seccion:'Materiales'})]}));
   assert.deepEqual(Pf().Alijo.map(e=>e.Seccion).sort(),['General','Materiales','Materiales'],'Seccion invalida = General'); assert(Pf().Alijo.length===3,'las mismas coordenadas en secciones distintas no se pisan');
   G('Perfil').fromJSObject(snap); S.getChild('Aplicable').setNumber(0); }
+// fix: la carga conserva la durabilidad de los chalecos (si no, se reparaban gratis al recargar)
+{ const S=G('Partida').getChild('Sistema'), snap=G('Perfil').toJSObject();
+  G('Partida').getChild('Carga').fromJSObject({Posicion:{X:400,Y:400},Equipo:{},Mochila:[Object.assign(Lib.nueva('ChalecoLigero',1),{X:0,Y:0,Estado:{Durabilidad:12}})],Excedente:[],Creditos:1,Rapido:['','',''],Migraciones:{CajasSantuario:1,AlijoSecciones:1},Alijo:[Object.assign(Lib.nueva('ChalecoLigero',1),{X:0,Y:0,Seccion:'General',Estado:{Durabilidad:7}})]});
+  S.getChild('Aplicable').setNumber(1); S.getChild('VersionLeida').setNumber(3); run(codeMarked('// Perfil v3 por defecto'),hub); run(codeMarked('// Aplica Partida.Carga'),hub);
+  assert.equal(G('Perfil').toJSObject().Mochila[0].Estado.Durabilidad,12,'mochila'); assert.equal(G('Perfil').toJSObject().Alijo[0].Estado.Durabilidad,7,'alijo');
+  G('Perfil').fromJSObject(snap); S.getChild('Aplicable').setNumber(0); }
 console.log('OK simulacion: idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
