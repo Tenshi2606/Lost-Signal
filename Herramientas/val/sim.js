@@ -945,7 +945,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const poner=(k,id)=>PE.getChild(k).fromJSObject(id?Lib.nueva(id,1):Lib.vacio()); let n=0;
   run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,4); assert.equal(St.version,3);
   // valores de Config.Jugador.Base = los que tenia el Player antes de S1
-  assert.deepEqual([M.getChild('VelocidadBase').getAsNumber(),M.getChild('MultiplicadorSigilo').getAsNumber(),SP.getChild('MultiplicadorSprint').getAsNumber(),SP.getChild('StaminaMaxima').getAsNumber(),SP.getChild('StaminaDrenaje').getAsNumber(),SP.getChild('StaminaRegen').getAsNumber(),SP.getChild('RegenDelay').getAsNumber(),SP.getChild('UmbralRecuperacion').getAsNumber()],[160,0.5,1.6,100,20,20,1.2,25],'S1 conserva los valores');
+  assert.deepEqual([M.getChild('VelocidadBase').getAsNumber(),M.getChild('MultiplicadorSigilo').getAsNumber(),SP.getChild('MultiplicadorSprint').getAsNumber(),SP.getChild('StaminaMaxima').getAsNumber(),SP.getChild('StaminaDrenaje').getAsNumber(),SP.getChild('StaminaRegen').getAsNumber(),SP.getChild('RegenDelay').getAsNumber(),SP.getChild('UmbralRecuperacion').getAsNumber()],[160,0.5,1.6,100,0,20,1.2,25],'S1 conserva los valores (B4: correr fuera de combate no gasta: drenaje 0)');
   ['','ChalecoLigero','ChalecoEstandar','ChalecoPesado','ChasisReforzado'].forEach(t=>['','NucleoLigero'].forEach(a=>['','DisipadorImpacto'].forEach(c=>{
     poner('Torso',t); poner('Acc2',a); poner('Acc1',c); run(STA,hub); const raiz=G('Perfil'), A=Rb.armadura(raiz);
     assert.equal(M.getChild('VelocidadActual').getAsNumber(),160*((A&&A.def.Velocidad>0?A.def.Velocidad:1)*Rb.modulos(raiz).vel),'velocidad igual que la formula anterior: '+[t,a,c]); n++; })));
@@ -1043,18 +1043,18 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 { const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'), STA2=codeMarked('// Estadisticas del jugador'), CMB=codeMarked('// Estado de combate (Sis_Enemigos'), COL2=codeMarked('// Enemigos colocados a mano');
   const gm=hub.getGame(), pl=hub.getObjects('Player')[0], pv=pl.getVariables(), R=k=>pv.get('Rodar').getChild(k), I=k=>G('Input').getChild(k), M=k=>pv.get('Movimiento').getChild(k), ST=pv.get('Sprint').getChild('StaminaActual'), est2=hub.svars.get('EstadosGame');
   const snapI=G('Input').toJSObject(); run(MOV,hub); const LM=gm.lsMovimiento; assert.equal(LM.version,1);
-  const CFG=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar'); assert.equal(CFG.getChild('Velocidad').getAsNumber(),420); assert(CFG.getChild('Velocidad').getAsNumber()<=600);
+  const CFG=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar'); assert.deepEqual(['Velocidad','Duracion','Coste','Recuperacion','Inmune'].map(k=>CFG.getChild(k).getAsNumber()),[470,0.18,30,0.8,0],'B4: rodar ~85 px, sin invulnerabilidad'); assert(CFG.getChild('Velocidad').getAsNumber()<=600);
   const reset=()=>{ ['Disparo','Recargar','Arma1','Arma2','Interactuar','InteractuarMantener','Curar','Rapido','Correr','Sigilo','Rodar','Derecha','Izquierda','Arriba','Abajo'].forEach(k=>inp(k,0)); R('Activo').setNumber(0); R('Tiempo').setNumber(0); R('Recuperacion').setNumber(0); ST.setNumber(100); est2.getChild('Muerte').setNumber(0); est2.getChild('Pausa').setNumber(0); pv.get('Curacion').getChild('Usando').setNumber(0); pv.get('Estado').getChild('Actual').setNumber(0); };
   reset(); inp('Derecha',1); inp('Rodar',1); inp('Disparo',1); inp('Correr',1); inp('Sigilo',1); LM.entrada(hub);
-  assert.equal(R('Activo').getAsNumber(),1,'empieza a rodar'); assert.equal(ST.getAsNumber(),75,'cuesta 25 de energia'); assert.equal(R('DirX').getAsNumber(),1);
+  assert.equal(R('Activo').getAsNumber(),1,'empieza a rodar'); assert.equal(ST.getAsNumber(),70,'cuesta 30 de energia'); assert.equal(R('DirX').getAsNumber(),1);
   ['Disparo','Correr','Sigilo'].forEach(k=>assert.equal(I(k).getAsNumber(),0,'rodando se apaga '+k));
-  run(MOV,hub); assert.equal(M('VelocidadX').getAsNumber(),420,'velocidad fija mientras rueda'); assert.equal(M('VelocidadY').getAsNumber(),0);
-  inp('Rodar',0); for(let i=0;i<14;i++) LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),1,'0,25 s aun no han pasado (14 x 16 ms)'); for(let i=0;i<3;i++) LM.entrada(hub);
-  assert.equal(R('Activo').getAsNumber(),0,'termina a los 0,25 s'); assert(R('Recuperacion').getAsNumber()>0,'recuperacion'); assert.equal(M('VelocidadX').getAsNumber(),0,'frena al acabar');
+  run(MOV,hub); assert.equal(M('VelocidadX').getAsNumber(),470,'velocidad fija mientras rueda'); assert.equal(M('VelocidadY').getAsNumber(),0);
+  inp('Rodar',0); for(let i=0;i<10;i++) LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),1,'0,18 s aun no han pasado (10 x 16 ms)'); for(let i=0;i<3;i++) LM.entrada(hub);
+  assert.equal(R('Activo').getAsNumber(),0,'termina a los 0,18 s'); assert(R('Recuperacion').getAsNumber()>0,'recuperacion'); assert.equal(M('VelocidadX').getAsNumber(),0,'frena al acabar');
   inp('Rodar',1); LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),0,'no rueda en recuperacion'); R('Recuperacion').setNumber(0);
   // sin direccion: hacia el raton; sin energia, tratando, muerto o en pausa: no
   reset(); inp('Rodar',1); inp('ApuntarX',pl.getCenterXInScene()); inp('ApuntarY',pl.getCenterYInScene()-100); LM.entrada(hub); assert.equal(R('DirY').getAsNumber(),-1,'quieto rueda hacia donde apunta'); assert(Math.abs(R('DirX').getAsNumber())<1e-9);
-  [['energia',()=>ST.setNumber(24)],['tratando',()=>pv.get('Curacion').getChild('Usando').setNumber(1)],['muerto',()=>est2.getChild('Muerte').setNumber(1)],['pausa',()=>est2.getChild('Pausa').setNumber(1)]].forEach(([n,fn])=>{ reset(); fn(); inp('Rodar',1); inp('Derecha',1); LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),0,'no rueda: '+n); });
+  [['energia',()=>ST.setNumber(29)],['tratando',()=>pv.get('Curacion').getChild('Usando').setNumber(1)],['muerto',()=>est2.getChild('Muerte').setNumber(1)],['pausa',()=>est2.getChild('Pausa').setNumber(1)]].forEach(([n,fn])=>{ reset(); fn(); inp('Rodar',1); inp('Derecha',1); LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),0,'no rueda: '+n); });
   // diagonal normalizada
   reset(); inp('Rodar',1); inp('Derecha',1); inp('Abajo',1); LM.entrada(hub); assert(Math.abs(Math.hypot(R('DirX').getAsNumber(),R('DirY').getAsNumber())-1)<1e-9,'diagonal normalizada');
   reset();
@@ -1071,11 +1071,11 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   sk2.deleteFromScene();
   // ---- capa temporal de lsStats: el coste de correr sale de la config segun el combate ----
   const SP=pv.get('Sprint').getChild('StaminaDrenaje'), PV0=pv; hub.lsExpedicion=true; const cc=cfgC.getChild('CosteCorrerCombate').getAsNumber(), cf=cfgC.getChild('CosteCorrerFuera').getAsNumber();
-  assert.equal(cc,20); assert.equal(cf,20,'por defecto no cambia el juego');
+  assert.equal(cc,20); assert.equal(cf,0,'B4: correr fuera de combate no gasta');
   CB.getChild('Activo').setNumber(0); cfgC.getChild('CosteCorrerFuera').setNumber(0); run(STA2,hub); assert.equal(SP.getAsNumber(),0,'fuera de combate correr gratis si se configura');
   CB.getChild('Activo').setNumber(1); run(STA2,hub); assert.equal(SP.getAsNumber(),20,'en combate cuesta CosteCorrerCombate');
   G('Expedicion').getChild('Efectos').getChild('Prueba').fromJSObject({Mult:{VelocidadAndar:2},Suma:{}}); run(STA2,hub); assert.equal(pv.get('Movimiento').getChild('VelocidadActual').getAsNumber(),320,'un efecto temporal multiplica la velocidad');
-  G('Expedicion').getChild('Efectos').fromJSObject({}); cfgC.getChild('CosteCorrerFuera').setNumber(cf); CB.getChild('Activo').setNumber(0); delete hub.lsExpedicion; run(STA2,hub); assert.equal(SP.getAsNumber(),20);
+  G('Expedicion').getChild('Efectos').fromJSObject({}); cfgC.getChild('CosteCorrerFuera').setNumber(cf); CB.getChild('Activo').setNumber(0); delete hub.lsExpedicion; run(STA2,hub); assert.equal(SP.getAsNumber(),0,'Santuario: correr gratis');
   G('Input').fromJSObject(snapI); mpv.get('Vida').getChild('Actual').setNumber(100); }
 // fase 54 (S7): el panel de lista es comun y sale de datos (Config.UI): un proveedor nuevo funciona sin tocar Sis_Inventario
 { const UIc=G('DatosGame').getChild('Config').getChild('UI'), COM=codeMarked('// Sis_Comercio'), gm=hub.getGame();

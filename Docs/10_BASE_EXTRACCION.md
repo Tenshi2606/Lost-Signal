@@ -293,3 +293,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Panel de lista (Sis_Inventario): pestañas genéricas cuando las filas traen `cat`; el clic cambia la lista en el mismo fotograma. Cualquier proveedor de filas puede usarlas.
 - Guardado: sin cambios. `val/datos.py`: `Categoria` de cada receta existe en su mesa; requisitos y textos de cada categoría.
 - **Reparación de armas (propuesta, no implementada):** las armas no tienen estado de condición (`Estado` = `Cargador`, `Piezas`). Mínimo: `Items.Arma_*.DurabilidadMax` + `Estado.Durabilidad` (aditivo, la carga ya lo conserva desde el PR #27); `reparables()` ya acepta cualquier objeto con `DurabilidadMax`. Falta decidir qué la gasta (disparos) y qué pasa con poca (encasquillado, menos precisión).
+
+## Fase 59 (19-dic-2026, B4): movilidad
+- **Andar:** sin cambios (160 px/s, sin energía).
+- **Correr:** `Config.Combate.CosteCorrerFuera` = 0 (antes 20 = igual que en combate); en combate sigue `CosteCorrerCombate` 20/s. Antes, correr reiniciaba siempre el temporizador `RegenStamina` y la recuperación solo corría sin sprint: ahora el temporizador solo se reinicia si el sprint gasta (`StaminaDrenaje > 0`) y la recuperación corre si `Activo × Drenaje = 0` (correr gratis no frena la recuperación).
+- **Sigilo:** C alterna (Sis_Input: `KeyFromTextJustPressed` = pulso; Sis_Jugador: `Movimiento.Sigilo = 1 - Sigilo`). Correr lo quita y no se entra corriendo. Botón táctil `Sigilo` (pulso). Mismo multiplicador (`FactorAgachado` 0,5) y mismo ruido (`Config.Ruido.Sigilo`).
+- **Rodar:** `Config.Jugador.Rodar` 470 px/s × 0,18 s ≈ 85 px (antes 420 × 0,25 = 105), `Recuperacion` 0,8 s, `Coste` 30, `Inmune` 0. Rodar reinicia la espera de recuperación de energía (evento nuevo al final de «Sprint del Jugador»): con energía llena salen 3 seguidos y luego hay que esperar. Mismas colisiones que andar (la velocidad se fija antes del SetX/SetY). Al acabar frena a 0: la posición final la decide el rodar, no un deslizamiento.
+- Pruebas sin motor: valores y coste en `sim.js`. Los eventos (sigilo, temporizador) no se simulan: probar en GDevelop.
