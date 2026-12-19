@@ -28,14 +28,16 @@ anim_icono = {a["name"] for a in (icono or {}).get("animations", [])}
 calibres = {a.get("Calibre") for a in A.values() if a.get("Calibre")}
 ALM = D.get("Config", {}).get("Almacen", {})  # almacen con cupos por categoria (ADR-031)
 ORD = ALM.get("Orden", [])
-if not ORD or ORD[-1] != "General": err("Config.Almacen.Orden: debe acabar en General")
+if not ORD or ORD[0] != "General" or len(set(ORD)) != len(ORD): err("Config.Almacen.Orden: debe empezar por General (la que siempre abre) y no repetir")
 for t, c in ALM.get("Categorias", {}).items():
     if c not in ORD or c == "General": err(f"Config.Almacen.Categorias.{t}: categoria '{c}' no esta en Orden (o es General)")
-for c, n in ALM.get("Cupo", {}).items():
-    if c not in ORD or c == "General": err(f"Config.Almacen.Cupo.{c}: no es una categoria de Orden (General = lo que sobra)")
-    elif not isinstance(n, (int, float)) or n < 0: err(f"Config.Almacen.Cupo.{c}: debe ser un numero >= 0")
-_g = D.get("Config", {}).get("Inventario", {}).get("Alijo", {})
-if sum(ALM.get("Cupo", {}).values()) >= _g.get("Ancho", 0) * _g.get("Alto", 0): err("Config.Almacen.Cupo: la suma deja sin celdas a General")
+SECC = ALM.get("Secciones", {})  # secciones del alijo, cada una con su cuadricula (ADR-036); General = Config.Inventario.Alijo
+for c in ORD:
+    if c == "General": continue
+    s_ = SECC.get(c)
+    if not isinstance(s_, dict) or not all(isinstance(s_.get(k), int) and s_[k] > 0 for k in ("Ancho", "Alto")): err(f"Config.Almacen.Secciones.{c}: faltan Ancho/Alto (enteros > 0)")
+for c in SECC:
+    if c not in ORD or c == "General": err(f"Config.Almacen.Secciones.{c}: no es una categoria de Orden (General usa Config.Inventario.Alijo)")
 for k, d in I.items():
     if d.get("Categoria") and d["Categoria"] not in ORD: err(f"Items.{k}: Categoria '{d['Categoria']}' no esta en Config.Almacen.Orden")
 for c in ORD:
@@ -219,7 +221,7 @@ for k, m in MODS.items():
             if e not in EFMOD: err(f"{w}: efecto '{e}' desconocido ({sorted(EFMOD)})")
             if e == "AlmacenCupo":
                 for c in val:
-                    if c not in ALM.get("Cupo", {}): err(f"{w}: AlmacenCupo.{c} no es una categoria con cupo")
+                    if c not in SECC: err(f"{w}: AlmacenCupo.{c} no es una seccion con cuadricula propia")
             if e == "Stat":
                 for a, o in val.items():
                     if a not in BASE: err(f"{w}: Stat.{a} no esta en Config.Jugador.Base")

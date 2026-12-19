@@ -245,3 +245,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Taller: módulo `Taller` (nivel 1: 250 + 2 Componentes) y `Mesas.Taller` (`Requiere`, `Reparar`). Sin el módulo la mesa sale bloqueada con el motivo. Munición 9 mm y Chaleco ligero pasan del Fabricador al Taller. Instancia `MesaTrabajo` Id `Taller` en Base_Hub (x 432, y 432 provisional).
 - Reparación de pago (D7): la lista del Taller añade una fila por chaleco dañado (equipado, mochila o alijo); precio `ceil(puntos que faltan × Config.Reparacion.CreditosPorPunto)` (0,3). Se quita la reparación automática y gratis de `salud.js` (cambio de balance). `lsComercio` v5.
 - No hecho: `Recetas.Categoria` y pestañas dentro de las mesas, estación Laboratorio, material en la reparación. Script `Herramientas/fases/fase50_almacen_taller.py`. Sin probar en GDevelop (`Docs/12`).
+
+## Fase 51 (19-dic-2026, S3c): almacén por secciones (ADR-036)
+- `Perfil.Alijo` sigue siendo una lista; cada objeto lleva `Seccion` (falta = General) y X,Y relativos a la cuadrícula de su sección. Tamaños en `Config.Almacen.Secciones` (se quitan `Cupo`; `Orden` empieza por General). `lsInv` v15: `gridAlijo`, `seccion`, `sec`; `hueco/libre/usado/meter` filtran por sección.
+- Carga: `Seccion` tolerante (inválida = General) y migración `AlijoSecciones` (mueve de General lo que tiene sección abierta; comprueba conteos; sobrante a `Excedente`; reintenta si falla).
+- Inventario: pestañas = secciones (General primero y por defecto); soltar solo admite objetos de la sección vista (aviso `Textos.Inventario.VaEn`); el equipo no lleva `Seccion`.
+- Pruebas: `sim.js` (secciones, migración, idempotencia, fallo forzado, mutaciones) y `val/datos.py`. Script: `Herramientas/fases/fase51_secciones.py`.

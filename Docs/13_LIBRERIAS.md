@@ -4,7 +4,7 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 
 | Librería | La crea | Versión | Responsable de | Funciones | Estado que toca |
 |---|---|---|---|---|---|
-| `lsInv` | Sis_Objetos (1er bloque) | 14 | instancias de objeto, cuadrículas, huecos de equipo, stats de arma, uso rápido | `def nombre tam maxPila uid nueva vacio grid gridMochila cabeEn libre hueco meter quitar contar tirar valor esItem esMunicion armaId statsArma encaja encajaPieza huecos equipoDe raiz contenedor perfilDefecto kitBasico aviso rapido*` | lee `DatosGame`; escribe las listas que recibe (Perfil/Expedicion), `Perfil.Rapido` |
+| `lsInv` | Sis_Objetos (1er bloque) | 15 | instancias de objeto, cuadrículas, huecos de equipo, stats de arma, uso rápido | `def nombre tam maxPila uid nueva vacio grid gridMochila cabeEn libre hueco meter quitar contar tirar valor esItem esMunicion armaId statsArma encaja encajaPieza huecos equipoDe raiz contenedor perfilDefecto kitBasico aviso rapido*` | lee `DatosGame`; escribe las listas que recibe (Perfil/Expedicion), `Perfil.Rapido` |
 | `lsSonido` | Sis_Objetos | 1 | sonidos por nombre | `tocar(scene, nombre)` | ninguno |
 | `lsProgreso` | Sis_Objetos (3er bloque) | 2 | fachada de módulos/mejoras antiguas (ADR-032): efectos (solo de módulos), desbloqueo de mapas y ventas; `tiene` acepta mejora antigua o `"Modulo:Nivel"` | `tiene cumple faltan valor filasAlijo descuento extraccionRapida precio comprar esMejora` | `Perfil.Progreso.Mejoras` (lectura; `comprar` escribe) |
 | `lsMisiones` | Sis_Objetos (4º bloque) | 2 | encargos: aceptar, contar objetivos, consolidar al extraer, entregar | `def activas libres aceptar entregar evento tick consolidar cuanto completa lineas hablar` | `Perfil.Misiones`; `Expedicion.Misiones` (solo la run) |
@@ -32,5 +32,5 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 |---|---|---|---|
 | `lsModulos` | Sis_Objetos (4.º bloque, tras `lsMisiones`) | 1 | niveles de módulos (`Perfil.Santuario.Modulos`), efectos, proveedor de `lsStats`, filas del panel | `est def ids max nivel tiene sustituida efectos valor cupo stats pago cumple comprar filas` | `Perfil.Santuario.Modulos` (lectura; `comprar` escribe). `lsProgreso`, `lsInv` y `lsStats` la usan con guarda. |
 | `lsCombate` | Sis_Jugador_Mapa | S2 | `Expedicion.Combate`; lee `IA.Estado` y `Player.Dano.Fuente`. |
-Cambios en librerías existentes: `lsInv` (`admite`, `usado`, `cupo`; v13 suma el bonus de módulos; v14 `catAbierta`; `lsComercio` v5: `reparables`, `filasReparacion`, mesa bloqueada por módulo), `lsProgreso` (fachada de módulos, v2), `lsComercio` (`filasMesa` con categoría, filas de reparación), `lsRobot` (`stats`, hecho en S1).
+Cambios en librerías existentes: `lsInv` (`admite`, `usado`, `cupo`; v13 suma el bonus de módulos; v14 `catAbierta`; v15 secciones (`gridAlijo`, `seccion`, `sec`; `cupo/usado(sec)`); `lsComercio` v5: `reparables`, `filasReparacion`, mesa bloqueada por módulo), `lsProgreso` (fachada de módulos, v2), `lsComercio` (`filasMesa` con categoría, filas de reparación), `lsRobot` (`stats`, hecho en S1).
 

@@ -72,7 +72,7 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===14);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===15);
 run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
 run(codeMarked('// Aplica Partida.Carga'),hub);
@@ -202,7 +202,7 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   const CO=hub.getGame().lsComercio, precio=(v,id)=>CO.stock(v).find(e=>e.ItemId===id).Tienda.Precio;
   assert.equal(precio('Armero','Arma_Pistola'),80); click('Comunicaciones'); assert.equal(precio('Armero','Arma_Pistola'),72,'-10%'); assert.equal(PG.tiene('Mejora_Descuento'),true,'fachada: la mejora antigua cuenta como puesta');
   const arm=()=>CO.stock('Armero').map(e=>e.ItemId); assert(!arm().includes('Arma_SB24'),'SB24 sin licencia'); click('Armeria'); assert(arm().includes('Arma_SB24'),'Armeria 1 = licencia -> SB24');
-  G('Perfil').getChild('Creditos').setNumber(5000); Lib.meter(G('Perfil').getChild('Alijo'),Lib.nueva('Componentes',20),'Alijo'); Lib.meter(G('Perfil').getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); assert.equal(Lib.cupo('Armas'),35,'cupo de armas +5'); click('DepMunicion'); click('DepMunicion'); assert.equal(Lib.cupo('Municion'),25); assert.equal(Lib.cupo('General'),150-(35+25+15+25),'General = lo que queda');
+  G('Perfil').getChild('Creditos').setNumber(5000); Lib.meter(G('Perfil').getChild('Alijo'),Lib.nueva('Componentes',20),'Alijo'); Lib.meter(G('Perfil').getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); assert.deepEqual(Lib.gridAlijo('Armas'),{w:8,h:6},'Armeria 1: +5 celdas = +1 fila'); click('DepMunicion'); click('DepMunicion'); assert.deepEqual(Lib.gridAlijo('Municion'),{w:6,h:6},'+10 celdas = +2 filas'); assert.deepEqual(Lib.gridAlijo('General'),Lib.grid('Alijo'),'General = el alijo de siempre (+ filas de Almacen)');
   // Reactor: llega a lsStats (capa de modulos) y no cambia nada mas
   const R=G('Perfil'); assert.deepEqual(LM.stats(),{Suma:{},Mult:{}}); click('Reactor'); assert.deepEqual(LM.stats(),{Suma:{EnergiaMax:20,EnergiaRegen:4},Mult:{}}); assert.deepEqual(LM.stats(),LM.stats(),'proveedor puro (sin estado)');
   click('Comunicaciones'); click('Comunicaciones'); assert.equal(MO().Comunicaciones.Nivel,3); assert.equal(PG.extraccionRapida(),0.25); assert.equal(PG.tiene('Mejora_AccesoMina'),true,'Comunicaciones 3 abre la Mina'); assert.equal(PG.tiene('Comunicaciones:3'),true); assert.equal(PG.tiene('Comunicaciones:4'),false);
@@ -878,30 +878,33 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   run(IDI,hub); assert.equal(L.actual,'en','cada escena reaplica solo si cambia');
   assert.equal(L.aplicar('xx'),false); assert.equal(L.siguiente(),'es'); assert.deepEqual(D(),d0,'vuelta exacta a la base'); }
 // fase 48 (S3, ADR-031): cupos por categoria en el alijo (una sola lista) y migracion segura de las cajas del Santuario
-{ const CFG=G('DatosGame').getChild('Config'), CU=CFG.getChild('Almacen').getChild('Cupo'), PM=G('Perfil').getChild('Mochila'), PA=G('Perfil').getChild('Alijo'), AL=CFG.getChild('Inventario').getChild('Alijo');
+{ const CFG=G('DatosGame').getChild('Config'), PM=G('Perfil').getChild('Mochila'), PA=G('Perfil').getChild('Alijo'), AL=CFG.getChild('Inventario').getChild('Alijo');
   const cnt=ls=>ls.reduce((r,l)=>(l.forEach(e=>r[e.ItemId]=(r[e.ItemId]||0)+e.Cantidad),r),{});
-  // categorias y cupos
-  assert.deepEqual(['Arma_Pistola','CargadorAmpliado','Municion_9mm','KitReparacion','Chatarra','ChalecoLigero','MochilaGrande'].map(i=>Lib.categoria(i)),['Armas','Armas','Municion','Medicina','Materiales','General','General']);
-  const fijos=30+15+15+25, tot=AL.getChild('Ancho').getAsNumber()*AL.getChild('Alto').getAsNumber(); assert.equal(Lib.cupo('Armas'),30); assert.equal(Lib.cupo('General'),tot-fijos,'General = lo que sobra'); assert(Lib.cupo('General')>0);
-  // meter en el alijo respeta el cupo; sinCupo (migraciones/cargas) no; otra categoria sigue libre; la mochila no tiene cupos
-  PA.fromJSObject([]); const resto=Lib.meter(PA,Lib.nueva('Municion_9mm',9999),'Alijo'); assert(resto>0,'cupo de municion lleno'); assert(Lib.usado(PA.toJSObject(),'Municion')<=Lib.cupo('Municion'));
-  assert.equal(Lib.meter(PA,Lib.nueva('Chatarra',1),'Alijo'),0,'otra categoria sigue libre'); const antes=Lib.usado(PA.toJSObject(),'Municion');
-  assert(Lib.meter(PA,Lib.nueva('Municion_9mm',9999),'Alijo',true)<9999,'sinCupo ignora el cupo'); assert(Lib.usado(PA.toJSObject(),'Municion')>antes);
-  PM.fromJSObject([]); assert.equal(Lib.meter(PM,Lib.nueva('Municion_9mm',9999),'Mochila')>=0,true);
-  PA.fromJSObject([]); PM.fromJSObject([]);
-  // interfaz: soltar en el alijo un objeto cuya categoria no tiene cupo lo rechaza con aviso; con cupo entra
-  if(!hub.lsInvUI.abierto){ inp('Inventario',1); frame(hub,UI); inp('Inventario',0); frame(hub,UI); } assert(hub.lsInvUI.abierto);
-  const c0=CU.getChild('Medicina').getAsNumber(); CU.getChild('Medicina').setNumber(0); Lib.meter(PM,Lib.nueva('Cinta',1),'Mochila'); hub.lsInvUI.sucio=true; hub.lsAviso=null; frame(hub,UI);
-  const arrastra=()=>{ mouse(hub,45,205,true); frame(hub,UI); mouse(hub,1205,515,true); frame(hub,UI); mouse(hub,1205,515,false); frame(hub,UI); };
-  arrastra(); assert.equal(PA.toJSObject().length,0,'sin cupo no entra'); assert.equal(PM.toJSObject().length,1,'vuelve a la mochila'); assert(/Cupo de Medicina lleno \(0\/0\)/.test(hub.lsAviso.texto),hub.lsAviso&&hub.lsAviso.texto);
-  CU.getChild('Medicina').setNumber(c0); arrastra(); assert.equal(PA.toJSObject().length,1,'con cupo entra'); assert.equal(PM.toJSObject().length,0);
-  // intercambio con un hueco de equipo: la pieza que vuelve al alijo tambien respeta el cupo (cupo de armas 0: el arma del alijo no se cambia por la equipada)
-  const a0=CU.getChild('Armas').getAsNumber(), EQ1=G('Perfil').getChild('Equipo').getChild('Arma1'); PA.fromJSObject([]); PM.fromJSObject([]); CU.getChild('Armas').setNumber(0);
+  // secciones (ADR-036): categoria -> seccion; lo de una seccion cerrada va a General; Materiales abierta; General siempre
+  const SM=()=>G('Perfil').getChild('Santuario').getChild('Modulos'), its=['Arma_Pistola','CargadorAmpliado','Municion_9mm','KitReparacion','Chatarra','ChalecoLigero','MochilaGrande'];
+  assert.deepEqual(its.map(i=>Lib.categoria(i)),['Armas','Armas','Municion','Medicina','Materiales','General','General']);
+  assert.deepEqual(its.map(i=>Lib.seccion(i)),['General','General','General','General','Materiales','General','General'],'sin modulos: lo cerrado va a General');
+  SM().getChild('Armeria').getChild('Nivel').setNumber(1); assert.equal(Lib.seccion('Arma_Pistola'),'Armas','con su modulo, su seccion'); SM().fromJSObject({});
+  assert.deepEqual([Lib.gridAlijo('Armas'),Lib.gridAlijo('Materiales')],[{w:8,h:5},{w:8,h:5}]); assert.equal(Lib.cupo('Materiales'),40); assert.deepEqual(Lib.gridAlijo('General'),Lib.grid('Alijo'));
+  // meter: cada objeto a su seccion; las mismas coordenadas en secciones distintas no se pisan
+  SM().getChild('Armeria').getChild('Nivel').setNumber(1); PA.fromJSObject([]);
+  Lib.meter(PA,Lib.nueva('Arma_Pistola',1),'Alijo'); Lib.meter(PA,Lib.nueva('Chatarra',1),'Alijo'); Lib.meter(PA,Lib.nueva('KitReparacion',1),'Alijo');
+  assert.deepEqual(PA.toJSObject().map(e=>[e.ItemId,e.Seccion,e.X,e.Y]),[['Arma_Pistola','Armas',0,0],['Chatarra','Materiales',0,0],['KitReparacion','General',0,0]],'tres secciones, tres (0,0)');
+  // llenar una seccion no toca las demas
+  PA.fromJSObject([]); const resto=Lib.meter(PA,Lib.nueva('Chatarra',99999),'Alijo'); assert(resto>0,'seccion Materiales llena'); assert(Lib.usado(PA.toJSObject(),'Materiales')<=Lib.cupo('Materiales'));
+  assert.equal(Lib.meter(PA,Lib.nueva('Cinta',1),'Alijo'),0,'General sigue libre'); assert(PA.toJSObject().every(e=>e.Seccion==='Materiales'||e.ItemId==='Cinta'));
+  SM().fromJSObject({}); PA.fromJSObject([]); PM.fromJSObject([]);
+  // interfaz: abre en General; un objeto de otra seccion se rechaza con aviso; en su pestana entra con su Seccion
+  if(!hub.lsInvUI.abierto){ inp('Inventario',1); frame(hub,UI); inp('Inventario',0); frame(hub,UI); } assert(hub.lsInvUI.abierto); assert.equal(hub.lsInvUI.cat,'General','abre en General');
+  Lib.meter(PM,Lib.nueva('Chatarra',1),'Mochila'); hub.lsInvUI.sucio=true; hub.lsAviso=null; frame(hub,UI);
+  const arrastra=(x,y)=>{ mouse(hub,45,205,true); frame(hub,UI); mouse(hub,x,y,true); frame(hub,UI); mouse(hub,x,y,false); frame(hub,UI); };
+  arrastra(1205,100); assert.equal(PA.toJSObject().length,0,'Materiales no entra en General'); assert.equal(PM.toJSObject().length,1,'vuelve a la mochila'); assert(/Va en la seccion Material/.test(hub.lsAviso.texto),hub.lsAviso&&hub.lsAviso.texto);
+  hub.lsInvUI.cat='Materiales'; hub.lsInvUI.sucio=true; frame(hub,UI); arrastra(1205,100); assert.deepEqual(PA.toJSObject().map(e=>[e.ItemId,e.Seccion]),[['Chatarra','Materiales']]); assert.equal(PM.toJSObject().length,0);
+  // intercambio con un hueco de equipo: el arma que vuelve al alijo va a su seccion (cerrada = General)
+  const EQ1=G('Perfil').getChild('Equipo').getChild('Arma1'); PA.fromJSObject([]); PM.fromJSObject([]); hub.lsInvUI.cat='General';
   EQ1.fromJSObject(Lib.nueva('Arma_Pistola',1)); Lib.meter(PA,Lib.nueva('Arma_Rifle',1),'Alijo',true); hub.lsInvUI.sucio=true; frame(hub,UI);
   mouse(hub,845,75,true); frame(hub,UI); mouse(hub,60,80,true); frame(hub,UI); mouse(hub,60,80,false); frame(hub,UI);
-  assert.equal(EQ1.toJSObject().ItemId,'Arma_Pistola','sin cupo no se intercambia'); assert.deepEqual(PA.toJSObject().map(e=>e.ItemId),['Arma_Rifle'],'el arma del alijo vuelve');
-  CU.getChild('Armas').setNumber(a0); mouse(hub,845,75,true); frame(hub,UI); mouse(hub,60,80,true); frame(hub,UI); mouse(hub,60,80,false); frame(hub,UI);
-  assert.equal(EQ1.toJSObject().ItemId,'Arma_Rifle','con cupo se intercambia'); assert.deepEqual(PA.toJSObject().map(e=>e.ItemId),['Arma_Pistola']);
+  assert.equal(EQ1.toJSObject().ItemId,'Arma_Rifle','se intercambia'); assert.deepEqual(PA.toJSObject().map(e=>[e.ItemId,e.Seccion]),[['Arma_Pistola','General']],'vuelve a su seccion'); assert(!EQ1.toJSObject().Seccion,'el hueco de equipo no guarda Seccion');
   EQ1.fromJSObject(Lib.vacio()); PA.fromJSObject([]); PM.fromJSObject([]); hub.lsInvUI.sucio=true; frame(hub,UI);
   // terminal del Santuario (Contenedor Tipo Almacen) = el mismo alijo que Tab, sin crear una caja aparte
   inp('Atras',1); frame(hub,UI); inp('Atras',0); frame(hub,UI); assert(!hub.lsInvUI.abierto,'cerrado'); Lib.meter(PA,Lib.nueva('Chatarra',3),'Alijo');
@@ -959,10 +962,10 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Arma_Pistola',1),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',3),'Alijo');
   const term=hub.createObject('Contenedor'); term.getVariables().get('Tipo').setString('Almacen'); term.setPosition(520,400); hub.lsAviso=null; frame(hub,CONT,UI); inp('Interactuar',1); frame(hub,CONT,UI); inp('Interactuar',0); frame(hub,UI);
   const U=hub.lsInvUI, tab=c=>U.pest.find(k=>k.cat===c), click=k=>{ hub.inputM.cx=k.x+3; hub.inputM.cy=k.y+3; hub.inputM.down=true; frame(hub,UI); hub.inputM.down=false; frame(hub,UI); };
-  assert.deepEqual(U.pest.map(k=>k.cat),['','Armas','Municion','Medicina','Materiales','General'],'Todo + una por categoria'); assert.equal(U.cat,'');
-  click(tab('Armas')); assert.equal(U.cat,'','cerrada: no cambia'); assert(/Requiere: Armeria 1/.test(hub.lsAviso.texto),hub.lsAviso&&hub.lsAviso.texto);
-  click(tab('Materiales')); assert.equal(U.cat,'Materiales','abierta: cambia la vista'); assert.equal(PF().getChild('Alijo').toJSObject().length,2,'el contenido no cambia');
-  SM().getChild('Armeria').getChild('Nivel').setNumber(1); U.sucio=true; frame(hub,UI); click(tab('Armas')); assert.equal(U.cat,'Armas','con el modulo abre'); click(tab('')); assert.equal(U.cat,'');
+  assert.deepEqual(U.pest.map(k=>k.cat),['General','Armas','Municion','Medicina','Materiales'],'una pestana por seccion, General primero'); assert.equal(U.cat,'General','siempre abre en General');
+  click(tab('Armas')); assert.equal(U.cat,'General','cerrada: no cambia'); assert(/Requiere: Armeria 1/.test(hub.lsAviso.texto),hub.lsAviso&&hub.lsAviso.texto);
+  click(tab('Materiales')); assert.equal(U.cat,'Materiales','abierta: cambia la vista'); assert.equal(PF().getChild('Alijo').toJSObject().length,2,'el contenido no cambia'); assert.deepEqual(PF().getChild('Alijo').toJSObject().map(e=>[e.ItemId,e.Seccion]),[['Arma_Pistola','General'],['Chatarra','Materiales']],'cerrada -> General; Materiales abierta');
+  SM().getChild('Armeria').getChild('Nivel').setNumber(1); U.sucio=true; frame(hub,UI); click(tab('Armas')); assert.equal(U.cat,'Armas','con el modulo abre'); assert.equal(Lib.usado(PF().getChild('Alijo').toJSObject(),'Armas'),0,'lo que estaba en General se queda'); click(tab('General')); assert.equal(U.cat,'General');
   inp('Atras',1); frame(hub,UI); inp('Atras',0); frame(hub,UI); term.deleteFromScene(); SM().fromJSObject({}); PF().getChild('Alijo').fromJSObject([]);
   // Taller: bloqueada sin su modulo, con motivo; con el modulo trae sus recetas
   let f=CO.filasMesa('Taller'); assert(f.length===1 && !f[0].ok && /Requiere: Taller 1/.test(f[0].lineas[0]),JSON.stringify(f));
@@ -976,4 +979,31 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   assert.equal(rep().length,1); rep()[0].hacer(); assert.equal(cr(),473,'30 puntos x 0,3'); assert.equal(PF().getChild('Mochila').toJSObject()[0].Estado.Durabilidad,60); assert.equal(rep().length,0);
   PF().getChild('Equipo').getChild('Torso').getChild('Estado').getChild('Durabilidad').setNumber(10); PF().getChild('Creditos').setNumber(5); const r0=rep()[0]; assert(!r0.ok); assert.equal(r0.hacer(),'Te faltan creditos'); assert.equal(cr(),5,'sin dinero no cobra ni repara');
   PF().getChild('Equipo').getChild('Torso').fromJSObject(Lib.vacio()); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); SM().fromJSObject({}); PF().getChild('Creditos').setNumber(0); }
+// fase 51 (S3c, ADR-036): migracion del alijo a secciones (conteo por ItemId, idempotente, sin perdidas) y carga tolerante
+{ const PF=()=>G('Perfil'), Pf=()=>PF().toJSObject(), CAR=codeMarked('// Aplica Partida.Carga'), S=G('Partida').getChild('Sistema'), snap=Pf(), SEC=G('DatosGame').getChild('Config').getChild('Almacen').getChild('Secciones');
+  const cnt=ls=>ls.reduce((r,l)=>(l.forEach(e=>r[e.ItemId]=(r[e.ItemId]||0)+e.Cantidad),r),{});
+  const carga=c=>{ G('Partida').getChild('Carga').fromJSObject(c); S.getChild('Aplicable').setNumber(1); S.getChild('VersionLeida').setNumber(3); run(codeMarked('// Perfil v3 por defecto'),hub); run(CAR,hub); };
+  const at=(id,n,x,y)=>Object.assign(Lib.nueva(id,n),{X:x,Y:y});
+  const guardado=(extra)=>Object.assign({Posicion:{X:400,Y:400},Equipo:{},Mochila:[],Excedente:[],Creditos:10,Rapido:['','',''],Migraciones:{CajasSantuario:1},Santuario:{Modulos:{Armeria:{Nivel:1}}},
+    Alijo:[at('Arma_Pistola',1,0,0),at('Chatarra',5,1,0),at('Chatarra',3,2,0),at('KitReparacion',1,3,0),at('ChalecoLigero',1,4,0)]},extra||{});
+  G('Guardado').getChild('Pedir').setNumber(0); const g0=guardado(), esperado=cnt([g0.Alijo]);
+  carga(g0); let P1=Pf(); const sec=id=>P1.Alijo.filter(e=>e.ItemId===id).map(e=>e.Seccion);
+  assert.deepEqual(cnt([P1.Alijo,P1.Excedente]),esperado,'nada se pierde ni se duplica'); assert.equal(P1.Migraciones.AlijoSecciones,1,'marca');
+  assert.deepEqual([sec('Arma_Pistola'),sec('Chatarra'),sec('KitReparacion'),sec('ChalecoLigero')],[['Armas'],['Materiales'],['General'],['General']],'cada uno a su seccion; lo cerrado se queda en General');
+  assert.equal(P1.Alijo.find(e=>e.ItemId==='KitReparacion').X,3,'lo que no se mueve conserva su sitio'); assert.equal(hub.getVariables().get('Guardado').getChild('Pedir').getAsNumber(),1,'se pide guardar');
+  carga(P1); const P2=Pf(); assert.deepEqual(P2.Alijo,P1.Alijo,'idempotente: recargar no cambia nada'); assert.deepEqual(cnt([P2.Alijo,P2.Excedente]),esperado);
+  // con la marca no se vuelve a migrar aunque haya algo "fuera de sitio"
+  const g1=guardado({Migraciones:{CajasSantuario:1,AlijoSecciones:1}}); carga(g1); assert(Pf().Alijo.every(e=>e.Seccion==='General'),'con marca: no se toca');
+  // una seccion diminuta: lo que no cabe va a Excedente (no se pierde)
+  const w=SEC.getChild('Materiales').getChild('Ancho').getAsNumber(), h=SEC.getChild('Materiales').getChild('Alto').getAsNumber(); SEC.getChild('Materiales').getChild('Ancho').setNumber(1); SEC.getChild('Materiales').getChild('Alto').setNumber(1);
+  carga(guardado({Alijo:[at('Chatarra',50,0,0),at('Componentes',50,1,0),at('Cinta',2,2,0)]})); const P3=Pf(); assert.deepEqual(cnt([P3.Alijo,P3.Excedente]),cnt([[{ItemId:'Chatarra',Cantidad:50},{ItemId:'Componentes',Cantidad:50},{ItemId:'Cinta',Cantidad:2}]]),'sobrante al excedente'); assert(P3.Excedente.length>0); assert.equal(P3.Migraciones.AlijoSecciones,1);
+  SEC.getChild('Materiales').getChild('Ancho').setNumber(w); SEC.getChild('Materiales').getChild('Alto').setNumber(h);
+  // si la comprobacion falla (meter pierde objetos) se restaura el alijo y no hay marca; se reintenta y funciona
+  const meter0=Lib.meter; Lib.meter=function(a,e,t,sc){ return meter0.call(Lib,a,Object.assign({},e,{Cantidad:e.Cantidad-1}),t,sc); }; const warn0=console.warn; let avisos=0; console.warn=()=>{avisos++;};
+  carga(guardado()); Lib.meter=meter0; console.warn=warn0; const P4=Pf(); assert.equal(P4.Migraciones.AlijoSecciones,0,'sin marca'); assert(avisos>0); assert(P4.Alijo.every(e=>e.Seccion==='General'),'alijo restaurado');
+  carga(guardado()); assert.equal(Pf().Migraciones.AlijoSecciones,1,'se reintenta y funciona');
+  // Seccion tolerante: una seccion que ya no existe o basura -> General
+  carga(guardado({Migraciones:{CajasSantuario:1,AlijoSecciones:1},Alijo:[Object.assign(at('Cinta',1,0,0),{Seccion:'Fantasma'}),Object.assign(at('Chatarra',1,1,0),{Seccion:'Materiales'}),Object.assign(at('Cinta',1,0,0),{Seccion:'Materiales'})]}));
+  assert.deepEqual(Pf().Alijo.map(e=>e.Seccion).sort(),['General','Materiales','Materiales'],'Seccion invalida = General'); assert(Pf().Alijo.length===3,'las mismas coordenadas en secciones distintas no se pisan');
+  G('Perfil').fromJSObject(snap); S.getChild('Aplicable').setNumber(0); }
 console.log('OK simulacion: idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
