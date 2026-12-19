@@ -252,3 +252,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Inventario: pestañas = secciones (General primero y por defecto); soltar solo admite objetos de la sección vista (aviso `Textos.Inventario.VaEn`); el equipo no lleva `Seccion`.
 - Corrección posterior: la carga conservaba solo Cargador/Piezas del `Estado` y perdía `Durabilidad` de los chalecos; ahora la conserva.
 - Pruebas: `sim.js` (secciones, migración, idempotencia, fallo forzado, mutaciones) y `val/datos.py`. Script: `Herramientas/fases/fase51_secciones.py`.
+
+## Fase 52 (19-dic-2026, S6): índice de mapas y centro de expediciones (ADR-034)
+- `Herramientas/indice_mapas.py` escribe `DatosGame.Mapas.<Id>.Ficha` {Enemigos, Zonas, Cajas, Extracciones, Portales, Firma} desde las instancias de la escena. `val/mapa.py` recalcula la firma y falla si no coincide: **tras editar un mapa en GDevelop, cerrar el editor y ejecutar el script**.
+- A mano: `Mapas.<Id>.Peligro` (1-3) y `Textos.Expediciones.Mapas.<Id>.{Nombre,Descripcion}` (+ inglés).
+- `lsExpediciones` v1 (Sis_Objetos, tras `lsModulos`; el Santuario no incluye Sis_Expedicion, donde vive `lsMapa`): `filas()` y `partirA`. F junto a `TV_MapaSelector` abre el panel de lista (`menu.tipo = expediciones`); **Partir** cierra el panel y hace la transición de siempre (la lanza Sis_Comercio).
+- El grupo antiguo «Selector Mapas System» de Base_Hub queda **desactivado** (`disabled`), no borrado.
+- No hecho: imagen del mapa, ficha a la derecha, botón «Preparar equipo», misiones activas del mapa (S7).
