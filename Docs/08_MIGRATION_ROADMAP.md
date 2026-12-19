@@ -4,6 +4,9 @@
 > Decisiones en `07` (ADR-017 a ADR-023, aceptadas el 14-dic-2026). Una etapa = una o varias sesiones pequeñas y verificables; no mezclar refactor, funcionalidad y balance (CLAUDE.md §3.6).
 > Campos: **Sis**=sistema · **Hoy**=estado actual · **Prob**=problema · **Obj**=objetivo · **Trab**=trabajo · **Dep**=dependencias · **Ries**=riesgos · **Prio** (P0 crítica … P3) · **Dif** (S/M/L) · **Acep**=criterios de aceptación · **Pruebas**.
 
+## Estabilización y pulido (19-dic-2026; un PR por bloque, ver `Docs/10`)
+- ☑ **B3** pestañas del almacén: el clic recoloca el panel en el mismo fotograma (fase 56; sin probar en GDevelop)
+
 ## Rediseño del Santuario (19-dic-2026; plan completo en `Docs/16`, ADR-030..035 en `Docs/07`, estado: propuesta hasta aprobación)
 Orden aprobado por el usuario: **S0 → S1 → S3 → S3b → S4 → S5 → S6 → S2 → S7.** Un PR por bloque; pruebas en tres niveles (estática = validadores, simulación = `sim.js`, GDevelop = `Docs/12`). Criterios y pruebas por bloque: `Docs/16` §F.
 - ☑ **S0** documentación: ADR-030..035, este roadmap, orden de arranque en `Docs/13`. Sin cambios de juego. Prerrequisito de S1: probar en GDevelop las fases 31–45 (tabla de abajo).

@@ -27,7 +27,7 @@ for esc in p["layouts"]:
             if d is not None and i >= d: continue
             # usada antes de crearse (o nunca creada en esta escena): debe haber guarda en el bloque
             alias = re.findall(r"const (\w+) = (?:game|runtimeScene\.getGame\(\))\." + lib + r"\b", c) + re.findall(r"(\w+) = game\." + lib + r"\b", c)
-            guard = any(re.search(r"!\s*" + re.escape(a) + r"\b", c) or re.search(r"\b" + re.escape(a) + r"\s*\?", c) for a in alias) or re.search(r"\?\s*(game|runtimeScene\.getGame\(\))\." + lib, c) or re.search(r"(if \(!|&& |\? |\|\| !)\s*(game|runtimeScene\.getGame\(\))\." + lib, c) or re.search(lib + r"\s*\?", c)
+            guard = any(re.search(r"!\s*" + re.escape(a) + r"\b", c) or re.search(r"\b" + re.escape(a) + r"\s*\?", c) or re.search(r"if \(\s*" + re.escape(a) + r"\s*\)", c) for a in alias) or re.search(r"\?\s*(game|runtimeScene\.getGame\(\))\." + lib, c) or re.search(r"(if \(!|&& |\? |\|\| !)\s*(game|runtimeScene\.getGame\(\))\." + lib, c) or re.search(lib + r"\s*\?", c)
             if not guard: errores.append(f"{esc['name']}: bloque {i} ({origen[:40]}) usa {lib} " + (f"antes de crearla (bloque {d})" if d is not None else "y la escena no la crea") + " sin guarda")
     for lib, d in def_idx.items(): tabla.setdefault(lib, set()).add(bl[d][1].split("/")[-1])
 def propios(evs):
