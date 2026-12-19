@@ -1685,6 +1685,44 @@
               "value": 0
             }
           ]
+        },
+        {
+          "name": "Rodar",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Activo",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "f19b2e37-dc1c-44a5-b6ff-de5779277b80"
+            },
+            {
+              "name": "Tiempo",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "0de55200-1e4e-4c00-becb-7326790f6d04"
+            },
+            {
+              "name": "Recuperacion",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "3db3e8af-2fe2-4a70-88ff-de102921f509"
+            },
+            {
+              "name": "DirX",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "1954fb66-dffe-4e0a-b91b-abae7d13e018"
+            },
+            {
+              "name": "DirY",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "5bb2f542-d375-43a1-a6db-9d740f31fd89"
+            }
+          ],
+          "persistentUuid": "0aa4171e-327d-4aca-abb5-b3d157abb823"
         }
       ],
       "effects": [
@@ -16603,6 +16641,38 @@
               "persistentUuid": "299b494a-823a-4a36-a8fe-1457f39cbcca"
             },
             {
+              "name": "Combate",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "TiempoSalida",
+                  "type": "number",
+                  "value": 6,
+                  "persistentUuid": "f63b204a-a5b7-430a-a364-4aa9f1014de7"
+                },
+                {
+                  "name": "DistMax",
+                  "type": "number",
+                  "value": 900,
+                  "persistentUuid": "86a08913-835a-4f1c-917f-5058e06babd1"
+                },
+                {
+                  "name": "CosteCorrerCombate",
+                  "type": "number",
+                  "value": 20,
+                  "persistentUuid": "bc282d26-0e6b-4dc7-815d-2b61508e7b22"
+                },
+                {
+                  "name": "CosteCorrerFuera",
+                  "type": "number",
+                  "value": 20,
+                  "persistentUuid": "41d657e1-9bf5-479a-ad81-0b467d7637b8"
+                }
+              ],
+              "persistentUuid": "2b627648-5a92-4dd8-b7ea-89b9b05ed89c"
+            },
+            {
               "folded": true,
               "name": "FeedbackArma",
               "persistentUuid": "0b7b7747-24ee-4dda-8faa-f9af55fb4b8b",
@@ -17055,6 +17125,44 @@
                     }
                   ],
                   "persistentUuid": "4960de57-a420-4d82-a2d1-e343b6a39bb3"
+                },
+                {
+                  "name": "Rodar",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Velocidad",
+                      "type": "number",
+                      "value": 420,
+                      "persistentUuid": "376e1e6a-336a-4bf4-804d-aacf6366e8c7"
+                    },
+                    {
+                      "name": "Duracion",
+                      "type": "number",
+                      "value": 0.25,
+                      "persistentUuid": "947aad04-7b91-459f-b968-2112f405eb96"
+                    },
+                    {
+                      "name": "Coste",
+                      "type": "number",
+                      "value": 25,
+                      "persistentUuid": "9ae9c05c-d0a4-41d7-9b32-41ed2120b842"
+                    },
+                    {
+                      "name": "Recuperacion",
+                      "type": "number",
+                      "value": 0.6,
+                      "persistentUuid": "a181253c-eed4-4822-a6a2-a72033fe2d0b"
+                    },
+                    {
+                      "name": "Inmune",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "1b0f2b23-40c6-4dc4-b4e9-55a06f0d2b1b"
+                    }
+                  ],
+                  "persistentUuid": "f476c285-8331-48f2-9496-61f339838618"
                 }
               ],
               "persistentUuid": "b808d02a-2b80-4bf5-8ad2-7d735cf17674"
@@ -17752,6 +17860,62 @@
                           "value": 425
                         }
                       ]
+                    },
+                    {
+                      "name": "Rodar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "Rodar",
+                          "persistentUuid": "3381b59a-5b09-486e-9c49-4ac43d278dbd"
+                        },
+                        {
+                          "name": "AccionMantener",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "3af03cda-77ea-4b9f-bcaa-78c07c7dbc43"
+                        },
+                        {
+                          "name": "EnPausa",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "ef3dc511-4a56-42e4-91d0-b3bc512d91a5"
+                        },
+                        {
+                          "name": "Mantener",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "ed631eaf-89f0-45c2-acd2-d614040ffc0f"
+                        },
+                        {
+                          "name": "R",
+                          "type": "number",
+                          "value": 36,
+                          "persistentUuid": "54ff1d46-1cda-4fa6-a09f-a3a25ddeb5e1"
+                        },
+                        {
+                          "name": "Texto",
+                          "type": "string",
+                          "value": "ROLL",
+                          "persistentUuid": "1c1187f8-61a0-4da6-9747-231e91e19a08"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 880,
+                          "persistentUuid": "292554df-c3b8-4bde-a472-dc16fe48fae8"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 560,
+                          "persistentUuid": "ce0fd7a3-3c0d-4507-b6a0-6c834a357ebc"
+                        }
+                      ],
+                      "persistentUuid": "7aadb97b-35d1-4df9-9518-0039b46d15a5"
                     }
                   ]
                 },
@@ -37872,6 +38036,12 @@
               "persistentUuid": "cc05d896-7848-4ca1-a3e2-c463f8055269",
               "type": "number",
               "value": 0
+            },
+            {
+              "name": "Rodar",
+              "type": "string",
+              "value": "Space",
+              "persistentUuid": "34cb5be9-7de9-4a1e-ae8d-ff3acbaa092b"
             }
           ]
         },
@@ -38391,6 +38561,12 @@
           "persistentUuid": "db77f9e5-dc6b-42aa-a2bd-6c7dcf1fcbd7",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "Rodar",
+          "type": "number",
+          "value": 0,
+          "persistentUuid": "d2fef136-4280-45f9-828e-f35236afcd61"
         }
       ]
     },
@@ -40140,6 +40316,39 @@
           "persistentUuid": "c22e21da-b22b-4047-a27a-b82bc1ca0698",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "Combate",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Activo",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "b6f43d65-29ba-4803-866f-987b7297a3d3"
+            },
+            {
+              "name": "Amenazas",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "bc47aad3-c1bb-43d1-adfd-aa20f09a8b67"
+            },
+            {
+              "name": "Salida",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "017c65e5-4061-476e-8b1e-fa4599bcbe3c"
+            }
+          ],
+          "persistentUuid": "511a190a-20a4-448f-b772-3c33c9e3f125"
+        },
+        {
+          "name": "Efectos",
+          "type": "structure",
+          "folded": true,
+          "children": [],
+          "persistentUuid": "c4ef1cee-b2ca-4550-9019-1d6da0a7dd6c"
         }
       ]
     }
@@ -56927,6 +57136,59 @@
                       ]
                     },
                     {
+                      "type": "BuiltinCommonInstructions::JsCode",
+                      "inlineCode": [
+                        "// Movimiento (Sis_Jugador_Control, ADR-035): game.lsMovimiento. Rodar = Config.Jugador.Rodar {Velocidad (<= 600: a 20 FPS el paso es < 32 px), Duracion s, Coste (energia), Recuperacion s, Inmune 0/1}.",
+                        "// Estado en Player.Rodar {Activo, Tiempo, Recuperacion, DirX, DirY}. entrada() (desde Sis_Input) lo gestiona y, mientras rueda, apaga las entradas de disparar, recargar, armas,",
+                        "// interactuar, uso rapido, correr y sigilo. velocidad() (aqui, tras el suavizado y antes del SetX/SetY) fija la velocidad: las colisiones son las de siempre.",
+                        "// No se rueda con tratamiento en curso, muerto, en pausa, en recuperacion o sin energia. Agacharse = sigilo (C): sin cambios.",
+                        "(function (runtimeScene) {",
+                        "  const game = runtimeScene.getGame();",
+                        "  const player = runtimeScene.getObjects(\"Player\")[0];",
+                        "  if (!game.lsMovimiento || game.lsMovimiento.version !== 1) {",
+                        "    const g = function () { return game.getVariables(); };",
+                        "    const BLOQUEA = [\"Disparo\", \"Recargar\", \"Arma1\", \"Arma2\", \"Interactuar\", \"InteractuarMantener\", \"Curar\", \"Rapido\", \"Correr\", \"Sigilo\"];",
+                        "    game.lsMovimiento = {",
+                        "      version: 1,",
+                        "      cfg: function () { return g().get(\"DatosGame\").getChild(\"Config\").getChild(\"Jugador\").getChild(\"Rodar\").toJSObject(); },",
+                        "      activo: function (pv) { return pv.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1; },",
+                        "      entrada: function (scene) {",
+                        "        const pl = scene.getObjects(\"Player\")[0]; if (!pl) return;",
+                        "        const pv = pl.getVariables(), R = pv.get(\"Rodar\"), I = g().get(\"Input\"), est = scene.getVariables().get(\"EstadosGame\");",
+                        "        if (est.getChild(\"Pausa\").getAsNumber() === 1) return;",
+                        "        const dt = scene.getTimeManager().getElapsedTime() / 1000, c = this.cfg();",
+                        "        const rec = R.getChild(\"Recuperacion\"); if (rec.getAsNumber() > 0) rec.setNumber(Math.max(0, rec.getAsNumber() - dt));",
+                        "        if (R.getChild(\"Activo\").getAsNumber() === 1) {",
+                        "          const t = R.getChild(\"Tiempo\").getAsNumber() - dt;",
+                        "          if (t <= 0 || est.getChild(\"Muerte\").getAsNumber() !== 0) { R.getChild(\"Activo\").setNumber(0); R.getChild(\"Tiempo\").setNumber(0); rec.setNumber(c.Recuperacion); const M = pv.get(\"Movimiento\"); M.getChild(\"VelocidadX\").setNumber(0); M.getChild(\"VelocidadY\").setNumber(0); }",
+                        "          else R.getChild(\"Tiempo\").setNumber(t);",
+                        "        } else if (I.getChild(\"Rodar\").getAsNumber() === 1 && rec.getAsNumber() <= 0) {",
+                        "          const SP = pv.get(\"Sprint\").getChild(\"StaminaActual\");",
+                        "          if (est.getChild(\"Muerte\").getAsNumber() === 0 && pv.get(\"Estado\").getChild(\"Actual\").getAsNumber() === 0 && pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 0 && SP.getAsNumber() >= c.Coste) {",
+                        "            let dx = I.getChild(\"Derecha\").getAsNumber() - I.getChild(\"Izquierda\").getAsNumber(), dy = I.getChild(\"Abajo\").getAsNumber() - I.getChild(\"Arriba\").getAsNumber();",
+                        "            if (dx === 0 && dy === 0) { dx = I.getChild(\"ApuntarX\").getAsNumber() - pl.getCenterXInScene(); dy = I.getChild(\"ApuntarY\").getAsNumber() - pl.getCenterYInScene(); }",
+                        "            const n = Math.hypot(dx, dy) || 1;",
+                        "            SP.setNumber(SP.getAsNumber() - c.Coste);",
+                        "            R.getChild(\"DirX\").setNumber(dx / n); R.getChild(\"DirY\").setNumber(dy / n); R.getChild(\"Tiempo\").setNumber(c.Duracion); R.getChild(\"Activo\").setNumber(1);",
+                        "          }",
+                        "        }",
+                        "        if (R.getChild(\"Activo\").getAsNumber() === 1) BLOQUEA.forEach(function (k) { I.getChild(k).setNumber(0); });",
+                        "      },",
+                        "      velocidad: function (pl) {",
+                        "        const pv = pl.getVariables(), R = pv.get(\"Rodar\"); if (R.getChild(\"Activo\").getAsNumber() !== 1) return;",
+                        "        const v = this.cfg().Velocidad, M = pv.get(\"Movimiento\");",
+                        "        M.getChild(\"VelocidadX\").setNumber(R.getChild(\"DirX\").getAsNumber() * v); M.getChild(\"VelocidadY\").setNumber(R.getChild(\"DirY\").getAsNumber() * v);",
+                        "      }",
+                        "    };",
+                        "  }",
+                        "  if (player) game.lsMovimiento.velocidad(player);",
+                        "})(runtimeScene);"
+                      ],
+                      "parameterObjects": "",
+                      "useStrict": true,
+                      "eventsSheetExpanded": false
+                    },
+                    {
                       "type": "BuiltinCommonInstructions::Standard",
                       "conditions": [],
                       "actions": [
@@ -58857,21 +59119,31 @@
               "inlineCode": [
                 "// Estadisticas del jugador (ADR-030, cada fotograma). game.lsStats calcula cada atributo por capas:",
                 "//   valor = (Base + suma de Suma) x producto de Mult. Base: DatosGame.Config.Jugador.Base. Proveedores = funciones puras (raiz) => { Suma{attr:n}, Mult{attr:x} } o null;",
-                "//   nunca llaman a lsStats (sin ciclos). Hoy solo lsRobot.stats (equipo); luego lsModulos (Santuario) y los temporales.",
+                "//   nunca llaman a lsStats (sin ciclos). Capas: lsRobot.stats (equipo), lsModulos (Santuario) y la temporal (tratamiento, combate, Expedicion.Efectos).",
                 "// Deja el resultado en las variables del Player que leen los eventos de movimiento y sprint (Movimiento.*, Sprint.*): son espejo, no se editan a mano.",
                 "// S1 = mismos valores que antes (160, x1,6, x0,5, 100/20/20, 1,2 s, 25). Una pasada por fotograma, como la velocidad de antes.",
-                "// El factor de tratamiento (Curacion.Usando) sigue aqui, aun no es una capa temporal.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), R = game.lsRobot;",
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!R || !player) return;",
                 "  const g = game.getVariables(), pv = player.getVariables();",
-                "  if (!game.lsStats || game.lsStats.version !== 2) game.lsStats = {",
-                "    version: 2,",
+                "  if (!game.lsStats || game.lsStats.version !== 3) game.lsStats = {",
+                "    version: 3,",
+                "    contexto: null, // { pv, enExp } lo fija cada fotograma quien calcula (los proveedores son puros: leen esto y los datos)",
                 "    // shortcut: Base cacheada al crear la libreria; si se edita en juego, recargar la escena.",
                 "    base: function () { return this._base || (this._base = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Jugador\").getChild(\"Base\").toJSObject()); },",
                 "    proveedores: [function (raiz) { return game.lsRobot && game.lsRobot.stats ? game.lsRobot.stats(raiz) : null; },",
-                "      function () { return game.lsModulos ? game.lsModulos.stats() : null; }], // Santuario (S4)",
+                "      function () { return game.lsModulos ? game.lsModulos.stats() : null; }, // Santuario (S4)",
+                "      function () { // temporal (S2): tratamiento, coste de correr segun combate y efectos de la expedicion (Expedicion.Efectos.<Id> { Suma{}, Mult{} }, los crea quien los da)",
+                "        const c = game.lsStats.contexto, r = { Suma: {}, Mult: {} }; if (!c) return r;",
+                "        if (c.pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 1) r.Mult.VelocidadAndar = game.lsRobot.cfg().FactorMovTratando;",
+                "        const b = game.lsStats.base().EnergiaDrenaje, CB = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Combate\");",
+                "        if (b > 0) r.Mult.EnergiaDrenaje = CB.getChild(c.enExp && g.get(\"Expedicion\").getChild(\"Combate\").getChild(\"Activo\").getAsNumber() === 1 ? \"CosteCorrerCombate\" : \"CosteCorrerFuera\").getAsNumber() / b;",
+                "        if (c.enExp) { const ef = g.get(\"Expedicion\").getChild(\"Efectos\").toJSObject() || {}; Object.keys(ef).forEach(function (id) {",
+                "          Object.keys(ef[id].Suma || {}).forEach(function (a) { r.Suma[a] = (r.Suma[a] || 0) + ef[id].Suma[a]; });",
+                "          Object.keys(ef[id].Mult || {}).forEach(function (a) { r.Mult[a] = (r.Mult[a] === undefined ? 1 : r.Mult[a]) * ef[id].Mult[a]; }); }); }",
+                "        return r;",
+                "      }],",
                 "    // Suma y Mult de todas las capas: { Suma{}, Mult{} }",
                 "    capas: function (raiz) {",
                 "      const r = { Suma: {}, Mult: {} };",
@@ -58890,7 +59162,7 @@
                 "    // Desglose para depurar o mostrar: { Base, Suma, Mult, Valor }",
                 "    resumen: function (a, raiz) { const c = this.capas(raiz); return { Base: this.base()[a], Suma: c.Suma[a] || 0, Mult: c.Mult[a] === undefined ? 1 : c.Mult[a], Valor: this.valor(a, raiz, c) }; }",
                 "  };",
-                "  const S = game.lsStats, raiz = g.get(runtimeScene.lsExpedicion ? \"Expedicion\" : \"Perfil\"), v = S.todos(raiz);",
+                "  const S = game.lsStats, raiz = g.get(runtimeScene.lsExpedicion ? \"Expedicion\" : \"Perfil\"); S.contexto = { pv: pv, enExp: !!runtimeScene.lsExpedicion }; const v = S.todos(raiz);",
                 "  const M = pv.get(\"Movimiento\"), SP = pv.get(\"Sprint\");",
                 "  M.getChild(\"VelocidadBase\").setNumber(S.base().VelocidadAndar);",
                 "  M.getChild(\"MultiplicadorSigilo\").setNumber(v.FactorAgachado);",
@@ -58900,8 +59172,7 @@
                 "  SP.getChild(\"StaminaRegen\").setNumber(v.EnergiaRegen);",
                 "  SP.getChild(\"RegenDelay\").setNumber(v.EnergiaRegenRetardo);",
                 "  SP.getChild(\"UmbralRecuperacion\").setNumber(v.EnergiaUmbral);",
-                "  const tratando = pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 1 ? R.cfg().FactorMovTratando : 1;",
-                "  M.getChild(\"VelocidadActual\").setNumber(v.VelocidadAndar * tratando);",
+                "  M.getChild(\"VelocidadActual\").setNumber(v.VelocidadAndar);",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",
@@ -59746,6 +60017,16 @@
                     "=",
                     "0"
                   ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Input.Rodar",
+                    "=",
+                    "0"
+                  ]
                 }
               ]
             },
@@ -60170,6 +60451,32 @@
               "conditions": [
                 {
                   "type": {
+                    "value": "KeyFromTextJustPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "GlobalVariableString(ConfigGame.Input.Rodar)"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Input.Rodar",
+                    "=",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
                     "value": "MouseButtonFromTextPressed"
                   },
                   "parameters": [
@@ -60258,6 +60565,16 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Rodar (ADR-035): despues de leer las teclas y antes de que nadie lea Input.*; lsMovimiento vive en Sis_Jugador.",
+                "(function (runtimeScene) { const M = runtimeScene.getGame().lsMovimiento; if (M) M.entrada(runtimeScene); })(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
             }
           ],
           "parameters": []
@@ -65627,6 +65944,7 @@
                     "",
                     "  // ---------- Dano ----------",
                     "  const D = pv.get(\"Dano\"), DP = D.getChild(\"Pendiente\");",
+                    "  if (DP.getAsNumber() > 0 && pv.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1 && DG.getChild(\"Config\").getChild(\"Jugador\").getChild(\"Rodar\").getChild(\"Inmune\").getAsNumber() === 1) DP.setNumber(0); // rodar inmune (opcional, ADR-035)",
                     "  if (DP.getAsNumber() > 0) {",
                     "    const f = D.getChild(\"Fuente\").getAsString(), EN = DG.getChild(\"Enemigos\");",
                     "    const cg = f && EN.hasChild(f) && EN.getChild(f).hasChild(\"Dano\") ? EN.getChild(f).getChild(\"Dano\").toJSObject() : S.DanoPorDefecto;",
@@ -70373,6 +70691,44 @@
                         "      }",
                         "    });",
                         "  });",
+                        "})(runtimeScene);"
+                      ],
+                      "parameterObjects": "",
+                      "useStrict": true,
+                      "eventsSheetExpanded": false
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::JsCode",
+                      "inlineCode": [
+                        "// Estado de combate (Sis_Enemigos, ADR-035): game.lsCombate escribe Expedicion.Combate {Activo, Amenazas, Salida}. Config en DatosGame.Config.Combate.",
+                        "// Amenaza = enemigo vivo con Estado.Encombate = 1 (persigue o busca; lo deja ia_enemigos) a menos de DistMax. Tambien entra al perder integridad.",
+                        "// Sale tras TiempoSalida s sin amenazas (cualquier amenaza reinicia la cuenta). Solo en expedicion. Lo lee lsStats (coste de correr).",
+                        "(function (runtimeScene) {",
+                        "  const game = runtimeScene.getGame(), E = game.lsEnemigos, player = runtimeScene.getObjects(\"Player\")[0];",
+                        "  if (!E || !player || !runtimeScene.lsExpedicion) return;",
+                        "  const g = game.getVariables(), est = runtimeScene.getVariables().get(\"EstadosGame\");",
+                        "  const dt = runtimeScene.getTimeManager().getElapsedTime() / 1000;",
+                        "  if (est.getChild(\"Pausa\").getAsNumber() === 1 || dt <= 0) return;",
+                        "  const C = g.get(\"Expedicion\").getChild(\"Combate\"), cfg = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Combate\").toJSObject();",
+                        "  const vida = player.getVariables().get(\"Vida\").getChild(\"Actual\").getAsNumber();",
+                        "  if (!game.lsCombate || game.lsCombate.version !== 1) game.lsCombate = { version: 1, escena: null, vida: vida };",
+                        "  const L = game.lsCombate;",
+                        "  if (L.escena !== runtimeScene) { L.escena = runtimeScene; L.vida = vida; C.getChild(\"Activo\").setNumber(0); C.getChild(\"Amenazas\").setNumber(0); C.getChild(\"Salida\").setNumber(0); }",
+                        "  const px = player.getCenterXInScene(), py = player.getCenterYInScene();",
+                        "  let n = 0;",
+                        "  E.nombres().forEach(function (nombre) {",
+                        "    runtimeScene.getObjects(nombre).forEach(function (e) {",
+                        "      const Es = e.getVariables().get(\"Estado\");",
+                        "      if (Es.getChild(\"Encombate\").getAsNumber() === 1 && Es.getChild(\"Muriendo\").getAsNumber() !== 1 && Math.hypot(e.getCenterXInScene() - px, e.getCenterYInScene() - py) <= cfg.DistMax) n++;",
+                        "    });",
+                        "  });",
+                        "  const herido = vida < L.vida - 0.001; L.vida = vida;",
+                        "  C.getChild(\"Amenazas\").setNumber(n);",
+                        "  if (n > 0 || herido) { C.getChild(\"Activo\").setNumber(1); C.getChild(\"Salida\").setNumber(cfg.TiempoSalida); }",
+                        "  else if (C.getChild(\"Activo\").getAsNumber() === 1) {",
+                        "    const s = C.getChild(\"Salida\").getAsNumber() - dt;",
+                        "    if (s <= 0) { C.getChild(\"Activo\").setNumber(0); C.getChild(\"Salida\").setNumber(0); } else C.getChild(\"Salida\").setNumber(s);",
+                        "  }",
                         "})(runtimeScene);"
                       ],
                       "parameterObjects": "",

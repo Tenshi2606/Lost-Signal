@@ -181,3 +181,16 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Mina sin la mejora de acceso | Botón «Bloqueado» y la línea de requisitos |
 | Partir | Se cierra el panel y entra la transición al mapa; la expedición empieza como antes |
 | El selector antiguo (botones de flechas) | Ya no aparece |
+
+## Fase 53 (S2): rodar y combate
+| Prueba | Esperado |
+|---|---|
+| Pulsar Espacio andando | Desliza ~100 px en esa dirección en 0,25 s y gasta 25 de energía |
+| Rodar quieto | Rueda hacia el ratón |
+| Rodar contra una pared, esquina y pasillo de 1 casilla | No atraviesa ni se encaja (**obligatorio, también con FPS bajos**) |
+| Rodar contra un enemigo | Se separa de él como al caminar |
+| Disparar, recargar, interactuar, correr o agacharse mientras rueda | No hacen nada |
+| Espacio sin energía suficiente, o con tratamiento en curso | No rueda |
+| Dos Espacios seguidos | El segundo espera la recuperación (0,6 s) |
+| Entrar en combate (enemigo te persigue o te hiere) y salir | Con `CosteCorrerFuera = 0` correr no gasta fuera de combate |
+| Botón táctil ROLL | Rueda (activar táctil en Opciones) |

@@ -56,6 +56,15 @@ if not D["Contenedores"].get("Almacen", {}).get("Almacen"): err("Contenedores.Al
 BASE = D.get("Config", {}).get("Jugador", {}).get("Base", {})  # lsStats (ADR-030): atributos base del jugador
 for k in ("VelocidadAndar", "FactorCorrer", "FactorAgachado", "EnergiaMax", "EnergiaDrenaje", "EnergiaRegen", "EnergiaRegenRetardo", "EnergiaUmbral"):
     if not isinstance(BASE.get(k), (int, float)) or BASE[k] <= 0: err(f"Config.Jugador.Base.{k}: falta o no es un numero > 0")
+RO = D.get("Config", {}).get("Jugador", {}).get("Rodar", {})  # rodar (ADR-035): a 20 FPS el paso es Velocidad/20 y debe ser < 32 px (grosor de muro)
+for k in ("Velocidad", "Duracion", "Coste", "Recuperacion"):
+    if not isinstance(RO.get(k), (int, float)) or RO[k] < 0: err(f"Config.Jugador.Rodar.{k}: falta o es negativo")
+if isinstance(RO.get("Velocidad"), (int, float)) and not 0 < RO["Velocidad"] <= 600: err("Config.Jugador.Rodar.Velocidad debe estar entre 1 y 600 (si no atraviesa muros a 20 FPS)")
+if RO.get("Inmune") not in (0, 1): err("Config.Jugador.Rodar.Inmune debe ser 0 o 1")
+CBT = D.get("Config", {}).get("Combate", {})
+for k in ("TiempoSalida", "DistMax", "CosteCorrerCombate", "CosteCorrerFuera"):
+    if not isinstance(CBT.get(k), (int, float)) or CBT[k] < 0: err(f"Config.Combate.{k}: falta o es negativo")
+if not D.get("Config", {}).get("Tactil", {}).get("Botones", {}).get("Rodar"): err("Config.Tactil.Botones.Rodar falta")
 for k, d in I.items():
     t = d.get("Tipo")
     if t not in TIPOS: err(f"Items.{k}: Tipo desconocido '{t}'")

@@ -228,7 +228,7 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 ### ADR-034 — Índice de mapas generado (hecha en la fase 52; bloque S6; amplía ADR-021)
 - **Decisión:** `Herramientas/indice_mapas.py` escribe `DatosGame.Mapas.<Id>.Ficha` desde las instancias de la escena, con una `Firma`; `val/mapa.py` falla si no coincide. Presentación (`Peligro`, `Imagen`; nombre y descripción en `Textos`) a mano. Flujo: editar el mapa en GDevelop → cerrar → regenerar.
 
-### ADR-035 — Movimiento: postura, rodar y estado de combate (propuesta; bloque S2)
+### ADR-035 — Movimiento: postura, rodar y estado de combate (hecha en la fase 53; bloque S2)
 - **Decisión:** agacharse = el sigilo actual (C, `Input.Sigilo`), sin entrada nueva (D8). Rodar (Espacio, `Input.Rodar`) reutiliza el movimiento actual (`SetX/SetY` + `SeparateFromObjects`), no un Tween; velocidad ≤ 600 para no atravesar muros de 32 px a 20 FPS; bloquea disparar, recargar, cambiar arma, interactuar, uso rápido, correr y agacharse; sin invulnerabilidad salvo `Config.Jugador.RodarInmune`. Combate = `lsCombate.tick` con amenazas reales (`IA.Estado`, `Dano.Fuente`) y `TiempoSalida`.
 - **Riesgo:** la colisión a velocidad alta solo se valida en GDevelop.
 
@@ -250,3 +250,5 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 - **Preguntas para aprobar:** (a) ¿aprobada la propuesta? (b) ¿sección cerrada → General? (c) ¿Materiales abierta desde el principio? (d) ¿tamaños propuestos?
 
 - **Decisiones finales (fase 51):** (a) aprobada; (b) sección sin módulo → sus objetos van a **General**, que siempre está abierta y es la pestaña por defecto al abrir; (c) Materiales abierta desde el inicio (sin `Desbloqueo`; el usuario no lo discutió); (d) tamaños más grandes, todo por datos en `Config.Almacen.Secciones`: Armas 8×5, Munición 6×4, Medicina 6×4, Materiales 8×5, General 10×12 (+`AlijoFilas`). `AlmacenCupo{Cat:n}` = n celdas extra → `ceil(n/Ancho)` filas. **Cambio de balance:** la capacidad total sube (de 120 a 288 celdas). `lsInv` v15; migración `Perfil.Migraciones.AlijoSecciones` (conteo por ItemId, sobrante → `Excedente`, restaura si no cuadra).
+
+- **Fase 53 (ajustes al implementar):** parámetros en `Config.Jugador.Rodar {Velocidad, Duracion, Coste, Recuperacion, Inmune}` (no `RodarInmune`). Rodar no empieza con un tratamiento en curso (en vez de cancelarlo: más seguro). `Config.Combate {TiempoSalida, DistMax, CosteCorrerCombate, CosteCorrerFuera}`: ambos costes valen 20 como hoy; poner `CosteCorrerFuera` a 0 hace gratis correr fuera de combate (decisión de balance del usuario, no aplicada). Amenaza = `Estado.Encombate` (persigue/busca) en vez de leer `IA.Estado`. `lsStats` v3 con capa temporal (tratamiento, combate, `Expedicion.Efectos`).

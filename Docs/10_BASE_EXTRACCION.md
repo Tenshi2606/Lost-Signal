@@ -259,3 +259,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `lsExpediciones` v1 (Sis_Objetos, tras `lsModulos`; el Santuario no incluye Sis_Expedicion, donde vive `lsMapa`): `filas()` y `partirA`. F junto a `TV_MapaSelector` abre el panel de lista (`menu.tipo = expediciones`); **Partir** cierra el panel y hace la transición de siempre (la lanza Sis_Comercio).
 - El grupo antiguo «Selector Mapas System» de Base_Hub queda **desactivado** (`disabled`), no borrado.
 - No hecho: imagen del mapa, ficha a la derecha, botón «Preparar equipo», misiones activas del mapa (S7).
+
+## Fase 53 (19-dic-2026, S2): rodar, combate y capa temporal (ADR-035)
+- **Rodar:** Espacio (`ConfigGame.Input.Rodar`, `Input.Rodar`, botón táctil `Rodar`). `lsMovimiento` v1 (Sis_Jugador): `entrada()` (llamada desde Sis_Input) y `velocidad()` (entre el suavizado y el SetX/SetY del movimiento; mismas colisiones). Estado `Player.Rodar`. Mientras rueda se apagan disparar, recargar, armas, interactuar, uso rápido, correr y sigilo. Coste de energía al empezar; no si hay tratamiento, pausa, muerte, recuperación o poca energía. Sin invulnerabilidad salvo `Rodar.Inmune = 1`.
+- **Combate:** `lsCombate` (Sis_Enemigos, tras la IA) escribe `Expedicion.Combate {Activo, Amenazas, Salida}`.
+- **lsStats v3:** capa temporal = tratamiento (antes en el bloque de stats), coste de correr según combate y `Expedicion.Efectos.<Id> {Suma{}, Mult{}}`. Valores por defecto = juego de antes.
+- Agacharse = sigilo (C), sin cambios.
