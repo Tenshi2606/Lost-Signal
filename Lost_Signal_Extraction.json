@@ -42699,39 +42699,6 @@
           "angle": 0,
           "customSize": true,
           "depth": 0,
-          "height": 24,
-          "keepRatio": true,
-          "layer": "",
-          "name": "Contenedor",
-          "persistentUuid": "d0514a27-acef-4c84-8bcf-3c90858de4fa",
-          "width": 24,
-          "x": 484,
-          "y": 420,
-          "zOrder": 2,
-          "numberProperties": [
-            {
-              "name": "animation",
-              "value": 1
-            }
-          ],
-          "stringProperties": [],
-          "initialVariables": [
-            {
-              "name": "Id",
-              "type": "string",
-              "value": "Prueba_2"
-            },
-            {
-              "name": "Tipo",
-              "type": "string",
-              "value": "Almacen"
-            }
-          ]
-        },
-        {
-          "angle": 0,
-          "customSize": true,
-          "depth": 0,
           "height": 32,
           "keepRatio": true,
           "layer": "",

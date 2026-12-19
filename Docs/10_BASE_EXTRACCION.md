@@ -280,3 +280,8 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Causa:** Sis_Inventario construye el panel del alijo (sección, tamaño) al principio del fotograma y procesa el clic de la pestaña después; ese fotograma redibujaba textos e iconos con la sección vieja y, como la firma no cambiaba, no se volvía a dibujar hasta otra interacción. Ratón y táctil (el toque llega como ratón) pasaban por el mismo camino.
 - **Arreglo:** el clic en una pestaña recoloca el panel (`sec`, ancho, alto, x) antes de dibujar. Pestañas de 20 px con el nombre centrado (letra 11); el uso de la sección (celdas usadas/total) ya sale en el título del alijo, que sube encima de las pestañas.
 - `val/sim.js`: el mismo clic deja los textos de la sección nueva y ninguno de la vieja (falla con el JSON anterior). `val/librerias.py`: acepta la guarda `if (M)` (falso positivo de `lsMovimiento` en Sis_Input).
+
+## Fase 57 (19-dic-2026, B2): un solo almacén físico
+- Las dos cajas del Santuario (`Contenedor` `Prueba_1`/`Prueba_2`, `Tipo` `Almacen`) ya abrían el mismo alijo que Tab: no había inventarios paralelos. Se quita la instancia `Prueba_2`; `Prueba_1` queda como terminal del almacén (sala Almacén, tile 15,11).
+- Partidas viejas: `Config.Almacen.MigrarCajas` sigue nombrando las dos, así que lo guardado en `Perfil.Contenedores.Prueba_1/2` se pasa al alijo como antes (marca `Migraciones.CajasSantuario`, idempotente, con comprobación por conteo). No cambia `Perfil`.
+- `santuario.py`: `CAJAS` con una sola caja.
