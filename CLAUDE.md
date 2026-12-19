@@ -49,7 +49,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Paso entre mapas | instancia de `Portal` (`Id`, `Destino` = Id de mapa, `Llegada` = Id del portal de llegada en el otro mapa, `SalidaX/Y`) | portales.js |
 | Tiempo de búsqueda | `DatosGame.Contenedores.<Tipo>.Busqueda` (segundos; 0 = abre al momento). Cuerpos: `Contenedores.Cuerpo` | contenedores.js |
 | Cuerpo de un enemigo nuevo | animación con el nombre del enemigo en el objeto `Cuerpo` (último fotograma de su `death`) | loot_enemigos.js |
-| Ruido | `DatosGame.Config.Ruido` (andar, correr, sigilo, buscar, decae, medidor), `DatosGame.Armas.<X>.Ruido`, `Enemigos.<X>.Deteccion.Oido/Cerca` | ruido.js, ia_enemigos |
+| Ruido | `DatosGame.Config.Ruido` (andar, correr, sigilo, buscar, rodar, decae, medidor), `DatosGame.Armas.<X>.Ruido`, `Enemigos.<X>.Deteccion.Oido/Cerca` | ruido.js, ia_enemigos |
 | Accesorio de arma | `DatosGame.Items.<Id>` con `Tipo: "accesorio"`, `Ranura`, `Armas` ([] = todas), `Mult{Stat: x}`, `Suma{Stat: +}`. Ranuras de cada arma: `DatosGame.Armas.<X>.Ranuras`; nombres: `DatosGame.Ranuras` | `lsInv.statsArma`, inventario |
 | Arma nueva | `python3 Herramientas/nuevo_arma.py` (crea `Armas.<Id>` + `Items.Arma_<Id>` copiando otra; las armas son solo datos) | Sis_Armas, `lsInv` |
 | Proyectil | `DatosGame.Proyectiles.<Id>` (Objeto con AdvancedProjectile, Animacion del objeto, Velocidad ≤ 1000, Escala, Efecto) y `Armas.<X>.TipoProyectil = <Id>`. Comprobar con `val/datos.py` | `lsInv.statsArma` → `Stats.*Proyectil`, Sis_Armas |

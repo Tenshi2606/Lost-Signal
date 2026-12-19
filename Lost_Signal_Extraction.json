@@ -17484,7 +17484,7 @@
                     {
                       "name": "Duracion",
                       "type": "number",
-                      "value": 0.18,
+                      "value": 0.22,
                       "persistentUuid": "a132a72c-0522-4b8d-8cf5-2638c1fb6fa9"
                     },
                     {
@@ -17674,6 +17674,12 @@
                   "persistentUuid": "c51ff27c-d395-42a7-acdb-074f96e7fa31",
                   "type": "number",
                   "value": 10
+                },
+                {
+                  "name": "Rodar",
+                  "type": "number",
+                  "value": 70,
+                  "persistentUuid": "0754a8ba-bee6-4072-b5d8-76ad66cba6a0"
                 }
               ]
             },
@@ -69198,7 +69204,7 @@
               "inlineCode": [
                 "// Ruido del jugador (Sis_Jugador_Mapa, cada fotograma) + medidor en la capa Interfaz.",
                 "// Player.Ruido.Nivel (0-100) = lo mas alto que estes haciendo, y baja Config.Ruido.Decae por segundo.",
-                "// Niveles en DatosGame.Config.Ruido: Andar, Correr, Sigilo (paso lento, Input.Sigilo), Buscar (cajas/cuerpos).",
+                "// Niveles en DatosGame.Config.Ruido: Andar, Correr, Sigilo (paso lento, Input.Sigilo), Buscar (cajas/cuerpos), Rodar (fase 68: rodar no es sigiloso).",
                 "// Disparar: Ruido del arma (Expedicion.ArmaActual.Stats.Ruido; Sis_Armas pone Mapa.Combate.Ruido = 1 al disparar).",
                 "// Los enemigos te oyen si estan a menos de Deteccion.Oido * Nivel / 100 (ia_enemigos.js).",
                 "(function (runtimeScene) {",
@@ -69213,6 +69219,7 @@
                 "  let objetivo = 0;",
                 "  if (pv.get(\"Movimiento\").getChild(\"EstaMoviendose\").getAsNumber() === 1)",
                 "    objetivo = pv.get(\"Sprint\").getChild(\"Activo\").getAsNumber() === 1 ? R.Correr : (pv.get(\"Movimiento\").getChild(\"Sigilo\").getAsNumber() === 1 ? R.Sigilo : R.Andar);",
+                "  if (pv.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1) objetivo = Math.max(objetivo, R.Rodar);",
                 "  if (runtimeScene.lsBuscando) objetivo = Math.max(objetivo, R.Buscar);",
                 "  if (disparoV.getAsNumber() === 1) {",
                 "    const st = g.get(\"Expedicion\").getChild(\"ArmaActual\").getChild(\"Stats\");",

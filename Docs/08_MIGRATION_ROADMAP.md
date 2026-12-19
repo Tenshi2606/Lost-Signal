@@ -11,6 +11,7 @@
 - ☑ **D** saqueo contextual (selector común cajas/cuerpos/suelo, rueda, selección estable) y recogida con tiempo por datos (fase 65; sin probar en GDevelop)
 - Fase 66 (bloque E, PR): resumen de expedición. `Expedicion.Inicio` y `Resultado` ampliado con datos reales; panel `resumen` (lsExpediciones v3) que abre Sis_Comercio una vez al volver. Sin recompensas (las misiones se cobran en el Santuario). Sin probar en GDevelop.
 - Fase 67 (bloque F, PR): textos largos con un solo patrón en el inventario (`texto` con ancho/alto y `apila`): filas, botones, ficha, ficha flotante, ayuda; fuera los cortes por número de letras; lsComercio v10 (ficha del NPC sin reparto a mano). Sin probar en GDevelop.
+- Fase 68 (bloque G, PR): movimiento revisado en conjunto; rodar 0,18 → 0,22 s (~103 px) y `Config.Ruido.Rodar` 70 (rodar agachado ya no es silencioso). Resto de valores igual (justificado en Docs/10). Sin probar en GDevelop.
 
 ## Estabilización y pulido (19-dic-2026; un PR por bloque, ver `Docs/10`)
 - ☑ **B3** pestañas del almacén: el clic recoloca el panel en el mismo fotograma (fase 56; sin probar en GDevelop)

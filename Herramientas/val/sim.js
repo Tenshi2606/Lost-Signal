@@ -412,6 +412,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     G('Mapa').getChild('Combate').getChild('Ruido').setNumber(1); G('Expedicion').getChild('ArmaActual').getChild('Stats').getChild('Ruido').setNumber(85); run(RU,map);
     assert.equal(Niv.getAsNumber(),85,'disparo con el ruido del arma'); assert.equal(G('Mapa').getChild('Combate').getChild('Ruido').getAsNumber(),0,'disparo consumido');
     mv.getChild('Sigilo').setNumber(1); for(let i=0;i<200;i++) run(RU,map); assert.equal(Niv.getAsNumber(),RZ.Sigilo,'baja hasta sigilo');
+    const RA=pl.getVariables().get('Rodar').getChild('Activo'); RA.setNumber(1); run(RU,map); assert.equal(Niv.getAsNumber(),G('DatosGame').getChild('Config').getChild('Ruido').getChild('Rodar').getAsNumber(),'rodar agachado suena (fase 68)'); RA.setNumber(0); for(let i=0;i<200;i++) run(RU,map);
     mv.getChild('EstaMoviendose').setNumber(0); mv.getChild('Sigilo').setNumber(0); for(let i=0;i<50;i++) run(RU,map); assert.equal(Niv.getAsNumber(),0,'quieto = silencio');
     assert(map.lsRuidoDib && map.lsRuidoTxt.text==='RUIDO','medidor'); }
   sk.deleteFromScene(); pl.setPosition(500,400); }
@@ -1076,14 +1077,14 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 { const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'), STA2=codeMarked('// Estadisticas del jugador'), CMB=codeMarked('// Estado de combate (Sis_Enemigos'), COL2=codeMarked('// Enemigos colocados a mano');
   const gm=hub.getGame(), pl=hub.getObjects('Player')[0], pv=pl.getVariables(), R=k=>pv.get('Rodar').getChild(k), I=k=>G('Input').getChild(k), M=k=>pv.get('Movimiento').getChild(k), ST=pv.get('Sprint').getChild('StaminaActual'), est2=hub.svars.get('EstadosGame');
   const snapI=G('Input').toJSObject(); run(MOV,hub); const LM=gm.lsMovimiento; assert.equal(LM.version,1);
-  const CFG=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar'); assert.deepEqual(['Velocidad','Duracion','Coste','Recuperacion','Inmune'].map(k=>CFG.getChild(k).getAsNumber()),[470,0.18,30,0.8,0],'B4: rodar ~85 px, sin invulnerabilidad'); assert(CFG.getChild('Velocidad').getAsNumber()<=600);
+  const CFG=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar'); assert.deepEqual(['Velocidad','Duracion','Coste','Recuperacion','Inmune'].map(k=>CFG.getChild(k).getAsNumber()),[470,0.22,30,0.8,0],'G (fase 68): rodar ~103 px, sin invulnerabilidad'); assert(CFG.getChild('Velocidad').getAsNumber()<=600);
   const reset=()=>{ ['Disparo','Recargar','Arma1','Arma2','Interactuar','InteractuarMantener','Curar','Rapido','Correr','Sigilo','Rodar','Derecha','Izquierda','Arriba','Abajo'].forEach(k=>inp(k,0)); R('Activo').setNumber(0); R('Tiempo').setNumber(0); R('Recuperacion').setNumber(0); ST.setNumber(100); est2.getChild('Muerte').setNumber(0); est2.getChild('Pausa').setNumber(0); pv.get('Curacion').getChild('Usando').setNumber(0); pv.get('Estado').getChild('Actual').setNumber(0); };
   reset(); inp('Derecha',1); inp('Rodar',1); inp('Disparo',1); inp('Correr',1); inp('Sigilo',1); LM.entrada(hub);
   assert.equal(R('Activo').getAsNumber(),1,'empieza a rodar'); assert.equal(ST.getAsNumber(),70,'cuesta 30 de energia'); assert.equal(R('DirX').getAsNumber(),1);
   ['Disparo','Correr','Sigilo'].forEach(k=>assert.equal(I(k).getAsNumber(),0,'rodando se apaga '+k));
   run(MOV,hub); assert.equal(M('VelocidadX').getAsNumber(),470,'velocidad fija mientras rueda'); assert.equal(M('VelocidadY').getAsNumber(),0);
-  inp('Rodar',0); for(let i=0;i<10;i++) LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),1,'0,18 s aun no han pasado (10 x 16 ms)'); for(let i=0;i<3;i++) LM.entrada(hub);
-  assert.equal(R('Activo').getAsNumber(),0,'termina a los 0,18 s'); assert(R('Recuperacion').getAsNumber()>0,'recuperacion'); assert.equal(M('VelocidadX').getAsNumber(),0,'frena al acabar');
+  inp('Rodar',0); for(let i=0;i<10;i++) LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),1,'0,22 s aun no han pasado (10 x 16 ms)'); for(let i=0;i<3;i++) LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),1,'13 x 16 ms < 0,22 s'); for(let i=0;i<2;i++) LM.entrada(hub);
+  assert.equal(R('Activo').getAsNumber(),0,'termina a los 0,22 s'); assert(R('Recuperacion').getAsNumber()>0,'recuperacion'); assert.equal(M('VelocidadX').getAsNumber(),0,'frena al acabar');
   inp('Rodar',1); LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),0,'no rueda en recuperacion'); R('Recuperacion').setNumber(0);
   // sin direccion: hacia el raton; sin energia, tratando, muerto o en pausa: no
   reset(); inp('Rodar',1); inp('ApuntarX',pl.getCenterXInScene()); inp('ApuntarY',pl.getCenterYInScene()-100); LM.entrada(hub); assert.equal(R('DirY').getAsNumber(),-1,'quieto rueda hacia donde apunta'); assert(Math.abs(R('DirX').getAsNumber())<1e-9);
