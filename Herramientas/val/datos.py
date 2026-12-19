@@ -147,6 +147,7 @@ for k, j in D.get("Jefes", {}).items():
 for k, m in D["Mapas"].items():
     if m.get("Escena") not in escenas: err(f"Mapas.{k}: Escena '{m.get('Escena')}' no existe")
     if not isinstance(m.get("Peligro"), (int, float)) or not 1 <= m["Peligro"] <= 3: err(f"Mapas.{k}: Peligro debe ser 1-3")
+    if not isinstance(m.get("Imagen", ""), str): err(f"Mapas.{k}: Imagen debe ser texto (animacion de UI_Inv_Icono o vacio)")
     for c in ("Nombre", "Descripcion"):
         if not D.get("Textos", {}).get("Expediciones", {}).get("Mapas", {}).get(k, {}).get(c): err(f"Textos.Expediciones.Mapas.{k}.{c} vacio")
     if m.get("Transicion") and m["Transicion"] not in D.get("Transiciones", {}): err(f"Mapas.{k}: Transicion '{m['Transicion']}' no existe")
@@ -163,6 +164,17 @@ for k, v in D.get("Vendedores", {}).items():
             if not reqok(r): err(f"Vendedores.{k}: Requiere '{r}' no es una mejora")
         for m in (e.get("Coste") or {}):
             if m not in I: err(f"Vendedores.{k}: Coste '{m}' inexistente")
+# Expediciones (fase 60): el Santuario sale a Config.Expediciones.Salidas; el resto se alcanza por Ficha.Portales
+_MP = D.get("Mapas", {}); _sal = (D.get("Config", {}).get("Expediciones") or {}).get("Salidas") or []
+if not _sal: err("Config.Expediciones.Salidas: vacio (el Santuario no puede salir a ningun mapa)")
+for _s in _sal:
+    if _s not in _MP: err(f"Config.Expediciones.Salidas: '{_s}' no esta en Mapas")
+_vis, _cola = set(_s for _s in _sal if _s in _MP), [_s for _s in _sal if _s in _MP]
+while _cola:
+    for _pt in ((_MP[_cola.pop()].get("Ficha") or {}).get("Portales") or []):
+        if _pt.get("Destino") in _MP and _pt["Destino"] not in _vis: _vis.add(_pt["Destino"]); _cola.append(_pt["Destino"])
+for _k in _MP:
+    if _k not in _vis: avisos.append(f"Mapas.{_k}: no se llega desde el Santuario (ni Salidas ni portales)")
 # Recetas (lsComercio v3): resultado y materiales existen, el banco es un vendedor, Requiere = mejoras
 for k, r in D.get("Recetas", {}).items():
     if r.get("Resultado") not in I: err(f"Recetas.{k}: Resultado '{r.get('Resultado')}' inexistente")

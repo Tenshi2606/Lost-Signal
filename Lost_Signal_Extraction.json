@@ -16673,6 +16673,27 @@
               "persistentUuid": "2b627648-5a92-4dd8-b7ea-89b9b05ed89c"
             },
             {
+              "name": "Expediciones",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Salidas",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Gasolinera",
+                      "persistentUuid": "bb3f0f06-ae73-4eed-963d-b63778c27b5e"
+                    }
+                  ],
+                  "persistentUuid": "c6c154ef-a03c-4c47-a99a-e50f9924dc37"
+                }
+              ],
+              "persistentUuid": "e3c122c8-52e6-4dc3-998f-f0eee13c1c5d"
+            },
+            {
               "name": "UI",
               "type": "structure",
               "folded": true,
@@ -16825,22 +16846,28 @@
                           "name": "Lib",
                           "type": "string",
                           "value": "lsExpediciones",
-                          "persistentUuid": "be64ec31-2987-461b-9cf9-c99e0703bcc5"
+                          "persistentUuid": "221ed47f-80cd-4105-ac75-e7171df20061"
                         },
                         {
                           "name": "Filas",
                           "type": "string",
                           "value": "filas",
-                          "persistentUuid": "ae53405c-5891-4254-a92f-8a87b621c17e"
+                          "persistentUuid": "b0ae9856-c8a5-4e01-b18f-2ef00ee7a591"
                         },
                         {
                           "name": "Vacio",
                           "type": "string",
                           "value": "Misiones.SinEncargos",
-                          "persistentUuid": "32561f45-e26c-47bf-9125-01e88d3cf0e4"
+                          "persistentUuid": "0ad35b4b-0a1c-4355-8762-acecbd9c66db"
+                        },
+                        {
+                          "name": "Ficha",
+                          "type": "string",
+                          "value": "ficha",
+                          "persistentUuid": "18c3a054-fa25-44c3-847a-0b8d16a43a5a"
                         }
                       ],
-                      "persistentUuid": "d77ab127-7cbd-4e82-82f2-490f857bfb4b"
+                      "persistentUuid": "e7f57587-bc01-4705-b847-d2523b48e92f"
                     }
                   ],
                   "persistentUuid": "af70794f-0b2e-4542-b181-ad2e6a1ac689"
@@ -22838,6 +22865,54 @@
                               "type": "string",
                               "value": "Requires",
                               "persistentUuid": "7cf96dd8-8bac-4a5e-9ff3-85f12727df64"
+                            },
+                            {
+                              "name": "PorPortal",
+                              "type": "string",
+                              "value": "Via portal",
+                              "persistentUuid": "14d165fa-2f96-4a2a-b8cc-1f9622981494"
+                            },
+                            {
+                              "name": "Desde",
+                              "type": "string",
+                              "value": "Reached from {mapa}",
+                              "persistentUuid": "da78fc28-4a86-4414-9e2f-dd2193721025"
+                            },
+                            {
+                              "name": "DesdeSantuario",
+                              "type": "string",
+                              "value": "Departs from the Sanctuary",
+                              "persistentUuid": "90714ab4-6db7-4e48-a909-42100e1ee58c"
+                            },
+                            {
+                              "name": "Botin",
+                              "type": "string",
+                              "value": "Loot",
+                              "persistentUuid": "8402e874-09b5-4b13-bf3f-6af2c9687659"
+                            },
+                            {
+                              "name": "Portales",
+                              "type": "string",
+                              "value": "Portals",
+                              "persistentUuid": "ed7f1dd0-f460-41d2-bf14-bf7bc09b178f"
+                            },
+                            {
+                              "name": "SinImagen",
+                              "type": "string",
+                              "value": "No preview",
+                              "persistentUuid": "f6491d4d-a40f-494f-bc52-1ff071fd953c"
+                            },
+                            {
+                              "name": "Zonas",
+                              "type": "string",
+                              "value": "in zones",
+                              "persistentUuid": "11b8030d-232b-4f90-a2e2-8a9a5619023f"
+                            },
+                            {
+                              "name": "Cumplido",
+                              "type": "string",
+                              "value": "(met)",
+                              "persistentUuid": "6e29d346-974e-4605-8319-3f768b89f825"
                             },
                             {
                               "name": "Mapas",
@@ -30554,6 +30629,12 @@
                     }
                   ],
                   "persistentUuid": "b966f0d8-2bed-4255-91de-484229f79ea8"
+                },
+                {
+                  "name": "Imagen",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "df0aa3cc-7c90-44e1-bee2-1e4741a8d280"
                 }
               ]
             },
@@ -30917,6 +30998,12 @@
                     }
                   ],
                   "persistentUuid": "48efd5ee-0a38-45f4-9b5b-bbb7c237183e"
+                },
+                {
+                  "name": "Imagen",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "7310b389-521a-44fa-8a97-5d813e3e8e4f"
                 }
               ]
             }
@@ -36543,6 +36630,54 @@
                   "type": "string",
                   "value": "Requiere",
                   "persistentUuid": "67b157cb-2e94-4af6-9c96-f7515178174d"
+                },
+                {
+                  "name": "PorPortal",
+                  "type": "string",
+                  "value": "Por portal",
+                  "persistentUuid": "717b2127-11eb-4ae0-b3fb-9ec8d1f3c0ff"
+                },
+                {
+                  "name": "Desde",
+                  "type": "string",
+                  "value": "Se llega desde {mapa}",
+                  "persistentUuid": "a4de725d-c728-4974-8b4c-fbac21001323"
+                },
+                {
+                  "name": "DesdeSantuario",
+                  "type": "string",
+                  "value": "Sales desde el Santuario",
+                  "persistentUuid": "49cee2c4-3314-45d2-9d90-a95dbbdecdde"
+                },
+                {
+                  "name": "Botin",
+                  "type": "string",
+                  "value": "Botin",
+                  "persistentUuid": "b1eb7ead-49f3-4173-a5a5-902b4aabe545"
+                },
+                {
+                  "name": "Portales",
+                  "type": "string",
+                  "value": "Portales",
+                  "persistentUuid": "68ab6761-cfd0-4b76-aa8e-43084620645c"
+                },
+                {
+                  "name": "SinImagen",
+                  "type": "string",
+                  "value": "Sin vista previa",
+                  "persistentUuid": "7bc650dc-74c4-4bbb-bb58-22850962fcb4"
+                },
+                {
+                  "name": "Zonas",
+                  "type": "string",
+                  "value": "en zonas",
+                  "persistentUuid": "688b5217-61d9-4792-b38b-e70407b5d2a1"
+                },
+                {
+                  "name": "Cumplido",
+                  "type": "string",
+                  "value": "(cumplido)",
+                  "persistentUuid": "34e7877c-5a34-475a-9468-65d7dca223ca"
                 },
                 {
                   "name": "Mapas",
@@ -63936,6 +64071,9 @@
                 "  if (catsL.length) { if (catsL.indexOf(U.menu.cat) < 0) U.menu.cat = catsL[0]; LP.y += 34; LP.n = Math.max(1, Math.floor((H - 104 - 150) / (LP.h + LP.gap))); }",
                 "  const enCat = function () { return catsL.length ? filas.filter(function (f) { return f.cat === U.menu.cat; }) : filas; };",
                 "  let lista = filas ? enCat() : null;",
+                "  // Ficha (Config.UI.Paneles.<tipo>.Ficha): la fila elegida (U.menu.sel) se describe debajo de la lista, que se encoge a sus filas",
+                "  const FI = lista && PNL.Ficha && typeof MN[PNL.Ficha] === \"function\" ? function (id) { return MN[PNL.Ficha](id); } : null;",
+                "  if (FI) { LP.n = Math.min(LP.n, Math.max(1, lista.length)); if (!lista.some(function (f) { return f.id === U.menu.sel; })) U.menu.sel = lista.length ? lista[0].id : \"\"; }",
                 "  if (lista) U.pag = Math.max(0, Math.min(U.pag || 0, Math.ceil(lista.length / LP.n) - 1));",
                 "  let visibles = lista ? lista.slice(U.pag * LP.n, U.pag * LP.n + LP.n) : [];",
                 "  const creditos = perfil.getChild(\"Creditos\").getAsNumber(), moneda = g.get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
@@ -64141,6 +64279,7 @@
                 "    if (U.pag > 0) U.botones.push({ x: LP.x + LP.w - 110, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: -1 });",
                 "    if ((U.pag + 1) * LP.n < lista.length) U.botones.push({ x: LP.x + LP.w - 54, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: 1 });",
                 "    const b = pulsa && !U.drag ? U.botones.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
+                "    if (FI && pulsa && !U.drag && !(b && b.pagina)) { const i = visibles.findIndex(function (f, k) { return dentro({ x: LP.x, y: LP.y + k * (LP.h + LP.gap) }, LP.w, LP.h); }); if (i >= 0 && visibles[i].id !== U.menu.sel) { U.menu.sel = visibles[i].id; U.sucio = true; } }",
                 "    if (b && b.pagina) { U.pag += b.pagina; U.sucio = true; }",
                 "    else if (b && b.ok && b.fila.hacer) { const msg = b.fila.hacer(); if (msg === \"@cerrar\") cerrar(); else { if (msg) L.aviso(runtimeScene, msg, 3); U.sucio = true; } }",
                 "  }",
@@ -64165,10 +64304,11 @@
                 "    items(p).forEach(function (r) { rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, color(L.def(r.e.ItemId)), 190, itemBajo && !U.drag && r.e.uid === itemBajo.e.uid ? \"255;255;255\" : borde(L.def(r.e.ItemId))); });",
                 "  });",
                 "  U.pest.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
-                "  U.pestL.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.menu.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
+                "  U.pestL.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === (U.menu || {}).cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
                 "  if (filas) {",
                 "    rect(LP.x - 6, LP.y - 6, LP.w + 12, LP.n * (LP.h + LP.gap) + 4, TL.Fondo, TL.Opacidad, TL.Borde);",
-                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); rect(LP.x, y, LP.w, LP.h, TL.FondoFila, 255, TL.BordeFila); });",
+                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); rect(LP.x, y, LP.w, LP.h, TL.FondoFila, 255, FI && f.id === (U.menu || {}).sel ? \"255;255;255\" : TL.BordeFila); });",
+                "    if (FI) { LP.fy = LP.y + LP.n * (LP.h + LP.gap) + 10; LP.fh = Math.max(140, oy + H - 60 - LP.fy); rect(LP.x - 6, LP.fy, LP.w + 12, LP.fh, TL.Fondo, TL.Opacidad, TL.Borde); rect(LP.x + 6, LP.fy + 10, 160, 90, \"34;34;40\", 255, TL.BordeFila); }",
                 "    U.botones.forEach(function (k) { const sobre = dentro(k, k.w, k.h); rect(k.x, k.y, k.w, k.h, k.ok ? (sobre ? \"80;190;100\" : \"50;140;70\") : \"60;60;66\", 255, sobre ? \"255;255;255\" : \"20;20;20\"); });",
                 "  }",
                 "  if (robot) {",
@@ -64240,6 +64380,13 @@
                 "        texto(f.titulo, LP.x + 10, y + 6, 15);",
                 "        f.lineas.forEach(function (l, j) { if (l) texto(l.length > 62 ? l.slice(0, 60) + \"...\" : l, LP.x + 10, y + 28 + j * 18, 12); });",
                 "      });",
+                "      const fi = FI && U.menu && U.menu.sel ? FI(U.menu.sel) : null; // U.menu = null si una fila acaba de cerrar el panel",
+                "      if (fi) {",
+                "        if (fi.imagen) { const s = runtimeScene.createObject(\"UI_Inv_Icono\"); s.setLayer(\"Interfaz\"); s.setZOrder(1001); s.setAnimationName(fi.imagen); s.setScale(Math.min(152 / s.getWidth(), 82 / s.getHeight())); s.setPosition(LP.x + 86 - s.getWidth() / 2, LP.fy + 55 - s.getHeight() / 2); U.objs.push(s); }",
+                "        else { const t = texto(fi.sinImagen || \"\", 0, 0, 12); t.setPosition(LP.x + 86 - t.getWidth() / 2, LP.fy + 55 - t.getHeight() / 2); }",
+                "        texto(fi.titulo, LP.x + 178, LP.fy + 12, 16);",
+                "        fi.lineas.forEach(function (l, j) { const y = LP.fy + 112 + j * 18; if (y < LP.fy + LP.fh - 16) texto(l.length > 70 ? l.slice(0, 68) + \"...\" : l, LP.x + 6, y, 13); });",
+                "      }",
                 "      U.botones.forEach(function (k) { const t = texto(k.pagina ? (k.pagina < 0 ? \"<\" : \">\") : k.fila.boton, 0, 0, 14); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); });",
                 "    }",
                 "    texto(U.menu ? TF.getChild(\"Ayuda\").getAsString() : U.tienda ? tc(\"Ayuda\") : tx(\"Ayuda\"), ox + 40, oy + H - 44, 13);",
@@ -65466,26 +65613,54 @@
               "inlineCode": [
                 "// Centro de expediciones (Sis_Objetos, ADR-034): libreria game.lsExpediciones. Datos: DatosGame.Mapas.<Id> { Escena, Peligro, Requiere, Ficha (indice_mapas.py), Jefes }, DatosGame.Textos.Expediciones.",
                 "// filas() -> filas del panel de lista del inventario { id, titulo, lineas[], boton, ok, hacer() }. Partir deja la escena en partirA y Sis_Comercio (que tiene la escena) hace la transicion.",
+                "// v2 (fase 60): solo se parte a Config.Expediciones.Salidas; los demas mapas se alcanzan por Ficha.Portales (rutas()) y salen sin boton. ficha(id) = tarjeta del mapa elegido.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsExpediciones && game.lsExpediciones.version === 1) return;",
+                "  if (game.lsExpediciones && game.lsExpediciones.version === 2) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  game.lsExpediciones = {",
-                "    version: 1,",
+                "  const X = game.lsExpediciones = {",
+                "    version: 2,",
                 "    partirA: \"\",",
+                "    // { IdMapa: { desde: \"\" (sale el Santuario) | IdMapa del portal } } en orden de recorrido (salidas primero)",
+                "    rutas: function () {",
+                "      const DGv = G().get(\"DatosGame\"), Mp = DGv.getChild(\"Mapas\").toJSObject(), r = {}, cola = [];",
+                "      (DGv.getChild(\"Config\").getChild(\"Expediciones\").getChild(\"Salidas\").toJSObject() || []).forEach(function (id) { if (Mp[id] && !r[id]) { r[id] = { desde: \"\" }; cola.push(id); } });",
+                "      while (cola.length) { const a = cola.shift(); ((Mp[a].Ficha || {}).Portales || []).forEach(function (pt) { if (Mp[pt.Destino] && !r[pt.Destino]) { r[pt.Destino] = { desde: a }; cola.push(pt.Destino); } }); }",
+                "      return r;",
+                "    },",
+                "    nombre: function (id) { const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expediciones\").getChild(\"Mapas\"); return T.hasChild(id) && T.getChild(id).hasChild(\"Nombre\") ? T.getChild(id).getChild(\"Nombre\").getAsString() : id; },",
                 "    filas: function () {",
                 "      const DGv = G().get(\"DatosGame\"), T = DGv.getChild(\"Textos\").getChild(\"Expediciones\"), t = function (k) { return T.getChild(k).getAsString(); };",
-                "      const Mp = DGv.getChild(\"Mapas\").toJSObject(), Tm = T.getChild(\"Mapas\").toJSObject();",
+                "      const Mp = DGv.getChild(\"Mapas\").toJSObject(), Tm = T.getChild(\"Mapas\").toJSObject(), R = X.rutas();",
                 "      const suma = function (o) { return Object.keys(o || {}).reduce(function (s, k) { return s + o[k]; }, 0); };",
-                "      return Object.keys(Mp).map(function (id) {",
+                "      return Object.keys(R).map(function (id) {",
                 "        const m = Mp[id], f = m.Ficha || {}, x = Tm[id] || {};",
                 "        const jefe = (m.Jefes || []).reduce(function (s, j) { return Math.max(s, j.Chance); }, 0);",
                 "        const fila = { id: id, titulo: (x.Nombre || id) + \"   \" + t(\"Peligro\") + \" \" + (m.Peligro || 1) + \"/3\", lineas: [x.Descripcion || \"\", \"\"], boton: t(\"Partir\"), ok: true, hacer: null };",
+                "        if (R[id].desde) { fila.ok = false; fila.boton = t(\"PorPortal\"); fila.lineas[1] = t(\"Desde\").replace(\"{mapa}\", X.nombre(R[id].desde)); return fila; }",
                 "        if (game.lsProgreso && !game.lsProgreso.cumple(m.Requiere)) { fila.ok = false; fila.boton = t(\"Bloqueada\"); fila.lineas[1] = t(\"Requiere\") + \" \" + (m.Requiere || []).map(game.lsInv.nombre).join(\", \"); return fila; }",
                 "        fila.lineas[1] = t(\"Enemigos\") + \" \" + (suma(f.Enemigos) + (f.Zonas || []).reduce(function (s, z) { return s + z.Cantidad; }, 0)) + \"  \" + t(\"Cajas\") + \" \" + suma(f.Cajas) + \"  \" + t(\"Salidas\") + \" \" + (f.Extracciones || []).length + (jefe ? \"  \" + t(\"Jefe\") + \" \" + Math.round(jefe * 100) + \"%\" : \"\");",
                 "        fila.hacer = function () { game.lsExpediciones.partirA = m.Escena; return \"@cerrar\"; };",
                 "        return fila;",
                 "      });",
+                "    },",
+                "    // Ficha del mapa: todo sale de datos (Ficha generada, Jefes, TablasLoot de sus cajas, Requiere). Botin = objetos con mas peso en las tablas de sus cajas.",
+                "    ficha: function (id) {",
+                "      const DGv = G().get(\"DatosGame\"), Mp = DGv.getChild(\"Mapas\").toJSObject(), m = Mp[id]; if (!m) return null;",
+                "      const T = DGv.getChild(\"Textos\").getChild(\"Expediciones\"), t = function (k) { return T.getChild(k).getAsString(); }, L = game.lsInv, f = m.Ficha || {}, r = X.rutas()[id] || { desde: \"\" };",
+                "      const EN = DGv.getChild(\"Enemigos\").toJSObject(), JE = DGv.getChild(\"Jefes\").toJSObject(), CT = DGv.getChild(\"Contenedores\").toJSObject(), TL = DGv.getChild(\"TablasLoot\").toJSObject();",
+                "      const lista = function (o, fn) { return Object.keys(o || {}).map(function (k) { return fn(k, o[k]); }).join(\", \"); };",
+                "      const peso = {}; Object.keys(f.Cajas || {}).forEach(function (c) { const tb = TL[(CT[c] || {}).TablaLoot] || {}; (tb.Entradas || []).forEach(function (e) { if (e.ItemId) peso[e.ItemId] = (peso[e.ItemId] || 0) + (e.Peso || 1) * f.Cajas[c]; }); });",
+                "      const botin = Object.keys(peso).sort(function (a, b) { return peso[b] - peso[a]; }).slice(0, 4).map(L.nombre).join(\", \");",
+                "      const zonas = (f.Zonas || []).reduce(function (s, z) { return s + z.Cantidad; }, 0), cumple = !game.lsProgreso || game.lsProgreso.cumple(m.Requiere);",
+                "      const l = [r.desde ? t(\"Desde\").replace(\"{mapa}\", X.nombre(r.desde)) : t(\"DesdeSantuario\")];",
+                "      if ((m.Requiere || []).length) l.push(t(\"Requiere\") + \": \" + m.Requiere.map(L.nombre).join(\", \") + (cumple ? \" \" + t(\"Cumplido\") : \"\"));",
+                "      l.push(t(\"Enemigos\") + \": \" + lista(f.Enemigos, function (k, n) { return (((EN[k] || {}).Basico || {}).Nombre || k) + \" x\" + n; }) + (zonas ? \" (+\" + zonas + \" \" + t(\"Zonas\") + \")\" : \"\"));",
+                "      if ((m.Jefes || []).length) l.push(t(\"Jefe\") + \": \" + m.Jefes.map(function (j) { return ((JE[j.Jefe] || {}).Nombre || j.Jefe) + \" \" + Math.round(j.Chance * 100) + \"%\"; }).join(\", \"));",
+                "      if (botin) l.push(t(\"Botin\") + \": \" + botin);",
+                "      l.push(t(\"Salidas\") + \": \" + (f.Extracciones || []).map(function (e) { return e.Nombre + \" \" + e.Tiempo + \" s\"; }).join(\", \"));",
+                "      if ((f.Portales || []).length) l.push(t(\"Portales\") + \": \" + f.Portales.map(function (pt) { return X.nombre(pt.Destino); }).join(\", \"));",
+                "      return { titulo: X.nombre(id) + \"   \" + t(\"Peligro\") + \" \" + (m.Peligro || 1) + \"/3\", lineas: l, imagen: m.Imagen || \"\", sinImagen: t(\"SinImagen\") };",
                 "    }",
                 "  };",
                 "})(runtimeScene);"
