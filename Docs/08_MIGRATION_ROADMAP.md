@@ -7,7 +7,7 @@
 ## Rediseño del Santuario (19-dic-2026; plan completo en `Docs/16`, ADR-030..035 en `Docs/07`, estado: propuesta hasta aprobación)
 Orden aprobado por el usuario: **S0 → S1 → S3 → S3b → S4 → S5 → S6 → S2 → S7.** Un PR por bloque; pruebas en tres niveles (estática = validadores, simulación = `sim.js`, GDevelop = `Docs/12`). Criterios y pruebas por bloque: `Docs/16` §F.
 - ☑ **S0** documentación: ADR-030..035, este roadmap, orden de arranque en `Docs/13`. Sin cambios de juego. Prerrequisito de S1: probar en GDevelop las fases 31–45 (tabla de abajo).
-- ☐ **S1** `lsStats` v1 + `Config.Jugador.Base` (sin cambio de juego) · ☐ **S3** cupos por categoría, terminal = almacén, migración de cajas · ☐ **S3b** quitar las cajas del Santuario · ☐ **S4** módulos + fachada `lsProgreso` · ☐ **S5** categorías de recetas, estaciones, reparación de pago · ☐ **S6** índice de mapas + centro de expediciones · ☐ **S2** combate, rodar, agacharse · ☐ **S7** UI común.
+- ☑ **S1** `lsStats` v1 + `Config.Jugador.Base` (fase 46, sin cambio de juego; sin probar en GDevelop) · ☐ **S3** cupos por categoría, terminal = almacén, migración de cajas · ☐ **S3b** quitar las cajas del Santuario · ☐ **S4** módulos + fachada `lsProgreso` · ☐ **S5** categorías de recetas, estaciones, reparación de pago · ☐ **S6** índice de mapas + centro de expediciones · ☐ **S2** combate, rodar, agacharse · ☐ **S7** UI común.
 
 ### Estado de prueba en GDevelop de las fases 31–45
 Probadas por el usuario: fases 1–30 (`Docs/12`, fases 26–30). **Ninguna de la 31 a la 45 se ha probado en el motor**; el usuario dijo "de momento todo funciona bien" antes de la fase 40. Pasan la simulación y los validadores.

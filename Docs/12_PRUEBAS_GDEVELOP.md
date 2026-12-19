@@ -108,3 +108,12 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 2 | Pulsa una tecla durante el logo. | Salta directo al menú, sin logo pegado. | |
 | 3 | Menú: Extras. | Créditos en el centro y "Back" debajo. | Posición en el grupo "Creditos (Extras)". |
 | 4 | Con una partida guardada, en inglés: Start Game. | El slot dice "Slot 1 — Continue". | |
+
+## Fase 46 (S1): lsStats — el jugador debe sentirse igual que antes
+| # | Haz esto | Esperado | Mira |
+|---|---|---|---|
+| 1 | Santuario y Gasolinera: anda, corre (Shift), paso lento (C). | Misma velocidad y misma sensación que en la fase 45 (andar 160, correr ×1,6, lento ×0,5). | Consola sin errores (`lsStats`). |
+| 2 | Corre hasta agotar la barra de energía y suelta. | Se agota en unos 5 s, espera 1,2 s y se recarga; no deja correr hasta el 25 %. | Barra de energía del HUD. |
+| 3 | Equipa un chaleco pesado y el Núcleo ligero (+5 % velocidad); sal a un mapa. | Velocidad algo menor con el chaleco y algo mayor con el núcleo, como antes. | `Player.Movimiento.VelocidadActual`. |
+| 4 | Usa un kit de reparación (tarda 3 s). | Mientras tratas te mueves más lento (×0,5) y recuperas al acabar. | |
+
