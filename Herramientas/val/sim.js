@@ -1076,11 +1076,14 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 53 (S2, ADR-035): rodar, estado de combate y capa temporal de lsStats
 { const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'), STA2=codeMarked('// Estadisticas del jugador'), CMB=codeMarked('// Estado de combate (Sis_Enemigos'), COL2=codeMarked('// Enemigos colocados a mano');
   const gm=hub.getGame(), pl=hub.getObjects('Player')[0], pv=pl.getVariables(), R=k=>pv.get('Rodar').getChild(k), I=k=>G('Input').getChild(k), M=k=>pv.get('Movimiento').getChild(k), ST=pv.get('Sprint').getChild('StaminaActual'), est2=hub.svars.get('EstadosGame');
-  const snapI=G('Input').toJSObject(); run(MOV,hub); const LM=gm.lsMovimiento; assert.equal(LM.version,1);
-  const CFG=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar'); assert.deepEqual(['Velocidad','Duracion','Coste','Recuperacion','Inmune'].map(k=>CFG.getChild(k).getAsNumber()),[470,0.22,30,0.8,0],'G (fase 68): rodar ~103 px, sin invulnerabilidad'); assert(CFG.getChild('Velocidad').getAsNumber()<=600);
+  const snapI=G('Input').toJSObject(); run(MOV,hub); const LM=gm.lsMovimiento; assert.equal(LM.version,2);
+  const CFG=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar'); assert.deepEqual(['Velocidad','Duracion','Coste','Recuperacion','Inmune','CosteFuera'].map(k=>CFG.getChild(k).getAsNumber()),[470,0.22,30,0.8,0,0],'G (fase 68): rodar ~103 px, sin invulnerabilidad'); assert(CFG.getChild('Velocidad').getAsNumber()<=600);
   const reset=()=>{ ['Disparo','Recargar','Arma1','Arma2','Interactuar','InteractuarMantener','Curar','Rapido','Correr','Sigilo','Rodar','Derecha','Izquierda','Arriba','Abajo'].forEach(k=>inp(k,0)); R('Activo').setNumber(0); R('Tiempo').setNumber(0); R('Recuperacion').setNumber(0); ST.setNumber(100); est2.getChild('Muerte').setNumber(0); est2.getChild('Pausa').setNumber(0); pv.get('Curacion').getChild('Usando').setNumber(0); pv.get('Estado').getChild('Actual').setNumber(0); };
+  // fase 69: fuera de combate (y en el Santuario) rodar es gratis; en combate cuesta Coste
+  reset(); ST.setNumber(5); inp('Derecha',1); inp('Rodar',1); LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),1,'rueda sin energia fuera de combate'); assert.equal(ST.getAsNumber(),5,'gratis fuera de combate');
+  const CBa=G('Expedicion').getChild('Combate').getChild('Activo'), cba0=CBa.getAsNumber(); CBa.setNumber(1); reset(); assert.equal(LM.coste(hub,LM.cfg()),0,'Santuario: gratis aunque quede Combate.Activo'); hub.lsExpedicion=true;
   reset(); inp('Derecha',1); inp('Rodar',1); inp('Disparo',1); inp('Correr',1); inp('Sigilo',1); LM.entrada(hub);
-  assert.equal(R('Activo').getAsNumber(),1,'empieza a rodar'); assert.equal(ST.getAsNumber(),70,'cuesta 30 de energia'); assert.equal(R('DirX').getAsNumber(),1);
+  assert.equal(R('Activo').getAsNumber(),1,'empieza a rodar'); assert.equal(ST.getAsNumber(),70,'en combate cuesta 30 de energia'); assert.equal(R('DirX').getAsNumber(),1);
   ['Disparo','Correr','Sigilo'].forEach(k=>assert.equal(I(k).getAsNumber(),0,'rodando se apaga '+k));
   run(MOV,hub); assert.equal(M('VelocidadX').getAsNumber(),470,'velocidad fija mientras rueda'); assert.equal(M('VelocidadY').getAsNumber(),0);
   inp('Rodar',0); for(let i=0;i<10;i++) LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),1,'0,22 s aun no han pasado (10 x 16 ms)'); for(let i=0;i<3;i++) LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),1,'13 x 16 ms < 0,22 s'); for(let i=0;i<2;i++) LM.entrada(hub);
@@ -1091,7 +1094,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   [['energia',()=>ST.setNumber(29)],['tratando',()=>pv.get('Curacion').getChild('Usando').setNumber(1)],['muerto',()=>est2.getChild('Muerte').setNumber(1)],['pausa',()=>est2.getChild('Pausa').setNumber(1)]].forEach(([n,fn])=>{ reset(); fn(); inp('Rodar',1); inp('Derecha',1); LM.entrada(hub); assert.equal(R('Activo').getAsNumber(),0,'no rueda: '+n); });
   // diagonal normalizada
   reset(); inp('Rodar',1); inp('Derecha',1); inp('Abajo',1); LM.entrada(hub); assert(Math.abs(Math.hypot(R('DirX').getAsNumber(),R('DirY').getAsNumber())-1)<1e-9,'diagonal normalizada');
-  reset();
+  delete hub.lsExpedicion; CBa.setNumber(cba0); reset();
   // ---- combate ----
   const mpl=map.getObjects('Player')[0], mpv=mpl.getVariables(); map.lsExpedicion=true; run(codeMarked('// Sis_Enemigos'),map);
   const CB=G('Expedicion').getChild('Combate'), cfgC=G('DatosGame').getChild('Config').getChild('Combate'), TS=cfgC.getChild('TiempoSalida').getAsNumber();

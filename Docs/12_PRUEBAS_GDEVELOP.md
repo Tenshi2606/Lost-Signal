@@ -307,3 +307,10 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Rodar junto a un Skorn que prepara el golpe | Sales de su alcance |
 | Rodar agachado cerca de un enemigo dormido | El medidor de ruido sube como al correr |
 | Agachado (C) | Más lento y silencioso; correr lo quita |
+
+## Fase 69 (bloque C): rodar fuera de combate
+| Prueba | Esperado |
+|---|---|
+| Rodar en el Santuario o en un mapa sin enemigos persiguiendo | La energía no baja; se puede rodar aunque esté vacía (respeta la espera de 0,8 s) |
+| Rodar con un enemigo persiguiendo | Cuesta 30; sin 30 de energía no rueda |
+| Salir del combate (6 s sin amenazas) y rodar | Vuelve a ser gratis |

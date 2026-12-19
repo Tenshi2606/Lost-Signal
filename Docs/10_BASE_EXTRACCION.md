@@ -368,3 +368,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Contexto de enemigos: melee 30-36 px con 0,3 s de preparación; balas 260 px/s, radio 14.
 - Cambios: `Rodar.Duracion` 0,22 (85 → 103 px, saca del alcance melee en diagonal); `Config.Ruido.Rodar` 70 (antes rodar sonaba como andar o, agachado, como sigilo).
 - Sin cambiar: velocidades, costes y recuperación (ya cumplen las reglas; cambiarlos sin probar en el motor sería a ciegas).
+
+## Fase 69 (bloque C de la consolidación): rodar fuera de combate
+
+- Problema: rodar costaba 30 de energía siempre, también explorando y en el Santuario.
+- Cambio: `lsMovimiento` v2 con `coste(scene, cfg)`: `Rodar.Coste` solo en expedición con `Expedicion.Combate.Activo = 1` (la detección de siempre, `lsCombate`); si no, `Rodar.CosteFuera` (0). Gratis = rueda aunque no quede energía.
+- Sin cambiar: la espera de recuperación de energía se reinicia al rodar también fuera de combate (evento de Sprint); el bloque B (peso) multiplicará el coste en `coste()`.

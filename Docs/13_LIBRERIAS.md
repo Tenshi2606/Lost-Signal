@@ -31,7 +31,7 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 | Librería | La crea | Bloque | Notas |
 |---|---|---|---|
 | `lsExpediciones` | Sis_Objetos (5.º bloque, tras `lsModulos`) | 3 | centro de expediciones: destinos por conexiones (`Config.Expediciones.Salidas` + portales), filas del panel, ficha del mapa, `partirA`; v3 resumen de la última expedición | `rutas nombre filas ficha partirA filasResumen` |
-| `lsMovimiento` | Sis_Jugador (bloque del movimiento) | 1 | rodar: estado, entrada, velocidad | `entrada velocidad activo cfg` |
+| `lsMovimiento` | Sis_Jugador (bloque del movimiento) | 2 | rodar: estado, entrada, velocidad, coste (combate) | `entrada velocidad activo cfg coste` |
 | `lsCombate` | Sis_Enemigos (tras la IA) | 1 | estado de combate (`Expedicion.Combate`) | — (solo estado) |
 | `lsModulos` | Sis_Objetos (4.º bloque, tras `lsMisiones`) | 1 | niveles de módulos (`Perfil.Santuario.Modulos`), efectos, proveedor de `lsStats`, filas del panel | `est def ids max nivel tiene sustituida efectos valor cupo stats pago cumple comprar filas` | `Perfil.Santuario.Modulos` (lectura; `comprar` escribe). `lsProgreso`, `lsInv` y `lsStats` la usan con guarda. |
 | `lsCombate` | Sis_Jugador_Mapa | S2 | `Expedicion.Combate`; lee `IA.Estado` y `Player.Dano.Fuente`. |

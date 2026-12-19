@@ -17498,6 +17498,12 @@
                       "type": "number",
                       "value": 0.8,
                       "persistentUuid": "cfb5f20d-164a-4aff-9ce2-8ac029c8ef88"
+                    },
+                    {
+                      "name": "CosteFuera",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "18726fb1-afd5-48a4-be7d-6de85670ff34"
                     }
                   ],
                   "persistentUuid": "f476c285-8331-48f2-9496-61f339838618"
@@ -60036,19 +60042,21 @@
                     {
                       "type": "BuiltinCommonInstructions::JsCode",
                       "inlineCode": [
-                        "// Movimiento (Sis_Jugador_Control, ADR-035): game.lsMovimiento. Rodar = Config.Jugador.Rodar {Velocidad (<= 600: a 20 FPS el paso es < 32 px), Duracion s, Coste (energia), Recuperacion s, Inmune 0/1}.",
+                        "// Movimiento (Sis_Jugador_Control, ADR-035): game.lsMovimiento. Rodar = Config.Jugador.Rodar {Velocidad (<= 600: a 20 FPS el paso es < 32 px), Duracion s, Coste (energia en combate), CosteFuera (fuera de combate y Santuario; fase 69), Recuperacion s, Inmune 0/1}.",
                         "// Estado en Player.Rodar {Activo, Tiempo, Recuperacion, DirX, DirY}. entrada() (desde Sis_Input) lo gestiona y, mientras rueda, apaga las entradas de disparar, recargar, armas,",
                         "// interactuar, uso rapido, correr y sigilo. velocidad() (aqui, tras el suavizado y antes del SetX/SetY) fija la velocidad: las colisiones son las de siempre.",
                         "// No se rueda con tratamiento en curso, muerto, en pausa, en recuperacion o sin energia. Sigilo: C alterna (Sis_Jugador). Rodar reinicia la espera de recuperacion de energia (evento en Sprint del Jugador).",
                         "(function (runtimeScene) {",
                         "  const game = runtimeScene.getGame();",
                         "  const player = runtimeScene.getObjects(\"Player\")[0];",
-                        "  if (!game.lsMovimiento || game.lsMovimiento.version !== 1) {",
+                        "  if (!game.lsMovimiento || game.lsMovimiento.version !== 2) {",
                         "    const g = function () { return game.getVariables(); };",
                         "    const BLOQUEA = [\"Disparo\", \"Recargar\", \"Arma1\", \"Arma2\", \"Interactuar\", \"InteractuarMantener\", \"Curar\", \"Rapido\", \"Correr\", \"Sigilo\"];",
                         "    game.lsMovimiento = {",
-                        "      version: 1,",
+                        "      version: 2,",
                         "      cfg: function () { return g().get(\"DatosGame\").getChild(\"Config\").getChild(\"Jugador\").getChild(\"Rodar\").toJSObject(); },",
+                        "      // Energia que cuesta rodar ahora: en combate (Expedicion.Combate.Activo, lsCombate) Coste; si no, CosteFuera",
+                        "      coste: function (scene, c) { return scene.lsExpedicion && g().get(\"Expedicion\").getChild(\"Combate\").getChild(\"Activo\").getAsNumber() === 1 ? c.Coste : (c.CosteFuera || 0); },",
                         "      activo: function (pv) { return pv.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1; },",
                         "      entrada: function (scene) {",
                         "        const pl = scene.getObjects(\"Player\")[0]; if (!pl) return;",
@@ -60061,12 +60069,12 @@
                         "          if (t <= 0 || est.getChild(\"Muerte\").getAsNumber() !== 0) { R.getChild(\"Activo\").setNumber(0); R.getChild(\"Tiempo\").setNumber(0); rec.setNumber(c.Recuperacion); const M = pv.get(\"Movimiento\"); M.getChild(\"VelocidadX\").setNumber(0); M.getChild(\"VelocidadY\").setNumber(0); }",
                         "          else R.getChild(\"Tiempo\").setNumber(t);",
                         "        } else if (I.getChild(\"Rodar\").getAsNumber() === 1 && rec.getAsNumber() <= 0) {",
-                        "          const SP = pv.get(\"Sprint\").getChild(\"StaminaActual\");",
-                        "          if (est.getChild(\"Muerte\").getAsNumber() === 0 && pv.get(\"Estado\").getChild(\"Actual\").getAsNumber() === 0 && pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 0 && SP.getAsNumber() >= c.Coste) {",
+                        "          const SP = pv.get(\"Sprint\").getChild(\"StaminaActual\"), coste = this.coste(scene, c);",
+                        "          if (est.getChild(\"Muerte\").getAsNumber() === 0 && pv.get(\"Estado\").getChild(\"Actual\").getAsNumber() === 0 && pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 0 && SP.getAsNumber() >= coste) {",
                         "            let dx = I.getChild(\"Derecha\").getAsNumber() - I.getChild(\"Izquierda\").getAsNumber(), dy = I.getChild(\"Abajo\").getAsNumber() - I.getChild(\"Arriba\").getAsNumber();",
                         "            if (dx === 0 && dy === 0) { dx = I.getChild(\"ApuntarX\").getAsNumber() - pl.getCenterXInScene(); dy = I.getChild(\"ApuntarY\").getAsNumber() - pl.getCenterYInScene(); }",
                         "            const n = Math.hypot(dx, dy) || 1;",
-                        "            SP.setNumber(SP.getAsNumber() - c.Coste);",
+                        "            SP.setNumber(SP.getAsNumber() - coste);",
                         "            R.getChild(\"DirX\").setNumber(dx / n); R.getChild(\"DirY\").setNumber(dy / n); R.getChild(\"Tiempo\").setNumber(c.Duracion); R.getChild(\"Activo\").setNumber(1);",
                         "          }",
                         "        }",
