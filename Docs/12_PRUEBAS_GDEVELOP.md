@@ -320,7 +320,7 @@ Probar en expedición (Gasolinera) con una caja de varios objetos. «Esperado» 
 
 | # | Prueba | Esperado |
 |---|---|---|
-| 1 | F junto a una caja con varios objetos | Abre al momento, sin espera ni lupa; objetos como casillas grises con «?» |
+| 1 | F junto a una caja nueva con varios objetos (fase 72) | Lupa corta en el mundo (Caja 0,6 s, Cuerpo 0,5 s) y luego abre el panel; objetos como casillas grises con «?». Una caja ya abierta abre al momento |
 | 2 | Mirar el panel unos segundos | Solo una casilla busca (borde amarillo, barra y segundos); las demás esperan |
 | 3 | Ver qué casilla busca primero | La de más arriba y, a igual fila, la de más a la izquierda |
 | 4 | Esperar a que se descubra una | Aparece el objeto y empieza sola la siguiente |

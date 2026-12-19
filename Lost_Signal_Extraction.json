@@ -18912,7 +18912,7 @@
                   "name": "Busqueda",
                   "persistentUuid": "83f2686d-bcca-4e9d-bf48-a9494906f05a",
                   "type": "number",
-                  "value": 2.5
+                  "value": 0.6
                 },
                 {
                   "name": "Nombre",
@@ -18950,7 +18950,7 @@
                   "name": "Busqueda",
                   "persistentUuid": "95c0c29b-4d4f-487e-b2fe-861f8e8af93e",
                   "type": "number",
-                  "value": 4
+                  "value": 1
                 },
                 {
                   "name": "Nombre",
@@ -18988,7 +18988,7 @@
                   "name": "Busqueda",
                   "persistentUuid": "53d246f7-806a-4fdf-85ac-bdb215e5d512",
                   "type": "number",
-                  "value": 6
+                  "value": 1.5
                 },
                 {
                   "name": "Nombre",
@@ -19026,7 +19026,7 @@
                   "name": "Busqueda",
                   "persistentUuid": "e4b9bc3f-bb2d-41e9-9353-e298af3f7fa5",
                   "type": "number",
-                  "value": 3
+                  "value": 0.5
                 },
                 {
                   "name": "Nombre",
@@ -67828,7 +67828,7 @@
                 "      const t = G().get(\"DatosGame\").getChild(\"Contenedores\");",
                 "      if (!t.hasChild(tipo)) { console.warn(\"[Objetos] tipo de contenedor desconocido: \" + tipo); return null; }",
                 "      const c = t.getChild(tipo).toJSObject();",
-                "      return { Nombre: c.Nombre, TablaLoot: c.TablaLoot, w: c.Ancho, h: c.Alto, Almacen: c.Almacen === 1 };",
+                "      return { Nombre: c.Nombre, TablaLoot: c.TablaLoot, w: c.Ancho, h: c.Alto, Busqueda: c.Busqueda || 0, Almacen: c.Almacen === 1 };",
                 "    },",
                 "    // Huecos de equipo (DatosGame.Jugador.Equipo): { Acepta: Tipo de objeto, Parte?: solo piezas de esa parte, Ancho, Alto }",
                 "    huecos: function () { return G().get(\"DatosGame\").getChild(\"Jugador\").getChild(\"Equipo\").toJSObject() || {}; },",
@@ -68432,6 +68432,33 @@
                 "  };",
                 "  const pv = player.getVariables();",
                 "  runtimeScene.lsBuscando = false;",
+                "  const B = runtimeScene.lsBusqueda;   // { o, b, total } mientras se busca",
+                "  runtimeScene.lsBuscando = false;",
+                "  if (B) {",
+                "    const r = almacen.getChild(B.b.id), prog = r.getChild(\"Progreso\");",
+                "    const d = Math.hypot(B.o.getCenterXInScene() - px, B.o.getCenterYInScene() - py);",
+                "    const corta = runtimeScene.getObjects(B.o.getName()).indexOf(B.o) < 0 || d > P.rango(\"Contenedor\") * 1.5 || pv.get(\"Movimiento\").getChild(\"EstaMoviendose\").getAsNumber() === 1 ||",
+                "      g.get(\"Input\").getChild(\"Disparo\").getAsNumber() === 1 || pv.get(\"Dano\").getChild(\"Pendiente\").getAsNumber() > 0;",
+                "    if (corta) {",
+                "      dbg(\"busqueda cortada (\" + B.b.id + \"): \" + (runtimeScene.getObjects(B.o.getName()).indexOf(B.o) < 0 ? \"objeto desaparecido\" : d > P.rango(\"Contenedor\") * 1.5 ? \"lejos \" + Math.round(d) :",
+                "        pv.get(\"Movimiento\").getChild(\"EstaMoviendose\").getAsNumber() === 1 ? \"te mueves\" : g.get(\"Input\").getChild(\"Disparo\").getAsNumber() === 1 ? \"disparo\" : \"dano\"));",
+                "      runtimeScene.lsBusqueda = null;",
+                "    }",
+                "    else {",
+                "      prog.setNumber(prog.getAsNumber() + runtimeScene.getTimeManager().getElapsedTime() / 1000);",
+                "      const falta = Math.max(0, B.total - prog.getAsNumber());",
+                "      runtimeScene.lsBuscando = true;",
+                "      P.proponer(\"Buscando\", 0, \"[color=#ffdd66]\" + tx(\"Buscando\") + \" \" + B.b.def.Nombre + \" \" + falta.toFixed(1) + \"s[/color]\");",
+                "      const lupa = runtimeScene.lsLupa || (runtimeScene.lsLupa = runtimeScene.createObject(\"UI_Inv_Dibujo\"));",
+                "      lupa.setLayer(\"\"); lupa.setZOrder(60);",
+                "      const cx = B.o.getCenterXInScene(), cy = B.o.getY() - 18;",
+                "      lupa.setFillColor(\"20;20;24\"); lupa.setFillOpacity(160); lupa.setOutlineSize(0); lupa.drawCircle(cx, cy, 14);",
+                "      lupa.setFillColor(\"255;220;90\"); lupa.setFillOpacity(255); lupa.drawTorus(cx, cy, 11, 14, -90, -90 + 360 * Math.min(1, prog.getAsNumber() / B.total));",
+                "      lupa.setOutlineColor(\"240;240;240\"); lupa.setOutlineSize(2); lupa.setFillOpacity(0); lupa.drawCircle(cx - 2, cy - 2, 5);",
+                "      lupa.drawLineV2(cx + 2, cy + 2, cx + 7, cy + 7, 2);",
+                "      if (falta <= 0) { runtimeScene.lsBusqueda = null; r.getChild(\"Buscado\").setNumber(1); abrir(B.b, B.o); }",
+                "    }",
+                "  }",
                 "  // ---------- Saqueo contextual (fase 65): un selector comun para cajas, cuerpos y suelo ----------",
                 "  // Contrato de una fuente: { obj, tipo (Interaccion.Tipos), clase (Textos.Expedicion.Clase), rango, info(o) -> { nombre, accion, vacio, usar() } | null }.",
                 "  // Otro interactuable de saqueo = otra entrada en FUENTES. La rueda (Input.Rueda) cambia el elegido; F (Interactuar) lo usa.",
@@ -68480,9 +68507,13 @@
                 "  const infoBuscable = function (o) {",
                 "    const b = datosDe(o); if (!b || !b.id) return null;",
                 "    const r = almacen.hasChild(b.id) ? almacen.getChild(b.id) : null;",
+                "    const total = enExp ? (b.def.Busqueda || 0) : 0;",
+                "    const buscado = total <= 0 || (r && r.getChild(\"Buscado\").getAsNumber() === 1);",
                 "    const abierto = !!r && r.hasChild(\"Contenido\");",
                 "    const vacio = abierto && (r.getChild(\"Contenido\").toJSObject() || []).length === 0;",
-                "    return { nombre: b.def.Nombre, vacio: vacio, accion: tx(abierto ? \"Registrar\" : \"Abrir\"), usar: function () { dbg(\"abrir \" + b.id); abrir(b, o); } };",
+                "    const resto = r ? Math.max(0, total - r.getChild(\"Progreso\").getAsNumber()) : total;",
+                "    return { nombre: b.def.Nombre, vacio: vacio, accion: buscado ? tx(abierto ? \"Registrar\" : \"Abrir\") : tx(\"Buscar\") + \" (\" + resto.toFixed(1) + \"s)\",",
+                "      usar: function () { dbg((buscado ? \"abrir \" : \"buscar \") + b.id); if (buscado) abrir(b, o); else runtimeScene.lsBusqueda = { o: o, b: b, total: total }; } };",
                 "  };",
                 "  const FUENTES = [",
                 "    { obj: \"Contenedor\", tipo: \"Contenedor\", clase: \"Contenedor\", rango: P.rango(\"Contenedor\"), info: infoBuscable },",
@@ -68512,7 +68543,7 @@
                 "  // Objetivos validos a tu alcance (no mientras recoges)",
                 "  const S = runtimeScene.lsSaqueo || (runtimeScene.lsSaqueo = { sel: null, manual: false, sid: 0 });",
                 "  const cands = [];",
-                "  if (!runtimeScene.lsRecogida) FUENTES.forEach(function (F) {",
+                "  if (!runtimeScene.lsBusqueda && !runtimeScene.lsRecogida) FUENTES.forEach(function (F) {",
                 "    runtimeScene.getObjects(F.obj).forEach(function (o) {",
                 "      const d = Math.hypot(o.getCenterXInScene() - px, o.getCenterYInScene() - py);",
                 "      if (d >= F.rango) return;",

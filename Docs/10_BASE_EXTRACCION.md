@@ -386,3 +386,8 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `Contenedores.<Tipo>.Busqueda` (Caja 2,5, CajaArmas 4, CajaRica 6, Cuerpo 3, Almacen 0, Prueba 0): ya no se lee; se deja como dato inerte. Quedan también sin uso `Textos.Expedicion.Buscar/Buscando` y `Interaccion.Tipos.Buscando` (lo usa la recogida del suelo).
 - Limitación: con controles táctiles el joystick sigue desactivado con el panel abierto (`Sis_Input` lo trata como inventario); se cierra con el botón de inventario.
 - Sin probar en GDevelop: tabla fase 70 de `Docs/12`.
+
+## Fase 72: la lupa del mundo vuelve, mucho más rápida
+
+- Petición: la lupa antigua (cuenta atrás en el mundo antes de ver el botín) se queda, pero rápida; la búsqueda por objeto de la fase 70 no cambia.
+- Cambio: en un mapa, F sobre una caja/cuerpo sin abrir hace la lupa (código de antes de la fase 70: `lsBusqueda`, `Progreso`, se corta al moverte/disparar/recibir daño) y al acabar abre el panel de saqueo. Caja ya abierta (`Buscado` = 1) = panel al momento. `Contenedores.<Tipo>.Busqueda`: Caja 2,5→0,6, CajaArmas 4→1, CajaRica 6→1,5, Cuerpo 3→0,5. `lsInv.contenedor` vuelve a devolver `Busqueda`. Santuario sin lupa. Script `Herramientas/fases/fase72_lupa_rapida.py`; se revirtió la fase 71 (`FactorBusqueda`). Sin probar en GDevelop.
