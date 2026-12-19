@@ -16925,6 +16925,38 @@
                         }
                       ],
                       "persistentUuid": "905601ea-bc57-427d-bbfd-d329c93928d7"
+                    },
+                    {
+                      "name": "npc",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsComercio",
+                          "persistentUuid": "dd4d8d07-abb2-4d45-bc8a-a11582cb1bba"
+                        },
+                        {
+                          "name": "Filas",
+                          "type": "string",
+                          "value": "filasNPC",
+                          "persistentUuid": "5ccd2f95-43fa-4c4e-8cf6-456e5643a824"
+                        },
+                        {
+                          "name": "Vacio",
+                          "type": "string",
+                          "value": "NPC.Vacio",
+                          "persistentUuid": "ff2b88fb-8d62-4dc8-b68a-a9634f7cb5be"
+                        },
+                        {
+                          "name": "Ficha",
+                          "type": "string",
+                          "value": "fichaNPC",
+                          "persistentUuid": "5781df02-da7e-48e7-9f9e-8aa7f569d010"
+                        }
+                      ],
+                      "persistentUuid": "3dd26a37-5652-45e3-a49a-be293c44a6bb"
                     }
                   ],
                   "persistentUuid": "af70794f-0b2e-4542-b181-ad2e6a1ac689"
@@ -18421,6 +18453,216 @@
                 }
               ],
               "persistentUuid": "450036b5-f6ef-44d1-8d28-213c97206817"
+            },
+            {
+              "name": "NPC",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Opciones",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Comprar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "tienda",
+                          "persistentUuid": "ca687956-4b3a-4898-8b4d-7eb611eaae3c"
+                        }
+                      ],
+                      "persistentUuid": "12cdfe85-a35f-4e95-887e-415d005273fa"
+                    },
+                    {
+                      "name": "Vender",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "tienda",
+                          "persistentUuid": "ae50407f-af0a-4e91-b39b-a9cc3fcf18ab"
+                        }
+                      ],
+                      "persistentUuid": "420ac2c7-9646-43af-8a37-0bfce25bd64d"
+                    },
+                    {
+                      "name": "Fabricar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "panel",
+                          "persistentUuid": "62838a40-3356-4c8c-9315-28b68866cb9f"
+                        },
+                        {
+                          "name": "Panel",
+                          "type": "string",
+                          "value": "fabricar",
+                          "persistentUuid": "bb8fb02e-3d69-4861-8534-835987d5db1c"
+                        },
+                        {
+                          "name": "Id",
+                          "type": "string",
+                          "value": "Taller",
+                          "persistentUuid": "35ced7d1-8389-4240-bc8c-fb2d17bb31ef"
+                        }
+                      ],
+                      "persistentUuid": "7776746b-6b13-44bf-b4c4-a536f91a4c94"
+                    },
+                    {
+                      "name": "Reparar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "panel",
+                          "persistentUuid": "5696d557-24c0-42df-abaa-68e3bbe1f02a"
+                        },
+                        {
+                          "name": "Panel",
+                          "type": "string",
+                          "value": "fabricar",
+                          "persistentUuid": "0a750e38-2fc1-4cc3-8e21-da6054b451f6"
+                        },
+                        {
+                          "name": "Id",
+                          "type": "string",
+                          "value": "Taller",
+                          "persistentUuid": "4c498c24-1e3b-4c83-b925-e6cab1d3b5e5"
+                        },
+                        {
+                          "name": "Cat",
+                          "type": "string",
+                          "value": "Reparacion",
+                          "persistentUuid": "7ea16ffd-0138-42f7-be01-382cb1d391fc"
+                        }
+                      ],
+                      "persistentUuid": "07445c12-9eb0-4020-8b46-4074d05bd936"
+                    },
+                    {
+                      "name": "Curarse",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "panel",
+                          "persistentUuid": "afcd537b-82b9-49dc-8465-91db1a64dca1"
+                        },
+                        {
+                          "name": "Panel",
+                          "type": "string",
+                          "value": "medico",
+                          "persistentUuid": "89a353de-d4e0-4e38-bea1-482222484670"
+                        }
+                      ],
+                      "persistentUuid": "24ab7dc9-2006-4dbb-a79c-38733b744818"
+                    },
+                    {
+                      "name": "Misiones",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "panel",
+                          "persistentUuid": "84a5b947-2aae-49dc-aa28-338d2a2ef849"
+                        },
+                        {
+                          "name": "Panel",
+                          "type": "string",
+                          "value": "misiones",
+                          "persistentUuid": "be796923-022e-417d-9d44-3ef315631342"
+                        }
+                      ],
+                      "persistentUuid": "8e1ea8c7-9ce9-4ccc-ab77-be89a1fbed75"
+                    },
+                    {
+                      "name": "Entregar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "panel",
+                          "persistentUuid": "707ea552-d4af-4719-ba30-dacf2598398c"
+                        },
+                        {
+                          "name": "Panel",
+                          "type": "string",
+                          "value": "misiones",
+                          "persistentUuid": "ab15cae9-c3b5-499c-939c-eccd4e04bba9"
+                        }
+                      ],
+                      "persistentUuid": "0fab7fd7-7935-4a06-b308-84c20654c4fd"
+                    },
+                    {
+                      "name": "Modulos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "panel",
+                          "persistentUuid": "2e7d6c7e-bad1-4bb2-8ddd-4fb3daa8c7ff"
+                        },
+                        {
+                          "name": "Panel",
+                          "type": "string",
+                          "value": "modulos",
+                          "persistentUuid": "10618c09-cb72-4249-8cba-60c4ceb9333c"
+                        }
+                      ],
+                      "persistentUuid": "c988aef0-699a-4c65-aec6-72f913714da5"
+                    },
+                    {
+                      "name": "Hablar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "hablar",
+                          "persistentUuid": "f22c84d1-526d-4071-8232-38dde6f30b21"
+                        }
+                      ],
+                      "persistentUuid": "8965a6a4-7aa0-4839-bb38-77e3b22cbab7"
+                    },
+                    {
+                      "name": "Salir",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "salir",
+                          "persistentUuid": "856462e9-3f3b-4330-8608-0d7b7594e192"
+                        }
+                      ],
+                      "persistentUuid": "d3e0cac3-fcaa-40e4-b074-6b02a865508e"
+                    }
+                  ],
+                  "persistentUuid": "0782092f-fe52-414d-96ed-fdd2acd26bdb"
+                }
+              ],
+              "persistentUuid": "32098795-72e6-4bf4-a0ab-00b5197b96b5"
             }
           ]
         },
@@ -23309,6 +23551,162 @@
                             }
                           ],
                           "persistentUuid": "646e1f93-bbce-46e6-b483-49aa28cebcc2"
+                        },
+                        {
+                          "name": "NPC",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Opciones",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Comprar",
+                                  "type": "string",
+                                  "value": "Buy",
+                                  "persistentUuid": "630a22bb-e6ad-4148-b011-2668c8cab4ac"
+                                },
+                                {
+                                  "name": "Vender",
+                                  "type": "string",
+                                  "value": "Sell",
+                                  "persistentUuid": "90f19902-c1ed-4d4c-b800-ea4cc9f85a69"
+                                },
+                                {
+                                  "name": "Fabricar",
+                                  "type": "string",
+                                  "value": "Craft",
+                                  "persistentUuid": "f9684f38-f137-40af-a702-d71014642d9d"
+                                },
+                                {
+                                  "name": "Reparar",
+                                  "type": "string",
+                                  "value": "Repair",
+                                  "persistentUuid": "a04ef8c8-4ed8-4a3b-a806-faf835b26a1e"
+                                },
+                                {
+                                  "name": "Curarse",
+                                  "type": "string",
+                                  "value": "Heal me",
+                                  "persistentUuid": "aa9f3f90-115a-410c-9f53-a2be78bd0f94"
+                                },
+                                {
+                                  "name": "Misiones",
+                                  "type": "string",
+                                  "value": "Jobs",
+                                  "persistentUuid": "edb23186-ce32-4037-8da9-b2bc8222a763"
+                                },
+                                {
+                                  "name": "Entregar",
+                                  "type": "string",
+                                  "value": "Turn in",
+                                  "persistentUuid": "12cdf4d5-1ac3-49e4-818f-7927a8eccda8"
+                                },
+                                {
+                                  "name": "Modulos",
+                                  "type": "string",
+                                  "value": "Modules",
+                                  "persistentUuid": "83e2b94b-45f0-47ef-ab5b-c88ef108f087"
+                                },
+                                {
+                                  "name": "Hablar",
+                                  "type": "string",
+                                  "value": "Talk",
+                                  "persistentUuid": "ceaccdf7-11a8-48cf-b84c-c205a0812d25"
+                                },
+                                {
+                                  "name": "Salir",
+                                  "type": "string",
+                                  "value": "Leave",
+                                  "persistentUuid": "fd37216a-d5d9-45ed-9b9a-7f9a1fa6a7bc"
+                                }
+                              ],
+                              "persistentUuid": "3bd75c10-6777-499c-9636-fb15d8f62655"
+                            },
+                            {
+                              "name": "Ayudas",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Comprar",
+                                  "type": "string",
+                                  "value": "See what they sell",
+                                  "persistentUuid": "970efc60-11bb-41a4-aee0-7833f37d0462"
+                                },
+                                {
+                                  "name": "Vender",
+                                  "type": "string",
+                                  "value": "Sell items from your backpack or stash",
+                                  "persistentUuid": "791398a1-0dbc-4c25-9105-e48e860a81d5"
+                                },
+                                {
+                                  "name": "Fabricar",
+                                  "type": "string",
+                                  "value": "Craft at the workbench",
+                                  "persistentUuid": "7c6fa050-6326-4442-85c9-906b2d5d344f"
+                                },
+                                {
+                                  "name": "Reparar",
+                                  "type": "string",
+                                  "value": "Repair weapons and vests (paid)",
+                                  "persistentUuid": "ebaa9cec-0211-4e83-b38d-04d0724efa7b"
+                                },
+                                {
+                                  "name": "Curarse",
+                                  "type": "string",
+                                  "value": "Check your integrity and repair it (paid)",
+                                  "persistentUuid": "f15492d2-a6c1-48f5-946b-e8da3b1a0916"
+                                },
+                                {
+                                  "name": "Misiones",
+                                  "type": "string",
+                                  "value": "See, accept and turn in jobs",
+                                  "persistentUuid": "18433002-4b84-48ae-a33d-649553ae0f74"
+                                },
+                                {
+                                  "name": "Entregar",
+                                  "type": "string",
+                                  "value": "Turn in finished jobs",
+                                  "persistentUuid": "100137a4-131c-4014-9129-93b12c798192"
+                                },
+                                {
+                                  "name": "Modulos",
+                                  "type": "string",
+                                  "value": "Install Sanctuary modules",
+                                  "persistentUuid": "8ed804e6-97ff-41c1-a058-151798776567"
+                                },
+                                {
+                                  "name": "Hablar",
+                                  "type": "string",
+                                  "value": "Chat for a while",
+                                  "persistentUuid": "619a001a-7d39-41dd-9e85-032fdfaeafc4"
+                                },
+                                {
+                                  "name": "Salir",
+                                  "type": "string",
+                                  "value": "Say goodbye",
+                                  "persistentUuid": "e17ae631-b248-4696-85fc-f8f58af4b54d"
+                                }
+                              ],
+                              "persistentUuid": "e80e5a9d-1099-4648-9fa3-3888bc37df8c"
+                            },
+                            {
+                              "name": "Requiere",
+                              "type": "string",
+                              "value": "Requires",
+                              "persistentUuid": "3f418295-dfa9-41c4-8522-1c7e9ebdc7ee"
+                            },
+                            {
+                              "name": "Vacio",
+                              "type": "string",
+                              "value": "Nothing to offer",
+                              "persistentUuid": "9cc47e9d-2da9-4c50-b490-36d3fb566f06"
+                            }
+                          ],
+                          "persistentUuid": "8e8da642-64c2-4fd2-bbff-d1b7d76e858e"
                         }
                       ]
                     },
@@ -23329,6 +23727,44 @@
                               "persistentUuid": "80d8dc98-4e61-4ad6-847b-cee24e97de46",
                               "type": "string",
                               "value": "Gunsmith"
+                            },
+                            {
+                              "name": "Dialogo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Descripcion",
+                                  "type": "string",
+                                  "value": "Sells weapons, ammo and attachments; buys those too.",
+                                  "persistentUuid": "458781bf-0278-43af-8e36-ec9191b2a5ce"
+                                },
+                                {
+                                  "name": "Saludo",
+                                  "type": "string",
+                                  "value": "Looking for something loud?",
+                                  "persistentUuid": "d983f81c-1358-441e-8360-e1ba854e079d"
+                                },
+                                {
+                                  "name": "Charla",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "type": "string",
+                                      "value": "Clean your weapon after every run.",
+                                      "persistentUuid": "386d4210-e85e-4071-a240-8f5946e7856d"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "value": "Ammo from the Mine sells well.",
+                                      "persistentUuid": "7157fe97-f2cf-410b-ab29-4a5e9dde4ec6"
+                                    }
+                                  ],
+                                  "persistentUuid": "477bdf47-e025-44e9-9885-74d7780a6ce8"
+                                }
+                              ],
+                              "persistentUuid": "06426e53-9634-498f-a3ad-bdfda41c00e0"
                             }
                           ]
                         },
@@ -23343,6 +23779,44 @@
                               "persistentUuid": "ee394edf-a992-43e8-9dfc-f06c7df527f1",
                               "type": "string",
                               "value": "Scrapper"
+                            },
+                            {
+                              "name": "Dialogo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Descripcion",
+                                  "type": "string",
+                                  "value": "Buys almost anything, but pays little.",
+                                  "persistentUuid": "2009f6d2-5f1e-4392-bf92-8a4b211050c4"
+                                },
+                                {
+                                  "name": "Saludo",
+                                  "type": "string",
+                                  "value": "Everything is worth something. Not much, but something.",
+                                  "persistentUuid": "cb969560-b209-4fd9-947f-f7e7fd9373c9"
+                                },
+                                {
+                                  "name": "Charla",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "type": "string",
+                                      "value": "Gas station scrap is the easiest.",
+                                      "persistentUuid": "45476cef-525a-46a4-b024-f82387e36280"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "value": "Don't bring me broken stuff... well, do.",
+                                      "persistentUuid": "0fc8f337-c86f-40fd-abea-6af99a3e41d5"
+                                    }
+                                  ],
+                                  "persistentUuid": "44250783-2fc0-49ab-b104-463ab44a6530"
+                                }
+                              ],
+                              "persistentUuid": "a575b4e4-2c25-497b-a783-14c730827f47"
                             }
                           ]
                         },
@@ -23357,6 +23831,44 @@
                               "persistentUuid": "42fa3fb7-6439-4d99-8809-8ba7514f9dba",
                               "type": "string",
                               "value": "Foreman"
+                            },
+                            {
+                              "name": "Dialogo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Descripcion",
+                                  "type": "string",
+                                  "value": "Hands out the Sanctuary's jobs and pays on delivery.",
+                                  "persistentUuid": "dceaf0b7-a0a4-42cb-86d9-f0a3613459be"
+                                },
+                                {
+                                  "name": "Saludo",
+                                  "type": "string",
+                                  "value": "There's work if you want it.",
+                                  "persistentUuid": "7e567ffa-ac8e-42eb-a6de-86e08602a3fc"
+                                },
+                                {
+                                  "name": "Charla",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "type": "string",
+                                      "value": "Jobs only count if you come back alive.",
+                                      "persistentUuid": "19e984cf-224b-49cd-b3c9-781c957e9101"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "value": "Finish one before asking for another.",
+                                      "persistentUuid": "ecb3e57f-6c7b-48b2-86b4-f735231c2297"
+                                    }
+                                  ],
+                                  "persistentUuid": "d6b2088b-ab13-482d-986d-2b2ec2cd4d3b"
+                                }
+                              ],
+                              "persistentUuid": "b91f21d4-73a1-4722-a074-05157a615ea8"
                             }
                           ]
                         },
@@ -23371,6 +23883,44 @@
                               "persistentUuid": "4359b935-2e5c-4d29-92ff-1edc6cfc310d",
                               "type": "string",
                               "value": "Engineer"
+                            },
+                            {
+                              "name": "Dialogo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Descripcion",
+                                  "type": "string",
+                                  "value": "Installs and upgrades the Sanctuary's modules.",
+                                  "persistentUuid": "ae1bf92a-19d3-4041-bf7b-2340c1d00c90"
+                                },
+                                {
+                                  "name": "Saludo",
+                                  "type": "string",
+                                  "value": "With materials and credits I can expand the base.",
+                                  "persistentUuid": "89ea1c35-5bbf-4ebb-bded-a4ac5d413ddd"
+                                },
+                                {
+                                  "name": "Charla",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "type": "string",
+                                      "value": "The Workshop unlocks repair and weapons.",
+                                      "persistentUuid": "8a4f5053-3aea-47a2-8a3f-aceddcc21f68"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "value": "The stash grows with its modules.",
+                                      "persistentUuid": "2af2b74d-5cc1-49ee-a468-1b1e749ae2ba"
+                                    }
+                                  ],
+                                  "persistentUuid": "4feee7a7-b8ad-4520-a85d-d3ba2541eda2"
+                                }
+                              ],
+                              "persistentUuid": "d5932f8e-056b-4d32-b8e2-2a8f4ef004b2"
                             }
                           ]
                         },
@@ -23385,6 +23935,44 @@
                               "persistentUuid": "134a3ec0-d08a-4939-a5b1-d5f623ce5618",
                               "type": "string",
                               "value": "Mechanic"
+                            },
+                            {
+                              "name": "Dialogo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Descripcion",
+                                  "type": "string",
+                                  "value": "Sanctuary mechanic and medic: sells parts and kits, and repairs your chassis.",
+                                  "persistentUuid": "2de3d8f5-4e41-4125-9746-5123610636b2"
+                                },
+                                {
+                                  "name": "Saludo",
+                                  "type": "string",
+                                  "value": "Nice dents you've got. Want me to take a look?",
+                                  "persistentUuid": "a9333d59-a49c-4966-8c0b-63013282d901"
+                                },
+                                {
+                                  "name": "Charla",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "type": "string",
+                                      "value": "Extracting doesn't fix you: come see me.",
+                                      "persistentUuid": "8c3e5a32-f0e3-4fb2-bcb5-e53cc22bc40f"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "value": "Structural damage lowers your max until I repair it.",
+                                      "persistentUuid": "31e948bd-4b53-4d6a-9d44-e88dbcb6bc06"
+                                    }
+                                  ],
+                                  "persistentUuid": "09a9616e-243f-4128-815c-f1f60c99547b"
+                                }
+                              ],
+                              "persistentUuid": "210668aa-fa93-4e5f-909f-90447190c099"
                             }
                           ]
                         }
@@ -37400,6 +37988,162 @@
                 }
               ],
               "persistentUuid": "e449c874-18ec-43db-ae06-353106b313d5"
+            },
+            {
+              "name": "NPC",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Opciones",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Comprar",
+                      "type": "string",
+                      "value": "Comprar",
+                      "persistentUuid": "2d7d10cb-2664-4e56-8edd-90339ec97b55"
+                    },
+                    {
+                      "name": "Vender",
+                      "type": "string",
+                      "value": "Vender",
+                      "persistentUuid": "649c2cba-860e-427a-8470-d0844ae153cb"
+                    },
+                    {
+                      "name": "Fabricar",
+                      "type": "string",
+                      "value": "Fabricar",
+                      "persistentUuid": "ff377e72-94c1-4721-8077-ee072eae0500"
+                    },
+                    {
+                      "name": "Reparar",
+                      "type": "string",
+                      "value": "Reparar",
+                      "persistentUuid": "6f1e3bcc-a8de-4fb1-95da-f2ce76596f66"
+                    },
+                    {
+                      "name": "Curarse",
+                      "type": "string",
+                      "value": "Curarme",
+                      "persistentUuid": "63e7f886-24a5-4c65-a61b-daabec0c8eb1"
+                    },
+                    {
+                      "name": "Misiones",
+                      "type": "string",
+                      "value": "Encargos",
+                      "persistentUuid": "3fa12de0-6a63-42df-ba0c-6a6339323a31"
+                    },
+                    {
+                      "name": "Entregar",
+                      "type": "string",
+                      "value": "Entregar",
+                      "persistentUuid": "4de14788-8a45-443a-a602-d5445fbbe174"
+                    },
+                    {
+                      "name": "Modulos",
+                      "type": "string",
+                      "value": "Módulos",
+                      "persistentUuid": "259f28b6-8641-4e0a-888c-39c3de5712bb"
+                    },
+                    {
+                      "name": "Hablar",
+                      "type": "string",
+                      "value": "Hablar",
+                      "persistentUuid": "cce5bfa3-3633-4b33-b3ac-c8232471fc5e"
+                    },
+                    {
+                      "name": "Salir",
+                      "type": "string",
+                      "value": "Salir",
+                      "persistentUuid": "00ad0844-36e4-44bc-bef8-bcf3f701dc6e"
+                    }
+                  ],
+                  "persistentUuid": "32078119-406e-4356-9e1f-5bda82530118"
+                },
+                {
+                  "name": "Ayudas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Comprar",
+                      "type": "string",
+                      "value": "Ver lo que vende",
+                      "persistentUuid": "d9e61ca4-7e4f-4c41-99ba-e629f14c9562"
+                    },
+                    {
+                      "name": "Vender",
+                      "type": "string",
+                      "value": "Venderle objetos de tu mochila o alijo",
+                      "persistentUuid": "d6aa2d44-df06-4340-9991-f0e35cb23556"
+                    },
+                    {
+                      "name": "Fabricar",
+                      "type": "string",
+                      "value": "Fabricar en la mesa de trabajo",
+                      "persistentUuid": "72abdf6e-33d3-4724-ba42-31974a7d57bf"
+                    },
+                    {
+                      "name": "Reparar",
+                      "type": "string",
+                      "value": "Reparar armas y chalecos (de pago)",
+                      "persistentUuid": "e12b7503-5fc5-4e06-84c3-750562f36122"
+                    },
+                    {
+                      "name": "Curarse",
+                      "type": "string",
+                      "value": "Consultar tu integridad y repararla (de pago)",
+                      "persistentUuid": "4a7cb2ec-beae-4855-8447-67d85acdcf6c"
+                    },
+                    {
+                      "name": "Misiones",
+                      "type": "string",
+                      "value": "Ver, aceptar y entregar encargos",
+                      "persistentUuid": "93e429cd-10e3-43df-aac3-c1aa73ad8f06"
+                    },
+                    {
+                      "name": "Entregar",
+                      "type": "string",
+                      "value": "Entregar encargos terminados",
+                      "persistentUuid": "2c0c5ef8-2e87-400d-a892-907c6b1599b7"
+                    },
+                    {
+                      "name": "Modulos",
+                      "type": "string",
+                      "value": "Instalar módulos del Santuario",
+                      "persistentUuid": "53914ef3-8fa3-4857-8c5e-24953c0e458c"
+                    },
+                    {
+                      "name": "Hablar",
+                      "type": "string",
+                      "value": "Charlar un rato",
+                      "persistentUuid": "ae3c2bf6-751f-459d-9fcf-53798d84270d"
+                    },
+                    {
+                      "name": "Salir",
+                      "type": "string",
+                      "value": "Despedirse",
+                      "persistentUuid": "327becb1-558e-4488-96df-084c0ca1e9f5"
+                    }
+                  ],
+                  "persistentUuid": "e2ac6ff0-9ed8-489a-baef-06037278ab2e"
+                },
+                {
+                  "name": "Requiere",
+                  "type": "string",
+                  "value": "Requiere",
+                  "persistentUuid": "f8aea082-201a-4255-8955-d9edaf2a68ad"
+                },
+                {
+                  "name": "Vacio",
+                  "type": "string",
+                  "value": "No tiene nada que ofrecer",
+                  "persistentUuid": "0c512545-0192-425f-8e6e-4cc265942585"
+                }
+              ],
+              "persistentUuid": "5068105f-2983-4320-ac0f-2cdb12b6d0ae"
             }
           ]
         },
@@ -37912,6 +38656,78 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "name": "Dialogo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Descripcion",
+                      "type": "string",
+                      "value": "Vende armas, munición y accesorios; compra lo que traigas de eso.",
+                      "persistentUuid": "dc5928c7-3be4-4763-9fc8-f39f977d00f7"
+                    },
+                    {
+                      "name": "Saludo",
+                      "type": "string",
+                      "value": "¿Buscas algo que haga ruido?",
+                      "persistentUuid": "de3e3324-1b9a-48ae-826f-f801e29ecc02"
+                    },
+                    {
+                      "name": "Retrato",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "fa015295-9e1e-446f-ac75-2feed077bc07"
+                    },
+                    {
+                      "name": "Charla",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Limpia el arma después de cada salida.",
+                          "persistentUuid": "999fcb6a-9a00-46c0-bf4f-a40638508d39"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Las balas de la Mina se pagan bien.",
+                          "persistentUuid": "296a11f9-a19c-4943-bd78-8c65d82c641e"
+                        }
+                      ],
+                      "persistentUuid": "f0692fd1-6952-486a-a256-5a72dfdc61c7"
+                    },
+                    {
+                      "name": "Opciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Comprar",
+                          "persistentUuid": "7177683d-fca7-48be-9193-e0d2f570f8c7"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Vender",
+                          "persistentUuid": "3afc1368-dd41-48da-8596-65c0b270e456"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Hablar",
+                          "persistentUuid": "90b358bb-2049-4fec-91ed-732f3871e072"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Salir",
+                          "persistentUuid": "b2526e96-0863-4c16-9622-7f5b017d7fd7"
+                        }
+                      ],
+                      "persistentUuid": "0a36f34e-9a18-4627-be0d-b1b54380f143"
+                    }
+                  ],
+                  "persistentUuid": "9eade066-3127-4367-8c78-9138aa0cbec0"
                 }
               ]
             },
@@ -38092,6 +38908,78 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "name": "Dialogo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Descripcion",
+                      "type": "string",
+                      "value": "Compra casi cualquier cosa, aunque paga poco.",
+                      "persistentUuid": "e033aa43-ad4e-4b1c-99f7-4d885804c810"
+                    },
+                    {
+                      "name": "Saludo",
+                      "type": "string",
+                      "value": "Todo vale algo. Poco, pero algo.",
+                      "persistentUuid": "47a2607a-1eec-4acc-8e99-d07b788136a1"
+                    },
+                    {
+                      "name": "Retrato",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "09c865c6-4b36-4be9-9791-08708b86d4aa"
+                    },
+                    {
+                      "name": "Charla",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "La chatarra de la Gasolinera es la más fácil.",
+                          "persistentUuid": "a3f4172c-45b8-4430-b156-a443c222b437"
+                        },
+                        {
+                          "type": "string",
+                          "value": "No me traigas cosas rotas... bueno, sí.",
+                          "persistentUuid": "002a3a3f-3e2d-4e4c-bd55-3aa240e4a42b"
+                        }
+                      ],
+                      "persistentUuid": "8fcdda35-3c9e-42c9-841e-3d46fbb3f2d6"
+                    },
+                    {
+                      "name": "Opciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Comprar",
+                          "persistentUuid": "6bade697-3341-4f2c-8a7c-e797595e0180"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Vender",
+                          "persistentUuid": "2c340a8f-402e-4127-9e73-6ddab2d4aa35"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Hablar",
+                          "persistentUuid": "5b243918-b4ca-4e44-87fb-b93614bd3ff1"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Salir",
+                          "persistentUuid": "ac9780a2-c489-4eac-bc4f-2e2287fe7395"
+                        }
+                      ],
+                      "persistentUuid": "274bf929-7b84-454d-bbb1-49190c0869c7"
+                    }
+                  ],
+                  "persistentUuid": "02a310a2-0e8b-4073-ae76-21b0de2229b2"
                 }
               ]
             },
@@ -38167,6 +39055,73 @@
                   "persistentUuid": "64dbb98f-a775-476f-a462-d50e02a6fe17",
                   "type": "array",
                   "children": []
+                },
+                {
+                  "name": "Dialogo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Descripcion",
+                      "type": "string",
+                      "value": "Reparte los encargos del Santuario y paga al entregarlos.",
+                      "persistentUuid": "8083cfb3-b9bd-40b5-9689-25bd0c29269f"
+                    },
+                    {
+                      "name": "Saludo",
+                      "type": "string",
+                      "value": "Hay trabajo si lo quieres.",
+                      "persistentUuid": "e1d7d150-d78f-4d1f-988f-177f3c9d32b1"
+                    },
+                    {
+                      "name": "Retrato",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "e606c3c5-e15e-4aeb-bf96-55a5a9bfb2de"
+                    },
+                    {
+                      "name": "Charla",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Los encargos solo cuentan si vuelves vivo.",
+                          "persistentUuid": "12d8055f-09e9-48f2-8152-85338baad884"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Termina uno antes de pedir otro.",
+                          "persistentUuid": "4af08502-ad69-4d72-a626-c793c1181b22"
+                        }
+                      ],
+                      "persistentUuid": "894cd003-8375-439e-a71b-728c908158c1"
+                    },
+                    {
+                      "name": "Opciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Misiones",
+                          "persistentUuid": "8660dde2-6c95-470a-9fd6-b0a0059377de"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Hablar",
+                          "persistentUuid": "24e87b15-7885-4baa-b179-d837eda216c7"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Salir",
+                          "persistentUuid": "248b1adc-9ea7-4347-ba4d-c0c8745980ff"
+                        }
+                      ],
+                      "persistentUuid": "eaf725b7-121f-4fac-8f3d-d26ecd2efeb0"
+                    }
+                  ],
+                  "persistentUuid": "b9afe628-be26-4628-8b2e-2d6e6d5b3c98"
                 }
               ]
             },
@@ -38225,6 +39180,73 @@
                   "type": "number",
                   "value": 1,
                   "persistentUuid": "96172e1f-6420-42b2-bedd-b0af3dd900b1"
+                },
+                {
+                  "name": "Dialogo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Descripcion",
+                      "type": "string",
+                      "value": "Instala y mejora los módulos del Santuario.",
+                      "persistentUuid": "7da77c4d-4ca6-483d-b326-f373dac35bec"
+                    },
+                    {
+                      "name": "Saludo",
+                      "type": "string",
+                      "value": "Con material y créditos te amplío la base.",
+                      "persistentUuid": "23197391-0fb9-4ede-b25c-472324c5fd8c"
+                    },
+                    {
+                      "name": "Retrato",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "a4c6404c-295c-4ec8-8f4a-41c65006b424"
+                    },
+                    {
+                      "name": "Charla",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "El Taller abre la reparación y las armas.",
+                          "persistentUuid": "83b235c8-abf7-4523-a82b-b06064c7a5ea"
+                        },
+                        {
+                          "type": "string",
+                          "value": "El almacén crece con sus módulos.",
+                          "persistentUuid": "594459d7-7a7f-4682-85a7-c455e3410d37"
+                        }
+                      ],
+                      "persistentUuid": "ab05fdbf-4a56-4dc1-978d-13c963c778d3"
+                    },
+                    {
+                      "name": "Opciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Modulos",
+                          "persistentUuid": "325fb652-a7c5-448e-8eb1-016fdcd4c687"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Hablar",
+                          "persistentUuid": "d781ea2b-f050-4df4-94b4-6629919a86bd"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Salir",
+                          "persistentUuid": "4a4ce81d-5976-4e18-b359-e2c04a650f37"
+                        }
+                      ],
+                      "persistentUuid": "010c8be6-8d58-46ab-8079-20a66228843b"
+                    }
+                  ],
+                  "persistentUuid": "dc26476e-9f46-487f-8ac6-78f471991361"
                 }
               ]
             },
@@ -38898,6 +39920,88 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "name": "Dialogo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Descripcion",
+                      "type": "string",
+                      "value": "Mecánico y médico del Santuario: vende piezas y kits, y repara tu chasis.",
+                      "persistentUuid": "8c8d9891-c668-4a95-a9f5-243355a35303"
+                    },
+                    {
+                      "name": "Saludo",
+                      "type": "string",
+                      "value": "Vaya abolladuras traes. ¿Te echo un vistazo?",
+                      "persistentUuid": "53dd4dd6-6bde-4cbf-b95b-174d0c0b1555"
+                    },
+                    {
+                      "name": "Retrato",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "f91c7c7a-ea6d-4020-907c-aad1000e5581"
+                    },
+                    {
+                      "name": "Charla",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Extraer no te arregla: pasa por aquí.",
+                          "persistentUuid": "000a5837-9bc8-4c94-a58f-577e6e456e4e"
+                        },
+                        {
+                          "type": "string",
+                          "value": "El daño estructural baja tu máximo hasta que lo repare.",
+                          "persistentUuid": "2903db99-c3d3-4646-aa2d-78d5d3ae701e"
+                        }
+                      ],
+                      "persistentUuid": "70b9d253-98d6-4d13-88d0-1bbf10a0c5ff"
+                    },
+                    {
+                      "name": "Opciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Comprar",
+                          "persistentUuid": "3796f154-1806-458b-ba88-ca38afeefd73"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Vender",
+                          "persistentUuid": "043938f8-4c4e-4406-bbee-eb5a11ac6941"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Curarse",
+                          "persistentUuid": "29d77ee0-dc09-48ce-928a-c8b67189b12b"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Reparar",
+                          "persistentUuid": "de4b0eab-a784-40fb-91fc-b422ca286f84"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Hablar",
+                          "persistentUuid": "cf1b8822-9dc0-47cb-8169-b0709411888b"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Salir",
+                          "persistentUuid": "eb01061d-0018-4d51-b41a-61a2d253982f"
+                        }
+                      ],
+                      "persistentUuid": "960d7994-b5f0-4da2-8013-475909f8f7aa"
+                    }
+                  ],
+                  "persistentUuid": "e1516391-bef9-4e12-89dd-282f43dd9154"
                 }
               ]
             }
@@ -65165,6 +66269,7 @@
                 "        if (fi.imagen) { const s = runtimeScene.createObject(\"UI_Inv_Icono\"); s.setLayer(\"Interfaz\"); s.setZOrder(1001); s.setAnimationName(fi.imagen); s.setScale(Math.min(152 / s.getWidth(), 82 / s.getHeight())); s.setPosition(LP.x + 86 - s.getWidth() / 2, LP.fy + 55 - s.getHeight() / 2); U.objs.push(s); }",
                 "        else { const t = texto(fi.sinImagen || \"\", 0, 0, 12); t.setPosition(LP.x + 86 - t.getWidth() / 2, LP.fy + 55 - t.getHeight() / 2); }",
                 "        texto(fi.titulo, LP.x + 178, LP.fy + 12, 16);",
+                "        (fi.lado || []).forEach(function (l, j) { texto(l, LP.x + 178, LP.fy + 38 + j * 16, 13); }); // texto corto junto a la imagen (fase 64: saludo del NPC)",
                 "        fi.lineas.forEach(function (l, j) { const y = LP.fy + 112 + j * 18; if (y < LP.fy + LP.fh - 16) texto(l.length > 70 ? l.slice(0, 68) + \"...\" : l, LP.x + 6, y, 13); });",
                 "      }",
                 "      U.botones.forEach(function (k) { const t = texto(k.pagina ? (k.pagina < 0 ? \"<\" : \">\") : k.fila.boton, 0, 0, 14); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); });",
@@ -73132,9 +74237,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 8) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 9) {",
                 "    const C = game.lsComercio = {",
-                "      version: 8,",
+                "      version: 9,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -73296,6 +74401,30 @@
                 "        if (C.medicoPend) f.push({ id: \"cancelar\", titulo: T.CancelarTitulo, lineas: [\"\", \"\"], boton: T.Cancelar, ok: true, hacer: function () { C.medicoPend = null; return \"\"; } });",
                 "        return f;",
                 "      },",
+                "      // ---------- Dialogo de NPC (fase 64): Vendedores.<Id>.Dialogo + Config.NPC.Opciones; panel de lista \"npc\" (id = NPC) ----------",
+                "      npcResp: {}, npcN: {}, pedido: null,",
+                "      filasNPC: function (id) {",
+                "        const v = C.vendedor(id), D = (v && v.Dialogo) || {}, OP = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"NPC\").getChild(\"Opciones\").toJSObject();",
+                "        const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"NPC\").toJSObject(), PG = game.lsProgreso, MO = game.lsModulos;",
+                "        return (D.Opciones || []).map(function (o, i) {",
+                "          const op = typeof o === \"string\" ? { Id: o } : o, def = OP[op.Id] || {}, req = op.Requiere || [], ok = !!def.Accion && (!PG || PG.cumple(req));",
+                "          const falta = req.map(function (r) { return MO ? MO.nombreReq(r) : r; }).join(\", \");",
+                "          return { id: id + \"|\" + i, titulo: (T.Ayudas || {})[op.Id] || \"\", lineas: [ok || !req.length ? \"\" : T.Requiere + \": \" + falta, \"\"], boton: (T.Opciones || {})[op.Id] || op.Id, ok: ok,",
+                "            hacer: function () { return C.opcionNPC(id, op.Id); } };",
+                "        });",
+                "      },",
+                "      opcionNPC: function (id, opId) {",
+                "        const def = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"NPC\").getChild(\"Opciones\").toJSObject()[opId] || {}, v = C.vendedor(id);",
+                "        if (def.Accion === \"hablar\") { const ch = (v.Dialogo && v.Dialogo.Charla) || []; C.npcN[id] = ((C.npcN[id] === undefined ? -1 : C.npcN[id]) + 1) % Math.max(1, ch.length); C.npcResp[id] = ch[C.npcN[id]] || \"\"; return \"\"; }",
+                "        if (def.Accion === \"tienda\") C.pedido = { tienda: id };",
+                "        else if (def.Accion === \"panel\") C.pedido = { titulo: v.Nombre, menu: { tipo: def.Panel, id: def.Id || id, cat: def.Cat } };",
+                "        return \"@cerrar\"; // salir, o se cierra el dialogo y Sis_Comercio abre el servicio",
+                "      },",
+                "      fichaNPC: function (sel) {",
+                "        const id = String(sel).split(\"|\")[0], v = C.vendedor(id); if (!v) return null;",
+                "        const D = v.Dialogo || {}, parte = function (s, n) { const out = []; let l = \"\"; String(s || \"\").split(\" \").forEach(function (w) { if ((l + \" \" + w).trim().length > n) { out.push(l); l = w; } else l = (l + \" \" + w).trim(); }); if (l) out.push(l); return out; };",
+                "        return { titulo: v.Nombre, lado: parte(\"«\" + (C.npcResp[id] || D.Saludo || \"\") + \"»\", 40).slice(0, 4), lineas: parte(D.Descripcion, 66), imagen: D.Retrato || \"\", sinImagen: v.Nombre };",
+                "      },",
                 "      costeTexto: function (t) {",
                 "        const m = G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
                 "        return t.Precio + \" \" + m + Object.keys(t.Coste || {}).map(function (k) { return \" + \" + t.Coste[k] + \" \" + L.nombre(k); }).join(\"\");",
@@ -73324,6 +74453,16 @@
                 "      if (!v) { console.warn(\"[Comercio] Vendedor sin datos: \" + o.getVariables().get(\"Id\").getAsString()); return; }",
                 "      o.setColor(v.Color);",
                 "    });",
+                "  }",
+                "  const abrirTienda = function (id, v) {",
+                "    const stock = runtimeScene.getVariables().get(\"Tienda\").getChild(\"Stock\");",
+                "    stock.fromJSObject(C.stock(id));",
+                "    (runtimeScene.lsInvUI || (runtimeScene.lsInvUI = {})).pedir = { lista: stock, tipo: { w: v.Ancho, h: v.Alto }, titulo: v.Nombre, tienda: id };",
+                "  };",
+                "  if (C.pedido) { // opcion elegida en el dialogo del NPC (fase 64)",
+                "    const q = C.pedido; C.pedido = null;",
+                "    if (q.tienda) abrirTienda(q.tienda, C.vendedor(q.tienda));",
+                "    else (runtimeScene.lsInvUI || (runtimeScene.lsInvUI = {})).pedir = { lista: null, tipo: \"\", titulo: q.titulo, menu: q.menu };",
                 "  }",
                 "  const est = runtimeScene.getVariables().get(\"EstadosGame\");",
                 "  if (est.getChild(\"Pausa\").getAsNumber() === 1) return;",
@@ -73363,7 +74502,8 @@
                 "  const id = mejor.getVariables().get(\"Id\").getAsString(), v = C.vendedor(id);",
                 "  const ETQ = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"EtiquetaInteractuar\").getAsString();",
                 "  const TX = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Comercio\");",
-                "  P.proponer(\"Comerciar\", dmin, \"[color=#ffdd00][b]［\" + ETQ + \"］[/b][/color] [color=#00ccff]\" + TX.getChild(v.Misiones || v.Modulos ? \"Hablar\" : \"Comerciar\").getAsString() + \"[/color] \" + v.Nombre);",
+                "  P.proponer(\"Comerciar\", dmin, \"[color=#ffdd00][b]［\" + ETQ + \"］[/b][/color] [color=#00ccff]\" + TX.getChild(v.Dialogo || v.Misiones || v.Modulos ? \"Hablar\" : \"Comerciar\").getAsString() + \"[/color] \" + v.Nombre);",
+                "  if (pulsaF && v.Dialogo) { C.npcResp[id] = \"\"; UI.pedir = { lista: null, tipo: \"\", titulo: v.Nombre, menu: { tipo: \"npc\", id: id } }; return; } // dialogo comun (fase 64)",
                 "  if (g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === \"Comerciar\" && v.Modulos) { // Ingeniero: lista de modulos (ADR-032)",
                 "    if (game.lsModulos) UI.pedir = { lista: null, tipo: \"\", titulo: v.Nombre, menu: { tipo: \"modulos\", id: id } };",
                 "    return;",
@@ -73372,12 +74512,7 @@
                 "    if (game.lsMisiones) UI.pedir = { lista: null, tipo: \"\", titulo: v.Nombre, menu: { tipo: \"misiones\", id: id } }; // lista de encargos",
                 "    return;",
                 "  }",
-                "  if (g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === \"Comerciar\") {",
-                "    const stock = runtimeScene.getVariables().get(\"Tienda\").getChild(\"Stock\");",
-                "    stock.fromJSObject(C.stock(id));",
-                "    const U = runtimeScene.lsInvUI || (runtimeScene.lsInvUI = {});",
-                "    U.pedir = { lista: stock, tipo: { w: v.Ancho, h: v.Alto }, titulo: v.Nombre, tienda: id };",
-                "  }",
+                "  if (pulsaF) abrirTienda(id, v);",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",

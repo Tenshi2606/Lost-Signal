@@ -257,3 +257,13 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Guardar dañado, cerrar y cargar | Sigue la misma integridad; una partida vieja carga entera |
 | Partida nueva | Empiezas entero (no muerto) |
 | Médico (se abre desde el NPC en el bloque C) | Estado, parcial y completa con coste; primer clic = «Confirmar» + fila «Cancelar»; sin créditos no cobra ni cura |
+
+## Fase 64 (bloque C): diálogo de NPC
+| Prueba | Esperado |
+|---|---|
+| F junto a cada vendedor del Santuario | «Hablar con X»; se abre su diálogo: opciones a la izquierda, ficha abajo con nombre, saludo y descripción |
+| Hablar (varias veces) | La frase de la ficha cambia en orden |
+| Mecánico › Curarme / Reparar / Comprar | Abre el médico / la mesa en Reparación / la tienda; Esc cierra |
+| Encargado › Encargos; Ingeniero › Módulos | Abren sus listas de siempre |
+| Salir | Cierra |
+| Textos largos en la ficha | Si se cortan, anotarlo (bloque F) |

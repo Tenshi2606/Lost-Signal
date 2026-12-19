@@ -331,3 +331,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Muerte/abandono:** regla sin cambios (vuelves entero), ahora por datos: `Supervivencia.TrasMuerte`. Cerrar el juego a mitad cuenta como abandono y conserva la integridad de antes de salir.
 - **Carga:** partidas viejas y nuevas sin `Robot` = entero (`perfilDefecto`, lsInv v17). Cambio aditivo, sin subir `Perfil.Version`.
 - **Médico:** `lsComercio` v8 `salud/opcionMedico/curar/filasMedico`; precios `Config.Medico` (parcial 25 puntos, 1 crédito/punto, 2/estructural); dos pasos (Reparar → Confirmar/Cancelar); `pagar` antes de curar (sin dinero, nada cambia). Panel `medico` de la lista; lo abre el diálogo del NPC (bloque C).
+
+## Fase 64 — Diálogo común de NPC (bloque C, 19-dic-2026)
+
+- **Datos:** `Vendedores.<Id>.Dialogo {Descripcion, Saludo, Retrato, Charla[], Opciones[]}`; catálogo `Config.NPC.Opciones` (Comprar, Vender, Fabricar, Reparar, Curarse, Misiones, Entregar, Modulos, Hablar, Salir) con `Accion` tienda/panel/hablar/salir; textos `Textos.NPC` (+ inglés). Opciones con `Requiere` ("Modulo:Nivel" o mejora) salen cerradas con el motivo.
+- **Interfaz:** sin pantalla nueva: panel de lista `npc` (filas = opciones; ficha = nombre, saludo/respuesta junto al retrato y descripción). La ficha genérica gana `lado` (líneas junto a la imagen).
+- **Flujo:** F en el NPC → diálogo; una opción de servicio cierra el diálogo y deja `lsComercio.pedido`, que Sis_Comercio convierte en `lsInvUI.pedir` (tienda, médico, encargos, módulos, mesa en Reparación). Hablar = siguiente frase de `Charla`. Sin `Dialogo` el NPC se comporta como antes.
+- **Reparto actual:** Armero y Chatarrero (comprar/vender), Encargado (encargos), Ingeniero (módulos), Mecánico (comprar, vender, curarme, reparar). Médico = Mecánico (vende las curas); sin NPC nuevo.
+- `val/datos.py` comprueba opciones, paneles, textos y requisitos.

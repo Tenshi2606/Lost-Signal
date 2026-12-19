@@ -164,6 +164,18 @@ for k, v in D.get("Vendedores", {}).items():
             if not reqok(r): err(f"Vendedores.{k}: Requiere '{r}' no es una mejora")
         for m in (e.get("Coste") or {}):
             if m not in I: err(f"Vendedores.{k}: Coste '{m}' inexistente")
+# Dialogo de NPC (fase 64): opciones del catalogo Config.NPC.Opciones, con texto, panel existente y requisitos validos
+_OP = (D.get("Config", {}).get("NPC") or {}).get("Opciones") or {}; _TN = D.get("Textos", {}).get("NPC") or {}
+for k, op in _OP.items():
+    if op.get("Accion") not in ("tienda", "panel", "hablar", "salir"): err(f"Config.NPC.Opciones.{k}: Accion '{op.get('Accion')}' desconocida")
+    if op.get("Accion") == "panel" and op.get("Panel") not in (UIc.get("Paneles") or {}): err(f"Config.NPC.Opciones.{k}: Panel '{op.get('Panel')}' no esta en Config.UI.Paneles")
+    if k not in (_TN.get("Opciones") or {}): err(f"Textos.NPC.Opciones.{k}: falta")
+for k, v in D.get("Vendedores", {}).items():
+    for o in (v.get("Dialogo") or {}).get("Opciones") or []:
+        oid = o if isinstance(o, str) else o.get("Id")
+        if oid not in _OP: err(f"Vendedores.{k}.Dialogo: opcion '{oid}' no esta en Config.NPC.Opciones")
+        for r in ([] if isinstance(o, str) else o.get("Requiere") or []):
+            if not reqok(r): err(f"Vendedores.{k}.Dialogo: Requiere '{r}' no valido")
 # Expediciones (fase 60): el Santuario sale a Config.Expediciones.Salidas; el resto se alcanza por Ficha.Portales
 _MP = D.get("Mapas", {}); _sal = (D.get("Config", {}).get("Expediciones") or {}).get("Salidas") or []
 if not _sal: err("Config.Expediciones.Salidas: vacio (el Santuario no puede salir a ningun mapa)")
