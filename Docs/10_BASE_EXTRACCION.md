@@ -270,3 +270,8 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `DatosGame.Config.UI.Lista` {Ancho, Alto, Separacion, Fondo, Opacidad, Borde, FondoFila, BordeFila}: aspecto de las filas.
 - `DatosGame.Config.UI.Paneles.<tipo>` {Lib, Filas, Vacio}: de quién salen las filas de cada `menu.tipo` (fabricar, modulos, misiones, expediciones). Sis_Inventario ya no los nombra. Nuevo proveedor = librería con `Filas(id)` + entrada aquí + `lsInvUI.pedir = {menu:{tipo,id}}`.
 - No hecho: panel de estadísticas y pestañas dentro del panel.
+
+## Fase 55 (19-dic-2026): Santuario según el boceto
+- `Herramientas/santuario.py` (generador, con vista previa: `python3 Herramientas/santuario.py "TX Tileset Grass.png" Tilemaps.png vista.png`; resultado en `Docs/santuario_vista_fase55.png`) + `fases/fase55_santuario.py`. Base_Hub pasa de 40x28 a **48x48** tiles; solo cambia el mapa y la posición de lo existente (sin objetos nuevos ni borrados).
+- Lectura del boceto: recinto oval; **cinco salas redondas** alrededor de un vestíbulo (arriba-centro Expediciones: tele + Encargado; arriba-izq Almacén: cajas del alijo; arriba-der Comercio: Chatarrero y Armero; medio-izq Taller: Fabricador, Taller, Mecánico; medio-der Ingeniería: Ingeniero); pasillo central al sur; **plaza** grande (el jugador aparece aquí); muros que separan vestíbulo y plaza; entrada oeste con escalera (solo adorno, sin destino) y vegetación/rocas abajo a la derecha.
+- El reparto de salas es una interpretación: se cambia en `santuario.py` (SALAS, VENDEDORES, MESAS, CAJAS, TV) y se reaplica (ADR-021: rehacer pierde retoques a mano).

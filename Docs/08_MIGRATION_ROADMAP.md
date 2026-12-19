@@ -7,6 +7,7 @@
 ## Rediseño del Santuario (19-dic-2026; plan completo en `Docs/16`, ADR-030..035 en `Docs/07`, estado: propuesta hasta aprobación)
 Orden aprobado por el usuario: **S0 → S1 → S3 → S3b → S4 → S5 → S6 → S2 → S7.** Un PR por bloque; pruebas en tres niveles (estática = validadores, simulación = `sim.js`, GDevelop = `Docs/12`). Criterios y pruebas por bloque: `Docs/16` §F.
 - ☑ **S0** documentación: ADR-030..035, este roadmap, orden de arranque en `Docs/13`. Sin cambios de juego. Prerrequisito de S1: probar en GDevelop las fases 31–45 (tabla de abajo).
+- ☑ **Santuario nuevo** (fase 55): Base_Hub 48x48 según el boceto del usuario (cinco salas redondas, pasillo central, plaza); sin probar en GDevelop; reparto de salas = mi lectura del dibujo
 - ☑ **S7** panel de lista común por datos: `Config.UI` (fase 54; sin probar en GDevelop; falta panel de estadísticas y pestañas del panel)
 - ☑ **S2** rodar (Espacio), estado de combate y capa temporal de lsStats (fase 53, ADR-035; sin probar en GDevelop: colisión del rodar a 20 FPS pendiente)
 - ☑ **S6** índice de mapas generado + centro de expediciones (fase 52, ADR-034; sin probar en GDevelop; sin imagen ni «Preparar equipo»)

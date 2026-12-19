@@ -201,3 +201,12 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Abrir mesa, Ingeniero, encargos y expediciones | Se ven igual que antes, con su lista y sus botones |
 | Lista vacía (mesa sin recetas, sin encargos) | Texto de lista vacía |
 | Cambiar `Config.UI.Lista.Alto` en el editor | Las filas cambian de alto |
+
+## Fase 55: Santuario nuevo
+| Prueba | Esperado |
+|---|---|
+| Cargar el Santuario | Recinto oval; el jugador aparece en la plaza; sin pantalla negra ni tiles rotos |
+| Entrar en cada sala (puertas de ~4 tiles) | Se entra y se sale sin quedarse atascado |
+| Tele de mapas, vendedores, mesas y cajas | Cada uno en su sala y se pueden usar (F) |
+| Pasillo central y muros | Sin huecos por los que escapar del recinto |
+| Cámara y zoom | La cámara sigue al jugador; revisar los bordes del mapa |

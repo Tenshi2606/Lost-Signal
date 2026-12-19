@@ -20,7 +20,7 @@ def tm(m, n):
     i = next(i for i in m["instances"] if i["name"] == n)
     t = json.loads(next(s for s in i["stringProperties"] if s["name"] == "tilemap")["value"])
     return i["x"], i["y"], t
-COSAS = ("Player", "Portal", "Vendedor", "TV_MapaSelector", "Contenedor", "PuntoExtraccion", "EnemySpawner", "ItemRecolectable") + tuple(D["Enemigos"])
+COSAS = ("Player", "Portal", "Vendedor", "MesaTrabajo", "TV_MapaSelector", "Contenedor", "PuntoExtraccion", "EnemySpawner", "ItemRecolectable") + tuple(D["Enemigos"])
 for m in escenas:
     print("Mapa", m["name"])
     cx, cy, col = tm(m, "Colisiones"); sx, sy, su = tm(m, "Suelos"); ts = col["tileWidth"]
