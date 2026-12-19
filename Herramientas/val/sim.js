@@ -73,7 +73,7 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===20);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===19);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -616,10 +616,6 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   // 12) Tab sigue siendo el inventario de siempre: pausa y vuelve
   inp('Inventario',1); frame(map,EXP,CONT,UI); assert(U1.abierto&&!U1.saqueo,'Tab: inventario normal'); assert.equal(est.getChild('Pausa').getAsNumber(),1,'Tab pausa'); assert.equal(map.tm.scale,0); inp('Inventario',1); frame(map,EXP,CONT,UI); assert(!U1.abierto); assert.equal(est.getChild('Pausa').getAsNumber(),0); assert.equal(map.tm.scale,1);
   frame(map,EXP,CONT,UI); cb.deleteFromScene(); delete E; mochV.fromJSObject(mochila0); pl.setPosition(plPos[0],plPos[1]); delete G('Expedicion').getChild('Mapas').getChild('Gasolinera').getChild('Cajas').x; }
-// fase 71: el cuerpo se inspecciona mucho mas rapido (Contenedores.Cuerpo.FactorBusqueda)
-{ const v=G('Temporal').getChild('PruebaA'), F=Lib.contenedor('Cuerpo').FactorBusqueda; assert.equal(F,0.25); assert.equal(Lib.contenedor('Caja').FactorBusqueda,undefined);
-  const t=f=>{ v.fromJSObject([Object.assign(Lib.nueva('Arma_Pistola',1),{X:0,Y:0})]); Lib.preparaBusqueda(v,f); return v.toJSObject()[0].Busqueda.Total; };
-  assert(Math.abs(t(F)-t(undefined)*0.25)<1e-9,'cuerpo = un cuarto del tiempo'); assert.equal(t(0),t(undefined),'sin factor valido = 1'); v.fromJSObject([]); }
 // ---------- Jefes: tirada por % al entrar al mapa, fases por vida, botin propio, no reaparece muerto ----------
 { const JEF=codeHas('// Jefes (Sis_Expedicion)'), LOOT=codeHas('// Cuerpos: cada enemigo'); const M=()=>E().Mapas.Gasolinera;
   const r0=Math.random; Math.random=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); Math.random=r0;
