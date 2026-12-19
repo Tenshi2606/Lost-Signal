@@ -239,3 +239,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - El Ingeniero ya no vende `Mejora_*` (los objetos se conservan) y abre la lista de módulos (panel de lista del inventario, `Vendedores.Ingeniero.Modulos = 1`). Compra = créditos + material, sin descuento.
 - No incluido: instancias `ModuloSlot` (colocarlas en el editor), `Estacion`/`MisionesMax` (S5), imágenes. Límite: con una sola mejora antigua suelta, su nivel arrastra los inferiores (ver ADR-032).
 - Script `Herramientas/fases/fase49_modulos.py`. `val/datos.py` valida módulos (costes, `Requiere`, `Sustituye` único, efectos, cupos, stats). Sin probar en GDevelop (`Docs/12`).
+
+## Fase 50 (19-dic-2026, S5): pestañas del almacén, Taller y reparación de pago (ADR-031/033)
+- Alijo: pestañas **Todo + una por categoría** sobre la cuadrícula (con el contador `usado/cupo`). Tocar una resalta esa categoría (las demás se atenúan; el contenido y los cupos no cambian). `Config.Almacen.Desbloqueo` abre cada pestaña con su módulo (Armas ← Armería 1, Munición ← Depósito de munición 1, Medicina ← Depósito médico 1; Materiales y General siempre). Cerrada: aviso "Requiere: …". `lsInv` v14 (`catAbierta`).
+- Taller: módulo `Taller` (nivel 1: 250 + 2 Componentes) y `Mesas.Taller` (`Requiere`, `Reparar`). Sin el módulo la mesa sale bloqueada con el motivo. Munición 9 mm y Chaleco ligero pasan del Fabricador al Taller. Instancia `MesaTrabajo` Id `Taller` en Base_Hub (x 432, y 432 provisional).
+- Reparación de pago (D7): la lista del Taller añade una fila por chaleco dañado (equipado, mochila o alijo); precio `ceil(puntos que faltan × Config.Reparacion.CreditosPorPunto)` (0,3). Se quita la reparación automática y gratis de `salud.js` (cambio de balance). `lsComercio` v5.
+- No hecho: `Recetas.Categoria` y pestañas dentro de las mesas, estación Laboratorio, material en la reparación. Script `Herramientas/fases/fase50_almacen_taller.py`. Sin probar en GDevelop (`Docs/12`).

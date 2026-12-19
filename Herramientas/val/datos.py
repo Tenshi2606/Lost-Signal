@@ -40,6 +40,14 @@ for k, d in I.items():
     if d.get("Categoria") and d["Categoria"] not in ORD: err(f"Items.{k}: Categoria '{d['Categoria']}' no esta en Config.Almacen.Orden")
 for c in ORD:
     if ("Cat" + c) not in D["Textos"]["Inventario"]: err(f"Textos.Inventario.Cat{c}: falta")
+for c, r in (ALM.get("Desbloqueo") or {}).items():  # pestanas del almacen (solo vista): categoria -> "Modulo:Nivel"
+    if c not in ORD or c == "General": err(f"Config.Almacen.Desbloqueo.{c}: no es una categoria de Orden (General siempre abierta)")
+    if not reqok(r): err(f"Config.Almacen.Desbloqueo.{c}: '{r}' no es una mejora ni Modulo:Nivel valido")
+_ppp = D.get("Config", {}).get("Reparacion", {}).get("CreditosPorPunto")
+if not isinstance(_ppp, (int, float)) or _ppp <= 0: err("Config.Reparacion.CreditosPorPunto: falta o no es un numero > 0")
+for k, m in D.get("Mesas", {}).items():
+    for r in m.get("Requiere") or []:
+        if not reqok(r): err(f"Mesas.{k}: Requiere '{r}' no es una mejora ni Modulo:Nivel valido")
 for id_ in ALM.get("MigrarCajas", []):
     if not isinstance(id_, str) or not id_: err("Config.Almacen.MigrarCajas: ids de caja (texto)")
 if not D["Contenedores"].get("Almacen", {}).get("Almacen"): err("Contenedores.Almacen: falta el tipo terminal (Almacen = 1)")
