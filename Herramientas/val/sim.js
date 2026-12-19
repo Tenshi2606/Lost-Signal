@@ -1022,22 +1022,31 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   S.getChild('Aplicable').setNumber(1); S.getChild('VersionLeida').setNumber(3); run(codeMarked('// Perfil v3 por defecto'),hub); run(codeMarked('// Aplica Partida.Carga'),hub);
   assert.equal(G('Perfil').toJSObject().Mochila[0].Estado.Durabilidad,12,'mochila'); assert.equal(G('Perfil').toJSObject().Alijo[0].Estado.Durabilidad,7,'alijo');
   G('Perfil').fromJSObject(snap); S.getChild('Aplicable').setNumber(0); }
-// fase 52 (S6, ADR-034): centro de expediciones (panel de lista) y Partir
-{ let MEJ; const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), MA=hub.getGame().lsExpediciones, est=hub.svars.get('EstadosGame');
-  assert.equal(MA.version,1); MEJ=PF().getChild('Progreso').getChild('Mejoras'); MEJ.getChild('Mejora_AccesoMina').setNumber(0); PF().getChild('Santuario').getChild('Modulos').fromJSObject({});
+// fase 52 (S6, ADR-034) + fase 60 (B5): centro de expediciones por conexiones (Config.Expediciones.Salidas + portales), ficha y Partir
+{ let MEJ; const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), MA=hub.getGame().lsExpediciones, est=hub.svars.get('EstadosGame'), SAL=G('DatosGame').getChild('Config').getChild('Expediciones').getChild('Salidas');
+  assert.equal(MA.version,2); MEJ=PF().getChild('Progreso').getChild('Mejoras'); MEJ.getChild('Mejora_AccesoMina').setNumber(1); PF().getChild('Santuario').getChild('Modulos').fromJSObject({});
+  assert.deepEqual(MA.rutas(),{Gasolinera:{desde:''},Mina:{desde:'Gasolinera'}},'B5: la Mina se alcanza por el portal de la Gasolinera');
   let f=MA.filas(); assert.deepEqual(f.map(x=>x.id),['Gasolinera','Mina']);
-  const g0=f[0], m0=f[1]; assert(g0.ok && /Peligro 1\/3/.test(g0.titulo) && /Enemigos 18 +Cajas 12 +Salidas 2/.test(g0.lineas[1]),'ficha: '+g0.titulo+' | '+g0.lineas[1]);
-  assert(!m0.ok && !m0.hacer && /Requiere/.test(m0.lineas[1]) && /Bloqueado/.test(m0.boton),'Mina cerrada muestra lo que falta: '+m0.lineas[1]);
-  MEJ.getChild('Mejora_AccesoMina').setNumber(1); f=MA.filas(); assert(f[1].ok && /Peligro 2\/3/.test(f[1].titulo) && f[1].boton==='Partir','con la mejora se abre');
+  const g0=f[0], m0=f[1]; assert(g0.ok && /Peligro 1\/3/.test(g0.titulo) && /Enemigos 18 +Cajas 12 +Salidas 2/.test(g0.lineas[1]),'fila: '+g0.titulo+' | '+g0.lineas[1]);
+  assert(!m0.ok && !m0.hacer && m0.boton==='Por portal' && /Se llega desde Gasolinera/.test(m0.lineas[1]),'B5: la Mina no es destino directo aunque este abierta: '+m0.lineas[1]);
+  const fm=MA.ficha('Mina'); assert(/Mina +Peligro 2\/3/.test(fm.titulo) && fm.imagen==='' && fm.sinImagen,'ficha: titulo y marcador de imagen');
+  ['Se llega desde Gasolinera','Requiere: .*\\(cumplido\\)','Enemigos: .*Skorn bruto x3.*\\(\\+6 en zonas\\)','Jefe: Vastago Alfa 50%','Botin: ','Salidas: Pozo 8 s, Ascensor 12 s','Portales: Gasolinera'].forEach(r=>assert(fm.lineas.some(l=>new RegExp(r).test(l)),'ficha Mina: '+r+' | '+fm.lineas.join(' / ')));
+  assert(/Sales desde el Santuario/.test(MA.ficha('Gasolinera').lineas[0]));
+  // salida configurable por datos: si el Santuario saliera a la Mina, se respetaria su requisito
+  SAL.fromJSObject(['Mina']); MEJ.getChild('Mejora_AccesoMina').setNumber(0); f=MA.filas(); assert.deepEqual(f.map(x=>x.id),['Mina','Gasolinera']); assert(!f[0].ok && /Requiere/.test(f[0].lineas[1]) && /Bloqueado/.test(f[0].boton),'salida cerrada muestra lo que falta');
+  MEJ.getChild('Mejora_AccesoMina').setNumber(1); assert(MA.filas()[0].ok,'con la mejora se abre'); SAL.fromJSObject(['Gasolinera']);
   const pl=hub.getObjects('Player')[0], tv=hub.createObject('TV_MapaSelector'); tv.setPosition(pl.getX()+10,pl.getY());
   hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); assert(hub.lsInteraccion.props.some(x=>x.includes('Expediciones')),'prompt de la tele');
   inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI); inp('Interactuar',0);
   const U=hub.lsInvUI; assert(U.abierto && U.menu && U.menu.tipo==='expediciones','F abre el centro de expediciones');
-  const b=U.botones.find(x=>x.fila&&x.fila.id==='Mina'); assert(b && b.ok,'boton Partir de la Mina');
+  assert.equal(U.menu.sel,'Gasolinera','B5: elegida la primera'); assert(U.objs.some(o=>/^Gasolinera +Peligro/.test(o.text)),'ficha pintada');
+  const LPy=U.botones.find(x=>x.fila&&x.fila.id==='Mina'); hub.inputM.cx=LPy.x-200; hub.inputM.cy=LPy.y+5; hub.inputM.down=true; frame(hub,COM,UI);
+  assert.equal(U.menu.sel,'Mina','B5: clic en la fila la elige'); assert(U.objs.some(o=>/^Mina +Peligro 2/.test(o.text)) && U.objs.some(o=>/Vastago Alfa/.test(o.text)),'B5: la ficha cambia en el mismo fotograma'); assert(U.abierto,'elegir no parte');
+  hub.inputM.down=false; frame(hub,COM,UI);
+  const b=U.botones.find(x=>x.fila&&x.fila.id==='Gasolinera'); assert(b && b.ok,'boton Partir de la Gasolinera'); assert(!U.botones.find(x=>x.fila&&x.fila.id==='Mina').ok,'Mina sin Partir');
   hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); frame(hub,COM,UI);
   assert(!U.abierto,'Partir cierra el panel'); assert.equal(est.getChild('Pausa').getAsNumber(),0,'y quita la pausa');
-  assert.equal(G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').getAsString(),'Mapa_Mina'); assert.equal(hub.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').getAsNumber(),1); assert.equal(G('Partida').getChild('Actual').getChild('EscenaBase').getAsString(),'Base_Hub'); assert.equal(MA.partirA,'');
-  MEJ.getChild('Mejora_AccesoMina').setNumber(0); assert.equal(MA.filas()[1].hacer,null,'cerrado: sin accion');
+  assert.equal(G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').getAsString(),'Mapa_Gasolinera'); assert.equal(hub.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').getAsNumber(),1); assert.equal(G('Partida').getChild('Actual').getChild('EscenaBase').getAsString(),'Base_Hub'); assert.equal(MA.partirA,'');
   tv.deleteFromScene(); G('Perfil').fromJSObject(snap); hub.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').setNumber(0); }
 // fase 53 (S2, ADR-035): rodar, estado de combate y capa temporal de lsStats
 { const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'), STA2=codeMarked('// Estadisticas del jugador'), CMB=codeMarked('// Estado de combate (Sis_Enemigos'), COL2=codeMarked('// Enemigos colocados a mano');
@@ -1079,7 +1088,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Input').fromJSObject(snapI); mpv.get('Vida').getChild('Actual').setNumber(100); }
 // fase 54 (S7): el panel de lista es comun y sale de datos (Config.UI): un proveedor nuevo funciona sin tocar Sis_Inventario
 { const UIc=G('DatosGame').getChild('Config').getChild('UI'), COM=codeMarked('// Sis_Comercio'), gm=hub.getGame();
-  assert.deepEqual(Object.keys(UIc.getChild('Paneles').toJSObject()).sort(),['expediciones','fabricar','misiones','modulos']);
+  assert.deepEqual(Object.keys(UIc.getChild('Paneles').toJSObject()).sort(),['expediciones','fabricar','misiones','modulos']); assert.equal(UIc.getChild('Paneles').getChild('expediciones').getChild('Ficha').getAsString(),'ficha');
   let llamadas=0; gm.lsPrueba={ filas:(id)=>{ llamadas++; return [{id:'a'+id,titulo:'Fila de prueba',lineas:['uno','dos'],boton:'Pulsa',ok:true,hacer:()=>'hecho!'}]; } };
   UIc.getChild('Paneles').getChild('prueba').fromJSObject({Lib:'lsPrueba',Filas:'filas',Vacio:'Fabricar.Vacia'});
   hub.lsInvUI.pedir={lista:null,tipo:'',titulo:'Prueba',menu:{tipo:'prueba',id:'X'}}; frame(hub,COM,UI); frame(hub,COM,UI);
