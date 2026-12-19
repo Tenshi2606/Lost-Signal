@@ -361,3 +361,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Patrón único: `texto(s, x, y, tam, ancho, alto)` usa `setWrapping/setWrappingWidth` (Text de gdjs) y, si se pasa de `alto`, quita palabras del final y pone "...". `apila(lineas, ...)` coloca por altura real hasta `yMax`.
 - Usado en filas (deja 164 px al botón), botones (centrado, 2 líneas), ficha (título, junto a la imagen, líneas), ayuda inferior, lista vacía, nombre corto en la cuadrícula y ficha flotante (`Config.UI.Texto.AnchoTip` 320, alto adaptable).
 - Sin scroll: las listas ya paginan; la ficha corta con "...". HUD (barra, uso rápido, avisos) sin cambios.
+
+## Fase 68 (bloque G): movimiento
+
+- Revisado en conjunto: andar 160 gratis; correr x1,6 gratis fuera de combate y 20/s en combate (5 s); recupera 20/s tras 1,2 s, agotado hasta 25; agachado x0,5 y ruido 10, correr lo quita; rodar 470 px/s, coste 30 (3 seguidas), recuperación 0,8 s, sin invulnerabilidad, mismas colisiones (paso < 32 px a 20 FPS).
+- Contexto de enemigos: melee 30-36 px con 0,3 s de preparación; balas 260 px/s, radio 14.
+- Cambios: `Rodar.Duracion` 0,22 (85 → 103 px, saca del alcance melee en diagonal); `Config.Ruido.Rodar` 70 (antes rodar sonaba como andar o, agachado, como sigilo).
+- Sin cambiar: velocidades, costes y recuperación (ya cumplen las reglas; cambiarlos sin probar en el motor sería a ciegas).

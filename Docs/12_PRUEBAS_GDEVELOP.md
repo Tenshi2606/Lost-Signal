@@ -296,3 +296,14 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Ficha flotante de un objeto con descripción larga | Ancho fijo (320) y alto que crece; no sale de la ventana |
 | Inglés | Igual con los textos traducidos |
 | Comprobar que la fuente pinta «...», ««» y «»» | Si sale un cuadro, avisar |
+
+## Fase 68 (bloque G): movimiento
+| Prueba | Esperado |
+|---|---|
+| Andar / correr sin enemigos cerca | La energía no baja |
+| Correr con un enemigo persiguiendo | Baja 20/s (unos 5 s); al vaciarse no corres hasta recuperar 25 |
+| Rodar (Espacio) | ~3 celdas en 0,22 s, cuesta 30, espera 0,8 s; sin invulnerabilidad |
+| Rodar contra una pared o esquina | No la atraviesa ni se queda dentro |
+| Rodar junto a un Skorn que prepara el golpe | Sales de su alcance |
+| Rodar agachado cerca de un enemigo dormido | El medidor de ruido sube como al correr |
+| Agachado (C) | Más lento y silencioso; correr lo quita |
