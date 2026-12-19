@@ -5,6 +5,7 @@
 > Campos: **Sis**=sistema · **Hoy**=estado actual · **Prob**=problema · **Obj**=objetivo · **Trab**=trabajo · **Dep**=dependencias · **Ries**=riesgos · **Prio** (P0 crítica … P3) · **Dif** (S/M/L) · **Acep**=criterios de aceptación · **Pruebas**.
 
 ## Consolidación (19-dic-2026; plan aprobado en `Docs/17`, un PR por bloque; orden C → A → B → E → F → D → I → G → H; no se empieza un bloque sin validar el anterior)
+- Fase 73 (bloque B, PR): peso y carga (`lsInv.peso`, `lsStats.carga`, `Config.Peso`, `CargaMax`). Sin probar en GDevelop (`Docs/12`, tabla fase 73).
 - Fase 70 (bloque A, PR): búsqueda individual de botín, panel de saqueo sin pausa (`lsInv` v19, `Config.Saqueo.Revelar`). Sin probar en GDevelop (`Docs/12`, tabla fase 70).
 - Fase 69 (bloque C, PR): rodar gratis fuera de combate (`Rodar.CosteFuera` 0; `lsMovimiento.coste` usa `Expedicion.Combate.Activo`). Sin probar en GDevelop.
 

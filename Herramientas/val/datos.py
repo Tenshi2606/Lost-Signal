@@ -290,6 +290,20 @@ for c_, f_ in ((SQ.get("Revelar") or {}).get("Categoria") or {}).items():
 for k, d in I.items():
     if "TiempoBusqueda" in d and (not isinstance(d["TiempoBusqueda"], (int, float)) or d["TiempoBusqueda"] < 0): err(f"Items.{k}.TiempoBusqueda: numero >= 0")
 if "AyudaSaqueo" not in D["Textos"]["Inventario"]: err("Textos.Inventario.AyudaSaqueo: falta")
+PS = D.get("Config", {}).get("Peso", {}) # fase 73: peso y carga
+for k, v in (PS.get("PorTipo") or {}).items():
+    if not isinstance(v, (int, float)) or v < 0: err(f"Config.Peso.PorTipo.{k}: numero >= 0")
+for k, d in I.items():
+    if d.get("Tipo") not in (PS.get("PorTipo") or {}): err(f"Items.{k}: Tipo '{d.get('Tipo')}' sin Config.Peso.PorTipo")
+    if "Peso" in d and (not isinstance(d["Peso"], (int, float)) or d["Peso"] < 0): err(f"Items.{k}.Peso: numero >= 0")
+    if "CargaMax" in (d.get("Mod") or {}) and not isinstance(d["Mod"]["CargaMax"], (int, float)): err(f"Items.{k}.Mod.CargaMax: numero")
+_cv = PS.get("Curva") or []
+if not _cv: err("Config.Peso.Curva: falta")
+for i_, c_ in enumerate(_cv):
+    if not isinstance(c_.get("Carga"), (int, float)) or not isinstance(c_.get("Mult"), (int, float)) or not 0 < c_["Mult"] <= 1: err(f"Config.Peso.Curva[{i_}]: Carga numero y Mult en (0, 1]")
+    if i_ and (c_.get("Carga", 0) <= _cv[i_ - 1].get("Carga", 0) or c_.get("Mult", 1) > _cv[i_ - 1].get("Mult", 1)): err(f"Config.Peso.Curva[{i_}]: Carga creciente y Mult que no sube")
+if _cv and _cv[-1].get("Mult", 0) < 0.25: err("Config.Peso.Curva: el ultimo Mult (minimo) no baja de 0,25: nunca inmoviliza")
+if not isinstance(D.get("Config", {}).get("Jugador", {}).get("Base", {}).get("CargaMax"), (int, float)): err("Config.Jugador.Base.CargaMax: falta")
 for k, v in D.get("Vendedores", {}).items():
     if v.get("Modulos") and not MODS: err(f"Vendedores.{k}: Modulos = 1 pero no hay DatosGame.Modulos")
 for k, d in I.items():

@@ -73,7 +73,7 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===19);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===20);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -618,6 +618,30 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   // 12) Tab sigue siendo el inventario de siempre: pausa y vuelve
   inp('Inventario',1); frame(map,EXP,CONT,UI); assert(U1.abierto&&!U1.saqueo,'Tab: inventario normal'); assert.equal(est.getChild('Pausa').getAsNumber(),1,'Tab pausa'); assert.equal(map.tm.scale,0); inp('Inventario',1); frame(map,EXP,CONT,UI); assert(!U1.abierto); assert.equal(est.getChild('Pausa').getAsNumber(),0); assert.equal(map.tm.scale,1);
   frame(map,EXP,CONT,UI); cb.deleteFromScene(); delete E; mochV.fromJSObject(mochila0); BQ.setNumber(bq0); pl.setPosition(plPos[0],plPos[1]); delete G('Expedicion').getChild('Mapas').getChild('Gasolinera').getChild('Cajas').x; }
+// ---------- Bloque B (fase 73): peso y carga (el peso solo penaliza; nunca inmoviliza) ----------
+{ const STA=SALSTA(), MOV=codeMarked('// Movimiento (Sis_Jugador_Control'), PM=G('Perfil').getChild('Mochila'), PE=G('Perfil').getChild('Equipo'), m0=PM.toJSObject(), e0=PE.toJSObject(), XM=G('Expedicion').getChild('Mochila'), XE=G('Expedicion').getChild('Equipo'), xm0=XM.toJSObject(), xe0=XE.toJSObject(), CB=G('DatosGame').getChild('Config').getChild('Combate');
+  const pl=hub.getObjects('Player')[0], pv=pl.getVariables(), M=pv.get('Movimiento'), SP=pv.get('Sprint'), near=(a,b,m)=>assert(Math.abs(a-b)<1e-9,(m||'')+' '+a+' != '+b);
+  Object.keys(e0).forEach(k=>PE.getChild(k).fromJSObject(Lib.vacio())); PM.fromJSObject([]); run(STA,hub); const St=hub.getGame().lsStats;
+  // peso por objeto: Peso > 0 manda; si no, el de su tipo; x cantidad; + accesorios montados
+  near(Lib.pesoDe(Lib.nueva('Municion_9mm',60)),1.2,'municion x60'); near(Lib.pesoDe(Lib.nueva('ChalecoPesado',1)),9,'Peso propio'); near(Lib.pesoDe(Lib.nueva('Arma_SKD9',1)),3,'por tipo (arma)'); near(Lib.pesoDe(Lib.nueva('NucleoLigero',1)),0.5,'Peso 0 = el de su tipo'); near(Lib.pesoDe(Lib.nueva('Chatarra',20)),3);
+  near(Lib.pesoDe({ItemId:'Arma_Pistola',Cantidad:1,Estado:{Piezas:{Mira:{ItemId:'MiraHolo',Cantidad:1},Vacia:{ItemId:''}}}}),1.3,'arma + accesorio'); assert.equal(Lib.pesoDe(Lib.vacio()),0);
+  // peso total = mochila + equipo (con la propia mochila); el alijo no pesa
+  PM.fromJSObject([Object.assign(Lib.nueva('Municion_9mm',60),{X:0,Y:0}),Object.assign(Lib.nueva('ChalecoPesado',1),{X:1,Y:0})]); PE.getChild('Mochila').fromJSObject(Lib.nueva('MochilaGrande',1)); const AL=G('Perfil').getChild('Alijo'), a0=AL.toJSObject(); AL.fromJSObject([Object.assign(Lib.nueva('ChalecoPesado',1),{X:0,Y:0,Seccion:'General'})]);
+  near(Lib.peso(G('Perfil')),11.2,'1,2 + 9 + mochila 1'); AL.fromJSObject(a0);
+  // CargaMax = 30 base + Mod.CargaMax de la mochila (+10) y de las piezas (ServosCarga +10)
+  let K=St.carga(G('Perfil')); near(K.max,40,'30 + mochila grande'); near(K.mult,1); PE.getChild('Torso').fromJSObject(Lib.nueva('ServosCarga',1)); K=St.carga(G('Perfil')); near(K.max,50,'+ ServosCarga'); PE.getChild('Torso').fromJSObject(Lib.vacio());
+  assert(Rb0=hub.getGame().lsRobot.resumen(Lib.def('MochilaGrande')).some(l=>/Carga max\. \+10 kg/.test(l)),'la ficha dice la carga');
+  // curva: x1 hasta 75 %, 0,85 al 100 %, 0,6 al 150 %, minimo 0,5 al 200 % o mas; nunca inmoviliza
+  const peso0=Lib.peso, pct=(x,max)=>{ Lib.peso=()=>x*40; const r=St.carga(G('Perfil')); return r; };
+  [[0,1],[0.5,1],[0.75,1],[0.875,0.925],[1,0.85],[1.25,0.725],[1.5,0.6],[2,0.5],[5,0.5],[1e9,0.5]].forEach(([c,mu])=>near(pct(c).mult,mu,'curva '+c));
+  // efecto una sola vez: velocidad x mult; correr (en combate) gasta 1/mult; rodar en combate cuesta 1/mult
+  Lib.peso=()=>60; run(STA,hub); near(M.getChild('VelocidadActual').getAsNumber(),160*0.6,'150 %: velocidad x0,6'); assert(M.getChild('VelocidadActual').getAsNumber()>0);
+  hub.lsExpedicion=true; const CBa=G('Expedicion').getChild('Combate').getChild('Activo'), cba0=CBa.getAsNumber(); CBa.setNumber(1); G('Expedicion').getChild('Mochila').fromJSObject([]); Object.keys(e0).forEach(k=>G('Expedicion').getChild('Equipo').getChild(k).fromJSObject(Lib.vacio())); G('Expedicion').getChild('Equipo').getChild('Mochila').fromJSObject(Lib.nueva('MochilaGrande',1)); Lib.peso=()=>60; run(STA,hub);
+  near(SP.getChild('StaminaDrenaje').getAsNumber(),CB.getChild('CosteCorrerCombate').getAsNumber()/0.6,'drenaje x 1/mult'); run(MOV,hub); const LM=hub.getGame().lsMovimiento; near(LM.coste(hub,LM.cfg()),30/0.6,'rodar en combate / mult');
+  CBa.setNumber(0); near(LM.coste(hub,LM.cfg()),0,'fuera de combate sigue gratis'); CBa.setNumber(cba0); hub.lsExpedicion=false;
+  Lib.peso=peso0; XM.fromJSObject(xm0); XE.fromJSObject(xe0); PM.fromJSObject(m0); Object.keys(e0).forEach(k=>PE.getChild(k).fromJSObject(e0[k])); run(STA,hub); near(M.getChild('VelocidadActual').getAsNumber()>0?1:0,1);
+  // inventario: barra + "Carga x / y kg" bajo la mochila y peso en la ficha
+  inp('Inventario',1); frame(map,EXP,CONT,UI); assert(map.lsInvUI.abierto,'abre el inventario'); frame(map,UI); assert(map.getObjects('UI_Inv_Texto').some(o=>/^Carga [\d.]+ \/ \d+ kg$/.test(o.text)),'texto de carga'); inp('Inventario',1); frame(map,EXP,CONT,UI); assert(!map.lsInvUI.abierto); }
 // ---------- Jefes: tirada por % al entrar al mapa, fases por vida, botin propio, no reaparece muerto ----------
 { const JEF=codeHas('// Jefes (Sis_Expedicion)'), LOOT=codeHas('// Cuerpos: cada enemigo'); const M=()=>E().Mapas.Gasolinera;
   const r0=Math.random; Math.random=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); Math.random=r0;
@@ -816,7 +840,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 27: equipo (4 piezas + 3 complementos + mochila): huecos, modificadores, estados, armas, inventario y carga segura
 { const SAL=SALSTA(), SUP=codeMarked('// Supervivencia en expedicion'), CAR=codeMarked('// Aplica Partida.Carga'); run(SAL,map); const Rb=map.getGame().lsRobot;
   const near=(a,b,m)=>assert(Math.abs(a-b)<1e-9,(m||'')+' '+a+' != '+b);
-  assert.equal(Rb.version,5); const H=Lib.huecos(), d=id=>Lib.def(id);
+  assert.equal(Rb.version,6); const H=Lib.huecos(), d=id=>Lib.def(id);
   assert.deepEqual(Object.keys(H).filter(k=>H[k].Acepta==='pieza'),['Cabeza','Piernas','Torso','Brazos'].sort((a,b)=>Object.keys(H).indexOf(a)-Object.keys(H).indexOf(b)),'4 piezas');
   assert.deepEqual(Object.keys(H).filter(k=>H[k].Acepta==='complemento'),['Acc1','Acc2','Acc3'],'3 complementos'); assert(H.Mochila&&H.Mochila.Acepta==='mochila','mochila aparte');
   assert(Lib.encaja(d('BrazosReforzados'),'Brazos')&&!Lib.encaja(d('BrazosReforzados'),'Torso'),'brazos solo en Brazos');
@@ -1042,7 +1066,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 46 (S1, ADR-030): lsStats reproduce EXACTAMENTE los valores y la velocidad de antes; capas, resumen y proveedores sin ciclos
 { const STA=SALSTA(), pv=hub.getObjects('Player')[0].getVariables(), PE=G('Perfil').getChild('Equipo'), snap=PE.toJSObject(), M=pv.get('Movimiento'), SP=pv.get('Sprint');
   const poner=(k,id)=>PE.getChild(k).fromJSObject(id?Lib.nueva(id,1):Lib.vacio()); let n=0;
-  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,5); assert.equal(St.version,3);
+  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,6); assert.equal(St.version,4);
   // valores de Config.Jugador.Base = los que tenia el Player antes de S1
   assert.deepEqual([M.getChild('VelocidadBase').getAsNumber(),M.getChild('MultiplicadorSigilo').getAsNumber(),SP.getChild('MultiplicadorSprint').getAsNumber(),SP.getChild('StaminaMaxima').getAsNumber(),SP.getChild('StaminaDrenaje').getAsNumber(),SP.getChild('StaminaRegen').getAsNumber(),SP.getChild('RegenDelay').getAsNumber(),SP.getChild('UmbralRecuperacion').getAsNumber()],[160,0.5,1.6,100,0,20,1.2,25],'S1 conserva los valores (B4: correr fuera de combate no gasta: drenaje 0)');
   ['','ChalecoLigero','ChalecoEstandar','ChalecoPesado','ChasisReforzado'].forEach(t=>['','NucleoLigero'].forEach(a=>['','DisipadorImpacto'].forEach(c=>{
@@ -1150,7 +1174,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 53 (S2, ADR-035): rodar, estado de combate y capa temporal de lsStats
 { const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'), STA2=codeMarked('// Estadisticas del jugador'), CMB=codeMarked('// Estado de combate (Sis_Enemigos'), COL2=codeMarked('// Enemigos colocados a mano');
   const gm=hub.getGame(), pl=hub.getObjects('Player')[0], pv=pl.getVariables(), R=k=>pv.get('Rodar').getChild(k), I=k=>G('Input').getChild(k), M=k=>pv.get('Movimiento').getChild(k), ST=pv.get('Sprint').getChild('StaminaActual'), est2=hub.svars.get('EstadosGame');
-  const snapI=G('Input').toJSObject(); run(MOV,hub); const LM=gm.lsMovimiento; assert.equal(LM.version,2);
+  const snapI=G('Input').toJSObject(); run(MOV,hub); const LM=gm.lsMovimiento; assert.equal(LM.version,3);
   const CFG=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar'); assert.deepEqual(['Velocidad','Duracion','Coste','Recuperacion','Inmune','CosteFuera'].map(k=>CFG.getChild(k).getAsNumber()),[470,0.22,30,0.8,0,0],'G (fase 68): rodar ~103 px, sin invulnerabilidad'); assert(CFG.getChild('Velocidad').getAsNumber()<=600);
   const reset=()=>{ ['Disparo','Recargar','Arma1','Arma2','Interactuar','InteractuarMantener','Curar','Rapido','Correr','Sigilo','Rodar','Derecha','Izquierda','Arriba','Abajo'].forEach(k=>inp(k,0)); R('Activo').setNumber(0); R('Tiempo').setNumber(0); R('Recuperacion').setNumber(0); ST.setNumber(100); est2.getChild('Muerte').setNumber(0); est2.getChild('Pausa').setNumber(0); pv.get('Curacion').getChild('Usando').setNumber(0); pv.get('Estado').getChild('Actual').setNumber(0); };
   // fase 69: fuera de combate (y en el Santuario) rodar es gratis; en combate cuesta Coste

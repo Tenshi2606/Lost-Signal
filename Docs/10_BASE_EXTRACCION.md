@@ -391,3 +391,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 - Petición: la lupa antigua (cuenta atrás en el mundo antes de ver el botín) se queda, pero rápida; la búsqueda por objeto de la fase 70 no cambia.
 - Cambio: en un mapa, F sobre una caja/cuerpo sin abrir hace la lupa (código de antes de la fase 70: `lsBusqueda`, `Progreso`, se corta al moverte/disparar/recibir daño) y al acabar abre el panel de saqueo. Caja ya abierta (`Buscado` = 1) = panel al momento. `Contenedores.<Tipo>.Busqueda`: Caja 2,5→0,6, CajaArmas 4→1, CajaRica 6→1,5, Cuerpo 3→0,5. `lsInv.contenedor` vuelve a devolver `Busqueda`. Santuario sin lupa. Script `Herramientas/fases/fase72_lupa_rapida.py`; se revirtió la fase 71 (`FactorBusqueda`). Sin probar en GDevelop.
+
+## Fase 73 (bloque B de la consolidación): peso y carga
+
+- Problema: `Peso` era un campo reservado sin efecto; sin peso máximo ni indicador.
+- Cambio (el peso solo penaliza; la cuadrícula sigue siendo el límite duro; nunca inmoviliza): `lsInv.pesoDe/peso(raiz)` (mochila + equipo × cantidad + accesorios; alijo no pesa; `Items.<Id>.Peso` > 0 o `Config.Peso.PorTipo`). `CargaMax` = atributo base 30 de `lsStats` (suman `Mod.CargaMax` de mochila/piezas/complementos y `Efectos.Stat` de módulos). `lsStats.carga(raiz)` = {peso, max, pct, mult} con `Config.Peso.Curva` (x1 hasta 75 %, 0,85 al 100 %, 0,6 al 150 %, mínimo 0,5 al 200 %; mínimo duro 0,1 en código). El mult se aplica una vez en la capa temporal: `VelocidadAndar` × mult, `EnergiaDrenaje` ÷ mult; `lsMovimiento.coste` (rodar en combate) ÷ mult. `lsRobot` v6: `Mod.CargaMax` (incluye el hueco Mochila). Peso mostrado en la ficha de cada objeto y barra + «Carga x / y kg» bajo la mochila.
+- Datos de ejemplo (balance mío, editable): pesos por tipo, chalecos 3/5/9 kg, pistola 1 kg; mochila mediana +5, grande +10, `ServosCarga` +10.
+- No hecho: indicador de carga en el HUD de juego (solo en el inventario); la munición cargada en el arma no pesa.
+- Sin probar en GDevelop: tabla fase 73 de `Docs/12`.

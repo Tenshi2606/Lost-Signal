@@ -23,6 +23,7 @@ Base revisada: `main` en e1a2d82 (fase 68). Leyenda: **[H]** hecho comprobado en
 - Riesgo técnico: Sis_Inventario asume pausa (escala de tiempo 0, `EstadosGame.Pausa`, cámara). Hay que separar «panel de saqueo» de «inventario con pausa» sin romper Tab ni las tiendas.
 
 ### B — Peso y carga
+- **Estado (fase 73):** implementado y probado solo por simulación; pendiente de GDevelop (`Docs/12`, tabla fase 73). Sin HUD en juego (ver `Docs/10`).
 - [H] `Items.<Id>.Peso` existe en 5 objetos y está marcado «reservado sin efecto». No hay peso máximo ni indicador.
 - [H] `lsStats` ya agrega capas (equipo, módulos, temporal). Es el sitio único para `CargaMax`.
 - Propuesta: `Peso` por objeto con valor por defecto por Tipo (`Config.Peso.PorTipo`); `lsInv.peso(raiz)` = mochila + equipo × cantidad. `CargaMax` = atributo de `lsStats` (Base 30; mochilas/complementos/módulos lo suben con `Mod`/`Efectos`). Curva por puntos en datos (`Config.Peso.Curva`: p. ej. 0–75 % sin efecto, 100 % → x0,85 andar, 150 % → x0,6, mínimo x0,5) que multiplica **una vez** VelocidadAndar y EnergiaDrenaje desde la capa temporal de lsStats; el coste de rodar en combate se multiplica en `lsMovimiento.coste`. Recoger por encima del máximo: **se permite** (la cuadrícula es el límite duro; el peso solo penaliza). HUD «18.5 / 30 kg» con barra y color.

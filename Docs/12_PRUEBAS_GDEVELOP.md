@@ -339,3 +339,21 @@ Probar en expedición (Gasolinera) con una caja de varios objetos. «Esperado» 
 | 17 | Terminar la expedición (extraer o morir) y volver a salir | Cajas nuevas; nada de la run anterior |
 | 18 | Tocar el ruido con el panel buscando | Sube el medidor como «buscar» (`Config.Ruido.Buscar`) |
 | 19 | Táctil: con el panel abierto | No se puede mover con el joystick: cerrar con el botón de inventario (limitación conocida) |
+
+## Fase 73 (bloque B): peso y carga
+Nada de esto se ha visto aún en el motor.
+
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Tab en el Santuario con el kit inicial | Bajo la mochila: barra verde y «Carga ~1,7 / 30 kg» (más si llevas mochila: +5 / +10) |
+| 2 | Pasar el ratón por varios objetos | La ficha dice su peso en kg (munición × cantidad) |
+| 3 | Llenar la mochila de chalecos pesados hasta pasar el 75 % | La barra se pone ámbar; la velocidad sigue igual |
+| 4 | Pasar el 100 % de la carga | Barra roja; andar baja a ~85 %; sigue permitido recoger más |
+| 5 | Llegar al 150 % o más | Andar ~60 % (mínimo 50 %); nunca se queda quieto |
+| 6 | Correr con mucho peso (en combate) | Gasta más energía que sin peso |
+| 7 | Rodar en combate con peso | Cuesta más de 30; fuera de combate sigue gratis |
+| 8 | Equipar `ServosCarga`, mochila mediana/grande | El máximo sube (+10 / +5 / +10) y la barra baja |
+| 9 | Meter y sacar un arma con accesorios | El peso sube con sus accesorios |
+| 10 | Dejar cosas en el alijo | No cuenta para la carga |
+| 11 | Cambiar de mapa por portal y volver | La carga se calcula igual desde la expedición |
+| 12 | Tiendas, alijo, cajas y Tab | Se abren y funcionan igual que antes |
