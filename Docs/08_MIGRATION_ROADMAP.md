@@ -4,7 +4,7 @@
 > Decisiones en `07` (ADR-017 a ADR-023, aceptadas el 14-dic-2026). Una etapa = una o varias sesiones pequeñas y verificables; no mezclar refactor, funcionalidad y balance (CLAUDE.md §3.6).
 > Campos: **Sis**=sistema · **Hoy**=estado actual · **Prob**=problema · **Obj**=objetivo · **Trab**=trabajo · **Dep**=dependencias · **Ries**=riesgos · **Prio** (P0 crítica … P3) · **Dif** (S/M/L) · **Acep**=criterios de aceptación · **Pruebas**.
 
-## Consolidación (19-dic-2026; plan en el hilo, un PR por bloque)
+## Consolidación (19-dic-2026; plan aprobado en `Docs/17`, un PR por bloque; orden C → A → B → E → F → D → I → G → H; no se empieza un bloque sin validar el anterior)
 - Fase 69 (bloque C, PR): rodar gratis fuera de combate (`Rodar.CosteFuera` 0; `lsMovimiento.coste` usa `Expedicion.Combate.Activo`). Sin probar en GDevelop.
 
 ## Supervivencia, interacción y saqueo (19-dic-2026; un PR por bloque, ver `Docs/10`)
