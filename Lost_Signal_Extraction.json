@@ -22256,6 +22256,30 @@
                               "type": "string",
                               "value": "Goes in the {cat} section",
                               "persistentUuid": "b0c99715-628b-4d30-a5b3-eb4d50cb76a5"
+                            },
+                            {
+                              "name": "Botin",
+                              "type": "string",
+                              "value": "Loot this expedition: {n} items · value ~{v} {moneda}",
+                              "persistentUuid": "a1a77ebf-4c09-4e0c-8bbb-6c3593d8262a"
+                            },
+                            {
+                              "name": "BotinSinValor",
+                              "type": "string",
+                              "value": " (+{k} unpriced)",
+                              "persistentUuid": "83d0d1a4-badb-4f06-ac01-31b97deceb2c"
+                            },
+                            {
+                              "name": "UltimaExtraido",
+                              "type": "string",
+                              "value": "Last expedition: extracted with {n} loot items (~{v} {moneda})",
+                              "persistentUuid": "1ba3f1e0-cb9e-4675-97ff-5ae17d62458c"
+                            },
+                            {
+                              "name": "UltimaPerdida",
+                              "type": "string",
+                              "value": "Last expedition: you lost {n} loot items",
+                              "persistentUuid": "b6b799e1-95cc-4819-b6be-a8c443017995"
                             }
                           ]
                         },
@@ -36009,6 +36033,30 @@
                   "type": "string",
                   "value": "Va en la seccion {cat}",
                   "persistentUuid": "b807d889-9d6c-43b5-b926-e43003f47faf"
+                },
+                {
+                  "name": "Botin",
+                  "type": "string",
+                  "value": "Botín de esta expedición: {n} objetos · valor ~{v} {moneda}",
+                  "persistentUuid": "9fb437c1-5cc9-4146-a2c6-79689e0966fc"
+                },
+                {
+                  "name": "BotinSinValor",
+                  "type": "string",
+                  "value": " (+{k} sin precio)",
+                  "persistentUuid": "cee04751-2343-4231-9e4f-af1abc99e338"
+                },
+                {
+                  "name": "UltimaExtraido",
+                  "type": "string",
+                  "value": "Última expedición: extraído con {n} objetos de botín (~{v} {moneda})",
+                  "persistentUuid": "a8725f6c-1997-49b3-bb78-b7d54377de2b"
+                },
+                {
+                  "name": "UltimaPerdida",
+                  "type": "string",
+                  "value": "Última expedición: perdiste {n} objetos de botín",
+                  "persistentUuid": "bddababb-b177-4b9a-b745-bc6f404d1933"
                 }
               ]
             },
@@ -40834,6 +40882,18 @@
               "persistentUuid": "b01634c0-925e-4ced-afac-5d33aa625acc",
               "type": "number",
               "value": 0
+            },
+            {
+              "name": "Botin",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "fb5063a7-f47d-453c-a298-6c27eadcb60c"
+            },
+            {
+              "name": "BotinValor",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "8ca90aaf-d2bb-4797-a9a7-0de6a49251b5"
             }
           ]
         },
@@ -40916,6 +40976,54 @@
           "folded": true,
           "children": [],
           "persistentUuid": "c4ef1cee-b2ca-4550-9019-1d6da0a7dd6c"
+        },
+        {
+          "name": "Botin",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Objetos",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "bea16d33-f950-4801-9f6d-a2603a7f3ad0"
+            },
+            {
+              "name": "Valor",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "393f34e3-8ee8-4fa0-ad4f-62487321d8c7"
+            },
+            {
+              "name": "SinValor",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "a1a0faa4-ccd9-41dc-a425-0d381ced0a30"
+            }
+          ],
+          "persistentUuid": "01fdead8-6da6-4578-ab45-dcd2018f9849"
+        },
+        {
+          "name": "BotinBase",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Pilas",
+              "type": "structure",
+              "folded": true,
+              "children": [],
+              "persistentUuid": "9ab436c8-7a46-46a6-936b-49654764dba5"
+            },
+            {
+              "name": "Unicos",
+              "type": "structure",
+              "folded": true,
+              "children": [],
+              "persistentUuid": "d80a7221-082b-4777-b913-ca009f1050ef"
+            }
+          ],
+          "persistentUuid": "cb76a8bf-94aa-4778-9c78-2c7e57677059"
         }
       ]
     }
@@ -64078,7 +64186,8 @@
                 "  let visibles = lista ? lista.slice(U.pag * LP.n, U.pag * LP.n + LP.n) : [];",
                 "  const creditos = perfil.getChild(\"Creditos\").getAsNumber(), moneda = g.get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
                 "  const firma = (robot ? JSON.stringify([robot.r, robot.a && Math.round(robot.a.dur)]) : \"\") + \"|\" + creditos + \"|\" + (armaSel ? armaSel.uid + JSON.stringify((armaSel.Estado && armaSel.Estado.Piezas) || {}) : \"\") + \"|\" + (filas ? (U.pag || 0) + JSON.stringify(visibles.map(function (f) { return [f.titulo, f.lineas, f.boton, f.ok]; })) : \"\"); // se redibujan los textos si cambia el estado (p. ej. al poner una pieza)",
-                "  if (firma !== U.firma) { U.firma = firma; U.sucio = true; }",
+                "  const BT = g.get(\"Expedicion\").getChild(enExp ? \"Botin\" : \"Resultado\").toJSObject(); // botin de la run (fase 61); en el Santuario, el de la ultima",
+                "  if (firma + JSON.stringify(BT) !== U.firma) { U.firma = firma + JSON.stringify(BT); U.sucio = true; }",
                 "  const items = function (p) {",
                 "    if (p.slot) { const e = p.v.toJSObject(); return e && e.ItemId ? [{ e: e, x: p.x, y: p.y, w: p.w * C, h: p.h * C }] : []; }",
                 "    const lista = p.v.toJSObject();",
@@ -64391,6 +64500,9 @@
                 "    }",
                 "    texto(U.menu ? TF.getChild(\"Ayuda\").getAsString() : U.tienda ? tc(\"Ayuda\") : tx(\"Ayuda\"), ox + 40, oy + H - 44, 13);",
                 "    if (!enExp) texto(tc(\"Creditos\") + \" \" + creditos + \" \" + moneda, ox + 40, oy + 20, 18);",
+                "    const rep = function (s, n, v) { return s.replace(\"{n}\", n).replace(\"{v}\", Math.round(v)).replace(\"{moneda}\", moneda); };",
+                "    if (enExp) texto(rep(tx(\"Botin\"), BT.Objetos, BT.Valor) + (BT.SinValor ? tx(\"BotinSinValor\").replace(\"{k}\", BT.SinValor) : \"\"), ox + 40, oy + 20, 16);",
+                "    else if (BT.Tipo && BT.Botin > 0) texto(rep(tx(BT.Tipo === \"Extraido\" ? \"UltimaExtraido\" : \"UltimaPerdida\"), BT.Botin, BT.BotinValor), ox + 300, oy + 24, 13);",
                 "    U.tip = texto(\"\", 0, 0, 13); U.tip.setZOrder(1010);",
                 "    U.dragObjs = [];",
                 "    if (U.drag) {",
@@ -64479,6 +64591,23 @@
                 "  const slots = player.getVariables().get(\"Armas\").getChild(\"Slots\");",
                 "  const dt = runtimeScene.getTimeManager().getElapsedTime() / 1000;",
                 "",
+                "  // ---------- Botin de la expedicion (fase 61): lo que entra en tu mochila/equipo durante la run ----------",
+                "  // Unicos (pila 1) por uid: lo que llevabas nunca cuenta. Pilas por ItemId con base = minimo visto (gastar lo propio y recoger mas = botin).",
+                "  // Lo que sueltas o devuelves deja de contar. Valor solo con Items.<Id>.Valor > 0; el resto en SinValor (no se inventan precios).",
+                "  const botin = function (base) {",
+                "    const pil = {}, uni = {}, ver = function (e) { if (!e || !e.ItemId) return; if (L.maxPila(L.def(e.ItemId)) > 1) pil[e.ItemId] = (pil[e.ItemId] || 0) + e.Cantidad; else uni[e.uid] = e.ItemId;",
+                "      const pz = e.Estado && e.Estado.Piezas; Object.keys(pz || {}).forEach(function (k) { ver(pz[k]); }); };",
+                "    (E.getChild(\"Mochila\").toJSObject() || []).forEach(ver); const q = E.getChild(\"Equipo\").toJSObject() || {}; Object.keys(q).forEach(function (k) { ver(q[k]); });",
+                "    const B = E.getChild(\"BotinBase\"); if (base) B.fromJSObject({ Pilas: pil, Unicos: uni });",
+                "    const b = B.toJSObject(), bp = b.Pilas || {}, bu = b.Unicos || {}, r = { Objetos: 0, Valor: 0, SinValor: 0 };",
+                "    const suma = function (id, n) { if (n <= 0) return; const v = (L.def(id) || {}).Valor; r.Objetos += n; if (v > 0) r.Valor += v * n; else r.SinValor += n; };",
+                "    Object.keys(bp).forEach(function (id) { const n = Math.min(bp[id], pil[id] || 0); if (n !== bp[id]) { bp[id] = n; B.getChild(\"Pilas\").getChild(id).setNumber(n); } });",
+                "    Object.keys(pil).forEach(function (id) { suma(id, pil[id] - (bp[id] || 0)); });",
+                "    Object.keys(uni).forEach(function (u) { if (!bu[u]) suma(uni[u], 1); });",
+                "    E.getChild(\"Botin\").fromJSObject(r);",
+                "    return r;",
+                "  };",
+                "",
                 "  // ---------- Inicio (una vez por carga de escena): lo equipado y la mochila salen del Perfil y se arriesgan ----------",
                 "  if (!runtimeScene.lsExpedicion) {",
                 "    runtimeScene.lsExpedicion = true;",
@@ -64495,7 +64624,8 @@
                 "      Robot: { Actual: -1, Estructural: 0, Estados: {} }, // integridad de esta expedicion (salud.js / supervivencia.js)",
                 "      ArmaActual: { Uid: \"-\", Cargador: 0, Reserva: 0, Consumir: 0, Stats: {} },",
                 "      Extraccion: { Progreso: 0 },",
-                "      Resultado: { Tipo: \"\", Objetos: 0, Valor: 0 }",
+                "      Resultado: { Tipo: \"\", Objetos: 0, Valor: 0, Botin: 0, BotinValor: 0 },",
+                "      Botin: { Objetos: 0, Valor: 0, SinValor: 0 }, BotinBase: { Pilas: {}, Unicos: {} }",
                 "    });",
                 "    if (g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() !== 1) {",
                 "      // Previsualizacion directa del mapa (sin pasar por el Santuario): kit basico de prueba, no se guarda nada.",
@@ -64507,6 +64637,7 @@
                 "      perfil.getChild(\"ExpedicionEnCurso\").setString(E.getChild(\"Id\").getAsString());",
                 "      sv.get(\"Guardado\").getChild(\"Pedir\").setNumber(1);",
                 "    }",
+                "    botin(true); // lo que llevas al salir no es botin",
                 "    }",
                 "  }",
                 "",
@@ -64574,7 +64705,8 @@
                 "    } else {",
                 "      est.getChild(tipo === \"Muerto\" ? \"Muertes\" : \"Abandonos\").add(1);",
                 "    }",
-                "    E.getChild(\"Resultado\").fromJSObject({ Tipo: tipo, Objetos: llevado.length, Valor: L.valor(llevado) });",
+                "    const bt = botin(false);",
+                "    E.getChild(\"Resultado\").fromJSObject({ Tipo: tipo, Objetos: llevado.length, Valor: L.valor(llevado), Botin: bt.Objetos, BotinValor: bt.Valor });",
                 "    E.getChild(\"Estado\").setString(\"Terminada\");",
                 "    perfil.getChild(\"ExpedicionEnCurso\").setString(\"\");",
                 "    sv.get(\"Guardado\").getChild(\"Pedir\").setNumber(1);",
@@ -64583,6 +64715,8 @@
                 "  const destino = g.get(\"ConfigGame\").getChild(\"Transicion\").getChild(\"TransicionDestino\").getAsString();",
                 "  const saliendo = sv.get(\"UI\").getChild(\"Transiciones\").getChild(\"TransicionEstado\").getAsNumber() >= 1;",
                 "  if (enCurso && saliendo && destino !== runtimeScene.getName() && E.getChild(\"Transito\").getAsNumber() !== 1) { terminar(\"Abandonado\"); return; }",
+                "  runtimeScene.lsBotinT = (runtimeScene.lsBotinT || 0) - dt;",
+                "  if (enCurso && (pausa || runtimeScene.lsBotinT <= 0)) { runtimeScene.lsBotinT = 0.25; botin(false); } // con el inventario abierto, al momento",
                 "  if (!enCurso || pausa || muerto) return;",
                 "",
                 "  // ---------- Extraccion (contenedores y objetos del suelo: Sis_Contenedores) ----------",
