@@ -9,6 +9,7 @@
 - ☑ **B** integridad persistente (`Perfil.Robot`: extraer no cura, morir = `Supervivencia.TrasMuerte`, hoy entero) y servicio médico por datos (`lsComercio.filasMedico`, panel `medico`; se abre desde el NPC en C) (fase 63; sin probar en GDevelop)
 - ☑ **C** diálogo común de NPC por datos (`Vendedores.<Id>.Dialogo`, catálogo `Config.NPC.Opciones`), reutiliza tienda, médico, encargos, módulos y mesa (fase 64; sin probar en GDevelop)
 - ☑ **D** saqueo contextual (selector común cajas/cuerpos/suelo, rueda, selección estable) y recogida con tiempo por datos (fase 65; sin probar en GDevelop)
+- Fase 66 (bloque E, PR): resumen de expedición. `Expedicion.Inicio` y `Resultado` ampliado con datos reales; panel `resumen` (lsExpediciones v3) que abre Sis_Comercio una vez al volver. Sin recompensas (las misiones se cobran en el Santuario). Sin probar en GDevelop.
 
 ## Estabilización y pulido (19-dic-2026; un PR por bloque, ver `Docs/10`)
 - ☑ **B3** pestañas del almacén: el clic recoloca el panel en el mismo fotograma (fase 56; sin probar en GDevelop)

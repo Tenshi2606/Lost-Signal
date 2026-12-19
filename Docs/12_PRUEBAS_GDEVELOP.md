@@ -278,3 +278,11 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Moverse, disparar, recibir daño, rueda o Tab durante la recogida | Se corta; el objeto sigue en el suelo |
 | Mochila llena | «Mochila llena»; el objeto se queda en el suelo |
 | Caja ya vaciada | Sale la última con «(vacío)» |
+
+## Fase 66 (bloque E): resumen de expedición
+| Prueba | Esperado |
+|---|---|
+| Salir con algo, matar, abrir cajas, recoger, extraer | Al llegar al Santuario se abre «Resumen de expedición» una vez: resultado, mapas, tiempo, lo que vuelve, lo que llevabas, botín nuevo, enemigos/jefes, cajas, misiones |
+| Botón Continuar | Cierra; no se vuelve a abrir hasta la próxima expedición |
+| Morir y volver | «Has caído», «Perdido: N objetos», progreso de misiones perdido |
+| Transición de llegada al Santuario | El panel no se abre a medias ni bloquea el control al cerrarlo |
