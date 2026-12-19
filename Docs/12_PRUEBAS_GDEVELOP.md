@@ -286,3 +286,13 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Botón Continuar | Cierra; no se vuelve a abrir hasta la próxima expedición |
 | Morir y volver | «Has caído», «Perdido: N objetos», progreso de misiones perdido |
 | Transición de llegada al Santuario | El panel no se abre a medias ni bloquea el control al cerrarlo |
+
+## Fase 67 (bloque F): textos largos
+| Prueba | Esperado |
+|---|---|
+| Panel del Médico sin créditos («Te faltan créditos») | El texto del botón cabe en el botón (2 líneas centradas si hace falta) |
+| Hablar con un NPC con saludo y descripción largos | El saludo se envuelve junto al retrato; la descripción debajo, sin salirse del recuadro |
+| Misiones/módulos/fabricar con nombres largos | Título y líneas no pisan el botón; lo que no cabe acaba en «...» |
+| Ficha flotante de un objeto con descripción larga | Ancho fijo (320) y alto que crece; no sale de la ventana |
+| Inglés | Igual con los textos traducidos |
+| Comprobar que la fuente pinta «...», ««» y «»» | Si sale un cuadro, avisar |
