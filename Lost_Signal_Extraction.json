@@ -18663,6 +18663,58 @@
                 }
               ],
               "persistentUuid": "32098795-72e6-4bf4-a0ab-00b5197b96b5"
+            },
+            {
+              "name": "Saqueo",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Histeresis",
+                  "type": "number",
+                  "value": 24,
+                  "persistentUuid": "ca96d700-6067-4451-9680-6eb229e3acec"
+                },
+                {
+                  "name": "Recogida",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Base",
+                      "type": "number",
+                      "value": 0.25,
+                      "persistentUuid": "deec2fa6-84e1-49fe-a29b-b77cf6d5b24e"
+                    },
+                    {
+                      "name": "PorCelda",
+                      "type": "number",
+                      "value": 0.06,
+                      "persistentUuid": "d1f72174-019e-4a5b-adf4-2d29d65d8e26"
+                    },
+                    {
+                      "name": "PorRareza",
+                      "type": "number",
+                      "value": 0.15,
+                      "persistentUuid": "a8389211-7afc-47ce-9e0b-bc31ec5b03c5"
+                    },
+                    {
+                      "name": "Min",
+                      "type": "number",
+                      "value": 0.2,
+                      "persistentUuid": "b7ddb023-21ce-4bd1-991a-1df413f8ec48"
+                    },
+                    {
+                      "name": "Max",
+                      "type": "number",
+                      "value": 1.5,
+                      "persistentUuid": "1c66f067-a9f2-4988-8942-bb90dc846d64"
+                    }
+                  ],
+                  "persistentUuid": "47445315-04c5-446e-a2a2-1b67940c63cc"
+                }
+              ],
+              "persistentUuid": "21cdc37f-e1a7-49a4-b6a1-23dd18727ad1"
             }
           ]
         },
@@ -22353,6 +22405,50 @@
                               "persistentUuid": "47a1fe49-0500-40af-8973-f04fc9d3d90c",
                               "type": "string",
                               "value": "Go to"
+                            },
+                            {
+                              "name": "Rueda",
+                              "type": "string",
+                              "value": "wheel",
+                              "persistentUuid": "8866f143-4905-40b8-ba6e-05430fa807ec"
+                            },
+                            {
+                              "name": "Recogiendo",
+                              "type": "string",
+                              "value": "Picking up",
+                              "persistentUuid": "c717e8d2-1073-4318-9282-4c51a8b726a7"
+                            },
+                            {
+                              "name": "Vacio",
+                              "type": "string",
+                              "value": "empty",
+                              "persistentUuid": "e94178bf-c94b-426d-9bf0-cd84000ef16b"
+                            },
+                            {
+                              "name": "Clase",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Contenedor",
+                                  "type": "string",
+                                  "value": "crate",
+                                  "persistentUuid": "e1c99cb1-0449-47b9-8d87-696f7043d584"
+                                },
+                                {
+                                  "name": "Cuerpo",
+                                  "type": "string",
+                                  "value": "body",
+                                  "persistentUuid": "737988c6-e3b5-4cf7-ab5e-3399fc89ef6e"
+                                },
+                                {
+                                  "name": "Suelo",
+                                  "type": "string",
+                                  "value": "ground",
+                                  "persistentUuid": "76aeab69-d446-40a6-8d3e-3b8fce0048a8"
+                                }
+                              ],
+                              "persistentUuid": "7af6e73d-5ddd-44d1-a1bc-d77fadd355ff"
                             }
                           ]
                         },
@@ -36760,6 +36856,50 @@
                   "persistentUuid": "816b4909-7aba-4f70-8aca-ce506899e5c5",
                   "type": "string",
                   "value": "Ir a"
+                },
+                {
+                  "name": "Rueda",
+                  "type": "string",
+                  "value": "rueda",
+                  "persistentUuid": "f17c079f-47cc-4b3d-ac1c-482dadcf73e3"
+                },
+                {
+                  "name": "Recogiendo",
+                  "type": "string",
+                  "value": "Recogiendo",
+                  "persistentUuid": "323933ac-886f-4006-b917-2f6f3a587ef9"
+                },
+                {
+                  "name": "Vacio",
+                  "type": "string",
+                  "value": "vacío",
+                  "persistentUuid": "878f687d-8aa5-448b-881f-1cced9c92624"
+                },
+                {
+                  "name": "Clase",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Contenedor",
+                      "type": "string",
+                      "value": "caja",
+                      "persistentUuid": "bfddc60c-f7f3-41b1-abe3-ef6e1d4eb75e"
+                    },
+                    {
+                      "name": "Cuerpo",
+                      "type": "string",
+                      "value": "cuerpo",
+                      "persistentUuid": "907199a1-257f-4018-9623-72532671fc94"
+                    },
+                    {
+                      "name": "Suelo",
+                      "type": "string",
+                      "value": "suelo",
+                      "persistentUuid": "f798ca68-252d-494c-bdb8-cd0ef848b3fd"
+                    }
+                  ],
+                  "persistentUuid": "fafc167e-8a7f-48ba-9dd6-2325ff11da3c"
                 }
               ]
             },
@@ -40929,6 +41069,12 @@
           "type": "number",
           "value": 0,
           "persistentUuid": "d2fef136-4280-45f9-828e-f35236afcd61"
+        },
+        {
+          "name": "Rueda",
+          "type": "number",
+          "value": 0,
+          "persistentUuid": "a6c3aef1-8ffc-446e-8fc3-f5c0d5253115"
         }
       ]
     },
@@ -63036,6 +63182,7 @@
                 "  const g = game.getVariables();",
                 "  const inp = g.get(\"Input\");",
                 "  const im = game.getInputManager();",
+                "  inp.getChild(\"Rueda\").setNumber(Math.sign(im.getMouseWheelDelta())); // fase 65: cambia de objetivo al saquear",
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!player) return;",
                 "  const T = runtimeScene.lsTactil || (runtimeScene.lsTactil = { antes: {}, stick: null, dir: [1, 0], dib: null, textos: {} });",
@@ -66939,11 +67086,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 17) return;",
+                "  if (game.lsInv && game.lsInv.version === 18) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 17,",
+                "    version: 18,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -67180,6 +67327,13 @@
                 "      const r = {};",
                 "      Object.keys(L.huecos()).forEach(function (k) { r[k] = eq && eq[k] && eq[k].ItemId ? eq[k] : L.vacio(); });",
                 "      return r;",
+                "    },",
+                "    // Segundos para recoger un objeto del suelo (fase 65): Items.<Id>.TiempoRecogida o la formula de Config.Saqueo.Recogida (Max 0 = al momento)",
+                "    tiempoRecogida: function (id) {",
+                "      const c = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Saqueo\").getChild(\"Recogida\").toJSObject(), d = L.def(id);",
+                "      if (d && typeof d.TiempoRecogida === \"number\") return Math.max(0, d.TiempoRecogida);",
+                "      const t = c.Base + ((d ? d.Ancho * d.Alto : 1) - 1) * c.PorCelda + ((d && d.Rareza) || 0) * c.PorRareza;",
+                "      return Math.min(c.Max, Math.max(c.Min, t));",
                 "    },",
                 "    perfilDefecto: function () {",
                 "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0 }, Santuario: { Modulos: {} }, Robot: { Actual: -1, Estructural: 0 },",
@@ -67651,7 +67805,7 @@
                 "  if (!L || !P || !player) return;",
                 "  const g = game.getVariables();",
                 "  const est = runtimeScene.getVariables().get(\"EstadosGame\");",
-                "  if (est.getChild(\"Pausa\").getAsNumber() === 1 || est.getChild(\"Muerte\").getAsNumber() >= 1) return;",
+                "  if (est.getChild(\"Pausa\").getAsNumber() === 1 || est.getChild(\"Muerte\").getAsNumber() >= 1) { runtimeScene.lsRecogida = null; return; } // abrir el inventario corta la recogida",
                 "  if (runtimeScene.lsExpedicion && g.get(\"Expedicion\").getChild(\"Estado\").getAsString() !== \"EnCurso\") return;",
                 "  const ETQ = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"EtiquetaInteractuar\").getAsString();",
                 "  const TX = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expedicion\");",
@@ -67731,29 +67885,9 @@
                 "      if (falta <= 0) { runtimeScene.lsBusqueda = null; r.getChild(\"Buscado\").setNumber(1); abrir(B.b); }",
                 "    }",
                 "  }",
-                "  let cerca = null;",
-                "  [\"Contenedor\", \"Cuerpo\"].forEach(function (n) {",
-                "    const c = masCercano(n, P.rango(\"Contenedor\"));",
-                "    if (c && (!cerca || c.d < cerca.d)) cerca = c;",
-                "  });",
-                "  if (cerca && !runtimeScene.lsBusqueda) {",
-                "    const b = datosDe(cerca.o);",
-                "    if (b && b.id) {",
-                "      const r = almacen.hasChild(b.id) ? almacen.getChild(b.id) : null;",
-                "      const total = enExp ? (b.def.Busqueda || 0) : 0;",
-                "      const buscado = total <= 0 || (r && r.getChild(\"Buscado\").getAsNumber() === 1);",
-                "      const abierto = !!r && r.hasChild(\"Contenido\");",
-                "      const resto = r ? Math.max(0, total - r.getChild(\"Progreso\").getAsNumber()) : total;",
-                "      P.proponer(\"Contenedor\", cerca.d, tecla + \"[color=#00ccff]\" + (buscado ? tx(abierto ? \"Registrar\" : \"Abrir\") : tx(\"Buscar\") + \" (\" + resto.toFixed(1) + \"s)\") + \"[/color] \" + b.def.Nombre);",
-                "      if (usar(\"Contenedor\")) {",
-                "        dbg((buscado ? \"abrir \" : \"buscar \") + b.id + \" (\" + Math.round(cerca.d) + \"px)\");",
-                "        if (buscado) abrir(b);",
-                "        else runtimeScene.lsBusqueda = { o: cerca.o, b: b, total: total };",
-                "      } else if (g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1) dbg(\"F junto a \" + b.id + \" pero gana '\" + g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() + \"'\");",
-                "    }",
-                "  }",
-                "",
-                "  // Recoger: F con el mas cercano, o clic / toque sobre uno a tu alcance (Input.Tocar, contorno amarillo \"Contorno\" con el raton encima).",
+                "  // ---------- Saqueo contextual (fase 65): un selector comun para cajas, cuerpos y suelo ----------",
+                "  // Contrato de una fuente: { obj, tipo (Interaccion.Tipos), clase (Textos.Expedicion.Clase), rango, info(o) -> { nombre, accion, vacio, usar() } | null }.",
+                "  // Otro interactuable de saqueo = otra entrada en FUENTES. La rueda (Input.Rueda) cambia el elegido; F (Interactuar) lo usa.",
                 "  const recoger = function (o) {",
                 "    const ov = o.getVariables();",
                 "    const nueva = L.nueva(ov.get(\"ItemId\").getAsString(), Math.max(1, ov.get(\"Cantidad\").getAsNumber()));",
@@ -67772,6 +67906,51 @@
                 "  };",
                 "  const libre = function (o) { return o.getVariables().get(\"Recogido\").getAsNumber() === 0; };",
                 "  const inp = g.get(\"Input\"), tactil = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"Tactil\").getAsNumber() === 1;",
+                "  const SQ = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Saqueo\"), CL = TX.getChild(\"Clase\");",
+                "  const dt = runtimeScene.getTimeManager().getElapsedTime() / 1000;",
+                "  const quieto = function () { return pv.get(\"Movimiento\").getChild(\"EstaMoviendose\").getAsNumber() !== 1 && inp.getChild(\"Disparo\").getAsNumber() !== 1 && pv.get(\"Dano\").getChild(\"Pendiente\").getAsNumber() <= 0; };",
+                "  const lienzo = function () { const l = runtimeScene.lsLupa || (runtimeScene.lsLupa = runtimeScene.createObject(\"UI_Inv_Dibujo\")); l.setLayer(\"\"); l.setZOrder(60); return l; };",
+                "  // Recogida en curso: el objeto entra al terminar; se corta sin perder nada",
+                "  const empezar = function (o) {",
+                "    const total = L.tiempoRecogida(o.getVariables().get(\"ItemId\").getAsString());",
+                "    if (total <= 0) recoger(o); else runtimeScene.lsRecogida = { o: o, t: 0, total: total };",
+                "  };",
+                "  const RC = runtimeScene.lsRecogida;",
+                "  if (RC) {",
+                "    const vivo = runtimeScene.getObjects(\"ItemRecolectable\").indexOf(RC.o) >= 0 && libre(RC.o);",
+                "    const d = vivo ? Math.hypot(RC.o.getCenterXInScene() - px, RC.o.getCenterYInScene() - py) : Infinity;",
+                "    if (!vivo || d > P.rango(\"Recoger\") * 1.5 || !quieto() || inp.getChild(\"Rueda\").getAsNumber() !== 0) { dbg(\"recogida cortada\"); runtimeScene.lsRecogida = null; }",
+                "    else {",
+                "      RC.t += dt;",
+                "      const ov = RC.o.getVariables(), cant = Math.max(1, ov.get(\"Cantidad\").getAsNumber());",
+                "      P.proponer(\"Buscando\", 0, \"[color=#ffdd66]\" + tx(\"Recogiendo\") + \" \" + L.nombre(ov.get(\"ItemId\").getAsString()) + (cant > 1 ? \" x\" + cant : \"\") + \" \" + Math.max(0, RC.total - RC.t).toFixed(1) + \"s[/color]\");",
+                "      const l = lienzo(), cx = RC.o.getCenterXInScene(), cy = RC.o.getY() - 14;",
+                "      l.setOutlineSize(0); l.setFillColor(\"20;20;24\"); l.setFillOpacity(160); l.drawCircle(cx, cy, 10);",
+                "      l.setFillColor(\"120;220;140\"); l.setFillOpacity(255); l.drawTorus(cx, cy, 7, 10, -90, -90 + 360 * Math.min(1, RC.t / RC.total));",
+                "      if (RC.t >= RC.total) { runtimeScene.lsRecogida = null; recoger(RC.o); } // una sola vez: se borra antes de meterlo",
+                "    }",
+                "  }",
+                "  const infoBuscable = function (o) {",
+                "    const b = datosDe(o); if (!b || !b.id) return null;",
+                "    const r = almacen.hasChild(b.id) ? almacen.getChild(b.id) : null;",
+                "    const total = enExp ? (b.def.Busqueda || 0) : 0;",
+                "    const buscado = total <= 0 || (r && r.getChild(\"Buscado\").getAsNumber() === 1);",
+                "    const abierto = !!r && r.hasChild(\"Contenido\");",
+                "    const resto = r ? Math.max(0, total - r.getChild(\"Progreso\").getAsNumber()) : total;",
+                "    const vacio = abierto && (r.getChild(\"Contenido\").toJSObject() || []).length === 0;",
+                "    return { nombre: b.def.Nombre, vacio: vacio, accion: buscado ? tx(abierto ? \"Registrar\" : \"Abrir\") : tx(\"Buscar\") + \" (\" + resto.toFixed(1) + \"s)\",",
+                "      usar: function () { dbg((buscado ? \"abrir \" : \"buscar \") + b.id); if (buscado) abrir(b); else runtimeScene.lsBusqueda = { o: o, b: b, total: total }; } };",
+                "  };",
+                "  const FUENTES = [",
+                "    { obj: \"Contenedor\", tipo: \"Contenedor\", clase: \"Contenedor\", rango: P.rango(\"Contenedor\"), info: infoBuscable },",
+                "    { obj: \"Cuerpo\", tipo: \"Contenedor\", clase: \"Cuerpo\", rango: P.rango(\"Contenedor\"), info: infoBuscable },",
+                "    { obj: \"ItemRecolectable\", tipo: \"Recoger\", clase: \"Suelo\", rango: P.rango(\"Recoger\"), info: function (o) {",
+                "      if (!libre(o)) return null;",
+                "      const ov = o.getVariables(), cant = Math.max(1, ov.get(\"Cantidad\").getAsNumber());",
+                "      return { nombre: L.nombre(ov.get(\"ItemId\").getAsString()) + (cant > 1 ? \" x\" + cant : \"\"), vacio: false, accion: tx(\"Recoger\"), usar: function () { empezar(o); } };",
+                "    } }",
+                "  ];",
+                "  // Clic / toque sobre un objeto del suelo a tu alcance: misma recogida (contorno amarillo \"Contorno\" con el raton encima)",
                 "  const sobre = function (o, x, y) { const m = 8; return x >= o.getAABBLeft() - m && x <= o.getAABBRight() + m && y >= o.getAABBTop() - m && y <= o.getAABBBottom() + m; };",
                 "  const alcance = function (o) { return Math.hypot(o.getCenterXInScene() - px, o.getCenterYInScene() - py) < P.rango(\"Recoger\"); };",
                 "  const hx = inp.getChild(\"ApuntarX\").getAsNumber(), hy = inp.getChild(\"ApuntarY\").getAsNumber();",
@@ -67782,18 +67961,38 @@
                 "    if (o.isEffectEnabled(\"Contorno\") !== encima) o.enableEffect(\"Contorno\", encima);",
                 "  }",
                 "  if (bajo) inp.getChild(\"Disparo\").setNumber(0); // clic para recoger, no para disparar",
-                "  if (inp.getChild(\"Tocar\").getAsNumber() === 1) {",
+                "  if (inp.getChild(\"Tocar\").getAsNumber() === 1 && !runtimeScene.lsRecogida) {",
                 "    const tx0 = inp.getChild(\"TocarX\").getAsNumber(), ty0 = inp.getChild(\"TocarY\").getAsNumber();",
                 "    const t = runtimeScene.getObjects(\"ItemRecolectable\").find(function (o) { return libre(o) && alcance(o) && sobre(o, tx0, ty0); });",
-                "    if (t) { inp.getChild(\"Disparo\").setNumber(0); recoger(t); }",
+                "    if (t) { inp.getChild(\"Disparo\").setNumber(0); empezar(t); }",
                 "  }",
-                "",
-                "  const obj = masCercano(\"ItemRecolectable\", P.rango(\"Recoger\"), libre);",
-                "  if (obj) {",
-                "    const ov = obj.o.getVariables();",
-                "    const cant = Math.max(1, ov.get(\"Cantidad\").getAsNumber());",
-                "    P.proponer(\"Recoger\", obj.d, tecla + \"[color=#00ccff]\" + tx(\"Recoger\") + \"[/color] \" + L.nombre(ov.get(\"ItemId\").getAsString()) + (cant > 1 ? \" x\" + cant : \"\"));",
-                "    if (usar(\"Recoger\") && runtimeScene.getObjects(\"ItemRecolectable\").indexOf(obj.o) >= 0 && libre(obj.o)) recoger(obj.o);",
+                "  // Objetivos validos a tu alcance (no mientras buscas o recoges)",
+                "  const S = runtimeScene.lsSaqueo || (runtimeScene.lsSaqueo = { sel: null, manual: false, sid: 0 });",
+                "  const cands = [];",
+                "  if (!runtimeScene.lsBusqueda && !runtimeScene.lsRecogida) FUENTES.forEach(function (F) {",
+                "    runtimeScene.getObjects(F.obj).forEach(function (o) {",
+                "      const d = Math.hypot(o.getCenterXInScene() - px, o.getCenterYInScene() - py);",
+                "      if (d >= F.rango) return;",
+                "      const i = F.info(o); if (!i) return;",
+                "      if (!o.lsSid) o.lsSid = ++S.sid; // orden fijo para la rueda (no salta con la distancia)",
+                "      cands.push(Object.assign(i, { o: o, d: d, tipo: F.tipo, clase: F.clase }));",
+                "    });",
+                "  });",
+                "  cands.sort(function (a, b) { return (a.vacio - b.vacio) || (a.o.lsSid - b.o.lsSid); }); // los ya vaciados al final",
+                "  const cerca = cands.reduce(function (m, c) { return !m || (c.vacio === m.vacio ? c.d < m.d : !c.vacio) ? c : m; }, null);",
+                "  let sel = cands.find(function (c) { return c.o === S.sel; }) || null;",
+                "  if (!sel) { sel = cerca; S.manual = false; }",
+                "  else if (!S.manual && cerca !== sel && cerca.d + SQ.getChild(\"Histeresis\").getAsNumber() < sel.d) sel = cerca;",
+                "  const rueda = inp.getChild(\"Rueda\").getAsNumber();",
+                "  if (rueda !== 0 && cands.length > 1) { sel = cands[(cands.indexOf(sel) + (rueda > 0 ? -1 : 1) + cands.length) % cands.length]; S.manual = true; }",
+                "  S.sel = sel ? sel.o : null; S.n = cands.length;",
+                "  if (sel) {",
+                "    const k = cands.indexOf(sel) + 1;",
+                "    P.proponer(sel.tipo, sel.d, tecla + \"[color=#00ccff]\" + sel.accion + \"[/color] \" + sel.nombre + \" [color=#aaaaaa]· \" + (CL.hasChild(sel.clase) ? CL.getChild(sel.clase).getAsString() : sel.clase) +",
+                "      (sel.vacio ? \" (\" + tx(\"Vacio\") + \")\" : \"\") + (cands.length > 1 ? \"   \" + k + \"/\" + cands.length + \" · \" + tx(\"Rueda\") : \"\") + \"[/color]\");",
+                "    if (cands.length > 1) { const l = lienzo(), cx = sel.o.getCenterXInScene(), cy = sel.o.getY() - 6; l.setOutlineSize(0); l.setFillColor(\"255;221;0\"); l.setFillOpacity(230); l.drawCircle(cx, cy - 4, 3); }",
+                "    if (usar(sel.tipo)) sel.usar();",
+                "    else if (inp.getChild(\"Interactuar\").getAsNumber() === 1) dbg(\"F junto a \" + sel.nombre + \" pero gana '\" + g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() + \"'\");",
                 "  }",
                 "})(runtimeScene);"
               ],

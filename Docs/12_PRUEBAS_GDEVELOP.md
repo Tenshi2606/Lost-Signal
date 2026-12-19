@@ -267,3 +267,14 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | Encargado › Encargos; Ingeniero › Módulos | Abren sus listas de siempre |
 | Salir | Cierra |
 | Textos largos en la ficha | Si se cortan, anotarlo (bloque F) |
+
+## Fase 65 (bloque D): saqueo contextual y recogida
+| Prueba | Esperado |
+|---|---|
+| Matar 2 enemigos juntos junto a una caja y acercarse | Aviso «[F] … · cuerpo   1/3 · rueda» y un punto amarillo sobre el elegido |
+| Mover la rueda | Cambia de objetivo en orden fijo; no recoge nada; quieto no salta solo |
+| F en un cuerpo / caja | Busca y abre como antes |
+| F (o clic) en un objeto del suelo | Anillo verde y «Recogiendo X 0.4s»; entra al terminar |
+| Moverse, disparar, recibir daño, rueda o Tab durante la recogida | Se corta; el objeto sigue en el suelo |
+| Mochila llena | «Mochila llena»; el objeto se queda en el suelo |
+| Caja ya vaciada | Sale la última con «(vacío)» |
