@@ -25,3 +25,12 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 - `Perfil`: lo único que se guarda (`ToJSON(Perfil)` en Sis_Guardado, solo al pedirlo).
 - `Expedicion`: la run (mapas, robot, mochila, equipo arriesgado); no se guarda; se liquida al extraer/morir.
 - `runtimeScene.ls*` (cachés y estado de escena): se pierden al cambiar de escena a propósito.
+
+## Previsto: rediseño del Santuario (propuesta, `Docs/16`; aún no existe nada de esto)
+| Librería | La crea | Bloque | Notas |
+|---|---|---|---|
+| `lsModulos` | Sis_Objetos (5.º bloque, tras `lsMisiones`) | S4 | niveles de módulos (`Perfil.Santuario.Modulos`), efectos, filas de la lista. `lsProgreso` la usa con guarda (se crea después en el mismo externo). |
+| `lsStats` | Sis_Jugador (tras `lsRobot`) | S1 | cálculo por capas; proveedores: `lsRobot.stats`, `lsModulos.stats` (con guarda). Los proveedores no llaman a `lsStats`. |
+| `lsCombate` | Sis_Jugador_Mapa | S2 | `Expedicion.Combate`; lee `IA.Estado` y `Player.Dano.Fuente`. |
+Cambios en librerías existentes: `lsInv` (`admite`, `usado`, `cupo`; sube versión), `lsProgreso` (fachada de módulos), `lsComercio` (`filasMesa` con categoría, filas de reparación), `lsRobot` (`stats`).
+
