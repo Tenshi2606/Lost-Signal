@@ -15521,14 +15521,6 @@
     "folderName": "__ROOT",
     "children": [
       {
-        "folderName": "Santuario",
-        "children": [
-          {
-            "objectName": "Instalacion"
-          }
-        ]
-      },
-      {
         "folderName": "Assets",
         "children": [
           {
@@ -15903,31 +15895,39 @@
                 ]
               }
             ]
-          }
-        ]
-      },
-      {
-        "folderName": "Extraccion",
-        "children": [
-          {
-            "objectName": "PuntoExtraccion"
           },
           {
-            "objectName": "Portal"
-          }
-        ]
-      },
-      {
-        "folderName": "Inventario",
-        "children": [
-          {
-            "objectName": "UI_Inv_Texto"
+            "folderName": "Santuario",
+            "children": [
+              {
+                "objectName": "Instalacion"
+              }
+            ]
           },
           {
-            "objectName": "UI_Inv_Dibujo"
+            "folderName": "Extraccion",
+            "children": [
+              {
+                "objectName": "PuntoExtraccion"
+              },
+              {
+                "objectName": "Portal"
+              }
+            ]
           },
           {
-            "objectName": "UI_Inv_Icono"
+            "folderName": "Inventario",
+            "children": [
+              {
+                "objectName": "UI_Inv_Texto"
+              },
+              {
+                "objectName": "UI_Inv_Dibujo"
+              },
+              {
+                "objectName": "UI_Inv_Icono"
+              }
+            ]
           }
         ]
       }
@@ -33862,6 +33862,12 @@
                   "persistentUuid": "e73286ca-a88b-4fd2-9ead-31b2ea0e3c1c"
                 },
                 {
+                  "name": "Imagen",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "df0aa3cc-7c90-44e1-bee2-1e4741a8d280"
+                },
+                {
                   "name": "Ficha",
                   "type": "structure",
                   "folded": true,
@@ -33875,22 +33881,22 @@
                           "name": "Skorn",
                           "type": "number",
                           "value": 6,
-                          "persistentUuid": "b60197a3-c3ac-4712-81d8-992ae75a3fce"
+                          "persistentUuid": "7ee7389f-20dc-4649-bfb9-1409e19f9d30"
                         },
                         {
                           "name": "SkornTirador",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "a9b444dd-dab0-4de4-8e29-0b06cbb81bca"
+                          "persistentUuid": "4e42b847-4c1d-4419-9232-83ecf460cabb"
                         },
                         {
                           "name": "Vastago",
                           "type": "number",
                           "value": 4,
-                          "persistentUuid": "b5bd87f7-3e3f-4607-99ea-102195b4de24"
+                          "persistentUuid": "9cad87f3-bdb1-4df4-af04-d4ee094ed99a"
                         }
                       ],
-                      "persistentUuid": "7f2db1e9-5d3a-4caa-9ac0-7b0fdd049a92"
+                      "persistentUuid": "929020df-e2cc-47b4-a99f-540267777175"
                     },
                     {
                       "name": "Zonas",
@@ -33905,16 +33911,16 @@
                               "name": "Id",
                               "type": "number",
                               "value": 1,
-                              "persistentUuid": "4cfff215-85e6-454f-9836-1dbac976b466"
+                              "persistentUuid": "b602dcea-5f9c-4eef-8fe7-55c984cc8a6b"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "732561a2-7687-4317-8f1f-d5176ed79d15"
+                              "persistentUuid": "7c5c2243-22f9-4606-a322-cd4483b573fd"
                             }
                           ],
-                          "persistentUuid": "0711eb64-38aa-4c42-9461-5a9d761555db"
+                          "persistentUuid": "37997edc-3192-4eb8-b2c2-a265c27a9af7"
                         },
                         {
                           "type": "structure",
@@ -33924,19 +33930,19 @@
                               "name": "Id",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "262cddad-dffc-4a44-860a-a5f302089303"
+                              "persistentUuid": "65712838-afa9-4a8e-8abf-6dd7caf9fc25"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "b863a2e7-88b6-400d-a145-60179c5c4129"
+                              "persistentUuid": "7d874e2e-ee2b-44c9-9f87-06622d7d1326"
                             }
                           ],
-                          "persistentUuid": "5902f9c2-a00a-47da-a1b8-65766eead976"
+                          "persistentUuid": "d53cfc1f-4ad0-464d-9222-5a3da1db2499"
                         }
                       ],
-                      "persistentUuid": "f7487315-5342-4143-a16b-3ba915591bd5"
+                      "persistentUuid": "41be4356-268c-4f91-812b-463afc168720"
                     },
                     {
                       "name": "Cajas",
@@ -33947,22 +33953,22 @@
                           "name": "Caja",
                           "type": "number",
                           "value": 9,
-                          "persistentUuid": "9ffb1d38-debf-4a6d-9e75-9612753377a9"
+                          "persistentUuid": "3c7a2f5c-3878-47dd-b88d-eebb6dc8178e"
                         },
                         {
                           "name": "CajaArmas",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "e89f42c4-1b8d-4a81-807c-4ef5cdedbaf8"
+                          "persistentUuid": "e2b8b6a1-c620-4426-b74f-3d5db9625b13"
                         },
                         {
                           "name": "CajaRica",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "e4149d3a-41e4-40b0-889d-f41200c941ea"
+                          "persistentUuid": "3e352efb-5e9e-4338-b071-43c4f07b4806"
                         }
                       ],
-                      "persistentUuid": "07167197-9e07-47b2-a8ac-f7d513f07c2b"
+                      "persistentUuid": "1b96f487-d467-4f3f-9752-6c6464cd2d15"
                     },
                     {
                       "name": "Extracciones",
@@ -33977,16 +33983,16 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Callejon",
-                              "persistentUuid": "9c63138a-b1e8-4a17-85ae-a1115167b3a6"
+                              "persistentUuid": "484d78bf-33e8-4219-8825-e24c483fe323"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 6,
-                              "persistentUuid": "a3d53b71-5972-4baf-9a06-4d212ecb1b42"
+                              "persistentUuid": "3dbf4142-6be7-4bad-99e8-9e6a1e34fff9"
                             }
                           ],
-                          "persistentUuid": "e34005d5-ba4f-4dc1-9c2e-5bc8146e0aea"
+                          "persistentUuid": "648da41a-f432-4c96-ad58-2ae895da6efe"
                         },
                         {
                           "type": "structure",
@@ -33996,19 +34002,19 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Carretera",
-                              "persistentUuid": "5f258d0f-e87a-45f4-816e-81fc827578bd"
+                              "persistentUuid": "1bdbe78c-dbca-40aa-aa3e-85727b8e8e2f"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 10,
-                              "persistentUuid": "f1956d06-1f89-4543-ae82-eb38f0da5cb0"
+                              "persistentUuid": "c4ba8d63-fb66-4292-b28a-785682036df1"
                             }
                           ],
-                          "persistentUuid": "70ec09f3-96fa-4bd2-a4a7-451bc1031bfd"
+                          "persistentUuid": "6d4010b1-5206-4384-a2ab-81398f3d263b"
                         }
                       ],
-                      "persistentUuid": "abd18aaa-71f4-4f4b-b958-0132a8168996"
+                      "persistentUuid": "efd0a09c-dc27-43ee-a3c2-f74948afa934"
                     },
                     {
                       "name": "Portales",
@@ -34023,34 +34029,28 @@
                               "name": "Id",
                               "type": "string",
                               "value": "Gasolinera_Mina",
-                              "persistentUuid": "74aba79b-4f5a-4708-90c6-a910e7f0bea5"
+                              "persistentUuid": "5c210c91-1636-44d3-8568-ed9d2f2ea0eb"
                             },
                             {
                               "name": "Destino",
                               "type": "string",
                               "value": "Mina",
-                              "persistentUuid": "9b9a21ed-055b-451c-af45-d8afae9a428b"
+                              "persistentUuid": "34f761cc-c5c5-49f1-878f-ea90b887c3d1"
                             }
                           ],
-                          "persistentUuid": "d4f989e9-26e3-4ce1-8824-209ad934e979"
+                          "persistentUuid": "a75942af-bbd1-4812-b8ad-d46fec1fdeff"
                         }
                       ],
-                      "persistentUuid": "dbe3e6fd-0a85-4ec3-a759-624efbb2a03f"
+                      "persistentUuid": "249991da-846a-4754-b340-21657e8177c8"
                     },
                     {
                       "name": "Firma",
                       "type": "string",
-                      "value": "17cb4e1ff25d912c",
-                      "persistentUuid": "f469fe23-b78b-4af7-b8e4-b6a6ad236aad"
+                      "value": "1e75482cbee0af5a",
+                      "persistentUuid": "ea92bb0b-7370-4273-96bd-6648ed78c294"
                     }
                   ],
-                  "persistentUuid": "b966f0d8-2bed-4255-91de-484229f79ea8"
-                },
-                {
-                  "name": "Imagen",
-                  "type": "string",
-                  "value": "",
-                  "persistentUuid": "df0aa3cc-7c90-44e1-bee2-1e4741a8d280"
+                  "persistentUuid": "9e458b36-16b4-4910-af44-bcb524a90fca"
                 }
               ]
             },
@@ -34219,6 +34219,12 @@
                   "persistentUuid": "18643dc4-b19d-416f-aa78-e6f87f577a9e"
                 },
                 {
+                  "name": "Imagen",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "7310b389-521a-44fa-8a97-5d813e3e8e4f"
+                },
+                {
                   "name": "Ficha",
                   "type": "structure",
                   "folded": true,
@@ -34232,34 +34238,34 @@
                           "name": "Skorn",
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "f1682677-423d-4bea-9dc8-176d15dc4129"
+                          "persistentUuid": "a1f54720-9552-497a-9919-7e19b4e52a2b"
                         },
                         {
                           "name": "SkornAcechador",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "77cd0d8b-ac17-46aa-9adc-0ad1680c5ffd"
+                          "persistentUuid": "73c835e1-20b0-410f-9f67-c34d77bfba53"
                         },
                         {
                           "name": "SkornBruto",
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "66708b98-16cb-4738-9f0e-6892895550b7"
+                          "persistentUuid": "e6da6f08-eb74-4f60-8f7c-e9570d88430c"
                         },
                         {
                           "name": "SkornTirador",
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "5ddac405-be6d-4944-89ff-7b81779e2978"
+                          "persistentUuid": "8ca16534-7838-41ec-aff0-ca5490303aea"
                         },
                         {
                           "name": "Vastago",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "94bb4fef-9845-4ee7-a128-6397e0f09ee0"
+                          "persistentUuid": "ca7aa5bc-40c2-49c2-b38c-1551e929da9c"
                         }
                       ],
-                      "persistentUuid": "8baa633b-4981-4a77-af1c-557ee78e77b7"
+                      "persistentUuid": "89aca944-184a-4087-8f63-6ba13f2589d3"
                     },
                     {
                       "name": "Zonas",
@@ -34274,16 +34280,16 @@
                               "name": "Id",
                               "type": "number",
                               "value": 1,
-                              "persistentUuid": "bdad2620-7acb-41c3-bc83-00055ae6bc38"
+                              "persistentUuid": "aeda7777-2666-4456-b426-1a055411367b"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "5fcf0867-58a8-4fde-868a-d3b86f5578c4"
+                              "persistentUuid": "f91603bc-f730-4f00-baf7-d23a8eeeadea"
                             }
                           ],
-                          "persistentUuid": "ba4a926d-26df-4ce4-9063-1f0dc98f2c8a"
+                          "persistentUuid": "af71b266-256c-4f74-92d9-8e5ee6aa255f"
                         },
                         {
                           "type": "structure",
@@ -34293,19 +34299,19 @@
                               "name": "Id",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "00a84efc-e2b3-4979-8a8e-7f95f645aeb3"
+                              "persistentUuid": "992aab5f-9bd0-4d24-9028-01971e437907"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "c20bc1cd-95a0-4fdf-9950-e19765d4334b"
+                              "persistentUuid": "f865c25e-6e5e-4cfd-856e-81bec19eda13"
                             }
                           ],
-                          "persistentUuid": "cc9b3901-2500-43da-af79-ddf95215536f"
+                          "persistentUuid": "3080f917-c57c-4e15-b6e9-808225b36e37"
                         }
                       ],
-                      "persistentUuid": "be407df1-015c-41d3-9696-854fb9aa3ba2"
+                      "persistentUuid": "7010f37d-26d9-4055-9de8-fdbd9f31a415"
                     },
                     {
                       "name": "Cajas",
@@ -34316,22 +34322,22 @@
                           "name": "Caja",
                           "type": "number",
                           "value": 8,
-                          "persistentUuid": "1f5fe228-7851-4848-bf01-3b511672a45a"
+                          "persistentUuid": "f4c06eba-ae52-48eb-94a3-b95b3cf32fd2"
                         },
                         {
                           "name": "CajaArmas",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "09243147-a20b-4fc9-b30f-45c3822400ba"
+                          "persistentUuid": "dd48d1a9-ce2c-4e6a-837f-8ff6226d9b18"
                         },
                         {
                           "name": "CajaRica",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "df5893b7-ae50-4d92-958e-96be6b369806"
+                          "persistentUuid": "9b9f3077-cb11-4b1a-a391-e603653e8cc1"
                         }
                       ],
-                      "persistentUuid": "937be067-9f2b-4a89-8857-8908edf7776f"
+                      "persistentUuid": "769c4ea9-bc2d-4249-8636-b46a1dfa50eb"
                     },
                     {
                       "name": "Extracciones",
@@ -34346,16 +34352,16 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Pozo",
-                              "persistentUuid": "2d23a596-d02f-4fe2-9918-cf4b7fb32c74"
+                              "persistentUuid": "7bec67f5-6f86-4a65-b699-cbedd0599f2e"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 8,
-                              "persistentUuid": "a67a7734-cba8-42f3-9652-2e4197d0ed74"
+                              "persistentUuid": "818e695a-d18c-4a65-a101-bd3f3a05d91f"
                             }
                           ],
-                          "persistentUuid": "eecc6f17-ffc0-4d6d-a38a-d60cf78fb781"
+                          "persistentUuid": "b0f951f0-8c32-4cc7-97c6-24d46c3fff6e"
                         },
                         {
                           "type": "structure",
@@ -34365,19 +34371,19 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Ascensor",
-                              "persistentUuid": "b2809dea-0a99-4621-965f-8e2ada38fce8"
+                              "persistentUuid": "ab550880-0d8a-41bb-92cd-e1f15f327e1a"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 12,
-                              "persistentUuid": "a1daf996-8d98-4545-bb2b-47febad28fac"
+                              "persistentUuid": "da3b50ce-716b-49a7-be0b-d8681acdc60f"
                             }
                           ],
-                          "persistentUuid": "5f0df1ae-9dc4-4b77-8b90-608e3f7eacfd"
+                          "persistentUuid": "1ad861f0-c4ea-49b6-8eeb-5dbf20228044"
                         }
                       ],
-                      "persistentUuid": "679d5970-54f4-4682-8dc8-b66d519aa7ac"
+                      "persistentUuid": "629428ab-af5e-4fda-b16c-480965f9c2e0"
                     },
                     {
                       "name": "Portales",
@@ -34392,34 +34398,28 @@
                               "name": "Id",
                               "type": "string",
                               "value": "Mina_Entrada",
-                              "persistentUuid": "91601f17-4b1e-4cf6-a633-ed1160c7a205"
+                              "persistentUuid": "b9ecab79-fcb1-4bde-9076-27d0e0648950"
                             },
                             {
                               "name": "Destino",
                               "type": "string",
                               "value": "Gasolinera",
-                              "persistentUuid": "ece0048e-64b0-4caf-b441-4c2deb032003"
+                              "persistentUuid": "b476c1b8-3560-45f9-b328-02127d121973"
                             }
                           ],
-                          "persistentUuid": "214a3333-fdf8-415c-84bf-8d579fa97f2c"
+                          "persistentUuid": "3f69b83d-e215-429d-a21f-7bb92b12fe67"
                         }
                       ],
-                      "persistentUuid": "90aef795-5ce2-4cf9-906e-afda88014d4c"
+                      "persistentUuid": "ddd4757e-b132-4907-ae78-1c54a3b4a918"
                     },
                     {
                       "name": "Firma",
                       "type": "string",
                       "value": "df56e086fa81ef90",
-                      "persistentUuid": "52777279-a3b5-4b3c-b36b-4f19cc39e25e"
+                      "persistentUuid": "2103b2e9-1d20-4234-9b73-8b7f00534f1a"
                     }
                   ],
-                  "persistentUuid": "48efd5ee-0a38-45f4-9b5b-bbb7c237183e"
-                },
-                {
-                  "name": "Imagen",
-                  "type": "string",
-                  "value": "",
-                  "persistentUuid": "7310b389-521a-44fa-8a97-5d813e3e8e4f"
+                  "persistentUuid": "25211935-3efd-4987-a92d-f3b885b46153"
                 }
               ]
             }
@@ -49563,72 +49563,85 @@
           ]
         },
         {
-          "type": "BuiltinCommonInstructions::Comment",
-          "color": {
-            "b": 109,
-            "g": 230,
-            "r": 255,
-            "textB": 0,
-            "textG": 0,
-            "textR": 0
-          },
-          "comment": " [TEXTOS] Textos estaticos de objetos (traduccion): se aplican al iniciar la escena. Para cambio de idioma en vivo, re-ejecutar este evento tras cambiar ConfigGame.Idioma. (Hub: selector de mapa)"
-        },
-        {
-          "type": "BuiltinCommonInstructions::Standard",
-          "conditions": [
+          "type": "BuiltinCommonInstructions::Group",
+          "name": "Textos estaticos del Hub",
+          "source": "",
+          "folded": true,
+          "colorR": 74,
+          "colorG": 176,
+          "colorB": 228,
+          "creationTime": 0,
+          "parameters": [],
+          "events": [
             {
-              "type": {
-                "value": "SceneJustBegins"
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
               },
-              "parameters": [
-                ""
-              ]
-            }
-          ],
-          "actions": [
-            {
-              "type": {
-                "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-              },
-              "parameters": [
-                "UI_BotonAnterior",
-                "Text",
-                "=",
-                "GlobalVariableString(DatosGame.Textos.Hub.Anterior)"
-              ]
+              "comment": " [TEXTOS] Textos estaticos de objetos (traduccion): se aplican al iniciar la escena. Para cambio de idioma en vivo, re-ejecutar este evento tras cambiar ConfigGame.Idioma. (Hub: selector de mapa)"
             },
             {
-              "type": {
-                "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-              },
-              "parameters": [
-                "UI_BotonSiguiente",
-                "Text",
-                "=",
-                "GlobalVariableString(DatosGame.Textos.Hub.Siguiente)"
-              ]
-            },
-            {
-              "type": {
-                "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-              },
-              "parameters": [
-                "UI_BotonJugar",
-                "Text",
-                "=",
-                "GlobalVariableString(DatosGame.Textos.Botones.Jugar)"
-              ]
-            },
-            {
-              "type": {
-                "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-              },
-              "parameters": [
-                "UI_BotonCancelar",
-                "Text",
-                "=",
-                "GlobalVariableString(DatosGame.Textos.Botones.Cancelar)"
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "SceneJustBegins"
+                  },
+                  "parameters": [
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+                  },
+                  "parameters": [
+                    "UI_BotonAnterior",
+                    "Text",
+                    "=",
+                    "GlobalVariableString(DatosGame.Textos.Hub.Anterior)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+                  },
+                  "parameters": [
+                    "UI_BotonSiguiente",
+                    "Text",
+                    "=",
+                    "GlobalVariableString(DatosGame.Textos.Hub.Siguiente)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+                  },
+                  "parameters": [
+                    "UI_BotonJugar",
+                    "Text",
+                    "=",
+                    "GlobalVariableString(DatosGame.Textos.Botones.Jugar)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+                  },
+                  "parameters": [
+                    "UI_BotonCancelar",
+                    "Text",
+                    "=",
+                    "GlobalVariableString(DatosGame.Textos.Botones.Cancelar)"
+                  ]
+                }
               ]
             }
           ]
@@ -52008,8 +52021,8 @@
           "name": "EnemySpawner",
           "persistentUuid": "46fe13f3-3a42-43eb-b1cb-84d07f264de2",
           "width": 32,
-          "x": 1585,
-          "y": 882,
+          "x": 1600.0,
+          "y": 864.0,
           "zOrder": 1,
           "numberProperties": [],
           "stringProperties": [],
@@ -78679,30 +78692,6 @@
           "parameters": []
         },
         {
-          "type": "BuiltinCommonInstructions::Standard",
-          "conditions": [
-            {
-              "type": {
-                "value": "SceneJustBegins"
-              },
-              "parameters": [
-                ""
-              ]
-            },
-            {
-              "type": {
-                "value": "NumberVariable"
-              },
-              "parameters": [
-                "ConfigGame.Debug.Activo",
-                "=",
-                "0"
-              ]
-            }
-          ],
-          "actions": []
-        },
-        {
           "colorB": 228,
           "colorG": 176,
           "colorR": 74,
@@ -78723,43 +78712,56 @@
           "parameters": []
         },
         {
-          "type": "BuiltinCommonInstructions::Comment",
-          "color": {
-            "b": 109,
-            "g": 230,
-            "r": 255,
-            "textB": 0,
-            "textG": 0,
-            "textR": 0
-          },
-          "comment": "Diagnostico del mapa en consola (ConfigGame.Debug.Mapa = 1)."
-        },
-        {
-          "type": "BuiltinCommonInstructions::JsCode",
-          "inlineCode": [
-            "// Diagnostico del mapa (ConfigGame.Debug.Mapa = 1): al entrar escribe en la consola que hay en el mapa y que se restauro",
-            "// de Expedicion.Mapas (muertos, vivos, cajas, cuerpos, zonas). Sirve para cazar enemigos que reaparecen o cajas raras.",
-            "(function (runtimeScene) {",
-            "  const game = runtimeScene.getGame(), g = game.getVariables();",
-            "  if (runtimeScene.lsDebugMapa || g.get(\"ConfigGame\").getChild(\"Debug\").getChild(\"Mapa\").getAsNumber() !== 1) return;",
-            "  if (!runtimeScene.getTimeManager().getTimeFromStart()) return; // tras el primer fotograma (ya cargado todo)",
-            "  runtimeScene.lsDebugMapa = true;",
-            "  const E = g.get(\"Expedicion\"), id = E.getChild(\"MapaActual\").getAsString();",
-            "  const M = E.getChild(\"Mapas\").hasChild(id) ? E.getChild(\"Mapas\").getChild(id).toJSObject() : {};",
-            "  const en = {};",
-            "  (game.lsEnemigos ? game.lsEnemigos.nombres() : []).forEach(function (n) {",
-            "    const os = runtimeScene.getObjects(n);",
-            "    if (os.length) en[n] = os.map(function (o) { return o.getVariables().get(\"IdMapa\").getAsString() + \"@\" + Math.round(o.getX()) + \",\" + Math.round(o.getY()); });",
-            "  });",
-            "  const n = function (o) { return o ? Object.keys(o).length : 0; };",
-            "  console.log(\"[Mapa] \" + id + \" (\" + runtimeScene.getName() + \") visitado=\" + M.Visitado + \" \" + JSON.stringify({",
-            "    enemigos: en, cajas: runtimeScene.getObjects(\"Contenedor\").length, guardadas: n(M.Cajas),",
-            "    muertos: Object.keys(M.Muertos || {}), vivos: M.Vivos || {}, cuerpos: (M.Cuerpos || []).length, suelo: (M.Suelo || []).length, zonas: M.Zonas || {} }));",
-            "})(runtimeScene);"
-          ],
-          "parameterObjects": "",
-          "useStrict": true,
-          "eventsSheetExpanded": false
+          "type": "BuiltinCommonInstructions::Group",
+          "name": "Diagnostico del mapa",
+          "source": "",
+          "folded": true,
+          "colorR": 74,
+          "colorG": 176,
+          "colorB": 228,
+          "creationTime": 0,
+          "parameters": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Diagnostico del mapa en consola (ConfigGame.Debug.Mapa = 1)."
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Diagnostico del mapa (ConfigGame.Debug.Mapa = 1): al entrar escribe en la consola que hay en el mapa y que se restauro",
+                "// de Expedicion.Mapas (muertos, vivos, cajas, cuerpos, zonas). Sirve para cazar enemigos que reaparecen o cajas raras.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), g = game.getVariables();",
+                "  if (runtimeScene.lsDebugMapa || g.get(\"ConfigGame\").getChild(\"Debug\").getChild(\"Mapa\").getAsNumber() !== 1) return;",
+                "  if (!runtimeScene.getTimeManager().getTimeFromStart()) return; // tras el primer fotograma (ya cargado todo)",
+                "  runtimeScene.lsDebugMapa = true;",
+                "  const E = g.get(\"Expedicion\"), id = E.getChild(\"MapaActual\").getAsString();",
+                "  const M = E.getChild(\"Mapas\").hasChild(id) ? E.getChild(\"Mapas\").getChild(id).toJSObject() : {};",
+                "  const en = {};",
+                "  (game.lsEnemigos ? game.lsEnemigos.nombres() : []).forEach(function (n) {",
+                "    const os = runtimeScene.getObjects(n);",
+                "    if (os.length) en[n] = os.map(function (o) { return o.getVariables().get(\"IdMapa\").getAsString() + \"@\" + Math.round(o.getX()) + \",\" + Math.round(o.getY()); });",
+                "  });",
+                "  const n = function (o) { return o ? Object.keys(o).length : 0; };",
+                "  console.log(\"[Mapa] \" + id + \" (\" + runtimeScene.getName() + \") visitado=\" + M.Visitado + \" \" + JSON.stringify({",
+                "    enemigos: en, cajas: runtimeScene.getObjects(\"Contenedor\").length, guardadas: n(M.Cajas),",
+                "    muertos: Object.keys(M.Muertos || {}), vivos: M.Vivos || {}, cuerpos: (M.Cuerpos || []).length, suelo: (M.Suelo || []).length, zonas: M.Zonas || {} }));",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
         }
       ]
     }

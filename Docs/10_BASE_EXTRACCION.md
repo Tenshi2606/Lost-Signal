@@ -456,3 +456,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Sustituye los tres eventos que fijaban `Estado.AnimacionDeseada` (idle/walk/run) por un bloque; el evento que aplica el nombre y el sonido de pasos siguen como estaban. Con los datos actuales el resultado es el mismo que antes (rodar usa `run`).
 - Para rodar: dibujar la animación en `Player`, poner su nombre en `Animaciones.Player.Estados.Rodar.Anim`. `val/datos.py` comprueba que la animación existe en el objeto y que no hay ciclos de `Alt`.
 - Pendiente (no hecho): los enemigos y la muerte del jugador siguen fijando su animación con eventos literales; migrarlos es llamar a `lsAnim.aplicar`. Sin probar en GDevelop: tabla fase 81 de `Docs/12`.
+
+## Fase 82: orden y limpieza
+- Base_Hub: el comentario `[TEXTOS]` y su evento suelto van en el grupo «Textos estaticos del Hub». `Escena_Mapa`: el evento vacío de `Debug.Activo` se borró y el diagnóstico va en el grupo «Diagnostico del mapa».
+- Bug arreglado: `EnemySpawner` `Patio_B` de Mapa_Gasolinera estaba sobre una pared (1585,882 → 1600,864); `val/mapa.py` ya da 0 errores. Ficha de mapas regenerada.
+- Carpetas de objetos «Santuario», «Extraccion» e «Inventario» dentro de «Assets».
+- No hecho: renombrar objetos (riesgo alto: JSON, cadenas JS, `getObjects`; regla 4 de CLAUDE.md), limpieza amplia de recursos, bloque D. Animaciones de enemigos y muerte siguen literales.

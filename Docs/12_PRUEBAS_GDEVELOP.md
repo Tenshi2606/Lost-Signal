@@ -462,3 +462,11 @@ Nada de esto se ha visto aún en el motor.
 | 3 | Rodar (Espacio) | Anima como correr (aún no hay animación propia) |
 | 4 | Pasos | El sonido de pasos suena igual que antes al andar y correr, y no en idle |
 | 5 | (Cuando se dibuje) poner el nombre de la animación nueva en `Animaciones.Player.Estados.Rodar.Anim` | Al rodar sale esa animación, sin tocar eventos |
+
+## Fase 82: orden y limpieza
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Abrir el proyecto en GDevelop | Carga sin errores; los grupos nuevos se ven en Base_Hub y Escena_Mapa |
+| 2 | Santuario: textos de objetos | Se muestran igual que antes |
+| 3 | Mapa_Gasolinera, zona 2 | Los enemigos del spawner Patio_B salen sin quedar en la pared |
+| 4 | Panel de objetos | Carpetas Santuario/Extraccion/Inventario dentro de Assets |

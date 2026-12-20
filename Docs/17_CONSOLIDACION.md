@@ -85,3 +85,7 @@ Cambios frente al orden pedido: C primero (una línea, sin dependencias); E y F 
 - No se empieza un bloque nuevo hasta que el anterior esté fusionado y el usuario lo haya probado o haya dicho que sigamos.
 
 Cada PR: `sim.js` (simulación sin motor) + `val/*.py` (estáticas) + tabla en `Docs/12` para GDevelop. Nada se da por terminado sin la prueba del motor.
+
+## Centralización (fase 82, estado)
+- Hecho: tiempos de saqueo/recogida (`lsInv`), `lsInv.soltar`, peso (`lsInv.peso` + `lsStats`), coste de movimiento (`lsMovimiento.coste`), sincronía del menú de opciones (un evento), animaciones (`lsAnim`).
+- Pendiente: trato con ranuras (bloque D, `lsComercio.trato`); migrar animaciones de enemigos y muerte a `lsAnim.aplicar`; renombrar objetos (no se hizo, riesgo alto).
