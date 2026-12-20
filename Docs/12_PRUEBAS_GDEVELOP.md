@@ -263,7 +263,7 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 |---|---|
 | F junto a cada vendedor del Santuario | «Hablar con X»; se abre su diálogo: opciones a la izquierda, ficha abajo con nombre, saludo y descripción |
 | Hablar (varias veces) | La frase de la ficha cambia en orden |
-| Mecánico › Curarme / Reparar / Comprar | Abre el médico / la mesa en Reparación / la tienda; Esc cierra |
+| Mecánico › Curarme / Reparar / Comerciar | Abre el médico / la mesa en Reparación / la tienda; Esc cierra |
 | Encargado › Encargos; Ingeniero › Módulos | Abren sus listas de siempre |
 | Salir | Cierra |
 | Textos largos en la ficha | Si se cortan, anotarlo (bloque F) |
@@ -498,13 +498,14 @@ Nada de esto se ha visto aún en el motor.
 |---|---|---|
 | 1 | Abrir el panel de objetos de cada escena | Carpetas numeradas como en `Docs/10` fase 85; nada suelto en la raíz |
 
-## Fase 86: tienda con categorías y casilla única
+## Fase 86-87: tienda con categorías, casillas Comprar/Vender y una opción «Comerciar»
 | # | Prueba | Esperado |
 |---|---|---|
 | 1 | Abrir el Mecánico y el Armero | Pestañas de categoría sobre el panel del vendedor (Mecánico: Equipo, Reparación; Armero: Armas, Munición, Accesorios); abre en la primera; sin solapar el título |
 | 2 | Cambiar de pestaña | El panel muestra solo esa categoría, colocada desde la esquina |
-| 3 | Una sola casilla «Trato» bajo el vendedor, con totales y botón | Cabe en pantalla (Mecánico: botón sobre el texto de ayuda) |
-| 4 | Clic derecho en un objeto de la tienda y en uno tuyo | Ambos van a la casilla; el de la tienda muestra **-precio** rojo, el tuyo **+valor** verde al instante |
+| 3 | Dos casillas, Vender (izq.) y Comprar (der.), bajo el vendedor, con totales y botón (fase 87: 5x3 cada una) | Caben en pantalla (Mecánico: botón sobre el texto de ayuda) |
+| 4 | Clic derecho en un objeto de la tienda y en uno tuyo | Cada uno va a su casilla (Comprar / Vender); el de la tienda muestra **-precio** rojo, el tuyo **+valor** verde al instante |
 | 5 | Compra y venta a la vez, «Hacer trato» | Se aplican juntas; el total coincide con lo que se cobra/paga |
 | 6 | Quitar de la casilla (clic derecho) | La compra se descarta, la venta vuelve a la mochila |
 | 7 | Cerrar con ventas en la casilla | Vuelven a la mochila |
+| 8 | Hablar con el Armero, Chatarrero o Mecánico | Una sola opción «Comerciar» (ya no «Comprar» y «Vender»); abre la tienda con las dos casillas |

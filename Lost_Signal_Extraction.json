@@ -19195,7 +19195,7 @@
                   "folded": true,
                   "children": [
                     {
-                      "name": "Comprar",
+                      "name": "Comerciar",
                       "type": "structure",
                       "folded": true,
                       "children": [
@@ -19203,24 +19203,10 @@
                           "name": "Accion",
                           "type": "string",
                           "value": "tienda",
-                          "persistentUuid": "ca687956-4b3a-4898-8b4d-7eb611eaae3c"
+                          "persistentUuid": "fa0db3f1-11d2-4a7c-9b0c-ffcfd74f947f"
                         }
                       ],
-                      "persistentUuid": "12cdfe85-a35f-4e95-887e-415d005273fa"
-                    },
-                    {
-                      "name": "Vender",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Accion",
-                          "type": "string",
-                          "value": "tienda",
-                          "persistentUuid": "ae50407f-af0a-4e91-b39b-a9cc3fcf18ab"
-                        }
-                      ],
-                      "persistentUuid": "420ac2c7-9646-43af-8a37-0bfce25bd64d"
+                      "persistentUuid": "093bfdaa-a921-4134-afbe-104a5a00f26b"
                     },
                     {
                       "name": "Fabricar",
@@ -23740,16 +23726,22 @@
                               "persistentUuid": "6abf852e-cf90-4d82-b079-94b1638b6cdd"
                             },
                             {
-                              "name": "ZonaTrato",
+                              "name": "ZonaCompra",
                               "type": "string",
-                              "value": "Deal",
-                              "persistentUuid": "39d02572-dc02-44c2-9d06-b7dabc3f684b"
+                              "value": "Buy",
+                              "persistentUuid": "e1d60154-255b-47e2-b206-d5a531145afb"
+                            },
+                            {
+                              "name": "ZonaVenta",
+                              "type": "string",
+                              "value": "Sell",
+                              "persistentUuid": "71625bbc-6cc1-4969-9884-a5570c18a18f"
                             },
                             {
                               "name": "Ayuda",
                               "type": "string",
-                              "value": "Drag here what you want to buy (from their panel) and sell (from your inventory), or right click / double tap   Each item shows what you pay (-) or get (+)   What you put up for sale is kept aside until you close   Make deal pays and charges at once   Tab/Esc: close",
-                              "persistentUuid": "886afcbd-89c7-4dc5-9397-c154256bca83"
+                              "value": "Drag to the Buy (from their panel) and Sell (from your inventory) slots, or right click / double tap   Each item shows what you pay (-) or get (+)   What you put up for sale is kept aside until you close   Make deal pays and charges at once   Tab/Esc: close",
+                              "persistentUuid": "d23e4d21-e163-4329-b55c-739f8852d6c9"
                             }
                           ]
                         },
@@ -25146,16 +25138,10 @@
                               "folded": true,
                               "children": [
                                 {
-                                  "name": "Comprar",
+                                  "name": "Comerciar",
                                   "type": "string",
-                                  "value": "Buy",
-                                  "persistentUuid": "630a22bb-e6ad-4148-b011-2668c8cab4ac"
-                                },
-                                {
-                                  "name": "Vender",
-                                  "type": "string",
-                                  "value": "Sell",
-                                  "persistentUuid": "90f19902-c1ed-4d4c-b800-ea4cc9f85a69"
+                                  "value": "Trade",
+                                  "persistentUuid": "b8c5239b-99b4-4b66-a9e8-3ae4e128d3e4"
                                 },
                                 {
                                   "name": "Fabricar",
@@ -25220,16 +25206,10 @@
                               "folded": true,
                               "children": [
                                 {
-                                  "name": "Comprar",
+                                  "name": "Comerciar",
                                   "type": "string",
-                                  "value": "See what they sell",
-                                  "persistentUuid": "970efc60-11bb-41a4-aee0-7833f37d0462"
-                                },
-                                {
-                                  "name": "Vender",
-                                  "type": "string",
-                                  "value": "Sell items from your backpack or stash",
-                                  "persistentUuid": "791398a1-0dbc-4c25-9105-e48e860a81d5"
+                                  "value": "See what they sell and sell them items from your backpack or stash",
+                                  "persistentUuid": "adf5720f-ee2d-4a2c-a3cd-d4769e6aa0d0"
                                 },
                                 {
                                   "name": "Fabricar",
@@ -39453,16 +39433,22 @@
                   "persistentUuid": "08f50ea1-051d-4574-bf7a-17d2524874c4"
                 },
                 {
-                  "name": "ZonaTrato",
+                  "name": "ZonaCompra",
                   "type": "string",
-                  "value": "Trato",
-                  "persistentUuid": "cbe0f729-c0ee-4e81-a35c-20b13f2f4d78"
+                  "value": "Comprar",
+                  "persistentUuid": "5b59786f-c361-483f-b320-798ccf877a3b"
+                },
+                {
+                  "name": "ZonaVenta",
+                  "type": "string",
+                  "value": "Vender",
+                  "persistentUuid": "27806814-8ab7-44ca-9fa9-b771160c40bf"
                 },
                 {
                   "name": "Ayuda",
                   "type": "string",
-                  "value": "Arrastra aqui lo que quieres comprar (desde su panel) y vender (desde tu inventario), o clic derecho / doble toque   Cada objeto muestra lo que pagas (-) o cobras (+)   Lo puesto a vender queda guardado hasta cerrar   Hacer trato paga y cobra de una vez   Tab/Esc: cerrar",
-                  "persistentUuid": "3c3429b8-3d8b-4ccc-9db3-bd4767073e87"
+                  "value": "Arrastra a las casillas Comprar (desde su panel) y Vender (desde tu inventario), o clic derecho / doble toque   Cada objeto muestra lo que pagas (-) o cobras (+)   Lo puesto a vender queda guardado hasta cerrar   Hacer trato paga y cobra de una vez   Tab/Esc: cerrar",
+                  "persistentUuid": "22185b80-e150-4828-99ae-9173b9c3c488"
                 }
               ]
             },
@@ -40903,16 +40889,10 @@
                   "folded": true,
                   "children": [
                     {
-                      "name": "Comprar",
+                      "name": "Comerciar",
                       "type": "string",
-                      "value": "Comprar",
-                      "persistentUuid": "2d7d10cb-2664-4e56-8edd-90339ec97b55"
-                    },
-                    {
-                      "name": "Vender",
-                      "type": "string",
-                      "value": "Vender",
-                      "persistentUuid": "649c2cba-860e-427a-8470-d0844ae153cb"
+                      "value": "Comerciar",
+                      "persistentUuid": "3101ca1b-c7cf-422a-b14d-871e16897f8d"
                     },
                     {
                       "name": "Fabricar",
@@ -40977,16 +40957,10 @@
                   "folded": true,
                   "children": [
                     {
-                      "name": "Comprar",
+                      "name": "Comerciar",
                       "type": "string",
-                      "value": "Ver lo que vende",
-                      "persistentUuid": "d9e61ca4-7e4f-4c41-99ba-e629f14c9562"
-                    },
-                    {
-                      "name": "Vender",
-                      "type": "string",
-                      "value": "Venderle objetos de tu mochila o alijo",
-                      "persistentUuid": "d6aa2d44-df06-4340-9991-f0e35cb23556"
+                      "value": "Ver lo que vende y venderle objetos de tu mochila o alijo",
+                      "persistentUuid": "0cbee404-9d23-4045-b412-3b511d24008d"
                     },
                     {
                       "name": "Fabricar",
@@ -41792,13 +41766,8 @@
                       "children": [
                         {
                           "type": "string",
-                          "value": "Comprar",
+                          "value": "Comerciar",
                           "persistentUuid": "7177683d-fca7-48be-9193-e0d2f570f8c7"
-                        },
-                        {
-                          "type": "string",
-                          "value": "Vender",
-                          "persistentUuid": "3afc1368-dd41-48da-8596-65c0b270e456"
                         },
                         {
                           "type": "string",
@@ -42044,13 +42013,8 @@
                       "children": [
                         {
                           "type": "string",
-                          "value": "Comprar",
+                          "value": "Comerciar",
                           "persistentUuid": "6bade697-3341-4f2c-8a7c-e797595e0180"
-                        },
-                        {
-                          "type": "string",
-                          "value": "Vender",
-                          "persistentUuid": "2c340a8f-402e-4127-9e73-6ddab2d4aa35"
                         },
                         {
                           "type": "string",
@@ -43061,13 +43025,8 @@
                       "children": [
                         {
                           "type": "string",
-                          "value": "Comprar",
+                          "value": "Comerciar",
                           "persistentUuid": "3796f154-1806-458b-ba88-ca38afeefd73"
-                        },
-                        {
-                          "type": "string",
-                          "value": "Vender",
-                          "persistentUuid": "043938f8-4c4e-4406-bbee-eb5a11ac6941"
                         },
                         {
                           "type": "string",
@@ -69849,7 +69808,7 @@
                 "// mochila y armadura debajo. ESTADO (game.lsRobot, salud.js): integridad, dano estructural, armadura y estados. En expedicion,",
                 "// soltar un objeto de reparacion de la mochila sobre la barra lo deja en Player.Curacion y empieza al cerrar (supervivencia.js).",
                 "// Tienda (Sis_Comercio pide abrir con tienda: Id): su panel es el de la derecha. Trato (fase 83): dos casillas, Comprar y Vender, bajo el panel; no se paga ni se cobra al soltar.",
-                "// Lo puesto a vender sale de la mochila a la casilla U.trato.lista (protegido) y vuelve al cerrar; pestañas = categorias (Config.Comercio); «Hacer trato» llama a lsComercio.trato (atomico). Clic derecho/doble toque = poner o quitar.",
+                "// Lo puesto a vender sale de la mochila a la casilla U.trato.venta (protegido) y vuelve al cerrar; pestañas = categorias (Config.Comercio); «Hacer trato» llama a lsComercio.trato (atomico). Clic derecho/doble toque = poner o quitar.",
                 "// Panel de lista (U.menu = { tipo: fabricar|misiones|modulos, id }): filas con boton grande (mesas de trabajo, encargos). Las filas las dan lsComercio.filasMesa / lsMisiones.filas.",
                 "// Doble toque/clic sobre un objeto = mover rapido (lo mismo que clic derecho; pensado para movil). Tocar o mantener un objeto = menu Inspeccionar / Soltar (fase 74).",
                 "// Panel de saqueo (ADR-037, expedicion): abrir(..., saqueo) NO pausa (ni escala de tiempo, menu de pausa o zoom); Sis_Contenedores lo gobierna (U.saqueo, U.cerrar).",
@@ -69903,7 +69862,7 @@
                 "      est.getChild(\"Muerte\").getAsNumber() === 0 && (enExp ? E.getChild(\"Estado\").getAsString() === \"EnCurso\" : g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() === 1);",
                 "  };",
                 "  const abrir = function (lista, tipo, titulo, tienda, menu, saqueo) {",
-                "    Object.assign(U, { abierto: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, menu: menu || null, pag: 0, cat: \"General\", botones: [], drag: null, sucio: true, mAntes: true, dAntes: true, saqueo: saqueo || null, cerrar: false, trato: tienda ? { lista: [] } : null, cats: tienda ? game.lsComercio.categorias(tienda) : null, catT: \"\" });",
+                "    Object.assign(U, { abierto: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, menu: menu || null, pag: 0, cat: \"General\", botones: [], drag: null, sucio: true, mAntes: true, dAntes: true, saqueo: saqueo || null, cerrar: false, trato: tienda ? { compra: [], venta: [] } : null, cats: tienda ? game.lsComercio.categorias(tienda) : null, catT: \"\" });",
                 "    if (tienda && U.cats.length) U.catT = U.cats[0].cat;",
                 "    est.getChild(\"UIAbierta\").setNumber(1);",
                 "    if (saqueo) return; // panel de saqueo: el mundo sigue",
@@ -69914,7 +69873,7 @@
                 "  };",
                 "  const cerrar = function () {",
                 "    if (U.drag) devolver(U.drag);",
-                "    if (U.trato) game.lsComercio.tratoDevolver(U.trato.lista.filter(function (e) { return !e.Tienda; })); // lo puesto a vender vuelve a la mochila (fase 83)",
+                "    if (U.trato) game.lsComercio.tratoDevolver(U.trato.venta); // lo puesto a vender vuelve a la mochila (fase 83)",
                 "    limpiar();",
                 "    [U.dib, U.dibTip, U.dibCtx].forEach(function (o) { if (o) o.deleteFromScene(); });",
                 "    U.dib = null; U.dibTip = null; U.dibCtx = null;",
@@ -70004,21 +69963,21 @@
                 "  const CO = U.tienda ? game.lsComercio : null;",
                 "  const TC = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Comercio\");",
                 "  const tc = function (k) { return TC.getChild(k).getAsString(); };",
-                "  // Casilla de trato (fases 83 y 86): UNA lista U.trato.lista. Con Tienda = compra (clon del stock); sin Tienda = venta (sale de la mochila, protegida hasta el trato). v = adaptador.",
-                "  let zT = null;",
+                "  // Casillas de trato (fases 83 y 87): Comprar (clones del stock) y Vender (lista protegida: salen de la mochila hasta el trato). Viven en U.trato {compra, venta}; v = adaptador de la lista.",
+                "  let zC = null, zV = null;",
                 "  if (CO && U.trato) {",
-                "    const zw = 8, zh = 3;",
-                "    zT = { zona: \"trato\", x: ox + W - 40 - zw * C, y: oy + 70 + otroP.h * C + 60, w: zw, h: zh, v: { toJSObject: function () { return U.trato.lista; }, fromJSObject: function (l) { U.trato.lista = l; } }, tipo: { w: zw, h: zh }, titulo: tc(\"ZonaTrato\") };",
-                "    paneles.push(zT);",
+                "    const zw = 5, zh = 3, zy = oy + 70 + otroP.h * C + 60, ad = function (k) { return { toJSObject: function () { return U.trato[k]; }, fromJSObject: function (l) { U.trato[k] = l; } }; };",
+                "    zC = { zona: \"compra\", x: ox + W - 40 - zw * C, y: zy, w: zw, h: zh, v: ad(\"compra\"), tipo: { w: zw, h: zh }, titulo: tc(\"ZonaCompra\") };",
+                "    zV = { zona: \"venta\", x: zC.x - 12 - zw * C, y: zy, w: zw, h: zh, v: ad(\"venta\"), tipo: { w: zw, h: zh }, titulo: tc(\"ZonaVenta\") };",
+                "    paneles.push(zC, zV);",
                 "    if (otroP && U.cats && U.cats.length > 1) otroP.tabs = true; // pestañas de categoria sobre el panel del vendedor",
                 "  }",
-                "  const btnT = zT ? { x: zT.x + zT.w * C - 150, y: zT.y + zT.h * C + 54, w: 150, h: 34 } : null;",
-                "  const enCompra = function (l) { return l.filter(function (e) { return !!e.Tienda; }); }, enVenta = function (l) { return l.filter(function (e) { return !e.Tienda; }); };",
-                "  const cuenta = btnT ? CO.tratoCuenta(U.tienda, enCompra(U.trato.lista), enVenta(U.trato.lista)) : null;",
-                "  const repetida = function (c) { const PG = game.lsProgreso; return !!PG && PG.esMejora(c.ItemId) && U.trato.lista.some(function (z) { return !!z.Tienda && z.ItemId === c.ItemId && z.uid !== c.uid; }); }; // una mejora se compra una vez",
-                "  const avisoVenta = function (e) { const t = L.tam(e.ItemId); return CO.precioVenta(U.tienda, e) <= 0 ? \"NoCompra\" : L.hueco(U.trato.lista, t.w, t.h, zT.tipo) ? \"\" : \"TratoLleno\"; };",
-                "  const aVenta = function (e) { const av = avisoVenta(e); if (av) return av; const t = L.tam(e.ItemId), q = L.hueco(U.trato.lista, t.w, t.h, zT.tipo); e.X = q.x; e.Y = q.y; delete e.Seccion; U.trato.lista.push(e); return \"\"; };",
-                "  const aCompra = function (c) { const t = L.tam(c.ItemId), q = L.hueco(U.trato.lista, t.w, t.h, zT.tipo); if (repetida(c)) return \"TratoMejora\"; if (!q) return \"TratoLleno\"; c.X = q.x; c.Y = q.y; U.trato.lista.push(c); return \"\"; };",
+                "  const btnT = zC ? { x: zC.x + zC.w * C - 150, y: zC.y + zC.h * C + 16, w: 150, h: 34 } : null;",
+                "  const cuenta = btnT ? CO.tratoCuenta(U.tienda, U.trato.compra, U.trato.venta) : null;",
+                "  const repetida = function (c) { const PG = game.lsProgreso; return !!PG && PG.esMejora(c.ItemId) && U.trato.compra.some(function (z) { return z.ItemId === c.ItemId && z.uid !== c.uid; }); }; // una mejora se compra una vez",
+                "  const avisoVenta = function (e) { const t = L.tam(e.ItemId); return CO.precioVenta(U.tienda, e) <= 0 ? \"NoCompra\" : L.hueco(U.trato.venta, t.w, t.h, zV.tipo) ? \"\" : \"TratoLleno\"; };",
+                "  const aVenta = function (e) { const av = avisoVenta(e); if (av) return av; const t = L.tam(e.ItemId), q = L.hueco(U.trato.venta, t.w, t.h, zV.tipo); e.X = q.x; e.Y = q.y; delete e.Seccion; U.trato.venta.push(e); return \"\"; };",
+                "  const aCompra = function (c) { const t = L.tam(c.ItemId), q = L.hueco(U.trato.compra, t.w, t.h, zC.tipo); if (repetida(c)) return \"TratoMejora\"; if (!q) return \"TratoLleno\"; c.X = q.x; c.Y = q.y; U.trato.compra.push(c); return \"\"; };",
                 "  const refrescaTienda = function () { // tras un trato o al cambiar de pestaña: categorias y stock de la categoria elegida",
                 "    U.cats = CO.categorias(U.tienda); if (!U.cats.some(function (k) { return k.cat === U.catT; })) U.catT = U.cats.length ? U.cats[0].cat : \"\";",
                 "    U.otro.fromJSObject(CO.stock(U.tienda, U.catT));",
@@ -70072,11 +70031,12 @@
                 "    const p = panelBajo;",
                 "    if (!p) return null;",
                 "    if (d.tienda || d.zonaC) { // lo de la tienda o de la casilla de compra solo se queda en la casilla de compra; soltarlo sobre la tienda lo quita",
-                "      if (p.zona) { const rc = destinoPanel(d, p); if (repetida(d.e)) { rc.ok = false; rc.aviso = \"TratoMejora\"; } return rc; }",
+                "      if (p.zona === \"compra\") { const rc = destinoPanel(d, p); if (repetida(d.e)) { rc.ok = false; rc.aviso = \"TratoMejora\"; } return rc; }",
                 "      return p.tienda && d.zonaC ? { x: p.x, y: p.y, w: p.w * C, h: p.h * C, ok: true, hacer: function () { return true; } } : null;",
                 "    }",
-                "    if (p.tienda || p.zona) { // poner a vender: sale del inventario a la casilla de venta; no se cobra hasta el trato",
-                "      if (p.zona) { const rv = destinoPanel(d, p); if (CO.precioVenta(U.tienda, d.e) <= 0) { rv.ok = false; rv.aviso = \"NoCompra\"; } return rv; }",
+                "    if (p.zona === \"compra\") return null;",
+                "    if (p.tienda || p.zona === \"venta\") { // poner a vender: sale del inventario a la casilla de venta; no se cobra hasta el trato",
+                "      if (p.zona === \"venta\") { const rv = destinoPanel(d, p); if (CO.precioVenta(U.tienda, d.e) <= 0) { rv.ok = false; rv.aviso = \"NoCompra\"; } return rv; }",
                 "      if (d.zonaV) return null; // lo puesto a vender, soltado sobre la tienda, vuelve a la casilla",
                 "      const av = avisoVenta(d.e);",
                 "      return { x: p.x, y: p.y, w: p.w * C, h: p.h * C, ok: !av, aviso: av, hacer: function () { return !aVenta(d.e); } };",
@@ -70138,7 +70098,8 @@
                 "  const clon = function (e) { const c = JSON.parse(JSON.stringify(e)); c.uid = L.uid(); return c; };",
                 "  const rapidoTienda = function (p, e) { // clic derecho / doble toque con tienda abierta: poner en su casilla o quitar de ella",
                 "    let av = \"\";",
-                "    if (p.zona) { U.trato.lista = U.trato.lista.filter(function (x) { return x.uid !== e.uid; }); if (!e.Tienda) CO.tratoDevolver([e]); } // quitar de la casilla: la compra se descarta, la venta vuelve",
+                "    if (p.zona === \"compra\") U.trato.compra = U.trato.compra.filter(function (x) { return x.uid !== e.uid; }); // quitar de la casilla: la compra se descarta, la venta vuelve",
+                "    else if (p.zona === \"venta\") { U.trato.venta = U.trato.venta.filter(function (x) { return x.uid !== e.uid; }); CO.tratoDevolver([e]); }",
                 "    else if (p.tienda) av = aCompra(clon(e));",
                 "    else {",
                 "      av = aVenta(e);",
@@ -70189,7 +70150,7 @@
                 "  if (pulsa && !U.drag && !ctxPulsado && itemBajo && puedeSacar(panelBajo)) {",
                 "    const p = panelBajo;",
                 "    U.toque = { uid: itemBajo.e.uid, x: mx, y: my, t0: performance.now() };",
-                "    U.drag = { e: p.tienda ? clon(itemBajo.e) : itemBajo.e, v: p.v, slot: !!p.slot, tipo: p.tipo, tienda: !!p.tienda, zonaC: !!p.zona && !!itemBajo.e.Tienda, zonaV: !!p.zona && !itemBajo.e.Tienda, dx: mx - itemBajo.x, dy: my - itemBajo.y, w: itemBajo.w, h: itemBajo.h };",
+                "    U.drag = { e: p.tienda ? clon(itemBajo.e) : itemBajo.e, v: p.v, slot: !!p.slot, tipo: p.tipo, tienda: !!p.tienda, zonaC: p.zona === \"compra\", zonaV: p.zona === \"venta\", dx: mx - itemBajo.x, dy: my - itemBajo.y, w: itemBajo.w, h: itemBajo.h };",
                 "    if (p.tienda) { /* el stock no cambia */ }",
                 "    else if (p.slot) p.v.fromJSObject(L.vacio());",
                 "    else p.v.fromJSObject(p.v.toJSObject().filter(function (e) { return e.uid !== itemBajo.e.uid; }));",
@@ -70247,8 +70208,8 @@
                 "    else if (t && !t.ok) L.aviso(runtimeScene, tx(\"Bloqueada\").replace(\"{mod}\", game.lsModulos ? game.lsModulos.nombreReq(L.almacenCfg().Desbloqueo[t.cat]) : t.cat), 2);",
                 "  }",
                 "  if (btnT && pulsa && !U.drag && dentro(btnT, btnT.w, btnT.h)) { // Hacer trato (fase 83)",
-                "    const r = CO.trato(U.tienda, enCompra(U.trato.lista), enVenta(U.trato.lista));",
-                "    if (r.ok) { U.trato.lista = []; refrescaTienda(); }",
+                "    const r = CO.trato(U.tienda, U.trato.compra, U.trato.venta);",
+                "    if (r.ok) { U.trato.compra = []; U.trato.venta = []; refrescaTienda(); }",
                 "    L.aviso(runtimeScene, tc(r.ok ? \"TratoHecho\" : r.motivo), 2); U.sucio = true;",
                 "  }",
                 "  // Panel de lista: pestanas (el clic cambia la lista ya, antes de dibujar), botones de cada fila y paginas",
@@ -70352,7 +70313,7 @@
                 "      s.setPosition(r.x + (r.w - s.getWidth()) / 2, r.y + (r.h - s.getHeight()) / 2);",
                 "      U.objs.push(s); creados.push(s);",
                 "    } else creados.push(texto(def.Corto || def.Nombre, r.x + 3, r.y + 2, 11, r.w - 6, r.h - 16));",
-                "    const enT = !!U.trato && U.trato.lista.some(function (z) { return z.uid === e.uid; }); // en la casilla de trato se ve al momento lo que pagas (-) o cobras (+)",
+                "    const enT = !!U.trato && U.trato.compra.concat(U.trato.venta).some(function (z) { return z.uid === e.uid; }); // en la casilla de trato se ve al momento lo que pagas (-) o cobras (+)",
                 "    const pie = enT ? (e.Tienda ? \"-\" + e.Tienda.Precio + (Object.keys(e.Tienda.Coste || {}).length ? \"+\" : \"\") : \"+\" + CO.precioVenta(U.tienda, e)) : e.Tienda ? String(e.Tienda.Precio) + (Object.keys(e.Tienda.Coste || {}).length ? \"+\" : \"\") : L.armaId(e) ? String(e.Estado.Cargador) : (L.maxPila(def) > 1 ? \"x\" + e.Cantidad : \"\");",
                 "    if (pie) { const t = texto(pie, 0, 0, 12); if (enT) t.setColor(e.Tienda ? \"235;110;100\" : \"110;220;130\"); t.setPosition(r.x + r.w - t.getWidth() - 3, r.y + r.h - t.getHeight() - 1); creados.push(t); }",
                 "    return creados;",
@@ -70371,8 +70332,8 @@
                 "    if (btnT) { // boton y totales del trato",
                 "      U.pestT.forEach(function (k) { const t = texto(tc(\"Cat\" + k.cat), 0, 0, 11); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); });",
                 "      const tb = texto(tc(\"TratoBoton\"), 0, 0, 14); tb.setPosition(btnT.x + (btnT.w - tb.getWidth()) / 2, btnT.y + (btnT.h - tb.getHeight()) / 2);",
-                "      texto(tc(\"TratoCobras\").replace(\"{n}\", cuenta.ingreso + \" \" + moneda), zT.x, zT.y + zT.h * C + 10, 13, zT.w * C, 18);",
-                "      texto(tc(\"TratoPagas\").replace(\"{n}\", CO.costeTexto({ Precio: cuenta.precio, Coste: cuenta.coste })), zT.x, zT.y + zT.h * C + 28, 13, zT.w * C, 18);",
+                "      texto(tc(\"TratoCobras\").replace(\"{n}\", cuenta.ingreso + \" \" + moneda), zV.x, btnT.y - 2, 13, btnT.x - zV.x - 8, 18);",
+                "      texto(tc(\"TratoPagas\").replace(\"{n}\", CO.costeTexto({ Precio: cuenta.precio, Coste: cuenta.coste })), zV.x, btnT.y + 16, 13, btnT.x - zV.x - 8, 34);",
                 "    }",
                 "    if (robot) {",
                 "      const b = robot, EST = g.get(\"DatosGame\").getChild(\"Estados\").toJSObject();",
