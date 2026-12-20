@@ -307,9 +307,10 @@ assert.equal(E().ArmaActual.Reserva,1);
   clic(260,80); assert(map.lsInvUI.ctx && map.lsInvUI.ctx.ops.map(o=>o.k).join()==='Inspeccionar,Soltar','tocar abre el menu del objeto'); assert(!map.lsInvUI.armaSel,'ya no se elige solo por pulsar'); { const o=map.lsInvUI.ctx.ops[0]; clic(o.x+5,o.y+5); } assert(!map.lsInvUI.ctx); assert.equal(map.lsInvUI.armaSel,E().Equipo.Arma2.uid,'Inspeccionar abre el armado de la pistola'); assert.equal(E().Equipo.Arma2.ItemId,'Arma_Pistola','vuelve a su hueco');
   frame(map,EXP,CONT,UI); assert(map.getObjects('UI_Inv_Texto').some(t=>/ARMADO: Pistola/.test(t.text)),'panel de armado');
   clic(...pos('Silenciador'),true); assert.equal(E().Equipo.Arma2.Estado.Piezas.Bocacha.ItemId,'Silenciador','clic derecho = a su ranura');
-  const [cx,cy]=pos('CargadorAmpliado'); mouse(map,cx,cy,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,496,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,496,false); frame(map,EXP,CONT,UI);
+  const [cx,cy]=pos('CargadorAmpliado'); mouse(map,cx,cy,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,516,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,516,false); frame(map,EXP,CONT,UI);
   assert.equal(E().Equipo.Arma2.Estado.Piezas.Cargador.ItemId,'CargadorAmpliado','arrastrar a la ranura');
   clic(...pos('CulataTactica'),true); assert(moch.toJSObject().some(e=>e.ItemId==='CulataTactica'),'sin ranura: no se mueve');
+  assert(map.lsInvUI.armaSel,'armado abierto'); clic(900,650); assert(!map.lsInvUI.armaSel,'pulsar en vacio cierra el armado (fase 76)');
   mouse(map,260,80,false); frame(map,EXP,CONT,UI); assert(/Ruido 38\.25/.test(map.lsInvUI.tip.text)&&/Cargador 18/.test(map.lsInvUI.tip.text),'ficha con stats: '+map.lsInvUI.tip.text);
   inp('Inventario',1); frame(map,EXP,CONT,UI); frame(map,EXP,CONT,UI);
   assert.equal(st().Ruido,85*0.45); assert.equal(st().CapacidadCargador,18); assert.equal(st().DistanciaMax,315); assert.equal(E().ArmaActual.Cargador,12);
@@ -663,9 +664,9 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   { const mx=map.getGame().lsStats; const k0=mx.carga; [[0.5,'90;200;110'],[0.8,'240;200;60'],[1,'240;200;60'],[1.01,'235;70;60']].forEach(([c,col])=>{ mx.carga=()=>({peso:c*30,max:30,pct:c,mult:1}); cerrar(); inp('Inventario',1); frame(map,EXP,CONT,UI); frame(map,UI); assert.equal(textoCarga().color,col,'color de carga '+c); cerrar(); }); mx.carga=k0; }
   // tocar un objeto de la mochila: menu; Soltar lo tira al suelo (expedicion)
   XM.fromJSObject([Object.assign(Lib.nueva('Cinta',2),{X:0,Y:0}),Object.assign(Lib.nueva('Chatarra',3),{X:2,Y:0})]); inp('Inventario',1); frame(map,EXP,CONT,UI); frame(map,UI); const U2=map.lsInvUI;
-  clic(40+5,200+5); assert(U2.ctx&&U2.ctx.ops.map(o=>o.k).join()==='Inspeccionar,Soltar','tocar abre Inspeccionar / Soltar'); frame(map,UI); assert(map.getObjects('UI_Inv_Texto').some(o=>o.text==='Soltar'&&o.zo>=1011||o.text==='Soltar'),'texto del menu');
-  { const o=U2.ctx.ops[0]; clic(o.x+5,o.y+5); } assert(!U2.ctx&&U2.fijo,'Inspeccionar un objeto deja su ficha fija'); frame(map,UI); assert(!U2.tip.hidden&&/Sellador/.test(U2.tip.text),'ficha fija: '+U2.tip.text); clic(600,600); assert(!U2.fijo,'otro clic la quita');
-  clic(40+5,200+5); { const o=U2.ctx.ops[1]; clic(o.x+5,o.y+5); } assert(!U2.ctx); assert.equal(tirar(),s0+1,'Soltar crea el objeto en el suelo'); { const s=map.getObjects('ItemRecolectable').slice(-1)[0].getVariables(); assert.equal(s.get('ItemId').getAsString(),'Cinta'); assert.equal(s.get('Cantidad').getAsNumber(),2,'toda la pila'); } assert(!XM.toJSObject().some(e=>e.ItemId==='Cinta')&&XM.toJSObject().some(e=>e.ItemId==='Chatarra'),'sale de la mochila y el resto sigue');
+  clic(40+5,200+5); assert(U2.ctx&&U2.ctx.ops.map(o=>o.k).join()==='Soltar','un objeto que no es arma solo ofrece Soltar (fase 76)'); frame(map,UI); assert(map.getObjects('UI_Inv_Texto').some(o=>o.text==='Soltar'&&o.zo>=1011||o.text==='Soltar'),'texto del menu');
+  clic(600,600); assert(!U2.ctx&&!U2.fijo,'clic fuera cierra el menu');
+  clic(40+5,200+5); { const o=U2.ctx.ops[0]; clic(o.x+5,o.y+5); } assert(!U2.ctx); assert.equal(tirar(),s0+1,'Soltar crea el objeto en el suelo'); { const s=map.getObjects('ItemRecolectable').slice(-1)[0].getVariables(); assert.equal(s.get('ItemId').getAsString(),'Cinta'); assert.equal(s.get('Cantidad').getAsNumber(),2,'toda la pila'); } assert(!XM.toJSObject().some(e=>e.ItemId==='Cinta')&&XM.toJSObject().some(e=>e.ItemId==='Chatarra'),'sale de la mochila y el resto sigue');
   // doble toque sigue moviendo rapido (no abre el menu a la segunda)
   // mantener pulsado ~0,45 s abre el menu sin arrastrar
   { const perfOld=globalThis.performance; let T=1000; Object.defineProperty(globalThis,'performance',{value:{now:()=>T},configurable:true,writable:true});
@@ -677,7 +678,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   cerrar(); XM.fromJSObject(xm0); Lib.peso=peso0; map.getObjects('ItemRecolectable').slice(s0).forEach(o=>o.setPosition(9999,9999));
   // Santuario: Soltar avisa y no tira nada
   { const PM=G('Perfil').getChild('Mochila'), pm0=PM.toJSObject(); PM.fromJSObject([Object.assign(Lib.nueva('Cinta',1),{X:0,Y:0})]); inp('Inventario',1); frame(hub,UI); frame(hub,UI); const UH=hub.lsInvUI; const n0=hub.getObjects('ItemRecolectable').length;
-    const cl=(x,y)=>{ mouse(hub,x,y,true); frame(hub,UI); mouse(hub,x,y,false); frame(hub,UI); }; cl(40+5,200+5); assert(UH.ctx,'menu tambien en el Santuario'); { const o=UH.ctx.ops[1]; cl(o.x+5,o.y+5); }
+    const cl=(x,y)=>{ mouse(hub,x,y,true); frame(hub,UI); mouse(hub,x,y,false); frame(hub,UI); }; cl(40+5,200+5); assert(UH.ctx,'menu tambien en el Santuario'); { const o=UH.ctx.ops[0]; cl(o.x+5,o.y+5); }
     assert.equal(hub.getObjects('ItemRecolectable').length,n0,'no se tira en el Santuario'); assert(PM.toJSObject().some(e=>e.ItemId==='Cinta'),'sigue en la mochila'); assert(hub.lsAviso&&/expedicion/.test(hub.lsAviso.texto),'avisa'); inp('Inventario',1); frame(hub,UI); PM.fromJSObject(pm0); hub.lsAviso=null; }
 }
 // ---------- Jefes: tirada por % al entrar al mapa, fases por vida, botin propio, no reaparece muerto ----------

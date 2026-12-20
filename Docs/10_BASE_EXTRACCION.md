@@ -414,3 +414,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `SinArma`: no hay arma en equipo, mochila **ni alijo** (un arma guardada voluntariamente no es kit perdido). `UnaPorExpedicion`: `Perfil.Kit {Entregas, UltimaExpedicion (-1 = nunca)}`; solo se repite si `Estadisticas.Expediciones` ha subido. `Perfil.Kit` se guarda (carga tolerante; partidas viejas = sin entregas, se pueden pedir).
 - lsInv v21: `kitPerdido`, `kitCumple` ("" o clave de `Textos.Kit`), `kitDar`, `kitEntregar`; `kitBasico` queda solo para la vista previa directa de un mapa. lsComercio v11: `filasKit`.
 - Sin probar en GDevelop: tabla fase 75 de `Docs/12`.
+
+## Fase 76: Inspeccionar solo armas
+
+- El menú de objeto ofrece «Inspeccionar» solo en armas y «Soltar» en todo (menos tiendas); un objeto sin opciones no abre menú.
+- El panel de accesorios se cierra al pulsar en vacío o al tocar otro objeto (arrastrar un accesorio a su hueco sigue valiendo). Los huecos bajan 20 px para no tapar el texto de carga.
+- Sin probar en GDevelop: tabla fase 76 de `Docs/12`.

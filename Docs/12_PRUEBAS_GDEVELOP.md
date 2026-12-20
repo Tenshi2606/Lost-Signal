@@ -391,3 +391,14 @@ Nada de esto se ha visto aún en el motor. Usa un perfil nuevo (sin guardado).
 | 8 | Pedir el kit con la mochila equipada ya ocupada por otra | La mochila pequeña va a la mochila/alijo, no pisa la otra |
 | 9 | Cerrar el juego y reabrir tras pedir el kit | Se conserva; no se puede pedir otro en la misma situación |
 | 10 | Cargar una partida anterior a esta fase sin armas | Ya no recibe kit al cargar; se pide al Encargado |
+
+## Fase 76: Inspeccionar solo armas
+Nada de esto se ha visto aún en el motor.
+
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Tocar un arma de la mochila | Menú con Inspeccionar y Soltar |
+| 2 | Tocar un objeto que no es arma | Menú solo con Soltar |
+| 3 | Inspeccionar el arma | Se abre el armado; el texto «Carga x / y kg» y su barra se ven enteros |
+| 4 | Con el armado abierto, pulsar una casilla vacía o tocar otro objeto | El armado se cierra |
+| 5 | Arrastrar un accesorio de la mochila a su hueco con el armado abierto | Se coloca igual que antes |
