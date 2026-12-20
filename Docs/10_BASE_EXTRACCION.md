@@ -420,3 +420,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - El menú de objeto ofrece «Inspeccionar» solo en armas y «Soltar» en todo (menos tiendas); un objeto sin opciones no abre menú.
 - El panel de accesorios se cierra al pulsar en vacío o al tocar otro objeto (arrastrar un accesorio a su hueco sigue valiendo). Los huecos bajan 20 px para no tapar el texto de carga.
 - Sin probar en GDevelop: tabla fase 76 de `Docs/12`.
+
+## Fase 77: sprites de los objetos del suelo (bloque F)
+
+- `ItemRecolectable` tiene las mismas animaciones que `UI_Inv_Icono` (mismos recursos, origen en el centro) más `Idle` (key.png, placeholder para lo que no tiene icono).
+- `lsInv.soltar(scene, {ItemId, Cantidad, Cargador, Durabilidad}, x, y)` crea el objeto con la animación `Items.<Id>.Icono` (o `Idle`) y lo reduce para que su lado mayor sea `Config.Suelo.Tam` (28 px). Una sola función para tirar (Sis_Inventario) y restaurar el suelo de un mapa (Sis_Expedicion).
+- Sprite definitivo de un objeto = animación con el nombre de su `Icono` en ambos objetos; `val/datos.py` lo exige. El área de recogida usa la caja del sprite: un icono grande reducido a 28 px queda con ~28 px (+8 de margen).
+- Sin probar en GDevelop: tabla fase 77 de `Docs/12`.

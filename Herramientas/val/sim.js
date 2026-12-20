@@ -26,7 +26,7 @@ class Obj{ constructor(name){ this.name=name; this.vars=container((objDefs[name]
   setPosition(x,y){this.x=x;this.y=y} getX(){return this.x} getY(){return this.y}
   getCenterXInScene(){return this.x} getCenterYInScene(){return this.y}
   setText(t){this.text=t} setCharacterSize(n){this.tam=n} setWrapping(b){this.wrap=!!b} setWrappingWidth(w){this.ww=Math.max(1,w)} setTextAlignment(a){this.align=a} hide(b){this.hidden=!!b} isHidden(){return this.hidden} setOpacity(){}
-  setAnimationName(a){ if(this.name==='UI_Inv_Icono') assert(objDefs.UI_Inv_Icono.animations.some(x=>x.name===a),'anim '+a); this.anim=a}
+  setAnimationName(a){ if(this.name==='UI_Inv_Icono'||this.name==='ItemRecolectable') assert(objDefs[this.name].animations.some(x=>x.name===a),'anim '+a); this.anim=a}
   setScale(s){this.s=s} lineasTxt(){ const n=Math.max(1,Math.floor((this.ww||1)/7)), out=[]; String(this.text).split('\n').forEach(par=>{ let l=''; par.split(' ').forEach(w=>{ if(l&&(l+' '+w).length>n){ out.push(l); l=w; } else l=l?l+' '+w:w; }); out.push(l); }); return out; }
   getWidth(){return this.name==='UI_Inv_Texto'?(this.wrap?Math.max(...this.lineasTxt().map(l=>l.length))*7:this.text.length*7):(/^(Skorn|Vastago)/.test(this.name)?32:64)*this.s} getHeight(){return this.name==='UI_Inv_Texto'?(this.wrap?this.lineasTxt().length*14:14):32*this.s}
   deleteFromScene(){ if(this.dead) return; this.dead=true; const a=this.sc&&this.sc.objs[this.name]; if(a){const i=a.indexOf(this); if(i>=0) a.splice(i,1);} } getName(){return this.name} setX(x){this.x=x} setY(y){this.y=y} getBehavior(n){ return n==='Pathfinding'?(this.pf=this.pf||{v:0,dest:null,n:0,setMaxSpeed(v){this.v=v},getCellWidth(){return 16},getCellHeight(){return 16},getGridOffsetX(){return 0},getGridOffsetY(){return 0},getExtraBorder(){return 0},moveTo(sc,x,y){this.dest=[x,y];this.n++},pathFound(){return true},getSpeed(){return this.sp||0},destinationReached(){return !this.dest},getMovementAngle(){return 0}}):null }
@@ -73,7 +73,7 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===21);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===22);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -681,6 +681,11 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     const cl=(x,y)=>{ mouse(hub,x,y,true); frame(hub,UI); mouse(hub,x,y,false); frame(hub,UI); }; cl(40+5,200+5); assert(UH.ctx,'menu tambien en el Santuario'); { const o=UH.ctx.ops[0]; cl(o.x+5,o.y+5); }
     assert.equal(hub.getObjects('ItemRecolectable').length,n0,'no se tira en el Santuario'); assert(PM.toJSObject().some(e=>e.ItemId==='Cinta'),'sigue en la mochila'); assert(hub.lsAviso&&/expedicion/.test(hub.lsAviso.texto),'avisa'); inp('Inventario',1); frame(hub,UI); PM.fromJSObject(pm0); hub.lsAviso=null; }
 }
+// ---------- Fase 77: objetos del suelo con su sprite ----------
+{ const IR=objDefs.ItemRecolectable.animations.map(a=>a.name); assert(IR.includes('Idle')); objDefs.UI_Inv_Icono.animations.forEach(a=>assert(IR.includes(a.name),'ItemRecolectable tiene '+a.name));
+  const a=Lib.soltar(map,{ItemId:'Arma_Pistola',Cantidad:1,Cargador:7,Durabilidad:-1},100,120), b=Lib.soltar(map,{ItemId:'Cinta',Cantidad:3},50,60);
+  assert.equal(a.anim,'Pistola','arma: su icono'); assert.equal(b.anim,'Idle','sin icono: placeholder'); assert.equal(a.getVariables().get('Cargador').getAsNumber(),7); assert.equal(b.getVariables().get('Cargador').getAsNumber(),-1); assert.equal(b.getVariables().get('Cantidad').getAsNumber(),3);
+  assert(a.s<=28/64+1e-9,'icono grande se reduce a Config.Suelo.Tam'); assert.equal(a.x,100); a.deleteFromScene(); b.deleteFromScene(); }
 // ---------- Jefes: tirada por % al entrar al mapa, fases por vida, botin propio, no reaparece muerto ----------
 { const JEF=codeHas('// Jefes (Sis_Expedicion)'), LOOT=codeHas('// Cuerpos: cada enemigo'); const M=()=>E().Mapas.Gasolinera;
   const r0=Math.random; Math.random=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); Math.random=r0;

@@ -5450,6 +5450,267 @@
               ]
             }
           ]
+        },
+        {
+          "name": "Pistola",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Gun2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 80,
+                    "y": 80
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Rifle",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Rifle.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 80,
+                    "y": 80
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Escopeta",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Escopeta2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 80,
+                    "y": 80
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SB24",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Uzi.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 80,
+                    "y": 80
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SK9",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Sks.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 80,
+                    "y": 80
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SKD9",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Svd.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 80,
+                    "y": 80
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LlaveOro",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "263 sin título_20260222011452.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 10,
+                    "y": 10
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LlavePlata",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "263 sin título_20260222011448.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 10,
+                    "y": 10
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Tarjeta",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "263 sin título_20260222011440.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 10,
+                    "y": 10
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -19153,6 +19414,20 @@
                 }
               ],
               "persistentUuid": "6692a6b1-f8de-4130-a679-4800ede035ed"
+            },
+            {
+              "name": "Suelo",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Tam",
+                  "type": "number",
+                  "value": 28,
+                  "persistentUuid": "df6a90ee-fb1b-4ce6-aabf-482a01590a52"
+                }
+              ],
+              "persistentUuid": "87093b54-1fb4-4b00-a2ac-7c6c41c78dc2"
             }
           ]
         },
@@ -67296,16 +67571,8 @@
                 "    } };",
                 "  };",
                 "  const tirarAlSuelo = function (e) {",
-                "    const o = runtimeScene.createObject(\"ItemRecolectable\");",
-                "    if (!o) return false;",
-                "    o.setPosition(player.getCenterXInScene() + Math.random() * 30 - 15, player.getCenterYInScene() + Math.random() * 30 - 15);",
-                "    o.setZOrder(4);",
-                "    const v = o.getVariables();",
-                "    v.get(\"ItemId\").setString(e.ItemId);",
-                "    v.get(\"Cantidad\").setNumber(e.Cantidad);",
-                "    v.get(\"Recogido\").setNumber(0);",
-                "    v.get(\"Cargador\").setNumber(L.armaId(e) ? e.Estado.Cargador : -1);",
-                "    v.get(\"Durabilidad\").setNumber(e.Estado && typeof e.Estado.Durabilidad === \"number\" ? e.Estado.Durabilidad : -1);",
+                "    if (!L.soltar(runtimeScene, { ItemId: e.ItemId, Cantidad: e.Cantidad, Cargador: L.armaId(e) ? e.Estado.Cargador : -1, Durabilidad: e.Estado && e.Estado.Durabilidad },",
+                "      player.getCenterXInScene() + Math.random() * 30 - 15, player.getCenterYInScene() + Math.random() * 30 - 15)) return false;",
                 "    // shortcut: el suelo solo guarda ItemId/Cantidad/Cargador, asi que los accesorios del arma caen sueltos al lado.",
                 "    const pz = (e.Estado && e.Estado.Piezas) || {};",
                 "    Object.keys(pz).forEach(function (r) { if (pz[r] && pz[r].ItemId) tirarAlSuelo(pz[r]); });",
@@ -67980,11 +68247,7 @@
                 "    if (M.getChild(\"Visitado\").getAsNumber() === 1) {",
                 "      runtimeScene.getObjects(\"ItemRecolectable\").slice().forEach(function (o) { o.deleteFromScene(); });",
                 "      (M.getChild(\"Suelo\").toJSObject() || []).forEach(function (s) {",
-                "        const o = runtimeScene.createObject(\"ItemRecolectable\");",
-                "        if (!o) return;",
-                "        o.setPosition(s.X, s.Y); o.setZOrder(4);",
-                "        const v = o.getVariables();",
-                "        v.get(\"ItemId\").setString(s.ItemId); v.get(\"Cantidad\").setNumber(s.Cantidad); v.get(\"Cargador\").setNumber(s.Cargador); v.get(\"Durabilidad\").setNumber(typeof s.Durabilidad === \"number\" ? s.Durabilidad : -1); v.get(\"Recogido\").setNumber(0);",
+                "        game.lsInv.soltar(runtimeScene, s, s.X, s.Y);",
                 "      });",
                 "      (M.getChild(\"Cuerpos\").toJSObject() || []).forEach(function (c) { LM.crearCuerpo(runtimeScene, c); });",
                 "      const zonas = M.getChild(\"Zonas\");",
@@ -68269,11 +68532,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 21) return;",
+                "  if (game.lsInv && game.lsInv.version === 22) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 21,",
+                "    version: 22,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -68587,6 +68850,18 @@
                 "        n++;",
                 "      });",
                 "      return n > 0;",
+                "    },",
+                "    // Objeto del suelo (fase 77): d = {ItemId, Cantidad, Cargador, Durabilidad}. Animacion = Items.<Id>.Icono o Idle (placeholder); lado mayor = Config.Suelo.Tam.",
+                "    soltar: function (scene, d, x, y) {",
+                "      const o = scene.createObject(\"ItemRecolectable\"); if (!o) return null;",
+                "      const def = L.def(d.ItemId), v = o.getVariables();",
+                "      o.setAnimationName(def && def.Icono ? def.Icono : \"Idle\"); o.setScale(1);",
+                "      const tam = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Suelo\").getChild(\"Tam\").getAsNumber(), m = Math.max(o.getWidth(), o.getHeight());",
+                "      if (m > tam) o.setScale(tam / m);",
+                "      o.setPosition(x, y); o.setZOrder(4);",
+                "      v.get(\"ItemId\").setString(d.ItemId); v.get(\"Cantidad\").setNumber(d.Cantidad); v.get(\"Recogido\").setNumber(0);",
+                "      v.get(\"Cargador\").setNumber(typeof d.Cargador === \"number\" ? d.Cargador : -1); v.get(\"Durabilidad\").setNumber(typeof d.Durabilidad === \"number\" ? d.Durabilidad : -1);",
+                "      return o;",
                 "    },",
                 "    // Kit perdido = ningun arma en equipo, mochila ni alijo (la que esta guardada en el alijo cuenta como tenida).",
                 "    kitPerdido: function (perfil) {",

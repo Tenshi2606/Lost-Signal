@@ -85,6 +85,7 @@ for k, d in I.items():
         if c not in d: err(f"Items.{k}: falta {c}")
     if d.get("Ancho", 1) < 1 or d.get("Alto", 1) < 1 or d.get("MaxPila", 1) < 1: err(f"Items.{k}: Ancho/Alto/MaxPila < 1")
     if d.get("Icono") and d["Icono"] not in anim_icono: err(f"Items.{k}: Icono '{d['Icono']}' no es animacion de UI_Inv_Icono")
+    if d.get("Icono") and d["Icono"] not in {a["name"] for a in next(x for x in p["objects"] if x["name"] == "ItemRecolectable")["animations"]}: err(f"Items.{k}: Icono '{d['Icono']}' no es animacion de ItemRecolectable (suelo)")
     if t == "arma" and d.get("ArmaId") not in A: err(f"Items.{k}: ArmaId '{d.get('ArmaId')}' no esta en Armas")
     if t == "municion" and d.get("Calibre") not in calibres: avisos.append(f"Items.{k}: ningun arma usa el calibre '{d.get('Calibre')}'")
     if t == "accesorio":

@@ -43,6 +43,7 @@ Base revisada: `main` en e1a2d82 (fase 68). Leyenda: **[H]** hecho comprobado en
 - **Aprobado:** el arma guardada en el alijo **no** cuenta como kit perdido: se comprueba equipo, mochila y alijo (y lo puesto a vender, si D ya existe). Sin kits duplicados (`Perfil.Kit` registra entregas). Objetos y condiciones por datos (`Config.KitBasico.Objetos`, `Config.KitBasico.Condiciones`).
 
 ### F — Objetos del suelo con su sprite
+- **Hecho (fase 77):** `lsInv.soltar`, animaciones de `UI_Inv_Icono` copiadas a `ItemRecolectable`, `Config.Suelo.Tam`. Ver `Docs/10` fase 77.
 - [H] `ItemRecolectable` tiene una sola animación (`key.png`). Se crea en 2 sitios (tirar en Sis_Inventario, restaurar en Sis_Expedicion). Ya guarda ItemId, Cantidad, Cargador, Durabilidad y persiste entre mapas.
 - [H] Los iconos del inventario son animaciones de `UI_Inv_Icono` con el nombre de `Items.<Id>.Icono` (7 de 46 objetos lo tienen).
 - Propuesta: `ItemRecolectable` recibe las mismas animaciones que `UI_Inv_Icono` + `Idle` (key.png = placeholder). Una función `lsInv.soltar(scene, e, x, y)` crea, rellena variables y pone la animación `Icono` si existe (si no, `Idle`). Sprite definitivo = añadir la animación con ese nombre; sin tocar lógica.

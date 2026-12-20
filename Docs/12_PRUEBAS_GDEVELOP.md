@@ -402,3 +402,15 @@ Nada de esto se ha visto aún en el motor.
 | 3 | Inspeccionar el arma | Se abre el armado; el texto «Carga x / y kg» y su barra se ven enteros |
 | 4 | Con el armado abierto, pulsar una casilla vacía o tocar otro objeto | El armado se cierra |
 | 5 | Arrastrar un accesorio de la mochila a su hueco con el armado abierto | Se coloca igual que antes |
+
+## Fase 77: sprites del suelo
+Nada de esto se ha visto aún en el motor.
+
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Soltar una pistola (menú del inventario) | En el suelo se ve el icono de la pistola, ~28 px, centrado en el punto de caída |
+| 2 | Soltar un objeto sin icono (vendas) | Se ve la llave (placeholder) |
+| 3 | Soltar una tarjeta | Icono de la tarjeta a su tamaño (20 px) |
+| 4 | Ir a otro mapa y volver | Los objetos del suelo vuelven con su sprite y en su sitio |
+| 5 | Recoger con F y con clic encima | Funciona igual que antes (contorno, tiempo, cortes) |
+| 6 | Objeto de un cuerpo/caja soltado desde la mochila con munición cargada | Al recogerlo conserva Cargador y Durabilidad |
