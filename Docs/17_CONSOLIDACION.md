@@ -33,6 +33,7 @@ Base revisada: `main` en e1a2d82 (fase 68). Leyenda: **[H]** hecho comprobado en
 - [H] Coste fijo de 30 siempre. Ya hay una sola detección de combate (`lsCombate` → `Expedicion.Combate.Activo`). Hecho: gratis fuera de combate y en el Santuario, 30 en combate.
 
 ### D — Comercio con casillas de trato
+- **Hecho (fase 83):** ver `Docs/10` fase 83. Casillas Comprar/Vender, lista protegida, `lsComercio.trato` atómico. Sin categorías de tienda.
 - [H] Hoy la tienda es el panel derecho del inventario: arrastrar = comprar/vender **al momento** (`lsComercio.precioVenta`, `pagar`, stock clonado). Precios: venta = `Valor × FactorCompra` del vendedor; compra = `Vende[].Precio` (+ `Coste` en material).
 - Propuesta: dos zonas de trato (Comprar / Vender) dentro del mismo panel; arrastrar mete en la zona (no paga); total central; botón «Hacer trato». `lsComercio.trato(id, compra, venta)` atómico: simula sobre copias (créditos, stock, sitio en mochila con `L.meter`, objetos aún válidos, precio recalculado) y solo entonces aplica; si algo falla, no cambia nada y dice qué. Lo puesto a vender vuelve a la mochila al cerrar. **Aprobado:** lo puesto a vender **sale de la mochila a una lista protegida** del trato (no se puede tirar ni usar); cerrar sin trato, cambiar de escena o fallar el trato lo **devuelve a la mochila** (y si no cabe, al alijo; nunca se pierde). Atómico: o se aplica todo (dinero, objetos, stock) o nada. Categorías: `Vendedores.<Id>.Categorias` (lista de claves) + un mapa central `Config.Comercio.Categorias` (Tipo/Parte → categoría), pestañas como en el almacén. Sin datos duplicados de objetos.
 
@@ -88,4 +89,5 @@ Cada PR: `sim.js` (simulación sin motor) + `val/*.py` (estáticas) + tabla en `
 
 ## Centralización (fase 82, estado)
 - Hecho: tiempos de saqueo/recogida (`lsInv`), `lsInv.soltar`, peso (`lsInv.peso` + `lsStats`), coste de movimiento (`lsMovimiento.coste`), sincronía del menú de opciones (un evento), animaciones (`lsAnim`).
-- Pendiente: trato con ranuras (bloque D, `lsComercio.trato`); migrar animaciones de enemigos y muerte a `lsAnim.aplicar`; renombrar objetos (no se hizo, riesgo alto).
+- Hecho después: trato (`lsComercio.trato`, fase 83), animaciones de enemigos y muerte del jugador por `lsAnim` (fase 84), carpetas de objetos (fase 85).
+- Pendiente: renombrar objetos (no se hizo, riesgo alto); categorías de tienda.

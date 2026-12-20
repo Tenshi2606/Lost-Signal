@@ -470,3 +470,30 @@ Nada de esto se ha visto aún en el motor.
 | 2 | Santuario: textos de objetos | Se muestran igual que antes |
 | 3 | Mapa_Gasolinera, zona 2 | Los enemigos del spawner Patio_B salen sin quedar en la pared |
 | 4 | Panel de objetos | Carpetas Santuario/Extraccion/Inventario dentro de Assets |
+
+## Fase 83: trato en la tienda
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Abrir un vendedor (F) | Bajo su panel salen las casillas Comprar y Vender, el total y el botón Hacer trato; sin solapar el panel del robot |
+| 2 | Clic derecho en un objeto de la tienda | Aparece en Comprar; los créditos no cambian |
+| 3 | Hacer trato | Paga créditos y material, el objeto entra en la mochila, la casilla queda vacía |
+| 4 | Arrastrar un objeto de la mochila al panel del vendedor | Sale de la mochila y queda en Vender; no se puede tirar ni usar; los créditos no cambian hasta el trato |
+| 5 | Cerrar (Tab/Esc) con objetos en Vender | Vuelven a la mochila |
+| 6 | Comprar con la mochila llena | «No cabe en la mochila»; nada cambia (créditos, material, objetos) |
+| 7 | Objeto que el vendedor no compra | «No compra esto» y vuelve a su sitio |
+| 8 | Sacar un objeto de Comprar y soltarlo en la mochila | No entra (solo se compra con el trato); soltarlo sobre la tienda lo quita |
+| 9 | Mejora permanente (Ingeniero/otros que la vendan) en Comprar | Se instala al hacer el trato; una repetida da aviso |
+
+## Fase 84: animación de enemigos
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Enemigo quieto / andando / atacando | idle / walk / attack como antes |
+| 2 | Aparecer por zona (spawn) | Hace «spawn» y al acabar pasa a idle (antes se quedaba en spawn hasta andar) |
+| 3 | Matar un enemigo | Hace «death», deja el cuerpo y se borra al acabar |
+| 4 | Muerte del jugador | Hace «death» y la cámara hace el zoom de siempre |
+| 5 | Dibujar una animación de golpe, ponerla en `Animaciones.Enemigo.Estados.Herido.Anim` | Se ve 0,25 s al recibir daño |
+
+## Fase 85: carpetas de objetos
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Abrir el panel de objetos de cada escena | Carpetas numeradas como en `Docs/10` fase 85; nada suelto en la raíz |

@@ -350,6 +350,18 @@ for _n in ("Player", "Enemigo"):  # el flujo de muerte espera la animacion: Muer
     if not (((_ANI.get(_n) or {}).get("Estados") or {}).get("Muerte") or {}).get("Anim"): err(f"Animaciones.{_n}.Estados.Muerte.Anim vacia: la muerte necesita su animacion")
 for _e, _d in ((_ANI.get("Enemigo") or {}).get("Estados") or {}).items():
     if "Duracion" in _d and not isinstance(_d["Duracion"], (int, float)): err(f"Animaciones.Enemigo.{_e}.Duracion no es un numero")
+# Carpetas de objetos (fase 85): cada objeto en una carpeta, una sola vez, y nada suelto en la raiz (global y por escena)
+def _enCarpetas(n, acc, raiz=True):
+    for c in n.get("children", []):
+        if "folderName" in c: _enCarpetas(c, acc, False)
+        else: acc.append((c["objectName"], raiz))
+    return acc
+for _donde, _lista, _est in [("global", p["objects"], p["objectsFolderStructure"])] + [(l["name"], l["objects"], l["objectsFolderStructure"]) for l in p["layouts"]]:
+    _a = _enCarpetas(_est, []); _n = [x[0] for x in _a]
+    for _o in _lista:
+        if _n.count(_o["name"]) != 1: err(f"Carpetas de objetos ({_donde}): {_o['name']} sale {_n.count(_o['name'])} veces (debe ser 1)")
+    for _x, _r in _a:
+        if _r: err(f"Carpetas de objetos ({_donde}): {_x} suelto en la raiz, ponlo en una carpeta")
 print("\n".join("AVISO " + a for a in avisos))
 print("\n".join(errores) if errores else "SIN ERRORES (%d avisos)" % len(avisos))
 sys.exit(1 if errores else 0)

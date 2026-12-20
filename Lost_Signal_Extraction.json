@@ -15524,10 +15524,10 @@
         "folderName": "Assets",
         "children": [
           {
-            "folderName": "Jugador",
+            "folderName": "1 Jugador",
             "children": [
               {
-                "folderName": "Pathfinding",
+                "folderName": "Guia",
                 "children": [
                   {
                     "objectName": "PlayerCentro"
@@ -15553,29 +15553,16 @@
             ]
           },
           {
-            "folderName": "Items",
+            "folderName": "2 Armas",
             "children": [
               {
-                "objectName": "ItemRecolectable"
-              }
-            ]
-          },
-          {
-            "folderName": "Zonas",
-            "children": [
-              {
-                "folderName": "Triggers",
+                "folderName": "Arma",
                 "children": [
                   {
-                    "objectName": "ZonaTrigger"
+                    "objectName": "Arma"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "folderName": "Armas",
-            "children": [
+              },
               {
                 "folderName": "Proyectiles",
                 "children": [
@@ -15607,30 +15594,11 @@
                     ]
                   }
                 ]
-              },
-              {
-                "folderName": "Arma",
-                "children": [
-                  {
-                    "folderName": "Compra",
-                    "children": [
-                      {
-                        "objectName": "Contenedor"
-                      },
-                      {
-                        "objectName": "Cuerpo"
-                      }
-                    ]
-                  },
-                  {
-                    "objectName": "Arma"
-                  }
-                ]
               }
             ]
           },
           {
-            "folderName": "Enemigos",
+            "folderName": "3 Enemigos",
             "children": [
               {
                 "folderName": "Efectos Visuales",
@@ -15677,7 +15645,53 @@
             ]
           },
           {
-            "folderName": "Interfaz",
+            "folderName": "4 Saqueo",
+            "children": [
+              {
+                "objectName": "ItemRecolectable"
+              },
+              {
+                "objectName": "Contenedor"
+              },
+              {
+                "objectName": "Cuerpo"
+              }
+            ]
+          },
+          {
+            "folderName": "5 Mundo",
+            "children": [
+              {
+                "folderName": "Zonas",
+                "children": [
+                  {
+                    "objectName": "ZonaTrigger"
+                  }
+                ]
+              },
+              {
+                "folderName": "Extraccion",
+                "children": [
+                  {
+                    "objectName": "PuntoExtraccion"
+                  },
+                  {
+                    "objectName": "Portal"
+                  }
+                ]
+              },
+              {
+                "folderName": "Santuario",
+                "children": [
+                  {
+                    "objectName": "Instalacion"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "folderName": "6 Interfaz",
             "children": [
               {
                 "folderName": "HUD",
@@ -15893,39 +15907,20 @@
                     "objectName": "CursorMouse"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "folderName": "Santuario",
-            "children": [
-              {
-                "objectName": "Instalacion"
-              }
-            ]
-          },
-          {
-            "folderName": "Extraccion",
-            "children": [
-              {
-                "objectName": "PuntoExtraccion"
               },
               {
-                "objectName": "Portal"
-              }
-            ]
-          },
-          {
-            "folderName": "Inventario",
-            "children": [
-              {
-                "objectName": "UI_Inv_Texto"
-              },
-              {
-                "objectName": "UI_Inv_Dibujo"
-              },
-              {
-                "objectName": "UI_Inv_Icono"
+                "folderName": "Inventario",
+                "children": [
+                  {
+                    "objectName": "UI_Inv_Texto"
+                  },
+                  {
+                    "objectName": "UI_Inv_Dibujo"
+                  },
+                  {
+                    "objectName": "UI_Inv_Icono"
+                  }
+                ]
               }
             ]
           }
@@ -47257,7 +47252,7 @@
         "folderName": "__ROOT",
         "children": [
           {
-            "folderName": "Menu Principal",
+            "folderName": "1 Menu Principal",
             "children": [
               {
                 "folderName": "Texto",
@@ -49120,7 +49115,35 @@
         "folderName": "__ROOT",
         "children": [
           {
-            "folderName": "Selector de Mapas UI",
+            "folderName": "1 Tiles",
+            "children": [
+              {
+                "objectName": "Suelos"
+              },
+              {
+                "objectName": "Decoraciones"
+              },
+              {
+                "objectName": "Traspasables"
+              },
+              {
+                "objectName": "Colisiones"
+              }
+            ]
+          },
+          {
+            "folderName": "2 Servicios",
+            "children": [
+              {
+                "objectName": "Vendedor"
+              },
+              {
+                "objectName": "MesaTrabajo"
+              }
+            ]
+          },
+          {
+            "folderName": "3 Selector de Mapas",
             "children": [
               {
                 "folderName": "Texto",
@@ -49160,34 +49183,6 @@
                 ]
               }
             ]
-          },
-          {
-            "folderName": "Tiles",
-            "children": [
-              {
-                "objectName": "Traspasables"
-              },
-              {
-                "objectName": "Decoraciones"
-              },
-              {
-                "objectName": "Suelos"
-              },
-              {
-                "objectName": "Colisiones"
-              }
-            ]
-          },
-          {
-            "folderName": "Comercio",
-            "children": [
-              {
-                "objectName": "Vendedor"
-              }
-            ]
-          },
-          {
-            "objectName": "MesaTrabajo"
           }
         ]
       },
@@ -52417,27 +52412,27 @@
         "folderName": "__ROOT",
         "children": [
           {
-            "folderName": "Temporal",
-            "children": [
-              {
-                "objectName": "DanoJugador"
-              }
-            ]
-          },
-          {
-            "folderName": "Tiles",
+            "folderName": "1 Tiles",
             "children": [
               {
                 "objectName": "Suelos"
               },
               {
-                "objectName": "Traspasables"
-              },
-              {
                 "objectName": "Decoraciones"
               },
               {
+                "objectName": "Traspasables"
+              },
+              {
                 "objectName": "Colisiones"
+              }
+            ]
+          },
+          {
+            "folderName": "2 Temporal",
+            "children": [
+              {
+                "objectName": "DanoJugador"
               }
             ]
           }
@@ -54181,27 +54176,27 @@
         "folderName": "__ROOT",
         "children": [
           {
-            "folderName": "Temporal",
-            "children": [
-              {
-                "objectName": "DanoJugador"
-              }
-            ]
-          },
-          {
-            "folderName": "Tiles",
+            "folderName": "1 Tiles",
             "children": [
               {
                 "objectName": "Suelos"
               },
               {
-                "objectName": "Traspasables"
-              },
-              {
                 "objectName": "Decoraciones"
               },
               {
+                "objectName": "Traspasables"
+              },
+              {
                 "objectName": "Colisiones"
+              }
+            ]
+          },
+          {
+            "folderName": "2 Temporal",
+            "children": [
+              {
+                "objectName": "DanoJugador"
               }
             ]
           }

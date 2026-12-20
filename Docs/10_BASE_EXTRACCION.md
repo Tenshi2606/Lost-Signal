@@ -462,3 +462,18 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Bug arreglado: `EnemySpawner` `Patio_B` de Mapa_Gasolinera estaba sobre una pared (1585,882 → 1600,864); `val/mapa.py` ya da 0 errores. Ficha de mapas regenerada.
 - Carpetas de objetos «Santuario», «Extraccion» e «Inventario» dentro de «Assets».
 - No hecho: renombrar objetos (riesgo alto: JSON, cadenas JS, `getObjects`; regla 4 de CLAUDE.md), limpieza amplia de recursos, bloque D. Animaciones de enemigos y muerte siguen literales.
+
+## Fase 83: comercio con casillas de trato (bloque D)
+- La tienda ya no cobra ni paga al soltar. Bajo el panel del vendedor hay dos casillas (5x4): **Comprar** (clones del stock) y **Vender**; total «Cobras / Pagas» y botón «Hacer trato». Clic derecho o doble toque pone/quita; arrastrar también.
+- Lo puesto a vender **sale de la mochila/equipo** a una lista protegida (`U.trato.venta`: no se puede tirar ni usar). Cerrar sin trato lo devuelve (`lsComercio.tratoDevolver`: mochila → alijo → `Perfil.Excedente`).
+- `lsComercio.trato` es atómico: valida interés del vendedor, dinero, material y mejoras repetidas; guarda créditos/alijo/mochila y los restaura si lo comprado no cabe (aviso «No cabe en la mochila»). Lo comprado entra siempre en la mochila (ya no hay compra directa a un hueco de equipo).
+- No hecho: pestañas por categoría de tienda (`Vendedores.<Id>.Categorias`, previstas en la propuesta). Riesgo: si el juego se cierra con la tienda abierta, lo puesto a vender se pierde (vive en memoria hasta cerrar). Sin probar en GDevelop: tabla fase 83 de `Docs/12`.
+
+## Fase 84: animación de enemigos y muerte en la máquina de estados
+- `lsAnim` v2 `enemigo()`: Muerte > Aparecer > Atacar > Herido > Caminar/Idle, animación por datos (`Animaciones.Enemigo` o la del objeto). Un bloque JS sustituye a los 4 eventos con nombres escritos a mano y al `SetName "spawn"` suelto (el `Once` de ese evento era global: ahora cada enemigo aparece con su animación y vuelve a su estado al acabar).
+- `Estado.AnimAnterior` sigue escrito con el código del estado (4 = Muerte: «Muerte Enemys» borra al enemigo al acabar esa animación). **Herido**: baja de vida; se activa al poner `Animaciones.Enemigo.Estados.Herido.Anim` (+ `Duracion`), sin ella no cambia nada.
+- Muerte del jugador: la animación sale de `Animaciones.Player.Estados.Muerte.Anim`. `val/datos.py`: la Muerte no puede quedar sin animación.
+
+## Fase 85: carpetas de objetos
+- Global: `Assets/` = 1 Jugador, 2 Armas, 3 Enemigos, 4 Saqueo (ItemRecolectable, Contenedor, Cuerpo), 5 Mundo (Zonas, Extraccion, Santuario), 6 Interfaz (HUD, Muerte, Pausa, Opciones, Transicion, Cursor, Inventario). Escenas: `1 Tiles` (Suelos, Decoraciones, Traspasables, Colisiones) siempre primera, después `2 Servicios` / `2 Temporal` / `3 Selector de Mapas`; Menu_Principal `1 Menu Principal`.
+- Solo organización del editor (no cambia ningún nombre de objeto). `val/datos.py` falla si un objeto sale 0 o 2 veces en sus carpetas o queda suelto en la raíz.
