@@ -24338,6 +24338,30 @@
                               "type": "string",
                               "value": "You can only drop items on an expedition",
                               "persistentUuid": "d73c82e1-5c7f-45e3-8f17-e6e24fa44347"
+                            },
+                            {
+                              "name": "Ordenar",
+                              "type": "string",
+                              "value": "Sort",
+                              "persistentUuid": "805023fe-2140-4af1-bc6c-bee048a618e3"
+                            },
+                            {
+                              "name": "TomarTodo",
+                              "type": "string",
+                              "value": "Take all",
+                              "persistentUuid": "bd5aa7c1-66a1-4bab-9ca4-767449ad45c9"
+                            },
+                            {
+                              "name": "NoOrdena",
+                              "type": "string",
+                              "value": "Can't sort: not everything would fit",
+                              "persistentUuid": "6f8c3920-330f-41e4-8183-fbaea8dd5278"
+                            },
+                            {
+                              "name": "NoCabeTodo",
+                              "type": "string",
+                              "value": "Not everything fits in your backpack",
+                              "persistentUuid": "ec8b278b-07fc-4442-8885-fa9208d5527d"
                             }
                           ]
                         },
@@ -24442,6 +24466,12 @@
                                   "type": "string",
                                   "value": "Max load",
                                   "persistentUuid": "72cce7f1-b9f3-402f-823f-ca45d6ac1dad"
+                                },
+                                {
+                                  "name": "Capacidad",
+                                  "type": "string",
+                                  "value": "Capacity",
+                                  "persistentUuid": "9f444eb0-04e6-4010-abef-63bf1466a601"
                                 }
                               ]
                             },
@@ -40343,6 +40373,30 @@
                   "type": "string",
                   "value": "Solo se puede soltar en expedicion",
                   "persistentUuid": "7da3f6b5-8a26-40f7-b006-8c7b1e6674f7"
+                },
+                {
+                  "name": "Ordenar",
+                  "type": "string",
+                  "value": "Ordenar",
+                  "persistentUuid": "78cdd27f-9ad1-4b17-9048-a192d5bc1358"
+                },
+                {
+                  "name": "TomarTodo",
+                  "type": "string",
+                  "value": "Tomar todo",
+                  "persistentUuid": "3ef41f6e-7572-40a6-b5fd-994639ef5622"
+                },
+                {
+                  "name": "NoOrdena",
+                  "type": "string",
+                  "value": "No se puede ordenar: no cabría todo",
+                  "persistentUuid": "3120c55b-4bfa-4d60-b590-8087b1cc7f2e"
+                },
+                {
+                  "name": "NoCabeTodo",
+                  "type": "string",
+                  "value": "No cabe todo en la mochila",
+                  "persistentUuid": "88102313-ffcf-4aaa-9283-6378c5a1198e"
                 }
               ]
             },
@@ -40447,6 +40501,12 @@
                       "type": "string",
                       "value": "Carga max.",
                       "persistentUuid": "a384dc29-f4c9-4370-bfcc-dc19d42f56fa"
+                    },
+                    {
+                      "name": "Capacidad",
+                      "type": "string",
+                      "value": "Capacidad",
+                      "persistentUuid": "304f9881-4db7-4e48-a3b7-c19ce2f9de40"
                     }
                   ]
                 },
@@ -65702,8 +65762,8 @@
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!L || !player) return;",
                 "  const g = game.getVariables(), pv = player.getVariables();",
-                "  if (!game.lsRobot || game.lsRobot.version !== 6) game.lsRobot = {",
-                "    version: 6,",
+                "  if (!game.lsRobot || game.lsRobot.version !== 7) game.lsRobot = {",
+                "    version: 7,",
                 "    cfg: function () { return g.get(\"DatosGame\").getChild(\"Supervivencia\").toJSObject(); },",
                 "    // Modificadores de un objeto de equipo (Tipo \"pieza\" o \"complemento\"): DatosGame.Items.<Id>.Mod =",
                 "    //   { Integridad (+), Proteccion (+, 0-1), Velocidad (x), Resist { Estado: 0-1 }, Arma { Mult { Stat: x }, Suma { Stat: + } } }.",
@@ -65751,18 +65811,32 @@
                 "      Object.keys(m.Arma.Suma || {}).forEach(function (s) { l.push(T.Arma + \" \" + s + \" \" + (m.Arma.Suma[s] > 0 ? \"+\" : \"\") + n(m.Arma.Suma[s])); });",
                 "      return l;",
                 "    },",
-                "    // Compara una instancia 'e' con lo que hay equipado en el primer hueco compatible (otro objeto): \"Equipado: X (Integridad +5 ...)\" o \"\"",
+                "    // Compara 'e' con lo equipado en un hueco compatible (nada si 'e' ya va puesto o no hay con que). Piezas y complementos: integridad, proteccion,",
+                "    // velocidad, carga y resistencias; mochila: ademas capacidad; arma (fase 89): los stats de Textos.Inventario.StatsArma como \"actual -> nuevo\".",
                 "    comparar: function (e, raiz) {",
                 "      const d = e && L.def(e.ItemId);",
-                "      if (!d || (d.Tipo !== \"pieza\" && d.Tipo !== \"complemento\")) return \"\";",
+                "      if (!d || [\"pieza\", \"complemento\", \"mochila\", \"arma\"].indexOf(d.Tipo) < 0) return \"\";",
                 "      const eq = raiz.getChild(\"Equipo\").toJSObject() || {}, H = L.huecos(), R = game.lsRobot;",
-                "      const k = Object.keys(H).find(function (s) { return L.encaja(d, s) && eq[s] && eq[s].ItemId && eq[s].uid !== e.uid; });",
+                "      if (Object.keys(eq).some(function (s) { return eq[s] && eq[s].uid === e.uid; })) return \"\";",
+                "      const k = Object.keys(H).find(function (s) { return L.encaja(d, s) && eq[s] && eq[s].ItemId; });",
                 "      if (!k) return \"\";",
-                "      const o = L.def(eq[k].ItemId), a = R.mod(d), b = R.mod(o), T = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Mod\").toJSObject(), l = [];",
-                "      const sg = function (x) { return (x > 0 ? \"+\" : \"\") + x; };",
-                "      if (a.Integridad !== b.Integridad) l.push(T.Integridad + \" \" + sg(a.Integridad - b.Integridad));",
-                "      if (Math.abs(a.Proteccion - b.Proteccion) > 1e-9) l.push(T.Proteccion + \" \" + sg(Math.round((a.Proteccion - b.Proteccion) * 100)) + \"%\");",
-                "      if (a.Velocidad !== b.Velocidad) l.push(T.Velocidad + \" \" + sg(Math.round((a.Velocidad / b.Velocidad - 1) * 100)) + \"%\");",
+                "      const o = L.def(eq[k].ItemId), T = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Mod\").toJSObject(), l = [];",
+                "      const sg = function (x) { return (x > 0 ? \"+\" : \"\") + x; }, n = function (x) { return Math.round(x * 100) / 100; };",
+                "      if (d.Tipo === \"arma\") {",
+                "        const am = R.modulos(raiz).arma, a = L.statsArma(e, am), b = L.statsArma(eq[k], am);",
+                "        g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\").getChild(\"StatsArma\").getAsString().split(/\\s{2,}/).forEach(function (seg) {",
+                "          const m = seg.match(/\\{(\\w+)\\}/), s = m && m[1];",
+                "          if (s && typeof a[s] === \"number\" && typeof b[s] === \"number\" && n(a[s]) !== n(b[s])) l.push(seg.replace(m[0], n(b[s]) + \" -> \" + n(a[s])));",
+                "        });",
+                "      } else {",
+                "        const a = R.mod(d), b = R.mod(o), EST = g.get(\"DatosGame\").getChild(\"Estados\").toJSObject();",
+                "        if (d.Tipo === \"mochila\" && (d.CapAncho !== o.CapAncho || d.CapAlto !== o.CapAlto)) l.push(T.Capacidad + \" \" + o.CapAncho + \"x\" + o.CapAlto + \" -> \" + d.CapAncho + \"x\" + d.CapAlto);",
+                "        if (a.Integridad !== b.Integridad) l.push(T.Integridad + \" \" + sg(a.Integridad - b.Integridad));",
+                "        if (Math.abs(a.Proteccion - b.Proteccion) > 1e-9) l.push(T.Proteccion + \" \" + sg(Math.round((a.Proteccion - b.Proteccion) * 100)) + \"%\");",
+                "        if (a.Velocidad !== b.Velocidad) l.push(T.Velocidad + \" \" + sg(Math.round((a.Velocidad / b.Velocidad - 1) * 100)) + \"%\");",
+                "        if (a.Carga !== b.Carga) l.push(T.Carga + \" \" + sg(n(a.Carga - b.Carga)) + \" kg\");",
+                "        Object.keys(Object.assign({}, a.Resist, b.Resist)).forEach(function (id) { const x = Math.round(((a.Resist[id] || 0) - (b.Resist[id] || 0)) * 100); if (x) l.push(T.Resiste + \" \" + (EST[id] ? EST[id].Nombre : id) + \" \" + sg(x) + \"%\"); });",
+                "      }",
                 "      return T.Equipado + \": \" + o.Nombre + \" (\" + (l.length ? l.join(\"  \") : T.Igual) + \")\";",
                 "    },",
                 "    // Integridad maxima con un dano estructural dado",
@@ -70509,6 +70583,22 @@
                 "    if (r.ok) { U.trato.compra = []; U.trato.venta = []; refrescaTienda(); }",
                 "    L.aviso(runtimeScene, tc(r.ok ? \"TratoHecho\" : r.motivo), 2); U.sucio = true;",
                 "  }",
+                "  // Ordenar (mochila y la seccion del almacen que se ve) y Tomar todo (cajas y cuerpos), fase 89: el clic actua antes de dibujar",
+                "  U.botInv = [{ k: \"Ordenar\", p: mochilaP, x: mochilaP.x + mochilaP.w * C + 10, y: mochilaP.y, w: 78, h: 22 }];",
+                "  if (pAl) U.botInv.push({ k: \"Ordenar\", p: pAl, x: pAl.x + pAl.w * C - 78, y: pAl.y - 52, w: 78, h: 22 });",
+                "  if (otroP && !otroP.tienda && otroP.tipo !== \"Alijo\") U.botInv.push({ k: \"TomarTodo\", p: otroP, x: otroP.x + otroP.w * C - 110, y: otroP.y + otroP.h * C + 10, w: 110, h: 26 });",
+                "  const bI = pulsa && !U.drag ? U.botInv.find(function (b) { return dentro(b, b.w, b.h); }) : null;",
+                "  if (bI && bI.k === \"Ordenar\") {",
+                "    const todo = bI.p.v.toJSObject(), S = bI.p.sec, otras = S ? todo.filter(function (e) { return L.sec(e) !== S; }) : [];",
+                "    const o = L.ordenar(S ? todo.filter(function (e) { return L.sec(e) === S; }) : todo, S ? L.gridAlijo(S) : L.grid(bI.p.tipo));",
+                "    if (o) bI.p.v.fromJSObject(otras.concat(o)); else L.aviso(runtimeScene, tx(\"NoOrdena\"), 2);",
+                "    U.sucio = true;",
+                "  } else if (bI) { // como el clic derecho, objeto a objeto; lo que no se ve (sin descubrir) se queda",
+                "    const visibles = function () { return bI.p.v.toJSObject().filter(function (e) { return !L.oculto(e); }); };",
+                "    visibles().forEach(function (e) { const x = visibles().find(function (z) { return z.uid === e.uid; }); if (x) moverRapido(bI.p, x); });",
+                "    if (visibles().length) L.aviso(runtimeScene, tx(\"NoCabeTodo\"), 2);",
+                "    U.sucio = true;",
+                "  }",
                 "  // Panel de lista: pestanas (el clic cambia la lista ya, antes de dibujar), botones de cada fila y paginas",
                 "  U.pestL = catsL.map(function (c, i) { const w = (LP.w + 4) / catsL.length, f = filas.find(function (x) { return x.cat === c; }); return { x: LP.x + i * w, y: LP.y0, w: w - 4, h: 28, cat: c, nombre: f.catNombre || c, ok: !f.catBloq }; });",
                 "  const tL = pulsa && !U.drag ? U.pestL.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
@@ -70558,6 +70648,7 @@
                 "  });",
                 "  U.pestT.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.catT ? \"70;120;190\" : \"50;50;60\", 255, \"90;90;100\"); });",
                 "  if (btnT) { const sobre = dentro(btnT, btnT.w, btnT.h); rect(btnT.x, btnT.y, btnT.w, btnT.h, sobre ? \"80;190;100\" : \"50;140;70\", 255, sobre ? \"255;255;255\" : \"20;20;20\"); }",
+                "  U.botInv.forEach(function (b) { const s = dentro(b, b.w, b.h); rect(b.x, b.y, b.w, b.h, s ? \"70;120;190\" : \"50;50;60\", 255, s ? \"255;255;255\" : \"90;90;100\"); });",
                 "  U.pest.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
                 "  U.pestL.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === (U.menu || {}).cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
                 "  if (filas) {",
@@ -70626,6 +70717,7 @@
                 "      if (p.slot && !lista.length) texto(p.etiqueta, p.x + 4, p.y + 2, 12);",
                 "      lista.forEach(dibujarItem);",
                 "    });",
+                "    U.botInv.forEach(function (b) { const t = texto(tx(b.k), 0, 0, 12); t.setPosition(b.x + (b.w - t.getWidth()) / 2, b.y + (b.h - t.getHeight()) / 2); });",
                 "    if (btnT) { // boton y totales del trato",
                 "      U.pestT.forEach(function (k) { const t = texto(tc(\"Cat\" + k.cat), 0, 0, 11); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); });",
                 "      const tb = texto(tc(\"TratoBoton\"), 0, 0, 14); tb.setPosition(btnT.x + (btnT.w - tb.getWidth()) / 2, btnT.y + (btnT.h - tb.getHeight()) / 2);",
@@ -71351,11 +71443,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 23) return;",
+                "  if (game.lsInv && game.lsInv.version === 24) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 23,",
+                "    version: 24,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -71418,6 +71510,21 @@
                 "        const t = L.tam(e.ItemId);",
                 "        return x + w <= e.X || e.X + t.w <= x || y + h <= e.Y || e.Y + t.h <= y;",
                 "      });",
+                "    },",
+                "    // Ordenar (fase 89): junta pilas del mismo objeto y recoloca por categoria de tienda (Config.Comercio.Categorias.Orden) y tamano.",
+                "    // Si asi no cabe todo, prueba de mayor a menor; si tampoco, null (quien llama no toca nada). Devuelve una lista nueva.",
+                "    ordenar: function (lista, grid) {",
+                "      const CF = G().get(\"DatosGame\").getChild(\"Config\"), K = CF.hasChild(\"Comercio\") ? CF.getChild(\"Comercio\").getChild(\"Categorias\").toJSObject() : {};",
+                "      const ord = function (e) { const t = (L.def(e.ItemId) || {}).Tipo, c = Object.keys(K).find(function (k) { return (K[k].Tipos || []).indexOf(t) >= 0; }); return c ? K[c].Orden : 999; };",
+                "      const area = function (e) { const t = L.tam(e.ItemId); return t.w * t.h; }, r = [];",
+                "      JSON.parse(JSON.stringify(lista)).forEach(function (e) {",
+                "        const d = L.def(e.ItemId), max = d ? L.maxPila(d) : 1;",
+                "        if (max > 1 && !e.Busqueda) r.forEach(function (o) { if (e.Cantidad > 0 && o.ItemId === e.ItemId && !o.Busqueda && o.Cantidad < max) { const n = Math.min(e.Cantidad, max - o.Cantidad); o.Cantidad += n; e.Cantidad -= n; } });",
+                "        if (e.Cantidad > 0) r.push(e);",
+                "      });",
+                "      const porTipo = function (a, b) { return ord(a) - ord(b) || area(b) - area(a) || (a.ItemId < b.ItemId ? -1 : a.ItemId > b.ItemId ? 1 : 0) || b.Cantidad - a.Cantidad; };",
+                "      const colocar = function (cmp) { const out = []; for (const e of r.slice().sort(cmp)) { const t = L.tam(e.ItemId), q = L.hueco(out, t.w, t.h, grid); if (!q) return null; e.X = q.x; e.Y = q.y; out.push(e); } return out; };",
+                "      return colocar(porTipo) || colocar(function (a, b) { return area(b) - area(a) || porTipo(a, b); });",
                 "    },",
                 "    hueco: function (lista, w, h, grid) {",
                 "      for (let y = 0; y + h <= grid.h; y++) for (let x = 0; x + w <= grid.w; x++) if (L.libre(lista, w, h, x, y, grid)) return { x: x, y: y };",

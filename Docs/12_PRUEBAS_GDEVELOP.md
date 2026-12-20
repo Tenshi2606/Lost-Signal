@@ -519,3 +519,12 @@ Nada de esto se ha visto aún en el motor.
 | 4 | En una expedición, abrir cajas y matar enemigos | Salen «Fragmento de orbe» apilados en la mochila |
 | 5 | Extraer con fragmentos | Los créditos suben (5 por fragmento), la mochila ya no los tiene y el resumen dice «Fragmentos de orbe cobrados» |
 | 6 | Morir con fragmentos | Se pierden |
+
+## Fase 89: Ordenar, Tomar todo, comparar
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Tab en el Santuario con la mochila desordenada y pilas partidas, pulsar «Ordenar» (junto a la mochila) | Pilas juntas, armas arriba a la izquierda, luego munición, equipo...; nada se pierde |
+| 2 | «Ordenar» del almacén en una pestaña | Solo se reordena esa sección; las otras no cambian |
+| 3 | Abrir una caja en expedición, esperar a que se descubran algunos objetos, «Tomar todo» | Lo descubierto pasa a la mochila; lo que se busca sigue en la caja; con la mochila llena avisa |
+| 4 | Pasar el ratón por un arma, una mochila y una pieza que no llevas puestas | La ficha dice «Equipado: …» con «Daño 20 -> 25», «Capacidad 5x4 -> 8x6», «Integridad +5»… |
+| 5 | Los botones no tapan nada | «Ordenar» a la derecha de la mochila; el del almacén encima de su cuadrícula; «Tomar todo» bajo la caja |

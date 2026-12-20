@@ -73,7 +73,7 @@ const C=40;
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,2);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===23);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===24);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -939,7 +939,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 27: equipo (4 piezas + 3 complementos + mochila): huecos, modificadores, estados, armas, inventario y carga segura
 { const SAL=SALSTA(), SUP=codeMarked('// Supervivencia en expedicion'), CAR=codeMarked('// Aplica Partida.Carga'); run(SAL,map); const Rb=map.getGame().lsRobot;
   const near=(a,b,m)=>assert(Math.abs(a-b)<1e-9,(m||'')+' '+a+' != '+b);
-  assert.equal(Rb.version,6); const H=Lib.huecos(), d=id=>Lib.def(id);
+  assert.equal(Rb.version,7); const H=Lib.huecos(), d=id=>Lib.def(id);
   assert.deepEqual(Object.keys(H).filter(k=>H[k].Acepta==='pieza'),['Cabeza','Piernas','Torso','Brazos'].sort((a,b)=>Object.keys(H).indexOf(a)-Object.keys(H).indexOf(b)),'4 piezas');
   assert.deepEqual(Object.keys(H).filter(k=>H[k].Acepta==='complemento'),['Acc1','Acc2','Acc3'],'3 complementos'); assert(H.Mochila&&H.Mochila.Acepta==='mochila','mochila aparte');
   assert(Lib.encaja(d('BrazosReforzados'),'Brazos')&&!Lib.encaja(d('BrazosReforzados'),'Torso'),'brazos solo en Brazos');
@@ -973,6 +973,9 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   // fichas
   assert(Rb.resumen(d('FiltroSellante')).some(t=>/Resiste Fuga leve 50%/.test(t)),'resumen: resistencia'); assert(Rb.resumen(d('ChasisReforzado')).some(t=>/Integridad \+25/.test(t)),'resumen: pieza vieja'); assert.deepEqual(Rb.resumen(d('Cinta')),[]);
   poner('Brazos','BrazosReforzados'); assert(/Equipado: Brazos reforzados.*Integridad -15/.test(Rb.comparar(Lib.nueva('ActuadoresPrecision',1),Ex)),'comparacion'); assert.equal(Rb.comparar(eqv.getChild('Brazos').toJSObject(),Ex),'','no se compara consigo mismo');
+  // fase 89: comparar armas (actual -> nuevo) y mochilas (capacidad); nada si el objeto ya va puesto
+  { eqv.getChild('Arma1').fromJSObject(Lib.nueva('Arma_Pistola',1)); const ca=Rb.comparar(Lib.nueva('Arma_Rifle',1),Ex); assert(/^Equipado: .*\(.*Dano 20 -> \d/.test(ca),'arma: '+ca); assert.equal(Rb.comparar(eqv.getChild('Arma1').toJSObject(),Ex),'','arma puesta: nada');
+    eqv.getChild('Mochila').fromJSObject(Lib.nueva('MochilaPequena',1)); const cm=Rb.comparar(Lib.nueva('MochilaGrande',1),Ex); assert(/Capacidad 5x4 -> 8x6/.test(cm),'mochila: '+cm); assert.equal(Rb.comparar(Lib.nueva('Cinta',1),Ex),'','sin comparacion'); }
   eqv.fromJSObject(snapE); Ex.getChild('Robot').fromJSObject(snapR); run(SAL,map);
   // inventario del Santuario: arrastrar a los huecos nuevos (posiciones por datos) y ficha con modificadores
   const PM=G('Perfil').getChild('Mochila'), PE=G('Perfil').getChild('Equipo'), snapP=G('Perfil').toJSObject(), P2=()=>G('Perfil').toJSObject();
@@ -1171,7 +1174,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 46 (S1, ADR-030): lsStats reproduce EXACTAMENTE los valores y la velocidad de antes; capas, resumen y proveedores sin ciclos
 { const STA=SALSTA(), pv=hub.getObjects('Player')[0].getVariables(), PE=G('Perfil').getChild('Equipo'), snap=PE.toJSObject(), M=pv.get('Movimiento'), SP=pv.get('Sprint');
   const poner=(k,id)=>PE.getChild(k).fromJSObject(id?Lib.nueva(id,1):Lib.vacio()); let n=0;
-  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,6); assert.equal(St.version,4);
+  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,7); assert.equal(St.version,4);
   // valores de Config.Jugador.Base = los que tenia el Player antes de S1
   assert.deepEqual([M.getChild('VelocidadBase').getAsNumber(),M.getChild('MultiplicadorSigilo').getAsNumber(),SP.getChild('MultiplicadorSprint').getAsNumber(),SP.getChild('StaminaMaxima').getAsNumber(),SP.getChild('StaminaDrenaje').getAsNumber(),SP.getChild('StaminaRegen').getAsNumber(),SP.getChild('RegenDelay').getAsNumber(),SP.getChild('UmbralRecuperacion').getAsNumber()],[160,0.5,1.6,100,0,20,1.2,25],'S1 conserva los valores (B4: correr fuera de combate no gasta: drenaje 0)');
   ['','ChalecoLigero','ChalecoEstandar','ChalecoPesado','ChasisReforzado'].forEach(t=>['','NucleoLigero'].forEach(a=>['','DisipadorImpacto'].forEach(c=>{
@@ -1497,4 +1500,23 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   // ficha flotante: ancho fijo por datos, alto adaptable
   assert(U.tip.wrap && U.tip.ww===UIc.getChild('Texto').getChild('AnchoTip').getAsNumber(),'tooltip envuelto a Config.UI.Texto.AnchoTip');
   inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); frame(hub,COM,UI); gm.lsPrueba=null; UIc.getChild('Paneles').removeChild('prueba'); }
+// fase 89: Ordenar (junta pilas, por categoria; null si no cabria) y botones Ordenar / Tomar todo del inventario
+{ const COM=codeMarked('// Sis_Comercio'), U=()=>hub.lsInvUI, PM=G('Perfil').getChild('Mochila'), PE=G('Perfil').getChild('Equipo'), snapP=G('Perfil').toJSObject();
+  const n=(l,id)=>l.filter(e=>e.ItemId===id), it=(id,c,x,y)=>Object.assign(Lib.nueva(id,c),{X:x,Y:y});
+  const o=Lib.ordenar([it('Chatarra',5,3,2),it('Cinta',1,1,1),it('Chatarra',7,0,0),it('Arma_Pistola',1,2,0)],{w:4,h:3});
+  assert(o && n(o,'Chatarra').length===1 && n(o,'Chatarra')[0].Cantidad===12,'junta las pilas'); const pi=n(o,'Arma_Pistola')[0]; assert(pi.X===0&&pi.Y===0,'armas primero');
+  assert.equal(Lib.ordenar([it('Arma_SKD9',1,0,0)],{w:4,h:3}),null,'no cabria: null');
+  PE.fromJSObject(Lib.equipoDe({})); PM.fromJSObject([it('Chatarra',5,3,2),it('Chatarra',7,0,0),it('Arma_Pistola',1,1,1)]); hub.lsAviso=null;
+  const clic=(x,y)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); };
+  inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); frame(hub,COM,UI); assert(U().abierto,'Tab abre');
+  const bO=U().botInv.find(b=>b.k==='Ordenar'&&b.p.tipo==='Mochila'); assert(bO && U().botInv.some(b=>b.k==='Ordenar'&&b.p.tipo==='Alijo'),'Ordenar en mochila y almacen'); assert(!U().botInv.some(b=>b.k==='TomarTodo'),'el almacen no tiene Tomar todo');
+  clic(bO.x+5,bO.y+5); const m=PM.toJSObject(); assert(n(m,'Chatarra').length===1 && n(m,'Chatarra')[0].Cantidad===12 && n(m,'Arma_Pistola')[0].X===0,'mochila ordenada: '+JSON.stringify(m.map(e=>[e.ItemId,e.X,e.Y,e.Cantidad])));
+  assert(hub.getObjects('UI_Inv_Texto').some(t=>t.text==='Ordenar'),'texto del boton');
+  inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); frame(hub,COM,UI); assert(!U().abierto);
+  // Tomar todo: lo descubierto pasa a la mochila; lo que se busca aun se queda
+  let caja=[it('Cinta',2,0,0),it('Chatarra',3,1,0),Object.assign(it('Componentes',1,2,0),{Busqueda:{Resto:1,Total:1}})]; const CV={toJSObject:()=>JSON.parse(JSON.stringify(caja)),fromJSObject:l=>{caja=l;}};
+  PM.fromJSObject([]); hub.lsInvUI.pedir={lista:CV,tipo:{w:6,h:4},titulo:'Caja'}; frame(hub,COM,UI); frame(hub,COM,UI); assert(U().abierto && U().otro===CV,'abre la caja');
+  const bT=U().botInv.find(b=>b.k==='TomarTodo'); assert(bT,'boton Tomar todo'); clic(bT.x+5,bT.y+5);
+  assert(n(PM.toJSObject(),'Cinta').length && n(PM.toJSObject(),'Chatarra')[0].Cantidad===3,'tomado'); assert.deepEqual(caja.map(e=>e.ItemId),['Componentes'],'lo oculto se queda');
+  inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); frame(hub,COM,UI); G('Perfil').fromJSObject(snapP); hub.lsAviso=null; }
 console.log('OK simulacion: textos largos, resumen de expedicion, saqueo contextual y recogida, dialogo de NPC, salud persistente y medico, durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
