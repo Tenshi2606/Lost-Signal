@@ -73,7 +73,7 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===20);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===21);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -83,7 +83,19 @@ run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
 run(codeMarked('// Aplica Partida.Carga'),hub);
 const P=()=>G('Perfil').toJSObject();
-assert.equal(P().Equipo.Arma1.ItemId,'Arma_Pistola','kit: pistola'); assert.equal(P().Mochila[0].Cantidad,36,'kit: municion');
+// fase 75 (bloque E): la carga ya no da el kit; lo pide el jugador al NPC (lsInv.kitEntregar) con condiciones por datos
+assert(!P().Equipo.Arma1.ItemId && P().Mochila.length===0,'perfil nuevo sin kit'); assert.equal(Lib.kitCumple(G('Perfil')),'','sin arma: se puede pedir');
+assert(Lib.kitEntregar(G('Perfil')),'kit: entregado'); assert.equal(P().Equipo.Arma1.ItemId,'Arma_Pistola','kit: pistola'); assert.equal(P().Equipo.Mochila.ItemId,'MochilaPequena','kit: mochila'); assert.equal(P().Mochila.find(e=>e.ItemId==='Municion_9mm').Cantidad,36,'kit: municion'); assert.equal(P().Mochila.find(e=>e.ItemId==='Cinta').Cantidad,2,'kit: curacion');
+assert.equal(P().Kit.Entregas,1); assert.equal(Lib.kitCumple(G('Perfil')),'TieneArma','con arma en equipo no se repite');
+{ const PF=G('Perfil'), arma=P().Equipo.Arma1, eq=PF.getChild('Equipo'); eq.getChild('Arma1').fromJSObject(Lib.equipoDe({}).Arma1); PF.getChild('Alijo').fromJSObject([Object.assign({},arma,{X:0,Y:0,Seccion:'Armas'})]);
+  assert.equal(Lib.kitCumple(PF),'TieneArma','arma guardada en el alijo NO es kit perdido'); PF.getChild('Alijo').fromJSObject([]);
+  assert.equal(Lib.kitCumple(PF),'Espera','sin arma pero misma expedicion: no hay kit duplicado'); assert(!Lib.kitEntregar(PF)); assert.equal(P().Kit.Entregas,1);
+  PF.getChild('Estadisticas').getChild('Expediciones').add(1); assert.equal(Lib.kitCumple(PF),'','tras otra expedicion se puede pedir');
+  const mo=PF.getChild('Mochila'); const m0=mo.toJSObject(); eq.getChild('Arma1').fromJSObject(Lib.nueva('Arma_Pistola',1)); PF.getChild('Alijo').fromJSObject([]);
+  // arma en la mochila tambien cuenta
+  eq.getChild('Arma1').fromJSObject(Lib.equipoDe({}).Arma1); mo.fromJSObject([Lib.nueva('Arma_Pistola',1)]); assert.equal(Lib.kitCumple(PF),'TieneArma','arma en mochila');
+  // el resto de pruebas parte del kit antiguo (pistola + 36 balas, sin mochila equipada ni vendas)
+  eq.getChild('Mochila').fromJSObject(Lib.equipoDe({}).Mochila); mo.fromJSObject(m0.filter(e=>e.ItemId==='Municion_9mm')); eq.getChild('Arma1').fromJSObject(Lib.nueva('Arma_Pistola',1)); }
 G('Partida').getChild('Sistema').getChild('CargaHecha').setNumber(1);
 // abrir con Tab
 inp('Inventario',1); frame(hub,UI);
@@ -978,7 +990,11 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Perfil').fromJSObject(snap); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); }
 // ---------- Fabricacion (B7 + fase 41): mesa de trabajo con su panel de lista; lista de encargos del NPC ----------
 { const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), cnt=(c,id)=>Lib.contar(PF().getChild(c),e=>e.ItemId===id), CO=hub.getGame().lsComercio;
-  assert.equal(CO.version,10); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm'],'una sola estacion con todas las recetas');
+  assert.equal(CO.version,11); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm'],'una sola estacion con todas las recetas');
+  { const PF=G('Perfil'), sv=PF.toJSObject(); PF.getChild('Equipo').fromJSObject(Lib.equipoDe({})); PF.getChild('Mochila').fromJSObject([]); PF.getChild('Alijo').fromJSObject([]); PF.getChild('Kit').fromJSObject({Entregas:0,UltimaExpedicion:-1});
+    let f=CO.filasKit(); assert.equal(f.length,1); assert(f[0].ok&&/Pistola/i.test(f[0].lineas[0]),'fila de kit lista: '+f[0].lineas[0]); assert.equal(f[0].hacer(),G('DatosGame').getChild('Textos').getChild('Kit').getChild('Hecho').getAsString()); assert.equal(PF.getChild('Equipo').getChild('Arma1').toJSObject().ItemId,'Arma_Pistola');
+    f=CO.filasKit(); assert(!f[0].ok&&f[0].lineas[1]===G('DatosGame').getChild('Textos').getChild('Kit').getChild('TieneArma').getAsString(),'ya no se ofrece'); assert.equal(PF.getChild('Kit').getChild('Entregas').getAsNumber(),1);
+    assert(DLG0.Encargado.Opciones.includes('Kit'),'el Encargado ofrece el kit'); PF.fromJSObject(sv); }
   PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(100);
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo');
   const mesa=hub.createObject('MesaTrabajo'); mesa.getVariables().get('Id').setString('Taller'); mesa.setPosition(530,400);
@@ -1113,7 +1129,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   PE.fromJSObject(snap); assert(n===20); }
 // fase 50 (S5): pestanas del almacen, estacion Taller (modulo) y reparacion de chalecos de pago
 { const COM=codeMarked('// Sis_Comercio'), CO=hub.getGame().lsComercio, PF=()=>G('Perfil'), SM=()=>PF().getChild('Santuario').getChild('Modulos'), cr=()=>PF().getChild('Creditos').getAsNumber(), SAL50=SALSTA();
-  assert.equal(CO.version,10); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
+  assert.equal(CO.version,11); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
   // una categoria se abre con su modulo (solo la pestana)
   assert.deepEqual(['Armas','Municion','Medicina','Materiales','General'].map(c=>Lib.catAbierta(c)),[false,false,false,true,true]);
   SM().getChild('Armeria').getChild('Nivel').setNumber(1); assert.equal(Lib.catAbierta('Armas'),true,'Armeria 1 abre Armas'); SM().fromJSObject({});
@@ -1240,7 +1256,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Input').fromJSObject(snapI); mpv.get('Vida').getChild('Actual').setNumber(100); }
 // fase 54 (S7): el panel de lista es comun y sale de datos (Config.UI): un proveedor nuevo funciona sin tocar Sis_Inventario
 { const UIc=G('DatosGame').getChild('Config').getChild('UI'), COM=codeMarked('// Sis_Comercio'), gm=hub.getGame();
-  assert.deepEqual(Object.keys(UIc.getChild('Paneles').toJSObject()).sort(),['equipo','expediciones','fabricar','medico','misiones','modulos','npc','resumen']); assert.equal(UIc.getChild('Paneles').getChild('expediciones').getChild('Ficha').getAsString(),'ficha');
+  assert.deepEqual(Object.keys(UIc.getChild('Paneles').toJSObject()).sort(),['equipo','expediciones','fabricar','kit','medico','misiones','modulos','npc','resumen']); assert.equal(UIc.getChild('Paneles').getChild('expediciones').getChild('Ficha').getAsString(),'ficha');
   let llamadas=0; gm.lsPrueba={ filas:(id)=>{ llamadas++; return [{id:'a'+id,titulo:'Fila de prueba',lineas:['uno','dos'],boton:'Pulsa',ok:true,hacer:()=>'hecho!'}]; } };
   UIc.getChild('Paneles').getChild('prueba').fromJSObject({Lib:'lsPrueba',Filas:'filas',Vacio:'Fabricar.Vacia'});
   hub.lsInvUI.pedir={lista:null,tipo:'',titulo:'Prueba',menu:{tipo:'prueba',id:'X'}}; frame(hub,COM,UI); frame(hub,COM,UI);

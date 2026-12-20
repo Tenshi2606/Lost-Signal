@@ -240,8 +240,9 @@ if len(pos) != len(set(pos)): err("Jugador.Equipo: dos huecos en la misma Pos")
 for t in (D["Config"].get("UsoRapido") or {}).get("Tipos") or []:
     if t not in TIPOS: err(f"Config.UsoRapido.Tipos: '{t}' desconocido")
 kb = D["Config"].get("KitBasico") or {}
-for c in ("Arma", "Municion"):
-    if kb.get(c) and kb[c] not in I: err(f"Config.KitBasico.{c}: '{kb[c]}' inexistente")
+for o in kb.get("Objetos") or []:
+    if o.get("ItemId") not in I: err(f"Config.KitBasico.Objetos: '{o.get('ItemId')}' inexistente")
+    if o.get("Hueco") and o["Hueco"] not in J["Equipo"]: err(f"Config.KitBasico.Objetos: hueco '{o['Hueco']}' inexistente")
 IDI = D.get("Idiomas") or {}
 for cod in IDI.get("Orden", []):
     if cod not in (IDI.get("Lista") or {}): err(f"Idiomas.Orden: '{cod}' no esta en Lista")

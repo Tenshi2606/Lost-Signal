@@ -20,7 +20,7 @@ Regla: un sistema nuevo = un externo `Sis_<Dominio>` en su carpeta; la lógica c
 
 ## Loop
 
-1. **Santuario (`Base_Hub`)**: Tab abre el inventario: EQUIPO (Arma1, Arma2), MOCHILA (8×6) y ALIJO (10×12). Se prepara la mochila arrastrando objetos. Si no tienes ningún arma, recibes el kit (`DatosGame.Config.KitBasico`).
+1. **Santuario (`Base_Hub`)**: Tab abre el inventario: EQUIPO (Arma1, Arma2), MOCHILA (8×6) y ALIJO (10×12). Se prepara la mochila arrastrando objetos. Si no tienes ningún arma, pídele el kit al Encargado (`DatosGame.Config.KitBasico`, fase 75).
 2. **Entrar al mapa**: el equipo y la mochila salen del Perfil y pasan a `Expedicion` (se arriesgan). Se guarda.
 3. **En el mapa**: F en un contenedor lo registra (abre el inventario con su cuadrícula; el botín se tira la primera vez y queda en `Contenedor.Contenido`). F en un objeto del suelo lo mete en la mochila si cabe. Arrastrar fuera de los paneles = tirarlo al suelo. Recargar gasta munición de la mochila. `Sis_Director` sube la dificultad con el tiempo.
 4. **Fin**: *Extraído* (5 s en `PuntoExtraccion`): equipo y mochila vuelven al Perfil. *Muerto*, *Abandonado* o *juego cerrado a mitad*: se pierde todo lo que llevabas.
@@ -406,3 +406,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Carga: `colCarga`: verde < 75 %, amarillo de 75 % a 100 %, rojo > 100 %; la barra bajo la mochila ahora se dibuja por fotograma (antes se dibujaba junto a los textos, que solo se rehacen al cambiar, y desaparecía).
 - Menú (`U.ctx` en Sis_Inventario): tocar (soltar sin mover) o mantener ~0,45 s abre dos botones junto al objeto. Inspeccionar: un arma abre su panel de armado (antes se elegía solo al pulsarla); cualquier otro objeto deja su ficha fija (útil en táctil) hasta el siguiente clic. Soltar: tira la pila entera (con accesorios) al suelo en expedición; en el Santuario avisa (el suelo del Santuario no se guarda); en tiendas solo Inspeccionar. Arrastrar, clic derecho y doble toque no cambian (el doble toque no abre el menú).
 - Sin probar en GDevelop: tabla fase 74 de `Docs/12`.
+
+## Fase 75: kit inicial por NPC (bloque E)
+
+- El kit ya no se da solo al cargar: un perfil nuevo empieza sin equipo y el Encargado ofrece «Kit inicial» (opción `Kit` de su diálogo, panel de lista `kit`).
+- `Config.KitBasico {Objetos [{ItemId, Cantidad, Hueco?}], Condiciones {SinArma, UnaPorExpedicion}}` (antes `Arma/Municion/CantidadMunicion`). Hoy: pistola (Arma1), 36 de 9 mm, 2 selladores de cinta y mochila pequeña (hueco Mochila). Un hueco ocupado manda el objeto a la mochila; lo que no quepa, al alijo.
+- `SinArma`: no hay arma en equipo, mochila **ni alijo** (un arma guardada voluntariamente no es kit perdido). `UnaPorExpedicion`: `Perfil.Kit {Entregas, UltimaExpedicion (-1 = nunca)}`; solo se repite si `Estadisticas.Expediciones` ha subido. `Perfil.Kit` se guarda (carga tolerante; partidas viejas = sin entregas, se pueden pedir).
+- lsInv v21: `kitPerdido`, `kitCumple` ("" o clave de `Textos.Kit`), `kitDar`, `kitEntregar`; `kitBasico` queda solo para la vista previa directa de un mapa. lsComercio v11: `filasKit`.
+- Sin probar en GDevelop: tabla fase 75 de `Docs/12`.

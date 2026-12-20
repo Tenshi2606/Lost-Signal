@@ -16989,6 +16989,32 @@
                         }
                       ],
                       "persistentUuid": "1833643f-054e-463b-a97e-36e1c71ab662"
+                    },
+                    {
+                      "name": "kit",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsComercio",
+                          "persistentUuid": "394cd683-8346-474f-90fa-6b84cdf7ad7f"
+                        },
+                        {
+                          "name": "Filas",
+                          "type": "string",
+                          "value": "filasKit",
+                          "persistentUuid": "1a2df177-526b-44c1-a1fd-e7bb422384a0"
+                        },
+                        {
+                          "name": "Vacio",
+                          "type": "string",
+                          "value": "Kit.Nada",
+                          "persistentUuid": "7c6cfb55-3cce-483c-bac2-78e787cc08d4"
+                        }
+                      ],
+                      "persistentUuid": "b31288fc-cc62-40c7-813e-1a6f9481fd01"
                     }
                   ],
                   "persistentUuid": "af70794f-0b2e-4542-b181-ad2e6a1ac689"
@@ -17516,32 +17542,6 @@
                 }
               ],
               "persistentUuid": "b808d02a-2b80-4bf5-8ad2-7d735cf17674"
-            },
-            {
-              "folded": true,
-              "name": "KitBasico",
-              "persistentUuid": "577843d4-dcb3-45f5-9f79-68b3fff6f119",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Arma",
-                  "persistentUuid": "63b61c68-2b80-4286-a675-9907377d523b",
-                  "type": "string",
-                  "value": "Arma_Pistola"
-                },
-                {
-                  "name": "CantidadMunicion",
-                  "persistentUuid": "fc477d9c-ad8e-4e44-99c1-80889ebb5594",
-                  "type": "number",
-                  "value": 36
-                },
-                {
-                  "name": "Municion",
-                  "persistentUuid": "816bc737-08a5-4e14-b1ea-ca81c609680d",
-                  "type": "string",
-                  "value": "Municion_9mm"
-                }
-              ]
             },
             {
               "folded": true,
@@ -18721,6 +18721,26 @@
                         }
                       ],
                       "persistentUuid": "d3e0cac3-fcaa-40e4-b074-6b02a865508e"
+                    },
+                    {
+                      "name": "Kit",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "panel",
+                          "persistentUuid": "07be5355-c0d8-4341-a77e-22c62eb3caa3"
+                        },
+                        {
+                          "name": "Panel",
+                          "type": "string",
+                          "value": "kit",
+                          "persistentUuid": "85153056-dcfe-48bc-8f13-805b32561fbd"
+                        }
+                      ],
+                      "persistentUuid": "4541f3f6-cc22-4236-8ff6-d5bd2298fb4d"
                     }
                   ],
                   "persistentUuid": "0782092f-fe52-414d-96ed-fdd2acd26bdb"
@@ -19009,6 +19029,130 @@
                 }
               ],
               "persistentUuid": "cd3429bc-7972-481a-ae52-db49804d552b"
+            },
+            {
+              "name": "KitBasico",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Objetos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Arma_Pistola",
+                          "persistentUuid": "94e6751a-bfdb-4f3e-beb5-4ccf880a2c03"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "56780ec4-e705-4a46-9946-5ba3f965f4ab"
+                        },
+                        {
+                          "name": "Hueco",
+                          "type": "string",
+                          "value": "Arma1",
+                          "persistentUuid": "7ea776ae-8270-4886-86a6-eb1e0bc995d1"
+                        }
+                      ],
+                      "persistentUuid": "36fe4ff5-eb29-4ff8-bf13-ccf63d6cf24a"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Municion_9mm",
+                          "persistentUuid": "c55b78bd-d38f-49b1-b589-3a3f92ca5be6"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 36,
+                          "persistentUuid": "87b5a5f6-d021-47c4-8b54-d8de955b4520"
+                        }
+                      ],
+                      "persistentUuid": "d848a445-a8be-4ab3-8a29-9d336db60f8a"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Cinta",
+                          "persistentUuid": "3938736c-d9e5-4cce-999c-086e376fc1f3"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "0f0fae8f-3e92-4f2c-b25c-2bf55febe166"
+                        }
+                      ],
+                      "persistentUuid": "f87ce0e3-92e6-4bcd-aab6-621523a13012"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "MochilaPequena",
+                          "persistentUuid": "b41b4942-f198-4925-9221-915c034089fd"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "794c7f51-f143-4844-854e-daa96f7f15f8"
+                        },
+                        {
+                          "name": "Hueco",
+                          "type": "string",
+                          "value": "Mochila",
+                          "persistentUuid": "fc55c5b6-8c67-45f1-8e46-9f2186c373ea"
+                        }
+                      ],
+                      "persistentUuid": "298d37b2-c38f-48fa-819d-7025264717da"
+                    }
+                  ],
+                  "persistentUuid": "8e978c12-263d-4c9e-99d6-b8328a657c52"
+                },
+                {
+                  "name": "Condiciones",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "SinArma",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "6dafdbb5-c896-45e9-bd07-1295c9ba4e74"
+                    },
+                    {
+                      "name": "UnaPorExpedicion",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "50da7269-a881-4332-8b67-ea4ebbb88808"
+                    }
+                  ],
+                  "persistentUuid": "fb308923-b849-495c-be24-ce9dde2f0bdd"
+                }
+              ],
+              "persistentUuid": "6692a6b1-f8de-4130-a679-4800ede035ed"
             }
           ]
         },
@@ -24053,6 +24197,12 @@
                                   "type": "string",
                                   "value": "Leave",
                                   "persistentUuid": "fd37216a-d5d9-45ed-9b9a-7f9a1fa6a7bc"
+                                },
+                                {
+                                  "name": "Kit",
+                                  "type": "string",
+                                  "value": "Starter kit",
+                                  "persistentUuid": "12ea2478-2fda-4b3e-9fef-24444f5c8db9"
                                 }
                               ],
                               "persistentUuid": "3bd75c10-6777-499c-9636-fb15d8f62655"
@@ -24121,6 +24271,12 @@
                                   "type": "string",
                                   "value": "Say goodbye",
                                   "persistentUuid": "e17ae631-b248-4696-85fc-f8f58af4b54d"
+                                },
+                                {
+                                  "name": "Kit",
+                                  "type": "string",
+                                  "value": "Ask for the basic gear if you lost it",
+                                  "persistentUuid": "e96d8d5b-9e52-4e8b-a178-5a5742e91f55"
                                 }
                               ],
                               "persistentUuid": "e80e5a9d-1099-4648-9fa3-3888bc37df8c"
@@ -24261,6 +24417,56 @@
                             }
                           ],
                           "persistentUuid": "cea49b07-c405-4e79-9daa-b1a298693153"
+                        },
+                        {
+                          "name": "Kit",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Titulo",
+                              "type": "string",
+                              "value": "Starter kit",
+                              "persistentUuid": "f698864f-be8b-4397-9fd1-e47372307076"
+                            },
+                            {
+                              "name": "Boton",
+                              "type": "string",
+                              "value": "Receive",
+                              "persistentUuid": "70b674b0-b2b1-4fbb-b237-c07d32025771"
+                            },
+                            {
+                              "name": "Hecho",
+                              "type": "string",
+                              "value": "Kit delivered",
+                              "persistentUuid": "9e258f1d-9843-40bf-a558-97f091f690a2"
+                            },
+                            {
+                              "name": "Nada",
+                              "type": "string",
+                              "value": "No kit",
+                              "persistentUuid": "13befd1e-9863-4cf0-929c-c725d2a664fc"
+                            },
+                            {
+                              "name": "Contiene",
+                              "type": "string",
+                              "value": "Includes: {lista}",
+                              "persistentUuid": "cd6da91e-c73c-40ff-a0fe-9579152d64ad"
+                            },
+                            {
+                              "name": "TieneArma",
+                              "type": "string",
+                              "value": "You still have a weapon (equipment, backpack or stash)",
+                              "persistentUuid": "09839fa5-c8f6-4eaf-9de4-bc8ff3abbcf9"
+                            },
+                            {
+                              "name": "Espera",
+                              "type": "string",
+                              "value": "Go on an expedition before asking for another",
+                              "persistentUuid": "a2e240ce-7610-4a28-a73f-cfe4e750e3df"
+                            }
+                          ],
+                          "persistentUuid": "3e5667ff-9e32-4821-a1db-72e53ee128db"
                         }
                       ]
                     },
@@ -38776,6 +38982,12 @@
                       "type": "string",
                       "value": "Salir",
                       "persistentUuid": "00ad0844-36e4-44bc-bef8-bcf3f701dc6e"
+                    },
+                    {
+                      "name": "Kit",
+                      "type": "string",
+                      "value": "Kit inicial",
+                      "persistentUuid": "eeb4e370-349c-4f3f-94f9-f882ad5355c4"
                     }
                   ],
                   "persistentUuid": "32078119-406e-4356-9e1f-5bda82530118"
@@ -38844,6 +39056,12 @@
                       "type": "string",
                       "value": "Despedirse",
                       "persistentUuid": "327becb1-558e-4488-96df-084c0ca1e9f5"
+                    },
+                    {
+                      "name": "Kit",
+                      "type": "string",
+                      "value": "Pedir el equipo básico si lo has perdido",
+                      "persistentUuid": "75ea090c-18e9-467c-89e1-1f6ae958a646"
                     }
                   ],
                   "persistentUuid": "e2ac6ff0-9ed8-489a-baef-06037278ab2e"
@@ -38984,6 +39202,56 @@
                 }
               ],
               "persistentUuid": "0310f3d9-435a-4757-adc2-3332bc8a57dc"
+            },
+            {
+              "name": "Kit",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Titulo",
+                  "type": "string",
+                  "value": "Kit inicial",
+                  "persistentUuid": "1e3b555d-6b9c-43f6-82bc-6be3eb79c071"
+                },
+                {
+                  "name": "Boton",
+                  "type": "string",
+                  "value": "Recibir",
+                  "persistentUuid": "e6bea672-9ec4-46c2-b7e7-532282562a0a"
+                },
+                {
+                  "name": "Hecho",
+                  "type": "string",
+                  "value": "Kit entregado",
+                  "persistentUuid": "a86d1f5f-5092-412e-969a-662d1405fe4c"
+                },
+                {
+                  "name": "Nada",
+                  "type": "string",
+                  "value": "Sin kit",
+                  "persistentUuid": "a5f53056-a47d-4d7c-88f1-23d4ad903192"
+                },
+                {
+                  "name": "Contiene",
+                  "type": "string",
+                  "value": "Incluye: {lista}",
+                  "persistentUuid": "88985804-c630-471a-b5a7-7f5d0d3df0ee"
+                },
+                {
+                  "name": "TieneArma",
+                  "type": "string",
+                  "value": "Aún tienes un arma (equipo, mochila o alijo)",
+                  "persistentUuid": "db88a71a-c41a-489b-bfb4-c96f7cf3e660"
+                },
+                {
+                  "name": "Espera",
+                  "type": "string",
+                  "value": "Sal a una expedición antes de pedir otro",
+                  "persistentUuid": "48967b30-75f6-4256-b0a9-7de2e2e6734e"
+                }
+              ],
+              "persistentUuid": "7ed6ac4a-6a7a-4961-b256-1cfe757dc1ea"
             }
           ]
         },
@@ -39946,6 +40214,11 @@
                           "type": "string",
                           "value": "Misiones",
                           "persistentUuid": "8660dde2-6c95-470a-9fd6-b0a0059377de"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Kit",
+                          "persistentUuid": "2840a056-7aed-4247-a9c0-40bc5938123b"
                         },
                         {
                           "type": "string",
@@ -41611,6 +41884,26 @@
             }
           ],
           "persistentUuid": "e95b2442-b364-4f23-8cdf-03ae59669e02"
+        },
+        {
+          "name": "Kit",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Entregas",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "54429b32-0d65-4ecc-84dd-9455c7745788"
+            },
+            {
+              "name": "UltimaExpedicion",
+              "type": "number",
+              "value": -1,
+              "persistentUuid": "b23cc81d-ea5e-4eb5-a5f3-23f9f1df15fb"
+            }
+          ],
+          "persistentUuid": "f1e6ac60-01c8-42ab-8e12-521b5bb9449f"
         }
       ]
     },
@@ -54689,6 +54982,7 @@
                         "      perfil.getChild(\"Rapido\").fromJSObject(Array.isArray(c.Rapido) ? c.Rapido.map(function (x) { return typeof x === \"string\" ? x : \"\"; }) : []);",
                         "      perfil.getChild(\"Rapido\").fromJSObject(L.rapidoSlots());",
                         "      if (typeof c.ExpedicionEnCurso === \"string\") perfil.getChild(\"ExpedicionEnCurso\").setString(c.ExpedicionEnCurso);",
+                        "      if (c.Kit) perfil.getChild(\"Kit\").fromJSObject({ Entregas: num(c.Kit.Entregas, 0), UltimaExpedicion: num(c.Kit.UltimaExpedicion, -1) });",
                         "      const est = perfil.getChild(\"Estadisticas\");",
                         "      [\"Expediciones\", \"Extracciones\", \"Muertes\", \"Abandonos\"].forEach(function (k) {",
                         "        if (c.Estadisticas) est.getChild(k).setNumber(num(c.Estadisticas[k], 0));",
@@ -54703,7 +54997,6 @@
                         "    L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expedicion\").getChild(\"AvisoAbandono\").getAsString(), 5);",
                         "    guardar = true;",
                         "  }",
-                        "  if (L.kitBasico(perfil.getChild(\"Equipo\"), perfil.getChild(\"Mochila\"), perfil.getChild(\"Alijo\"))) guardar = true;",
                         "  if (guardar) runtimeScene.getVariables().get(\"Guardado\").getChild(\"Pedir\").setNumber(1);",
                         "})(runtimeScene);"
                       ],
@@ -67973,11 +68266,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 20) return;",
+                "  if (game.lsInv && game.lsInv.version === 21) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 20,",
+                "    version: 21,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -68265,7 +68558,7 @@
                 "      return { activo: true, revelado: true };",
                 "    },",
                 "    perfilDefecto: function () {",
-                "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0 }, Santuario: { Modulos: {} }, Robot: { Actual: -1, Estructural: 0 },",
+                "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, UltimaExpedicion: -1 }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
                 "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
                 "    },",
@@ -68275,11 +68568,41 @@
                 "      if (L.armaId(eq.Arma1) || L.armaId(eq.Arma2)) return false;",
                 "      const tieneArma = function (v) { return !!v && L.contar(v, function (e) { return !!L.armaId(e); }) > 0; };",
                 "      if (tieneArma(mochilaVar) || tieneArma(alijoVar)) return false;",
-                "      const k = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"KitBasico\").toJSObject();",
-                "      const arma = L.nueva(k.Arma, 1);",
-                "      if (!arma) return false;",
-                "      equipoVar.getChild(\"Arma1\").fromJSObject(arma);",
-                "      L.meter(mochilaVar, L.nueva(k.Municion, k.CantidadMunicion), \"Mochila\");",
+                "      return L.kitDar(equipoVar, mochilaVar, alijoVar);",
+                "    },",
+                "    // Kit inicial por datos (fase 75, Config.KitBasico.Objetos). Un objeto con Hueco libre va a ese hueco (la mochila primero, para que quepa el resto);",
+                "    // si no, a la mochila; lo que no quepa, al alijo. No toca Perfil.Kit (lo anota quien lo pide).",
+                "    kitDar: function (equipoVar, mochilaVar, alijoVar) {",
+                "      const k = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"KitBasico\").toJSObject(), os = (k.Objetos || []).slice();",
+                "      os.sort(function (a, b) { return (b.Hueco === \"Mochila\" ? 1 : 0) - (a.Hueco === \"Mochila\" ? 1 : 0); });",
+                "      let n = 0;",
+                "      os.forEach(function (o) {",
+                "        const inst = L.nueva(o.ItemId, o.Cantidad || 1); if (!inst) return;",
+                "        if (o.Hueco && equipoVar.hasChild(o.Hueco) && !equipoVar.getChild(o.Hueco).toJSObject().ItemId) { equipoVar.getChild(o.Hueco).fromJSObject(inst); n++; return; }",
+                "        let resto = L.meter(mochilaVar, inst, \"Mochila\");",
+                "        if (resto > 0 && alijoVar) { inst.Cantidad = resto; resto = L.meter(alijoVar, inst, \"Alijo\", true); }",
+                "        n++;",
+                "      });",
+                "      return n > 0;",
+                "    },",
+                "    // Kit perdido = ningun arma en equipo, mochila ni alijo (la que esta guardada en el alijo cuenta como tenida).",
+                "    kitPerdido: function (perfil) {",
+                "      const eq = perfil.getChild(\"Equipo\").toJSObject();",
+                "      if (L.armaId(eq.Arma1) || L.armaId(eq.Arma2)) return false;",
+                "      const tiene = function (v) { return L.contar(v, function (e) { return !!L.armaId(e); }) > 0; };",
+                "      return !tiene(perfil.getChild(\"Mochila\")) && !tiene(perfil.getChild(\"Alijo\"));",
+                "    },",
+                "    // \"\" = se puede entregar; si no, la clave de Textos.Kit con el motivo. Condiciones por datos.",
+                "    kitCumple: function (perfil) {",
+                "      const c = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"KitBasico\").getChild(\"Condiciones\").toJSObject();",
+                "      if (c.SinArma && !L.kitPerdido(perfil)) return \"TieneArma\";",
+                "      if (c.UnaPorExpedicion && perfil.getChild(\"Kit\").getChild(\"UltimaExpedicion\").getAsNumber() >= perfil.getChild(\"Estadisticas\").getChild(\"Expediciones\").getAsNumber()) return \"Espera\";",
+                "      return \"\";",
+                "    },",
+                "    // Entrega y anota (Perfil.Kit). Devuelve false si no se cumple.",
+                "    kitEntregar: function (perfil) {",
+                "      if (L.kitCumple(perfil) || !L.kitDar(perfil.getChild(\"Equipo\"), perfil.getChild(\"Mochila\"), perfil.getChild(\"Alijo\"))) return false;",
+                "      const K = perfil.getChild(\"Kit\"); K.getChild(\"Entregas\").add(1); K.getChild(\"UltimaExpedicion\").setNumber(perfil.getChild(\"Estadisticas\").getChild(\"Expediciones\").getAsNumber());",
                 "      return true;",
                 "    },",
                 "    // Aviso corto en el prompt (lo dibuja el motor de interaccion).",
@@ -75398,9 +75721,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 10) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 11) {",
                 "    const C = game.lsComercio = {",
-                "      version: 10,",
+                "      version: 11,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -75561,6 +75884,13 @@
                 "        });",
                 "        if (C.medicoPend) f.push({ id: \"cancelar\", titulo: T.CancelarTitulo, lineas: [\"\", \"\"], boton: T.Cancelar, ok: true, hacer: function () { C.medicoPend = null; return \"\"; } });",
                 "        return f;",
+                "      },",
+                "      // Kit inicial (fase 75): una fila con lo que incluye y el motivo si no se puede pedir.",
+                "      filasKit: function () {",
+                "        const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Kit\").toJSObject(), P = G().get(\"Perfil\"), mot = L.kitCumple(P);",
+                "        const lista = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"KitBasico\").getChild(\"Objetos\").toJSObject().map(function (o) { return o.Cantidad + \" \" + L.nombre(o.ItemId); }).join(\", \");",
+                "        return [{ id: \"kit\", titulo: T.Titulo, lineas: [T.Contiene.replace(\"{lista}\", lista), mot ? T[mot] : \"\"], boton: mot ? \"-\" : T.Boton, ok: !mot,",
+                "          hacer: function () { return L.kitEntregar(P) ? T.Hecho : T[L.kitCumple(P) || \"Nada\"]; } }];",
                 "      },",
                 "      // ---------- Dialogo de NPC (fase 64): Vendedores.<Id>.Dialogo + Config.NPC.Opciones; panel de lista \"npc\" (id = NPC) ----------",
                 "      npcResp: {}, npcN: {}, pedido: null,",

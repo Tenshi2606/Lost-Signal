@@ -375,3 +375,19 @@ Nada de esto se ha visto aún en el motor.
 | 10 | Clic fuera del menú / Esc / Tab | Se cierra el menú (Esc y Tab cierran el inventario) |
 | 11 | Objetos sin descubrir de una caja (casillas «?») | No abren menú |
 | 12 | Táctil | Tocar abre el menú; mantener también |
+
+## Fase 75: kit inicial por NPC
+Nada de esto se ha visto aún en el motor. Usa un perfil nuevo (sin guardado).
+
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Perfil nuevo, abrir Tab en el Santuario | Sin arma, sin mochila equipada, mochila vacía |
+| 2 | Hablar con el Encargado | Aparece «Kit inicial» con la lista de lo que incluye |
+| 3 | Pulsar «Recibir» | Pistola en Arma1, mochila pequeña equipada, 36 balas y 2 vendas en la mochila; aviso «Kit entregado» |
+| 4 | Volver a abrir «Kit inicial» | Botón apagado y motivo «Aún tienes un arma…» |
+| 5 | Guardar la pistola en el alijo y quitar todas las armas del equipo | Sigue sin poder pedirlo (el alijo cuenta) |
+| 6 | Perder/vender todas las armas sin salir a ninguna expedición | Motivo «Sal a una expedición antes de pedir otro» |
+| 7 | Salir y volver (extraer, morir o abandonar) sin armas | Se puede pedir otro kit |
+| 8 | Pedir el kit con la mochila equipada ya ocupada por otra | La mochila pequeña va a la mochila/alijo, no pisa la otra |
+| 9 | Cerrar el juego y reabrir tras pedir el kit | Se conserva; no se puede pedir otro en la misma situación |
+| 10 | Cargar una partida anterior a esta fase sin armas | Ya no recibe kit al cargar; se pide al Encargado |
