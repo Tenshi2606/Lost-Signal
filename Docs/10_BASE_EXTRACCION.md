@@ -427,3 +427,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `lsInv.soltar(scene, {ItemId, Cantidad, Cargador, Durabilidad}, x, y)` crea el objeto con la animación `Items.<Id>.Icono` (o `Idle`) y lo reduce para que su lado mayor sea `Config.Suelo.Tam` (28 px). Una sola función para tirar (Sis_Inventario) y restaurar el suelo de un mapa (Sis_Expedicion).
 - Sprite definitivo de un objeto = animación con el nombre de su `Icono` en ambos objetos; `val/datos.py` lo exige. El área de recogida usa la caja del sprite: un icono grande reducido a 28 px queda con ~28 px (+8 de margen).
 - Sin probar en GDevelop: tabla fase 77 de `Docs/12`.
+
+## Fase 78: última posición en el Santuario (bloque I)
+
+- `Perfil.Posicion {X, Y, Guardada}`. Base_Hub copia la posición al moverte (ya lo hacía) y marca `Guardada = 1` y `Guardado.PosSucia = 1`.
+- Al empezar el Santuario (después de la carga, mismo fotograma) el grupo «Posicion del Santuario» pone al Player en `Perfil.Posicion` si `Guardada = 1`; si colisiona con `Colisiones` o `Solidos` vuelve a 832,1152 (el punto de la escena). Antes la posición se guardaba pero nunca se aplicaba.
+- Guarda parado, solo si la posición cambió y como mucho cada 10 s (temporizador de escena `PosGuardado`, `Guardado.PedirPosicion`).
+- Salir a una expedición pone `Guardada = 0`: al volver apareces en el punto normal, no donde cogiste la tele. Carga tolerante: sin `Guardada` = 0 (evita aplicar el 400,400 por defecto, que puede caer en un muro).
+- Sin probar en GDevelop: tabla fase 78 de `Docs/12`. Las colisiones se comprueban con la condición `CollisionNP` ya usada en Sis_Jugador (no verificable sin motor).

@@ -73,7 +73,7 @@ const C=40;
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===22);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===23);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -1100,6 +1100,8 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   carga(g0); let P1=Pf(); assert.deepEqual(cnt([P1.Alijo,P1.Excedente]),esperado,'nada se pierde ni se duplica'); assert.equal(P1.Migraciones.CajasSantuario,1); assert.deepEqual([P1.Contenedores.Prueba_1.Contenido,P1.Contenedores.Prueba_2.Contenido],[[],[]],'cajas vacias');
   assert.equal(hub.getVariables().get('Guardado').getChild('Pedir').getAsNumber(),1,'se pide guardar'); assert.deepEqual(P1.Excedente,[]);
   carga(P1); const P2=Pf(); assert.deepEqual(cnt([P2.Alijo,P2.Excedente]),esperado,'idempotente'); assert.equal(P2.Alijo.length,P1.Alijo.length);
+  // fase 78: la posicion solo cuenta si venia marcada como guardada (partidas viejas: 0)
+  carga(guardado({Posicion:{X:700,Y:800,Guardada:1}})); assert.deepEqual([Pf().Posicion.X,Pf().Posicion.Y,Pf().Posicion.Guardada],[700,800,1],'posicion guardada se carga'); carga(guardado()); assert.equal(Pf().Posicion.Guardada,0,'partida vieja: sin posicion');
   // con la marca puesta no se vuelve a migrar aunque la caja tenga algo
   const g1=guardado({Migraciones:{CajasSantuario:1}}); carga(g1); assert.equal(Pf().Contenedores.Prueba_1.Contenido.length,2,'con marca: no se toca'); assert.deepEqual(cnt([Pf().Alijo]),cnt([g1.Alijo]));
   // alijo diminuto: lo que no cabe fisicamente va a Excedente (no se pierde)

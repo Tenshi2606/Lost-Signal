@@ -42078,6 +42078,12 @@
               "persistentUuid": "ab1d3fbb-5247-47f1-892b-bb2ed7896261",
               "type": "number",
               "value": 400
+            },
+            {
+              "name": "Guardada",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "36c5c6ee-79f8-4011-85a3-9083998cb480"
             }
           ]
         },
@@ -46236,6 +46242,12 @@
               "persistentUuid": "0af7ba2c-55bc-46f3-8366-36191dde035e",
               "type": "number",
               "value": 0
+            },
+            {
+              "name": "PosSucia",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "2f3c1154-828e-4d61-b039-3d849dc4bd1b"
             }
           ]
         },
@@ -47761,6 +47773,230 @@
           "parameters": []
         },
         {
+          "type": "BuiltinCommonInstructions::Group",
+          "name": "Posicion del Santuario",
+          "source": "",
+          "folded": true,
+          "colorR": 74,
+          "colorG": 176,
+          "colorB": 228,
+          "creationTime": 0,
+          "parameters": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Fase 78: tras la carga (evento anterior) coloca al Player en la ultima posicion guardada; si cae en un muro, vuelve al punto de aparicion. Guarda parado, como mucho cada 10 s."
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "SceneJustBegins"
+                  },
+                  "parameters": [
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::Once"
+                  },
+                  "parameters": []
+                },
+                {
+                  "type": {
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Perfil.Posicion.Guardada",
+                    "=",
+                    "1"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetX"
+                  },
+                  "parameters": [
+                    "Player",
+                    "=",
+                    "Perfil.Posicion.X"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetY"
+                  },
+                  "parameters": [
+                    "Player",
+                    "=",
+                    "Perfil.Posicion.Y"
+                  ]
+                }
+              ],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "CollisionNP"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Colisiones",
+                        "",
+                        "",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetX"
+                      },
+                      "parameters": [
+                        "Player",
+                        "=",
+                        "832"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetY"
+                      },
+                      "parameters": [
+                        "Player",
+                        "=",
+                        "1152"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "CollisionNP"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Solidos",
+                        "",
+                        "",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetX"
+                      },
+                      "parameters": [
+                        "Player",
+                        "=",
+                        "832"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetY"
+                      },
+                      "parameters": [
+                        "Player",
+                        "=",
+                        "1152"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "NumberObjectVariable"
+                  },
+                  "parameters": [
+                    "Player",
+                    "Movimiento.EstaMoviendose",
+                    "=",
+                    "0"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Guardado.PosSucia",
+                    "=",
+                    "1"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "CompareTimer"
+                  },
+                  "parameters": [
+                    "",
+                    "\"PosGuardado\"",
+                    ">=",
+                    "10"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Guardado.PedirPosicion",
+                    "=",
+                    "1"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Guardado.PosSucia",
+                    "=",
+                    "0"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "ResetTimer"
+                  },
+                  "parameters": [
+                    "",
+                    "\"PosGuardado\""
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
           "type": "BuiltinCommonInstructions::Comment",
           "color": {
             "b": 109,
@@ -48737,6 +48973,26 @@
                     "Perfil.Posicion.Y",
                     "=",
                     "Player.Y()"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Perfil.Posicion.Guardada",
+                    "=",
+                    "1"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Guardado.PosSucia",
+                    "=",
+                    "1"
                   ]
                 }
               ]
@@ -55171,6 +55427,7 @@
                         "    if (c.Posicion) {",
                         "      perfil.getChild(\"Posicion\").getChild(\"X\").setNumber(num(c.Posicion.X, 400));",
                         "      perfil.getChild(\"Posicion\").getChild(\"Y\").setNumber(num(c.Posicion.Y, 400));",
+                        "      perfil.getChild(\"Posicion\").getChild(\"Guardada\").setNumber(num(c.Posicion.Guardada, 0)); // partidas viejas: sin posicion",
                         "    }",
                         "    // Integridad del Santuario (fase 63). Partidas viejas: entero.",
                         "    { const rb = c.Robot || {}; perfil.getChild(\"Robot\").fromJSObject({ Actual: typeof rb.Actual === \"number\" && rb.Actual >= 0 ? rb.Actual : -1, Estructural: num(rb.Estructural, 0) }); }",
@@ -68001,6 +68258,7 @@
                 "      perfil.getChild(\"Equipo\").fromJSObject(L.equipoDe({}));",
                 "      perfil.getChild(\"Mochila\").fromJSObject([]);",
                 "      perfil.getChild(\"ExpedicionEnCurso\").setString(E.getChild(\"Id\").getAsString());",
+                "      perfil.getChild(\"Posicion\").getChild(\"Guardada\").setNumber(0); // al volver, punto de aparicion normal",
                 "      sv.get(\"Guardado\").getChild(\"Pedir\").setNumber(1);",
                 "    }",
                 "    botin(true); // lo que llevas al salir no es botin",
@@ -68532,11 +68790,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 22) return;",
+                "  if (game.lsInv && game.lsInv.version === 23) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 22,",
+                "    version: 23,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -68824,7 +69082,7 @@
                 "      return { activo: true, revelado: true };",
                 "    },",
                 "    perfilDefecto: function () {",
-                "      return { Version: 3, Posicion: { X: 400, Y: 400 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, UltimaExpedicion: -1 }, Robot: { Actual: -1, Estructural: 0 },",
+                "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, UltimaExpedicion: -1 }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
                 "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
                 "    },",

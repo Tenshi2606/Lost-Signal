@@ -414,3 +414,16 @@ Nada de esto se ha visto aún en el motor.
 | 4 | Ir a otro mapa y volver | Los objetos del suelo vuelven con su sprite y en su sitio |
 | 5 | Recoger con F y con clic encima | Funciona igual que antes (contorno, tiempo, cortes) |
 | 6 | Objeto de un cuerpo/caja soltado desde la mochila con munición cargada | Al recogerlo conserva Cargador y Durabilidad |
+
+## Fase 78: última posición en el Santuario
+Nada de esto se ha visto aún en el motor.
+
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Andar por el Santuario, quedarte parado ~10 s, cerrar el juego sin salir de la partida y volver a Jugar | Apareces donde te quedaste |
+| 2 | Perfil nuevo | Apareces en el punto normal (832,1152) |
+| 3 | Salir a una expedición y volver | Apareces en el punto normal, no donde cogiste la tele |
+| 4 | Quedarte parado junto a una pared y volver a entrar | No quedas atascado en el muro |
+| 5 | Editar el guardado para poner una posición dentro de un muro | Apareces en el punto normal |
+| 6 | Andar sin parar más de 10 s | No hay tirones por guardado (solo se guarda al parar) |
+| 7 | Abrir/cerrar el selector de mapas junto a la tele | Sigue funcionando |

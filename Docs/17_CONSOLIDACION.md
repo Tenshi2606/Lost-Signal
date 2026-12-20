@@ -59,6 +59,7 @@ Base revisada: `main` en e1a2d82 (fase 68). Leyenda: **[H]** hecho comprobado en
 - **Aprobado:** se reconstruyen siempre desde `Perfil.Santuario.Modulos` (borrar las instalaciones y crear las que tocan), así no se duplican al entrar y salir. Posición, animación, escala y `Sustituye` (qué instalación de un nivel anterior quita) por datos.
 
 ### I — Última posición en el Santuario
+- **Hecho (fase 78):** ver `Docs/10` fase 78. `Perfil.Posicion.Guardada`, grupo «Posicion del Santuario» en Base_Hub.
 - [H] `Perfil.Posicion` **se guarda** (Base_Hub la copia mientras te mueves) y se carga, pero **nunca se aplica** al Player: siempre apareces en 832,1152.
 - [H] El perfil solo se escribe al cerrar el inventario en el Santuario y al empezar/acabar expedición: si cierras el juego tras andar, la posición se pierde.
 - Propuesta: al cargar el Santuario, poner al Player en `Perfil.Posicion` si está dentro del mapa y no choca con la capa `Colisiones` [NV: API del tilemap a verificar]; si no, el punto de la escena. Guardar al pararse (con mínimo de 10 s entre guardados) y al ir al menú. Solo Base_Hub escribe la posición (las expediciones no).
