@@ -182,21 +182,42 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   const stock=()=>hub.svars.get('Tienda').getChild('Stock').toJSObject(); assert.equal(stock().length,VD.Vende.length);
   const TX=1280-40-VD.Ancho*C, at=id=>{const e=stock().find(e=>e.ItemId===id); return [TX+e.X*C+5,70+e.Y*C+5];};
   const der=(x,y)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.right=true; frame(hub,COM,UI); hub.inputM.right=false; frame(hub,COM,UI); };
-  // comprar con clic derecho: creditos + chatarra del alijo
-  der(...at('KitReparacion')); assert.equal(cr(),60,'paga 40'); assert.equal(Lib.contar(G('Perfil').getChild('Alijo'),e=>e.ItemId==='Chatarra'),0,'gasta 3 chatarra');
-  assert(P().Mochila.some(e=>e.ItemId==='KitReparacion'),'kit en la mochila'); assert.equal(stock().length,VD.Vende.length,'el stock no cambia');
-  // sin material no compra
-  der(...at('PlacaTitanio')); assert.equal(cr(),60); assert(/falta/.test(hub.lsAviso.texto)); assert(!P().Mochila.some(e=>e.ItemId==='PlacaTitanio'));
-  // vender arrastrando a su panel
+  // Trato (fase 83): clic derecho pone en la casilla; no se paga ni se cobra hasta «Hacer trato»
+  const ZC=[1280-40-5*C,70+VD.Alto*C+60], ZV=[ZC[0]-12-5*C,ZC[1]], BTN=[ZC[0]+5*C-150+5,ZC[1]+4*C+16+5];
+  const aviso=()=>hub.lsAviso&&hub.lsAviso.texto; const hacerTrato=()=>{ hub.inputM.cx=BTN[0]; hub.inputM.cy=BTN[1]; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); };
+  assert(U.trato && U.trato.compra.length===0 && U.trato.venta.length===0,'casillas vacias');
+  der(...at('KitReparacion')); assert.equal(U.trato.compra.length,1,'kit en la casilla de compra'); assert.equal(cr(),100,'sin pagar todavia'); assert.equal(Lib.contar(G('Perfil').getChild('Alijo'),e=>e.ItemId==='Chatarra'),3,'material intacto'); assert(!P().Mochila.some(e=>e.ItemId==='KitReparacion'),'aun no esta en la mochila');
+  hacerTrato(); assert.equal(cr(),60,'paga 40'); assert.equal(Lib.contar(G('Perfil').getChild('Alijo'),e=>e.ItemId==='Chatarra'),0,'gasta 3 chatarra');
+  assert(P().Mochila.some(e=>e.ItemId==='KitReparacion' && !e.Tienda),'kit en la mochila'); assert.equal(stock().length,VD.Vende.length,'el stock no cambia'); assert.equal(U.trato.compra.length,0,'casilla vacia tras el trato'); assert(/Trato hecho/.test(aviso()));
+  // sin material no compra y no cambia nada; clic derecho sobre la casilla la quita
+  der(...at('PlacaTitanio')); hacerTrato(); assert.equal(cr(),60); assert(/falta/.test(aviso())); assert(!P().Mochila.some(e=>e.ItemId==='PlacaTitanio')); assert.equal(U.trato.compra.length,1,'sigue en la casilla');
+  der(ZC[0]+5,ZC[1]+5); assert.equal(U.trato.compra.length,0,'clic derecho la quita');
+  // vender arrastrando a su panel: sale de la mochila a la casilla (protegido), cobra al hacer el trato
   const enM=id=>{const e=P().Mochila.find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5];};
   const arr=(a,b)=>{ mouse(hub,a[0],a[1],true); frame(hub,COM,UI); mouse(hub,b[0],b[1],true); frame(hub,COM,UI); mouse(hub,b[0],b[1],false); frame(hub,COM,UI); };
-  arr(enM('KitReparacion'),[TX+C*7+5,70+C*5+5]); assert.equal(cr(),60+Math.floor(35*VD.FactorCompra),'vende el kit'); assert(!P().Mochila.some(e=>e.ItemId==='KitReparacion'));
-  arr(enM('DiscoDatos'),[TX+5,70+5]); assert(/No compra/.test(hub.lsAviso.texto)); assert(P().Mochila.some(e=>e.ItemId==='DiscoDatos'),'no lo quiere: vuelve');
-  // comprar arrastrando de su panel a la mochila (creditos + 2 materiales)
-  Lib.meter(G('Perfil').getChild('Mochila'),Lib.nueva('Chatarra',5),'Mochila'); Lib.meter(G('Perfil').getChild('Alijo'),Lib.nueva('Componentes',1),'Alijo'); const c0=cr();
-  arr(at('ServosCarga'),[40+6*C+5,200+3*C+5]); assert.equal(cr(),c0-30); const sv=P().Mochila.find(e=>e.ItemId==='ServosCarga'); assert(sv && sv.X===6 && sv.Y===3 && !sv.Tienda,'servos comprados');
+  arr(enM('KitReparacion'),[1280-40-VD.Ancho*C+C*7+5,70+C*5+5]); assert.equal(U.trato.venta.length,1,'kit en la casilla de venta'); assert(!P().Mochila.some(e=>e.ItemId==='KitReparacion'),'protegido: ya no esta en la mochila'); assert.equal(cr(),60,'no cobra aun');
+  hacerTrato(); assert.equal(cr(),60+Math.floor(35*VD.FactorCompra),'vende el kit'); assert.equal(U.trato.venta.length,0);
+  arr(enM('DiscoDatos'),[1280-40-VD.Ancho*C+5,70+5]); assert(/No compra/.test(aviso())); assert(P().Mochila.some(e=>e.ItemId==='DiscoDatos'),'no lo quiere: vuelve'); assert.equal(U.trato.venta.length,0);
+  // lo de la tienda no se suelta en la mochila (el trato es el unico camino)
+  arr(at('KitReparacion'),[40+6*C+5,200+3*C+5]); assert(!P().Mochila.some(e=>e.ItemId==='KitReparacion') && U.trato.compra.length===0,'sin compra directa');
+  // atomico: venta + compra imposible = no cambia nada
+  Lib.meter(G('Perfil').getChild('Mochila'),Lib.nueva('KitReparacion',1),'Mochila'); const c1=cr(); der(...enM('KitReparacion')); assert.equal(U.trato.venta.length,1); der(...at('PlacaTitanio')); hacerTrato();
+  assert.equal(cr(),c1,'creditos sin cambio'); assert.equal(U.trato.venta.length,1,'lo puesto a vender sigue protegido'); assert.equal(U.trato.compra.length,1); der(ZC[0]+5,ZC[1]+5); der(ZV[0]+5,ZV[1]+5); assert.equal(U.trato.venta.length,0,'clic derecho lo devuelve'); assert(P().Mochila.some(e=>e.ItemId==='KitReparacion'));
+  // cerrar sin trato devuelve lo puesto a vender
+  der(...enM('KitReparacion')); assert.equal(U.trato.venta.length,1); assert(!P().Mochila.some(e=>e.ItemId==='KitReparacion'));
+  inp('Atras',1); frame(hub,COM,UI); frame(hub,COM,UI); assert(!U.abierto,'cierra'); assert(P().Mochila.some(e=>e.ItemId==='KitReparacion'),'cerrar devuelve lo apartado'); assert.equal(cr(),c1);
+  hub.lsInteraccion.props=[]; frame(hub,COM,UI); frame(hub,COM,UI); G('Interaccion').getChild('Tipo').setString('Comerciar'); inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI); for(let i=0;i<3&&!U.abierto;i++) frame(hub,COM,UI); assert(U.abierto && U.tienda==='Mecanico','reabre '+JSON.stringify([U.abierto,!!U.pedir,hub.lsInteraccion.props,G('EstadosGame')&&1]));
+  // sin sitio en la mochila: el trato se deshace entero (dinero, material y objetos)
+  const mochilaLlena=()=>{ const m=G('Perfil').getChild('Mochila'); m.fromJSObject([]); for(let i=0;i<60;i++) if(Lib.meter(m,Lib.nueva('ServosCarga',1),'Mochila')>0) break; };
+  Lib.meter(G('Perfil').getChild('Alijo'),Lib.nueva('Componentes',1),'Alijo'); const alijoSin=JSON.stringify(P().Alijo); Lib.meter(G('Perfil').getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); const c0=cr(); const alijo0=JSON.stringify(P().Alijo);
+  mochilaLlena(); const mochila0=JSON.stringify(P().Mochila); der(...at('ServosCarga')); hacerTrato(); assert(/cabe/.test(aviso()),aviso()); assert.equal(cr(),c0,'sin cambio de creditos'); assert.equal(JSON.stringify(P().Alijo),alijo0,'alijo igual'); assert.equal(JSON.stringify(P().Mochila),mochila0,'mochila igual'); assert.equal(U.trato.compra.length,1,'sigue en la casilla'); der(ZC[0]+5,ZC[1]+5); G('Perfil').getChild('Alijo').fromJSObject(JSON.parse(alijoSin));
+  // comprar arrastrando a la casilla (creditos + materiales) y entrar a la mochila
+  G('Perfil').getChild('Mochila').fromJSObject([]); Lib.meter(G('Perfil').getChild('Mochila'),Lib.nueva('Chatarra',5),'Mochila');
+  arr(at('ServosCarga'),[ZC[0]+5,ZC[1]+5]); assert.equal(U.trato.compra.length,1); hacerTrato(); assert.equal(cr(),c0-30); const sv=P().Mochila.find(e=>e.ItemId==='ServosCarga'); assert(sv && !sv.Tienda,'servos comprados');
   assert.equal(Lib.contar(G('Perfil').getChild('Mochila'),e=>e.ItemId==='Chatarra'),1,'chatarra de la mochila');
   assert.equal(new Set(P().Mochila.map(e=>e.uid)).size,P().Mochila.length,'uids unicos');
+  // un trato vacio no hace nada
+  hacerTrato(); assert(/nada/.test(aviso()),aviso());
   // comprar arma al hueco de equipo ocupado: no (sin intercambio)
   inp('Atras',1); frame(hub,COM,UI); frame(hub,COM,UI); assert(!U.abierto && !U.tienda,'cierra la tienda');
   v.deleteFromScene(); }
@@ -1014,7 +1035,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Perfil').fromJSObject(snap); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); }
 // ---------- Fabricacion (B7 + fase 41): mesa de trabajo con su panel de lista; lista de encargos del NPC ----------
 { const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), cnt=(c,id)=>Lib.contar(PF().getChild(c),e=>e.ItemId===id), CO=hub.getGame().lsComercio;
-  assert.equal(CO.version,11); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm'],'una sola estacion con todas las recetas');
+  assert.equal(CO.version,12); assert.deepEqual(CO.recetas('Taller').sort(),['Rec_Bateria','Rec_ChalecoLigero','Rec_Cinta','Rec_FiltroSellante','Rec_KitReparacion','Rec_Municion9mm'],'una sola estacion con todas las recetas');
   { const PF=G('Perfil'), sv=PF.toJSObject(); PF.getChild('Equipo').fromJSObject(Lib.equipoDe({})); PF.getChild('Mochila').fromJSObject([]); PF.getChild('Alijo').fromJSObject([]); PF.getChild('Kit').fromJSObject({Entregas:0,UltimaExpedicion:-1});
     let f=CO.filasKit(); assert.equal(f.length,1); assert(f[0].ok&&/Pistola/i.test(f[0].lineas[0]),'fila de kit lista: '+f[0].lineas[0]); assert.equal(f[0].hacer(),G('DatosGame').getChild('Textos').getChild('Kit').getChild('Hecho').getAsString()); assert.equal(PF.getChild('Equipo').getChild('Arma1').toJSObject().ItemId,'Arma_Pistola');
     f=CO.filasKit(); assert(!f[0].ok&&f[0].lineas[1]===G('DatosGame').getChild('Textos').getChild('Kit').getChild('TieneArma').getAsString(),'ya no se ofrece'); assert.equal(PF.getChild('Kit').getChild('Entregas').getAsNumber(),1);
@@ -1155,7 +1176,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   PE.fromJSObject(snap); assert(n===20); }
 // fase 50 (S5): pestanas del almacen, estacion Taller (modulo) y reparacion de chalecos de pago
 { const COM=codeMarked('// Sis_Comercio'), CO=hub.getGame().lsComercio, PF=()=>G('Perfil'), SM=()=>PF().getChild('Santuario').getChild('Modulos'), cr=()=>PF().getChild('Creditos').getAsNumber(), SAL50=SALSTA();
-  assert.equal(CO.version,11); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
+  assert.equal(CO.version,12); PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(500); SM().fromJSObject({});
   // una categoria se abre con su modulo (solo la pestana)
   assert.deepEqual(['Armas','Municion','Medicina','Materiales','General'].map(c=>Lib.catAbierta(c)),[false,false,false,true,true]);
   SM().getChild('Armeria').getChild('Nivel').setNumber(1); assert.equal(Lib.catAbierta('Armas'),true,'Armeria 1 abre Armas'); SM().fromJSObject({});
