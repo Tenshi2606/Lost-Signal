@@ -427,3 +427,14 @@ Nada de esto se ha visto aún en el motor.
 | 5 | Editar el guardado para poner una posición dentro de un muro | Apareces en el punto normal |
 | 6 | Andar sin parar más de 10 s | No hay tirones por guardado (solo se guarda al parar) |
 | 7 | Abrir/cerrar el selector de mapas junto a la tele | Sigue funcionando |
+
+## Fase 79: menús de configuración sin parpadeo
+Nada de esto se ha visto aún en el motor.
+
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Menú principal > Opciones > Sonido, con volúmenes distintos de 100 | Al aparecer el panel ya muestran sus valores guardados (sin saltar) |
+| 2 | Opciones > General con pantalla completa activada y táctil desactivado | Interruptores y textos correctos desde el primer fotograma |
+| 3 | Repetir 1 y 2 varias veces yendo y viniendo | Siempre igual, sin parpadeo |
+| 4 | Mover un slider, pulsar Atrás y volver a entrar | Conserva el valor |
+| 5 | Cambiar de idioma y abrir Sonido | Los textos salen en el idioma elegido |

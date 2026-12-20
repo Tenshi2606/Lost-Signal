@@ -435,3 +435,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Guarda parado, solo si la posición cambió y como mucho cada 10 s (temporizador de escena `PosGuardado`, `Guardado.PedirPosicion`).
 - Salir a una expedición pone `Guardada = 0`: al volver apareces en el punto normal, no donde cogiste la tele. Carga tolerante: sin `Guardada` = 0 (evita aplicar el 400,400 por defecto, que puede caer en un muro).
 - Sin probar en GDevelop: tabla fase 78 de `Docs/12`. Las colisiones se comprueban con la condición `CollisionNP` ya usada en Sis_Jugador (no verificable sin motor).
+
+## Fase 79: parpadeo de los menús de configuración (bloque G)
+
+- Causa (hecho comprobado en los eventos): el fundido de `SonidoButtons`/`VideoButtons` empieza en `Click.Destino`, pero sliders, interruptores y textos solo se ponían con `MenuMostrado` (tras `Wait 0.3`), así que 0,3 s se veían los valores del editor. [Hipótesis: era lo que se veía; no verificable sin motor.]
+- Arreglo: en `Sis_Config_AudioVideo`, un evento (Once) por panel con condición `Click.Destino = "SonidoOpciones" / "GeneralOpciones"` copia `ConfigGame` a sliders, interruptores y textos en ese mismo fotograma. Los eventos «Inicializar … al abrir» antiguos se dejan (ponen lo mismo).
+- Sin probar en GDevelop: tabla fase 79 de `Docs/12`.

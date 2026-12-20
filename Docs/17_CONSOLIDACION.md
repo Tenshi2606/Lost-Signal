@@ -49,6 +49,7 @@ Base revisada: `main` en e1a2d82 (fase 68). Leyenda: **[H]** hecho comprobado en
 - Propuesta: `ItemRecolectable` recibe las mismas animaciones que `UI_Inv_Icono` + `Idle` (key.png = placeholder). Una función `lsInv.soltar(scene, e, x, y)` crea, rellena variables y pone la animación `Icono` si existe (si no, `Idle`). Sprite definitivo = añadir la animación con ese nombre; sin tocar lógica.
 
 ### G — Menús de configuración (parpadeo)
+- **Hecho (fase 79):** eventos de sincronización en `Click.Destino`. Ver `Docs/10` fase 79.
 - [H] Los controles (sliders, toggles, textos) se crean al empezar la escena desde los diseños `UI_Menu_Audio/Pantalla` con valores del editor. Sus valores reales solo se ponen con `MenuMostrado = "SonidoOpciones"` + Trigger once, y los textos («Master 100») solo mientras ese menú está mostrado.
 - [H] El fundido de entrada (`SonidoButtons`/`VideoButtons` a 255) empieza con `Click.Destino`, en otro punto del flujo. [Hi] Causa: durante el fundido se ven los valores del editor hasta que `MenuMostrado` cambia y corre el Trigger once.
 - Propuesta: un único evento «Sincronizar controles con ConfigGame» justo después de cargar la config (inicio de escena) y al pedir abrir el panel (`Click.Destino`), que pone sliders, toggles y textos; el «Inicializar al abrir» se quita. [NV] Hay que verlo en el motor (orden real de fotogramas).
