@@ -333,6 +333,19 @@ for mk, m in (D.get("Modulos") or {}).items():
             for sd in x.get("Sustituye") or []:
                 if sd not in _ids: err(f"Modulos.{mk}.{n}.{x['Id']}: Sustituye '{sd}' inexistente")
 
+# Maquina de estados de animacion (fase 81)
+_ANI = D.get("Animaciones") or {}
+_OB = {o["name"]: {a["name"] for a in o.get("animations", [])} for o in p["objects"]}
+for _n, _a in _ANI.items():
+    _obs = list(D.get("Enemigos", {}).keys()) if _n == "Enemigo" else [_n]
+    _st = _a.get("Estados") or {}
+    for _e, _d in _st.items():
+        if _d.get("Alt") and _d["Alt"] not in _st: err(f"Animaciones.{_n}.{_e}: Alt '{_d['Alt']}' no es un estado")
+        _s, _i = _e, 0
+        while _s and _i < 9: _s = (_st.get(_s) or {}).get("Alt"); _i += 1
+        if _s: err(f"Animaciones.{_n}.{_e}: ciclo de Alt")
+        for _o in _obs:
+            if _d.get("Anim") and _d["Anim"] not in _OB.get(_o, set()): err(f"Animaciones.{_n}.{_e}: '{_d['Anim']}' no es animacion de {_o}")
 print("\n".join("AVISO " + a for a in avisos))
 print("\n".join(errores) if errores else "SIN ERRORES (%d avisos)" % len(avisos))
 sys.exit(1 if errores else 0)

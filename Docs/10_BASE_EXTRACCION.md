@@ -448,3 +448,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `lsModulos.instalaciones()` = las de los niveles 1..n menos las sustituidas (`Sustituye`); `sincroniza(scene)` borra y recrea todas las instancias solo si cambia el nivel de algún módulo (firma), así que nunca hay duplicados y se reconstruyen al cargar. Lo llama Sis_Comercio (solo Santuario).
 - Las posiciones son provisionales (dentro de cada sala del boceto, sin comprobar contra el mapa): ajustar `X/Y` en los datos tras verlas. No son sólidas ni interactivas.
 - Sin probar en GDevelop: tabla fase 80 de `Docs/12`.
+
+## Fase 81: máquina de estados de animación (lsAnim)
+
+- `DatosGame.Animaciones.<Objeto>.Estados.<Estado> {Anim, Alt}`. Jugador: Idle, Caminar, Correr, Sigilo (Alt Caminar), Rodar (Alt Correr), Muerte. Enemigos (`Animaciones.Enemigo`, vale para todo objeto de `DatosGame.Enemigos`): Idle, Caminar, Atacar, Aparecer, Herido, Muerte.
+- `lsAnim` (v1, en Sis_Jugador): `estadoJugador` deduce el estado de las variables del Player (Rodar.Activo, Sprint.Activo, Movimiento.*), `resolver` sigue la cadena `Alt` hasta una animación real, `aplicar(objeto, nombre, estado)` la pone una vez (sirve para cualquier objeto).
+- Sustituye los tres eventos que fijaban `Estado.AnimacionDeseada` (idle/walk/run) por un bloque; el evento que aplica el nombre y el sonido de pasos siguen como estaban. Con los datos actuales el resultado es el mismo que antes (rodar usa `run`).
+- Para rodar: dibujar la animación en `Player`, poner su nombre en `Animaciones.Player.Estados.Rodar.Anim`. `val/datos.py` comprueba que la animación existe en el objeto y que no hay ciclos de `Alt`.
+- Pendiente (no hecho): los enemigos y la muerte del jugador siguen fijando su animación con eventos literales; migrarlos es llamar a `lsAnim.aplicar`. Sin probar en GDevelop: tabla fase 81 de `Docs/12`.

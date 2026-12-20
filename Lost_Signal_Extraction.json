@@ -42680,6 +42680,286 @@
               ]
             }
           ]
+        },
+        {
+          "name": "Animaciones",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Player",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Estados",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Idle",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "idle",
+                          "persistentUuid": "e70833fd-5bee-49f9-9400-46e14eb43959"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "4eb23d7a-5667-40ce-a3c6-08e69dceefb9"
+                        }
+                      ],
+                      "persistentUuid": "7c35b4d0-abda-4f64-b748-c340c983b791"
+                    },
+                    {
+                      "name": "Caminar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "walk",
+                          "persistentUuid": "01c6db05-0bec-49f2-a51d-53a8f1177dd6"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Idle",
+                          "persistentUuid": "b77fd409-a1c9-4d50-8e57-2d9f45b86578"
+                        }
+                      ],
+                      "persistentUuid": "bc86e832-4cbd-4e98-a81a-adce77f08089"
+                    },
+                    {
+                      "name": "Correr",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "run",
+                          "persistentUuid": "b91a45b6-ec6a-47b4-be16-c741a90a7572"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Caminar",
+                          "persistentUuid": "f90eb1f3-cfcd-4c0c-8db6-9445af634101"
+                        }
+                      ],
+                      "persistentUuid": "dd2a80e4-437b-4826-aeed-48a57e548b40"
+                    },
+                    {
+                      "name": "Sigilo",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "0f128523-2eba-4145-bd6d-7ceaa6c674c4"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Caminar",
+                          "persistentUuid": "6d20c694-33cf-41c0-850a-a6ee04d8189b"
+                        }
+                      ],
+                      "persistentUuid": "a80ba3c5-62ab-4bd8-8eb3-8fb9b9f33439"
+                    },
+                    {
+                      "name": "Rodar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "6e544447-65c1-4bf4-a717-fd71c234032a"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Correr",
+                          "persistentUuid": "d1dc4528-7cf4-4520-88ad-157390f9d5ba"
+                        }
+                      ],
+                      "persistentUuid": "b2b38d6f-45c4-426b-b271-4ddb430c7e67"
+                    },
+                    {
+                      "name": "Muerte",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "death",
+                          "persistentUuid": "6c4bcc32-5b1e-4c9a-8344-ea9714c9ae1a"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Idle",
+                          "persistentUuid": "0f1fa02f-c7ab-49a3-b264-4b8ebfeabb46"
+                        }
+                      ],
+                      "persistentUuid": "ddafe25e-2d1c-41fe-8fdd-89b13f9960cc"
+                    }
+                  ],
+                  "persistentUuid": "8451416b-f7dd-403e-bd08-11ac0f7bb65a"
+                }
+              ],
+              "persistentUuid": "dd14f6ce-b5ec-45db-926e-09211729ad69"
+            },
+            {
+              "name": "Enemigo",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Estados",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Idle",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "idle",
+                          "persistentUuid": "41d87aac-689f-440f-8335-3873fdded053"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "06183160-0eea-46c1-8c8c-9f6865a01a43"
+                        }
+                      ],
+                      "persistentUuid": "9274229d-ff22-4243-a495-d8c1eba96821"
+                    },
+                    {
+                      "name": "Caminar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "walk",
+                          "persistentUuid": "95aafd5b-dbfb-42e2-94ab-2c081389d064"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Idle",
+                          "persistentUuid": "03352fd2-1d24-4035-b579-6aa6e15ceb0f"
+                        }
+                      ],
+                      "persistentUuid": "7ab3e4a8-c738-484a-9aec-32d5fe590f67"
+                    },
+                    {
+                      "name": "Atacar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "attack",
+                          "persistentUuid": "d911e65e-8049-4751-b4fc-4682a8f1a059"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Idle",
+                          "persistentUuid": "e36548cd-dea7-49a0-8675-81c0bceba5f5"
+                        }
+                      ],
+                      "persistentUuid": "8dd11b91-c4c2-457a-a97f-b0250c4b89df"
+                    },
+                    {
+                      "name": "Aparecer",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "spawn",
+                          "persistentUuid": "b5707fd5-0a11-420d-85ff-735f2b826535"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Idle",
+                          "persistentUuid": "81848805-c206-4a59-bc03-28e75fbb589d"
+                        }
+                      ],
+                      "persistentUuid": "6af5180f-b6c3-4727-bcc7-1a77fe7d0f2d"
+                    },
+                    {
+                      "name": "Herido",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "8a0c81fe-3e12-4945-9e68-16b4b5d6560f"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Idle",
+                          "persistentUuid": "ec89757f-f7b9-4ec3-a1f9-a6a2d13a5bc1"
+                        }
+                      ],
+                      "persistentUuid": "44e84092-dfdb-4630-966b-d418b2212035"
+                    },
+                    {
+                      "name": "Muerte",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "death",
+                          "persistentUuid": "e1963d36-f791-4c62-a0cd-a87b4d611967"
+                        },
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Idle",
+                          "persistentUuid": "f5b21832-6121-4b54-92e1-c9c519a63757"
+                        }
+                      ],
+                      "persistentUuid": "eeaba091-a071-4b70-83f1-d5575d345f51"
+                    }
+                  ],
+                  "persistentUuid": "f094d773-1f4d-4875-a776-ea2757c7d52f"
+                }
+              ],
+              "persistentUuid": "a8dee7ba-857c-42b3-9c95-08d6a9be7c0d"
+            }
+          ],
+          "persistentUuid": "dc4e50b8-60a0-45e3-b932-d8fc490581a6"
         }
       ]
     },
@@ -63384,113 +63664,44 @@
                   "comment": "MAQUINA DE ANIMACION (solo con Estado.Actual = 0). 1) Se calcula Estado.AnimacionDeseada por prioridad: idle < walk < run (un estado nuevo = una linea mas, con mayor prioridad al final). 2) Un unico evento aplica la animacion si cambia. Otros estados (muerte, UI) controlan su propia animacion."
                 },
                 {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "NumberObjectVariable"
-                      },
-                      "parameters": [
-                        "Player",
-                        "Estado.Actual",
-                        "=",
-                        "0"
-                      ]
-                    }
+                  "type": "BuiltinCommonInstructions::JsCode",
+                  "inlineCode": [
+                    "// Animaciones (Sis_Jugador_Control, fase 81): game.lsAnim = maquina de estados de animacion. Datos: DatosGame.Animaciones.<Objeto>.Estados.<Estado> {Anim, Alt}.",
+                    "// Anim = animacion del objeto (\"\" = aun sin dibujar); Alt = estado que se usa mientras tanto. Enemigos sin entrada propia usan Animaciones.Enemigo.",
+                    "// Otros objetos: game.lsAnim.aplicar(objeto, \"Nombre\", \"Estado\"). Aqui: estado del jugador -> Estado.AnimacionDeseada (lo aplica el evento siguiente).",
+                    "(function (runtimeScene) {",
+                    "  const game = runtimeScene.getGame();",
+                    "  if (!game.lsAnim || game.lsAnim.version !== 1) {",
+                    "    const D = function () { return game.getVariables().get(\"DatosGame\"); }, cache = {};",
+                    "    game.lsAnim = {",
+                    "      version: 1,",
+                    "      estados: function (objeto) {",
+                    "        if (cache[objeto]) return cache[objeto];",
+                    "        const A = D().getChild(\"Animaciones\"), n = A.hasChild(objeto) ? objeto : (D().getChild(\"Enemigos\").hasChild(objeto) && A.hasChild(\"Enemigo\") ? \"Enemigo\" : \"\");",
+                    "        return (cache[objeto] = n ? A.getChild(n).getChild(\"Estados\").toJSObject() : {});",
+                    "      },",
+                    "      // Animacion concreta de un estado: la suya o, si aun no existe, la de su Alt (maximo 8 saltos)",
+                    "      resolver: function (objeto, estado) {",
+                    "        const E = game.lsAnim.estados(objeto); let s = estado;",
+                    "        for (let i = 0; i < 8 && s && E[s]; i++) { if (E[s].Anim) return E[s].Anim; s = E[s].Alt; }",
+                    "        return \"\";",
+                    "      },",
+                    "      estadoJugador: function (p) {",
+                    "        const v = p.getVariables(), n = function (a, b) { return v.get(a).getChild(b).getAsNumber(); };",
+                    "        return n(\"Rodar\", \"Activo\") === 1 ? \"Rodar\" : n(\"Sprint\", \"Activo\") === 1 ? \"Correr\" : n(\"Movimiento\", \"EstaMoviendose\") === 1 ? (n(\"Movimiento\", \"Sigilo\") === 1 ? \"Sigilo\" : \"Caminar\") : \"Idle\";",
+                    "      },",
+                    "      aplicar: function (o, objeto, estado) { const a = game.lsAnim.resolver(objeto, estado); if (a && o.lsAnimActual !== a) { o.setAnimationName(a); o.lsAnimActual = a; } return a; }",
+                    "    };",
+                    "  }",
+                    "  const A = game.lsAnim, p = runtimeScene.getObjects(\"Player\")[0];",
+                    "  if (!p || p.getVariables().get(\"Estado\").getChild(\"Actual\").getAsNumber() !== 0) return;",
+                    "  const a = A.resolver(\"Player\", A.estadoJugador(p));",
+                    "  if (a) p.getVariables().get(\"Estado\").getChild(\"AnimacionDeseada\").setString(a);",
+                    "})(runtimeScene);"
                   ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringObjectVariable"
-                      },
-                      "parameters": [
-                        "Player",
-                        "Estado.AnimacionDeseada",
-                        "=",
-                        "\"idle\""
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "NumberObjectVariable"
-                      },
-                      "parameters": [
-                        "Player",
-                        "Estado.Actual",
-                        "=",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "NumberObjectVariable"
-                      },
-                      "parameters": [
-                        "Player",
-                        "Movimiento.EstaMoviendose",
-                        "=",
-                        "1"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringObjectVariable"
-                      },
-                      "parameters": [
-                        "Player",
-                        "Estado.AnimacionDeseada",
-                        "=",
-                        "\"walk\""
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "NumberObjectVariable"
-                      },
-                      "parameters": [
-                        "Player",
-                        "Estado.Actual",
-                        "=",
-                        "0"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "NumberObjectVariable"
-                      },
-                      "parameters": [
-                        "Player",
-                        "Sprint.Activo",
-                        "=",
-                        "1"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetStringObjectVariable"
-                      },
-                      "parameters": [
-                        "Player",
-                        "Estado.AnimacionDeseada",
-                        "=",
-                        "\"run\""
-                      ]
-                    }
-                  ]
+                  "parameterObjects": "",
+                  "useStrict": true,
+                  "eventsSheetExpanded": false
                 },
                 {
                   "folded": true,

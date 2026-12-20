@@ -451,3 +451,14 @@ Nada de esto se ha visto aún en el motor.
 | 5 | Cerrar y reabrir el juego | Las instalaciones están donde tocan, sin duplicar |
 | 6 | Entrar y salir de una expedición | Siguen igual |
 | 7 | Mirar las posiciones | Dentro de cada sala, sin tapar vendedores ni muros (si no, ajustar X/Y) |
+
+## Fase 81: animaciones por estado
+Nada de esto se ha visto aún en el motor.
+
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Quieto, andar, correr en el Santuario y en un mapa | Mismas animaciones que antes (idle, walk, run) |
+| 2 | Andar con sigilo (C) | Anima como caminar |
+| 3 | Rodar (Espacio) | Anima como correr (aún no hay animación propia) |
+| 4 | Pasos | El sonido de pasos suena igual que antes al andar y correr, y no en idle |
+| 5 | (Cuando se dibuje) poner el nombre de la animación nueva en `Animaciones.Player.Estados.Rodar.Anim` | Al rodar sale esa animación, sin tocar eventos |
