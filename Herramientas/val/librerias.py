@@ -50,6 +50,10 @@ def propios(evs):
 for e in EXT.values():
     for c in propios(e["events"]):
         if re.search(r"\b(ls[A-Z]\w*)\.v !==", c): errores.append(f"{e['name']}: usa .v en vez de .version")
+        # fase 90: la guarda de version (`game.lsX.version === N`) debe coincidir con el `version: N` del objeto; si no, se recrea la libreria cada fotograma y pierde su estado
+        for lib, n in re.findall(r"game\.(ls[A-Z]\w*)\.version\s*(?:===|!==)\s*(\d+)", c):
+            vs = set(re.findall(r"^\s*version:\s*(\d+),", c, re.M))
+            if vs and n not in vs: errores.append(f"{e['name']}: {lib} comprueba la version {n} pero el objeto es {sorted(vs)}")
 print("Creadores:", {k: sorted(v) for k, v in sorted(tabla.items()) if k in GAME})
 print("\n".join(errores) if errores else "SIN ERRORES")
 sys.exit(1 if errores else 0)

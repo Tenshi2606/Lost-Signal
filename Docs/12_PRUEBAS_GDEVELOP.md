@@ -528,3 +528,10 @@ Nada de esto se ha visto aún en el motor.
 | 3 | Abrir una caja en expedición, esperar a que se descubran algunos objetos, «Tomar todo» | Lo descubierto pasa a la mochila; lo que se busca sigue en la caja; con la mochila llena avisa |
 | 4 | Pasar el ratón por un arma, una mochila y una pieza que no llevas puestas | La ficha dice «Equipado: …» con «Daño 20 -> 25», «Capacidad 5x4 -> 8x6», «Integridad +5»… |
 | 5 | Los botones no tapan nada | «Ordenar» a la derecha de la mochila; el del almacén encima de su cuadrícula; «Tomar todo» bajo la caja |
+
+## Fase 90: viaje a expediciones y táctil
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Santuario → F en la tele → elegir Gasolinera → Partir | Cierra el panel, sale la transición y carga el mapa |
+| 2 | Abrir el juego en Android (o navegador con agente móvil) | Los botones táctiles salen sin pasar por Opciones; se pueden apagar en Opciones |
+| 3 | En escritorio | El táctil sigue apagado hasta encenderlo en Opciones |

@@ -557,6 +557,12 @@ assert(!big.dead,'no cabe: sigue en el suelo');
 { const TAC=codeMarked('// Apuntado + controles tactiles'); const pl=map.getObjects('Player')[0]; const I=()=>G('Input').toJSObject();
   const limpia=()=>['Arriba','Abajo','Izquierda','Derecha','Disparo','DisparoSoltar','Correr','CorrerSoltar','Inventario','Interactuar','InteractuarMantener','Arma1','Arma2','Atras','Curar','Recargar'].forEach(k=>inp(k,0));
   map.inputM.cx=900; map.inputM.cy=100; run(TAC,map); assert.deepEqual([I().ApuntarX,I().ApuntarY],[900,100],'raton apunta');
+  { // fase 90: en movil (agente de usuario) el tactil se enciende solo, una vez por arranque; en escritorio no
+    const TQ=G('ConfigGame').getChild('Input').getChild('Tactil'), gm=map.getGame(), nav=Object.getOwnPropertyDescriptor(globalThis,'navigator'); TQ.setNumber(0);
+    gm.lsTactilAuto=false; run(TAC,map); assert.equal(TQ.getAsNumber(),0,'escritorio: sigue apagado');
+    Object.defineProperty(globalThis,'navigator',{value:{userAgent:'Mozilla/5.0 (Linux; Android 14) Mobile'},configurable:true}); gm.lsTactilAuto=false; run(TAC,map); assert.equal(TQ.getAsNumber(),1,'Android: se enciende solo');
+    TQ.setNumber(0); run(TAC,map); assert.equal(TQ.getAsNumber(),0,'una vez por arranque: Opciones lo puede apagar');
+    if (nav) Object.defineProperty(globalThis,'navigator',nav); else delete globalThis.navigator; TQ.setNumber(0); map.lsTactil=null; }
   G('ConfigGame').getChild('Input').getChild('Tactil').setNumber(1); const B=G('DatosGame').getChild('Config').getChild('Tactil').getChild('Botones').toJSObject();
   limpia(); map.inputM.toques={2:[200,400]}; run(TAC,map); map.inputM.toques={2:[280,330]}; inp('Disparo',1); run(TAC,map);
   assert.deepEqual([I().Derecha,I().Arriba,I().Izquierda],[1,1,0],'joystick arriba-derecha'); assert.equal(I().Disparo,0,'tocar el joystick no dispara');
@@ -1274,6 +1280,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const LPy=U.botones.find(x=>x.fila&&x.fila.id==='Mina'); hub.inputM.cx=LPy.x-200; hub.inputM.cy=LPy.y+5; hub.inputM.down=true; frame(hub,COM,UI);
   assert.equal(U.menu.sel,'Mina','B5: clic en la fila la elige'); assert(U.objs.some(o=>/^Mina +Peligro 2/.test(o.text)) && U.objs.some(o=>/Vastago Alfa/.test(o.text)),'B5: la ficha cambia en el mismo fotograma'); assert(U.abierto,'elegir no parte');
   hub.inputM.down=false; frame(hub,COM,UI);
+  { const ob=codeMarked('// Centro de expediciones (Sis_Objetos'); hub.getGame().lsExpediciones.partirA='X'; run(ob,hub); assert.equal(hub.getGame().lsExpediciones.partirA,'X','fase 90: Sis_Objetos no recrea la libreria cada fotograma (la guarda de version coincide)'); hub.getGame().lsExpediciones.partirA=''; }
   const b=U.botones.find(x=>x.fila&&x.fila.id==='Gasolinera'); assert(b && b.ok,'boton Partir de la Gasolinera'); assert(!U.botones.find(x=>x.fila&&x.fila.id==='Mina').ok,'Mina sin Partir');
   hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); frame(hub,COM,UI);
   assert(!U.abierto,'Partir cierra el panel'); assert.equal(est.getChild('Pausa').getAsNumber(),0,'y quita la pausa');
