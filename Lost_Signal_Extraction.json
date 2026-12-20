@@ -43034,8 +43034,14 @@
                         {
                           "name": "Alt",
                           "type": "string",
-                          "value": "Idle",
+                          "value": "",
                           "persistentUuid": "ec89757f-f7b9-4ec3-a1f9-a6a2d13a5bc1"
+                        },
+                        {
+                          "name": "Duracion",
+                          "type": "number",
+                          "value": 0.25,
+                          "persistentUuid": "7e970d0b-1b7b-4f6f-a326-ad751ec626a9"
                         }
                       ],
                       "persistentUuid": "44e84092-dfdb-4630-966b-d418b2212035"
@@ -63792,10 +63798,10 @@
                     "// Otros objetos: game.lsAnim.aplicar(objeto, \"Nombre\", \"Estado\"). Aqui: estado del jugador -> Estado.AnimacionDeseada (lo aplica el evento siguiente).",
                     "(function (runtimeScene) {",
                     "  const game = runtimeScene.getGame();",
-                    "  if (!game.lsAnim || game.lsAnim.version !== 1) {",
+                    "  if (!game.lsAnim || game.lsAnim.version !== 2) {",
                     "    const D = function () { return game.getVariables().get(\"DatosGame\"); }, cache = {};",
                     "    game.lsAnim = {",
-                    "      version: 1,",
+                    "      version: 2,",
                     "      estados: function (objeto) {",
                     "        if (cache[objeto]) return cache[objeto];",
                     "        const A = D().getChild(\"Animaciones\"), n = A.hasChild(objeto) ? objeto : (D().getChild(\"Enemigos\").hasChild(objeto) && A.hasChild(\"Enemigo\") ? \"Enemigo\" : \"\");",
@@ -63810,6 +63816,24 @@
                     "      estadoJugador: function (p) {",
                     "        const v = p.getVariables(), n = function (a, b) { return v.get(a).getChild(b).getAsNumber(); };",
                     "        return n(\"Rodar\", \"Activo\") === 1 ? \"Rodar\" : n(\"Sprint\", \"Activo\") === 1 ? \"Correr\" : n(\"Movimiento\", \"EstaMoviendose\") === 1 ? (n(\"Movimiento\", \"Sigilo\") === 1 ? \"Sigilo\" : \"Caminar\") : \"Idle\";",
+                    "      },",
+                    "      // Enemigos (fase 84): el estado sale de las variables que ya existen y la animacion de los datos. Herido = bajo la vida (si su animacion esta dibujada).",
+                    "      CODIGOS: { Idle: 0, Caminar: 1, Atacar: 2, Aparecer: 3, Muerte: 4, Herido: 5 },",
+                    "      enemigo: function (scene, o, nombre) {",
+                    "        const v = o.getVariables(), Es = v.get(\"Estado\"), n = function (k) { return Es.getChild(k).getAsNumber(); }, A = game.lsAnim;",
+                    "        const ahora = scene.getTimeManager().getTimeFromStart() / 1000, vida = v.get(\"Stats\").getChild(\"VidaActual\").getAsNumber();",
+                    "        const dur = ((A.estados(nombre).Herido) || {}).Duracion || 0.25;",
+                    "        if (o.lsAnimVida !== undefined && vida < o.lsAnimVida && vida > 0) o.lsHerido = ahora + dur;",
+                    "        o.lsAnimVida = vida;",
+                    "        let estado;",
+                    "        if (n(\"Muriendo\") === 1) estado = \"Muerte\";",
+                    "        else if (n(\"SpawnAnimacion\") === 1) estado = \"Aparecer\";",
+                    "        else if (n(\"Inicializado\") !== 1) return \"\";",
+                    "        else if (n(\"EstadoAtaque\") >= 1) estado = \"Atacar\";",
+                    "        else if (o.lsHerido > ahora && A.resolver(nombre, \"Herido\")) estado = \"Herido\";",
+                    "        else { const pf = o.getBehavior(\"Pathfinding\"); estado = pf && pf.getSpeed() > 1 ? \"Caminar\" : \"Idle\"; }",
+                    "        A.aplicar(o, nombre, estado); Es.getChild(\"AnimAnterior\").setNumber(A.CODIGOS[estado]);",
+                    "        return estado;",
                     "      },",
                     "      aplicar: function (o, objeto, estado) { const a = game.lsAnim.resolver(objeto, estado); if (a && o.lsAnimActual !== a) { o.setAnimationName(a); o.lsAnimActual = a; } return a; }",
                     "    };",
@@ -71934,7 +71958,7 @@
                             "Player",
                             "Animation",
                             "=",
-                            "\"death\""
+                            "GlobalVariableString(DatosGame.Animaciones.Player.Estados.Muerte.Anim)"
                           ]
                         },
                         {
@@ -75425,53 +75449,6 @@
                             "textG": 0,
                             "textR": 0
                           },
-                          "comment": "Animacion Spawn"
-                        },
-                        {
-                          "type": "BuiltinCommonInstructions::Standard",
-                          "conditions": [
-                            {
-                              "type": {
-                                "value": "AnimatableCapability::AnimatableBehavior::Name"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Animation",
-                                "!=",
-                                "\"spawn\""
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "BuiltinCommonInstructions::Once"
-                              },
-                              "parameters": []
-                            }
-                          ],
-                          "actions": [
-                            {
-                              "type": {
-                                "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Animation",
-                                "=",
-                                "\"spawn\""
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "BuiltinCommonInstructions::Comment",
-                          "color": {
-                            "b": 109,
-                            "g": 230,
-                            "r": 255,
-                            "textB": 0,
-                            "textG": 0,
-                            "textR": 0
-                          },
                           "comment": "Animación terminada → liberar al enemigo"
                         },
                         {
@@ -76409,382 +76386,23 @@
                         "textG": 0,
                         "textR": 0
                       },
-                      "comment": "Condicion para estados"
+                      "comment": "Estado de animacion de cada enemigo (datos en DatosGame.Animaciones; ver el bloque JS)"
                     },
                     {
-                      "folded": true,
-                      "type": "BuiltinCommonInstructions::ForEach",
-                      "object": "Enemys",
-                      "conditions": [
-                        {
-                          "type": {
-                            "value": "NumberObjectVariable"
-                          },
-                          "parameters": [
-                            "Enemys",
-                            "Estado.Inicializado",
-                            "=",
-                            "1"
-                          ]
-                        }
+                      "type": "BuiltinCommonInstructions::JsCode",
+                      "inlineCode": [
+                        "// Animacion de enemigos (Sis_Combate_Enemigos, fase 84): maquina de estados por datos. Cada fotograma game.lsAnim.enemigo elige el estado de cada enemigo",
+                        "// (Muerte > Aparecer > Atacar > Herido > Caminar/Idle) y aplica su animacion: DatosGame.Animaciones.<Objeto|Enemigo>.Estados.<Estado> {Anim, Alt}.",
+                        "// Escribe Estado.AnimAnterior con el codigo del estado (4 = Muerte: «Muerte Enemys» borra al enemigo cuando acaba esa animacion).",
+                        "(function (runtimeScene) {",
+                        "  const game = runtimeScene.getGame(), A = game.lsAnim, E = game.lsEnemigos;",
+                        "  if (!A || !A.enemigo || !E) return; // lsAnim lo crea Sis_Jugador (antes)",
+                        "  E.nombres().forEach(function (n) { runtimeScene.getObjects(n).forEach(function (o) { A.enemigo(runtimeScene, o, n); }); });",
+                        "})(runtimeScene);"
                       ],
-                      "actions": [],
-                      "events": [
-                        {
-                          "type": "BuiltinCommonInstructions::Comment",
-                          "color": {
-                            "b": 189,
-                            "g": 88,
-                            "r": 124,
-                            "textB": 0,
-                            "textG": 0,
-                            "textR": 0
-                          },
-                          "comment": "DEATH"
-                        },
-                        {
-                          "folded": true,
-                          "type": "BuiltinCommonInstructions::Standard",
-                          "conditions": [
-                            {
-                              "type": {
-                                "value": "NumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Stats.VidaActual",
-                                "<=",
-                                "0"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "NumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Estado.Muriendo",
-                                "=",
-                                "1"
-                              ]
-                            }
-                          ],
-                          "actions": [],
-                          "events": [
-                            {
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.AnimAnterior",
-                                    "!=",
-                                    "4"
-                                  ]
-                                }
-                              ],
-                              "actions": [
-                                {
-                                  "type": {
-                                    "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Animation",
-                                    "=",
-                                    "\"death\""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.AnimAnterior",
-                                    "=",
-                                    "4"
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "BuiltinCommonInstructions::Comment",
-                          "color": {
-                            "b": 189,
-                            "g": 88,
-                            "r": 124,
-                            "textB": 0,
-                            "textG": 0,
-                            "textR": 0
-                          },
-                          "comment": "ATTACK"
-                        },
-                        {
-                          "folded": true,
-                          "type": "BuiltinCommonInstructions::Standard",
-                          "conditions": [
-                            {
-                              "type": {
-                                "value": "NumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Estado.EstadoAtaque",
-                                ">=",
-                                "1"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "NumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Estado.Muriendo",
-                                "=",
-                                "0"
-                              ]
-                            }
-                          ],
-                          "actions": [],
-                          "events": [
-                            {
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.AnimAnterior",
-                                    "!=",
-                                    "2"
-                                  ]
-                                }
-                              ],
-                              "actions": [
-                                {
-                                  "type": {
-                                    "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Animation",
-                                    "=",
-                                    "\"attack\""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.AnimAnterior",
-                                    "=",
-                                    "2"
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "BuiltinCommonInstructions::Comment",
-                          "color": {
-                            "b": 189,
-                            "g": 88,
-                            "r": 124,
-                            "textB": 0,
-                            "textG": 0,
-                            "textR": 0
-                          },
-                          "comment": "WALK"
-                        },
-                        {
-                          "folded": true,
-                          "type": "BuiltinCommonInstructions::Standard",
-                          "conditions": [
-                            {
-                              "type": {
-                                "value": "NumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Estado.EstadoAtaque",
-                                "=",
-                                "0"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "PathfindingBehavior::Speed"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Pathfinding",
-                                ">",
-                                "1"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "NumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Estado.Muriendo",
-                                "=",
-                                "0"
-                              ]
-                            }
-                          ],
-                          "actions": [],
-                          "events": [
-                            {
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.AnimAnterior",
-                                    "!=",
-                                    "1"
-                                  ]
-                                }
-                              ],
-                              "actions": [
-                                {
-                                  "type": {
-                                    "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Animation",
-                                    "=",
-                                    "\"walk\""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.AnimAnterior",
-                                    "=",
-                                    "1"
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "BuiltinCommonInstructions::Comment",
-                          "color": {
-                            "b": 189,
-                            "g": 88,
-                            "r": 124,
-                            "textB": 0,
-                            "textG": 0,
-                            "textR": 0
-                          },
-                          "comment": "IDLE"
-                        },
-                        {
-                          "folded": true,
-                          "type": "BuiltinCommonInstructions::Standard",
-                          "conditions": [
-                            {
-                              "type": {
-                                "value": "NumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Estado.EstadoAtaque",
-                                "=",
-                                "0"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "PathfindingBehavior::Speed"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Pathfinding",
-                                "<=",
-                                "1"
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "NumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Estado.Muriendo",
-                                "=",
-                                "0"
-                              ]
-                            }
-                          ],
-                          "actions": [],
-                          "events": [
-                            {
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.AnimAnterior",
-                                    "!=",
-                                    "0"
-                                  ]
-                                }
-                              ],
-                              "actions": [
-                                {
-                                  "type": {
-                                    "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Animation",
-                                    "=",
-                                    "\"idle\""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.AnimAnterior",
-                                    "=",
-                                    "0"
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
+                      "parameterObjects": "",
+                      "useStrict": true,
+                      "eventsSheetExpanded": false
                     }
                   ],
                   "parameters": []

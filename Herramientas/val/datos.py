@@ -346,6 +346,10 @@ for _n, _a in _ANI.items():
         if _s: err(f"Animaciones.{_n}.{_e}: ciclo de Alt")
         for _o in _obs:
             if _d.get("Anim") and _d["Anim"] not in _OB.get(_o, set()): err(f"Animaciones.{_n}.{_e}: '{_d['Anim']}' no es animacion de {_o}")
+for _n in ("Player", "Enemigo"):  # el flujo de muerte espera la animacion: Muerte.Anim no puede estar vacia (fase 84)
+    if not (((_ANI.get(_n) or {}).get("Estados") or {}).get("Muerte") or {}).get("Anim"): err(f"Animaciones.{_n}.Estados.Muerte.Anim vacia: la muerte necesita su animacion")
+for _e, _d in ((_ANI.get("Enemigo") or {}).get("Estados") or {}).items():
+    if "Duracion" in _d and not isinstance(_d["Duracion"], (int, float)): err(f"Animaciones.Enemigo.{_e}.Duracion no es un numero")
 print("\n".join("AVISO " + a for a in avisos))
 print("\n".join(errores) if errores else "SIN ERRORES (%d avisos)" % len(avisos))
 sys.exit(1 if errores else 0)

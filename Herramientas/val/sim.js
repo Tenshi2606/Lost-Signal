@@ -718,13 +718,21 @@ assert(!big.dead,'no cabe: sigue en el suelo');
 // ---------- Fase 81: maquina de estados de animacion (lsAnim): el estado del jugador elige la animacion; Rodar cae a Correr hasta tener la suya ----------
 { const ANI=codeMarked('// Animaciones (Sis_Jugador_Control'), pl=map.getObjects('Player')[0], v=pl.getVariables(), set=(a,b,x)=>v.get(a).getChild(b).setNumber(x), des=()=>v.get('Estado').getChild('AnimacionDeseada').getAsString(), AN=G('DatosGame').getChild('Animaciones');
   const e0=v.get('Estado').getChild('Actual').getAsNumber(); set('Estado','Actual',0); set('Rodar','Activo',0); set('Sprint','Activo',0); set('Movimiento','EstaMoviendose',0); set('Movimiento','Sigilo',0);
-  run(ANI,map); const A=map.getGame().lsAnim; assert.equal(A.version,1); assert.equal(des(),'idle');
+  run(ANI,map); const A=map.getGame().lsAnim; assert.equal(A.version,2); assert.equal(des(),'idle');
   set('Movimiento','EstaMoviendose',1); run(ANI,map); assert.equal(des(),'walk'); set('Movimiento','Sigilo',1); run(ANI,map); assert.equal(des(),'walk','Sigilo sin animacion propia = caminar');
   set('Sprint','Activo',1); run(ANI,map); assert.equal(des(),'run'); set('Rodar','Activo',1); run(ANI,map); assert.equal(des(),'run','Rodar sin animacion propia = correr');
-  assert.equal(A.resolver('Skorn','Atacar'),'attack','enemigos: Animaciones.Enemigo'); assert.equal(A.resolver('Skorn','Herido'),'idle','Alt'); assert.equal(A.resolver('Player','Inventado'),'');
+  assert.equal(A.resolver('Skorn','Atacar'),'attack','enemigos: Animaciones.Enemigo'); assert.equal(A.resolver('Skorn','Herido'),'','Herido sin dibujar: no cambia la animacion'); assert.equal(A.resolver('Player','Inventado'),'');
   const o=map.createObject('Skorn'); assert.equal(A.aplicar(o,'Skorn','Muerte'),'death'); assert.equal(o.anim,'death'); o.deleteFromScene();
   set('Estado','Actual',1); v.get('Estado').getChild('AnimacionDeseada').setString('x'); run(ANI,map); assert.equal(des(),'x','con Estado.Actual != 0 no toca'); set('Estado','Actual',e0);
-  set('Rodar','Activo',0); set('Sprint','Activo',0); set('Movimiento','EstaMoviendose',0); set('Movimiento','Sigilo',0); }
+  set('Rodar','Activo',0); set('Sprint','Activo',0); set('Movimiento','EstaMoviendose',0); set('Movimiento','Sigilo',0);
+  // Fase 84: enemigos (bloque «Animacion de enemigos»): estado -> animacion por datos, Estado.AnimAnterior = codigo del estado
+  const EN=codeMarked('// Animacion de enemigos'), sk=map.createObject('Skorn'), Es=sk.getVariables().get('Estado'), En=(k,x)=>Es.getChild(k).setNumber(x), an=()=>sk.anim, cod=()=>Es.getChild('AnimAnterior').getAsNumber(), pf=sk.getBehavior('Pathfinding');
+  En('Inicializado',1); En('Muriendo',0); En('SpawnAnimacion',0); En('EstadoAtaque',0); sk.getVariables().get('Stats').getChild('VidaActual').setNumber(50); pf.getSpeed=()=>0;
+  run(EN,map); assert.equal(an(),'idle'); assert.equal(cod(),0); pf.getSpeed=()=>40; run(EN,map); assert.equal(an(),'walk'); assert.equal(cod(),1);
+  En('EstadoAtaque',1); run(EN,map); assert.equal(an(),'attack'); assert.equal(cod(),2); En('EstadoAtaque',0); En('SpawnAnimacion',1); run(EN,map); assert.equal(an(),'spawn','aparecer'); assert.equal(cod(),3); En('SpawnAnimacion',0); run(EN,map); assert.equal(an(),'walk','tras aparecer vuelve a su estado');
+  sk.getVariables().get('Stats').getChild('VidaActual').setNumber(20); run(EN,map); assert.equal(an(),'walk','Herido sin animacion dibujada: no cambia nada');
+  AN.getChild('Enemigo').getChild('Estados').getChild('Herido').getChild('Anim').setString('attack'); map.getGame().lsAnim=null; run(ANI,map); sk.lsAnimVida=50; sk.getVariables().get('Stats').getChild('VidaActual').setNumber(30); run(EN,map); assert.equal(an(),'attack','Herido con animacion propia'); assert.equal(cod(),5); AN.getChild('Enemigo').getChild('Estados').getChild('Herido').getChild('Anim').setString(''); map.getGame().lsAnim=null; run(ANI,map); sk.lsHerido=0;
+  En('Muriendo',1); run(EN,map); assert.equal(an(),'death'); assert.equal(cod(),4,'Muerte = 4 (lo espera Muerte Enemys)'); pf.getSpeed=()=>0; run(EN,map); assert.equal(an(),'death','no sale de la muerte'); sk.deleteFromScene(); }
 // ---------- Jefes: tirada por % al entrar al mapa, fases por vida, botin propio, no reaparece muerto ----------
 { const JEF=codeHas('// Jefes (Sis_Expedicion)'), LOOT=codeHas('// Cuerpos: cada enemigo'); const M=()=>E().Mapas.Gasolinera;
   const r0=Math.random; Math.random=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); Math.random=r0;
