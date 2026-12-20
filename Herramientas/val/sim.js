@@ -70,7 +70,7 @@ const mouse=(sc,x,y,down)=>{sc.inputM.cx=x;sc.inputM.cy=y;sc.inputM.down=down;};
 const C=40;
 
 // ---------- Santuario ----------
-let hub=mkScene('Base_Hub');
+let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,2);
 const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===23);
@@ -183,7 +183,7 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   const TX=1280-40-VD.Ancho*C, at=id=>{const e=stock().find(e=>e.ItemId===id); return [TX+e.X*C+5,70+e.Y*C+5];};
   const der=(x,y)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.right=true; frame(hub,COM,UI); hub.inputM.right=false; frame(hub,COM,UI); };
   // Trato (fases 83 y 87): casillas Comprar y Vender; clic derecho pone en ellas; no se paga ni se cobra hasta «Hacer trato»; categorias = pestañas
-  const ZC=[1280-40-5*C,70+VD.Alto*C+60], ZV=[ZC[0]-12-5*C,ZC[1]], BTN=[ZC[0]+5*C-150+5,ZC[1]+3*C+16+5], LC=()=>U.trato.compra, LV=()=>U.trato.venta, L=()=>LC().concat(LV());
+  const ZY=70+VD.Alto*C+60, ZH=Math.max(3,Math.min(6,Math.floor((720-ZY-110)/C))), ZC=[1280-40-6*C,ZY], ZV=[ZC[0]-8-6*C,ZY], BTN=[ZC[0]+6*C-150+5,ZY+ZH*C+16+5], LC=()=>U.trato.compra, LV=()=>U.trato.venta, L=()=>LC().concat(LV());
   const aviso=()=>hub.lsAviso&&hub.lsAviso.texto; const click=(x,y)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); }; const hacerTrato=()=>click(...BTN);
   const enZ=f=>{ const e=L().find(f), z=e.Tienda?ZC:ZV; return [z[0]+e.X*C+5,z[1]+e.Y*C+5]; }, textos=()=>hub.getObjects('UI_Inv_Texto').map(t=>t.text);
   const tab=cat=>{ const k=U.pestT.find(k=>k.cat===cat); click(k.x+5,k.y+5); }, tipos=()=>stock().map(e=>Lib.def(e.ItemId).Tipo);
@@ -850,8 +850,11 @@ frame(map,EXP,CONT,UI); assert.equal(E().Estado,'EnCurso','tiempo del punto mand
   run(PROGB,map); G('Perfil').getChild('Progreso').getChild('Mejoras').getChild('Mejora_Extractor').setNumber(1); map.lsInteraccion.props=[]; frame(map,EXP,CONT,UI);
   assert(num()>74 && num()<75.1,'Extractor: -25% del tiempo ('+num()+')'); G('Perfil').getChild('Progreso').getChild('Mejoras').fromJSObject({}); }
 pe.getVariables().get('Tiempo').setNumber(0); map.lsInteraccion.props=[];
+// fragmentos de orbe (fase 88): Tipo moneda, se ven en la mochila de la run y al extraer pasan solos a creditos
+const CR0=G('Perfil').getChild('Creditos').getAsNumber(); assert.equal(Lib.meter(G('Expedicion').getChild('Mochila'),Lib.nueva('FragmentoOrbe',7),'Mochila'),0,'caben los fragmentos'); const FV=Lib.def('FragmentoOrbe').Valor;
 frame(map,EXP,CONT,UI);
 assert.equal(E().Estado,'Terminada'); assert.equal(E().Resultado.Tipo,'Extraido');
+assert.equal(G('Perfil').getChild('Creditos').getAsNumber(),CR0+7*FV,'fragmentos cobrados'); assert(!P().Mochila.some(e=>e.ItemId==='FragmentoOrbe'),'ya no quedan en la mochila'); assert.equal(E().Resultado.Fragmentos,7*FV);
 assert(P().Mochila.some(e=>e.ItemId==='Arma_Pistola'),'mochila vuelve al perfil');
 { const pr=P().Misiones.Activas.Mis_Test.Progreso; assert.deepEqual(pr,{0:1,1:1,2:1},'extraer asegura el progreso de misiones'); assert.deepEqual(E().Misiones,{},'progreso de la expedicion limpio');
   // morir descarta lo no asegurado: el progreso nuevo no llega al Perfil
@@ -1249,7 +1252,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Perfil').fromJSObject(snap); S.getChild('Aplicable').setNumber(0); }
 // fase 52 (S6, ADR-034) + fase 60 (B5): centro de expediciones por conexiones (Config.Expediciones.Salidas + portales), ficha y Partir
 { let MEJ; const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), MA=hub.getGame().lsExpediciones, est=hub.svars.get('EstadosGame'), SAL=G('DatosGame').getChild('Config').getChild('Expediciones').getChild('Salidas');
-  assert.equal(MA.version,3); MEJ=PF().getChild('Progreso').getChild('Mejoras'); MEJ.getChild('Mejora_AccesoMina').setNumber(1); PF().getChild('Santuario').getChild('Modulos').fromJSObject({});
+  assert.equal(MA.version,4); MEJ=PF().getChild('Progreso').getChild('Mejoras'); MEJ.getChild('Mejora_AccesoMina').setNumber(1); PF().getChild('Santuario').getChild('Modulos').fromJSObject({});
   assert.deepEqual(MA.rutas(),{Gasolinera:{desde:''},Mina:{desde:'Gasolinera'}},'B5: la Mina se alcanza por el portal de la Gasolinera');
   let f=MA.filas(); assert.deepEqual(f.map(x=>x.id),['Gasolinera','Mina']);
   const g0=f[0], m0=f[1]; assert(g0.ok && /Peligro 1\/3/.test(g0.titulo) && /Enemigos 18 +Cajas 12 +Salidas 2/.test(g0.lineas[1]),'fila: '+g0.titulo+' | '+g0.lineas[1]);
@@ -1271,7 +1274,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const b=U.botones.find(x=>x.fila&&x.fila.id==='Gasolinera'); assert(b && b.ok,'boton Partir de la Gasolinera'); assert(!U.botones.find(x=>x.fila&&x.fila.id==='Mina').ok,'Mina sin Partir');
   hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); frame(hub,COM,UI);
   assert(!U.abierto,'Partir cierra el panel'); assert.equal(est.getChild('Pausa').getAsNumber(),0,'y quita la pausa');
-  assert.equal(G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').getAsString(),'Mapa_Gasolinera'); assert.equal(hub.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').getAsNumber(),1); assert.equal(G('Partida').getChild('Actual').getChild('EscenaBase').getAsString(),'Base_Hub'); assert.equal(MA.partirA,'');
+  assert.equal(G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').getAsString(),'Mapa_Gasolinera'); assert.equal(hub.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').getAsNumber(),1); assert.equal(G('Partida').getChild('Actual').getChild('EscenaBase').getAsString(),'Santuario'); assert.equal(MA.partirA,'');
   tv.deleteFromScene(); G('Perfil').fromJSObject(snap); hub.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').setNumber(0); }
 // fase 53 (S2, ADR-035): rodar, estado de combate y capa temporal de lsStats
 { const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'), STA2=codeMarked('// Estadisticas del jugador'), CMB=codeMarked('// Estado de combate (Sis_Enemigos'), COL2=codeMarked('// Enemigos colocados a mano');
@@ -1409,7 +1412,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   clic(boton('Curarme')); frame(hub,COM,UI); frame(hub,COM,UI); assert(U().abierto && U().menu.tipo==='medico','Curarme abre el medico');
   hablarCon(); clic(boton('Comerciar')); frame(hub,COM,UI); frame(hub,COM,UI); assert(U().abierto && U().tienda==='Mecanico','Comerciar abre la tienda (una sola opcion para ver y vender)');
   hablarCon(); clic(boton('Reparar')); frame(hub,COM,UI); frame(hub,COM,UI); assert(U().menu && U().menu.tipo==='fabricar' && U().menu.cat==='Reparacion','Reparar abre la mesa en Reparacion');
-  hablarCon(); clic(boton('Salir')); frame(hub,COM,UI); frame(hub,COM,UI); assert(!U().abierto,'Salir cierra');
+  hablarCon(); clic(boton('Salir')); frame(hub,COM,UI); frame(hub,COM,UI); assert(!U().abierto,'Salir cierra'); assert.equal(hub.getObjects('UI_Inv_Texto').length,0,'Salir no deja textos en pantalla'); assert(!U().dib,'ni el dibujo');
   // requisito por opcion y Encargado (encargos)
   VE.getChild('Mecanico').getChild('Dialogo').getChild('Opciones').fromJSObject([{Id:'Reparar',Requiere:['Taller:9']},'Salir']);
   const fs=CO.filasNPC('Mecanico'); assert(!fs[0].ok && /Requiere/.test(fs[0].lineas[0]),'requisito: opcion cerrada con motivo');

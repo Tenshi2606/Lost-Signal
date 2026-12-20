@@ -12,7 +12,7 @@ Menu_Principal ─ Sis_Input
                ├ Sis_Menu_Principal ─ Sis_Menu_Comun
                └ Sis_Escena_Transicion
 
-Base_Hub ─ Sis_Input
+Santuario ─ Sis_Input
          ├ Sis_Jugador
          ├ Sis_EstadosGame ─ Sis_Menu_Comun
          ├ Sis_Escena_Transicion

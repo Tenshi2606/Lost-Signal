@@ -57,15 +57,15 @@ Base revisada: `main` en e1a2d82 (fase 68). Leyenda: **[H]** hecho comprobado en
 
 ### H — Instalaciones visibles por módulo
 - **Hecho (fase 80):** `Niveles[n].Instalaciones`, objeto `Instalacion`, `lsModulos.sincroniza`. Ver `Docs/10` fase 80.
-- [H] `DatosGame.Modulos` (7, niveles con coste, requisitos, efectos) y `Perfil.Santuario.Modulos.<Id>.Nivel`. En Base_Hub solo hay una `MesaTrabajo` fija; nada aparece al comprar.
+- [H] `DatosGame.Modulos` (7, niveles con coste, requisitos, efectos) y `Perfil.Santuario.Modulos.<Id>.Nivel`. En Santuario solo hay una `MesaTrabajo` fija; nada aparece al comprar.
 - Propuesta: `Niveles[n].Instalaciones [{Objeto, Animacion, X, Y, Id}]` en datos; al iniciar el Santuario (y al comprar) se crean las del nivel actual (y las de niveles anteriores que no estén en `Sustituye`). Objeto nuevo `Instalacion` con placeholders. Se derivan siempre del nivel guardado: sin estado propio, sin duplicados (se borran y recrean). La `MesaTrabajo` actual se queda siempre (fabricación básica); Taller 1/2 añade estaciones visibles.
 - **Aprobado:** se reconstruyen siempre desde `Perfil.Santuario.Modulos` (borrar las instalaciones y crear las que tocan), así no se duplican al entrar y salir. Posición, animación, escala y `Sustituye` (qué instalación de un nivel anterior quita) por datos.
 
 ### I — Última posición en el Santuario
-- **Hecho (fase 78):** ver `Docs/10` fase 78. `Perfil.Posicion.Guardada`, grupo «Posicion del Santuario» en Base_Hub.
-- [H] `Perfil.Posicion` **se guarda** (Base_Hub la copia mientras te mueves) y se carga, pero **nunca se aplica** al Player: siempre apareces en 832,1152.
+- **Hecho (fase 78):** ver `Docs/10` fase 78. `Perfil.Posicion.Guardada`, grupo «Posicion del Santuario» en Santuario.
+- [H] `Perfil.Posicion` **se guarda** (Santuario la copia mientras te mueves) y se carga, pero **nunca se aplica** al Player: siempre apareces en 832,1152.
 - [H] El perfil solo se escribe al cerrar el inventario en el Santuario y al empezar/acabar expedición: si cierras el juego tras andar, la posición se pierde.
-- Propuesta: al cargar el Santuario, poner al Player en `Perfil.Posicion` si está dentro del mapa y no choca con la capa `Colisiones` [NV: API del tilemap a verificar]; si no, el punto de la escena. Guardar al pararse (con mínimo de 10 s entre guardados) y al ir al menú. Solo Base_Hub escribe la posición (las expediciones no).
+- Propuesta: al cargar el Santuario, poner al Player en `Perfil.Posicion` si está dentro del mapa y no choca con la capa `Colisiones` [NV: API del tilemap a verificar]; si no, el punto de la escena. Guardar al pararse (con mínimo de 10 s entre guardados) y al ir al menú. Solo Santuario escribe la posición (las expediciones no).
 
 ## Centralización (sección 3)
 Sin refactor masivo; cada bloque une lo que toca:

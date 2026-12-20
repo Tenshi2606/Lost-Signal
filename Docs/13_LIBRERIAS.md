@@ -49,4 +49,6 @@ Fase 64 (NPC): `lsComercio` v9 diálogo común; la ficha del panel de lista acep
 Fase 65 (saqueo): `lsInv` v18 `tiempoRecogida(id)`; estado del selector en `runtimeScene.lsSaqueo {sel, manual, n}` y de la recogida en `runtimeScene.lsRecogida {o, t, total}` (no son librerías).
 
 Fase 83 (trato): `lsComercio` v12 `tratoCuenta(id, compra, venta)` (cobras/pagas) y `trato(id, compra, venta)` atómico (copia de créditos/alijo/mochila y la restaura si algo no cabe) + `tratoDevolver(lista)` (mochila → alijo → `Perfil.Excedente`). Fase 84: `lsAnim` v2 `enemigo(escena, objeto, nombre)` + `CODIGOS`.
+Fase 88: `lsExpediciones` v4 (`filasResumen` con la línea de fragmentos de orbe).
+
 Fase 86 (tienda): `lsComercio` v13 `catDe(itemId)`, `categorias(id)` ([{cat, n}], pestañas) y `stock(id, cat)` (solo esa categoría).

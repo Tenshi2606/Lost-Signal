@@ -56,7 +56,7 @@ Sin ADR (rutina): categorías de recetas, nuevos textos, catálogo de módulos y
 - Los efectos `Stat` del Reactor se aplican **en la expedición**. `Sis_Comercio` solo está en el Santuario [H], así que `lsModulos` se crea en **`Sis_Objetos`** (presente en todas las escenas [H], ya crea `lsInv`/`lsProgreso`/`lsMisiones`). La compra y el panel sí viven en `Sis_Comercio`.
 
 ### C.3 Migración de las cajas del Santuario (D5, condición 2)
-- **Hoy [H]:** 2 instancias `Contenedor` en `Base_Hub` (`Id` `Prueba_1`, `Prueba_2`, `Tipo` `Prueba`) persistidas en `Perfil.Contenedores[Id]` y cargadas en `Sis_Guardado_Carga`. Política existente: lo que no cabe → `Perfil.Excedente` (se guarda y se reintenta en cada carga) [H].
+- **Hoy [H]:** 2 instancias `Contenedor` en `Santuario` (`Id` `Prueba_1`, `Prueba_2`, `Tipo` `Prueba`) persistidas en `Perfil.Contenedores[Id]` y cargadas en `Sis_Guardado_Carga`. Política existente: lo que no cabe → `Perfil.Excedente` (se guarda y se reintenta en cada carga) [H].
 - **Algoritmo** (en `carga_aplicar`, al cargar el Santuario, tras cargar alijo y excedente):
   1. Si `Perfil.Migraciones.CajasSantuario == 1` → nada.
   2. Para cada id de `DatosGame.Config.Almacen.MigrarCajas` (`["Prueba_1","Prueba_2"]`): sobre **copias** JS, mover cada entrada con `lsInv.meter(Alijo, e)` **sin aplicar cupos** (la migración nunca rechaza); el resto (`r > 0`) va a la copia de `Excedente`. Se conservan `uid` y `Estado`.
@@ -108,7 +108,7 @@ Sin ADR (rutina): categorías de recetas, nuevos textos, catálogo de módulos y
 
 ## 1. Diseño funcional del Santuario
 
-Cinco áreas fijas en `Base_Hub`, cada una con un punto físico que abre **el mismo panel de lista** (§7):
+Cinco áreas fijas en `Santuario`, cada una con un punto físico que abre **el mismo panel de lista** (§7):
 
 | Área | Contenido | Punto físico | Hoy |
 |---|---|---|---|
@@ -121,7 +121,7 @@ Cinco áreas fijas en `Base_Hub`, cada una con un punto físico que abre **el mi
 Gestión (fabricar, módulos, reparar, cupos) **solo en el Santuario**. Cada módulo instalado se ve en su posición fija: instancia `ModuloSlot` con `Id` = slot, visible si su nivel ≥ 1 (mismo patrón que `Vendedor.Id` / `MesaTrabajo.Id`). Sin construcción ni colocación manual; no se tocan los sprites del robot.
 
 ## 2. Almacén
-Una lista (`Perfil.Alijo`), dos puertas (terminal y `Tab`) que llaman a la misma apertura del inventario; cupos por categoría según §C.4; migración según §C.3. UI: pestañas por categoría que **filtran** la misma cuadrícula + contador `usado/cupo`. La fabricación consume del almacén y luego de la mochila (ya existe [H]); se añade la guarda "solo en `Base_Hub`".
+Una lista (`Perfil.Alijo`), dos puertas (terminal y `Tab`) que llaman a la misma apertura del inventario; cupos por categoría según §C.4; migración según §C.3. UI: pestañas por categoría que **filtran** la misma cuadrícula + contador `usado/cupo`. La fabricación consume del almacén y luego de la mochila (ya existe [H]); se añade la guarda "solo en `Santuario`".
 
 ## 3. Fabricación y reparación
 ```

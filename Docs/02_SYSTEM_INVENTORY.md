@@ -43,8 +43,8 @@ Estados: **IMPL** implementado · **PARCIAL** parcialmente implementado · **NO*
 | Items recolectables / inventario de llaves | `Sis_Mundo_Comun` | PARCIAL | Bug: comprueba siempre `LlaveOro`; no persiste. |
 | Transparencias de paredes | `Sis_Mundo_Comun` | IMPL | |
 | Hub: NPC y diálogos | `Sis_Hub` | IMPL | |
-| Hub: ciclo día/noche y reloj | `Sis_Hub` + `Base_Hub` | IMPL | Reloj se guarda. |
-| Hub: selector de mapas | eventos de `Base_Hub` | IMPL | 1 mapa real + 1 placeholder. |
+| Hub: ciclo día/noche y reloj | `Sis_Hub` + `Santuario` | IMPL | Reloj se guarda. |
+| Hub: selector de mapas | eventos de `Santuario` | IMPL | 1 mapa real + 1 placeholder. |
 | Perks: tienda del Hub (Señal) | `Perks_Hub_Tienda` | IMPL | |
 | Perks: altares y mejoras (puntos) | `Perks_Mapa_Altares` (JS) | IMPL | |
 | Perks: efectos | `Perks_Mapa_Efectos` (JS) | IMPL / NV | Script de 10 K que reescribe stats de jugador y de `DatosGame.Armas`. |
@@ -57,22 +57,22 @@ Estados: **IMPL** implementado · **PARCIAL** parcialmente implementado · **NO*
 
 | Externo | Escena asociada (editor) | Nº eventos | Bloques JS |
 |---|---|---|---|
-| `Sis_Escena_Transicion` | Base_Hub | 33 | 1 |
+| `Sis_Escena_Transicion` | Santuario | 33 | 1 |
 | `Sis_Config_AudioVideo` | Mapa_CentroComercial | 50 | 0 |
-| `Sis_Guardado_Carga` | Base_Hub | 74 | 0 |
+| `Sis_Guardado_Carga` | Santuario | 74 | 0 |
 | `Sis_Menu_Principal` | Menu_Principal | 76 | 0 |
 | `Sis_Menu_Comun` | Menu_Principal | 16 | 0 |
 | `Sis_UI_HUD` | Mapa_CentroComercial | 79 | 2 |
-| `Sis_Jugador` | Base_Hub | 82 | 0 |
-| `Sis_Mundo_Comun` | Base_Hub | 54 | 3 |
-| `Sis_Hub` | Base_Hub | 61 | 1 |
+| `Sis_Jugador` | Santuario | 82 | 0 |
+| `Sis_Mundo_Comun` | Santuario | 54 | 3 |
+| `Sis_Hub` | Santuario | 61 | 1 |
 | `Sis_Guardado` | Mapa_CentroComercial | 14 | 0 |
-| `Sis_Input` | Base_Hub | 19 | 0 |
+| `Sis_Input` | Santuario | 19 | 0 |
 | `Sis_Mapa` | Mapa_CentroComercial | 405 | 8 |
 | `Perks_Mapa_Efectos` | Mapa_CentroComercial | 38 | 1 |
 | `Perks_Mapa_Altares` | Mapa_CentroComercial | 106 | 2 |
-| `Perks_Hub_Tienda` | Base_Hub | 46 | 0 |
-| `Sis_EstadosGame` | Base_Hub | 51 | 0 |
+| `Perks_Hub_Tienda` | Santuario | 46 | 0 |
+| `Sis_EstadosGame` | Santuario | 51 | 0 |
 
 ## B. Diseños externos
 
@@ -86,10 +86,10 @@ Estados: **IMPL** implementado · **PARCIAL** parcialmente implementado · **NO*
 | `UI_Transicion` | Mapa_CentroComercial | 1 |
 | `UI_Altar` | Mapa_CentroComercial | 18 |
 | `UI_Mejora` | Mapa_CentroComercial | 10 |
-| `UI_Hub_SeleccionMapa` | Base_Hub | 8 |
-| `UI_Hub_Reloj` | Base_Hub | 1 |
-| `UI_Hub_Dialogo` | Base_Hub | 3 |
-| `UI_Hub_TiendaPerks` | Base_Hub | 19 |
+| `UI_Hub_SeleccionMapa` | Santuario | 8 |
+| `UI_Hub_Reloj` | Santuario | 1 |
+| `UI_Hub_Dialogo` | Santuario | 3 |
+| `UI_Hub_TiendaPerks` | Santuario | 19 |
 | `UI_Menu_Slots` | Menu_Principal | 4 |
 | `UI_Menu_Audio` | Menu_Principal | 6 |
 | `UI_Menu_Pantalla` | Menu_Principal | 2 |
@@ -201,7 +201,7 @@ Grupos: `BotonOpciones` (BotonTexto)
 
 Instancias: Fondo×1
 
-## D. Escena `Base_Hub`
+## D. Escena `Santuario`
 
 | Objeto | Tipo | Comportamientos | Variables raíz |
 |---|---|---|---|
@@ -349,7 +349,7 @@ Ficheros en disco no declarados como recurso (122): `1.png`, `10.png`, `11.png`,
 - `Partida` (structure, 189 hojas)
   - `Actual` (structure, 6 hojas)
     - `Archivo` = Partida0
-    - `EscenaBase` = Base_Hub
+    - `EscenaBase` = Santuario
     - `SlotActivo` = 0
     - `SlotExiste` (array, 3 hojas)
   - `Carga` (structure, 15 hojas)
@@ -534,7 +534,7 @@ Ficheros en disco no declarados como recurso (122): `1.png`, `10.png`, `11.png`,
     - `TransicionEstado` = 0
     - `TransicionLinea` = 360
 
-### Variables de escena `Base_Hub`
+### Variables de escena `Santuario`
 
 - `Hub` (structure, 18 hojas)
   - `Base` (structure, 2 hojas)

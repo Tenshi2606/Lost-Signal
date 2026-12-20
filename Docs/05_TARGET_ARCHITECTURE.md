@@ -51,7 +51,7 @@ Reglas de dependencia: UI → (lee) estado y (escribe) solicitudes; Reglas → D
 | Escena | Rol | Externos |
 |---|---|---|
 | `Menu_Principal` | Ranuras, opciones | sin cambios |
-| `Base_Hub` (Santuario) | Gestión y preparación | Input, Jugador, EstadosGame, Transicion, Interaccion, Santuario, Inventario, Stats, Guardado_Carga, Guardado, UI |
+| `Santuario` (Santuario) | Gestión y preparación | Input, Jugador, EstadosGame, Transicion, Interaccion, Santuario, Inventario, Stats, Guardado_Carga, Guardado, UI |
 | `Mapa_<Nombre>` | Expedición | Input, Jugador, EstadosGame, Transicion, Interaccion, Expedicion, Inventario, Stats, Armas, Combate, Enemigos, Director, Loot, Extraccion, Mundo_Comun, Guardado, UI |
 
 Cada mapa: escena propia + plantilla `DatosGame.Mapas.<MapaId>` (patrón `[MAPA-CARGA]` existente). Un mapa nuevo = duplicar escena, cambiar `MapaId`, crear plantilla.

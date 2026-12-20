@@ -1,4 +1,4 @@
-"""Santuario (Base_Hub) segun el boceto del usuario (19-dic-2026): 48x48 tiles de 32 px, origen 0,0. Capas: Suelos (TX Tileset Grass.png),
+"""Santuario (Santuario) segun el boceto del usuario (19-dic-2026): 48x48 tiles de 32 px, origen 0,0. Capas: Suelos (TX Tileset Grass.png),
 Decoraciones y Colisiones (Tilemaps.png), Traspasables vacio. El boceto (1544 px, ~1 tile = 32 px) se leyo asi:
   - recinto ovalado (muro de 2 tiles); arriba, CINCO SALAS REDONDAS en arco alrededor de un vestibulo abierto:
       centro-arriba = EXPEDICIONES (tele de mapas + Encargado) | arriba-izq = ALMACEN (cajas del alijo) | arriba-der = COMERCIO (Chatarrero, Armero)

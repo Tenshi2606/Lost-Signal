@@ -18064,6 +18064,12 @@
                       "persistentUuid": "9bd54b1e-6613-43c1-9075-7bbc2152578e",
                       "type": "string",
                       "value": "104;62;92"
+                    },
+                    {
+                      "name": "moneda",
+                      "type": "string",
+                      "value": "150;130;50",
+                      "persistentUuid": "9215873e-c0a4-492d-b761-09f83c8c2db5"
                     }
                   ]
                 },
@@ -19591,6 +19597,12 @@
                       "type": "number",
                       "value": 0,
                       "persistentUuid": "50444151-fbe9-4132-aaa2-a9e0e156c72f"
+                    },
+                    {
+                      "name": "moneda",
+                      "type": "number",
+                      "value": 0.01,
+                      "persistentUuid": "c3e82aab-fcac-4b15-814c-95d8bcc56eaa"
                     }
                   ],
                   "persistentUuid": "372d1a86-063e-4e8d-bc53-1be542746944"
@@ -25401,6 +25413,12 @@
                               "type": "string",
                               "value": "Continue",
                               "persistentUuid": "ddc8c19c-2025-4ad6-989a-689845aeee4e"
+                            },
+                            {
+                              "name": "Fragmentos",
+                              "type": "string",
+                              "value": "Orb fragments cashed in: +{n}",
+                              "persistentUuid": "37441090-82ff-45b7-bce7-01a932012e9e"
                             }
                           ],
                           "persistentUuid": "cea49b07-c405-4e79-9daa-b1a298693153"
@@ -31065,6 +31083,92 @@
                   "value": 0
                 }
               ]
+            },
+            {
+              "name": "FragmentoOrbe",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "8ed50719-6927-46d2-8267-3bfafaf6b363"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "a63eb4b1-f01d-48ea-a316-cfbffc2dc47c"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "83961897-65a5-4677-b3b0-6666130402c4"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "80f46f26-f515-4f86-bafc-3dc84b66f9ee"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "afaa7b34-e624-4a90-937d-fac6437d8489"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Orbe",
+                  "persistentUuid": "71b36410-3f38-4c4f-9a51-836c65de678f"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Moneda: al extraer se cambia sola por creditos.",
+                  "persistentUuid": "c644c15c-92fd-4ff8-8332-9f4655a01bbb"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "2a5dc20c-89dc-49bf-b3a1-6e5ec8cb0172"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 500,
+                  "persistentUuid": "a5733bbb-456f-4358-9671-30a460d18a03"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Fragmento de orbe",
+                  "persistentUuid": "a3d23ea6-9b0c-4a74-9cac-0afe6e0fdb0a"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "3aa64f9d-b9ce-42d9-8198-abdad94c7b59"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "moneda",
+                  "persistentUuid": "1df240d0-5e75-4369-b266-9b40c36327e6"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 5,
+                  "persistentUuid": "2d91c384-0473-44a9-9a23-49e72e812657"
+                }
+              ],
+              "persistentUuid": "f3661bce-d8d0-4f6f-8dbf-d3a8adc586b5"
             }
           ]
         },
@@ -37106,6 +37210,37 @@
                           "value": 3
                         }
                       ]
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "FragmentoOrbe",
+                          "persistentUuid": "b40ec99e-6a06-46bf-b894-6917dd58183e"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 12,
+                          "persistentUuid": "d8335e80-c442-4f58-99e1-f0bf89feeeb3"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "e64af36d-a803-46c5-a958-ce2368027e14"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 14,
+                          "persistentUuid": "d114d8b2-4471-449d-9b8d-8e7b8a07c23f"
+                        }
+                      ],
+                      "persistentUuid": "e0d7fd51-adce-4b7e-866f-1e97081abe6a"
                     }
                   ]
                 },
@@ -37407,6 +37542,37 @@
                           "value": 4
                         }
                       ]
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "FragmentoOrbe",
+                          "persistentUuid": "d7b214fb-b3da-4673-a746-8fd15532a9d1"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 40,
+                          "persistentUuid": "c7070b71-11df-49cf-8a85-f521d79d50fa"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "a3ec1cf6-8271-411f-84a7-3df0a99631a7"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 20,
+                          "persistentUuid": "ec7a6274-33ed-48bd-9a1a-4636811493d2"
+                        }
+                      ],
+                      "persistentUuid": "6aa1a8fe-3236-4855-8a91-65f09979c9c9"
                     }
                   ]
                 },
@@ -37584,6 +37750,37 @@
                           "value": 10
                         }
                       ]
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "FragmentoOrbe",
+                          "persistentUuid": "487a2166-d7e5-4f34-ac08-40c3c7c9b09a"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "003ca261-5632-4106-b1ab-67ab41edc336"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "36e24c19-a4df-4d28-a17d-e4478e87398c"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 12,
+                          "persistentUuid": "384d3031-a79d-4343-9ae4-fd96f8df3fbf"
+                        }
+                      ],
+                      "persistentUuid": "2c37ffbe-5181-414f-8240-861ed848a725"
                     }
                   ]
                 },
@@ -37916,6 +38113,37 @@
                           "value": 4
                         }
                       ]
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "FragmentoOrbe",
+                          "persistentUuid": "f70405ca-5054-479f-bb87-36d56297600f"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 14,
+                          "persistentUuid": "65d16c98-a3c1-4906-9b56-11628707a81f"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "de216419-5c81-4f50-a4c0-eee481fad723"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "1e8a76c3-bd55-4bea-80f0-1f5c50a0faf0"
+                        }
+                      ],
+                      "persistentUuid": "890ea1ae-28a1-472b-85a9-177dc0b5e94c"
                     }
                   ]
                 },
@@ -38155,6 +38383,37 @@
                           "value": 20
                         }
                       ]
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "FragmentoOrbe",
+                          "persistentUuid": "0a58a10d-04fe-4bb1-8a4c-4a1ebd511923"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 40,
+                          "persistentUuid": "50231340-afb2-458a-82e9-9e8ae621980c"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 20,
+                          "persistentUuid": "19a0bc17-7421-42aa-92c0-048afde8fe01"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 20,
+                          "persistentUuid": "cf91fb38-285e-44fb-8fd1-971d81cee19b"
+                        }
+                      ],
+                      "persistentUuid": "481e43d6-e294-4071-b00d-332ab53120c0"
                     }
                   ]
                 },
@@ -38394,6 +38653,37 @@
                           "value": 20
                         }
                       ]
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "FragmentoOrbe",
+                          "persistentUuid": "8b48873a-2c0e-49e4-ad11-69f56fb0c65e"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 14,
+                          "persistentUuid": "619c3c66-d93d-47d7-8f64-fbca1b491ee6"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "f28507e3-6cbe-411c-91bc-9a27ca78b440"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "e81fb1d1-af97-4a6c-96b1-486adb146476"
+                        }
+                      ],
+                      "persistentUuid": "1e880c1b-2fe6-4390-8e72-0964fcdfdc31"
                     }
                   ]
                 },
@@ -41152,6 +41442,12 @@
                   "type": "string",
                   "value": "Continuar",
                   "persistentUuid": "1fca00e6-ea50-4592-adb3-36763735d21a"
+                },
+                {
+                  "name": "Fragmentos",
+                  "type": "string",
+                  "value": "Fragmentos de orbe cobrados: +{n}",
+                  "persistentUuid": "88d2eb82-ab89-45bf-85c4-5df89dd35875"
                 }
               ],
               "persistentUuid": "0310f3d9-435a-4757-adc2-3332bc8a57dc"
@@ -43368,7 +43664,7 @@
               "name": "EscenaBase",
               "persistentUuid": "e5cf1dfb-5dae-445e-9aed-1a0fb03dc4d4",
               "type": "string",
-              "value": "Base_Hub"
+              "value": "Santuario"
             },
             {
               "name": "SlotActivo",
@@ -47885,8 +48181,8 @@
     {
       "b": 0,
       "disableInputWhenNotFocused": true,
-      "mangledName": "Base_95Hub",
-      "name": "Base_Hub",
+      "mangledName": "Santuario",
+      "name": "Santuario",
       "r": 0,
       "renderer3DWorldScale": 100,
       "standardSortMethod": true,
@@ -50722,7 +51018,7 @@
                   "parameters": [
                     "Partida.Actual.EscenaBase",
                     "=",
-                    "\"Base_Hub\""
+                    "\"Santuario\""
                   ]
                 },
                 {
@@ -54690,7 +54986,7 @@
             "itemName": "Menu_Principal"
           },
           {
-            "itemName": "Base_Hub"
+            "itemName": "Santuario"
           }
         ]
       },
@@ -54709,7 +55005,7 @@
   },
   "externalEvents": [
     {
-      "associatedLayout": "Base_Hub",
+      "associatedLayout": "Santuario",
       "name": "Sis_Escena_Transicion",
       "events": [
         {
@@ -57047,7 +57343,7 @@
       ]
     },
     {
-      "associatedLayout": "Base_Hub",
+      "associatedLayout": "Santuario",
       "name": "Sis_Guardado_Carga",
       "events": [
         {
@@ -63292,7 +63588,7 @@
       ]
     },
     {
-      "associatedLayout": "Base_Hub",
+      "associatedLayout": "Santuario",
       "name": "Sis_Jugador",
       "events": [
         {
@@ -65684,7 +65980,7 @@
       ]
     },
     {
-      "associatedLayout": "Base_Hub",
+      "associatedLayout": "Santuario",
       "name": "Sis_Mundo_Comun",
       "events": [
         {
@@ -66238,7 +66534,7 @@
       ]
     },
     {
-      "associatedLayout": "Base_Hub",
+      "associatedLayout": "Santuario",
       "name": "Sis_Input",
       "events": [
         {
@@ -67205,7 +67501,7 @@
       ]
     },
     {
-      "associatedLayout": "Base_Hub",
+      "associatedLayout": "Santuario",
       "name": "Sis_EstadosGame",
       "events": [
         {
@@ -69966,9 +70262,10 @@
                 "  // Casillas de trato (fases 83 y 87): Comprar (clones del stock) y Vender (lista protegida: salen de la mochila hasta el trato). Viven en U.trato {compra, venta}; v = adaptador de la lista.",
                 "  let zC = null, zV = null;",
                 "  if (CO && U.trato) {",
-                "    const zw = 5, zh = 3, zy = oy + 70 + otroP.h * C + 60, ad = function (k) { return { toJSObject: function () { return U.trato[k]; }, fromJSObject: function (l) { U.trato[k] = l; } }; };",
+                "    const zy = oy + 70 + otroP.h * C + 60, zw = 6, zh = Math.max(3, Math.min(6, Math.floor((oy + H - zy - 110) / C))), // 6 columnas; filas segun el espacio hasta la ayuda",
+                "       ad = function (k) { return { toJSObject: function () { return U.trato[k]; }, fromJSObject: function (l) { U.trato[k] = l; } }; };",
                 "    zC = { zona: \"compra\", x: ox + W - 40 - zw * C, y: zy, w: zw, h: zh, v: ad(\"compra\"), tipo: { w: zw, h: zh }, titulo: tc(\"ZonaCompra\") };",
-                "    zV = { zona: \"venta\", x: zC.x - 12 - zw * C, y: zy, w: zw, h: zh, v: ad(\"venta\"), tipo: { w: zw, h: zh }, titulo: tc(\"ZonaVenta\") };",
+                "    zV = { zona: \"venta\", x: zC.x - 8 - zw * C, y: zy, w: zw, h: zh, v: ad(\"venta\"), tipo: { w: zw, h: zh }, titulo: tc(\"ZonaVenta\") };",
                 "    paneles.push(zC, zV);",
                 "    if (otroP && U.cats && U.cats.length > 1) otroP.tabs = true; // pestañas de categoria sobre el panel del vendedor",
                 "  }",
@@ -70224,7 +70521,7 @@
                 "    const b = pulsa && !U.drag ? U.botones.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
                 "    if (FI && pulsa && !U.drag && !(b && b.pagina)) { const i = visibles.findIndex(function (f, k) { return dentro({ x: LP.x, y: LP.y + k * (LP.h + LP.gap) }, LP.w, LP.h); }); if (i >= 0 && visibles[i].id !== U.menu.sel) { U.menu.sel = visibles[i].id; U.sucio = true; } }",
                 "    if (b && b.pagina) { U.pag += b.pagina; U.sucio = true; }",
-                "    else if (b && b.ok && b.fila.hacer) { const msg = b.fila.hacer(); if (msg === \"@cerrar\") cerrar(); else { if (msg) L.aviso(runtimeScene, msg, 3); U.sucio = true; } }",
+                "    else if (b && b.ok && b.fila.hacer) { const msg = b.fila.hacer(); if (msg === \"@cerrar\") { cerrar(); return; } else { if (msg) L.aviso(runtimeScene, msg, 3); U.sucio = true; } }",
                 "  }",
                 "",
                 "  // ---------- Dibujo ----------",
@@ -70507,7 +70804,7 @@
                 "      Robot: Object.assign({ Actual: -1, Estructural: 0 }, perfil.getChild(\"Robot\").toJSObject(), { Estados: {} }), // sale con la integridad del perfil (fase 63)",
                 "      ArmaActual: { Uid: \"-\", Cargador: 0, Reserva: 0, Consumir: 0, Stats: {} },",
                 "      Extraccion: { Progreso: 0 },",
-                "      Resultado: { Tipo: \"\", Objetos: 0, Valor: 0, Botin: 0, BotinValor: 0 },",
+                "      Resultado: { Tipo: \"\", Objetos: 0, Valor: 0, Botin: 0, BotinValor: 0, Fragmentos: 0 },",
                 "      Botin: { Objetos: 0, Valor: 0, SinValor: 0 }, BotinBase: { Pilas: {}, Unicos: {} }",
                 "    });",
                 "    if (g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() !== 1) {",
@@ -70590,6 +70887,7 @@
                 "    const equipo = eqv.toJSObject();",
                 "    const lista = mochila.toJSObject();",
                 "    const llevado = (Array.isArray(lista) ? lista : []).concat(Object.keys(equipo).map(function (k) { return equipo[k]; }).filter(function (e) { return e && e.ItemId; }));",
+                "    let fragmentos = 0;",
                 "    const est = perfil.getChild(\"Estadisticas\");",
                 "    est.getChild(\"Expediciones\").add(1);",
                 "    const fin = cuenta(), ini = E.getChild(\"Inicio\").toJSObject() || {}, Mp = E.getChild(\"Mapas\").toJSObject() || {}, LM = game.lsMisiones;",
@@ -70598,7 +70896,10 @@
                 "      cajas += Object.keys(Mp[m].Cajas || {}).filter(function (k) { return Mp[m].Cajas[k].Buscado === 1; }).length; });",
                 "    if (tipo === \"Extraido\") {",
                 "      perfil.getChild(\"Equipo\").fromJSObject(equipo);",
-                "      perfil.getChild(\"Mochila\").fromJSObject(lista);",
+                "      const cobrar = function (e) { const d = L.def(e.ItemId); return !!d && d.Tipo === \"moneda\"; }; // fragmentos de orbe (fase 88): pasan solos a creditos",
+                "      fragmentos = lista.filter(cobrar).reduce(function (s, e) { return s + (e.Cantidad || 1) * (L.def(e.ItemId).Valor || 0); }, 0);",
+                "      if (fragmentos > 0) perfil.getChild(\"Creditos\").add(fragmentos);",
+                "      perfil.getChild(\"Mochila\").fromJSObject(lista.filter(function (e) { return !cobrar(e); }));",
                 "      const rb = E.getChild(\"Robot\").toJSObject() || {}; perfil.getChild(\"Robot\").fromJSObject({ Actual: typeof rb.Actual === \"number\" ? rb.Actual : -1, Estructural: rb.Estructural || 0 }); // sin curar; los estados no pasan",
                 "      est.getChild(\"Extracciones\").add(1);",
                 "      if (game.lsMisiones) game.lsMisiones.consolidar(); // el progreso de misiones solo se asegura al extraer",
@@ -70607,7 +70908,7 @@
                 "      perfil.getChild(\"Robot\").fromJSObject(g.get(\"DatosGame\").getChild(\"Supervivencia\").getChild(\"TrasMuerte\").toJSObject()); // regla de muerte por datos (hoy: entero)",
                 "    }",
                 "    const bt = botin(false);",
-                "    E.getChild(\"Resultado\").fromJSObject({ Tipo: tipo, Objetos: llevado.length, Valor: L.valor(llevado), Botin: bt.Objetos, BotinValor: bt.Valor,",
+                "    E.getChild(\"Resultado\").fromJSObject({ Tipo: tipo, Objetos: llevado.length, Valor: L.valor(llevado), Botin: bt.Objetos, BotinValor: bt.Valor, Fragmentos: fragmentos,",
                 "      Unidades: fin.Objetos, Inicio: ini.Objetos || 0, InicioValor: ini.Valor || 0, Duracion: ini.T ? Math.round((Date.now() - ini.T) / 1000) : 0,",
                 "      Mapas: Object.keys(Mp).filter(function (m) { return Mp[m].Visitado === 1; }), Kills: E.getChild(\"Stats\").getChild(\"Kills\").getAsNumber(), Jefes: jefes, Cajas: cajas,",
                 "      Misiones: conProg.length, Listas: tipo === \"Extraido\" && LM ? conProg.filter(function (id) { return LM.completa(id); }).length : 0, Visto: 0 });",
@@ -71772,14 +72073,14 @@
                 "  if (game.lsExpediciones && game.lsExpediciones.version === 3) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const X = game.lsExpediciones = {",
-                "    version: 3,",
+                "    version: 4,",
                 "    partirA: \"\",",
                 "    // v3 (fase 66): resumen de la ultima expedicion (Expedicion.Resultado); Continuar cierra",
                 "    filasResumen: function () {",
                 "      const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Resumen\").toJSObject(), R = G().get(\"Expedicion\").getChild(\"Resultado\").toJSObject(), ok = R.Tipo === \"Extraido\";",
                 "      const nv = function (s, n, v) { return s.replace(\"{n}\", n).replace(\"{v}\", v); }, d = R.Duracion || 0, mm = Math.floor(d / 60), ss = d % 60;",
                 "      const f = [{ id: \"resultado\", titulo: T[R.Tipo] || R.Tipo, lineas: [T.Mapas.replace(\"{m}\", (R.Mapas || []).map(X.nombre).join(\", \") || \"-\"), T.Tiempo.replace(\"{t}\", mm + \":\" + (ss < 10 ? \"0\" : \"\") + ss)], ok: false, color: ok ? \"80;180;90\" : \"200;70;60\" },",
-                "        { id: \"objetos\", titulo: nv(ok ? T.Extraidos : T.Perdidos, R.Unidades, R.Valor), lineas: [nv(T.AlSalir, R.Inicio, R.InicioValor), nv(T.Botin, R.Botin, R.BotinValor)], ok: false },",
+                "        { id: \"objetos\", titulo: nv(ok ? T.Extraidos : T.Perdidos, R.Unidades, R.Valor), lineas: [nv(T.AlSalir, R.Inicio, R.InicioValor), nv(T.Botin, R.Botin, R.BotinValor)].concat(R.Fragmentos > 0 ? [T.Fragmentos.replace(\"{n}\", R.Fragmentos)] : []), ok: false },",
                 "        { id: \"combate\", titulo: T.Combate, lineas: [T.Enemigos.replace(\"{n}\", R.Kills).replace(\"{j}\", R.Jefes), T.Cajas.replace(\"{n}\", R.Cajas)], ok: false }];",
                 "      if (R.Misiones > 0) f.push({ id: \"misiones\", titulo: T.Misiones, lineas: [ok ? T.MisionesProgreso.replace(\"{n}\", R.Misiones).replace(\"{m}\", R.Listas) : T.MisionesPerdidas.replace(\"{n}\", R.Misiones), \"\"], ok: false });",
                 "      f.push({ id: \"continuar\", titulo: T.Continuar, lineas: [\"\", \"\"], boton: T.Boton, ok: true, hacer: function () { return \"@cerrar\"; } });",
@@ -78088,7 +78389,7 @@
       ]
     },
     {
-      "associatedLayout": "Base_Hub",
+      "associatedLayout": "Santuario",
       "name": "Sis_Comercio",
       "events": [
         {
@@ -78392,7 +78693,7 @@
                 "  if (game.lsModulos && game.lsModulos.sincroniza) game.lsModulos.sincroniza(runtimeScene); // instalaciones segun el nivel de cada modulo (fase 80)",
                 "  if (game.lsExpediciones && game.lsExpediciones.partirA) { // Partir (centro de expediciones): la misma transicion que el selector antiguo",
                 "    const esc = game.lsExpediciones.partirA, gv = G(); game.lsExpediciones.partirA = \"\";",
-                "    gv.get(\"Partida\").getChild(\"Actual\").getChild(\"EscenaBase\").setString(\"Base_Hub\");",
+                "    gv.get(\"Partida\").getChild(\"Actual\").getChild(\"EscenaBase\").setString(\"Santuario\");",
                 "    gv.get(\"ConfigGame\").getChild(\"Transicion\").getChild(\"TransicionDestino\").setString(esc);",
                 "    gv.get(\"ConfigGame\").getChild(\"Transicion\").getChild(\"Espera\").setNumber(0.6);",
                 "    runtimeScene.getVariables().get(\"UI\").getChild(\"Transiciones\").getChild(\"TransicionEstado\").setNumber(1);",
@@ -109995,7 +110296,7 @@
       }
     },
     {
-      "associatedLayout": "Base_Hub",
+      "associatedLayout": "Santuario",
       "name": "UI_Hub_SeleccionMapa",
       "instances": [
         {

@@ -1,7 +1,7 @@
 """Comprobador de mapas: cada cosa colocada esta sobre suelo libre (no pared, dentro del tilemap Colisiones/Suelos),
 portales (Id unico, Destino en DatosGame.Mapas, Llegada existe en la otra escena, punto de llegada libre),
 Ids de enemigos/cajas unicos, cada DatosGame.Mapas.<Id>.Escena existe,
-vendedores con Id en DatosGame.Vendedores (Santuario: python3 -I val/mapa.py proyecto.json Base_Hub),
+vendedores con Id en DatosGame.Vendedores (Santuario: python3 -I val/mapa.py proyecto.json Santuario),
 IDs de spawner unicos, cada spawner tiene su zona, cajas con Tipo valido, puntos de extraccion con Tiempo >= 0.
 Uso: python3 -I val/mapa.py proyecto.json [Escena]"""
 import json, sys
@@ -71,7 +71,7 @@ for m in escenas:
         r = libre(j["X"] + 16, j["Y"] + 16)
         if r: mal("Jefe", j["Jefe"], "punto", r)
         cuenta["Jefe"] = cuenta.get("Jefe", 0) + 1
-    if not cuenta.get("PuntoExtraccion") and m["name"] != "Base_Hub": mal("sin PuntoExtraccion")
+    if not cuenta.get("PuntoExtraccion") and m["name"] != "Santuario": mal("sin PuntoExtraccion")
     if mid and "Ficha" in D["Mapas"][mid]:  # ADR-034: la ficha (y su firma) sale de las instancias; si se edito el mapa hay que regenerarla
         import importlib.util, os
         sp = importlib.util.spec_from_file_location("indice_mapas", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "indice_mapas.py")); im = importlib.util.module_from_spec(sp); sp.loader.exec_module(im)

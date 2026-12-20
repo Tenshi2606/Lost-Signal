@@ -10,7 +10,7 @@ Clasificación: KEEP · POLISH · ADAPT · REFACTOR · REPLACE · MISSING · INV
 
 **Qué es hoy:** una base de extracción PvE single player, jugable en teoría, con el bucle Santuario → mapa(s) → extraer/morir → Santuario implementado de punta a punta y casi todo el contenido ya movido a datos. No es un prototipo suelto: tiene un modelo de datos coherente, validadores y generadores.
 
-**Cifras [H]:** GDevelop 5.6.289 · 4 escenas (`Menu_Principal`, `Base_Hub`, `Mapa_Gasolinera`, `Mapa_Mina`) · 20 eventos externos (carpetas `0 Escenas`…`6 Expedicion`) · 11 diseños externos de UI · 9 extensiones instaladas (SmoothCamera, Health, AdvancedProjectile, UUID, PanelSprite*, Flash, SpriteToggleSwitch, CameraShake; el proyecto no define ninguna propia, no se ha comprobado su origen [Hip: de la tienda]) · 10 variables globales · **28 bloques JS, 142 188 caracteres** (no 20 / 80 K como dice `CLAUDE.md`) · 35 objetos (`Items`), 6 armas, 5 enemigos, 2 jefes, 2 mapas, 8 tablas de loot, 5 tipos de contenedor, 3 vendedores, 4 transiciones, 4 sonidos, 2 estados negativos.
+**Cifras [H]:** GDevelop 5.6.289 · 4 escenas (`Menu_Principal`, `Santuario`, `Mapa_Gasolinera`, `Mapa_Mina`) · 20 eventos externos (carpetas `0 Escenas`…`6 Expedicion`) · 11 diseños externos de UI · 9 extensiones instaladas (SmoothCamera, Health, AdvancedProjectile, UUID, PanelSprite*, Flash, SpriteToggleSwitch, CameraShake; el proyecto no define ninguna propia, no se ha comprobado su origen [Hip: de la tienda]) · 10 variables globales · **28 bloques JS, 142 188 caracteres** (no 20 / 80 K como dice `CLAUDE.md`) · 35 objetos (`Items`), 6 armas, 5 enemigos, 2 jefes, 2 mapas, 8 tablas de loot, 5 tipos de contenedor, 3 vendedores, 4 transiciones, 4 sonidos, 2 estados negativos.
 
 **Lo que funciona bien [H]:**
 - Contenido = datos: `DatosGame` con 19 ramas; ningún evento ni JS escribe en `DatosGame` (comprobado en acciones de variable de eventos; en JS, búsqueda por patrón sin coincidencias, no es prueba exhaustiva). Las 4 capas de estado (Definiciones / Perfil / Expedición / Presentación) se respetan.
@@ -30,7 +30,7 @@ Estado: completitud (qué parte del sistema esperado existe) · Mant. = mantenib
 
 | # | Área / sistema | Dónde vive [H] | Completitud | Mant. | Riesgo | Clase |
 |---|---|---|---|---|---|---|
-| 1 | Flujo de escenas | `Menu_Principal` → `Base_Hub` ↔ `Mapa_*`. Mapas = 1 enlace a `Escena_Mapa` (14 externos); `Base_Hub` enlaza 12 externos a mano | Alta | Alta (mapas), Media (Hub) | Bajo | KEEP + POLISH |
+| 1 | Flujo de escenas | `Menu_Principal` → `Santuario` ↔ `Mapa_*`. Mapas = 1 enlace a `Escena_Mapa` (14 externos); `Santuario` enlaza 12 externos a mano | Alta | Alta (mapas), Media (Hub) | Bajo | KEEP + POLISH |
 | 2 | Expedición y persistencia | `Sis_Expedicion` (4 JS), `lsMapa` v3, `Sis_Guardado*`; `Perfil` v3 (solo se guarda el Santuario); `Expedicion` no se guarda | Alta | Media | Alto | KEEP; política de versión: ADAPT (ADR-019); guardado real: INVESTIGATE |
 | 3 | Santuario y progresión permanente | Hub con alijo, 2 cajas, 3 vendedores, selector de mapa. `Perfil` = posición, equipo, mochila, alijo, créditos, contadores. **Sin mejoras permanentes, niveles ni desbloqueos** | Santuario Alta; progresión **nula** | Alta | Bajo | Santuario KEEP; progresión **MISSING** |
 | 4 | Inventario, alijo, equipo | `lsInv` v8 (`Sis_Objetos`, 12 KB) + `Sis_Inventario` (**un bloque de 25 KB**: dibujo, arrastre, tienda, armado, robot) | Alta (sin rotar, sin dividir pilas) | Libs: Alta · UI: Baja | Alto | `lsInv` KEEP; UI: REFACTOR (ADR-022) |
@@ -55,7 +55,7 @@ Sis_Input → Sis_Objetos(lsInv, lsSonido) → Sis_Expedicion(inicio, lsMapa, Po
  → Sis_Inventario → Sis_Jugador(lsRobot) → Sis_EstadosGame → Sis_Escena_Transicion → Sis_UI_HUD
  → Sis_Jugador_Mapa(daño, ruido) → Sis_Armas → Sis_Enemigos(lsEnemigos, IA, spawn, cuerpos) → Sis_Mundo_Comun → Sis_Guardado
 ```
-`Base_Hub` enlaza: Input, Objetos, Jugador, EstadosGame, Transición, HUD, Mundo_Comun, Contenedores, Comercio, Inventario, Guardado_Carga, Guardado. `Sis_Menu_Comun` se incluye desde Menu_Principal y EstadosGame; `Sis_Config_AudioVideo` desde Sis_UI_HUD.
+`Santuario` enlaza: Input, Objetos, Jugador, EstadosGame, Transición, HUD, Mundo_Comun, Contenedores, Comercio, Inventario, Guardado_Carga, Guardado. `Sis_Menu_Comun` se incluye desde Menu_Principal y EstadosGame; `Sis_Config_AudioVideo` desde Sis_UI_HUD.
 
 Acoples reales (todos [H], leídos en el código):
 - **Librerías creadas de forma perezosa** dentro de bloques que corren cada fotograma (`if (!game.lsX || game.lsX.version !== n) game.lsX = {…}`). Cada bloque asume que otro ya la creó: `lsInv` (Sis_Objetos) debe ir antes que casi todo; `lsMapa`, `lsJefes`, `Portales` dependen de `runtimeScene.lsExpedicion`; `lsRobot` (en `Sis_Jugador`) lo usan inventario, HUD, daño y `Sis_Jugador_Mapa`. Si se reordenan los enlaces, falla en silencio (cada bloque hace `return` si falta su librería).
@@ -92,7 +92,7 @@ Acoples reales (todos [H], leídos en el código):
 | `Escena_Mapa` (mapa = 1 enlace) | KEEP | Añadir mapas es barato |
 | Iconos de objetos | POLISH | 28/35 sin imagen |
 | HUD (`Texto_Vida`), táctil | POLISH | Probar en dispositivo real [NV] |
-| `Base_Hub` (12 enlaces sueltos) | POLISH | Mismo patrón que `Escena_Mapa` (sin reorganizar escenas hoy) |
+| `Santuario` (12 enlaces sueltos) | POLISH | Mismo patrón que `Escena_Mapa` (sin reorganizar escenas hoy) |
 
 ## 6. Qué necesita refactorización
 

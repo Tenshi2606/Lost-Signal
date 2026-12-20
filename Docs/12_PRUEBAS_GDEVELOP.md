@@ -2,7 +2,7 @@
 
 **Antes de nada:** comprueba que abres la versión de la rama. En la carpeta: `git log --oneline -1` debe dar la fase 30 y `DatosGame.Jugador.Equipo` debe tener Brazos y Acc1-3 (sin Armadura). Si GDevelop ofrece abrir el autoguardado (`.autosave`), di que no: es de la versión vieja.
 
-Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js Lost_Signal_Extraction.json`) y **no** se ha probado en el motor. Abre `Lost_Signal_Extraction.json`, previsualiza `Base_Hub` y pon `ConfigGame.Debug.Mapa = 1` (y `Debug.Cajas = 1` si falla una caja). Mira la consola del depurador (F12 / pestaña Debugger).
+Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js Lost_Signal_Extraction.json`) y **no** se ha probado en el motor. Abre `Lost_Signal_Extraction.json`, previsualiza `Santuario` y pon `ConfigGame.Debug.Mapa = 1` (y `Debug.Cajas = 1` si falla una caja). Mira la consola del depurador (F12 / pestaña Debugger).
 
 | # | Qué hacer | Qué debes ver | Qué revisar |
 |---|---|---|---|
@@ -157,7 +157,7 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 1 | Abre el alijo (Tab o terminal). | Encima de la cuadrícula hay una fila de pestañas: Todo, Armas, Munición, Medicina, Material, General, cada una con `usado/cupo`. ¿Se leen bien y caben? | Tamaño/posición de las pestañas. |
 | 2 | Toca "Material". | Los objetos de otras categorías se ven atenuados; los de Material, normales. "Todo" lo quita. | Nada se mueve ni se pierde. |
 | 3 | Toca "Armas" sin el módulo Armería. | Aviso "Requiere: Armería 1" y no cambia. Con el módulo comprado sí abre. | |
-| 4 | Ve a la mesa nueva del Taller (junto a la de fabricar) y pulsa F sin el módulo. | Una fila bloqueada: "Requiere: Taller 1". Mueve la mesa en el editor si queda mal puesta. | Mesa `Taller` en Base_Hub. |
+| 4 | Ve a la mesa nueva del Taller (junto a la de fabricar) y pulsa F sin el módulo. | Una fila bloqueada: "Requiere: Taller 1". Mueve la mesa en el editor si queda mal puesta. | Mesa `Taller` en Santuario. |
 | 5 | Compra Taller en el Ingeniero y vuelve a la mesa. | Salen Munición 9 mm y Chaleco ligero (ya no están en la otra mesa). | |
 | 6 | Sal con un chaleco, déjalo dañado, vuelve al Santuario. | El chaleco NO se repara solo. En el Taller hay una fila "Reparar …" (también para chalecos en mochila o alijo). | |
 | 7 | Pulsa Reparar. | Cobra `faltan × 0,3` créditos (redondeado arriba) y deja el chaleco al máximo. Sin créditos: "Te faltan créditos". | |
@@ -466,7 +466,7 @@ Nada de esto se ha visto aún en el motor.
 ## Fase 82: orden y limpieza
 | # | Prueba | Esperado |
 |---|---|---|
-| 1 | Abrir el proyecto en GDevelop | Carga sin errores; los grupos nuevos se ven en Base_Hub y Escena_Mapa |
+| 1 | Abrir el proyecto en GDevelop | Carga sin errores; los grupos nuevos se ven en Santuario y Escena_Mapa |
 | 2 | Santuario: textos de objetos | Se muestran igual que antes |
 | 3 | Mapa_Gasolinera, zona 2 | Los enemigos del spawner Patio_B salen sin quedar en la pared |
 | 4 | Panel de objetos | Carpetas Santuario/Extraccion/Inventario dentro de Assets |
@@ -509,3 +509,13 @@ Nada de esto se ha visto aún en el motor.
 | 6 | Quitar de la casilla (clic derecho) | La compra se descarta, la venta vuelve a la mochila |
 | 7 | Cerrar con ventas en la casilla | Vuelven a la mochila |
 | 8 | Hablar con el Armero, Chatarrero o Mecánico | Una sola opción «Comerciar» (ya no «Comprar» y «Vender»); abre la tienda con las dos casillas |
+
+## Fase 88: Santuario, fragmentos, casillas amplias
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Hablar con un NPC y pulsar «Salir» (también Comerciar → Esc) | No queda ningún texto ni recuadro de interfaz en pantalla |
+| 2 | Abrir Armero y Mecánico | Casillas Comprar/Vender más grandes (6 columnas); caben las armas largas; no tapan el panel del robot ni el texto de ayuda |
+| 3 | Abrir el proyecto | La escena se llama Santuario; el juego arranca en el menú y «Empezar a jugar» entra en ella; volver de una expedición también |
+| 4 | En una expedición, abrir cajas y matar enemigos | Salen «Fragmento de orbe» apilados en la mochila |
+| 5 | Extraer con fragmentos | Los créditos suben (5 por fragmento), la mochila ya no los tiene y el resumen dice «Fragmentos de orbe cobrados» |
+| 6 | Morir con fragmentos | Se pierden |

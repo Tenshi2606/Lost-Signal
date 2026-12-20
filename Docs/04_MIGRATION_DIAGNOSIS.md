@@ -74,7 +74,7 @@ Ninguna eliminación se ejecuta en esta fase. REMOVE significa "se desactivará 
 
 | Sistema | Decisión | Justificación |
 |---|---|---|
-| Escena `Base_Hub` | **ADAPT → Santuario** | Ya es la base con NPCs, selector de mapas y guardado. Añadir alijo, equipar, vendedor. |
+| Escena `Santuario` | **ADAPT → Santuario** | Ya es la base con NPCs, selector de mapas y guardado. Añadir alijo, equipar, vendedor. |
 | Selector de mapas | **ADAPT** | Añadir validación de equipo antes de entrar ("preparación"). |
 | NPC y diálogos | **KEEP** | |
 | Ciclo día/noche y reloj | **INVESTIGATE** | Funciona; decidir si tiene función de diseño en extracción (p. ej. variación de mapas). Coste: luces. |

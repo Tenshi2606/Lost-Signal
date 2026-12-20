@@ -13,7 +13,7 @@ errores, avisos = [], []
 def err(m): errores.append(m)
 I, A, EN, J = D["Items"], D["Armas"], D["Enemigos"], D["Jugador"]
 TL, EST, CONT, RAN = D["TablasLoot"], D.get("Estados", {}), D["Contenedores"], D.get("Ranuras", {})
-TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave", "mejora"}
+TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave", "mejora", "moneda"}
 EFECTOS = {"AlijoFilas", "Descuento", "ExtraccionRapida"}  # Efecto de las mejoras (lsProgreso)
 MODS = D.get("Modulos", {})  # modulos del Santuario (ADR-032, lsModulos)
 def reqok(r):  # un Requiere es una mejora antigua o "Modulo:Nivel"

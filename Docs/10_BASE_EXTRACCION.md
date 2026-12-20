@@ -20,7 +20,7 @@ Regla: un sistema nuevo = un externo `Sis_<Dominio>` en su carpeta; la lógica c
 
 ## Loop
 
-1. **Santuario (`Base_Hub`)**: Tab abre el inventario: EQUIPO (Arma1, Arma2), MOCHILA (8×6) y ALIJO (10×12). Se prepara la mochila arrastrando objetos. Si no tienes ningún arma, pídele el kit al Encargado (`DatosGame.Config.KitBasico`, fase 75).
+1. **Santuario (`Santuario`)**: Tab abre el inventario: EQUIPO (Arma1, Arma2), MOCHILA (8×6) y ALIJO (10×12). Se prepara la mochila arrastrando objetos. Si no tienes ningún arma, pídele el kit al Encargado (`DatosGame.Config.KitBasico`, fase 75).
 2. **Entrar al mapa**: el equipo y la mochila salen del Perfil y pasan a `Expedicion` (se arriesgan). Se guarda.
 3. **En el mapa**: F en un contenedor lo registra (abre el inventario con su cuadrícula; el botín se tira la primera vez y queda en `Contenedor.Contenido`). F en un objeto del suelo lo mete en la mochila si cabe. Arrastrar fuera de los paneles = tirarlo al suelo. Recargar gasta munición de la mochila. `Sis_Director` sube la dificultad con el tiempo.
 4. **Fin**: *Extraído* (5 s en `PuntoExtraccion`): equipo y mochila vuelven al Perfil. *Muerto*, *Abandonado* o *juego cerrado a mitad*: se pierde todo lo que llevabas.
@@ -208,7 +208,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `ConfigGame.Idioma = 1` (inglés) mientras no haya opción guardada.
 
 ## Fase 44 (15-dic-2026): limpieza
-- 28 recursos sin uso fuera del proyecto y 149 archivos (png/aac/wav/ttf) que ningún recurso usaba, borrados con git (recuperables del historial). Fuera el objeto `PausaTitulo`, `Temporal.Iter` y la variable de escena `Base_Hub.Mundo` (sin referencias). Script `fase44_limpieza.py`.
+- 28 recursos sin uso fuera del proyecto y 149 archivos (png/aac/wav/ttf) que ningún recurso usaba, borrados con git (recuperables del historial). Fuera el objeto `PausaTitulo`, `Temporal.Iter` y la variable de escena `Santuario.Mundo` (sin referencias). Script `fase44_limpieza.py`.
 
 ## Fase 45 (15-dic-2026): menú principal e intro (adaptado de Astraflare)
 - Intro: logo del estudio (16 fotogramas de Astraflare en `assets/intro/`, objeto `LogoEstudio` sobre `FondoIntro` negro en la capa `Layer`), espera y fundido; después la sintonía CRT de siempre. Solo la primera vez por sesión (`Menus.Estado.Intro.LogoMostrado`). Cualquier tecla/clic salta todo.
@@ -242,7 +242,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 ## Fase 50 (19-dic-2026, S5): pestañas del almacén, Taller y reparación de pago (ADR-031/033)
 - Alijo: pestañas **Todo + una por categoría** sobre la cuadrícula (con el contador `usado/cupo`). Tocar una resalta esa categoría (las demás se atenúan; el contenido y los cupos no cambian). `Config.Almacen.Desbloqueo` abre cada pestaña con su módulo (Armas ← Armería 1, Munición ← Depósito de munición 1, Medicina ← Depósito médico 1; Materiales y General siempre). Cerrada: aviso "Requiere: …". `lsInv` v14 (`catAbierta`).
-- Taller: módulo `Taller` (nivel 1: 250 + 2 Componentes) y `Mesas.Taller` (`Requiere`, `Reparar`). Sin el módulo la mesa sale bloqueada con el motivo. Munición 9 mm y Chaleco ligero pasan del Fabricador al Taller. Instancia `MesaTrabajo` Id `Taller` en Base_Hub (x 432, y 432 provisional).
+- Taller: módulo `Taller` (nivel 1: 250 + 2 Componentes) y `Mesas.Taller` (`Requiere`, `Reparar`). Sin el módulo la mesa sale bloqueada con el motivo. Munición 9 mm y Chaleco ligero pasan del Fabricador al Taller. Instancia `MesaTrabajo` Id `Taller` en Santuario (x 432, y 432 provisional).
 - Reparación de pago (D7): la lista del Taller añade una fila por chaleco dañado (equipado, mochila o alijo); precio `ceil(puntos que faltan × Config.Reparacion.CreditosPorPunto)` (0,3). Se quita la reparación automática y gratis de `salud.js` (cambio de balance). `lsComercio` v5.
 - No hecho: `Recetas.Categoria` y pestañas dentro de las mesas, estación Laboratorio, material en la reparación. Script `Herramientas/fases/fase50_almacen_taller.py`. Sin probar en GDevelop (`Docs/12`).
 
@@ -257,7 +257,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `Herramientas/indice_mapas.py` escribe `DatosGame.Mapas.<Id>.Ficha` {Enemigos, Zonas, Cajas, Extracciones, Portales, Firma} desde las instancias de la escena. `val/mapa.py` recalcula la firma y falla si no coincide: **tras editar un mapa en GDevelop, cerrar el editor y ejecutar el script**.
 - A mano: `Mapas.<Id>.Peligro` (1-3) y `Textos.Expediciones.Mapas.<Id>.{Nombre,Descripcion}` (+ inglés).
 - `lsExpediciones` v1 (Sis_Objetos, tras `lsModulos`; el Santuario no incluye Sis_Expedicion, donde vive `lsMapa`): `filas()` y `partirA`. F junto a `TV_MapaSelector` abre el panel de lista (`menu.tipo = expediciones`); **Partir** cierra el panel y hace la transición de siempre (la lanza Sis_Comercio).
-- El grupo antiguo «Selector Mapas System» de Base_Hub queda **desactivado** (`disabled`), no borrado.
+- El grupo antiguo «Selector Mapas System» de Santuario queda **desactivado** (`disabled`), no borrado.
 - No hecho: imagen del mapa, ficha a la derecha, botón «Preparar equipo», misiones activas del mapa (S7).
 
 ## Fase 53 (19-dic-2026, S2): rodar, combate y capa temporal (ADR-035)
@@ -272,7 +272,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - No hecho: panel de estadísticas y pestañas dentro del panel.
 
 ## Fase 55 (19-dic-2026): Santuario según el boceto
-- `Herramientas/santuario.py` (generador, con vista previa: `python3 Herramientas/santuario.py "TX Tileset Grass.png" Tilemaps.png vista.png`; resultado en `Docs/santuario_vista_fase55.png`) + `fases/fase55_santuario.py`. Base_Hub pasa de 40x28 a **48x48** tiles; solo cambia el mapa y la posición de lo existente (sin objetos nuevos ni borrados).
+- `Herramientas/santuario.py` (generador, con vista previa: `python3 Herramientas/santuario.py "TX Tileset Grass.png" Tilemaps.png vista.png`; resultado en `Docs/santuario_vista_fase55.png`) + `fases/fase55_santuario.py`. Santuario pasa de 40x28 a **48x48** tiles; solo cambia el mapa y la posición de lo existente (sin objetos nuevos ni borrados).
 - Lectura del boceto: recinto oval; **cinco salas redondas** alrededor de un vestíbulo (arriba-centro Expediciones: tele + Encargado; arriba-izq Almacén: cajas del alijo; arriba-der Comercio: Chatarrero y Armero; medio-izq Taller: Fabricador, Taller, Mecánico; medio-der Ingeniería: Ingeniero); pasillo central al sur; **plaza** grande (el jugador aparece aquí); muros que separan vestíbulo y plaza; entrada oeste con escalera (solo adorno, sin destino) y vegetación/rocas abajo a la derecha.
 - El reparto de salas es una interpretación: se cambia en `santuario.py` (SALAS, VENDEDORES, MESAS, CAJAS, TV) y se reaplica (ADR-021: rehacer pierde retoques a mano).
 
@@ -430,7 +430,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 ## Fase 78: última posición en el Santuario (bloque I)
 
-- `Perfil.Posicion {X, Y, Guardada}`. Base_Hub copia la posición al moverte (ya lo hacía) y marca `Guardada = 1` y `Guardado.PosSucia = 1`.
+- `Perfil.Posicion {X, Y, Guardada}`. Santuario copia la posición al moverte (ya lo hacía) y marca `Guardada = 1` y `Guardado.PosSucia = 1`.
 - Al empezar el Santuario (después de la carga, mismo fotograma) el grupo «Posicion del Santuario» pone al Player en `Perfil.Posicion` si `Guardada = 1`; si colisiona con `Colisiones` o `Solidos` vuelve a 832,1152 (el punto de la escena). Antes la posición se guardaba pero nunca se aplicaba.
 - Guarda parado, solo si la posición cambió y como mucho cada 10 s (temporizador de escena `PosGuardado`, `Guardado.PedirPosicion`).
 - Salir a una expedición pone `Guardada = 0`: al volver apareces en el punto normal, no donde cogiste la tele. Carga tolerante: sin `Guardada` = 0 (evita aplicar el 400,400 por defecto, que puede caer en un muro).
@@ -458,7 +458,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Pendiente (no hecho): los enemigos y la muerte del jugador siguen fijando su animación con eventos literales; migrarlos es llamar a `lsAnim.aplicar`. Sin probar en GDevelop: tabla fase 81 de `Docs/12`.
 
 ## Fase 82: orden y limpieza
-- Base_Hub: el comentario `[TEXTOS]` y su evento suelto van en el grupo «Textos estaticos del Hub». `Escena_Mapa`: el evento vacío de `Debug.Activo` se borró y el diagnóstico va en el grupo «Diagnostico del mapa».
+- Santuario: el comentario `[TEXTOS]` y su evento suelto van en el grupo «Textos estaticos del Hub». `Escena_Mapa`: el evento vacío de `Debug.Activo` se borró y el diagnóstico va en el grupo «Diagnostico del mapa».
 - Bug arreglado: `EnemySpawner` `Patio_B` de Mapa_Gasolinera estaba sobre una pared (1585,882 → 1600,864); `val/mapa.py` ya da 0 errores. Ficha de mapas regenerada.
 - Carpetas de objetos «Santuario», «Extraccion» e «Inventario» dentro de «Assets».
 - No hecho: renombrar objetos (riesgo alto: JSON, cadenas JS, `getObjects`; regla 4 de CLAUDE.md), limpieza amplia de recursos, bloque D. Animaciones de enemigos y muerte siguen literales.
@@ -489,3 +489,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Corrección de lectura de la fase 86: lo duplicado eran las **opciones del NPC** («Comprar» = ver lo que vende, «Vender» = vender objetos de la mochila), que abrían la misma tienda. Ahora `Config.NPC.Opciones.Comerciar {Accion: tienda}` y los vendedores (Armero, Chatarrero, Mecánico) la usan en lugar de las dos. Texto: `Textos.NPC.Opciones/Ayudas.Comerciar` (es/en).
 - Las casillas de la tienda vuelven a ser dos, como en la fase 83 (**Comprar** y **Vender**, 5x3 cada una, `U.trato {compra, venta}`), conservando de la 86 las pestañas de categoría y el valor visible (-pagas rojo / +cobras verde). Un solo botón «Hacer trato». Textos `ZonaCompra`/`ZonaVenta`; se retira `ZonaTrato`.
 - Script: `Herramientas/fases/fase87_comerciar.py`. Sin probar en GDevelop (Docs/12, tablas 86-87).
+
+## Fase 88: Santuario, fragmentos de orbes, casillas amplias
+- **Bug (Salir en los NPC):** `cerrar()` se llamaba en mitad del fotograma y el código seguía hasta la parte de dibujo, que recreaba textos y el dibujo que nadie borraba (`U.abierto` ya era falso). Ahora el botón hace `return` tras cerrar. `sim.js` comprueba que no queda ningún `UI_Inv_Texto`.
+- **Casillas Comprar/Vender:** 6 columnas y de 3 a 6 filas según el espacio libre bajo el panel del vendedor (antes 5x3 fijas); separación 8 px.
+- **Escena `Base_Hub` → `Santuario`** (nombre, `mangledName`, `associatedLayout` de los externos, comparaciones con `EscenaBase`, bloque JS que lo fija, `itemName` del editor). Los scripts antiguos de `Herramientas/fases/` que dicen `Base_Hub` solo valen para JSON viejos; los de ahora usan `Santuario`. `UI_Hub_*` y `Textos.Hub` no cambian.
+- **Fragmentos de orbes** (`Items.FragmentoOrbe`, `Tipo: "moneda"`, `Valor` 5, pila 500): se llevan en la mochila durante la expedición; al **extraer** pasan solos a `Perfil.Creditos` (`Valor` × cantidad) y salen en el resumen (`Textos.Resumen.Fragmentos`, `Resultado.Fragmentos`, `lsExpediciones` v4). Morir o abandonar los pierde con el resto del botín. Botín en `Contenedor_Basico`, `Contenedor_Rico`, `Enemigo_Comun`, `Enemigo_Fuerte`, jefes (cantidades y pesos míos, sin balancear). `Config.Peso.PorTipo.moneda` 0,01 y `ColorTipo.moneda`. Un objeto nuevo de moneda = `Tipo: "moneda"` + `Valor`.
+- No hecho: pagar en tiendas con fragmentos sueltos del Santuario (se cobran solo al extraer); icono propio.
+- Script: `Herramientas/fases/fase88_santuario_fragmentos.py`. Sin probar en GDevelop (Docs/12).

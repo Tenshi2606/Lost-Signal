@@ -17,7 +17,7 @@ Leyenda: **[H]** hecho comprobado en el JSON · **[Hip]** hipótesis · **[NV]**
 | Escena | Objetos propios | Instancias | Eventos propios | Capas | Externos incluidos (orden) |
 |---|---|---|---|---|---|
 | `Menu_Principal` | 8 | 1 | 9 | base, Layer | Sis_Input → Sis_Config_AudioVideo → Sis_Menu_Principal (→ Sis_Menu_Comun) → Sis_Escena_Transicion |
-| `Base_Hub` | 34 | 16 | 64 | base, Lighting, Interfaz, Pausa, Controles | Sis_Input → Sis_Jugador → Sis_EstadosGame (→ Sis_Menu_Comun) → Sis_Escena_Transicion → Sis_UI_HUD (→ Sis_Config_AudioVideo) → Sis_Hub (→ Perks_Hub_Tienda) → Sis_Mundo_Comun → Sis_Guardado_Carga → (selector de mapas en escena) → Sis_Guardado |
+| `Santuario` | 34 | 16 | 64 | base, Lighting, Interfaz, Pausa, Controles | Sis_Input → Sis_Jugador → Sis_EstadosGame (→ Sis_Menu_Comun) → Sis_Escena_Transicion → Sis_UI_HUD (→ Sis_Config_AudioVideo) → Sis_Hub (→ Perks_Hub_Tienda) → Sis_Mundo_Comun → Sis_Guardado_Carga → (selector de mapas en escena) → Sis_Guardado |
 | `Mapa_CentroComercial` | 30 | 88 | 40 | igual que Hub | Sis_Input → (carga plantilla de mapa JS, resets) → Sis_Jugador → Sis_EstadosGame → Sis_Escena_Transicion → Sis_UI_HUD → Sis_Mapa (→ Perks_Mapa_Efectos, Perks_Mapa_Altares) → Sis_Mundo_Comun → debug → Sis_Guardado |
 
 - 71 objetos **globales** (jugador, arma, bala, enemigos, UI comunes) + objetos de escena **[H]**.
@@ -57,7 +57,7 @@ Variables de objeto clave **[H]**:
 - **Sis_EstadosGame** [H implementado]: máquina de estados de flujo (`Jugando/Pausa/Muerte`) por solicitudes (`EstadosGame.Flujo.Solicitud`) + menú de pausa generado por datos (`Menus.Data.Pausa`).
 - **Sis_Menu_Comun / Sis_Menu_Principal** [H implementado]: menús generados desde `Menus.Data.*`, popup Sí/No único, intro, 3 ranuras (`Partida0..2`), borrar partida.
 - **Sis_Config_AudioVideo** [H implementado]: sliders/toggle, persistencia en almacenamiento `ConfigGlobal`.
-- **Sis_Guardado_Carga + Sis_Guardado** [H implementado, comportamiento NV]: el perfil se serializa entero (`ToJSON(Perfil)`) en la clave `Perfil` del grupo de almacenamiento del slot. Carga solo en `Base_Hub` con clasificación Nuevo/Dañado/Downgrade/Cargado/Migrado, migración del formato antiguo por claves y copia de seguridad `Perfil_Backup_*`. Guardado por banderas (`Guardado.PedirX = 1`).
+- **Sis_Guardado_Carga + Sis_Guardado** [H implementado, comportamiento NV]: el perfil se serializa entero (`ToJSON(Perfil)`) en la clave `Perfil` del grupo de almacenamiento del slot. Carga solo en `Santuario` con clasificación Nuevo/Dañado/Downgrade/Cargado/Migrado, migración del formato antiguo por claves y copia de seguridad `Perfil_Backup_*`. Guardado por banderas (`Guardado.PedirX = 1`).
 - **Motor de interacción (prompts)** en `Sis_UI_HUD` [H implementado]: JS que guarda en `runtimeScene.lsInteraccion` un árbitro; los "proveedores" (obstáculos, items, compra de armas, tragaperras, altares) proponen `(tipo, distancia, texto)` y gana mayor prioridad/menor distancia. Config en `DatosGame.Interaccion.Tipos`.
 
 ### Jugador
@@ -84,7 +84,7 @@ Variables de objeto clave **[H]**:
 
 ### Hub / meta
 - **Sis_Hub** [H]: NPC con diálogos (`UI.NPCs`), ciclo día/noche con reloj guardado, tienda de perks (`Perks_Hub_Tienda`, cuesta Señal).
-- **Selector de mapas** (eventos de escena de `Base_Hub`) [H]: `Hub.Mapas[]` (Centro Comercial desbloqueado; "Error 404" bloqueado y sin escena).
+- **Selector de mapas** (eventos de escena de `Santuario`) [H]: `Hub.Mapas[]` (Centro Comercial desbloqueado; "Error 404" bloqueado y sin escena).
 - **Perks** [H implementado, JS 10 K "Script Cerebro"]: 7 perks con 3 niveles, desbloqueo en Hub con Señal, compra/mejora en altares del mapa con puntos, efectos aplicados a stats del jugador y de las armas.
 
 ### Depuración
@@ -115,4 +115,4 @@ Usan APIs `gdjs` de lectura/escritura de variables (`getVariables().get()`, `get
 - Almacenamiento GDevelop por grupos (acciones internas `EcrireFichierTxt/Exp`, `ReadStringFromStorage`, `GroupExists`, `DeleteFichier`) **[H]**. No se usa la extensión Save State **[H]**.
 - Grupo `ConfigGlobal`: audio/vídeo. Grupo `Partida<N>`: `Perfil` (JSON), `Meta/Existe`, `Meta/Nombre`, backups.
 - Qué se guarda: perks desbloqueados, posición en el Hub, Señal, coste de perk, reloj. **No** se guarda nada de la run del mapa (no hay inventario persistente de objetos) **[H]**.
-- Si se entra al juego sin pasar por `Base_Hub`, `CargaHecha` queda en 0 y se descartan los guardados **[H]** (en el flujo normal siempre se pasa por el Hub **[Hip]**).
+- Si se entra al juego sin pasar por `Santuario`, `CargaHecha` queda en 0 y se descartan los guardados **[H]** (en el flujo normal siempre se pasa por el Hub **[Hip]**).
