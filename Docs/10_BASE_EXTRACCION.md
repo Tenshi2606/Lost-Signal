@@ -441,3 +441,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Causa (hecho comprobado en los eventos): el fundido de `SonidoButtons`/`VideoButtons` empieza en `Click.Destino`, pero sliders, interruptores y textos solo se ponían con `MenuMostrado` (tras `Wait 0.3`), así que 0,3 s se veían los valores del editor. [Hipótesis: era lo que se veía; no verificable sin motor.]
 - Arreglo: en `Sis_Config_AudioVideo`, un evento (Once) por panel con condición `Click.Destino = "SonidoOpciones" / "GeneralOpciones"` copia `ConfigGame` a sliders, interruptores y textos en ese mismo fotograma. Los eventos «Inicializar … al abrir» antiguos se dejan (ponen lo mismo).
 - Sin probar en GDevelop: tabla fase 79 de `Docs/12`.
+
+## Fase 80: instalaciones visibles por módulo (bloque H)
+
+- `DatosGame.Modulos.<Id>.Niveles[n].Instalaciones [{Id, Animacion, X, Y, Escala, Color, Sustituye[]}]`. Objeto `Instalacion` (Sprite, carpeta «Santuario») con una animación por módulo (+ `Generica`), hoy placeholder (key.png tintado y ×2); el sprite definitivo es cambiar la imagen de esa animación.
+- `lsModulos.instalaciones()` = las de los niveles 1..n menos las sustituidas (`Sustituye`); `sincroniza(scene)` borra y recrea todas las instancias solo si cambia el nivel de algún módulo (firma), así que nunca hay duplicados y se reconstruyen al cargar. Lo llama Sis_Comercio (solo Santuario).
+- Las posiciones son provisionales (dentro de cada sala del boceto, sin comprobar contra el mapa): ajustar `X/Y` en los datos tras verlas. No son sólidas ni interactivas.
+- Sin probar en GDevelop: tabla fase 80 de `Docs/12`.

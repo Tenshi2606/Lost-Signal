@@ -438,3 +438,16 @@ Nada de esto se ha visto aún en el motor.
 | 3 | Repetir 1 y 2 varias veces yendo y viniendo | Siempre igual, sin parpadeo |
 | 4 | Mover un slider, pulsar Atrás y volver a entrar | Conserva el valor |
 | 5 | Cambiar de idioma y abrir Sonido | Los textos salen en el idioma elegido |
+
+## Fase 80: instalaciones por módulo
+Nada de esto se ha visto aún en el motor.
+
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Perfil nuevo, entrar al Santuario | No hay instalaciones |
+| 2 | Comprar Almacén nivel 1 en el Ingeniero | Aparece una estantería (cuadro tintado) en la sala del almacén, sin recargar |
+| 3 | Comprar el nivel 2 | Aparece la segunda; la primera sigue |
+| 4 | Reactor nivel 1 y luego 2 | La instalación del nivel 1 se sustituye por la del 2 |
+| 5 | Cerrar y reabrir el juego | Las instalaciones están donde tocan, sin duplicar |
+| 6 | Entrar y salir de una expedición | Siguen igual |
+| 7 | Mirar las posiciones | Dentro de cada sala, sin tapar vendedores ni muros (si no, ajustar X/Y) |

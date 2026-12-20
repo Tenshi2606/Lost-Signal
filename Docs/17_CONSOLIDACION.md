@@ -55,6 +55,7 @@ Base revisada: `main` en e1a2d82 (fase 68). Leyenda: **[H]** hecho comprobado en
 - Propuesta: un único evento «Sincronizar controles con ConfigGame» justo después de cargar la config (inicio de escena) y al pedir abrir el panel (`Click.Destino`), que pone sliders, toggles y textos; el «Inicializar al abrir» se quita. [NV] Hay que verlo en el motor (orden real de fotogramas).
 
 ### H — Instalaciones visibles por módulo
+- **Hecho (fase 80):** `Niveles[n].Instalaciones`, objeto `Instalacion`, `lsModulos.sincroniza`. Ver `Docs/10` fase 80.
 - [H] `DatosGame.Modulos` (7, niveles con coste, requisitos, efectos) y `Perfil.Santuario.Modulos.<Id>.Nivel`. En Base_Hub solo hay una `MesaTrabajo` fija; nada aparece al comprar.
 - Propuesta: `Niveles[n].Instalaciones [{Objeto, Animacion, X, Y, Id}]` en datos; al iniciar el Santuario (y al comprar) se crean las del nivel actual (y las de niveles anteriores que no estén en `Sustituye`). Objeto nuevo `Instalacion` con placeholders. Se derivan siempre del nivel guardado: sin estado propio, sin duplicados (se borran y recrean). La `MesaTrabajo` actual se queda siempre (fabricación básica); Taller 1/2 añade estaciones visibles.
 - **Aprobado:** se reconstruyen siempre desde `Perfil.Santuario.Modulos` (borrar las instalaciones y crear las que tocan), así no se duplican al entrar y salir. Posición, animación, escala y `Sustituye` (qué instalación de un nivel anterior quita) por datos.

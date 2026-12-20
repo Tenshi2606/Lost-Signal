@@ -15113,11 +15113,421 @@
           ]
         }
       ]
+    },
+    {
+      "adaptCollisionMaskAutomatically": true,
+      "assetStoreId": "",
+      "name": "Instalacion",
+      "persistentUuid": "901671f3-7fec-49c9-842d-4a1d48465189",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [
+        {
+          "name": "Tween",
+          "type": "Tween::TweenBehavior"
+        }
+      ],
+      "animations": [
+        {
+          "name": "Generica",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "key.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 8,
+                    "y": 8
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 1,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 15
+                      },
+                      {
+                        "x": 1,
+                        "y": 15
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Almacen",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "key.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 8,
+                    "y": 8
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 1,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 15
+                      },
+                      {
+                        "x": 1,
+                        "y": 15
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Armeria",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "key.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 8,
+                    "y": 8
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 1,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 15
+                      },
+                      {
+                        "x": 1,
+                        "y": 15
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DepMunicion",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "key.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 8,
+                    "y": 8
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 1,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 15
+                      },
+                      {
+                        "x": 1,
+                        "y": 15
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "DepMedico",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "key.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 8,
+                    "y": 8
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 1,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 15
+                      },
+                      {
+                        "x": 1,
+                        "y": 15
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Reactor",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "key.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 8,
+                    "y": 8
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 1,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 15
+                      },
+                      {
+                        "x": 1,
+                        "y": 15
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Comunicaciones",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "key.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 8,
+                    "y": 8
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 1,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 15
+                      },
+                      {
+                        "x": 1,
+                        "y": 15
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Taller",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "key.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 8,
+                    "y": 8
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 1,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 1
+                      },
+                      {
+                        "x": 15,
+                        "y": 15
+                      },
+                      {
+                        "x": 1,
+                        "y": 15
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "objectsFolderStructure": {
     "folderName": "__ROOT",
     "children": [
+      {
+        "folderName": "Santuario",
+        "children": [
+          {
+            "objectName": "Instalacion"
+          }
+        ]
+      },
       {
         "folderName": "Assets",
         "children": [
@@ -31289,6 +31699,64 @@
                             }
                           ],
                           "persistentUuid": "dbd7f871-be34-40e7-9820-58793fbf965a"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Estanteria1",
+                                  "persistentUuid": "d13018da-89d0-40a9-b935-1d8041155ca6"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "Almacen",
+                                  "persistentUuid": "fa4be037-e3a1-43d0-b25b-40667f1256b5"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 590,
+                                  "persistentUuid": "38dd17c0-0f12-40c4-9341-42bd1eef19eb"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 460,
+                                  "persistentUuid": "17d447d0-f2b6-4c58-ad0d-5b20818b9c13"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "b60e98ce-2c88-4156-b41b-e5b208bf796a"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "180;140;90",
+                                  "persistentUuid": "442b28f8-2004-421a-9818-f5fc98a0318c"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "fc6ae722-d4cf-47a1-9508-d4176aa8ef22"
+                                }
+                              ],
+                              "persistentUuid": "703ef38b-72a9-4180-910d-f6d6f7c11083"
+                            }
+                          ],
+                          "persistentUuid": "973a0a04-f309-461c-9c69-bc75449e3adb"
                         }
                       ],
                       "persistentUuid": "f5e28f54-9001-4afe-b794-9c9f9566cbcd"
@@ -31350,6 +31818,64 @@
                             }
                           ],
                           "persistentUuid": "b1a9964a-ca3b-4096-aa36-c48832cd4b2c"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Estanteria2",
+                                  "persistentUuid": "9452e54b-9f0a-4532-87cc-974563d82ac7"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "Almacen",
+                                  "persistentUuid": "85a0ac9b-54e0-4958-b8fd-e3d8df605167"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 500,
+                                  "persistentUuid": "55045622-8f5d-416e-b90d-6a56cc2103e4"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 470,
+                                  "persistentUuid": "701faec3-b2cd-4116-a2fd-bd8ee34e3a18"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "094ed58b-fd1c-4482-9155-c750625db25d"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "200;160;100",
+                                  "persistentUuid": "0549dd74-9e0c-4309-8e9f-8fdb592d0023"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "43100d4d-6b28-4496-a8f1-b184559f542d"
+                                }
+                              ],
+                              "persistentUuid": "0648aa40-8533-4114-932c-0ccedbc4f567"
+                            }
+                          ],
+                          "persistentUuid": "e93c6917-fe66-4745-bc25-d883e6e9591b"
                         }
                       ],
                       "persistentUuid": "62b7299f-2bf5-4c59-b496-02eb55a2d524"
@@ -31447,6 +31973,64 @@
                             }
                           ],
                           "persistentUuid": "ccc37acd-e17c-4537-a663-4fdcfbd73ee3"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Rack1",
+                                  "persistentUuid": "70b66bff-50b5-442b-a8c9-117fb0cc0f2a"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "Armeria",
+                                  "persistentUuid": "c9dbf0cf-04d0-40b7-95b9-b09b644b1f27"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 1136,
+                                  "persistentUuid": "d9ce5c0a-1f34-429c-9183-ca4739a3306b"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 500,
+                                  "persistentUuid": "9e577e4b-8c21-4e1d-bf35-0335eeed7aaa"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "c941bec1-7454-4bfb-b9fe-459184d3d262"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "160;160;170",
+                                  "persistentUuid": "7c54a45e-a7c3-4095-85a6-1fb9136827f6"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "9b6aabb9-4068-4dc7-9c58-7bd6fe1705b8"
+                                }
+                              ],
+                              "persistentUuid": "dba06cbe-cd59-40c4-a9b9-1f5a1da34264"
+                            }
+                          ],
+                          "persistentUuid": "3a18ba4b-d6ac-4c18-b830-06b1c61fb613"
                         }
                       ],
                       "persistentUuid": "cbf297d2-6f1c-41c1-8824-4095794c3906"
@@ -31510,6 +32094,64 @@
                           "folded": true,
                           "children": [],
                           "persistentUuid": "b7620aa1-6af2-4927-b6c0-7283dd66a002"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Rack2",
+                                  "persistentUuid": "42b83dc6-093d-4cff-9909-ae61704a240c"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "Armeria",
+                                  "persistentUuid": "b6526f3c-52ce-40b2-ac2d-001b14f6d2fd"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 1176,
+                                  "persistentUuid": "914905c2-abda-43b8-8d0f-c9254b89768a"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 500,
+                                  "persistentUuid": "6506d2c6-c4de-4034-9041-67f1d70518b3"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "e4d271ec-df13-46b8-9fb5-fb3062c5847b"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "190;190;200",
+                                  "persistentUuid": "43a6b593-30ca-4893-bd77-cfb002a26d31"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "4bc6d848-5c5e-401b-a553-44eed757ff96"
+                                }
+                              ],
+                              "persistentUuid": "0da32d73-a5f5-4e2e-87e8-072923efd403"
+                            }
+                          ],
+                          "persistentUuid": "9fc30f1a-c481-414f-b7cd-d75e868b956b"
                         }
                       ],
                       "persistentUuid": "e170fd46-3ed9-4956-8808-d17ceb01e205"
@@ -31607,6 +32249,64 @@
                           "folded": true,
                           "children": [],
                           "persistentUuid": "9e8c9e8a-b6a5-4be5-8832-46abe6ff0801"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Municion1",
+                                  "persistentUuid": "644c8a27-e767-44d0-8b9c-b6a57e4b6a01"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "DepMunicion",
+                                  "persistentUuid": "86a2babe-19b9-4271-b3c4-07bfac4ccc39"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 560,
+                                  "persistentUuid": "9fa545f3-d565-4a30-a40a-4d256aac471f"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 700,
+                                  "persistentUuid": "eb2d8a28-f50f-42af-9af6-f09a1a6f2b27"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "c989039b-f307-4549-b3aa-85660fa44a1e"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "200;170;60",
+                                  "persistentUuid": "69aa1d69-8d70-47cb-b9bc-0fbd8b5ce942"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "d7dd835e-822c-49a7-85d8-57ff0c734898"
+                                }
+                              ],
+                              "persistentUuid": "b94fb083-2c5f-47fc-a489-5e9911be46c1"
+                            }
+                          ],
+                          "persistentUuid": "f87f05e7-b03f-4a24-b0c0-46a456db2172"
                         }
                       ],
                       "persistentUuid": "3a4ea087-db48-489e-80e1-a9225bb8e29f"
@@ -31670,6 +32370,64 @@
                           "folded": true,
                           "children": [],
                           "persistentUuid": "ef5cc72c-5489-4dc8-ab64-3d57f9efd68e"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Municion2",
+                                  "persistentUuid": "bed9a0ab-22f2-4d02-bb1e-14d7e4cfe928"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "DepMunicion",
+                                  "persistentUuid": "93ff5604-8320-4359-b5e0-0ed770a1f68a"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 590,
+                                  "persistentUuid": "bd7c9658-4996-4eac-bdbb-aa9f34442a8b"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 740,
+                                  "persistentUuid": "2b60b999-8f1a-45c6-9e68-f65687f873d5"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "fc3e100a-e6cb-40a1-b0fc-34aa189ce88b"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "230;200;70",
+                                  "persistentUuid": "c2f47f7c-e280-4cb4-a2ce-92606a346fb8"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "059a6ed0-182d-442a-9b6d-1f4b3d07641a"
+                                }
+                              ],
+                              "persistentUuid": "1e905a56-efdc-4706-88e7-d087a907be79"
+                            }
+                          ],
+                          "persistentUuid": "118eaa3e-7a82-438c-9f82-e574545943e6"
                         }
                       ],
                       "persistentUuid": "67e51b2d-d3bf-4f35-98db-bd276d79e690"
@@ -31767,6 +32525,64 @@
                           "folded": true,
                           "children": [],
                           "persistentUuid": "ae1e3c95-0416-4512-ab11-fec5a4785120"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Medico1",
+                                  "persistentUuid": "97e5bf12-e56c-4255-a9c6-35702d6e5295"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "DepMedico",
+                                  "persistentUuid": "284c1e7e-91de-4b67-990f-fe9542238455"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 480,
+                                  "persistentUuid": "999a4ef6-8f8b-4bfc-a298-ab55d54dc0db"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 690,
+                                  "persistentUuid": "9264de62-0690-47dc-81bc-790096f595a0"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "a62e3d4f-d9ba-48d6-b012-ff64da44bf41"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "220;90;90",
+                                  "persistentUuid": "1d88207c-bcd7-4550-87a5-58e3386dbdb8"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "385e475c-73db-4a8a-b384-86920bf9d584"
+                                }
+                              ],
+                              "persistentUuid": "6ee3ddee-78b3-4d9d-90ed-d9cd1771d290"
+                            }
+                          ],
+                          "persistentUuid": "a05108d6-e330-43f8-90cb-9ae1f6d2c442"
                         }
                       ],
                       "persistentUuid": "d0c618d0-d76c-4ae3-b52f-a68a7b5795e8"
@@ -31830,6 +32646,64 @@
                           "folded": true,
                           "children": [],
                           "persistentUuid": "4a142e3e-a7bc-4eb5-8ad3-a08f5b508387"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Medico2",
+                                  "persistentUuid": "bd4e582c-2c7c-4104-8f56-0526e5bc095e"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "DepMedico",
+                                  "persistentUuid": "2da0cce1-2ec8-4d38-be3c-68ca257feb13"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 500,
+                                  "persistentUuid": "0226bc37-7650-4660-8f50-47dad6e7be5f"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 650,
+                                  "persistentUuid": "81b37b0c-df44-4feb-bc78-31b9aa3ca952"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "e1d8a127-69c1-40c7-8a40-3c92bdc20015"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "240;120;120",
+                                  "persistentUuid": "a8c80a4a-31ea-4ecf-a684-71b0ea8f2d49"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "911753ca-e4db-4077-b8a5-ceac1427ed98"
+                                }
+                              ],
+                              "persistentUuid": "79c712d8-13d4-4c7e-8c21-c3a792518c1e"
+                            }
+                          ],
+                          "persistentUuid": "256486f0-3bc0-4a93-a910-7ce28e9d66fb"
                         }
                       ],
                       "persistentUuid": "5cf0c58a-c799-4739-adbf-dcdc8cc5ce84"
@@ -31949,6 +32823,64 @@
                           "folded": true,
                           "children": [],
                           "persistentUuid": "119468ea-a7c6-49cb-ac04-59d68e2d187d"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Reactor1",
+                                  "persistentUuid": "f6f7051b-b202-40be-beb4-7abbb093fb2d"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "Reactor",
+                                  "persistentUuid": "4bbd9a91-384b-41d5-8bcc-901a32f74b4a"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 1180,
+                                  "persistentUuid": "4d0551b0-6d6e-47e1-bfc2-236687c92404"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 740,
+                                  "persistentUuid": "1d7922e0-d8e8-4b57-b2ba-0b5a3bfa66c0"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "b4cedafe-cc53-4fe7-af07-6a8cddfffac3"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "90;200;220",
+                                  "persistentUuid": "1b99aead-166c-48f2-83d9-57ee702b4cf2"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "66d9b975-fbdf-4c13-a08e-37933bea4e08"
+                                }
+                              ],
+                              "persistentUuid": "13e9203a-4663-442c-b7ff-60e552520a33"
+                            }
+                          ],
+                          "persistentUuid": "d4501a0e-87eb-447f-b314-c813c15dcdd9"
                         }
                       ],
                       "persistentUuid": "203d022d-db74-48d3-a0f2-115dc3876995"
@@ -32034,6 +32966,70 @@
                           "folded": true,
                           "children": [],
                           "persistentUuid": "8eabe05c-d625-4fe9-9833-75eba49b5cd4"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Reactor2",
+                                  "persistentUuid": "671c88bf-454d-4945-942f-72892e91308a"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "Reactor",
+                                  "persistentUuid": "c0d50e8a-8e04-4b0a-81df-b5dd3411f057"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 1180,
+                                  "persistentUuid": "214e8d4a-3fc7-485b-bf6d-8bd89fd53d6f"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 780,
+                                  "persistentUuid": "086f6396-9e4e-4da8-9c42-7417ae1f5390"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 3,
+                                  "persistentUuid": "e9f8c2f0-1c70-4585-940c-3b446015a33b"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "70;220;240",
+                                  "persistentUuid": "beca2683-9de6-4584-b39f-66135cd26108"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "type": "string",
+                                      "value": "Reactor1",
+                                      "persistentUuid": "05bf2766-2a3c-4828-9e2c-c9dfa43757da"
+                                    }
+                                  ],
+                                  "persistentUuid": "ad69fc06-6eb7-40af-8ffb-9105f871b5b3"
+                                }
+                              ],
+                              "persistentUuid": "167197c9-3d7e-4b6c-a717-52a706ce57b0"
+                            }
+                          ],
+                          "persistentUuid": "f58c9c09-34c2-49c7-84c2-532fc858eb55"
                         }
                       ],
                       "persistentUuid": "1e4a0a43-3c44-49fc-bc79-191d6d064b30"
@@ -32119,6 +33115,64 @@
                           "folded": true,
                           "children": [],
                           "persistentUuid": "2bcd5ef7-d15a-4b31-84cc-c6a0560ac724"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Reactor3",
+                                  "persistentUuid": "435f0128-2d88-454a-991d-74352eda42a6"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "Reactor",
+                                  "persistentUuid": "ea4c288b-24fb-4135-b552-be1bc238aae1"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 1120,
+                                  "persistentUuid": "8db264ef-d856-4c1e-9cc3-a17b608bbb74"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 790,
+                                  "persistentUuid": "557b07f9-6789-4a6b-87a5-5a67b380862e"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 3,
+                                  "persistentUuid": "aac595fa-64e9-43fd-8de9-dbfc128432f7"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "120;240;255",
+                                  "persistentUuid": "c598a3e7-22e7-4cc2-bea7-eb77e9da73bb"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "afd1df63-39f3-4ab6-974c-43d17b60b4b8"
+                                }
+                              ],
+                              "persistentUuid": "bdd044c8-7254-4c81-b96c-ac71e598bb67"
+                            }
+                          ],
+                          "persistentUuid": "92bb5241-ee18-4a4c-b81d-e086434b4372"
                         }
                       ],
                       "persistentUuid": "f4b6c8fa-e7e8-45b1-ad04-c4128140a723"
@@ -32208,6 +33262,64 @@
                             }
                           ],
                           "persistentUuid": "5525611a-a345-4882-a610-d1607a011695"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Antena1",
+                                  "persistentUuid": "7f026543-cba4-44bd-9002-793e5619ee86"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "Comunicaciones",
+                                  "persistentUuid": "0c574717-4a35-4742-8ace-2635b0f2675d"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 1090,
+                                  "persistentUuid": "eea6cfbd-7217-45be-b5fc-a72bb7c3ee9d"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 740,
+                                  "persistentUuid": "95cd04da-8b92-4ad1-a097-26b78050ed31"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "d6e46d2c-7bd5-4e4c-9d8e-007f726c7be4"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "150;120;220",
+                                  "persistentUuid": "8ba252ea-46ec-4388-9ee7-2a60d4bd4507"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "964fb6d9-6d98-4033-af94-eacd4c3eb203"
+                                }
+                              ],
+                              "persistentUuid": "f934fdac-d974-48d5-874b-7e815a122617"
+                            }
+                          ],
+                          "persistentUuid": "398a7481-8be2-419a-88bf-9e9dd6440bc9"
                         }
                       ],
                       "persistentUuid": "33f794c2-1703-422b-b1fd-b1b2b1406ca3"
@@ -32269,6 +33381,64 @@
                             }
                           ],
                           "persistentUuid": "1e19776b-3fd3-430f-96a4-4e86b72de418"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Antena2",
+                                  "persistentUuid": "bc5ccc70-8c4a-4605-890f-8b0470e1b259"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "Comunicaciones",
+                                  "persistentUuid": "f800ca0e-725e-4365-9f6b-4be46c48da5b"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 1090,
+                                  "persistentUuid": "5be98bc7-c9c8-459e-b4ff-14f3005626ff"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 780,
+                                  "persistentUuid": "eeae1537-3230-48c7-8803-384c4ebbcd58"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "47898a8b-8305-4270-8b28-ba40d8a03ca4"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "170;140;240",
+                                  "persistentUuid": "563541ae-e5df-413a-bd60-3d2dbbe469ab"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "00016b79-b5fe-4907-a6dc-78029e6ccb44"
+                                }
+                              ],
+                              "persistentUuid": "92e6cddc-11cc-4b10-950c-fca9ee482884"
+                            }
+                          ],
+                          "persistentUuid": "09d09b7a-85aa-4c35-b44f-a64472a8e8a9"
                         }
                       ],
                       "persistentUuid": "6b503200-92fc-44d4-9501-f0d78092aa91"
@@ -32323,6 +33493,64 @@
                             }
                           ],
                           "persistentUuid": "09128915-eca3-4b7b-8648-66ec973469b5"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Antena3",
+                                  "persistentUuid": "88c93502-c4ec-4d48-bb36-9fd6ef4511dd"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "Comunicaciones",
+                                  "persistentUuid": "80282e5b-5eeb-447a-9f12-7f3dda393a90"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 1060,
+                                  "persistentUuid": "979e055b-af89-4063-8154-29531e438622"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 700,
+                                  "persistentUuid": "349d56fe-1886-4757-8b3d-446e571e2ed5"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "c0806382-6e01-42c1-97e5-42624d062d9b"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "190;160;255",
+                                  "persistentUuid": "36fb717b-db14-4fce-bfe8-cd76b7f5e9a3"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "10b80871-fc0f-47e9-828a-247d65080ccb"
+                                }
+                              ],
+                              "persistentUuid": "05ce7347-b5c7-4120-93e9-b1d2f10aef60"
+                            }
+                          ],
+                          "persistentUuid": "7c0562c8-ae2b-47ea-aff8-f634bb71ec11"
                         }
                       ],
                       "persistentUuid": "689c7c99-801d-42a3-ab90-c718c49b7032"
@@ -32405,6 +33633,64 @@
                           "folded": true,
                           "children": [],
                           "persistentUuid": "a1c7a59d-5e4e-430e-a965-f88544473a2c"
+                        },
+                        {
+                          "name": "Instalaciones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "Banco1",
+                                  "persistentUuid": "59d673c5-6947-4add-acb5-05f3d8b90936"
+                                },
+                                {
+                                  "name": "Animacion",
+                                  "type": "string",
+                                  "value": "Taller",
+                                  "persistentUuid": "3e8a76ed-68e3-45f3-8693-8c5f01c9cdc8"
+                                },
+                                {
+                                  "name": "X",
+                                  "type": "number",
+                                  "value": 600,
+                                  "persistentUuid": "e0719200-04e4-4bea-aa02-3bbfd911a544"
+                                },
+                                {
+                                  "name": "Y",
+                                  "type": "number",
+                                  "value": 400,
+                                  "persistentUuid": "6275aecd-4a09-46e3-91ec-bdc72c72d400"
+                                },
+                                {
+                                  "name": "Escala",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "b48655c4-12aa-4e94-8c44-4f9148909e16"
+                                },
+                                {
+                                  "name": "Color",
+                                  "type": "string",
+                                  "value": "230;140;60",
+                                  "persistentUuid": "bfa32511-5699-461e-9a42-244edff52e83"
+                                },
+                                {
+                                  "name": "Sustituye",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [],
+                                  "persistentUuid": "4aabf808-d731-4bba-b1f9-ab864fb89c84"
+                                }
+                              ],
+                              "persistentUuid": "b3d51a6a-e64e-44c1-b26b-918b5cd0b1b1"
+                            }
+                          ],
+                          "persistentUuid": "84fb827b-5cc5-46dd-b382-b280e58408d3"
                         }
                       ],
                       "persistentUuid": "d88a61c0-a6be-419d-97b9-51e10cb773b1"
@@ -69743,11 +71029,11 @@
                 "// Efectos (lista cerrada): AlijoFilas, Descuento, ExtraccionRapida, AlmacenCupo{Cat:n}, Stat{Atributo:{Suma|Mult}}. Se suman los de los niveles 1..nivel. lsProgreso es la fachada de las mejoras antiguas.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsModulos && game.lsModulos.version === 1) return;",
+                "  if (game.lsModulos && game.lsModulos.version === 2) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const D = function () { return G().get(\"DatosGame\"); };",
                 "  const Mo = game.lsModulos = {",
-                "    version: 1,",
+                "    version: 2,",
                 "    // shortcut: estructura (niveles, efectos, costes) cacheada; los textos se leen frescos. Si se editan los datos en juego, recargar la escena.",
                 "    est: function () { return Mo._est || (Mo._est = D().getChild(\"Modulos\").toJSObject() || {}); },",
                 "    def: function (id) { const m = D().getChild(\"Modulos\"); return m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
@@ -69766,6 +71052,25 @@
                 "    // la mejora antigua cuenta como puesta si un nivel instalado la sustituye",
                 "    sustituida: function (mejora) { const t = Mo.est(); return Object.keys(t).some(function (id) { const n = Mo.nivel(id); return t[id].Niveles.some(function (nv, i) { return i < n && (nv.Sustituye || []).indexOf(mejora) >= 0; }); }); },",
                 "    efectos: function () { const t = Mo.est(), r = []; Object.keys(t).forEach(function (id) { const n = Mo.nivel(id); for (let i = 0; i < n; i++) r.push(t[id].Niveles[i].Efectos || {}); }); return r; },",
+                "    // Instalaciones visibles (fase 80): las de los niveles 1..n de cada modulo, menos las que otra instalacion activa sustituye. Solo datos + Perfil.",
+                "    instalaciones: function () {",
+                "      const t = Mo.est(), r = [];",
+                "      Object.keys(t).forEach(function (id) { const n = Mo.nivel(id); for (let i = 0; i < n; i++) (t[id].Niveles[i].Instalaciones || []).forEach(function (x) { r.push(x); }); });",
+                "      const fuera = {}; r.forEach(function (x) { (x.Sustituye || []).forEach(function (s) { fuera[s] = 1; }); });",
+                "      return r.filter(function (x) { return !fuera[x.Id]; });",
+                "    },",
+                "    // Reconstruye las instancias solo si cambio algun nivel; siempre borra y recrea (nunca se duplican).",
+                "    sincroniza: function (scene) {",
+                "      const sig = Mo.ids().map(function (id) { return Mo.nivel(id); }).join(\",\");",
+                "      if (scene.lsInstSig === sig) return;",
+                "      scene.lsInstSig = sig;",
+                "      scene.getObjects(\"Instalacion\").slice().forEach(function (o) { o.deleteFromScene(); });",
+                "      Mo.instalaciones().forEach(function (x) {",
+                "        const o = scene.createObject(\"Instalacion\"); if (!o) return;",
+                "        o.setAnimationName(x.Animacion || \"Generica\"); o.setScale(x.Escala || 1); if (x.Color) o.setColor(x.Color);",
+                "        o.setPosition(x.X, x.Y); o.setZOrder(3);",
+                "      });",
+                "    },",
                 "    valor: function (clave) { return Mo.efectos().reduce(function (s, e) { return s + (typeof e[clave] === \"number\" ? e[clave] : 0); }, 0); },",
                 "    cupo: function (cat) { return Mo.efectos().reduce(function (s, e) { return s + (e.AlmacenCupo && typeof e.AlmacenCupo[cat] === \"number\" ? e.AlmacenCupo[cat] : 0); }, 0); },",
                 "    // Proveedor de lsStats: { Suma{atributo:n}, Mult{atributo:x} } (funcion pura de lectura)",
@@ -76789,6 +78094,7 @@
                 "  const P = runtimeScene.lsInteraccion;",
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!P || !player || runtimeScene.lsExpedicion) return;",
+                "  if (game.lsModulos && game.lsModulos.sincroniza) game.lsModulos.sincroniza(runtimeScene); // instalaciones segun el nivel de cada modulo (fase 80)",
                 "  if (game.lsExpediciones && game.lsExpediciones.partirA) { // Partir (centro de expediciones): la misma transicion que el selector antiguo",
                 "    const esc = game.lsExpediciones.partirA, gv = G(); game.lsExpediciones.partirA = \"\";",
                 "    gv.get(\"Partida\").getChild(\"Actual\").getChild(\"EscenaBase\").setString(\"Base_Hub\");",

@@ -72,7 +72,7 @@ const C=40;
 // ---------- Santuario ----------
 let hub=mkScene('Base_Hub');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
-const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,1);
+const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,2);
 const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===23);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
@@ -686,6 +686,14 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const a=Lib.soltar(map,{ItemId:'Arma_Pistola',Cantidad:1,Cargador:7,Durabilidad:-1},100,120), b=Lib.soltar(map,{ItemId:'Cinta',Cantidad:3},50,60);
   assert.equal(a.anim,'Pistola','arma: su icono'); assert.equal(b.anim,'Idle','sin icono: placeholder'); assert.equal(a.getVariables().get('Cargador').getAsNumber(),7); assert.equal(b.getVariables().get('Cargador').getAsNumber(),-1); assert.equal(b.getVariables().get('Cantidad').getAsNumber(),3);
   assert(a.s<=28/64+1e-9,'icono grande se reduce a Config.Suelo.Tam'); assert.equal(a.x,100); a.deleteFromScene(); b.deleteFromScene(); }
+// ---------- Fase 80: instalaciones visibles por modulo (se derivan del nivel guardado; sin duplicados) ----------
+{ const MOD=hub.getGame().lsModulos, MS=G('Perfil').getChild('Santuario').getChild('Modulos'), ms0=MS.toJSObject(), n=()=>hub.getObjects('Instalacion').length, ids=()=>MOD.instalaciones().map(x=>x.Id).sort().join();
+  MS.fromJSObject({}); hub.lsInstSig=null; MOD.sincroniza(hub); assert.equal(n(),0,'sin modulos no hay instalaciones');
+  MS.fromJSObject({Almacen:{Nivel:1}}); MOD.sincroniza(hub); assert.equal(n(),1); assert.equal(ids(),'Estanteria1'); assert.equal(hub.getObjects('Instalacion')[0].anim,'Almacen');
+  MOD.sincroniza(hub); MOD.sincroniza(hub); assert.equal(n(),1,'sincronizar de nuevo no duplica');
+  MS.fromJSObject({Almacen:{Nivel:2},Reactor:{Nivel:1}}); MOD.sincroniza(hub); assert.equal(ids(),'Estanteria1,Estanteria2,Reactor1'); assert.equal(n(),3);
+  MS.fromJSObject({Reactor:{Nivel:2}}); MOD.sincroniza(hub); assert.equal(ids(),'Reactor2','nivel 2 sustituye a la instalacion del nivel 1'); assert.equal(n(),1);
+  MS.fromJSObject({}); MOD.sincroniza(hub); assert.equal(n(),0,'bajar el nivel las quita'); MS.fromJSObject(ms0); hub.lsInstSig=null; MOD.sincroniza(hub); MS.fromJSObject(ms0); hub.getObjects('Instalacion').slice().forEach(o=>o.deleteFromScene()); hub.lsInstSig=null; }
 // ---------- Jefes: tirada por % al entrar al mapa, fases por vida, botin propio, no reaparece muerto ----------
 { const JEF=codeHas('// Jefes (Sis_Expedicion)'), LOOT=codeHas('// Cuerpos: cada enemigo'); const M=()=>E().Mapas.Gasolinera;
   const r0=Math.random; Math.random=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); Math.random=r0;

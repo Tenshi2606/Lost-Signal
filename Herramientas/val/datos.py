@@ -315,6 +315,24 @@ for k in TL:
 for k, d in I.items():
     fuentes = any(e.get("ItemId") == k for t in TL.values() for e in t.get("Entradas", [])) or any(e.get("ItemId") == k for v in D.get("Vendedores", {}).values() for e in v.get("Vende") or []) or any(r.get('Resultado') == k for r in D.get('Recetas', {}).values()) or k in kb.values()
     if not fuentes and not (d.get("Tipo") == "mejora" and MODS): avisos.append(f"Items.{k}: no sale en loot ni tiendas (no se puede conseguir)")
+# Instalaciones visibles de los modulos (fase 80)
+_inst = next((o for o in p["objects"] if o["name"] == "Instalacion"), None)
+_anims = {a["name"] for a in (_inst or {}).get("animations", [])}
+_ids = {}
+for mk, m in (D.get("Modulos") or {}).items():
+    for n, nv in enumerate(m.get("Niveles") or [], 1):
+        for x in nv.get("Instalaciones") or []:
+            if not _inst: err(f"Modulos.{mk}: hay Instalaciones pero no existe el objeto Instalacion")
+            if x.get("Id") in _ids: err(f"Modulos.{mk}.{n}: instalacion '{x.get('Id')}' repetida")
+            _ids[x.get("Id")] = (mk, n)
+            if x.get("Animacion", "Generica") not in _anims: err(f"Modulos.{mk}.{n}.{x.get('Id')}: animacion '{x.get('Animacion')}' no existe en Instalacion")
+            if not all(isinstance(x.get(c), (int, float)) for c in ("X", "Y")): err(f"Modulos.{mk}.{n}.{x.get('Id')}: X/Y deben ser numeros")
+for mk, m in (D.get("Modulos") or {}).items():
+    for n, nv in enumerate(m.get("Niveles") or [], 1):
+        for x in nv.get("Instalaciones") or []:
+            for sd in x.get("Sustituye") or []:
+                if sd not in _ids: err(f"Modulos.{mk}.{n}.{x['Id']}: Sustituye '{sd}' inexistente")
+
 print("\n".join("AVISO " + a for a in avisos))
 print("\n".join(errores) if errores else "SIN ERRORES (%d avisos)" % len(avisos))
 sys.exit(1 if errores else 0)
