@@ -477,3 +477,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 ## Fase 85: carpetas de objetos
 - Global: `Assets/` = 1 Jugador, 2 Armas, 3 Enemigos, 4 Saqueo (ItemRecolectable, Contenedor, Cuerpo), 5 Mundo (Zonas, Extraccion, Santuario), 6 Interfaz (HUD, Muerte, Pausa, Opciones, Transicion, Cursor, Inventario). Escenas: `1 Tiles` (Suelos, Decoraciones, Traspasables, Colisiones) siempre primera, después `2 Servicios` / `2 Temporal` / `3 Selector de Mapas`; Menu_Principal `1 Menu Principal`.
 - Solo organización del editor (no cambia ningún nombre de objeto). `val/datos.py` falla si un objeto sale 0 o 2 veces en sus carpetas o queda suelto en la raíz.
+
+## Fase 86: tienda con categorías y una sola casilla de trato
+- Las dos casillas de la fase 83 (Comprar / Vender) hacían lo mismo: ahora hay **una casilla «Trato»** (8x3, `U.trato.lista`). Con `Tienda` = compra (clon del stock), sin `Tienda` = venta (sale de la mochila, protegida). Compra y venta pueden ir juntas en el mismo trato.
+- Al colocar un objeto se ve su valor al momento: **-precio** en rojo (pagas; `+` si también pide material) o **+valor** en verde (cobras). Debajo, totales «Cobras / Pagas» y el botón «Hacer trato».
+- **Categorías** por datos: `Config.Comercio.Categorias.<Cat> {Orden, Tipos[]}` (Tipo de objeto → categoría; sin tipo conocido = `Config.Comercio.Otros`), `Vendedores.<Id>.Categorias` = orden preferido (opcional) y `Textos.Comercio.Cat<Cat>` (es/en). Pestañas sobre el panel del vendedor (solo si hay 2 o más); abre en la primera. `lsComercio.stock(id, cat)` devuelve solo esa categoría colocada desde la esquina.
+- `val/datos.py` comprueba textos de cada categoría (es/en), tipos repetidos, `Vendedores.<Id>.Categorias` y avisa del objeto a la venta sin categoría. `val/librerias.py` ahora también comprueba la **sintaxis** de cada bloque JS (con `node --check`): un `)` de más solo se veía al ejecutar `sim.js`.
+- No hecho: categoría por objeto concreto (`Items.<Id>.CatTienda`), categorías del lado de la venta. Sin probar en GDevelop: tabla fase 86 de `Docs/12`.

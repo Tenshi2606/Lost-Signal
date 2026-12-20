@@ -12,8 +12,21 @@ def bloques(evs, vistos):
             if t in EXT and t not in vistos: yield from bloques(EXT[t]["events"], vistos | {t})
         if "inlineCode" in e: yield ("\n".join(e["inlineCode"]), "/".join(sorted(vistos)) or "escena")
         yield from bloques(e.get("events", []), vistos)
+# Sintaxis de cada bloque JS (fase 86): un parentesis de menos solo se veia al ejecutar la simulacion. Necesita `node`; sin el, se omite.
+import shutil, subprocess, tempfile, os
+def _sintaxis():
+    if not shutil.which("node"): return []
+    mal, vistos = [], set()
+    for ex in p["externalEvents"] + p["layouts"]:
+        for c, _ in bloques(ex["events"], frozenset()):
+            if c in vistos: continue
+            vistos.add(c)
+            with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f: f.write("(function (runtimeScene) {\n" + c + "\n});" if not c.lstrip().startswith("(function") and "(function (runtimeScene)" not in c else c)
+            r = subprocess.run(["node", "--check", f.name], capture_output=True, text=True); os.unlink(f.name)
+            if r.returncode: mal.append("JS con error de sintaxis (" + ex["name"] + "): " + c.strip().split("\n")[0][:70] + " -> " + (r.stderr.strip().split("\n")[-1] if r.stderr else ""))
+    return mal
 CREA = re.compile(r"(game|runtimeScene)\.(ls[A-Z]\w*) = ")
-errores, tabla, GAME = [], {}, set()
+errores, tabla, GAME = _sintaxis(), {}, set()
 for esc in p["layouts"]:
     bl = list(bloques(esc["events"], frozenset()))
     def_idx = {}

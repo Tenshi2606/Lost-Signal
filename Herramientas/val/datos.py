@@ -362,6 +362,22 @@ for _donde, _lista, _est in [("global", p["objects"], p["objectsFolderStructure"
         if _n.count(_o["name"]) != 1: err(f"Carpetas de objetos ({_donde}): {_o['name']} sale {_n.count(_o['name'])} veces (debe ser 1)")
     for _x, _r in _a:
         if _r: err(f"Carpetas de objetos ({_donde}): {_x} suelto en la raiz, ponlo en una carpeta")
+# Categorias de tienda (fase 86): cada objeto a la venta cae en una categoria con nombre (Textos.Comercio.Cat<Cat>, es y en); Vendedores.<Id>.Categorias solo ordena
+_KC = (D.get("Config") or {}).get("Comercio") or {}; _TC = (D.get("Textos") or {}).get("Comercio") or {}; _TE = ((((D.get("Idiomas") or {}).get("Traducciones") or {}).get("en") or {}).get("Textos") or {}).get("Comercio") or {}
+_cats = set((_KC.get("Categorias") or {}).keys()) | {_KC.get("Otros", "Otros")}
+for _c in _cats:
+    for _t, _n in (("es", _TC), ("en", _TE)):
+        if "Cat" + _c not in _n: err(f"Textos.Comercio.Cat{_c} falta ({_t})")
+_tipoCat = {}
+for _c, _d in (_KC.get("Categorias") or {}).items():
+    for _t in _d.get("Tipos", []):
+        if _t in _tipoCat: err(f"Config.Comercio: el tipo '{_t}' esta en {_tipoCat[_t]} y en {_c}")
+        _tipoCat[_t] = _c
+for _v, _d in (D.get("Vendedores") or {}).items():
+    for _c in _d.get("Categorias") or []:
+        if _c not in _cats: err(f"Vendedores.{_v}.Categorias: '{_c}' no es una categoria de Config.Comercio")
+    for _o in _d.get("Vende") or []:
+        if _tipoCat.get((D["Items"].get(_o["ItemId"]) or {}).get("Tipo")) is None: avisos.append(f"Vendedores.{_v}: {_o['ItemId']} cae en la categoria '{_KC.get('Otros')}' (anade su Tipo a Config.Comercio.Categorias)")
 print("\n".join("AVISO " + a for a in avisos))
 print("\n".join(errores) if errores else "SIN ERRORES (%d avisos)" % len(avisos))
 sys.exit(1 if errores else 0)

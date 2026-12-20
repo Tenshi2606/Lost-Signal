@@ -497,3 +497,14 @@ Nada de esto se ha visto aún en el motor.
 | # | Prueba | Esperado |
 |---|---|---|
 | 1 | Abrir el panel de objetos de cada escena | Carpetas numeradas como en `Docs/10` fase 85; nada suelto en la raíz |
+
+## Fase 86: tienda con categorías y casilla única
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Abrir el Mecánico y el Armero | Pestañas de categoría sobre el panel del vendedor (Mecánico: Equipo, Reparación; Armero: Armas, Munición, Accesorios); abre en la primera; sin solapar el título |
+| 2 | Cambiar de pestaña | El panel muestra solo esa categoría, colocada desde la esquina |
+| 3 | Una sola casilla «Trato» bajo el vendedor, con totales y botón | Cabe en pantalla (Mecánico: botón sobre el texto de ayuda) |
+| 4 | Clic derecho en un objeto de la tienda y en uno tuyo | Ambos van a la casilla; el de la tienda muestra **-precio** rojo, el tuyo **+valor** verde al instante |
+| 5 | Compra y venta a la vez, «Hacer trato» | Se aplican juntas; el total coincide con lo que se cobra/paga |
+| 6 | Quitar de la casilla (clic derecho) | La compra se descarta, la venta vuelve a la mochila |
+| 7 | Cerrar con ventas en la casilla | Vuelven a la mochila |
