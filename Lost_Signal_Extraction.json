@@ -18460,16 +18460,27 @@
                             {
                               "type": "string",
                               "value": "Tratar",
-                              "persistentUuid": "ffb09442-298c-4a32-b443-3ea76ba41967"
+                              "persistentUuid": "ab885640-1398-4385-8097-78764496e303"
+                            },
+                            {
+                              "type": "string",
+                              "value": "Recargar",
+                              "persistentUuid": "3fee6571-fb54-47e4-ba92-cf30cc0fe587"
                             }
                           ],
-                          "persistentUuid": "bfdb49cb-1b5c-4341-a06f-3a3a875d01c0"
+                          "persistentUuid": "bfb07477-01b9-407c-b724-742e0f08cdcb"
                         }
                       ],
                       "persistentUuid": "8934503a-94ca-44fd-8a70-9c6d05063107"
                     }
                   ],
                   "persistentUuid": "a5f6821f-59d4-4720-9bdd-eed2f05d6819"
+                },
+                {
+                  "name": "Gracia",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9ec52386-83d7-479b-92e9-3b5d41746afe"
                 }
               ],
               "persistentUuid": "b808d02a-2b80-4bf5-8ad2-7d735cf17674"
@@ -73503,6 +73514,7 @@
                     "//    { DanoMin, Estructural: { Chance, Min, Max }, Estados: [{ Id, Chance }] } (solo si lo que llega es >= DanoMin).",
                     "//    Armadura (hueco Equipo.Armadura, Tipo \"armadura\": Proteccion 0-1, DurabilidadMax, Desgaste, Velocidad) absorbe",
                     "//    Proteccion * durabilidad/max (+ Armadura de las piezas, tope Supervivencia.ProteccionMax) y pierde Desgaste por punto absorbido.",
+                    "//    Un golpe que entra corta lo de Config.Jugador.Acciones.Dano.Cancela, reinicia RegenStamina y abre Config.Jugador.Gracia s sin dano (fase 93).",
                     "//    El dano estructural baja la maxima (tope EstructuralMax y nunca por debajo de IntegridadMinima).",
                     "//    Aviso de golpe (flash, temblor, sonido): evento «Aviso de dano recibido» justo despues de este bloque; se activa con Dano.Fuente != \"\" (golpes, proyectiles y cada tick de un estado).",
                     "// 2) Estados: DatosGame.Estados.<Id> { Nombre, Corto, Color, Duracion (s, 0 = hasta tratarlo), Intervalo (s), DanoTick (por pila),",
@@ -73537,6 +73549,9 @@
                     "",
                     "  // ---------- Dano ----------",
                     "  const D = pv.get(\"Dano\"), DP = D.getChild(\"Pendiente\");",
+                    "  // Gracia (fase 93, Config.Jugador.Gracia s; 0 = no): tras un golpe que entra, lo que llegue en ese tiempo se ignora (sin aviso). Solo la marca un golpe que entra: no se alarga.",
+                    "  if (runtimeScene.lsGracia > 0 && est.getChild(\"Pausa\").getAsNumber() !== 1) runtimeScene.lsGracia = Math.max(0, runtimeScene.lsGracia - runtimeScene.getTimeManager().getElapsedTime() / 1000);",
+                    "  if (DP.getAsNumber() > 0 && runtimeScene.lsGracia > 0) { DP.setNumber(0); D.getChild(\"Fuente\").setString(\"\"); }",
                     "  if (DP.getAsNumber() > 0 && pv.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1 && DG.getChild(\"Config\").getChild(\"Jugador\").getChild(\"Rodar\").getChild(\"Inmune\").getAsNumber() === 1) { DP.setNumber(0); D.getChild(\"Fuente\").setString(\"\"); } // rodar inmune (opcional, ADR-035): sin dano ni aviso",
                     "  if (DP.getAsNumber() > 0) {",
                     "    const f = D.getChild(\"Fuente\").getAsString(), EN = DG.getChild(\"Enemigos\");",
@@ -73558,6 +73573,8 @@
                     "    A.setNumber(Math.min(A.getAsNumber(), R.maxima(E, ES.getAsNumber())));",
                     "    const M = game.lsMovimiento, cort = M ? M.cancela(runtimeScene, \"Dano\") : (usando.getAsNumber() === 1 ? (parar(), [\"Tratar\"]) : []); // Config.Jugador.Acciones.Dano.Cancela",
                     "    if (cort.indexOf(\"Tratar\") >= 0) L.aviso(runtimeScene, tx(\"Interrumpido\"), 1.5);",
+                    "    if (typeof gdjs !== \"undefined\" && gdjs.evtTools.runtimeScene) gdjs.evtTools.runtimeScene.resetTimer(runtimeScene, \"RegenStamina\"); // un golpe reinicia la espera de energia (como correr y rodar)",
+                    "    const gr = DG.getChild(\"Config\").getChild(\"Jugador\").getChild(\"Gracia\").getAsNumber(); if (gr > 0) runtimeScene.lsGracia = gr;",
                     "    DP.setNumber(0); // Fuente se queda: la borra el evento «Aviso de dano recibido»",
                     "  }",
                     "",

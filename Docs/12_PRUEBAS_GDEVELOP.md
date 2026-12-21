@@ -557,3 +557,12 @@ Nada de esto se ha visto aún en el motor.
 | 6 | Táctil: botón Rodar | Rueda (antes no hacía nada) |
 | 7 | Vaciar el cargador disparando | Recarga sola como antes |
 | 8 | Consola del depurador durante todo lo anterior | Ningún `[Acciones] conflicto` |
+
+## Fase 93 (J2): interrupción por daño y gracia
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Recargando, recibir un golpe | La recarga se corta; hay que volver a recargar |
+| 2 | Correr hasta gastar energía, recibir un golpe al empezar a recuperarla | La energía tarda otra vez `RegenDelay` en volver |
+| 3 | Con fuga activa, sin golpes | La energía se recupera normal |
+| 4 | `Gracia = 0` (por defecto), dos enemigos pegando | Igual que antes |
+| 5 | `Gracia = 0,4`, dos enemigos pegando | Tras un golpe, ~0,4 s sin daño ni aviso; decidir si se queda |

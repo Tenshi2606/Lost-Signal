@@ -104,7 +104,7 @@ Compatibilidad: ningún cambio de forma en `Perfil`, `Expedicion` ni en las libr
 |---|---|---|
 | **J0** Arreglos (P11, P12, P13) — **hecho, fase 91 (sin probar en GDevelop)** | Volumen fijo del sonido de golpe (`Config` o el de la hoja de sonidos); el aviso común se mueve a supervivencia.js (una sola vez por golpe, también disparos y sangrado); añadir Pausa/`Estado.Actual = 0` a la recarga automática. | colisión HitboxEnemys, supervivencia.js, Sis_Armas_Recarga |
 | **J1** Reglas de acción — **hecho, fase 92 (sin probar en GDevelop)** | `lsMovimiento.accion/puede` + `Config.Jugador.Acciones`; usarlo en rodar, recarga, tratamiento y disparo (P1, P2). Sin cambio de balance. | Sis_Jugador bloque 1, Sis_Armas (condiciones), supervivencia.js, datos |
-| **J2** Interrupción y gracia | Al recibir daño: cancelar recarga/tratamiento según la tabla; gracia corta opcional (P4, P5); reiniciar regen de energía (P7). `Gracia` en 0 por defecto → comportamiento actual salvo la interrupción. | supervivencia.js, evento de colisión (solo una acción más) |
+| **J2** Interrupción y gracia — **hecho, fase 93 (sin probar en GDevelop)** | Al recibir daño: cancelar recarga/tratamiento según la tabla; gracia corta opcional (P4, P5); reiniciar regen de energía (P7). `Gracia` en 0 por defecto → comportamiento actual salvo la interrupción. | supervivencia.js, evento de colisión (solo una acción más) |
 | **J3** Reacción al golpe | Aviso direccional o viñeta corta, usando lo que ya hay (Flash, sacudida). Opcional dentro de J2 si queda pequeño. | evento de colisión, HUD |
 | **J4** Veneno (solo si un enemigo lo necesita) | Entrada en `DatosGame.Estados` + `Enemigos.<X>.Dano.Estados`. Sin código. | datos |
 

@@ -523,3 +523,9 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - La recarga automática ya no es un evento de Sis_Armas: `entrada()` pide `Input.Recargar` con cargador 0 y reserva > 0, y pasa por las mismas reglas que la manual.
 - Cambios de comportamiento aprobados: no se recarga tratando ni se trata recargando; rodar cancela la recarga; soltar un tratamiento sobre el robot respeta las reglas (`Textos.Jugador.Ocupado`). Disparar sigue cortando el tratamiento (ahora por la tabla).
 - `val/librerias.py` acepta la guarda `(game.lsX && ...)`. Script `Herramientas/fases/fase92_j1_acciones.py` (+ `fase92_lsmovimiento.js`).
+
+## Fase 93 (J2 de `Docs/18`): interrupción por daño y gracia
+- `Acciones.Dano.Cancela = [Tratar, Recargar]`: un golpe que entra corta también la recarga (el cargador no cambia).
+- Un golpe que entra reinicia `RegenStamina` (como correr y rodar) con `gdjs.evtTools.runtimeScene.resetTimer` (comprobado en el código de GDJS). Los ticks de estado no la reinician: con una fuga larga la energía seguiría sin volver nunca.
+- `Config.Jugador.Gracia` (s, **0 por defecto** = comportamiento de antes): tras un golpe que entra, lo que llegue durante ese tiempo se ignora (sin daño, sin aviso, sin reiniciar la energía). La cuenta la abre solo un golpe que entra, así que una lluvia de golpes no la alarga. Vive en `runtimeScene.lsGracia` (no es variable del jugador ni se guarda; la pausa la congela). Los ticks de estado no la miran.
+- Script `Herramientas/fases/fase93_j2_gracia.py`.

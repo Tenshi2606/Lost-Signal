@@ -1,7 +1,7 @@
 // Simulacion sin motor: ejecuta los JS reales del proyecto con dobles minimos de gdjs.
 const fs = require('fs'), assert = require('assert');
 const proj = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-const gdjsStub={evtTools:{sound:{playSound(){}}}}; globalThis.gdjs=gdjsStub;
+const gdjsStub={evtTools:{sound:{playSound(){}},runtimeScene:{resetTimer(sc,n){ (sc.timersReset||(sc.timersReset=[])).push(n); }}}}; globalThis.gdjs=gdjsStub;
 function toJS(v){ if(v.type==='structure'){const o={};for(const c of v.children||[])o[c.name]=toJS(c);return o}
   if(v.type==='array')return (v.children||[]).map(toJS); return v.value; }
 class V{ constructor(p,k){this.p=p;this.k=k}
@@ -1556,4 +1556,23 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   limpio(); AA.getChild('Cargador').setNumber(0); AA.getChild('Reserva').setNumber(5); CU.setNumber(1); LM.entrada(map); assert.equal(I('Recargar'),0,'tratando: la automatica espera');
   limpio(); AA.getChild('Cargador').setNumber(0); AA.getChild('Reserva').setNumber(0); LM.entrada(map); assert.equal(I('Recargar'),0,'sin reserva no');
   limpio(); AA.fromJSObject(snapA); G('Input').fromJSObject(snapI); map.lsExpedicion=exp0; }
+// fase 93 (J2): el dano corta recarga y tratamiento, reinicia la espera de energia y Config.Jugador.Gracia
+{ const SUP=codeMarked('// Supervivencia en expedicion'), SAL=SALSTA(), pv=map.getObjects('Player')[0].getVariables(), old=Math.random, snapE=G('Expedicion').toJSObject();
+  const J=G('DatosGame').getChild('Config').getChild('Jugador'), GR=J.getChild('Gracia'), vida=()=>pv.get('Vida').getChild('Actual').getAsNumber(), F=()=>pv.get('Dano').getChild('Fuente').getAsString();
+  assert.equal(GR.getAsNumber(),0,'Gracia desactivada por defecto'); assert.deepEqual(J.getChild('Acciones').getChild('Dano').getChild('Cancela').toJSObject().sort(),['Recargar','Tratar']);
+  const RB=G('Expedicion').getChild('Robot'); RB.fromJSObject({Actual:100,Estructural:0,Estados:{}}); run(SAL,map);
+  const golpe=d=>{ Math.random=()=>0.99; pv.get('Dano').getChild('Pendiente').setNumber(d); pv.get('Dano').getChild('Fuente').setString('Skorn'); run(SUP,map); Math.random=old; run(SAL,map); };
+  const nada=()=>{ pv.get('Dano').getChild('Fuente').setString(''); run(SUP,map); run(SAL,map); };
+  map.lsGracia=0; map.timersReset=[]; const RE=pv.get('Armas').getChild('Recarga').getChild('Recargando'); RE.setNumber(1);
+  golpe(10); assert.equal(RE.getAsNumber(),0,'el golpe corta la recarga'); assert.deepEqual(map.timersReset,['RegenStamina'],'y reinicia la espera de energia'); assert.equal(vida(),90);
+  golpe(10); assert.equal(vida(),80,'Gracia 0: el siguiente golpe entra como antes'); assert.equal(F(),'Skorn','y avisa');
+  // gracia
+  GR.setNumber(0.5); map.lsGracia=0; RB.getChild('Actual').setNumber(100); run(SAL,map); map.timersReset=[];
+  golpe(10); assert.equal(vida(),90,'primer golpe entra'); golpe(10); assert.equal(vida(),90,'dentro de la gracia no entra'); assert.equal(F(),'','ni avisa'); assert.equal(map.timersReset.length,1,'ni reinicia la energia');
+  for(let i=0;i<20;i++) golpe(10); assert.equal(vida(),90,'golpes seguidos no alargan ni entran (21 x 16 ms < 0,5 s... la marca es del primero)');
+  for(let i=0;i<12;i++) golpe(10); assert.equal(vida(),80,'pasada la gracia del primero (0,5 s) entra uno, aunque llovieran golpes'); 
+  golpe(10); assert.equal(vida(),80,'y abre otra gracia');
+  // los ticks de estado no miran la gracia ni reinician la energia
+  map.lsGracia=0; G('Expedicion').getChild('Estado').setString('EnCurso'); RB.fromJSObject({Actual:60,Estructural:0,Estados:{SangradoLeve:{Pilas:1,Resto:40,Tick:0.01}}}); run(SAL,map); map.timersReset=[]; nada(); assert(vida()<60,'el tick quita'); assert.equal(map.timersReset.length,0,'el tick no reinicia la energia');
+  GR.setNumber(0); map.lsGracia=0; G('Expedicion').fromJSObject(snapE); pv.get('Dano').getChild('Fuente').setString(''); RE.setNumber(0); run(SAL,map); }
 console.log('OK simulacion: textos largos, resumen de expedicion, saqueo contextual y recogida, dialogo de NPC, salud persistente y medico, durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');
