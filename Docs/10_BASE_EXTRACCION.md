@@ -533,3 +533,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 ## Fase 94: revisión de combate (`Docs/19`) y línea libre compartida
 - Revisión de las 10 áreas de combate en `Docs/19_COMBATE.md` (qué funciona, qué es código muerto de perks y qué no se cambia).
 - `lsEnemigos` v8 `despejado(scene, x0, y0, x1, y1, paso)`: la prueba de muros de la vista de la IA pasa a la librería (ia_enemigos la llama igual; mismo resultado). La usan también las explosiones (fase 95).
+
+## Fase 95: explosiones por datos y granada (`Docs/19` §3)
+- `lsExplosivos` v1 (Sis_Armas, grupo «Sis_Armas_Explosivos»): `lanzar`, `paso`, `explotar`, `EFECTOS.Dano`. Daño a enemigos solo por `lsEnemigos.danar`; muros por `lsEnemigos.despejado`.
+- `DatosGame.Explosiones.Fragmentacion` (radio 110, 90 → 20 con caída lineal, no daña al jugador), `Items.Granada` (Tipo nuevo `arrojadizo`, alcance 260, mecha 1,5 s), `Sonidos.Explosion` (`Explosion 10.aac`, ya estaba como recurso), `Config.Jugador.Acciones.Lanzar`.
+- Objetos globales `Arrojadizo` (placeholder `projectil.png`) y `Explosion` (5 fotogramas de `assets/Explosion Generica/`, 216 px ≈ diámetro de un radio de 110, 0,07 s por fotograma).
+- Se lanza con E desde la ranura de uso rápido (supervivencia.js). Armero la vende (60), sale en `Contenedor_Armas` y `Enemigo_Fuerte`.
+- De Astraflare se tomó la idea, no los eventos: daño en un solo momento, borrar el visual al acabar, tope de 16 visuales vivos y un solo sonido si explotan varias a la vez (< 80 ms).
+- Script `Herramientas/fases/fase95_granada.py` (+ `fase95_explosivos.js`).

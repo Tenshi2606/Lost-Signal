@@ -13,7 +13,7 @@ errores, avisos = [], []
 def err(m): errores.append(m)
 I, A, EN, J = D["Items"], D["Armas"], D["Enemigos"], D["Jugador"]
 TL, EST, CONT, RAN = D["TablasLoot"], D.get("Estados", {}), D["Contenedores"], D.get("Ranuras", {})
-TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave", "mejora", "moneda"}
+TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave", "mejora", "moneda", "arrojadizo"}
 EFECTOS = {"AlijoFilas", "Descuento", "ExtraccionRapida"}  # Efecto de las mejoras (lsProgreso)
 MODS = D.get("Modulos", {})  # modulos del Santuario (ADR-032, lsModulos)
 def reqok(r):  # un Requiere es una mejora antigua o "Modulo:Nivel"
@@ -110,6 +110,21 @@ for k, a in A.items():
     if not any(d.get("ArmaId") == k for d in I.values()): avisos.append(f"Armas.{k}: ningun objeto la usa (no se puede conseguir)")
     if a.get("TipoProyectil") not in D.get("Proyectiles", {}): err(f"Armas.{k}: TipoProyectil '{a.get('TipoProyectil')}' no esta en Proyectiles")
 OBJS = {o["name"] for o in p["objects"]}
+def anims(obj): o = next((x for x in p["objects"] if x["name"] == obj), None); return None if o is None else [an["name"] for an in o.get("animations", [])]
+# Explosiones y arrojadizos (fase 95, lsExplosivos): Efecto programado en lsExplosivos.EFECTOS, radio/dano coherentes, visual y sonido existentes
+EFX = {"Dano"}
+for k, x in D.get("Explosiones", {}).items():
+    if x.get("Efecto", "Dano") not in EFX: err(f"Explosiones.{k}: Efecto '{x.get('Efecto')}' sin programar en lsExplosivos.EFECTOS ({sorted(EFX)})")
+    if not (x.get("Radio", 0) > 0 and x.get("Dano", 0) >= x.get("DanoMin", 0) >= 0): err(f"Explosiones.{k}: Radio > 0 y Dano >= DanoMin >= 0")
+    v = x.get("Visual") or {}
+    if v.get("Objeto") and (anims(v["Objeto"]) is None or (v.get("Animacion") and v["Animacion"] not in anims(v["Objeto"]))): err(f"Explosiones.{k}: Visual {v.get('Objeto')}/{v.get('Animacion')} no existe")
+    if x.get("Sonido") and x["Sonido"] not in D.get("Sonidos", {}): err(f"Explosiones.{k}: Sonido '{x['Sonido']}' no esta en Sonidos")
+for k, it in I.items():
+    if it.get("Tipo") != "arrojadizo": continue
+    if it.get("Explosion") not in D.get("Explosiones", {}): err(f"Items.{k}: Explosion '{it.get('Explosion')}' no esta en Explosiones")
+    L_ = it.get("Lanzar") or {}
+    if not all(L_.get(c, 0) > 0 for c in ("Alcance", "Velocidad", "Mecha")): err(f"Items.{k}: Lanzar necesita Alcance, Velocidad y Mecha > 0")
+    if anims(L_.get("Objeto", "Arrojadizo")) is None or (L_.get("Animacion") and L_["Animacion"] not in anims(L_.get("Objeto", "Arrojadizo"))): err(f"Items.{k}: Lanzar.Objeto/Animacion no existe")
 for k, pr in D.get("Proyectiles", {}).items():
     if pr.get("Objeto") not in OBJS: err(f"Proyectiles.{k}: Objeto '{pr.get('Objeto')}' no existe")
     o = next((x for x in p["objects"] if x["name"] == pr.get("Objeto")), None)

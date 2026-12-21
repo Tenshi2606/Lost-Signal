@@ -566,3 +566,16 @@ Nada de esto se ha visto aún en el motor.
 | 3 | Con fuga activa, sin golpes | La energía se recupera normal |
 | 4 | `Gracia = 0` (por defecto), dos enemigos pegando | Igual que antes |
 | 5 | `Gracia = 0,4`, dos enemigos pegando | Tras un golpe, ~0,4 s sin daño ni aviso; decidir si se queda |
+
+## Fase 95: granada y explosiones
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Comprar una granada al Armero, ponerla en uso rápido (Q), E apuntando a un enemigo | Sale volando hacia el puntero (máx. ~260 px), gira, explota a los 1,5 s |
+| 2 | Mirar la explosión | Se ven los 5 fotogramas de `Explosion Generica` y desaparece; suena `Explosion 10`; tiembla la cámara |
+| 3 | Enemigo en el centro / en el borde | Número grande en el centro, pequeño en el borde; el que está detrás de un muro no recibe nada |
+| 4 | Lanzar contra una pared cercana | Se para en la pared y explota allí |
+| 5 | Jugador dentro del radio | No recibe daño (`Jugador` 0) |
+| 6 | Recargando, rodando o tratando, pulsar E con la granada | No se lanza ni se gasta |
+| 7 | Pausar con la granada en el aire | Se queda quieta; al volver sigue la mecha |
+| 8 | Lanzar y cambiar de mapa por un portal antes de que explote | Desaparece sin error en consola |
+| 9 | Peso, pestaña Munición de la tienda y del almacén | La granada sale en Munición, pesa 0,4 |

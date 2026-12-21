@@ -30,7 +30,7 @@ class Obj{ constructor(name){ this.name=name; this.vars=container((objDefs[name]
   setScale(s){this.s=s} lineasTxt(){ const n=Math.max(1,Math.floor((this.ww||1)/7)), out=[]; String(this.text).split('\n').forEach(par=>{ let l=''; par.split(' ').forEach(w=>{ if(l&&(l+' '+w).length>n){ out.push(l); l=w; } else l=l?l+' '+w:w; }); out.push(l); }); return out; }
   getWidth(){return this.name==='UI_Inv_Texto'?(this.wrap?Math.max(...this.lineasTxt().map(l=>l.length))*7:this.text.length*7):(/^(Skorn|Vastago)/.test(this.name)?32:64)*this.s} getHeight(){return this.name==='UI_Inv_Texto'?(this.wrap?this.lineasTxt().length*14:14):32*this.s}
   deleteFromScene(){ if(this.dead) return; this.dead=true; const a=this.sc&&this.sc.objs[this.name]; if(a){const i=a.indexOf(this); if(i>=0) a.splice(i,1);} } getName(){return this.name} setX(x){this.x=x} setY(y){this.y=y} getBehavior(n){ return n==='Pathfinding'?(this.pf=this.pf||{v:0,dest:null,n:0,setMaxSpeed(v){this.v=v},getCellWidth(){return 16},getCellHeight(){return 16},getGridOffsetX(){return 0},getGridOffsetY(){return 0},getExtraBorder(){return 0},moveTo(sc,x,y){this.dest=[x,y];this.n++},pathFound(){return true},getSpeed(){return this.sp||0},destinationReached(){return !this.dest},getMovementAngle(){return 0}}):null }
-  flipX(b){this.flip=b} isFlippedX(){return !!this.flip} getAnimationName(){return this.anim} drawTorus(){this.torus=(this.torus||0)+1} drawLineV2(){} setColor(c){this.color=c} getDrawableX(){return this.x-16*this.s} getDrawableY(){return this.y-18*this.s} getHitBoxesAround(l,t,r,b){return (this.muro&&r>=this.muro[0]&&l<=this.muro[1])?[{}]:[]} isCollidingWithPoint(x,y){return !!(this.muro&&x>=this.muro[0]&&x<=this.muro[1])}
+  flipX(b){this.flip=b} setAngle(a){this.ang=a} getAngle(){return this.ang||0} isFlippedX(){return !!this.flip} getAnimationName(){return this.anim} drawTorus(){this.torus=(this.torus||0)+1} drawLineV2(){} setColor(c){this.color=c} getDrawableX(){return this.x-16*this.s} getDrawableY(){return this.y-18*this.s} getHitBoxesAround(l,t,r,b){return (this.muro&&r>=this.muro[0]&&l<=this.muro[1])?[{}]:[]} isCollidingWithPoint(x,y){return !!(this.muro&&x>=this.muro[0]&&x<=this.muro[1])}
   beginFillPath(){} drawPathLineTo(){} endFillPath(){} drawCircle(){}
   setFillColor(){} setFillOpacity(){} setOutlineSize(){} setOutlineColor(){} drawRectangle(){this.rects++} clear(){} getLayer(){return this.layer||''}
   getOpacity(){return 255} enableEffect(n,b){(this.fx=this.fx||{})[n]=!!b} isEffectEnabled(n){return !!(this.fx||{})[n]}
@@ -1534,7 +1534,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const pv=map.getObjects('Player')[0].getVariables(), est=map.svars.get('EstadosGame'), snapI=G('Input').toJSObject(), AA=G('Expedicion').getChild('ArmaActual'), snapA=AA.toJSObject(), exp0=map.lsExpedicion;
   const RO=pv.get('Rodar').getChild('Activo'), CU=pv.get('Curacion').getChild('Usando'), RE=pv.get('Armas').getChild('Recarga').getChild('Recargando'), I=k=>G('Input').getChild(k).getAsNumber();
   const limpio=()=>{ RO.setNumber(0); pv.get('Rodar').getChild('Tiempo').setNumber(0.2); CU.setNumber(0); RE.setNumber(0); pv.get('Rodar').getChild('Recuperacion').setNumber(0); pv.get('Sprint').getChild('StaminaActual').setNumber(100); est.getChild('Muerte').setNumber(0); est.getChild('Pausa').setNumber(0); pv.get('Estado').getChild('Actual').setNumber(0); ['Disparo','DisparoSoltar','Recargar','Curar','Rodar','Derecha','Izquierda','Arriba','Abajo'].forEach(k=>inp(k,0)); AA.getChild('Cargador').setNumber(5); };
-  const R=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Acciones').toJSObject(); assert.deepEqual(Object.keys(R).sort(),['Dano','Disparar','Recargar','Rodar','Tratar']);
+  const R=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Acciones').toJSObject(); assert.deepEqual(Object.keys(R).sort(),['Dano','Disparar','Lanzar','Recargar','Rodar','Tratar']);
   [['Libre',()=>{},{Rodar:1,Disparar:1,Recargar:1,Tratar:1}],['Rodar',()=>RO.setNumber(1),{Disparar:0,Recargar:0,Tratar:0}],['Tratar',()=>CU.setNumber(1),{Rodar:0,Disparar:1,Recargar:0}],
    ['Recargar',()=>RE.setNumber(1),{Rodar:1,Disparar:0,Tratar:0}],['Muerto',()=>pv.get('Estado').getChild('Actual').setNumber(3),{Rodar:0,Disparar:0,Recargar:0,Tratar:0}],['Muerto',()=>est.getChild('Muerte').setNumber(1),{Rodar:0,Tratar:0}]]
    .forEach(([a,fn,exp])=>{ limpio(); fn(); assert.equal(LM.accion(map),a); Object.keys(exp).forEach(k=>assert.equal(LM.puede(map,k),!!exp[k],a+': puede '+k)); });
@@ -1580,4 +1580,36 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const mu=map.createObject('Colisiones'); mu.muro=[5000,5010];
   assert(E.despejado(map,4900,100,4990,100,8),'sin muro en medio'); assert(!E.despejado(map,4900,100,5100,100,8),'el muro tapa'); assert(E.despejado(map,5100,100,5200,100),'paso por defecto');
   mu.deleteFromScene(); }
+// fase 95: granadas y explosiones (lsExplosivos): area con caida, muros, ciclo de vida, uso rapido y reglas
+{ const EX=codeMarked('// Explosivos (Sis_Armas'), SUP=codeMarked('// Supervivencia en expedicion'), SAL=SALSTA();
+  run(codeMarked('// Sis_Enemigos: libreria'),map); run(codeMarked('// Movimiento (Sis_Jugador_Control'),map); run(EX,map); const X=map.getGame().lsExplosivos; assert.equal(X.version,1);
+  const exp0=map.lsExpedicion, snapE=G('Expedicion').toJSObject(), snapR=G('Perfil').getChild('Rapido').toJSObject(), snapI=G('Input').toJSObject(); map.lsExpedicion=true;
+  const pl=map.getObjects('Player')[0], pv=pl.getVariables(), px0=pl.x, py0=pl.y, XD=G('DatosGame').getChild('Explosiones').getChild('Fragmentacion'), D=XD.toJSObject();
+  const PD=()=>pv.get('Dano').getChild('Pendiente').getAsNumber();
+  const mk=(x,y)=>{ const e=map.createObject('Skorn'); e.setPosition(x,y); const v=e.getVariables(); v.get('Estado').getChild('Inicializado').setNumber(1); v.get('Estado').getChild('Muriendo').setNumber(0); v.get('Dano').getChild('Pendiente').setNumber(0); return e; };
+  const dp=e=>e.getVariables().get('Dano').getChild('Pendiente').getAsNumber(), ox=9000, oy=500;
+  pl.setPosition(ox+40,oy); pv.get('Dano').getChild('Pendiente').setNumber(0);
+  const c=mk(ox,oy), b=mk(ox+D.Radio/2,oy), f=mk(ox+D.Radio+20,oy), m=mk(ox,oy+60), mu=map.createObject('Colisiones'); mu.muro=[ox,ox];
+  const n=X.explotar(map,ox,oy,'Fragmentacion');
+  assert.equal(dp(c),D.Dano,'centro: Dano'); assert.equal(dp(b),Math.round(D.Dano-(D.Dano-D.DanoMin)/2),'mitad del radio: caida lineal'); assert.equal(dp(f),0,'fuera del radio: nada');
+  assert.equal(dp(m),0,'tras un muro: nada'); assert.equal(n,2,'cuenta los tocados'); assert.equal(c.getVariables().get('Dano').getChild('Tipo').getAsString(),D.TipoDano);
+  assert.equal(PD(),0,'Jugador 0: no le dana aunque este dentro'); assert.equal(map.getObjects('Explosion').length,1,'visual creado'); assert(pv.get('Armas').getChild('Temblor').getAsNumber()>=D.Temblor,'temblor');
+  XD.getChild('Jugador').setNumber(0.5); X.explotar(map,ox,oy,'Fragmentacion'); assert(PD()>0 && pv.get('Dano').getChild('Fuente').getAsString()==='Explosion','Jugador > 0: dana al jugador por Dano.Pendiente'); XD.getChild('Jugador').setNumber(0); pv.get('Dano').getChild('Pendiente').setNumber(0); pv.get('Dano').getChild('Fuente').setString('');
+  [c,b,f,m].forEach(e=>e.getVariables().get('Estado').getChild('Muriendo').setNumber(1)); X.explotar(map,ox,oy,'Fragmentacion'); assert.equal(dp(c),D.Dano*2,'muriendo: no suma mas');
+  for(let i=0;i<Math.ceil(D.Visual.Duracion/0.016)+2;i++) run(EX,map); assert.equal(map.getObjects('Explosion').length,0,'el visual se borra a su Duracion');
+  [c,b,f,m,mu].forEach(e=>e.deleteFromScene());
+  // lanzar con E desde el uso rapido
+  const XM=G('Expedicion').getChild('Mochila'); G('Expedicion').getChild('Estado').setString('EnCurso'); XM.fromJSObject([]); Lib.meter(XM,Lib.nueva('Granada',2),'Mochila');
+  assert(Lib.rapidoAsignar(0,'Granada'),'la granada va al uso rapido'); G('Expedicion').getChild('Rapido').fromJSObject({Sel:0});
+  const cuenta=()=>Lib.rapidoCantidad(XM,'Granada'), Li=G('DatosGame').getChild('Items').getChild('Granada').getChild('Lanzar').toJSObject();
+  pv.get('Armas').getChild('Recarga').getChild('Recargando').setNumber(1); inp('Curar',1); run(SUP,map); inp('Curar',0); assert.equal(cuenta(),2,'recargando: no se lanza ni se gasta'); assert.equal((map.lsArrojados||[]).length,0); pv.get('Armas').getChild('Recarga').getChild('Recargando').setNumber(0);
+  inp('ApuntarX',pl.x+5000); inp('ApuntarY',pl.y); inp('Curar',1); run(SUP,map); inp('Curar',0); assert.equal(cuenta(),1,'E lanza y gasta una'); assert.equal(map.lsArrojados.length,1); const g0=map.getObjects('Arrojadizo')[0], x0=g0.x;
+  for(let i=0;i<Math.floor(Li.Mecha/0.016)-1;i++) run(EX,map); assert.equal(map.getObjects('Arrojadizo').length,1,'aun no explota'); assert(Math.abs(g0.x-x0-Li.Alcance)<1,'no pasa de Alcance: '+(g0.x-x0)); assert(g0.getAngle()!==0,'gira en vuelo');
+  for(let i=0;i<3;i++) run(EX,map); assert.equal(map.getObjects('Arrojadizo').length,0,'explota a los Mecha s y se borra'); assert.equal(map.lsArrojados.length,0); assert.equal(map.getObjects('Explosion').length,1);
+  // pausa: quieto; muro: se para
+  inp('ApuntarX',pl.x+5000); inp('Curar',1); run(SUP,map); inp('Curar',0); const g1=map.getObjects('Arrojadizo')[0], m2=map.createObject('Colisiones'); m2.muro=[g1.x+40,g1.x+60];
+  const P=map.svars.get('EstadosGame').getChild('Pausa'); P.setNumber(1); const xp=g1.x; for(let i=0;i<10;i++) run(EX,map); assert.equal(g1.x,xp,'en pausa no se mueve'); P.setNumber(0);
+  for(let i=0;i<30;i++) run(EX,map); assert(g1.x<m2.muro[0],'el muro la para'); m2.deleteFromScene(); for(let i=0;i<120;i++) run(EX,map); assert.equal(map.getObjects('Arrojadizo').length,0);
+  for(let i=0;i<60;i++) run(EX,map); assert.equal(map.getObjects('Explosion').length,0,'limpio');
+  pl.setPosition(px0,py0); G('Expedicion').fromJSObject(snapE); G('Perfil').getChild('Rapido').fromJSObject(snapR); G('Input').fromJSObject(snapI); map.lsExpedicion=exp0; }
 console.log('OK simulacion: textos largos, resumen de expedicion, saqueo contextual y recogida, dialogo de NPC, salud persistente y medico, durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

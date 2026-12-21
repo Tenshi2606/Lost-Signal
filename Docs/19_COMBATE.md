@@ -63,3 +63,8 @@ Revisión del combate tras J0-J2 (`Docs/18`). No se reconstruye nada que funcion
 - Todo daño a enemigos por `lsEnemigos.danar`.
 - Toda línea de muros por `lsEnemigos.despejado`.
 - Lanzar es una acción más de `Config.Jugador.Acciones` (`Lanzar`, sin entradas propias: comparte E con el uso rápido).
+
+**Astraflare: qué se reutilizó.** (leído en el PC del usuario; Astraflare usa solo eventos, sin JS)
+- Tomado: los 5 fotogramas de `assets/Explosion Generica` (los mismos que su `Hab_EsferaFuego_Radio`), el sonido `Explosion 10.aac`, el daño en un solo momento, borrar el visual al acabar, el tope de explosiones vivas (16) y el tope de frecuencia del sonido.
+- Reescrito: la cola `Temporal.Combate.Explosiones` pasa a ser una llamada directa a `explotar`; su daño por colisión con el sprite escalado (sin caída ni muros) pasa a distancia al centro con caída lineal y `despejado`; `PeticionDano` pasa a `lsEnemigos.danar`; sus presets de temblor pasan a `Player.Armas.Temblor`.
+- No tomado: mejoras de run (reacción en cadena, nuclear), `VFX_MiniExplosion` y los presets de hitstop.

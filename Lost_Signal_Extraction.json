@@ -1311,6 +1311,46 @@
         "preloadAsSound": false,
         "preloadInCache": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/Explosion Generica/625 sin título_20261110192540.png",
+        "kind": "image",
+        "metadata": "{\"extension\":\".png\"}",
+        "name": "assets/Explosion Generica/625 sin título_20261110192540.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/Explosion Generica/625 sin título_20261110192545.png",
+        "kind": "image",
+        "metadata": "{\"extension\":\".png\"}",
+        "name": "assets/Explosion Generica/625 sin título_20261110192545.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/Explosion Generica/625 sin título_20261110192549.png",
+        "kind": "image",
+        "metadata": "{\"extension\":\".png\"}",
+        "name": "assets/Explosion Generica/625 sin título_20261110192549.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/Explosion Generica/625 sin título_20261110192555.png",
+        "kind": "image",
+        "metadata": "{\"extension\":\".png\"}",
+        "name": "assets/Explosion Generica/625 sin título_20261110192555.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/Explosion Generica/625 sin título_20261110192601.png",
+        "kind": "image",
+        "metadata": "{\"extension\":\".png\"}",
+        "name": "assets/Explosion Generica/625 sin título_20261110192601.png",
+        "smoothed": false,
+        "userAdded": true
       }
     ]
   },
@@ -15515,6 +15555,158 @@
           ]
         }
       ]
+    },
+    {
+      "adaptCollisionMaskAutomatically": false,
+      "assetStoreId": "",
+      "name": "Arrojadizo",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "animations": [
+        {
+          "name": "Granada",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "metadata": "{\"pskl\":{}}",
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "projectil.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "adaptCollisionMaskAutomatically": false,
+      "assetStoreId": "",
+      "name": "Explosion",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "animations": [
+        {
+          "name": "Generica",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "metadata": "{\"pskl\":{}}",
+              "timeBetweenFrames": 0.07,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/Explosion Generica/625 sin título_20261110192540.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                },
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/Explosion Generica/625 sin título_20261110192545.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                },
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/Explosion Generica/625 sin título_20261110192549.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                },
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/Explosion Generica/625 sin título_20261110192555.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                },
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/Explosion Generica/625 sin título_20261110192601.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "objectsFolderStructure": {
@@ -15582,6 +15774,9 @@
                       },
                       {
                         "objectName": "Effect_Arma"
+                      },
+                      {
+                        "objectName": "Explosion"
                       }
                     ]
                   },
@@ -15590,6 +15785,9 @@
                     "children": [
                       {
                         "objectName": "Bala"
+                      },
+                      {
+                        "objectName": "Arrojadizo"
                       }
                     ]
                   }
@@ -17125,6 +17323,12 @@
                       "type": "string",
                       "value": "Medicina",
                       "persistentUuid": "7098db46-85bd-441a-96e3-bbb0351dbae9"
+                    },
+                    {
+                      "name": "arrojadizo",
+                      "type": "string",
+                      "value": "Municion",
+                      "persistentUuid": "c0ef44f3-f784-4e21-9f5d-d3080fa70b34"
                     }
                   ],
                   "persistentUuid": "e0e0ce77-2dd3-4e28-9b96-da6c68aad497"
@@ -18070,6 +18274,12 @@
                       "type": "string",
                       "value": "150;130;50",
                       "persistentUuid": "9215873e-c0a4-492d-b761-09f83c8c2db5"
+                    },
+                    {
+                      "name": "arrojadizo",
+                      "type": "string",
+                      "value": "110;60;40",
+                      "persistentUuid": "51561884-5832-4bd4-a8a4-f57b9cc2786b"
                     }
                   ]
                 },
@@ -18472,6 +18682,56 @@
                         }
                       ],
                       "persistentUuid": "8934503a-94ca-44fd-8a70-9c6d05063107"
+                    },
+                    {
+                      "name": "Lanzar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Entradas",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "d0d38d58-7b2e-4c6e-98f8-0db1a1920975"
+                        },
+                        {
+                          "name": "ImpedidaPor",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Rodar",
+                              "persistentUuid": "3600e2f7-e34e-4263-a277-0d6c7abc9a39"
+                            },
+                            {
+                              "type": "string",
+                              "value": "Recargar",
+                              "persistentUuid": "17214c47-0a62-4442-9028-79b738a89403"
+                            },
+                            {
+                              "type": "string",
+                              "value": "Tratar",
+                              "persistentUuid": "f66e8b70-6a89-44e4-9c1e-dc1632e49e39"
+                            },
+                            {
+                              "type": "string",
+                              "value": "Muerto",
+                              "persistentUuid": "0c048290-cd79-45cb-bab2-e4503b34ddc4"
+                            }
+                          ],
+                          "persistentUuid": "cbdc65ac-c0e9-4d48-9b55-487c25f6bbb4"
+                        },
+                        {
+                          "name": "Cancela",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "20162156-a96f-4c18-a861-faa894a88981"
+                        }
+                      ],
+                      "persistentUuid": "57e7210f-cc11-43da-899e-893eaa97f1f9"
                     }
                   ],
                   "persistentUuid": "a5f6821f-59d4-4720-9bdd-eed2f05d6819"
@@ -19350,19 +19610,6 @@
                   "value": 8
                 },
                 {
-                  "folded": true,
-                  "name": "Tipos",
-                  "persistentUuid": "34d465f2-2603-4626-acf6-8d959726d731",
-                  "type": "array",
-                  "children": [
-                    {
-                      "persistentUuid": "2cfbc6f3-01b1-4714-ad71-eecdd687b39f",
-                      "type": "string",
-                      "value": "reparacion"
-                    }
-                  ]
-                },
-                {
                   "name": "Vacio",
                   "persistentUuid": "dee8b322-5dc3-4c54-8095-c60fe96ee2ab",
                   "type": "string",
@@ -19379,6 +19626,24 @@
                   "persistentUuid": "67d9ddab-b02e-4dd5-bd18-14e7918c0ed5",
                   "type": "number",
                   "value": 630
+                },
+                {
+                  "name": "Tipos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "reparacion",
+                      "persistentUuid": "9837b676-c49a-49f2-a034-a8062872c874"
+                    },
+                    {
+                      "type": "string",
+                      "value": "arrojadizo",
+                      "persistentUuid": "12e92215-3a91-486b-b39d-3a489060b3b6"
+                    }
+                  ],
+                  "persistentUuid": "b7345dd5-bc07-4a70-8f39-1fc150720e46"
                 }
               ]
             },
@@ -19873,6 +20138,12 @@
                       "type": "number",
                       "value": 0.01,
                       "persistentUuid": "c3e82aab-fcac-4b15-814c-95d8bcc56eaa"
+                    },
+                    {
+                      "name": "arrojadizo",
+                      "type": "number",
+                      "value": 0.4,
+                      "persistentUuid": "691d77b8-4871-412b-a202-769a1613ea99"
                     }
                   ],
                   "persistentUuid": "372d1a86-063e-4e8d-bc53-1be542746944"
@@ -20158,10 +20429,15 @@
                             {
                               "type": "string",
                               "value": "municion",
-                              "persistentUuid": "564e2f4b-e5e9-424e-b9b9-f59bca40f1a1"
+                              "persistentUuid": "eabec1be-ca30-4b42-95c3-67cfc6d699e7"
+                            },
+                            {
+                              "type": "string",
+                              "value": "arrojadizo",
+                              "persistentUuid": "5ed24bf1-6e4e-421c-89bc-38d2de7606ab"
                             }
                           ],
-                          "persistentUuid": "b2f76f55-96f4-4058-ae6b-1fc2c3de3a83"
+                          "persistentUuid": "9e5808a2-4fd1-4ce9-9834-b7c055d0bde4"
                         }
                       ],
                       "persistentUuid": "83437f27-ab74-4103-9105-28a328c5cfa7"
@@ -23258,6 +23534,32 @@
                               "value": "Access card"
                             }
                           ]
+                        },
+                        {
+                          "name": "Granada",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Fragmentation grenade",
+                              "persistentUuid": "8712ec43-7325-4ec8-89b0-189512c4d608"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Grenade",
+                              "persistentUuid": "14da890c-2406-4e22-bde9-97be1d38cc49"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Quick use: E throws it where you aim. Explodes after 1.5 s; heavy damage in the centre, less at the edge. Walls stop it and block the blast.",
+                              "persistentUuid": "0bd44578-fafe-475f-a3c5-72d0cd93a2b4"
+                            }
+                          ],
+                          "persistentUuid": "ed207825-62db-49ff-9f32-460d29e3905e"
                         }
                       ]
                     },
@@ -31475,6 +31777,148 @@
                 }
               ],
               "persistentUuid": "f3661bce-d8d0-4f6f-8dbf-d3a8adc586b5"
+            },
+            {
+              "name": "Granada",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "arrojadizo",
+                  "persistentUuid": "b8c8dc0f-df55-4c72-b629-4d80b4824101"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Granada de fragmentacion",
+                  "persistentUuid": "13547850-7534-473f-8b74-26c1f662b20d"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Granada",
+                  "persistentUuid": "fa4c2d6e-a5e6-4af6-bec9-78c20f21d95a"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Uso rapido: E la lanza hacia donde apuntas. Explota a los 1,5 s; dana mucho en el centro y menos en el borde. Los muros la frenan y tapan la onda.",
+                  "persistentUuid": "f7a5c544-3751-416e-93f7-a1a77ffbf969"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "cb8170f0-40da-4be1-97f0-37ef0ca45628"
+                },
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "7b6123c0-a08f-473e-8f2d-bb779317714a"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "5afa302d-ae43-40e8-bbb3-fe4297fa6815"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "0eccc43a-02de-4e23-a69d-c213ae04fbca"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 45,
+                  "persistentUuid": "3f6cd1be-71fe-4130-8967-f45ed550bde2"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "2871d748-a9d4-4367-b2f9-3f9eed24684d"
+                },
+                {
+                  "name": "Peso",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "aede1a47-959e-40cc-a68f-bed7181a4296"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "90db1f6a-18cf-402b-bd62-0469df18d04b"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "edbb7e95-7992-4f0f-83ef-0c45d1c00dea"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "dbdc42a8-8761-4fad-9855-e917351bdf16"
+                },
+                {
+                  "name": "Explosion",
+                  "type": "string",
+                  "value": "Fragmentacion",
+                  "persistentUuid": "386eca58-79b0-4466-a7e3-67f1c33f44aa"
+                },
+                {
+                  "name": "Lanzar",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Alcance",
+                      "type": "number",
+                      "value": 260,
+                      "persistentUuid": "7c7b9107-0b50-4d7a-8e0a-da8df6137d1e"
+                    },
+                    {
+                      "name": "Velocidad",
+                      "type": "number",
+                      "value": 420,
+                      "persistentUuid": "0b308c60-6222-4858-8416-37694d0f408a"
+                    },
+                    {
+                      "name": "Mecha",
+                      "type": "number",
+                      "value": 1.5,
+                      "persistentUuid": "8de0288c-83a4-4cc4-83a7-870a8d1be82f"
+                    },
+                    {
+                      "name": "Objeto",
+                      "type": "string",
+                      "value": "Arrojadizo",
+                      "persistentUuid": "9d3e1831-0222-4ae0-b3b7-6be1c7aab2ec"
+                    },
+                    {
+                      "name": "Animacion",
+                      "type": "string",
+                      "value": "Granada",
+                      "persistentUuid": "c1b96a76-e909-4aef-9896-4c0771c1e5c6"
+                    },
+                    {
+                      "name": "Giro",
+                      "type": "number",
+                      "value": 540,
+                      "persistentUuid": "afde8314-1b1d-4c1a-a02d-7fff4a1969b8"
+                    }
+                  ],
+                  "persistentUuid": "50830439-c8d4-45de-a817-6840954b4230"
+                }
+              ],
+              "persistentUuid": "2a4f2b28-1ebd-4c2e-9071-b35530940b51"
             }
           ]
         },
@@ -36233,6 +36677,38 @@
                   "value": 0.8
                 }
               ]
+            },
+            {
+              "name": "Explosion",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "c67e738f5969ca4f36afa86ad71943d5e0b45eed014017977749f4fb47ba3d53_Explosion 10.aac",
+                  "persistentUuid": "4707c8cb-af00-4937-8209-ade0114ece58"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.9,
+                  "persistentUuid": "98932f39-3ef3-4eab-a818-8391e30a2976"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.1,
+                  "persistentUuid": "95b2425c-1d1d-42fe-9a68-0f6c4c429b36"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.9,
+                  "persistentUuid": "7c69165b-e77b-4757-b928-2ce83d9beccf"
+                }
+              ],
+              "persistentUuid": "22dd2a2a-d48a-45a2-b5fc-1f6aebde28f8"
             }
           ]
         },
@@ -36374,669 +36850,700 @@
               "type": "structure",
               "children": [
                 {
-                  "folded": true,
-                  "name": "Entradas",
-                  "persistentUuid": "704bf9e2-79c4-4dbf-86de-3fd7d9f1c64e",
-                  "type": "array",
-                  "children": [
-                    {
-                      "folded": true,
-                      "persistentUuid": "aa5c3a34-1af8-4c32-9088-bfc2085495eb",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "488760f6-e7e3-4289-8d20-99b6f74f68ca",
-                          "type": "string",
-                          "value": "Arma_Rifle"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "dcaa49a8-8010-4cc9-a6bd-0c9e72a467bc",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "0c53b876-28ee-4623-961b-487f00ef3710",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "c17d2b3f-3e31-450a-844c-43124c4709b1",
-                          "type": "number",
-                          "value": 15
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "158ce760-71ed-4e46-8dd6-009a51d4c9b3",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "fc8defd7-7f02-4ca9-afae-2312f1068056",
-                          "type": "string",
-                          "value": "Arma_Escopeta"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "3eda31f6-2ae0-4378-b007-6a9d2f7751cf",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "96837338-519a-47b4-887b-8b225fff84d2",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "af983e47-7b04-4c09-8ea4-cef3f0f63b4c",
-                          "type": "number",
-                          "value": 15
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "da88a3b0-04cb-4f79-8073-0e0cbe77e90b",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "8fe4b964-f199-456a-a165-e45bfd708a4d",
-                          "type": "string",
-                          "value": "Arma_SK9"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "83a6605d-763d-475a-9ee2-b4eb75fcae74",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "47820091-f67f-45bd-9000-70ee768ceb53",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "0b1688d7-ea44-426d-822e-c42f333eb527",
-                          "type": "number",
-                          "value": 15
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "e9a6e9a2-c7d1-4cca-9874-0650f1e4f737",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "5cedcca0-188e-4337-9065-4ba10c7bfc51",
-                          "type": "string",
-                          "value": "Arma_SB24"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "e8f576f9-6768-47d0-8833-f255f36b8247",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "746fd0f6-c551-4145-b003-2403a18c027e",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "758c5c27-ec28-4681-8afd-8a87deb935b9",
-                          "type": "number",
-                          "value": 10
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "97494a0d-dc05-4126-b2dd-c5c56e8c64b2",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "f0a36f15-9338-4bc0-b310-00ac80be1b80",
-                          "type": "string",
-                          "value": "Arma_SKD9"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "3feaf8be-b62c-439e-8cc8-9a53c812dd6d",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "a5e9d7cb-8839-497f-ae3b-2dd30682d4a5",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "df9c4e17-bd7e-414a-8b13-f3621b9ff14a",
-                          "type": "number",
-                          "value": 6
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "3c651160-adab-4e88-9ae0-21d0942620ad",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "58deed18-30d2-4355-84e1-6d691c79def4",
-                          "type": "string",
-                          "value": "Municion_762"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "0b86b0b2-c435-4722-9e47-36dce95ac575",
-                          "type": "number",
-                          "value": 15
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "e5745b03-f610-4088-9f92-c8c5b3ca6e09",
-                          "type": "number",
-                          "value": 5
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "d1e0ccf0-d6f5-4194-9a51-04e3764bfdb0",
-                          "type": "number",
-                          "value": 15
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "cb4deb0e-a5e2-48b7-a2e7-825ff7fc339b",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "da84f664-d97c-43db-bddb-5bfab787ee15",
-                          "type": "string",
-                          "value": "Municion_556"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "8daf1ff7-8136-4e87-a1dd-46e1e4e34e45",
-                          "type": "number",
-                          "value": 30
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "f090d27d-169b-4d85-a98f-91f1ce60e2f2",
-                          "type": "number",
-                          "value": 15
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "622bae7d-c3d3-40f6-9c4e-bc207844d936",
-                          "type": "number",
-                          "value": 15
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "e00fb17c-081f-4a16-a134-da551501c162",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "23ce2570-6c56-421c-b21f-c73cccdc6d39",
-                          "type": "string",
-                          "value": "DiscoDatos"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "95c7eff9-9993-4746-8d85-f189219e2a53",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "0266ae99-1254-4ade-9926-3f65d46b4ef7",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "a822dd3e-da48-4a49-bec0-f113a1aed697",
-                          "type": "number",
-                          "value": 9
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "521d3a36-5156-43fb-9323-67fa4e322535",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "485c0e34-e629-4a29-9c45-dea40f465d48",
-                          "type": "string",
-                          "value": "KitReparacion"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "8705f42f-ae8f-4125-a447-6844faa2228e",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "cf6ec301-5e83-49b7-9eb8-ccf466fa0cb5",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "b7788b57-d13a-4bf6-a6ef-d1fcc60bddc7",
-                          "type": "number",
-                          "value": 2
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "d233b1f1-4bc6-446a-8deb-3972377ab9ac",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "3d914fd0-0ff4-4acb-ad95-37a118d28bb6",
-                          "type": "string",
-                          "value": "ChasisReforzado"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "8b9a9e09-4c06-48af-be21-0205a9e7f87a",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "954b7369-0c13-4d59-8696-3b4c1c9a761b",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "32532ed4-78c4-49ed-8999-0911af8a3cad",
-                          "type": "number",
-                          "value": 6
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "b7082946-6993-45b6-b559-6107f9c965ca",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "906cd64e-985a-48fb-9871-003064191069",
-                          "type": "string",
-                          "value": "BlindajePantalla"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "f0eb549e-b138-4614-895c-490fdef09068",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "5cef5d09-838a-49aa-81f0-02ca97d0f273",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "b4ba3d36-b7fb-4aa4-824f-5303f60264eb",
-                          "type": "number",
-                          "value": 4
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "0836998b-9755-4274-bdf6-5823e565713d",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "ccc5928e-02f7-4043-b886-14cfd4c81020",
-                          "type": "string",
-                          "value": "PlacaTitanio"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "c6aadfb7-809b-46df-b163-d8da495e4c85",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "2a3924ad-2983-4c24-917e-53ad6229ea10",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "f1d45128-83b4-4391-87c2-4bad690e2a40",
-                          "type": "number",
-                          "value": 2
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "c2c42717-3bb0-4c37-a928-2452945ca4a7",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "c0ec685d-803b-46dc-9912-9e10f653cb50",
-                          "type": "string",
-                          "value": "Silenciador"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "5f9a9f8f-1d8a-4149-9492-d308abd2afb3",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "dc0540d3-2553-4052-8d6a-06626bf4f829",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "17bbe2d4-d42e-4759-876a-b78677e95c14",
-                          "type": "number",
-                          "value": 4
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "3d406a3c-c783-4a69-9342-fe423908720e",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "4d42644b-462f-4b03-9bec-8d8afddf6e24",
-                          "type": "string",
-                          "value": "Compensador"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "a2937465-088b-420c-91dd-162aca06090d",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "d1c0e99d-3644-4b23-852b-26e9684c3a07",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "57fdbca5-d189-4387-a81a-8b495b15f259",
-                          "type": "number",
-                          "value": 6
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "858e25fc-19ec-484c-8a7a-173803b08a70",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "b504e110-5eac-4d90-a6d4-15f79978737c",
-                          "type": "string",
-                          "value": "MiraHolo"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "b958e101-7c9f-40df-b1b2-14a4ff80ab3e",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "9bffd93a-95e1-42e6-a549-3e1356f2b73e",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "36432af8-c48f-445c-a097-d8ebd279bf0a",
-                          "type": "number",
-                          "value": 6
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "8b5d38d7-40bf-4dbc-ad35-5ae33a5f4f71",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "8ff28be4-3680-4faa-ae6a-59f5087804ee",
-                          "type": "string",
-                          "value": "CargadorAmpliado"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "fd92d208-0af6-441c-ba58-e9ac5a56168c",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "1227cf47-242d-46c3-8cf6-c5d6526a5774",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "4b0583b3-3f0b-48fc-b45b-eeae4c02f77b",
-                          "type": "number",
-                          "value": 6
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "0221a8c1-0ea0-42f3-8537-dcab841529ca",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "7bff0277-ae5b-437d-a1fd-0bc1f68964d2",
-                          "type": "string",
-                          "value": "CargadorRapido"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "f9d39d21-bc1b-44d0-b236-4cbda594741b",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "eab8d14d-4d6e-4d53-abfc-8550036fc72b",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "089c1c49-aafd-4f3f-97e6-5845fb04b2d1",
-                          "type": "number",
-                          "value": 6
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "784b90f0-5b0a-4c87-962d-c25e59c7b45e",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "ab19bf22-1768-4708-8538-478e8ad62d3c",
-                          "type": "string",
-                          "value": "CulataTactica"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "54b636a2-5f86-4ea8-a2a1-8cdebd5f838c",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "6fe740c0-2174-459a-89c1-f3afa31ef930",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "83638bf5-a5e6-4d15-878a-ffea013b4ef4",
-                          "type": "number",
-                          "value": 6
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "a190f5a6-3c74-4dca-98ab-cb3ef031dcc8",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "f78f5f13-abda-4b39-826a-282a723ad4a1",
-                          "type": "string",
-                          "value": "MochilaMediana"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "233d2d1e-f1b7-4d71-ab91-ae31eeb2230e",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "0b921a5b-6ea2-4d60-b104-8c15bf1607e2",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "0ab3ec39-dfd4-4fbf-870f-25f482e75bf7",
-                          "type": "number",
-                          "value": 3
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "209508e7-c5ef-42b4-ab3d-d3c3a7e1f03a",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "b83196a8-59f3-4992-9cc7-7adff5c87d01",
-                          "type": "string",
-                          "value": "ChalecoEstandar"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "83bf8e6f-4bd1-40f4-9363-75e804988b6a",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "9e4e11f0-c7cb-406e-81c8-d69aa5fdfc49",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "cafc2c56-19a0-4db0-b7c0-d8d139f05e8e",
-                          "type": "number",
-                          "value": 4
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "6dcc2a96-5b12-4eee-b85b-e4c66faa6980",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "363c7f80-86c9-4293-9225-a0445aff2d4f",
-                          "type": "string",
-                          "value": "ChalecoPesado"
-                        },
-                        {
-                          "name": "Max",
-                          "persistentUuid": "b7c52f5a-8cee-4947-afc2-f44ae123ca8b",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "b84f5a2a-ab19-4fca-9c4d-86c03278da9b",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Peso",
-                          "persistentUuid": "1788a9d2-4c16-43dd-9a49-3bc3817f083f",
-                          "type": "number",
-                          "value": 2
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
                   "name": "Tiradas",
                   "persistentUuid": "4139c0f5-7eae-476c-afba-5667799d1e94",
                   "type": "number",
                   "value": 2
+                },
+                {
+                  "name": "Entradas",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Arma_Rifle",
+                          "persistentUuid": "340cdf51-54b5-44d2-bc6a-ab9c534009e1"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "41c9cf10-4e81-4bb2-9fd0-1aaa18fb0472"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "480810ec-0b20-4bd3-911f-41d7b7705f3f"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "e58b05f6-06e6-41c6-9c3c-b3abbc3e5644"
+                        }
+                      ],
+                      "persistentUuid": "6c16e67b-ff74-434a-9a71-62c2ea138b0a"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Arma_Escopeta",
+                          "persistentUuid": "186116b8-8f17-4d2c-a7cd-62dd4a22d0b9"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "b32a6988-22b8-46a0-9d65-c17a7519224e"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "809c3d8f-d89a-4c31-aff5-81a09cf1302d"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "f770201d-a74b-4343-9f14-c1818a416b8e"
+                        }
+                      ],
+                      "persistentUuid": "7951fb05-3415-4ccb-b635-207a79acfdbb"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Arma_SK9",
+                          "persistentUuid": "28bab0f6-80d3-41f7-bc5f-a14070c8ee84"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "88d15cf3-1f28-43c7-ba70-f84d01fca14d"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "83e0adf6-70b6-4dcd-805c-843576d12c28"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "7ee77a90-45a2-489d-a655-fb155cb215a3"
+                        }
+                      ],
+                      "persistentUuid": "4234aa46-b188-4c75-a4f0-85e3f3c806e7"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Arma_SB24",
+                          "persistentUuid": "91d9f632-1375-40cf-a719-44e571495d6a"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "dcfbca99-40fa-482b-ab79-335bf1c05f18"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "45e6d553-519f-4a04-9c63-05275ca64b73"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 10,
+                          "persistentUuid": "19c49880-d62b-44e2-b62c-e2cab6f1776a"
+                        }
+                      ],
+                      "persistentUuid": "27360ce3-8371-4e48-bb17-e3a8e1ebf920"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Arma_SKD9",
+                          "persistentUuid": "2227e3db-b359-4ecf-9435-4f4ac253eac7"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "084bec93-e2d9-4396-a129-d853a03a7ccb"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "e145def7-28a9-4425-b78b-5f487f6953a1"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "250cb78c-3503-46d8-a39f-f9a852d5df4d"
+                        }
+                      ],
+                      "persistentUuid": "7a71750f-684d-4877-8a50-5fdc2a64a503"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Municion_762",
+                          "persistentUuid": "81634bce-1a47-432a-b172-41dcef3abce3"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "80df6d96-cadb-4d7e-9711-ecc1d6c40506"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "826579c9-9430-48a4-9584-6af215faf503"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "f28dcc47-f91a-4696-bc80-a8de29fa881d"
+                        }
+                      ],
+                      "persistentUuid": "e4ccf8ae-7df7-4b59-bed5-cc3773fc1345"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Municion_556",
+                          "persistentUuid": "826478ee-6d48-46e9-a02f-96fd76c3d77d"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 30,
+                          "persistentUuid": "5d62145c-4152-42b0-8496-82f12dc0bc8a"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "3a32ed89-c43c-4e85-a7cd-1964147121b0"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "8cd22387-6b5b-4f32-81bd-766d32a8d3a4"
+                        }
+                      ],
+                      "persistentUuid": "e3bfa241-088f-490b-82d8-0948806d12d1"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "DiscoDatos",
+                          "persistentUuid": "4c6b2385-c7c4-4981-8d36-62d3c79027aa"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "2f71f90e-1264-4604-89eb-f96104af7c29"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "cab5a713-eec9-495e-81c5-aaa07a952612"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 9,
+                          "persistentUuid": "7a1a33a5-a5f7-49e1-bbec-911964891c0b"
+                        }
+                      ],
+                      "persistentUuid": "b548844f-408c-4e27-9f9e-54ab10b6540b"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "KitReparacion",
+                          "persistentUuid": "b2e90460-3568-4a59-bb34-56378a6dc072"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "6fd92ee7-0e47-47ce-9b83-48012a5d6bff"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "731d9123-7399-45fc-836d-83af7db70c09"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "8e02b2ab-e760-4eda-aad7-425dc5b16d47"
+                        }
+                      ],
+                      "persistentUuid": "d2c61518-7e2f-4068-ad36-ac0bb967099d"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "ChasisReforzado",
+                          "persistentUuid": "e046b840-01d5-4a56-a365-6092e4c5885f"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "164fb10c-dcf9-4954-925a-2bc55a45633a"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "2107f3d6-a977-453c-9d0e-5a00c200a5b4"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "11d5dc44-58fe-41a3-86e2-00d28282d402"
+                        }
+                      ],
+                      "persistentUuid": "2a87164d-cf06-4369-b220-296a47a0bdb9"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "BlindajePantalla",
+                          "persistentUuid": "ed8f2afd-b6c0-4b04-998f-e3daffdbc8d1"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "deab8607-36cb-4bb9-9044-78e664dd5762"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "a7ea2ef0-4dfc-49d5-9e2e-f50291975cc1"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "0d058500-6da2-4ef1-b03f-673c2f5594a4"
+                        }
+                      ],
+                      "persistentUuid": "aebf6444-4694-4006-967d-ea36566ddbcf"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "PlacaTitanio",
+                          "persistentUuid": "6ad2d726-c10e-4346-9225-28d437852bc4"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c37b7add-6e2f-4c49-8b84-6303c3773179"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "5d2d86fb-f0a7-4a3a-bfec-9047e8fae287"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "3b139058-eee2-4839-a82f-4736bf1f260e"
+                        }
+                      ],
+                      "persistentUuid": "35edbe2b-bd71-4761-ac7d-fe66801d4e9d"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Silenciador",
+                          "persistentUuid": "eb741668-7ec1-4bcd-8b72-41706f2a8a7a"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "b872cd7f-5e61-43a0-a306-e2f6c44affbf"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "b9bac837-6d8f-4606-8221-2311a1c9a549"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "4e2e33ad-c9fd-4cb1-8849-eb4408750d02"
+                        }
+                      ],
+                      "persistentUuid": "a47ee25e-79af-4b87-b1aa-96e0c717cba7"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Compensador",
+                          "persistentUuid": "71a541b5-d8da-4f44-8083-146423f53415"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "9df163b2-4d5b-41e6-90f0-d5bdead0eb46"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c97e808b-ab15-4c75-870b-02f3fe89bf58"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "9c530644-fd80-4a67-a0d7-f4c16cff209c"
+                        }
+                      ],
+                      "persistentUuid": "91d9ea1b-7a92-48e3-bcc0-4c832f2d2f26"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "MiraHolo",
+                          "persistentUuid": "97f8fe74-136a-4e5f-9132-0ff65479192f"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "23c76163-fa82-49dd-a85e-6458cd8290db"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "a6268103-e2f2-4515-beda-a4256f7212fa"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "5a63b122-c2d2-4504-a67d-2f3ff8e70425"
+                        }
+                      ],
+                      "persistentUuid": "5ce248b8-e1d5-46de-bd65-2034067705cb"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "CargadorAmpliado",
+                          "persistentUuid": "95c0f391-57a9-49dc-b009-c1c9739fa786"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "75e324bd-628f-4950-9b0f-fbf2e059b2e3"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "75e93c4e-1c98-4e18-86cd-c61e4f5f94a0"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "093792ab-2281-4723-9d05-898ddb4fa741"
+                        }
+                      ],
+                      "persistentUuid": "c3d28171-66ba-435b-9c54-720585329706"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "CargadorRapido",
+                          "persistentUuid": "e9ff5459-1cfb-4519-9e04-78d9dad4fd4d"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "bdbe070c-db19-4f63-b21a-05282602e07e"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c8e0513f-fe67-4d8c-800c-4c7e11935525"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "796cb106-76ef-4ad6-90f4-0d271f121931"
+                        }
+                      ],
+                      "persistentUuid": "d3ae56a3-c815-4fab-890c-5f16514f288d"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "CulataTactica",
+                          "persistentUuid": "c9a630bb-2ea6-4944-8628-753f0f917a8c"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "34fe6bcd-55b1-462d-8a13-5d54ec384d26"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "418f5a69-9f2f-4099-91f5-b75b69472f60"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "b0e961f3-5600-453c-b71e-87e7f56c7091"
+                        }
+                      ],
+                      "persistentUuid": "c7d980a0-1b3b-4006-bbe9-6975adc443a8"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "MochilaMediana",
+                          "persistentUuid": "697f1b61-62ed-4dab-886c-cd37ce275735"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "cf739118-ff4e-4d41-8f85-968d7cb684ad"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "3c0754b8-c42f-4229-8352-acf9de290a25"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "ab5b9bb7-d07b-49ab-a03d-d14d0de634c6"
+                        }
+                      ],
+                      "persistentUuid": "038bf923-bfa5-48e6-a503-b3a04582d3ad"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "ChalecoEstandar",
+                          "persistentUuid": "f9bc07e5-5d6c-4af4-8be1-9b6a02ba6f63"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "b80c4b47-3965-4eb3-85d1-624b801b30fe"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "71fd5eba-76e1-444f-a787-144d39286122"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "7365aac6-ad28-4aa5-a8b6-6d5260d66b2a"
+                        }
+                      ],
+                      "persistentUuid": "93183455-0cad-467b-aa81-e859fb38326f"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "ChalecoPesado",
+                          "persistentUuid": "2e606605-e62e-4cf8-9a2d-ad1a9ab38c44"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "ab4cf3b5-7a28-4904-ac4a-1401a9f71cf1"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "fbba0330-df35-43a4-93e5-3d99e01f5aea"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "f3610421-b722-4ccc-8b93-581e128d0b0b"
+                        }
+                      ],
+                      "persistentUuid": "3a9a78b1-082b-42d3-93e7-e411a544d978"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Granada",
+                          "persistentUuid": "d8b6c972-ed1a-4820-85b6-081d0b97b211"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "0a278270-f2ff-40f9-aac5-de3f6e882836"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "080aea0f-c6f7-4a92-b6a3-71b121f25fde"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 10,
+                          "persistentUuid": "5fdc2519-68a6-4765-82c4-ea854b6ce4ca"
+                        }
+                      ],
+                      "persistentUuid": "a84d4687-cfce-478a-9ffe-d97aef7754e2"
+                    }
+                  ],
+                  "persistentUuid": "aad5ce5c-7884-4a92-93d5-0cfd0a3bfe95"
                 }
               ]
             },
@@ -38105,320 +38612,325 @@
               "type": "structure",
               "children": [
                 {
-                  "folded": true,
+                  "name": "Tiradas",
+                  "persistentUuid": "d06de11d-6b6f-4efa-8482-3fce42f864a3",
+                  "type": "number",
+                  "value": 1
+                },
+                {
                   "name": "Entradas",
-                  "persistentUuid": "09bd4b01-62de-46b3-9689-aa1764b894be",
                   "type": "array",
+                  "folded": true,
                   "children": [
                     {
-                      "folded": true,
-                      "persistentUuid": "8c0f7642-b5d6-454c-8c87-92e0b7dad300",
                       "type": "structure",
+                      "folded": true,
                       "children": [
                         {
                           "name": "ItemId",
-                          "persistentUuid": "1ff038a4-c55f-468f-9a8b-87f993e2d5a5",
                           "type": "string",
-                          "value": ""
+                          "value": "",
+                          "persistentUuid": "51a69dee-0df6-422c-af45-80cc5103e4b6"
                         },
                         {
                           "name": "Max",
-                          "persistentUuid": "cf2f0f78-31b6-4787-8ca6-7faec3c95158",
                           "type": "number",
-                          "value": 0
+                          "value": 0,
+                          "persistentUuid": "b274b6ba-a87a-430e-901d-da3f01ff1138"
                         },
                         {
                           "name": "Min",
-                          "persistentUuid": "ea6b432f-df91-4a09-9372-d5dbd6c2cab3",
                           "type": "number",
-                          "value": 0
+                          "value": 0,
+                          "persistentUuid": "18f050d9-d73f-4baa-81b4-5941dc1a41a9"
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "e6a7474d-9ccf-4376-8243-9006dbd04850",
                           "type": "number",
-                          "value": 40
+                          "value": 40,
+                          "persistentUuid": "a48dfb72-0065-442f-a900-67087a73cafa"
                         }
-                      ]
+                      ],
+                      "persistentUuid": "78cc1851-956b-4b26-9b3f-0781a93aca6e"
                     },
                     {
-                      "folded": true,
-                      "persistentUuid": "1f774236-df44-42d3-8c8f-3b22a83ff573",
                       "type": "structure",
+                      "folded": true,
                       "children": [
                         {
                           "name": "ItemId",
-                          "persistentUuid": "24c059a2-4b86-4227-9ac9-e08e5ab45e2d",
                           "type": "string",
-                          "value": "Municion_9mm"
+                          "value": "Municion_9mm",
+                          "persistentUuid": "a8ef268e-f8da-4272-9984-ab0a7f21c610"
                         },
                         {
                           "name": "Max",
-                          "persistentUuid": "daf21dad-d33c-48bf-944a-e1a566c699b7",
                           "type": "number",
-                          "value": 12
+                          "value": 12,
+                          "persistentUuid": "41fde58b-27ac-456f-87a5-a59c4cb1ff72"
                         },
                         {
                           "name": "Min",
-                          "persistentUuid": "51e4db9c-6177-4b95-8349-d48742be5d5a",
                           "type": "number",
-                          "value": 5
+                          "value": 5,
+                          "persistentUuid": "616bc2d7-fe0f-4bc4-9174-0ee246d021eb"
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "c9101d32-69fb-45db-9831-232ddaed6b70",
                           "type": "number",
-                          "value": 15
+                          "value": 15,
+                          "persistentUuid": "9cdb1b20-660b-4667-9df8-e9dc61b3e1f2"
                         }
-                      ]
+                      ],
+                      "persistentUuid": "bb463a51-ffcc-4d0f-b0a0-99c858f2b036"
                     },
                     {
-                      "folded": true,
-                      "persistentUuid": "b39ae823-9a49-4e3d-b421-dc6bb63530fd",
                       "type": "structure",
+                      "folded": true,
                       "children": [
                         {
                           "name": "ItemId",
-                          "persistentUuid": "28f0b6a5-662e-4366-bfe6-af5d3e60f3ac",
                           "type": "string",
-                          "value": "Municion_556"
+                          "value": "Municion_556",
+                          "persistentUuid": "98847e11-a587-4b25-ab42-b72a572ed04e"
                         },
                         {
                           "name": "Max",
-                          "persistentUuid": "b06400c3-ce6a-4487-99da-11ff0ca61ca2",
                           "type": "number",
-                          "value": 10
+                          "value": 10,
+                          "persistentUuid": "1fb0b866-8dc0-4f47-afac-8ff0b8bd4171"
                         },
                         {
                           "name": "Min",
-                          "persistentUuid": "baaf0994-795e-4c00-b25f-20b929c02d26",
                           "type": "number",
-                          "value": 5
+                          "value": 5,
+                          "persistentUuid": "64b449b2-7232-42e9-8408-46261d4e41ef"
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "531612a1-d280-4ded-92f1-5a6bc43a440a",
                           "type": "number",
-                          "value": 10
+                          "value": 10,
+                          "persistentUuid": "aa0ab991-b986-4e78-9552-9c4054a79b29"
                         }
-                      ]
+                      ],
+                      "persistentUuid": "64b8b58d-2f9c-4a29-ad69-4c5a16c08135"
                     },
                     {
-                      "folded": true,
-                      "persistentUuid": "db9784b8-8ffb-424c-96f7-86daa7b71fa0",
                       "type": "structure",
+                      "folded": true,
                       "children": [
                         {
                           "name": "ItemId",
-                          "persistentUuid": "b04dccae-9796-426b-99ff-1cd22755f84d",
                           "type": "string",
-                          "value": "Componentes"
+                          "value": "Componentes",
+                          "persistentUuid": "5c36d87c-a1e6-4952-a336-acc2b18a728c"
                         },
                         {
                           "name": "Max",
-                          "persistentUuid": "95d654b8-4ec5-46a7-a634-a095e58d4918",
                           "type": "number",
-                          "value": 2
+                          "value": 2,
+                          "persistentUuid": "70a4adca-07a6-4fd6-93cd-ac28b22bf16c"
                         },
                         {
                           "name": "Min",
-                          "persistentUuid": "dd9b616b-2b16-4a6b-805a-09c4ab4897fc",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "3fe966fe-1e21-4548-80c9-49e5f8807460"
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "1de7c683-34dd-4b88-a5b3-3f3bc11389b3",
                           "type": "number",
-                          "value": 20
+                          "value": 20,
+                          "persistentUuid": "44376a30-fce9-4020-8b48-2920a3281538"
                         }
-                      ]
+                      ],
+                      "persistentUuid": "a24f462f-8f1d-423b-955f-2f1a13ee43aa"
                     },
                     {
-                      "folded": true,
-                      "persistentUuid": "55f2195e-5753-49b6-a18f-58acb95e8b3b",
                       "type": "structure",
+                      "folded": true,
                       "children": [
                         {
                           "name": "ItemId",
-                          "persistentUuid": "e96865dc-a8d7-450c-9979-757772947d91",
                           "type": "string",
-                          "value": "Bateria"
+                          "value": "Bateria",
+                          "persistentUuid": "9f2c55cf-370a-42b0-ba19-a07a87455952"
                         },
                         {
                           "name": "Max",
-                          "persistentUuid": "83aa62e6-42eb-46dd-b77d-728f70b8c44c",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "df6998e8-92fd-40bb-a889-4739ff5dccf7"
                         },
                         {
                           "name": "Min",
-                          "persistentUuid": "faeac62b-f5d6-486d-acd7-58b43263b328",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "a59e0013-963b-4d05-a498-304b5796e5f3"
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "6a0943bd-2741-44d9-bd21-0e72307e964b",
                           "type": "number",
-                          "value": 10
+                          "value": 10,
+                          "persistentUuid": "f5ec57f6-12b3-4213-8b51-7ed1530b53fd"
                         }
-                      ]
+                      ],
+                      "persistentUuid": "a854d089-ddaa-4988-a8f0-a2980a76468d"
                     },
                     {
-                      "folded": true,
-                      "persistentUuid": "abaeaf85-b363-449e-9345-72c768ffad83",
                       "type": "structure",
+                      "folded": true,
                       "children": [
                         {
                           "name": "ItemId",
-                          "persistentUuid": "2ca67762-97f2-4606-8bf4-3a2b34476a7b",
                           "type": "string",
-                          "value": "DiscoDatos"
+                          "value": "DiscoDatos",
+                          "persistentUuid": "b65f899f-9309-429e-8102-15c98c69a9b6"
                         },
                         {
                           "name": "Max",
-                          "persistentUuid": "5037b81a-9206-4317-b4ab-4b1d9dee03b9",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "0a33d833-c35a-435e-9f75-6ec1fe9c925b"
                         },
                         {
                           "name": "Min",
-                          "persistentUuid": "a31ff7d5-4be6-49cd-9629-1cb8372674d9",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "78c008b9-0e84-4d94-9442-20f363e4712b"
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "17081c87-5571-4148-9d9a-f0fe1ab85045",
                           "type": "number",
-                          "value": 5
+                          "value": 5,
+                          "persistentUuid": "09381fab-92e0-4c48-99fb-eed282661a97"
                         }
-                      ]
+                      ],
+                      "persistentUuid": "19c44f75-2eef-4859-97e8-c12f6560932d"
                     },
                     {
-                      "folded": true,
-                      "persistentUuid": "56d21a5c-c1bc-473e-8f2d-9b9b460d0bc0",
                       "type": "structure",
+                      "folded": true,
                       "children": [
                         {
                           "name": "ItemId",
-                          "persistentUuid": "42355bfb-0fee-46a0-afd1-bda47e1e471a",
                           "type": "string",
-                          "value": "KitReparacion"
+                          "value": "KitReparacion",
+                          "persistentUuid": "8e88d666-3a7d-482d-a13e-1a7e1167a63c"
                         },
                         {
                           "name": "Max",
-                          "persistentUuid": "c7165727-dd0d-4106-8230-57e7cc614aeb",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "cd77f308-300a-44de-af57-e756dfef1b38"
                         },
                         {
                           "name": "Min",
-                          "persistentUuid": "628143a2-0ff5-4117-b7db-404f21bb0649",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "c75165de-0dbb-441f-bae0-75ad91d99e5d"
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "d5d18ce7-3dee-4987-800a-bb1a5872b57a",
                           "type": "number",
-                          "value": 6
+                          "value": 6,
+                          "persistentUuid": "8c9e5a6f-ec8c-4a5e-b17b-6f2081f8fbb6"
                         }
-                      ]
+                      ],
+                      "persistentUuid": "34961493-bd95-4c2d-93d3-faab6d6737d5"
                     },
                     {
-                      "folded": true,
-                      "persistentUuid": "70d61296-558b-4234-858d-9a55832cf759",
                       "type": "structure",
+                      "folded": true,
                       "children": [
                         {
                           "name": "ItemId",
-                          "persistentUuid": "2192f51b-b38c-4fc2-b00e-276110a5848f",
                           "type": "string",
-                          "value": "PlacaBlindaje"
+                          "value": "PlacaBlindaje",
+                          "persistentUuid": "f3b9532f-799f-4c70-baf2-b0350db68707"
                         },
                         {
                           "name": "Max",
-                          "persistentUuid": "c12ec1fa-9e84-4a2f-a797-f767c6117ade",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "7788dbba-5d2f-439c-ad43-bbc7e1b953d4"
                         },
                         {
                           "name": "Min",
-                          "persistentUuid": "feadd31c-229b-4b17-a8c4-c4aeb33b221b",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "499ebfe2-367f-4cc3-9695-756beb0e551a"
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "4b748162-492c-4aa0-b39d-76e006de694a",
                           "type": "number",
-                          "value": 6
+                          "value": 6,
+                          "persistentUuid": "13e2237e-8ac4-43d5-bca7-ced5b3a60b82"
                         }
-                      ]
+                      ],
+                      "persistentUuid": "3c010f7d-a135-48a2-a55a-39e85d238224"
                     },
                     {
-                      "folded": true,
-                      "persistentUuid": "536a7ea5-6a0e-436f-af9b-46f77cbc06f1",
                       "type": "structure",
+                      "folded": true,
                       "children": [
                         {
                           "name": "ItemId",
-                          "persistentUuid": "29e7cda2-20f0-40cc-99fb-693292089ee1",
                           "type": "string",
-                          "value": "ChasisReforzado"
+                          "value": "ChasisReforzado",
+                          "persistentUuid": "b34da0d0-866a-45be-b0c9-c1837f801949"
                         },
                         {
                           "name": "Max",
-                          "persistentUuid": "00e301a3-cc68-4008-a8b0-4b5f8480cbb5",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "19bcf3e0-9e9e-47b3-b0ba-74f56560ab82"
                         },
                         {
                           "name": "Min",
-                          "persistentUuid": "cdf2061d-e504-4859-9d84-de8b28a685e1",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "fad3fddb-711a-4ce5-bab7-4912101d28b8"
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "0e04c88c-f0e4-4fa7-8892-79cc9fc3dc00",
                           "type": "number",
-                          "value": 4
+                          "value": 4,
+                          "persistentUuid": "40691541-1945-41b5-9209-fe6eb4e602fb"
                         }
-                      ]
+                      ],
+                      "persistentUuid": "c0309f1b-3730-4b23-bc55-d66a8d07ed06"
                     },
                     {
-                      "folded": true,
-                      "persistentUuid": "b903e2e2-f41b-4e8a-aa41-8caa3a978e22",
                       "type": "structure",
+                      "folded": true,
                       "children": [
                         {
                           "name": "ItemId",
-                          "persistentUuid": "d2ed0096-4049-46a6-86f3-608894752d57",
                           "type": "string",
-                          "value": "ServosCarga"
+                          "value": "ServosCarga",
+                          "persistentUuid": "cccf8c7b-fe3c-4503-a65d-71640d5b49f7"
                         },
                         {
                           "name": "Max",
-                          "persistentUuid": "3e8e8f70-ff99-49ed-a8ba-c3a8d4c583e3",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "9474535b-ba21-4c0a-acd8-3dd1c8869b24"
                         },
                         {
                           "name": "Min",
-                          "persistentUuid": "b6346490-da5d-4581-937b-6fdc771d73a5",
                           "type": "number",
-                          "value": 1
+                          "value": 1,
+                          "persistentUuid": "c6b7d44b-d661-4af9-bbce-11a6fe77325b"
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "25f13082-6e6c-4a3b-be4b-e4e94828b50d",
                           "type": "number",
-                          "value": 4
+                          "value": 4,
+                          "persistentUuid": "cc6b1a7d-d0db-4153-8f27-d10436ce0bc0"
                         }
-                      ]
+                      ],
+                      "persistentUuid": "e7f6e405-84a4-439a-ade5-ac460eb3406d"
                     },
                     {
                       "type": "structure",
@@ -38428,36 +38940,62 @@
                           "name": "ItemId",
                           "type": "string",
                           "value": "FragmentoOrbe",
-                          "persistentUuid": "f70405ca-5054-479f-bb87-36d56297600f"
+                          "persistentUuid": "db6360d1-f40f-44bf-b57a-53bb37950ad6"
                         },
                         {
                           "name": "Max",
                           "type": "number",
                           "value": 14,
-                          "persistentUuid": "65d16c98-a3c1-4906-9b56-11628707a81f"
+                          "persistentUuid": "98361270-c382-4382-a35e-1e2a3e8031c1"
                         },
                         {
                           "name": "Min",
                           "type": "number",
                           "value": 4,
-                          "persistentUuid": "de216419-5c81-4f50-a4c0-eee481fad723"
+                          "persistentUuid": "e16825c5-c84a-49d2-a3e2-8f8b2aefbdd8"
                         },
                         {
                           "name": "Peso",
                           "type": "number",
                           "value": 15,
-                          "persistentUuid": "1e8a76c3-bd55-4bea-80f0-1f5c50a0faf0"
+                          "persistentUuid": "1482f889-8c48-4d0a-8c22-4e7c22777669"
                         }
                       ],
-                      "persistentUuid": "890ea1ae-28a1-472b-85a9-177dc0b5e94c"
+                      "persistentUuid": "7878656a-3641-4323-8019-aa88c1a0e0bb"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Granada",
+                          "persistentUuid": "9fc4a9ee-3fcd-40cb-ac67-079123969220"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "12cd1317-dce5-4a6f-8aef-5982b068dafa"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "6a5af316-24f0-4d84-adfe-60ee4afc5ac0"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "b63d3fc7-0ef7-4dc6-b446-7f829e91ef6f"
+                        }
+                      ],
+                      "persistentUuid": "791dae55-e988-432e-90ed-9082e98a8966"
                     }
-                  ]
-                },
-                {
-                  "name": "Tiradas",
-                  "persistentUuid": "d06de11d-6b6f-4efa-8482-3fce42f864a3",
-                  "type": "number",
-                  "value": 1
+                  ],
+                  "persistentUuid": "5d01fa1c-06ac-46cd-bb24-a1746c3b9342"
                 }
               ]
             },
@@ -42013,29 +42551,6 @@
                   "value": "230;110;110"
                 },
                 {
-                  "folded": true,
-                  "name": "Compra",
-                  "persistentUuid": "6a0b63ea-b502-4b15-ae41-28b8b8b9a7b6",
-                  "type": "array",
-                  "children": [
-                    {
-                      "persistentUuid": "2702d85e-969d-42d4-9115-d91a2393271d",
-                      "type": "string",
-                      "value": "arma"
-                    },
-                    {
-                      "persistentUuid": "b0138e2e-f5f8-48d5-a22a-e02fbdfc586d",
-                      "type": "string",
-                      "value": "municion"
-                    },
-                    {
-                      "persistentUuid": "be9eb4e8-53d4-42bf-901f-2157ea2afe45",
-                      "type": "string",
-                      "value": "accesorio"
-                    }
-                  ]
-                },
-                {
                   "name": "FactorCompra",
                   "persistentUuid": "c74aa9ff-45d6-4d6f-bf5e-a6a753193d13",
                   "type": "number",
@@ -42046,315 +42561,6 @@
                   "persistentUuid": "30d9858f-c7a6-47a2-a48e-e71bcc1df37f",
                   "type": "string",
                   "value": "Armero"
-                },
-                {
-                  "folded": true,
-                  "name": "Vende",
-                  "persistentUuid": "32bf7088-0c6c-4a7e-aabe-d16721899925",
-                  "type": "array",
-                  "children": [
-                    {
-                      "folded": true,
-                      "persistentUuid": "52425fab-2d0d-4010-8364-edf679a95513",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "678c8dfd-efd3-45a3-8c75-1a510a2af68f",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "25703a9b-e99a-4a1c-b467-e6380cfba799",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "8d35dd20-488d-44c2-bbf4-3b321d0db53f",
-                          "type": "string",
-                          "value": "Arma_Pistola"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "1f89f16f-73bb-4f82-8f07-92bbf5e29161",
-                          "type": "number",
-                          "value": 80
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "6e980a96-03a7-4905-a70f-d04bc8d5e72c",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "cf5ac739-c708-414f-8f15-ba8d7c27cf6a",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "d8808b74-f37f-4cf4-86de-7427050b20ef",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "4ad2804b-92cc-4e83-98a8-a3d748d0331e",
-                          "type": "string",
-                          "value": "Arma_SK9"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "5239477e-71e3-47b6-b6e6-f390d6bc4ad8",
-                          "type": "number",
-                          "value": 280
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "960988d1-0b88-42ec-9114-43b7618c395e",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "42e7a0f3-53b0-41f8-b3f0-d03c6e3950b7",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "2fc9d964-c03d-4cce-b0af-01d13398e1f9",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "2892b7c0-bc68-4117-b799-cb2894632741",
-                          "type": "string",
-                          "value": "Arma_SB24"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "f1db6714-0e9b-4d64-b99e-d6859baf1009",
-                          "type": "number",
-                          "value": 450
-                        },
-                        {
-                          "folded": true,
-                          "name": "Requiere",
-                          "persistentUuid": "516d06ff-07bc-4914-9fa5-5e0d2c95c169",
-                          "type": "array",
-                          "children": [
-                            {
-                              "persistentUuid": "ec56c804-b49c-4bee-8f1c-dce41467704e",
-                              "type": "string",
-                              "value": "Mejora_LicenciaArmero"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "c0e8e7ba-ab15-4e21-b754-dbf3776bd0ca",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "f0327fe9-ef5e-4e61-ae26-6d6a6812e629",
-                          "type": "number",
-                          "value": 30
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "58bf1afe-afa5-4bd9-a182-64fb8c57df7d",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "7ca4ad0b-1783-442f-b83d-bdd18c39e2da",
-                          "type": "string",
-                          "value": "Municion_9mm"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "107174ec-08a1-4285-b8e5-bd8a3cecffa8",
-                          "type": "number",
-                          "value": 40
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "08ea9397-dd3f-43e7-91bf-43e82945a92a",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "da6a7a39-10de-461f-815c-59a6e76baea5",
-                          "type": "number",
-                          "value": 12
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "3e0e3e6c-3e67-4c99-85c6-f786945a26d9",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "55fb345f-1ccf-481c-83a6-9d9f5f767560",
-                          "type": "string",
-                          "value": "Municion_12g"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "87df2709-34d2-4ca3-bd13-833994bf6efe",
-                          "type": "number",
-                          "value": 50
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "b7991290-2a33-4e35-8753-1e34fd95ee9f",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "52cfd0a3-a505-45bb-aa47-c29adc7fd667",
-                          "type": "number",
-                          "value": 30
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "fcbcdfb1-7b59-4f65-adf7-ea212f324a5d",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "728fb768-f83c-41d1-b0fa-4085e0296d19",
-                          "type": "string",
-                          "value": "Municion_556"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "9f086bed-dad7-4250-b405-ec962f28faa1",
-                          "type": "number",
-                          "value": 70
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "275cac4f-092e-43f3-af1c-3d50f34fb877",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "8575cfed-0279-4a8d-b2d0-e1100f32ecfd",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "0c96fae7-8b94-436b-ac28-f4b5954c9bba",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "b4425492-2277-4eaa-a523-84141f2b5cfa",
-                          "type": "string",
-                          "value": "MiraHolo"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "5fa63551-c3d8-4bcd-9403-22a042ecb9be",
-                          "type": "number",
-                          "value": 180
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "771aecad-32fe-47be-ad8c-085dfbe68a14",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "6449a30c-e7d5-45e5-9ec2-a94f0fb535d7",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "1d842e1d-b52d-4726-b366-378035f4fe6a",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "e8deb1f3-1847-4e3c-87fa-b93ad048da41",
-                          "type": "string",
-                          "value": "CargadorAmpliado"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "1774b5a1-375e-462a-99ee-1394837f2ffa",
-                          "type": "number",
-                          "value": 160
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "persistentUuid": "6772f05e-3f92-4aac-a681-15d0aa3ec80a",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Cantidad",
-                          "persistentUuid": "db0f81b6-7c2c-4a2e-a2cb-4e5a5698ff8b",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "folded": true,
-                          "name": "Coste",
-                          "persistentUuid": "283f46f0-1784-48b4-b3d8-d0e364de7420",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "name": "ItemId",
-                          "persistentUuid": "80be2a7c-06b7-4371-8546-68f9bf634b1d",
-                          "type": "string",
-                          "value": "Silenciador"
-                        },
-                        {
-                          "name": "Precio",
-                          "persistentUuid": "067c9f11-ae7b-4803-9d48-a0356386893e",
-                          "type": "number",
-                          "value": 320
-                        }
-                      ]
-                    }
-                  ]
                 },
                 {
                   "name": "Dialogo",
@@ -42422,6 +42628,375 @@
                     }
                   ],
                   "persistentUuid": "9eade066-3127-4367-8c78-9138aa0cbec0"
+                },
+                {
+                  "name": "Compra",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "arma",
+                      "persistentUuid": "6cc01c29-e1b7-486e-ad54-65b1434f6310"
+                    },
+                    {
+                      "type": "string",
+                      "value": "municion",
+                      "persistentUuid": "5f29ecc9-cf11-4475-9ad1-ce3c65af4d88"
+                    },
+                    {
+                      "type": "string",
+                      "value": "accesorio",
+                      "persistentUuid": "ccba499a-04e6-41cd-b7b9-65fef7161117"
+                    },
+                    {
+                      "type": "string",
+                      "value": "arrojadizo",
+                      "persistentUuid": "b7a788b9-daca-4cde-8c5f-19a0c6d01f5e"
+                    }
+                  ],
+                  "persistentUuid": "6df1adb6-b98a-4630-b7cf-ede211cc9983"
+                },
+                {
+                  "name": "Vende",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "485bfc07-6c61-42a8-85b1-eeb61489641e"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "0ade8716-4897-44cc-8b46-3c8e777a1fc1"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Arma_Pistola",
+                          "persistentUuid": "c3277d80-9381-4c08-9673-d181868af8ab"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 80,
+                          "persistentUuid": "59a7daed-295e-43a8-9a78-385216034a3b"
+                        }
+                      ],
+                      "persistentUuid": "04dffd26-ef9e-40ec-94cb-500076c590cd"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8493ecf7-b3a5-4ff2-bdaf-1430a40646a2"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "612bb413-7e35-4b8c-82a3-aad0cb0cb5dc"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Arma_SK9",
+                          "persistentUuid": "24f21e14-186f-44a7-a567-2545dbf65be9"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 280,
+                          "persistentUuid": "a3195586-bdc0-4771-9d7f-6ad37cf7fe89"
+                        }
+                      ],
+                      "persistentUuid": "1d6a702f-4428-47c4-95ce-266fcb5abb2b"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "38e364d8-0a23-4c88-911b-6fe1661873c5"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "044f708c-1cc8-48a8-a360-1ae28862ced4"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Arma_SB24",
+                          "persistentUuid": "0511313e-36db-40a4-bab4-326321fb4189"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 450,
+                          "persistentUuid": "504f8b81-4894-4e6c-8f33-5cd34c465c4d"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Mejora_LicenciaArmero",
+                              "persistentUuid": "299a77ac-d7e4-4763-a7a5-1d193b5a485a"
+                            }
+                          ],
+                          "persistentUuid": "02e43d35-69c3-471f-8e2a-21f08a454c8b"
+                        }
+                      ],
+                      "persistentUuid": "f1637de1-f3b8-4b2c-bee1-67c1c2b33d15"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 30,
+                          "persistentUuid": "7c412133-4f1f-43d3-ba00-0f51a5428630"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "1deffe4f-a826-4e36-be41-be5b3f7c6307"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Municion_9mm",
+                          "persistentUuid": "258d32f1-7c54-435d-863c-d656de20d842"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 40,
+                          "persistentUuid": "4982972c-4599-419a-a169-d2fdc7a669aa"
+                        }
+                      ],
+                      "persistentUuid": "38db2471-1d30-4666-b559-9537c2f9ca8c"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 12,
+                          "persistentUuid": "975f1591-63e4-4ea4-98e1-0fc96d078be6"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "a63269db-3c74-411b-9e88-686611582885"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Municion_12g",
+                          "persistentUuid": "523e5fc1-1a5c-4573-bfd8-3d3b51e3d7e1"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "a8862eff-a651-45b7-9062-c6843ee18b17"
+                        }
+                      ],
+                      "persistentUuid": "04dc494c-a4a8-49dc-8106-81caf5932151"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 30,
+                          "persistentUuid": "f2c50601-d7b2-49bc-ba01-ca077bc31fc5"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "708fc67e-f529-40a6-b9d9-149feec563f4"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Municion_556",
+                          "persistentUuid": "8b77cf7f-15e8-44bd-8fbc-8d3d4faf93c4"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 70,
+                          "persistentUuid": "eb9efafc-af6b-4c10-86d1-fd4d585a5623"
+                        }
+                      ],
+                      "persistentUuid": "c500905d-52e9-416a-8b05-f9712baa0f95"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "31d786a5-a481-46a9-b426-72d7803f925a"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "6d3dcb81-1610-427b-bab4-c27811c94e76"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "MiraHolo",
+                          "persistentUuid": "8a6c37dc-daab-4943-8ecc-dbcce2123fd3"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 180,
+                          "persistentUuid": "a757532d-278c-40e9-884a-772ba885d995"
+                        }
+                      ],
+                      "persistentUuid": "bf5f2e05-d78f-4fdf-ace4-716d27097457"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "f3de830b-9c89-46dd-85ea-d4c4ecff3e55"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "960aba4d-4bb6-4a4d-ae47-944cbc2797fb"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "CargadorAmpliado",
+                          "persistentUuid": "b224d0f6-4190-459a-bcd0-3fe959659c15"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 160,
+                          "persistentUuid": "5504c26a-0608-45dc-90ab-3101ad410892"
+                        }
+                      ],
+                      "persistentUuid": "364290c3-7147-4c7d-829e-daf4ed03252f"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "29414705-2c83-47a2-921b-8594401bc62e"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "5229dd69-f291-4e7c-8a40-72ab0f3b9064"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Silenciador",
+                          "persistentUuid": "2f829db6-fb39-4668-9d73-d17a6456d6e0"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 320,
+                          "persistentUuid": "33076750-7a71-43f7-8493-5ed004f8ed24"
+                        }
+                      ],
+                      "persistentUuid": "21b14153-d438-4483-85f1-d1536be782a4"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "b215f9e4-8665-457e-96b4-05d6148eda88"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "be84d34f-667d-4a70-ad27-582c9d8488e7"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Granada",
+                          "persistentUuid": "eccc7d40-a773-46de-9cc7-67dbb12a4e21"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 60,
+                          "persistentUuid": "e7a5fefd-cfbe-4454-8724-e3907f15bdeb"
+                        }
+                      ],
+                      "persistentUuid": "523846e5-bc67-4d2e-9767-36709e9b6bbe"
+                    }
+                  ],
+                  "persistentUuid": "433b7308-2b13-40a0-898a-1bf5f5c314c1"
                 }
               ]
             },
@@ -43981,6 +44556,108 @@
             }
           ],
           "persistentUuid": "dc4e50b8-60a0-45e3-b932-d8fc490581a6"
+        },
+        {
+          "name": "Explosiones",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Fragmentacion",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Efecto",
+                  "type": "string",
+                  "value": "Dano",
+                  "persistentUuid": "349a81f2-f2fb-4efa-851e-029f2e0f867c"
+                },
+                {
+                  "name": "Radio",
+                  "type": "number",
+                  "value": 110,
+                  "persistentUuid": "59cd329a-d366-42d2-9096-6c818ce1d0be"
+                },
+                {
+                  "name": "Dano",
+                  "type": "number",
+                  "value": 90,
+                  "persistentUuid": "390ed90e-c43c-4701-972e-61b371c15b33"
+                },
+                {
+                  "name": "DanoMin",
+                  "type": "number",
+                  "value": 20,
+                  "persistentUuid": "b0d2aa0a-b5b1-475b-ad7b-c79858a025c1"
+                },
+                {
+                  "name": "TipoDano",
+                  "type": "string",
+                  "value": "Fuego",
+                  "persistentUuid": "cc60cbdc-4ff3-4f42-b374-b0814849127d"
+                },
+                {
+                  "name": "Muros",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "ab1bad71-3e07-408d-bf83-c4a7e42b517c"
+                },
+                {
+                  "name": "Jugador",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "b83872a9-f2b8-494b-8790-61aa69ca907a"
+                },
+                {
+                  "name": "Temblor",
+                  "type": "number",
+                  "value": 0.35,
+                  "persistentUuid": "532a1110-27fb-4b28-8aa9-d18f409bb7a3"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "Explosion",
+                  "persistentUuid": "69b45e59-7958-438e-9f53-019c191ee8e1"
+                },
+                {
+                  "name": "Visual",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Objeto",
+                      "type": "string",
+                      "value": "Explosion",
+                      "persistentUuid": "c0291861-83cf-4ddc-8976-71d9e0f5c46f"
+                    },
+                    {
+                      "name": "Animacion",
+                      "type": "string",
+                      "value": "Generica",
+                      "persistentUuid": "eaa3c587-9d82-48ac-9e2f-61a315de5752"
+                    },
+                    {
+                      "name": "Escala",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "49ac8548-6a75-4319-9c83-872cb7de6800"
+                    },
+                    {
+                      "name": "Duracion",
+                      "type": "number",
+                      "value": 0.35,
+                      "persistentUuid": "b452f37a-b378-47cc-8151-5625de44fd81"
+                    }
+                  ],
+                  "persistentUuid": "23e109d0-9451-4df2-a9f0-853ed3a5df38"
+                }
+              ],
+              "persistentUuid": "2a29065e-1116-4ef6-9e69-1c0940ae06aa"
+            }
+          ],
+          "persistentUuid": "f06b9cee-478e-4a09-9855-a53bcd8c8d7e"
         }
       ]
     },
@@ -73519,6 +74196,7 @@
                     "//    Aviso de golpe (flash, temblor, sonido): evento «Aviso de dano recibido» justo despues de este bloque; se activa con Dano.Fuente != \"\" (golpes, proyectiles y cada tick de un estado).",
                     "// 2) Estados: DatosGame.Estados.<Id> { Nombre, Corto, Color, Duracion (s, 0 = hasta tratarlo), Intervalo (s), DanoTick (por pila),",
                     "//    MaxApilado, Modo \"acumula\" | \"actualiza\", Sonido }. En Expedicion.Robot.Estados.<Id> = { Pilas, Resto, Tick }.",
+                    "// 3b) Arrojadizos (fase 95): Tipo \"arrojadizo\" en la ranura elegida = E lo lanza (lsExplosivos, Sis_Armas).",
                     "// 3) Tratamientos: Tipo \"reparacion\" { Repara, Estructural, Quita [Ids de estado], TiempoUso, Energia (1 = llena stamina) }.",
                     "//    Q (Input.Rapido) cambia la ranura de uso rapido y E (Input.Curar) usa el objeto de la ranura elegida (Perfil.Rapido, lsInv.rapido*). En el inventario se suelta sobre el robot (empieza al cerrar).",
                     "//    Uno a la vez, moverse va mas lento (salud.js). Correr, disparar o recibir dano lo corta (estos dos por Config.Jugador.Acciones) y el objeto NO se gasta.",
@@ -73606,6 +74284,13 @@
                     "    if (!id) { L.aviso(runtimeScene, T.Vacia.replace(\"{n}\", String(i + 1)), 1.5); return; }",
                     "    const e0 = lista.find(function (x) { return x.ItemId === id; });",
                     "    if (!e0) { L.aviso(runtimeScene, T.Agotada, 1.5); return; }",
+                    "    const a0 = L.def(e0.ItemId);",
+                    "    if (a0 && a0.Tipo === \"arrojadizo\") { // fase 95: se lanza hacia donde apuntas (lsExplosivos); Acciones.Lanzar decide si se puede",
+                    "      const X = game.lsExplosivos, M = game.lsMovimiento;",
+                    "      if (!X || (M && !M.puede(runtimeScene, \"Lanzar\"))) return;",
+                    "      if (X.lanzar(runtimeScene, e0.ItemId, player.getCenterXInScene(), player.getCenterYInScene(), inp.getChild(\"ApuntarX\").getAsNumber(), inp.getChild(\"ApuntarY\").getAsNumber())) L.quitar(mochila, function (x) { return x.uid === e0.uid; }, 1);",
+                    "      return;",
+                    "    }",
                     "    const d0 = trat(e0);",
                     "    if (!d0 || !R.sirve(d0, r)) { L.aviso(runtimeScene, T.SinEfecto, 1.5); return; }",
                     "    usando.setNumber(1); C.getChild(\"Progreso\").setNumber(0); C.getChild(\"Uid\").setString(e0.uid);",
@@ -76270,6 +76955,134 @@
             }
           ],
           "parameters": []
+        },
+        {
+          "colorB": 228,
+          "colorG": 176,
+          "colorR": 74,
+          "creationTime": 0,
+          "name": "Sis_Armas_Explosivos",
+          "source": "",
+          "type": "BuiltinCommonInstructions::Group",
+          "parameters": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Explosivos (fase 95, Docs/19): game.lsExplosivos. Granadas en vuelo, mecha, explosion (visual, sonido, temblor) y su efecto. Datos: DatosGame.Explosiones y Items Tipo arrojadizo."
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false,
+              "inlineCode": [
+                "// Explosivos (Sis_Armas, fase 95): game.lsExplosivos. Granadas y cualquier explosion, por datos:",
+                "//   DatosGame.Explosiones.<Id> {Efecto (que hace: \"Dano\"; humo, cegadora, incendiaria = otra entrada en EFECTOS), Radio px, Dano (centro), DanoMin (borde; caida lineal),",
+                "//     TipoDano (color del numero), Muros 1/0 (un muro tapa), Jugador (x dano al jugador; 0 = no le dana), Temblor s, Sonido (DatosGame.Sonidos), Visual {Objeto, Animacion, Escala, Duracion s}}",
+                "//   Items.<Id> Tipo \"arrojadizo\" {Explosion (Id de arriba), Lanzar {Alcance px, Velocidad px/s, Mecha s, Objeto, Animacion, Giro grados/s}}: se lanza con E desde el uso rapido (supervivencia.js).",
+                "// Ciclo: lanzar() crea el objeto y lo apunta en runtimeScene.lsArrojados -> paso() lo mueve hasta el punto o un muro (Colisiones) -> a los Mecha s explotar() lo borra,",
+                "//   crea el visual (runtimeScene.lsExplosiones, se borra a los Visual.Duracion s), suena, tiembla y aplica su Efecto. Nada se guarda: al cambiar de escena desaparece.",
+                "// El dano a enemigos entra solo por lsEnemigos.danar (ADR-028); al jugador por Player.Dano.Pendiente (supervivencia.js: armadura, gracia y aviso).",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame();",
+                "  if (!game.lsExplosivos || game.lsExplosivos.version !== 1) {",
+                "    const g = function () { return game.getVariables(); };",
+                "    const DG = function () { return g().get(\"DatosGame\"); };",
+                "    game.lsExplosivos = {",
+                "      version: 1,",
+                "      def: function (id) { const X = DG().getChild(\"Explosiones\"); return id && X.hasChild(id) ? X.getChild(id).toJSObject() : null; },",
+                "      // Linea libre de muros (tilemap Colisiones), la misma prueba que la vista de los enemigos",
+                "      libre: function (scene, x0, y0, x1, y1) { const E = game.lsEnemigos; return !E || !E.despejado || E.despejado(scene, x0, y0, x1, y1, 8); },",
+                "      // Lo que hace cada Efecto. Devuelve cuantos objetivos alcanzo.",
+                "      EFECTOS: {",
+                "        Dano: function (scene, x, y, d) {",
+                "          const X = game.lsExplosivos, E = game.lsEnemigos, R = d.Radio, n = function (dist) { return Math.round(d.Dano - (d.Dano - (d.DanoMin || 0)) * dist / R); };",
+                "          let tocados = 0;",
+                "          (E ? E.nombres() : []).forEach(function (nom) {",
+                "            scene.getObjects(nom).slice().forEach(function (e) {",
+                "              const es = e.getVariables().get(\"Estado\");",
+                "              if (es.getChild(\"Inicializado\").getAsNumber() !== 1 || es.getChild(\"Muriendo\").getAsNumber() === 1) return;",
+                "              const ex = e.getCenterXInScene(), ey = e.getCenterYInScene(), dist = Math.hypot(ex - x, ey - y);",
+                "              if (dist > R || (d.Muros !== 0 && !X.libre(scene, x, y, ex, ey))) return;",
+                "              if (E.danar(e, n(dist), d.TipoDano || \"Normal\")) tocados++;",
+                "            });",
+                "          });",
+                "          const pl = scene.getObjects(\"Player\")[0];",
+                "          if (d.Jugador > 0 && pl) {",
+                "            const px = pl.getCenterXInScene(), py = pl.getCenterYInScene(), dist = Math.hypot(px - x, py - y);",
+                "            if (dist <= R && (d.Muros === 0 || X.libre(scene, x, y, px, py))) {",
+                "              const D = pl.getVariables().get(\"Dano\"); D.getChild(\"Pendiente\").add(n(dist) * d.Jugador); D.getChild(\"Fuente\").setString(\"Explosion\"); tocados++;",
+                "            }",
+                "          }",
+                "          return tocados;",
+                "        }",
+                "      },",
+                "      explotar: function (scene, x, y, id) {",
+                "        const d = this.def(id); if (!d) { console.warn(\"[Explosivos] sin DatosGame.Explosiones.\" + id); return 0; }",
+                "        const v = d.Visual || {};",
+                "        const vivas = scene.lsExplosiones || (scene.lsExplosiones = []);",
+                "        const o = v.Objeto && vivas.length < 16 ? scene.createObject(v.Objeto) : null; // tope de visuales vivos (como Astraflare); el dano se aplica igual",
+                "        if (o) {",
+                "          if (v.Animacion) o.setAnimationName(v.Animacion);",
+                "          if (v.Escala) o.setScale(v.Escala);",
+                "          o.setZOrder(6); o.setPosition(x - o.getWidth() / 2, y - o.getHeight() / 2);",
+                "          vivas.push({ o: o, t: v.Duracion || 0.5 });",
+                "        }",
+                "        const ahora = scene.getTimeManager().getTimeFromStart();",
+                "        if (d.Sonido && game.lsSonido && !(ahora - (scene.lsUltimaExplosion || -1e9) < 80)) { scene.lsUltimaExplosion = ahora; game.lsSonido.tocar(scene, d.Sonido); } // varias a la vez = un sonido",
+                "        const pl = scene.getObjects(\"Player\")[0];",
+                "        if (pl && d.Temblor > 0) { const T = pl.getVariables().get(\"Armas\").getChild(\"Temblor\"); T.setNumber(Math.max(T.getAsNumber(), d.Temblor)); } // lo hace el evento de temblor de las armas",
+                "        const f = this.EFECTOS[d.Efecto || \"Dano\"];",
+                "        if (!f) { console.warn(\"[Explosivos] Efecto sin programar: \" + d.Efecto); return 0; }",
+                "        return f(scene, x, y, d);",
+                "      },",
+                "      // Lanza un arrojadizo (Items.<itemId>) desde (x0, y0) hacia (tx, ty), sin pasar de Lanzar.Alcance. Devuelve el objeto o null.",
+                "      lanzar: function (scene, itemId, x0, y0, tx, ty) {",
+                "        const it = game.lsInv ? game.lsInv.def(itemId) : null, L = it && it.Lanzar;",
+                "        if (!L || !this.def(it.Explosion)) { console.warn(\"[Explosivos] \" + itemId + \" no se puede lanzar (Lanzar/Explosion)\"); return null; }",
+                "        const o = scene.createObject(L.Objeto || \"Arrojadizo\"); if (!o) return null;",
+                "        if (L.Animacion) o.setAnimationName(L.Animacion);",
+                "        o.setZOrder(5); o.setPosition(x0 - o.getWidth() / 2, y0 - o.getHeight() / 2);",
+                "        const dx = tx - x0, dy = ty - y0, dist = Math.min(L.Alcance, Math.hypot(dx, dy)), k = Math.hypot(dx, dy) || 1;",
+                "        (scene.lsArrojados || (scene.lsArrojados = [])).push({ o: o, id: it.Explosion, vx: dx / k * L.Velocidad, vy: dy / k * L.Velocidad, resto: dist, mecha: L.Mecha, giro: L.Giro || 0 });",
+                "        return o;",
+                "      },",
+                "      // Cada fotograma (Sis_Armas): vuelo, mecha y limpieza. Pausa = todo quieto.",
+                "      paso: function (scene) {",
+                "        if (scene.getVariables().get(\"EstadosGame\").getChild(\"Pausa\").getAsNumber() === 1) return;",
+                "        const dt = scene.getTimeManager().getElapsedTime() / 1000, self = this, muros = scene.getObjects(\"Colisiones\");",
+                "        const enMuro = function (x, y) { for (let k = 0; k < muros.length; k++) if (muros[k].isCollidingWithPoint(x, y)) return true; return false; };",
+                "        scene.lsArrojados = (scene.lsArrojados || []).filter(function (a) {",
+                "          if (a.resto > 0) {",
+                "            const l = Math.hypot(a.vx, a.vy) * dt, s = Math.min(l, a.resto), k = s / (l || 1);",
+                "            const nx = a.o.getCenterXInScene() + a.vx * dt * k, ny = a.o.getCenterYInScene() + a.vy * dt * k;",
+                "            if (enMuro(nx, ny)) a.resto = 0; // choca y se queda donde estaba",
+                "            else { a.o.setX(a.o.getX() + a.vx * dt * k); a.o.setY(a.o.getY() + a.vy * dt * k); a.resto -= s; if (a.giro) a.o.setAngle(a.o.getAngle() + a.giro * dt); }",
+                "          }",
+                "          a.mecha -= dt;",
+                "          if (a.mecha > 0) return true;",
+                "          const x = a.o.getCenterXInScene(), y = a.o.getCenterYInScene();",
+                "          a.o.deleteFromScene();",
+                "          self.explotar(scene, x, y, a.id);",
+                "          return false;",
+                "        });",
+                "        scene.lsExplosiones = (scene.lsExplosiones || []).filter(function (v) { v.t -= dt; if (v.t > 0) return true; v.o.deleteFromScene(); return false; });",
+                "      }",
+                "    };",
+                "  }",
+                "  if (runtimeScene.lsExpedicion) game.lsExplosivos.paso(runtimeScene);",
+                "})(runtimeScene);"
+              ]
+            }
+          ]
         }
       ]
     },
