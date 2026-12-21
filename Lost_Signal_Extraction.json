@@ -73151,6 +73151,7 @@
                     "//    Armadura (hueco Equipo.Armadura, Tipo \"armadura\": Proteccion 0-1, DurabilidadMax, Desgaste, Velocidad) absorbe",
                     "//    Proteccion * durabilidad/max (+ Armadura de las piezas, tope Supervivencia.ProteccionMax) y pierde Desgaste por punto absorbido.",
                     "//    El dano estructural baja la maxima (tope EstructuralMax y nunca por debajo de IntegridadMinima).",
+                    "//    Aviso de golpe (flash, temblor, sonido): evento «Aviso de dano recibido» justo despues de este bloque; se activa con Dano.Fuente != \"\" (golpes, proyectiles y cada tick de un estado).",
                     "// 2) Estados: DatosGame.Estados.<Id> { Nombre, Corto, Color, Duracion (s, 0 = hasta tratarlo), Intervalo (s), DanoTick (por pila),",
                     "//    MaxApilado, Modo \"acumula\" | \"actualiza\", Sonido }. En Expedicion.Robot.Estados.<Id> = { Pilas, Resto, Tick }.",
                     "// 3) Tratamientos: Tipo \"reparacion\" { Repara, Estructural, Quita [Ids de estado], TiempoUso, Energia (1 = llena stamina) }.",
@@ -73183,7 +73184,7 @@
                     "",
                     "  // ---------- Dano ----------",
                     "  const D = pv.get(\"Dano\"), DP = D.getChild(\"Pendiente\");",
-                    "  if (DP.getAsNumber() > 0 && pv.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1 && DG.getChild(\"Config\").getChild(\"Jugador\").getChild(\"Rodar\").getChild(\"Inmune\").getAsNumber() === 1) DP.setNumber(0); // rodar inmune (opcional, ADR-035)",
+                    "  if (DP.getAsNumber() > 0 && pv.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1 && DG.getChild(\"Config\").getChild(\"Jugador\").getChild(\"Rodar\").getChild(\"Inmune\").getAsNumber() === 1) { DP.setNumber(0); D.getChild(\"Fuente\").setString(\"\"); } // rodar inmune (opcional, ADR-035): sin dano ni aviso",
                     "  if (DP.getAsNumber() > 0) {",
                     "    const f = D.getChild(\"Fuente\").getAsString(), EN = DG.getChild(\"Enemigos\");",
                     "    const cg = f && EN.hasChild(f) && EN.getChild(f).hasChild(\"Dano\") ? EN.getChild(f).getChild(\"Dano\").toJSObject() : S.DanoPorDefecto;",
@@ -73203,7 +73204,7 @@
                     "    }",
                     "    A.setNumber(Math.min(A.getAsNumber(), R.maxima(E, ES.getAsNumber())));",
                     "    if (usando.getAsNumber() === 1) { parar(); L.aviso(runtimeScene, tx(\"Interrumpido\"), 1.5); }",
-                    "    DP.setNumber(0); D.getChild(\"Fuente\").setString(\"\");",
+                    "    DP.setNumber(0); // Fuente se queda: la borra el evento «Aviso de dano recibido»",
                     "  }",
                     "",
                     "  if (est.getChild(\"Muerte\").getAsNumber() >= 1 || E.getChild(\"Estado\").getAsString() !== \"EnCurso\") { parar(); return; }",
@@ -73215,7 +73216,7 @@
                     "    const c = EST[id], v = EV.getChild(id);",
                     "    if (!c) { EV.removeChild(id); return; }",
                     "    let tick = v.getChild(\"Tick\").getAsNumber() - dt;",
-                    "    for (; tick <= 0 && c.Intervalo > 0; tick += c.Intervalo) A.setNumber(Math.max(0, A.getAsNumber() - c.DanoTick * v.getChild(\"Pilas\").getAsNumber()));",
+                    "    for (; tick <= 0 && c.Intervalo > 0; tick += c.Intervalo) { A.setNumber(Math.max(0, A.getAsNumber() - c.DanoTick * v.getChild(\"Pilas\").getAsNumber())); if (c.DanoTick > 0) D.getChild(\"Fuente\").setString(id); }",
                     "    v.getChild(\"Tick\").setNumber(tick);",
                     "    if (c.Duracion > 0) { const r = v.getChild(\"Resto\").getAsNumber() - dt; if (r <= 0) EV.removeChild(id); else v.getChild(\"Resto\").setNumber(r); }",
                     "  });",
@@ -73258,6 +73259,105 @@
                   "parameterObjects": "",
                   "useStrict": true,
                   "eventsSheetExpanded": false
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "comment": "Aviso de dano recibido (unico): flash, temblor, sonido y sangre cuando Player.Dano.Fuente != \"\". Lo deja un golpe cuerpo a cuerpo, un proyectil enemigo o un tick de estado (supervivencia.js pone el id del estado). El aviso borra Fuente.",
+                  "comment2": "",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
+                  },
+                  "disabled": false
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "StringObjectVariable"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Dano.Fuente",
+                        "!=",
+                        "\"\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "0"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Flash::FlashEffect::Flash"
+                      },
+                      "parameters": [
+                        "Player",
+                        "FlashEffect",
+                        "0.2",
+                        "\"Effect\"",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "CameraShake::ShakeCamera"
+                      },
+                      "parameters": [
+                        "",
+                        "0.5",
+                        "0.4",
+                        "0.2",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PlaySound"
+                      },
+                      "parameters": [
+                        "",
+                        "3816335cb845d8f0e43630964d049ace2507f39e08aec0bb89068eeaece2e7da_Sound 7.aac",
+                        "",
+                        "ConfigGame.Audio.VolumenSFX",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ResetObjectTimer"
+                      },
+                      "parameters": [
+                        "DanoJugador",
+                        "\"VidaSangre\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringObjectVariable"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Dano.Fuente",
+                        "=",
+                        "\"\""
+                      ]
+                    }
+                  ],
+                  "events": []
                 }
               ],
               "parameters": []
@@ -74765,6 +74865,27 @@
                           "parameters": [
                             "Player",
                             "Armas.Recarga.Recargando",
+                            "=",
+                            "0"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "NumberVariable"
+                          },
+                          "parameters": [
+                            "EstadosGame.Pausa",
+                            "=",
+                            "0"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "NumberObjectVariable"
+                          },
+                          "parameters": [
+                            "Player",
+                            "Estado.Actual",
                             "=",
                             "0"
                           ]
@@ -76785,30 +76906,6 @@
                         },
                         {
                           "type": {
-                            "value": "Flash::FlashEffect::Flash"
-                          },
-                          "parameters": [
-                            "Player",
-                            "FlashEffect",
-                            "0.2",
-                            "\"Effect\"",
-                            ""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "CameraShake::ShakeCamera"
-                          },
-                          "parameters": [
-                            "",
-                            "0.5",
-                            "0.4",
-                            "0.2",
-                            ""
-                          ]
-                        },
-                        {
-                          "type": {
                             "value": "SetNumberObjectVariable"
                           },
                           "parameters": [
@@ -76827,27 +76924,6 @@
                             "Dano.Fuente",
                             "=",
                             "HitboxEnemys.VariableString(Fuente)"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "PlaySound"
-                          },
-                          "parameters": [
-                            "",
-                            "3816335cb845d8f0e43630964d049ace2507f39e08aec0bb89068eeaece2e7da_Sound 7.aac",
-                            "",
-                            "Player.Health::Health()",
-                            ""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "ResetObjectTimer"
-                          },
-                          "parameters": [
-                            "DanoJugador",
-                            "\"VidaSangre\""
                           ]
                         },
                         {

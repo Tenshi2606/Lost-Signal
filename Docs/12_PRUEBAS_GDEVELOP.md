@@ -535,3 +535,13 @@ Nada de esto se ha visto aún en el motor.
 | 1 | Santuario → F en la tele → elegir Gasolinera → Partir | Cierra el panel, sale la transición y carga el mapa |
 | 2 | Abrir el juego en Android (o navegador con agente móvil) | Los botones táctiles salen sin pasar por Opciones; se pueden apagar en Opciones |
 | 3 | En escritorio | El táctil sigue apagado hasta encenderlo en Opciones |
+
+## Fase 91 (J0): aviso de golpe y recarga
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Recibir un golpe con vida llena y otro casi muerto | El sonido tiene el mismo volumen |
+| 2 | Golpe cuerpo a cuerpo, disparo de SkornTirador y un tick de Fuga | Los tres dan flash, temblor, sonido y sangre |
+| 3 | Rodar con `Rodar.Inmune = 1` y recibir un golpe | Sin daño y sin aviso |
+| 4 | Dos enemigos golpean en el mismo fotograma | Un solo aviso, el daño se suma |
+| 5 | Quedarte con cargador 0 y abrir la pausa (o morir) | No empieza ninguna recarga hasta reanudar |
+| 6 | Sangrado largo: ¿el aviso cada segundo molesta? | Decidir si los ticks avisan solo con sonido (hoy: igual que un golpe) |

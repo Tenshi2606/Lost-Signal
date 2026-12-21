@@ -483,6 +483,8 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const golpe=(d,fuente,r)=>{ Math.random=()=>r===undefined?0.99:r; pv.get('Dano').getChild('Pendiente').setNumber(d); pv.get('Dano').getChild('Fuente').setString(fuente||''); R(); Math.random=old; run(SAL,map); };
   golpe(20); assert.equal(vida().Actual,80,'golpe sin efectos'); assert.equal(RB().Estructural,0); assert.deepEqual(RB().Estados,{}); assert.equal(pv.get('Dano').getChild('Pendiente').getAsNumber(),0);
   golpe(EB.DanoMin-1,'SkornBruto',0); assert.equal(RB().Estructural,0,'golpe flojo: sin efectos (DanoMin)'); assert.equal(vida().Actual,80-EB.DanoMin+1);
+  assert.equal(pv.get('Dano').getChild('Fuente').getAsString(),'SkornBruto','fase 91: la Fuente queda para el aviso de golpe (lo borra el evento)');
+  { const ri=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar').getChild('Inmune'), ra=pv.get('Rodar').getChild('Activo'), v0=vida().Actual; ri.setNumber(1); ra.setNumber(1); golpe(20,'SkornBruto',0); assert.equal(vida().Actual,v0,'rodar inmune: sin dano'); assert.equal(pv.get('Dano').getChild('Fuente').getAsString(),'','rodar inmune: sin aviso'); ri.setNumber(0); ra.setNumber(0); }
   RBv.getChild('Actual').setNumber(80); golpe(20,'SkornBruto',0);
   assert.equal(RB().Estructural,EB.Estructural.Min,'dano estructural del bruto'); assert.equal(vida().Maxima,SV.IntegridadBase-EB.Estructural.Min,'baja la maxima'); assert.equal(vida().Actual,60);
   assert.equal(RB().Estados.SangradoGrave.Pilas,1,'fuga grave'); assert(/Fuga grave/.test(map.lsAviso.texto),'aviso');
@@ -490,7 +492,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   RBv.getChild('Estructural').setNumber(SV.EstructuralMax-1); RBv.getChild('Actual').setNumber(50); golpe(20,'SkornBruto',0);
   assert.equal(RB().Estructural,SV.EstructuralMax,'tope EstructuralMax'); assert.equal(vida().Maxima,Math.max(SV.IntegridadMinima,SV.IntegridadBase-SV.EstructuralMax),'nunca bajo IntegridadMinima');
   RBv.fromJSObject({Actual:60,Estructural:0,Estados:{SangradoGrave:{Pilas:2,Resto:0,Tick:1}}}); run(SAL,map);
-  for(let i=0;i<63;i++) R(); assert.equal(vida().Actual,60-ES.SangradoGrave.DanoTick*2,'tick de fuga x pilas');
+  for(let i=0;i<63;i++) R(); assert.equal(vida().Actual,60-ES.SangradoGrave.DanoTick*2,'tick de fuga x pilas'); assert.equal(pv.get('Dano').getChild('Fuente').getAsString(),'SangradoGrave','fase 91: cada tick avisa con el id del estado');
   golpe(999); assert.equal(vida().Actual,0,'integridad a 0 = caido (no hay muerte por cabeza)');
   // tratamientos: Q elige quitar estados > integridad > estructural; cortar no gasta
   RBv.fromJSObject({Actual:50,Estructural:20,Estados:{SangradoLeve:{Pilas:1,Resto:40,Tick:1}}}); run(SAL,map);
