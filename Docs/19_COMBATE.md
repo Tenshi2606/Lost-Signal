@@ -10,7 +10,7 @@ Revisión del combate tras J0-J2 (`Docs/18`). No se reconstruye nada que funcion
 | 2 | Armas y disparo | Sis_Armas: Auto/Semiautomático, cadencia, cargador, `Proyectiles`/`Spread`, críticos, `DatosGame.Proyectiles` | Funcional | Las reglas de acción (J1) deciden si se puede disparar. |
 | 3 | Ataques enemigos | Cuerpo a cuerpo: `HitboxEnemys` (una vez por golpe y enemigo); distancia: ataque_distancia.js (`ProyectilEnemigo`, lista en JS, muros, alcance) | Funcional | El patrón de ataque_distancia (lista JS + resto + muros) es el que copia el lanzamiento de granadas. |
 | 4 | Proyectiles y colisiones | `Bala` con AdvancedProjectile (`DistanciaMax`, velocidad ≤ 1000); choca con el grupo `Solidos` (incluye `Colisiones`); penetración por `EnemigosAtravesados` | Funcional | `Colision Balas` usa `Wait(0.01)` antes de borrar: una espera asíncrona por bala que toca pared. Sin bug visto; vigilar en Android. |
-| 5 | Explosiones y área | **Antes:** solo la vía de perks (`Bala.EfectoPropio = "Explosion"` → `ZonaExplosion` escalada por `Player.Stats.RadioExplosion`, daño por colisión, sin caída ni muros). Ningún arma la usa (`BalaExplosiva` no tiene fotogramas). **Ahora:** `lsExplosivos` (fase 95) | Nuevo | La vía vieja queda inerte y sin tocar (sus objetos la referencian); no añadir contenido a ella. Una bala explosiva futura debe llamar a `lsExplosivos.explotar`. |
+| 5 | Explosiones y área | **Antes:** solo la vía de perks (`ZonaExplosion`, sin caída ni muros, inerte). **Ahora:** `lsExplosivos` (fase 95) y, desde la fase 96, también la bala (`Proyectiles.<Id>.Explosion`) | Nuevo | La vía vieja se borró en la fase 96. |
 | 6 | Armadura, resistencias, durabilidad | supervivencia.js + `lsRobot` (protección, resistencias por estado, chaleco que se desgasta por lo que absorbe; armas por bala) | Funcional | Simulado (fases 62-63). |
 | 7 | Vida, muerte y botín enemigo | `Stats.VidaActual` solo por `AplicarDano`; `Muerte Enemys` → `Muriendo`, kills, cuerpo con su `TablaLoot` (loot_enemigos.js), borrado al acabar `death` | Funcional | |
 | 8 | Respuesta (feedback) | Jugador: evento único «Aviso de dano recibido» (J0). Enemigo: flash, `SangreImpacto` (0,5 s), número de daño por `Dano.Tipo`. Armas: `Feedback` por arma (sonido, retroceso, temblor `Player.Armas.Temblor`, pausa de impacto) | Funcional | La explosión reutiliza `Player.Armas.Temblor` y `lsSonido`. |
@@ -18,14 +18,14 @@ Revisión del combate tras J0-J2 (`Docs/18`). No se reconstruye nada que funcion
 | 10 | Rendimiento y ciclo de vida | Balas, sangre, textos y efectos se borran por tiempo o animación; enemigos filtran por variable antes de cada `ForEach` (fase 23) | Funcional | Granadas y explosiones: listas JS por escena, nada por fotograma salvo lo vivo. |
 
 ### Hallazgos que no se cambian ahora (documentados)
-- **Sangrado de enemigos (perks):** su arranque está bajo un `Or()` sin condiciones en «Dano Armas General» y nunca se activa. Código muerto; no se borra sin ADR.
-- **`DanoArea` de las armas y `Stats.RadioExplosion`:** restos de perks, no los usa nada vivo.
+- ~~Sangrado de enemigos, `DanoArea`, `Stats.RadioExplosion`, `ZonaExplosion`~~: restos de perks, **borrados en la fase 96** (ver §2).
 - **Ruido de la explosión:** la IA oye solo al jugador (`Player.Ruido`); los enemigos dañados se alertan por el daño. Una explosión lejos del jugador no alerta a los que no toca.
 
 ## 2. Cambios
 
 - **Fase 94:** `lsEnemigos` v8 `despejado(scene, x0, y0, x1, y1, paso)` = la prueba de línea sin muros que tenía la IA. ia_enemigos la llama igual que antes; las explosiones la usan para que un muro tape.
 - **Fase 95:** `lsExplosivos` (Sis_Armas) + granada de fragmentación. Ver §3.
+- **Fase 96:** limpieza (restos de perks, variables de enemigo que solo se escribían, selector de mapas viejo) y bala con explosión por datos. Detalle en `Docs/10`.
 
 ## 3. Explosiones y granadas (`lsExplosivos`, fase 95)
 
@@ -68,3 +68,6 @@ Revisión del combate tras J0-J2 (`Docs/18`). No se reconstruye nada que funcion
 - Tomado: los 5 fotogramas de `assets/Explosion Generica` (los mismos que su `Hab_EsferaFuego_Radio`), el sonido `Explosion 10.aac`, el daño en un solo momento, borrar el visual al acabar, el tope de explosiones vivas (16) y el tope de frecuencia del sonido.
 - Reescrito: la cola `Temporal.Combate.Explosiones` pasa a ser una llamada directa a `explotar`; su daño por colisión con el sprite escalado (sin caída ni muros) pasa a distancia al centro con caída lineal y `despejado`; `PeticionDano` pasa a `lsEnemigos.danar`; sus presets de temblor pasan a `Player.Armas.Temblor`.
 - No tomado: mejoras de run (reacción en cadena, nuclear), `VFX_MiniExplosion` y los presets de hitstop.
+
+**Bala con explosión (fase 96).** `Proyectiles.<Id>.Explosion` = id de `Explosiones`; al disparar pasa a `Bala.ExplosionPropia`. Al cumplirse la penetración contra un enemigo o al chocar con un muro, `lsExplosivos.proyectil` explota donde está, una sola vez. No explota al agotar `DistanciaMax`. Para munición incendiaria, de humo o cegadora: otra entrada en `Proyectiles` + su `Explosiones.<Id>` (con su `Efecto` en `lsExplosivos.EFECTOS`).
+

@@ -73,7 +73,7 @@ const C=40;
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,2);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===24);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===25);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -975,7 +975,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   near(con.TiempoRecarga,base.TiempoRecarga*0.9,'recarga'); assert(con.Spread>=0&&con.Dano===base.Dano,'solo lo indicado cambia'); assert.deepEqual(Lib.statsArma(pist,null),base);
   { assert.equal(base.ObjetoProyectil,'Bala'); assert.equal(base.VelocidadProyectil,1000); assert.equal(base.EscalaProyectil,1); assert.equal(base.AnimProyectil,'Bala'); // proyectiles por datos
     const A=G('DatosGame').getChild('Armas').getChild('Pistola').getChild('TipoProyectil'); A.setString('BalaExplosiva'); const ex=Lib.statsArma(pist);
-    assert.equal(ex.AnimProyectil,'BalaExplosiva'); assert.equal(ex.VelocidadProyectil,650); assert.equal(ex.TipoEfecto,'Explosion','el efecto del proyectil si el arma no trae'); A.setString('Bala'); }
+    assert.equal(ex.AnimProyectil,'Bala'); assert.equal(ex.VelocidadProyectil,650); assert.equal(ex.ExplosionProyectil,'BalaExplosiva','la explosion del proyectil sale de sus datos'); assert.equal(base.ExplosionProyectil,''); assert(!('TipoEfecto' in ex)&&!('DanoArea' in ex),'restos de perks fuera'); A.setString('Bala'); }
     { const AA=Ex.getChild('ArmaActual'); eqv.getChild('Arma1').fromJSObject(Lib.nueva('Arma_Pistola',1)); map.lsFirmaArma=null; frame(map,EXP); near(AA.getChild('Stats').getChild('TiempoRecarga').getAsNumber(),base.TiempoRecarga*0.9,'expedicion.js aplica las piezas del robot al arma');
     vaciar(); map.lsFirmaArma=null; frame(map,EXP); near(AA.getChild('Stats').getChild('TiempoRecarga').getAsNumber(),base.TiempoRecarga,'sin piezas, stats base'); poner('Brazos','ActuadoresPrecision'); }
   // fichas
@@ -1582,7 +1582,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   mu.deleteFromScene(); }
 // fase 95: granadas y explosiones (lsExplosivos): area con caida, muros, ciclo de vida, uso rapido y reglas
 { const EX=codeMarked('// Explosivos (Sis_Armas'), SUP=codeMarked('// Supervivencia en expedicion'), SAL=SALSTA();
-  run(codeMarked('// Sis_Enemigos: libreria'),map); run(codeMarked('// Movimiento (Sis_Jugador_Control'),map); run(EX,map); const X=map.getGame().lsExplosivos; assert.equal(X.version,1);
+  run(codeMarked('// Sis_Enemigos: libreria'),map); run(codeMarked('// Movimiento (Sis_Jugador_Control'),map); run(EX,map); const X=map.getGame().lsExplosivos; assert.equal(X.version,2);
   const exp0=map.lsExpedicion, snapE=G('Expedicion').toJSObject(), snapR=G('Perfil').getChild('Rapido').toJSObject(), snapI=G('Input').toJSObject(); map.lsExpedicion=true;
   const pl=map.getObjects('Player')[0], pv=pl.getVariables(), px0=pl.x, py0=pl.y, XD=G('DatosGame').getChild('Explosiones').getChild('Fragmentacion'), D=XD.toJSObject();
   const PD=()=>pv.get('Dano').getChild('Pendiente').getAsNumber();
@@ -1611,5 +1611,15 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const P=map.svars.get('EstadosGame').getChild('Pausa'); P.setNumber(1); const xp=g1.x; for(let i=0;i<10;i++) run(EX,map); assert.equal(g1.x,xp,'en pausa no se mueve'); P.setNumber(0);
   for(let i=0;i<30;i++) run(EX,map); assert(g1.x<m2.muro[0],'el muro la para'); m2.deleteFromScene(); for(let i=0;i<120;i++) run(EX,map); assert.equal(map.getObjects('Arrojadizo').length,0);
   for(let i=0;i<60;i++) run(EX,map); assert.equal(map.getObjects('Explosion').length,0,'limpio');
+  // fase 96: bala con explosion (Bala.ExplosionPropia -> lsExplosivos.proyectil): una sola vez, retrocede si llego dentro de un muro, el muro sigue tapando lo de detras
+  { const BD=G('DatosGame').getChild('Explosiones').getChild('BalaExplosiva').toJSObject(), mkE=x=>{ const e=map.createObject('Skorn'), v=e.getVariables(); e.setPosition(x,1500); v.get('Estado').getChild('Inicializado').setNumber(1); v.get('Estado').getChild('Muriendo').setNumber(0); v.get('Dano').getChild('Pendiente').setNumber(0); return e; };
+    const dpe=e=>e.getVariables().get('Dano').getChild('Pendiente').getAsNumber(), bx=9000, by=1500, bl=map.createObject('Bala'), arm=()=>bl.getVariables().get('ExplosionPropia').setString('BalaExplosiva');
+    const e1=mkE(bx+20); bl.setPosition(bx,by); bl.setAngle(0);
+    assert.equal(X.proyectil(map,bl),0,'sin ExplosionPropia: nada'); assert.equal(dpe(e1),0);
+    arm(); assert.equal(X.proyectil(map,bl),1,'explota y toca al enemigo cercano'); assert(dpe(e1)>=BD.DanoMin&&dpe(e1)<=BD.Dano); assert.equal(bl.getVariables().get('ExplosionPropia').getAsString(),'','una sola vez'); assert.equal(X.proyectil(map,bl),0);
+    // llego 14 px dentro de un muro (22 de grosor) viniendo de la izquierda: retrocede y el enemigo de este lado sigue recibiendo; el de detras no
+    const mw=map.createObject('Colisiones'); mw.muro=[bx-12,bx+10]; bl.setPosition(bx+4,by); const e2=mkE(bx-40), e3=mkE(bx+30); arm();
+    assert.equal(X.proyectil(map,bl),1,'dentro del muro: retrocede'); assert(dpe(e2)>0,'el de este lado recibe'); assert.equal(dpe(e3),0,'el de detras del muro no');
+    [e1,e2,e3,bl,mw].forEach(e=>e.deleteFromScene()); for(let i=0;i<120;i++) run(EX,map); assert.equal(map.getObjects('Explosion').length,0); }
   pl.setPosition(px0,py0); G('Expedicion').fromJSObject(snapE); G('Perfil').getChild('Rapido').fromJSObject(snapR); G('Input').fromJSObject(snapI); map.lsExpedicion=exp0; }
 console.log('OK simulacion: textos largos, resumen de expedicion, saqueo contextual y recogida, dialogo de NPC, salud persistente y medico, durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

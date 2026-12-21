@@ -541,3 +541,12 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Se lanza con E desde la ranura de uso rápido (supervivencia.js). Armero la vende (60), sale en `Contenedor_Armas` y `Enemigo_Fuerte`.
 - De Astraflare se tomó la idea, no los eventos: daño en un solo momento, borrar el visual al acabar, tope de 16 visuales vivos y un solo sonido si explotan varias a la vez (< 80 ms).
 - Script `Herramientas/fases/fase95_granada.py` (+ `fase95_explosivos.js`).
+
+## Fase 96: limpieza del combate y bala con explosión por datos (`Docs/19`)
+- **Quitado (nada lo activaba):** grupo `Sis_Armas_Efectos` (Explosivos, Sangrado, Veneno, Eléctrico), el sangrado de enemigos bajo un `Or()` vacío en «Dano Armas General», los cooldowns `Ataque.CooldownExplosion/CooldownSangre`, el objeto `ZonaExplosion`, `Player.Stats.RadioExplosion`, `Bala.DanoAreaPropio`, `Armas.*.DanoArea/TipoEfecto` y la animación vacía `BalaExplosiva` del objeto `Bala`.
+- **Variables de enemigo que solo se escribían** (los 5 enemigos y la escritura en `lsEnemigos.preparar`): `Sangrado.*`, `Stats.Puntos/MostrarPuntos`, `Knockback.KnockbackDirX/Y`, `Estado.FueraDeCamara`, `Movimiento.PosicionAnteriorX/Y`, `Identificacion.NombreEnemigo/TipoEnemigo`. Se queda `Identificacion.IDPropio`.
+- **Del Santuario:** evento desactivado «Selector Mapas System» (lo sustituyó `lsExpediciones` en la fase 52), el grupo «Textos estaticos del Hub» (solo rotulaba esos botones), el grupo `Selector_mapa` y sus 8 objetos de interfaz (sin instancias) y las imágenes `Muerte_Panel2/3.png`, que se quedaron sin uso. Grupo vacío «Acciones» de `Sis_Menu_Principal`.
+- **Nuevo:** `DatosGame.Proyectiles.<Id>.Explosion` (id de `Explosiones`) → `Stats.ExplosionProyectil` (`lsInv` v25) → `Bala.ExplosionPropia` al disparar. La bala explota donde choca, una sola vez: contra un enemigo al cumplirse su penetración y contra un muro (`lsExplosivos.proyectil`, v2). Sin explosión al llegar a `DistanciaMax`. Si la bala llega dentro del muro, retrocede por donde vino (hasta 24 px) para que el muro no tape su propia explosión.
+- **Datos:** `Proyectiles.BalaExplosiva` (Animacion `Bala`, Velocidad 650, Escala 1,2, `Explosion: "BalaExplosiva"`) y `Explosiones.BalaExplosiva` (radio 60, 35 → 10). Ningún arma la usa hasta que se ponga como `TipoProyectil`. Su balance es provisional.
+- Script `Herramientas/fases/fase96_combate_limpieza.py`; `val/datos.py` comprueba `Proyectiles.<Id>.Explosion`.
+

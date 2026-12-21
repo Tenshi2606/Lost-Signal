@@ -76,7 +76,7 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | # | Pasos | Esperado | Si falla |
 |---|---|---|---|
 | 1 | Dispara a un enemigo con cada arma. | Pierde vida, sale el número (amarillo en crítico), parpadea y sangra; muere al llegar a 0. | Grupo `Sis_Combate_AplicarDano` en Sis_Enemigos. |
-| 2 | Pon `DatosGame.Armas.Pistola.TipoProyectil = "BalaExplosiva"` y dispara. | Bala más lenta y grande con animación BalaExplosiva; explota (daño de fuego). Vuelve a ponerlo en "Bala". | `DatosGame.Proyectiles`. |
+| 2 | Pon `DatosGame.Armas.Pistola.TipoProyectil = "BalaExplosiva"` y dispara (fase 96: ya no usa la vía vieja de perks). | Bala más lenta y grande con el dibujo normal; al tocar un enemigo o un muro explota (radio 60, daño de fuego) y el enemigo recibe también el golpe de la bala. Vuelve a ponerlo en "Bala". | `DatosGame.Proyectiles`. |
 
 ## Fase 41: mesa de trabajo, encargos, tienda, doble toque
 | # | Pasos | Esperado | Si falla |
@@ -579,3 +579,16 @@ Nada de esto se ha visto aún en el motor.
 | 7 | Pausar con la granada en el aire | Se queda quieta; al volver sigue la mecha |
 | 8 | Lanzar y cambiar de mapa por un portal antes de que explote | Desaparece sin error en consola |
 | 9 | Peso, pestaña Munición de la tienda y del almacén | La granada sale en Munición, pesa 0,4 |
+
+## Fase 96: limpieza del combate y bala con explosión
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Abrir el proyecto en GDevelop y las 4 escenas | Sin avisos de objeto, grupo o variable que falte (`ZonaExplosion`, `Selector_mapa`, `UI_Boton*`, `Sangrado`...) |
+| 2 | Disparar con la pistola y el rifle a un enemigo | Igual que antes: daño, número, críticos con su color, penetración |
+| 3 | Disparar a una pared | La bala desaparece como antes, sin explosión |
+| 4 | Con `BalaExplosiva`, disparar de cerca a una pared y a un enemigo con otro detrás de un muro | Explota una vez; el muro tapa al enemigo de detrás |
+| 5 | Matar enemigos de las 3 clases y ver su cuerpo y su botín | Igual que antes (se quitaron variables de enemigo que solo se escribían) |
+| 6 | Guardar, salir al Santuario y volver a una expedición | Sin errores en la consola; los enemigos conservados vuelven como antes |
+| 7 | Santuario: acercarse a la tele de expediciones (F) y a los vendedores | Panel de expediciones normal; ya no hay textos sueltos del selector viejo |
+| 8 | Menú principal: Jugar, Opciones, Extras, Salir | Igual que antes |
+

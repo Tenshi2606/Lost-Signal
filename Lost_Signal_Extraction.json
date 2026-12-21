@@ -569,22 +569,6 @@
         "userAdded": false
       },
       {
-        "file": "Muerte_Panel2.png",
-        "kind": "image",
-        "metadata": "{\"localFilePath\":\"Muerte_Panel2.png\",\"extension\":\".png\"}",
-        "name": "Muerte_Panel2.png",
-        "smoothed": false,
-        "userAdded": false
-      },
-      {
-        "file": "Muerte_Panel3.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "Muerte_Panel3.png",
-        "smoothed": false,
-        "userAdded": false
-      },
-      {
         "file": "assets/Choque de bala.png",
         "kind": "image",
         "metadata": "{\"extension\":\".png\"}",
@@ -1573,12 +1557,6 @@
               "persistentUuid": "6bba8d90-c386-4844-b721-9a4d6172c317",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "RadioExplosion",
-              "persistentUuid": "ed292a32-270f-494c-89c5-aeeae1b37a89",
-              "type": "number",
-              "value": 1
             }
           ]
         },
@@ -3087,9 +3065,9 @@
           "value": 0
         },
         {
-          "name": "DanoAreaPropio",
-          "type": "number",
-          "value": 0
+          "name": "ExplosionPropia",
+          "type": "string",
+          "value": ""
         }
       ],
       "effects": [
@@ -3168,17 +3146,6 @@
                   ]
                 }
               ]
-            }
-          ]
-        },
-        {
-          "name": "BalaExplosiva",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": []
             }
           ]
         }
@@ -3320,18 +3287,6 @@
               "value": 0
             },
             {
-              "name": "MostrarPuntos",
-              "persistentUuid": "a04e5c40-6167-4638-b981-29a0dd255e96",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "Puntos",
-              "persistentUuid": "11f85819-e760-46cb-90e5-7910e8cd1380",
-              "type": "number",
-              "value": 0
-            },
-            {
               "name": "RangoAtaque",
               "persistentUuid": "d4c1edcc-5a0a-47c2-9e5c-9a945bb72d8b",
               "type": "number",
@@ -3391,18 +3346,6 @@
               "persistentUuid": "2869dc43-d86f-43e1-a81c-c0d88e1165ab",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "KnockbackDirX",
-              "persistentUuid": "d00d627b-6665-4c84-97cc-cc9c2e6791d0",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "KnockbackDirY",
-              "persistentUuid": "13d0e9d1-09a8-4fef-9258-b4d3ebfe8ed4",
-              "type": "number",
-              "value": 0
             }
           ]
         },
@@ -3411,18 +3354,6 @@
           "persistentUuid": "288d9854-be38-4212-964d-a3bde122ff4d",
           "type": "structure",
           "children": [
-            {
-              "name": "CooldownExplosion",
-              "persistentUuid": "66a1494d-d3ae-4f03-8f18-73ff86fb1012",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "CooldownSangre",
-              "persistentUuid": "0350909b-11fd-46e8-b6e3-48766346ad55",
-              "type": "number",
-              "value": 0
-            },
             {
               "name": "TipoAtaque",
               "persistentUuid": "c0e56ad2-37f2-40bc-8bf0-d9c2b82d6201",
@@ -3458,12 +3389,6 @@
             {
               "name": "EstadoAtaque",
               "persistentUuid": "f540a5b0-5952-4bd7-9ab1-01e47e0e31c2",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "FueraDeCamara",
-              "persistentUuid": "605eb232-4a4f-44cd-b30d-ac7aa9ae10c3",
               "type": "number",
               "value": 0
             },
@@ -3521,18 +3446,6 @@
               "persistentUuid": "3f2cf9d7-8d4e-4785-9867-22c42e4e8680",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "NombreEnemigo",
-              "persistentUuid": "2176b663-542e-4529-98d4-50292550fce2",
-              "type": "string",
-              "value": "Vastago"
-            },
-            {
-              "name": "TipoEnemigo",
-              "persistentUuid": "f587c70a-47ff-4456-a24c-6bdcf6f8a851",
-              "type": "string",
-              "value": "Vastago"
             }
           ]
         },
@@ -3543,48 +3456,10 @@
           "type": "structure",
           "children": [
             {
-              "name": "PosicionAnteriorX",
-              "persistentUuid": "1e447510-8d1a-4b20-9cc0-4791b56e229b",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "PosicionAnteriorY",
-              "persistentUuid": "32668dae-bef4-48a9-af6f-5a93231f3182",
-              "type": "number",
-              "value": 0
-            },
-            {
               "name": "TipoMovimiento",
               "persistentUuid": "debb3d6a-f840-458c-89da-1a147c37c5d7",
               "type": "string",
               "value": ""
-            }
-          ]
-        },
-        {
-          "folded": true,
-          "name": "Sangrado",
-          "persistentUuid": "30e2a3ed-4192-49f1-bd3a-65aaa022b96b",
-          "type": "structure",
-          "children": [
-            {
-              "name": "SangradoActivo",
-              "persistentUuid": "f1857fa8-b3fa-4c3f-84e5-b569da435ab6",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "SangradoDano",
-              "persistentUuid": "4ade287e-4129-423e-9b6d-68f0768748ab",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "SangradoTicks",
-              "persistentUuid": "bf5842b8-3d9d-43ed-8303-beaa4feda308",
-              "type": "number",
-              "value": 0
             }
           ]
         },
@@ -5798,18 +5673,6 @@
               "value": 0
             },
             {
-              "name": "MostrarPuntos",
-              "persistentUuid": "84ef18f4-2d4a-4739-b022-4bc7b383701a",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "Puntos",
-              "persistentUuid": "e7bca0a0-fde9-4cca-b3cc-ff692434bd75",
-              "type": "number",
-              "value": 0
-            },
-            {
               "name": "RangoAtaque",
               "persistentUuid": "81d26475-f1f9-4b48-9062-39aee8e34ec1",
               "type": "number",
@@ -5869,18 +5732,6 @@
               "persistentUuid": "83599aa9-a4e6-4f39-9d92-c6c6a214eb14",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "KnockbackDirX",
-              "persistentUuid": "aceaa3ce-4860-4f0d-a5cf-e43487c1e31b",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "KnockbackDirY",
-              "persistentUuid": "e207daa5-a03b-4859-9253-82f68d460dc4",
-              "type": "number",
-              "value": 0
             }
           ]
         },
@@ -5889,18 +5740,6 @@
           "persistentUuid": "f509eb19-feee-487a-9c92-451d1bc27d41",
           "type": "structure",
           "children": [
-            {
-              "name": "CooldownExplosion",
-              "persistentUuid": "22fbcdac-7894-4bab-9c01-02f9fc472da5",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "CooldownSangre",
-              "persistentUuid": "669a9933-c22e-4d17-9058-e03b84f1e4ee",
-              "type": "number",
-              "value": 0
-            },
             {
               "name": "TipoAtaque",
               "persistentUuid": "671c69ec-6dd8-4dd1-bd4f-db9dd53c3f55",
@@ -5936,12 +5775,6 @@
             {
               "name": "EstadoAtaque",
               "persistentUuid": "6e06ddf7-a9ef-428d-92d4-589ed208be10",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "FueraDeCamara",
-              "persistentUuid": "02f1bc38-6321-4698-8b74-4b2c3f1bada6",
               "type": "number",
               "value": 0
             },
@@ -5999,18 +5832,6 @@
               "persistentUuid": "d841bbf1-bb68-4f55-a094-146993352ca7",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "NombreEnemigo",
-              "persistentUuid": "e728e6ad-7ef9-4864-b8a4-dd1214f5d1af",
-              "type": "string",
-              "value": "Skorn"
-            },
-            {
-              "name": "TipoEnemigo",
-              "persistentUuid": "874c1e81-64fa-43db-ac67-a0e58b8663c9",
-              "type": "string",
-              "value": "Skorn"
             }
           ]
         },
@@ -6021,48 +5842,10 @@
           "type": "structure",
           "children": [
             {
-              "name": "PosicionAnteriorX",
-              "persistentUuid": "f656b229-b521-4a31-b0d5-0d2d496ecbdd",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "PosicionAnteriorY",
-              "persistentUuid": "da5dcfe4-13b1-419f-946c-77a26179baa7",
-              "type": "number",
-              "value": 0
-            },
-            {
               "name": "TipoMovimiento",
               "persistentUuid": "4ffeba87-5dc6-488b-8583-ba0a763eeba6",
               "type": "string",
               "value": ""
-            }
-          ]
-        },
-        {
-          "folded": true,
-          "name": "Sangrado",
-          "persistentUuid": "52699e9c-bf9c-4766-bf0d-89bfdb482df0",
-          "type": "structure",
-          "children": [
-            {
-              "name": "SangradoActivo",
-              "persistentUuid": "6eea03a0-7ef0-45a9-a4dc-8d56fbee27af",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "SangradoDano",
-              "persistentUuid": "0d007a97-d530-4f81-a19f-f90efa914765",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "SangradoTicks",
-              "persistentUuid": "b4abdfc5-2258-474f-bf98-a2f13b97390e",
-              "type": "number",
-              "value": 0
             }
           ]
         },
@@ -8920,131 +8703,6 @@
       ]
     },
     {
-      "adaptCollisionMaskAutomatically": false,
-      "assetStoreId": "",
-      "name": "ZonaExplosion",
-      "persistentUuid": "96e5b3a7-0eb9-4339-9676-356d0bf7be02",
-      "type": "Sprite",
-      "updateIfNotVisible": false,
-      "variables": [
-        {
-          "name": "DanoZona",
-          "type": "number",
-          "value": 0
-        },
-        {
-          "name": "DuracionActiva",
-          "type": "number",
-          "value": 0.05
-        },
-        {
-          "name": "TipoEfecto",
-          "type": "string",
-          "value": "Base"
-        }
-      ],
-      "effects": [],
-      "behaviors": [],
-      "animations": [
-        {
-          "name": "Base",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": true,
-                  "image": "DanoHitbox",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 20,
-                    "y": 20
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": [
-                    [
-                      {
-                        "x": 0,
-                        "y": 0
-                      },
-                      {
-                        "x": 40,
-                        "y": 0
-                      },
-                      {
-                        "x": 40,
-                        "y": 40
-                      },
-                      {
-                        "x": 0,
-                        "y": 40
-                      }
-                    ]
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Sangre",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": true,
-                  "image": "SangreImpacto",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 64,
-                    "y": 64
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": [
-                    [
-                      {
-                        "x": 20,
-                        "y": 20
-                      },
-                      {
-                        "x": 100,
-                        "y": 20
-                      },
-                      {
-                        "x": 100,
-                        "y": 100
-                      },
-                      {
-                        "x": 20,
-                        "y": 100
-                      }
-                    ]
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
       "adaptCollisionMaskAutomatically": true,
       "assetStoreId": "",
       "name": "Effect_Arma",
@@ -10446,18 +10104,6 @@
               "value": 0
             },
             {
-              "name": "MostrarPuntos",
-              "persistentUuid": "e3bdba77-88c7-44dd-aff3-427855caf56a",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "Puntos",
-              "persistentUuid": "2fadaefe-6df3-4dfb-933f-b540cc29fcc4",
-              "type": "number",
-              "value": 0
-            },
-            {
               "name": "RangoAtaque",
               "persistentUuid": "e2c5c462-dbdc-4ad4-9c41-3817cae3d762",
               "type": "number",
@@ -10517,18 +10163,6 @@
               "persistentUuid": "76a42369-e9ab-48ec-b6ad-ed3272520a9c",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "KnockbackDirX",
-              "persistentUuid": "a981bd04-91c8-415a-b3d8-92ee84e370cc",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "KnockbackDirY",
-              "persistentUuid": "3c9a13bf-43d4-4280-a984-c08f4bba107e",
-              "type": "number",
-              "value": 0
             }
           ]
         },
@@ -10537,18 +10171,6 @@
           "persistentUuid": "f3d4d5b0-cc12-4ea3-b823-a5fc1387b8ba",
           "type": "structure",
           "children": [
-            {
-              "name": "CooldownExplosion",
-              "persistentUuid": "189c12ba-9d6e-4fc6-b230-3daf79c705b9",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "CooldownSangre",
-              "persistentUuid": "1d828942-0b39-43ba-bedc-b2764574b6f0",
-              "type": "number",
-              "value": 0
-            },
             {
               "name": "TipoAtaque",
               "persistentUuid": "b495667b-49e9-4de1-b7a7-9ad21ce099bf",
@@ -10584,12 +10206,6 @@
             {
               "name": "EstadoAtaque",
               "persistentUuid": "38ab11db-eca1-45da-9eb7-d64203f870d2",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "FueraDeCamara",
-              "persistentUuid": "7bfc7556-a1a3-4cfc-93db-a269482cf875",
               "type": "number",
               "value": 0
             },
@@ -10647,18 +10263,6 @@
               "persistentUuid": "9196b5bf-0d6a-4fdf-87a3-c5d711474b5b",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "NombreEnemigo",
-              "persistentUuid": "acc32b8d-1e34-4253-8f70-7bfdaff2d194",
-              "type": "string",
-              "value": "Skorn"
-            },
-            {
-              "name": "TipoEnemigo",
-              "persistentUuid": "ef93773c-420f-4638-8961-ff8b6d31e11d",
-              "type": "string",
-              "value": "Skorn"
             }
           ]
         },
@@ -10669,48 +10273,10 @@
           "type": "structure",
           "children": [
             {
-              "name": "PosicionAnteriorX",
-              "persistentUuid": "904e8858-7d85-4e47-81e0-ef700d94a304",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "PosicionAnteriorY",
-              "persistentUuid": "6b957f07-545d-4a72-b970-bde5e1820a9e",
-              "type": "number",
-              "value": 0
-            },
-            {
               "name": "TipoMovimiento",
               "persistentUuid": "43c3f181-20dd-4a95-9b14-9f7ffa71a1f6",
               "type": "string",
               "value": ""
-            }
-          ]
-        },
-        {
-          "folded": true,
-          "name": "Sangrado",
-          "persistentUuid": "60f7cf83-0ce5-4d35-ae5d-2d10083925bd",
-          "type": "structure",
-          "children": [
-            {
-              "name": "SangradoActivo",
-              "persistentUuid": "950d6944-99af-4370-9ab8-75dcc8fb141a",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "SangradoDano",
-              "persistentUuid": "a06cca0e-3be1-499b-93bf-671bfa2a50cc",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "SangradoTicks",
-              "persistentUuid": "cd0ac84d-3a10-4ca4-9758-b701369f2358",
-              "type": "number",
-              "value": 0
             }
           ]
         },
@@ -12058,18 +11624,6 @@
               "value": 0
             },
             {
-              "name": "MostrarPuntos",
-              "persistentUuid": "e6c23d96-d984-490e-b7c9-5aa7a5ea6a9e",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "Puntos",
-              "persistentUuid": "3c478c3d-cd62-4c78-8875-6d973134878b",
-              "type": "number",
-              "value": 0
-            },
-            {
               "name": "RangoAtaque",
               "persistentUuid": "de996a70-4981-47e5-bdd8-c18d12e947ec",
               "type": "number",
@@ -12129,18 +11683,6 @@
               "persistentUuid": "b264efda-a5b8-4bd7-b05e-874d08c9d86b",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "KnockbackDirX",
-              "persistentUuid": "c11a3a66-3c4a-4879-a77b-dc5f90510102",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "KnockbackDirY",
-              "persistentUuid": "42e085a7-0f1e-463c-b2d6-a694a5309257",
-              "type": "number",
-              "value": 0
             }
           ]
         },
@@ -12149,18 +11691,6 @@
           "persistentUuid": "54d3814c-e098-49eb-b29b-8039263363e8",
           "type": "structure",
           "children": [
-            {
-              "name": "CooldownExplosion",
-              "persistentUuid": "e69a5afd-49e2-4c38-8823-e30f3c2f2d91",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "CooldownSangre",
-              "persistentUuid": "cd27ddbd-73ae-49b1-b9ba-7a2ae3bd373b",
-              "type": "number",
-              "value": 0
-            },
             {
               "name": "TipoAtaque",
               "persistentUuid": "6c0b7cc0-de0a-4915-91ce-e77fba6577cc",
@@ -12196,12 +11726,6 @@
             {
               "name": "EstadoAtaque",
               "persistentUuid": "7dbcfb0c-a9b0-4768-9b50-002d87f65ba0",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "FueraDeCamara",
-              "persistentUuid": "4f3df5b1-97cc-4266-9e97-587d22769500",
               "type": "number",
               "value": 0
             },
@@ -12259,18 +11783,6 @@
               "persistentUuid": "6c80ad66-eff5-4321-ab2d-4b1ebcdf5354",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "NombreEnemigo",
-              "persistentUuid": "2ac85eb3-c428-413b-8bed-8bacf183b033",
-              "type": "string",
-              "value": "Skorn"
-            },
-            {
-              "name": "TipoEnemigo",
-              "persistentUuid": "9677766a-208b-494c-89c5-5c9d8c1329d4",
-              "type": "string",
-              "value": "Skorn"
             }
           ]
         },
@@ -12281,48 +11793,10 @@
           "type": "structure",
           "children": [
             {
-              "name": "PosicionAnteriorX",
-              "persistentUuid": "143e658b-03e3-4fe2-b95e-3f2e20748391",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "PosicionAnteriorY",
-              "persistentUuid": "a09cce08-94ad-45ce-94a0-8c53e399a552",
-              "type": "number",
-              "value": 0
-            },
-            {
               "name": "TipoMovimiento",
               "persistentUuid": "7739355a-359d-4087-b98f-ee57269ff4db",
               "type": "string",
               "value": ""
-            }
-          ]
-        },
-        {
-          "folded": true,
-          "name": "Sangrado",
-          "persistentUuid": "3faeb56b-6a49-44df-95af-fcda578c0472",
-          "type": "structure",
-          "children": [
-            {
-              "name": "SangradoActivo",
-              "persistentUuid": "29689fae-0e81-44b6-be28-b988ef48be3d",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "SangradoDano",
-              "persistentUuid": "e4c9e4a7-a8e5-4912-a40a-3c74c7990fb2",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "SangradoTicks",
-              "persistentUuid": "118870b5-4c6d-4543-b028-ff27d766b4b0",
-              "type": "number",
-              "value": 0
             }
           ]
         },
@@ -13628,18 +13102,6 @@
               "value": 0
             },
             {
-              "name": "MostrarPuntos",
-              "persistentUuid": "c6c63807-c3c7-4097-9fc0-6fdf74a81744",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "Puntos",
-              "persistentUuid": "191b8b2c-9e88-4775-a37c-af603a327858",
-              "type": "number",
-              "value": 0
-            },
-            {
               "name": "RangoAtaque",
               "persistentUuid": "bc257915-22bd-4b18-84c5-5d28fb3d2002",
               "type": "number",
@@ -13699,18 +13161,6 @@
               "persistentUuid": "23563785-24b4-4f25-85a9-622ad07cb97b",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "KnockbackDirX",
-              "persistentUuid": "1639b82d-67ee-4cd0-9816-e27e1fed6914",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "KnockbackDirY",
-              "persistentUuid": "30deea68-b6fc-4ed7-9fd9-2fa36cfb3ec0",
-              "type": "number",
-              "value": 0
             }
           ]
         },
@@ -13719,18 +13169,6 @@
           "persistentUuid": "c359b4e7-bc85-4f26-92dc-96db14e2f1fe",
           "type": "structure",
           "children": [
-            {
-              "name": "CooldownExplosion",
-              "persistentUuid": "40fa2c72-8b83-4d1e-97c4-8d1c37fdaf76",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "CooldownSangre",
-              "persistentUuid": "1ed65c1a-25ad-4d63-af4c-48fed29a585b",
-              "type": "number",
-              "value": 0
-            },
             {
               "name": "TipoAtaque",
               "persistentUuid": "3155bc04-e1e5-4b43-86bd-7591cc77861f",
@@ -13766,12 +13204,6 @@
             {
               "name": "EstadoAtaque",
               "persistentUuid": "bdbf4518-29bd-49f5-863b-d7e2556d3809",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "FueraDeCamara",
-              "persistentUuid": "e02798ac-8ec7-4f30-ad31-093d8760e79b",
               "type": "number",
               "value": 0
             },
@@ -13829,18 +13261,6 @@
               "persistentUuid": "b454e5d1-5e92-45a5-9010-ba5dfd1fa3ef",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "NombreEnemigo",
-              "persistentUuid": "9cfd1e93-80e9-4054-a735-53d99a67f2fa",
-              "type": "string",
-              "value": "Skorn"
-            },
-            {
-              "name": "TipoEnemigo",
-              "persistentUuid": "c6ae39ec-b940-423b-90af-cd3050cb01aa",
-              "type": "string",
-              "value": "Skorn"
             }
           ]
         },
@@ -13851,48 +13271,10 @@
           "type": "structure",
           "children": [
             {
-              "name": "PosicionAnteriorX",
-              "persistentUuid": "04d85a75-edf2-4d5b-8d02-48556c891e36",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "PosicionAnteriorY",
-              "persistentUuid": "9939ced1-0d4c-48be-8a0f-015930555673",
-              "type": "number",
-              "value": 0
-            },
-            {
               "name": "TipoMovimiento",
               "persistentUuid": "4f3af502-3060-43d7-a66d-8a32fc45bbe9",
               "type": "string",
               "value": ""
-            }
-          ]
-        },
-        {
-          "folded": true,
-          "name": "Sangrado",
-          "persistentUuid": "744b7fd4-e4e1-4416-9666-75ec69cc24d1",
-          "type": "structure",
-          "children": [
-            {
-              "name": "SangradoActivo",
-              "persistentUuid": "3383aff9-66b7-4f14-a1b5-64017e987048",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "SangradoDano",
-              "persistentUuid": "a4097ad6-3a4e-4e3b-997d-261e5bf48b61",
-              "type": "number",
-              "value": 0
-            },
-            {
-              "name": "SangradoTicks",
-              "persistentUuid": "4b43ae0e-7862-4070-a93e-cbdcb519cb2e",
-              "type": "number",
-              "value": 0
             }
           ]
         },
@@ -15760,11 +15142,7 @@
                 "children": [
                   {
                     "folderName": "Efectos Dano",
-                    "children": [
-                      {
-                        "objectName": "ZonaExplosion"
-                      }
-                    ]
+                    "children": []
                   },
                   {
                     "folderName": "Efectos Visuales",
@@ -16318,12 +15696,6 @@
                   "value": 30
                 },
                 {
-                  "name": "DanoArea",
-                  "persistentUuid": "bff9360d-0903-4c51-b65e-0d930fff0c66",
-                  "type": "number",
-                  "value": 30
-                },
-                {
                   "name": "DistanciaMax",
                   "persistentUuid": "ead3e479-e2d3-4126-8c86-23b9881d0c23",
                   "type": "number",
@@ -16428,12 +15800,6 @@
                   "value": "Semiautomatico"
                 },
                 {
-                  "name": "TipoEfecto",
-                  "persistentUuid": "5b3dd0de-16dc-4a6f-8808-5ef43946a226",
-                  "type": "string",
-                  "value": "Ninguno"
-                },
-                {
                   "name": "TipoProyectil",
                   "persistentUuid": "c1484ca7-b46c-4aca-bdf7-47cced0505d4",
                   "type": "string",
@@ -16470,12 +15836,6 @@
                   "persistentUuid": "1628e459-5c04-4c87-a379-5d4d76f17ded",
                   "type": "number",
                   "value": 20
-                },
-                {
-                  "name": "DanoArea",
-                  "persistentUuid": "74c394d2-ee5f-47dc-82ee-bff6468a046f",
-                  "type": "number",
-                  "value": 30
                 },
                 {
                   "name": "DistanciaMax",
@@ -16569,12 +15929,6 @@
                   "value": "Semiautomatico"
                 },
                 {
-                  "name": "TipoEfecto",
-                  "persistentUuid": "7cfaf677-0889-4a68-9579-a56b2dad9909",
-                  "type": "string",
-                  "value": "Ninguno"
-                },
-                {
                   "name": "TipoProyectil",
                   "persistentUuid": "ee167f8d-8bbe-4b38-9601-85f8edf62508",
                   "type": "string",
@@ -16611,12 +15965,6 @@
                   "persistentUuid": "911c6347-3d75-41f4-87f0-1c961f0855d9",
                   "type": "number",
                   "value": 15
-                },
-                {
-                  "name": "DanoArea",
-                  "persistentUuid": "b97d219c-7bc8-4634-ac52-bb1f16889e12",
-                  "type": "number",
-                  "value": 30
                 },
                 {
                   "name": "DistanciaMax",
@@ -16733,12 +16081,6 @@
                   "value": "Auto"
                 },
                 {
-                  "name": "TipoEfecto",
-                  "persistentUuid": "f834aac4-34cf-4c3d-be5e-1c9f3f2045b5",
-                  "type": "string",
-                  "value": "Ninguno"
-                },
-                {
                   "name": "TipoProyectil",
                   "persistentUuid": "45195951-8132-4f18-acb6-4b3f5b97c4eb",
                   "type": "string",
@@ -16775,12 +16117,6 @@
                   "persistentUuid": "a30f3eb9-35ec-4b59-accd-4bbfcb0da548",
                   "type": "number",
                   "value": 20
-                },
-                {
-                  "name": "DanoArea",
-                  "persistentUuid": "cf220a34-5e30-46d6-beb7-83a8d0cd58c1",
-                  "type": "number",
-                  "value": 30
                 },
                 {
                   "name": "DistanciaMax",
@@ -16903,12 +16239,6 @@
                   "value": "Auto"
                 },
                 {
-                  "name": "TipoEfecto",
-                  "persistentUuid": "095d3e8a-8244-4a48-8c1a-b1e691b71e2f",
-                  "type": "string",
-                  "value": "Ninguno"
-                },
-                {
                   "name": "TipoProyectil",
                   "persistentUuid": "6f127878-88f7-4913-8e0a-3c8d8d430670",
                   "type": "string",
@@ -16945,12 +16275,6 @@
                   "persistentUuid": "fd4e9658-303e-4173-8642-e69b7003fd5c",
                   "type": "number",
                   "value": 35
-                },
-                {
-                  "name": "DanoArea",
-                  "persistentUuid": "99ff164b-7315-472c-8e3c-a92032b2bb05",
-                  "type": "number",
-                  "value": 30
                 },
                 {
                   "name": "DistanciaMax",
@@ -17061,12 +16385,6 @@
                   "value": "Semiautomatico"
                 },
                 {
-                  "name": "TipoEfecto",
-                  "persistentUuid": "d498f6eb-09f1-4f60-bfcb-1951482cf30d",
-                  "type": "string",
-                  "value": "Ninguno"
-                },
-                {
                   "name": "TipoProyectil",
                   "persistentUuid": "649f4910-f2f0-43e3-aab3-7d1d72def220",
                   "type": "string",
@@ -17103,12 +16421,6 @@
                   "persistentUuid": "33bcff65-b7fc-438c-8535-6dff49b582c9",
                   "type": "number",
                   "value": 65
-                },
-                {
-                  "name": "DanoArea",
-                  "persistentUuid": "9916a791-475e-4664-88de-4e0869bafc42",
-                  "type": "number",
-                  "value": 30
                 },
                 {
                   "name": "DistanciaMax",
@@ -17223,12 +16535,6 @@
                   "persistentUuid": "6454dcde-e82c-4ad7-90e3-6c727255fb68",
                   "type": "string",
                   "value": "Semiautomatico"
-                },
-                {
-                  "name": "TipoEfecto",
-                  "persistentUuid": "f5c0ac60-ffc2-40e5-accf-97c963e26dfd",
-                  "type": "string",
-                  "value": "Ninguno"
                 },
                 {
                   "name": "TipoProyectil",
@@ -36077,12 +35383,6 @@
                   "value": "Bala"
                 },
                 {
-                  "name": "Efecto",
-                  "persistentUuid": "3fe1dc53-4e10-4631-a04a-6eb57c176419",
-                  "type": "string",
-                  "value": ""
-                },
-                {
                   "name": "Escala",
                   "persistentUuid": "bb72d4e3-76f9-4b2c-9dd4-efad27fb8171",
                   "type": "number",
@@ -36109,18 +35409,6 @@
               "type": "structure",
               "children": [
                 {
-                  "name": "Animacion",
-                  "persistentUuid": "522cdad7-b9fe-4f19-bc8e-8e0240dbf96a",
-                  "type": "string",
-                  "value": "BalaExplosiva"
-                },
-                {
-                  "name": "Efecto",
-                  "persistentUuid": "976e3ade-8c4a-43e2-a063-e85d96e7f402",
-                  "type": "string",
-                  "value": "Explosion"
-                },
-                {
                   "name": "Escala",
                   "persistentUuid": "5961c1db-41e1-405a-8997-2b40b57ec869",
                   "type": "number",
@@ -36137,6 +35425,18 @@
                   "persistentUuid": "20f5e1b5-a51f-4b00-91a5-c4715d241cf7",
                   "type": "number",
                   "value": 650
+                },
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "Bala",
+                  "persistentUuid": "ccc39c80-7064-4e6e-856b-ceca506320cb"
+                },
+                {
+                  "name": "Explosion",
+                  "type": "string",
+                  "value": "BalaExplosiva",
+                  "persistentUuid": "f91956f3-3af4-48c0-b5ec-4e01a2d6a38a"
                 }
               ]
             }
@@ -44655,6 +43955,100 @@
                 }
               ],
               "persistentUuid": "2a29065e-1116-4ef6-9e69-1c0940ae06aa"
+            },
+            {
+              "name": "BalaExplosiva",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Efecto",
+                  "type": "string",
+                  "value": "Dano",
+                  "persistentUuid": "4c3a86f7-d2e4-42c1-9266-fce6b6e482ea"
+                },
+                {
+                  "name": "Radio",
+                  "type": "number",
+                  "value": 60,
+                  "persistentUuid": "ad0951d5-9da9-4e74-9b61-c3c4b2bc5998"
+                },
+                {
+                  "name": "Dano",
+                  "type": "number",
+                  "value": 35,
+                  "persistentUuid": "cba69170-ffd6-4ace-8713-f71cfaa9c98f"
+                },
+                {
+                  "name": "DanoMin",
+                  "type": "number",
+                  "value": 10,
+                  "persistentUuid": "f7fb684f-b955-4e15-b439-5ef2fd33ea24"
+                },
+                {
+                  "name": "TipoDano",
+                  "type": "string",
+                  "value": "Fuego",
+                  "persistentUuid": "fe46e3da-c6f6-4bf8-9e2b-c83809ea428d"
+                },
+                {
+                  "name": "Muros",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "e6ad3593-0ca6-49f3-a375-d66c88f3d8e9"
+                },
+                {
+                  "name": "Jugador",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "62de0cfb-1e6d-4a78-990c-7b04f41d9e30"
+                },
+                {
+                  "name": "Temblor",
+                  "type": "number",
+                  "value": 0.12,
+                  "persistentUuid": "47bbb1f6-02db-498e-9be1-993ec64eccd5"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "Explosion",
+                  "persistentUuid": "ce681ace-a286-456f-be34-e6d6ac56e39e"
+                },
+                {
+                  "name": "Visual",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Objeto",
+                      "type": "string",
+                      "value": "Explosion",
+                      "persistentUuid": "5f4edda5-a141-4ad5-b677-d64c2c2759dc"
+                    },
+                    {
+                      "name": "Animacion",
+                      "type": "string",
+                      "value": "Generica",
+                      "persistentUuid": "2ca6ed09-6eeb-4072-8abd-78e120cf0fc9"
+                    },
+                    {
+                      "name": "Escala",
+                      "type": "number",
+                      "value": 0.55,
+                      "persistentUuid": "b921023a-f883-41f7-9284-d34637f7dd89"
+                    },
+                    {
+                      "name": "Duracion",
+                      "type": "number",
+                      "value": 0.35,
+                      "persistentUuid": "4ddee70b-1099-4425-9881-0d2e58231e5c"
+                    }
+                  ],
+                  "persistentUuid": "0df12143-7e53-4119-9f1f-340137f56673"
+                }
+              ],
+              "persistentUuid": "9e4579a5-75bf-4347-a893-ee8f780ac4fd"
             }
           ],
           "persistentUuid": "f06b9cee-478e-4a09-9855-a53bcd8c8d7e"
@@ -47069,12 +46463,6 @@
                   "value": 20
                 },
                 {
-                  "name": "DanoArea",
-                  "persistentUuid": "896fa384-0d53-4a13-a77c-e4041693fa00",
-                  "type": "number",
-                  "value": 30
-                },
-                {
                   "name": "DistanciaMax",
                   "persistentUuid": "9b6ffda5-6a3f-4f37-a19e-ddc973197475",
                   "type": "number",
@@ -47123,10 +46511,10 @@
                   "value": "Semiautomatico"
                 },
                 {
-                  "name": "TipoEfecto",
+                  "name": "ExplosionProyectil",
                   "persistentUuid": "29b866df-45c7-44ff-ab04-3cb88f6a7d41",
                   "type": "string",
-                  "value": "Ninguno"
+                  "value": ""
                 },
                 {
                   "name": "TipoProyectil",
@@ -49228,35 +48616,6 @@
       },
       "objectsGroups": [
         {
-          "name": "Selector_mapa",
-          "objects": [
-            {
-              "name": "UI_Mapa_Nombre"
-            },
-            {
-              "name": "UI_Mapa_Estado"
-            },
-            {
-              "name": "UI_BotonAnterior"
-            },
-            {
-              "name": "UI_BotonSiguiente"
-            },
-            {
-              "name": "UI_BotonJugar"
-            },
-            {
-              "name": "UI_BotonCancelar"
-            },
-            {
-              "name": "UI_SeleccionMapa_Fondo"
-            },
-            {
-              "name": "UI_Mapa_Imagen"
-            }
-          ]
-        },
-        {
           "name": "BotonOpciones",
           "objects": [
             {
@@ -50028,300 +49387,6 @@
         },
         {
           "assetStoreId": "",
-          "bold": false,
-          "italic": false,
-          "name": "UI_Mapa_Nombre",
-          "persistentUuid": "a24b1709-177c-4d0d-97d4-fd715ac7a817",
-          "smoothed": true,
-          "type": "TextObject::Text",
-          "underlined": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [
-            {
-              "name": "Tween",
-              "type": "Tween::TweenBehavior"
-            }
-          ],
-          "string": "Map_Name",
-          "font": "",
-          "textAlignment": "center",
-          "characterSize": 20,
-          "color": {
-            "b": 255,
-            "g": 255,
-            "r": 255
-          },
-          "content": {
-            "bold": false,
-            "isOutlineEnabled": false,
-            "isShadowEnabled": false,
-            "italic": false,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
-            "shadowAngle": 90,
-            "shadowBlurRadius": 2,
-            "shadowColor": "0;0;0",
-            "shadowDistance": 4,
-            "shadowOpacity": 127,
-            "smoothed": true,
-            "underlined": false,
-            "text": "Map_Name",
-            "font": "",
-            "textAlignment": "center",
-            "verticalTextAlignment": "center",
-            "characterSize": 20,
-            "lineHeight": 0,
-            "color": "255;255;255"
-          }
-        },
-        {
-          "assetStoreId": "",
-          "bold": false,
-          "italic": false,
-          "name": "UI_Mapa_Estado",
-          "persistentUuid": "8caf6e6c-a637-46df-a112-09b7d1fc7e0c",
-          "smoothed": true,
-          "type": "TextObject::Text",
-          "underlined": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [
-            {
-              "name": "Tween",
-              "type": "Tween::TweenBehavior"
-            }
-          ],
-          "string": "Text_txt",
-          "font": "",
-          "textAlignment": "center",
-          "characterSize": 20,
-          "color": {
-            "b": 255,
-            "g": 255,
-            "r": 255
-          },
-          "content": {
-            "bold": false,
-            "isOutlineEnabled": false,
-            "isShadowEnabled": false,
-            "italic": false,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
-            "shadowAngle": 90,
-            "shadowBlurRadius": 2,
-            "shadowColor": "0;0;0",
-            "shadowDistance": 4,
-            "shadowOpacity": 127,
-            "smoothed": true,
-            "underlined": false,
-            "text": "Text_txt",
-            "font": "",
-            "textAlignment": "center",
-            "verticalTextAlignment": "center",
-            "characterSize": 20,
-            "lineHeight": 0,
-            "color": "255;255;255"
-          }
-        },
-        {
-          "assetStoreId": "",
-          "bold": false,
-          "italic": false,
-          "name": "UI_BotonAnterior",
-          "persistentUuid": "e674812f-74f1-48c8-a18b-1f4b12d7baba",
-          "smoothed": true,
-          "type": "TextObject::Text",
-          "underlined": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [
-            {
-              "name": "Tween",
-              "type": "Tween::TweenBehavior"
-            }
-          ],
-          "string": "< Anterior",
-          "font": "",
-          "textAlignment": "center",
-          "characterSize": 20,
-          "color": {
-            "b": 255,
-            "g": 255,
-            "r": 255
-          },
-          "content": {
-            "bold": false,
-            "isOutlineEnabled": false,
-            "isShadowEnabled": false,
-            "italic": false,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
-            "shadowAngle": 90,
-            "shadowBlurRadius": 2,
-            "shadowColor": "0;0;0",
-            "shadowDistance": 4,
-            "shadowOpacity": 127,
-            "smoothed": true,
-            "underlined": false,
-            "text": "< Anterior",
-            "font": "",
-            "textAlignment": "center",
-            "verticalTextAlignment": "center",
-            "characterSize": 20,
-            "lineHeight": 0,
-            "color": "255;255;255"
-          }
-        },
-        {
-          "assetStoreId": "",
-          "bold": false,
-          "italic": false,
-          "name": "UI_BotonSiguiente",
-          "persistentUuid": "0bf3fe3c-11e0-4ebd-a0dc-6b27774662f0",
-          "smoothed": true,
-          "type": "TextObject::Text",
-          "underlined": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [
-            {
-              "name": "Tween",
-              "type": "Tween::TweenBehavior"
-            }
-          ],
-          "string": "Siguiente >",
-          "font": "",
-          "textAlignment": "center",
-          "characterSize": 20,
-          "color": {
-            "b": 255,
-            "g": 255,
-            "r": 255
-          },
-          "content": {
-            "bold": false,
-            "isOutlineEnabled": false,
-            "isShadowEnabled": false,
-            "italic": false,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
-            "shadowAngle": 90,
-            "shadowBlurRadius": 2,
-            "shadowColor": "0;0;0",
-            "shadowDistance": 4,
-            "shadowOpacity": 127,
-            "smoothed": true,
-            "underlined": false,
-            "text": "Siguiente >",
-            "font": "",
-            "textAlignment": "center",
-            "verticalTextAlignment": "center",
-            "characterSize": 20,
-            "lineHeight": 0,
-            "color": "255;255;255"
-          }
-        },
-        {
-          "assetStoreId": "",
-          "bold": false,
-          "italic": false,
-          "name": "UI_BotonJugar",
-          "persistentUuid": "92fe9b73-3702-4368-975c-86a88884f7ac",
-          "smoothed": true,
-          "type": "TextObject::Text",
-          "underlined": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [
-            {
-              "name": "Tween",
-              "type": "Tween::TweenBehavior"
-            }
-          ],
-          "string": "Jugar",
-          "font": "",
-          "textAlignment": "center",
-          "characterSize": 20,
-          "color": {
-            "b": 255,
-            "g": 255,
-            "r": 255
-          },
-          "content": {
-            "bold": false,
-            "isOutlineEnabled": false,
-            "isShadowEnabled": false,
-            "italic": false,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
-            "shadowAngle": 90,
-            "shadowBlurRadius": 2,
-            "shadowColor": "0;0;0",
-            "shadowDistance": 4,
-            "shadowOpacity": 127,
-            "smoothed": true,
-            "underlined": false,
-            "text": "Jugar",
-            "font": "",
-            "textAlignment": "center",
-            "verticalTextAlignment": "center",
-            "characterSize": 20,
-            "lineHeight": 0,
-            "color": "255;255;255"
-          }
-        },
-        {
-          "assetStoreId": "",
-          "bold": false,
-          "italic": false,
-          "name": "UI_BotonCancelar",
-          "persistentUuid": "1d73f917-cfcd-46eb-b295-91d110b462a6",
-          "smoothed": true,
-          "type": "TextObject::Text",
-          "underlined": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [
-            {
-              "name": "Tween",
-              "type": "Tween::TweenBehavior"
-            }
-          ],
-          "string": "Cancelar",
-          "font": "",
-          "textAlignment": "center",
-          "characterSize": 20,
-          "color": {
-            "b": 255,
-            "g": 255,
-            "r": 255
-          },
-          "content": {
-            "bold": false,
-            "isOutlineEnabled": false,
-            "isShadowEnabled": false,
-            "italic": false,
-            "outlineColor": "255;255;255",
-            "outlineThickness": 2,
-            "shadowAngle": 90,
-            "shadowBlurRadius": 2,
-            "shadowColor": "0;0;0",
-            "shadowDistance": 4,
-            "shadowOpacity": 127,
-            "smoothed": true,
-            "underlined": false,
-            "text": "Cancelar",
-            "font": "",
-            "textAlignment": "center",
-            "verticalTextAlignment": "center",
-            "characterSize": 20,
-            "lineHeight": 0,
-            "color": "255;255;255"
-          }
-        },
-        {
-          "assetStoreId": "",
           "name": "Decoraciones",
           "persistentUuid": "19a42752-c2cb-4da6-be17-3d37cfcf61a6",
           "type": "TileMap::SimpleTileMap",
@@ -50340,139 +49405,6 @@
             "tileSize": 32,
             "tilesWithHitBox": "0,17,34,1,18,35,2,19,36,3,20,37,4,21,38"
           }
-        },
-        {
-          "adaptCollisionMaskAutomatically": true,
-          "assetStoreId": "",
-          "name": "UI_SeleccionMapa_Fondo",
-          "persistentUuid": "5bc1d5a6-a008-4d8a-9b41-624c22705116",
-          "type": "Sprite",
-          "updateIfNotVisible": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [
-            {
-              "name": "Tween",
-              "type": "Tween::TweenBehavior"
-            }
-          ],
-          "animations": [
-            {
-              "name": "",
-              "useMultipleDirections": false,
-              "directions": [
-                {
-                  "looping": false,
-                  "timeBetweenFrames": 0.08,
-                  "sprites": [
-                    {
-                      "hasCustomCollisionMask": true,
-                      "image": "Muerte_Panel3.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 0,
-                        "y": 0
-                      },
-                      "centerPoint": {
-                        "automatic": true,
-                        "name": "centre",
-                        "x": 0,
-                        "y": 0
-                      },
-                      "customCollisionMask": [
-                        [
-                          {
-                            "x": 0,
-                            "y": 0
-                          },
-                          {
-                            "x": 256,
-                            "y": 0
-                          },
-                          {
-                            "x": 256,
-                            "y": 224
-                          },
-                          {
-                            "x": 0,
-                            "y": 224
-                          }
-                        ]
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "adaptCollisionMaskAutomatically": true,
-          "assetStoreId": "",
-          "name": "UI_Mapa_Imagen",
-          "persistentUuid": "fd358028-6c3a-4b32-b852-77b22eb1c81c",
-          "type": "Sprite",
-          "updateIfNotVisible": false,
-          "variables": [],
-          "effects": [],
-          "behaviors": [
-            {
-              "name": "Tween",
-              "type": "Tween::TweenBehavior"
-            }
-          ],
-          "animations": [
-            {
-              "name": "",
-              "useMultipleDirections": false,
-              "directions": [
-                {
-                  "looping": false,
-                  "metadata": "{\"pskl\":{}}",
-                  "timeBetweenFrames": 0.08,
-                  "sprites": [
-                    {
-                      "hasCustomCollisionMask": true,
-                      "image": "Muerte_Panel2.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 0,
-                        "y": 0
-                      },
-                      "centerPoint": {
-                        "automatic": true,
-                        "name": "centre",
-                        "x": 0,
-                        "y": 0
-                      },
-                      "customCollisionMask": [
-                        [
-                          {
-                            "x": 0,
-                            "y": 0
-                          },
-                          {
-                            "x": 256,
-                            "y": 0
-                          },
-                          {
-                            "x": 256,
-                            "y": 224
-                          },
-                          {
-                            "x": 0,
-                            "y": 224
-                          }
-                        ]
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
         },
         {
           "adaptCollisionMaskAutomatically": false,
@@ -50736,38 +49668,13 @@
             "children": [
               {
                 "folderName": "Texto",
-                "children": [
-                  {
-                    "objectName": "UI_BotonSiguiente"
-                  },
-                  {
-                    "objectName": "UI_BotonCancelar"
-                  },
-                  {
-                    "objectName": "UI_BotonJugar"
-                  },
-                  {
-                    "objectName": "UI_Mapa_Estado"
-                  },
-                  {
-                    "objectName": "UI_BotonAnterior"
-                  },
-                  {
-                    "objectName": "UI_Mapa_Nombre"
-                  }
-                ]
+                "children": []
               },
               {
                 "folderName": "Sprites",
                 "children": [
                   {
                     "objectName": "TV_MapaSelector"
-                  },
-                  {
-                    "objectName": "UI_SeleccionMapa_Fondo"
-                  },
-                  {
-                    "objectName": "UI_Mapa_Imagen"
                   }
                 ]
               }
@@ -51259,940 +50166,6 @@
               ]
             }
           ]
-        },
-        {
-          "type": "BuiltinCommonInstructions::Group",
-          "name": "Textos estaticos del Hub",
-          "source": "",
-          "folded": true,
-          "colorR": 74,
-          "colorG": 176,
-          "colorB": 228,
-          "creationTime": 0,
-          "parameters": [],
-          "events": [
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": " [TEXTOS] Textos estaticos de objetos (traduccion): se aplican al iniciar la escena. Para cambio de idioma en vivo, re-ejecutar este evento tras cambiar ConfigGame.Idioma. (Hub: selector de mapa)"
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "SceneJustBegins"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-                  },
-                  "parameters": [
-                    "UI_BotonAnterior",
-                    "Text",
-                    "=",
-                    "GlobalVariableString(DatosGame.Textos.Hub.Anterior)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-                  },
-                  "parameters": [
-                    "UI_BotonSiguiente",
-                    "Text",
-                    "=",
-                    "GlobalVariableString(DatosGame.Textos.Hub.Siguiente)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-                  },
-                  "parameters": [
-                    "UI_BotonJugar",
-                    "Text",
-                    "=",
-                    "GlobalVariableString(DatosGame.Textos.Botones.Jugar)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-                  },
-                  "parameters": [
-                    "UI_BotonCancelar",
-                    "Text",
-                    "=",
-                    "GlobalVariableString(DatosGame.Textos.Botones.Cancelar)"
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "colorB": 254,
-          "colorG": 19,
-          "colorR": 144,
-          "creationTime": 0,
-          "folded": true,
-          "name": "Selector Mapas System",
-          "source": "",
-          "type": "BuiltinCommonInstructions::Group",
-          "events": [
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Abrir UI Mapa"
-            },
-            {
-              "folded": true,
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "Input.Interactuar",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Distance"
-                  },
-                  "parameters": [
-                    "Player",
-                    "TV_MapaSelector",
-                    "50",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Pausa",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.MapaAbierto",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberObjectVariable"
-                  },
-                  "parameters": [
-                    "Player",
-                    "Estado.Actual",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Once"
-                  },
-                  "parameters": []
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.MapaAbierto",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "Hub.Base.MapaSeleccionado",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
-                  },
-                  "parameters": [
-                    "Selector_mapa",
-                    "Tween",
-                    "Opacity",
-                    "\"Pausa\"",
-                    "180",
-                    "\"linear\"",
-                    "0.4",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
-                  },
-                  "parameters": [
-                    "UI_Prompt",
-                    "Tween",
-                    "Opacity",
-                    "\"Pausa\"",
-                    "255",
-                    "\"linear\"",
-                    "0.4",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
-                  },
-                  "parameters": [
-                    "UI_BarraStamina",
-                    "Tween",
-                    "Opacity",
-                    "\"TV\"",
-                    "0",
-                    "\"linear\"",
-                    "0.3",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "Guardado.PedirPosicion",
-                    "=",
-                    "1"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Cerrar con Escape"
-            },
-            {
-              "folded": true,
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Or"
-                  },
-                  "parameters": [],
-                  "subInstructions": [
-                    {
-                      "type": {
-                        "value": "NumberVariable"
-                      },
-                      "parameters": [
-                        "Input.Atras",
-                        "=",
-                        "1"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "inverted": true,
-                        "value": "Distance"
-                      },
-                      "parameters": [
-                        "Player",
-                        "TV_MapaSelector",
-                        "50",
-                        ""
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.MapaAbierto",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberObjectVariable"
-                  },
-                  "parameters": [
-                    "Player",
-                    "Estado.Actual",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Once"
-                  },
-                  "parameters": []
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.MapaAbierto",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "Hub.Base.MapaSeleccionado",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
-                  },
-                  "parameters": [
-                    "Selector_mapa",
-                    "Tween",
-                    "Opacity",
-                    "\"Pausa\"",
-                    "0",
-                    "\"linear\"",
-                    "0.4",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
-                  },
-                  "parameters": [
-                    "UI_BarraStamina",
-                    "Tween",
-                    "Opacity",
-                    "\"TV\"",
-                    "255",
-                    "\"linear\"",
-                    "0.3",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "Guardado.PedirPosicion",
-                    "=",
-                    "1"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Siguiente mapa"
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.MapaAbierto",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Pausa",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "IsCursorOnObject"
-                  },
-                  "parameters": [
-                    "UI_BotonSiguiente",
-                    "",
-                    "",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "Input.Click",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Once"
-                  },
-                  "parameters": []
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "Hub.Base.MapaSeleccionado",
-                    "=",
-                    "mod(Hub.Base.MapaSeleccionado + 1, VariableChildCount(Hub.Mapas))"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Mapa anterior"
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.MapaAbierto",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Pausa",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "IsCursorOnObject"
-                  },
-                  "parameters": [
-                    "UI_BotonAnterior",
-                    "",
-                    "",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "Input.Click",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Once"
-                  },
-                  "parameters": []
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "Hub.Base.MapaSeleccionado",
-                    "=",
-                    "mod(Hub.Base.MapaSeleccionado - 1 + VariableChildCount(Hub.Mapas),   VariableChildCount(Hub.Mapas))"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Actualizar UI mapa"
-            },
-            {
-              "folded": true,
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.MapaAbierto",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Pausa",
-                    "=",
-                    "0"
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-                  },
-                  "parameters": [
-                    "UI_Mapa_Nombre",
-                    "Text",
-                    "=",
-                    "VariableString(Hub.Mapas[Variable(Hub.Base.MapaSeleccionado)].Nombre)"
-                  ]
-                }
-              ],
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Mapa desbloqueado"
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "NumberVariable"
-                      },
-                      "parameters": [
-                        "Hub.Mapas[Variable(Hub.Base.MapaSeleccionado)].Desbloqueado",
-                        "=",
-                        "1"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-                      },
-                      "parameters": [
-                        "UI_Mapa_Estado",
-                        "Text",
-                        "=",
-                        "GlobalVariableString(DatosGame.Textos.Mapa.Disponible)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "Show"
-                      },
-                      "parameters": [
-                        "UI_BotonJugar",
-                        ""
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Mapa bloqueado"
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "NumberVariable"
-                      },
-                      "parameters": [
-                        "Hub.Mapas[Variable(Hub.Base.MapaSeleccionado)].Desbloqueado",
-                        "=",
-                        "0"
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-                      },
-                      "parameters": [
-                        "UI_Mapa_Estado",
-                        "Text",
-                        "=",
-                        "GlobalVariableString(DatosGame.Textos.Mapa.Bloqueado)"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "Hide"
-                      },
-                      "parameters": [
-                        "UI_BotonJugar"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Jugar mapa seleccionado"
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.MapaAbierto",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Pausa",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "IsCursorOnObject"
-                  },
-                  "parameters": [
-                    "UI_BotonJugar",
-                    "",
-                    "",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "Input.Click",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "Hub.Mapas[Variable(Hub.Base.MapaSeleccionado)].Desbloqueado",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Once"
-                  },
-                  "parameters": []
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "Hub.Base.MapaConfirmado",
-                    "=",
-                    "VariableString(Hub.Mapas[Variable(Hub.Base.MapaSeleccionado)].Escena)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "Partida.Actual.EscenaBase",
-                    "=",
-                    "\"Santuario\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ConfigGame.Transicion.TransicionDestino",
-                    "=",
-                    "Hub.Base.MapaConfirmado"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "UI.Transiciones.TransicionEstado",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "ConfigGame.Transicion.Espera",
-                    "=",
-                    "0.6"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "UI_BotonSiguiente"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Hide"
-                  },
-                  "parameters": [
-                    "UI_BotonAnterior"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Cancelar"
-            },
-            {
-              "folded": true,
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.MapaAbierto",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Pausa",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "IsCursorOnObject"
-                  },
-                  "parameters": [
-                    "UI_BotonCancelar",
-                    "",
-                    "",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "Input.Click",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Once"
-                  },
-                  "parameters": []
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.MapaAbierto",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
-                  },
-                  "parameters": [
-                    "Selector_mapa",
-                    "Tween",
-                    "Opacity",
-                    "\"Pausa\"",
-                    "0",
-                    "\"linear\"",
-                    "0.4",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "Guardado.PedirPosicion",
-                    "=",
-                    "1"
-                  ]
-                }
-              ]
-            }
-          ],
-          "parameters": [],
-          "disabled": true
         },
         {
           "colorB": 228,
@@ -61672,17 +59645,6 @@
                       "value": 0
                     }
                   ]
-                },
-                {
-                  "colorB": 228,
-                  "colorG": 176,
-                  "colorR": 74,
-                  "creationTime": 0,
-                  "name": "Acciones",
-                  "source": "",
-                  "type": "BuiltinCommonInstructions::Group",
-                  "events": [],
-                  "parameters": []
                 },
                 {
                   "folded": true,
@@ -72488,11 +70450,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 24) return;",
+                "  if (game.lsInv && game.lsInv.version === 25) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 24,",
+                "    version: 25,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -72676,7 +70638,7 @@
                 "      const PR = G().get(\"DatosGame\").getChild(\"Proyectiles\"), pr = PR.hasChild(s.TipoProyectil) ? PR.getChild(s.TipoProyectil).toJSObject() : {};",
                 "      s.ObjetoProyectil = pr.Objeto || \"Bala\"; s.AnimProyectil = pr.Animacion || s.TipoProyectil || \"Bala\";",
                 "      s.VelocidadProyectil = pr.Velocidad || 1000; s.EscalaProyectil = pr.Escala || 1;",
-                "      if (pr.Efecto && (!s.TipoEfecto || s.TipoEfecto === \"Ninguno\")) s.TipoEfecto = pr.Efecto;",
+                "      s.ExplosionProyectil = pr.Explosion || \"\"; // Explosiones.<Id>: la bala explota al chocar",
                 "      Object.keys(piezas).forEach(function (r) {",
                 "        const d = piezas[r] && L.def(piezas[r].ItemId);",
                 "        if (!d || !L.encajaPieza(d, id, r)) return;",
@@ -75355,24 +73317,13 @@
                         },
                         {
                           "type": {
-                            "value": "SetNumberObjectVariable"
-                          },
-                          "parameters": [
-                            "Bala",
-                            "DanoAreaPropio",
-                            "=",
-                            "GlobalVariable(Expedicion.ArmaActual.Stats.DanoArea)"
-                          ]
-                        },
-                        {
-                          "type": {
                             "value": "SetStringObjectVariable"
                           },
                           "parameters": [
                             "Bala",
-                            "EfectoPropio",
+                            "ExplosionPropia",
                             "=",
-                            "GlobalVariableString(Expedicion.ArmaActual.Stats.TipoEfecto)"
+                            "GlobalVariableString(Expedicion.ArmaActual.Stats.ExplosionProyectil)"
                           ]
                         },
                         {
@@ -76063,772 +74014,6 @@
                 }
               ],
               "parameters": []
-            },
-            {
-              "colorB": 228,
-              "colorG": 176,
-              "colorR": 74,
-              "creationTime": 0,
-              "folded": true,
-              "name": "Sis_Armas_Efectos",
-              "source": "",
-              "type": "BuiltinCommonInstructions::Group",
-              "events": [
-                {
-                  "colorB": 228,
-                  "colorG": 83,
-                  "colorR": 74,
-                  "creationTime": 0,
-                  "folded": true,
-                  "name": "Efectos y Estados Alterados",
-                  "source": "",
-                  "type": "BuiltinCommonInstructions::Group",
-                  "events": [
-                    {
-                      "colorB": 35,
-                      "colorG": 166,
-                      "colorR": 245,
-                      "creationTime": 0,
-                      "folded": true,
-                      "name": "Explosivos",
-                      "source": "",
-                      "type": "BuiltinCommonInstructions::Group",
-                      "events": [
-                        {
-                          "type": "BuiltinCommonInstructions::Comment",
-                          "color": {
-                            "b": 109,
-                            "g": 230,
-                            "r": 255,
-                            "textB": 0,
-                            "textG": 0,
-                            "textR": 0
-                          },
-                          "comment": "TipoEfecto: \"Explosion\""
-                        },
-                        {
-                          "folded": true,
-                          "type": "BuiltinCommonInstructions::ForEach",
-                          "object": "Bala",
-                          "conditions": [
-                            {
-                              "type": {
-                                "value": "StringObjectVariable"
-                              },
-                              "parameters": [
-                                "Bala",
-                                "EfectoPropio",
-                                "=",
-                                "\"Explosion\""
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "CollisionNP"
-                              },
-                              "parameters": [
-                                "Bala",
-                                "Enemys",
-                                "",
-                                "",
-                                ""
-                              ]
-                            },
-                            {
-                              "type": {
-                                "value": "BuiltinCommonInstructions::Once"
-                              },
-                              "parameters": []
-                            }
-                          ],
-                          "actions": [],
-                          "events": [
-                            {
-                              "type": "BuiltinCommonInstructions::Comment",
-                              "color": {
-                                "b": 109,
-                                "g": 230,
-                                "r": 255,
-                                "textB": 0,
-                                "textG": 0,
-                                "textR": 0
-                              },
-                              "comment": "Crear zona de daño"
-                            },
-                            {
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [],
-                              "actions": [
-                                {
-                                  "type": {
-                                    "value": "Create"
-                                  },
-                                  "parameters": [
-                                    "",
-                                    "ZonaExplosion",
-                                    "Bala.X()",
-                                    "Bala.Y()",
-                                    ""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                                  },
-                                  "parameters": [
-                                    "ZonaExplosion",
-                                    "Animation",
-                                    "=",
-                                    "ZonaExplosion.VariableString(TipoEfecto)"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "ScalableCapability::ScalableBehavior::SetValue"
-                                  },
-                                  "parameters": [
-                                    "ZonaExplosion",
-                                    "Scale",
-                                    "=",
-                                    "Player.Variable(Stats.RadioExplosion)"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetZOrder"
-                                  },
-                                  "parameters": [
-                                    "ZonaExplosion",
-                                    "=",
-                                    "4"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "ZonaExplosion",
-                                    "DanoZona",
-                                    "=",
-                                    "Bala.Variable(DanoAreaPropio)"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "Delete"
-                                  },
-                                  "parameters": [
-                                    "Bala",
-                                    ""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "ResetObjectTimer"
-                                  },
-                                  "parameters": [
-                                    "ZonaExplosion",
-                                    "\"VidaExplosion\""
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "BuiltinCommonInstructions::Comment",
-                          "color": {
-                            "b": 109,
-                            "g": 230,
-                            "r": 255,
-                            "textB": 0,
-                            "textG": 0,
-                            "textR": 0
-                          },
-                          "comment": "Daño y eliminar zona Explosion"
-                        },
-                        {
-                          "folded": true,
-                          "type": "BuiltinCommonInstructions::ForEach",
-                          "object": "ZonaExplosion",
-                          "conditions": [],
-                          "actions": [],
-                          "events": [
-                            {
-                              "type": "BuiltinCommonInstructions::Comment",
-                              "color": {
-                                "b": 35,
-                                "g": 166,
-                                "r": 245,
-                                "textB": 0,
-                                "textG": 0,
-                                "textR": 0
-                              },
-                              "comment": "Dañar enemigos en radio \"Explosion\""
-                            },
-                            {
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [
-                                {
-                                  "type": {
-                                    "value": "CollisionNP"
-                                  },
-                                  "parameters": [
-                                    "ZonaExplosion",
-                                    "Enemys",
-                                    "",
-                                    "",
-                                    ""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.Inicializado",
-                                    "=",
-                                    "1"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.Muriendo",
-                                    "=",
-                                    "0"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.SpawnAnimacion",
-                                    "=",
-                                    "0"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Ataque.CooldownExplosion",
-                                    "<=",
-                                    "0"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "StringObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "ZonaExplosion",
-                                    "TipoEfecto",
-                                    "=",
-                                    "\"Base\""
-                                  ]
-                                }
-                              ],
-                              "actions": [
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Dano.Pendiente",
-                                    "+",
-                                    "ZonaExplosion.Variable(DanoZona)"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetStringObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Dano.Tipo",
-                                    "=",
-                                    "\"Fuego\""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "CameraShake::ShakeCamera"
-                                  },
-                                  "parameters": [
-                                    "",
-                                    "0.5",
-                                    "0.3",
-                                    "0.4",
-                                    ""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Ataque.CooldownExplosion",
-                                    "=",
-                                    "0.5"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "PlaySound"
-                                  },
-                                  "parameters": [
-                                    "",
-                                    "c67e738f5969ca4f36afa86ad71943d5e0b45eed014017977749f4fb47ba3d53_Explosion 10.aac",
-                                    "",
-                                    "GlobalVariable(ConfigGame.Audio.VolumenSFX)",
-                                    "1"
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "BuiltinCommonInstructions::Comment",
-                              "color": {
-                                "b": 27,
-                                "g": 2,
-                                "r": 208,
-                                "textB": 255,
-                                "textG": 255,
-                                "textR": 255
-                              },
-                              "comment": "Dañar enemigos en radio \"Sangrado\""
-                            },
-                            {
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [
-                                {
-                                  "type": {
-                                    "value": "CollisionNP"
-                                  },
-                                  "parameters": [
-                                    "ZonaExplosion",
-                                    "Enemys",
-                                    "",
-                                    "",
-                                    ""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.Inicializado",
-                                    "=",
-                                    "1"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.Muriendo",
-                                    "=",
-                                    "0"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Estado.SpawnAnimacion",
-                                    "=",
-                                    "0"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Ataque.CooldownSangre",
-                                    "<=",
-                                    "0"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "StringObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "ZonaExplosion",
-                                    "TipoEfecto",
-                                    "=",
-                                    "\"Sangre\""
-                                  ]
-                                }
-                              ],
-                              "actions": [
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Dano.Pendiente",
-                                    "+",
-                                    "ZonaExplosion.Variable(DanoZona)"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetStringObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Dano.Tipo",
-                                    "=",
-                                    "\"Sangrado\""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "CameraShake::ShakeCamera"
-                                  },
-                                  "parameters": [
-                                    "",
-                                    "0.5",
-                                    "0.3",
-                                    "0.4",
-                                    ""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Ataque.CooldownSangre",
-                                    "=",
-                                    "1"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "PlaySound"
-                                  },
-                                  "parameters": [
-                                    "",
-                                    "c67e738f5969ca4f36afa86ad71943d5e0b45eed014017977749f4fb47ba3d53_Explosion 10.aac",
-                                    "",
-                                    "GlobalVariable(ConfigGame.Audio.VolumenSFX)",
-                                    "1"
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "BuiltinCommonInstructions::Comment",
-                              "color": {
-                                "b": 0,
-                                "g": 0,
-                                "r": 0,
-                                "textB": 255,
-                                "textG": 255,
-                                "textR": 255
-                              },
-                              "comment": "Destruir zona después la duracion Activa"
-                            },
-                            {
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [
-                                {
-                                  "type": {
-                                    "value": "CompareObjectTimer"
-                                  },
-                                  "parameters": [
-                                    "ZonaExplosion",
-                                    "\"VidaExplosion\"",
-                                    ">=",
-                                    "ZonaExplosion.Variable(DuracionActiva)"
-                                  ]
-                                }
-                              ],
-                              "actions": [
-                                {
-                                  "type": {
-                                    "value": "Delete"
-                                  },
-                                  "parameters": [
-                                    "ZonaExplosion",
-                                    ""
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ],
-                      "parameters": []
-                    },
-                    {
-                      "colorB": 27,
-                      "colorG": 2,
-                      "colorR": 208,
-                      "creationTime": 0,
-                      "folded": true,
-                      "name": "Sangrado",
-                      "source": "",
-                      "type": "BuiltinCommonInstructions::Group",
-                      "events": [
-                        {
-                          "type": "BuiltinCommonInstructions::Comment",
-                          "color": {
-                            "b": 27,
-                            "g": 2,
-                            "r": 208,
-                            "textB": 255,
-                            "textG": 255,
-                            "textR": 255
-                          },
-                          "comment": "TipoEfecto: \"Sangrado\""
-                        },
-                        {
-                          "folded": true,
-                          "type": "BuiltinCommonInstructions::ForEach",
-                          "object": "Enemys",
-                          "conditions": [
-                            {
-                              "type": {
-                                "value": "NumberObjectVariable"
-                              },
-                              "parameters": [
-                                "Enemys",
-                                "Sangrado.SangradoActivo",
-                                "=",
-                                "1"
-                              ]
-                            }
-                          ],
-                          "actions": [],
-                          "events": [
-                            {
-                              "type": "BuiltinCommonInstructions::Comment",
-                              "color": {
-                                "b": 109,
-                                "g": 230,
-                                "r": 255,
-                                "textB": 0,
-                                "textG": 0,
-                                "textR": 0
-                              },
-                              "comment": "Hacer el daño cada 1 Segundo"
-                            },
-                            {
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [
-                                {
-                                  "type": {
-                                    "value": "CompareObjectTimer"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "\"TimerSangrado\"",
-                                    ">=",
-                                    "1"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Sangrado.SangradoTicks",
-                                    ">=",
-                                    "0"
-                                  ]
-                                }
-                              ],
-                              "actions": [
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Dano.Pendiente",
-                                    "+",
-                                    "Enemys.Sangrado.SangradoDano"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetStringObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Dano.Tipo",
-                                    "=",
-                                    "\"Sangrado\""
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Sangrado.SangradoTicks",
-                                    "-",
-                                    "1"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "ResetObjectTimer"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "\"TimerSangrado\""
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "BuiltinCommonInstructions::Comment",
-                              "color": {
-                                "b": 109,
-                                "g": 230,
-                                "r": 255,
-                                "textB": 0,
-                                "textG": 0,
-                                "textR": 0
-                              },
-                              "comment": "Detener el Sangrado cuando se acaban los Ticks"
-                            },
-                            {
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [
-                                {
-                                  "type": {
-                                    "value": "NumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Sangrado.SangradoTicks",
-                                    "<=",
-                                    "0"
-                                  ]
-                                }
-                              ],
-                              "actions": [
-                                {
-                                  "type": {
-                                    "value": "SetNumberObjectVariable"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "Sangrado.SangradoActivo",
-                                    "=",
-                                    "0"
-                                  ]
-                                },
-                                {
-                                  "type": {
-                                    "value": "RemoveObjectTimer"
-                                  },
-                                  "parameters": [
-                                    "Enemys",
-                                    "\"TimerSangrado\""
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ],
-                      "parameters": []
-                    },
-                    {
-                      "colorB": 254,
-                      "colorG": 19,
-                      "colorR": 144,
-                      "creationTime": 0,
-                      "folded": true,
-                      "name": "Veneno",
-                      "source": "",
-                      "type": "BuiltinCommonInstructions::Group",
-                      "events": [
-                        {
-                          "type": "BuiltinCommonInstructions::Comment",
-                          "color": {
-                            "b": 109,
-                            "g": 230,
-                            "r": 255,
-                            "textB": 0,
-                            "textG": 0,
-                            "textR": 0
-                          },
-                          "comment": "TipoEfecto: \"Veneno\""
-                        },
-                        {
-                          "type": "BuiltinCommonInstructions::Standard",
-                          "conditions": [],
-                          "actions": []
-                        }
-                      ],
-                      "parameters": []
-                    },
-                    {
-                      "colorB": 150,
-                      "colorG": 112,
-                      "colorR": 37,
-                      "creationTime": 0,
-                      "folded": true,
-                      "name": "Electrico",
-                      "source": "",
-                      "type": "BuiltinCommonInstructions::Group",
-                      "events": [
-                        {
-                          "type": "BuiltinCommonInstructions::Comment",
-                          "color": {
-                            "b": 109,
-                            "g": 230,
-                            "r": 255,
-                            "textB": 0,
-                            "textG": 0,
-                            "textR": 0
-                          },
-                          "comment": "TipoEfecto: \"Electrico\""
-                        },
-                        {
-                          "type": "BuiltinCommonInstructions::Standard",
-                          "conditions": [],
-                          "actions": []
-                        }
-                      ],
-                      "parameters": []
-                    }
-                  ],
-                  "parameters": []
-                }
-              ],
-              "parameters": []
             }
           ],
           "parameters": []
@@ -76988,16 +74173,17 @@
                 "//   DatosGame.Explosiones.<Id> {Efecto (que hace: \"Dano\"; humo, cegadora, incendiaria = otra entrada en EFECTOS), Radio px, Dano (centro), DanoMin (borde; caida lineal),",
                 "//     TipoDano (color del numero), Muros 1/0 (un muro tapa), Jugador (x dano al jugador; 0 = no le dana), Temblor s, Sonido (DatosGame.Sonidos), Visual {Objeto, Animacion, Escala, Duracion s}}",
                 "//   Items.<Id> Tipo \"arrojadizo\" {Explosion (Id de arriba), Lanzar {Alcance px, Velocidad px/s, Mecha s, Objeto, Animacion, Giro grados/s}}: se lanza con E desde el uso rapido (supervivencia.js).",
+                "//   Proyectiles.<Id>.Explosion = id de Explosiones: la bala explota donde choca (proyectil(), llamado desde Sis_Enemigos).",
                 "// Ciclo: lanzar() crea el objeto y lo apunta en runtimeScene.lsArrojados -> paso() lo mueve hasta el punto o un muro (Colisiones) -> a los Mecha s explotar() lo borra,",
                 "//   crea el visual (runtimeScene.lsExplosiones, se borra a los Visual.Duracion s), suena, tiembla y aplica su Efecto. Nada se guarda: al cambiar de escena desaparece.",
                 "// El dano a enemigos entra solo por lsEnemigos.danar (ADR-028); al jugador por Player.Dano.Pendiente (supervivencia.js: armadura, gracia y aviso).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsExplosivos || game.lsExplosivos.version !== 1) {",
+                "  if (!game.lsExplosivos || game.lsExplosivos.version !== 2) {",
                 "    const g = function () { return game.getVariables(); };",
                 "    const DG = function () { return g().get(\"DatosGame\"); };",
                 "    game.lsExplosivos = {",
-                "      version: 1,",
+                "      version: 2,",
                 "      def: function (id) { const X = DG().getChild(\"Explosiones\"); return id && X.hasChild(id) ? X.getChild(id).toJSObject() : null; },",
                 "      // Linea libre de muros (tilemap Colisiones), la misma prueba que la vista de los enemigos",
                 "      libre: function (scene, x0, y0, x1, y1) { const E = game.lsEnemigos; return !E || !E.despejado || E.despejado(scene, x0, y0, x1, y1, 8); },",
@@ -77024,6 +74210,15 @@
                 "          }",
                 "          return tocados;",
                 "        }",
+                "      },",
+                "      // Proyectil con explosion (Proyectiles.<Id>.Explosion -> Bala.ExplosionPropia). Una sola vez por bala; si llega algo dentro del muro, retrocede por donde vino (hasta 24 px)",
+                "      proyectil: function (scene, b) {",
+                "        const v = b.getVariables().get(\"ExplosionPropia\"), id = v.getAsString(); if (!id) return 0;",
+                "        v.setString(\"\");",
+                "        const muros = scene.getObjects(\"Colisiones\"), a = b.getAngle() * Math.PI / 180;",
+                "        let x = b.getCenterXInScene(), y = b.getCenterYInScene();",
+                "        for (let k = 0; k < 6 && muros.some(function (m) { return m.isCollidingWithPoint(x, y); }); k++) { x -= Math.cos(a) * 4; y -= Math.sin(a) * 4; }",
+                "        return this.explotar(scene, x, y, id);",
                 "      },",
                 "      explotar: function (scene, x, y, id) {",
                 "        const d = this.def(id); if (!d) { console.warn(\"[Explosivos] sin DatosGame.Explosiones.\" + id); return 0; }",
@@ -77225,17 +74420,6 @@
                           "parameters": [
                             "Enemys",
                             "Stats.MostrarDano",
-                            "=",
-                            "1"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "SetNumberObjectVariable"
-                          },
-                          "parameters": [
-                            "Enemys",
-                            "Stats.MostrarPuntos",
                             "=",
                             "1"
                           ]
@@ -77464,45 +74648,6 @@
                         "textR": 0
                       },
                       "comment": "Cooldown Daños"
-                    },
-                    {
-                      "type": "BuiltinCommonInstructions::Standard",
-                      "conditions": [
-                        {
-                          "type": {
-                            "value": "NumberVariable"
-                          },
-                          "parameters": [
-                            "EstadosGame.Muerte",
-                            "=",
-                            "0"
-                          ]
-                        }
-                      ],
-                      "actions": [
-                        {
-                          "type": {
-                            "value": "SetNumberObjectVariable"
-                          },
-                          "parameters": [
-                            "Enemys",
-                            "Ataque.CooldownExplosion",
-                            "-",
-                            "TimeDelta()"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "SetNumberObjectVariable"
-                          },
-                          "parameters": [
-                            "Enemys",
-                            "Ataque.CooldownSangre",
-                            "-",
-                            "TimeDelta()"
-                          ]
-                        }
-                      ]
                     }
                   ],
                   "parameters": []
@@ -78974,18 +76119,15 @@
                     "      S.getChild(\"RangoAtaque\").setNumber(b.RangoAtaque); S.getChild(\"RangoMinimo\").setNumber(b.RangoMinimo); S.getChild(\"RangoOptimo\").setNumber(b.RangoOptimo);",
                     "      S.getChild(\"CadenciaAtaque\").setNumber(b.CadenciaAtaque); S.getChild(\"TiempoPreparacion\").setNumber(b.TiempoPreparacion);",
                     "      S.getChild(\"DuracionHitbox\").setNumber(b.DuracionHitbox); S.getChild(\"UltimoDano\").setNumber(0); S.getChild(\"MostrarDano\").setNumber(0);",
-                    "      [\"Inicializado\", \"Encombate\", \"EstadoAtaque\", \"HitboxCreada\", \"Muriendo\", \"FueraDeCamara\"].forEach(function (k) { Es.getChild(k).setNumber(0); });",
+                    "      [\"Inicializado\", \"Encombate\", \"EstadoAtaque\", \"HitboxCreada\", \"Muriendo\"].forEach(function (k) { Es.getChild(k).setNumber(0); });",
                     "      Es.getChild(\"SpawnAnimacion\").setNumber(conAnimacion ? 1 : 0);",
                     "      Es.getChild(\"SpawnTiempoInicio\").setNumber(scene.getTimeManager().getTimeFromStart() / 1000);",
                     "      const ids = g.get(\"Temporal\").getChild(\"IDCounter\");",
                     "      ids.setNumber(ids.getAsNumber() + 1); // IDPropio unico: lo usan las hitbox para saber su dueno",
                     "      Id.getChild(\"IDPropio\").setNumber(ids.getAsNumber());",
-                    "      Id.getChild(\"NombreEnemigo\").setString(nombre);",
-                    "      Id.getChild(\"TipoEnemigo\").setString(\"Basico\");",
                     "      M.getChild(\"TipoMovimiento\").setString(b.TipoMovimiento);",
-                    "      M.getChild(\"PosicionAnteriorX\").setNumber(e.getX()); M.getChild(\"PosicionAnteriorY\").setNumber(e.getY());",
                     "      v.get(\"Ataque\").getChild(\"TipoAtaque\").setString(b.TipoAtaque);",
-                    "      [\"KnockbackActivo\", \"KnockbackDirX\", \"KnockbackDirY\"].forEach(function (k) { K.getChild(k).setNumber(0); });",
+                    "      [\"KnockbackActivo\"].forEach(function (k) { K.getChild(k).setNumber(0); });",
                     "      if (b.Color) e.setColor(b.Color); // variante del mismo dibujo (p. ej. SkornTirador)",
                     "      if (b.Escala) e.setScale(b.Escala);",
                     "      if (conAnimacion) e.setAnimationName(\"spawn\");",
@@ -79320,159 +76462,6 @@
                             {
                               "type": "BuiltinCommonInstructions::Comment",
                               "color": {
-                                "b": 27,
-                                "g": 2,
-                                "r": 208,
-                                "textB": 255,
-                                "textG": 255,
-                                "textR": 255
-                              },
-                              "comment": "Tipo Efecto \"Sangrado\" / Perk Flag_Sangrado"
-                            },
-                            {
-                              "folded": true,
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [
-                                {
-                                  "type": {
-                                    "value": "BuiltinCommonInstructions::Or"
-                                  },
-                                  "parameters": [],
-                                  "subInstructions": [
-                                    {
-                                      "type": {
-                                        "value": "StringObjectVariable"
-                                      },
-                                      "parameters": [
-                                        "Bala",
-                                        "EfectoPropio",
-                                        "=",
-                                        "\"Sangrado\""
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ],
-                              "actions": [],
-                              "events": [
-                                {
-                                  "type": "BuiltinCommonInstructions::Comment",
-                                  "color": {
-                                    "b": 109,
-                                    "g": 230,
-                                    "r": 255,
-                                    "textB": 0,
-                                    "textG": 0,
-                                    "textR": 0
-                                  },
-                                  "comment": "Arranca el sangrado la primera vez"
-                                },
-                                {
-                                  "type": "BuiltinCommonInstructions::Standard",
-                                  "conditions": [
-                                    {
-                                      "type": {
-                                        "value": "NumberObjectVariable"
-                                      },
-                                      "parameters": [
-                                        "Enemys",
-                                        "Sangrado.SangradoActivo",
-                                        "=",
-                                        "0"
-                                      ]
-                                    }
-                                  ],
-                                  "actions": [
-                                    {
-                                      "type": {
-                                        "value": "ResetObjectTimer"
-                                      },
-                                      "parameters": [
-                                        "Enemys",
-                                        "\"TimerSangrado\""
-                                      ]
-                                    },
-                                    {
-                                      "type": {
-                                        "value": "SetNumberObjectVariable"
-                                      },
-                                      "parameters": [
-                                        "Enemys",
-                                        "Sangrado.SangradoActivo",
-                                        "=",
-                                        "1"
-                                      ]
-                                    },
-                                    {
-                                      "type": {
-                                        "value": "SetNumberObjectVariable"
-                                      },
-                                      "parameters": [
-                                        "Enemys",
-                                        "Sangrado.SangradoDano",
-                                        "=",
-                                        "20"
-                                      ]
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "BuiltinCommonInstructions::Comment",
-                                  "color": {
-                                    "b": 109,
-                                    "g": 230,
-                                    "r": 255,
-                                    "textB": 0,
-                                    "textG": 0,
-                                    "textR": 0
-                                  },
-                                  "comment": "Acumula daño cada balazo y refresca el tiempo"
-                                },
-                                {
-                                  "type": "BuiltinCommonInstructions::Standard",
-                                  "conditions": [
-                                    {
-                                      "type": {
-                                        "value": "NumberObjectVariable"
-                                      },
-                                      "parameters": [
-                                        "Enemys",
-                                        "Sangrado.SangradoActivo",
-                                        "=",
-                                        "1"
-                                      ]
-                                    }
-                                  ],
-                                  "actions": [
-                                    {
-                                      "type": {
-                                        "value": "SetNumberObjectVariable"
-                                      },
-                                      "parameters": [
-                                        "Enemys",
-                                        "Sangrado.SangradoTicks",
-                                        "=",
-                                        "5"
-                                      ]
-                                    },
-                                    {
-                                      "type": {
-                                        "value": "SetNumberObjectVariable"
-                                      },
-                                      "parameters": [
-                                        "Enemys",
-                                        "Sangrado.SangradoDano",
-                                        "=",
-                                        "min(Enemys.Variable(Sangrado.SangradoDano) + 5, 50)"
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "BuiltinCommonInstructions::Comment",
-                              "color": {
                                 "b": 111,
                                 "g": 208,
                                 "r": 245,
@@ -79508,6 +76497,60 @@
                                     "=",
                                     "\"Critico\""
                                   ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "BuiltinCommonInstructions::Comment",
+                              "color": {
+                                "b": 109,
+                                "g": 230,
+                                "r": 255,
+                                "textB": 0,
+                                "textG": 0,
+                                "textR": 0
+                              },
+                              "comment": "Bala explosiva (Proyectiles.<Id>.Explosion): explota al cumplirse su penetracion",
+                              "comment2": ""
+                            },
+                            {
+                              "type": "BuiltinCommonInstructions::Standard",
+                              "conditions": [
+                                {
+                                  "type": {
+                                    "value": "NumberObjectVariable"
+                                  },
+                                  "parameters": [
+                                    "Bala",
+                                    "EnemigosAtravesados",
+                                    ">",
+                                    "Bala.Variable(PenetracionB)"
+                                  ]
+                                },
+                                {
+                                  "type": {
+                                    "inverted": false,
+                                    "value": "StringObjectVariable"
+                                  },
+                                  "parameters": [
+                                    "Bala",
+                                    "ExplosionPropia",
+                                    "!=",
+                                    "\"\""
+                                  ]
+                                }
+                              ],
+                              "actions": [],
+                              "events": [
+                                {
+                                  "type": "BuiltinCommonInstructions::JsCode",
+                                  "inlineCode": [
+                                    "// Bala con explosion (lsExplosivos.proyectil): explota donde choca, una sola vez, y el evento siguiente la borra",
+                                    "const X = runtimeScene.getGame().lsExplosivos; if (X && X.proyectil) objects.forEach(function (b) { X.proyectil(runtimeScene, b); });"
+                                  ],
+                                  "parameterObjects": "Bala",
+                                  "useStrict": true,
+                                  "eventsSheetExpanded": false
                                 }
                               ]
                             },
@@ -79620,6 +76663,61 @@
                   "source": "",
                   "type": "BuiltinCommonInstructions::Group",
                   "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Comment",
+                      "color": {
+                        "b": 109,
+                        "g": 230,
+                        "r": 255,
+                        "textB": 0,
+                        "textG": 0,
+                        "textR": 0
+                      },
+                      "comment": "Bala explosiva contra un muro",
+                      "comment2": ""
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "CollisionNP"
+                          },
+                          "parameters": [
+                            "Bala",
+                            "Solidos",
+                            "",
+                            "",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "inverted": false,
+                            "value": "StringObjectVariable"
+                          },
+                          "parameters": [
+                            "Bala",
+                            "ExplosionPropia",
+                            "!=",
+                            "\"\""
+                          ]
+                        }
+                      ],
+                      "actions": [],
+                      "events": [
+                        {
+                          "type": "BuiltinCommonInstructions::JsCode",
+                          "inlineCode": [
+                            "// Bala con explosion (lsExplosivos.proyectil): explota donde choca, una sola vez, y el evento siguiente la borra",
+                            "const X = runtimeScene.getGame().lsExplosivos; if (X && X.proyectil) objects.forEach(function (b) { X.proyectil(runtimeScene, b); });"
+                          ],
+                          "parameterObjects": "Bala",
+                          "useStrict": true,
+                          "eventsSheetExpanded": false
+                        }
+                      ]
+                    },
                     {
                       "type": "BuiltinCommonInstructions::Standard",
                       "conditions": [

@@ -130,6 +130,7 @@ for k, pr in D.get("Proyectiles", {}).items():
     o = next((x for x in p["objects"] if x["name"] == pr.get("Objeto")), None)
     if o and pr.get("Animacion") not in [an["name"] for an in o.get("animations", [])]: err(f"Proyectiles.{k}: el objeto {pr['Objeto']} no tiene la animacion '{pr.get('Animacion')}'")
     if not 0 < pr.get("Velocidad", 0) <= 1000: err(f"Proyectiles.{k}: Velocidad entre 1 y 1000 (StartingSpeed del comportamiento)")
+    if pr.get("Explosion") and pr["Explosion"] not in D.get("Explosiones", {}): err(f"Proyectiles.{k}: Explosion '{pr['Explosion']}' no esta en Explosiones")
     s = (a.get("Feedback") or {}).get("Sonido")
     if s and s not in recursos: err(f"Armas.{k}: Feedback.Sonido '{s}' no es un recurso")
 for k, t in TL.items():
