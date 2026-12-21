@@ -4,6 +4,15 @@
 > Decisiones en `07` (ADR-017 a ADR-023, aceptadas el 14-dic-2026). Una etapa = una o varias sesiones pequeñas y verificables; no mezclar refactor, funcionalidad y balance (CLAUDE.md §3.6).
 > Campos: **Sis**=sistema · **Hoy**=estado actual · **Prob**=problema · **Obj**=objetivo · **Trab**=trabajo · **Dep**=dependencias · **Ries**=riesgos · **Prio** (P0 crítica … P3) · **Dif** (S/M/L) · **Acep**=criterios de aceptación · **Pruebas**.
 
+## P5 — IA de enemigos centralizada (21-dic-2026; propuesta en `Docs/20`, ADR-038; espera aprobación)
+Un PR por fase; no se empieza una sin probar la anterior en GDevelop. Nada implementado.
+- ☐ **F0** medir: `ConfigGame.Debug.IA` (ms de la IA, rutas/s, fallos, dibujo de rutas)
+- ☐ **F1** corregir navegación: sólidos de mapa como obstáculos, separación sin pelear con el Pathfinding, parar al fallar la ruta, destinos con línea libre
+- ☐ **F2** `lsIA` (refactor puro de ia_enemigos + planificador por ticks)
+- ☐ **F3** comportamientos: alerta, investigar, búsqueda, cola de ruidos, patrulla por puntos, torreta (`fijo`)
+- ☐ **F4** combate: `IA.Ataca` como única decisión de ataque; gancho de perfiles para jefes
+- ☐ **F5** escena `Prueba_IA` y criterios de `Docs/20` §7
+
 ## Consolidación (19-dic-2026; plan aprobado en `Docs/17`, un PR por bloque; orden C → A → B → E → F → D → I → G → H; no se empieza un bloque sin validar el anterior)
 - Fase 73 (bloque B, PR): peso y carga (`lsInv.peso`, `lsStats.carga`, `Config.Peso`, `CargaMax`). Sin probar en GDevelop (`Docs/12`, tabla fase 73).
 - Fase 70 (bloque A, PR): búsqueda individual de botín, panel de saqueo sin pausa (`lsInv` v19, `Config.Saqueo.Revelar`). Sin probar en GDevelop (`Docs/12`, tabla fase 70).
