@@ -369,7 +369,7 @@ for(let i=0;i<20;i++) Lib.meter(G('Expedicion').getChild('Mochila'), Lib.nueva('
 frame(map,EXP,CONT,UI); inp('Interactuar',1); frame(map,EXP,CONT,UI);
 assert(!big.dead,'no cabe: sigue en el suelo');
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
-{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===7 && EL.nombres().includes('Vastago'));
+{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===8 && EL.nombres().includes('Vastago'));
   { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Combate_AplicarDano
     assert(EL.danar(d,10,'Fuego') && EL.danar(d,5)); assert.deepEqual(P(),{Pendiente:15,Tipo:'Normal'},'suma y el ultimo tipo manda');
     assert(!EL.danar(d,0) && !EL.danar(null,5),'nada que danar'); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); assert(!EL.danar(d,5),'muriendo no recibe'); d.deleteFromScene(); }
@@ -1575,4 +1575,9 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   // los ticks de estado no miran la gracia ni reinician la energia
   map.lsGracia=0; G('Expedicion').getChild('Estado').setString('EnCurso'); RB.fromJSObject({Actual:60,Estructural:0,Estados:{SangradoLeve:{Pilas:1,Resto:40,Tick:0.01}}}); run(SAL,map); map.timersReset=[]; nada(); assert(vida()<60,'el tick quita'); assert.equal(map.timersReset.length,0,'el tick no reinicia la energia');
   GR.setNumber(0); map.lsGracia=0; G('Expedicion').fromJSObject(snapE); pv.get('Dano').getChild('Fuente').setString(''); RE.setNumber(0); run(SAL,map); }
+// fase 94: linea libre de muros compartida (lsEnemigos v8 despejado; la usan la IA y las explosiones)
+{ run(codeMarked('// Sis_Enemigos: libreria'),map); const E=map.getGame().lsEnemigos; assert.equal(E.version,8);
+  const mu=map.createObject('Colisiones'); mu.muro=[5000,5010];
+  assert(E.despejado(map,4900,100,4990,100,8),'sin muro en medio'); assert(!E.despejado(map,4900,100,5100,100,8),'el muro tapa'); assert(E.despejado(map,5100,100,5200,100),'paso por defecto');
+  mu.deleteFromScene(); }
 console.log('OK simulacion: textos largos, resumen de expedicion, saqueo contextual y recogida, dialogo de NPC, salud persistente y medico, durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

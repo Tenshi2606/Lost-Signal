@@ -529,3 +529,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Un golpe que entra reinicia `RegenStamina` (como correr y rodar) con `gdjs.evtTools.runtimeScene.resetTimer` (comprobado en el código de GDJS). Los ticks de estado no la reinician: con una fuga larga la energía seguiría sin volver nunca.
 - `Config.Jugador.Gracia` (s, **0 por defecto** = comportamiento de antes): tras un golpe que entra, lo que llegue durante ese tiempo se ignora (sin daño, sin aviso, sin reiniciar la energía). La cuenta la abre solo un golpe que entra, así que una lluvia de golpes no la alarga. Vive en `runtimeScene.lsGracia` (no es variable del jugador ni se guarda; la pausa la congela). Los ticks de estado no la miran.
 - Script `Herramientas/fases/fase93_j2_gracia.py`.
+
+## Fase 94: revisión de combate (`Docs/19`) y línea libre compartida
+- Revisión de las 10 áreas de combate en `Docs/19_COMBATE.md` (qué funciona, qué es código muerto de perks y qué no se cambia).
+- `lsEnemigos` v8 `despejado(scene, x0, y0, x1, y1, paso)`: la prueba de muros de la vista de la IA pasa a la librería (ia_enemigos la llama igual; mismo resultado). La usan también las explosiones (fase 95).
