@@ -31,7 +31,7 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 | Librería | La crea | Bloque | Notas |
 |---|---|---|---|
 | `lsExpediciones` | Sis_Objetos (5.º bloque, tras `lsModulos`) | 3 | centro de expediciones: destinos por conexiones (`Config.Expediciones.Salidas` + portales), filas del panel, ficha del mapa, `partirA`; v3 resumen de la última expedición | `rutas nombre filas ficha partirA filasResumen` |
-| `lsMovimiento` | Sis_Jugador (bloque del movimiento) | 3 | rodar: estado, entrada, velocidad, coste (combate) | `entrada velocidad activo cfg coste` |
+| `lsMovimiento` | Sis_Jugador (bloque del movimiento) | 4 | rodar y reglas de accion (fase 92): `Config.Jugador.Acciones`; `entrada()` se llama al final de Sis_Input | `entrada velocidad activo cfg coste activas accion puede cancela reglas` |
 | `lsCombate` | Sis_Enemigos (tras la IA) | 1 | estado de combate (`Expedicion.Combate`) | — (solo estado) |
 | `lsAnim` | Sis_Jugador (grupo «Animaciones y sonido») | 2 | máquina de estados de animación por datos (`DatosGame.Animaciones`) | `estados resolver estadoJugador aplicar` | solo lectura de `DatosGame.Animaciones` y variables del Player |
 | `lsModulos` | Sis_Objetos (4.º bloque, tras `lsMisiones`) | 2 | niveles de módulos (`Perfil.Santuario.Modulos`), efectos, proveedor de `lsStats`, filas del panel | `est def ids max nivel tiene sustituida efectos instalaciones sincroniza valor cupo stats pago cumple comprar filas` | `Perfil.Santuario.Modulos` (lectura; `comprar` escribe). `lsProgreso`, `lsInv` y `lsStats` la usan con guarda. |

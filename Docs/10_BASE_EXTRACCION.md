@@ -515,3 +515,11 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Aviso de golpe único:** flash, temblor, sonido y sangre salen de un solo evento («Aviso de dano recibido», justo tras `supervivencia.js`) cuando `Player.Dano.Fuente != ""`. Lo activan el cuerpo a cuerpo y los proyectiles enemigos (ya dejaban `Fuente`) y cada tick de un estado (supervivencia.js pone `Fuente` = id del estado). El evento borra `Fuente`; supervivencia.js ya no. Rodar inmune borra `Fuente` junto con el daño (sin aviso). Varios golpes en el mismo fotograma dan un solo aviso.
 - **Recarga automática** (cargador a 0): exige `Pausa = 0` y `Estado.Actual = 0`, como la manual.
 - Sin variables nuevas ni cambios en `Perfil`/`Expedicion`. Script `Herramientas/fases/fase91_j0_jugador.py`.
+
+## Fase 92 (J1 de `Docs/18`): reglas de acción del jugador
+- `DatosGame.Config.Jugador.Acciones.<Id> {Entradas, ImpedidaPor, Cancela}`: Rodar (impedida por Tratar/Muerto, cancela Recargar), Disparar (por Rodar/Recargar/Muerto, cancela Tratar), Recargar (por Rodar/Tratar/Muerto), Tratar (por Rodar/Recargar/Muerto), Dano (cancela Tratar; J2 añadirá Recargar).
+- `lsMovimiento` v4: `activas/accion/puede/cancela`. Sin variables nuevas: el estado sale de `Rodar.Activo`, `Curacion.Usando`, `Armas.Recarga.Recargando` y `Estado.Actual`/`EstadosGame.Muerte`. Dos activas incompatibles = `"Conflicto"`: aviso en consola una vez, `conflictos` sube y no empieza nada hasta que se resuelva (cada acción termina sola por su temporizador).
+- `entrada()` pasa al final de Sis_Input (grupo «Acciones del jugador»): ahora también ve el táctil. Antes iba antes del táctil y el botón táctil de Rodar nunca llegaba (bug).
+- La recarga automática ya no es un evento de Sis_Armas: `entrada()` pide `Input.Recargar` con cargador 0 y reserva > 0, y pasa por las mismas reglas que la manual.
+- Cambios de comportamiento aprobados: no se recarga tratando ni se trata recargando; rodar cancela la recarga; soltar un tratamiento sobre el robot respeta las reglas (`Textos.Jugador.Ocupado`). Disparar sigue cortando el tratamiento (ahora por la tabla).
+- `val/librerias.py` acepta la guarda `(game.lsX && ...)`. Script `Herramientas/fases/fase92_j1_acciones.py` (+ `fase92_lsmovimiento.js`).

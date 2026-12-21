@@ -18211,6 +18211,265 @@
                     }
                   ],
                   "persistentUuid": "f476c285-8331-48f2-9496-61f339838618"
+                },
+                {
+                  "name": "Acciones",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Rodar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Entradas",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Rodar",
+                              "persistentUuid": "a3f946e7-da96-4825-b47c-16012ab3a27f"
+                            }
+                          ],
+                          "persistentUuid": "b552d9e2-eed3-4717-812f-4a7970387f23"
+                        },
+                        {
+                          "name": "ImpedidaPor",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Tratar",
+                              "persistentUuid": "f11cd05c-b7bd-4cf9-b12e-3657ebf0905a"
+                            },
+                            {
+                              "type": "string",
+                              "value": "Muerto",
+                              "persistentUuid": "e398087f-eee0-4b0f-b98d-44d5216411a1"
+                            }
+                          ],
+                          "persistentUuid": "5e78db27-f7bc-41b9-bbcf-90299e12f9de"
+                        },
+                        {
+                          "name": "Cancela",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Recargar",
+                              "persistentUuid": "d60fa12f-89af-4863-834d-d5568f0ec67d"
+                            }
+                          ],
+                          "persistentUuid": "9b1f79e3-8335-43c5-b22a-bfa67da56fc4"
+                        }
+                      ],
+                      "persistentUuid": "4464d140-7966-44c8-a73b-e1ff96e4e285"
+                    },
+                    {
+                      "name": "Disparar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Entradas",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Disparo",
+                              "persistentUuid": "645449e9-a9dc-4447-92a0-940964358b28"
+                            },
+                            {
+                              "type": "string",
+                              "value": "DisparoSoltar",
+                              "persistentUuid": "a436c48b-60d2-40a1-baf3-942590d78391"
+                            }
+                          ],
+                          "persistentUuid": "af3572b3-0a88-4445-bdef-3c2c619b9636"
+                        },
+                        {
+                          "name": "ImpedidaPor",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Rodar",
+                              "persistentUuid": "c472fb77-d439-43ac-93a7-b4ca55f8c415"
+                            },
+                            {
+                              "type": "string",
+                              "value": "Recargar",
+                              "persistentUuid": "12b5ebf0-80c1-42f5-8983-a7f1856b83da"
+                            },
+                            {
+                              "type": "string",
+                              "value": "Muerto",
+                              "persistentUuid": "1e16ce39-257f-4827-83db-e85575a83be1"
+                            }
+                          ],
+                          "persistentUuid": "11df5dba-75c3-4172-b779-d5b214a72a8a"
+                        },
+                        {
+                          "name": "Cancela",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Tratar",
+                              "persistentUuid": "1ee8763f-0b4e-47cb-852c-95e49ffe191f"
+                            }
+                          ],
+                          "persistentUuid": "7503bdc1-5a75-4f38-af97-026438720603"
+                        }
+                      ],
+                      "persistentUuid": "824fd2ed-6ce5-41a7-957e-74ff44fdce40"
+                    },
+                    {
+                      "name": "Recargar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Entradas",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Recargar",
+                              "persistentUuid": "c4f43140-a64f-438e-a47e-ecb6d56f023f"
+                            }
+                          ],
+                          "persistentUuid": "192a6e00-217f-4c31-b762-49d3793f956e"
+                        },
+                        {
+                          "name": "ImpedidaPor",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Rodar",
+                              "persistentUuid": "053d3b20-81f4-4641-9155-e324ffc9ad4d"
+                            },
+                            {
+                              "type": "string",
+                              "value": "Tratar",
+                              "persistentUuid": "d9f9b237-185f-43ba-9030-c25627d608a7"
+                            },
+                            {
+                              "type": "string",
+                              "value": "Muerto",
+                              "persistentUuid": "3d725a22-f930-45b7-a2da-833ac4d8c713"
+                            }
+                          ],
+                          "persistentUuid": "828371c3-3e3a-4061-812b-eb7fc24f3800"
+                        },
+                        {
+                          "name": "Cancela",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "f51bd595-123e-4e1b-ac16-fcee1ebdb04a"
+                        }
+                      ],
+                      "persistentUuid": "b7482132-4213-460a-8e1a-cb0ce716604d"
+                    },
+                    {
+                      "name": "Tratar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Entradas",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Curar",
+                              "persistentUuid": "26bf196e-a152-4384-84cd-734b4fff30c7"
+                            }
+                          ],
+                          "persistentUuid": "361e0b25-e1a1-41a0-a6e9-8b1753c9d9e9"
+                        },
+                        {
+                          "name": "ImpedidaPor",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Rodar",
+                              "persistentUuid": "1f7558af-bbf4-416e-b3e4-05aa6b3d07f9"
+                            },
+                            {
+                              "type": "string",
+                              "value": "Recargar",
+                              "persistentUuid": "fd06cd21-8976-4854-a0c3-07031cf2819a"
+                            },
+                            {
+                              "type": "string",
+                              "value": "Muerto",
+                              "persistentUuid": "8e4b1fb9-d872-4cac-9769-9777f649cede"
+                            }
+                          ],
+                          "persistentUuid": "0a8866b2-d60f-462a-841c-b4bb50f9a370"
+                        },
+                        {
+                          "name": "Cancela",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "2424abdd-1bab-4af6-beb6-4dd07e04bf99"
+                        }
+                      ],
+                      "persistentUuid": "c84a2681-5765-4084-8111-559e0cf6fe35"
+                    },
+                    {
+                      "name": "Dano",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Entradas",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "175dc331-2a74-4ebe-8812-aa768004a8b5"
+                        },
+                        {
+                          "name": "ImpedidaPor",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "a50553dd-0afb-42d3-a347-7ad5a5dd9954"
+                        },
+                        {
+                          "name": "Cancela",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Tratar",
+                              "persistentUuid": "ffb09442-298c-4a32-b443-3ea76ba41967"
+                            }
+                          ],
+                          "persistentUuid": "bfdb49cb-1b5c-4341-a06f-3a3a875d01c0"
+                        }
+                      ],
+                      "persistentUuid": "8934503a-94ca-44fd-8a70-9c6d05063107"
+                    }
+                  ],
+                  "persistentUuid": "a5f6821f-59d4-4720-9bdd-eed2f05d6819"
                 }
               ],
               "persistentUuid": "b808d02a-2b80-4bf5-8ad2-7d735cf17674"
@@ -24554,6 +24813,12 @@
                               "persistentUuid": "9d1bb9b8-6bbc-4e54-a4bc-ebab3b1b354e",
                               "type": "string",
                               "value": "Nothing needs repair"
+                            },
+                            {
+                              "name": "Ocupado",
+                              "type": "string",
+                              "value": "Not now (rolling or reloading)",
+                              "persistentUuid": "15c95f6d-a1a8-4e12-8fd7-7f3a165deca6"
                             }
                           ]
                         },
@@ -40589,6 +40854,12 @@
                   "persistentUuid": "aa99fe59-e6a1-484c-a531-9fb35082f90e",
                   "type": "string",
                   "value": "No necesitas reparar nada"
+                },
+                {
+                  "name": "Ocupado",
+                  "type": "string",
+                  "value": "Ahora no puedes (rodando o recargando)",
+                  "persistentUuid": "9b5032f9-e1e0-49ce-92de-f8dda1ab5823"
                 }
               ]
             },
@@ -63908,19 +64179,62 @@
                     {
                       "type": "BuiltinCommonInstructions::JsCode",
                       "inlineCode": [
-                        "// Movimiento (Sis_Jugador_Control, ADR-035): game.lsMovimiento. Rodar = Config.Jugador.Rodar {Velocidad (<= 600: a 20 FPS el paso es < 32 px), Duracion s, Coste (energia en combate), CosteFuera (fuera de combate y Santuario; fase 69), Recuperacion s, Inmune 0/1}.",
-                        "// Estado en Player.Rodar {Activo, Tiempo, Recuperacion, DirX, DirY}. entrada() (desde Sis_Input) lo gestiona y, mientras rueda, apaga las entradas de disparar, recargar, armas,",
-                        "// interactuar, uso rapido, correr y sigilo. velocidad() (aqui, tras el suavizado y antes del SetX/SetY) fija la velocidad: las colisiones son las de siempre.",
-                        "// No se rueda con tratamiento en curso, muerto, en pausa, en recuperacion o sin energia. Sigilo: C alterna (Sis_Jugador). Rodar reinicia la espera de recuperacion de energia (evento en Sprint del Jugador).",
+                        "// Movimiento (Sis_Jugador_Control, ADR-035) y acciones del jugador: game.lsMovimiento. Rodar = Config.Jugador.Rodar {Velocidad (<= 600: a 20 FPS el paso es < 32 px), Duracion s, Coste (energia en combate), CosteFuera (fuera de combate y Santuario; fase 69), Recuperacion s, Inmune 0/1}.",
+                        "// Estado en Player.Rodar {Activo, Tiempo, Recuperacion, DirX, DirY}. entrada() (al final de Sis_Input, tras teclas, tactil y transicion) gestiona el rodar y las reglas de accion; mientras rueda apaga armas,",
+                        "// interactuar, uso rapido, correr y sigilo (BLOQUEA). velocidad() (aqui, tras el suavizado y antes del SetX/SetY) fija la velocidad: las colisiones son las de siempre.",
+                        "// Reglas de accion (fase 92, Docs/18 J1): DatosGame.Config.Jugador.Acciones.<Id> {Entradas[Input.*], ImpedidaPor[ids], Cancela[ids]}. Las acciones con estado salen de las variables",
+                        "// que ya existen (ACTIVA): Rodar = Rodar.Activo, Tratar = Curacion.Usando, Recargar = Armas.Recarga.Recargando, Muerto = Estado.Actual 3 o EstadosGame.Muerte. Disparar y Dano son instantaneas.",
+                        "// accion(scene) = \"Libre\" | id | \"Conflicto\" (dos activas incompatibles: aviso en consola, no se esconde). puede(scene, id) = ninguna de ImpedidaPor activa y sin conflicto.",
+                        "// cancela(scene, id) = para las de Cancela que esten activas (devuelve sus ids). entrada() apaga las Entradas de lo que no puede empezar y cancela lo que choca con lo que empieza.",
+                        "// Recarga automatica (cargador 0 y reserva > 0): entrada() pide Input.Recargar si puede (antes la iniciaba un evento de Sis_Armas sin mirar el tratamiento).",
+                        "// Sigilo: C alterna (Sis_Jugador). Rodar reinicia la espera de recuperacion de energia (evento en Sprint del Jugador).",
                         "(function (runtimeScene) {",
                         "  const game = runtimeScene.getGame();",
                         "  const player = runtimeScene.getObjects(\"Player\")[0];",
-                        "  if (!game.lsMovimiento || game.lsMovimiento.version !== 3) {",
+                        "  if (!game.lsMovimiento || game.lsMovimiento.version !== 4) {",
                         "    const g = function () { return game.getVariables(); };",
-                        "    const BLOQUEA = [\"Disparo\", \"Recargar\", \"Arma1\", \"Arma2\", \"Interactuar\", \"InteractuarMantener\", \"Curar\", \"Rapido\", \"Correr\", \"Sigilo\"];",
+                        "    const BLOQUEA = [\"Arma1\", \"Arma2\", \"Interactuar\", \"InteractuarMantener\", \"Rapido\", \"Correr\", \"Sigilo\"]; // Disparo, Recargar y Curar: por Acciones",
+                        "    const ACTIVA = {",
+                        "      Muerto: function (pv, scene) { return pv.get(\"Estado\").getChild(\"Actual\").getAsNumber() === 3 || scene.getVariables().get(\"EstadosGame\").getChild(\"Muerte\").getAsNumber() !== 0; },",
+                        "      Rodar: function (pv) { return pv.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1; },",
+                        "      Tratar: function (pv) { return pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 1; },",
+                        "      Recargar: function (pv) { return pv.get(\"Armas\").getChild(\"Recarga\").getChild(\"Recargando\").getAsNumber() === 1; }",
+                        "    };",
+                        "    const PARAR = {",
+                        "      Tratar: function (pv) { const c = pv.get(\"Curacion\"); c.getChild(\"Usando\").setNumber(0); c.getChild(\"Progreso\").setNumber(0); c.getChild(\"Uid\").setString(\"\"); },",
+                        "      Recargar: function (pv) { pv.get(\"Armas\").getChild(\"Recarga\").getChild(\"Recargando\").setNumber(0); }",
+                        "    };",
                         "    game.lsMovimiento = {",
-                        "      version: 3,",
+                        "      version: 4,",
+                        "      conflictos: 0, // veces que se vio un conflicto (diagnostico)",
                         "      cfg: function () { return g().get(\"DatosGame\").getChild(\"Config\").getChild(\"Jugador\").getChild(\"Rodar\").toJSObject(); },",
+                        "      // shortcut: reglas cacheadas al crear la libreria (DatosGame no cambia en juego); si se editan en juego, recargar la escena.",
+                        "      reglas: function () { return this._reglas || (this._reglas = g().get(\"DatosGame\").getChild(\"Config\").getChild(\"Jugador\").getChild(\"Acciones\").toJSObject()); },",
+                        "      pv: function (scene) { const pl = scene.getObjects(\"Player\")[0]; return pl ? pl.getVariables() : null; },",
+                        "      activas: function (scene) { const pv = this.pv(scene); return pv ? Object.keys(ACTIVA).filter(function (k) { return ACTIVA[k](pv, scene); }) : []; },",
+                        "      choca: function (a, b) { const R = this.reglas(), ra = R[a] || {}, rb = R[b] || {}; const en = function (l, x) { return (l || []).indexOf(x) >= 0; }; return en(ra.ImpedidaPor, b) || en(rb.ImpedidaPor, a) || en(ra.Cancela, b) || en(rb.Cancela, a); },",
+                        "      accion: function (scene) {",
+                        "        const A = this.activas(scene), self = this;",
+                        "        if (A.length > 1 && A.indexOf(\"Muerto\") < 0 && A.some(function (a, i) { return A.slice(i + 1).some(function (b) { return self.choca(a, b); }); })) {",
+                        "          const firma = A.join(\"+\"); if (this._ultimo !== firma) { this.conflictos++; console.warn(\"[Acciones] conflicto: \" + firma + \" activas a la vez\"); } this._ultimo = firma;",
+                        "          return \"Conflicto\";",
+                        "        }",
+                        "        this._ultimo = \"\";",
+                        "        return A.indexOf(\"Muerto\") >= 0 ? \"Muerto\" : A.length ? A[0] : \"Libre\";",
+                        "      },",
+                        "      puede: function (scene, id) {",
+                        "        if (this.accion(scene) === \"Conflicto\") return false;",
+                        "        const imp = (this.reglas()[id] || {}).ImpedidaPor || [], A = this.activas(scene);",
+                        "        return !imp.some(function (k) { return A.indexOf(k) >= 0; });",
+                        "      },",
+                        "      cancela: function (scene, id) {",
+                        "        const pv = this.pv(scene); if (!pv) return [];",
+                        "        return ((this.reglas()[id] || {}).Cancela || []).filter(function (k) {",
+                        "          if (!ACTIVA[k] || !ACTIVA[k](pv, scene)) return false;",
+                        "          if (!PARAR[k]) { console.warn(\"[Acciones] no se sabe cancelar \" + k); return false; }",
+                        "          PARAR[k](pv); return true;",
+                        "        });",
+                        "      },",
                         "      // Energia que cuesta rodar ahora: en combate (Expedicion.Combate.Activo, lsCombate) Coste; si no, CosteFuera",
                         "      // x 1 / mult de carga (peso, fase 73; lsStats.contexto.carga)",
                         "      coste: function (scene, c) { const S = game.lsStats, k = S ? (S.contexto && S.contexto.carga ? 1 / S.contexto.carga.mult : 1) : 1; return k * (scene.lsExpedicion && g().get(\"Expedicion\").getChild(\"Combate\").getChild(\"Activo\").getAsNumber() === 1 ? c.Coste : (c.CosteFuera || 0)); },",
@@ -63929,7 +64243,7 @@
                         "        const pl = scene.getObjects(\"Player\")[0]; if (!pl) return;",
                         "        const pv = pl.getVariables(), R = pv.get(\"Rodar\"), I = g().get(\"Input\"), est = scene.getVariables().get(\"EstadosGame\");",
                         "        if (est.getChild(\"Pausa\").getAsNumber() === 1) return;",
-                        "        const dt = scene.getTimeManager().getElapsedTime() / 1000, c = this.cfg();",
+                        "        const dt = scene.getTimeManager().getElapsedTime() / 1000, c = this.cfg(), self = this, reglas = this.reglas();",
                         "        const rec = R.getChild(\"Recuperacion\"); if (rec.getAsNumber() > 0) rec.setNumber(Math.max(0, rec.getAsNumber() - dt));",
                         "        if (R.getChild(\"Activo\").getAsNumber() === 1) {",
                         "          const t = R.getChild(\"Tiempo\").getAsNumber() - dt;",
@@ -63937,15 +64251,28 @@
                         "          else R.getChild(\"Tiempo\").setNumber(t);",
                         "        } else if (I.getChild(\"Rodar\").getAsNumber() === 1 && rec.getAsNumber() <= 0) {",
                         "          const SP = pv.get(\"Sprint\").getChild(\"StaminaActual\"), coste = this.coste(scene, c);",
-                        "          if (est.getChild(\"Muerte\").getAsNumber() === 0 && pv.get(\"Estado\").getChild(\"Actual\").getAsNumber() === 0 && pv.get(\"Curacion\").getChild(\"Usando\").getAsNumber() === 0 && SP.getAsNumber() >= coste) {",
+                        "          if (pv.get(\"Estado\").getChild(\"Actual\").getAsNumber() === 0 && this.puede(scene, \"Rodar\") && SP.getAsNumber() >= coste) {",
                         "            let dx = I.getChild(\"Derecha\").getAsNumber() - I.getChild(\"Izquierda\").getAsNumber(), dy = I.getChild(\"Abajo\").getAsNumber() - I.getChild(\"Arriba\").getAsNumber();",
                         "            if (dx === 0 && dy === 0) { dx = I.getChild(\"ApuntarX\").getAsNumber() - pl.getCenterXInScene(); dy = I.getChild(\"ApuntarY\").getAsNumber() - pl.getCenterYInScene(); }",
                         "            const n = Math.hypot(dx, dy) || 1;",
                         "            SP.setNumber(SP.getAsNumber() - coste);",
+                        "            this.cancela(scene, \"Rodar\");",
                         "            R.getChild(\"DirX\").setNumber(dx / n); R.getChild(\"DirY\").setNumber(dy / n); R.getChild(\"Tiempo\").setNumber(c.Duracion); R.getChild(\"Activo\").setNumber(1);",
                         "          }",
                         "        }",
                         "        if (R.getChild(\"Activo\").getAsNumber() === 1) BLOQUEA.forEach(function (k) { I.getChild(k).setNumber(0); });",
+                        "        // Recarga automatica: se pide como una recarga normal, asi pasa por las mismas reglas y el mismo evento",
+                        "        if (scene.lsExpedicion && g().get(\"Expedicion\").hasChild(\"ArmaActual\")) {",
+                        "          const AA = g().get(\"Expedicion\").getChild(\"ArmaActual\");",
+                        "          if (AA.getChild(\"Cargador\").getAsNumber() === 0 && AA.getChild(\"Reserva\").getAsNumber() > 0 && !ACTIVA.Recargar(pv)) I.getChild(\"Recargar\").setNumber(1);",
+                        "        }",
+                        "        // Reglas: lo que no puede empezar pierde su entrada; lo que empieza cancela lo suyo",
+                        "        Object.keys(reglas).forEach(function (id) {",
+                        "          const ent = (reglas[id].Entradas || []).filter(function (k) { return I.hasChild(k) && I.getChild(k).getAsNumber() === 1; });",
+                        "          if (!ent.length || id === \"Rodar\") return; // Rodar ya se decidio arriba",
+                        "          if (!self.puede(scene, id)) ent.forEach(function (k) { I.getChild(k).setNumber(0); });",
+                        "          else self.cancela(scene, id);",
+                        "        });",
                         "      },",
                         "      velocidad: function (pl) {",
                         "        const pv = pl.getVariables(), R = pv.get(\"Rodar\"); if (R.getChild(\"Activo\").getAsNumber() !== 1) return;",
@@ -67374,16 +67701,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::JsCode",
-              "inlineCode": [
-                "// Rodar (ADR-035): despues de leer las teclas y antes de que nadie lea Input.*; lsMovimiento vive en Sis_Jugador.",
-                "(function (runtimeScene) { const M = runtimeScene.getGame().lsMovimiento; if (M) M.entrada(runtimeScene); })(runtimeScene);"
-              ],
-              "parameterObjects": "",
-              "useStrict": true,
-              "eventsSheetExpanded": false
             }
           ],
           "parameters": []
@@ -67575,6 +67892,41 @@
             }
           ],
           "parameters": []
+        },
+        {
+          "colorB": 226,
+          "colorG": 144,
+          "colorR": 74,
+          "creationTime": 0,
+          "folded": true,
+          "name": "Acciones del jugador",
+          "source": "",
+          "type": "BuiltinCommonInstructions::Group",
+          "parameters": [],
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Acciones del jugador (fase 92): rodar y reglas de DatosGame.Config.Jugador.Acciones (lsMovimiento.entrada). Va la ultima: ve tambien lo que ponen el tactil y la transicion."
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Reglas de accion y rodar (lsMovimiento.entrada, ADR-035 y fase 92): al final de Sis_Input (tras teclas, tactil y transicion) y antes de que nadie lea Input.*; lsMovimiento vive en Sis_Jugador.",
+                "(function (runtimeScene) { const M = runtimeScene.getGame().lsMovimiento; if (M) M.entrada(runtimeScene); })(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ]
         }
       ]
     },
@@ -70539,6 +70891,7 @@
                 "    else if (d.tipo !== \"Mochila\") aviso = \"SoloMochila\";",
                 "    else if (!def || def.Tipo !== \"reparacion\") aviso = \"NoSirve\";",
                 "    else if (!RO.sirve(def, robot.r)) aviso = \"VidaLlena\";",
+                "    else if (game.lsMovimiento && !game.lsMovimiento.puede(runtimeScene, \"Tratar\")) aviso = \"Ocupado\"; // Config.Jugador.Acciones.Tratar.ImpedidaPor",
                 "    if (aviso) { L.aviso(runtimeScene, TJ.getChild(aviso).getAsString(), 2); return; }",
                 "    const Cu = player.getVariables().get(\"Curacion\");",
                 "    Cu.getChild(\"Usando\").setNumber(1); Cu.getChild(\"Progreso\").setNumber(0); Cu.getChild(\"Uid\").setString(d.e.uid);",
@@ -73156,7 +73509,7 @@
                     "//    MaxApilado, Modo \"acumula\" | \"actualiza\", Sonido }. En Expedicion.Robot.Estados.<Id> = { Pilas, Resto, Tick }.",
                     "// 3) Tratamientos: Tipo \"reparacion\" { Repara, Estructural, Quita [Ids de estado], TiempoUso, Energia (1 = llena stamina) }.",
                     "//    Q (Input.Rapido) cambia la ranura de uso rapido y E (Input.Curar) usa el objeto de la ranura elegida (Perfil.Rapido, lsInv.rapido*). En el inventario se suelta sobre el robot (empieza al cerrar).",
-                    "//    Uno a la vez, moverse va mas lento (salud.js). Correr, disparar o recibir dano lo corta y el objeto NO se gasta.",
+                    "//    Uno a la vez, moverse va mas lento (salud.js). Correr, disparar o recibir dano lo corta (estos dos por Config.Jugador.Acciones) y el objeto NO se gasta.",
                     "(function (runtimeScene) {",
                     "  const game = runtimeScene.getGame();",
                     "  const L = game.lsInv, P = runtimeScene.lsInteraccion, R = game.lsRobot;",
@@ -73203,7 +73556,8 @@
                     "      const rs = R.modulos(E).resist; (cg.Estados || []).forEach(function (s) { if (Math.random() < s.Chance * (1 - (rs[s.Id] || 0))) aplicar(s.Id); });",
                     "    }",
                     "    A.setNumber(Math.min(A.getAsNumber(), R.maxima(E, ES.getAsNumber())));",
-                    "    if (usando.getAsNumber() === 1) { parar(); L.aviso(runtimeScene, tx(\"Interrumpido\"), 1.5); }",
+                    "    const M = game.lsMovimiento, cort = M ? M.cancela(runtimeScene, \"Dano\") : (usando.getAsNumber() === 1 ? (parar(), [\"Tratar\"]) : []); // Config.Jugador.Acciones.Dano.Cancela",
+                    "    if (cort.indexOf(\"Tratar\") >= 0) L.aviso(runtimeScene, tx(\"Interrumpido\"), 1.5);",
                     "    DP.setNumber(0); // Fuente se queda: la borra el evento «Aviso de dano recibido»",
                     "  }",
                     "",
@@ -73242,7 +73596,7 @@
                     "  }",
                     "  const e = lista.find(function (x) { return x.uid === C.getChild(\"Uid\").getAsString(); });",
                     "  const d = e ? trat(e) : null;",
-                    "  if (!d || !R.sirve(d, r) || pv.get(\"Sprint\").getChild(\"Activo\").getAsNumber() === 1 || inp.getChild(\"Disparo\").getAsNumber() === 1) { parar(); return; }",
+                    "  if (!d || !R.sirve(d, r) || pv.get(\"Sprint\").getChild(\"Activo\").getAsNumber() === 1) { parar(); return; } // disparar lo corta por Acciones.Disparar.Cancela (lsMovimiento.entrada)",
                     "  const prog = C.getChild(\"Progreso\").getAsNumber() + dt;",
                     "  C.getChild(\"Progreso\").setNumber(prog);",
                     "  P.proponer(\"Curar\", 0, \"[color=#66ff66]\" + tx(\"Reparando\") + \" (\" + d.Nombre + \") \" + Math.max(0, d.TiempoUso - prog).toFixed(1) + \"s[/color]\");",
@@ -74834,97 +75188,6 @@
                         "textR": 0
                       },
                       "comment": "Iniciar recarga automática"
-                    },
-                    {
-                      "type": "BuiltinCommonInstructions::Standard",
-                      "conditions": [
-                        {
-                          "type": {
-                            "value": "NumberVariable"
-                          },
-                          "parameters": [
-                            "Expedicion.ArmaActual.Cargador",
-                            "=",
-                            "0"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "NumberVariable"
-                          },
-                          "parameters": [
-                            "Expedicion.ArmaActual.Reserva",
-                            ">",
-                            "0"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "NumberObjectVariable"
-                          },
-                          "parameters": [
-                            "Player",
-                            "Armas.Recarga.Recargando",
-                            "=",
-                            "0"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "NumberVariable"
-                          },
-                          "parameters": [
-                            "EstadosGame.Pausa",
-                            "=",
-                            "0"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "NumberObjectVariable"
-                          },
-                          "parameters": [
-                            "Player",
-                            "Estado.Actual",
-                            "=",
-                            "0"
-                          ]
-                        }
-                      ],
-                      "actions": [
-                        {
-                          "type": {
-                            "value": "SetNumberObjectVariable"
-                          },
-                          "parameters": [
-                            "Player",
-                            "Armas.Recarga.Recargando",
-                            "=",
-                            "1"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "ResetTimer"
-                          },
-                          "parameters": [
-                            "",
-                            "\"TiempoRecarga\""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "PlaySound"
-                          },
-                          "parameters": [
-                            "",
-                            "308f50057e3ab8cf188991c0f789c61641675f0cde46a94c0343d30e2db99f00_Reload.aac",
-                            "",
-                            "ConfigGame.Audio.VolumenSFX",
-                            "1"
-                          ]
-                        }
-                      ]
                     },
                     {
                       "type": "BuiltinCommonInstructions::Comment",

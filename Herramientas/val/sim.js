@@ -1291,7 +1291,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 53 (S2, ADR-035): rodar, estado de combate y capa temporal de lsStats
 { const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'), STA2=codeMarked('// Estadisticas del jugador'), CMB=codeMarked('// Estado de combate (Sis_Enemigos'), COL2=codeMarked('// Enemigos colocados a mano');
   const gm=hub.getGame(), pl=hub.getObjects('Player')[0], pv=pl.getVariables(), R=k=>pv.get('Rodar').getChild(k), I=k=>G('Input').getChild(k), M=k=>pv.get('Movimiento').getChild(k), ST=pv.get('Sprint').getChild('StaminaActual'), est2=hub.svars.get('EstadosGame');
-  const snapI=G('Input').toJSObject(); run(MOV,hub); const LM=gm.lsMovimiento; assert.equal(LM.version,3);
+  const snapI=G('Input').toJSObject(); run(MOV,hub); const LM=gm.lsMovimiento; assert.equal(LM.version,4);
   const CFG=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar'); assert.deepEqual(['Velocidad','Duracion','Coste','Recuperacion','Inmune','CosteFuera'].map(k=>CFG.getChild(k).getAsNumber()),[470,0.22,30,0.8,0,0],'G (fase 68): rodar ~103 px, sin invulnerabilidad'); assert(CFG.getChild('Velocidad').getAsNumber()<=600);
   const reset=()=>{ ['Disparo','Recargar','Arma1','Arma2','Interactuar','InteractuarMantener','Curar','Rapido','Correr','Sigilo','Rodar','Derecha','Izquierda','Arriba','Abajo'].forEach(k=>inp(k,0)); R('Activo').setNumber(0); R('Tiempo').setNumber(0); R('Recuperacion').setNumber(0); ST.setNumber(100); est2.getChild('Muerte').setNumber(0); est2.getChild('Pausa').setNumber(0); pv.get('Curacion').getChild('Usando').setNumber(0); pv.get('Estado').getChild('Actual').setNumber(0); };
   // fase 69: fuera de combate (y en el Santuario) rodar es gratis; en combate cuesta Coste
@@ -1528,4 +1528,32 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const bT=U().botInv.find(b=>b.k==='TomarTodo'); assert(bT,'boton Tomar todo'); clic(bT.x+5,bT.y+5);
   assert(n(PM.toJSObject(),'Cinta').length && n(PM.toJSObject(),'Chatarra')[0].Cantidad===3,'tomado'); assert.deepEqual(caja.map(e=>e.ItemId),['Componentes'],'lo oculto se queda');
   inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); frame(hub,COM,UI); G('Perfil').fromJSObject(snapP); hub.lsAviso=null; }
+// fase 92 (J1): reglas de accion (Config.Jugador.Acciones, lsMovimiento v4)
+{ const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'); run(MOV,map); const LM=map.getGame().lsMovimiento; assert.equal(LM.version,4);
+  assert(codeMarked('// Reglas de accion y rodar'),'entrada() al final de Sis_Input');
+  const pv=map.getObjects('Player')[0].getVariables(), est=map.svars.get('EstadosGame'), snapI=G('Input').toJSObject(), AA=G('Expedicion').getChild('ArmaActual'), snapA=AA.toJSObject(), exp0=map.lsExpedicion;
+  const RO=pv.get('Rodar').getChild('Activo'), CU=pv.get('Curacion').getChild('Usando'), RE=pv.get('Armas').getChild('Recarga').getChild('Recargando'), I=k=>G('Input').getChild(k).getAsNumber();
+  const limpio=()=>{ RO.setNumber(0); pv.get('Rodar').getChild('Tiempo').setNumber(0.2); CU.setNumber(0); RE.setNumber(0); pv.get('Rodar').getChild('Recuperacion').setNumber(0); pv.get('Sprint').getChild('StaminaActual').setNumber(100); est.getChild('Muerte').setNumber(0); est.getChild('Pausa').setNumber(0); pv.get('Estado').getChild('Actual').setNumber(0); ['Disparo','DisparoSoltar','Recargar','Curar','Rodar','Derecha','Izquierda','Arriba','Abajo'].forEach(k=>inp(k,0)); AA.getChild('Cargador').setNumber(5); };
+  const R=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Acciones').toJSObject(); assert.deepEqual(Object.keys(R).sort(),['Dano','Disparar','Recargar','Rodar','Tratar']);
+  [['Libre',()=>{},{Rodar:1,Disparar:1,Recargar:1,Tratar:1}],['Rodar',()=>RO.setNumber(1),{Disparar:0,Recargar:0,Tratar:0}],['Tratar',()=>CU.setNumber(1),{Rodar:0,Disparar:1,Recargar:0}],
+   ['Recargar',()=>RE.setNumber(1),{Rodar:1,Disparar:0,Tratar:0}],['Muerto',()=>pv.get('Estado').getChild('Actual').setNumber(3),{Rodar:0,Disparar:0,Recargar:0,Tratar:0}],['Muerto',()=>est.getChild('Muerte').setNumber(1),{Rodar:0,Tratar:0}]]
+   .forEach(([a,fn,exp])=>{ limpio(); fn(); assert.equal(LM.accion(map),a); Object.keys(exp).forEach(k=>assert.equal(LM.puede(map,k),!!exp[k],a+': puede '+k)); });
+  limpio(); RE.setNumber(1); inp('Rodar',1); inp('Derecha',1); LM.entrada(map); assert.equal(RO.getAsNumber(),1,'rueda recargando'); assert.equal(RE.getAsNumber(),0,'rodar cancela la recarga');
+  limpio(); CU.setNumber(1); inp('Rodar',1); inp('Derecha',1); LM.entrada(map); assert.equal(RO.getAsNumber(),0,'tratando no se rueda'); assert.equal(CU.getAsNumber(),1);
+  limpio(); CU.setNumber(1); inp('Disparo',1); LM.entrada(map); assert.equal(CU.getAsNumber(),0,'disparar cancela el tratamiento'); assert.equal(I('Disparo'),1,'y dispara');
+  limpio(); RE.setNumber(1); inp('Disparo',1); inp('DisparoSoltar',1); inp('Curar',1); LM.entrada(map); assert.deepEqual([I('Disparo'),I('DisparoSoltar'),I('Curar')],[0,0,0],'recargando: ni disparo ni tratamiento'); assert.equal(RE.getAsNumber(),1);
+  limpio(); CU.setNumber(1); inp('Recargar',1); LM.entrada(map); assert.equal(I('Recargar'),0,'tratando no se recarga'); assert.equal(CU.getAsNumber(),1);
+  limpio(); RO.setNumber(1); inp('Disparo',1); inp('Recargar',1); inp('Curar',1); LM.entrada(map); assert.deepEqual([I('Disparo'),I('Recargar'),I('Curar')],[0,0,0],'rodando: nada');
+  limpio(); pv.get('Estado').getChild('Actual').setNumber(3); inp('Disparo',1); inp('Recargar',1); LM.entrada(map); assert.deepEqual([I('Disparo'),I('Recargar')],[0,0],'muerto: nada');
+  // conflicto: no se esconde
+  limpio(); const c0=LM.conflictos, w=console.warn; let avisos=0; console.warn=()=>avisos++; CU.setNumber(1); RE.setNumber(1); assert.equal(LM.accion(map),'Conflicto'); LM.accion(map); assert.equal(LM.conflictos,c0+1,'se cuenta una vez'); assert.equal(avisos,1,'aviso en consola');
+  assert(!LM.puede(map,'Disparar') && !LM.puede(map,'Rodar'),'en conflicto no empieza nada'); console.warn=w;
+  limpio(); assert.equal(LM.accion(map),'Libre');
+  // dano: corta segun Acciones.Dano.Cancela
+  limpio(); CU.setNumber(1); RE.setNumber(0); assert.deepEqual(LM.cancela(map,'Dano'),['Tratar']); assert.equal(CU.getAsNumber(),0); assert.equal(pv.get('Curacion').getChild('Uid').getAsString(),'');
+  // recarga automatica por las mismas reglas
+  map.lsExpedicion=true; limpio(); AA.getChild('Cargador').setNumber(0); AA.getChild('Reserva').setNumber(5); LM.entrada(map); assert.equal(I('Recargar'),1,'cargador vacio: pide recargar');
+  limpio(); AA.getChild('Cargador').setNumber(0); AA.getChild('Reserva').setNumber(5); CU.setNumber(1); LM.entrada(map); assert.equal(I('Recargar'),0,'tratando: la automatica espera');
+  limpio(); AA.getChild('Cargador').setNumber(0); AA.getChild('Reserva').setNumber(0); LM.entrada(map); assert.equal(I('Recargar'),0,'sin reserva no');
+  limpio(); AA.fromJSObject(snapA); G('Input').fromJSObject(snapI); map.lsExpedicion=exp0; }
 console.log('OK simulacion: textos largos, resumen de expedicion, saqueo contextual y recogida, dialogo de NPC, salud persistente y medico, durabilidad, idiomas, barra de integridad, recoger con clic, supervivencia (estructural, estados, armadura, tratamientos), sonidos, debug mapa, disparo por arma, transiciones, enemigo a distancia, armado de armas, jefes, busqueda con lupa, cuerpos, ruido, portales y estado de mapa, santuario, comercio, creditos, patrulla, ruido, expedicion, contenedor, suelo, enemigos, spawn por zona, IA de deteccion, mochilas, piezas, tactil, extraccion, loot');

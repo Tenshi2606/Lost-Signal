@@ -545,3 +545,15 @@ Nada de esto se ha visto aún en el motor.
 | 4 | Dos enemigos golpean en el mismo fotograma | Un solo aviso, el daño se suma |
 | 5 | Quedarte con cargador 0 y abrir la pausa (o morir) | No empieza ninguna recarga hasta reanudar |
 | 6 | Sangrado largo: ¿el aviso cada segundo molesta? | Decidir si los ticks avisan solo con sonido (hoy: igual que un golpe) |
+
+## Fase 92 (J1): reglas de acción
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Tratando (E), pulsar R | No recarga; al acabar el tratamiento, si el cargador está a 0, recarga sola |
+| 2 | Recargando, pulsar E (o soltar un tratamiento sobre el robot en Tab) | No empieza; con Tab sale «Ahora no puedes» |
+| 3 | Recargando, rodar | Rueda y la recarga se cancela (el cargador no cambia) |
+| 4 | Tratando, disparar | El tratamiento se corta sin gastar el objeto y el disparo sale una vez |
+| 5 | Rodando, disparar / recargar / E | Nada de eso ocurre |
+| 6 | Táctil: botón Rodar | Rueda (antes no hacía nada) |
+| 7 | Vaciar el cargador disparando | Recarga sola como antes |
+| 8 | Consola del depurador durante todo lo anterior | Ningún `[Acciones] conflicto` |
