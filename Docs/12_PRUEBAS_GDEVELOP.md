@@ -20,6 +20,18 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fase 132: mapas sin fin y taller con almacén (`Docs/29`)
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Nivel 0: andar siempre hacia la derecha unos 40 s (y luego hacia abajo). | Nunca hay borde. Vuelves a pasar por el mismo sitio sin corte, parpadeo ni salto de cámara. |
+| 2 | Dejar una caja abierta, una puerta rota o un cuerpo y dar la vuelta entera. | Siguen ahí, como los dejaste. |
+| 3 | Dar la vuelta con un enemigo persiguiéndote. | Te sigue por todo el camino; no desaparece ni aparece delante. |
+| 4 | Mirar las luces y sombras mientras se anda. | Iguales en todas partes; ningún muro sin sombra ni luz que falte. |
+| 5 | Salir por el portal o la extracción tras dar varias vueltas. | Funcionan donde los veas. Al volver por el portal, el mapa está como lo dejaste. |
+| 6 | Mirar los FPS en el Nivel 1 andando y luchando. | Igual o mejor que antes. Si baja, anotar dónde. |
+| 7 | Santuario: entrar en «Taller y almacén» por las dos puertas. | Una sola sala grande con el terminal y la mesa nueva; F funciona en los dos. |
+| 8 | Cambiar de idioma con el juego empezado. | Todos los textos cambian al momento. |
+
 ## Fase 131: cono, interiores, patrullas, robots nuevos y Santuario
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|
@@ -169,7 +181,7 @@ Sin probar en el motor. Consola abierta.
 ## Fase 37: parpadeo de tiles
 | # | Pasos | Esperado | Si falla |
 |---|---|---|---|
-| 1 | En la Gasolinera, camina pegado a paredes y árboles (tiles de `Traspasables`) y a la decoración. | La capa se funde suave al entrar y vuelve 0,25 s después de salir; sin parpadeo en el borde. | Desactiva el grupo "Z Indez ..." en `Sis_Mundo_Comun` para aislar; luego prueba `antialiasingMode` (ver `Docs/15`). |
+| 1 | En la Gasolinera, camina pegado a paredes y árboles (tiles de `Traspasables`) y a la decoración. | La capa se funde suave al entrar y vuelve 0,25 s después de salir; sin parpadeo en el borde. | Desactiva el grupo "Z Indez ..." en `Sis_Mundo_Comun` para aislar; luego prueba `antialiasingMode` (ver `Docs/historico/15`). |
 | 2 | Quédate quieto cerca de luces. | Los tiles no parpadean. | Apaga la capa `Lighting` para comprobar si son las luces. |
 
 ## Fase 38: z de Colisiones

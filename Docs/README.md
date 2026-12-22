@@ -1,0 +1,30 @@
+# Documentación de Lost Signal
+
+Empieza por `CLAUDE.md` (reglas) y luego solo lo que toque la tarea.
+
+| Quiero | Documento |
+|---|---|
+| Añadir contenido (objeto, enemigo, mapa, sonido, opción…) | `GUIA_CONTENIDO.md` |
+| Saber qué probar en GDevelop | `12_PRUEBAS_GDEVELOP.md` |
+| Saber qué hace cada librería `ls*` y en qué orden arrancan | `13_LIBRERIAS.md` |
+| Saber por qué algo es como es | `07_TECHNICAL_DECISIONS.md` (decisiones, ADR) |
+| Saber qué viene después | `08_MIGRATION_ROADMAP.md` |
+| La idea del juego y los principios | `00_PROJECT_OVERVIEW.md`, `05_TARGET_ARCHITECTURE.md` |
+| Cómo se trabaja en una sesión | `09_WORKFLOW.md` |
+| Diario de cambios hasta la fase 96 | `10_BASE_EXTRACCION.md` |
+
+| Tema | Documento |
+|---|---|
+| Combate, explosiones | `19_COMBATE.md` |
+| IA de enemigos | `20_IA_ENEMIGOS.md` |
+| Navegación (por dónde cabe cada uno) | `21_NAVEGACION.md` |
+| Robots armados y efectos | `22_ROBOTS_Y_COMBATE.md` |
+| Cámara, cinemáticas, muerte | `23_CAMARA_CINEMATICAS_Y_MUERTE.md` |
+| Menús, opciones, partidas | `24_BASE_MODULAR_Y_MENUS.md` |
+| Sonido, transiciones, HUD | `25_SONIDO_TRANSICIONES_Y_HUD.md` |
+| Niveles, tiles, luz, botín por zona | `26_NIVELES.md` |
+| Puertas | `27_PUERTAS.md` |
+| Cono, mensajes, interiores, patrullas, Santuario | `28_INTERIORES_MENSAJES_Y_PATRULLAS.md` |
+| Mapas sin fin, salas que cambian, multijugador | `29_MAPAS_SIN_FIN_Y_MULTIJUGADOR.md` |
+
+`historico/`: auditorías, planes y propuestas ya hechos o superados. Dentro de ellos, los nombres de otros documentos se refieren a cómo estaban entonces.

@@ -142,7 +142,7 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 
 ## ADR-020 — Arranque y convención de librerías `ls*`
 - **Contexto:** cada librería se crea de forma perezosa dentro de un bloque que corre por fotograma; el orden de enlaces es una dependencia implícita; `lsRobot` usa `v` y el resto `version`.
-- **Propuesta:** unificar a `version`; documentar el orden obligatorio (Docs/11 §3) y añadir a `sim.js` una comprobación de que cada librería existe antes de su primer uso. No mover el código a otro sitio hasta que haga falta.
+- **Propuesta:** unificar a `version`; documentar el orden obligatorio (Docs/historico/11 §3) y añadir a `sim.js` una comprobación de que cada librería existe antes de su primer uso. No mover el código a otro sitio hasta que haga falta.
 - **Riesgo:** bajo si es solo convención y test; medio si se centraliza el arranque.
 - **Estado:** aceptada y hecha (14-dic-2026, fase 31): `lsRobot` pasa a `version: 3`; contratos y orden en `Docs/13_LIBRERIAS.md`; `val/librerias.py` comprueba orden, guardas y convención.
 
@@ -160,7 +160,7 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 ## ADR-023 — Alcance de misiones, progresión permanente y fabricación para la alfa
 - **Contexto:** los tres sistemas no existen (MISSING). Son decisiones de diseño, no técnicas.
 - **Recomendación:** definir primero el mínimo para la alfa y diseñarlo como datos (`DatosGame.Misiones`, `Recetas`, `Perfil.Progreso`) con una librería por dominio. El usuario debe decidir qué entra en la alfa (ver `08`, Etapa 4).
-- **Estado:** aceptada en principio (14-dic-2026): alcance mínimo funcional para misiones, progresión y fabricación. El alcance concreto de la alfa se fija en `Docs/14_ALCANCE_ALFA.md` (aprobado el 14-dic-2026 con ajustes).
+- **Estado:** aceptada en principio (14-dic-2026): alcance mínimo funcional para misiones, progresión y fabricación. El alcance concreto de la alfa se fija en `Docs/historico/14_ALCANCE_ALFA.md` (aprobado el 14-dic-2026 con ajustes).
 
 ## ADR-024 — Corrección de la persistencia de enemigos y de las pruebas sin motor (aceptado, 14-dic-2026)
 - **Contexto:** enemigos muertos reaparecían al volver de otro mapa (causa: borrado mientras se recorre la lista viva de `getObjects`, ver `10`, fase 26). El simulador lo ocultaba porque devolvía una copia filtrada.
@@ -203,8 +203,8 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - **Persistencia:** `ConfigGame.Idioma` (índice en `Orden`) en ConfigGlobal `Idioma/Indice`, como el resto de opciones (no va en la partida).
 - **Coste:** cambiar de idioma solo desde el menú principal (los textos puestos al empezar una escena se refrescan al cambiar de escena). Sin iconos de bandera (Astraflare los tiene): un botón que cicla.
 
-## Rediseño del Santuario (propuestas del 19-dic-2026, plan en `Docs/16`; estado: **propuesta** hasta que el usuario las apruebe)
-Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se implementa en su bloque (`Docs/08`, S1–S7), un PR por bloque.
+## Rediseño del Santuario (propuestas del 19-dic-2026, plan en `Docs/historico/16`; estado: **propuesta** hasta que el usuario las apruebe)
+Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). Cada ADR se implementa en su bloque (`Docs/08`, S1–S7), un PR por bloque.
 
 ### ADR-030 — `lsStats`: cálculo central de atributos del jugador (hecho en S1, fase 46; pendiente de aprobación formal)
 - **Decisión:** `valor(a) = clamp((Base[a] + ΣSuma[a]) × ΠMult[a], Min[a], Max[a])`. Base en `DatosGame.Config.Jugador.Base`. Proveedores = funciones puras `(game, raiz) → {Suma, Mult}`: `lsRobot.stats` (equipo), `lsModulos.stats` (Santuario, S4) y temporales (S2). Los proveedores no llaman a `lsStats`; solo lo llaman los consumidores (Sis_Jugador escribe espejos en `Player.*`, HUD, panel de estadísticas). S1 recalcula una vez por fotograma (lo mismo que ya hacía `salud.js` con la velocidad); la marca "sucio" se añade solo si el profiler lo pide. `clamp` con `Limites` no se usa todavía (`lsRobot` ya acota la velocidad de módulos a 0,5–1,5); se añade con el primer atributo que lo necesite.
@@ -258,7 +258,7 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 ## ADR-037 — Panel de saqueo sin pausa y búsqueda por objeto (aceptado, 19-dic-2026; implementado en la fase 70, pendiente de probar en GDevelop)
 - **Contexto:** abrir una caja o un cuerpo abre el inventario, que pausa el juego (escala de tiempo 0). Con pausa, revelar objetos uno a uno sería esperar sin riesgo.
 - **Decisión (del usuario):** en expedición el panel de saqueo no pausa el mundo. Se revela un objeto a la vez en orden de cuadrícula (`Busqueda` por objeto, progreso propio); al acabar uno empieza el siguiente; cerrar el panel para la búsqueda sin perder progreso; un desconocido no se recoge ni muestra su identidad. Se quita la cuenta atrás por caja (lupa). Tab y el Santuario siguen con pausa. Búsqueda ≠ recogida del suelo (comparten fórmula de tiempo, no estado).
-- **Consecuencias:** Sis_Inventario distingue panel de saqueo (sin pausa, cierra al moverte/rodar/recibir daño/alejarte) de inventario con pausa; Sis_Contenedores abre directamente; `Contenedores.<Tipo>.Busqueda` queda sin efecto. Detalle y política en `Docs/17` §A.
+- **Consecuencias:** Sis_Inventario distingue panel de saqueo (sin pausa, cierra al moverte/rodar/recibir daño/alejarte) de inventario con pausa; Sis_Contenedores abre directamente; `Contenedores.<Tipo>.Busqueda` queda sin efecto. Detalle y política en `Docs/historico/17` §A.
 
 ## ADR-038 — IA de enemigos centralizada en `lsIA` (aceptada, 22-dic-2026; P5)
 - **Contexto:** ya hay una IA común en JS (ia_enemigos) para todos los enemigos, por datos. Faltan comportamientos (alerta, investigar ruidos, búsqueda, patrulla por puntos, torretas), reparto del trabajo por fotograma y un arreglo de navegación. Causas leídas en el código de GDevelop 5.6.289: `Contenedor` está en `Solidos` pero no es obstáculo de pathfinding (pelea con `SeparateFromObjects`); el suavizado recorta esquinas sin mirar obstáculos; tras un fallo de ruta se sigue la ruta vieja; el A\* se rinde tras 50 × distancia recta en celdas (el aviso `No path was found…`). Detalle en `Docs/20`.
@@ -413,3 +413,22 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 - **Decisión:** un repartidor por mapa saca grupos (`Encuentros`) en rutas (`PuntoPatrulla`) y los repone. El grupo comparte el punto al que va; cada uno sigue con la IA de siempre, así que un grupo se rompe y se rehace solo. Los vivos se guardan con el mapa por su Id, como el resto.
 - **Descartado:** un jefe de grupo al que siguen los demás (si muere, hay que elegir otro) y formaciones fijas (no caben por puertas y pasillos).
 - **Estado:** implementada (fase 131). Comprobada sin motor en los dos niveles reales; sin probar en GDevelop.
+
+## ADR-067 — Mapas sin fin: `lsBucle` (pedida por el usuario, 22-dic-2026)
+- **Contexto:** el usuario quiere que los niveles parezcan infinitos: que sus lados se conecten y se pueda andar siempre en la misma dirección.
+- **Decisión:** el plano se cierra sobre sí mismo (como un rollo) y lo que se mueve es el mundo, no el jugador: cada 0,25 s, lo que queda a más de media vuelta pasa al otro lado. Media vuelta son 1150 px o más, bastante más de lo que enseña la pantalla, así que no se ve nunca. De los tilemaps hay copias alrededor. El generador hace los bordes a juego y `val/mapa.py` lo comprueba.
+- **Descartado:** teletransportar al jugador (salta la cámara, las balas, los enemigos que le siguen y, en red, los demás jugadores); generar trozos nuevos sin parar (nada de volver a un sitio, el botín y las patrullas pierden su lugar, y no se podría editar a mano en GDevelop).
+- **Coste:** tilemaps repetidos (3 × 3 los muros, 2 × 2 el resto) y un repaso de posiciones cuatro veces por segundo.
+- **Límite:** las coordenadas crecen. Un punto fijo del mapa se lee con `cerca()`.
+- **Estado:** implementada (fase 132). Comprobada sin motor (patrullas y persecuciones de varias vueltas, varias semillas); sin probar en GDevelop.
+
+## ADR-068 — Datos de diseño leídos una vez: `lsDatos` (fase 132, 22-dic-2026)
+- **Contexto:** unas 74 copias de ramas de `DatosGame` por fotograma (unos 30 KB) solo para leerlas.
+- **Decisión:** una copia compartida por rama, creada la primera vez que se pide. Quedan unas 20 copias (6,5 KB), que son de estado, no de datos.
+- **Riesgo:** si alguien escribe en la copia, lo ven todos. `sim.js` las congela: escribir en una hace fallar la prueba.
+- **Estado:** implementada. Medido sin motor.
+
+## ADR-069 — Más de un jugador: `lsJugador` (fase 132, 22-dic-2026)
+- **Decisión:** el objeto `Player` es siempre el de esta pantalla; un jugador remoto será **otro objeto** (`JugadorRemoto`) con las mismas variables. Los más de cien usos de `Player` en eventos, cámara, HUD e inventario siguen siendo correctos sin tocarlos. Las reglas que valen para cualquiera preguntan a `lsJugador`: a quién ve y ataca cada enemigo, dónde nacen las patrullas, qué zona se dispara, si una puerta puede cerrarse.
+- **Descartado:** varias instancias de `Player` (cada evento que lo nombra actuaría sobre todos a la vez).
+- **Estado:** implementada la parte de reglas; no hay red. Lo que falta: `Docs/29` §3.

@@ -1,6 +1,6 @@
 # 05 — Arquitectura objetivo
 
-> **Parcialmente vigente (13-dic-2026).** Los principios siguen; los detalles de Señal, perks, oleadas y director ya no existen en `Lost_Signal_Extraction.json`. Arquitectura objetivo concreta: `11_AUDITORIA_FASE0.md` §8.
+> **Parcialmente vigente (13-dic-2026).** Los principios siguen; los detalles de Señal, perks, oleadas y director ya no existen en `Lost_Signal_Extraction.json`. Arquitectura objetivo concreta: `historico/11_AUDITORIA_FASE0.md` §8.
 
 Diseño propuesto para Lost Signal como extracción PvE. Se construye **sobre** la infraestructura existente (eventos externos `Sis_*`, variables estructuradas, plantilla de mapa, motor de prompts, guardado versionado). Las piezas marcadas *(ADR-xxx)* requieren aprobación.
 
@@ -56,7 +56,7 @@ Reglas de dependencia: UI → (lee) estado y (escribe) solicitudes; Reglas → D
 
 Cada mapa: escena propia + plantilla `DatosGame.Mapas.<MapaId>` (patrón `[MAPA-CARGA]` existente). Un mapa nuevo = duplicar escena, cambiar `MapaId`, crear plantilla.
 
-## 4. Modelo de datos (resumen; detalle en `06_DATA_CONTRACTS.md`)
+## 4. Modelo de datos (resumen; detalle en `historico/06_DATA_CONTRACTS.md`)
 
 ```
 DatosGame

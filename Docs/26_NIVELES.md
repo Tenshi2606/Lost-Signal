@@ -42,8 +42,10 @@ Al empezar la escena lee `Colisiones` y pone tiras finas invisibles (`SombraMuro
 ## 4. Niveles backrooms
 | Nivel | Tamaño | Qué tiene |
 |---|---|---|
-| Nivel 0 (oficinas amarillas, peligro 1) | 113 × 73 tiles | sale en la tele; 53 puertas, 18 cajas, 5 entradas, 2 salidas |
-| Nivel 1 (almacén de hormigón, peligro 2) | 121 × 81 tiles | se baja desde el 0 con el Permiso del Nivel 1; 54 puertas, 18 cajas, robots |
+| Nivel 0 (oficinas amarillas, peligro 1) | 112 × 72 tiles, sin fin | sale en la tele; 46 puertas, 18 cajas, 5 entradas, 2 salidas |
+| Nivel 1 (almacén de hormigón, peligro 2) | 120 × 80 tiles, sin fin | se baja desde el 0 con el Permiso del Nivel 1; 66 puertas, 18 cajas, robots |
+
+Desde la fase 132 no tienen borde: por donde sales, entras por el otro lado (`Docs/29` §1). El generador ya no pone muro exterior.
 
 Nivel nuevo:
 1. Copiar `Herramientas/niveles/nivel0.py` y cambiar los datos: semilla, tamaño, salas grandes, huecos, luz, puertas, zonas, enemigos, portales, salidas. (también rutas y patrullas, `Docs/28` §4). Cada uno se explica al principio de `backrooms.py`.

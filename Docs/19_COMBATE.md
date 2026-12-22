@@ -1,6 +1,6 @@
 # 19 — Combate: revisión y base reutilizable (21-dic-2026, fases 94-95)
 
-Revisión del combate tras J0-J2 (`Docs/18`). No se reconstruye nada que funcione. **Leído** = inspeccionado en el JSON. **Simulado** = probado en `Herramientas/val/sim.js`. **Nada está probado en GDevelop.**
+Revisión del combate tras J0-J2 (`Docs/historico/18`). No se reconstruye nada que funcione. **Leído** = inspeccionado en el JSON. **Simulado** = probado en `Herramientas/val/sim.js`. **Nada está probado en GDevelop.**
 
 ## 1. Estado por área
 

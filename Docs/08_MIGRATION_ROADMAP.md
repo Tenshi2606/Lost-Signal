@@ -20,7 +20,7 @@
 - ☐ Medir en el motor con `Debug.IA` y ajustar balance (`Reaccion`, `Busqueda`, `Avisa`) en una sesión aparte.
 - ☐ IA propia de jefes: solo está el hueco (`lsIA.PERFILES`).
 
-## Consolidación (19-dic-2026; plan aprobado en `Docs/17`, un PR por bloque; orden C → A → B → E → F → D → I → G → H; no se empieza un bloque sin validar el anterior)
+## Consolidación (19-dic-2026; plan aprobado en `Docs/historico/17`, un PR por bloque; orden C → A → B → E → F → D → I → G → H; no se empieza un bloque sin validar el anterior)
 - Fase 73 (bloque B, PR): peso y carga (`lsInv.peso`, `lsStats.carga`, `Config.Peso`, `CargaMax`). Sin probar en GDevelop (`Docs/12`, tabla fase 73).
 - Fase 70 (bloque A, PR): búsqueda individual de botín, panel de saqueo sin pausa (`lsInv` v19, `Config.Saqueo.Revelar`). Sin probar en GDevelop (`Docs/12`, tabla fase 70).
 - Fase 69 (bloque C, PR): rodar gratis fuera de combate (`Rodar.CosteFuera` 0; `lsMovimiento.coste` usa `Expedicion.Combate.Activo`). Sin probar en GDevelop.
@@ -44,8 +44,8 @@
 
 - ☐ **C** pulido visual: pendiente de que el usuario pruebe B1–B6 en GDevelop y diga qué textos o paneles se ven mal (sin captura no se puede medir el texto real). Candidatos: indicador visible del sigilo en el HUD, imágenes de los mapas (`Mapas.<Id>.Imagen`), panel de estadísticas.
 - ☑ **D** pruebas manuales de B1–B6, recorrido completo y muerte en `Docs/12`.
-## Rediseño del Santuario (19-dic-2026; plan completo en `Docs/16`, ADR-030..035 en `Docs/07`, estado: propuesta hasta aprobación)
-Orden aprobado por el usuario: **S0 → S1 → S3 → S3b → S4 → S5 → S6 → S2 → S7.** Un PR por bloque; pruebas en tres niveles (estática = validadores, simulación = `sim.js`, GDevelop = `Docs/12`). Criterios y pruebas por bloque: `Docs/16` §F.
+## Rediseño del Santuario (19-dic-2026; plan completo en `Docs/historico/16`, ADR-030..035 en `Docs/07`, estado: propuesta hasta aprobación)
+Orden aprobado por el usuario: **S0 → S1 → S3 → S3b → S4 → S5 → S6 → S2 → S7.** Un PR por bloque; pruebas en tres niveles (estática = validadores, simulación = `sim.js`, GDevelop = `Docs/12`). Criterios y pruebas por bloque: `Docs/historico/16` §F.
 - ☑ **S0** documentación: ADR-030..035, este roadmap, orden de arranque en `Docs/13`. Sin cambios de juego. Prerrequisito de S1: probar en GDevelop las fases 31–45 (tabla de abajo).
 - ☑ **Santuario nuevo** (fase 55): Santuario 48x48 según el boceto del usuario (cinco salas redondas, pasillo central, plaza); sin probar en GDevelop; reparto de salas = mi lectura del dibujo
 - ☑ **S7** panel de lista común por datos: `Config.UI` (fase 54; sin probar en GDevelop; falta panel de estadísticas y pestañas del panel)
@@ -75,13 +75,13 @@ Probadas por el usuario: fases 1–30 (`Docs/12`, fases 26–30). **Ninguna de l
 
 ## Estado (14-dic-2026)
 Hecho: **0.1** (ADR-017), **0.2** (`.gitignore`: `*.autosave`, `__pycache__`), **0.3** (CLAUDE.md al día), **1.1** parcial: fases 26-30 probadas en GDevelop por el usuario (`Docs/12`); **2.1** (ADR-020, fase 31, `val/librerias.py`), **3.3** (ADR-021: `nuevo_mapa.py` no rehace mapas existentes). ADR-017..023 aceptadas.
-Pendiente que depende del usuario/motor: **1.2** línea base con el profiler (sin ella no se optimiza: 2.5), confirmar el alcance de la alfa (`Docs/14_ALCANCE_ALFA.md`, ADR-023).
+Pendiente que depende del usuario/motor: **1.2** línea base con el profiler (sin ella no se optimiza: 2.5), confirmar el alcance de la alfa (`Docs/historico/14_ALCANCE_ALFA.md`, ADR-023).
 Hecho también: **B2 = 3.1** `val/datos.py` (ids cruzados de items, armas, munición, accesorios, piezas, loot, contenedores, vendedores, enemigos, jefes, mapas, estados, sonidos, iconos y huecos; probado con datos rotos a propósito).
 Hecho: **B3 = 3.4** (fase 32) `DatosGame.Encuentros` + `ZonaTrigger.Encuentro`; sin chance ni jefe (los jefes ya van por `Mapas.<Id>.Jefes`). Sin probar en GDevelop.
 Hecho: **B4 = 3.2** `nuevo_item.py` / `nuevo_arma.py` (copian uno existente, no sobrescriben, rechazan erratas, guardan solo si `val/datos.py` pasa; opción `--loot`).
 Hecho: **B5 = 4.1** progresión (fase 33): mejoras permanentes (alijo, descuento, extracción rápida), desbloqueo de mapas y de ventas. Sin probar en GDevelop.
 Hecho: **B6 = 4.2** misiones (fase 34): 4 tipos de objetivo, máx. 3, consolidación al extraer, Encargado, HUD. Sin probar en GDevelop.
-**Etapa actual: integración (Docs/15).** **Siguientes bloques (orden):** B4 = 3.2 `nuevo_item.py`/`nuevo_arma.py` → (alcance alfa confirmado) B5 = 4.1 progresión mínima → B6 = 4.2 misiones mínimas → B7 = 4.3 fabricación mínima. Cada bloque: un PR, con objetivo, contratos, criterios, validaciones, riesgos y estado de pruebas.
+**Etapa actual: integración (Docs/historico/15).** **Siguientes bloques (orden):** B4 = 3.2 `nuevo_item.py`/`nuevo_arma.py` → (alcance alfa confirmado) B5 = 4.1 progresión mínima → B6 = 4.2 misiones mínimas → B7 = 4.3 fabricación mínima. Cada bloque: un PR, con objetivo, contratos, criterios, validaciones, riesgos y estado de pruebas.
 
 ## Roadmap por etapas
 
@@ -195,3 +195,5 @@ Depende de: Fase 3–4.
 ## 12-dic-2026: fases 11-16 hechas (ADR-016). Siguiente: fase 17 (rendimiento: pasar ForEach de Sis_Enemigos a JS; mina grande).
 
 ## 22-dic-2026: fase 131 hecha (cono de visión, mensajes, interiores, patrullas, Explorador, Unidad pesada, Santuario nuevo; `Docs/28`). Siguiente: probarla en GDevelop (`Docs/12`) y ajustar luz y número de enemigos.
+
+## 22-dic-2026: fase 132 hecha (mapas sin fin, base para varios jugadores, datos leídos una vez, taller con almacén, documentación ordenada; `Docs/29`). Siguiente, si el usuario lo aprueba: salas con versiones (`Docs/29` §2). Antes: probar en GDevelop (`Docs/12`).

@@ -25,7 +25,7 @@ Al entrar no se cambia de escena: lo de fuera se apaga y la cámara se queda fij
 1. Poner una `ZonaTrigger` que tape el suelo de la estructura (sin los muros).
 2. `Interior` = Id de `DatosGame.Interiores` (hoy `Sala`) y, si se quiere, `Nombre`.
 
-`Interiores.<Id> {Oscurece 0-1, Margen px, Duracion s, ZoomMin, ZoomMax}`. Si la sala no cabe ni con `ZoomMin`, la cámara sigue al jugador sin salirse de ella. Hoy son interiores las siete salas del Santuario y las cuatro zonas de botín. Límite: una zona es un rectángulo.
+`Interiores.<Id> {Oscurece 0-1, Margen px, Duracion s, ZoomMin, ZoomMax}`. Si la sala no cabe ni con `ZoomMin`, la cámara sigue al jugador sin salirse de ella. Hoy son interiores las seis salas del Santuario y las cuatro zonas de botín. Límite: una zona es un rectángulo.
 
 ## 4. Patrullas (`lsPatrullas`, `Sis_Enemigos`)
 Grupos que recorren rutas de `PuntoPatrulla` juntos: todos van al mismo punto, al paso del más lento, y salen al siguiente cuando han llegado. Si uno te descubre, avisa a los de su alrededor (`Config.IA.AvisaGrupo` px). Cuando cae un grupo, pasado un tiempo sale otro, siempre lejos de ti.
@@ -43,7 +43,7 @@ Grupos que recorren rutas de `PuntoPatrulla` juntos: todos van al mismo punto, a
 - **Lanzamisiles** (`Armas.Lanzamisiles`, munición `Municion_Cohete`): un misil lento de 60 de daño en 95 px. También en cajas ricas, muy raro. Tus explosiones no te hieren (`Explosiones.Misil.Jugador` = 0, igual que la granada); las de un enemigo sí, y a los suyos no.
 
 ## 6. Santuario
-Plano nuevo con su tema de tiles: sala de llegada, pasillo central y seis salas (Almacén, Taller, Enfermería, Armería, Laboratorio, Chatarrería). Al fondo, Exploración: el selector de mapas nuevo (`TV_MapaSelector`, 4 fotogramas), el Encargado y el umbral a los backrooms (`Umbral`, solo adorno). Las instalaciones de los módulos están en su sala. Una partida antigua empieza una vez en la entrada (`Perfil.Migraciones.SantuarioNuevo`).
+Plano nuevo con su tema de tiles: sala de llegada, pasillo central y cinco salas (Taller y almacén, juntos desde la fase 132; Enfermería, Armería, Laboratorio, Chatarrería). Al fondo, Exploración: el selector de mapas nuevo (`TV_MapaSelector`, 4 fotogramas), el Encargado y el umbral a los backrooms (`Umbral`, solo adorno). Las instalaciones de los módulos están en su sala. Una partida antigua empieza una vez en la entrada (`Perfil.Migraciones.SantuarioNuevo`).
 
 ## 7. Otros cambios
 - **Estamina:** en partida, correr (`Config.Combate.CosteCorrer`) y rodar (`Config.Jugador.Rodar.Coste`) gastan siempre, haya combate o no. En el Santuario, nada (`CosteCorrerFuera`, `CosteFuera`).

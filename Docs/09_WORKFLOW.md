@@ -2,21 +2,6 @@
 
 Objetivo: cada sesión rinde al máximo sin re-auditar ni repetir lo ya documentado.
 
-## Estado de la auditoría
-
-Auditoría vigente: `11_AUDITORIA_FASE0.md` (13-dic-2026, mismo hash que la fila de abajo: no se re-audita hasta que cambie).
-
-| Archivo | SHA-256 | Fecha auditoría |
-|---|---|---|
-| `Lost_Signal.json` | `1532fc2ace466bf20ca75c65d89ca5095b1fe4a78398cc6f5151808a3b0670a1` | 11-dic-2026 (Fase 0) |
-| `Lost_Signal_Extraction.json` | `8a26cdffa8ffe26d58fc93582d925f0c81a5cc914873d377bbe95f06b7d0eb50` | 22-dic-2026 (fases 129-130: niveles 2D con luz y sombras, puertas, cajas, Santuario iluminado; fuera 3D, Gasolinera y Mina) |
-
-Si el hash actual coincide, `Docs/01`–`Docs/03` describen el proyecto real. Si no coincide, audita **solo** lo que cambió (comparar con la copia en `Backups/` o con git) y actualiza la fila.
-
-Comprobar hash (en la carpeta del proyecto):
-- Linux/macOS/WSL: `sha256sum Lost_Signal.json`
-- PowerShell: `Get-FileHash Lost_Signal.json -Algorithm SHA256`
-
 ## Cómo empezar una sesión (plantilla de petición)
 
 ```
@@ -28,22 +13,15 @@ Entregable: <archivo/cambio concreto>.
 
 Claude debe:
 1. Leer `CLAUDE.md` y este archivo; luego solo los documentos relevantes.
-2. Comprobar el hash. No re-auditar si no cambió.
+2. No re-auditar el proyecto entero: los validadores dicen si algo está roto.
 3. Proponer el plan en pocas líneas solo si la tarea toca arquitectura; si es rutinaria y reversible, ejecutar.
-4. Hacer copia de seguridad antes de escribir el JSON (protocolo en `CLAUDE.md` §6).
+4. Hacer commit antes de escribir el JSON (protocolo en `CLAUDE.md` §6).
 5. Validar (CLAUDE.md §7) e indicar las pruebas manuales en GDevelop.
-6. Cerrar actualizando: roadmap (`08`), ADR (`07`) si hubo decisión, documentos afectados y el hash de arriba.
+6. Cerrar actualizando: roadmap (`08`), ADR (`07`) si hubo decisión, y documentos afectados.
 
 ## Qué documento leer según la tarea
 
-| Tarea | Leer |
-|---|---|
-| Cualquier cambio en el JSON | CLAUDE.md, 03 |
-| Estado real del proyecto (inventario, dependencias, problemas) | **11**, luego 10 |
-| Tocar un sistema concreto | 11 §2–§3, 10; (01/02/04 solo si se mira el juego original) |
-| Diseñar sistema nuevo | 05, 06, 07 |
-| Planificar | 08 (sección "Roadmap por etapas"), 07 (ADR-017…023 en propuesta) |
-| Persistencia | 01 §7, 06 §2.9–2.10, ADR-007 |
+Ver `README.md` de esta carpeta.
 
 ## Herramientas de auditoría (Fase 0)
 
