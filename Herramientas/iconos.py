@@ -54,6 +54,12 @@ F = {
  "tarjeta": [("r", (1, 4, 15, 12), "a"), ("r", (1, 6, 15, 7), "k"), ("r", (3, 9, 7, 10), "w")],
  "lata": [("r", (4, 3, 12, 14), "a"), ("e", (4, 1, 12, 5), "c"), ("r", (4, 7, 12, 11), "w")],
  "celda": [("r", (4, 2, 12, 14), "b"), ("r", (6, 4, 10, 12), "a"), ("r", (4, 1, 12, 3), "c"), ("r", (4, 13, 12, 15), "c")],
+ "radar": [("e", (1, 1, 15, 15), "b"), ("e", (3, 3, 13, 13), "k", "a", 1), ("p", (8, 8, 12, 4, 13, 8), "a"), ("e", (5, 9, 7, 11), "w")],
+ "flecha": [("r", (3, 2, 13, 14), "b"), ("p", (8, 3, 12, 9, 9, 9, 9, 13, 7, 13, 7, 9, 4, 9), "a")],
+ "jeringa": [("r", (6, 4, 10, 12), "a"), ("r", (5, 2, 11, 4), "b"), ("l", (8, 12, 8, 15), "w"), ("r", (7, 5, 9, 8), "w")],
+ "suela": [("p", (3, 3, 6, 1, 9, 3, 9, 7, 8, 10, 8, 14, 4, 14, 4, 9), "a"), ("l", (4, 5, 8, 5), "b"), ("l", (5, 12, 8, 12), "b"), ("p", (11, 4, 14, 3, 14, 13, 11, 13), "c")],
+ "guante": [("r", (4, 7, 12, 14), "a"), ("r", (4, 2, 5, 8), "a"), ("r", (7, 1, 8, 8), "a"), ("r", (10, 2, 11, 8), "a"), ("l", (13, 7, 12, 10), "a", 2), ("r", (4, 13, 12, 15), "b")],
+ "casco": [("e", (2, 2, 14, 14), "a"), ("r", (2, 9, 14, 14), "a"), ("r", (4, 6, 12, 10), "k"), ("r", (5, 7, 8, 8), "c")],
  "estrella": [("p", (8, 1, 10, 6, 15, 6, 11, 9, 13, 14, 8, 11, 3, 14, 5, 9, 1, 6, 6, 6), "a")],
 }
 TIPO = {"arma": ("tubo", "#8a9a80"), "municion": ("balas", "#d8b060"), "reparacion": ("cruz", "#4f9e62"), "arrojadizo": ("granada", "#8a7040"), "pieza": ("chapa", "#5f86ad"), "complemento": ("engranaje", "#b08a58"),
@@ -71,6 +77,8 @@ DIBUJO = {
  "FiltroSellante": ("rollo", "#5fa890"), "DisipadorImpacto": ("celda", "#c07848"), "NucleoLigero": ("nucleo", "#60c8e8"), "BobinaRecarga": ("cable", "#d09a40"), "PlacaCeramica": ("chapa", "#e0d0b0"),
  "Compensador": ("freno", "#7a7f88"), "Silenciador": ("tubo", "#45484f"), "CanonLargo": ("tubo", "#8f949c"), "MiraHolo": ("mira", "#58788f"), "MiraLarga": ("mira", "#4a5a48"), "CargadorAmpliado": ("cargador", "#707680"), "CargadorRapido": ("cargador", "#c08a40"), "CargadorTambor": ("tambor", "#707680"), "CulataTactica": ("culata", "#5a5f58"), "CulataPesada": ("culata", "#7f5f40"),
  "NucleoPulso": ("nucleo", "#5a9cf0"), "NucleoExplosivo": ("nucleo", "#f07038"), "NucleoAutomatico": ("nucleo", "#e8c840"), "NucleoPerforante": ("nucleo", "#a868e0"), "NucleoCritico": ("nucleo", "#e84858"),
+ "RadarPulso": ("radar", "#ff5a4a"), "LocalizadorSalidas": ("flecha", "#78ffa0"), "DetectorRecursos": ("radar", "#ffc850"), "InyectorEmergencia": ("jeringa", "#e05a50"), "SuelasGoma": ("suela", "#5a6470"), "Condensador": ("pila", "#8a70e0"),
+ "GuanteSaqueo": ("guante", "#b08a50"), "Decodificador": ("radio", "#6070c8"), "VisorTactico": ("mira", "#4aa0b0"), "CascoSellado": ("casco", "#5f86ad"), "BrazosAsalto": ("brazo", "#c86a48"), "PiernasCarrera": ("pierna", "#50b0d8"), "PiernasBlindadas": ("pierna", "#7a8a9c"), "ChalecoCarga": ("chaleco", "#9a8050"),
  "Granada": ("granada", "#6f7f4a"), "GranadaPulso": ("granada", "#4a7fc8"), "MochilaPequena": ("mochila", "#9a8058"), "MochilaMediana": ("mochila", "#6f7f4a"), "MochilaGrande": ("mochila", "#54606c"),
 }
 def rgb(h, k=1.0): return tuple(max(0, min(255, int(int(h[i:i + 2], 16) * k))) for i in (1, 3, 5)) + (255,)

@@ -639,6 +639,36 @@ for k in TL:
 for k, d in I.items():
     fuentes = any(e.get("ItemId") == k for t in TL.values() for e in t.get("Entradas", [])) or any(e.get("ItemId") == k for v in D.get("Vendedores", {}).values() for e in v.get("Vende") or []) or any(r.get('Resultado') == k for r in D.get('Recetas', {}).values()) or k in kb.values()
     if not fuentes and not any(e.get("ItemId") == k for m in D.get("Misiones", {}).values() for e in (m.get("Eventos") or []) + ((m.get("Recompensa") or {}).get("Items") or [])) and not (d.get("Tipo") == "mejora" and MODS): avisos.append(f"Items.{k}: no sale en loot ni tiendas (no se puede conseguir)")
+# Equipo con efecto propio (fase 163, ADR-097): atributos, sensores, rescate, abrir sin llave y conjuntos de enemigos
+_BA = D["Config"]["Jugador"]["Base"]; _SE = D["Config"]["Sensores"]
+for k, t in _SE["Tipos"].items():
+    if t["Forma"] not in ("circulo", "cuadro", "rombo"): err(f"Config.Sensores.Tipos.{k}.Forma: circulo, cuadro o rombo")
+    for o in t["Objetos"]:
+        if o != "*Enemigos" and not any(x["name"] == o for x in p["objects"]): err(f"Config.Sensores.Tipos.{k}: no existe el objeto {o}")
+    for i in t["Items"]:
+        if i not in TIPOS: err(f"Config.Sensores.Tipos.{k}.Items: tipo '{i}' desconocido")
+for k, d in D["Items"].items():
+    for a, o in ((d.get("Mod") or {}).get("Stat") or {}).items():
+        if a not in _BA or not set(o) or set(o) - {"Suma", "Mult"}: err(f"Items.{k}.Mod.Stat.{a}: un atributo de Config.Jugador.Base con Suma y/o Mult")
+    q = [c for c in ("Sensor", "Rescate", "AbreLlaves") if c in d]
+    if q and d["Tipo"] not in ("pieza", "complemento", "mochila"): err(f"Items.{k}: {q} solo vale en algo que se lleva puesto")
+    if "Sensor" in d:
+        z = d["Sensor"]
+        if not (z.get("Cada", 0) > 0 and 0 < z.get("Muestra", 0) <= z["Cada"]): err(f"Items.{k}.Sensor: Cada > 0 y Muestra entre 0 y Cada")
+        for b in z["Busca"]:
+            if b not in _SE["Tipos"]: err(f"Items.{k}.Sensor.Busca: '{b}' no esta en Config.Sensores.Tipos")
+    if "Rescate" in d and not (d.get("DurabilidadMax", 0) > 0 and 0 < d["Rescate"]["Umbral"] < 1): err(f"Items.{k}.Rescate: necesita DurabilidadMax (al usarse queda a 0) y Umbral entre 0 y 1")
+    for i in (d.get("AbreLlaves") or {}).get("Coste", {}):
+        if i not in D["Items"]: err(f"Items.{k}.AbreLlaves.Coste: no existe {i}")
+for k, c in D["Conjuntos"].items():
+    for h, i in c.items():
+        d = D["Items"].get(i)
+        if not d: err(f"Conjuntos.{k}.{h}: no existe {i}")
+        elif d["Tipo"] == "pieza" and d.get("Parte") != h: err(f"Conjuntos.{k}.{h}: {i} va en {d.get('Parte')}")
+for k, e in D["Enemigos"].items():
+    for q in e.get("Conjuntos") or []:
+        if q["Conjunto"] and q["Conjunto"] not in D["Conjuntos"]: err(f"Enemigos.{k}.Conjuntos: no existe {q['Conjunto']}")
+
 # Maquinas de los modulos (fase 154): cada modulo tiene la suya colocada en el Santuario, un dibujo por nivel (en la maquina y en la ficha) y texto para sus atributos
 _an = {o["name"]: {a["name"] for a in o.get("animations", [])} for o in p["objects"]}
 _pu = [next((v["value"] for v in i["initialVariables"] if v["name"] == "Modulo"), "") for i in next(l for l in p["layouts"] if l["name"] == "Santuario")["instances"] if i["name"] == "Instalacion"]
