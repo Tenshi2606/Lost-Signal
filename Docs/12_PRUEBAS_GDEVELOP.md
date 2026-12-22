@@ -20,6 +20,22 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fases 133-136: visión, puntería, enemigos y salas (`Docs/30`, `29` §2)
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Andar alrededor de una columna y de un árbol (Nivel 0). | Detrás: se vuelve transparente y te ves. Delante: quedas por encima. Sin saltos ni parpadeo. La base choca. |
+| 2 | Acercarse a una zona de botín (Oficinas, Enfermería). | Tiene techo; al llegar a la puerta desaparece y se ve lo de dentro. |
+| 3 | Que un enemigo te ataque y ponerte tras un muro, una columna o un techo. | Se ve su silueta amarilla, también a oscuras. Al verlo o al dejar de atacarte, vuelve a su aspecto normal. |
+| 4 | Disparar a una pared sin apuntar, luego con clic derecho mantenido, y luego andando. | Sin apuntar se abre; apuntando va casi recto; andando empeora. La retícula lo enseña. |
+| 5 | Apuntar y a la vez correr, rodar, recargar y abrir el inventario. | No corres mientras apuntas; las demás cortan el apuntado. |
+| 6 | Móvil o táctil: arrastrar FUEGO, tocarlo, y el botón MIRA. | Arrastrar apunta a mano y con precisión; tocar dispara como antes; MIRA se queda puesto. No se pisa con otros botones. |
+| 7 | Andar y correr un rato. | ¿Se siente bien? Números en `Config.Jugador.Base`. |
+| 8 | Alejarte de un Skorn hasta que vuelva a su sitio y seguirlo de cerca por la espalda. | Se gira y te ataca. |
+| 9 | Huir de cada enemigo andando y corriendo. | Hay que alejarse bastante para que te deje. |
+| 10 | Pelear con un robot Guardia o Asalto y quedarte unos segundos tras una cobertura. | Aviso, círculo en el suelo y granada donde estabas; da tiempo a salir. Nunca varias a la vez. |
+| 11 | Empezar varias expediciones al Nivel 0 y mirar las salas; ir y volver por el portal. | Cambian de una expedición a otra; dentro de la misma siguen igual. Enemigos y balas respetan los muebles nuevos. |
+| 12 | Mirar los FPS en el Nivel 1. | Como antes. |
+
 ## Fase 132: mapas sin fin y taller con almacén (`Docs/29`)
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|

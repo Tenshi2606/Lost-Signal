@@ -432,3 +432,23 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión:** el objeto `Player` es siempre el de esta pantalla; un jugador remoto será **otro objeto** (`JugadorRemoto`) con las mismas variables. Los más de cien usos de `Player` en eventos, cámara, HUD e inventario siguen siendo correctos sin tocarlos. Las reglas que valen para cualquiera preguntan a `lsJugador`: a quién ve y ataca cada enemigo, dónde nacen las patrullas, qué zona se dispara, si una puerta puede cerrarse.
 - **Descartado:** varias instancias de `Player` (cada evento que lo nombra actuaría sobre todos a la vez).
 - **Estado:** implementada la parte de reglas; no hay red. Lo que falta: `Docs/29` §3.
+
+## ADR-070 — Un enemigo que vuelve a su sitio no está sordo (pedida por el usuario, 22-dic-2026)
+- **Contexto:** al volver ignoraba al jugador a propósito, para que no se quedara enganchado en el borde de su `Correa`. Resultado: daba la espalda con el jugador pegado.
+- **Decisión:** quien ya no está en guardia nota al jugador en todas direcciones a `Config.IA.Reengancha` px, y la `Correa` solo lo retira si no lo ve y no está herido. Las granadas usan `lsExplosivos` (las mismas del jugador) y solo salen contra alguien a cubierto.
+- **Estado:** implementada (fase 133). Comprobada en el laboratorio sin motor; sin probar en GDevelop.
+
+## ADR-071 — Precisión al apuntar con el `Spread` que ya había (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `Stats.Spread` pasa a ser el error sin apuntar también en las armas de un tiro (en ellas no hacía nada), y así los accesorios que lo bajan sirven. `Config.Punteria` dice cuánto queda al apuntar, moverse o disparar seguido.
+- **Descartado:** un dato de precisión nuevo por arma (dos números para lo mismo).
+- **Estado:** implementada (fase 134). Sin probar en GDevelop ni en un móvil.
+
+## ADR-072 — Lo que tapa la vista sale de los tiles: `lsVision` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** la parte alta de una columna o un árbol es un sprite que el juego pone sobre su tile, solo para los que se ven en pantalla, y que se reutiliza. Un solo bloque decide transparencia, orden y siluetas. La silueta es un efecto del propio enemigo, que pasa a la capa `Avisos`.
+- **Descartado:** dibujar lo alto en otro tilemap (no se puede hacer transparente una sola columna, y cambiar su opacidad lo reconstruye entero); un objeto por árbol colocado a mano (hay que repetirlo en cada nivel y se desencaja del tile).
+- **Límite:** el orden es por objeto, no por la Y de cada uno: con alguien delante y alguien detrás a la vez, se ven los dos.
+- **Estado:** implementada (fase 135). Sin probar en GDevelop.
+
+## ADR-073 — Salas con versiones elegidas por semilla (aprobada por el usuario, 22-dic-2026)
+- **Decisión:** `lsNivel` escribe en los tilemaps la versión de cada sala antes de poner sombras, luces y copias del mapa sin fin. La elección sale de la semilla de la expedición, el nivel y el sitio de la sala; no se guarda nada más.
+- **Estado:** implementada (fase 136); el cambio durante la partida queda fuera. Sin probar en GDevelop.

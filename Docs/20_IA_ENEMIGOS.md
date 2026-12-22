@@ -13,7 +13,7 @@ Estado: **implementado en las fases 97 y 98 (22-dic-2026), ADR-038 aceptada. Sin
 ```
 guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──te ve── busca ──Olvido s──▶ vuelve ──▶ guardia
    └──oye / le avisan──▶ investiga ──no hay nadie, Olvido s────────────────────────▲
- (un golpe pasa a persigue desde cualquiera; Correa o Perder pasan a vuelve)
+ (un golpe, o tenerte a menos de Config.IA.Reengancha fuera de guardia, pasa a persigue; Perder pasa a vuelve; Correa solo si no te ve y no está herido; fase 133, Docs/30 §4)
 ```
 
 | Quiero… | Dónde |

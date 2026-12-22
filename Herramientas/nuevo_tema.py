@@ -90,8 +90,8 @@ def crear(carpeta, nombre, col):
         im = suelo(c, i, rnd) if i < 8 else techo(m, rnd) if i == 8 else cara(m, col.get("Papel"), rnd, i - 9) if i < 12 else bulto(m, i - 12, rnd) if i < 16 else deco(i - 16, rnd)
         at.paste(im, (i % COLS * T, i // COLS * T))
     n = "Nivel_%s_Tiles.png" % nombre; f = os.path.join(carpeta, "assets", "mundo", n)
-    if not os.path.exists(f): at.save(f)
     c = os.path.join(carpeta, "assets", "mundo", "altos", "Columna_%s.png" % nombre); os.makedirs(os.path.dirname(c), exist_ok=True)
+    if not os.path.exists(f): at.save(f)
     if not os.path.exists(c): columna(Image.open(f).convert("RGBA")).save(c)
     return n
 def recurso(p, archivo):

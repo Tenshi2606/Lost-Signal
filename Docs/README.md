@@ -25,6 +25,7 @@ Empieza por `CLAUDE.md` (reglas) y luego solo lo que toque la tarea.
 | Niveles, tiles, luz, botín por zona | `26_NIVELES.md` |
 | Puertas | `27_PUERTAS.md` |
 | Cono, mensajes, interiores, patrullas, Santuario | `28_INTERIORES_MENSAJES_Y_PATRULLAS.md` |
+| Transparencias, techos, silueta, puntería, granadas de robots | `30_VISION_PUNTERIA_Y_ENEMIGOS.md` |
 | Mapas sin fin, salas que cambian, multijugador | `29_MAPAS_SIN_FIN_Y_MULTIJUGADOR.md` |
 
 `historico/`: auditorías, planes y propuestas ya hechos o superados. Dentro de ellos, los nombres de otros documentos se refieren a cómo estaban entonces.

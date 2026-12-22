@@ -9,7 +9,7 @@ Un tema (el aspecto de un nivel) = **una imagen de 8 × 4 tiles de 32 px**, siem
 |---|---|---|
 | Suelos (Z 0) | 0-7 | 0-3 normal, 4-5 zona de botín 1, 6-7 zona de botín 2 |
 | Decoraciones (Z 1) | 16-31 | 16-17 lámpara, 18 luz de emergencia, 19 luz de salida, 20-27 detalles, 28 sombra al pie del muro, 29-31 libres |
-| Colisiones (Z 3) | 8-15 | 8 muro visto desde arriba, 9 cara del muro, 10-11 cara con detalle, 12 columna, 13 murete, 14 bloque, 15 libre |
+| Colisiones (Z 3) | 8-15 | 8 muro visto desde arriba, 9 cara del muro, 10-11 cara con detalle, 12 columna, 13 murete, 14 bloque, 15 árbol (maceta y tronco). Lo alto de 12 y 15 lo pone `lsVision` (`Docs/30` §1) |
 
 La altura se lee porque el tile de más abajo de cada muro es su **cara** (9-11) y lleva sombra debajo (28). No hay transparencias ni nada que cambie en marcha. La imagen (`assets/mundo/Nivel_<Tema>_Tiles.png`) es **provisional**: se pinta encima con el mismo tamaño.
 

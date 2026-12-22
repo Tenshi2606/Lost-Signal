@@ -245,6 +245,12 @@ for g, vs in D.get("VersionesSala", {}).items():
     if len({(len(x["Plano"]), len(x["Plano"][0])) for x in vs.values()}) != 1: err(f"VersionesSala.{g}: todas sus versiones miden lo mismo")
 _VS = D["Config"].get("Vision", {})
 if not (_VS.get("Rapidez", 0) > 0 and 0 <= _VS.get("Opacidad", -1) <= 255 and _VS.get("CercaTecho", -1) >= 0 and _VS.get("Silueta", {}).get("Alcance", -1) >= 0 and _VS["Silueta"].get("Cada", 0) > 0): err("Config.Vision: Rapidez > 0, Opacidad 0-255, CercaTecho >= 0, Silueta.Alcance >= 0 y Silueta.Cada > 0")
+# Punteria (ADR-071) y granadas de enemigos (ADR-070)
+_PU = D["Config"].get("Punteria", {})
+if any(not isinstance(_PU.get(c), (int, float)) for c in ("Agrupa", "Apuntado", "Calor", "CalorBaja", "CalorMax", "Moverse", "Perdigones", "Soltar", "Tiempo", "Velocidad")) or min(_PU["Tiempo"], _PU["Soltar"], _PU["Velocidad"]) <= 0: err("Config.Punteria: falta un numero, o Tiempo, Soltar o Velocidad no son > 0")
+for k, e in EN.items():
+    g = (e.get("Combate") or {}).get("Granada")
+    if g and (I.get(g.get("ItemId"), {}).get("Tipo") != "arrojadizo" or g.get("Explosion") not in D["Explosiones"] or min(g.get("Cantidad", 0), g.get("Cada", 0), g.get("Oculto", 0)) <= 0): err(f"Enemigos.{k}.Combate.Granada: ItemId arrojadizo, Explosion de Explosiones, Cantidad, Cada y Oculto > 0")
 # Capas de las escenas jugables: base, Lighting (oscurece solo el mundo) y Avisos (barras y lupas, sin oscurecer). Cada tipo de cosa va siempre en su orden Z
 ORDENZ = {"Suelos": 0, "Decoraciones": 1, "Portal": 2, "PuntoExtraccion": 2, "Colisiones": 3, "Contenedor": 4, "Puerta": 4}
 for l in p["layouts"]:

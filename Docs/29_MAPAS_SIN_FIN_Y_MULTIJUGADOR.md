@@ -1,4 +1,4 @@
-# 29 — Mapas sin fin, salas que cambian y base para varios jugadores (fase 132, 22-dic-2026)
+# 29 — Mapas sin fin, salas que cambian y base para varios jugadores (fases 132 y 136, 22-dic-2026)
 
 Pedido por el usuario. Decisiones en `07` (ADR-067 a 069); pruebas en `12`. **Nada probado en GDevelop**: solo simulación.
 
@@ -12,16 +12,16 @@ El plano se cierra sobre sí mismo: quien sale por la derecha entra por la izqui
 
 Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se lee con `lsBucle.cerca(scene, x, y, rx, ry)` (su copia más cercana a `rx, ry`). Si guardas posiciones de un objeto, ponle `obj.lsMover(dx, dy)`.
 
-## 2. Salas que cambian: se puede, y esta es la mejor forma (propuesta, sin hacer)
-**Esqueleto fijo y salas con versiones.** Lo que orienta al jugador no cambia nunca (entradas, salidas, portales, zonas de botín y los pasos entre celdas). Lo de dentro de algunas salas tiene 3 o 4 versiones: otras columnas, otros muebles, otra luz, un muro de más, una puerta que ya no está.
+## 2. Salas que cambian (fase 136, ADR-073)
+**Esqueleto fijo y salas con versiones** (aprobado por el usuario). Lo que orienta no cambia nunca: entradas, salidas, portales, zonas de botín y pasos entre celdas. Lo de dentro de 26 celdas del Nivel 0 y 30 del Nivel 1 se elige al empezar cada expedición: columnas, cubículos, bloques, barricada, jardín con árboles, libre u oscura.
 
-1. **Al empezar la expedición**, un número (semilla) elige la versión de cada sala. Cada partida es distinta y, con la misma semilla, igual: sirve para guardar, para repetir un fallo y para que en red todos vean lo mismo.
-2. **Durante la partida**, cuando una sala queda a media vuelta (en el mismo momento en que `lsBucle` la recoloca), puede pasar a otra versión. Sales, das la vuelta, y el sitio de antes ya no es igual. Con un porcentaje bajo y solo a partir de cierto tiempo, para que dé miedo y no confusión.
+- **Semilla:** `Expedicion.Semilla` sale al azar al empezar. Misma semilla = mismas salas, así que al ir y volver por un portal todo sigue igual, y en red todos verían lo mismo.
+- **Versión nueva:** `DatosGame.VersionesSala.<Grupo>.<Version>` {Peso, Luz (0 = quita sus lámparas), Plano}. El `Plano` son 7 filas de 7 letras: `.` libre, `C` columna, `M` murete, `B` bloque, `A` árbol, `L` lámpara. Las letras están en `Config.Salas.Leyenda` {Letra: {Colisiones y/o Decoraciones: tile}}; se pueden añadir más.
+- **Sala nueva:** una `ZonaTrigger` que tape justo el suelo de la sala (en múltiplos de 32), con `Sala` = grupo. El `Plano` mide lo mismo que la zona. En el generador, `SALAS_CAMBIAN: (cuántas, grupo)`.
+- **Comprobado por `val/mapa.py`:** cada versión en cada sala deja libres sus pasos, no encierra suelo y no tapa cajas, enemigos, entradas ni rutas. Truco: deja libres el centro, las esquinas y los bordes.
+- En el editor se ve lo que hay pintado en el nivel; la versión se escribe encima al jugar.
 
-**Qué haría falta**
-- Datos: `DatosGame.Mapas.<Id>.Salas` (dónde está cada una y qué versiones admite) y `DatosGame.VersionesSala.<Id>` (sus tiles, cajas y luces). Una versión nueva sería un dato, como todo lo demás.
-- Los huecos de paso de una sala son los mismos en todas sus versiones: así nadie se queda encerrado y las rutas de las patrullas siguen valiendo. El validador probaría cada versión.
-- Al cambiar: escribir los tiles (GDevelop deja cambiar tiles en marcha; comprobado en su código, 5.7.290), rehacer las sombras de esa sala y avisar a la navegación. No cambia una sala con un enemigo, un cuerpo u objetos del suelo dentro, ni una con una caja ya abierta.
+**Sin hacer:** que una sala cambie *durante* la partida, al dar la vuelta al mapa. Habría que rehacer sus sombras y no tocar salas con enemigos, cuerpos u objetos dentro.
 
 **Otras formas, y por qué no**
 | Forma | Problema |
@@ -29,8 +29,6 @@ Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se le
 | Varias escenas enteras por nivel (versión A, B, C) | Hay que dibujar y mantener cada nivel tres veces; dentro de una partida no cambia nada. |
 | Todo al azar en cada partida | No se puede retocar a mano en GDevelop, y cuesta más que el nivel tenga sentido y equilibrio. |
 | Trozos infinitos generados al andar | No hay sitio al que volver: se pierden la extracción, los portales y lo que dejaste atrás. |
-
-Orden sugerido: primero la elección al empezar (lo más barato, y ya se nota en cada partida); después, el cambio al dar la vuelta.
 
 ## 3. Multijugador: qué está listo y qué falta
 No hay red. Esto es lo que se ha mirado para que añadirla no obligue a rehacer el juego.

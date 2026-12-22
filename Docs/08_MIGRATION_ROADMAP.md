@@ -197,3 +197,5 @@ Depende de: Fase 3–4.
 ## 22-dic-2026: fase 131 hecha (cono de visión, mensajes, interiores, patrullas, Explorador, Unidad pesada, Santuario nuevo; `Docs/28`). Siguiente: probarla en GDevelop (`Docs/12`) y ajustar luz y número de enemigos.
 
 ## 22-dic-2026: fase 132 hecha (mapas sin fin, base para varios jugadores, datos leídos una vez, taller con almacén, documentación ordenada; `Docs/29`). Siguiente, si el usuario lo aprueba: salas con versiones (`Docs/29` §2). Antes: probar en GDevelop (`Docs/12`).
+
+## 22-dic-2026: fases 133-136 hechas (enemigos que no dan la espalda y granadas, apuntar con precisión, velocidad base, lo que tapa la vista, silueta y salas con versiones; `Docs/30` y `29` §2). Siguiente: probarlas en GDevelop (`Docs/12`) y ajustar números. Si gusta: salas que cambien también durante la partida.
