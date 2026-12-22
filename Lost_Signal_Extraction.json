@@ -1351,6 +1351,69 @@
         "name": "assets/PuntoAparicion.png",
         "smoothed": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/iconos/Pistola.png",
+        "kind": "image",
+        "name": "assets/iconos/Pistola.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Rifle.png",
+        "kind": "image",
+        "name": "assets/iconos/Rifle.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Escopeta.png",
+        "kind": "image",
+        "name": "assets/iconos/Escopeta.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/SB24.png",
+        "kind": "image",
+        "name": "assets/iconos/SB24.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/SK9.png",
+        "kind": "image",
+        "name": "assets/iconos/SK9.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/SKD9.png",
+        "kind": "image",
+        "name": "assets/iconos/SKD9.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/LlaveOro.png",
+        "kind": "image",
+        "name": "assets/iconos/LlaveOro.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/LlavePlata.png",
+        "kind": "image",
+        "name": "assets/iconos/LlavePlata.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Tarjeta.png",
+        "kind": "image",
+        "name": "assets/iconos/Tarjeta.png",
+        "smoothed": false,
+        "userAdded": false
       }
     ]
   },
@@ -9204,7 +9267,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": false,
-                  "image": "Gun2.png",
+                  "image": "assets/iconos/Pistola.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -9233,7 +9296,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": false,
-                  "image": "Rifle.png",
+                  "image": "assets/iconos/Rifle.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -9262,7 +9325,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": false,
-                  "image": "Escopeta2.png",
+                  "image": "assets/iconos/Escopeta.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -9291,7 +9354,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": false,
-                  "image": "Uzi.png",
+                  "image": "assets/iconos/SB24.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -9320,7 +9383,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": false,
-                  "image": "Sks.png",
+                  "image": "assets/iconos/SK9.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -9349,7 +9412,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": false,
-                  "image": "Svd.png",
+                  "image": "assets/iconos/SKD9.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -9378,7 +9441,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": false,
-                  "image": "263 sin título_20260222011452.png",
+                  "image": "assets/iconos/LlaveOro.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -9407,7 +9470,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": false,
-                  "image": "263 sin título_20260222011448.png",
+                  "image": "assets/iconos/LlavePlata.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -9436,7 +9499,7 @@
               "sprites": [
                 {
                   "hasCustomCollisionMask": false,
-                  "image": "263 sin título_20260222011440.png",
+                  "image": "assets/iconos/Tarjeta.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -19846,7 +19909,7 @@
                   "name": "Celda",
                   "persistentUuid": "1658278d-0f52-4a1b-b836-df705f5771df",
                   "type": "number",
-                  "value": 40
+                  "value": 36
                 },
                 {
                   "folded": true,
@@ -22261,6 +22324,103 @@
                       "value": 320
                     }
                   ]
+                },
+                {
+                  "name": "Casilla",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Fondo",
+                      "type": "string",
+                      "value": "30;30;36",
+                      "persistentUuid": "cea4429e-9f59-476c-853d-20d444a4b9f4"
+                    },
+                    {
+                      "name": "Linea",
+                      "type": "string",
+                      "value": "84;86;104",
+                      "persistentUuid": "3b73254f-3a44-4822-8b36-52683e7c129d"
+                    },
+                    {
+                      "name": "Grosor",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "12fe7cc7-3cf9-4f2b-93a4-d650845560c1"
+                    }
+                  ],
+                  "persistentUuid": "f25c72ac-f1fd-49ad-bf60-dc362501d511"
+                },
+                {
+                  "name": "Comparar",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 360,
+                      "persistentUuid": "89b93589-c156-4ba8-b102-31d354321e1f"
+                    },
+                    {
+                      "name": "Fila",
+                      "type": "number",
+                      "value": 18,
+                      "persistentUuid": "ec0fd1d7-a0c8-4a7e-b606-3bb589afbb2d"
+                    },
+                    {
+                      "name": "Mejor",
+                      "type": "string",
+                      "value": "90;220;110",
+                      "persistentUuid": "f01eb154-ca6a-4d19-bbfb-b77faffd35d8"
+                    },
+                    {
+                      "name": "Peor",
+                      "type": "string",
+                      "value": "240;90;80",
+                      "persistentUuid": "c073ac4f-0cdd-450d-a029-343f3249df9d"
+                    },
+                    {
+                      "name": "Igual",
+                      "type": "string",
+                      "value": "170;170;178",
+                      "persistentUuid": "46b05259-a035-4fb5-be1b-9640de504c90"
+                    },
+                    {
+                      "name": "MenosEsMejor",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Cadencia",
+                          "persistentUuid": "fe97143a-4deb-4a22-ba96-2bdca1f00e48"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Peso",
+                          "persistentUuid": "ec835b42-0733-4ae6-af3a-3e3d06ac1da2"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Ruido",
+                          "persistentUuid": "3d1d3c95-c094-444a-aef7-cb85815e6c5b"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Spread",
+                          "persistentUuid": "65e8acc5-c468-4f82-b99f-0c6d533fca0f"
+                        },
+                        {
+                          "type": "string",
+                          "value": "TiempoRecarga",
+                          "persistentUuid": "146ee228-5797-49a0-a290-3f76dedfbfd8"
+                        }
+                      ],
+                      "persistentUuid": "6699ab27-705e-4ce5-8713-a4b5ed7407ca"
+                    }
+                  ],
+                  "persistentUuid": "8c80d0d2-afa3-4924-a23d-7f0216fe85e4"
                 }
               ]
             },
@@ -29314,6 +29474,12 @@
                               "type": "string",
                               "value": "Storage sorted: {n} items moved to their section",
                               "persistentUuid": "e5f9dcac-82ce-4fa8-9ff3-642240a9c94d"
+                            },
+                            {
+                              "name": "Nuevo",
+                              "type": "string",
+                              "value": "NEW",
+                              "persistentUuid": "512d6510-65e9-4602-8cf6-fabbb940eade"
                             }
                           ]
                         },
@@ -32896,12 +33062,6 @@
                   "value": ""
                 },
                 {
-                  "name": "Corto",
-                  "persistentUuid": "b02678e0-3b69-4e24-8ce3-4da387718eae",
-                  "type": "string",
-                  "value": "Comp."
-                },
-                {
                   "name": "Descripcion",
                   "persistentUuid": "32528903-d6b5-4a81-a825-960ab08c3596",
                   "type": "string",
@@ -32976,6 +33136,12 @@
                   "persistentUuid": "26afeaaa-0f7b-413f-8232-a56513434f0c",
                   "type": "number",
                   "value": 90
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Freno",
+                  "persistentUuid": "bd373c87-23be-481a-8295-863aeb0087c8"
                 }
               ]
             },
@@ -36295,13 +36461,13 @@
                       "name": "Alto",
                       "persistentUuid": "f76199cb-b7af-44b6-b64d-85729f51d857",
                       "type": "number",
-                      "value": 2
+                      "value": 1.5
                     },
                     {
                       "name": "Ancho",
                       "persistentUuid": "c9bb5665-e77b-4b81-84e2-b684463bb6d5",
                       "type": "number",
-                      "value": 2
+                      "value": 1.5
                     },
                     {
                       "name": "Etiqueta",
@@ -36353,13 +36519,13 @@
                       "name": "Alto",
                       "persistentUuid": "a4a3e0c4-7be9-48b3-998b-3f0088f96232",
                       "type": "number",
-                      "value": 2
+                      "value": 1.5
                     },
                     {
                       "name": "Ancho",
                       "persistentUuid": "6da2d32b-3c02-458e-9ee3-eca7fc7fbb3d",
                       "type": "number",
-                      "value": 2
+                      "value": 1.5
                     },
                     {
                       "name": "Etiqueta",
@@ -36411,13 +36577,13 @@
                       "name": "Alto",
                       "persistentUuid": "7eb890d4-1401-4432-9fef-22bb9a969c31",
                       "type": "number",
-                      "value": 2
+                      "value": 1.5
                     },
                     {
                       "name": "Ancho",
                       "persistentUuid": "bbbc92a5-e9e7-463e-827f-42b0f287d72d",
                       "type": "number",
-                      "value": 2
+                      "value": 1.5
                     },
                     {
                       "name": "Etiqueta",
@@ -46230,6 +46396,12 @@
                   "type": "string",
                   "value": "Almacen ordenado: {n} objetos llevados a su seccion",
                   "persistentUuid": "c1cee8e2-5193-4459-b6a9-4a1f6e71cab4"
+                },
+                {
+                  "name": "Nuevo",
+                  "type": "string",
+                  "value": "NUEVO",
+                  "persistentUuid": "f83752af-d4f5-4f25-b0f8-82fd96f48944"
                 }
               ]
             },
@@ -70798,8 +70970,8 @@
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!L || !player) return;",
                 "  const g = game.getVariables(), pv = player.getVariables();",
-                "  if (!game.lsRobot || game.lsRobot.version !== 8) game.lsRobot = {",
-                "    version: 8,",
+                "  if (!game.lsRobot || game.lsRobot.version !== 9) game.lsRobot = {",
+                "    version: 9,",
                 "    cfg: function () { return g.get(\"DatosGame\").getChild(\"Supervivencia\").toJSObject(); },",
                 "    // Modificadores de un objeto de equipo (Tipo \"pieza\" o \"complemento\"): DatosGame.Items.<Id>.Mod =",
                 "    //   { Integridad (+), Proteccion (+, 0-1), Velocidad (x), Resist { Estado: 0-1 }, Arma { Mult { Stat: x }, Suma { Stat: + } } }.",
@@ -70849,33 +71021,40 @@
                 "      Object.keys(m.Arma.Suma || {}).forEach(function (s) { l.push(T.Arma + \" \" + s + \" \" + (m.Arma.Suma[s] > 0 ? \"+\" : \"\") + n(m.Arma.Suma[s])); });",
                 "      return l;",
                 "    },",
-                "    // Compara 'e' con lo equipado en un hueco compatible (nada si 'e' ya va puesto o no hay con que). Piezas y complementos: integridad, proteccion,",
-                "    // velocidad, carga y resistencias; mochila: ademas capacidad; arma (fase 89): los stats de Textos.Inventario.StatsArma como \"actual -> nuevo\".",
+                "    // Compara 'e' con lo equipado en un hueco compatible; null si 'e' ya va puesto o no hay con que. -> { con (instancia equipada), filas [{ t, a, b, d, s }] }",
+                "    // t = stat, a = equipado, b = nuevo, d = diferencia (textos); s = 1 mejora, -1 empeora, 0 igual (Config.UI.Comparar.MenosEsMejor: stats donde bajar es mejor).",
+                "    // Armas: los stats de Textos.Inventario.StatsArma con sus accesorios. Piezas, complementos y mochilas: los de su Mod, capacidad, durabilidad y peso.",
                 "    comparar: function (e, raiz) {",
                 "      const d = e && L.def(e.ItemId);",
-                "      if (!d || [\"pieza\", \"complemento\", \"mochila\", \"arma\"].indexOf(d.Tipo) < 0) return \"\";",
+                "      if (!d || [\"pieza\", \"complemento\", \"mochila\", \"arma\"].indexOf(d.Tipo) < 0) return null;",
                 "      const eq = raiz.getChild(\"Equipo\").toJSObject() || {}, H = L.huecos(), R = game.lsRobot;",
-                "      if (Object.keys(eq).some(function (s) { return eq[s] && eq[s].uid === e.uid; })) return \"\";",
+                "      if (Object.keys(eq).some(function (s) { return eq[s] && eq[s].uid === e.uid; })) return null;",
                 "      const k = Object.keys(H).find(function (s) { return L.encaja(d, s) && eq[s] && eq[s].ItemId; });",
-                "      if (!k) return \"\";",
-                "      const o = L.def(eq[k].ItemId), T = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Mod\").toJSObject(), l = [];",
-                "      const sg = function (x) { return (x > 0 ? \"+\" : \"\") + x; }, n = function (x) { return Math.round(x * 100) / 100; };",
+                "      if (!k) return null;",
+                "      const DG = g.get(\"DatosGame\"), TI = DG.getChild(\"Textos\").getChild(\"Inventario\"), T = DG.getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Mod\").toJSObject(), menos = DG.getChild(\"Config\").getChild(\"UI\").getChild(\"Comparar\").getChild(\"MenosEsMejor\").toJSObject();",
+                "      const o = L.def(eq[k].ItemId), filas = [], n = function (x) { return Math.round(x * 100) / 100; }, nombre = {};",
+                "      TI.getChild(\"StatsArma\").getAsString().split(/\\s{2,}/).forEach(function (seg) { const m = seg.match(/\\{(\\w+)\\}/); if (m) nombre[m[1]] = seg.replace(m[0], \"\").trim(); });",
+                "      const fila = function (t, a, b, un, id, ta, tb) { // ta/tb: texto propio (capacidad); un = unidad",
+                "        const x = n(b - a); filas.push({ t: t, a: ta || n(a) + un, b: tb || n(b) + un, d: x ? (x > 0 ? \"+\" : \"\") + x + (ta ? \"\" : un) : T.Igual, s: x ? ((x > 0) === (menos.indexOf(id) < 0) ? 1 : -1) : 0 });",
+                "      };",
+                "      const si = function (t, a, b, un, id) { if (a || b) fila(t, a || 0, b || 0, un, id); }; // un stat que ninguno toca no sale",
                 "      if (d.Tipo === \"arma\") {",
-                "        const am = R.modulos(raiz).arma, a = L.statsArma(e, am), b = L.statsArma(eq[k], am);",
-                "        g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\").getChild(\"StatsArma\").getAsString().split(/\\s{2,}/).forEach(function (seg) {",
-                "          const m = seg.match(/\\{(\\w+)\\}/), s = m && m[1];",
-                "          if (s && typeof a[s] === \"number\" && typeof b[s] === \"number\" && n(a[s]) !== n(b[s])) l.push(seg.replace(m[0], n(b[s]) + \" -> \" + n(a[s])));",
-                "        });",
+                "        const am = R.modulos(raiz).arma, a = L.statsArma(eq[k], am), b = L.statsArma(e, am);",
+                "        Object.keys(nombre).forEach(function (s) { if (typeof a[s] === \"number\" && typeof b[s] === \"number\") fila(nombre[s], a[s], b[s], \"\", s); });",
                 "      } else {",
-                "        const a = R.mod(d), b = R.mod(o), EST = g.get(\"DatosGame\").getChild(\"Estados\").toJSObject();",
-                "        if (d.Tipo === \"mochila\" && (d.CapAncho !== o.CapAncho || d.CapAlto !== o.CapAlto)) l.push(T.Capacidad + \" \" + o.CapAncho + \"x\" + o.CapAlto + \" -> \" + d.CapAncho + \"x\" + d.CapAlto);",
-                "        if (a.Integridad !== b.Integridad) l.push(T.Integridad + \" \" + sg(a.Integridad - b.Integridad));",
-                "        if (Math.abs(a.Proteccion - b.Proteccion) > 1e-9) l.push(T.Proteccion + \" \" + sg(Math.round((a.Proteccion - b.Proteccion) * 100)) + \"%\");",
-                "        if (a.Velocidad !== b.Velocidad) l.push(T.Velocidad + \" \" + sg(Math.round((a.Velocidad / b.Velocidad - 1) * 100)) + \"%\");",
-                "        if (a.Carga !== b.Carga) l.push(T.Carga + \" \" + sg(n(a.Carga - b.Carga)) + \" kg\");",
-                "        Object.keys(Object.assign({}, a.Resist, b.Resist)).forEach(function (id) { const x = Math.round(((a.Resist[id] || 0) - (b.Resist[id] || 0)) * 100); if (x) l.push(T.Resiste + \" \" + (EST[id] ? EST[id].Nombre : id) + \" \" + sg(x) + \"%\"); });",
+                "        const con = function (x) { const m = R.mod(x), ch = x.DurabilidadMax > 0; if (ch) { m.Proteccion += x.Proteccion || 0; m.Velocidad *= x.Velocidad > 0 ? x.Velocidad : 1; } return m; }; // chaleco: su proteccion y velocidad van fuera de Mod",
+                "        const a = con(o), b = con(d), EST = DG.getChild(\"Estados\").toJSObject(), claves = function (x, y) { return Object.keys(Object.assign({}, x, y)); };",
+                "        if (d.Tipo === \"mochila\") fila(T.Capacidad, o.CapAncho * o.CapAlto, d.CapAncho * d.CapAlto, \"\", \"\", o.CapAncho + \"x\" + o.CapAlto, d.CapAncho + \"x\" + d.CapAlto);",
+                "        si(T.Integridad, a.Integridad, b.Integridad, \"\", \"Integridad\"); si(T.Proteccion, a.Proteccion * 100, b.Proteccion * 100, \"%\", \"Proteccion\");",
+                "        si(T.Velocidad, (a.Velocidad - 1) * 100, (b.Velocidad - 1) * 100, \"%\", \"Velocidad\"); si(T.Carga, a.Carga, b.Carga, \" kg\", \"Carga\");",
+                "        claves(a.Resist, b.Resist).forEach(function (id) { si(T.Resiste + \" \" + (EST[id] ? EST[id].Nombre : id), (a.Resist[id] || 0) * 100, (b.Resist[id] || 0) * 100, \"%\", id); });",
+                "        const am = a.Arma.Mult || {}, bm = b.Arma.Mult || {}, as = a.Arma.Suma || {}, bs = b.Arma.Suma || {};",
+                "        claves(am, bm).forEach(function (s) { si(T.Arma + \": \" + (nombre[s] || s), ((am[s] || 1) - 1) * 100, ((bm[s] || 1) - 1) * 100, \"%\", s); });",
+                "        claves(as, bs).forEach(function (s) { si(T.Arma + \": \" + (nombre[s] || s), as[s], bs[s], \"\", s); });",
+                "        si(TI.getChild(\"Durabilidad\").getAsString().split(\" \")[0], o.DurabilidadMax, d.DurabilidadMax, \"\", \"Durabilidad\");",
                 "      }",
-                "      return T.Equipado + \": \" + o.Nombre + \" (\" + (l.length ? l.join(\"  \") : T.Igual) + \")\";",
+                "      si(TI.getChild(\"Peso\").getAsString(), L.pesoDe(eq[k]), L.pesoDe(e), \" kg\", \"Peso\");",
+                "      return { con: eq[k], filas: filas };",
                 "    },",
                 "    // Integridad maxima con un dano estructural dado",
                 "    maxima: function (raiz, estr) { const c = game.lsRobot.cfg(); return Math.max(c.IntegridadMinima, c.IntegridadBase + game.lsRobot.modulos(raiz).bonus - estr); },",
@@ -75224,7 +75403,7 @@
                 "  // Esc cierra el inventario: UIAbierta se libera un fotograma despues para que no abra tambien la pausa.",
                 "  if (U.soltarUIA) { U.soltarUIA = false; est.getChild(\"UIAbierta\").setNumber(0); }",
                 "",
-                "  const limpiar = function () { U.objs.forEach(function (o) { o.deleteFromScene(); }); U.objs = []; U.tip = null; };",
+                "  const limpiar = function () { U.objs.forEach(function (o) { o.deleteFromScene(); }); U.objs = []; U.tip = null; U.cmp = { clave: \"\", objs: [] }; };",
                 "  const devolver = function (d) {",
                 "    if (d.tienda) return; // lo arrastrado de la tienda es un clon",
                 "    if (d.slot) { d.v.fromJSObject(d.e); return; }",
@@ -75277,12 +75456,13 @@
                 "  const nPartes = Object.keys(J.Partes);",
                 "  const xPartes = ox + 80 + 10 * C;",
                 "  const fila = function (i) { return oy + 70 + i * (2 * C + 26); };",
+                "  const xHueco = function (x0, h) { return x0 + h.Pos.Col * (2 * C + 14) + (2 - h.Ancho) * C / 2; }; // un hueco mas estrecho (complementos) va centrado en su columna",
                 "  const paneles = [];",
                 "  let xArma = ox + 40;",
                 "  Object.keys(J.Equipo).forEach(function (k) {",
                 "    const h = J.Equipo[k], v = raiz.getChild(\"Equipo\").getChild(k);",
                 "    if (h.Acepta === \"arma\") { paneles.push({ slot: true, hueco: k, x: xArma, y: oy + 70, w: h.Ancho, h: h.Alto, v: v, titulo: xArma === ox + 40 ? tx(\"Equipo\") : \"\", etiqueta: k.replace(\"Arma\", \"\") }); xArma += h.Ancho * C + 12; }",
-                "    else if (h.Pos) paneles.push({ slot: true, hueco: k, x: xPartes + h.Pos.Col * (2 * C + 14), y: fila(h.Pos.Fila), w: h.Ancho, h: h.Alto, v: v, titulo: \"\", etiqueta: h.Etiqueta || (J.Partes[h.Parte] || {}).Corto || k });",
+                "    else if (h.Pos) paneles.push({ slot: true, hueco: k, x: xHueco(xPartes, h), y: fila(h.Pos.Fila), w: h.Ancho, h: h.Alto, v: v, titulo: \"\", etiqueta: h.Etiqueta || (J.Partes[h.Parte] || {}).Corto || k });",
                 "    else if (h.Acepta === \"mochila\") paneles.push({ slot: true, hueco: k, x: xPartes, y: fila(nPartes.length), w: h.Ancho, h: h.Alto, v: v, titulo: \"\", etiqueta: tx(\"Mochila\") });",
                 "    else if (h.Acepta === \"armadura\") paneles.push({ slot: true, hueco: k, x: xPartes, y: fila(nPartes.length + 1), w: h.Ancho, h: h.Alto, v: v, titulo: \"\", etiqueta: tx(\"Armadura\") });",
                 "    else if (nPartes.indexOf(h.Parte) >= 0) paneles.push({ slot: true, hueco: k, x: xPartes, y: fila(nPartes.indexOf(h.Parte)), w: h.Ancho, h: h.Alto, v: v, titulo: \"\", etiqueta: J.Partes[h.Parte].Corto });",
@@ -75306,7 +75486,7 @@
                 "      Object.keys(U.equipo.getAllChildren()).forEach(function (k) {",
                 "        const h = J.Equipo[k], arma = h && h.Acepta === \"arma\"; if (!arma && !(h && h.Pos)) { console.warn(\"[Inventario] hueco sin sitio en los restos: \" + k); return; }",
                 "        const v = U.equipo.getChild(k);",
-                "        paneles.push({ slot: true, cuerpo: true, hueco: k, x: arma ? xA : xE + h.Pos.Col * (2 * C + 14), y: fila(arma ? nA : h.Pos.Fila), w: h.Ancho, h: h.Alto, v: v, roto: v.toJSObject().Destruido || \"\",",
+                "        paneles.push({ slot: true, cuerpo: true, hueco: k, x: arma ? xA : xHueco(xE, h), y: fila(arma ? nA : h.Pos.Fila), w: h.Ancho, h: h.Alto, v: v, roto: v.toJSObject().Destruido || \"\",",
                 "          titulo: arma && !nA ? U.otroTitulo : \"\", etiqueta: arma ? k.replace(\"Arma\", \"\") : h.Etiqueta || k });",
                 "        if (arma) nA++;",
                 "      });",
@@ -75328,7 +75508,7 @@
                 "    const rs = g.get(\"DatosGame\").getChild(\"Armas\").getChild(armaSelId).getChild(\"Ranuras\").toJSObject();",
                 "    const piezasV = armaV.getChild(\"Estado\").getChild(\"Piezas\");",
                 "    (Array.isArray(rs) ? rs : []).forEach(function (r, i) {",
-                "      paneles.push({ slot: true, pieza: r, armaId: armaSelId, x: ox + 40 + i * (2 * C + 12), y: mochilaP.y + gm.h * C + 66, w: 2, h: 1, v: piezasV.getChild(r),",
+                "      paneles.push({ slot: true, pieza: r, armaId: armaSelId, x: ox + 40 + i * (1.6 * C + 10), y: mochilaP.y + gm.h * C + 66, w: 1.6, h: 1, v: piezasV.getChild(r),",
                 "        titulo: i === 0 ? tx(\"Armado\") + \": \" + L.nombre(armaSel.ItemId) : \"\", etiqueta: (RA[r] || {}).Corto || r });",
                 "    });",
                 "  }",
@@ -75644,14 +75824,17 @@
                 "    D.setOutlineSize(borde ? 1 : 0); D.setOutlineColor(borde || \"0;0;0\");",
                 "    D.drawRectangle(x, y, x + w, y + h);",
                 "  };",
+                "  const CA = UIc.getChild(\"Casilla\").toJSObject();",
                 "  const KC = game.lsStats && game.lsStats.carga ? game.lsStats.carga(raiz) : null; // carga (fase 73/74): verde < 75 %, amarillo cerca del limite, rojo por encima del maximo",
                 "  const colCarga = function (K) { return K.pct > 1 ? \"235;70;60\" : K.pct >= 0.75 ? \"240;200;60\" : \"90;200;110\"; };",
                 "  if (!U.saqueo) rect(ox, oy, W, H, \"0;0;0\", 90, null); // oscurece la escena: el foco queda en el jugador y los paneles (en el saqueo se ve el mundo)",
                 "  paneles.forEach(function (p) {",
                 "    rect(p.x - 6, p.y - 6, p.w * C + 12, p.h * C + 12, \"16;16;20\", 225, \"90;90;100\");",
                 "    if (p === mochilaP && KC) { const by = p.y + p.h * C + 8; rect(p.x, by, p.w * C, 4, \"34;34;40\", 255, null); rect(p.x, by, p.w * C * Math.min(1, KC.pct), 4, colCarga(KC), 255, null); }",
-                "    if (p.slot) rect(p.x, p.y, p.w * C, p.h * C, \"34;34;40\", 255, \"60;60;70\");",
-                "    else for (let j = 0; j < p.h; j++) for (let i = 0; i < p.w; i++) rect(p.x + i * C, p.y + j * C, C, C, \"34;34;40\", 255, \"60;60;70\");",
+                "    rect(p.x, p.y, p.w * C, p.h * C, CA.Fondo, 255, null); // casillas: fondo y una linea por fila y columna (no un rectangulo por casilla)",
+                "    const gr = CA.Grosor, nx = p.slot ? 1 : p.w, ny = p.slot ? 1 : p.h, aw = p.w * C, ah = p.h * C;",
+                "    for (let i = 0; i <= nx; i++) rect(p.x + i * aw / nx - gr / 2, p.y - gr / 2, gr, ah + gr, CA.Linea, 255, null);",
+                "    for (let j = 0; j <= ny; j++) rect(p.x - gr / 2, p.y + j * ah / ny - gr / 2, aw + gr, gr, CA.Linea, 255, null);",
                 "    items(p).forEach(function (r) {",
                 "      if (r.oculto) { // sin descubrir: casilla gris; el que se busca ahora lleva borde amarillo y barra de progreso",
                 "        const act = r.e.uid === sigUid, B = r.e.Busqueda, f = B.Total > 0 ? Math.max(0, Math.min(1, 1 - B.Resto / B.Total)) : 0;",
@@ -75718,7 +75901,7 @@
                 "      s.setScale(k);",
                 "      s.setPosition(r.x + (r.w - s.getWidth()) / 2, r.y + (r.h - s.getHeight()) / 2);",
                 "      U.objs.push(s); creados.push(s);",
-                "    } else creados.push(texto(def.Corto || def.Nombre, r.x + 3, r.y + 2, 11, r.w - 6, r.h - 16));",
+                "    } else creados.push(r.w < 1.5 * C ? texto((def.Corto || def.Nombre).replace(/^(\\S{4})\\S{2,}.*/, '$1.'), r.x + 2, r.y + 2, 10, r.w - 2, r.h - 14) : texto(def.Corto || def.Nombre, r.x + 3, r.y + 2, 11, r.w - 6, r.h - 16));",
                 "    const enT = !!U.trato && U.trato.compra.concat(U.trato.venta).some(function (z) { return z.uid === e.uid; }); // en la casilla de trato se ve al momento lo que pagas (-) o cobras (+)",
                 "    const pie = enT ? (e.Tienda ? \"-\" + e.Tienda.Precio + (Object.keys(e.Tienda.Coste || {}).length ? \"+\" : \"\") : \"+\" + CO.precioVenta(U.tienda, e)) : e.Tienda ? String(e.Tienda.Precio) + (Object.keys(e.Tienda.Coste || {}).length ? \"+\" : \"\") : L.armaId(e) ? String(e.Estado.Cargador) : (L.maxPila(def) > 1 ? \"x\" + e.Cantidad : \"\");",
                 "    if (pie) { const t = texto(pie, 0, 0, 12); if (enT) t.setColor(e.Tienda ? \"235;110;100\" : \"110;220;130\"); t.setPosition(r.x + r.w - t.getWidth() - 3, r.y + r.h - t.getHeight() - 1); creados.push(t); }",
@@ -75732,7 +75915,7 @@
                 "            if (p === mochilaP && KC) texto(tx(\"Carga\") + \" \" + (Math.round(KC.peso * 10) / 10) + \" / \" + Math.round(KC.max) + \" kg\", p.x, p.y + p.h * C + 14, 13).setColor(colCarga(KC));",
                 "      if (p.titulo) texto(p.titulo + (p.slot ? \"\" : \"   \" + lista.reduce(function (s, r) { return s + (r.w / C) * (r.h / C); }, 0) + \"/\" + p.w * p.h), p.x, p.y - (p.sec || p.tabs ? 50 : 28), 16);",
                 "      if (p.tipo === \"Alijo\" && !p.tienda) { const A = p.v.toJSObject(); U.pest.forEach(function (k) { const t = texto(tx(\"Cat\" + k.cat), 0, 0, 11); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); }); }",
-                "      if (p.slot && !lista.length) texto(p.etiqueta, p.x + 4, p.y + 2, 12);",
+                "      if (p.slot && !lista.length) texto(p.etiqueta, p.x + 4, p.y + 2, p.w < 2 ? 11 : 12, p.w * C - 5, p.h * C - 4);",
                 "      if (p.roto && !lista.length) { const dr = L.def(p.roto) || {}; texto((dr.Corto || dr.Nombre || p.roto) + \" \" + tx(\"Destruido\"), p.x + 4, p.y + 20, 11, p.w * C - 8, p.h * C - 22).setColor(\"200;90;80\"); } // lo llevaba, pero no ha sobrevivido",
                 "      lista.forEach(dibujarItem);",
                 "    });",
@@ -75800,6 +75983,30 @@
                 "  // Menu de objeto (fase 74): fondo por fotograma por encima de los iconos; los textos se crean al abrirlo (arriba)",
                 "  if (!U.dibCtx) { U.dibCtx = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U.dibCtx.setLayer(\"Interfaz\"); U.dibCtx.setZOrder(1008); }",
                 "  if (U.ctx) U.ctx.ops.forEach(function (o) { const Q = U.dibCtx; Q.setFillColor(dentro(o, o.w, o.h) ? \"70;70;96\" : \"28;28;36\"); Q.setFillOpacity(245); Q.setOutlineSize(1); Q.setOutlineColor(\"255;221;0\"); Q.drawRectangle(o.x, o.y, o.x + o.w, o.y + o.h); });",
+                "  // Comparar (fase 118): los dos objetos con su icono y una fila por stat (equipado, nuevo, diferencia en color). Los textos se crean al cambiar de objeto; por fotograma solo se mueven.",
+                "  const CM = UIc.getChild(\"Comparar\").toJSObject();",
+                "  const comparacion = function (cm, e, x, y) {",
+                "    const K = U.cmp || (U.cmp = { clave: \"\", objs: [] }), clave = cm ? cm.con.uid + e.uid + JSON.stringify(cm.filas) : \"\";",
+                "    if (clave !== K.clave) {",
+                "      const viejos = K.objs.map(function (q) { return q.o; }); viejos.forEach(function (o) { o.deleteFromScene(); }); U.objs = U.objs.filter(function (o) { return viejos.indexOf(o) < 0; });",
+                "      K.clave = clave; K.objs = [];",
+                "      const pon = function (o, z) { o.setZOrder(z || 1010); K.objs.push({ o: o, x: o.getX(), y: o.getY() }); return o; };",
+                "      const der = function (s, xr, yy, c) { const t = texto(s, 0, yy, 13); t.setPosition(xr - t.getWidth(), yy); t.setColor(c); pon(t); };",
+                "      if (cm) {",
+                "        const m = CM.Ancho / 2, TM = TJ.getChild(\"Mod\").getChild(\"Equipado\").getAsString().toUpperCase();",
+                "        [[cm.con, TM], [e, tx(\"Nuevo\")]].forEach(function (q, i) {",
+                "          const x0 = 8 + i * m; pon(texto(q[1], x0, 4, 12)).setColor(CM.Igual);",
+                "          dibujarItem({ e: Object.assign({}, q[0], { Tienda: undefined, Cantidad: 1 }), x: x0, y: 22, w: m - 16, h: 56 }).forEach(function (o) { pon(o); });",
+                "          pon(texto(L.nombre(q[0].ItemId), x0, 82, 13, m - 16, 30));",
+                "        });",
+                "        cm.filas.forEach(function (f, i) {",
+                "          const yy = 115 + i * CM.Fila, c = f.s > 0 ? CM.Mejor : f.s < 0 ? CM.Peor : CM.Igual;",
+                "          pon(texto(f.t, 8, yy, 13, 140, CM.Fila)); der(f.a, 204, yy, CM.Igual); der(f.b, 264, yy, c); der(f.d, CM.Ancho - 8, yy, c);",
+                "        });",
+                "      }",
+                "    }",
+                "    K.objs.forEach(function (q) { q.o.setPosition(x + q.x, y + q.y); });",
+                "  };",
                 "  // Ficha del objeto bajo el raton (o la fija por Inspeccionar)",
                 "  if (U.tip) {",
                 "    const fj = U.fijo && !U.drag ? localiza(U.fijo) : null, e = !U.drag && !U.ctx && itemBajo ? itemBajo.e : (fj ? fj.r.e : null);",
@@ -75808,16 +76015,24 @@
                 "      const def = L.def(e.ItemId);",
                 "      const pv = CO ? (e.Tienda ? tc(\"Precio\") + \" \" + CO.costeTexto(e.Tienda) : (CO.precioVenta(U.tienda, e) > 0 ? tc(\"TePaga\") + \" \" + CO.precioVenta(U.tienda, e) + \" \" + moneda : tc(\"NoCompra\"))) : \"\";",
                 "      const st = L.armaId(e) ? L.statsArma(e, RO ? RO.modulos(raiz).arma : null) : null;",
-                "    const modTxt = RO ? RO.resumen(def).join(\"  \") : \"\", cmpTxt = RO ? RO.comparar(e, raiz) : \"\";",
+                "    const cm = RO ? RO.comparar(e, raiz) : null, modTxt = RO && !cm ? RO.resumen(def).join(\"  \") : \"\"; // con comparacion, los stats van en su tabla",
                 "      const du = L.dur(e), durTxt = du ? \"\\n\" + tx(\"Durabilidad\").replace(\"{dur}\", Math.ceil(du.dur)).replace(\"{max}\", du.max).replace(\"{pct}\", Math.round(du.frac * 100)).replace(\"{estado}\", g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\").getChild(\"EstadoDur\").getChild(du.estado).getAsString()) : \"\";",
-                "      const stTxt = st ? \"\\n\" + tx(\"StatsArma\").replace(/\\{(\\w+)\\}/g, function (_, k) { return typeof st[k] === \"number\" ? String(Math.round(st[k] * 100) / 100) : \"-\"; }) : \"\";",
-                "      U.tip.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + (def.Descripcion || \"\") + (modTxt ? \"\\n\" + modTxt : \"\") + (cmpTxt ? \"\\n\" + cmpTxt : \"\") + durTxt + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Peso\") + \" \" + (Math.round(L.pesoDe(e) * 100) / 100) + \" kg   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (pv ? \"\\n\" + pv : \"\"));",
-                "      U.tip.setPosition(Math.min(mx + 18, ox + W - U.tip.getWidth() - 12), Math.min(my + 18, oy + H - U.tip.getHeight() - 12));",
+                "      const stTxt = st && !cm ? \"\\n\" + tx(\"StatsArma\").replace(/\\{(\\w+)\\}/g, function (_, k) { return typeof st[k] === \"number\" ? String(Math.round(st[k] * 100) / 100) : \"-\"; }) : \"\";",
+                "      U.tip.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + (def.Descripcion || \"\") + (modTxt ? \"\\n\" + modTxt : \"\") + durTxt + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Peso\") + \" \" + (Math.round(L.pesoDe(e) * 100) / 100) + \" kg   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (pv ? \"\\n\" + pv : \"\"));",
+                "      const cw = cm ? CM.Ancho : 0, ch = cm ? 122 + cm.filas.length * CM.Fila : 0, an = Math.max(U.tip.getWidth(), cw), al = U.tip.getHeight() + (cm ? 12 + ch : 0);",
+                "      U.tip.setPosition(Math.max(ox + 8, Math.min(mx + 18, ox + W - an - 12)), Math.max(oy + 8, Math.min(my + 18, oy + H - al - 12)));",
+                "      comparacion(cm, e, U.tip.getX() - 6, U.tip.getY() + U.tip.getHeight() + 12);",
                 "      if (!U.dibTip) { U.dibTip = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U.dibTip.setLayer(\"Interfaz\"); U.dibTip.setZOrder(1009); }",
                 "      const T = U.dibTip; // segundo lienzo por encima de los iconos, solo para el fondo de la ficha",
-                "      T.setFillColor(\"8;8;10\"); T.setFillOpacity(235); T.setOutlineSize(1); T.setOutlineColor(borde(def));",
-                "      T.drawRectangle(U.tip.getX() - 6, U.tip.getY() - 4, U.tip.getX() + U.tip.getWidth() + 6, U.tip.getY() + U.tip.getHeight() + 4);",
-                "    }",
+                "      T.setFillColor(\"8;8;10\"); T.setFillOpacity(250); T.setOutlineSize(1); T.setOutlineColor(borde(def));",
+                "      T.drawRectangle(U.tip.getX() - 6, U.tip.getY() - 4, U.tip.getX() - 6 + an + (cm ? 0 : 12), U.tip.getY() + U.tip.getHeight() + 4);",
+                "      if (cm) {",
+                "        const x = U.tip.getX() - 6, y = U.tip.getY() + U.tip.getHeight() + 12, caja = function (x0, y0, w, h, f, b) { T.setFillColor(f); T.setOutlineColor(b); T.setOutlineSize(b ? 1 : 0); T.drawRectangle(x0, y0, x0 + w, y0 + h); };",
+                "        caja(x, y, cw, ch, \"8;8;10\", CM.Igual);",
+                "        [cm.con, e].forEach(function (q, i) { caja(x + 8 + i * cw / 2, y + 22, cw / 2 - 16, 56, color(L.def(q.ItemId)), borde(L.def(q.ItemId))); });",
+                "        cm.filas.forEach(function (f, i) { if (i % 2 === 0) caja(x + 4, y + 114 + i * CM.Fila, cw - 8, CM.Fila, \"30;30;36\", null); });",
+                "      }",
+                "    } else comparacion(null);",
                 "  }",
                 "})(runtimeScene);"
               ],
