@@ -35,13 +35,13 @@ Tipos de hoy: Matar {Enemigo, Jefe, Arma, Mapa}, Recoger {ItemId}, Explorar {Map
 Eventos: `{Mapa, Objetivo, Accion, Donde, Marca, ...}`.
 - `Objetivo` = solo mientras ese objetivo esté pendiente. `Marca: 1` lo señala en pantalla (rombo, o flecha en el borde).
 - `Accion`: Npc {Npc, Texto}, Encuentro {Encuentro o Jefe, Alerta}, Item {ItemId}, Mensaje {Texto}, Descubrir {Mapas}, Cinematica {Cinematica}. Acción nueva = una función en `ACCIONES`.
-- `Donde`: `{X, Y}`, `{Zona}`, `{Botin, Mesa}` o nada (un punto de patrulla al azar a más de `Config.Misiones.Lejos` px).
+- `Donde`: `{X, Y}`, `{Zona}`, `{Botin}` (va al sitio que le toca al objeto) o nada (un punto de patrulla al azar a más de `Config.Misiones.Lejos` px).
 
 Ejemplo completo (hablar con alguien y luego recuperar algo): `Misiones.Mis_Archivista`.
 Lo ganado en una expedición se asegura al extraer; en el Santuario, al momento. Lo del kit no sirve para entregar.
 
 ## 5. Botín suelto (ADR-082)
-`ZonasBotin.<Id>.Suelto` y `Mapas.<Id>.Suelto` = {Tabla, Min, Max, Mesa}. Al entrar por primera vez en un mapa reparte de Min a Max tiradas de esa tabla: `Mesa` es cuántas veces va a una mesa (tiles `Temas.<T>.Mesas`), el resto al suelo libre. La tabla da el tema y lo valioso es una entrada de poco peso. Después son objetos del suelo normales: se conservan al cambiar de mapa.
+`ZonasBotin.<Id>.Suelto` y `Mapas.<Id>.Suelto` = {Tabla, Min, Max}. Al entrar por primera vez en un mapa reparte de Min a Max tiradas de esa tabla; el sitio de cada objeto (mesa, estantería o suelo) sale de `Docs/33` §5. La tabla da el tema y lo valioso es una entrada de poco peso. Después son objetos del suelo normales: se conservan al cambiar de mapa.
 
 ## 6. Objetos e iconos (ADR-083)
 - 52 objetos nuevos: materiales, cosas sueltas y valiosas por tema, tratamientos, granada de pulso, complementos, 9 accesorios (5 núcleos) y 3 armas. Se usan en 14 recetas, tiendas, tablas de botín y misiones.

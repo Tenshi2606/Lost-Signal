@@ -847,3 +847,21 @@ Escena `Prueba_IA`, previsualizar con la consola abierta. **El paso por huecos p
 | 6 | Gentío (SE): 8 a la vez y quedarse quieto en un pasillo. | Hacen cola, no se amontonan en un punto y siguen atacando. |
 | 7 | `ConfigGame.Debug.IA = 1`. | Consola: ms/fotograma, rutas/s, atascos y cortadas. Quieto el jugador, rutas/s baja a casi 0. |
 | 8 | Combate normal: disparar, granada, morir, cuerpo con botín, torreta, tirador. | Igual que antes (la fase 100 solo reordena grupos). |
+
+## Fases 146 a 150: objetos comprados, recogida, rayo, sitios y planos
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Comprar algo y arrastrarlo a la casilla de vender. | Punto naranja y aviso de que hay que extraerlo; no suma nada. |
+| 2 | Meter y sacar objetos de las casillas del vendedor. | El total cambia en el mismo momento, en los dos lados. |
+| 3 | Llevar un objeto comprado, extraer y venderlo. | El punto naranja ya no está y se vende. |
+| 4 | Entregar una misión con los objetos en la mochila. | Cuentan y se gastan de la mochila. |
+| 5 | Tirar varios objetos junto a una puerta y pasar el ratón por encima de cada uno y de la puerta. | El contorno sigue al ratón; clic derecho coge ese objeto o abre la puerta. Nunca se queda trabado. |
+| 6 | Clic derecho en tres objetos seguidos; mantener F entre varios; andar mientras recoges. | Los coge uno tras otro. |
+| 7 | Clic derecho sobre un objeto y mantener; clic derecho sin nada debajo. | Lo primero no apunta; lo segundo sí. |
+| 8 | Tocar un objeto en pantalla táctil. | Lo recoge. |
+| 9 | Tirar un objeto raro y matar enemigos en una zona oscura. | Rayo con el color de la mejor rareza y luz alrededor; lo común no tiene. El del cuerpo se va al registrarlo. |
+| 10 | Recorrer salas con botín suelto. | Tazas y discos en mesas, piezas y cajas en estanterías, chatarra en el suelo pegada a la pared. Nada delante de puertas. |
+| 11 | Taller: receta con plano sin tenerlo. | Bloqueada y dice qué plano pide. |
+| 12 | Inspeccionar un plano en expedición, luego en el Santuario, y otro repetido. | Pide extraerlo; se gasta y abre la receta; el repetido no se gasta. |
+| 13 | Guardar, salir y continuar. | El plano aprendido y el punto naranja siguen. |

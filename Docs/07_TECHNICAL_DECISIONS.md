@@ -503,3 +503,27 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 ## ADR-083 — Iconos provisionales generados (pedida por el usuario, 22-dic-2026)
 - **Decisión:** `Herramientas/iconos.py` da un PNG propio a cada objeto; el definitivo se pinta encima sin tocar el proyecto. El inventario ya no enseña el nombre corto cuando hay icono: se lee en la ficha (ratón encima).
 - **Estado:** implementada (fase 145). Sin probar en GDevelop.
+
+## ADR-084 — Lo comprado no se vende hasta extraerlo (pedida por el usuario, 22-dic-2026)
+- **Decisión:** marca en el objeto (`Estado.Comprado`), igual que la del kit y con el mismo código. Se quita al extraer. Lo fabricado con material marcado hereda la marca, para que fabricar no la limpie.
+- **Límite:** las balas compradas la pierden dentro de un arma encontrada (seguir cada bala no compensa).
+- **Estado:** implementada (fase 146). Sin probar en GDevelop.
+
+## ADR-085 — Un solo selector para todo lo que se usa, y el clic derecho recoge (pedida por el usuario, 22-dic-2026)
+- **Decisión:** las puertas entran en el selector de cajas, cuerpos y suelo; manda lo señalado. El clic derecho (o un toque) usa lo señalado y no empieza a apuntar hasta soltarlo.
+- **Cambia:** el clic izquierdo ya no recoge (disparaba y recogía a la vez); andar no corta la recogida.
+- **Estado:** implementada (fase 147). Sin probar en GDevelop.
+
+## ADR-086 — Rayo del botín y botín decidido al morir (pedida por el usuario, 22-dic-2026)
+- **Decisión:** el rayo se dibuja con Shape Painter encima de la luz y usa las luces de `lsNivel`. El botín del cuerpo se tira al morir el enemigo.
+- **Descartado:** un sprite o partículas por objeto (más instancias, y el color y el alto ya son datos).
+- **Estado:** implementada (fase 148). Sin probar en GDevelop.
+
+## ADR-087 — El sitio de cada objeto es un dato (pedida por el usuario, 22-dic-2026)
+- **Decisión:** el tema dice qué tiles son cada mueble y el objeto dice en qué muebles puede estar. Sustituye a `Temas.<T>.Mesas` y a `Suelto.Mesa` (una proporción sin relación con el objeto).
+- **Descartado:** un punto de botín por mueble colocado a mano (no vale para las salas que cambian).
+- **Estado:** implementada (fase 149). Sin probar en GDevelop.
+
+## ADR-088 — Planos como requisito de receta (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un plano es un objeto y un requisito más de `lsProgreso.tiene`; no hay sistema nuevo. Se aprende solo en el Santuario, así que perderlo en la expedición es un riesgo. `Perfil.Planos` es aditivo: `Perfil.Version` sigue en 3.
+- **Estado:** implementada (fase 150). Sin probar en GDevelop.
