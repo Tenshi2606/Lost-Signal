@@ -193,7 +193,7 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - **Necesitan tu aprobación:** ADR-018 (política JS), ADR-019 (versión de guardado: ya se aplica de hecho, pide formalizar), ADR-021 (mapas: generador vs editor), ADR-022 (partir Sis_Inventario: aplazada, recomiendo no hacerlo), ADR-023 (alcance de misiones/progresión/fabricación: decisión de diseño).
 
 ### ADR-028 — Daño a enemigos centralizado y proyectiles por datos (aceptada, 15-dic-2026, pedida por el usuario)
-- **Decisión:** toda fuente de daño a un enemigo suma a `Enemys.Dano.Pendiente` y pone `Dano.Tipo`; el grupo `Sis_Combate_AplicarDano` (inicio de `Sis_Combate_Enemigos`, antes de la muerte) lo aplica una vez por fotograma (vida, número, color, flash, sangre). JS: `lsEnemigos.danar(obj, n, tipo)`. Igual que el jugador (`Player.Dano.Pendiente` → supervivencia.js).
+- **Decisión:** toda fuente de daño a un enemigo suma a `Enemys.Dano.Pendiente` y pone `Dano.Tipo`; el grupo `Sis_Enemigos_DanoRecibido` (inicio de `Sis_Combate_Enemigos`, antes de la muerte) lo aplica una vez por fotograma (vida, número, color, flash, sangre). JS: `lsEnemigos.danar(obj, n, tipo)`. Igual que el jugador (`Player.Dano.Pendiente` → supervivencia.js).
 - **Proyectiles:** `DatosGame.Proyectiles.<Id>` {Objeto, Animacion, Velocidad ≤ 1000, Escala, Efecto}; `lsInv.statsArma` los copia a `Stats` (los accesorios pueden modificarlos).
 - **Coste:** el daño de la bala se aplica al principio del fotograma siguiente (1 fotograma). Velocidad máxima 1000 (StartingSpeed del comportamiento; subirla exige cambiar el comportamiento en el editor).
 
@@ -266,3 +266,10 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 - **Decisión propuesta:** (a). Pathfinding nativo de rejilla (16 px, una sola configuración) tras corregir obstáculos y separación (F1). La IA decide el ataque (`IA.Ataca`); daño, hitbox y proyectiles no cambian (ADR-028). Estado de la IA sin guardar, como hoy. Fases F0–F5 de `Docs/20` §6, una por PR; F2 es refactor puro.
 - **Decidido por el usuario (22-dic):** separación solo contra `Colisiones` y cajas como obstáculos; `PuntoPatrulla` como objeto marcador; escena `Prueba_IA` dentro del proyecto; todas las fases de una vez.
 - **Estado:** aceptada e implementada (fases 97-98, `Docs/20` §0). Sin probar en GDevelop.
+
+## ADR-039 — Navegación por tamaño real en `lsNav` (aceptada en lo aditivo, 22-dic-2026)
+- **Contexto:** el Pathfinding prueba la caja del fotograma, no el cuerpo: tras la fase 97 varios enemigos no pasaban por huecos de un tile (causas en `Docs/21` §2).
+- **Decisión:** `lsNav` (obstáculos, rutas, movimiento, separación) aparte de `lsIA` v2 (percepción y comportamiento). La huella se calcula sola de la máscara × escala y se aplica con funciones públicas (`setExtraBorder`, `setGridOffset`, `allowDiagonals`) a cada instancia. Sin configuración global ni por enemigo.
+- **Pendiente del usuario:** opción B de `Docs/21` §3 (márgenes exactos por los 4 lados con una función interna del motor), que quita el roce con cajas.
+- **Descartado:** encoger obstáculos, quitar colisiones, A\* propio.
+- **Estado:** implementada (fases 99-100). Sin probar en GDevelop.

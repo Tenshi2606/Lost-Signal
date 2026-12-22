@@ -75,7 +75,7 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 ## Fase 40: daño centralizado y proyectiles
 | # | Pasos | Esperado | Si falla |
 |---|---|---|---|
-| 1 | Dispara a un enemigo con cada arma. | Pierde vida, sale el número (amarillo en crítico), parpadea y sangra; muere al llegar a 0. | Grupo `Sis_Combate_AplicarDano` en Sis_Enemigos. |
+| 1 | Dispara a un enemigo con cada arma. | Pierde vida, sale el número (amarillo en crítico), parpadea y sangra; muere al llegar a 0. | Grupo `Sis_Enemigos_DanoRecibido` en Sis_Enemigos. |
 | 2 | Pon `DatosGame.Armas.Pistola.TipoProyectil = "BalaExplosiva"` y dispara (fase 96: ya no usa la vía vieja de perks). | Bala más lenta y grande con el dibujo normal; al tocar un enemigo o un muro explota (radio 60, daño de fuego) y el enemigo recibe también el golpe de la bala. Vuelve a ponerlo en "Bala". | `DatosGame.Proyectiles`. |
 
 ## Fase 41: mesa de trabajo, encargos, tienda, doble toque
@@ -610,3 +610,17 @@ Abrir la escena `Prueba_IA`, poner `ConfigGame.Debug.IA = 1` y `Debug.ConosEnemi
 | 11 | Gasolinera y Mina, junto a las cajas | Las rodean sin temblar; la búsqueda y la recogida igual que antes |
 | 12 | Salir por un portal y volver | Los vivos siguen en su sitio y en guardia |
 | 13 | Jefe en Gasolinera o Mina | Persigue y pega como antes, con sus fases |
+
+## Fases 99 y 100: navegación por tamaño real
+Escena `Prueba_IA`, previsualizar con la consola abierta. **La corrección no se da por cerrada hasta pasar esta tabla.**
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Previsualizar y esperar unos 30 s sin moverse. | Cada sala del laboratorio (abajo) acaba en verde; en la consola sale la tabla y «[Laboratorio] n/15». Copiar esa tabla en el PR. Se espera rojo solo en la 8 (`Docs/21` §3). |
+| 2 | Esquinas (O): ponerse al otro lado del hueco de un tile, también arrimado a cada pared. | Los Skorn lo cruzan sin temblar. |
+| 3 | Gasolinera y Mina: huir por pasillos de un tile con Vástago, bruto y acechador detrás. | Todos pasan; ninguno se queda en la boca. |
+| 4 | Lo mismo con un jefe. | El Capataz pasa por un tile; el Vástago Alfa da la vuelta. |
+| 5 | Rodear una caja con enemigos detrás. | La rodean. El bruto puede pisarla unos px (límite conocido). |
+| 6 | Gentío (SE): 8 a la vez y quedarse quieto en un pasillo. | Hacen cola, no se amontonan en un punto y siguen atacando. |
+| 7 | `ConfigGame.Debug.IA = 1`. | Consola: ms/fotograma, rutas/s, atascos y cortadas. Quieto el jugador, rutas/s baja a casi 0. |
+| 8 | Combate normal: disparar, granada, morir, cuerpo con botín, torreta, tirador. | Igual que antes (la fase 100 solo reordena grupos). |

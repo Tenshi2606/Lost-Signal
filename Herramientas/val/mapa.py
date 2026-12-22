@@ -4,9 +4,11 @@ Ids de enemigos/cajas unicos, cada DatosGame.Mapas.<Id>.Escena existe,
 vendedores con Id en DatosGame.Vendedores (Santuario: python3 -I val/mapa.py proyecto.json Santuario),
 IDs de spawner unicos, cada spawner tiene su zona, cajas con Tipo valido, puntos de extraccion con Tiempo >= 0.
 patrullas: cada Ruta de un enemigo tiene PuntoPatrulla y al reves, con Orden sin repetir.
-AVISO (no error) si un enemigo no puede llegar al jugador: misma rejilla y caja que usa el Pathfinding, con muros y cajas como obstaculos.
+AVISO (no error) si un enemigo no puede llegar al jugador: misma rejilla y huella que usa el Pathfinding (lsNav), con muros y cajas como obstaculos.
 Uso: python3 -I val/mapa.py proyecto.json [Escena]"""
 import json, os, struct, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from gd import huella
 p = json.load(open(sys.argv[1], encoding="utf-8"))
 escenas = [l for l in p["layouts"] if any(i["name"] == "PuntoExtraccion" for i in l["instances"])] if len(sys.argv) < 3 else [l for l in p["layouts"] if l["name"] == sys.argv[2]]
 def to_py(v):
@@ -24,12 +26,12 @@ def tm(m, n):
     return i["x"], i["y"], t
 COSAS = ("Player", "Portal", "Vendedor", "MesaTrabajo", "TV_MapaSelector", "Contenedor", "PuntoExtraccion", "EnemySpawner", "PuntoPatrulla", "ItemRecolectable") + tuple(D["Enemigos"])
 OBJ = {o["name"]: o for o in p["objects"]}; REC = {x["name"]: x["file"] for x in p["resources"]["resources"]}
-def caja(n):  # (izquierda, arriba, derecha, abajo) desde el origen: fotograma entero, como el Pathfinding
+def caja(n):  # (izquierda, arriba, derecha, abajo) desde el origen: fotograma entero
     s = OBJ[n]["animations"][0]["directions"][0]["sprites"][0]; o = s["originPoint"]
     with open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), REC[s["image"]]), "rb") as f: w, h = struct.unpack(">II", f.read(24)[16:])
     return o["x"], o["y"], w - o["x"], h - o["y"]
 def aislados(m, cx, cy, rows, ts, con_hit, inicios):
-    """Enemigos [(nombre, x, y, escala)] sin camino hasta el jugador, por la rejilla del Pathfinding alineada como en lsIA.memoria."""
+    """Enemigos [(nombre, x, y, escala)] sin camino hasta el jugador, por la rejilla del Pathfinding ajustada como en lsNav.huella."""
     pl = next((i for i in m["instances"] if i["name"] == "Player"), None); H, W = len(rows), len(rows[0]); regiones, fuera = {}, []
     muro = {(c, r) for r in range(H) for c in range(W) if rows[r][c] != -1 and rows[r][c] & 0x1FFFFFFF in con_hit}
     cajas = []
@@ -37,7 +39,7 @@ def aislados(m, cx, cy, rows, ts, con_hit, inicios):
         if i["name"] == "Contenedor": a, b, c, d = caja("Contenedor"); k = i["width"] / (a + c) if i.get("customSize") else 1; cajas.append((i["x"] - a * k, i["y"] - b * k, i["x"] + c * k, i["y"] + d * k))
     for n, x, y, esc in inicios:
         if (n, esc) not in regiones:
-            iz, ar, de, ab = (v * esc for v in caja(n)); C = next(b for b in OBJ[n]["behaviors"] if b["name"] == "Pathfinding")["cellWidth"]; ox, oy = iz % C, ar % C
+            C = 16; iz, ar, de, ab, ox, oy = huella(p, sys.argv[1], n, esc)[:6]
             def cabe(i, j):
                 l, t = i * C + ox - iz, j * C + oy - ar; q, b = l + iz + de, t + ar + ab
                 if l < cx or t < cy or q > cx + W * ts or b > cy + H * ts: return False

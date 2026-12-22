@@ -1,0 +1,96 @@
+// Laboratorio de navegacion sin motor: ejecuta el lsNav, lsIA y registro REALES del proyecto en la escena Prueba_IA, sobre un modelo propio del Pathfinding,
+// de los sprites (caja, mascara, giro, escala), del tilemap y del empuje de los muros, escrito a partir del codigo de GDevelop 5.6.289 (igual en 5.7.290 en lo que toca a rutas).
+// Es una aproximacion: detecta fallos de logica y geometria, pero el resultado que vale es el de la misma escena previsualizada en GDevelop (Docs/12).
+// Uso: node Herramientas/val/navegacion.js Lost_Signal_Extraction.json [--fps=60]
+const fs = require("fs"), path = require("path"), assert = require("assert");
+const ruta = process.argv[2], proj = JSON.parse(fs.readFileSync(ruta, "utf8")), FPS = +(process.argv.find(a => a.startsWith("--fps=")) || "--fps=60").slice(6);
+const DT = 1 / FPS, REC = Object.fromEntries(proj.resources.resources.map(r => [r.name, r.file]));
+// ---------- variables ----------
+const js = v => v.type === "structure" ? Object.fromEntries((v.children || []).map(c => [c.name, js(c)])) : v.type === "array" ? (v.children || []).map(js) : v.value;
+class Var { constructor(p, k) { this.p = p; this.k = k; }
+  getChild(n) { let x = this.p[this.k]; if (x === undefined || x === null || typeof x !== "object") x = this.p[this.k] = {}; if (x[n] === undefined) x[n] = {}; return new Var(x, n); }
+  hasChild(n) { const x = this.p[this.k]; return !!x && typeof x === "object" && x[n] !== undefined; }
+  getAllChildren() { const x = this.p[this.k]; return Object.fromEntries(Object.keys(x || {}).map(k => [k, new Var(x, k)])); }
+  getAsNumber() { return Number(this.p[this.k]) || 0; } getAsString() { const x = this.p[this.k]; return typeof x === "object" ? "" : String(x); }
+  setNumber(n) { this.p[this.k] = n; } setString(s) { this.p[this.k] = s; } add(n) { this.setNumber(this.getAsNumber() + n); }
+  toJSObject() { return JSON.parse(JSON.stringify(this.p[this.k])); } fromJSObject(o) { this.p[this.k] = JSON.parse(JSON.stringify(o)); } }
+const caja = vars => { const r = Object.fromEntries(vars.map(v => [v.name, js(v)])); return { r, get: n => new Var(r, n) }; };
+const globales = caja(proj.variables), capa = proj.layouts.find(l => l.name === "Prueba_IA"), DEF = {};
+for (const o of [...proj.objects, ...capa.objects]) DEF[o.name] = o;
+const tamPNG = {}, tam = n => tamPNG[n] || (tamPNG[n] = (b => [b.readUInt32BE(16), b.readUInt32BE(20)])(fs.readFileSync(path.join(path.dirname(path.resolve(ruta)), REC[n]))));
+// ---------- objetos ----------
+let nid = 0;
+class Obj {
+  constructor(sc, name) { this.sc = sc; this.name = name; this.id = nid++; this.x = this.y = 0; this.s = 1; this.fl = false; this.v = caja(DEF[name].variables || []); this.angle = 0;
+    const s = DEF[name].animations && DEF[name].animations[0].directions[0].sprites[0];
+    if (s) { const [w, h] = tam(s.image), m = s.hasCustomCollisionMask ? s.customCollisionMask[0] : [{ x: 0, y: 0 }, { x: w, y: h }];
+      this.g = { w, h, ox: s.originPoint.x, oy: s.originPoint.y, cx: s.centerPoint.automatic ? w / 2 : s.centerPoint.x, cy: s.centerPoint.automatic ? h / 2 : s.centerPoint.y, m: [Math.min(...m.map(q => q.x)), Math.min(...m.map(q => q.y)), Math.max(...m.map(q => q.x)), Math.max(...m.map(q => q.y))] }; }
+    if ((DEF[name].behaviors || []).some(b => b.name === "Pathfinding")) this.pf = new Pathfinding(this); }
+  getVariables() { return this.v; } getName() { return this.name; } getX() { return this.x; } getY() { return this.y; } setX(x) { this.x = x; } setY(y) { this.y = y; } setPosition(x, y) { this.x = x; this.y = y; }
+  getBehavior(n) { return n === "Pathfinding" ? this.pf || null : null; }
+  setScale(s) { this.s = s; } isFlippedX() { return this.fl; } flipX(b) { this.fl = !!b; } getWidth() { return this.g.w * this.s; } getHeight() { return this.g.h * this.s; }
+  getDrawableX() { const g = this.g; return this.fl ? this.x + (-g.ox - g.w + 2 * g.cx) * this.s : this.x - g.ox * this.s; } getDrawableY() { return this.y - this.g.oy * this.s; }
+  getCenterXInScene() { return this.getDrawableX() + (this.fl ? this.g.w - this.g.cx : this.g.cx) * this.s; } getCenterYInScene() { return this.getDrawableY() + this.g.cy * this.s; }
+  getAABB() { const g = this.g, a = this.fl ? 2 * g.cx - g.m[2] : g.m[0], b = this.fl ? 2 * g.cx - g.m[0] : g.m[2]; return { min: [this.x + (a - g.ox) * this.s, this.y + (g.m[1] - g.oy) * this.s], max: [this.x + (b - g.ox) * this.s, this.y + (g.m[3] - g.oy) * this.s] }; }
+  getHitBoxesAround() { return [this.getAABB()]; } // un sprite devuelve todas sus mascaras, sin filtrar por zona
+  deleteFromScene() { const a = this.sc.objs[this.name], i = a.indexOf(this); if (i >= 0) a.splice(i, 1); }
+}
+for (const m of ["setLayer", "setZOrder", "setCharacterSize", "setColor", "setAnimationName", "hide", "setFillColor", "setFillOpacity", "setOutlineSize", "drawCircle", "drawLineV2"]) Obj.prototype[m] = () => {};
+Obj.prototype.setText = function (t) { this.text = t; };
+class Muros extends Obj { // Simple tilemap: solo devuelve los tiles que toca la zona
+  constructor(sc, inst) { super(sc, "Colisiones"); this.x = inst.x; this.y = inst.y; this.t = JSON.parse(inst.stringProperties.find(s => s.name === "tilemap").value); this.f = this.t.layers[0].tiles; this.hit = new Set(DEF.Colisiones.content.tilesWithHitBox.split(",").map(Number)); }
+  solido(c, r) { const t = (this.f[r] || [])[c]; return t !== undefined && t !== -1 && this.hit.has(t & 0x1FFFFFFF); }
+  getWidth() { return this.t.dimX * 32; } getHeight() { return this.t.dimY * 32; } getDrawableX() { return this.x; } getDrawableY() { return this.y; }
+  isCollidingWithPoint(x, y) { return this.solido(Math.floor((x - this.x) / 32), Math.floor((y - this.y) / 32)); }
+  getHitBoxesAround(l, t, r, b) { const o = []; for (let j = Math.floor((t - this.y) / 32); j <= Math.floor((b - this.y) / 32); j++) for (let i = Math.floor((l - this.x) / 32); i <= Math.floor((r - this.x) / 32); i++) if (this.solido(i, j)) o.push({ min: [this.x + i * 32, this.y + j * 32], max: [this.x + i * 32 + 32, this.y + j * 32 + 32] }); return o; }
+}
+const MGR = { getAllObstaclesAround(x, y, r, res) { res.length = 0; for (const n of ["Colisiones", "Contenedor"]) for (const o of MGR.sc.getObjects(n)) { const a = o.getDrawableX(), b = o.getDrawableY(); if (a <= x + r && a + o.getWidth() >= x - r && b <= y + r && b + o.getHeight() >= y - r) res.push({ owner: o, isImpassable: () => true }); } } };
+globalThis.gdjs = { PathfindingObstaclesManager: { getManager: () => MGR } };
+// ---------- modelo del Pathfinding: A* de 8 direcciones sobre celdas donde cabe la caja + margen, tope de 50 x distancia, y avance por tramos ----------
+class Pathfinding {
+  constructor(e) { const b = DEF[e.name].behaviors.find(b => b.name === "Pathfinding"); Object.assign(this, { e, cw: b.cellWidth, ch: b.cellHeight, ox: b.gridOffsetX, oy: b.gridOffsetY, eb: b.extraBorder, ac: b.acceleration, max: b.maxSpeed, sp: 0, path: [], seg: 0, d: 0, tot: 0, fin: false, ok: false, ang: 0, diag: true }); }
+  getCellWidth() { return this.cw; } getCellHeight() { return this.ch; } getGridOffsetX() { return this.ox; } getGridOffsetY() { return this.oy; } setGridOffsetX(v) { this.ox = v; } setGridOffsetY(v) { this.oy = v; } getExtraBorder() { return this.eb; } setExtraBorder(v) { this.eb = v; }
+  setMaxSpeed(v) { this.max = Math.max(0, v); if (this.sp > this.max) this.sp = this.max; } getMaxSpeed() { return this.max; } getSpeed() { return this.sp; } getMovementAngle() { return this.ang; } pathFound() { return this.ok; } allowDiagonals(b) { this.diag = b; } destinationReached() { return this.fin; }
+  getNodeCount() { return this.path.length; } getNodeX(i) { return this.path[i][0]; } getNodeY(i) { return this.path[i][1]; } getNextNodeIndex() { return Math.min(this.seg + 1, this.path.length - 1); }
+  getNextNodeX() { return this.path.length ? this.path[this.getNextNodeIndex()][0] : 0; } getNextNodeY() { return this.path.length ? this.path[this.getNextNodeIndex()][1] : 0; }
+  getLastNodeX() { return this.path.length < 2 ? 0 : this.path[Math.min(this.seg, this.path.length - 1)][0]; } getLastNodeY() { return this.path.length < 2 ? 0 : this.path[Math.min(this.seg, this.path.length - 1)][1]; }
+  libre(i, j) { const e = this.e, x = i * this.cw + this.ox, y = j * this.ch + this.oy, l = e.x - e.getDrawableX() + this.eb, t = e.y - e.getDrawableY() + this.eb, r = e.getWidth() - (e.x - e.getDrawableX()) + this.eb, b = e.getHeight() - (e.y - e.getDrawableY()) + this.eb, res = [];
+    MGR.getAllObstaclesAround(x, y, 2 * Math.max(this.cw, this.ch), res);
+    return !res.some(({ owner: o }) => Math.floor((o.getDrawableX() - r - this.ox) / this.cw) < i && i < Math.ceil((o.getDrawableX() + o.getWidth() + l - this.ox) / this.cw) && Math.floor((o.getDrawableY() - b - this.oy) / this.ch) < j && j < Math.ceil((o.getDrawableY() + o.getHeight() + t - this.oy) / this.ch) && o.getHitBoxesAround(x - l, y - t, x + r - 1, y + b - 1).length); }
+  moveTo(sc, x, y) { const e = this.e, R = Math.round, tx = R((x - this.ox) / this.cw), ty = R((y - this.oy) / this.ch), sx = R((e.x - this.ox) / this.cw), sy = R((e.y - this.oy) / this.ch);
+    if (tx === sx && ty === sy) { this.path = [[e.x, e.y], [x, y]]; this.entra(0); this.ok = true; return; }
+    const K = (i, j) => i + "," + j, h = (i, j) => this.diag ? Math.hypot(i - tx, j - ty) : Math.abs(i - tx) + Math.abs(j - ty), nodos = new Map([[K(sx, sy), { i: sx, j: sy, g: 0, f: h(sx, sy), p: null }]]), ab = [nodos.get(K(sx, sy))]; let it = 0; const tope = h(sx, sy) * 50;
+    while (ab.length) { if (it++ > tope) break; let m = 0; for (let k = 1; k < ab.length; k++) if (ab[k].f < ab[m].f) m = k; const n = ab.splice(m, 1)[0]; n.c = true;
+      if (n.i === tx && n.j === ty) { this.path = []; for (let q = n; q; q = q.p) this.path.unshift([q.i * this.cw + this.ox, q.j * this.ch + this.oy]); this.path[0] = [e.x, e.y]; this.entra(0); this.ok = true; return; }
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if ((!a && !b) || (a && b && !this.diag)) continue; const k = K(n.i + a, n.j + b); let q = nodos.get(k); if (!q) { q = { i: n.i + a, j: n.j + b, g: Infinity, muro: !this.libre(n.i + a, n.j + b) }; nodos.set(k, q); } if (q.muro || q.c) continue;
+        const g = n.g + Math.hypot(a, b); if (g < q.g) { if (q.g === Infinity) ab.push(q); q.g = g; q.f = g + h(q.i, q.j); q.p = n; } } }
+    this.ok = false; }
+  entra(s) { this.seg = s; if (s < this.path.length - 1) { const [a, b] = [this.path[s], this.path[s + 1]]; this.tot = Math.hypot(b[0] - a[0], b[1] - a[1]); this.d = 0; this.fin = false; this.ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 360) % 360; } else { this.fin = true; this.sp = 0; } }
+  paso() { if (!this.path.length || this.fin) return; const v0 = this.sp; this.sp = Math.min(this.max, this.sp + this.ac * DT); this.d += (this.sp + v0) / 2 * DT; const q = this.tot - this.d; if (q <= 0) { this.entra(this.seg + 1); this.d = -q; }
+    const a = this.path[this.seg], b = this.path[this.seg + 1]; if (b) { const k = this.d / this.tot; this.e.setPosition(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); } else this.e.setPosition(...this.path[this.path.length - 1]); }
+}
+// ---------- escena ----------
+const svars = caja(capa.variables), juego = { getVariables: () => globales }, sc = { objs: {}, getGame: () => juego, getVariables: () => svars, getObjects: n => sc.objs[n] || (sc.objs[n] = []), createObject: n => { const o = new Obj(sc, n); sc.getObjects(n).push(o); return o; }, getTimeManager: () => ({ getElapsedTime: () => DT * 1000, getTimeFromStart: () => reloj }) };
+let reloj = 0; MGR.sc = sc; sc.getObjects("Colisiones").push(new Muros(sc, capa.instances.find(i => i.name === "Colisiones")));
+for (const i of capa.instances) if (i.name === "Contenedor" || i.name === "Player") { const o = sc.createObject(i.name); o.setPosition(i.x, i.y); if (i.customSize) o.setScale(i.width / o.g.w); }
+const bloque = marca => { let r; (function w(es) { for (const e of es) { const c = e.inlineCode && [].concat(e.inlineCode).join("\n"); if (c && c.startsWith(marca)) r = c; w(e.events || []); } })([...proj.externalEvents.flatMap(x => x.events), ...capa.events]); assert(r, "falta el bloque " + marca); return new Function("runtimeScene", r); };
+const [ENE, NAV, IA, LAB] = ["// Sis_Enemigos: libreria", "// Navegacion de enemigos", "// IA de enemigos", "// Laboratorio de navegacion"].map(bloque), nombres = Object.keys(globales.r.DatosGame.Enemigos);
+const muros = sc.getObjects("Colisiones")[0], tabla = console.table; let filas; console.table = f => { filas = f; };
+const vecinos = {}; let ms = 0, n = 0, pico = 0;
+for (let f = 0; f < 60 * FPS && !filas; f++) {
+  reloj += DT * 1000;
+  for (const k of nombres) for (const e of sc.getObjects(k)) e.pf.paso(); // el comportamiento mueve antes de los eventos
+  const t0 = performance.now(); ENE(sc); NAV(sc); IA(sc); const t = performance.now() - t0; ms += t; n++; pico = Math.max(pico, t);
+  for (const k of nombres) for (const e of sc.getObjects(k)) { // Colision con tilemap: SeparateFromObjects (por el eje mas corto, tile a tile)
+    e.v.get("Estado").getChild("Inicializado").setNumber(1);
+    const b = e.getAABB(); let mx = 0, my = 0;
+    for (const h of muros.getHitBoxesAround(b.min[0], b.min[1], b.max[0], b.max[1])) { const a = [b.max[0] - h.min[0], h.max[0] - b.min[0], b.max[1] - h.min[1], h.max[1] - b.min[1]], m = Math.min(...a); if (m <= 0) continue; const q = a.indexOf(m), s = q % 2 ? m : -m; if (q < 2) { if (Math.abs(s) > Math.abs(mx)) mx = s; } else if (Math.abs(s) > Math.abs(my)) my = s; }
+    if (mx || my) e.setPosition(e.x + mx, e.y + my);
+  }
+  LAB(sc);
+}
+console.table = tabla; assert(filas, "el laboratorio no termino"); console.table(filas);
+console.log("IA completa: " + (ms / n).toFixed(3) + " ms/fotograma, pico " + pico.toFixed(1) + " ms (Node, no el motor)");
+const mal = filas.filter(f => !f.ok); assert.equal(filas.length, 15); 
+if (mal.length) { console.log("MAL: " + mal.map(f => f.sala).join(" | ")); process.exit(1); }
+console.log("LABORATORIO OK (modelo, no motor)");

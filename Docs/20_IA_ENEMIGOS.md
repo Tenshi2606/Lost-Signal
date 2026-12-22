@@ -4,6 +4,8 @@ Estado: **implementado en las fases 97 y 98 (22-dic-2026), ADR-038 aceptada. Sin
 
 ## 0. Lo implementado
 
+> Desde la fase 99 la navegación vive en `lsNav` y sigue el tamaño real de cada enemigo: `Docs/21` manda sobre lo que diga este documento de rutas, rejilla y destinos. `lsIA` es v2.
+
 **Dónde:** librería `lsIA` v1 (Sis_Enemigos, bloque «IA de enemigos»; contrato en `Docs/13`). Un solo bucle para todos los enemigos: `paso → pensar → percibir → ESTADOS[estado] → ir`.
 
 ```
@@ -43,7 +45,7 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 | IA común | JS «IA enemigos (deteccion y movimiento)» en Sis_Enemigos (ia_enemigos) | **Ya es una IA central** para los 5 tipos: percepción (cono, cerca, oído, línea sin muros), estados `guardia → persigue → busca → vuelve`, patrulla aleatoria por radio, correa, puestos alrededor del jugador, `moveTo` con temporizador, destino que cabe, atascado | **Reutilizar.** Se parte en módulos, no se reescribe |
 | Datos | `DatosGame.Enemigos.<X>.{Basico, Deteccion, Patrulla, Dano, Disparo}`, `Config.IA`, `Config.Ruido`, `Jefes` | Todo por datos; 5 enemigos | Reutilizar; añadir pocos campos (§4) |
 | `lsEnemigos` v8 | Sis_Enemigos | `preparar` (inicializa `IA.*`), `danar`, `despejado` (línea sin muros), `nombres` | Reutilizar tal cual |
-| Ataque cuerpo a cuerpo | eventos «Sistema Melee Enemys» (`HitboxEnemys`, temporizador `EstadoAtaque`) | Ataca si `Encombate = 1` y distancia ≤ `RangoAtaque` | Reutilizar; la decisión de atacar pasa a la IA (§3 F4) |
+| Ataque cuerpo a cuerpo | eventos «Sis_Enemigos_AtaqueMelee» (`HitboxEnemys`, temporizador `EstadoAtaque`) | Ataca si `Encombate = 1` y distancia ≤ `RangoAtaque` | Reutilizar; la decisión de atacar pasa a la IA (§3 F4) |
 | Ataque a distancia | JS ataque_distancia | Dispara si `IA.Estado = persigue` y `SinVer = 0` | Reutilizar; igual |
 | Estado de combate | `lsCombate` (lee `Estado.Encombate`) | | Sin cambios |
 | Animación | `lsAnim.enemigo` (lee `getSpeed()` del Pathfinding y `EstadoAtaque`) | | Sin cambios |

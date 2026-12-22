@@ -2,9 +2,12 @@
 - es un objeto global del grupo Enemys (y al reves: todo el grupo tiene datos),
 - tiene el mismo arbol de variables que la plantilla (Skorn) y comportamiento Pathfinding,
 - tiene las animaciones idle/walk/attack/death/spawn y una animacion con su nombre en el objeto Cuerpo,
+- Pathfinding como lo espera lsNav (celda 16, sin margen, desfase ni suavizado propios) y mascara de tamano navegable (imprime por donde cabe cada uno),
 - trae Basico, Deteccion y Patrulla con todos sus campos numericos y un TipoMovimiento/TipoAtaque que la IA conoce.
 Uso: python3 -I val/enemigos.py proyecto.json"""
-import json, sys
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from gd import huella
 p = json.load(open(sys.argv[1], encoding="utf-8"))
 def to_py(v):
     t = v.get("type")
@@ -30,7 +33,9 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
     if n not in D["Enemigos"]: mal(n, "sin datos en DatosGame.Enemigos"); continue
     o = G[n]
     if forma(o["variables"]) != base: mal(n, "variables distintas de la plantilla", PLANTILLA, "(copia el arbol de", PLANTILLA + ")")
-    if not any(b["type"] == "PathfindingBehavior::PathfindingBehavior" and b["name"] == "Pathfinding" for b in o["behaviors"]): mal(n, "sin comportamiento Pathfinding")
+    pf = next((b for b in o["behaviors"] if b["type"] == "PathfindingBehavior::PathfindingBehavior" and b["name"] == "Pathfinding"), None)
+    if not pf: mal(n, "sin comportamiento Pathfinding")
+    elif (pf["cellWidth"], pf["cellHeight"], pf["extraBorder"], pf["smoothingMaxCellGap"], pf["allowDiagonals"]) != (16, 16, 0, 0, True): mal(n, "Pathfinding con valores propios: celda 16x16, margen 0, suavizado 0, diagonales si (lsNav lo ajusta al tamano)")
     anims = {a["name"] for a in o.get("animations", [])}
     for a in ("idle", "walk", "attack", "death", "spawn"):
         if a not in anims: mal(n, "sin animacion", a)
@@ -44,6 +49,12 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
     if b.get("TipoAtaque") not in ("melee", "distancia"): mal(n, "TipoAtaque desconocido", b.get("TipoAtaque"))
     if b.get("TipoAtaque") == "distancia" and not D["Enemigos"][n].get("Disparo"): mal(n, "dispara pero no tiene bloque Disparo")
     if b.get("TablaLoot") and b["TablaLoot"] not in D["TablasLoot"]: mal(n, "TablaLoot desconocida", b["TablaLoot"])
+tallas = [(n, n, d["Basico"].get("Escala") or 1) for n, d in D["Enemigos"].items() if n in G] + [("jefe " + k, j["Objeto"], j.get("Escala") or 1) for k, j in D["Jefes"].items() if j["Objeto"] in G]
+for quien, n, e in tallas:
+    an, al, corto = huella(p, sys.argv[1], n, e)[6:]; pasa = lambda t: 1 if t <= 16 else 2
+    print("  %-20s cuerpo %.0fx%.0f px, cabe en pasillos de %d tile(s) en vertical y %d en horizontal%s" % (quien, an, al, pasa(an / 2), pasa(al / 2), "" if corto is None or corto < 1 else "; puede montarse %.0f px en una caja" % corto))
+    if max(an, al) > 64: mal(quien, "mide mas de 64 px: el Pathfinding no mira tan lejos")
+    if corto is None: print("  AVISO %s: muy alargado; ningun margen vale para los dos ejes, no usara pasillos estrechos aunque quepa en uno (Docs/21)" % quien)
 print("Enemigos:", sorted(D["Enemigos"]))
 print("SIN ERRORES" if not errores else "%d errores" % errores)
 sys.exit(1 if errores else 0)

@@ -31,12 +31,12 @@ class Obj{ constructor(name){ this.name=name; this.vars=container((objDefs[name]
   setAnimationName(a){ if(this.name==='UI_Inv_Icono'||this.name==='ItemRecolectable') assert(objDefs[this.name].animations.some(x=>x.name===a),'anim '+a); this.anim=a}
   setScale(s){this.s=s} lineasTxt(){ const n=Math.max(1,Math.floor((this.ww||1)/7)), out=[]; String(this.text).split('\n').forEach(par=>{ let l=''; par.split(' ').forEach(w=>{ if(l&&(l+' '+w).length>n){ out.push(l); l=w; } else l=l?l+' '+w:w; }); out.push(l); }); return out; }
   getWidth(){return this.muro?2e6:this.name==='UI_Inv_Texto'?(this.wrap?Math.max(...this.lineasTxt().map(l=>l.length))*7:this.text.length*7):(/^(Skorn|Vastago)/.test(this.name)?32:64)*this.s} getHeight(){return this.muro?2e6:this.name==='UI_Inv_Texto'?(this.wrap?this.lineasTxt().length*14:14):32*this.s}
-  deleteFromScene(){ if(this.dead) return; this.dead=true; const a=this.sc&&this.sc.objs[this.name]; if(a){const i=a.indexOf(this); if(i>=0) a.splice(i,1);} } getName(){return this.name} setX(x){this.x=x} setY(y){this.y=y} getBehavior(n){ return n==='Pathfinding'?(this.pf=this.pf||{v:0,dest:null,n:0,setMaxSpeed(v){this.v=v},getCellWidth(){return 16},getCellHeight(){return 16},ox:0,oy:0,getGridOffsetX(){return this.ox},getGridOffsetY(){return this.oy},setGridOffsetX(x){this.ox=x},setGridOffsetY(y){this.oy=y},getExtraBorder(){return 0},getMaxSpeed(){return this.v},moveTo(sc,x,y){this.dest=[x,y];this.n++},pathFound(){return !this.falla},getSpeed(){return this.sp||0},destinationReached(){return !this.dest},getMovementAngle(){return 0}}):null }
+  deleteFromScene(){ if(this.dead) return; this.dead=true; const a=this.sc&&this.sc.objs[this.name]; if(a){const i=a.indexOf(this); if(i>=0) a.splice(i,1);} } getName(){return this.name} setX(x){this.x=x} setY(y){this.y=y} getBehavior(n){ return n==='Pathfinding'?(this.pf=this.pf||{v:0,dest:null,n:0,setMaxSpeed(v){this.v=v},getCellWidth(){return 16},getCellHeight(){return 16},ox:0,oy:0,getGridOffsetX(){return this.ox},getGridOffsetY(){return this.oy},setGridOffsetX(x){this.ox=x},setGridOffsetY(y){this.oy=y},eb:0,getExtraBorder(){return this.eb},setExtraBorder(v){this.eb=v},allowDiagonals(){},getNodeCount(){return this.dest?2:0},getNodeX(){return this.dest[0]},getNodeY(){return this.dest[1]},getNextNodeX(){return this.dest[0]},getNextNodeY(){return this.dest[1]},getMaxSpeed(){return this.v},moveTo(sc,x,y){this.dest=[x,y];this.n++},pathFound(){return !this.falla},getSpeed(){return this.sp||0},destinationReached(){return !this.dest},getMovementAngle(){return 0}}):null }
   flipX(b){this.flip=b} setAngle(a){this.ang=a} getAngle(){return this.ang||0} isFlippedX(){return !!this.flip} getAnimationName(){return this.anim} drawTorus(){this.torus=(this.torus||0)+1} drawLineV2(){} setColor(c){this.color=c} getDrawableX(){return this.muro?-1e6:this.x-16*this.s} getDrawableY(){return this.muro?-1e6:this.y-18*this.s} getHitBoxesAround(l,t,r,b){return this.name==='Contenedor'||(this.muro&&r>=this.muro[0]&&l<=this.muro[1])?[{}]:[]} isCollidingWithPoint(x,y){return !!(this.muro&&x>=this.muro[0]&&x<=this.muro[1])}
   beginFillPath(){} drawPathLineTo(){} endFillPath(){} drawCircle(){}
   setFillColor(){} setFillOpacity(){} setOutlineSize(){} setOutlineColor(){} drawRectangle(){this.rects++} clear(){} getLayer(){return this.layer||''}
   getOpacity(){return 255} enableEffect(n,b){(this.fx=this.fx||{})[n]=!!b} isEffectEnabled(n){return !!(this.fx||{})[n]}
-  getAABBLeft(){return this.x-16} getAABBRight(){return this.x+16} getAABBTop(){return this.y-16} getAABBBottom(){return this.y+16} }
+  getAABB(){return {min:[this.x-16*this.s,this.y-16*this.s],max:[this.x+16*this.s,this.y+16*this.s]}} getAABBLeft(){return this.x-16} getAABBRight(){return this.x+16} getAABBTop(){return this.y-16} getAABBBottom(){return this.y+16} }
 function mkScene(layout){
   const L = proj.layouts.find(l=>l.name===layout);
   const svars = container(L.variables);
@@ -372,7 +372,7 @@ frame(map,EXP,CONT,UI); inp('Interactuar',1); frame(map,EXP,CONT,UI);
 assert(!big.dead,'no cabe: sigue en el suelo');
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
 { run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===9 && EL.nombres().includes('Vastago'));
-  { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Combate_AplicarDano
+  { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Enemigos_DanoRecibido
     assert(EL.danar(d,10,'Fuego') && EL.danar(d,5)); assert.deepEqual(P(),{Pendiente:15,Tipo:'Normal'},'suma y el ultimo tipo manda');
     assert(!EL.danar(d,0) && !EL.danar(null,5),'nada que danar'); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); assert(!EL.danar(d,5),'muriendo no recibe'); d.deleteFromScene(); }
   const gu=map.createObject('Vastago'); gu.setPosition(300,300); const COL=codeMarked('// Enemigos colocados a mano');
@@ -395,7 +395,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   z.getVariables().get('Encuentro').setString(''); z.getVariables().get('Disparada').setNumber(0); run(SZ,map); assert.equal(enem().length,3,'sin encuentro ni Cantidad: nada');
   [gu,z,sp,sp2,...enem()].forEach(o=>o.deleteFromScene()); }
 // IA (lsIA, fase 97): percepcion, estados, navegacion, patrulla, ruidos y torreta
-{ const IA=codeMarked('// IA de enemigos'), COL=codeMarked('// Enemigos colocados a mano'), pl=map.getObjects('Player')[0], Niv=pl.getVariables().get('Ruido').getChild('Nivel'); Niv.setNumber(0);
+{ const IA=codeMarked('// Navegacion de enemigos')+'\n'+codeMarked('// IA de enemigos'), COL=codeMarked('// Enemigos colocados a mano'), pl=map.getObjects('Player')[0], Niv=pl.getVariables().get('Ruido').getChild('Nivel'); Niv.setNumber(0);
   const cfg=G('DatosGame').getChild('Config').getChild('IA').toJSObject(), DG=G('DatosGame').getChild('Enemigos'), LI=()=>map.getGame().lsIA;
   const D=DG.getChild('Skorn').getChild('Deteccion').toJSObject();
   const nace=(n,x,y,ini)=>{ const e=map.createObject(n); e.setPosition(x,y); Object.entries(ini||{}).forEach(([k,v])=>{e.getVariables().root[k]=v;}); run(COL,map); e.getVariables().get('Estado').getChild('Inicializado').setNumber(1); return e; };
@@ -404,7 +404,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const anda=seg=>{ for(let i=0;i<seg/0.016;i++){ vivos.forEach(e=>{ const p=e.pf; if(!p||!p.dest) return; const dx=p.dest[0]-e.x, dy=p.dest[1]-e.y, d=Math.hypot(dx,dy), a=p.v*0.016; if(d<=a){ e.setPosition(...p.dest); p.dest=null; p.sp=0; } else { e.setPosition(e.x+dx/d*a,e.y+dy/d*a); p.sp=p.v; } }); piensa(); } };
   const sk=nace('Skorn',1000,1000,{MiradaInicial:180}); const A=()=>ver(sk), enc=()=>sk.getVariables().get('Estado').getChild('Encombate').getAsNumber();
   assert.deepEqual([A().CasaX,A().CasaY,A().MiradaBase,A().Estado],[1000,1000,180,'guardia'],'puesto y mirada del editor');
-  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===1 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA;
+  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===2 && map.getGame().lsNav.version===1 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA;
   // alerta: duda Reaccion s antes de perseguir
   pl.setPosition(1000+D.Vision-20,1000); piensa(); sk.lsIA.espera=1e9; assert.equal(A().Estado,'guardia','a su espalda no te ve');
   pl.setPosition(1000-D.Vision+20,1000); piensa(); assert.equal(A().Estado,'alerta','te ve: duda'); assert.equal(enc(),0,'aun no es combate');
@@ -415,7 +415,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const muro=map.createObject('Colisiones'); muro.muro=[pl.x+9,pl.x+11]; CF.PasoVista=2; piensa(); assert.equal(A().Ataca,0,'con un muro en medio no ataca'); CF.PasoVista=cfg.PasoVista;
   // muro en medio: va al ultimo sitio, rastrea alli Olvido s y vuelve a su puesto
   sk.setPosition(1000,1000); pon(sk,'persigue'); muro.muro=[860,880]; pl.setPosition(700,1000); iav(sk,'UltX').setNumber(780); iav(sk,'UltY').setNumber(1000); piensa();
-  assert.equal(A().Estado,'busca','tras el muro te busca'); assert.equal(enc(),1); piensa(cfg.Repath*1.3/0.016); assert(Math.abs(sk.pf.dest[0]-780)<=8,'va a donde te vio: '+sk.pf.dest);
+  assert.equal(A().Estado,'busca','tras el muro te busca'); assert.equal(enc(),1); piensa(cfg.Repath*1.3/0.016); assert(Math.abs(sk.pf.dest[0]-780)<=cfg.Umbral+12,'va a donde te vio: '+sk.pf.dest);
   sk.setPosition(780,1000); sk.pf.dest=null; muro.muro=[720,750]; piensa(); assert.equal(sk.lsIA.llego,true,'llega y rastrea'); assert.equal(A().Estado,'busca');
   sk.lsIA.espera=1e9; piensa(Math.ceil(D.Olvido/0.016)+2); assert.equal(A().Estado,'vuelve','se olvida'); assert.equal(enc(),0); piensa(cfg.Repath*1.3/0.016); assert(Math.hypot(sk.pf.dest[0]-1000,sk.pf.dest[1]-1000)<=12,'a su puesto');
   // cerca (360 grados) te nota aunque no mire; lejos (Perder) te pierde
@@ -423,11 +423,11 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   pl.setPosition(1000+D.Cerca-10,1000); piensa(); assert.equal(A().Estado,'persigue','cerca 360 y sin Reaccion: directo');
   pl.setPosition(1000+D.Perder+50,1000); piensa(); assert.notEqual(A().Estado,'persigue','demasiado lejos'); assert.equal(enc(),0);
   // navegacion: destino pegado a un muro retrocede hasta caber; sin hueco no se llama al motor y se espera
-  { const otra=()=>{ pl.setPosition(5000,5000); sk.setPosition(1000,1000); pon(sk,'guardia'); piensa(); Object.assign(sk.lsIA,{px:null,repath:0,fallos:0,id:0,espera:1e9}); sk.pf.dest=null; sk.pf.n=0; pon(sk,'persigue'); };
+  { const otra=()=>{ pl.setPosition(5000,5000); sk.setPosition(1000,1000); pon(sk,'guardia'); piensa(); Object.assign(sk.lsIA,{id:0,espera:1e9}); map.getGame().lsNav.olvidar(sk.lsIA.nav); sk.pf.dest=null; sk.pf.n=0; pon(sk,'persigue'); };
     const m2=map.createObject('Colisiones'); m2.muro=[1166,1176]; otra(); pl.setPosition(1160,1000); piensa();
-    assert.equal(A().Estado,'persigue'); assert(sk.pf.n===1 && sk.pf.dest[0]+16<=1167,'el destino cabe: '+sk.pf.dest); m2.deleteFromScene();
-    const cj=map.createObject('Contenedor'); cj.setPosition(1130,1000); otra(); pl.setPosition(1130,1000); piensa(); assert.equal(sk.pf.n,1); assert(sk.pf.dest[0]<=1100,'una caja tambien es obstaculo: '+sk.pf.dest); cj.deleteFromScene();
-    const m3=map.createObject('Colisiones'); m3.muro=[1060,1300]; CF.PasoVista=1e9; otra(); pl.setPosition(1160,1000); piensa(); assert.equal(sk.lsIA.fallos,1,'sin hueco a menos de 64 px'); assert(!sk.pf.dest||sk.pf.dest[0]===1000,'no se pide ruta'); assert(Math.abs(sk.lsIA.repath-cfg.Repath*cfg.RepathFallo)<0.02,'reintenta mas tarde');
+    assert.equal(A().Estado,'persigue'); assert(sk.pf.n===1 && sk.pf.dest[0]+16<=1170,'el destino cabe: '+sk.pf.dest); m2.deleteFromScene();
+    const cj=map.createObject('Contenedor'); cj.setPosition(1130,1000); otra(); pl.setPosition(1130,1000); piensa(); assert.equal(sk.pf.n,1); assert(Math.max(Math.abs(sk.pf.dest[0]-1130),Math.abs(sk.pf.dest[1]-1000))>=24,'una caja tambien es obstaculo: '+sk.pf.dest); cj.deleteFromScene();
+    const m3=map.createObject('Colisiones'); m3.muro=[1060,1300]; CF.PasoVista=1e9; otra(); pl.setPosition(1160,1000); piensa(); assert.equal(sk.lsIA.nav.fallos,1,'sin hueco a 3 celdas'); assert(!sk.pf.dest||sk.pf.dest[0]===1000,'no se pide ruta'); assert(Math.abs(sk.lsIA.nav.repath-cfg.Repath*cfg.RepathFallo)<0.02,'reintenta mas tarde');
     m3.deleteFromScene(); CF.PasoVista=cfg.PasoVista;
     // el motor no encuentra ruta: se para donde esta y, si no puede volver, su puesto pasa a ser este
     otra(); sk.pf.falla=true; pl.setPosition(5000,5000); pon(sk,'vuelve'); sk.setPosition(1100,1000); piensa(); assert.deepEqual(sk.pf.dest,[1100,1000],'quieto: no sigue la ruta vieja');
@@ -474,7 +474,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   // reciclado: el motor reutiliza instancias borradas; preparar olvida la memoria anterior
   { const e=nace('Skorn',1000,3000); e.lsIA={viejo:1}; e.lsCdDisparo=9; map.getGame().lsEnemigos.preparar(map,e,'Skorn',false); assert(!e.lsIA && !e.lsCdDisparo); e.deleteFromScene(); }
   // cupo: muchos a la vez reparten sus rutas entre fotogramas
-  { map.lsIADefs=null; const mu=[]; for(let i=0;i<12;i++) mu.push(nace('Skorn',1000+i*40,3000)); mu.forEach(e=>{ iav(e,'UltX').setNumber(1600); iav(e,'UltY').setNumber(3000); pon(e,'investiga'); }); pl.setPosition(1250,3600); vivos=mu; run(IA,map); mu.forEach(e=>{ e.pf.n=0; e.lsIA.px=null; }); const nr=()=>mu.filter(e=>e.pf.n>0).length; piensa(); assert.equal(nr(),cfg.MaxRutasFrame,'cupo por fotograma'); piensa(4); assert.equal(nr(),12,'todos la acaban teniendo'); mu.forEach(e=>e.deleteFromScene()); }
+  { map.lsIADefs=null; const mu=[]; for(let i=0;i<12;i++) mu.push(nace('Skorn',1000+i*40,3000)); mu.forEach(e=>{ iav(e,'UltX').setNumber(1600); iav(e,'UltY').setNumber(3000); pon(e,'investiga'); }); pl.setPosition(1250,3600); vivos=mu; run(IA,map); mu.forEach(e=>{ e.pf.n=0; e.lsIA.nav.px=null; }); const nr=()=>mu.filter(e=>e.pf.n>0).length; piensa(); assert.equal(nr(),cfg.MaxRutasFrame,'cupo por fotograma'); piensa(4); assert.equal(nr(),12,'todos la acaban teniendo'); mu.forEach(e=>e.deleteFromScene()); }
   map.lsIADefs=null; map.lsRuidos=[];
   // ruido.js: nivel segun lo que haces y baja con el tiempo
   { const RU=codeHas('// Ruido del jugador'), mv=pl.getVariables().get('Movimiento'), spv=pl.getVariables().get('Sprint');
@@ -491,7 +491,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
 { const AD=codeHas('// Ataque a distancia'), EL=map.getGame().lsEnemigos, pl=map.getObjects('Player')[0], PV=pl.getVariables();
   const B=G('DatosGame').getChild('Enemigos').getChild('SkornTirador').toJSObject();
   const ti=map.createObject('SkornTirador'); ti.setPosition(pl.x+150,pl.y); EL.preparar(map,ti,'SkornTirador',false); assert.equal(ti.color,B.Basico.Color,'tenido');
-  const tv=ti.getVariables(); tv.get('Estado').getChild('Inicializado').setNumber(1); tv.get('IA').getChild('Ataca').setNumber(1); run(codeMarked('// IA de enemigos'),map); tv.get('IA').getChild('Ataca').setNumber(1);
+  const tv=ti.getVariables(); tv.get('Estado').getChild('Inicializado').setNumber(1); tv.get('IA').getChild('Ataca').setNumber(1); run(codeMarked('// Navegacion de enemigos')+'\n'+codeMarked('// IA de enemigos'),map); tv.get('IA').getChild('Ataca').setNumber(1);
   PV.get('Dano').getChild('Pendiente').setNumber(0); map.lsProyectiles=[];
   run(AD,map); assert.equal(map.getObjects('ProyectilEnemigo').length,1,'dispara'); run(AD,map); assert.equal(map.getObjects('ProyectilEnemigo').length,1,'cadencia');
   const b0=map.getObjects('ProyectilEnemigo')[0], x0=b0.x; run(AD,map); assert(b0.x<x0,'vuela hacia el jugador');
@@ -779,7 +779,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   En('EstadoAtaque',1); run(EN,map); assert.equal(an(),'attack'); assert.equal(cod(),2); En('EstadoAtaque',0); En('SpawnAnimacion',1); run(EN,map); assert.equal(an(),'spawn','aparecer'); assert.equal(cod(),3); En('SpawnAnimacion',0); run(EN,map); assert.equal(an(),'walk','tras aparecer vuelve a su estado');
   sk.getVariables().get('Stats').getChild('VidaActual').setNumber(20); run(EN,map); assert.equal(an(),'walk','Herido sin animacion dibujada: no cambia nada');
   AN.getChild('Enemigo').getChild('Estados').getChild('Herido').getChild('Anim').setString('attack'); map.getGame().lsAnim=null; run(ANI,map); sk.lsAnimVida=50; sk.getVariables().get('Stats').getChild('VidaActual').setNumber(30); run(EN,map); assert.equal(an(),'attack','Herido con animacion propia'); assert.equal(cod(),5); AN.getChild('Enemigo').getChild('Estados').getChild('Herido').getChild('Anim').setString(''); map.getGame().lsAnim=null; run(ANI,map); sk.lsHerido=0;
-  En('Muriendo',1); run(EN,map); assert.equal(an(),'death'); assert.equal(cod(),4,'Muerte = 4 (lo espera Muerte Enemys)'); pf.getSpeed=()=>0; run(EN,map); assert.equal(an(),'death','no sale de la muerte'); sk.deleteFromScene(); }
+  En('Muriendo',1); run(EN,map); assert.equal(an(),'death'); assert.equal(cod(),4,'Muerte = 4 (lo espera Sis_Enemigos_Muerte)'); pf.getSpeed=()=>0; run(EN,map); assert.equal(an(),'death','no sale de la muerte'); sk.deleteFromScene(); }
 // ---------- Jefes: tirada por % al entrar al mapa, fases por vida, botin propio, no reaparece muerto ----------
 { const JEF=codeHas('// Jefes (Sis_Expedicion)'), LOOT=codeHas('// Cuerpos: cada enemigo'); const M=()=>E().Mapas.Gasolinera;
   const r0=Math.random; Math.random=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); Math.random=r0;

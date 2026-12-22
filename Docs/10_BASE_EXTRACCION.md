@@ -557,3 +557,8 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Una zona sin `Tipo` ni `Encuentro` elige entre todos los enemigos **menos los fijos**.
 - **98:** escena `Prueba_IA` (`Herramientas/prueba_ia.py`; no se llega a ella jugando) y `SkornTorreta`. `nuevo_mapa.py` admite `PATRULLAS`; `val/mapa.py` comprueba rutas y avisa de enemigos sin camino hasta el jugador.
 - Scripts `Herramientas/fases/fase97_lsia.py` (+ `fase97_lsia.js`) y `fase98_prueba_ia.py`.
+
+## Fases 99 y 100: navegación por tamaño real y orden de Sis_Enemigos (`Docs/21`, ADR-039)
+- `fase99_navegacion.py`: bloque `lsNav` v1, `lsIA` v2, `Config.IA.FrenoCola`, `Prueba_IA` rehecha (44×72) con el laboratorio de 15 salas y su registro.
+- `fase100_orden_enemigos.py`: `Sis_Enemigos` en 11 grupos planos, mismo orden de ejecución; fuera `Mapa.Temp.UltimaPosX/Y` y el temporizador `ActualizarPath`.
+- Validadores: `val/navegacion.js` (nuevo), `val/enemigos.py` (tamaños), `val/mapa.py` (usa la misma huella).

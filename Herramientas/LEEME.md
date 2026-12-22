@@ -9,7 +9,8 @@ Trabajan sobre el JSON con GDevelop CERRADO (o recarga el proyecto despues). Esc
 | Vista previa de un mapa | `python mina.py ../Tilemap.png ../Tilemaps.png vista.png` (necesita Pillow) |
 | Rehacer la escena de prueba de la IA | `python nuevo_mapa.py ../Lost_Signal_Extraction.json salida.json prueba_ia.py --rehacer` |
 | Comprobar mapas | `python val/mapa.py salida.json` |
-| Comprobar enemigos | `python val/enemigos.py salida.json` |
+| Comprobar enemigos (y por qué pasillos cabe cada uno) | `python val/enemigos.py salida.json` |
+| Laboratorio de navegación sin motor (15 salas de `Prueba_IA`) | `node val/navegacion.js salida.json` |
 
 Un mapa nuevo necesita un portal para llegar: ponlo en `ENLACES` del generador (crea el Portal en la otra escena).
 
