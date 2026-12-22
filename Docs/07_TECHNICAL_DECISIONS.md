@@ -586,3 +586,31 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Entornos:** un solo generador de planos con `ESTILO` por datos; no hay uno por tipo de mapa.
 - **Límites:** el contenido de las cajas, el botín suelto y las patrullas no dependen de la semilla. Un claro de 7 x 7 es obligatorio para un punto de interés.
 - **Detalle:** `Docs/37`. **Estado:** implementada (fase 164). Sin probar en GDevelop.
+
+## ADR-099 — Tope de rareza y ajustes por mapa (plan aprobado por el usuario, 22-dic-2026)
+- **Problema:** abriendo todas las cajas del Nivel 0 hay un 93 % de sacar un legendario (calculado); `Peligro` es solo texto.
+- **Decisión:** `Mapas.<Id>.Ajustes {RarezaMax, Vida, Dano}`; sin él, el mapa sigue como hoy. El tope se aplica en `lsInv.tirar` y en el arma al azar de los robots. Una fuente con `Riesgo` = 1 sube un color.
+- **Límite:** filtrar no basta, porque deja una sala con llave peor que una caja reforzada: también se revisan sus tablas. Lo que ya hay en el almacén no se toca.
+- **Estado:** aceptada, sin implementar (P2.2).
+
+## ADR-100 — Extraer es sostener un enlace (plan aprobado por el usuario, 22-dic-2026)
+- **Problema:** hoy basta con quedarse en un círculo; salir un instante pone el progreso a cero y solo la salida ruidosa atrae enemigos.
+- **Decisión:** sobre `lsExtraccion`, por datos de `Extracciones`: llamada, progreso que baja poco a poco, congelado breve al recibir daño y ruido por tipo con `lsIA.ruido`. Sin librería nueva.
+- **Estado:** aceptada, sin implementar (P1.1).
+
+## ADR-101 — Jefes por patrones y un solo sorteo (plan aprobado por el usuario, 22-dic-2026)
+- **Problema:** un jefe es un enemigo con más vida; el Capataz tiene 75 y cae en cuatro disparos de pistola. Puede salir por lista del mapa, evento y misión a la vez.
+- **Decisión:** `Jefes.<Id>.Patrones`, `Fases[].Patrones` y `Aparicion`, ejecutados por un perfil de `lsIA.PERFILES`. Un jefe por mapa como mucho; el de misión ocupa el hueco. Un jefe sin estos datos sigue como hoy.
+- **Estado:** aceptada, sin implementar (P4.4 y P4.5).
+
+## ADR-102 — La ciudad son regiones del generador actual (plan aprobado por el usuario, 22-dic-2026)
+- **Decisión:** cada región es una escena sin borde hecha con `backrooms.py` y su `ESTILO`, unida a las demás por portales. Se empieza solo con el Centro. Máximo 150 x 150 tiles hasta medirlo en el motor.
+- **Descartado:** un generador aparte y una sola escena gigante.
+- **Estado:** aceptada, sin implementar (P5).
+
+## ADR-103 — Copia buena de cada partida (P0.5, 22-dic-2026)
+- **Problema:** un guardado ilegible empezaba la partida de cero, y el siguiente guardado lo pisaba.
+- **Decisión:** al cargar, si el texto se lee, se copia al archivo `<Partida>_Copia`. Si no se lee o falta, se usa la copia, se avisa y se pide guardar; el texto roto queda en `Perfil_Backup_Danado_v0`. El menú enseña los datos de la copia y borrar una partida la borra también.
+- **Por qué al cargar y no al guardar:** es el único momento en que se sabe que el texto se lee. Se pierde como mucho lo hecho desde la última carga.
+- **Por qué otro archivo:** si el archivo entero no se puede leer, GDevelop lo sustituye por uno vacío en cuanto lo consulta (`storagetools.ts`, leído en su repositorio).
+- **Compatibilidad:** `Perfil.Version` no cambia. **Estado:** implementada. Sin probar en GDevelop.

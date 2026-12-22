@@ -1,8 +1,46 @@
-# Pruebas en GDevelop (fases 26-30)
+# Pruebas en GDevelop
 
-**Antes de nada:** comprueba que abres la versión de la rama. En la carpeta: `git log --oneline -1` debe dar la fase 30 y `DatosGame.Jugador.Equipo` debe tener Brazos y Acc1-3 (sin Armadura). Si GDevelop ofrece abrir el autoguardado (`.autosave`), di que no: es de la versión vieja.
+## Recorrido corto (P0.2 y P0.3): empieza por aquí
 
-Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js Lost_Signal_Extraction.json`) y **no** se ha probado en el motor. Abre `Lost_Signal_Extraction.json`, previsualiza `Santuario` y pon `ConfigGame.Debug.Mapa = 1` (y `Debug.Cajas = 1` si falla una caja). Mira la consola del depurador (F12 / pestaña Debugger).
+Unos 40 minutos. Es la única tabla que hay que hacer entera; las demás son el detalle de cada fase, para cuando algo falle. Abre `Lost_Signal_Extraction.json` en la rama `main`. Si GDevelop ofrece el autoguardado, di que no. Previsualiza desde `Menu_Principal` con el depurador abierto.
+
+En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se copia tal cual. Empieza en una partida vacía: no uses la tuya.
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Abrir el juego, dejar pasar el logo y crear una partida. | Menú sin parpadeos; entras en el Santuario. | |
+| 2 | Andar, correr, rodar y sigilo (C) por todo el Santuario. | No te atascas en puertas ni máquinas. | |
+| 3 | Tab: mover, equipar, partir y ordenar objetos. | Nada se solapa, se duplica ni desaparece. | |
+| 4 | Hablar con dos vendedores; comprar y vender. | Créditos correctos; lo comprado no se puede vender. | |
+| 5 | Elegir expedición y viajar al Nivel 0. | Transición de tele y mapa a la vista, con luz y sin saltos. | |
+| 6 | Andar cinco minutos en la misma dirección. | El mapa sigue sin corte; las cajas abiertas siguen abiertas. | |
+| 7 | Abrir y cerrar puertas; entrar en un interior. | El techo desaparece al entrar; no se ve a través de los muros. | |
+| 8 | Registrar tres cajas, coger algo del suelo y moverte a media búsqueda. | Se corta y conserva lo avanzado; el botín entra bien. | |
+| 9 | Disparar con la pistola a un muro y a un Skorn; recargar. | Retroceso, impacto, marca de acierto y sonido. La bala sale del cañón. | |
+| 10 | Dejar que un Skorn te golpee y luego rodar para esquivar otro. | Arco hacia quien te da; rodando no recibes daño. | |
+| 11 | Pelear con un robot armado. | Se cubre y dispara; no atraviesa muros ni se queda clavado. | |
+| 12 | Esconderte tras perderlo de vista. | Te busca y luego vuelve a su sitio. | |
+| 13 | Curarte (Q elige, E usa) y lanzar una granada. | Gasta uno; la explosión no atraviesa muros. | |
+| 14 | Pausar, entrar en Opciones, cambiar volumen y filtro de tele, volver. | Todo se para y se reanuda; el cambio se nota al momento. | |
+| 15 | Extraer por la salida libre. | Una sola pantalla de resultados con lo que llevabas; vuelve al Santuario con ello. | |
+| 16 | Otra expedición: usar la salida ruidosa y aguantar. | Llegan enemigos desde fuera de la pantalla; al final se abre. | |
+| 17 | Otra: encender el interruptor del Montacargas y extraer. | La salida queda abierta y con luz. | |
+| 18 | Otra: morir con botín. | Pantalla en rojo con lo perdido; el almacén sigue intacto. | |
+| 19 | Construir un módulo y desarmar un objeto. | Se cobra una vez y el efecto se nota. | |
+| 20 | Guardar en Pausa, cerrar el juego y volver a entrar con «Continuar». | Todo está como lo dejaste. | |
+| 21 | Con acceso al Nivel 1 (`Perfil.Mapas` o comprándolo): cruzar el portal y volver. | Enemigos muertos, cajas y salidas siguen igual. | |
+| 22 | Guardado roto: con una partida que ya hayas cargado una vez, vuelve al menú, abre la consola de la previsualización (Ctrl+Mayús+I) y escribe `localStorage.setItem("GDJS_Partida1", "roto")` (el número es el de la partida de prueba). Pulsa «Continuar». Si no te apetece, sáltalo. | Aviso «El guardado estaba dañado…» y la partida como en la última carga. | |
+| 23 | Perfilador del depurador, un minuto en el Santuario. | Apunta FPS y los tres costes mayores. | |
+| 24 | Lo mismo en el Nivel 0, andando sin pelear. | Igual. | |
+| 25 | Lo mismo con cinco o más enemigos persiguiéndote; repetir sin filtro de tele. | Igual, y si cambia al quitar el filtro. | |
+
+**Después**, anota tres cosas que se sientan mal al moverte, disparar o extraer: mandan sobre el orden de P1.
+
+# Detalle por fases
+
+## Fases 26 a 30
+
+`Debug.Mapa` = 1 y `Debug.Cajas` = 1 en `ConfigGame` escriben más en la consola.
 
 | # | Qué hacer | Qué debes ver | Qué revisar |
 |---|---|---|---|

@@ -5,10 +5,10 @@ Empieza por `CLAUDE.md` (reglas) y luego solo lo que toque la tarea.
 | Quiero | Documento |
 |---|---|
 | Añadir contenido (objeto, enemigo, mapa, sonido, opción…) | `GUIA_CONTENIDO.md` |
-| Saber qué probar en GDevelop | `12_PRUEBAS_GDEVELOP.md` |
+| Saber qué probar en GDevelop | `12_PRUEBAS_GDEVELOP.md` (arriba, el recorrido corto) |
 | Saber qué hace cada librería `ls*` y en qué orden arrancan | `13_LIBRERIAS.md` |
 | Saber por qué algo es como es | `07_TECHNICAL_DECISIONS.md` (decisiones, ADR) |
-| Saber qué viene después | `08_MIGRATION_ROADMAP.md` |
+| Saber qué viene después (plan de pulido P0-P5) | `08_MIGRATION_ROADMAP.md` |
 | La idea del juego y los principios | `00_PROJECT_OVERVIEW.md`, `05_TARGET_ARCHITECTURE.md` |
 | Cómo se trabaja en una sesión | `09_WORKFLOW.md` |
 | Diario de cambios hasta la fase 96 | `10_BASE_EXTRACCION.md` |

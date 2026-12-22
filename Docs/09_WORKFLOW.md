@@ -5,7 +5,7 @@ Objetivo: cada sesión rinde al máximo sin re-auditar ni repetir lo ya document
 ## Cómo empezar una sesión (plantilla de petición)
 
 ```
-Sesión: <tarea N del roadmap, p. ej. "Fase 1 · tarea 2: script de validación">
+Sesión: <tarea N del roadmap, p. ej. "P1.1: enlace de extracción">
 Contexto: lee CLAUDE.md y Docs/<los relevantes>.
 Restricciones: <lo que no se toca>.
 Entregable: <archivo/cambio concreto>.
