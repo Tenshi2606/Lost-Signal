@@ -109,11 +109,11 @@ for m in escenas:
         r = libre(j["X"] + 16, j["Y"] + 16)
         if r: mal("Jefe", j["Jefe"], "punto", r)
         cuenta["Jefe"] = cuenta.get("Jefe", 0) + 1
-    B = {n: d["Basico"] for n, d in D["Enemigos"].items()}; con_hit = {int(x) for x in next(o for o in m["objects"] if o["name"] == "Colisiones")["content"]["tilesWithHitBox"].split(",") if x}
+    B = {n: {**d["Config"], "Movimiento": d["IA"]["Movimiento"]} for n, d in D["Enemigos"].items()}; con_hit = {int(x) for x in next(o for o in m["objects"] if o["name"] == "Colisiones")["content"]["tilesWithHitBox"].split(",") if x}
     ini = [(i["name"], i["x"], i["y"], B[i["name"]].get("Escala", 1)) for i in m["instances"] if i["name"] in B]
-    ini += [(t, i["x"], i["y"], B[t].get("Escala", 1)) for i in m["instances"] if i["name"] == "EnemySpawner" for t in ([var(i, "Tipo", "")] if var(i, "Tipo", "") else [n for n in B if B[n]["TipoMovimiento"] != "fijo"])]
+    ini += [(t, i["x"], i["y"], B[t].get("Escala", 1)) for i in m["instances"] if i["name"] == "EnemySpawner" for t in ([var(i, "Tipo", "")] if var(i, "Tipo", "") else [n for n in B if B[n]["Movimiento"] != "fijo"])]
     ini += [(D["Jefes"][j["Jefe"]]["Objeto"], j["X"], j["Y"], D["Jefes"][j["Jefe"]].get("Escala", 1)) for j in (D["Mapas"].get(mid, {}).get("Jefes") or []) if j.get("Jefe") in D.get("Jefes", {})]
-    for x in aislados(m, cx, cy, rows, ts, con_hit, [q for q in ini if B[q[0]]["TipoMovimiento"] != "fijo"]): print("  AVISO sin camino hasta el jugador:", x)
+    for x in aislados(m, cx, cy, rows, ts, con_hit, [q for q in ini if B[q[0]]["Movimiento"] != "fijo"]): print("  AVISO sin camino hasta el jugador:", x)
     if not cuenta.get("PuntoExtraccion") and m["name"] != "Santuario": mal("sin PuntoExtraccion")
     if mid and "Ficha" in D["Mapas"][mid]:  # ADR-034: la ficha (y su firma) sale de las instancias; si se edito el mapa hay que regenerarla
         import importlib.util, os

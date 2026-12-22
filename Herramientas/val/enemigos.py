@@ -1,9 +1,9 @@
 """Comprobador de enemigos (plantilla unica). Cada clave de DatosGame.Enemigos:
 - es un objeto global del grupo Enemys (y al reves: todo el grupo tiene datos),
 - tiene el mismo arbol de variables que la plantilla (Skorn) y comportamiento Pathfinding,
-- tiene las animaciones que pide su juego (DatosGame.Animaciones.<X>, Basico.Animaciones o Enemigo) y una animacion con su nombre en el objeto Cuerpo,
+- tiene las animaciones que pide su juego (DatosGame.Animaciones.<X>, Config.Animaciones o Enemigo) y una animacion con su nombre en el objeto Cuerpo,
 - Pathfinding como lo espera lsNav (celda 16, sin margen, desfase ni suavizado propios) y mascara de tamano navegable (imprime por donde cabe cada uno),
-- trae Basico, Deteccion y Patrulla con todos sus campos numericos y un TipoMovimiento/TipoAtaque que la IA conoce.
+- trae sus categorias (Docs/22 §2) con todos los campos numericos, y un IA.Movimiento y Combate.Tipo que la IA conoce.
 Uso: python3 -I val/enemigos.py proyecto.json"""
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -20,9 +20,9 @@ D = to_py(next(v for v in p["variables"] if v["name"] == "DatosGame"))
 G = {o["name"]: o for o in p["objects"]}
 grupo = [o["name"] for o in next(g for g in p["objectsGroups"] if g["name"] == "Enemys")["objects"]]
 PLANTILLA = "Skorn"
-CAMPOS = {"Basico": ["Vida", "VelocidadBase", "Dano", "RangoAtaque", "RangoMinimo", "RangoOptimo", "CadenciaAtaque", "TiempoPreparacion", "DuracionHitbox"],
-          "Deteccion": ["Vision", "Angulo", "Oido", "Perder", "Olvido", "Correa", "Cerca", "Reaccion", "Busqueda", "Avisa"],
-          "Patrulla": ["Radio", "Espera", "Velocidad"]}
+CAMPOS = {"Config": ["Escala", "MiraDerecha", "Etiqueta"], "Stats": ["Vida", "Velocidad"], "Combate": ["Dano", "Cadencia"], "Combate.Distancia": ["Ataque", "Minima", "Preferida"],
+          "IA.Deteccion": ["Vision", "Angulo", "Oido", "Perder", "Olvido", "Correa", "Cerca", "Reaccion", "Busqueda", "Avisa"],
+          "IA.Patrulla": ["Radio", "Espera", "Velocidad"]}
 errores = 0
 def mal(*a):
     global errores; errores += 1; print("  ERROR", *a)
@@ -37,20 +37,22 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
     if not pf: mal(n, "sin comportamiento Pathfinding")
     elif (pf["cellWidth"], pf["cellHeight"], pf["extraBorder"], pf["smoothingMaxCellGap"], pf["allowDiagonals"]) != (16, 16, 0, 0, True): mal(n, "Pathfinding con valores propios: celda 16x16, margen 0, suavizado 0, diagonales si (lsNav lo ajusta al tamano)")
     anims = {a["name"] for a in o.get("animations", [])}
-    AN = D["Animaciones"]; bas = D["Enemigos"][n].get("Basico", {})
-    for a in {e["Anim"] for e in AN[n if n in AN else bas.get("Animaciones") or "Enemigo"]["Estados"].values() if e["Anim"]}:
+    AN = D["Animaciones"]; E = D["Enemigos"][n]; K = E.get("Combate") or {}; mov = (E.get("IA") or {}).get("Movimiento")
+    for a in {e["Anim"] for e in AN[n if n in AN else (E.get("Config") or {}).get("Animaciones") or "Enemigo"]["Estados"].values() if e["Anim"]}:
         if a not in anims: mal(n, "sin animacion", a)
-    for sec, campos in CAMPOS.items():
-        d = D["Enemigos"][n].get(sec) or {}
+    if "Basico" in E: mal(n, "tiene datos viejos (Basico): copia la forma de otro enemigo (Docs/22 §2)")
+    pide = dict(CAMPOS)
+    if K.get("Tipo") == "arma": pide.update({"Combate.Arma": ["Rafaga", "Cadencia", "Recarga", "Dispersion", "VelocidadBala", "Giro"], "Loot": ["Arma", "Piezas"], "Loot.Municion": ["Chance", "Min", "Max"]})
+    else: pide["Combate.Golpe"] = ["Preparacion", "Duracion"]
+    for sec, campos in pide.items():
+        d = E
+        for x in sec.split("."): d = (d or {}).get(x) or {}
         for c in campos:
             if not isinstance(d.get(c), (int, float)): mal(n, "falta %s.%s" % (sec, c))
     if "Cuerpo" in G and n not in {x["name"] for x in G["Cuerpo"]["animations"]}: mal(n, "sin animacion en el objeto Cuerpo (ultimo fotograma de su death)")
-    b = D["Enemigos"][n].get("Basico", {})
-    if b.get("TipoMovimiento") not in ("melee", "rango", "fijo"): mal(n, "TipoMovimiento desconocido", b.get("TipoMovimiento"))
-    if b.get("TipoAtaque") not in ("melee", "distancia", "arma"): mal(n, "TipoAtaque desconocido", b.get("TipoAtaque"))
-    if b.get("TipoAtaque") == "distancia" and not D["Enemigos"][n].get("Disparo"): mal(n, "dispara pero no tiene bloque Disparo")
-    if b.get("TablaLoot") and b["TablaLoot"] not in D["TablasLoot"]: mal(n, "TablaLoot desconocida", b["TablaLoot"])
-tallas = [(n, n, d["Basico"].get("Escala") or 1) for n, d in D["Enemigos"].items() if n in G] + [("jefe " + k, j["Objeto"], j.get("Escala") or 1) for k, j in D["Jefes"].items() if j["Objeto"] in G]
+    if mov not in ("melee", "rango", "fijo"): mal(n, "IA.Movimiento desconocido", mov)
+    if K.get("Tipo") not in ("melee", "arma"): mal(n, "Combate.Tipo desconocido", K.get("Tipo"))
+tallas = [(n, n, d["Config"].get("Escala") or 1) for n, d in D["Enemigos"].items() if n in G] + [("jefe " + k, j["Objeto"], j.get("Escala") or 1) for k, j in D["Jefes"].items() if j["Objeto"] in G]
 for quien, n, e in tallas:
     h = huella(p, sys.argv[1], n, e); an, al = h[6:]; pasa = lambda t: 1 if t <= 32 else 2
     print("  %-20s cuerpo %.0fx%.0f px, cabe en pasillos de %d tile(s) en vertical y %d en horizontal" % (quien, an, al, pasa(an), pasa(al)))
