@@ -27,7 +27,7 @@ def tm(m, n):
     i = next(i for i in m["instances"] if i["name"] == n)
     t = json.loads(next(s for s in i["stringProperties"] if s["name"] == "tilemap")["value"])
     return i["x"], i["y"], t
-COSAS = ("PuntoAparicion", "Portal", "Vendedor", "MesaTrabajo", "TV_MapaSelector", "Contenedor", "PuntoExtraccion", "EnemySpawner", "PuntoPatrulla", "ItemRecolectable") + tuple(D["Enemigos"])
+COSAS = ("PuntoAparicion", "Portal", "Vendedor", "MesaTrabajo", "TV_MapaSelector", "Contenedor", "PuntoExtraccion", "Interruptor", "EnemySpawner", "PuntoPatrulla", "ItemRecolectable") + tuple(D["Enemigos"])
 OBJ = {o["name"]: o for o in p["objects"]}; REC = {x["name"]: x["file"] for x in p["resources"]["resources"]}
 def caja(n):  # (izquierda, arriba, derecha, abajo) desde el origen: fotograma entero
     s = OBJ[n]["animations"][0]["directions"][0]["sprites"][0]; o = s["originPoint"]
@@ -191,6 +191,15 @@ for m in escenas:
     ini += [(t, i["x"], i["y"], B[t].get("Escala", 1)) for i in m["instances"] if i["name"] == "EnemySpawner" for t in ([var(i, "Tipo", "")] if var(i, "Tipo", "") else [n for n in B if B[n]["Movimiento"] != "fijo"])]
     ini += [(D["Jefes"][j["Jefe"]]["Objeto"], j["X"], j["Y"], D["Jefes"][j["Jefe"]].get("Escala", 1)) for j in (D["Mapas"].get(mid, {}).get("Jefes") or []) if j.get("Jefe") in D.get("Jefes", {})]
     for x in aislados(m, cx, cy, rows, ts, con_hit, [q for q in ini if B[q[0]]["Movimiento"] != "fijo"], bucle): print("  AVISO sin camino hasta el jugador:", x)
+    # salidas (fase 151): Nombre unico, tipo en DatosGame.Extracciones, un Interruptor por salida con corriente y siempre una sin condiciones: nunca te quedas encerrado
+    sal = [i for i in m["instances"] if i["name"] == "PuntoExtraccion"]; nom = [var(i, "Nombre", "") for i in sal]; tip = {var(i, "Nombre", ""): D["Extracciones"].get(var(i, "Tipo", "") or "Libre") for i in sal}; inte = [var(i, "Salida", "") for i in m["instances"] if i["name"] == "Interruptor"]
+    for n in {n for n in nom if nom.count(n) > 1 or not n}: mal("salidas con el mismo Nombre (o sin el):", repr(n))
+    for n, d in tip.items():
+        if d is None: mal("salida", n, "con un Tipo que no esta en DatosGame.Extracciones")
+        elif d.get("Interruptor") and n not in inte: mal("salida", n, "necesita corriente y no hay ningun Interruptor con Salida =", n)
+    for n in inte:
+        if n not in tip: mal("Interruptor de una salida que no existe:", repr(n))
+    if sal and not any(d is not None and not (d.get("Activar") or d.get("Interruptor") or d.get("Desde")) for d in tip.values()): mal("sin ninguna salida libre: el jugador podria quedarse sin forma de salir")
     if not cuenta.get("PuntoExtraccion") and m["name"] != "Santuario": mal("sin PuntoExtraccion")
     if mid and "Ficha" in D["Mapas"][mid]:  # ADR-034: la ficha (y su firma) sale de las instancias; si se edito el mapa hay que regenerarla
         import importlib.util, os
