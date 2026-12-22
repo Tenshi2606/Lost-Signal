@@ -179,6 +179,17 @@ for (const r of puertas) { const E = globales.r.DatosGame.Enemigos[r.tipo].IA.Pu
     r["aciertos" + con] = +(dan / n).toFixed(2); E.RobotAsalto.IA.Esquiva = Q; }
   console.log("Maniobras: " + JSON.stringify(r)); assert(r.ancho1 > 20 && r.ancho0 < 10, "corre en zigzag"); assert(r.zigzag1 < r.zigzag0 * 1.5, "sin tardar mucho mas"); assert(r.abanico > 60, "el grupo te rodea"); assert(r.aciertos1 < r.aciertos0, "esquiva parte de las balas"); }
 
+// ---------- Pelea entre bandos (fase 160): dos escuadras se buscan y se disparan sin verte; si te acercas mas que el rival, van a por ti; contigo lejos, esperan ----------
+{ sc.objs = {}; for (const k of Object.keys(sc)) if (k.startsWith("ls")) delete sc[k];
+  sc.getObjects("Colisiones").push(new Muros(sc, { x: 0, y: 0, stringProperties: [{ name: "tilemap", value: JSON.stringify({ dimX: 40, dimY: H, layers: [{ tiles: Array.from({ length: H }, (_, j) => Array.from({ length: 40 }, (_, i) => !i || !j || i === 39 || j === H - 1 ? 8 : -1)) }] }) }] }));
+  const pl = sc.createObject("Player"), es = []; sc.lsSeguidos = es.lista = [];
+  const pon = (t, x, y, b) => { const e = sc.createObject(t); e.setPosition(x, y); juego.lsEnemigos.preparar(sc, e, t, false); e.v.get("Estado").getChild("Inicializado").setNumber(1); e.lsArmado = { recarga: false }; e.lsBando = b; sc.lsSeguidos.push({ o: e, n: t, id: "x" }); es.push(e); return e; };
+  const anda = seg => { let ataca = 0; for (let f = 0; f < seg * FPS; f++) { reloj += DT * 1000; for (const e of es) e.pf.paso(); ENE(sc); NAV(sc); IA(sc); for (const e of es) empuja(e, sc.getObjects("Colisiones")[0]); if (es.some(e => e.v.get("IA").getChild("Ataca").getAsNumber() === 1)) ataca += DT; } return ataca; }, rival = e => !!e.lsIA.objetivo.lsBando && e.lsIA.objetivo.lsBando !== e.lsBando;
+  pl.setPosition(60, 60); const a = [pon("RobotGuardia", 980, 300, "A"), pon("RobotAsalto", 1010, 330, "A")], b = [pon("RobotGuardia", 1180, 300, "B"), pon("RobotEscopeta", 1200, 330, "B")];
+  assert.equal(anda(5), 0, "lejos de ti no empiezan"); pl.setPosition(560, 500); const t = anda(8); console.log("Bandos: disparan " + t.toFixed(1) + " s de 8"); assert(t > 4, "se disparan"); assert(es.every(rival), "cada uno a su rival");
+  pl.setPosition(a[0].x - 40, a[0].y); anda(0.5); assert.equal(a[0].lsIA.objetivo, pl, "el mas cercano eres tu"); assert(rival(b[1]));
+  pl.setPosition(560, 500); for (const e of b) e.v.get("Stats").getChild("VidaActual").setNumber(0); anda(0.5); assert(a.every(e => e.lsIA.objetivo === pl), "sin rivales vivos, como cualquier enemigo"); }
+
 // ---------- Patrullas (lsPatrullas) en los mapas de verdad, sin fin (lsBucle): con sus muros, cajas, puertas y rutas ----------
 // quieto: el jugador escondido en la entrada mas apartada de las rutas, los grupos hacen sus rondas. viaje: el jugador cruza el mapa en diagonal sin parar (atraviesa muros) y da varias vueltas enteras.
 const PAT = bloque("// Patrullas (Sis_Enemigos"), rondas = [], SEG = +(process.argv.find(a => a.startsWith("--ronda=")) || "--ronda=240").slice(8);

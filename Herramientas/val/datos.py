@@ -458,7 +458,7 @@ def inst(mapa, nombre, var):
     return {next((v.get("value") for v in i.get("initialVariables", []) if v["name"] == var), None) for l in p["layouts"] if l["name"] == esc for i in l["instances"] if i["name"] == nombre}
 TIP = D["Config"]["Misiones"].get("Tipos") or {}  # <Tipo>: [filtros que admite]
 DE = {"Mapa": D["Mapas"], "Enemigo": EN, "Jefe": D.get("Jefes", {}), "Arma": D["Armas"], "ItemId": I, "Npc": D.get("Vendedores", {}), "Receta": D.get("Recetas", {})}  # de donde sale cada filtro
-ACC = {"Npc": ["Npc", "Texto"], "Encuentro": [], "Item": ["ItemId"], "Mensaje": ["Texto"], "Descubrir": ["Mapas"], "Cinematica": ["Cinematica"]}  # lo que pide cada Accion (lsMisiones, ACCIONES)
+ACC = {"Npc": ["Npc", "Texto"], "Encuentro": [], "Item": ["ItemId"], "Botin": ["Tabla"], "Pelea": ["Bandos"], "Mensaje": ["Texto"], "Descubrir": ["Mapas"], "Cinematica": ["Cinematica"]}  # lo que pide cada Accion (lsMisiones, ACCIONES)
 lst = lambda v: v if isinstance(v, list) else [v]
 for t in TIP:
     for _i, _t in (("es", D["Textos"]), ("en", D["Idiomas"]["Traducciones"]["en"]["Textos"])):
@@ -467,6 +467,29 @@ ofrecidas = {mid: v for v in D.get("Vendedores", {}).values() for mid in v.get("
 for vk, v in D.get("Vendedores", {}).items():
     for mid in v.get("Misiones") or []:
         if mid not in D.get("Misiones", {}): err(f"Vendedores.{vk}: Misiones incluye '{mid}' inexistente")
+def acciones(ac, de, OB):  # las de una mision (Eventos) y las de un evento de mapa (Acciones)
+    for i, e in enumerate(ac or []):
+        w, d = f"{de}[{i}]", e.get("Donde") or {}
+        if e.get("Accion") not in ACC: err(f"{w}: Accion '{e.get('Accion')}' desconocida {sorted(ACC)}"); continue
+        for c in ACC[e["Accion"]]:
+            if not e.get(c): err(f"{w}: {e['Accion']} necesita {c}")
+        if e["Accion"] == "Encuentro" and not (e.get("Encuentro") in D.get("Encuentros", {}) or e.get("Jefe") in D.get("Jefes", {})): err(f"{w}: necesita Encuentro o Jefe que exista")
+        for c in ("Mapa", "Npc", "ItemId"):
+            if e.get(c) and e[c] not in DE[c]: err(f"{w}: {c} '{e[c]}' inexistente")
+        for r in e.get("Mapas") or []:
+            if r not in D["Mapas"]: err(f"{w}: Mapas '{r}' inexistente")
+        if e.get("Cinematica") and e["Cinematica"] not in D.get("Cinematicas", {}): err(f"{w}: Cinematica '{e['Cinematica']}' inexistente")
+        if "Objetivo" in e and not 0 <= e["Objetivo"] < len(OB): err(f"{w}: Objetivo {e['Objetivo']} fuera de la lista")
+        if ("Zona" in d or d.get("Botin")) and not e.get("Mapa"): err(f"{w}: una zona necesita Mapa")
+        elif "Zona" in d and d["Zona"] not in inst(e["Mapa"], "ZonaTrigger", "IDZona"): err(f"{w}: la zona {d['Zona']} no existe en {e['Mapa']}")
+        elif d.get("Botin") and d["Botin"] not in inst(e["Mapa"], "ZonaTrigger", "Botin"): err(f"{w}: la zona de botin {d['Botin']} no existe en {e['Mapa']}")
+        if e.get("Tabla") and e["Tabla"] not in D["TablasLoot"]: err(f"{w}: Tabla '{e['Tabla']}' inexistente")
+        if e["Accion"] == "Pelea":
+            if len({b.get("Bando") for b in e["Bandos"]}) < 2: err(f"{w}: una pelea necesita dos bandos distintos")
+            for b in e["Bandos"]:
+                if b.get("Bando") not in D["Bandos"] or not b["Bando"].isalpha(): err(f"{w}: Bando '{b.get('Bando')}' no esta en DatosGame.Bandos (solo letras: va en el Id)")
+                for t in (D["Encuentros"].get(b.get("Encuentro")) or {"Tipos": [{}]})["Tipos"]:
+                    if (EN.get(t.get("Tipo")) or {"Combate": {}})["Combate"].get("Tipo") != "arma": err(f"{w}: {b.get('Encuentro')}: en una pelea solo valen enemigos con arma ({t.get('Tipo')})")
 for k, m in D.get("Misiones", {}).items():
     if k not in ofrecidas: avisos.append(f"Misiones.{k}: ningun vendedor la ofrece")
     if not m.get("Objetivos"): err(f"Misiones.{k}: sin Objetivos")
@@ -493,23 +516,21 @@ for k, m in D.get("Misiones", {}).items():
         if t in ("Explorar", "Interactuar") and o.get("Mapa") not in D["Mapas"]: err(f"{w}: necesita Mapa")
         elif t == "Explorar" and o.get("Zona") not in inst(o["Mapa"], "ZonaTrigger", "IDZona"): err(f"{w}: la zona {o.get('Zona')} no existe en {o['Mapa']}")
         elif t == "Interactuar" and o.get("Id") not in inst(o["Mapa"], "Contenedor", "Id"): err(f"{w}: la caja '{o.get('Id')}' no existe en {o['Mapa']}")
-    for i, e in enumerate(m.get("Eventos") or []):
-        w, d = f"Misiones.{k}.Eventos[{i}]", e.get("Donde") or {}
-        if e.get("Accion") not in ACC: err(f"{w}: Accion '{e.get('Accion')}' desconocida {sorted(ACC)}"); continue
-        for c in ACC[e["Accion"]]:
-            if not e.get(c): err(f"{w}: {e['Accion']} necesita {c}")
-        if e["Accion"] == "Encuentro" and not (e.get("Encuentro") in D.get("Encuentros", {}) or e.get("Jefe") in D.get("Jefes", {})): err(f"{w}: necesita Encuentro o Jefe que exista")
-        for c in ("Mapa", "Npc", "ItemId"):
-            if e.get(c) and e[c] not in DE[c]: err(f"{w}: {c} '{e[c]}' inexistente")
-        for r in e.get("Mapas") or []:
-            if r not in D["Mapas"]: err(f"{w}: Mapas '{r}' inexistente")
-        if e.get("Cinematica") and e["Cinematica"] not in D.get("Cinematicas", {}): err(f"{w}: Cinematica '{e['Cinematica']}' inexistente")
-        if "Objetivo" in e and not 0 <= e["Objetivo"] < len(OB): err(f"{w}: Objetivo {e['Objetivo']} fuera de la lista")
-        if ("Zona" in d or d.get("Botin")) and not e.get("Mapa"): err(f"{w}: una zona necesita Mapa")
-        elif "Zona" in d and d["Zona"] not in inst(e["Mapa"], "ZonaTrigger", "IDZona"): err(f"{w}: la zona {d['Zona']} no existe en {e['Mapa']}")
-        elif d.get("Botin") and d["Botin"] not in inst(e["Mapa"], "ZonaTrigger", "Botin"): err(f"{w}: la zona de botin {d['Botin']} no existe en {e['Mapa']}")
+    acciones(m.get("Eventos"), f"Misiones.{k}.Eventos", OB)
     for it in (m.get("Recompensa") or {}).get("Items") or []:
         if it.get("ItemId") not in I: err(f"Misiones.{k}: recompensa '{it.get('ItemId')}' inexistente")
+# Eventos del mapa (fase 160)
+for k, e in D["Eventos"].items():
+    if not e.get("Texto") or not e.get("Acciones"): err(f"Eventos.{k}: sin Texto o sin Acciones")
+    if not 0 <= e["Desde"]["Min"] <= e["Desde"]["Max"]: err(f"Eventos.{k}: Desde necesita 0 <= Min <= Max")
+    acciones(e.get("Acciones"), f"Eventos.{k}.Acciones", [])
+    if not any(q.get("Evento") == k for m in D["Mapas"].values() for q in (m.get("Eventos") or {}).get("Lista") or []): avisos.append(f"Eventos.{k}: ningun mapa lo tiene en su lista")
+for k, m in D["Mapas"].items():
+    v = m.get("Eventos")
+    if not v: continue
+    if not 0 <= v["Min"] <= v["Max"]: err(f"Mapas.{k}.Eventos: necesita 0 <= Min <= Max")
+    for q in v["Lista"]:
+        if q.get("Evento") not in D["Eventos"] or not (q.get("Peso") or 0) > 0: err(f"Mapas.{k}.Eventos: '{q.get('Evento')}' inexistente o sin Peso")
 # Armas y accesorios (fase 141): cualquier stat de Config.ArmaBase o del arma se puede tocar por datos
 _AB = D["Config"].get("ArmaBase") or {}; _AAR = {a["name"] for a in next(o for o in p["objects"] if o["name"] == "Arma")["animations"]}
 _NUM = {c for a in A.values() for c, v in a.items() if isinstance(v, (int, float))} | set(_AB); _TXT = {"TipoDisparo": {"Auto", "Semiautomatico"}, "TipoProyectil": set(D["Proyectiles"])}
