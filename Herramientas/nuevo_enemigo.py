@@ -2,7 +2,7 @@
 Uso:  python nuevo_enemigo.py proyecto.json salida.json Nombre Base '{"Stats": {"Vida": 40}, "Config": {"Color": "255;200;0", "Escala": 1.1}}'
 - Copia el objeto Base -> Nombre (grupo Enemys, misma carpeta, animacion de Cuerpo).
 - DatosGame.Enemigos.Nombre = datos de Base + lo que pases por categorias: Config, Stats, Equipo, Combate, IA, Loot, VFX (Docs/22 §2).
-  Robot nuevo = Base RobotGuardia (o Asalto / Escopeta) cambiando Equipo {Arma1, Arma2, Cabeza...}, IA.Tactica y Loot.
+  Robot nuevo = Base RobotGuardia (o Asalto / Escopeta) cambiando Equipo (sus claves son los huecos que se ven al registrarlo; "" = vacio), IA.Tactica y Loot.
 Despues: colocalo en un mapa (instancia con variable Colocacion {Mirada, Arma, Id, Ruta}) o ponlo como Tipo de un EnemySpawner.
 Para otro dibujo: cambia las animaciones del objeto nuevo en GDevelop (idle, walk, attack, death, spawn)."""
 import sys, os, json, copy

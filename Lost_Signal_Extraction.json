@@ -22521,18 +22521,6 @@
               "type": "structure",
               "children": [
                 {
-                  "name": "Alto",
-                  "persistentUuid": "a63a1ca8-9d04-4e77-a81a-bd260b6b4b79",
-                  "type": "number",
-                  "value": 4
-                },
-                {
-                  "name": "Ancho",
-                  "persistentUuid": "5b322f8f-4701-46f1-be0f-348fe04c9623",
-                  "type": "number",
-                  "value": 6
-                },
-                {
                   "name": "Busqueda",
                   "persistentUuid": "e4b9bc3f-bb2d-41e9-9353-e298af3f7fa5",
                   "type": "number",
@@ -22549,6 +22537,18 @@
                   "persistentUuid": "05c64b17-e5cf-4f8a-982e-f5fe225fe844",
                   "type": "string",
                   "value": ""
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 5,
+                  "persistentUuid": "b4ad3bb7-a2e1-480b-8945-506586b24aab"
+                },
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 5,
+                  "persistentUuid": "38d71e50-b980-4449-83b8-1497380b5622"
                 }
               ]
             },
@@ -23100,50 +23100,6 @@
                 },
                 {
                   "folded": true,
-                  "name": "Equipo",
-                  "persistentUuid": "dc1b9a86-6c35-47cb-9d67-e341ebc045d7",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "Arma1",
-                      "persistentUuid": "05fedcfa-5134-4e7f-830c-90b38b7f940b",
-                      "type": "string",
-                      "value": "Arma_Rifle"
-                    },
-                    {
-                      "name": "Arma2",
-                      "persistentUuid": "b394cb56-9cf5-48c0-9494-6a56f0fc4f1d",
-                      "type": "string",
-                      "value": "Arma_Pistola"
-                    },
-                    {
-                      "name": "Brazos",
-                      "persistentUuid": "8303afdd-763d-451d-a8d2-7d93055f13ae",
-                      "type": "string",
-                      "value": ""
-                    },
-                    {
-                      "name": "Cabeza",
-                      "persistentUuid": "01d773d3-6d27-4292-9400-204b56a67edb",
-                      "type": "string",
-                      "value": "BlindajePantalla"
-                    },
-                    {
-                      "name": "Piernas",
-                      "persistentUuid": "14de1d0b-462e-4904-8584-7b4ed4237090",
-                      "type": "string",
-                      "value": ""
-                    },
-                    {
-                      "name": "Torso",
-                      "persistentUuid": "bae419ac-8f93-4328-8a81-a7b331e020a0",
-                      "type": "string",
-                      "value": "ChalecoEstandar"
-                    }
-                  ]
-                },
-                {
-                  "folded": true,
                   "name": "IA",
                   "persistentUuid": "1fe0db21-f9d6-4285-8015-38d466fbba1a",
                   "type": "structure",
@@ -23386,6 +23342,62 @@
                       "value": "MuerteRobot"
                     }
                   ]
+                },
+                {
+                  "name": "Equipo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Acc1",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "e8a592a7-6fe0-4de4-9214-ec278d9c779d"
+                    },
+                    {
+                      "name": "Acc2",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "29d894bd-3f6c-41c0-8f8f-6b22fbddbae9"
+                    },
+                    {
+                      "name": "Acc3",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "6a70087e-059a-4ff5-875d-fb02a749b79f"
+                    },
+                    {
+                      "name": "Arma1",
+                      "type": "string",
+                      "value": "Arma_Rifle",
+                      "persistentUuid": "77ce8c63-637f-43c7-977a-807698bb6e5c"
+                    },
+                    {
+                      "name": "Brazos",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "fd45b78c-0e1f-412d-8e73-b6fbee698515"
+                    },
+                    {
+                      "name": "Cabeza",
+                      "type": "string",
+                      "value": "BlindajePantalla",
+                      "persistentUuid": "c2929875-a51e-4bbe-b4ae-82f8583fc1b7"
+                    },
+                    {
+                      "name": "Piernas",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "67f13358-db39-4cf0-b630-68e9ef3a796f"
+                    },
+                    {
+                      "name": "Torso",
+                      "type": "string",
+                      "value": "ChalecoEstandar",
+                      "persistentUuid": "95e37b3d-648a-4037-9f14-23b2e55e7323"
+                    }
+                  ],
+                  "persistentUuid": "03a093b6-cfbd-4e27-a166-c03863f76df0"
                 }
               ]
             },
@@ -23599,50 +23611,6 @@
                       "persistentUuid": "5b062549-7efb-41e6-8851-8d174803f4bf",
                       "type": "string",
                       "value": "Robot"
-                    }
-                  ]
-                },
-                {
-                  "folded": true,
-                  "name": "Equipo",
-                  "persistentUuid": "df012603-a5da-47d6-b280-516792f13810",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "Arma1",
-                      "persistentUuid": "5e5f003e-ee29-4fb2-a575-d114c9f4493d",
-                      "type": "string",
-                      "value": "Arma_Escopeta"
-                    },
-                    {
-                      "name": "Arma2",
-                      "persistentUuid": "066b683b-c7af-478a-93a3-20aea06b58a9",
-                      "type": "string",
-                      "value": ""
-                    },
-                    {
-                      "name": "Brazos",
-                      "persistentUuid": "ab7617e1-4e83-4f15-a7c3-b6c479d27b11",
-                      "type": "string",
-                      "value": "BrazosReforzados"
-                    },
-                    {
-                      "name": "Cabeza",
-                      "persistentUuid": "0aa35d74-8822-4e7f-9023-73fbcdf8eb97",
-                      "type": "string",
-                      "value": ""
-                    },
-                    {
-                      "name": "Piernas",
-                      "persistentUuid": "6353c552-d41e-45fe-a60a-2c32f0181644",
-                      "type": "string",
-                      "value": ""
-                    },
-                    {
-                      "name": "Torso",
-                      "persistentUuid": "5030d5a8-e129-4559-81c3-e4517feec377",
-                      "type": "string",
-                      "value": "ChalecoPesado"
                     }
                   ]
                 },
@@ -23922,6 +23890,62 @@
                       "value": "MuerteRobot"
                     }
                   ]
+                },
+                {
+                  "name": "Equipo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Acc1",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "e75c932c-495d-41c9-99ff-e017018952c0"
+                    },
+                    {
+                      "name": "Acc2",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "59b7960b-a6c5-4dcb-b259-6a41cbf66da1"
+                    },
+                    {
+                      "name": "Acc3",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "bba0dcd4-be87-4005-a014-dc4c71e6fabc"
+                    },
+                    {
+                      "name": "Arma1",
+                      "type": "string",
+                      "value": "Arma_Escopeta",
+                      "persistentUuid": "8c7bcba1-21da-4613-b31d-960c7c3ce4d8"
+                    },
+                    {
+                      "name": "Brazos",
+                      "type": "string",
+                      "value": "BrazosReforzados",
+                      "persistentUuid": "dd49d720-c773-4847-959d-f8e52e2387c6"
+                    },
+                    {
+                      "name": "Cabeza",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "e5fb5d9a-05fb-4848-8ad3-8911543fba1b"
+                    },
+                    {
+                      "name": "Piernas",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "a13ae605-ce0e-4d0c-a01f-e47b4fcb48fe"
+                    },
+                    {
+                      "name": "Torso",
+                      "type": "string",
+                      "value": "ChalecoPesado",
+                      "persistentUuid": "0615824e-80f8-4b80-b8a4-845a741ea07d"
+                    }
+                  ],
+                  "persistentUuid": "6a8b3ef8-3fa5-46c7-991a-9a8f430f3a86"
                 }
               ]
             },
@@ -24135,50 +24159,6 @@
                       "persistentUuid": "37a102fc-98ce-4425-92ae-b639c6cdb491",
                       "type": "string",
                       "value": "Robot"
-                    }
-                  ]
-                },
-                {
-                  "folded": true,
-                  "name": "Equipo",
-                  "persistentUuid": "c0b5e809-576a-4d49-b2f0-54b9d34c9e9f",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "Arma1",
-                      "persistentUuid": "d75c0127-cd09-4bf1-a083-93d2e5e3befc",
-                      "type": "string",
-                      "value": "Arma_Pistola"
-                    },
-                    {
-                      "name": "Arma2",
-                      "persistentUuid": "62b246ad-4dc6-4093-8023-78cd9a8b88f6",
-                      "type": "string",
-                      "value": ""
-                    },
-                    {
-                      "name": "Brazos",
-                      "persistentUuid": "c124add6-e3aa-4326-a581-2f0f76a9a6f5",
-                      "type": "string",
-                      "value": ""
-                    },
-                    {
-                      "name": "Cabeza",
-                      "persistentUuid": "6adc80c6-f8f4-4465-bb7b-58ad2a8ecedc",
-                      "type": "string",
-                      "value": ""
-                    },
-                    {
-                      "name": "Piernas",
-                      "persistentUuid": "ddb455d1-d469-46c5-81a4-fe22e1211dbc",
-                      "type": "string",
-                      "value": ""
-                    },
-                    {
-                      "name": "Torso",
-                      "persistentUuid": "11de89dc-308c-447c-bd21-720bbfcd1334",
-                      "type": "string",
-                      "value": "ChalecoLigero"
                     }
                   ]
                 },
@@ -24426,6 +24406,62 @@
                       "value": "MuerteRobot"
                     }
                   ]
+                },
+                {
+                  "name": "Equipo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Acc1",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "477ca68a-3fdc-4b50-ba65-0255d7ba59a0"
+                    },
+                    {
+                      "name": "Acc2",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "6d640a42-26ad-4649-9980-467baf84de93"
+                    },
+                    {
+                      "name": "Acc3",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "09444026-383f-411f-9a98-b3b59530da03"
+                    },
+                    {
+                      "name": "Arma1",
+                      "type": "string",
+                      "value": "Arma_Pistola",
+                      "persistentUuid": "8993e307-05d2-48c8-998b-89022a7cf444"
+                    },
+                    {
+                      "name": "Brazos",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "992366c9-ec2d-48eb-ae42-00c4d044c414"
+                    },
+                    {
+                      "name": "Cabeza",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "6e9805d7-180d-4d48-a89b-d57d1b88fb88"
+                    },
+                    {
+                      "name": "Piernas",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "8073abd5-5e85-4d82-894d-08ace4c8e322"
+                    },
+                    {
+                      "name": "Torso",
+                      "type": "string",
+                      "value": "ChalecoLigero",
+                      "persistentUuid": "7b0bebb8-c503-4884-8ce3-80a205a9ef53"
+                    }
+                  ],
+                  "persistentUuid": "bb23f0b7-8be9-46ee-a98b-fed3c097cb0b"
                 }
               ]
             },
@@ -29013,6 +29049,18 @@
                               "persistentUuid": "13432881-f70c-455b-a234-05c119ff817e",
                               "type": "string",
                               "value": "Value:"
+                            },
+                            {
+                              "name": "Destruido",
+                              "type": "string",
+                              "value": "DESTROYED",
+                              "persistentUuid": "c8093953-e32e-4064-975b-cc5606c8148c"
+                            },
+                            {
+                              "name": "OtrosObjetos",
+                              "type": "string",
+                              "value": "CARRIED",
+                              "persistentUuid": "a0f3537c-6464-4662-99b1-dc26b998c407"
                             }
                           ]
                         },
@@ -45885,6 +45933,18 @@
                   "persistentUuid": "0137df85-042f-4b79-80b2-b728d3092dba",
                   "type": "string",
                   "value": "Valor:"
+                },
+                {
+                  "name": "Destruido",
+                  "type": "string",
+                  "value": "DESTRUIDO",
+                  "persistentUuid": "1f69aab0-dcea-46b4-a1b8-76f1b02c7281"
+                },
+                {
+                  "name": "OtrosObjetos",
+                  "type": "string",
+                  "value": "LLEVABA ENCIMA",
+                  "persistentUuid": "6808f1ee-eb69-4ea4-a12b-804de86170de"
                 }
               ]
             },
@@ -74542,6 +74602,7 @@
                 "// Doble toque/clic sobre un objeto = mover rapido (lo mismo que clic derecho; pensado para movil). Tocar o mantener un objeto = menu Inspeccionar / Soltar (fase 74).",
                 "// Panel de saqueo (ADR-037, expedicion): abrir(..., saqueo) NO pausa (ni escala de tiempo, menu de pausa o zoom); Sis_Contenedores lo gobierna (U.saqueo, U.cerrar).",
                 "// Los objetos con Busqueda se dibujan como casilla gris con ? y no se arrastran, mueven ni apilan; su ficha no sale.",
+                "// Restos de un robot (fase 112): U.equipo = sus huecos (Cajas[Id].Equipo), dibujados como los del jugador (mismas Pos y etiquetas) con lo que llevaba encima debajo del arma. Panel con cuerpo: true.",
                 "// shortcut: sin rotar objetos ni dividir pilas; anadirlo cuando el juego lo necesite.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
@@ -74590,8 +74651,8 @@
                 "    return !U.abierto && !!player && est.getChild(\"Pausa\").getAsNumber() === 0 && est.getChild(\"UIAbierta\").getAsNumber() === 0 &&",
                 "      est.getChild(\"Muerte\").getAsNumber() === 0 && (enExp ? E.getChild(\"Estado\").getAsString() === \"EnCurso\" : g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() === 1);",
                 "  };",
-                "  const abrir = function (lista, tipo, titulo, tienda, menu, saqueo) {",
-                "    Object.assign(U, { abierto: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, menu: menu || null, pag: 0, cat: \"General\", botones: [], drag: null, sucio: true, mAntes: true, dAntes: true, saqueo: saqueo || null, cerrar: false, trato: tienda ? { compra: [], venta: [] } : null, cats: tienda ? game.lsComercio.categorias(tienda) : null, catT: \"\" });",
+                "  const abrir = function (lista, tipo, titulo, tienda, menu, saqueo, equipo) {",
+                "    Object.assign(U, { abierto: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, menu: menu || null, equipo: equipo || null, pag: 0, cat: \"General\", botones: [], drag: null, sucio: true, mAntes: true, dAntes: true, saqueo: saqueo || null, cerrar: false, trato: tienda ? { compra: [], venta: [] } : null, cats: tienda ? game.lsComercio.categorias(tienda) : null, catT: \"\" });",
                 "    if (tienda && U.cats.length) U.catT = U.cats[0].cat;",
                 "    est.getChild(\"UIAbierta\").setNumber(1);",
                 "    if (saqueo) return; // panel de saqueo: el mundo sigue",
@@ -74606,7 +74667,7 @@
                 "    limpiar();",
                 "    [U.dib, U.dibTip, U.dibCtx].forEach(function (o) { if (o) o.deleteFromScene(); });",
                 "    U.dib = null; U.dibTip = null; U.dibCtx = null;",
-                "    Object.assign(U, { abierto: false, otro: null, tienda: null, trato: null, cats: null, menu: null, drag: null, soltarUIA: true, ctx: null, fijo: null });",
+                "    Object.assign(U, { abierto: false, otro: null, equipo: null, tienda: null, trato: null, cats: null, menu: null, drag: null, soltarUIA: true, ctx: null, fijo: null });",
                 "    if (U.saqueo) { U.saqueo = null; U.cerrar = false; return; } // no habia pausa que deshacer",
                 "    est.getChild(\"Pausa\").setNumber(0);",
                 "    menuMostrado.setString(\"MenuPausa\");",
@@ -74618,7 +74679,7 @@
                 "  const tab = inp.getChild(\"Inventario\").getAsNumber() === 1;",
                 "  const esc = inp.getChild(\"Atras\").getAsNumber() === 1;",
                 "  if (U.abierto && U.cerrar) { cerrar(); return; } // lo pide Sis_Contenedores (panel de saqueo)",
-                "  if (U.pedir && puedeAbrir()) { const p = U.pedir; U.pedir = null; U.pedirN = 0; abrir(p.lista, p.tipo, p.titulo, p.tienda, p.menu, p.saqueo); }",
+                "  if (U.pedir && puedeAbrir()) { const p = U.pedir; U.pedir = null; U.pedirN = 0; abrir(p.lista, p.tipo, p.titulo, p.tienda, p.menu, p.saqueo, p.equipo); }",
                 "  else if (U.pedir && (U.pedirN = (U.pedirN || 0) + 1) > 30) { console.warn(\"[Inventario] pedido de apertura descartado (no se pudo abrir en 30 fotogramas)\"); U.pedir = null; U.pedirN = 0; } // se reintenta unos fotogramas",
                 "  else if (tab && puedeAbrir()) abrir(enExp ? null : perfil.getChild(\"Alijo\"), enExp ? \"\" : \"Alijo\", tx(enExp ? \"EstadoEquipo\" : \"Alijo\"), null, enExp ? { tipo: \"equipo\", id: \"Expedicion\" } : null); // en la expedicion: estado del equipo (fase 62)",
                 "  else if ((tab || esc) && U.abierto) { cerrar(); return; }",
@@ -74658,6 +74719,17 @@
                 "    const sec = U.otroTipo === \"Alijo\" && !U.tienda ? (U.cat || \"General\") : \"\", go = sec ? L.gridAlijo(sec) : L.grid(U.otroTipo); // alijo: la cuadricula de la seccion elegida",
                 "    otroP = { x: ox + W - 40 - go.w * C, y: oy + 70, w: go.w, h: go.h, v: U.otro, tipo: U.otroTipo, titulo: U.otroTitulo, tienda: U.tienda, sec: sec };",
                 "    paneles.push(otroP);",
+                "    if (U.equipo) {",
+                "      const xE = ox + W - 40 - (6 * C + 28), xA = xE - 5 * C - 12; let nA = 0; // piezas a la derecha (3 columnas) y armas a su izquierda, como en el jugador",
+                "      Object.keys(U.equipo.getAllChildren()).forEach(function (k) {",
+                "        const h = J.Equipo[k], arma = h && h.Acepta === \"arma\"; if (!arma && !(h && h.Pos)) { console.warn(\"[Inventario] hueco sin sitio en los restos: \" + k); return; }",
+                "        const v = U.equipo.getChild(k);",
+                "        paneles.push({ slot: true, cuerpo: true, hueco: k, x: arma ? xA : xE + h.Pos.Col * (2 * C + 14), y: fila(arma ? nA : h.Pos.Fila), w: h.Ancho, h: h.Alto, v: v, roto: v.toJSObject().Destruido || \"\",",
+                "          titulo: arma && !nA ? U.otroTitulo : \"\", etiqueta: arma ? k.replace(\"Arma\", \"\") : h.Etiqueta || k });",
+                "        if (arma) nA++;",
+                "      });",
+                "      Object.assign(otroP, { x: xA, y: fila(nA) + 22, titulo: nA ? tx(\"OtrosObjetos\") : U.otroTitulo });",
+                "    }",
                 "  }",
                 "  // Armado: clic en un arma la elige; sus ranuras (DatosGame.Armas.<X>.Ranuras) son huecos que guardan el accesorio en Estado.Piezas.<Ranura>.",
                 "  let armaV = null;",
@@ -74683,7 +74755,7 @@
                 "  const cabeMochila = function (def) { return L.cabeEn(mochilaP.v.toJSObject(), L.gridMochila(def)); };",
                 "  const puedeSacar = function (p) {",
                 "    if (p.rapido !== undefined) return false; // las ranuras de uso rapido no se arrastran",
-                "    if (p.hueco !== \"Mochila\" || cabeMochila(null)) return true;",
+                "    if (p.hueco !== \"Mochila\" || p.cuerpo || cabeMochila(null)) return true;",
                 "    L.aviso(runtimeScene, tx(\"MochilaLlena\"), 2); return false;",
                 "  };",
                 "  const RO = player ? game.lsRobot : null;",
@@ -74777,7 +74849,7 @@
                 "    const def = L.def(d.e.ItemId), t = L.tam(d.e.ItemId);",
                 "    if (p.rapido !== undefined) return { x: p.x, y: p.y, w: p.w * C, h: p.h * C, ok: !d.tienda && L.rapidoCompat(def), hacer: function () { L.rapidoAsignar(p.rapido, d.e.ItemId); devolver(d); return true; } };",
                 "    if (p.slot) {",
-                "      const r = { x: p.x, y: p.y, w: p.w * C, h: p.h * C, ok: acepta(p, def) && (p.hueco !== \"Mochila\" || cabeMochila(def)) };",
+                "      const r = { x: p.x, y: p.y, w: p.w * C, h: p.h * C, ok: acepta(p, def) && (p.hueco !== \"Mochila\" || p.cuerpo || cabeMochila(def)) };",
                 "      const actual = p.v.toJSObject();",
                 "      r.hacer = function () {",
                 "        if (actual && actual.ItemId) { // intercambio: el arma que estaba vuelve al sitio de origen",
@@ -74840,7 +74912,7 @@
                 "  };",
                 "  if (CO && pulsaDer && !U.drag && itemBajo && puedeSacar(panelBajo)) rapidoTienda(panelBajo, itemBajo.e);",
                 "  const moverRapido = function (p, e) {",
-                "    const huecoLibre = p.slot ? null : paneles.find(function (s) { return s.slot && acepta(s, L.def(e.ItemId)) && !s.v.toJSObject().ItemId; });",
+                "    const huecoLibre = p.slot && !p.cuerpo ? null : paneles.find(function (s) { return s.slot && !s.cuerpo && acepta(s, L.def(e.ItemId)) && !s.v.toJSObject().ItemId; });",
                 "    const hasta = huecoLibre || (p === mochilaP ? otroP : mochilaP);",
                 "    if (hasta) {",
                 "      if (p.slot) p.v.fromJSObject(L.vacio());",
@@ -74955,8 +75027,10 @@
                 "    U.sucio = true;",
                 "  } else if (bI) { // como el clic derecho, objeto a objeto; lo que no se ve (sin descubrir) se queda",
                 "    const visibles = function () { return bI.p.v.toJSObject().filter(function (e) { return !L.oculto(e); }); };",
+                "    const puestos = function () { return paneles.filter(function (q) { return q.cuerpo && q.v.toJSObject().ItemId; }); };",
+                "    puestos().forEach(function (q) { moverRapido(q, q.v.toJSObject()); }); // los huecos de los restos tambien",
                 "    visibles().forEach(function (e) { const x = visibles().find(function (z) { return z.uid === e.uid; }); if (x) moverRapido(bI.p, x); });",
-                "    if (visibles().length) L.aviso(runtimeScene, tx(\"NoCabeTodo\"), 2);",
+                "    if (visibles().length || puestos().length) L.aviso(runtimeScene, tx(\"NoCabeTodo\"), 2);",
                 "    U.sucio = true;",
                 "  }",
                 "  // Panel de lista: pestanas (el clic cambia la lista ya, antes de dibujar), botones de cada fila y paginas",
@@ -75075,6 +75149,7 @@
                 "      if (p.titulo) texto(p.titulo + (p.slot ? \"\" : \"   \" + lista.reduce(function (s, r) { return s + (r.w / C) * (r.h / C); }, 0) + \"/\" + p.w * p.h), p.x, p.y - (p.sec || p.tabs ? 50 : 28), 16);",
                 "      if (p.tipo === \"Alijo\" && !p.tienda) { const A = p.v.toJSObject(); U.pest.forEach(function (k) { const t = texto(tx(\"Cat\" + k.cat), 0, 0, 11); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); }); }",
                 "      if (p.slot && !lista.length) texto(p.etiqueta, p.x + 4, p.y + 2, 12);",
+                "      if (p.roto && !lista.length) { const dr = L.def(p.roto) || {}; texto((dr.Corto || dr.Nombre || p.roto) + \" \" + tx(\"Destruido\"), p.x + 4, p.y + 20, 11, p.w * C - 8, p.h * C - 22).setColor(\"200;90;80\"); } // lo llevaba, pero no ha sobrevivido",
                 "      lista.forEach(dibujarItem);",
                 "    });",
                 "    U.botInv.forEach(function (b) { const t = texto(tx(b.k), 0, 0, 12); t.setPosition(b.x + (b.w - t.getWidth()) / 2, b.y + (b.h - t.getHeight()) / 2); });",
@@ -75452,7 +75527,7 @@
                 "      // Instrumentacion temporal: ConfigGame.Debug.Mapa = 1 -> \"[Persist] <mapa> ...\" en consola",
                 "      log: function () { if (g.get(\"ConfigGame\").getChild(\"Debug\").getChild(\"Mapa\").getAsNumber() === 1) console.log.apply(console, [\"[Persist] \" + g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()].concat([].slice.call(arguments))); },",
                 "      estado: function () { return g.get(\"Expedicion\").getChild(\"Mapas\").getChild(g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()); },",
-                "      // Cuerpo (loot_enemigos.js): { Id, Anim, X, Y, Flip, TablaLoot, Nombre, Color, Escala, Lleva [objetos puestos] }",
+                "      // Cuerpo (loot_enemigos.js): { Id, Anim, X, Y, Flip, TablaLoot, Nombre, Color, Escala, Equipo {hueco: objeto}, Lleva [objetos] }",
                 "      crearCuerpo: function (scene, c) {",
                 "        const o = scene.createObject(\"Cuerpo\");",
                 "        if (!o) return null;",
@@ -76829,12 +76904,13 @@
                 "    if (enExp) r.getChild(\"Buscado\").setNumber(1); // abierta: la cuenta el resumen de la expedicion (Sis_Expedicion)",
                 "    if (nuevo) { // botin tirado una sola vez",
                 "      lista.fromJSObject([]);",
-                "      const cu = b.tipo === \"Cuerpo\" && enExp ? (game.lsMapa.estado().getChild(\"Cuerpos\").toJSObject() || []).find(function (c) { return c.Id === b.id; }) : null; // lo que llevaba puesto (fase 103)",
+                "      const cu = b.tipo === \"Cuerpo\" && enExp ? (game.lsMapa.estado().getChild(\"Cuerpos\").toJSObject() || []).find(function (c) { return c.Id === b.id; }) : null; // lo que llevaba (fase 103)",
                 "      ((cu && cu.Lleva) || []).concat(L.tirar(b.def.TablaLoot)).forEach(function (e) { L.meter(lista, e, b.def); });",
+                "      if (cu && cu.Equipo && Object.keys(cu.Equipo).length) r.getChild(\"Equipo\").fromJSObject(cu.Equipo); // lo puesto: sus huecos, a la vista desde el principio (fase 112)",
                 "      if (enExp) L.preparaBusqueda(lista); // cada objeto con su propio tiempo, sin descubrir",
                 "    }",
                 "    const U = runtimeScene.lsInvUI || (runtimeScene.lsInvUI = {});",
-                "    U.pedir = { lista: lista, tipo: b.def, titulo: b.def.Nombre, saqueo: enExp ? { o: o } : null };",
+                "    U.pedir = { lista: lista, tipo: b.def, titulo: b.def.Nombre, saqueo: enExp ? { o: o } : null, equipo: r.hasChild(\"Equipo\") ? r.getChild(\"Equipo\") : null };",
                 "  };",
                 "  const pv = player.getVariables();",
                 "  runtimeScene.lsBuscando = false;",
@@ -76916,7 +76992,8 @@
                 "    const total = enExp ? (b.def.Busqueda || 0) : 0;",
                 "    const buscado = total <= 0 || (r && r.getChild(\"Buscado\").getAsNumber() === 1);",
                 "    const abierto = !!r && r.hasChild(\"Contenido\");",
-                "    const vacio = abierto && (r.getChild(\"Contenido\").toJSObject() || []).length === 0;",
+                "    const eq = abierto && r.hasChild(\"Equipo\") ? r.getChild(\"Equipo\").toJSObject() : {};",
+                "    const vacio = abierto && (r.getChild(\"Contenido\").toJSObject() || []).length === 0 && !Object.keys(eq).some(function (h) { return eq[h].ItemId; });",
                 "    const resto = r ? Math.max(0, total - r.getChild(\"Progreso\").getAsNumber()) : total;",
                 "    return { nombre: b.def.Nombre, vacio: vacio, accion: buscado ? tx(abierto ? \"Registrar\" : \"Abrir\") : tx(\"Buscar\") + \" (\" + resto.toFixed(1) + \"s)\",",
                 "      usar: function () { dbg((buscado ? \"abrir \" : \"buscar \") + b.id); if (buscado) abrir(b, o); else runtimeScene.lsBusqueda = { o: o, b: b, total: total }; } };",
@@ -80415,7 +80492,7 @@
                 "      const def = defs.getChild(nombre).toJSObject(), b = jid && J.hasChild(jid) ? J.getChild(jid).toJSObject() : { TablaLoot: def.Loot.Tabla, Nombre: def.Config.Etiqueta === 0 ? \"\" : def.Config.Nombre || nombre, Color: def.Config.Color };",
                 "      const c = { Id: \"Cuerpo_\" + L.uid(), Anim: nombre, X: o.getX(), Y: o.getY(), Flip: o.isFlippedX() ? 1 : 0,",
                 "        TablaLoot: b.TablaLoot, Nombre: b.Nombre ? restos + \" \" + b.Nombre : restos, Color: b.Color || \"\", Escala: Math.abs(o.getScale()) };",
-                "      const EL = game.lsEnemigos; if (EL) c.Lleva = EL.botin(o, nombre); // armas, piezas, municion y objetos de su Loot",
+                "      const EL = game.lsEnemigos; if (EL) Object.assign(c, EL.botin(o, nombre)); // Equipo (sus huecos) y Lleva (municion y objetos de su Loot)",
                 "      const lista = LM.estado().getChild(\"Cuerpos\"), arr = lista.toJSObject();",
                 "      lista.fromJSObject((Array.isArray(arr) ? arr : []).concat([c]));",
                 "      LM.crearCuerpo(runtimeScene, c);",
@@ -81273,9 +81350,9 @@
                 "// preparar() la aplica a una instancia. La usan los enemigos colocados a mano y el spawn por zona.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsEnemigos && game.lsEnemigos.version === 11) return;",
+                "  if (game.lsEnemigos && game.lsEnemigos.version === 12) return;",
                 "  game.lsEnemigos = {",
-                "    version: 11,",
+                "    version: 12,",
                 "    // Linea de (x0,y0) a (x1,y1) sin muros (tilemap Colisiones), probando un punto cada `paso` px. La usan la vista de la IA y las explosiones (fase 94).",
                 "    despejado: function (scene, x0, y0, x1, y1, paso) {",
                 "      const m = scene.getObjects(\"Colisiones\"), n = Math.ceil(Math.hypot(x1 - x0, y1 - y0) / (paso || 8));",
@@ -81287,19 +81364,21 @@
                 "      const v = e && e.getVariables(); if (!v || !(n > 0) || v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return false;",
                 "      v.get(\"Dano\").getChild(\"Pendiente\").add(n); v.get(\"Dano\").getChild(\"Tipo\").setString(tipo || \"Normal\"); return true;",
                 "    },",
-                "    // Lo que deja al morir ademas de su Tabla: Loot {Arma y Piezas 0-1 (cada cosa puesta, con su desgaste; el arma sale descargada), Municion {Chance, Min, Max} (del calibre de cada arma que lleva), Objetos [{ItemId, Chance, Min, Max}]}",
+                "    // Lo que deja al morir ademas de su Tabla: { Equipo {un hueco por clave de Enemigos.<X>.Equipo: el objeto, vacio, o vacio con Destruido = ItemId}, Lleva [municion y objetos] }.",
+                "    // Loot {Arma y Piezas 0-1 (que cada cosa puesta sobreviva, con su desgaste; el arma sale descargada), Municion {Chance, Min, Max} (del calibre de cada arma que lleva), Objetos [{ItemId, Chance, Min, Max}]}",
                 "    botin: function (e, nombre) {",
-                "      const L = game.lsInv, DGm = game.getVariables().get(\"DatosGame\"), l = DGm.getChild(\"Enemigos\").getChild(nombre).getChild(\"Loot\").toJSObject() || {}, eq = e.lsEquipo || {}, out = [];",
+                "      const L = game.lsInv, DGm = game.getVariables().get(\"DatosGame\"), def = DGm.getChild(\"Enemigos\").getChild(nombre).toJSObject(), l = def.Loot || {}, eq = e.lsEquipo || {}, out = [], puesto = {};",
                 "      const pon = function (id, r) { const a = r.Min || 1, i = Math.random() < r.Chance ? L.nueva(id, a + Math.floor(Math.random() * (Math.max(a, r.Max || a) - a + 1))) : null; if (i) out.push(i); };",
-                "      Object.keys(eq).forEach(function (h) {",
-                "        const i = eq[h], arma = L.armaId(i);",
-                "        if (Math.random() < ((arma ? l.Arma : l.Piezas) || 0)) { if (arma) i.Estado.Cargador = 0; out.push(i); }",
+                "      Object.keys(Object.assign({}, def.Equipo, eq)).forEach(function (h) {",
+                "        const i = eq[h], arma = i ? L.armaId(i) : \"\", vive = i && Math.random() < ((arma ? l.Arma : l.Piezas) || 0);",
+                "        if (vive && arma) i.Estado.Cargador = 0;",
+                "        puesto[h] = vive ? i : Object.assign(L.vacio(), { Destruido: i ? i.ItemId : \"\" });",
                 "        if (!arma || !l.Municion) return;",
                 "        const cal = DGm.getChild(\"Armas\").getChild(arma).getChild(\"Calibre\").getAsString(), m = Object.keys(DGm.getChild(\"Items\").getAllChildren()).find(function (k) { const d = L.def(k); return d.Tipo === \"municion\" && d.Calibre === cal; });",
                 "        if (m) pon(m, l.Municion);",
                 "      });",
                 "      (l.Objetos || []).forEach(function (o) { pon(o.ItemId, o); });",
-                "      return out;",
+                "      return { Equipo: puesto, Lleva: out };",
                 "    },",
                 "    // Objetos enemigo = claves de DatosGame.Enemigos (mismo nombre que el objeto en GDevelop y en el grupo Enemys)",
                 "    nombres: function () { return Object.keys(game.getVariables().get(\"DatosGame\").getChild(\"Enemigos\").getAllChildren()); },",
