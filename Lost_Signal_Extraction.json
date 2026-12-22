@@ -52710,12 +52710,6 @@
                   "type": "number",
                   "value": 0,
                   "persistentUuid": "0c215af6-8481-42d9-8630-2222d02fc7a3"
-                },
-                {
-                  "name": "NoiseActual",
-                  "type": "number",
-                  "value": 0,
-                  "persistentUuid": "f97c82cb-d412-48c0-95a4-2cb1b668cb41"
                 }
               ],
               "persistentUuid": "3a2d9524-9f97-47c2-8aa5-e1f9bb0f79eb"
@@ -61975,16 +61969,6 @@
               "actions": [
                 {
                   "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "Menus.Estado.Intro.NoiseActual",
-                    "=",
-                    "1.0"
-                  ]
-                },
-                {
-                  "type": {
                     "value": "PlaySound"
                   },
                   "parameters": [
@@ -62114,6 +62098,21 @@
                     "",
                     "\"TimerIntro\""
                   ]
+                },
+                {
+                  "type": {
+                    "value": "Tween::TweenNumberEffectPropertyTween"
+                  },
+                  "parameters": [
+                    "",
+                    "\"inter\"",
+                    "GlobalVariable(Menus.Config.Intro.CRT.Ruido)",
+                    "",
+                    "\"CRT\"",
+                    "\"noise\"",
+                    "\"easeOutCubic\"",
+                    "GlobalVariable(Menus.Config.Intro.Duracion)"
+                  ]
                 }
               ]
             },
@@ -62142,6 +62141,17 @@
                     "=",
                     "2"
                   ]
+                },
+                {
+                  "type": {
+                    "value": "CompareTimer"
+                  },
+                  "parameters": [
+                    "",
+                    "\"TimerIntro\"",
+                    ">=",
+                    "GlobalVariable(Menus.Config.Intro.Duracion)"
+                  ]
                 }
               ],
               "actions": [
@@ -62150,165 +62160,13 @@
                     "value": "SetNumberVariable"
                   },
                   "parameters": [
-                    "Menus.Estado.Intro.NoiseActual",
-                    "-",
-                    "0.3 * TimeDelta()"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenNumberEffectPropertyTween"
-                  },
-                  "parameters": [
-                    "",
-                    "\"inter\"",
-                    "GlobalVariable(Menus.Config.Intro.CRT.Ruido)",
-                    "",
-                    "\"CRT\"",
-                    "\"noise\"",
-                    "\"easeOutCubic\"",
-                    "GlobalVariable(Menus.Config.Intro.Duracion)"
-                  ]
-                }
-              ],
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "noise llega a 0.2"
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "NumberVariable"
-                      },
-                      "parameters": [
-                        "Menus.Estado.Intro.NoiseActual",
-                        "<=",
-                        "GlobalVariable(Menus.Config.Intro.CRT.Ruido) + 0.1"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::Once"
-                      },
-                      "parameters": []
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "SetNumberVariable"
-                      },
-                      "parameters": [
-                        "Menus.Estado.Intro.Estado",
-                        "=",
-                        "3"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Fase 3: Intro complet"
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
                     "Menus.Estado.Intro.Estado",
                     "=",
                     "3"
                   ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Once"
-                  },
-                  "parameters": []
                 }
               ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "ShowCursor"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetLayerEffectParameter"
-                  },
-                  "parameters": [
-                    "",
-                    "",
-                    "\"CRT\"",
-                    "\"noise\"",
-                    "GlobalVariable(Menus.Config.Intro.CRT.Ruido)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetLayerEffectParameter"
-                  },
-                  "parameters": [
-                    "",
-                    "",
-                    "\"CRT\"",
-                    "\"animationSpeed\"",
-                    "GlobalVariable(Menus.Config.Intro.CRT.Velocidad)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetLayerEffectParameter"
-                  },
-                  "parameters": [
-                    "",
-                    "",
-                    "\"CRT\"",
-                    "\"curvature\"",
-                    "GlobalVariable(Menus.Config.Intro.CRT.Curvatura)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetLayerEffectParameter"
-                  },
-                  "parameters": [
-                    "",
-                    "",
-                    "\"CRT\"",
-                    "\"lineContrast\"",
-                    "GlobalVariable(Menus.Config.Intro.CRT.Contraste)"
-                  ]
-                }
-              ]
+              "events": []
             },
             {
               "type": "BuiltinCommonInstructions::Comment",
@@ -62398,6 +62256,76 @@
                 },
                 {
                   "type": {
+                    "value": "Delete"
+                  },
+                  "parameters": [
+                    "LogoEstudio",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "Delete"
+                  },
+                  "parameters": [
+                    "FondoIntro",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Fase 3: Intro complet"
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "NumberVariable"
+                  },
+                  "parameters": [
+                    "Menus.Estado.Intro.Estado",
+                    "=",
+                    "3"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "BuiltinCommonInstructions::Once"
+                  },
+                  "parameters": []
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Tween::RemoveSceneTween"
+                  },
+                  "parameters": [
+                    "",
+                    "\"inter\""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "ShowCursor"
+                  },
+                  "parameters": [
+                    ""
+                  ]
+                },
+                {
+                  "type": {
                     "value": "SetLayerEffectParameter"
                   },
                   "parameters": [
@@ -62442,24 +62370,6 @@
                     "\"CRT\"",
                     "\"lineContrast\"",
                     "GlobalVariable(Menus.Config.Intro.CRT.Contraste)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Delete"
-                  },
-                  "parameters": [
-                    "LogoEstudio",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Delete"
-                  },
-                  "parameters": [
-                    "FondoIntro",
-                    ""
                   ]
                 }
               ]
@@ -62543,7 +62453,7 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Menus (Sis_Menu_Comun, fase 119, ADR-054): libreria game.lsMenu, la misma para el menu principal y el de pausa. Raton, teclado y tactil; dibuja solo cuando algo cambia.",
+                "// Menus (Sis_Menu_Comun, fase 119, ADR-054): libreria game.lsMenu, la misma para el menu principal y el de pausa. Raton, teclado y tactil.",
                 "//   Menus.Data.<Contexto> = { Inicio, Capa, X (centro del panel), Velo 0-255 (oscurece la escena), Titulo (clave de Textos.Menu), Menus.<Menu> }",
                 "//     <Menu> = { Titulo, Panel, Volver (menu anterior; sin el, Atras reanuda en pausa), Botones [...] }   Titulo y Texto = claves de Textos.Menu y Textos.Botones",
                 "//       Panel \"\" = lista de Botones | \"partidas\" (Menus.Config.Partidas huecos) | \"opciones\" (lsOpciones) | \"texto\" (Contenido = \"Rama.Clave\" de Textos)",
@@ -62552,7 +62462,7 @@
                 "//   API: paso(scene, contexto, activo) cada fotograma; partida(n) -> {n, existe, info}; crear/borrar/entrar(scene, n).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsMenu && game.lsMenu.version === 1) return;",
+                "  if (game.lsMenu && game.lsMenu.version === 2) return;",
                 "  const g = game.getVariables(), M = g.get(\"Menus\"), CFG = M.getChild(\"Config\").toJSObject(), DATA = M.getChild(\"Data\").toJSObject(), E = CFG.Estilo;",
                 "  const TX = function (rama, k) { const v = g.get(\"DatosGame\").getChild(\"Textos\").getChild(rama); return k && v.hasChild(k) ? v.getChild(k).getAsString() : \"\"; };",
                 "  const I = function (k) { return g.get(\"Input\").getChild(k).getAsNumber(); };",
@@ -62593,7 +62503,7 @@
                 "    Viajar: function (scene, b) { viajar(scene, b.Destino === \"@Base\" ? base() : b.Destino); } // \"Salir\" cierra el juego",
                 "  };",
                 "  const COND = { HayPartida: function () { return ultima() > 0; } };",
-                "  const abre = function (S, menu) { S.menu = menu; S.sel = \"\"; S.popup = null; S.partidas = null; S.v++; S.entra = 0; };",
+                "  const abre = function (S, menu) { S.menu = menu; S.sel = \"\"; S.popup = null; S.partidas = null; S.v++; };",
                 "  const pregunta = function (S, texto, si) { S.popup = { texto: texto, si: si, vuelve: S.sel }; S.sel = \"no\"; S.v++; };",
                 "  const cierraPopup = function (S) { S.sel = S.popup.vuelve; S.popup = null; S.v++; };",
                 "  // ---------- Contenido: devuelve { caja, titulo, items, textos, rects } en pixeles de pantalla ----------",
@@ -62685,16 +62595,17 @@
                 "    if (h || v) { const b = vecino(P, a, v ? 0 : h, v); if (b) { S.sel = b.id; suena(scene, \"MenuMover\"); } return; }",
                 "    if (I(\"MenuAceptar\") === 1) pulsa(scene, S, a);",
                 "  };",
-                "  // ---------- Dibujo: un lienzo y textos reutilizados ----------",
-                "  const dibuja = function (scene, S, P) {",
+                "  // ---------- Dibujo: un lienzo y textos reutilizados. El motor borra el lienzo antes de cada fotograma: las formas se dibujan siempre; los textos, solo si `cambia` ----------",
+                "  const dibuja = function (scene, S, P, cambia) {",
                 "    const C = DATA[S.ctx], W = game.getGameResolutionWidth(), H = game.getGameResolutionHeight(), k = S.entra, b = P.caja; let n = 0;",
                 "    if (!S.lienzo) { S.lienzo = scene.createObject(\"UI_Inv_Dibujo\"); S.lienzo.setLayer(C.Capa); S.lienzo.setZOrder(8000); }",
-                "    const L = S.lienzo; L.clear();",
+                "    const L = S.lienzo;",
                 "    const rect = function (x, y, w, h, c, o, bo) { L.setFillColor(c); L.setFillOpacity(o * k); L.setOutlineSize(bo ? 2 : 0); L.setOutlineColor(bo || c); L.setOutlineOpacity(255 * k); L.drawRectangle(x, y, x + w, y + h); };",
                 "    const texto = function (s, x, y, tam, c, ancho, al) { // al: \"center\" / \"right\" dentro de `ancho`; sin al y con ancho = se envuelve",
+                "      if (!cambia) return;",
                 "      const t = S.txt[n] || (S.txt[n] = scene.createObject(\"UI_Inv_Texto\")); n++;",
                 "      t.setLayer(C.Capa); t.setZOrder(8001); t.hide(false); t.setCharacterSize(tam); t.setColor(c); t.setOpacity(255 * k); t.setWrapping(!!ancho && al !== \"right\"); if (ancho) t.setWrappingWidth(ancho); t.setTextAlignment(al === \"center\" ? \"center\" : \"left\"); t.setText(s);",
-                "      t.setPosition(x + (al === \"center\" ? (ancho - t.getWidth()) / 2 : al === \"right\" ? ancho - t.getWidth() : 0), y); return t;",
+                "      t.setPosition(x + (al === \"center\" ? (ancho - t.getWidth()) / 2 : al === \"right\" ? ancho - t.getWidth() : 0), y);",
                 "    };",
                 "    if (C.Velo > 0) rect(0, 0, W, H, \"0;0;0\", C.Velo, null);",
                 "    rect(b.x, b.y, b.w, b.h, E.Fondo, E.Opacidad, E.Borde); rect(b.x, b.y, b.w, 4, E.Acento, 255, null);",
@@ -62712,26 +62623,25 @@
                 "    });",
                 "    const sel = P.items.find(function (q) { return q.id === S.sel; });",
                 "    if (P.ayudaY && sel && sel.ayuda) texto(sel.ayuda, b.x + 24, P.ayudaY, 13, E.Apagado, b.w - 48, \"center\");",
-                "    rect(b.x, b.y + b.h, b.w, 26, E.Fondo, E.Opacidad, null); texto(TX(\"Menu\", \"Ayuda\"), b.x, b.y + b.h + 7, 12, E.Apagado, b.w, \"center\");",
-                "    for (let i = n; i < S.txt.length; i++) S.txt[i].hide(true);",
+                "    rect(b.x, b.y + b.h, b.w, b.w < 460 ? 40 : 26, E.Fondo, E.Opacidad, null); texto(TX(\"Menu\", \"Ayuda\"), b.x, b.y + b.h + 7, 12, E.Apagado, b.w, \"center\");",
+                "    if (cambia) for (let i = n; i < S.txt.length; i++) S.txt[i].hide(true);",
                 "  };",
                 "  game.lsMenu = {",
-                "    version: 1, partida: partida, ultima: ultima, entrar: entrar, borrar: borrar,",
+                "    version: 2, partida: partida, ultima: ultima, entrar: entrar, borrar: borrar,",
                 "    paso: function (scene, ctx, activo) {",
                 "      const S = scene.lsMenuUI || (scene.lsMenuUI = { txt: [], v: 0, firma: \"\" }), ahora = performance.now(), dt = Math.min(0.1, (ahora - (S.t || ahora)) / 1000); S.t = ahora; // reloj real: en pausa el tiempo del juego esta parado",
                 "      if (!activo) {",
                 "        if (S.abierto) { S.abierto = false; S.firma = \"\"; if (S.lienzo) { S.lienzo.deleteFromScene(); S.lienzo = null; } S.txt.forEach(function (t) { t.deleteFromScene(); }); S.txt = []; }",
                 "        return;",
                 "      }",
-                "      if (!S.abierto) { Object.assign(S, { abierto: true, ctx: ctx, quieto: true, espera: \"\", arrastra: \"\", cat: \"\", saliendo: false, brillo: 0 }); abre(S, DATA[ctx].Inicio); }",
+                "      if (!S.abierto) { Object.assign(S, { abierto: true, ctx: ctx, quieto: true, espera: \"\", arrastra: \"\", cat: \"\", saliendo: false, brillo: 0, entra: 0 }); abre(S, DATA[ctx].Inicio); }",
                 "      const nuevo = function () { const f = [S.menu, S.v, S.espera, !!S.popup, game.lsIdioma ? game.lsIdioma.actual : \"\"].join(\"|\"); if (f !== S.pf) { S.pf = f; S.P = construye(scene, S); if (!S.P.items.some(function (q) { return q.id === S.sel; })) S.sel = S.P.items[0].id; } };",
                 "      nuevo();",
                 "      if (!S.saliendo && !scene.lsTransicion) { entrada(scene, S, S.P); nuevo(); }",
                 "      if (S.sel !== S.selAntes) { S.selAntes = S.sel; S.brillo = 0; }",
-                "      const firma = S.pf + \"|\" + S.sel;",
-                "      if (firma === S.firma && S.brillo >= 1 && S.entra >= 1) return; // nada ha cambiado: no se redibuja",
+                "      const firma = S.pf + \"|\" + S.sel, cambia = firma !== S.firma || S.brillo < 1 || S.entra < 1;",
                 "      S.firma = firma; S.brillo = Math.min(1, S.brillo + dt / 0.12); S.entra = Math.min(1, S.entra + dt / 0.15);",
-                "      dibuja(scene, S, S.P);",
+                "      dibuja(scene, S, S.P, cambia);",
                 "    }",
                 "  };",
                 "})(runtimeScene);"
@@ -68764,7 +68674,7 @@
                 "      T.setFillColor(\"8;8;10\"); T.setFillOpacity(250); T.setOutlineSize(1); T.setOutlineColor(borde(def));",
                 "      T.drawRectangle(U.tip.getX() - 6, U.tip.getY() - 4, U.tip.getX() - 6 + an + (cm ? 0 : 12), U.tip.getY() + U.tip.getHeight() + 4);",
                 "      if (cm) {",
-                "        const x = U.tip.getX() - 6, y = U.tip.getY() + U.tip.getHeight() + 12, caja = function (x0, y0, w, h, f, b) { T.setFillColor(f); T.setOutlineColor(b); T.setOutlineSize(b ? 1 : 0); T.drawRectangle(x0, y0, x0 + w, y0 + h); };",
+                "        const x = U.tip.getX() - 6, y = U.tip.getY() + U.tip.getHeight() + 12, caja = function (x0, y0, w, h, f, b) { T.setFillColor(f); T.setOutlineColor(b || f); T.setOutlineSize(b ? 1 : 0); T.drawRectangle(x0, y0, x0 + w, y0 + h); };",
                 "        caja(x, y, cw, ch, \"8;8;10\", CM.Igual);",
                 "        [cm.con, e].forEach(function (q, i) { caja(x + 8 + i * cw / 2, y + 22, cw / 2 - 16, 56, color(L.def(q.ItemId)), borde(L.def(q.ItemId))); });",
                 "        cm.filas.forEach(function (f, i) { if (i % 2 === 0) caja(x + 4, y + 114 + i * CM.Fila, cw - 8, CM.Fila, \"30;30;36\", null); });",

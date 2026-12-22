@@ -576,3 +576,9 @@ Externos nuevos en `3 Gameplay comun`: `Sis_Camara` y `Sis_Cinematicas`, enlazad
 
 ## Fases 116 a 119: base modular, almacén, comparar y menús (`Docs/24`, ADR-051 a 054)
 `Sis_Menu_Comun` = `lsMenu`; `Sis_Config_AudioVideo` = `lsOpciones` + `lsIdioma` (ahora se enlaza en Sis_EstadosGame, antes del menú de pausa). Fuera: los botones, popups, sliders e interruptores viejos, 7 diseños externos, 2 extensiones y 10 imágenes sin uso. Lo que documentos anteriores digan de `Menus.Estado.UI`, `Popup` o `PausaBotonTexto` es historia.
+
+## Fase 120: parpadeo del menú y error de color
+- `lsMenu` v2: las formas se dibujan en cada fotograma. Antes solo al cambiar algo, y el motor las borra siempre.
+- Ficha de comparar: las filas sin borde pasaban `null` a `setOutlineColor`, que corta el juego.
+- Intro: la nieve se anima con un solo tween, que se quita al terminar o al saltarla. Fuera `Menus.Estado.Intro.NoiseActual`.
+- `sim.js`: los colores se comprueban como en el motor y los dibujos se borran entre fotogramas. Con el proyecto anterior reproduce los dos fallos.

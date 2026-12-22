@@ -122,6 +122,7 @@ Reglas:
 - Solo `lsNav` llama a `moveTo` (la IA pasa por `lsIA.ir`) del Pathfinding de un enemigo, y un enemigo solo ataca con `IA.Ataca = 1` (lo decide `lsIA`). Sin ruta se para: nunca se teletransporta.
 - Sostener y disparar un arma solo pasa por `lsArmas`, sea quien sea el dueño. `Bala.Enemigo` = "" si es del jugador; si no, el nombre del enemigo (esas balas solo hieren al jugador). El choque lo decide solo `lsArmas.balas` (tramo recorrido, ADR-042): nada de `CollisionNP` con `Bala`.
 - Partículas y sprites de efecto solo se crean con `lsFx`.
+- Dibujar por código (fase 120): el motor borra cada Shape Painter antes de cada fotograma, así que las formas se dibujan **todos** los fotogramas (si no, parpadean); solo los textos esperan a un cambio. Un color nunca es `null` ni `undefined` (GDevelop se corta): `sim.js` lo comprueba.
 - La cámara del mundo solo la mueve `lsCamara` (nada de acciones de cámara ni zoom en otros sitios; se pide un foco). Solo `lsCine` quita el control al jugador.
 - En una instancia de enemigo solo se edita `Colocacion {Arma, Id, Mirada, Ruta}`, con los cuatro campos (ADR-045, `Docs/23` §6).
 - La integridad solo la escriben `salud.js` (máxima) y `supervivencia.js` (daño, estados, tratamientos) en `Expedicion.Robot`; `Perfil.Robot` solo lo escriben expedicion.js (al extraer/morir), la carga y el servicio médico (`lsComercio.curar`); Health es un espejo (`Vida.Actual/Maxima`), a 0 mueres (no hay muerte por cabeza). El daño entra en bruto por `Player.Dano.Pendiente` + `Dano.Fuente` (nombre del enemigo).
@@ -214,7 +215,7 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 11. Expedición multi-mapa (fase 29): los enemigos de zona también se guardan (Id `Zona<IDZona>_<n>`, `Vivos` con `Tipo`). Se conserva posición y vida; la IA vuelve a guardia. Colocados y jefes igual: `Muertos` (también si desaparecen sin pasar por Muriendo) y `Vivos` (posición y vida) vía `lsMapa.seguir`.
 12. Un arma con accesorios tirada al suelo suelta los accesorios aparte (el suelo solo guarda ItemId/Cantidad/Cargador). Vender un arma con accesorios los pierde: quitarlos antes.
 13. Jefe = mismo objeto que su enemigo base, más grande y teñido. Sin barra de vida propia en el HUD.
-10. Enemigos: el paso por huecos pequeños está confirmado en GDevelop (22-dic). El resto de las fases 97-119 (robots, balas, cobertura, efectos, sonido, restos de robots, muerte, entradas, cámara, cinemáticas, jugador creado, almacén, comparar, menús) sigue sin probar en el motor: tablas en `Docs/12`.
+10. Enemigos: el paso por huecos pequeños está confirmado en GDevelop (22-dic). El resto de las fases 97-120 (robots, balas, cobertura, efectos, sonido, restos de robots, muerte, entradas, cámara, cinemáticas, jugador creado, almacén, comparar, menús) sigue sin probar en el motor: tablas en `Docs/12`.
 
 ## 9. Procedimiento para futuras sesiones
 

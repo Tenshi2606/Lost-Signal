@@ -20,6 +20,14 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fase 120: parpadeo del menú y error de color — sin probar
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Menú principal: esperar 10 s sin tocar nada; luego mover la selección y entrar en cada submenú. | Panel y botones fijos, sin parpadeo. |
+| 2 | Pulsar una tecla a mitad de la intro, durante la nieve. | El menú sale limpio al momento; la nieve no vuelve. |
+| 3 | Pausa en el Santuario y en un mapa, 10 s. | Igual: sin parpadeo. |
+| 4 | Ratón sobre un arma o pieza con otra equipada (la ficha de comparar). | Sale la tabla; ningún error de JavaScript. |
+
 ## Fases 116 a 119: jugador, almacén, comparar y menús (`Docs/24`) — sin probar
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|
