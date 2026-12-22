@@ -799,12 +799,12 @@
       "Armeria": "Armory",
       "Enfermeria": "Infirmary",
       "Oficinas": "Offices",
-      "Taller": "Workshop",
-      "Almacen": "Storage",
       "Laboratorio": "Laboratory",
       "Chatarreria": "Scrapyard",
       "Exploracion": "Exploration",
-      "Refugio": "Sanctuary"
+      "Refugio": "Sanctuary",
+      "TallerAlmacen": "Workshop & storage",
+      "Taller": "Workshop"
     }
   },
   "Vendedores": {
