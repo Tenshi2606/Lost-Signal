@@ -79,7 +79,13 @@ def m_servos(l, n):  # banco de pruebas de piernas: brazos hidraulicos
 def m_caja(l, n):  # caja fuerte
     base(l); w = 18 if n < 2 else 24; l.caja(32 - w, 14 if n > 1 else 22, 32 + w, 52, "#4d5866"); l.caja(36 - w, 18 if n > 1 else 26, 28 + w, 48, "#66768a")
     y = 33 if n > 1 else 37; l.d.ellipse([24, y - 8, 40, y + 8], fill=rgb("#b9c3cf"), outline=rgb("#14141a")); [l.d.line([32, y, 32 + 7 * math.cos(a), y + 7 * math.sin(a)], fill=rgb("#3a424d"), width=2) for a in (0.5, 2.6, 4.7)]; l.d.ellipse([30, y - 2, 34, y + 2], fill=rgb("#e6b84a")); l.luz(30 + w - 6, y - 10, "#7dff9a")
-MAQUINAS = {"Almacen": (m_almacen, 2), "Armeria": (m_armeria, 2), "DepMunicion": (m_municion, 2), "DepMedico": (m_medico, 2), "Reactor": (m_reactor, 3), "Comunicaciones": (m_comunica, 3), "Taller": (m_taller, 1), "SoporteVital": (m_nucleo, 3), "Servos": (m_servos, 2), "CajaFuerte": (m_caja, 2)}
+def m_desguace(l, n):  # trituradora: tolva con dientes y bandeja de piezas
+    base(l); l.caja(10, 24, 54, 50, "#6b4a34"); l.d.polygon([(12, 24), (52, 24), (58, 8), (6, 8)], fill=rgb("#8a6246"), outline=rgb("#14141a")); l.d.polygon([(15, 21), (49, 21), (53, 11), (11, 11)], fill=rgb("#1c1a1e"))
+    for x in range(14, 48, 7): l.d.polygon([(x, 21), (x + 3, 14), (x + 6, 21)], fill=rgb("#c3cad4"))
+    l.d.rectangle([16, 38, 38, 48], fill=rgb("#22242b")); [l.d.ellipse([17 + i * 6, 41, 22 + i * 6, 46], fill=rgb(c)) for i, c in enumerate(("#a8b0ba", "#c98a3c", "#7f8f9f")[:n])]
+    [l.luz(43 + i * 4, 32, ("#ff8a3a", "#ffd84a", "#7dff9a")[i]) for i in range(n)]
+    if n > 1: l.tubo(54, 30, 60, 30, 60, 48, c="#8a93a0")
+MAQUINAS = {"Desguace": (m_desguace, 3), "Almacen": (m_almacen, 2), "Armeria": (m_armeria, 2), "DepMunicion": (m_municion, 2), "DepMedico": (m_medico, 2), "Reactor": (m_reactor, 3), "Comunicaciones": (m_comunica, 3), "Taller": (m_taller, 1), "SoporteVital": (m_nucleo, 3), "Servos": (m_servos, 2), "CajaFuerte": (m_caja, 2)}
 # ---------- Salidas y generador ----------
 def salida(l, abierta):  # plataforma con franjas y flechas: el color de cada tipo lo pone el tinte de la instancia
     l.d.rounded_rectangle([1, 1, 62, 62], 6, fill=rgb("#24272e"), outline=rgb("#101216")); l.d.rounded_rectangle([4, 4, 59, 59], 5, outline=rgb("#8d95a3"), width=2)
@@ -104,5 +110,8 @@ def todo(p, ruta, rehacer=False):
         pon(p, ruta, "Instalacion", "Maquina_Base", "maquinas", lambda l: m_base(l, 0), rehacer)
         for k, (f, n) in MAQUINAS.items():
             for i in range(1, n + 1): pon(p, ruta, "Instalacion", "Maquina_%s%d" % (k, i), "maquinas", lambda l, f=f, i=i: f(l, i), rehacer)
+        ico = next(x for x in p["objects"] if x["name"] == "UI_Inv_Icono")["animations"]  # el mismo dibujo en la ficha del modulo
+        for a in next(x for x in p["objects"] if x["name"] == "Instalacion")["animations"]:
+            if a["name"] != "Base" and not any(q["name"] == "Maquina_" + a["name"] for q in ico): ico.append({**copy.deepcopy(a), "name": "Maquina_" + a["name"]})
 if __name__ == "__main__":
     ruta = sys.argv[1]; p = cargar(ruta); todo(p, ruta, "--rehacer" in sys.argv); guardar_validado(p, ruta); print("dibujos puestos")

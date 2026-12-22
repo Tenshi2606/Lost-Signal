@@ -3435,6 +3435,46 @@
         "name": "assets/iconos/TarjetaRoja.png",
         "smoothed": false,
         "userAdded": false
+      },
+      {
+        "file": "assets/mundo/maquinas/Maquina_Desguace1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Maquina_Desguace1.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/mundo/maquinas/Maquina_Desguace2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Maquina_Desguace2.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/mundo/maquinas/Maquina_Desguace3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Maquina_Desguace3.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/iconos/CristalEnergia.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/CristalEnergia.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/FragmentoAnomalo.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/FragmentoAnomalo.png",
+        "smoothed": false,
+        "userAdded": false
       }
     ]
   },
@@ -10748,6 +10788,64 @@
               ]
             }
           ]
+        },
+        {
+          "name": "CristalEnergia",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/CristalEnergia.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FragmentoAnomalo",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/FragmentoAnomalo.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -16836,6 +16934,151 @@
               ]
             }
           ]
+        },
+        {
+          "name": "Maquina_Desguace1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Desguace1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Desguace2",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Desguace2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Desguace3",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Desguace3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CristalEnergia",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/CristalEnergia.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "FragmentoAnomalo",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/FragmentoAnomalo.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -20994,6 +21237,93 @@
                 {
                   "hasCustomCollisionMask": false,
                   "image": "Maquina_CajaFuerte2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Desguace1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Desguace1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Desguace2",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Desguace2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Desguace3",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Desguace3.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -37774,6 +38104,38 @@
                           "persistentUuid": "a8a7d843-d682-45d1-9b1d-6becb4410c7a"
                         }
                       ]
+                    },
+                    {
+                      "name": "desarmar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsComercio",
+                          "persistentUuid": "512af34f-60f9-421e-8097-021c271cec31"
+                        },
+                        {
+                          "name": "Filas",
+                          "type": "string",
+                          "value": "filasDesarme",
+                          "persistentUuid": "f7e6d942-4908-4b90-af13-4fee092e850a"
+                        },
+                        {
+                          "name": "Vacio",
+                          "type": "string",
+                          "value": "Desarmar.Nada",
+                          "persistentUuid": "325b6704-176a-4948-b6c7-7ec996549b44"
+                        },
+                        {
+                          "name": "Ayuda",
+                          "type": "string",
+                          "value": "Desarmar.Ayuda",
+                          "persistentUuid": "250e3711-afd4-45ed-8d03-14908d754c93"
+                        }
+                      ],
+                      "persistentUuid": "aa805fd5-42b3-4c7b-981f-0092dc84f30b"
                     }
                   ]
                 },
@@ -38968,6 +39330,432 @@
                 }
               ],
               "persistentUuid": "637533fb-bf07-4e9b-919c-897e9968b9de"
+            },
+            {
+              "name": "Desarme",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Tipos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "arma",
+                      "persistentUuid": "0914b09e-532b-4e1d-a721-d93f1fb1f3a5"
+                    },
+                    {
+                      "type": "string",
+                      "value": "pieza",
+                      "persistentUuid": "3417fb03-590b-4025-8322-e5eacb819d2b"
+                    },
+                    {
+                      "type": "string",
+                      "value": "complemento",
+                      "persistentUuid": "90e0ff45-8b25-4cc9-9755-bee557857e32"
+                    },
+                    {
+                      "type": "string",
+                      "value": "accesorio",
+                      "persistentUuid": "26b09fd8-9d1e-480d-b1c5-efa24a0aca02"
+                    },
+                    {
+                      "type": "string",
+                      "value": "mochila",
+                      "persistentUuid": "d81e7b3a-3539-453d-8892-12391e339fa4"
+                    }
+                  ],
+                  "persistentUuid": "ff0a3cfe-654a-4c24-a61a-d6a6f571e61a"
+                },
+                {
+                  "name": "Confirma",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "8215e4dc-8b28-4096-b67d-617ca30317ae"
+                },
+                {
+                  "name": "Materiales",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "0",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Chatarra",
+                              "persistentUuid": "d671507c-eeb0-4440-8fd5-bcefd5d41ad6"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.6,
+                              "persistentUuid": "0211b576-b20d-405f-a1ea-af0c56253739"
+                            }
+                          ],
+                          "persistentUuid": "42ff3ce5-ddf1-4b47-b76b-e850bb5c52ff"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Tornillos",
+                              "persistentUuid": "cee78598-720d-4b9e-8b53-1380e780f6e2"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.4,
+                              "persistentUuid": "57d1b36a-bf70-4906-bbc3-05a7305125e5"
+                            }
+                          ],
+                          "persistentUuid": "abdf0646-c838-446d-b6d0-af754f2abada"
+                        }
+                      ],
+                      "persistentUuid": "88222b03-ffab-4302-bdbf-f3fb5b8af57b"
+                    },
+                    {
+                      "name": "1",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Componentes",
+                              "persistentUuid": "74796940-041a-48e9-9707-9e3355906550"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.6,
+                              "persistentUuid": "d01482e9-77aa-47da-96e2-1a6db91edef2"
+                            }
+                          ],
+                          "persistentUuid": "00a3b985-d3ca-4b97-85b9-43d010b9f1de"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Cables",
+                              "persistentUuid": "c0a35d35-d1d9-4b8f-b542-dbe63a04fa28"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.2,
+                              "persistentUuid": "36e67ea8-479f-47ae-9c8a-bb52cefa71ef"
+                            }
+                          ],
+                          "persistentUuid": "cdd6990d-99ec-4677-85c4-9751642f840d"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Chatarra",
+                              "persistentUuid": "463fc68f-aae0-4a35-ae17-6b238a33fab1"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.2,
+                              "persistentUuid": "846fca3e-eb5c-4261-ac4a-ecbbcba6d7ae"
+                            }
+                          ],
+                          "persistentUuid": "3e410872-de45-4d24-9ba5-5277a9636750"
+                        }
+                      ],
+                      "persistentUuid": "268d089a-80f5-4ac6-8566-9750a80d093d"
+                    },
+                    {
+                      "name": "2",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "PlacaCircuito",
+                              "persistentUuid": "5d9f5426-bf6f-4118-89c6-21ab7f5a2b1d"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.5,
+                              "persistentUuid": "d94949a5-6f35-4d30-80e9-46ff85da97ee"
+                            }
+                          ],
+                          "persistentUuid": "ce885d81-5296-4850-a684-b6791b766035"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Componentes",
+                              "persistentUuid": "c773a004-16b5-49c9-b471-2ccdab557a3f"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.35,
+                              "persistentUuid": "0ecb8065-509d-4840-a5d4-ff60b0dc51df"
+                            }
+                          ],
+                          "persistentUuid": "437d95dd-70d4-4247-8211-5536437d966c"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Chatarra",
+                              "persistentUuid": "7c5ace62-c8ba-4d72-9729-f62431aa0533"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.15,
+                              "persistentUuid": "ba743e94-588f-4ca8-8804-71c1e5f151eb"
+                            }
+                          ],
+                          "persistentUuid": "421cea74-5532-4ee9-aea8-bdd83de77bd9"
+                        }
+                      ],
+                      "persistentUuid": "5805bc38-46ff-4509-8f0a-0dfd0eee6436"
+                    },
+                    {
+                      "name": "3",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "AleacionLigera",
+                              "persistentUuid": "23d55528-21f1-4894-96c8-463cbf2e7556"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.5,
+                              "persistentUuid": "84732d5d-b2df-4687-aaff-bbef4e7291d3"
+                            }
+                          ],
+                          "persistentUuid": "105df74c-878f-415c-a53d-b613e37308b8"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "LenteOptica",
+                              "persistentUuid": "67a2e6b5-fbff-493e-82a4-af564f1e9d9b"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.25,
+                              "persistentUuid": "7a9fb41d-50c9-460c-9ddb-5b20e1c9271a"
+                            }
+                          ],
+                          "persistentUuid": "11e347c9-4515-475a-a155-72c34187be88"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Componentes",
+                              "persistentUuid": "8e3b0267-679f-4704-af13-cfbf7b341159"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.25,
+                              "persistentUuid": "9feae7c8-895a-4671-ae69-6d51c6b31629"
+                            }
+                          ],
+                          "persistentUuid": "576145a9-f669-4df7-905f-787f87b85c6d"
+                        }
+                      ],
+                      "persistentUuid": "e385aecf-8cca-41b5-98cc-7e8cfe196cc7"
+                    },
+                    {
+                      "name": "4",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "CristalEnergia",
+                              "persistentUuid": "b0277f60-4ca9-44f9-b0c3-098bb8324de4"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.55,
+                              "persistentUuid": "4c193a8c-1696-4919-ac99-ea4645caeb35"
+                            }
+                          ],
+                          "persistentUuid": "a83cb528-4d1b-4d6f-b875-f80cf7f9b306"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "AleacionLigera",
+                              "persistentUuid": "f8175751-4635-4259-a03c-77884093216a"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.3,
+                              "persistentUuid": "93512a39-1d96-4e5b-b985-ccb3dc1e53f2"
+                            }
+                          ],
+                          "persistentUuid": "28c74cfe-60a1-4494-9bca-6873dcaf5054"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Componentes",
+                              "persistentUuid": "fc816842-1706-4e94-98f9-68dc3423fed1"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.15,
+                              "persistentUuid": "3ac12ffb-c0ab-4448-913e-d84f425fc5d1"
+                            }
+                          ],
+                          "persistentUuid": "8954b162-5186-4266-b45c-439aa7634c07"
+                        }
+                      ],
+                      "persistentUuid": "6a3f67e4-2acc-4f57-adff-55bf1b3d88ed"
+                    },
+                    {
+                      "name": "5",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "FragmentoAnomalo",
+                              "persistentUuid": "312a9eed-51d9-4633-92bf-bc02fedbd414"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.5,
+                              "persistentUuid": "8859557b-fffa-4f05-bbce-2c608f8cfb58"
+                            }
+                          ],
+                          "persistentUuid": "5366ae18-e6bb-46a3-a45d-89b634811b84"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "CristalEnergia",
+                              "persistentUuid": "06c47902-a1fb-4977-a39f-5c6d5781cfda"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.3,
+                              "persistentUuid": "4dd656f4-de55-4510-b54c-a21bbf7d32bf"
+                            }
+                          ],
+                          "persistentUuid": "dbdf9f48-d628-4c88-8b08-5a8ea5007963"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "AleacionLigera",
+                              "persistentUuid": "4d9acd14-f042-4ed0-a1eb-54dee542150d"
+                            },
+                            {
+                              "name": "Parte",
+                              "type": "number",
+                              "value": 0.2,
+                              "persistentUuid": "926801ea-9fe6-4ba4-88ce-dfe29e482079"
+                            }
+                          ],
+                          "persistentUuid": "62900e08-19f4-4c18-b474-ad907abc8daf"
+                        }
+                      ],
+                      "persistentUuid": "6ae46799-3325-446b-ba90-d94bb164c5b0"
+                    }
+                  ],
+                  "persistentUuid": "c4f8364a-8134-44b9-a7a2-61b6ca2d62f6"
+                }
+              ],
+              "persistentUuid": "16ac76ce-bbe6-4b69-954f-b277835bf154"
             }
           ]
         },
@@ -47477,6 +48265,58 @@
                             }
                           ],
                           "persistentUuid": "6c21d9fc-6997-4011-8742-c8a10c2ef2e4"
+                        },
+                        {
+                          "name": "CristalEnergia",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Energy crystal",
+                              "persistentUuid": "c2759ece-44b4-4d03-8c66-34389a59d1a1"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Crystal",
+                              "persistentUuid": "5c9a2e26-57f6-47bf-929d-c71f6a2ce8ee"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Material: energy weapons and legendary gear.",
+                              "persistentUuid": "b16f60e9-c4c4-496e-8352-ae4754ed8e22"
+                            }
+                          ],
+                          "persistentUuid": "80d6f215-0e90-4ec4-9c16-0a50a2d830f9"
+                        },
+                        {
+                          "name": "FragmentoAnomalo",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Anomalous shard",
+                              "persistentUuid": "ebafa930-a264-47d5-948d-3265a1f996cf"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Anomalous",
+                              "persistentUuid": "9f191714-54aa-425e-bac2-b75f22e0c041"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "It should not exist. It pulses when you look at it. Material for impossible weapons.",
+                              "persistentUuid": "774f536f-ec1f-41a2-96b4-6a0c64b6e9d4"
+                            }
+                          ],
+                          "persistentUuid": "54c0a900-7cb0-4765-b08d-ba47ccf1a231"
                         }
                       ]
                     },
@@ -48259,6 +49099,26 @@
                             }
                           ],
                           "persistentUuid": "75027412-ec1f-43d5-85d7-23de64f5775a"
+                        },
+                        {
+                          "name": "Desguace",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Salvage bench",
+                              "persistentUuid": "64f0a284-fff1-4970-b58f-993ef7235244"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Dismantles spare weapons, parts, backpacks and attachments. The better the item, the better the material.",
+                              "persistentUuid": "707330a6-7340-46a5-9eff-b9bb6555be21"
+                            }
+                          ],
+                          "persistentUuid": "a858fd60-c550-4364-99fa-853f0c3a6211"
                         }
                       ]
                     },
@@ -50445,12 +51305,6 @@
                               "persistentUuid": "02efcd20-2cb2-4fcd-add1-90fe7319ede6"
                             },
                             {
-                              "name": "SinConstruir",
-                              "type": "string",
-                              "value": "Not built. It goes in the workshop and storage room.",
-                              "persistentUuid": "f9cb4719-a73c-4dcc-9318-a3839308774a"
-                            },
-                            {
                               "name": "Hecho",
                               "type": "string",
                               "value": "[Done]",
@@ -50520,6 +51374,12 @@
                                   "type": "string",
                                   "value": "{p}% {a}",
                                   "persistentUuid": "f9721093-4a5f-4c19-945b-2e688c1f1744"
+                                },
+                                {
+                                  "name": "Desarme",
+                                  "type": "string",
+                                  "value": "+{p}% of the value as material when dismantling",
+                                  "persistentUuid": "13fb75a2-d8ef-4101-b6ae-8823df3a6c44"
                                 }
                               ],
                               "persistentUuid": "6205ccc8-95f4-47df-a16e-f2af917985d8"
@@ -50585,6 +51445,12 @@
                                 }
                               ],
                               "persistentUuid": "506eb3a1-3c91-4948-afcb-feed77bc6cec"
+                            },
+                            {
+                              "name": "SinConstruir",
+                              "type": "string",
+                              "value": "Not built yet.",
+                              "persistentUuid": "37654cea-e396-4000-be4f-93e4fafac79c"
                             }
                           ]
                         },
@@ -51918,6 +52784,80 @@
                             }
                           ],
                           "persistentUuid": "e4cbfd3b-6740-48f8-a14e-380b822eeb8e"
+                        },
+                        {
+                          "name": "Desarmar",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Ayuda",
+                              "type": "string",
+                              "value": "The material depends on the item's value and quality. Mounted attachments and loaded rounds are returned. What you are wearing is not listed. The figure: value of the material and of the item.   Esc: close",
+                              "persistentUuid": "1f99633b-4fdd-4f46-ba9b-a924f827713d"
+                            },
+                            {
+                              "name": "Nada",
+                              "type": "string",
+                              "value": "You have nothing to dismantle in your backpack or stash",
+                              "persistentUuid": "076c2560-f42d-423b-ae5c-56c863e9e8aa"
+                            },
+                            {
+                              "name": "Boton",
+                              "type": "string",
+                              "value": "Dismantle",
+                              "persistentUuid": "b161b1ae-c6b0-47e5-8af2-556f39826c4f"
+                            },
+                            {
+                              "name": "Confirmar",
+                              "type": "string",
+                              "value": "Sure?",
+                              "persistentUuid": "40e3590c-b527-4ef9-af2d-f90e7ff2af94"
+                            },
+                            {
+                              "name": "Mochila",
+                              "type": "string",
+                              "value": "in backpack",
+                              "persistentUuid": "533acc06-4b92-4cb8-a973-bba8733e34fd"
+                            },
+                            {
+                              "name": "Da",
+                              "type": "string",
+                              "value": "Gives: {lista}",
+                              "persistentUuid": "212f7aed-6cbd-4218-8c9e-1aea9c1a9477"
+                            },
+                            {
+                              "name": "Vale",
+                              "type": "string",
+                              "value": "{m}/{v} cr",
+                              "persistentUuid": "4ecd5a37-0fc5-4acf-a684-39759bc0d2a5"
+                            },
+                            {
+                              "name": "Hecho",
+                              "type": "string",
+                              "value": "Dismantled: {nombre}",
+                              "persistentUuid": "5dd4844e-4f4d-421d-a29d-ad252cc7b17a"
+                            },
+                            {
+                              "name": "SinSitio",
+                              "type": "string",
+                              "value": "The material fits neither in the stash nor in the backpack",
+                              "persistentUuid": "3489d294-f822-4803-8d70-0a13abfeb0cf"
+                            },
+                            {
+                              "name": "Error",
+                              "type": "string",
+                              "value": "That item is no longer there",
+                              "persistentUuid": "f7694e3d-90c9-4394-9691-92db21557da1"
+                            },
+                            {
+                              "name": "Mejorar",
+                              "type": "string",
+                              "value": "Upgrade",
+                              "persistentUuid": "794b3d4a-918a-4c8f-b95d-0f6fa7af312c"
+                            }
+                          ],
+                          "persistentUuid": "c95543e0-864c-4df5-a021-afb3fe397cfb"
                         }
                       ]
                     },
@@ -64598,6 +65538,214 @@
                 }
               ],
               "persistentUuid": "0778caef-09a0-48c2-9ca9-68be4405b306"
+            },
+            {
+              "name": "CristalEnergia",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "ff9401be-5ba5-4be9-a499-15d19387e5b0"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "48b1b88b-9238-45cb-b774-ff08f3e356b1"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "bf2462a1-4b81-4bf9-8544-6e0b31130992"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "7137ec78-b22f-439d-9f20-ed3acde241f7"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "44848a9e-46d7-4801-99f2-93ff549856d2"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Cristal",
+                  "persistentUuid": "c659a376-4406-412e-91c3-3f80294c62a3"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Material: armas de energía y equipo legendario.",
+                  "persistentUuid": "0ae1ca19-f13e-4b65-8550-a6f9ea3f17a4"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 5,
+                  "persistentUuid": "cfb4f706-14d8-4d44-bfcf-8de12b408b52"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Cristal de energía",
+                  "persistentUuid": "fc8d2fb5-10eb-45a4-8d78-5623acd772da"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 4,
+                  "persistentUuid": "ebbf635c-9e10-46b9-9a1b-274849c89351"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "material",
+                  "persistentUuid": "6047853d-6930-4845-a3c4-86aeed8f23cd"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 60,
+                  "persistentUuid": "00a4f7d6-9358-4953-a1ff-c4a222560a2a"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "6931cd28-3986-4377-a1a5-7c5c53832fb6"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "339cc1ff-ef12-4e80-a5a4-2643898355dd"
+                    }
+                  ],
+                  "persistentUuid": "fa8b3c5c-c023-4693-9a75-d68187385a39"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "CristalEnergia",
+                  "persistentUuid": "4d6e3300-4024-4fb9-8204-60375b80a752"
+                }
+              ],
+              "persistentUuid": "269002ff-6a2f-4c9d-8202-66edc8c8cb1c"
+            },
+            {
+              "name": "FragmentoAnomalo",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "4b78d068-48bd-46c8-ade4-5dda1b29644c"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "eb349218-0263-4ff9-a352-f6c50004306e"
+                },
+                {
+                  "name": "Apilable",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "783edebb-0387-4ac5-b4cb-3fa2b91c9319"
+                },
+                {
+                  "name": "ArmaId",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "d8910038-4da0-4202-98bc-2f71b8f3a90d"
+                },
+                {
+                  "name": "Calibre",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "cc0f3ef0-184a-46eb-9b5a-1a2ac484d214"
+                },
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Anómalo",
+                  "persistentUuid": "88244dff-fb25-47fa-a6a8-7b491883106d"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "No debería existir. Late cuando lo miras. Material para armas imposibles.",
+                  "persistentUuid": "9d4cc6bb-7316-43ad-9c87-331e1264102f"
+                },
+                {
+                  "name": "MaxPila",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "9c6ed068-2e9c-4521-86e4-247c01fb51be"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Fragmento anómalo",
+                  "persistentUuid": "25c1edd3-f671-4c7a-a12d-ab3c0cdf3215"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "number",
+                  "value": 5,
+                  "persistentUuid": "2a9e1fa8-1404-4506-9cb4-89f8f2ff884c"
+                },
+                {
+                  "name": "Tipo",
+                  "type": "string",
+                  "value": "material",
+                  "persistentUuid": "f0872b11-23ad-4f84-9365-53b1ceffcf7c"
+                },
+                {
+                  "name": "Valor",
+                  "type": "number",
+                  "value": 150,
+                  "persistentUuid": "1b959ad4-45d3-4c06-9e3c-af5a7c325903"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "2a48a0e0-f7a9-44d9-88cd-16a6406c9565"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "9df35fcd-e330-4437-b875-8a4e68e8966d"
+                    }
+                  ],
+                  "persistentUuid": "ddc0909c-05ee-4f1e-9abc-474421972459"
+                },
+                {
+                  "name": "Icono",
+                  "type": "string",
+                  "value": "FragmentoAnomalo",
+                  "persistentUuid": "68846ab9-2c65-4483-a730-1419ed5732bf"
+                }
+              ],
+              "persistentUuid": "39410db5-3751-4a0c-8c5a-5e3c01d38def"
             }
           ]
         },
@@ -70341,6 +71489,225 @@
                 }
               ],
               "persistentUuid": "26304da7-8b6e-4fa4-9a46-504e5c4b38d0"
+            },
+            {
+              "name": "Desguace",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Orden",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "f45faa49-580c-4e8c-bf06-759b2f78bcec"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Banco de desguace",
+                  "persistentUuid": "09b37514-a395-4d5a-b8dc-f7e1977bd84f"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Desarma armas, piezas, mochilas y accesorios que te sobren. Cuanto mejor es el objeto, mejor el material.",
+                  "persistentUuid": "92e92598-142c-4b7e-baa6-875573063425"
+                },
+                {
+                  "name": "Panel",
+                  "type": "string",
+                  "value": "desarmar",
+                  "persistentUuid": "0e0cfe58-e3c6-4210-a4e1-e45b94cd3571"
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "316c7089-3279-4d92-8c07-9c41ea5b7178"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "150;84;40",
+                      "persistentUuid": "62dd07b7-06ae-4ce2-a390-27f69ae07f3e"
+                    }
+                  ],
+                  "persistentUuid": "ced6f74c-59e5-40dc-986d-13b0f251ae51"
+                },
+                {
+                  "name": "Niveles",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 80,
+                              "persistentUuid": "60dccc66-1cfd-4521-b9be-d10ae1cc6880"
+                            }
+                          ],
+                          "persistentUuid": "c849129a-5567-4e2f-a47e-c3c8a5323ca3"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Desarme",
+                              "type": "number",
+                              "value": 0.6,
+                              "persistentUuid": "af91617d-ec82-40a3-8d9c-7bfb9dd3d759"
+                            }
+                          ],
+                          "persistentUuid": "2bcd618a-38f7-4808-bc32-a94476879f5b"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "f9b8c7f3-6e3d-4cfb-8f88-ad551c98a154"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "f82bf63a-3387-4540-8cdd-775b32f7bf20"
+                        }
+                      ],
+                      "persistentUuid": "84de5e35-e7f8-4b99-bd70-dbaea4e69711"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 250,
+                              "persistentUuid": "3b817f7b-9b3c-42ef-8825-2df2749e4628"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "aa163c6d-eca6-4a26-bb63-0265beedb152"
+                            }
+                          ],
+                          "persistentUuid": "3a3d4477-ea98-4b31-9425-cf019d8b34a5"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Desarme",
+                              "type": "number",
+                              "value": 0.2,
+                              "persistentUuid": "eb7222c9-ea93-4a04-8eea-af143d8dff94"
+                            }
+                          ],
+                          "persistentUuid": "7b50bd06-89b0-469a-80d9-29cc6ce91b08"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "f44c4c35-ad79-46ab-8ad9-151fffbfb2cc"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "4e3faac4-5647-46de-a2e3-2cb58aa5cca0"
+                        }
+                      ],
+                      "persistentUuid": "289c0ac3-1647-4d63-a6f9-01f8e43fd793"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 500,
+                              "persistentUuid": "cb4bd72f-c8da-4b2c-81f0-9ac0202296cd"
+                            },
+                            {
+                              "name": "PlacaCircuito",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "59f92bdc-255b-4839-8721-31c587e9fb25"
+                            }
+                          ],
+                          "persistentUuid": "52c1e037-6239-4c1b-aa75-cd3c943309d7"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Desarme",
+                              "type": "number",
+                              "value": 0.2,
+                              "persistentUuid": "96684a61-a3c9-4a2a-a18c-3965b1bbdc0d"
+                            }
+                          ],
+                          "persistentUuid": "2a65f2f3-1ce8-4dee-a10e-887a9a6b4f04"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "253306ca-d27f-4931-ac7b-ab6259bdfb4d"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "f2863dcc-8362-40c7-8277-7c801587a419"
+                        }
+                      ],
+                      "persistentUuid": "54d07ab9-9a10-41fe-a09c-e8034107efc4"
+                    }
+                  ],
+                  "persistentUuid": "a7c2a1d7-3941-4a0a-a28d-893d9fd8e6bb"
+                }
+              ],
+              "persistentUuid": "337ea73f-e648-4fb7-8964-1e900dbeda9a"
             }
           ]
         },
@@ -78673,6 +80040,37 @@
                         }
                       ],
                       "persistentUuid": "4873b016-ad0e-4b08-bd63-412a96bc311b"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "CristalEnergia",
+                          "persistentUuid": "a32e58f3-6993-4461-abb9-a1d8b5acea85"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "95ca34f6-e8f1-40ff-bdf4-57465a6bc0a5"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "b8a017e0-fc3a-43b5-945e-ff4253b0d737"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "f1e35ab4-0f86-4a64-a99f-905a2f78a98e"
+                        }
+                      ],
+                      "persistentUuid": "e995d972-2056-41ac-b447-b0c9f73b4fa5"
                     }
                   ]
                 },
@@ -79700,6 +81098,37 @@
                         }
                       ],
                       "persistentUuid": "3f75574d-c011-4a02-b335-4b405054d752"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "FragmentoAnomalo",
+                          "persistentUuid": "35b9aaa7-05cd-42f5-94a3-faacd6746c1c"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "577c6f26-829c-44aa-a6d2-b0779d9fdbf0"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "3f31fcc2-8d43-4dd8-838c-6c155c32441d"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "96617407-6865-470b-a0d2-63039e84f5be"
+                        }
+                      ],
+                      "persistentUuid": "948dd1be-a1ca-40dd-8ee5-709a9a257395"
                     }
                   ]
                 },
@@ -80156,6 +81585,37 @@
                         }
                       ],
                       "persistentUuid": "7be6b183-48ee-4c49-9974-eaae5e36042b"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "CristalEnergia",
+                          "persistentUuid": "7a8f8408-4b79-4950-8782-38bf6ca46338"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "f9804f6f-ab19-4112-acf9-fd1f45d1ab41"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "4eba57d5-fa44-4c99-8323-77b683236767"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 8,
+                          "persistentUuid": "73464f07-8779-4dd6-81b5-d3987e8a8a28"
+                        }
+                      ],
+                      "persistentUuid": "9ae267c0-de13-44be-af73-4dabd08a3ab3"
                     }
                   ]
                 },
@@ -81617,6 +83077,37 @@
                         }
                       ],
                       "persistentUuid": "97dfb6dc-0c1f-43b0-80bb-895a2847ab34"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "CristalEnergia",
+                          "persistentUuid": "b52cc3a0-366f-4efd-868c-a3d74f1258bc"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "4bf54087-00ed-45cb-8683-02114e1406b6"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d64b276b-f5b8-4f0c-b28d-ed6a16443aae"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "63424a4a-ebc4-42ad-a5db-5e5f8308fbae"
+                        }
+                      ],
+                      "persistentUuid": "d5c82188-788c-4751-a51e-93ee52e1846e"
                     }
                   ]
                 },
@@ -87751,6 +89242,68 @@
                         }
                       ],
                       "persistentUuid": "91ed4466-8840-4537-88a3-cf4f019b76db"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "CristalEnergia",
+                          "persistentUuid": "450db9e8-585a-420c-a71f-38d3e12b5179"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "26f9b743-14d6-441f-a7aa-3249375766cd"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "5033137c-cf70-45b8-a667-638398b0e5b1"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 9,
+                          "persistentUuid": "378cd9e7-787c-47fa-b588-dcfb2170adb7"
+                        }
+                      ],
+                      "persistentUuid": "1cfdfd72-647d-40a3-8624-8a609a37c4bc"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "FragmentoAnomalo",
+                          "persistentUuid": "7e4f47bb-6130-4fda-b075-42518ce6a3e1"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "093a515e-9a30-40b9-86d3-3563f63de6e6"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "523724c7-f9dc-49f8-b691-880ad114fe65"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "82873728-c2f3-4c4c-bfc7-912b6dbeb6d7"
+                        }
+                      ],
+                      "persistentUuid": "d9dc7d2e-7d91-42ed-8826-144a0f717bda"
                     }
                   ],
                   "persistentUuid": "0289b91a-8c0d-4b5d-b518-9c9d44ca7d5c"
@@ -90612,12 +92165,6 @@
                   "persistentUuid": "5353aaf6-9520-4266-b8d9-a63e4de3b298"
                 },
                 {
-                  "name": "SinConstruir",
-                  "type": "string",
-                  "value": "Sin construir. Se coloca en el taller y almacen.",
-                  "persistentUuid": "85a07fc9-1ef0-4303-8f79-27321a8289ba"
-                },
-                {
                   "name": "Hecho",
                   "type": "string",
                   "value": "[Hecho]",
@@ -90687,6 +92234,12 @@
                       "type": "string",
                       "value": "{p}% de {a}",
                       "persistentUuid": "533e2971-4e76-46b7-9d00-82d9c522d626"
+                    },
+                    {
+                      "name": "Desarme",
+                      "type": "string",
+                      "value": "+{p}% del valor en material al desarmar",
+                      "persistentUuid": "7a1a92c5-1479-4a6e-9fcd-260a85bc093b"
                     }
                   ],
                   "persistentUuid": "bd20ccfc-4258-4fb7-937c-a5318b6a638a"
@@ -90752,6 +92305,12 @@
                     }
                   ],
                   "persistentUuid": "7d4f60e9-fe5d-412f-b4c2-0132cca17feb"
+                },
+                {
+                  "name": "SinConstruir",
+                  "type": "string",
+                  "value": "Sin construir.",
+                  "persistentUuid": "5b9767ec-026b-4732-a2f3-249a9a42a93e"
                 }
               ]
             },
@@ -92097,6 +93656,80 @@
                 }
               ],
               "persistentUuid": "e3dd3d6c-9e9e-4b65-b6be-ffbccab69173"
+            },
+            {
+              "name": "Desarmar",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Ayuda",
+                  "type": "string",
+                  "value": "El material sale del valor y la calidad del objeto. Lo que lleve montado y sus balas se devuelven. Lo que llevas puesto no aparece. La cifra: valor del material y del objeto.   Esc: cerrar",
+                  "persistentUuid": "f2bdeb7e-d2a0-47eb-a54e-e9f60e770c9a"
+                },
+                {
+                  "name": "Nada",
+                  "type": "string",
+                  "value": "No tienes nada que desarmar en la mochila ni en el alijo",
+                  "persistentUuid": "1e5016ba-f0bc-42f7-bd4d-85ced39e3bbd"
+                },
+                {
+                  "name": "Boton",
+                  "type": "string",
+                  "value": "Desarmar",
+                  "persistentUuid": "395112b9-8daf-4621-8c42-423503112b46"
+                },
+                {
+                  "name": "Confirmar",
+                  "type": "string",
+                  "value": "¿Seguro?",
+                  "persistentUuid": "5c342c7d-e1f4-4e8a-9fed-2c822706f6fc"
+                },
+                {
+                  "name": "Mochila",
+                  "type": "string",
+                  "value": "en la mochila",
+                  "persistentUuid": "8837827e-f7d8-4668-b9ed-81f16f4b6745"
+                },
+                {
+                  "name": "Da",
+                  "type": "string",
+                  "value": "Da: {lista}",
+                  "persistentUuid": "fb2a64f4-fe8c-43ea-a1f0-82583ee27830"
+                },
+                {
+                  "name": "Vale",
+                  "type": "string",
+                  "value": "{m}/{v} cr",
+                  "persistentUuid": "bc1c1c90-e3e2-447f-822c-b1da3c494ee1"
+                },
+                {
+                  "name": "Hecho",
+                  "type": "string",
+                  "value": "Desarmado: {nombre}",
+                  "persistentUuid": "bdbc4a1a-e4da-43ab-bea9-032daa157786"
+                },
+                {
+                  "name": "SinSitio",
+                  "type": "string",
+                  "value": "No cabe el material en el alijo ni en la mochila",
+                  "persistentUuid": "33e9f3e2-c801-4cca-8871-e38f31ddcea6"
+                },
+                {
+                  "name": "Error",
+                  "type": "string",
+                  "value": "Ese objeto ya no esta",
+                  "persistentUuid": "e95f9920-83ca-4fb5-ba66-b3a5d9cd6595"
+                },
+                {
+                  "name": "Mejorar",
+                  "type": "string",
+                  "value": "Mejorar",
+                  "persistentUuid": "6b93cfdd-977f-4fc2-b8fa-b5647864c4e3"
+                }
+              ],
+              "persistentUuid": "52531572-c572-417a-904e-fd0dea11f05f"
             }
           ]
         },
@@ -102953,6 +104586,28 @@
               "name": "Modulo",
               "type": "string",
               "value": "Comunicaciones"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Instalacion",
+          "persistentUuid": "ba046d0e-697d-47d7-97d9-76340fad4de7",
+          "width": 0,
+          "x": 920,
+          "y": 720,
+          "zOrder": 4,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Modulo",
+              "type": "string",
+              "value": "Desguace"
             }
           ]
         }
@@ -125892,14 +127547,14 @@
               "inlineCode": [
                 "// Modulos del Santuario (Sis_Objetos, ADR-032): DatosGame.Modulos.<Id> { Orden, Nombre, Descripcion, Niveles[{ Coste{Creditos, ItemId:n}, Requiere[], Efectos{}, Sustituye[Mejora_*] }] }.",
                 "// Estado: Perfil.Santuario.Modulos.<Id>.Nivel. nivel = max(guardado, nivel que sustituye a una mejora antigua poseida) (idempotente; Perfil.Progreso.Mejoras no se toca).",
-                "// Efectos (lista cerrada): AlijoFilas, Descuento, ExtraccionRapida, AlmacenCupo{Cat:n}, Stat{Atributo:{Suma|Mult}}, Integridad, CajaFuerte (tamanos en Config.CajaFuerte). Se suman los de los niveles 1..nivel. lsProgreso es la fachada de las mejoras antiguas.",
+                "// Efectos (lista cerrada): AlijoFilas, Descuento, ExtraccionRapida, AlmacenCupo{Cat:n}, Stat{Atributo:{Suma|Mult}}, Integridad, CajaFuerte (tamanos en Config.CajaFuerte), Desarme (fraccion del valor que vuelve en material). Se suman los de los niveles 1..nivel. lsProgreso es la fachada de las mejoras antiguas.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsModulos && game.lsModulos.version === 3) return;",
+                "  if (game.lsModulos && game.lsModulos.version === 4) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const D = function () { return G().get(\"DatosGame\"); };",
                 "  const Mo = game.lsModulos = {",
-                "    version: 3,",
+                "    version: 4,",
                 "    // shortcut: estructura (niveles, efectos, costes) cacheada; los textos se leen frescos. Si se editan los datos en juego, recargar la escena.",
                 "    est: function () { return Mo._est || (Mo._est = D().getChild(\"Modulos\").toJSObject() || {}); },",
                 "    def: function (id) { const m = D().getChild(\"Modulos\"); return m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
@@ -125933,15 +127588,15 @@
                 "        if (antes && n > antes.nivel[id] && game.lsFx) game.lsFx.crear(scene, \"Construir\", x, y);",
                 "      });",
                 "    },",
-                "    // Fuente del selector comun (Sis_Contenedores): F en una maquina abre el panel de modulos en el suyo",
+                "    // Fuente del selector comun (Sis_Contenedores): F en una maquina abre el panel de modulos en el suyo o, si ya esta construida y tiene uno propio (Modulos.<Id>.Panel), ese",
                 "    fuente: function (scene) {",
                 "      return { obj: \"Instalacion\", tipo: \"Comerciar\", rango: D().getChild(\"Config\").getChild(\"Modulos\").getChild(\"RangoMaquina\").getAsNumber(),",
                 "        dist: function (o, x, y) { return Math.hypot(Math.max(o.getAABBLeft() - x, 0, x - o.getAABBRight()), Math.max(o.getAABBTop() - y, 0, y - o.getAABBBottom())); },",
                 "        info: function (o) {",
                 "          const id = o.getVariables().get(\"Modulo\").getAsString(), d = Mo.def(id); if (!d) return null;",
-                "          const T = D().getChild(\"Textos\").getChild(\"Modulos\"), t = function (k) { return T.getChild(k).getAsString(); }, n = Mo.nivel(id), mx = d.Niveles.length;",
-                "          return { nombre: d.Nombre + (n ? \"  \" + t(\"Nivel\") + \" \" + n + \"/\" + mx : \"\"), ultimo: n >= mx, accion: t(!n ? \"Construir\" : n < mx ? \"Mejorar\" : \"Ver\"), usar: function () {",
-                "            (scene.lsInvUI || (scene.lsInvUI = {})).pedir = { lista: null, tipo: \"\", titulo: t(\"Titulo\"), menu: { tipo: \"modulos\", id: \"\", sel: id } };",
+                "          const T = D().getChild(\"Textos\").getChild(\"Modulos\"), t = function (k) { return T.getChild(k).getAsString(); }, n = Mo.nivel(id), mx = d.Niveles.length, propio = n > 0 && !!d.Panel;",
+                "          return { nombre: d.Nombre + (n ? \"  \" + t(\"Nivel\") + \" \" + n + \"/\" + mx : \"\"), ultimo: n >= mx && !propio, accion: propio ? D().getChild(\"Textos\").getChild(\"Fabricar\").getChild(\"Usar\").getAsString() : t(!n ? \"Construir\" : n < mx ? \"Mejorar\" : \"Ver\"), usar: function () {",
+                "            (scene.lsInvUI || (scene.lsInvUI = {})).pedir = { lista: null, tipo: \"\", titulo: propio ? d.Nombre : t(\"Titulo\"), menu: propio ? { tipo: d.Panel, id: id } : { tipo: \"modulos\", id: \"\", sel: id } };",
                 "          } };",
                 "        } };",
                 "    },",
@@ -131546,9 +133201,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 17) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 18) {",
                 "    const C = game.lsComercio = {",
-                "      version: 17,",
+                "      version: 18,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -131663,6 +133318,38 @@
                 "          (fs.length ? fs : [{ id: \"nada\" + c, titulo: t(\"NadaCat\"), lineas: [\"\", \"\"], boton: \"-\", ok: false, hacer: null }]).forEach(marca);",
                 "        });",
                 "        return out;",
+                "      },",
+                "      // ---------- Desarmar (fase 159, ADR-094): Config.Desarme {Tipos, Confirma (calidad desde la que pide un segundo clic), Materiales.<calidad> [{ItemId, Parte}]} ----------",
+                "      // Valor del objeto x lo que recupera el modulo (efecto Desarme), repartido por Parte; lo que no llega para una unidad pasa al siguiente material. Nunca da mas de lo que vale. null = no se desarma",
+                "      desarme: function (e) {",
+                "        const d = L.def(e.ItemId), K = game.lsDatos.leer(\"Config.Desarme\"); if (!d || K.Tipos.indexOf(d.Tipo) < 0 || L.esKit(e) || L.oculto(e)) return null;",
+                "        const total = d.Valor * game.lsModulos.valor(\"Desarme\"), r = {}; let resto = 0;",
+                "        K.Materiales[d.Rareza].forEach(function (q) { const v = L.def(q.ItemId).Valor, n = Math.floor((total * q.Parte + resto) / v + 1e-9); resto += total * q.Parte - n * v; if (n > 0) r[q.ItemId] = n; });",
+                "        return r;",
+                "      },",
+                "      // de = \"Alijo\" | \"Mochila\". Devuelve balas, accesorios y material (al alijo; si no cabe, a la mochila). Todo o nada. Clave de Textos.Desarmar",
+                "      desarmar: function (de, uid) {",
+                "        const P = G().get(\"Perfil\"), copia = [\"Alijo\", \"Mochila\"].map(function (k) { return [k, P.getChild(k).toJSObject()]; }), l = P.getChild(de).toJSObject(), i = l.findIndex(function (e) { return e.uid === uid; }), e = l[i], r = e && C.desarme(e);",
+                "        if (!r) return \"Error\";",
+                "        l.splice(i, 1); P.getChild(de).fromJSObject(l);",
+                "        const cabe = function (x) { return copia.some(function (q) { const n = L.meter(P.getChild(q[0]), x, q[0]); x.Cantidad = n; return n <= 0; }); };",
+                "        const balas = copia.some(function (q) { return (e.Estado.Cargador = L.descargar(e, P.getChild(q[0]), q[0])) <= 0; }), pz = e.Estado.Piezas || {};",
+                "        const cosas = Object.keys(pz).map(function (k) { return pz[k]; }).filter(function (x) { return x && x.ItemId; }).concat(Object.keys(r).map(function (id) { const x = L.nueva(id, r[id]); if (L.comprado(e)) x.Estado.Comprado = 1; return x; }));",
+                "        if (!balas || !cosas.every(cabe)) { copia.forEach(function (q) { P.getChild(q[0]).fromJSObject(q[1]); }); return \"SinSitio\"; }",
+                "        if (game.lsSonido) game.lsSonido.pide(\"Fabricar\"); return \"Hecho\";",
+                "      },",
+                "      // Panel \"desarmar\": una fila por objeto, por categorias, y al final la mejora del propio modulo",
+                "      filasDesarme: function (modulo) {",
+                "        const T = game.lsDatos.leer(\"Textos.Desarmar\"), TC = game.lsDatos.leer(\"Textos.Comercio\"), K = game.lsDatos.leer(\"Config.Desarme\"), P = G().get(\"Perfil\"), f = [];",
+                "        [\"Alijo\", \"Mochila\"].forEach(function (de) { P.getChild(de).toJSObject().forEach(function (e) {",
+                "          const r = C.desarme(e); if (!r) return;",
+                "          const d = L.def(e.ItemId), cat = C.catDe(e.ItemId), seguro = d.Rareza < K.Confirma || C.desarmePend === e.uid;",
+                "          f.push({ id: e.uid, cat: cat, catNombre: TC[\"Cat\" + cat], icono: d.Icono, color: L.rareza(e.ItemId).Color, titulo: d.Nombre + \"  \" + T.Vale.replace(\"{v}\", d.Valor).replace(\"{m}\", Object.keys(r).reduce(function (s, k) { return s + r[k] * L.def(k).Valor; }, 0)) + (de === \"Mochila\" ? \"  (\" + T.Mochila + \")\" : \"\"), ok: true, boton: seguro && d.Rareza >= K.Confirma ? T.Confirmar : T.Boton,",
+                "            lineas: [T.Da.replace(\"{lista}\", Object.keys(r).map(function (k) { return r[k] + \" \" + L.nombre(k); }).join(\", \")), \"\"],",
+                "            hacer: function () { if (!seguro) { C.desarmePend = e.uid; return \"\"; } C.desarmePend = null; return T[C.desarmar(de, e.uid)].replace(\"{nombre}\", d.Nombre); } });",
+                "        }); });",
+                "        const orden = game.lsDatos.leer(\"Config.Comercio.Categorias\"); f.sort(function (a, b) { return (orden[a.cat] || {}).Orden - (orden[b.cat] || {}).Orden; });",
+                "        return f.concat(game.lsModulos.filas().filter(function (m) { return m.id === modulo; }).map(function (m) { m.cat = \"Mejorar\"; m.catNombre = T.Mejorar; return m; }));",
                 "      },",
                 "      // ---------- Reparacion (D7, ADR-033; fase 62: todo lo que tenga DurabilidadMax, armas incluidas): equipado, mochila y alijo; precio = puntos que faltan x Config.Reparacion.CreditosPorPunto ----------",
                 "      reparables: function () {",

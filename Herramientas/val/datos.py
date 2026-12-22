@@ -554,7 +554,7 @@ def capa(base, ov, ruta):  # una traduccion solo puede tapar textos que existen 
 for cod, tr in (IDI.get("Traducciones") or {}).items():
     if cod not in (IDI.get("Lista") or {}): err(f"Idiomas.Traducciones.{cod}: no esta en Lista")
     capa(D, tr, f"Idiomas.Traducciones.{cod}")
-EFMOD = {"AlijoFilas", "Descuento", "ExtraccionRapida", "AlmacenCupo", "Stat", "Integridad", "CajaFuerte"}
+EFMOD = {"Desarme", "AlijoFilas", "Descuento", "ExtraccionRapida", "AlmacenCupo", "Stat", "Integridad", "CajaFuerte"}
 SUST = {}
 for k, m in MODS.items():
     if not m.get("Nombre") or not m.get("Niveles"): err(f"Modulos.{k}: faltan Nombre o Niveles")
@@ -635,6 +635,19 @@ CF = D["Config"]["CajaFuerte"]
 if sum((nv.get("Efectos") or {}).get("CajaFuerte", 0) for m in MODS.values() for nv in m["Niveles"]) > len(CF["Tamanos"]): err("Config.CajaFuerte.Tamanos: faltan tamanos para los niveles que la dan")
 for t_ in CF["NoAcepta"]:
     if t_ not in {d.get("Tipo") for d in I.values()}: err(f"Config.CajaFuerte.NoAcepta: ningun objeto es de tipo '{t_}'")
+
+# Desarmar (fase 159): cada calidad da material que existe; el modulo nunca devuelve mas de lo que vale el objeto (fabricar y desarmar no da dinero)
+DS = D["Config"]["Desarme"]
+for r_ in D["Rarezas"]:
+    l_ = DS["Materiales"].get(r_) or []
+    if not l_ or abs(sum(q["Parte"] for q in l_) - 1) > 1e-6: err(f"Config.Desarme.Materiales.{r_}: falta o sus Partes no suman 1")
+    for q in l_:
+        if I.get(q["ItemId"], {}).get("Tipo") != "material" or not I[q["ItemId"]]["Valor"] > 0: err(f"Config.Desarme.Materiales.{r_}: '{q['ItemId']}' no es un material con Valor")
+if sum((nv.get("Efectos") or {}).get("Desarme", 0) for m in MODS.values() for nv in m["Niveles"]) > 1 + 1e-9: err("Modulos: el efecto Desarme suma mas de 1 (se ganaria dinero fabricando y desarmando)")
+for t_ in DS["Tipos"]:
+    if t_ not in TIPOS: err(f"Config.Desarme.Tipos: '{t_}' desconocido")
+for mk, m in MODS.items():
+    if m.get("Panel") and m["Panel"] not in D["Config"]["UI"]["Paneles"]: err(f"Modulos.{mk}.Panel: '{m['Panel']}' no esta en Config.UI.Paneles")
 
 # Final de partida (fase 155): cada resultado con color, bloques, textos e historia
 RZ, TZ = D["Config"]["Resumen"], D["Textos"]["Resumen"]
