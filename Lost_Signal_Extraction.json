@@ -30276,16 +30276,10 @@
                       "value": 0.14
                     },
                     {
-                      "name": "TonoMax",
-                      "persistentUuid": "53ebf76a-afcf-4228-b4e0-f674d311e81d",
-                      "type": "number",
-                      "value": 0.7
-                    },
-                    {
-                      "name": "TonoMin",
-                      "persistentUuid": "ee582ede-5562-4f2a-929a-5215d1720c65",
-                      "type": "number",
-                      "value": 0.6
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Escopeta",
+                      "persistentUuid": "4e34306e-1fa1-4ff6-85af-e2d99508f4fc"
                     }
                   ]
                 },
@@ -30417,16 +30411,10 @@
                       "value": 0.2
                     },
                     {
-                      "name": "TonoMax",
-                      "persistentUuid": "5e99a1ea-e1e3-48b4-a140-bc68eeca38b5",
-                      "type": "number",
-                      "value": 0.55
-                    },
-                    {
-                      "name": "TonoMin",
-                      "persistentUuid": "a3511fbf-06ef-4a6a-873c-9a22abc3de32",
-                      "type": "number",
-                      "value": 0.45
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Lanzamisiles",
+                      "persistentUuid": "d8fc3d57-1a1f-424d-be08-c415e51445aa"
                     }
                   ]
                 },
@@ -30534,6 +30522,12 @@
                       "persistentUuid": "19dfcf76-a7ca-46c3-ac5c-3dc96e3102ff",
                       "type": "number",
                       "value": 0.04
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Pistola",
+                      "persistentUuid": "5f00683f-f61c-4322-bff5-eb613380c29b"
                     }
                   ]
                 },
@@ -30664,16 +30658,10 @@
                       "value": 0.05
                     },
                     {
-                      "name": "TonoMax",
-                      "persistentUuid": "cb75d758-2522-4c7d-9b90-c7712c7a6dac",
-                      "type": "number",
-                      "value": 1.05
-                    },
-                    {
-                      "name": "TonoMin",
-                      "persistentUuid": "c8b6004f-0527-47f0-a532-0e726c2de7d9",
-                      "type": "number",
-                      "value": 0.95
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Rifle",
+                      "persistentUuid": "9a40ab27-a352-4e90-aa53-300ace62a96a"
                     }
                   ]
                 },
@@ -30815,22 +30803,10 @@
                       "value": 0.03
                     },
                     {
-                      "name": "TonoMax",
-                      "persistentUuid": "456e353a-c7b5-4e2b-a977-59ff54168688",
-                      "type": "number",
-                      "value": 1.25
-                    },
-                    {
-                      "name": "TonoMin",
-                      "persistentUuid": "77f0dceb-8cba-4a9a-b3e1-121092fac2f8",
-                      "type": "number",
-                      "value": 1.15
-                    },
-                    {
-                      "name": "Volumen",
-                      "persistentUuid": "edee3de7-e9aa-428f-b031-423ae0f7be42",
-                      "type": "number",
-                      "value": 0.8
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_SB24",
+                      "persistentUuid": "13a44504-e28c-4ff5-a56d-13f34ba26fcb"
                     }
                   ]
                 },
@@ -30972,16 +30948,10 @@
                       "value": 0.06
                     },
                     {
-                      "name": "TonoMax",
-                      "persistentUuid": "e7451a4a-1ebb-4bee-989c-326f52e02e35",
-                      "type": "number",
-                      "value": 0.95
-                    },
-                    {
-                      "name": "TonoMin",
-                      "persistentUuid": "6b89b2c5-6225-46ef-ad79-5b951c615aa0",
-                      "type": "number",
-                      "value": 0.85
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_SK9",
+                      "persistentUuid": "41d9574d-598e-4a54-ba0c-20072fa205b1"
                     }
                   ]
                 },
@@ -31123,16 +31093,10 @@
                       "value": 0.1
                     },
                     {
-                      "name": "TonoMax",
-                      "persistentUuid": "04551b70-c929-4b61-85a6-88b36cc8df68",
-                      "type": "number",
-                      "value": 0.8
-                    },
-                    {
-                      "name": "TonoMin",
-                      "persistentUuid": "fc6f5cff-36c7-4815-a575-a7e3f3903554",
-                      "type": "number",
-                      "value": 0.7
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_SKD9",
+                      "persistentUuid": "67c77a88-10bd-44f1-8277-31e4b6d3e2cf"
                     }
                   ]
                 },
@@ -31302,6 +31266,12 @@
                       "type": "number",
                       "value": 0.04,
                       "persistentUuid": "57b175b9-7e8b-4fac-b27a-5f0b31338419"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Revolver",
+                      "persistentUuid": "5fb2d00e-ffe2-4490-ae4a-7a90d8bc3b49"
                     }
                   ],
                   "persistentUuid": "9a9d2007-2087-46a7-965d-d7290012c3bc"
@@ -31438,16 +31408,10 @@
                       "persistentUuid": "d50fdd56-332e-421d-8cb8-401790253e9c"
                     },
                     {
-                      "name": "TonoMax",
-                      "type": "number",
-                      "value": 1.05,
-                      "persistentUuid": "69aeff81-f865-4316-a6b2-3a33d5c98ef3"
-                    },
-                    {
-                      "name": "TonoMin",
-                      "type": "number",
-                      "value": 0.95,
-                      "persistentUuid": "7316e288-2a92-4239-8f5d-e6fda057e0f5"
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Carabina",
+                      "persistentUuid": "7c653dc0-3072-4263-a2e0-4251f9696254"
                     }
                   ],
                   "persistentUuid": "d809e31a-f696-4bca-9dd9-fc43d6781a75"
@@ -31601,16 +31565,10 @@
                       "persistentUuid": "5d94c59b-c550-4dab-9081-a6228c60651e"
                     },
                     {
-                      "name": "TonoMax",
-                      "type": "number",
-                      "value": 0.7,
-                      "persistentUuid": "d65fa187-8888-43d3-baab-417ec4d31457"
-                    },
-                    {
-                      "name": "TonoMin",
-                      "type": "number",
-                      "value": 0.6,
-                      "persistentUuid": "04d8fcee-b1ce-4b5c-a1bd-1309d6561b08"
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_EscopetaAuto",
+                      "persistentUuid": "0f0a8e5c-4141-4dd9-babf-ffde39db7a55"
                     }
                   ],
                   "persistentUuid": "67a1928a-6aed-4d79-8130-235ad4351a4a"
@@ -32803,24 +32761,6 @@
                   "persistentUuid": "795c49da-a0ab-4ce4-b95d-9c6f21f190cb",
                   "type": "number",
                   "value": 0.05
-                },
-                {
-                  "name": "TonoMax",
-                  "persistentUuid": "9358e81f-6aee-4968-a380-1e2eb0a2ed0c",
-                  "type": "number",
-                  "value": 1.1
-                },
-                {
-                  "name": "TonoMin",
-                  "persistentUuid": "48f35b6d-eaa3-45e8-876b-0ae48a663a3b",
-                  "type": "number",
-                  "value": 0.9
-                },
-                {
-                  "name": "Volumen",
-                  "persistentUuid": "3d04d2e0-fedd-4b43-b18e-118970c0acb3",
-                  "type": "number",
-                  "value": 1
                 }
               ]
             },
@@ -36747,6 +36687,32 @@
                   "type": "number",
                   "value": 1.4,
                   "persistentUuid": "ac3da7f3-0917-4dd2-9db7-5df2c3eca8fb"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Normal",
+                      "type": "string",
+                      "value": "Recoger",
+                      "persistentUuid": "c0e8f37d-4a52-46df-b6ba-f7f4a77ecdc8"
+                    },
+                    {
+                      "name": "Raro",
+                      "type": "string",
+                      "value": "RecogerRaro",
+                      "persistentUuid": "0c966b6e-c6a2-4576-a16d-72479781ed3f"
+                    },
+                    {
+                      "name": "DesdeRareza",
+                      "type": "number",
+                      "value": 3,
+                      "persistentUuid": "d9588eea-3727-454a-9fc3-1fb8aecf53f9"
+                    }
+                  ],
+                  "persistentUuid": "baf7b8f3-1fb9-4705-9cfb-015e4cc30920"
                 }
               ]
             },
@@ -72271,56 +72237,6 @@
             },
             {
               "folded": true,
-              "name": "GolpeEnemigo",
-              "persistentUuid": "90009add-fdd4-407a-a514-dcc7aaa1ad7d",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Bucle",
-                  "persistentUuid": "052a03b7-077c-4925-abe8-382ef67437a2",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Grupo",
-                  "persistentUuid": "295ac2e9-a6f9-4d33-94e0-b545a1185e53",
-                  "type": "string",
-                  "value": "Juego"
-                },
-                {
-                  "name": "Recurso",
-                  "persistentUuid": "d53eb394-3e73-4195-a2a4-88526a65886b",
-                  "type": "string",
-                  "value": "MetalV1_Jump_Land_03.wav"
-                },
-                {
-                  "name": "TonoMax",
-                  "persistentUuid": "4b8a3bb6-02eb-4671-9651-b3a54a15230a",
-                  "type": "number",
-                  "value": 1
-                },
-                {
-                  "name": "TonoMin",
-                  "persistentUuid": "08867aea-85e1-4104-b468-4fbd7d3050b4",
-                  "type": "number",
-                  "value": 1
-                },
-                {
-                  "name": "Unico",
-                  "persistentUuid": "05023d88-e81e-4f46-b418-17cc8fa00ecf",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Volumen",
-                  "persistentUuid": "4ed54edb-b6a2-410d-a8ab-e0c09f84d692",
-                  "type": "number",
-                  "value": 1
-                }
-              ]
-            },
-            {
-              "folded": true,
               "name": "GranadaAviso",
               "persistentUuid": "9ad4a678-5358-47b1-8c48-44e7c7145c96",
               "type": "structure",
@@ -73166,56 +73082,6 @@
                   "persistentUuid": "1cbbfbe9-aee3-4aed-b108-e2dbcc17a5c5",
                   "type": "number",
                   "value": 0.6
-                }
-              ]
-            },
-            {
-              "folded": true,
-              "name": "Reparado",
-              "persistentUuid": "07d8e281-93c0-4ad5-a786-57eb7cd79203",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Bucle",
-                  "persistentUuid": "50d8de06-4ab0-45b0-84b5-e93a9f2fe395",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Grupo",
-                  "persistentUuid": "d967dfb8-42b9-437c-a857-eed029843565",
-                  "type": "string",
-                  "value": "Juego"
-                },
-                {
-                  "name": "Recurso",
-                  "persistentUuid": "391c649b-c052-4277-b8b5-15af1255ebbd",
-                  "type": "string",
-                  "value": "MetalV1_Jump_Land_03.wav"
-                },
-                {
-                  "name": "TonoMax",
-                  "persistentUuid": "fe26ac4c-fe40-4a2e-ac52-ec76b81e11b1",
-                  "type": "number",
-                  "value": 1.1
-                },
-                {
-                  "name": "TonoMin",
-                  "persistentUuid": "1d6efce6-9bb8-4acf-940e-51ea9c8f09b5",
-                  "type": "number",
-                  "value": 1
-                },
-                {
-                  "name": "Unico",
-                  "persistentUuid": "ef223583-67c7-4bfb-bf0f-9477420bf590",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Volumen",
-                  "persistentUuid": "b5b9b464-008e-445a-a452-f96d2fd7b603",
-                  "type": "number",
-                  "value": 0.8
                 }
               ]
             },
@@ -75118,6 +74984,56 @@
                 }
               ],
               "persistentUuid": "9696e68b-8ec3-4540-8a29-546c6e984fab"
+            },
+            {
+              "name": "Trato",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "259b47d8-3d41-49a1-9dc4-d878983214d9"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Interfaz",
+                  "persistentUuid": "211a8db4-ee6d-4883-8ac6-1c0b6821a99a"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "cuenta_fin.wav",
+                  "persistentUuid": "c9fa8d3b-f21a-4c64-b012-e07c827d852b"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "bde057b6-6dc4-4e03-8e27-1fe6fb83104c"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "d100b37b-a440-458d-80c4-610f6304843f"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "b9a2468c-3981-4bae-a36d-cf7ccd1bcb61"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "8480d295-b679-4c03-82db-1459cf9b5585"
+                }
+              ],
+              "persistentUuid": "b03984e7-7276-4418-b1a0-a78073ac0927"
             }
           ]
         },
@@ -91467,12 +91383,6 @@
                   "value": "SangreImpacto"
                 },
                 {
-                  "name": "Sonido",
-                  "persistentUuid": "36513f29-d1db-450d-9017-47ecfed2fe97",
-                  "type": "string",
-                  "value": "GolpeEnemigo"
-                },
-                {
                   "name": "Temblor",
                   "persistentUuid": "1ada65df-55fe-4339-8652-cc8a6d89bab1",
                   "type": "number",
@@ -91483,6 +91393,12 @@
                   "persistentUuid": "55f7f40e-84d9-4c19-8719-e665676bb9d8",
                   "type": "number",
                   "value": 6
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "ImpactoMetal",
+                  "persistentUuid": "a25e6001-6eb2-425f-8362-8180e15031b0"
                 }
               ]
             },
@@ -91547,12 +91463,6 @@
                   "value": "SangreImpacto"
                 },
                 {
-                  "name": "Sonido",
-                  "persistentUuid": "207d7bc7-ddbd-4c68-9fef-189294043876",
-                  "type": "string",
-                  "value": ""
-                },
-                {
                   "name": "Temblor",
                   "persistentUuid": "1feb84da-b14c-493c-acc9-d20bf1ec5237",
                   "type": "number",
@@ -91563,6 +91473,12 @@
                   "persistentUuid": "a80d23fc-cfe2-4eda-a9b1-a2d779a453c3",
                   "type": "number",
                   "value": 6
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "ImpactoMuro",
+                  "persistentUuid": "6c0fe28f-63f1-4cf6-888f-aee68fee4780"
                 }
               ]
             },
@@ -91867,12 +91783,6 @@
                   "value": "SangreImpacto"
                 },
                 {
-                  "name": "Sonido",
-                  "persistentUuid": "31dfc2f9-3956-4e32-9c1a-70836ada1f9c",
-                  "type": "string",
-                  "value": "GolpeEnemigo"
-                },
-                {
                   "name": "Temblor",
                   "persistentUuid": "ebeb5b84-3cfc-4704-aa2e-17fd17085c73",
                   "type": "number",
@@ -91883,6 +91793,12 @@
                   "persistentUuid": "4711f532-c13b-4398-87ab-4a986913d7fe",
                   "type": "number",
                   "value": 6
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "ImpactoCarne",
+                  "persistentUuid": "6a447634-1635-4be1-92a7-b98be3d4354b"
                 }
               ]
             },
@@ -121974,6 +121890,7 @@
                 "  if (suelta && U.drag) {",
                 "    const d = U.drag;",
                 "    U.drag = null; U.sucio = true;",
+                "    if (dest) suena(\"MenuMover\"); // se oye al soltar una pieza en su sitio",
                 "    if (robotBajo) { reparar(d); devolver(d); }",
                 "    else if (!dest) { if (!(enExp && tirarAlSuelo(d.e))) devolver(d); }",
                 "    else if (d.tienda || d.zonaC) { if (!(dest.ok && dest.hacer())) { if (dest.aviso) L.aviso(runtimeScene, tc(dest.aviso), 2); devolver(d); } }",
@@ -122007,7 +121924,7 @@
                 "  }",
                 "  if (btnT && pulsa && !U.drag && dentro(btnT, btnT.w, btnT.h)) { // Hacer trato (fase 83)",
                 "    const r = CO.trato(U.tienda, U.trato.compra, U.trato.venta);",
-                "    if (r.ok) { U.trato.compra = []; U.trato.venta = []; refrescaTienda(); }",
+                "    if (r.ok) { U.trato.compra = []; U.trato.venta = []; refrescaTienda(); } else suena(\"Denegado\");",
                 "    L.aviso(runtimeScene, tc(r.ok ? \"TratoHecho\" : r.motivo), 2); U.sucio = true;",
                 "  }",
                 "  // Ordenar (mochila; en el almacen, todas las secciones a la vez) y Tomar todo (cajas y cuerpos), fase 89: el clic actua antes de dibujar",
@@ -123370,14 +123287,19 @@
                 "      lista.forEach(function (e, i) { if (L.oculto(e) && (k < 0 || e.Y < lista[k].Y || (e.Y === lista[k].Y && e.X < lista[k].X))) k = i; });",
                 "      return k;",
                 "    },",
-                "    // Avanza dt segundos la busqueda del objeto actual; al llegar a 0 se descubre y el siguiente empieza solo. -> { activo, revelado }",
+                "    // Avanza dt segundos la busqueda del objeto actual; al llegar a 0 se descubre y el siguiente empieza solo. -> { activo, revelado, ItemId del descubierto }",
                 "    buscar: function (arrVar, dt) {",
                 "      const lista = arr(arrVar), k = L.siguiente(lista);",
                 "      if (k < 0) return { activo: false, revelado: false };",
                 "      const resto = lista[k].Busqueda.Resto - dt;",
                 "      if (resto > 0) { arrVar.getChild(k).getChild(\"Busqueda\").getChild(\"Resto\").setNumber(resto); return { activo: true, revelado: false }; }",
                 "      delete lista[k].Busqueda; arrVar.fromJSObject(lista);",
-                "      return { activo: true, revelado: true };",
+                "      return { activo: true, revelado: true, ItemId: lista[k].ItemId };",
+                "    },",
+                "    // Sonido al coger o descubrir un objeto: Items.<Id>.Sonido si lo tiene; si no, el de su rareza (Config.Saqueo.Sonido {Normal, Raro, DesdeRareza})",
+                "    suena: function (id, soloRaro) {",
+                "      const d = L.def(id), c = game.lsDatos.leer(\"Config.Saqueo.Sonido\"), raro = !!d && d.Rareza >= c.DesdeRareza;",
+                "      return (d && d.Sonido) || (raro ? c.Raro : soloRaro ? \"\" : c.Normal);",
                 "    },",
                 "    perfilDefecto: function () {",
                 "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioNuevo: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1 }, Robot: { Actual: -1, Estructural: 0 },",
@@ -123502,7 +123424,7 @@
                 "    // Aprende un plano. Devuelve el nombre de lo que ya puedes fabricar, o \"\" si no es un plano o ya lo sabias",
                 "    aprender: function (id) {",
                 "      const d = P.def(id), R = game.lsDatos.leer(\"Recetas\"); if (!d || d.Tipo !== \"plano\" || P.tiene(id)) return \"\";",
-                "      G().get(\"Perfil\").getChild(\"Planos\").getChild(id).setNumber(1);",
+                "      G().get(\"Perfil\").getChild(\"Planos\").getChild(id).setNumber(1); if (game.lsSonido) game.lsSonido.pide(\"Aprender\");",
                 "      return Object.keys(R).filter(function (k) { return (R[k].Requiere || []).indexOf(id) >= 0; }).map(function (k) { return game.lsInv.nombre(R[k].Resultado); }).join(\", \") || d.Nombre;",
                 "    },",
                 "    nombre: function (id) { const m = game.lsMisiones && game.lsMisiones.def(id), d = P.def(id); return m ? \"«\" + m.Nombre + \"»\" : d ? d.Nombre : game.lsModulos ? game.lsModulos.nombreReq(id) : id; },",
@@ -123735,7 +123657,7 @@
                 "      });",
                 "      if (r.Mapas && game.lsExpediciones) game.lsExpediciones.descubrir(r.Mapas, 2);",
                 "      const a = M.perfil().getChild(\"Activas\"), t = a.toJSObject() || {}; delete t[id]; a.fromJSObject(t);",
-                "      M.perfil().getChild(\"Hechas\").getChild(id).setNumber(1); return true;",
+                "      M.perfil().getChild(\"Hechas\").getChild(id).setNumber(1); if (game.lsSonido) game.lsSonido.pide(\"Aprender\"); return true;",
                 "    },",
                 "    // \"Te da la ubicacion de X\" de los mapas a los que aun no puedes salir, o \"\"",
                 "    ubicacion: function (id) {",
@@ -123867,7 +123789,7 @@
                 "    // Instala el siguiente nivel (el cobro lo hace quien llama). false si es el maximo o faltan requisitos.",
                 "    comprar: function (id) {",
                 "      const d = Mo.est()[id], n = Mo.nivel(id); if (!d || n >= d.Niveles.length || !Mo.cumple(d.Niveles[n])) return false;",
-                "      G().get(\"Perfil\").getChild(\"Santuario\").getChild(\"Modulos\").getChild(id).getChild(\"Nivel\").setNumber(n + 1); return true;",
+                "      G().get(\"Perfil\").getChild(\"Santuario\").getChild(\"Modulos\").getChild(id).getChild(\"Nivel\").setNumber(n + 1); if (game.lsSonido) game.lsSonido.pide(\"Construir\"); return true;",
                 "    },",
                 "    // Lista para el panel de lista del inventario: { id, titulo, lineas[], boton, ok, hacer() -> aviso }",
                 "    filas: function () {",
@@ -124260,7 +124182,7 @@
                 "    const motivo = runtimeScene.getObjects(S0.o.getName()).indexOf(S0.o) < 0 ? \"objetivo perdido\" : est.getChild(\"Muerte\").getAsNumber() >= 1 ? \"muerte\" : est.getChild(\"Pausa\").getAsNumber() === 1 ? \"pausa\" :",
                 "      mueve ? \"movimiento\" : dano ? \"dano\" : lejos ? \"lejos\" : I0.getChild(\"Interactuar\").getAsNumber() === 1 ? \"F\" : \"\";",
                 "    if (motivo) { dbg(\"panel de saqueo cerrado: \" + motivo); Us.cerrar = true; }",
-                "    else { const r = L.buscar(Us.otro, runtimeScene.getTimeManager().getElapsedTime() / 1000); if (r.activo) runtimeScene.lsBuscando = true; if (r.revelado) Us.sucio = true; } // lsBuscando = el ruido de Config.Ruido.Buscar",
+                "    else { const r = L.buscar(Us.otro, runtimeScene.getTimeManager().getElapsedTime() / 1000); if (r.activo) runtimeScene.lsBuscando = true; if (r.revelado) { Us.sucio = true; if (game.lsSonido) game.lsSonido.tocar(runtimeScene, L.suena(r.ItemId, true)); } } // lsBuscando = el ruido de Config.Ruido.Buscar",
                 "    return;",
                 "  }",
                 "  if (est.getChild(\"Pausa\").getAsNumber() === 1 || est.getChild(\"Muerte\").getAsNumber() >= 1) { runtimeScene.lsRecogida = null; return; } // abrir el inventario corta la recogida",
@@ -124303,6 +124225,7 @@
                 "      return;",
                 "    }",
                 "    if (game.lsMisiones) game.lsMisiones.evento(\"Interactuar\", { Mapa: g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString(), Id: b.id });",
+                "    if (game.lsSonido) game.lsSonido.tocar(runtimeScene, \"CajaAbrir\", o.getCenterXInScene(), o.getCenterYInScene());",
                 "    const r = almacen.getChild(b.id), nuevo = !r.hasChild(\"Contenido\"), lista = r.getChild(\"Contenido\");",
                 "    r.getChild(\"Tipo\").setString(b.tipo);",
                 "    if (enExp) r.getChild(\"Buscado\").setNumber(1); // abierta: la cuenta el resumen de la expedicion (Sis_Expedicion)",
@@ -124363,7 +124286,7 @@
                 "      L.aviso(runtimeScene, tx(\"MochilaLlena\"), 2); S.cola = []; S.cadena = false;",
                 "    } else {",
                 "      ov.get(\"Recogido\").setNumber(1);",
-                "      if (game.lsSonido) game.lsSonido.tocar(runtimeScene, \"Recoger\");",
+                "      if (game.lsSonido) game.lsSonido.tocar(runtimeScene, L.suena(ov.get(\"ItemId\").getAsString()));",
                 "      o.deleteFromScene();",
                 "    }",
                 "  };",
@@ -125254,7 +125177,7 @@
                 "  if (d.Repara > 0) A.setNumber(Math.min(R.maxima(E, ES.getAsNumber()), A.getAsNumber() + d.Repara));",
                 "  (d.Quita || []).forEach(function (id) { if (EV.hasChild(id)) EV.removeChild(id); });",
                 "  if (d.Energia === 1) { const s = pv.get(\"Sprint\"); s.getChild(\"StaminaActual\").setNumber(s.getChild(\"StaminaMaxima\").getAsNumber()); }",
-                "  sonido(\"Reparado\");",
+                "  sonido(\"Curar\");",
                 "  parar();",
                 "})(runtimeScene);"
               ],
@@ -129710,7 +129633,7 @@
                 "          if (L.meter(a, hecho(), \"Alijo\") > 0) { a.fromJSObject(a0); return \"SinSitio\"; }",
                 "          donde = \"HechoAlijo\";",
                 "        }",
-                "        C.pagar(t);",
+                "        C.pagar(t); if (game.lsSonido) game.lsSonido.pide(\"Fabricar\");",
                 "        if (game.lsMisiones) game.lsMisiones.evento(\"Fabricar\", { Receta: rid, ItemId: r.Resultado });",
                 "        return donde;",
                 "      },",
@@ -129784,6 +129707,7 @@
                 "        const R = G().get(\"Perfil\").getChild(\"Robot\");",
                 "        if (tipo === \"Parcial\") R.fromJSObject({ Actual: Math.min(s.max, s.act + o.n), Estructural: s.est });",
                 "        else R.fromJSObject({ Actual: -1, Estructural: 0 });",
+                "        if (game.lsSonido) game.lsSonido.pide(\"Curar\");",
                 "        return true;",
                 "      },",
                 "      filasMedico: function () {",
@@ -129864,6 +129788,7 @@
                 "          if (L.meter(P.getChild(\"Mochila\"), c, \"Mochila\") > 0) return deshacer(\"SinSitio\");",
                 "        }",
                 "        for (const e of mej) if (!PG.comprar(e.ItemId)) return deshacer(\"TratoMejora\"); // shortcut: si falla la 2a mejora la 1a queda instalada (ya cobrada); no hay mas de una por tienda hoy",
+                "        if (game.lsSonido) game.lsSonido.pide(\"Trato\");",
                 "        return { ok: true, neto: T.ingreso - T.precio };",
                 "      },",
                 "      // Devuelve lo apartado para vender: mochila, si no cabe alijo y, si tampoco, Perfil.Excedente (nunca se pierde)",
@@ -130708,11 +130633,12 @@
                 "//   Config.Sonido.Escenas.<Escena> {Musica, Ambiente}: lo que suena de fondo en cada escena (\"\" o sin entrada = nada). Al cambiar de escena se funden (Config.Sonido.Fundido s); si las dos usan el mismo, sigue sin cortarse.",
                 "//   Desde eventos: anadir el nombre a la lista Temporal.Sonido.Tocar o Temporal.Sonido.Parar (se funde en Config.Sonido.Parar s). Temporal.Sonido.Callado = 1: el fondo de la escena espera (logo del estudio).",
                 "//   Desde JS: tocar(scene, nombre, x, y, cambios): con x, y suena segun la distancia al jugador (nada a Audio.Alcance px). cambios {Volumen, TonoMin, TonoMax} pisan los datos (armas).",
+                "//             pide(nombre): lo mismo que la lista Tocar, para librerias que no tienen la escena (fabricar, construir...).",
                 "//             parar(scene, nombre, seg): se funde en seg y se corta (0 = ya). suena(nombre): sigue sonando un Unico o Bucle?",
                 "//   Audio.Repetir s: el mismo recurso no suena otra vez encima (varios impactos a la vez = uno), salvo que sea mas fuerte.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsSonido || game.lsSonido.version !== 3) {",
+                "  if (!game.lsSonido || game.lsSonido.version !== 4) {",
                 "    const g = game.getVariables(), DG = function () { return g.get(\"DatosGame\"); }, A = function () { return g.get(\"ConfigGame\").getChild(\"Audio\"); };",
                 "    const CANAL = 100, canales = [], voces = {}, sonados = {}; let antes = 0; // voces = lo que se puede parar o fundir. Vive en game: sigue al cambiar de escena",
                 "    const cfg = DG().getChild(\"Config\").getChild(\"Sonido\").toJSObject(), fallo = {};",
@@ -130730,7 +130656,7 @@
                 "      if (v.musica) T().stopMusicOnChannel(scene, v.canal); else T().stopSoundOnChannel(scene, v.canal);",
                 "    };",
                 "    const F = game.lsSonido = {",
-                "      version: 3,",
+                "      version: 4,",
                 "      tocar: function (scene, nombre, x, y, cambios) {",
                 "        const d = nombre ? def(nombre) : null; if (!d || !d.Recurso) return;",
                 "        const s = d; if (cambios) [\"Volumen\", \"TonoMin\", \"TonoMax\"].forEach(function (k) { if (cambios[k] !== undefined) s[k] = cambios[k]; });",
@@ -130748,6 +130674,7 @@
                 "        sonados[s.Recurso] = { t: ahora, vol: vol };",
                 "        T().playSound(scene, s.Recurso, false, opcion(s) * vol, tono(s));",
                 "      },",
+                "      pide: function (nombre) { g.get(\"Temporal\").getChild(\"Sonido\").getChild(\"Tocar\").pushVariableCopy(new gdjs.Variable({ type: \"string\", value: nombre })); },",
                 "      parar: function (scene, nombre, seg) { const v = voces[nombre]; if (!v) return; if (seg > 0) { v.meta = 0; v.vel = v.k / seg; } else corta(scene, nombre); },",
                 "      suena: function (nombre) { return !!voces[nombre] && voces[nombre].meta > 0; },",
                 "      paso: function (scene) { // una vez por fotograma",
