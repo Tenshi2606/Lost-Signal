@@ -35586,6 +35586,132 @@
                 }
               ],
               "persistentUuid": "d61015f5-5a4e-452e-be37-2dcdf3456fe2"
+            },
+            {
+              "name": "Rayo",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Distancia",
+                  "type": "number",
+                  "value": 620,
+                  "persistentUuid": "52a4641f-6b32-46b3-b28c-4097eaf32957"
+                },
+                {
+                  "name": "Rareza",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "0",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Alto",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "07b52882-b5b4-4708-aca5-62b8ec748a8a"
+                        },
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "4a8cc7a6-4048-4b32-8c27-3733de8af4cd"
+                        },
+                        {
+                          "name": "Luz",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "f3d17f5c-c7df-435d-8e46-350a3c899685"
+                        }
+                      ],
+                      "persistentUuid": "de77f29f-5dab-4c63-9272-8915909ea10a"
+                    },
+                    {
+                      "name": "1",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Alto",
+                          "type": "number",
+                          "value": 36,
+                          "persistentUuid": "1e56e7d2-1638-4639-9317-2dedaa9c60b9"
+                        },
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 8,
+                          "persistentUuid": "6153613e-2956-4ed1-92fa-a925b7dead3f"
+                        },
+                        {
+                          "name": "Luz",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "e64f699f-2505-47ed-a8b1-5454f828d542"
+                        }
+                      ],
+                      "persistentUuid": "596d828e-ab25-4677-b55f-a9f6a975f62b"
+                    },
+                    {
+                      "name": "2",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Alto",
+                          "type": "number",
+                          "value": 66,
+                          "persistentUuid": "6c266e08-a685-4572-a4b7-8f3d1473a5d0"
+                        },
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 10,
+                          "persistentUuid": "9a65b43e-fc68-443b-99ad-93c0c8fc20d1"
+                        },
+                        {
+                          "name": "Luz",
+                          "type": "number",
+                          "value": 70,
+                          "persistentUuid": "d7ee4428-2e18-4e29-a4d6-ef56de94132b"
+                        }
+                      ],
+                      "persistentUuid": "cb15ea7b-e778-4a41-aad5-66f02197f6a5"
+                    },
+                    {
+                      "name": "3",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Alto",
+                          "type": "number",
+                          "value": 112,
+                          "persistentUuid": "191f5792-024e-4d5e-b90f-cbd815bdf73b"
+                        },
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 14,
+                          "persistentUuid": "ecad4dd0-a8e1-41ed-a0e9-a62161e6ebdf"
+                        },
+                        {
+                          "name": "Luz",
+                          "type": "number",
+                          "value": 110,
+                          "persistentUuid": "f930f32a-c0c2-4ae9-9064-c8fe03fc1d4f"
+                        }
+                      ],
+                      "persistentUuid": "f9208456-f6cd-4607-a846-f8531407000d"
+                    }
+                  ],
+                  "persistentUuid": "46f1732d-bd31-46c6-8183-45562713257e"
+                }
+              ],
+              "persistentUuid": "d43de4bf-5926-4d45-93f5-c6c27e7a56d4"
             }
           ]
         },
@@ -111226,6 +111352,54 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
+                "// Rayo del botin (Sis_Contenedores, fase 148, ADR-086): un haz con el color de la mejor calidad sobre cada objeto del suelo y cada cuerpo que lleve algo.",
+                "//   DatosGame.Config.Rayo { Distancia px, Rareza: { <n>: { Alto px, Ancho px, Luz (radio; 0 = no ilumina) } } }. Rareza con Alto 0 = sin haz. El color es Config.Inventario.ColorRareza, el mismo del inventario.",
+                "// Solo lo que tienes a la vista: un muro o una puerta cerrada lo tapan. El de un cuerpo cambia segun le quitas cosas y se apaga al vaciarlo (su botin se tira al morir, Sis_Enemigos).",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), L = game.lsInv, pl = runtimeScene.getObjects(\"Player\")[0];",
+                "  if (!L || !pl || !runtimeScene.lsExpedicion || !game.lsMapa) return;",
+                "  const cfg = game.lsDatos.leer(\"Config.Rayo\"), COL = game.lsDatos.leer(\"Config.Inventario.ColorRareza\"), dt = Math.min(0.1, runtimeScene.getTimeManager().getElapsedTime() / 1000);",
+                "  const S = runtimeScene.lsRayos || (runtimeScene.lsRayos = { l: [], cuando: 0, t: 0, dib: null });",
+                "  S.t += dt; S.cuando -= dt;",
+                "  if (S.cuando <= 0) { // que hay cerca, de que calidad y si se ve: 5 veces por segundo",
+                "    S.cuando = 0.2;",
+                "    const px = pl.getCenterXInScene(), py = pl.getCenterYInScene(), cajas = game.lsMapa.estado().getChild(\"Cajas\"), E = game.lsEnemigos;",
+                "    const rar = function (e) { const d = e && e.ItemId ? L.def(e.ItemId) : null; return d ? d.Rareza || 0 : -1; };",
+                "    S.l.forEach(function (q) { q.si = false; });",
+                "    [\"ItemRecolectable\", \"Cuerpo\"].forEach(function (n) { runtimeScene.getObjects(n).forEach(function (o) {",
+                "      const x = o.getCenterXInScene(), y = o.getCenterYInScene(), d = Math.hypot(x - px, y - py), v = o.getVariables(); if (d > cfg.Distancia) return;",
+                "      let r = -1;",
+                "      if (n === \"Cuerpo\") { const id = v.get(\"Id\").getAsString(), c = cajas.hasChild(id) ? cajas.getChild(id).toJSObject() : {}, q = c.Equipo || {}; r = Math.max.apply(null, [-1].concat((c.Contenido || []).map(rar), Object.keys(q).map(function (h) { return rar(q[h]); }))); }",
+                "      else r = rar({ ItemId: v.get(\"ItemId\").getAsString() });",
+                "      const R = cfg.Rareza[r], k = Math.max(0, d - 24) / (d || 1); if (!R || !(R.Alto > 0) || (E && !E.despejado(runtimeScene, px, py, px + (x - px) * k, py + (y - py) * k, 16))) return;",
+                "      let q = S.l.find(function (z) { return z.o === o; }); if (!q) S.l.push(q = { o: o, k: 0, luz: null });",
+                "      if (q.luz && q.r !== r) { q.luz.deleteFromScene(); q.luz = null; }",
+                "      q.si = true; q.r = r; q.R = R;",
+                "    }); });",
+                "  }",
+                "  if (!S.l.length) return;",
+                "  const D = S.dib || (S.dib = runtimeScene.createObject(\"UI_Inv_Dibujo\")); D.setLayer(\"Avisos\"); D.setZOrder(3); D.setOutlineSize(0);",
+                "  S.l = S.l.filter(function (q) {",
+                "    const vivo = runtimeScene.getObjects(q.o.getName()).indexOf(q.o) >= 0; q.k += ((vivo && q.si ? 1 : 0) - q.k) * Math.min(1, dt * 8);",
+                "    if (!vivo || (!q.si && q.k < 0.02)) { if (q.luz) q.luz.deleteFromScene(); return false; }",
+                "    const x = q.o.getCenterXInScene(), y = q.o.getCenterYInScene(), c = COL[q.r], claro = c.split(\";\").map(function (n) { return Math.round(+n + (255 - n) * 0.6); }).join(\";\"), pulso = 0.85 + 0.15 * Math.sin(S.t * 3 + x), N = 8, h = q.R.Alto * q.k;",
+                "    if (q.R.Luz > 0) { if (!q.luz && game.lsNivel) q.luz = game.lsNivel.luz(runtimeScene, x, y, { Radio: q.R.Luz, Color: c }); if (q.luz) q.luz.setPosition(x, y); }",
+                "    D.setFillColor(c); D.setFillOpacity(70 * q.k * pulso); D.drawCircle(x, y, q.R.Ancho); // charco de luz en el suelo",
+                "    for (let i = 0; i < N; i++) { // el haz se afina y se apaga hacia arriba; dentro, un nucleo casi blanco",
+                "      const f = 1 - i / N, y1 = y - h * i / N, y0 = y1 - h / N;",
+                "      [[c, q.R.Ancho * (0.4 + 0.6 * f), 130], [claro, q.R.Ancho * 0.35 * f, 200]].forEach(function (z) { D.setFillColor(z[0]); D.setFillOpacity(z[2] * f * q.k * pulso); D.drawRectangle(x - z[1] / 2, y0, x + z[1] / 2, y1); });",
+                "    }",
+                "    return true;",
+                "  });",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
                 "// Sis_Contenedores (Santuario y mapas): proveedores de interaccion para contenedores y objetos del suelo.",
                 "// Contenedor: variable de instancia Tipo -> DatosGame.Contenedores[Tipo] (nombre, tabla de botin, tamano de cuadricula).",
                 "// Cuerpo (restos de un enemigo, los crea loot_enemigos.js): se abre igual que una caja con su TablaLoot.",
@@ -111311,12 +111485,10 @@
                 "    const r = almacen.getChild(b.id), nuevo = !r.hasChild(\"Contenido\"), lista = r.getChild(\"Contenido\");",
                 "    r.getChild(\"Tipo\").setString(b.tipo);",
                 "    if (enExp) r.getChild(\"Buscado\").setNumber(1); // abierta: la cuenta el resumen de la expedicion (Sis_Expedicion)",
-                "    if (nuevo) { // botin tirado una sola vez",
+                "    if (nuevo) { // botin tirado una sola vez (el de un cuerpo ya se tiro al morir: Sis_Enemigos)",
                 "      lista.fromJSObject([]);",
-                "      const cu = b.tipo === \"Cuerpo\" && enExp ? (game.lsMapa.estado().getChild(\"Cuerpos\").toJSObject() || []).find(function (c) { return c.Id === b.id; }) : null; // lo que llevaba (fase 103)",
-                "      ((cu && cu.Lleva) || []).concat(L.tirar(game.lsNivel ? game.lsNivel.tabla(runtimeScene, o, b.tipo, b.def.TablaLoot) : b.def.TablaLoot)).forEach(function (e) { L.meter(lista, e, b.def); });",
-                "      if (cu && cu.Equipo && Object.keys(cu.Equipo).length) r.getChild(\"Equipo\").fromJSObject(cu.Equipo); // lo puesto: sus huecos, a la vista desde el principio (fase 112)",
-                "      if (b.tipo !== \"Cuerpo\") dibuja(o);",
+                "      L.tirar(game.lsNivel ? game.lsNivel.tabla(runtimeScene, o, b.tipo, b.def.TablaLoot) : b.def.TablaLoot).forEach(function (e) { L.meter(lista, e, b.def); });",
+                "      dibuja(o);",
                 "      if (enExp) L.preparaBusqueda(lista); // cada objeto con su propio tiempo, sin descubrir",
                 "    }",
                 "    const U = runtimeScene.lsInvUI || (runtimeScene.lsInvUI = {});",
@@ -111404,7 +111576,7 @@
                 "    const r = almacen.hasChild(b.id) ? almacen.getChild(b.id) : null;",
                 "    const total = enExp ? (b.def.Busqueda || 0) : 0;",
                 "    const buscado = total <= 0 || (r && r.getChild(\"Buscado\").getAsNumber() === 1);",
-                "    const abierto = !!r && r.hasChild(\"Contenido\");",
+                "    const abierto = !!r && r.hasChild(\"Contenido\") && (total <= 0 || r.getChild(\"Buscado\").getAsNumber() === 1);",
                 "    const eq = abierto && r.hasChild(\"Equipo\") ? r.getChild(\"Equipo\").toJSObject() : {};",
                 "    const vacio = abierto && (r.getChild(\"Contenido\").toJSObject() || []).length === 0 && !Object.keys(eq).some(function (h) { return eq[h].ItemId; });",
                 "    const resto = r ? Math.max(0, total - r.getChild(\"Progreso\").getAsNumber()) : total;",
@@ -115061,7 +115233,7 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// Cuerpos: cada enemigo que entra en Muriendo deja un Cuerpo en su sitio (animacion = nombre del objeto enemigo,",
-                "// ultimo fotograma de su \"death\"). El Cuerpo se busca como una caja (Sis_Contenedores) y su botin sale de",
+                "// ultimo fotograma de su \"death\"). El Cuerpo se busca como una caja (Sis_Contenedores) y su botin se tira aqui, al morir (fase 148: el rayo dice su mejor calidad), y sale de",
                 "// su Loot (DatosGame.Enemigos.<Obj>.Loot: Tabla + lsEnemigos.botin). Dura toda la expedicion: se apunta en Expedicion.Mapas.<Mapa>.Cuerpos",
                 "// y mapa_estado.js lo recrea al volver al mapa. Sin expedicion no hace nada.",
                 "(function (runtimeScene) {",
@@ -115084,7 +115256,11 @@
                 "      const EL = game.lsEnemigos; if (EL) Object.assign(c, EL.botin(o, nombre)); // Equipo (sus huecos) y Lleva (municion y objetos de su Loot)",
                 "      const lista = LM.estado().getChild(\"Cuerpos\"), arr = lista.toJSObject();",
                 "      lista.fromJSObject((Array.isArray(arr) ? arr : []).concat([c]));",
-                "      LM.crearCuerpo(runtimeScene, c);",
+                "      const cu = LM.crearCuerpo(runtimeScene, c), caja = LM.estado().getChild(\"Cajas\").getChild(c.Id), dentro = caja.getChild(\"Contenido\"), tam = L.contenedor(\"Cuerpo\");",
+                "      caja.getChild(\"Tipo\").setString(\"Cuerpo\"); dentro.fromJSObject([]);",
+                "      (c.Lleva || []).concat(L.tirar(game.lsNivel && cu ? game.lsNivel.tabla(runtimeScene, cu, \"Cuerpo\", c.TablaLoot) : c.TablaLoot)).forEach(function (e) { L.meter(dentro, e, tam); });",
+                "      if (c.Equipo && Object.keys(c.Equipo).length) caja.getChild(\"Equipo\").fromJSObject(c.Equipo); // lo puesto: sus huecos, a la vista desde el principio (fase 112)",
+                "      L.preparaBusqueda(dentro); // cada objeto con su propio tiempo, sin descubrir",
                 "    }",
                 "  }",
                 "})(runtimeScene);"
@@ -117862,12 +118038,13 @@
                 "//   zona(scene, x, y)       Id de la zona de botin de ese punto, o \"\"",
                 "//   tabla(scene, obj, tipo, normal)  tabla de botin de esa caja segun la zona en la que esta",
                 "//   sitios(scene, z)        {mesas, suelo}: puntos [x, y] libres de una zona (sin z, todo el mapa). Mesas = Temas.<T>.Mesas [tiles]; el punto queda en el borde que da a un hueco, para alcanzarlo sin subirse",
+                "//   luz(scene, x, y, {Radio, Color})  luz suelta en la capa Lighting; quien la crea la mueve y la borra",
                 "//   dejar(scene, e, [x, y]) pone un objeto (lsInv.nueva) centrado en ese punto",
                 "//   Botin suelto (fase 144, ADR-082): ZonasBotin.<Id>.Suelto y Mapas.<Id>.Suelto {Tabla, Min, Max, Mesa 0-1 (cuantas veces va a una mesa si hay)}: cosas sueltas, distintas cada expedicion. esparcir() las reparte la primera vez que entras al mapa; luego son objetos del suelo normales",
                 "//   paso(scene)             una vez por fotograma: pone la luz al empezar, mueve las del jugador y dice el nombre de la zona en la que entra",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), DG = game.getVariables().get(\"DatosGame\");",
-                "  if (!game.lsNivel || game.lsNivel.version !== 6) {",
+                "  if (!game.lsNivel || game.lsNivel.version !== 7) {",
                 "    // Fallo del motor (GDevelop 5.7.290): su dibujante de tilemaps no pone el modo de mezcla y hereda el de lo ultimo pintado. Detras de una luz, que suma colores, el suelo salia blanquecino y parpadeaba.",
                 "    const pinta = game.getRenderer && game.getRenderer().getPIXIRenderer && game.getRenderer().getPIXIRenderer(), tm = pinta && pinta.plugins && pinta.plugins.tilemap;",
                 "    if (tm) tm.start = function () { this.renderer.state.set(); };",
@@ -117878,7 +118055,7 @@
                 "    const luz = function (scene, x, y, d, objeto) { const o = scene.createObject(objeto || \"LuzNivel\"); o.setLayer(\"Lighting\"); pon(o, d.Radio, d.Color); o.setPosition(x, y); return o; };",
                 "    const azar = function (s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h = Math.imul(h ^ (h >>> 15), 2246822507); h ^= h >>> 13; return (h >>> 0) / 4294967296; }; // 0-1, siempre el mismo para el mismo texto",
                 "    game.lsNivel = {",
-                "      version: 6,",
+                "      version: 7,",
                 "      sombras: function (tiles, sin, bucle) {",
                 "        const l = [], F = tiles.length, C = tiles[0].length, tapa = function (c, r) { if (bucle) { c = (c + C) % C; r = (r + F) % F; } const t = tiles[r] ? limpio(tiles[r][c]) : -1; return t >= 0 && sin.indexOf(t) < 0; };",
                 "        const H = function (c, r) { return tapa(c, r) && (!tapa(c, r - 1) || !tapa(c, r + 1)); }, V = function (c, r) { return tapa(c, r) && (!tapa(c - 1, r) || !tapa(c + 1, r)); }; // solo los bordes: dentro de un muro grueso no llega luz",
@@ -117889,6 +118066,7 @@
                 "        }",
                 "        return l;",
                 "      },",
+                "      luz: luz,",
                 "      sombra: function (scene, x, y, w, h) { const o = scene.createObject(\"SombraMuro\"); o.hide(true); o.setPosition(x, y); o.setWidth(w); o.setHeight(h); return o; },",
                 "      sorteo: function (scene, z) {",
                 "        const G = game.lsDatos.leer(\"VersionesSala\")[z.getVariables().get(\"Sala\").getAsString()], ids = Object.keys(G || {}).sort(), E = game.getVariables().get(\"Expedicion\"); if (!ids.length) return \"\";",
