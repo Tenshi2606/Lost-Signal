@@ -94,6 +94,14 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Panel propio de un módulo | `Modulos.<Id>.Panel` = clave de `Config.UI.Paneles` | `lsModulos.fuente` |
 | Evento de mapa (fase 160, `Docs/35` §3) | `DatosGame.Eventos.<Id>` {Texto, Desde {Min, Max}, Acciones [...]} + una entrada en `Mapas.<Id>.Eventos.Lista`. Probarlo: `ConfigGame.Debug.Evento` = su Id | `lsMisiones.sorteo`, `lsMisiones.eventos` |
 | Bando de robots | `DatosGame.Bandos.<Id>` {Color} (solo letras) y usarlo en una acción `Pelea` | `lsEnemigos.rival`, `lsArmas.balas` |
+| Dónde salen salidas, cajas y enemigos de un mapa (fase 164, ADR-098, `Docs/37`) | `DatosGame.Mapas.<Id>.Reparto` {Sectores, Salidas, Interes, Cajas, Enemigos}. Para que algo no se mueva: `Fija` = 1 en la instancia. Comprobar con `val/datos.py` y `val/reparto.js` | `lsReparto` (Sis_Nivel) |
+| Punto de interés | `DatosGame.PuntosInteres.<Id>` {Categoria, Importancia 1-3, Plano, Cajas, Suelto, Encuentro} + una línea en `Mapas.<Id>.Reparto.Interes.Lista` (`Docs/37` §4) | `lsReparto.interes` |
+| Repetir una expedición | `ConfigGame.Debug.Semilla` = número (0 = al azar) | Sis_Expedicion, `lsDatos.azar` |
+| Mapa de bosque o de ciudad | copiar `Herramientas/niveles/bosque.py` o `ciudad.py` y pasarlo por `nuevo_mapa.py`; otro entorno = otro `ESTILO` (`Docs/37` §7) | `backrooms.py` |
+| Accesorio que detecta algo (fase 163, ADR-097, `Docs/36` §2) | `Items.<Id>.Sensor` {Busca, Alcance, Cada, Muestra, Ruido, Max, Nombre}; tipos en `Config.Sensores.Tipos` | `lsSensores` |
+| Accesorio de rescate / que fuerza puertas | `Items.<Id>.Rescate` {Umbral, Repara, Quita} / `Items.<Id>.AbreLlaves` {Rareza, Coste, Ruido} | supervivencia.js / `lsPuertas` |
+| Pieza o accesorio que cambia un atributo | `Items.<Id>.Mod.Stat {<Atributo de Config.Jugador.Base>: {Suma, Mult}}` | `lsRobot`, `lsStats` |
+| Conjunto de equipo de un enemigo | `DatosGame.Conjuntos.<Id>` {hueco: ItemId} + `Enemigos.<X>.Conjuntos` [{Conjunto, Peso}] | `lsEnemigos.preparar` |
 | Dibujo de un arma o proyectil (fase 161) | `ARMAS` o `PROYECTILES` en `Herramientas/arte_armas.py` y ejecutarlo; o pintar encima de `assets/armas/<Id>.png` | herramienta |
 | Sonido de un arma | receta en `Herramientas/sonidos.py` y `Armas.<X>.Feedback.Sonido` | `lsSonido` |
 | Armas que puede llevar un robot | `Enemigos.<X>.Combate.Arma.Azar` [{ItemId, Peso}] | `lsEnemigos.preparar` |

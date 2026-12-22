@@ -1,4 +1,5 @@
-"""Nivel 0: oficinas amarillas sin fin. Datos de backrooms.genera (alli se explica cada uno)."""
+"""Nivel 0: oficinas amarillas sin fin. Datos de backrooms.genera (alli se explica cada uno).
+OJO: el mapa del juego se ha retocado despues (salidas con tipo, interruptor, salas con llave): rehacerlo con --rehacer lo perderia."""
 from backrooms import genera
 globals().update(genera(dict(
     ID="Nivel0", ESCENA="Mapa_Nivel0", NOMBRE="Nivel 0", FIJA=1, TEMA="Amarillo", SEMILLA=7, CELDAS=(14, 9), HUECOS=.4, LUZ=.8, OSCURAS=5, SALAS=6,

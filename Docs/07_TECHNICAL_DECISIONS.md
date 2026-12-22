@@ -573,3 +573,16 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión:** 20 armas nuevas solo con datos. Su dibujo, su icono y su sonido provisionales salen de herramientas del repositorio, y se sustituyen pintando encima del archivo. Las de energía comparten un calibre nuevo y proyectiles propios (`Laser`, `Rayo`, `Plasma`, `Estatica`, `Esquirla`).
 - **Nombres:** inventados; ninguna lleva el de un arma o marca real.
 - **Estado:** implementada (fase 161). Sin probar en GDevelop.
+
+## ADR-097 — Accesorios con efecto y conjuntos de equipo solo con datos (pedida por el usuario, 22-dic-2026)
+- **Decisión:** los accesorios nuevos usan los huecos `Acc1-3` y tres campos de objeto (`Sensor`, `Rescate`, `AbreLlaves`). Una pieza puede cambiar cualquier atributo de `lsStats` con `Mod.Stat`, con la misma forma que los módulos. Un enemigo elige conjunto de `DatosGame.Conjuntos`, con los mismos objetos que el jugador.
+- **Descartado:** huecos nuevos, un sistema de habilidades activas con tecla propia y armaduras solo para enemigos.
+- **Detalle:** `Docs/36`. **Estado:** implementada (fase 163). Sin probar en GDevelop.
+
+## ADR-098 — El mapa se reparte por reglas sobre un plano fijo (pedida por el usuario, 22-dic-2026)
+- **Problema:** salidas a 256-362 px unas de otras en un mapa sin fin, 7 de 12 sectores vacíos en el Nivel 0 y siempre la misma distribución.
+- **Decisión:** el plano sigue siendo el del editor. Una librería, `lsReparto`, coloca salidas, puntos de interés, cajas y guardias al empezar, según `Mapas.<Id>.Reparto` y la semilla. Todo usa la misma función para elegir sitio. Lo puesto a mano con `Fija`, ruta o Id manda.
+- **Por qué no un plano nuevo en cada expedición:** habría que hacer en marcha puertas, zonas, rutas de patrulla e interiores, y se perdería lo retocado a mano. La recomendación se dejó en la propuesta; si el usuario elige otra opción, `lsReparto` sirve igual.
+- **Entornos:** un solo generador de planos con `ESTILO` por datos; no hay uno por tipo de mapa.
+- **Límites:** el contenido de las cajas, el botín suelto y las patrullas no dependen de la semilla. Un claro de 7 x 7 es obligatorio para un punto de interés.
+- **Detalle:** `Docs/37`. **Estado:** implementada (fase 164). Sin probar en GDevelop.

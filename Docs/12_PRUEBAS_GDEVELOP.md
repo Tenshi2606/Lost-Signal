@@ -914,3 +914,25 @@ Escena `Prueba_IA`, previsualizar con la consola abierta. **El paso por huecos p
 | 12 | Armas de energía contra robots y muros. | Se ven sus proyectiles; Pulso, Arco y Mando Cero aturden; Nova explota. |
 | 13 | Matar varios robots guardia y de asalto. | Llevan armas distintas y a veces las sueltan. |
 | 14 | Todo lo anterior en inglés. | Sin textos en español. |
+
+## Fases 162 a 164: filtro de tele, accesorios y reparto de mapas
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Jugar con el filtro de tele encendido, en el Santuario y en los dos niveles. | Se ve durante el juego, sin parpadeo y con el HUD limpio. |
+| 2 | Pausar y reanudar varias veces; apagarlo y encenderlo en Opciones. | Igual en juego y en pausa; al apagarlo se va de los dos sitios. |
+| 3 | Mirar los FPS con y sin filtro. | Sin bajada clara. |
+| 4 | Equipar el Radar de pulso cerca de enemigos. | Dial arriba a la derecha con puntos rojos; suena y puede atraerlos. |
+| 5 | Localizador de salidas y Detector de recursos. | Rombo verde con el nombre de la salida más cercana; cuadros y puntos para cajas y materiales. |
+| 6 | Inyector de emergencia: bajar del 25 %. | Repara 30 una vez, corta la fuga y queda gastado hasta repararlo. |
+| 7 | Suelas de goma y Guante de saqueo. | El medidor de ruido sube menos; registrar y recoger va más rápido. |
+| 8 | Decodificador ante una puerta de llave, sin la llave. | Pide 4 Componentes, hace ruido y abre. |
+| 9 | Ponerse las seis armaduras nuevas. | Comparar muestra sus cambios; Chaleco de carga sube la carga. |
+| 10 | Matar varios robots guardia y de asalto. | A veces llevan casco, visor o piernas y los sueltan. |
+| 11 | Entrar cuatro veces en cada nivel (`ConfigGame.Debug.Mapa = 1`). | Las salidas cambian de sitio y nunca están juntas; la consola escribe la semilla y no dice `[Reparto] ...: no se llega`. |
+| 12 | Poner `ConfigGame.Debug.Semilla = 7` y entrar dos veces. | Mismo mapa: entrada, salidas, cajas y puntos de interés. Volver a 0 al acabar. |
+| 13 | Ir a un punto de interés (estanterías, árboles, columnas en un claro). | Sus muebles chocan, tapan la luz y las balas, y la caja se abre. |
+| 14 | Dejar que un enemigo te persiga alrededor de uno. | Lo rodea; no lo atraviesa. |
+| 15 | Nivel 0: encender el interruptor del Montacargas. | Está lejos de la salida pero no en la otra punta; da corriente. |
+| 16 | Cruzar un portal y volver. | Salidas, cajas, muebles y enemigos vivos siguen donde estaban. |
+| 17 | Mirar cómo carga un nivel. | Sin parón ni salidas que cambian de sitio a la vista. |

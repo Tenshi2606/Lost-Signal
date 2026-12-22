@@ -1,4 +1,5 @@
-"""Nivel 1: almacen de hormigon. Datos de backrooms.genera (alli se explica cada uno)."""
+"""Nivel 1: almacen de hormigon. Datos de backrooms.genera (alli se explica cada uno).
+OJO: el mapa del juego se ha retocado despues (salidas con tipo, interruptor, salas con llave): rehacerlo con --rehacer lo perderia."""
 from backrooms import genera
 globals().update(genera(dict(
     ID="Nivel1", ESCENA="Mapa_Nivel1", NOMBRE="Nivel 1", FIJA=1, TEMA="Hormigon", SEMILLA=21, CELDAS=(15, 10), HUECOS=.5, LUZ=.7, OSCURAS=7, SALAS=9,

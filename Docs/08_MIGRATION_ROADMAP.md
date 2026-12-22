@@ -213,3 +213,5 @@ Depende de: Fase 3–4.
 ## 22-dic-2026: fase 157 hecha (revisión de errores). Corregido: el juego se cortaba al apuntar con mira telescópica (`lsArmas.dibujaMira` leía un color que la fase 156 quitó; visto por el usuario en GDevelop) y los dos botones del ratón a la vez duplicaban un objeto en el inventario. Nuevo `val/azar.js`: partidas al azar con todos los bloques JavaScript de la escena. Siguiente: seguir probando en GDevelop (`Docs/12`).
 
 ## 22-dic-2026: fases 158-161 hechas (seis calidades con un solo color por objeto, Banco de desguace, eventos al azar y pelea entre bandos, 20 armas nuevas con energía; `Docs/35`). Era el último bloque de contenido según el usuario. Siguiente: fase de pulido. Empezar por probar en GDevelop las tablas pendientes de `Docs/12` y ajustar números.
+
+## 22-dic-2026: fases 162-164 hechas (filtro de tele también durante el juego; 8 accesorios, 6 armaduras y conjuntos de equipo para enemigos, `Docs/36`; reparto de mapas por reglas y semilla, y estilos de mapa, `Docs/37`). Siguiente: probarlo en GDevelop (`Docs/12`) y ajustar `Reparto` y los números de `Docs/36` §5 jugando.

@@ -31,6 +31,8 @@ Empieza por `CLAUDE.md` (reglas) y luego solo lo que toque la tarea.
 | Objetos comprados, recogida, rayo del botín, dónde aparece cada objeto, planos, decoración | `33_COMERCIO_RECOGIDA_Y_PLANOS.md` |
 | Salidas, llaves, sonido de las armas, máquinas y caja fuerte, resultados, revisión del proyecto | `34_SALIDAS_LLAVES_MODULOS_Y_RESULTADOS.md` |
 | Calidades y sus colores, desarmar, eventos de mapa, bandos, las 30 armas | `35_CALIDADES_DESARMAR_EVENTOS_Y_ARSENAL.md` |
+| Accesorios, sensores, armaduras, conjuntos de enemigos, filtro de tele, balance de esta etapa | `36_EQUIPO_SENSORES_Y_FILTRO.md` |
+| Reparto de salidas, puntos de interés, cajas y enemigos; semillas; estilos de mapa | `37_REPARTO_DE_MAPAS.md` |
 | Mapas sin fin, salas que cambian, multijugador | `29_MAPAS_SIN_FIN_Y_MULTIJUGADOR.md` |
 
 `historico/`: auditorías, planes y propuestas ya hechos o superados. Dentro de ellos, los nombres de otros documentos se refieren a cómo estaban entonces.
