@@ -14,14 +14,14 @@ errores, avisos = [], []
 def err(m): errores.append(m)
 I, A, EN, J = D["Items"], D["Armas"], D["Enemigos"], D["Jugador"]
 TL, EST, CONT, RAN = D["TablasLoot"], D.get("Estados", {}), D["Contenedores"], D.get("Ranuras", {})
-TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave", "mejora", "moneda", "arrojadizo"}
+TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave", "mejora", "moneda", "arrojadizo", "plano"}
 EFECTOS = {"AlijoFilas", "Descuento", "ExtraccionRapida"}  # Efecto de las mejoras (lsProgreso)
 MODS = D.get("Modulos", {})  # modulos del Santuario (ADR-032, lsModulos)
-def reqok(r):  # un Requiere es una mejora antigua, "Modulo:Nivel" o una mision entregada
+def reqok(r):  # un Requiere es una mejora antigua, un plano, "Modulo:Nivel" o una mision entregada
     if r in D.get("Misiones", {}): return True
     k = str(r).split(":")
     if len(k) == 2: return k[0] in MODS and k[1].isdigit() and 1 <= int(k[1]) <= len(MODS[k[0]].get("Niveles", []))
-    return I.get(r, {}).get("Tipo") == "mejora"
+    return I.get(r, {}).get("Tipo") in ("mejora", "plano")
 escenas = {l["name"] for l in p["layouts"]}
 objetos = {o["name"] for o in p["objects"]} | {o["name"] for l in p["layouts"] for o in l["objects"]}
 recursos = {r["name"] for r in p["resources"]["resources"]}
@@ -426,6 +426,9 @@ while _cola:
         if _pt.get("Destino") in _MP and _pt["Destino"] not in _vis: _vis.add(_pt["Destino"]); _cola.append(_pt["Destino"])
 for _k in _MP:
     if _k not in _vis and not any(_k in (_m.get("Desbloquea") or []) + ((_m.get("Recompensa") or {}).get("Mapas") or []) for _m in D.get("Misiones", {}).values()): avisos.append(f"Mapas.{_k}: no se llega desde el Santuario (ni Salidas, ni portales, ni Misiones.Desbloquea)")
+for k in [k for k, d in I.items() if d["Tipo"] == "plano"]:  # planos (fase 150)
+    if not any(k in (r.get("Requiere") or []) for r in D["Recetas"].values()): err(f"Items.{k}: es un plano y ninguna receta lo pide en Requiere")
+    if not any(e.get("ItemId") == k for t in TL.values() for e in t["Entradas"]): avisos.append(f"Items.{k}: el plano no sale en ninguna tabla de botin")
 # Recetas (lsComercio v3): resultado y materiales existen, el banco es un vendedor, Requiere = mejoras
 for k, r in D.get("Recetas", {}).items():
     if r.get("Resultado") not in I: err(f"Recetas.{k}: Resultado '{r.get('Resultado')}' inexistente")

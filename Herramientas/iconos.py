@@ -1,5 +1,6 @@
 """Dibujos provisionales de los objetos (fase 145, ADR-083). Le pone uno a cada objeto que no tenga Icono; los que ya tienen no se tocan.
 Uso:  python3 Herramientas/iconos.py proyecto.json [--rehacer]      (necesita Pillow: pip install pillow; cierra GDevelop antes)
+- Un plano (Tipo "plano") es una hoja azul con el dibujo de lo que enseña a fabricar.
 - El dibujo sale de DIBUJO[<Id del objeto>] = (figura, color). Si no esta en la lista, de TIPO[<Tipo>].
 - Crea assets/iconos/<Id>.png, su recurso, su animacion en UI_Inv_Icono (inventario) e ItemRecolectable (suelo) y escribe Items.<Id>.Icono.
 - Dibujo definitivo: pinta encima del PNG con el mismo nombre (32 px por casilla) y no hace falta nada mas. No uses --rehacer despues: vuelve a pintar los de la lista.
@@ -83,13 +84,22 @@ def pinta(fig, color, w, h):
         else: d.ellipse(q, fill=c)
     borde = Image.new("RGBA", im.size, (12, 12, 16, 255)); borde.putalpha(im.getchannel("A").filter(ImageFilter.MaxFilter(3)))
     borde.alpha_composite(im); return borde
+def plano(foto):
+    """Hoja azul con cuadricula y la silueta en blanco de lo que se fabrica."""
+    im = Image.new("RGBA", (32, 32)); d = ImageDraw.Draw(im); d.rectangle([2, 3, 29, 28], fill=(38, 78, 148, 255), outline=(150, 190, 240, 255)); [d.line([v, 4, v, 27], fill=(62, 104, 176, 255)) for v in range(7, 29, 5)]; [d.line([3, v, 28, v], fill=(62, 104, 176, 255)) for v in range(8, 28, 5)]
+    foto = foto.crop(foto.getbbox()); k = min(20 / foto.width, 18 / foto.height); foto = foto.resize((max(1, round(foto.width * k)), max(1, round(foto.height * k)))); g = foto.convert("L").point(lambda v: 150 + v * 105 // 255)
+    im.paste(Image.merge("RGB", (g, g, g)), (16 - foto.width // 2, 16 - foto.height // 2), foto.getchannel("A").point(lambda v: v * 9 // 10)); d.polygon([(23, 28), (29, 22), (29, 28)], fill=(200, 220, 245, 255)); return im
 def main():
     if len(sys.argv) < 2: sys.exit(__doc__)
     ruta, raiz = sys.argv[1], os.path.dirname(os.path.abspath(sys.argv[1])); p = cargar(ruta); items = child(gvar(p, "DatosGame"), "Items"); rec = p["resources"]["resources"]; n = 0
     for it in items["children"]:
         d = to_py(it); k = it["name"]; f = "assets/iconos/%s.png" % k
         if d.get("Icono") and not ("--rehacer" in sys.argv and d["Icono"] == k and k in DIBUJO): continue
-        fig, col = DIBUJO.get(k) or TIPO[d["Tipo"]]; pinta(fig, col, d["Ancho"], d["Alto"]).save(os.path.join(raiz, f)); n += 1
+        if d["Tipo"] == "plano":
+            res = next(to_py(q)["Resultado"] for q in child(gvar(p, "DatosGame"), "Recetas")["children"] if k in to_py(q).get("Requiere", [])); an = next(a for a in next(x for x in p["objects"] if x["name"] == "UI_Inv_Icono")["animations"] if a["name"] == to_py(child(items, res))["Icono"])
+            im = plano(Image.open(os.path.join(raiz, next(r["file"] for r in rec if r["name"] == an["directions"][0]["sprites"][0]["image"]))).convert("RGBA"))
+        else: im = pinta(*(DIBUJO.get(k) or TIPO[d["Tipo"]]), d["Ancho"], d["Alto"])
+        im.save(os.path.join(raiz, f)); n += 1
         if not any(r["name"] == f for r in rec): rec.append({"file": f, "kind": "image", "metadata": "", "name": f, "smoothed": False, "userAdded": False})
         for o in ("UI_Inv_Icono", "ItemRecolectable"):
             an = next(x for x in p["objects"] if x["name"] == o)["animations"]
