@@ -888,3 +888,10 @@ Escena `Prueba_IA`, previsualizar con la consola abierta. **El paso por huecos p
 | 16 | Tab en expedición, pestaña Salidas, antes y después de ver una. | Solo dice dónde están las que has visto y el rumbo es el bueno. |
 | 17 | Opciones: color y tamaño de la mira, marcas, rayos y resultados sin espera. Cerrar y abrir el juego. | Cambian al momento y se guardan. |
 | 18 | Todo lo anterior en inglés. | Sin textos en español. |
+
+## Fase 157 (revisión de errores)
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Apuntar con el SKD9 (mira telescópica) con cada color de mira de Opciones. | No sale ningún error; la mira usa ese color. |
+| 2 | En el inventario, pulsar los dos botones del ratón a la vez sobre un objeto. | El objeto no se duplica. |

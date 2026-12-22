@@ -39,4 +39,4 @@ Andar 160 → **130** px/s y correr 256 → **unos 200**. Los enemigos no se han
 - Otra arma con mira: copiar esa rama en ella. Sin código.
 - La mira adelanta la cámara aunque la opción «Cámara sigue al ratón» esté apagada; si no, no serviría.
 
-La cruz se dibujaba en negro desde la fase 134 (el color de las líneas es el del contorno, no el de relleno); ahora usa `Config.Punteria.Color` y `ColorFino`.
+La cruz se dibujaba en negro desde la fase 134 (el color de las líneas es el del contorno, no el de relleno); ahora usa el color elegido en Opciones (`Config.Puntero.Colores`, fase 156; también la mira telescópica desde la 157) y `Config.Punteria.ColorFino`.

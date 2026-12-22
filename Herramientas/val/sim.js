@@ -12,7 +12,8 @@ function toJS(v){ if(v.type==='structure'){const o={};for(const c of v.children|
   if(v.type==='array')return (v.children||[]).map(toJS); return v.value; }
 class V{ constructor(p,k){this.p=p;this.k=k}
   get x(){return this.p[this.k]} set x(v){this.p[this.k]=v; V.cambios=(V.cambios||0)+1}
-  getChild(n){ if(this.x===undefined||this.x===null||typeof this.x!=='object') this.x={}; if(this.x[n]===undefined)this.x[n]={}; return new V(this.x,n) }
+  getChild(n){ if(this.x===undefined||this.x===null||typeof this.x!=='object') this.x={}; if(this.x[n]===undefined)this.x[n]=0; return new V(this.x,n) }
+  // como el motor: una hija sin declarar nace siendo el numero 0 (su texto es "0", no vacio)
   getChildrenCount(){const x=this.x;return Array.isArray(x)?x.length:(x&&typeof x==='object'?Object.keys(x).length:0)}
   hasChild(n){return this.x!==null&&typeof this.x==='object'&&this.x[n]!==undefined}
   getAsNumber(){return Number(this.x)||0} getAsString(){return typeof this.x==='object'?'':String(this.x)}
@@ -70,7 +71,7 @@ function codeMarked(marca){ let r=null; const all=[...proj.layouts.map(l=>l.even
   (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode[0].includes(marca))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...all)); assert(r,marca); return r; }
 // Integridad del robot + Estadisticas del jugador (lsStats): el segundo bloque calcula la velocidad que antes salia del primero
 const SALSTA=()=>codeMarked('// Integridad del robot')+'\n'+codeMarked('// Estadisticas del jugador');
-const run=(code,sc)=>new Function('runtimeScene','"use strict";'+code)(sc); // estricto, como lo ejecuta GDevelop
+const run=(code,sc)=>assert(typeof code==='string','run sin bloque: ese indice no existe')||new Function('runtimeScene','"use strict";'+code)(sc); // estricto, como lo ejecuta GDevelop
 function codeHas(t){ let r=null; const all=[...proj.layouts.map(l=>l.events),...proj.externalEvents.map(e=>e.events)];
   (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode.join('\n').includes(t))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...all)); assert(r,t); return r; }
 const mkMapa=n=>{ const sc=mkScene(n); run(codeHas('[MAPA-INICIO]'),sc); return sc; };
@@ -1136,7 +1137,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
     ap(1); PA.getChild('Recarga').getChild('Recargando').setNumber(1); LM().entrada(sc); assert.equal(IN.getChild('Apuntar').getAsNumber(),0,'recargando no apunta'); PA.getChild('Recarga').getChild('Recargando').setNumber(0); ap(0); mv.setNumber(1); IN.getChild('CorrerSoltar').setNumber(0); for(const b of sc.getObjects('Bala').slice()) b.deleteFromScene(); vueltas(1); }
   // ---------- mira telescopica y raton (fase 137, ADR-074) ----------
   { const T=G('DatosGame').getChild('Armas').getChild('SKD9').getChild('Telescopica').toJSObject(), PC=G('DatosGame').getChild('Config').getChild('Punteria').toJSObject(), ap=v=>IN.getChild('Apuntar').setNumber(v), P=sc.lsPunteria, D=P.dib, vueltas=s=>{ for(let i=0;i<Math.ceil(s/0.016);i++) run(AR,sc); };
-    const cir=[], lin=[]; let co=''; D.drawCircle=(x,y,r)=>cir.push([x,y,r,co]); D.setOutlineColor=c=>{ co=c; }; D.drawLineV2=(...a)=>lin.push(co); const ve=()=>{ cir.length=lin.length=0; run(AR,sc); };
+    const cir=[], lin=[]; let co=''; D.drawCircle=(x,y,r)=>cir.push([x,y,r,co]); D.setOutlineColor=c=>{ co=esColor(c,'setOutlineColor'); }; D.drawLineV2=(...a)=>lin.push(co); const ve=()=>{ cir.length=lin.length=0; run(AR,sc); };
     assert.equal(D.layer,'Interfaz','la mira va en pantalla: el zoom y la oscuridad no la tocan'); IN.getChild('MenuX').setNumber(700); IN.getChild('MenuY').setNumber(300); const A0=stE.toJSObject(), id0=n0.getAsString();
     n0.setString('Rifle'); ap(1); vueltas(1); ve(); assert.equal(cir.length,0,'un rifle normal no lleva mira telescopica'); assert.deepEqual([...new Set(lin)],[PC.ColorFino],'la cruz sale con el color de los datos (drawLineV2 usa el del contorno)');
     n0.setString('SKD9'); const sk=Lib.nueva('Arma_SKD9',1); sk.Estado.Piezas={}; stE.fromJSObject(Lib.statsArma(sk)); ap(0); vueltas(1); ve(); assert.equal(cir.length,0,'sin apuntar no se pone'); const cad=P.grados; assert(cad>0);
@@ -1185,14 +1186,14 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const toc=[]; globalThis.gdjs={evtTools:{sound:altavoz(toc)}};
   const sc=mkScene('Mapa_Nivel1'); sc.hasLayer=()=>true; sc.game.lsInv=Lib; sc.lsExpedicion={}; const tx=sc.createObject('Texto_Vida');
   G('Expedicion').getChild('Robot').fromJSObject({Actual:-1,Estructural:0,Estados:{}}); run(SAL,sc); run(HUD,sc);
-  const D=sc.lsHudVida.dib, cols=[]; D.setFillColor=c=>cols.push(c); const HV=G('DatosGame').getChild('Config').getChild('HUDVida').toJSObject();
+  const D=sc.lsHudVida.dib, cols=[]; D.setFillColor=c=>cols.push(esColor(c,'setFillColor')); const HV=G('DatosGame').getChild('Config').getChild('HUDVida').toJSObject();
   run(HUD,sc); assert.equal(tx.text,'100/100','texto actual/maxima'); assert(cols.includes(HV.Colores[0].Color),'sano = verde');
   G('Expedicion').getChild('Robot').fromJSObject({Actual:20,Estructural:30,Estados:{SangradoLeve:{Pilas:2,Resto:5,Tick:1}}}); run(SAL,sc); cols.length=0; run(HUD,sc);
   assert(cols.includes('255;255;255'),'destello al golpe'); assert(cols.includes(HV.Perdida),'zona gris = maxima perdida'); assert.equal(tx.text,'20/70   FUGA x2','estados en el texto');
   T0+=HV.Destello*1000+10; cols.length=0; run(HUD,sc); assert(cols.includes(HV.Colores[1].Color),'20 de 70 = amarillo');
   tx.setOpacity(0); const r0=D.rects; run(HUD,sc); assert.equal(D.rects,r0,'sin HUD no hay barra'); tx.setOpacity(255);
   { const EN=codeMarked('// Barra de energia en el HUD'), c=G('DatosGame').getChild('Config').getChild('HUDEnergia').toJSObject(), sp=sc.getObjects('Player')[0].vars.get('Sprint'), sound=[], pon=v=>sp.getChild('StaminaActual').setNumber(v); sc.game.lsSonido={tocar:(s,n)=>sound.push(n)};
-    run(EN,sc); const B=sc.lsHudEnergia.dib, col=[]; let ops=[]; B.setFillColor=x=>col.push(x); B.setFillOpacity=o=>ops.push(o); for(let i=0;i<120;i++){ T0+=16; run(EN,sc); } ops=[]; col.length=0; run(EN,sc); assert(col.includes(c.Color)&&Math.abs(Math.max(...ops)-255*c.Reposo)<3,'llena: atenuada'); assert(Math.abs(ops[1]-255*c.Reposo)<3);
+    run(EN,sc); const B=sc.lsHudEnergia.dib, col=[]; let ops=[]; B.setFillColor=x=>col.push(esColor(x,'setFillColor')); B.setFillOpacity=o=>ops.push(o); for(let i=0;i<120;i++){ T0+=16; run(EN,sc); } ops=[]; col.length=0; run(EN,sc); assert(col.includes(c.Color)&&Math.abs(Math.max(...ops)-255*c.Reposo)<3,'llena: atenuada'); assert(Math.abs(ops[1]-255*c.Reposo)<3);
     pon(60); T0+=16; col.length=0; run(EN,sc); assert(sc.lsHudEnergia.sigue>0.6,'lo gastado baja despues'); assert(col.includes(c.Gasto)); pon(20); T0+=16; col.length=0; run(EN,sc); assert(col.includes(c.ColorBajo),'poca energia'); assert.deepEqual(sound,[]);
     pon(0); sp.getChild('Agotado').setNumber(1); for(let i=0;i<5;i++){ T0+=16; col.length=0; run(EN,sc); } assert.deepEqual(sound,['EnergiaAgotada'],'avisa una vez'); assert(col.includes(c.ColorAgotado)); sp.getChild('Agotado').setNumber(0); pon(100); for(let i=0;i<200;i++){ T0+=16; run(EN,sc); } assert.equal(sc.lsHudEnergia.sigue,1);
     tx.setOpacity(0); col.length=0; run(EN,sc); assert.equal(col.length,0,'se oculta con el HUD'); tx.setOpacity(255); delete sc.game.lsSonido; }
@@ -2181,7 +2182,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   { const d=PF.toJSObject(), e=Lib.nueva('Chatarra',1); e.Estado.Comprado=1; d.Planos={Plano_Silenciador:1,NoExiste:1,Chatarra:1}; d.Mochila=[e]; const S=G('Partida').getChild('Sistema'); G('Partida').getChild('Carga').fromJSObject(d); S.getChild('Aplicable').setNumber(1); S.getChild('VersionLeida').setNumber(3); run(codeMarked('// Aplica Partida.Carga'),hub); assert.deepEqual(PF.getChild('Planos').toJSObject(),{Plano_Silenciador:1}); assert(Lib.comprado(M.toJSObject()[0]),'la marca de comprado se guarda'); }
   assert.deepEqual(Lib.perfilDefecto().Planos,{}); snap.forEach(([n,v])=>G(n).fromJSObject(v)); }
 // fase 151: salidas por datos (corriente, tiempo, pago, ruido con oleadas) y selector comun
-{ const snap=['Expedicion','Perfil','Interaccion'].map(n=>[n,G(n).toJSObject()]), D=G('DatosGame').toJSObject(), sc=mkMapa('Mapa_Nivel0'), g=sc.getGame(), SAL=codeMarked('// Salidas de la expedicion'), E=G('Expedicion'); g.lsInv=Lib; g.lsSonido={tocar(){}}; run(codeOf('Sis_Base',0),sc); run(codeOf('Sis_Base',1),sc); sc.lsMapaEstado=true; sc.lsExpedicion=true;
+{ const snap=['Expedicion','Perfil','Interaccion'].map(n=>[n,G(n).toJSObject()]), D=G('DatosGame').toJSObject(), sc=mkMapa('Mapa_Nivel0'), g=sc.getGame(), SAL=codeMarked('// Salidas de la expedicion'), E=G('Expedicion'); g.lsInv=Lib; g.lsSonido={tocar(){}}; run(codeOf('Sis_Base',0),sc);  sc.lsMapaEstado=true; sc.lsExpedicion=true;
   E.getChild('Estado').setString('EnCurso'); E.getChild('Tiempo').setNumber(0); E.getChild('Mapas').fromJSObject({}); E.getChild('Mochila').fromJSObject([]); E.getChild('MapaActual').setString('Nivel0'); sc.getObjects('PuntoExtraccion').slice().forEach(o=>o.deleteFromScene());
   const pl=sc.getObjects('Player')[0]; pl.setPosition(500,500); const mk=(n,t,x)=>{ const o=sc.createObject('PuntoExtraccion'); o.setPosition(x,500); o.vars.get('Nombre').setString(n); o.vars.get('Tipo').setString(t); o.vars.get('Tiempo').setNumber(5); return o; };
   const ruidos=[], grupos=[]; g.lsIA={ruido:(s,x,y,n,a,hx,hy)=>ruidos.push([x,y,a,hx,hy])}; g.lsEnemigos={grupo:(s,e,x,y,id)=>grupos.push([e,x,y,id]),despejado:()=>true}; g.lsMapa={estado:()=>E.getChild('Mapas').getChild('Nivel0')};
@@ -2210,7 +2211,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 { const c=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Sonido').toJSObject(), I=G('DatosGame').getChild('Items').toJSObject(), de=f=>Object.keys(I).find(k=>!I[k].Sonido&&f(I[k].Rareza));
   assert.equal(Lib.suena(de(r=>r<c.DesdeRareza)),c.Normal); assert.equal(Lib.suena(de(r=>r<c.DesdeRareza),true),''); assert.equal(Lib.suena(de(r=>r>=c.DesdeRareza),true),c.Raro); }
 // fase 152: puertas con llave (selector, se gasta, queda abierta, los robots no la abren)
-{ const snap=['Expedicion','Interaccion'].map(n=>[n,G(n).toJSObject()]), sc=mkMapa('Mapa_Nivel0'), g=sc.getGame(), E=G('Expedicion'), son=[]; g.lsInv=Lib; g.lsSonido={tocar:(s,n)=>son.push(n),pide:n=>son.push(n)}; run(codeOf('Sis_Base',0),sc); run(codeOf('Sis_Base',1),sc); run(codeMarked('// Sis_Enemigos: libreria'),sc); run(codeMarked('// Navegacion de enemigos'),sc); sc.lsExpedicion={};
+{ const snap=['Expedicion','Interaccion'].map(n=>[n,G(n).toJSObject()]), sc=mkMapa('Mapa_Nivel0'), g=sc.getGame(), E=G('Expedicion'), son=[]; g.lsInv=Lib; g.lsSonido={tocar:(s,n)=>son.push(n),pide:n=>son.push(n)}; run(codeOf('Sis_Base',0),sc);  run(codeMarked('// Sis_Enemigos: libreria'),sc); run(codeMarked('// Navegacion de enemigos'),sc); sc.lsExpedicion={};
   E.getChild('Estado').setString('EnCurso'); E.getChild('Mapas').fromJSObject({}); E.getChild('Mochila').fromJSObject([]); E.getChild('MapaActual').setString('Nivel0'); g.lsMapa={estado:()=>E.getChild('Mapas').getChild('Nivel0'),log(){}}; const pl=sc.getObjects('Player')[0]; pl.separateFromObjects=()=>{}; pl.setPosition(600,410);
   const o=sc.createObject('Puerta'); o.setAnimationName('Candado_H'); o.getBehavior=()=>({setImpassable(b){this.i=b},setCost(){}}); o.setPosition(600,384); o.vars.get('Id').setString('K'); o.vars.get('Llave').setString('LlaveArchivo'); const PUE=codeMarked('// Puertas (Sis_Puertas'); run(PUE,sc);
   const LP=g.lsPuertas, q=LP.lista(sc)[0], I=()=>sc.lsFuentes.Puerta.info(o); assert(q&&q.tapa); assert.equal(LP.llave(q),'LlaveArchivo'); assert(I().no&&/Llave del archivo/.test(I().accion)); I().usar(); assert(!q.abierta); assert.deepEqual(son,['Denegado']); LP.golpear(sc,q,999); assert(!q.rota,'no se rompe');
