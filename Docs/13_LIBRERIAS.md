@@ -13,6 +13,7 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 | `lsRobot` | Sis_Jugador | 9 | integridad, modificadores de piezas/complementos, chaleco | `cfg mod modulos filasEquipo maxima armadura estado sirve resumen comparar stats` (`stats` = capa Equipo de `lsStats`) | lee `Expedicion`/`Perfil.Equipo`; no escribe integridad (eso es salud.js / supervivencia.js) |
 | `lsStats` | Sis_Jugador (2.º bloque del grupo Integridad, tras `lsRobot`) | 4 | atributos del jugador por capas (ADR-030): `(Base + ΣSuma) × ΠMult` | `base capas valor todos resumen carga`; `proveedores[]` | escribe solo espejos en `Player.Movimiento/Sprint` (cada fotograma); lee `Config.Jugador.Base` |
 | `lsCamara` | Sis_Camara | 1 | única dueña de la cámara del mundo y de las capas que la acompañan (fase 115, ADR-049) | `foco estado instancia dt destino paso` | cámara; `scene.lsCam` (no se guarda) |
+| `lsNivel` | Sis_Nivel (solo mapas) | 1 | niveles por tiles (fase 126, ADR-058, `Docs/26`): muros 3D y luces desde los tilemaps, zonas de botín | `muros(tiles) zona(scene, x, y) tabla(scene, obj, tipo, normal) paso(scene)` | crea `Muro3D` y `LuzNivel`; lee `Mapa.Tema`; `scene.lsNivelEstado` |
 | `lsCine` | Sis_Cinematicas | 1 | gestor de cinemáticas por datos (fase 115, ADR-050) | `jugar terminar activa entrada paso` (`entrada` la llama Sis_Input) | `Input.*` mientras dura, `Temporal.Cinematica`, `Expedicion.Cinematicas`; `scene.lsCineE` |
 | `lsArmas` | Sis_Armas | 4 | sostener, apuntar y disparar un arma, y el choque de todas las balas (`balas`, fase 107), para el jugador y cualquier enemigo (fase 103, ADR-040) | `cfg crear sostener disparar balas barraRecarga jugador disparoJugador delJugador` | objetos `Arma`, `Bala`, `Effect_Arma`; en el jugador, su cargador |
 | `lsEnemigos` | Sis_Enemigos | 12 | preparar enemigos desde `DatosGame.Enemigos`; daño centralizado; línea sin muros (fase 94) | `nombres preparar danar despejado botin` | variables de la instancia |
@@ -24,7 +25,7 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 | `lsComercio` | Sis_Comercio | 13 | créditos, precios, stock de vendedores | `creditos puedePagar pagar cobrar precioVenta costeTexto materiales stock vendedor mesa receta recetas fabricar filasMesa` | `Perfil.Creditos`, alijo/mochila (costes), `DatosGame.Recetas`, `DatosGame.Mesas` (v4: fabricar en mesas; el stock ya no lleva recetas; v6: `filasMesa` con `Mesas.<Id>.Categorias` da filas con `cat`/`catNombre`/`catBloq`); v7: `reparables` incluye todo el equipo con `DurabilidadMax`, armas incluidas); v8: servicio médico `salud opcionMedico curar filasMedico`); v9: diálogo de NPC `filasNPC opcionNPC fichaNPC`; v11: `filasKit`, `pedido` lo abre Sis_Comercio) |
 
 ## Orden de arranque (mapas: `Escena_Mapa`)
-Sis_Input → **Sis_Sonido** (`lsSonido`) → **Sis_Objetos** (`lsInv`, `lsFx`, `lsProgreso`, `lsMisiones`) → [MAPA-INICIO] → **Sis_Expedicion** (`lsMapa`) → Sis_Contenedores → Sis_Inventario → **Sis_Jugador** (`lsRobot`) → **Sis_Camara** (`lsCamara`) → **Sis_Cinematicas** (`lsCine`) → Sis_EstadosGame → Sis_Escena_Transicion → Sis_UI_HUD (`runtimeScene.lsInteraccion`) → Sis_Jugador_Mapa → Sis_Armas → **Sis_Enemigos** (`lsIA`, que en el primer fotograma espera a `lsEnemigos`) → Sis_Mundo_Comun → Sis_Guardado → debug.
+Sis_Input → **Sis_Sonido** (`lsSonido`) → **Sis_Objetos** (`lsInv`, `lsFx`, `lsProgreso`, `lsMisiones`) → [MAPA-INICIO] → **Sis_Nivel** (`lsNivel`) → **Sis_Expedicion** (`lsMapa`) → Sis_Contenedores → Sis_Inventario → **Sis_Jugador** (`lsRobot`) → **Sis_Camara** (`lsCamara`) → **Sis_Cinematicas** (`lsCine`) → Sis_EstadosGame → Sis_Escena_Transicion → Sis_UI_HUD (`runtimeScene.lsInteraccion`) → Sis_Jugador_Mapa → Sis_Armas → **Sis_Enemigos** (`lsIA`, que en el primer fotograma espera a `lsEnemigos`) → Sis_Mundo_Comun → Sis_Guardado → debug.
 Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsComercio`).
 
 **Regla:** un bloque que corre antes que el creador de una librería (o en una escena sin ella) debe protegerse (`const L = game.lsInv; if (!L) return;` o `E ? … : …`). En el primer fotograma esos bloques no hacen nada; desde el segundo todo existe. El validador falla si falta la guarda.
@@ -60,7 +61,7 @@ Fase 65 (saqueo): `lsInv` v18 `tiempoRecogida(id)`; estado del selector en `runt
 Fase 83 (trato): `lsComercio` v12 `tratoCuenta(id, compra, venta)` (cobras/pagas) y `trato(id, compra, venta)` atómico (copia de créditos/alijo/mochila y la restaura si algo no cabe) + `tratoDevolver(lista)` (mochila → alijo → `Perfil.Excedente`). Fase 84: `lsAnim` v2 `enemigo(escena, objeto, nombre)` + `CODIGOS`.
 Fase 89: `lsInv` v24 `ordenar(lista, grid)` (lista nueva o null); `lsRobot` v7 `comparar` con armas y mochilas.
 
-Fase 88: `lsExpediciones` v4 (`filasResumen` con la línea de fragmentos de orbe).
+Fase 88: `lsExpediciones` v4 (`filasResumen` con la línea de fragmentos de orbe). Fase 127: v5 (la ficha dice las zonas de botín).
 
 Fase 86 (tienda): `lsComercio` v13 `catDe(itemId)`, `categorias(id)` ([{cat, n}], pestañas) y `stock(id, cat)` (solo esa categoría).
 

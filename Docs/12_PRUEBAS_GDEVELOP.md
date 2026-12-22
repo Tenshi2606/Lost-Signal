@@ -20,6 +20,21 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fases 126 a 128: niveles 3D, zonas de botín y HUD (`Docs/26`) — sin probar
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Tele del Santuario → Nivel 0. | Pasillos amarillos con muros en 3D que se inclinan al andar; el jugador nunca queda tapado. Consola sin errores. |
+| 2 | Andar un minuto por el Nivel 0 mirando suelo y muros. | Nada parpadea ni se ve blanquecino. Si pasa, poner `DatosGame.Temas.Amarillo.Ambiente` vacío y decir si se arregla. |
+| 3 | Mirar los FPS (depurador) en el Nivel 0 y el 1. | Cerca de 60. |
+| 4 | Pegarse a los muros, disparar contra ellos y dejar que te persigan. | Chocan jugador, balas y enemigos justo donde está el muro. |
+| 5 | Entrar en la Enfermería (suelo verde) y abrir sus cajas; igual en Oficinas (suelo azul). | Sale el nombre de la zona y el botín es de ese tipo. |
+| 6 | Portal de luz roja → Nivel 1, y volver. | Cambia al nivel de hormigón; al volver, cajas y enemigos siguen como estaban. |
+| 7 | Extraer por una luz verde en cada nivel. | Extrae y sale el resumen. |
+| 8 | Gasolinera: pasar por debajo de los tejados o paredes que se aclaran. | Se aclaran de golpe, sin parpadeo. |
+| 9 | HUD: recibir daño, correr, disparar hasta dejar pocas balas, cambiar de arma. | Todo legible; el número va dentro de la barra; las balas se ponen rojas al 25 %. |
+| 10 | HUD en el Santuario y con el menú de pausa. | En el Santuario no sale el arma ni el ruido; en pausa se oculta todo. |
+
 ## Fases 121 a 125: sonido, tele, estamina y recarga (`Docs/25`) — sin probar
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|

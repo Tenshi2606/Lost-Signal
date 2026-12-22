@@ -6,6 +6,8 @@ Trabajan sobre el JSON con GDevelop CERRADO (o recarga el proyecto despues). Esc
 |---|---|
 | Enemigo nuevo (variante) | `python nuevo_enemigo.py ../Lost_Signal_Extraction.json salida.json Nombre Skorn '{"Stats":{"Vida":40},"Config":{"Color":"255;200;0","Escala":1.1}}'` |
 | Mapa nuevo | copia `mina.py`, cambia ID/ESCENA/NOMBRE y los datos, luego `python nuevo_mapa.py ../Lost_Signal_Extraction.json salida.json mi_mapa.py`. Un mapa que ya existe NO se rehace (ADR-021): se edita en GDevelop. `--rehacer` lo fuerza y pierde los retoques a mano |
+| Nivel backrooms nuevo (`Docs/26`) | copia `niveles/nivel0.py`, cambia sus datos y `python nuevo_mapa.py ../Lost_Signal_Extraction.json salida.json niveles/mi_nivel.py Mapa_Gasolinera` |
+| Tema nuevo (tiles y muros 3D) | `python nuevo_tema.py ../Lost_Signal_Extraction.json ../salida.json Nombre '{"Suelo":[120,60,50],"Muro":[160,80,70],"Zona1":[60,60,90],"Zona2":[90,90,60]}'` (necesita Pillow; las imagenes van a `assets/mundo/` junto a la salida) |
 | Vista previa de un mapa | `python mina.py ../assets/mundo/Tilemap.png ../assets/mundo/Tilemaps.png vista.png` (necesita Pillow) |
 | Robot enemigo nuevo | `python nuevo_enemigo.py ../Lost_Signal_Extraction.json salida.json Nombre RobotGuardia '{"Equipo":{"Arma1":"Arma_Rifle"},"IA":{"Tactica":{"Agresividad":0.8}}}'` |
 | Comprobar mapas | `python val/mapa.py salida.json` |

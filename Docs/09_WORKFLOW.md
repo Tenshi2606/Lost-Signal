@@ -9,7 +9,7 @@ Auditoría vigente: `11_AUDITORIA_FASE0.md` (13-dic-2026, mismo hash que la fila
 | Archivo | SHA-256 | Fecha auditoría |
 |---|---|---|
 | `Lost_Signal.json` | `1532fc2ace466bf20ca75c65d89ca5095b1fe4a78398cc6f5151808a3b0670a1` | 11-dic-2026 (Fase 0) |
-| `Lost_Signal_Extraction.json` | `5b1865c5a1c1710d36f7c874565baf8e71717c3c81818caf4e280dd8a6203e68` | 22-dic-2026 (fases 121-125: lsSonido v3, transición de tele, estamina, recarga, limpieza y carpetas de assets) |
+| `Lost_Signal_Extraction.json` | `c647d2cde122d956146e6fed278fbcb3a5a5f0b29712f2f5c315cc64a9574399` | 22-dic-2026 (fases 126-128: lsNivel, temas, muros 3D y luz, Nivel 0 y 1, zonas de botín, HUD en bloques) |
 
 Si el hash actual coincide, `Docs/01`–`Docs/03` describen el proyecto real. Si no coincide, audita **solo** lo que cambió (comparar con la copia en `Backups/` o con git) y actualiza la fila.
 

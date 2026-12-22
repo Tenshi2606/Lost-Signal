@@ -10,6 +10,7 @@
 - ☑ Fases 101-102: huella por máscara (bug de `getAABB`), muros con tiles completos, efectos de enemigos por datos. El paso está confirmado; faltan los efectos.
 - ☑ **Fase 103** (ADR-040): `lsArmas` y equipo comunes a jugador y enemigos; `RobotGuardia`, `RobotAsalto`, `RobotEscopeta` (provisionales). **Fase 104**: `Prueba_IA` rediseñada, 16 salas + laboratorio. **Fase 105**: limpieza y orden de Sis_Jugador, Sis_Jugador_Mapa y Sis_Armas. Falta probar en GDevelop (`Docs/12`).
 - ☑ Márgenes exactos (elegido por el usuario; `lsNav` v2, `Docs/21` §3). ☑ Robots armados (`Docs/21` §7). ☐ Balance de los robots con partidas reales; sprite propio.
+- ☑ **Fases 126-128** (`Docs/26`, ADR-058 a 061): temas de 32 tiles, muros 3D desde los tiles, luz por tema, Nivel 0 y Nivel 1, zonas de botín y HUD en bloques. Falta probar en GDevelop (`Docs/12`). ☐ Arte definitivo de los temas (hoy provisional). ☐ Más niveles.
 - ☑ **Fases 121-125** (`Docs/25`, ADR-055 a 057): gestor de sonido, efecto de tele por datos, estamina, recarga en el jugador, limpieza y carpetas de `assets/`. Falta probar en GDevelop (`Docs/12`). ☐ Sonidos y música definitivos (hoy provisionales).
 - ☑ **Fase 120**: el menú parpadeaba y la ficha de comparar cortaba el juego (visto por el usuario en GDevelop). Corregido; falta que lo confirme.
 - ☑ **Fases 116-119** (`Docs/24`, ADR-051 a 054): jugador creado por código, almacén General para todo, ficha de comparar, menús y opciones por datos. Falta probar en GDevelop (`Docs/12`). ☐ Música; ☐ sprites de los objetos sin icono.

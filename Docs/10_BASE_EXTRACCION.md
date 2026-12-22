@@ -585,3 +585,8 @@ Externos nuevos en `3 Gameplay comun`: `Sis_Camara` y `Sis_Cinematicas`, enlazad
 
 ## Fases 121 a 125: sonido, tele, estamina, recarga y limpieza (`Docs/25`, ADR-055 a 057)
 Todo por `lsSonido` y `DatosGame.Transiciones`; HUD de estamina y recarga nuevos; `assets/` por tipo. Los guiones `Herramientas/fases/*` y `santuario.py` que se citan más arriba están en el historial de git. Sin probar en GDevelop.
+
+## Fases 126 a 128: niveles 3D por tiles, zonas de botín y HUD (`Docs/26`, ADR-058 a 061)
+- Nuevo externo `Sis_Nivel` (carpeta 3 Gameplay comun), enlazado en `Escena_Mapa`. Objetos `Muro3D` y `LuzNivel`. Escenas `Mapa_Nivel0` y `Mapa_Nivel1`.
+- Datos nuevos: `DatosGame.Temas`, `ZonasBotin`, `Config.HUD`, `Mapas.<Id>.Tema`, `Mapas.<Id>.Ficha.ZonasBotin`; variable `Botin` en `ZonaTrigger`.
+- Retirado: objeto `PanelArma` y su imagen, grupo «Ocultar Huds» del Santuario y los tweens de opacidad de los tilemaps.

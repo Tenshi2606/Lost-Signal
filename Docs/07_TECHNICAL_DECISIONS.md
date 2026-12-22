@@ -365,3 +365,23 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 ## ADR-057 — Estamina dibujada por código, recarga en el jugador y limpieza (pedida por el usuario, 22-dic-2026)
 - **Decisión:** la barra de estamina se dibuja como la de integridad y se retira la extensión que solo usaba ella. La recarga la enseña `lsArmas.sostener` con el arma y una barra sobre la cabeza. Los guiones de fases ya aplicados salen del repositorio (historial de git) y los recursos se ordenan por tipo.
 - **Estado:** implementada (fases 123-125). Sin probar en GDevelop.
+
+## ADR-058 — Un nivel se dibuja con tiles y sus muros 3D se levantan solos: `lsNivel` (pedida por el usuario, 22-dic-2026)
+- **Contexto:** el usuario quiere mapas estilo backrooms en 3D, hechos con tiles, sin parpadeos al dar transparencia. Un tween de opacidad en un tilemap lo reconstruye entero en cada fotograma.
+- **Decisión:** 32 tiles por tema en un orden fijo; al empezar, `lsNivel` convierte los tiles de `Colisiones` en cubos `Muro3D` según `DatosGame.Temas`. La colisión y el pathfinding siguen siendo los del tilemap. Los tweens de opacidad de tilemaps se cambian por un cambio único.
+- **Descartado:** colocar cubos a mano en el editor (dos dibujos que mantener) y un juego entero en 3D (habría que rehacer movimiento, balas e IA).
+- **Estado:** implementada (fase 126). Sin probar en GDevelop.
+
+## ADR-059 — Luz 2D solo en los niveles con tema (pedida por el usuario, 22-dic-2026)
+- **Contexto:** la fase 43 quitó la capa `Lighting` porque los tilemaps parpadeaban. Con un objeto 3D en el proyecto el motor dibuja capa por capa.
+- **Decisión:** `Lighting` vuelve solo en los niveles con `Tema`, creada por datos y con un interruptor (`Temas.<T>.Ambiente` = ""). Gasolinera, Mina y Santuario siguen sin luz.
+- **Descartado:** luces 3D (no iluminan lo 2D: suelo y robots se quedarían igual).
+- **Estado:** implementada (fase 126). Sin medir ni probar en GDevelop.
+
+## ADR-060 — Niveles laberínticos por semilla y zonas de botín (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `backrooms.py` genera el plano desde unos pocos datos y `nuevo_mapa.py` lo da de alta entero. Es un punto de partida que luego se edita en GDevelop (ADR-021), no un mapa distinto en cada partida. El botín por zona es una variable de `ZonaTrigger` y una tabla en `DatosGame.ZonasBotin`.
+- **Estado:** implementada (fase 127). Sin probar en GDevelop.
+
+## ADR-061 — HUD en bloques y por datos (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `DatosGame.Config.HUD` lleva fondos, etiquetas y el arma; se retira el dibujo `PanelArma`. Las barras existentes solo cambian de sitio.
+- **Estado:** implementada (fase 128). Sin probar en GDevelop.

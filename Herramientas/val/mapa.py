@@ -31,6 +31,11 @@ def caja(n):  # (izquierda, arriba, derecha, abajo) desde el origen: fotograma e
     s = OBJ[n]["animations"][0]["directions"][0]["sprites"][0]; o = s["originPoint"]
     with open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), REC[s["image"]]), "rb") as f: w, h = struct.unpack(">II", f.read(24)[16:])
     return o["x"], o["y"], w - o["x"], h - o["y"]
+def centro(i):  # centro real de una instancia: su punto de origen no siempre es la esquina
+    n = i["name"]
+    if n not in OBJ or not OBJ[n].get("animations"): return i["x"] + 16, i["y"] + 16
+    a, b, c, d = caja(n); kx = i["width"] / (a + c) if i.get("customSize") else 1; ky = i["height"] / (b + d) if i.get("customSize") else 1
+    return i["x"] + (c - a) / 2 * kx, i["y"] + (d - b) / 2 * ky
 def aislados(m, cx, cy, rows, ts, con_hit, inicios):
     """Enemigos [(nombre, x, y, escala)] sin camino hasta el jugador, por la rejilla del Pathfinding ajustada como en lsNav.huella."""
     pl = next(i for i in m["instances"] if i["name"] == "PuntoAparicion"); H, W = len(rows), len(rows[0]); regiones, fuera = {}, []
@@ -83,11 +88,10 @@ for m in escenas:
     for i in m["instances"]:
         if i["name"] not in COSAS: continue
         cuenta[i["name"]] = cuenta.get(i["name"], 0) + 1
-        w = i["width"] if i.get("customSize") else 32; h = i["height"] if i.get("customSize") else 32
-        r = libre(i["x"] + w / 2, i["y"] + h / 2)
+        r = libre(*centro(i))
         if r: mal(i["name"], (round(i["x"]), round(i["y"])), r)
     aps = [i for i in m["instances"] if i["name"] == "PuntoAparicion"]; pj = aps[0] if aps else None
-    cajas = [(i["x"] - 4, i["y"] - 4, i["x"] + 36, i["y"] + 36) for i in m["instances"] if i["name"] == "Contenedor"]
+    cajas = [(x - 20, y - 20, x + 20, y + 20) for x, y in (centro(i) for i in m["instances"] if i["name"] == "Contenedor")]
     ocupado = lambda x, y: libre(x, y) or next(("encima de una caja" for a, b, c, d in cajas if a <= x <= c and b <= y <= d), "")
     if pj:
         t0 = (int(pj["x"] // ts), int(pj["y"] // ts)); vis, pila = {t0}, [t0]

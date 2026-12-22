@@ -225,6 +225,38 @@ def tabla(origen, n):
     usadas.add(n)
     if n and n not in TL: err(f"{origen}: TablaLoot '{n}' no esta en TablasLoot")
 for k, c in CONT.items(): tabla(f"Contenedores.{k}", c.get("TablaLoot"))
+# Niveles por tiles (ADR-058, lsNivel): imagenes y tiles de cada tema, tema de cada mapa y zonas de botin
+TEM, ZB = D.get("Temas", {}), D.get("ZonasBotin", {})
+for k, t in TEM.items():
+    if t.get("Tiles") not in recursos: err(f"Temas.{k}: Tiles '{t.get('Tiles')}' no es un recurso")
+    if not t.get("Muros"): err(f"Temas.{k}: sin Muros")
+    for q, lo, hi in (("Muros", 8, 15), ("Luces", 16, 31)):
+        for x in t.get(q) or []:
+            if not lo <= x.get("Tile", -1) <= hi: err(f"Temas.{k}.{q}: Tile {x.get('Tile')} fuera de {lo}-{hi}")
+            if q == "Muros" and not (x.get("Altura", 0) > 0 and all(x.get(c) in recursos for c in ("Cara", "Lado", "Techo"))): err(f"Temas.{k}.Muros, tile {x.get('Tile')}: Altura > 0 y Cara, Lado y Techo con el nombre de un recurso")
+            if q == "Luces" and not x.get("Radio", 0) > 0: err(f"Temas.{k}.Luces, tile {x.get('Tile')}: Radio > 0")
+for k, z in ZB.items():
+    if not D["Textos"].get("ZonasBotin", {}).get(k): err(f"Textos.ZonasBotin.{k}: falta")
+    for c, n in (z.get("Tablas") or {}).items():
+        tabla(f"ZonasBotin.{k}", n)
+        if c not in CONT: err(f"ZonasBotin.{k}: '{c}' no es un tipo de Contenedores")
+for k, m in D["Mapas"].items():
+    if not m.get("Tema"): continue
+    if m["Tema"] not in TEM: err(f"Mapas.{k}: Tema '{m['Tema']}' no esta en Temas"); continue
+    l = next((x for x in p["layouts"] if x["name"] == m.get("Escena")), None)
+    if l and TEM[m["Tema"]].get("Ambiente") and [x["name"] for x in l["layers"]][1:2] != ["Lighting"]: err(f"{l['name']}: su tema tiene luz y le falta la capa Lighting justo encima de la capa base")
+    for o in l["objects"] if l else []:
+        if o["type"] == "TileMap::SimpleTileMap" and o["content"]["atlasImage"] != TEM[m["Tema"]].get("Tiles"): err(f"{l['name']}: {o['name']} no usa la imagen de su tema")
+for l in p["layouts"]:
+    for i in l["instances"]:
+        for v in i.get("initialVariables", []) if i["name"] == "ZonaTrigger" else []:
+            if v["name"] == "Botin" and v.get("value") and v["value"] not in ZB: err(f"{l['name']}: ZonaTrigger con Botin '{v['value']}' que no esta en ZonasBotin")
+# HUD (Config.HUD): textos y bloques dentro de la pantalla
+_H = D["Config"].get("HUD", {})
+for e in _H.get("Etiquetas", []):
+    if not D["Textos"]["HUD"].get(e.get("Clave")): err(f"Config.HUD.Etiquetas: falta Textos.HUD.{e.get('Clave')}")
+for q, b in [("Paneles", x) for x in _H.get("Paneles", [])] + [("Arma", _H.get("Arma", {}))]:
+    if not (0 <= b.get("X", -1) and 0 <= b.get("Y", -1) and b["X"] + b["Ancho"] <= 1280 and b["Y"] + b["Alto"] <= 720): err(f"Config.HUD.{q}: se sale de la pantalla")
 for k, e in EN.items():
     if k not in objetos: err(f"Enemigos.{k}: no existe el objeto {k}")
     for h, i in (e.get("Equipo") or {}).items():  # mismos huecos y objetos que el jugador

@@ -19,7 +19,7 @@ Instrucciones permanentes para cualquier sesión que trabaje en este proyecto. L
 Detalle real en `Docs/01_CURRENT_ARCHITECTURE.md`; objetivo en `Docs/05_TARGET_ARCHITECTURE.md`.
 
 - 1 archivo de proyecto: `Lost_Signal_Extraction.json`, versionado con git (rama de trabajo + PR por bloque).
-- 4 escenas: `Menu_Principal` (primera), `Santuario`, `Mapa_Gasolinera` y `Mapa_Mina` (los mapas solo enlazan `Escena_Mapa`).
+- 6 escenas: `Menu_Principal` (primera), `Santuario`, `Mapa_Gasolinera`, `Mapa_Mina`, `Mapa_Nivel0` y `Mapa_Nivel1` (los mapas solo enlazan `Escena_Mapa`).
 - Eventos externos `Sis_*` incluidos por `Link`; la lógica vive en ellos, no en las escenas.
 - Bloques JavaScript para algoritmos y librerías `ls*` (contratos y orden de arranque: `Docs/13_LIBRERIAS.md`).
 - 9 variables globales raíz: `DatosGame`, `Partida`, `Perfil`, `ConfigGame`, `Temporal`, `Input`, `Menus`, `Mapa`, `Interaccion`.
@@ -44,6 +44,9 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Botón táctil | `DatosGame.Config.Tactil.Botones.<Nombre>` (X, Y, R, Texto, Accion = `Input.<Accion>`) | controles_tactiles (Sis_Input) |
 | Texto de interfaz | `DatosGame.Textos.<Pantalla>.<Clave>` | todos |
 | Mapa | (ADR-021: los mapas existentes se editan en GDevelop; el generador solo crea nuevos y se niega a rehacer uno existente salvo `--rehacer`) `python Herramientas/nuevo_mapa.py` con un generador (copia de `Herramientas/mina.py`; ver `Herramientas/LEEME.md`), o a mano: duplicar la escena `Mapa_Mina` (sus eventos = solo `Enlace a Escena_Mapa` + lo propio, p. ej. su música), cambiar tiles e instancias + `DatosGame.Mapas.<Id>` con `Escena`. Cajas y enemigos con `Id` único. Comprobar con `val/mapa.py` | Escena_Mapa (carpeta "0 Escenas") |
+| Nivel backrooms con muros 3D (fases 126-127, ADR-058 a 060, `Docs/26`) | copiar `Herramientas/niveles/nivel0.py`, cambiar sus datos y pasarlo por `nuevo_mapa.py` (queda dado de alta entero); o dibujarlo a mano con los tiles del tema. Los muros 3D salen solos de `Colisiones` al empezar. Comprobar con `val/mapa.py` | `lsNivel` (Sis_Nivel) |
+| Tema (aspecto de un nivel: 32 tiles, muros, luz) | `python3 Herramientas/nuevo_tema.py`, o `DatosGame.Temas.<Id>` {Tiles, Ambiente ("" = sin luces), LuzJugador, Muros[{Tile 8-15, Altura, Cara, Lado, Techo, Color}], Luces[{Tile 16-31, Radio, Color}]} y `Mapas.<Id>.Tema`. Orden de los tiles: `Docs/26` §1. Comprobar con `val/datos.py` | `lsNivel` |
+| Zona con botín propio | `DatosGame.ZonasBotin.<Id>.Tablas {<Tipo de Contenedor>: <TablaLoot>}` + `Textos.ZonasBotin.<Id>` (es/en) + `ZonaTrigger` con `Botin` = Id. Tras ponerla, `indice_mapas.py` | `lsNivel.tabla`, Sis_Contenedores |
 | Sistema nuevo para todos los mapas | un externo nuevo + un enlace dentro de `Escena_Mapa` (en su orden) | todos los mapas |
 | Comportamiento de un enemigo (ADR-038, `Docs/20` §0) | `Enemigos.<X>.IA {Movimiento melee / rango / fijo (torreta), Perfil, Deteccion {…, Reaccion s, Busqueda px, Avisa px}, Patrulla {Radio, Espera, Velocidad}}`. Patrulla por puntos: objetos `PuntoPatrulla {Ruta, Orden}` en el mapa y `Colocacion.Ruta` en la instancia del enemigo. Reparto del trabajo: `Config.IA`. Estados propios (jefes) = entrada en `lsIA.PERFILES` + `Perfil` en `Jefes.<Id>` o `Enemigos.<X>.IA`. Depurar: `ConfigGame.Debug.IA` | `lsIA` (Sis_Enemigos) |
 | Enemigo de otro tamaño (fase 99, ADR-039, `Docs/21`) | Nada: `lsNav` saca por dónde cabe de su máscara de colisión × `Escala`. En el objeto, Pathfinding con celda 16, margen 0 y suavizado 0. `val/enemigos.py` dice por qué pasillos cabe. Usa una función interna de GDevelop: **al actualizar el editor, jugar con `ConfigGame.Debug.IA = 1`**: si la consola dice «MARGENES APROXIMADOS», mirar `Docs/21` §3 | `lsNav` (Sis_Enemigos) |
@@ -70,6 +73,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Transición (fase 122, ADR-056) | `DatosGame.Transiciones.<Nombre>` (Estilo barras/fundido/cortina/glitch/tele, Salida, Tapada, Entrada, Color, SonidoSalida/Mientras/Entrada, Ruido); se elige con la variable `Transicion` del Portal, `DatosGame.Mapas.<Id>.Transicion` o, por escena de destino, `ConfigGame.Transicion.PorDestino`. Sin cambiar de escena: `UI.Transiciones.Entrar`. Toda escena lleva arriba del todo la capa `Transicion` con el efecto `Estatica` | transiciones.js (Sis_Escena_Transicion) |
 | Sensación de un arma | `DatosGame.Armas.<X>.Feedback` (Sonido = nombre de `DatosGame.Sonidos`, Volumen, TonoMin/Max, Retroceso, Temblor, PausaImpacto); por defecto `Config.FeedbackArma`. Recarga (arma que baja y barra sobre la cabeza): `Config.FeedbackArma.Recarga` | `lsArmas` (Sis_Armas) |
 | Sonido, música o ambiente (fase 121, ADR-055, `Docs/25` §1) | `DatosGame.Sonidos.<Nombre>` {Recurso, Volumen, TonoMin/Max, Grupo (Interfaz / Juego / Ambiente / Musica), Bucle, Unico}. Desde eventos: añadir el nombre a la lista `Temporal.Sonido.Tocar` (o `.Parar`); desde JS: `lsSonido.tocar(scene, nombre, x, y)` / `parar`. Música y ambiente de cada escena: `Config.Sonido.Escenas.<Escena>`. Grupo nuevo = `Config.Sonido.Grupos.<G>` → variable de `ConfigGame.Audio` + su opción. Nunca `PlaySound`. Comprobar con `val/datos.py` | `lsSonido` (Sis_Sonido) |
+| Bloques del HUD, etiquetas y arma en la mano (fase 128, ADR-061) | `DatosGame.Config.HUD` {Fondo, Paneles[{X, Y, Ancho, Alto, Mapa}], Etiquetas[{Clave, X, Y, Tam}], Arma{X, Y, Ancho, Alto, Tactil, Bajo, Color, ColorBajo}}; cada barra tiene su bloque (filas de abajo) y el ruido, `Config.Ruido.Medidor` | Sis_UI_HUD |
 | Barra de vida del HUD | `DatosGame.Config.HUDVida` (posición, colores, zona gris, línea de armadura); texto en `Texto_Vida` | hud_vida.js (Sis_UI_HUD) |
 | Barra de estamina del HUD (fase 123) | `DatosGame.Config.HUDEnergia` (posición, segmentos, colores, `Bajo`, `Reposo`) | hud_energia.js (Sis_UI_HUD) |
 | Integridad / daño estructural | `DatosGame.Supervivencia` (IntegridadBase, IntegridadMinima, EstructuralMax, ProteccionMax, FactorMovTratando, DanoPorDefecto); estado en `Expedicion.Robot` durante la run y `Perfil.Robot {Actual (-1 = llena), Estructural}` en el Santuario (fase 63: extraer no cura; morir = `Supervivencia.TrasMuerte`) | salud.js (`game.lsRobot`), supervivencia.js, expedicion.js |
@@ -117,7 +121,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
 
 Reglas:
-- Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla; nunca `v`): `lsInv`, `lsSonido`, `lsProgreso`, `lsMisiones`, `lsMapa`, `lsRobot`, `lsArmas`, `lsFx`, `lsEnemigos`, `lsNav`, `lsIA`, `lsComercio`, `lsIdioma`, `lsMenu`, `lsOpciones`. Contratos y orden: `Docs/13_LIBRERIAS.md`. Nada de copiar lógica entre externos: se llama a la librería. Quien la use antes de su creador, con guarda.
+- Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla; nunca `v`): `lsInv`, `lsSonido`, `lsProgreso`, `lsMisiones`, `lsMapa`, `lsRobot`, `lsArmas`, `lsFx`, `lsEnemigos`, `lsNav`, `lsIA`, `lsComercio`, `lsIdioma`, `lsMenu`, `lsOpciones`, `lsNivel`. Contratos y orden: `Docs/13_LIBRERIAS.md`. Nada de copiar lógica entre externos: se llama a la librería. Quien la use antes de su creador, con guarda.
 - En JS, `getAABB()` es el fotograma entero: el cuerpo (máscara) sale de `getHitBoxes()` o `lsNav.cuerpo(obj)`.
 - Entrada solo por `Input.*` (Sis_Input). Ningún sistema lee teclas, ratón ni toques directamente; para apuntar se usa `Input.ApuntarX/ApuntarY` y en los menús `Input.Menu*`. Las teclas se pueden cambiar en Opciones: en pantalla se escribe `ConfigGame.Input.Etiqueta*`, nunca la letra.
 - Solo `lsNav` llama a `moveTo` (la IA pasa por `lsIA.ir`) del Pathfinding de un enemigo, y un enemigo solo ataca con `IA.Ataca = 1` (lo decide `lsIA`). Sin ruta se para: nunca se teletransporta.
@@ -200,7 +204,8 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 - Evitar `ForEach` sobre grupos grandes cada fotograma si una condición previa puede filtrar; hoy `Sis_Mapa` hace varios `ForEach Enemys` por frame.
 - Limitar `Create`/`Delete` por fotograma (balas, partículas, textos de daño). Considerar reutilización antes de añadir más efectos.
 - Pathfinding: recalcular destino con temporizador (patrón existente `ActualizarPath` > 0.6 s). Mantenerlo.
-- Sin iluminación desde la fase 43 (la capa `Lighting` hacía parpadear los tilemaps). No volver a añadir luces sin medir ni probar el parpadeo.
+- La capa `Lighting` se quitó en la fase 43 (parpadeaban los tilemaps) y solo ha vuelto en los niveles con `Tema` (fase 126, sin probar en el motor). No añadirla a otros mapas hasta que se confirme.
+- Nunca un tween de opacidad en un tilemap: cada cambio lo reconstruye entero. No borrar el objeto 3D `Muro3D`: además de los muros, hace que el motor dibuje capa por capa (`Docs/26` §2).
 - No serializar JSON (ToJSON / JSON.stringify) cada fotograma; solo en puntos estables (fin de expedición, salir del Santuario).
 
 ## 8b. Problemas conocidos (12-dic-2026), por prioridad
@@ -217,7 +222,7 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 11. Expedición multi-mapa (fase 29): los enemigos de zona también se guardan (Id `Zona<IDZona>_<n>`, `Vivos` con `Tipo`). Se conserva posición y vida; la IA vuelve a guardia. Colocados y jefes igual: `Muertos` (también si desaparecen sin pasar por Muriendo) y `Vivos` (posición y vida) vía `lsMapa.seguir`.
 12. Un arma con accesorios tirada al suelo suelta los accesorios aparte (el suelo solo guarda ItemId/Cantidad/Cargador). Vender un arma con accesorios los pierde: quitarlos antes.
 13. Jefe = mismo objeto que su enemigo base, más grande y teñido. Sin barra de vida propia en el HUD.
-10. Enemigos: el paso por huecos pequeños está confirmado en GDevelop (22-dic). El resto de las fases 97-125 (robots, balas, cobertura, efectos, sonido, restos de robots, muerte, entradas, cámara, cinemáticas, jugador creado, almacén, comparar, menús, tele, estamina, recarga) sigue sin probar en el motor: tablas en `Docs/12`.
+10. Enemigos: el paso por huecos pequeños está confirmado en GDevelop (22-dic). El resto de las fases 97-128 (robots, balas, cobertura, efectos, sonido, restos de robots, muerte, entradas, cámara, cinemáticas, jugador creado, almacén, comparar, menús, tele, estamina, recarga, niveles 3D, luz, zonas de botín, HUD) sigue sin probar en el motor: tablas en `Docs/12`.
 
 ## 9. Procedimiento para futuras sesiones
 
