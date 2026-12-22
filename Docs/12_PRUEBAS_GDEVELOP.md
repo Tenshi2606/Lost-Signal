@@ -611,7 +611,27 @@ Abrir la escena `Prueba_IA`, poner `ConfigGame.Debug.IA = 1` y `Debug.ConosEnemi
 | 12 | Salir por un portal y volver | Los vivos siguen en su sitio y en guardia |
 | 13 | Jefe en Gasolinera o Mina | Persigue y pega como antes, con sus fases |
 
+## Fases 103 a 105: robots armados, mapa de prueba y limpieza
+Escena `Prueba_IA` (sin arma, se recibe el equipo de prueba al empezar). Consola abierta.
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Moverse y apuntar con cada arma, también a la izquierda. | El arma se sostiene, gira, flota en reposo y retrocede como antes. |
+| 2 | Disparar la escopeta. | Todos los perdigones salen a la vez. |
+| 3 | Sala «Robot guardia»: mirarlo antes de que te vea y luego acercarse. | Patrulla con la pistola en la mano; al verte apunta girando suave y dispara. Nombre y barra encima, con línea de armadura. |
+| 4 | Salas «Robots de asalto» y «Robot de choque». | Ráfagas de 3 con el rifle; perdigones con la escopeta. Recargan al vaciar el cargador. |
+| 5 | Sala «Arsenal». | Cada robot usa un arma distinta (variable `Arma` de la instancia). |
+| 6 | Dispararles con y sin armadura. | Baja primero la línea de armadura; el daño absorbido es menor cuando se gasta. |
+| 7 | Matar un robot y abrir el cuerpo. | Mismo color; lleva su arma y sus piezas. |
+| 8 | Dejarse disparar detrás de un muro y en abierto. | Las balas chocan en muros; en abierto bajan la integridad y cortan recarga o cura. No hieren a otros enemigos. |
+| 9 | «Escuadra mixta» y «Gentío». | Nadie se amontona ni atraviesa muros. Mirar FPS. |
+| 10 | Recorrer las demás salas y el laboratorio. | Cada tipo hace lo que dice su rótulo; laboratorio 15/15. |
+| 11 | Morir en Gasolinera. | Pantalla de muerte con objetos y valor perdidos; vuelve al Santuario. |
+| 12 | Pausar y reanudar recargando y corriendo. | Nada se queda parado (se quitaron temporizadores viejos de la pausa). |
+
 ## Fases 101 y 102: paso de enemigos, tiles y efectos
+Confirmado por el usuario (22-dic): los enemigos ya pasan por huecos pequeños. El resto, sin confirmar.
+
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|
 | 1 | Previsualizar `Prueba_IA` y esperar 30 s. | 15/15 y «Margenes exactos». |
@@ -620,7 +640,7 @@ Abrir la escena `Prueba_IA`, poner `ConfigGame.Debug.IA = 1` y `Debug.ConosEnemi
 | 4 | Disparar y lanzar una granada a enemigos. | Partícula roja y sonido de golpe; la partícula desaparece. |
 
 ## Fases 99 y 100: navegación por tamaño real
-Escena `Prueba_IA`, previsualizar con la consola abierta. **La corrección no se da por cerrada hasta pasar esta tabla.**
+Escena `Prueba_IA`, previsualizar con la consola abierta. **El paso por huecos pequeños está confirmado por el usuario (22-dic).** Las salas 2 y 6 ahora se llaman por su rótulo.
 
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|

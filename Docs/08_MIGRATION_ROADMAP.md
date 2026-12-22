@@ -6,9 +6,10 @@
 
 ## P5 — IA de enemigos centralizada (22-dic-2026; `Docs/20` §0, ADR-038)
 - ☑ **F0–F5** en las fases 97 (`lsIA`, navegación, comportamientos, ataque, perfiles, `Debug.IA`) y 98 (escena `Prueba_IA`, `SkornTorreta`). **Sin probar en GDevelop** (`Docs/12`, tabla fases 97-98).
-- ◐ **Navegación por tamaño real** (fases 99-100, ADR-039, `Docs/21`): `lsNav`, `lsIA` v2, laboratorio de 15 salas en `Prueba_IA`, `Sis_Enemigos` en 11 grupos. **No está cerrada hasta pasarla en GDevelop** (`Docs/12`).
-- ☑ Fases 101-102: huella por máscara (bug de `getAABB`), muros con tiles completos, efectos de enemigos por datos. Falta probar en GDevelop.
-- ☑ Márgenes exactos (elegido por el usuario; `lsNav` v2, `Docs/21` §3). ☐ Robots armados (`Docs/21` §7).
+- ◐ **Navegación por tamaño real** (fases 99-100, ADR-039, `Docs/21`): `lsNav`, `lsIA` v2, laboratorio de 15 salas en `Prueba_IA`, `Sis_Enemigos` en 11 grupos. Paso por huecos pequeños **confirmado por el usuario en GDevelop** (22-dic); el resto de la tabla de `Docs/12`, no.
+- ☑ Fases 101-102: huella por máscara (bug de `getAABB`), muros con tiles completos, efectos de enemigos por datos. El paso está confirmado; faltan los efectos.
+- ☑ **Fase 103** (ADR-040): `lsArmas` y equipo comunes a jugador y enemigos; `RobotGuardia`, `RobotAsalto`, `RobotEscopeta` (provisionales). **Fase 104**: `Prueba_IA` rediseñada, 16 salas + laboratorio. **Fase 105**: limpieza y orden de Sis_Jugador, Sis_Jugador_Mapa y Sis_Armas. Falta probar en GDevelop (`Docs/12`).
+- ☑ Márgenes exactos (elegido por el usuario; `lsNav` v2, `Docs/21` §3). ☑ Robots armados (`Docs/21` §7). ☐ Balance de los robots (sobre todo `Arma.Soltar`) antes de ponerlos en mapas reales; sprite propio.
 - ☐ Medir en el motor con `Debug.IA` y ajustar balance (`Reaccion`, `Busqueda`, `Avisa`) en una sesión aparte.
 - ☐ IA propia de jefes: solo está el hueco (`lsIA.PERFILES`).
 

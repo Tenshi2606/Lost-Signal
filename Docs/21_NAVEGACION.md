@@ -59,20 +59,18 @@ Descartado: redibujar los fotogramas (arte por cada enemigo) y un A\* propio (du
 | Sin cupo en el fotograma | Lo pide en el siguiente |
 
 ## 5. Laboratorio (`Prueba_IA`)
-Previsualizar la escena: 15 salas (debajo de la zona antigua) se prueban solas. Resultado encima de cada sala y tabla en la consola: ruta, llegan, muro (px que lo aparta de su ruta), caja (px dentro de una caja), tirones, parado, rutas pedidas y segundos. Sala nueva = un dibujo en `SALAS` de `Herramientas/prueba_ia.py`.
+Previsualizar la escena: 15 salas (debajo de las 16 salas de combate, fase 104) se prueban solas. Resultado encima de cada sala y tabla en la consola: ruta, llegan, muro (px que lo aparta de su ruta), caja (px dentro de una caja), tirones, parado, rutas pedidas y segundos. Sala nueva = un dibujo en `SALAS` de `Herramientas/prueba_ia.py`.
 `node Herramientas/val/navegacion.js` corre el mismo código sobre un modelo propio del motor (escrito a partir de su código; no es el motor).
 
 Resultado del modelo [M]: 15 de 15 a 60, 30 y 20 fps, y también con `--publica` (como si faltara la función interna). 1 ruta por enemigo, 2 si cambia el destino o se corta. El coste real se mide en GDevelop [NV].
 
 ## 6. Eventos (fase 100)
-`Sis_Enemigos` pasa de grupos anidados a 11 planos `Sis_Enemigos_<Qué hace>`, **en el mismo orden de ejecución** (el guion lo comprueba): DanoRecibido, Aparecer, AtaqueMelee, Animacion, Muerte, Navegacion, IA, AtaqueDistancia, Colisiones, Preparar, BalasJugador. Fuera: el evento `Mapa.Temp.UltimaPosX/Y` y el temporizador `ActualizarPath` (nadie los leía). Los demás externos no se han tocado.
+`Sis_Enemigos` pasa de grupos anidados a 11 planos `Sis_Enemigos_<Qué hace>`, **en el mismo orden de ejecución** (el guion lo comprueba): DanoRecibido, Aparecer, AtaqueMelee, Animacion, Muerte, Navegacion, IA, AtaqueDistancia, Colisiones, Preparar, Balas (de cualquiera, fase 103); AtaqueArma va tras AtaqueDistancia. Fuera: el evento `Mapa.Temp.UltimaPosX/Y` y el temporizador `ActualizarPath` (nadie los leía). La fase 105 hizo lo mismo con `Sis_Jugador`, `Sis_Jugador_Mapa` y `Sis_Armas`.
 
-## 7. Robots armados (siguiente paso, sin implementar)
-Nada de lo de arriba depende de que el enemigo sea un Skorn: vale cualquier objeto del grupo `Enemys` con datos. Para robots como el jugador, reutilizando lo que hay:
-
-| Hace falta | Ya existe | Falta |
-|---|---|---|
-| Moverse y pensar | `lsNav`, `lsIA`, `PERFILES` | Estados propios: cubrirse, recargar |
-| Usar armas del jugador | `DatosGame.Armas`, `lsInv.statsArma`, `IA.Ataca` | `Basico.TipoAtaque: "arma"` + `Arma: <Id>`; un grupo `Sis_Enemigos_AtaqueArma` que lea esos datos. El disparo del jugador está atado a `Player` y `ArmaActual`: hay que separar «quién dispara» |
-| Soltar botín | `TablaLoot`, objeto `Cuerpo` | Que el cuerpo lleve además el arma y las piezas que usaba |
-| Integridad, piezas y barra | `lsRobot.modulos` y la barra del HUD, solo para el jugador | Admitir otro dueño |
+## 7. Robots armados (fase 103, ADR-040)
+Un enemigo con arma es solo datos, con cualquier objeto del grupo `Enemys`:
+- `Basico.TipoAtaque: "arma"`; `Dano` multiplica el del arma y `CadenciaAtaque` es la pausa entre ráfagas. El cargador, la recarga, la dispersión y el sonido son los del arma.
+- `Equipo {<hueco del jugador>: ItemId}`: `Arma1` es el arma; las piezas dan vida, velocidad y armadura igual que al jugador.
+- `Arma {Rafaga, Punteria (grados de error), Velocidad (x bala), Giro (suavidad al apuntar), Soltar (0-1)}`.
+- Variable `Arma` en la instancia: cambia el arma de ese enemigo.
+- Falta: cubrirse, sprite propio, ver el equipo puesto en el dibujo, sonido de recarga.

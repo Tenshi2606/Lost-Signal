@@ -562,3 +562,8 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `fase99_navegacion.py`: bloque `lsNav` v2 (márgenes exactos), `lsIA` v2, `Config.IA.FrenoCola`, `Prueba_IA` rehecha (44×72) con el laboratorio de 15 salas y su registro.
 - `fase100_orden_enemigos.py`: `Sis_Enemigos` en 11 grupos planos, mismo orden de ejecución; fuera `Mapa.Temp.UltimaPosX/Y` y el temporizador `ActualizarPath`.
 - Validadores: `val/navegacion.js` (nuevo), `val/enemigos.py` (tamaños), `val/mapa.py` (usa la misma huella).
+
+## Fases 103 a 105: armas compartidas, robots y limpieza (ADR-040)
+- **103** (`fase103_robots.py` + 3 JS): librería `lsArmas`; grupo `Sis_Enemigos_AtaqueArma`; `lsRobot` v8 (equipo, armadura y barra de cualquier dueño); tres robots provisionales con el sprite del jugador teñido. De paso: los perdigones salen a la vez (antes, uno por fotograma), `Proyectiles.<Id>.Escala` vuelve a aplicarse, un enemigo reciclado por el motor ya no hereda memoria del anterior y los cuerpos conservan color y tamaño de su variante.
+- **104** (`fase104_prueba_ia.py`): `Prueba_IA` 61×89, 16 salas de 13×9 y el laboratorio debajo, todo con tiles completos de 32. Rótulos y equipo de prueba por datos (`Carteles`, `Kit`).
+- **105** (`fase105_limpieza.py`): fuera 12 temporizadores que nadie leía (oleadas, ruletas, columnas), los objetos `PlayerCentro` y `DanoJugador`, el grupo `Jugador`, `Knockback`, 4 variables de escena y condiciones repetidas. `UI_Muerte_Oleada/Puntos` → `UI_Muerte_Objetos/Valor` (y sus textos). `Sis_Jugador`, `Sis_Jugador_Mapa` y `Sis_Armas` en grupos planos con el mismo orden de ejecución (lo comprueba el guion).

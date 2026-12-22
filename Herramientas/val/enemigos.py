@@ -1,7 +1,7 @@
 """Comprobador de enemigos (plantilla unica). Cada clave de DatosGame.Enemigos:
 - es un objeto global del grupo Enemys (y al reves: todo el grupo tiene datos),
 - tiene el mismo arbol de variables que la plantilla (Skorn) y comportamiento Pathfinding,
-- tiene las animaciones idle/walk/attack/death/spawn y una animacion con su nombre en el objeto Cuerpo,
+- tiene las animaciones que pide su juego (DatosGame.Animaciones.<X>, Basico.Animaciones o Enemigo) y una animacion con su nombre en el objeto Cuerpo,
 - Pathfinding como lo espera lsNav (celda 16, sin margen, desfase ni suavizado propios) y mascara de tamano navegable (imprime por donde cabe cada uno),
 - trae Basico, Deteccion y Patrulla con todos sus campos numericos y un TipoMovimiento/TipoAtaque que la IA conoce.
 Uso: python3 -I val/enemigos.py proyecto.json"""
@@ -37,7 +37,8 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
     if not pf: mal(n, "sin comportamiento Pathfinding")
     elif (pf["cellWidth"], pf["cellHeight"], pf["extraBorder"], pf["smoothingMaxCellGap"], pf["allowDiagonals"]) != (16, 16, 0, 0, True): mal(n, "Pathfinding con valores propios: celda 16x16, margen 0, suavizado 0, diagonales si (lsNav lo ajusta al tamano)")
     anims = {a["name"] for a in o.get("animations", [])}
-    for a in ("idle", "walk", "attack", "death", "spawn"):
+    AN = D["Animaciones"]; bas = D["Enemigos"][n].get("Basico", {})
+    for a in {e["Anim"] for e in AN[n if n in AN else bas.get("Animaciones") or "Enemigo"]["Estados"].values() if e["Anim"]}:
         if a not in anims: mal(n, "sin animacion", a)
     for sec, campos in CAMPOS.items():
         d = D["Enemigos"][n].get(sec) or {}
@@ -46,7 +47,7 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
     if "Cuerpo" in G and n not in {x["name"] for x in G["Cuerpo"]["animations"]}: mal(n, "sin animacion en el objeto Cuerpo (ultimo fotograma de su death)")
     b = D["Enemigos"][n].get("Basico", {})
     if b.get("TipoMovimiento") not in ("melee", "rango", "fijo"): mal(n, "TipoMovimiento desconocido", b.get("TipoMovimiento"))
-    if b.get("TipoAtaque") not in ("melee", "distancia"): mal(n, "TipoAtaque desconocido", b.get("TipoAtaque"))
+    if b.get("TipoAtaque") not in ("melee", "distancia", "arma"): mal(n, "TipoAtaque desconocido", b.get("TipoAtaque"))
     if b.get("TipoAtaque") == "distancia" and not D["Enemigos"][n].get("Disparo"): mal(n, "dispara pero no tiene bloque Disparo")
     if b.get("TablaLoot") and b["TablaLoot"] not in D["TablasLoot"]: mal(n, "TablaLoot desconocida", b["TablaLoot"])
 tallas = [(n, n, d["Basico"].get("Escala") or 1) for n, d in D["Enemigos"].items() if n in G] + [("jefe " + k, j["Objeto"], j.get("Escala") or 1) for k, j in D["Jefes"].items() if j["Objeto"] in G]

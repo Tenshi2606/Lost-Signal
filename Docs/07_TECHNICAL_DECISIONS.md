@@ -272,4 +272,11 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 - **Decisión:** `lsNav` (obstáculos, rutas, movimiento, separación) aparte de `lsIA` v2 (percepción y comportamiento). La huella se calcula sola de la máscara × escala y se aplica a cada instancia: rejilla con `setGridOffset` y los 4 márgenes exactos con la función interna `_searchContext.setObjectSize` (**elegido por el usuario**, 22-dic); si no existe, vuelve solo a `setExtraBorder`. Sin configuración global ni por enemigo.
 - **Coste asumido:** revisar `Prueba_IA` al actualizar GDevelop (`Docs/21` §3).
 - **Descartado:** encoger obstáculos, quitar colisiones, A\* propio.
-- **Estado:** implementada (fases 99-100). Sin probar en GDevelop.
+- **Estado:** implementada (fases 99-101). El usuario confirmó en GDevelop que los enemigos pasan por huecos pequeños (22-dic).
+
+## ADR-040 — Armas y equipo con un dueño cualquiera: `lsArmas` y `lsRobot` (aceptada, 22-dic-2026)
+- **Contexto:** sostener y disparar un arma eran eventos atados a `Player`; un enemigo con arma habría obligado a copiarlos. El usuario pidió una base común, sin duplicar.
+- **Decisión:** `lsArmas` (Sis_Armas) sostiene, apunta, balancea, da retroceso y dispara para cualquier objeto. El jugador solo le pasa su ratón y su cargador; `Sis_Enemigos_AtaqueArma` le pasa el objetivo de `lsIA` y el arma de `Enemigos.<X>.Equipo`. Mismos datos (`Armas`, `Proyectiles`, `Feedback`) y mismo objeto `Bala` (`Bala.Enemigo` = nombre de quien dispara, "" = jugador). `lsRobot` v8 calcula piezas, armadura y barra de cualquier equipo.
+- **Descartado:** un objeto de bala propio para enemigos (dos sistemas de impacto) y mover el jugador a la IA (no comparten entrada).
+- **Sin migrar:** `SkornTirador` y `SkornTorreta` siguen con `ProyectilEnemigo`: funcionan y no usan armas del jugador.
+- **Estado:** implementada (fase 103). Sin probar en GDevelop.

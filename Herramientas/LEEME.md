@@ -8,6 +8,8 @@ Trabajan sobre el JSON con GDevelop CERRADO (o recarga el proyecto despues). Esc
 | Mapa nuevo | copia `mina.py`, cambia ID/ESCENA/NOMBRE y los datos, luego `python nuevo_mapa.py ../Lost_Signal_Extraction.json salida.json mi_mapa.py`. Un mapa que ya existe NO se rehace (ADR-021): se edita en GDevelop. `--rehacer` lo fuerza y pierde los retoques a mano |
 | Vista previa de un mapa | `python mina.py ../Tilemap.png ../Tilemaps.png vista.png` (necesita Pillow) |
 | Rehacer la escena de prueba de la IA | `python nuevo_mapa.py ../Lost_Signal_Extraction.json salida.json prueba_ia.py --rehacer` |
+| Sala de combate nueva en `Prueba_IA` | un bloque en `ARENAS` de `prueba_ia.py` y rehacer la escena con `fases/fase104_prueba_ia.py` |
+| Robot enemigo nuevo | `python nuevo_enemigo.py ../Lost_Signal_Extraction.json salida.json Nombre RobotGuardia '{"Equipo":{"Arma1":"Arma_Rifle"}}'` |
 | Comprobar mapas | `python val/mapa.py salida.json` |
 | Comprobar enemigos (y por qué pasillos cabe cada uno) | `python val/enemigos.py salida.json` |
 | Laboratorio de navegación sin motor (15 salas de `Prueba_IA`) | `node val/navegacion.js salida.json` |

@@ -145,6 +145,17 @@ def tabla(origen, n):
 for k, c in CONT.items(): tabla(f"Contenedores.{k}", c.get("TablaLoot"))
 for k, e in EN.items():
     if k not in objetos: err(f"Enemigos.{k}: no existe el objeto {k}")
+    for h, i in (e.get("Equipo") or {}).items():  # fase 103: mismos huecos y objetos que el jugador
+        q = J["Equipo"].get(h); d = I.get(i)
+        if not q: err(f"Enemigos.{k}: Equipo.{h} no es un hueco de Jugador.Equipo")
+        elif not d: err(f"Enemigos.{k}: Equipo.{h} '{i}' no esta en Items")
+        elif d.get("Tipo") != q.get("Acepta") or (d.get("Tipo") == "pieza" and d.get("Parte") != q.get("Parte")): err(f"Enemigos.{k}: Equipo.{h} no acepta {i}")
+    if (e.get("Basico") or {}).get("TipoAtaque") == "arma":
+        w = A.get((I.get((e.get("Equipo") or {}).get("Arma1")) or {}).get("ArmaId"))
+        if not w: err(f"Enemigos.{k}: TipoAtaque arma sin Equipo.Arma1")
+        elif e["Basico"]["RangoAtaque"] > w["DistanciaMax"]: err(f"Enemigos.{k}: RangoAtaque mayor que el alcance de su arma")
+        for c in ("Rafaga", "Punteria", "Velocidad", "Giro", "Soltar"):
+            if not isinstance((e.get("Arma") or {}).get(c), (int, float)): err(f"Enemigos.{k}: falta Arma.{c}")
     tabla(f"Enemigos.{k}", (e.get("Basico") or {}).get("TablaLoot"))
     for s in ((e.get("Dano") or {}).get("Estados") or []):
         if s.get("Id") not in EST: err(f"Enemigos.{k}: Dano.Estados '{s.get('Id')}' no esta en Estados")
@@ -353,7 +364,7 @@ for mk, m in (D.get("Modulos") or {}).items():
 _ANI = D.get("Animaciones") or {}
 _OB = {o["name"]: {a["name"] for a in o.get("animations", [])} for o in p["objects"]}
 for _n, _a in _ANI.items():
-    _obs = list(D.get("Enemigos", {}).keys()) if _n == "Enemigo" else [_n]
+    _obs = [k for k, e in EN.items() if ((e.get("Basico") or {}).get("Animaciones") or "Enemigo") == _n and (k == _n or k not in _ANI)] or [_n]  # un objeto, o un juego comun a varios enemigos (Basico.Animaciones)
     _st = _a.get("Estados") or {}
     for _e, _d in _st.items():
         if _d.get("Alt") and _d["Alt"] not in _st: err(f"Animaciones.{_n}.{_e}: Alt '{_d['Alt']}' no es un estado")
