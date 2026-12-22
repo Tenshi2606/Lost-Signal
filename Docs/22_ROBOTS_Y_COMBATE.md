@@ -36,7 +36,8 @@ Enemigos.<Objeto>
 ```
 - `Combate.Dano`: daño del golpe o, con arma, multiplicador del daño del arma. `Combate.Cadencia`: espera entre golpes o pausa entre ráfagas.
 - El arma es infinita: el cargador solo marca el ritmo de recarga. `Loot.Municion` da balas del calibre de las armas que lleva; el arma cae **descargada**, así la munición del botín sale solo de ese dato.
-- `Arma2`: al vaciar una, saca la otra en vez de recargar (la guardada se recarga sola).
+- `Arma2` (hoy ninguno la lleva: el usuario quiere un arma por robot, fase 112): al vaciar una, saca la otra en vez de recargar.
+- Los huecos de `Equipo` son las casillas que se ven al saquearlo (`Docs/23` §5).
 - Migración: `fase108` convierte todos los enemigos y sus lectores a la vez. Los datos de enemigos no se guardan en la partida: las partidas no cambian.
 
 ## 3. Balas (ADR-042)

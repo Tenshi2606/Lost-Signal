@@ -20,6 +20,24 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fases 111 a 115: robots, muerte, entradas, cámara y cinemáticas (`Docs/23`)
+Sin probar en el motor. Consola abierta.
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Salir a Gasolinera desde el selector varias veces. Igual con la Mina. | Sales en puntos distintos. Barras de cine, el robot entra andando, sale el nombre del mapa y la cámara se abre. A los 2 s tienes el control y el HUD. |
+| 2 | Repetir y pulsar F al empezar. | Se corta y puedes jugar al momento; F no abre nada más. |
+| 3 | Pasar de Gasolinera a la Mina por el portal y volver. | Sales por la puerta que toca, sin cinemática. |
+| 4 | Andar, correr, rodar y apuntar lejos. | La cámara sigue suave y se adelanta un poco hacia donde apuntas; los tiles no tiemblan. La puntería no se va. |
+| 5 | Ir a los cuatro bordes de cada mapa y del Santuario. | No se ve nada fuera del mapa. |
+| 6 | Abrir y cerrar el inventario; abrir una caja. | Zoom suave con Tab; sin zoom al saquear. Vuelve a su sitio. |
+| 7 | Recibir un golpe y lanzar una granada. | La cámara tiembla y vuelve a su sitio. |
+| 8 | Matar un robot y abrir el cuerpo. | Casillas de equipo como las tuyas, con un arma y accesorios; debajo, lo que llevaba. Lo roto sale DESTRUIDO y no se coge. Arrastrar, doble toque y Tomar todo funcionan. |
+| 9 | Morir. | La cámara se acerca, sale el resumen con su botín perdido, apagón de TV (ahora sí se curva la imagen) y vuelta al Santuario. |
+| 10 | `Config.Muerte.Caido` = 5; al caer, poner en el depurador `Player.Estado.Revivir` = 1. | Se levanta con el 40 % de integridad y no pierde nada. Volver a poner 0. |
+| 11 | Poner `Cinematica` = `Entrada` en una `ZonaTrigger`. | Sale al pisarla (la cámara y el texto; solo anda si has entrado por el selector). |
+| 12 | Enemigos con ruta, con arma propia y jefes. | Igual que antes: solo han cambiado de sitio sus variables. |
+
 ## Fase 33 (B5): progresión — pruebas en GDevelop (pendientes)
 
 | # | Haz esto | Esperado | Mira |

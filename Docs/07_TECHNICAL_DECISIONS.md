@@ -302,3 +302,32 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 - **Decisión:** sin estados nuevos en `IA.Estado` (los leen otros sistemas): `lsIA.tirador` lleva fases internas y prueba puntos de la rejilla de `lsNav`; `IA.Tactica` da el carácter. Una búsqueda por fotograma entre todos.
 - **Descartado:** marcadores de cobertura a mano (trabajo por mapa) y mallas de cobertura precalculadas.
 - **Estado:** implementada (fase 110). Sin probar en GDevelop.
+
+## ADR-045 — Variables de instancia de los enemigos por estructuras (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `Colocacion, Identificacion, Stats, Ataque, Dano, Estado, IA` (`Docs/23` §6). En el mapa solo se edita `Colocacion`. Un guion convierte objetos, instancias, eventos y JS a la vez.
+- **Límite:** GDevelop sustituye la estructura entera al cambiar un campo en una instancia; por eso `Colocacion` lleva siempre sus cuatro campos y `val/mapa.py` lo comprueba.
+- **Estado:** implementada (fase 111). Sin probar en GDevelop.
+
+## ADR-046 — Restos de un robot como panel de equipo (pedida por el usuario, 22-dic-2026)
+- **Decisión:** el mismo panel del inventario pinta las casillas del cuerpo con los huecos de `Enemigos.<X>.Equipo` y las posiciones de `Jugador.Equipo`; no hay una interfaz aparte. Lo que se rompe se enseña destruido en vez de desaparecer. Un robot lleva un arma (el usuario lo pidió): `RobotAsalto` pierde la segunda; el código sigue admitiendo `Arma2`.
+- **Estado:** implementada (fase 112). Sin probar en GDevelop.
+
+## ADR-047 — Muerte por fases, con un estado «caído» que se puede deshacer (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `EstadosGame.Muerte` 0-4 en cuatro grupos; la expedición se cierra en la 2, no al caer. `Config.Muerte.Caido` = 0 deja el juego como estaba. Revivir es una petición (`Player.Estado.Revivir`), la haga quien la haga.
+- **Descartado:** muerte por jugador para multijugador: no hay red todavía (sigue siendo una variable de escena).
+- **Estado:** implementada (fase 113). Sin probar en GDevelop.
+
+## ADR-048 — Puntos de aparición al azar (pedida por el usuario, 22-dic-2026)
+- **Decisión:** objeto marcador `PuntoAparicion`; el ángulo de la instancia dice hacia dónde entra. Solo en el primer mapa de una expedición; los portales no cambian.
+- **Estado:** implementada (fase 114). Sin probar en GDevelop.
+
+## ADR-049 — Una sola dueña de la cámara: `lsCamara` (pedida por el usuario, 22-dic-2026)
+- **Contexto:** la movían cuatro sitios (extensión `SmoothCamera`, evento de arranque, JS del inventario, tween de la muerte) y cada uno devolvía el zoom a su manera.
+- **Decisión:** datos en `Config.Camara`; los demás piden un foco. Se borra la extensión `SmoothCamera`: estaba a 0,99 (sin suavizado apreciable) y dos dueños se pisarían.
+- **Descartado:** cámara por jugador o pantalla partida (no hace falta en un jugador).
+- **Estado:** implementada (fase 115). Sin probar en GDevelop.
+
+## ADR-050 — Cinemáticas por datos: `lsCine` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** lista de pasos en `DatosGame.Cinematicas`. El jugador anda porque la cinemática escribe en `Input`: usa el movimiento, las animaciones y las colisiones de siempre. No congela a los enemigos; con `Bloquea` el jugador no recibe daño.
+- **Descartado:** línea de tiempo con curvas y editor propio; mover al jugador por coordenadas (atravesaría muros).
+- **Estado:** implementada (fase 115). Sin probar en GDevelop.

@@ -10,6 +10,7 @@
 - ☑ Fases 101-102: huella por máscara (bug de `getAABB`), muros con tiles completos, efectos de enemigos por datos. El paso está confirmado; faltan los efectos.
 - ☑ **Fase 103** (ADR-040): `lsArmas` y equipo comunes a jugador y enemigos; `RobotGuardia`, `RobotAsalto`, `RobotEscopeta` (provisionales). **Fase 104**: `Prueba_IA` rediseñada, 16 salas + laboratorio. **Fase 105**: limpieza y orden de Sis_Jugador, Sis_Jugador_Mapa y Sis_Armas. Falta probar en GDevelop (`Docs/12`).
 - ☑ Márgenes exactos (elegido por el usuario; `lsNav` v2, `Docs/21` §3). ☑ Robots armados (`Docs/21` §7). ☐ Balance de los robots con partidas reales; sprite propio.
+- ☑ **Fases 111-115** (`Docs/23`, ADR-045 a 050): variables de enemigos por estructuras, restos de robot como panel de equipo, muerte por fases con revivir, entradas al azar, cámara y cinemáticas. Falta probar en GDevelop (`Docs/12`). ☐ Algo del juego que reviva al jugador; ☐ cinemáticas de jefes.
 - ☑ **Fases 106-110** (`Docs/22`, ADR-041 a 044): fuera tiradores y `Prueba_IA`; balas por tramo; datos por categorías, `Arma2` y botín; `lsFx` y sonido por distancia; cobertura; robots en Gasolinera y Mina. **Sin probar en GDevelop** (`Docs/12`).
 - ☐ Medir en el motor con `Debug.IA` y ajustar balance (`Reaccion`, `Busqueda`, `Avisa`) en una sesión aparte.
 - ☐ IA propia de jefes: solo está el hueco (`lsIA.PERFILES`).

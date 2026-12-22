@@ -20,7 +20,7 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 |---|---|
 | Enemigo que reacciona más tarde / rastrea más / llama a otros | `Enemigos.<X>.IA.Deteccion` `Reaccion` (s), `Busqueda` (px), `Avisa` (px, 0 = no) |
 | Torreta | `IA.Movimiento: "fijo"` |
-| Patrulla por puntos | en el mapa, `PuntoPatrulla` con `Ruta` y `Orden`; en la instancia del enemigo, `Ruta` = ese nombre. Va en bucle y usa `Patrulla.Espera/Velocidad` |
+| Patrulla por puntos | en el mapa, `PuntoPatrulla` con `Ruta` y `Orden`; en la instancia del enemigo, `Colocacion.Ruta` = ese nombre. Va en bucle y usa `Patrulla.Espera/Velocidad` |
 | Robot más prudente o más agresivo | `Enemigos.<X>.IA.Tactica` (`Docs/22` §4) |
 | Patrulla al azar | `Patrulla.Radio` (0 = quieto en su puesto) |
 | Que algo haga ruido | `Explosiones.<Id>.Ruido`, o en JS `lsIA.ruido(scene, x, y, nivel)` |

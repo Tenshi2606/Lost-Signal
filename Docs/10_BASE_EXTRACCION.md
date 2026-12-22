@@ -570,3 +570,6 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 ## Fases 106 a 110: robots, balas, efectos y cobertura (`Docs/22`, ADR-041 a 044)
 Tabla de fases, datos y reparto en los mapas: `Docs/22` §6 y §7. Lo anterior de este documento que diga `Enemigos.<X>.Basico`, `Efectos`, `ProyectilEnemigo` o `Prueba_IA` es historia.
+
+## Fases 111 a 115: restos de robot, muerte, entradas, cámara y cinemáticas (`Docs/23`, ADR-045 a 050)
+Externos nuevos en `3 Gameplay comun`: `Sis_Camara` y `Sis_Cinematicas`, enlazados detrás de `Sis_Jugador` en Santuario y `Escena_Mapa`. Capa nueva `Cine`. Se va la extensión `SmoothCamera`.
