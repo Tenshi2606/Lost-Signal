@@ -211,3 +211,5 @@ Depende de: Fase 3–4.
 ## 22-dic-2026: fases 151-156 hechas (salidas con condición, puertas con llave, sonido por arma y de impactos, máquinas de los módulos, caja fuerte, una sola pantalla de resultados, pestaña de salidas y opciones; `Docs/34`). Siguiente: probarlas en GDevelop (`Docs/12`). Después, según la revisión (`Docs/34` §8): dificultad y botín por nivel, y partir `Sis_Inventario`.
 
 ## 22-dic-2026: fase 157 hecha (revisión de errores). Corregido: el juego se cortaba al apuntar con mira telescópica (`lsArmas.dibujaMira` leía un color que la fase 156 quitó; visto por el usuario en GDevelop) y los dos botones del ratón a la vez duplicaban un objeto en el inventario. Nuevo `val/azar.js`: partidas al azar con todos los bloques JavaScript de la escena. Siguiente: seguir probando en GDevelop (`Docs/12`).
+
+## 22-dic-2026: fases 158-161 hechas (seis calidades con un solo color por objeto, Banco de desguace, eventos al azar y pelea entre bandos, 20 armas nuevas con energía; `Docs/35`). Era el último bloque de contenido según el usuario. Siguiente: fase de pulido. Empezar por probar en GDevelop las tablas pendientes de `Docs/12` y ajustar números.

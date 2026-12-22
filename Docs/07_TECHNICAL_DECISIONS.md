@@ -550,3 +550,26 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión:** `Sis_Resumen` enseña los tres resultados con la misma pantalla y es quien lleva al Santuario. Los objetos de la pantalla de muerte antigua se borraron.
 - **Descartado:** un diseño externo con objetos fijos (el número de objetos cambia en cada partida).
 - **Estado:** implementada (fase 155). Sin probar en GDevelop.
+
+## ADR-093 — Los colores de calidad en un solo sitio (pedida por el usuario, 22-dic-2026)
+- **Problema:** el inventario pintaba por tipo de objeto, el suelo por calidad y los resultados con otra tabla: el mismo objeto cambiaba de color.
+- **Decisión:** `DatosGame.Rarezas.<0-5>` {Nombre, Color, Rayo} y dos funciones, `lsInv.rareza` y `lsInv.casilla`. Se quitan `Config.Inventario.ColorRareza`, `ColorTipo` y `Config.Rayo.Rareza`.
+- **Descartado:** seguir distinguiendo el tipo por color (ya lo dice el icono).
+- **Estado:** implementada (fase 158). Sin probar en GDevelop.
+
+## ADR-094 — Desarmar como módulo del Santuario (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un módulo con panel propio (`Modulos.<Id>.Panel`), no una pestaña más del Taller. El material sale del valor del objeto y de su calidad, y nunca vale más que él.
+- **Descartado:** devolver los ingredientes de la receta: casi ningún objeto tiene receta.
+- **Estado:** implementada (fase 159). Sin probar en GDevelop.
+
+## ADR-095 — Los eventos de mapa usan el motor de los de misión (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `lsMisiones` ya sabía poner enemigos, jefes y objetos en un mapa, señalarlos y recordarlos. Los eventos al azar son los mismos datos sin misión, sorteados una vez por mapa y expedición.
+- **Bandos:** solo existen dentro de una pelea (`o.lsBando`, sacado del Id). El resto de enemigos sigue sin atacarse entre sí. La pelea espera a que haya un jugador cerca, porque lejos nadie la vería.
+- **Descartado:** bandos permanentes por tipo de enemigo (cambiaría todas las patrullas) y una librería nueva de eventos.
+- **Límite:** entre bandos solo valen enemigos con arma; el golpe cuerpo a cuerpo está en eventos y solo busca al jugador.
+- **Estado:** implementada (fase 160). Sin probar en GDevelop.
+
+## ADR-096 — Dibujos de armas por código y calibre de energía (pedida por el usuario, 22-dic-2026)
+- **Decisión:** 20 armas nuevas solo con datos. Su dibujo, su icono y su sonido provisionales salen de herramientas del repositorio, y se sustituyen pintando encima del archivo. Las de energía comparten un calibre nuevo y proyectiles propios (`Laser`, `Rayo`, `Plasma`, `Estatica`, `Esquirla`).
+- **Nombres:** inventados; ninguna lleva el de un arma o marca real.
+- **Estado:** implementada (fase 161). Sin probar en GDevelop.

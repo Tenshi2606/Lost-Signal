@@ -895,3 +895,22 @@ Escena `Prueba_IA`, previsualizar con la consola abierta. **El paso por huecos p
 |---|---|---|
 | 1 | Apuntar con el SKD9 (mira telescópica) con cada color de mira de Opciones. | No sale ningún error; la mira usa ese color. |
 | 2 | En el inventario, pulsar los dos botones del ratón a la vez sobre un objeto. | El objeto no se duplica. |
+
+## Fases 158 a 161: calidades, desarmar, eventos y armas
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Mirar el mismo objeto en el alijo, la tienda, el suelo y la pantalla de resultados. | El mismo color en todas partes. |
+| 2 | Tirar al suelo un objeto de cada calidad. | Gris: solo luz en el suelo. Los demás, un rayo cada vez mayor. |
+| 3 | Santuario: construir el Banco de desguace (chatarrería) y pulsar F en él. | Lista de lo que se puede desarmar con lo que da. |
+| 4 | Desarmar un arma cargada y con accesorios; desarmar algo Épico. | Vuelven balas y accesorios; lo Épico pide confirmar. |
+| 5 | `ConfigGame.Debug.Evento` = `Pelea_Bandos` y seguir la flecha naranja. | Al acercarte, azules y rojos se disparan; se hieren entre ellos; si te acercas más, te atacan. |
+| 6 | Dejar que se maten y registrar los cuerpos. | Tus bajas no suben; los cuerpos tienen botín. |
+| 7 | En plena pelea, cruzar un portal y volver. | Siguen los vivos con su color. |
+| 8 | El mismo truco con `Nido`, `Convoy`, `Suministros`, `Caceria`, `Jefe_Capataz` y `Jefe_Alfa`. | Aviso, flecha y lo suyo en un sitio accesible. |
+| 9 | Vaciar `Debug.Evento` y entrar varias veces. | Entre 0 y 2 eventos, distintos cada vez. |
+| 10 | Disparar las 20 armas nuevas. | La bala sale de la boca del cañón, el dibujo está en la mano y no al revés, cada una suena distinta. |
+| 11 | Halcón y Behemot: apuntar. | Mira telescópica sin errores. |
+| 12 | Armas de energía contra robots y muros. | Se ven sus proyectiles; Pulso, Arco y Mando Cero aturden; Nova explota. |
+| 13 | Matar varios robots guardia y de asalto. | Llevan armas distintas y a veces las sueltan. |
+| 14 | Todo lo anterior en inglés. | Sin textos en español. |
