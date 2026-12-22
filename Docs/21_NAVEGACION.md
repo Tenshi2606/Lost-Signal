@@ -23,27 +23,23 @@ La misma prueba (15 salas, §5) con la IA de la fase 97: 8 de 15 bien; Vástago,
 ## 3. Solución: la huella sale del cuerpo real
 `lsNav.huella` lee la máscara de colisión × escala × giro y ajusta el comportamiento **de esa instancia**:
 - rejilla con el **centro de la máscara en el centro del tile** (vale para cualquier ancho y deja holgura a los dos lados);
-- `extraBorder` negativo que quita el aire del fotograma sin dejar el cuerpo sin contar frente a muros.
+- los **4 márgenes del cuerpo**, medidos desde el origen del objeto, con medio píxel de holgura por los redondeos.
 
-Un enemigo nuevo no configura nada. `val/enemigos.py` imprime por dónde cabe cada uno y avisa si su forma no encaja.
-Los cuerpos anchos (Vástago, bruto, jefes) rozan la esquina en un paso diagonal: si su ruta corta alguna, se pide la misma en ángulo recto.
+Un enemigo nuevo no configura nada. `val/enemigos.py` imprime por dónde cabe cada uno.
+El motor solo comprueba los extremos de cada paso. Si un paso diagonal roza una esquina (muro o caja) más de 1 px, `lsNav.corta` pide la misma ruta en ángulo recto.
 
-### Límite del Pathfinding nativo y alternativas
-Con un solo margen para los 4 lados y dibujos con el cuerpo pegado abajo, la huella es exacta contra muros pero **corta contra cajas**: el cuerpo puede montarse encima de una caja hasta 12 px (bruto, Capataz), 6 (Skorn), 4 (Vástago), 3 (acechador). El Vástago Alfa (22×45) no usa pasillos verticales de un tile aunque quepa. Opciones:
+### Función interna: qué se usa y qué pasa si desaparece
+El Pathfinding solo ofrece un margen, igual para los 4 lados; con dibujos de cuerpo descentrado eso dejaba pisar cajas hasta 12 px. El usuario eligió (22-dic) dar los 4 exactos con `pf._searchContext.setObjectSize`, que es interno de GDevelop [H: igual en 5.6.289 y 5.7.290]. Se sustituye por instancia; no se toca el motor ni otros objetos.
+- **Si no existe**, `lsNav.aproxima` usa solo funciones públicas: vale contra muros y puede pisar algo una caja.
+- **Al actualizar GDevelop:** previsualizar `Prueba_IA`. El resumen de la consola dice «Margenes exactos» o «APROXIMADOS». Si dice exactos pero alguna sala falla, revisar `setObjectSize` (izquierda, arriba, derecha, abajo).
+- **Límite que queda:** el motor busca cajas hasta 32 px del origen del objeto. Un cuerpo que pase de ahí podría pisarlas; `val/enemigos.py` avisa (hoy ninguno).
 
-| | Qué es | A favor | En contra |
-|---|---|---|---|
-| A (hecha) | Solo funciones públicas del comportamiento | Sobrevive a actualizaciones de GDevelop | El límite de arriba |
-| B | Dar al buscador los 4 márgenes exactos (`_searchContext.setObjectSize`, interno) por instancia, con vuelta a A si un día no existe | Exacto con muros y cajas, para cualquier forma; pocas líneas | Función interna: hay que revisarla al actualizar GDevelop |
-| C | Redibujar los fotogramas con el cuerpo centrado | Nativo y casi exacto | Trabajo de arte por cada enemigo |
-| D | A\* propio | Control total | Duplica el motor, más lento y más que mantener |
-
-Pendiente de decidir por el usuario entre A y B; recomendada B.
+Descartado: redibujar los fotogramas (arte por cada enemigo) y un A\* propio (duplica el motor).
 
 ## 4. Responsabilidades
 | Parte | Dónde | Qué hace |
 |---|---|---|
-| Obstáculos | `lsNav.huella/celda/destino/corta` | Sólido = todo objeto con «Obstáculo de pathfinding». Dónde cabe este cuerpo |
+| Obstáculos | `lsNav.huella/choca/celda/destino/corta` | Sólido = todo objeto con «Obstáculo de pathfinding». Dónde cabe este cuerpo |
 | Navegación | `lsNav.ir/falla/parar/olvidar` | Pedir, reutilizar, renovar y cancelar rutas. Único sitio con `moveTo` |
 | Movimiento | el comportamiento Pathfinding; `lsNav.avanza` lo vigila | Atascos (3 seguidos = imposible) y rutas cortadas por algo que aparece |
 | Separación | `lsNav.ocupada/freno` | Nadie elige un sitio ya reservado; el de detrás afloja (`Config.IA.FrenoCola`). No empuja nunca; de frente se cruzan, así que no hay bloqueo mutuo |
@@ -55,7 +51,7 @@ Pendiente de decidir por el usuario entre A y B; recomendada B.
 | Destino dentro de algo sólido u ocupado | La celda libre más cercana (hasta 3), del mismo lado del muro |
 | Sin ruta | Para y cancela la vieja; reintenta a los `Repath × RepathFallo` s; a los `MaxFallos` cambia de plan |
 | El objetivo se mueve menos de `Umbral` | Reutiliza la ruta |
-| Aparece una caja en medio | Frena antes de entrar y pide otra |
+| Aparece una caja en los dos pasos siguientes | Frena antes de entrar y pide otra |
 | No avanza `Atascado` s | Otra ruta; a la tercera lo da por imposible |
 | Sin cupo en el fotograma | Lo pide en el siguiente |
 
@@ -63,7 +59,7 @@ Pendiente de decidir por el usuario entre A y B; recomendada B.
 Previsualizar la escena: 15 salas (debajo de la zona antigua) se prueban solas. Resultado encima de cada sala y tabla en la consola: ruta, llegan, muro (px que lo aparta de su ruta), caja (px dentro de una caja), tirones, parado, rutas pedidas y segundos. Sala nueva = un dibujo en `SALAS` de `Herramientas/prueba_ia.py`.
 `node Herramientas/val/navegacion.js` corre el mismo código sobre un modelo propio del motor (escrito a partir de su código; no es el motor).
 
-Resultado del modelo [M], a 60 y 30 fps: 14 de 15. Falla la 8 (obstáculos consecutivos): el bruto llega, pero pisa 4 px una caja: es el límite de §3. Media de 1 ruta por enemigo, 2 si cambia el destino o se corta; ~0,6 ms por ruta. El coste real se mide en GDevelop [NV].
+Resultado del modelo [M]: 15 de 15 a 60, 30 y 20 fps, y también con `--publica` (como si faltara la función interna). 1 ruta por enemigo, 2 si cambia el destino o se corta. El coste real se mide en GDevelop [NV].
 
 ## 6. Eventos (fase 100)
 `Sis_Enemigos` pasa de grupos anidados a 11 planos `Sis_Enemigos_<Qué hace>`, **en el mismo orden de ejecución** (el guion lo comprueba): DanoRecibido, Aparecer, AtaqueMelee, Animacion, Muerte, Navegacion, IA, AtaqueDistancia, Colisiones, Preparar, BalasJugador. Fuera: el evento `Mapa.Temp.UltimaPosX/Y` y el temporizador `ActualizarPath` (nadie los leía). Los demás externos no se han tocado.

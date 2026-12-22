@@ -67,17 +67,12 @@ def args_loot():
         else: i += 1
     return a, loot
 def huella(p, ruta, nombre, escala=1, C=16):
-    """Como ve el Pathfinding a un enemigo (misma cuenta que lsNav.huella): (izquierda, arriba, derecha, abajo, rejilla x, rejilla y, ancho, alto, corto).
-    `corto` = px que la caja se queda corta respecto a la mascara (lo que podria montarse en una caja); None si ningun margen vale para sus 4 lados."""
-    import os, struct, math
+    """Como ve el Pathfinding a un enemigo (misma cuenta que lsNav.huella): (izquierda, arriba, derecha, abajo, rejilla x, rejilla y, ancho, alto)."""
+    import os, struct
     o = next(x for x in p["objects"] if x["name"] == nombre); s = o["animations"][0]["directions"][0]["sprites"][0]
     f = next(x["file"] for x in p["resources"]["resources"] if x["name"] == s["image"])
     with open(os.path.join(os.path.dirname(os.path.abspath(ruta)), f), "rb") as h: w, hh = struct.unpack(">II", h.read(24)[16:])
     ox, oy = s["originPoint"]["x"], s["originPoint"]["y"]; m = s["customCollisionMask"][0] if s["hasCustomCollisionMask"] else [{"x": 0, "y": 0}, {"x": w, "y": hh}]
     x0, x1 = min(q["x"] for q in m), max(q["x"] for q in m); y0, y1 = min(q["y"] for q in m), max(q["y"] for q in m)
     cx, cy, mx, my = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 * escala, (y1 - y0) / 2 * escala
-    lados = [(cx * escala, mx), ((w - cx) * escala, mx), (cy * escala, my), ((hh - cy) * escala, my)]
-    k = [math.ceil((b - 0.01) / C) * C for _, b in lados]; alto = min(q - a for q, (a, _) in zip(k, lados)); bajo = max(q - C - a for q, (a, _) in zip(k, lados))
-    eb = max(alto - 0.5, bajo + 0.5)
-    return (ox * escala + eb, oy * escala + eb, (w - ox) * escala + eb, (hh - oy) * escala + eb, ((ox - cx) * escala) % C, ((oy - cy) * escala) % C, 2 * mx, 2 * my,
-            None if bajo >= alto else max(0, max(b - a - eb for a, b in lados)))
+    return ((ox - x0) * escala - 0.5, (oy - y0) * escala - 0.5, (x1 - ox) * escala + 0.5, (y1 - oy) * escala + 0.5, ((ox - cx) * escala) % C, ((oy - cy) * escala) % C, 2 * mx, 2 * my)

@@ -51,10 +51,9 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
     if b.get("TablaLoot") and b["TablaLoot"] not in D["TablasLoot"]: mal(n, "TablaLoot desconocida", b["TablaLoot"])
 tallas = [(n, n, d["Basico"].get("Escala") or 1) for n, d in D["Enemigos"].items() if n in G] + [("jefe " + k, j["Objeto"], j.get("Escala") or 1) for k, j in D["Jefes"].items() if j["Objeto"] in G]
 for quien, n, e in tallas:
-    an, al, corto = huella(p, sys.argv[1], n, e)[6:]; pasa = lambda t: 1 if t <= 16 else 2
-    print("  %-20s cuerpo %.0fx%.0f px, cabe en pasillos de %d tile(s) en vertical y %d en horizontal%s" % (quien, an, al, pasa(an / 2), pasa(al / 2), "" if corto is None or corto < 1 else "; puede montarse %.0f px en una caja" % corto))
-    if max(an, al) > 64: mal(quien, "mide mas de 64 px: el Pathfinding no mira tan lejos")
-    if corto is None: print("  AVISO %s: muy alargado; ningun margen vale para los dos ejes, no usara pasillos estrechos aunque quepa en uno (Docs/21)" % quien)
+    h = huella(p, sys.argv[1], n, e); an, al = h[6:]; pasa = lambda t: 1 if t <= 32 else 2
+    print("  %-20s cuerpo %.0fx%.0f px, cabe en pasillos de %d tile(s) en vertical y %d en horizontal" % (quien, an, al, pasa(an), pasa(al)))
+    if max(h[:4]) > 32: print("  AVISO %s: su cuerpo pasa de 32 px desde el origen; el Pathfinding no mira cajas tan lejos y podria pisarlas (Docs/21)" % quien)
 print("Enemigos:", sorted(D["Enemigos"]))
 print("SIN ERRORES" if not errores else "%d errores" % errores)
 sys.exit(1 if errores else 0)

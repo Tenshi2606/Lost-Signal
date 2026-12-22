@@ -59,5 +59,5 @@
   if (quedan) return;
   L.fin = true; L.filas = L.salas.map(function (s) { return s.fila; });
   const mal = L.filas.filter(function (f) { return !f.ok; }).length, m = N.medidas;
-  console.table(L.filas); console.log("[Laboratorio] " + (L.filas.length - mal) + "/" + L.filas.length + " salas bien. Ruta: " + (m.ms / (m.rutas || 1)).toFixed(2) + " ms de media, max " + m.max.toFixed(2) + " (" + m.rutas + " pedidas, " + m.atascos + " atascos, " + m.cortes + " cortadas)");
+  console.table(L.filas); console.log("[Laboratorio] " + (L.filas.length - mal) + "/" + L.filas.length + " salas bien. Ruta: " + (m.ms / (m.rutas || 1)).toFixed(2) + " ms de media, max " + m.max.toFixed(2) + " (" + m.rutas + " pedidas, " + m.atascos + " atascos, " + m.cortes + " cortadas). Margenes " + (L.salas[0].actores[0].e.lsIA.nav.exacto ? "exactos" : "APROXIMADOS: esta version de GDevelop no tiene _searchContext (Docs/21)"));
 })(runtimeScene);

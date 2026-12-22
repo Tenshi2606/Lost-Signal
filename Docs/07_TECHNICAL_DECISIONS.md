@@ -269,7 +269,7 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 
 ## ADR-039 — Navegación por tamaño real en `lsNav` (aceptada en lo aditivo, 22-dic-2026)
 - **Contexto:** el Pathfinding prueba la caja del fotograma, no el cuerpo: tras la fase 97 varios enemigos no pasaban por huecos de un tile (causas en `Docs/21` §2).
-- **Decisión:** `lsNav` (obstáculos, rutas, movimiento, separación) aparte de `lsIA` v2 (percepción y comportamiento). La huella se calcula sola de la máscara × escala y se aplica con funciones públicas (`setExtraBorder`, `setGridOffset`, `allowDiagonals`) a cada instancia. Sin configuración global ni por enemigo.
-- **Pendiente del usuario:** opción B de `Docs/21` §3 (márgenes exactos por los 4 lados con una función interna del motor), que quita el roce con cajas.
+- **Decisión:** `lsNav` (obstáculos, rutas, movimiento, separación) aparte de `lsIA` v2 (percepción y comportamiento). La huella se calcula sola de la máscara × escala y se aplica a cada instancia: rejilla con `setGridOffset` y los 4 márgenes exactos con la función interna `_searchContext.setObjectSize` (**elegido por el usuario**, 22-dic); si no existe, vuelve solo a `setExtraBorder`. Sin configuración global ni por enemigo.
+- **Coste asumido:** revisar `Prueba_IA` al actualizar GDevelop (`Docs/21` §3).
 - **Descartado:** encoger obstáculos, quitar colisiones, A\* propio.
 - **Estado:** implementada (fases 99-100). Sin probar en GDevelop.

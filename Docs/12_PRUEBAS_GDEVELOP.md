@@ -616,11 +616,11 @@ Escena `Prueba_IA`, previsualizar con la consola abierta. **La corrección no se
 
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|
-| 1 | Previsualizar y esperar unos 30 s sin moverse. | Cada sala del laboratorio (abajo) acaba en verde; en la consola sale la tabla y «[Laboratorio] n/15». Copiar esa tabla en el PR. Se espera rojo solo en la 8 (`Docs/21` §3). |
+| 1 | Previsualizar y esperar unos 30 s sin moverse. | Cada sala del laboratorio (abajo) acaba en verde; en la consola sale la tabla y «[Laboratorio] n/15». Copiar esa tabla en el PR. Debe decir 15/15 y «Margenes exactos». |
 | 2 | Esquinas (O): ponerse al otro lado del hueco de un tile, también arrimado a cada pared. | Los Skorn lo cruzan sin temblar. |
 | 3 | Gasolinera y Mina: huir por pasillos de un tile con Vástago, bruto y acechador detrás. | Todos pasan; ninguno se queda en la boca. |
-| 4 | Lo mismo con un jefe. | El Capataz pasa por un tile; el Vástago Alfa da la vuelta. |
-| 5 | Rodear una caja con enemigos detrás. | La rodean. El bruto puede pisarla unos px (límite conocido). |
+| 4 | Lo mismo con un jefe. | El Capataz pasa por un tile; el Vástago Alfa solo por los verticales (en horizontal mide 45 px de alto) y da la vuelta si no. |
+| 5 | Rodear una caja con enemigos detrás. | La rodean sin pisarla, también el bruto y el Capataz. |
 | 6 | Gentío (SE): 8 a la vez y quedarse quieto en un pasillo. | Hacen cola, no se amontonan en un punto y siguen atacando. |
 | 7 | `ConfigGame.Debug.IA = 1`. | Consola: ms/fotograma, rutas/s, atascos y cortadas. Quieto el jugador, rutas/s baja a casi 0. |
 | 8 | Combate normal: disparar, granada, morir, cuerpo con botín, torreta, tirador. | Igual que antes (la fase 100 solo reordena grupos). |

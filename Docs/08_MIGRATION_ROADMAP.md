@@ -7,7 +7,7 @@
 ## P5 — IA de enemigos centralizada (22-dic-2026; `Docs/20` §0, ADR-038)
 - ☑ **F0–F5** en las fases 97 (`lsIA`, navegación, comportamientos, ataque, perfiles, `Debug.IA`) y 98 (escena `Prueba_IA`, `SkornTorreta`). **Sin probar en GDevelop** (`Docs/12`, tabla fases 97-98).
 - ◐ **Navegación por tamaño real** (fases 99-100, ADR-039, `Docs/21`): `lsNav`, `lsIA` v2, laboratorio de 15 salas en `Prueba_IA`, `Sis_Enemigos` en 11 grupos. **No está cerrada hasta pasarla en GDevelop** (`Docs/12`).
-- ☐ Decidir márgenes exactos (`Docs/21` §3, opción B). ☐ Robots armados (`Docs/21` §7).
+- ☑ Márgenes exactos (elegido por el usuario; `lsNav` v2, `Docs/21` §3). ☐ Robots armados (`Docs/21` §7).
 - ☐ Medir en el motor con `Debug.IA` y ajustar balance (`Reaccion`, `Busqueda`, `Avisa`) en una sesión aparte.
 - ☐ IA propia de jefes: solo está el hueco (`lsIA.PERFILES`).
 

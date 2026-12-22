@@ -1,7 +1,7 @@
 // Laboratorio de navegacion sin motor: ejecuta el lsNav, lsIA y registro REALES del proyecto en la escena Prueba_IA, sobre un modelo propio del Pathfinding,
 // de los sprites (caja, mascara, giro, escala), del tilemap y del empuje de los muros, escrito a partir del codigo de GDevelop 5.6.289 (igual en 5.7.290 en lo que toca a rutas).
 // Es una aproximacion: detecta fallos de logica y geometria, pero el resultado que vale es el de la misma escena previsualizada en GDevelop (Docs/12).
-// Uso: node Herramientas/val/navegacion.js Lost_Signal_Extraction.json [--fps=60]
+// Uso: node Herramientas/val/navegacion.js Lost_Signal_Extraction.json [--fps=60] [--publica]   (--publica = como si GDevelop no tuviera la funcion interna de los margenes exactos)
 const fs = require("fs"), path = require("path"), assert = require("assert");
 const ruta = process.argv[2], proj = JSON.parse(fs.readFileSync(ruta, "utf8")), FPS = +(process.argv.find(a => a.startsWith("--fps=")) || "--fps=60").slice(6);
 const DT = 1 / FPS, REC = Object.fromEntries(proj.resources.resources.map(r => [r.name, r.file]));
@@ -46,18 +46,20 @@ class Muros extends Obj { // Simple tilemap: solo devuelve los tiles que toca la
 }
 const MGR = { getAllObstaclesAround(x, y, r, res) { res.length = 0; for (const n of ["Colisiones", "Contenedor"]) for (const o of MGR.sc.getObjects(n)) { const a = o.getDrawableX(), b = o.getDrawableY(); if (a <= x + r && a + o.getWidth() >= x - r && b <= y + r && b + o.getHeight() >= y - r) res.push({ owner: o, isImpassable: () => true }); } } };
 globalThis.gdjs = { PathfindingObstaclesManager: { getManager: () => MGR } };
+class Buscador { setObjectSize(l, t, r, b) { Object.assign(this, { l, t, r, b }); return this; } }
 // ---------- modelo del Pathfinding: A* de 8 direcciones sobre celdas donde cabe la caja + margen, tope de 50 x distancia, y avance por tramos ----------
 class Pathfinding {
-  constructor(e) { const b = DEF[e.name].behaviors.find(b => b.name === "Pathfinding"); Object.assign(this, { e, cw: b.cellWidth, ch: b.cellHeight, ox: b.gridOffsetX, oy: b.gridOffsetY, eb: b.extraBorder, ac: b.acceleration, max: b.maxSpeed, sp: 0, path: [], seg: 0, d: 0, tot: 0, fin: false, ok: false, ang: 0, diag: true }); }
+  constructor(e) { const b = DEF[e.name].behaviors.find(b => b.name === "Pathfinding"); Object.assign(this, { e, cw: b.cellWidth, ch: b.cellHeight, ox: b.gridOffsetX, oy: b.gridOffsetY, eb: b.extraBorder, ac: b.acceleration, max: b.maxSpeed, sp: 0, path: [], seg: 0, d: 0, tot: 0, fin: false, ok: false, ang: 0, diag: true }); if (!process.argv.includes("--publica")) this._searchContext = new Buscador(); }
   getCellWidth() { return this.cw; } getCellHeight() { return this.ch; } getGridOffsetX() { return this.ox; } getGridOffsetY() { return this.oy; } setGridOffsetX(v) { this.ox = v; } setGridOffsetY(v) { this.oy = v; } getExtraBorder() { return this.eb; } setExtraBorder(v) { this.eb = v; }
   setMaxSpeed(v) { this.max = Math.max(0, v); if (this.sp > this.max) this.sp = this.max; } getMaxSpeed() { return this.max; } getSpeed() { return this.sp; } getMovementAngle() { return this.ang; } pathFound() { return this.ok; } allowDiagonals(b) { this.diag = b; } destinationReached() { return this.fin; }
   getNodeCount() { return this.path.length; } getNodeX(i) { return this.path[i][0]; } getNodeY(i) { return this.path[i][1]; } getNextNodeIndex() { return Math.min(this.seg + 1, this.path.length - 1); }
   getNextNodeX() { return this.path.length ? this.path[this.getNextNodeIndex()][0] : 0; } getNextNodeY() { return this.path.length ? this.path[this.getNextNodeIndex()][1] : 0; }
   getLastNodeX() { return this.path.length < 2 ? 0 : this.path[Math.min(this.seg, this.path.length - 1)][0]; } getLastNodeY() { return this.path.length < 2 ? 0 : this.path[Math.min(this.seg, this.path.length - 1)][1]; }
-  libre(i, j) { const e = this.e, x = i * this.cw + this.ox, y = j * this.ch + this.oy, l = e.x - e.getDrawableX() + this.eb, t = e.y - e.getDrawableY() + this.eb, r = e.getWidth() - (e.x - e.getDrawableX()) + this.eb, b = e.getHeight() - (e.y - e.getDrawableY()) + this.eb, res = [];
+  libre(i, j) { const e = this.e, x = i * this.cw + this.ox, y = j * this.ch + this.oy, { l, t, r, b } = this.bus, res = [];
     MGR.getAllObstaclesAround(x, y, 2 * Math.max(this.cw, this.ch), res);
     return !res.some(({ owner: o }) => Math.floor((o.getDrawableX() - r - this.ox) / this.cw) < i && i < Math.ceil((o.getDrawableX() + o.getWidth() + l - this.ox) / this.cw) && Math.floor((o.getDrawableY() - b - this.oy) / this.ch) < j && j < Math.ceil((o.getDrawableY() + o.getHeight() + t - this.oy) / this.ch) && o.getHitBoxesAround(x - l, y - t, x + r - 1, y + b - 1).length); }
-  moveTo(sc, x, y) { const e = this.e, R = Math.round, tx = R((x - this.ox) / this.cw), ty = R((y - this.oy) / this.ch), sx = R((e.x - this.ox) / this.cw), sy = R((e.y - this.oy) / this.ch);
+  moveTo(sc, x, y) { const e = this.e, R = Math.round, L = e.x - e.getDrawableX(), A = e.y - e.getDrawableY(); this.bus = this._searchContext || new Buscador();
+    this.bus.setObjectSize(L + this.eb, A + this.eb, e.getWidth() - L + this.eb, e.getHeight() - A + this.eb); const tx = R((x - this.ox) / this.cw), ty = R((y - this.oy) / this.ch), sx = R((e.x - this.ox) / this.cw), sy = R((e.y - this.oy) / this.ch);
     if (tx === sx && ty === sy) { this.path = [[e.x, e.y], [x, y]]; this.entra(0); this.ok = true; return; }
     const K = (i, j) => i + "," + j, h = (i, j) => this.diag ? Math.hypot(i - tx, j - ty) : Math.abs(i - tx) + Math.abs(j - ty), nodos = new Map([[K(sx, sy), { i: sx, j: sy, g: 0, f: h(sx, sy), p: null }]]), ab = [nodos.get(K(sx, sy))]; let it = 0; const tope = h(sx, sy) * 50;
     while (ab.length) { if (it++ > tope) break; let m = 0; for (let k = 1; k < ab.length; k++) if (ab[k].f < ab[m].f) m = k; const n = ab.splice(m, 1)[0]; n.c = true;
