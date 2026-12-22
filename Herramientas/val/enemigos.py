@@ -2,7 +2,7 @@
 - es un objeto global del grupo Enemys (y al reves: todo el grupo tiene datos),
 - tiene el mismo arbol de variables que la plantilla (Skorn) y comportamiento Pathfinding,
 - tiene las animaciones idle/walk/attack/death/spawn y una animacion con su nombre en el objeto Cuerpo,
-- trae Basico, Deteccion y Patrulla con todos sus campos numericos.
+- trae Basico, Deteccion y Patrulla con todos sus campos numericos y un TipoMovimiento/TipoAtaque que la IA conoce.
 Uso: python3 -I val/enemigos.py proyecto.json"""
 import json, sys
 p = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -18,7 +18,7 @@ G = {o["name"]: o for o in p["objects"]}
 grupo = [o["name"] for o in next(g for g in p["objectsGroups"] if g["name"] == "Enemys")["objects"]]
 PLANTILLA = "Skorn"
 CAMPOS = {"Basico": ["Vida", "VelocidadBase", "Dano", "RangoAtaque", "RangoMinimo", "RangoOptimo", "CadenciaAtaque", "TiempoPreparacion", "DuracionHitbox"],
-          "Deteccion": ["Vision", "Angulo", "Oido", "Perder", "Olvido", "Correa", "Cerca"],
+          "Deteccion": ["Vision", "Angulo", "Oido", "Perder", "Olvido", "Correa", "Cerca", "Reaccion", "Busqueda", "Avisa"],
           "Patrulla": ["Radio", "Espera", "Velocidad"]}
 errores = 0
 def mal(*a):
@@ -40,6 +40,9 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
             if not isinstance(d.get(c), (int, float)): mal(n, "falta %s.%s" % (sec, c))
     if "Cuerpo" in G and n not in {x["name"] for x in G["Cuerpo"]["animations"]}: mal(n, "sin animacion en el objeto Cuerpo (ultimo fotograma de su death)")
     b = D["Enemigos"][n].get("Basico", {})
+    if b.get("TipoMovimiento") not in ("melee", "rango", "fijo"): mal(n, "TipoMovimiento desconocido", b.get("TipoMovimiento"))
+    if b.get("TipoAtaque") not in ("melee", "distancia"): mal(n, "TipoAtaque desconocido", b.get("TipoAtaque"))
+    if b.get("TipoAtaque") == "distancia" and not D["Enemigos"][n].get("Disparo"): mal(n, "dispara pero no tiene bloque Disparo")
     if b.get("TablaLoot") and b["TablaLoot"] not in D["TablasLoot"]: mal(n, "TablaLoot desconocida", b["TablaLoot"])
 print("Enemigos:", sorted(D["Enemigos"]))
 print("SIN ERRORES" if not errores else "%d errores" % errores)

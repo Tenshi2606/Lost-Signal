@@ -1,7 +1,9 @@
 // Simulacion sin motor: ejecuta los JS reales del proyecto con dobles minimos de gdjs.
 const fs = require('fs'), assert = require('assert');
 const proj = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-const gdjsStub={evtTools:{sound:{playSound(){}},runtimeScene:{resetTimer(sc,n){ (sc.timersReset||(sc.timersReset=[])).push(n); }}}}; globalThis.gdjs=gdjsStub;
+// obstaculos del Pathfinding: muros y cajas, como en el proyecto
+const MANAGER={getManager:sc=>({getAllObstaclesAround(x,y,r,res){ res.length=0; ['Colisiones','Contenedor'].forEach(n=>sc.getObjects(n).forEach(o=>res.push({owner:o,isImpassable:()=>true}))); }})};
+const gdjsStub={PathfindingObstaclesManager:MANAGER,evtTools:{sound:{playSound(){}},runtimeScene:{resetTimer(sc,n){ (sc.timersReset||(sc.timersReset=[])).push(n); }}}}; globalThis.gdjs=gdjsStub;
 function toJS(v){ if(v.type==='structure'){const o={};for(const c of v.children||[])o[c.name]=toJS(c);return o}
   if(v.type==='array')return (v.children||[]).map(toJS); return v.value; }
 class V{ constructor(p,k){this.p=p;this.k=k}
@@ -28,9 +30,9 @@ class Obj{ constructor(name){ this.name=name; this.vars=container((objDefs[name]
   setText(t){this.text=t} setCharacterSize(n){this.tam=n} setWrapping(b){this.wrap=!!b} setWrappingWidth(w){this.ww=Math.max(1,w)} setTextAlignment(a){this.align=a} hide(b){this.hidden=!!b} isHidden(){return this.hidden} setOpacity(){}
   setAnimationName(a){ if(this.name==='UI_Inv_Icono'||this.name==='ItemRecolectable') assert(objDefs[this.name].animations.some(x=>x.name===a),'anim '+a); this.anim=a}
   setScale(s){this.s=s} lineasTxt(){ const n=Math.max(1,Math.floor((this.ww||1)/7)), out=[]; String(this.text).split('\n').forEach(par=>{ let l=''; par.split(' ').forEach(w=>{ if(l&&(l+' '+w).length>n){ out.push(l); l=w; } else l=l?l+' '+w:w; }); out.push(l); }); return out; }
-  getWidth(){return this.name==='UI_Inv_Texto'?(this.wrap?Math.max(...this.lineasTxt().map(l=>l.length))*7:this.text.length*7):(/^(Skorn|Vastago)/.test(this.name)?32:64)*this.s} getHeight(){return this.name==='UI_Inv_Texto'?(this.wrap?this.lineasTxt().length*14:14):32*this.s}
-  deleteFromScene(){ if(this.dead) return; this.dead=true; const a=this.sc&&this.sc.objs[this.name]; if(a){const i=a.indexOf(this); if(i>=0) a.splice(i,1);} } getName(){return this.name} setX(x){this.x=x} setY(y){this.y=y} getBehavior(n){ return n==='Pathfinding'?(this.pf=this.pf||{v:0,dest:null,n:0,setMaxSpeed(v){this.v=v},getCellWidth(){return 16},getCellHeight(){return 16},getGridOffsetX(){return 0},getGridOffsetY(){return 0},getExtraBorder(){return 0},moveTo(sc,x,y){this.dest=[x,y];this.n++},pathFound(){return true},getSpeed(){return this.sp||0},destinationReached(){return !this.dest},getMovementAngle(){return 0}}):null }
-  flipX(b){this.flip=b} setAngle(a){this.ang=a} getAngle(){return this.ang||0} isFlippedX(){return !!this.flip} getAnimationName(){return this.anim} drawTorus(){this.torus=(this.torus||0)+1} drawLineV2(){} setColor(c){this.color=c} getDrawableX(){return this.x-16*this.s} getDrawableY(){return this.y-18*this.s} getHitBoxesAround(l,t,r,b){return (this.muro&&r>=this.muro[0]&&l<=this.muro[1])?[{}]:[]} isCollidingWithPoint(x,y){return !!(this.muro&&x>=this.muro[0]&&x<=this.muro[1])}
+  getWidth(){return this.muro?2e6:this.name==='UI_Inv_Texto'?(this.wrap?Math.max(...this.lineasTxt().map(l=>l.length))*7:this.text.length*7):(/^(Skorn|Vastago)/.test(this.name)?32:64)*this.s} getHeight(){return this.muro?2e6:this.name==='UI_Inv_Texto'?(this.wrap?this.lineasTxt().length*14:14):32*this.s}
+  deleteFromScene(){ if(this.dead) return; this.dead=true; const a=this.sc&&this.sc.objs[this.name]; if(a){const i=a.indexOf(this); if(i>=0) a.splice(i,1);} } getName(){return this.name} setX(x){this.x=x} setY(y){this.y=y} getBehavior(n){ return n==='Pathfinding'?(this.pf=this.pf||{v:0,dest:null,n:0,setMaxSpeed(v){this.v=v},getCellWidth(){return 16},getCellHeight(){return 16},ox:0,oy:0,getGridOffsetX(){return this.ox},getGridOffsetY(){return this.oy},setGridOffsetX(x){this.ox=x},setGridOffsetY(y){this.oy=y},getExtraBorder(){return 0},getMaxSpeed(){return this.v},moveTo(sc,x,y){this.dest=[x,y];this.n++},pathFound(){return !this.falla},getSpeed(){return this.sp||0},destinationReached(){return !this.dest},getMovementAngle(){return 0}}):null }
+  flipX(b){this.flip=b} setAngle(a){this.ang=a} getAngle(){return this.ang||0} isFlippedX(){return !!this.flip} getAnimationName(){return this.anim} drawTorus(){this.torus=(this.torus||0)+1} drawLineV2(){} setColor(c){this.color=c} getDrawableX(){return this.muro?-1e6:this.x-16*this.s} getDrawableY(){return this.muro?-1e6:this.y-18*this.s} getHitBoxesAround(l,t,r,b){return this.name==='Contenedor'||(this.muro&&r>=this.muro[0]&&l<=this.muro[1])?[{}]:[]} isCollidingWithPoint(x,y){return !!(this.muro&&x>=this.muro[0]&&x<=this.muro[1])}
   beginFillPath(){} drawPathLineTo(){} endFillPath(){} drawCircle(){}
   setFillColor(){} setFillOpacity(){} setOutlineSize(){} setOutlineColor(){} drawRectangle(){this.rects++} clear(){} getLayer(){return this.layer||''}
   getOpacity(){return 255} enableEffect(n,b){(this.fx=this.fx||{})[n]=!!b} isEffectEnabled(n){return !!(this.fx||{})[n]}
@@ -369,7 +371,7 @@ for(let i=0;i<20;i++) Lib.meter(G('Expedicion').getChild('Mochila'), Lib.nueva('
 frame(map,EXP,CONT,UI); inp('Interactuar',1); frame(map,EXP,CONT,UI);
 assert(!big.dead,'no cabe: sigue en el suelo');
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
-{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===8 && EL.nombres().includes('Vastago'));
+{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===9 && EL.nombres().includes('Vastago'));
   { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Combate_AplicarDano
     assert(EL.danar(d,10,'Fuego') && EL.danar(d,5)); assert.deepEqual(P(),{Pendiente:15,Tipo:'Normal'},'suma y el ultimo tipo manda');
     assert(!EL.danar(d,0) && !EL.danar(null,5),'nada que danar'); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); assert(!EL.danar(d,5),'muriendo no recibe'); d.deleteFromScene(); }
@@ -392,56 +394,88 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   run(SZ,map); assert.equal(enem().length,3,'cantidad del encuentro'); assert(enem().every(o=>['Skorn','SkornTirador'].includes(o.getName())),'solo tipos del encuentro');
   z.getVariables().get('Encuentro').setString(''); z.getVariables().get('Disparada').setNumber(0); run(SZ,map); assert.equal(enem().length,3,'sin encuentro ni Cantidad: nada');
   [gu,z,sp,sp2,...enem()].forEach(o=>o.deleteFromScene()); }
-// IA: cono, oido, muros, perseguir, perder y volver a su puesto
-{ const IA=codeMarked('// IA de enemigos'), COL=codeMarked('// Enemigos colocados a mano'); const pl=map.getObjects('Player')[0];
-  const D=G('DatosGame').getChild('Enemigos').getChild('Skorn').getChild('Deteccion').toJSObject();
-  const sk=map.createObject('Skorn'); sk.setPosition(1000,1000); sk.getVariables().get('MiradaInicial').setNumber(180); run(COL,map);
-  sk.getVariables().get('Estado').getChild('Inicializado').setNumber(1);
-  const A=()=>sk.getVariables().get('IA').toJSObject(), enc=()=>sk.getVariables().get('Estado').getChild('Encombate').getAsNumber();
+// IA (lsIA, fase 97): percepcion, estados, navegacion, patrulla, ruidos y torreta
+{ const IA=codeMarked('// IA de enemigos'), COL=codeMarked('// Enemigos colocados a mano'), pl=map.getObjects('Player')[0], Niv=pl.getVariables().get('Ruido').getChild('Nivel'); Niv.setNumber(0);
+  const cfg=G('DatosGame').getChild('Config').getChild('IA').toJSObject(), DG=G('DatosGame').getChild('Enemigos'), LI=()=>map.getGame().lsIA;
+  const D=DG.getChild('Skorn').getChild('Deteccion').toJSObject();
+  const nace=(n,x,y,ini)=>{ const e=map.createObject(n); e.setPosition(x,y); Object.entries(ini||{}).forEach(([k,v])=>{e.getVariables().root[k]=v;}); run(COL,map); e.getVariables().get('Estado').getChild('Inicializado').setNumber(1); return e; };
+  const iav=(e,k)=>e.getVariables().get('IA').getChild(k), ver=e=>e.getVariables().get('IA').toJSObject(), pon=(e,est)=>iav(e,'Estado').setString(est);
+  let vivos=[]; const piensa=n=>{ for(let i=0;i<(n||1);i++){ vivos.forEach(e=>{ if(e.lsIA) e.lsIA.t=0; }); run(IA,map); } }; // un pensamiento por fotograma (16 ms), sin esperar al Tick
+  const anda=seg=>{ for(let i=0;i<seg/0.016;i++){ vivos.forEach(e=>{ const p=e.pf; if(!p||!p.dest) return; const dx=p.dest[0]-e.x, dy=p.dest[1]-e.y, d=Math.hypot(dx,dy), a=p.v*0.016; if(d<=a){ e.setPosition(...p.dest); p.dest=null; p.sp=0; } else { e.setPosition(e.x+dx/d*a,e.y+dy/d*a); p.sp=p.v; } }); piensa(); } };
+  const sk=nace('Skorn',1000,1000,{MiradaInicial:180}); const A=()=>ver(sk), enc=()=>sk.getVariables().get('Estado').getChild('Encombate').getAsNumber();
   assert.deepEqual([A().CasaX,A().CasaY,A().MiradaBase,A().Estado],[1000,1000,180,'guardia'],'puesto y mirada del editor');
-  pl.setPosition(1000+D.Vision-20,1000); run(IA,map); assert.equal(A().Estado,'guardia','a su espalda no te ve');
-  pl.setPosition(1000-D.Vision+20,1000); run(IA,map); assert.equal(A().Estado,'persigue','dentro del cono'); assert.equal(enc(),1); assert(sk.pf.dest,'va hacia ti'); assert.equal(sk.flip,false,'mira a la izquierda');
-  // muro en medio: deja de verte, te busca y luego vuelve
-  const muro=map.createObject('Colisiones'); muro.muro=[900,920];
-  run(IA,map); assert.equal(A().Estado,'busca','tras el muro te busca'); assert.deepEqual(sk.pf.dest.map(Math.round),[1000-D.Vision+20,1000],'va a donde te vio');
-  sk.setPosition(950,1000); for(let i=0;i<Math.ceil(D.Olvido/0.016)+2;i++) run(IA,map); assert.equal(A().Estado,'vuelve','se olvida'); assert.equal(enc(),0); assert.deepEqual(sk.pf.dest,[1000,1000],'a su puesto');
-  // cerca (oido) te nota aunque no mire; lejos (Perder) te pierde
-  muro.deleteFromScene(); sk.setPosition(1000,1000); sk.getVariables().get('IA').getChild('Estado').setString('guardia');
-  pl.setPosition(1000+D.Cerca-10,1000); run(IA,map); assert.equal(A().Estado,'persigue','cerca 360');
-  pl.setPosition(1000+D.Perder+50,1000); run(IA,map); assert.notEqual(A().Estado,'persigue','demasiado lejos'); assert.equal(enc(),0);
-  // fase 26: destinos que el Pathfinding no podria alcanzar (caja 32x32 pegada a un muro) no se piden: sin "No path was found..." en el motor
-  { const forzar=()=>{ sk.getVariables().get('IA').getChild('Repath').setNumber(0); sk.pf.dest=null; sk.pf.n=0; };
-    sk.getVariables().get('IA').getChild('Estado').setString('guardia'); sk.getVariables().get('IA').getChild('MiradaBase').setNumber(0); sk.getVariables().get('IA').getChild('Mirada').setNumber(0);
-    sk.getVariables().get('Identificacion').getChild('IDPropio').setNumber(3); sk.setPosition(900,1000);
-    const m2=map.createObject('Colisiones'); m2.muro=[1060,1070]; // pared vertical justo donde esta el jugador
-    pl.setPosition(1066,1000); forzar(); run(IA,map); assert.equal(A().Estado,'persigue');
-    assert(sk.pf.n>=1,'pide ruta a un hueco libre cerca'); assert(sk.pf.dest[0]<=1044,'el destino retrocede hacia el enemigo hasta caber: '+sk.pf.dest);
-    // sin hueco libre a menos de 64 px: no se pide ruta y se reintenta mas tarde (RepathFallo)
-    m2.muro=[1000,1100]; sk.setPosition(1040,1000); pl.setPosition(1066,1000); forzar(); run(IA,map); assert.equal(sk.pf.n,0,'destino imposible: no se llama a moveTo');
-    const esperaFallo=sk.getVariables().get('IA').getChild('Repath').getAsNumber(); assert(esperaFallo>=G('DatosGame').getChild('Config').getChild('IA').getChild('Repath').getAsNumber()*0.8*G('DatosGame').getChild('Config').getChild('IA').getChild('RepathFallo').getAsNumber()-0.02,'espera mas tras fallar: '+esperaFallo);
-    // sin muro cerca: destino normal intacto
-    m2.deleteFromScene(); sk.setPosition(900,1000); pl.setPosition(1066,1000); forzar(); run(IA,map); assert(sk.pf.n>=1);
-    assert(Math.abs(sk.pf.dest[0]-1066)<=30,'destino libre = el pedido: '+sk.pf.dest); }
+  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===1 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA;
+  // alerta: duda Reaccion s antes de perseguir
+  pl.setPosition(1000+D.Vision-20,1000); piensa(); sk.lsIA.espera=1e9; assert.equal(A().Estado,'guardia','a su espalda no te ve');
+  pl.setPosition(1000-D.Vision+20,1000); piensa(); assert.equal(A().Estado,'alerta','te ve: duda'); assert.equal(enc(),0,'aun no es combate');
+  piensa(Math.ceil(D.Reaccion/0.016)+1); assert.equal(A().Estado,'persigue','pasada la reaccion te persigue'); assert.equal(enc(),1); assert(sk.pf.dest,'va hacia ti'); assert.equal(sk.flip,false,'mira a la izquierda');
+  assert.equal(A().Ataca,0,'lejos no ataca'); { const n0=sk.pf.n; piensa(20); assert.equal(sk.pf.n,n0,'objetivo quieto: no recalcula la ruta'); }
+  // ataque: solo a su alcance y viendote
+  sk.setPosition(pl.x+20,1000); piensa(); assert.equal(A().Ataca,1,'a su alcance');
+  const muro=map.createObject('Colisiones'); muro.muro=[pl.x+9,pl.x+11]; CF.PasoVista=2; piensa(); assert.equal(A().Ataca,0,'con un muro en medio no ataca'); CF.PasoVista=cfg.PasoVista;
+  // muro en medio: va al ultimo sitio, rastrea alli Olvido s y vuelve a su puesto
+  sk.setPosition(1000,1000); pon(sk,'persigue'); muro.muro=[860,880]; pl.setPosition(700,1000); iav(sk,'UltX').setNumber(780); iav(sk,'UltY').setNumber(1000); piensa();
+  assert.equal(A().Estado,'busca','tras el muro te busca'); assert.equal(enc(),1); piensa(cfg.Repath*1.3/0.016); assert(Math.abs(sk.pf.dest[0]-780)<=8,'va a donde te vio: '+sk.pf.dest);
+  sk.setPosition(780,1000); sk.pf.dest=null; muro.muro=[720,750]; piensa(); assert.equal(sk.lsIA.llego,true,'llega y rastrea'); assert.equal(A().Estado,'busca');
+  sk.lsIA.espera=1e9; piensa(Math.ceil(D.Olvido/0.016)+2); assert.equal(A().Estado,'vuelve','se olvida'); assert.equal(enc(),0); piensa(cfg.Repath*1.3/0.016); assert(Math.hypot(sk.pf.dest[0]-1000,sk.pf.dest[1]-1000)<=12,'a su puesto');
+  // cerca (360 grados) te nota aunque no mire; lejos (Perder) te pierde
+  muro.deleteFromScene(); DEF.Deteccion.Reaccion=0; sk.setPosition(1000,1000); pon(sk,'guardia');
+  pl.setPosition(1000+D.Cerca-10,1000); piensa(); assert.equal(A().Estado,'persigue','cerca 360 y sin Reaccion: directo');
+  pl.setPosition(1000+D.Perder+50,1000); piensa(); assert.notEqual(A().Estado,'persigue','demasiado lejos'); assert.equal(enc(),0);
+  // navegacion: destino pegado a un muro retrocede hasta caber; sin hueco no se llama al motor y se espera
+  { const otra=()=>{ pl.setPosition(5000,5000); sk.setPosition(1000,1000); pon(sk,'guardia'); piensa(); Object.assign(sk.lsIA,{px:null,repath:0,fallos:0,id:0,espera:1e9}); sk.pf.dest=null; sk.pf.n=0; pon(sk,'persigue'); };
+    const m2=map.createObject('Colisiones'); m2.muro=[1166,1176]; otra(); pl.setPosition(1160,1000); piensa();
+    assert.equal(A().Estado,'persigue'); assert(sk.pf.n===1 && sk.pf.dest[0]+16<=1167,'el destino cabe: '+sk.pf.dest); m2.deleteFromScene();
+    const cj=map.createObject('Contenedor'); cj.setPosition(1130,1000); otra(); pl.setPosition(1130,1000); piensa(); assert.equal(sk.pf.n,1); assert(sk.pf.dest[0]<=1100,'una caja tambien es obstaculo: '+sk.pf.dest); cj.deleteFromScene();
+    const m3=map.createObject('Colisiones'); m3.muro=[1060,1300]; CF.PasoVista=1e9; otra(); pl.setPosition(1160,1000); piensa(); assert.equal(sk.lsIA.fallos,1,'sin hueco a menos de 64 px'); assert(!sk.pf.dest||sk.pf.dest[0]===1000,'no se pide ruta'); assert(Math.abs(sk.lsIA.repath-cfg.Repath*cfg.RepathFallo)<0.02,'reintenta mas tarde');
+    m3.deleteFromScene(); CF.PasoVista=cfg.PasoVista;
+    // el motor no encuentra ruta: se para donde esta y, si no puede volver, su puesto pasa a ser este
+    otra(); sk.pf.falla=true; pl.setPosition(5000,5000); pon(sk,'vuelve'); sk.setPosition(1100,1000); piensa(); assert.deepEqual(sk.pf.dest,[1100,1000],'quieto: no sigue la ruta vieja');
+    piensa(cfg.Repath*cfg.RepathFallo*cfg.MaxFallos/0.016+5); assert.equal(A().Estado,'guardia'); assert.deepEqual([A().CasaX,sk.x],[1100,1100],'puesto nuevo, sin teletransporte'); sk.pf.falla=false; iav(sk,'CasaX').setNumber(1000); }
+  // atascado: no avanza -> pide otra ruta
+  sk.setPosition(1300,1000); pon(sk,'vuelve'); piensa(); { const n0=sk.pf.n; piensa(cfg.Atascado/0.016+5); assert.equal(sk.pf.n,n0+1,'atascado: una ruta nueva'); }
   // correa: se ha alejado demasiado de su puesto -> vuelve
-  sk.getVariables().get('IA').getChild('Estado').setString('persigue'); sk.setPosition(1000+D.Correa+10,1000); pl.setPosition(1000+D.Correa+40,1000);
-  run(IA,map); assert.equal(A().Estado,'vuelve','correa'); run(IA,map); assert.equal(A().Estado,'vuelve','no se re-engancha en el borde');
-  sk.setPosition(1005,1000); run(IA,map); assert.equal(A().Estado,'guardia','llega a su puesto');
-  // herido sin verte: te persigue
-  pl.setPosition(1000+D.Vision-20,1000); sk.getVariables().get('Stats').getChild('VidaActual').add(-5); run(IA,map); assert.equal(A().Estado,'persigue','al recibir dano');
-  // patrulla: en guardia pasea cerca de su puesto, mas despacio
-  const Pt=G('DatosGame').getChild('Enemigos').getChild('Skorn').getChild('Patrulla').toJSObject();
-  pl.setPosition(5000,5000); sk.setPosition(1000,1000); sk.getVariables().get('IA').getChild('Estado').setString('guardia'); sk.getVariables().get('IA').getChild('Espera').setNumber(0); sk.pf.dest=null;
-  run(IA,map); assert.equal(A().Patrullando,1,'empieza a patrullar'); assert(Math.hypot(A().PatX-1000,A().PatY-1000)<=Pt.Radio+1,'punto dentro del radio');
-  run(IA,map); assert(sk.pf.dest,'camina'); assert.equal(sk.pf.v,65*Pt.Velocidad,'velocidad de patrulla');
-  sk.setPosition(A().PatX,A().PatY); run(IA,map); assert.equal(A().Patrullando,0,'llega y espera'); assert(A().Espera>0);
-  // ruido: un disparo cerca le alerta aunque no mire; correr se oye de mas lejos
-  sk.setPosition(1000,1000); sk.getVariables().get('IA').getChild('Estado').setString('guardia'); sk.getVariables().get('IA').getChild('MiradaBase').setNumber(180);
-  const RZ=G('DatosGame').getChild('Config').getChild('Ruido').toJSObject(), Niv=pl.getVariables().get('Ruido').getChild('Nivel');
-  pl.setPosition(1300,1000); Niv.setNumber(100); run(IA,map);
-  assert.equal(A().Estado,'busca','oye el disparo'); assert.deepEqual([A().UltX,A().UltY],[1300,1000]);
-  const dPrueba=D.Oido*(RZ.Andar+RZ.Correr)/200; sk.getVariables().get('IA').getChild('Estado').setString('guardia'); pl.setPosition(1000+dPrueba,1000); Niv.setNumber(RZ.Andar); run(IA,map); assert.equal(A().Estado,'guardia','andando no te oye');
-  Niv.setNumber(RZ.Sigilo); run(IA,map); assert.equal(A().Estado,'guardia','sigilo tampoco');
-  Niv.setNumber(RZ.Correr); run(IA,map); assert.equal(A().Estado,'busca','corriendo si'); Niv.setNumber(0);
+  pon(sk,'persigue'); sk.setPosition(1000+D.Correa+10,1000); pl.setPosition(1000+D.Correa+40,1000); piensa(); assert.equal(A().Estado,'vuelve','correa'); piensa(); assert.equal(A().Estado,'vuelve','no se re-engancha en el borde');
+  pl.setPosition(5000,5000); sk.setPosition(1005,1000); piensa(); assert.equal(A().Estado,'guardia','llega a su puesto');
+  // herido sin verte: te persigue; con el jugador muerto, vuelve
+  pl.setPosition(1000+D.Vision-20,1000); iav(sk,'Mirada').setNumber(180); sk.getVariables().get('Stats').getChild('VidaActual').add(-5); piensa(); assert.equal(A().Estado,'persigue','al recibir dano');
+  { const mu=map.svars.get('EstadosGame').getChild('Muerte'), m0=mu.getAsNumber(); mu.setNumber(1); sk.setPosition(1100,1000); piensa(); assert.equal(A().Estado,'vuelve','jugador muerto'); mu.setNumber(m0); }
+  // patrulla de radio: en guardia pasea cerca de su puesto, mas despacio
+  const Pt=DEF.Patrulla; pl.setPosition(1600,1000); sk.setPosition(1000,1000); pon(sk,'guardia'); piensa(); sk.lsIA.espera=0; sk.pf.dest=null; piensa();
+  assert(sk.lsIA.pat && Math.hypot(sk.lsIA.pat[0]-1000,sk.lsIA.pat[1]-1000)<=Pt.Radio+12,'punto dentro del radio'); assert(sk.pf.dest,'camina'); assert.equal(sk.pf.v,65*Pt.Velocidad,'velocidad de patrulla');
+  anda(12); assert.equal(A().Estado,'guardia'); assert(Math.hypot(sk.x-1000,sk.y-1000)<=Pt.Radio+12,'no se aleja de su puesto');
+  // lejos del jugador duerme: ni patrulla ni pide rutas
+  pl.setPosition(1000+cfg.DistActiva+200,1000); sk.pf.n=0; sk.lsIA.pat=null; sk.lsIA.espera=0; piensa(20); assert.equal(sk.pf.n,0,'lejos no gasta rutas'); assert.equal(sk.lsIA.t,cfg.TickLejos);
+  // ruido: un disparo cerca le hace investigar (sin combate); correr se oye de mas lejos que andar
+  const calla=()=>{ sk.setPosition(1000,1000); sk.pf.dest=null; sk.pf.sp=0; pon(sk,'guardia'); iav(sk,'MiradaBase').setNumber(180); iav(sk,'Mirada').setNumber(180); sk.lsIA.antes='guardia'; sk.lsIA.espera=1e9; };
+  const RZ=G('DatosGame').getChild('Config').getChild('Ruido').toJSObject();
+  pl.setPosition(1300,1000); calla(); Niv.setNumber(100); piensa(); assert.equal(A().Estado,'investiga','oye el disparo'); assert.equal(enc(),0,'oir no es combate'); assert.deepEqual([A().UltX,A().UltY],[1300,1000]);
+  const dPrueba=D.Oido*(RZ.Andar+RZ.Correr)/200; pl.setPosition(1000+dPrueba,1000); calla(); Niv.setNumber(RZ.Andar); piensa(); assert.equal(A().Estado,'guardia','andando no te oye');
+  Niv.setNumber(RZ.Sigilo); piensa(); assert.equal(A().Estado,'guardia','sigilo tampoco');
+  Niv.setNumber(RZ.Correr); piensa(); assert.equal(A().Estado,'investiga','corriendo si'); Niv.setNumber(0);
+  // ruido suelto (explosion): va al ruido, una sola vez, y caduca; tambien despierta a los lejanos
+  pl.setPosition(5000,5000); calla(); map.lsRuidos=[]; LI().ruido(map,1200,1000,100); piensa(); assert.equal(A().Estado,'investiga'); assert.deepEqual([A().UltX,A().UltY],[1200,1000]);
+  calla(); piensa(); assert.equal(A().Estado,'guardia','el mismo ruido no cuenta dos veces'); for(let i=0;i<60;i++) run(IA,map); assert.equal(map.lsRuidos.length,0,'caduca');
+  // aviso: el acechador que te ve llama a los que tiene cerca
+  { const ac=nace('SkornAcechador',1100,1300,{MiradaInicial:180}), AC=map.lsIADefs.Enemigos.SkornAcechador.Deteccion; vivos=[sk,ac]; AC.Reaccion=0; AC.Avisa=400; calla(); pl.setPosition(900,1300); piensa(); piensa();
+    assert.equal(ver(ac).Estado,'persigue'); assert.equal(A().Estado,'investiga','avisado'); assert.deepEqual([A().UltX,A().UltY],[900,1300],'va hacia el jugador'); ac.deleteFromScene(); }
+  sk.deleteFromScene(); map.lsRuidos=[];
+  // patrulla por puntos: Ruta en el enemigo, PuntoPatrulla en el mapa, en orden y en bucle
+  { pl.setPosition(1500,2000); const pt=[[1000,2000,1],[1096,2000,2],[1096,2096,3]].map(q=>{ const o=map.createObject('PuntoPatrulla'); o.setPosition(q[0],q[1]); o.getVariables().get('Ruta').setString('R1'); o.getVariables().get('Orden').setNumber(q[2]); return o; });
+    map.lsIADefs=null; const g=nace('Skorn',1090,2010,{Ruta:'R1',MiradaInicial:180}); vivos=[g]; piensa(); assert(pt.every(o=>o.hidden),'marcadores ocultos'); map.lsIADefs.Enemigos.Skorn.Patrulla.Espera=0.1; map.lsIADefs.Enemigos.Skorn.Deteccion.Vision=0;
+    const vis=[]; for(let i=0;i<80&&vis.length<4;i++){ anda(0.3); const k=pt.findIndex(o=>Math.hypot(o.x-g.x,o.y-g.y)<14); if(k>=0&&vis[vis.length-1]!==k) vis.push(k); }
+    assert.deepEqual(vis,[1,2,0,1],'entra por el mas cercano y sigue el orden: '+vis); const c=ver(g); assert(pt.some(o=>Math.hypot(o.x-c.CasaX,o.y-c.CasaY)<14),'su puesto avanza con la ruta'); [g,...pt].forEach(o=>o.deleteFromScene()); }
+  // rango: guarda distancia y dentro de su franja se queda. fijo (torreta): apunta y ataca sin moverse
+  { map.lsIADefs=null; const B=DG.getChild('SkornTirador').getChild('Basico').toJSObject(), t=nace('SkornTirador',1000,3000,{MiradaInicial:0}); vivos=[t]; pl.setPosition(1000+B.RangoMinimo-40,3000); piensa(); pon(t,'persigue'); piensa(); assert(t.pf.dest&&t.pf.dest[0]<1000,'demasiado cerca: se aparta');
+    pl.setPosition(1000+B.RangoOptimo,3000); piensa(2); t.pf.dest=null; t.pf.n=0; piensa(30); assert.equal(t.pf.n,0,'a buena distancia no se mueve'); assert.equal(ver(t).Ataca,1); t.deleteFromScene();
+    map.lsIADefs=null; const f=nace('Skorn',1000,3000,{MiradaInicial:0}); vivos=[f]; LI().defs(map).Enemigos.Skorn.Basico.TipoMovimiento='fijo'; pl.setPosition(1020,3000); piensa(30); assert.equal(ver(f).Ataca,1); const p0=[f.x,f.y]; pl.setPosition(1200,3000); piensa(400); assert.deepEqual(f.pf.dest||p0,p0,'fijo: nunca va a otro sitio'); f.deleteFromScene(); }
+  // perfil: un jefe cambia un estado sin tocar el resto
+  { map.lsIADefs=null; let n=0; LI().PERFILES.Prueba={persigue:()=>{n++;}}; LI().defs(map).Jefes.SkornCapataz.Perfil='Prueba'; const j=nace('Skorn',1000,3000,{MiradaInicial:0}); j.getVariables().get('Jefe').setString('SkornCapataz'); vivos=[j]; pl.setPosition(1040,3000); pon(j,'persigue'); run(IA,map); n=0; piensa(2); assert.equal(n,2,'usa su estado'); delete LI().PERFILES.Prueba; j.deleteFromScene(); }
+  // reciclado: el motor reutiliza instancias borradas; preparar olvida la memoria anterior
+  { const e=nace('Skorn',1000,3000); e.lsIA={viejo:1}; e.lsCdDisparo=9; map.getGame().lsEnemigos.preparar(map,e,'Skorn',false); assert(!e.lsIA && !e.lsCdDisparo); e.deleteFromScene(); }
+  // cupo: muchos a la vez reparten sus rutas entre fotogramas
+  { map.lsIADefs=null; const mu=[]; for(let i=0;i<12;i++) mu.push(nace('Skorn',1000+i*40,3000)); mu.forEach(e=>{ iav(e,'UltX').setNumber(1600); iav(e,'UltY').setNumber(3000); pon(e,'investiga'); }); pl.setPosition(1250,3600); vivos=mu; run(IA,map); mu.forEach(e=>{ e.pf.n=0; e.lsIA.px=null; }); const nr=()=>mu.filter(e=>e.pf.n>0).length; piensa(); assert.equal(nr(),cfg.MaxRutasFrame,'cupo por fotograma'); piensa(4); assert.equal(nr(),12,'todos la acaban teniendo'); mu.forEach(e=>e.deleteFromScene()); }
+  map.lsIADefs=null; map.lsRuidos=[];
   // ruido.js: nivel segun lo que haces y baja con el tiempo
   { const RU=codeHas('// Ruido del jugador'), mv=pl.getVariables().get('Movimiento'), spv=pl.getVariables().get('Sprint');
     mv.getChild('EstaMoviendose').setNumber(1); run(RU,map); assert.equal(Niv.getAsNumber(),RZ.Andar,'andar');
@@ -452,12 +486,12 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     const RA=pl.getVariables().get('Rodar').getChild('Activo'); RA.setNumber(1); run(RU,map); assert.equal(Niv.getAsNumber(),G('DatosGame').getChild('Config').getChild('Ruido').getChild('Rodar').getAsNumber(),'rodar agachado suena (fase 68)'); RA.setNumber(0); for(let i=0;i<200;i++) run(RU,map);
     mv.getChild('EstaMoviendose').setNumber(0); mv.getChild('Sigilo').setNumber(0); for(let i=0;i<50;i++) run(RU,map); assert.equal(Niv.getAsNumber(),0,'quieto = silencio');
     assert(map.lsRuidoDib && map.lsRuidoTxt.text==='RUIDO','medidor'); }
-  sk.deleteFromScene(); pl.setPosition(500,400); }
+  pl.setPosition(500,400); }
 // enemigo a distancia: SkornTirador dispara ProyectilEnemigo cuando te ve; impacta, choca con muros y respeta la cadencia
 { const AD=codeHas('// Ataque a distancia'), EL=map.getGame().lsEnemigos, pl=map.getObjects('Player')[0], PV=pl.getVariables();
   const B=G('DatosGame').getChild('Enemigos').getChild('SkornTirador').toJSObject();
   const ti=map.createObject('SkornTirador'); ti.setPosition(pl.x+150,pl.y); EL.preparar(map,ti,'SkornTirador',false); assert.equal(ti.color,B.Basico.Color,'tenido');
-  const tv=ti.getVariables(); tv.get('Estado').getChild('Inicializado').setNumber(1); tv.get('IA').getChild('Estado').setString('persigue'); tv.get('IA').getChild('SinVer').setNumber(0);
+  const tv=ti.getVariables(); tv.get('Estado').getChild('Inicializado').setNumber(1); tv.get('IA').getChild('Ataca').setNumber(1); run(codeMarked('// IA de enemigos'),map); tv.get('IA').getChild('Ataca').setNumber(1);
   PV.get('Dano').getChild('Pendiente').setNumber(0); map.lsProyectiles=[];
   run(AD,map); assert.equal(map.getObjects('ProyectilEnemigo').length,1,'dispara'); run(AD,map); assert.equal(map.getObjects('ProyectilEnemigo').length,1,'cadencia');
   const b0=map.getObjects('ProyectilEnemigo')[0], x0=b0.x; run(AD,map); assert(b0.x<x0,'vuela hacia el jugador');
@@ -466,7 +500,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   PV.get('Dano').getChild('Pendiente').setNumber(0); ti.lsCdDisparo=0;
   const mu=map.createObject('Colisiones'); mu.muro=[pl.x+60,pl.x+80]; run(AD,map); for(let i=0;i<60;i++) run(AD,map);
   assert.equal(map.getObjects('ProyectilEnemigo').length,0); assert.equal(PV.get('Dano').getChild('Pendiente').getAsNumber(),0,'el muro para la bala');
-  tv.get('IA').getChild('SinVer').setNumber(1); ti.lsCdDisparo=0; run(AD,map); assert.equal(map.getObjects('ProyectilEnemigo').length,0,'sin verte no dispara');
+  tv.get('IA').getChild('Ataca').setNumber(0); ti.lsCdDisparo=0; run(AD,map); assert.equal(map.getObjects('ProyectilEnemigo').length,0,'si la IA no ataca no dispara');
   mu.deleteFromScene(); ti.deleteFromScene(); }
 // integridad, dano estructural, estados, armadura y tratamientos
 { const SUP=codeMarked('// Supervivencia en expedicion'), SAL=SALSTA(); const pl=map.getObjects('Player')[0]; const pv=pl.getVariables();
@@ -1575,14 +1609,14 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   // los ticks de estado no miran la gracia ni reinician la energia
   map.lsGracia=0; G('Expedicion').getChild('Estado').setString('EnCurso'); RB.fromJSObject({Actual:60,Estructural:0,Estados:{SangradoLeve:{Pilas:1,Resto:40,Tick:0.01}}}); run(SAL,map); map.timersReset=[]; nada(); assert(vida()<60,'el tick quita'); assert.equal(map.timersReset.length,0,'el tick no reinicia la energia');
   GR.setNumber(0); map.lsGracia=0; G('Expedicion').fromJSObject(snapE); pv.get('Dano').getChild('Fuente').setString(''); RE.setNumber(0); run(SAL,map); }
-// fase 94: linea libre de muros compartida (lsEnemigos v8 despejado; la usan la IA y las explosiones)
-{ run(codeMarked('// Sis_Enemigos: libreria'),map); const E=map.getGame().lsEnemigos; assert.equal(E.version,8);
+// fase 94: linea libre de muros compartida (lsEnemigos despejado; la usan la IA y las explosiones)
+{ run(codeMarked('// Sis_Enemigos: libreria'),map); const E=map.getGame().lsEnemigos; assert.equal(E.version,9);
   const mu=map.createObject('Colisiones'); mu.muro=[5000,5010];
   assert(E.despejado(map,4900,100,4990,100,8),'sin muro en medio'); assert(!E.despejado(map,4900,100,5100,100,8),'el muro tapa'); assert(E.despejado(map,5100,100,5200,100),'paso por defecto');
   mu.deleteFromScene(); }
 // fase 95: granadas y explosiones (lsExplosivos): area con caida, muros, ciclo de vida, uso rapido y reglas
 { const EX=codeMarked('// Explosivos (Sis_Armas'), SUP=codeMarked('// Supervivencia en expedicion'), SAL=SALSTA();
-  run(codeMarked('// Sis_Enemigos: libreria'),map); run(codeMarked('// Movimiento (Sis_Jugador_Control'),map); run(EX,map); const X=map.getGame().lsExplosivos; assert.equal(X.version,2);
+  run(codeMarked('// Sis_Enemigos: libreria'),map); run(codeMarked('// Movimiento (Sis_Jugador_Control'),map); run(EX,map); const X=map.getGame().lsExplosivos; assert.equal(X.version,3);
   const exp0=map.lsExpedicion, snapE=G('Expedicion').toJSObject(), snapR=G('Perfil').getChild('Rapido').toJSObject(), snapI=G('Input').toJSObject(); map.lsExpedicion=true;
   const pl=map.getObjects('Player')[0], pv=pl.getVariables(), px0=pl.x, py0=pl.y, XD=G('DatosGame').getChild('Explosiones').getChild('Fragmentacion'), D=XD.toJSObject();
   const PD=()=>pv.get('Dano').getChild('Pendiente').getAsNumber();

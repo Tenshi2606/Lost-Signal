@@ -550,3 +550,10 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Datos:** `Proyectiles.BalaExplosiva` (Animacion `Bala`, Velocidad 650, Escala 1,2, `Explosion: "BalaExplosiva"`) y `Explosiones.BalaExplosiva` (radio 60, 35 → 10). Ningún arma la usa hasta que se ponga como `TipoProyectil`. Su balance es provisional.
 - Script `Herramientas/fases/fase96_combate_limpieza.py`; `val/datos.py` comprueba `Proyectiles.<Id>.Explosion`.
 
+
+## Fases 97 y 98: IA de enemigos centralizada (`Docs/20` §0, ADR-038)
+- **97:** el bloque ia_enemigos pasa a ser `lsIA` v1; estados nuevos `alerta` e `investiga`, rastreo, patrulla por puntos (`PuntoPatrulla`), torretas (`fijo`), ruidos sueltos, avisos, perfiles y `Debug.IA`. `Contenedor` es obstáculo del Pathfinding, separación solo contra `Colisiones`, suavizado 0. El golpe y el disparo empiezan con `IA.Ataca = 1`. `lsEnemigos` v9, `lsExplosivos` v3.
+- **Quitado de los enemigos** (solo lo usaba la IA vieja): `IA.Espera/PatX/PatY/Patrullando/Quieto/Repath` y `Knockback`. Lo interno vive en `e.lsIA` y no se guarda.
+- Una zona sin `Tipo` ni `Encuentro` elige entre todos los enemigos **menos los fijos**.
+- **98:** escena `Prueba_IA` (`Herramientas/prueba_ia.py`; no se llega a ella jugando) y `SkornTorreta`. `nuevo_mapa.py` admite `PATRULLAS`; `val/mapa.py` comprueba rutas y avisa de enemigos sin camino hasta el jugador.
+- Scripts `Herramientas/fases/fase97_lsia.py` (+ `fase97_lsia.js`) y `fase98_prueba_ia.py`.

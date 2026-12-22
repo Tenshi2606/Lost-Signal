@@ -19,7 +19,7 @@ Instrucciones permanentes para cualquier sesión que trabaje en este proyecto. L
 Detalle real en `Docs/01_CURRENT_ARCHITECTURE.md`; objetivo en `Docs/05_TARGET_ARCHITECTURE.md`.
 
 - 1 archivo de proyecto: `Lost_Signal_Extraction.json`, versionado con git (rama de trabajo + PR por bloque).
-- 4 escenas: `Menu_Principal` (primera), `Santuario`, `Mapa_Gasolinera`, `Mapa_Mina` (los mapas solo enlazan `Escena_Mapa`).
+- 5 escenas: `Menu_Principal` (primera), `Santuario`, `Mapa_Gasolinera`, `Mapa_Mina` (los mapas solo enlazan `Escena_Mapa`) y `Prueba_IA` (pruebas de la IA; no se llega a ella jugando).
 - Eventos externos `Sis_*` incluidos por `Link`; la lógica vive en ellos, no en las escenas.
 - Bloques JavaScript para algoritmos y librerías `ls*` (contratos y orden de arranque: `Docs/13_LIBRERIAS.md`).
 - 9 variables globales raíz: `DatosGame`, `Partida`, `Perfil`, `ConfigGame`, `Temporal`, `Input`, `Menus`, `Mapa`, `Interaccion`.
@@ -34,7 +34,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Objeto (item) | `python3 Herramientas/nuevo_item.py` (copia uno del mismo tipo; `--loot Tabla=Peso`) o `DatosGame.Items.<Id>` a mano (Tipo: arma, municion, reparacion, pieza, material, valor…) | `lsInv` (Sis_Objetos) |
 | Botín | `DatosGame.TablasLoot.<Tabla>.Entradas` (`ItemId: ""` = entrada "nada"). Comprobar ids con `val/datos.py` | contenedores y enemigos |
 | Tipo de contenedor | `DatosGame.Contenedores.<Tipo>` | Sis_Contenedores |
-| Enemigo | `python Herramientas/nuevo_enemigo.py` (variante de uno existente: objeto + grupo + Cuerpo + datos; `Basico.Color`/`Escala`). Para otro dibujo, cambiar sus animaciones en GDevelop. Comprobar con `Herramientas/val/enemigos.py` | `lsEnemigos`, ia_enemigos |
+| Enemigo | `python Herramientas/nuevo_enemigo.py` (variante de uno existente: objeto + grupo + Cuerpo + datos; `Basico.Color`/`Escala`). Para otro dibujo, cambiar sus animaciones en GDevelop. Comprobar con `Herramientas/val/enemigos.py` | `lsEnemigos`, `lsIA` |
 | Vendedor | `DatosGame.Vendedores.<Id>` (Nombre, Color, Compra, FactorCompra, Ancho/Alto, Vende) + instancia de `Vendedor` (Santuario) con variable `Id` | `lsComercio` (Sis_Comercio), inventario |
 | Precio / moneda | `DatosGame.Items.<Id>.Valor` (venta = Valor × FactorCompra), `DatosGame.Economia` | `lsComercio` |
 | Pieza del robot (Cabeza/Brazos/Torso/Piernas) | `DatosGame.Items.<Id>` `Tipo:"pieza"`, `Parte`, y `Mod` = `{Integridad, Proteccion, Velocidad (x), Resist{Estado:0-1}, Arma{Mult{Stat:x},Suma{Stat:+}}}` (piezas viejas: `BonusMaxima`/`Armadura`). Peso: `Peso` (kg; > 0 manda, si no `Config.Peso.PorTipo`) y `Mod.CargaMax`. Reservados sin efecto: `Requisitos`, `Efectos` | `lsRobot.modulos/mod/resumen/comparar` (salud.js); no cambian el sprite |
@@ -45,12 +45,14 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 | Texto de interfaz | `DatosGame.Textos.<Pantalla>.<Clave>` | todos |
 | Mapa | (ADR-021: los mapas existentes se editan en GDevelop; el generador solo crea nuevos y se niega a rehacer uno existente salvo `--rehacer`) `python Herramientas/nuevo_mapa.py` con un generador (copia de `Herramientas/mina.py`; ver `Herramientas/LEEME.md`), o a mano: duplicar la escena `Mapa_Mina` (sus eventos = solo `Enlace a Escena_Mapa` + lo propio, p. ej. su música), cambiar tiles e instancias + `DatosGame.Mapas.<Id>` con `Escena`. Cajas y enemigos con `Id` único. Comprobar con `val/mapa.py` | Escena_Mapa (carpeta "0 Escenas") |
 | Sistema nuevo para todos los mapas | un externo nuevo + un enlace dentro de `Escena_Mapa` (en su orden) | todos los mapas |
+| Comportamiento de un enemigo (fase 97, ADR-038, `Docs/20` §0) | `Enemigos.<X>.Deteccion {…, Reaccion s, Busqueda px, Avisa px}`, `Basico.TipoMovimiento` melee / rango / fijo (torreta), `Patrulla {Radio, Espera, Velocidad}`. Patrulla por puntos: objetos `PuntoPatrulla {Ruta, Orden}` en el mapa y variable `Ruta` en la instancia del enemigo. Reparto del trabajo: `Config.IA`. Estados propios (jefes) = entrada en `lsIA.PERFILES` + `Perfil` en `Jefes.<Id>` o `Enemigos.<X>`. Depurar: `ConfigGame.Debug.IA` y la escena `Prueba_IA` | `lsIA` (Sis_Enemigos) |
+| Obstáculo para los enemigos | comportamiento «Obstáculo de pathfinding» en el objeto (hoy `Colisiones` y `Contenedor`); no tocar la separación de `Enemys` (solo `Colisiones`) | Pathfinding, `lsIA.celda` |
 | Enemigo a distancia | `Basico.TipoAtaque = "distancia"`, `TipoMovimiento = "rango"`, `DatosGame.Enemigos.<Obj>.Disparo {Velocidad, Alcance, Radio}`; variante de color con `Basico.Color` | ataque_distancia.js (Sis_Enemigos) |
 | Paso entre mapas | instancia de `Portal` (`Id`, `Destino` = Id de mapa, `Llegada` = Id del portal de llegada en el otro mapa, `SalidaX/Y`) | portales.js |
 | Tiempo de búsqueda (fase 70, ADR-037) | `DatosGame.Config.Saqueo.Revelar {Base, PorCelda, PorRareza, PorValor, Categoria{Cat:x}, Min, Max}` (segundos por objeto, misma fórmula que la recogida del suelo) y `Items.<Id>.TiempoBusqueda` (sobrescribe; 0 = ya descubierto). `Config.Saqueo.CierreDistancia` (px). `Contenedores.<Tipo>.Busqueda` = segundos de la lupa del mundo que precede al panel (fase 72: Caja 0,6, CajaArmas 1, CajaRica 1,5, Cuerpo 0,5; 0 = abre al momento; una caja ya abierta no la repite). Cuerpos: `Contenedores.Cuerpo` | `lsInv.tiempoBusqueda/preparaBusqueda/siguiente/buscar`, contenedores.js |
 | Peso y carga (fase 73, bloque B) | `DatosGame.Config.Peso {PorTipo{Tipo: kg}, Curva[{Carga (fracción de CargaMax), Mult}]}`, `Config.Jugador.Base.CargaMax`, `Items.<Id>.Peso` (kg; > 0 manda sobre su tipo), `Items.<Id>.Mod.CargaMax` (mochilas, piezas, complementos) o `Efectos.Stat.CargaMax` de un módulo. Peso = mochila + equipo × cantidad + accesorios (el alijo no pesa). Texto de carga verde < 75 %, amarillo hasta el máximo, rojo por encima. El peso solo PENALIZA (la cuadrícula es el límite): `VelocidadAndar` × mult, `EnergiaDrenaje` ÷ mult y rodar en combate ÷ mult, una sola vez (capa temporal de lsStats); la curva interpola y su último punto es el mínimo (nunca inmoviliza). Comprobar con `val/datos.py` | `lsInv.peso/pesoDe`, `lsStats.carga` (v4), `lsMovimiento.coste` (v3), panel de la mochila |
 | Cuerpo de un enemigo nuevo | animación con el nombre del enemigo en el objeto `Cuerpo` (último fotograma de su `death`) | loot_enemigos.js |
-| Ruido | `DatosGame.Config.Ruido` (andar, correr, sigilo, buscar, rodar, decae, medidor), `DatosGame.Armas.<X>.Ruido`, `Enemigos.<X>.Deteccion.Oido/Cerca` | ruido.js, ia_enemigos |
+| Ruido | `DatosGame.Config.Ruido` (andar, correr, sigilo, buscar, rodar, decae, medidor), `DatosGame.Armas.<X>.Ruido`, `Explosiones.<Id>.Ruido`, `Enemigos.<X>.Deteccion.Oido/Cerca`; otro ruido: `lsIA.ruido(scene, x, y, nivel)` | ruido.js, `lsIA` |
 | Accesorio de arma | `DatosGame.Items.<Id>` con `Tipo: "accesorio"`, `Ranura`, `Armas` ([] = todas), `Mult{Stat: x}`, `Suma{Stat: +}`. Ranuras de cada arma: `DatosGame.Armas.<X>.Ranuras`; nombres: `DatosGame.Ranuras` | `lsInv.statsArma`, inventario |
 | Arma nueva | `python3 Herramientas/nuevo_arma.py` (crea `Armas.<Id>` + `Items.Arma_<Id>` copiando otra; las armas son solo datos) | Sis_Armas, `lsInv` |
 | Proyectil | `DatosGame.Proyectiles.<Id>` (Objeto con AdvancedProjectile, Animacion del objeto, Velocidad ≤ 1000, Escala, `Explosion` = id de `Explosiones`: la bala explota al chocar, fase 96) y `Armas.<X>.TipoProyectil = <Id>`. Comprobar con `val/datos.py` | `lsInv.statsArma` → `Stats.*Proyectil`, Sis_Armas |
@@ -105,6 +107,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 Reglas:
 - Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla; nunca `v`): `lsInv`, `lsSonido`, `lsProgreso`, `lsMisiones`, `lsMapa`, `lsRobot`, `lsEnemigos`, `lsComercio`, `lsIdioma`. Contratos y orden: `Docs/13_LIBRERIAS.md`. Nada de copiar lógica entre externos: se llama a la librería. Quien la use antes de su creador, con guarda.
 - Entrada solo por `Input.*` (Sis_Input). Ningún sistema lee teclas, ratón ni toques directamente; para apuntar se usa `Input.ApuntarX/ApuntarY`.
+- Solo `lsIA.ir` llama a `moveTo` del Pathfinding de un enemigo, y un enemigo solo ataca con `IA.Ataca = 1` (lo decide `lsIA`). Sin ruta se para: nunca se teletransporta.
 - La integridad solo la escriben `salud.js` (máxima) y `supervivencia.js` (daño, estados, tratamientos) en `Expedicion.Robot`; `Perfil.Robot` solo lo escriben expedicion.js (al extraer/morir), la carga y el servicio médico (`lsComercio.curar`); Health es un espejo (`Vida.Actual/Maxima`), a 0 mueres (no hay muerte por cabeza). El daño entra en bruto por `Player.Dano.Pendiente` + `Dano.Fuente` (nombre del enemigo).
 - El daño a un enemigo entra solo por `Enemys.Dano.Pendiente` + `Dano.Tipo` (eventos) o `lsEnemigos.danar(obj, n, tipo)` (JS); nadie más resta `Stats.VidaActual` (ADR-028).
 - El dinero es `Perfil.Creditos` (se guarda). Las compras pueden costar material (`Coste`): sale del alijo y luego de la mochila.
@@ -195,7 +198,7 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 11. Expedición multi-mapa (fase 29): los enemigos de zona también se guardan (Id `Zona<IDZona>_<n>`, `Vivos` con `Tipo`). Se conserva posición y vida; la IA vuelve a guardia. Colocados y jefes igual: `Muertos` (también si desaparecen sin pasar por Muriendo) y `Vivos` (posición y vida) vía `lsMapa.seguir`.
 12. Un arma con accesorios tirada al suelo suelta los accesorios aparte (el suelo solo guarda ItemId/Cantidad/Cargador). Vender un arma con accesorios los pierde: quitarlos antes.
 13. Jefe = mismo objeto que su enemigo base, más grande y teñido. Sin barra de vida propia en el HUD.
-10. Enemigos: el destino de persecución es el centro del jugador pero el pathfinding mueve la posición (esquina) del enemigo: unos px de desfase.
+10. IA de enemigos (fases 97-98) sin probar en GDevelop: tabla en `Docs/12`.
 
 ## 9. Procedimiento para futuras sesiones
 
@@ -212,7 +215,7 @@ Los scripts de auditoría de la Fase 0 están descritos en `Docs/09_WORKFLOW.md`
 
 > Fase 18: variables de cadena sin valor = "" (no "0"). Tweens de opacidad = `AddObjectOpacityTween3` (capacidad `Opacity`); no usar los `...Tween2` ocultos. Un tween o sonido en un evento sin `Trigger Once` se relanza cada fotograma (causaba el parpadeo de tilemaps).
 
-> Fase 26: `runtimeScene.getObjects(n)` devuelve la lista VIVA del motor y `deleteFromScene()` saca el objeto de ella al instante: nunca borrar dentro de `getObjects(n).forEach(...)` ni `for...of`; recorrer `getObjects(n).slice()`. `val/sim.js` (ahora en `Herramientas/val/`) imita ese comportamiento. Destinos de ruta: `ia_enemigos` comprueba que el destino cabe (caja 32x32 en la rejilla de 16 px) antes de llamar a `moveTo`; ver `Docs/10` fase 26.
+> Fase 26: `runtimeScene.getObjects(n)` devuelve la lista VIVA del motor y `deleteFromScene()` saca el objeto de ella al instante: nunca borrar dentro de `getObjects(n).forEach(...)` ni `for...of`; recorrer `getObjects(n).slice()`. `val/sim.js` (ahora en `Herramientas/val/`) imita ese comportamiento. Destinos de ruta: `lsIA.celda` comprueba que el destino cabe (fotograma entero en la rejilla de 16 px) antes de llamar a `moveTo`.
 
 
 > Fase 27: equipo = Cabeza, Brazos, Torso, Piernas (`pieza`), Mochila (aparte, junto al Torso), y 3 complementos (el hueco Armadura se retiró en la fase 29: los chalecos son piezas de Torso). Todo lo que modifica al robot sale de `lsRobot.modulos(raiz)` (v2); no leer piezas por otro camino. Lo que no cabe al cargar (mochila más pequeña) pasa al Alijo y, si tampoco cabe, a `Perfil.Excedente`; nunca se borra. `Perfil.Version` sigue en 3 (cambios aditivos).

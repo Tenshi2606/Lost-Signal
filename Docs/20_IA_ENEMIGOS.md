@@ -1,8 +1,42 @@
-# 20 — IA de enemigos (P5): hallazgos y propuesta de arquitectura (21-dic-2026)
+# 20 — IA de enemigos (P5): hallazgos, arquitectura y lo implementado
 
-Estado: **propuesta** (ADR-038). No se ha tocado el JSON ni el código. Etiquetas: **[H]** hecho comprobado (leído en el JSON o en el código fuente de GDevelop 5.6.289) · **[M]** medido sin motor (script sobre el JSON) · **[Hip]** hipótesis · **[NV]** no verificable sin ejecutar GDevelop.
+Estado: **implementado en las fases 97 y 98 (22-dic-2026), ADR-038 aceptada. Sin probar en GDevelop** (tabla en `Docs/12`). §0 es lo que hay; §1–§8 son el análisis y la propuesta del 21-dic, tal como se aprobó. Etiquetas: **[H]** hecho comprobado (leído en el JSON o en el código fuente de GDevelop 5.6.289) · **[M]** medido sin motor (script sobre el JSON) · **[Hip]** hipótesis · **[NV]** no verificable sin ejecutar GDevelop.
 
-## 1. Qué hay hoy
+## 0. Lo implementado
+
+**Dónde:** librería `lsIA` v1 (Sis_Enemigos, bloque «IA de enemigos»; contrato en `Docs/13`). Un solo bucle para todos los enemigos: `paso → pensar → percibir → ESTADOS[estado] → ir`.
+
+```
+guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──te ve── busca ──Olvido s──▶ vuelve ──▶ guardia
+   └──oye / le avisan──▶ investiga ──no hay nadie, Olvido s────────────────────────▲
+ (un golpe pasa a persigue desde cualquiera; Correa o Perder pasan a vuelve)
+```
+
+| Quiero… | Dónde |
+|---|---|
+| Enemigo que reacciona más tarde / rastrea más / llama a otros | `Enemigos.<X>.Deteccion` `Reaccion` (s), `Busqueda` (px), `Avisa` (px, 0 = no) |
+| Torreta | `Basico.TipoMovimiento: "fijo"` (ejemplo: `SkornTorreta`) |
+| Patrulla por puntos | en el mapa, `PuntoPatrulla` con `Ruta` y `Orden`; en la instancia del enemigo, `Ruta` = ese nombre. Va en bucle y usa `Patrulla.Espera/Velocidad` |
+| Patrulla al azar | `Patrulla.Radio` (0 = quieto en su puesto) |
+| Que algo haga ruido | `Explosiones.<Id>.Ruido`, o en JS `lsIA.ruido(scene, x, y, nivel)` |
+| Que un objeto estorbe a los enemigos | darle el comportamiento «Obstáculo de pathfinding» en GDevelop. `lsIA` lo reconoce solo |
+| Jefe o enemigo especial | entrada en `lsIA.PERFILES` con **solo** los estados que cambian, y `Perfil` en `Jefes.<Id>` o `Enemigos.<X>`. Hoy solo existe `comun` |
+| Coste | `Config.IA`: `Tick`, `TickLejos`, `DistActiva` (px), `Umbral` (px que se mueve el objetivo antes de pedir otra ruta), `MaxRutasFrame` |
+
+**Navegación (causas de §2.2, corregidas):**
+- `Contenedor` es obstáculo y la separación es solo contra `Colisiones`: la ruta ya no cruza cajas y nada pelea con ella.
+- `smoothingMaxCellGap` 1 → **0**. El Pathfinding solo pisa celdas donde cabe el fotograma entero; en diagonal invade como mucho 8 px y la máscara deja 9-10 px a los lados, así que no llega a tocar el muro (cálculo, no medido en el motor). A cambio la ruta va en 8 direcciones; si se ve rígida, probar 0,5.
+- La rejilla se alinea con la caja de cada enemigo (`setGridOffset`): cabe por un paso de 1 tile si su fotograma mide 32 px.
+- Sin ruta: se para, reintenta cada `Repath × RepathFallo` y tras `MaxFallos` cambia de plan. Si no puede volver a su puesto, el sitio donde está pasa a serlo. **Nunca se teletransporta.**
+- La patrulla y el rastreo solo eligen puntos donde cabe y con línea libre: esas rutas son cortas y no agotan el A\*.
+
+**Diferencias con la propuesta:** `Busqueda` es un número (px) y el tiempo es `Olvido`, que ahora cuenta desde que llega al último sitio donde te vio; el ruido de una explosión va en `Explosiones.<Id>.Ruido`, no en `Config.Ruido`; las 6 fases se hicieron de una vez (petición del usuario).
+
+**Cambia al jugar:** los enemigos dudan 0,1–0,4 s al verte; oírte ya no cuenta como combate hasta que te ven; el acechador avisa a los que están a 220 px; no pegan a través de paredes; una granada atrae a los que la oyen.
+
+**Comprobado sin motor:** `sim.js` (transiciones, ataque, destinos, fallo de ruta, atasco, cupo, patrullas, ruidos, aviso, torreta, perfil, reciclado) y `val/mapa.py` (con las cajas como obstáculo, ningún enemigo, spawner ni jefe de Gasolinera y Mina queda aislado). **No comprobado:** nada en GDevelop; ni el temblor en esquinas ni el coste real.
+
+## 1. Qué había (antes de la fase 97)
 
 | Pieza | Dónde | Qué hace | Veredicto |
 |---|---|---|---|

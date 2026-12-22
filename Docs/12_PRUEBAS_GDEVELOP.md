@@ -592,3 +592,21 @@ Nada de esto se ha visto aún en el motor.
 | 7 | Santuario: acercarse a la tele de expediciones (F) y a los vendedores | Panel de expediciones normal; ya no hay textos sueltos del selector viejo |
 | 8 | Menú principal: Jugar, Opciones, Extras, Salir | Igual que antes |
 
+
+## Fases 97 y 98: IA de enemigos
+Abrir la escena `Prueba_IA`, poner `ConfigGame.Debug.IA = 1` y `Debug.ConosEnemigos = 1`, y previsualizar. Amarillo = guardia, naranja = alerta, rojo = te persigue, azul = busca o vuelve; las líneas son las rutas.
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Abrir el proyecto y las 5 escenas | Sin avisos; `PuntoPatrulla` (círculo azul con flecha) está en Assets/3 Enemigos/Herramientas |
+| 2 | Oeste: que el Skorn te persiga entre los pilares y por el hueco de 1 tile | Sin temblor ni saltos en esquinas; pasa por el hueco |
+| 3 | Norte: mirar al Skorn sin que te vea | Recorre los 4 puntos en orden y en bucle; el acechador del sur pasea cerca de su sitio |
+| 4 | Dejarte ver un instante y esconderte | Naranja, luego azul: va donde te vio, rastrea unos 3 s y vuelve |
+| 5 | Noreste: acercarte al Skorn encerrado tras la caja | Se queda quieto mirándote; no atraviesa la caja; sin lluvia de avisos `No path` |
+| 6 | Este: cruzar por delante de la torreta y cubrirte | Dispara solo viéndote; nunca se mueve |
+| 7 | Sur: tirador | Se aparta si te acercas y se queda quieto a media distancia mientras dispara |
+| 8 | Sureste: entrar en la zona (salen 8) | Te rodean sin amontonarse; mirar en consola ms/fotograma y rutas/s |
+| 9 | Pegarte a una pared con un enemigo al otro lado | No te pega a través del muro |
+| 10 | Granada o disparo lejos de un guardia | Va a mirar (azul), sin contar como combate, y vuelve |
+| 11 | Gasolinera y Mina, junto a las cajas | Las rodean sin temblar; la búsqueda y la recogida igual que antes |
+| 12 | Salir por un portal y volver | Los vivos siguen en su sitio y en guardia |
+| 13 | Jefe en Gasolinera o Mina | Persigue y pega como antes, con sus fases |

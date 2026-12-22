@@ -3,8 +3,10 @@ portales (Id unico, Destino en DatosGame.Mapas, Llegada existe en la otra escena
 Ids de enemigos/cajas unicos, cada DatosGame.Mapas.<Id>.Escena existe,
 vendedores con Id en DatosGame.Vendedores (Santuario: python3 -I val/mapa.py proyecto.json Santuario),
 IDs de spawner unicos, cada spawner tiene su zona, cajas con Tipo valido, puntos de extraccion con Tiempo >= 0.
+patrullas: cada Ruta de un enemigo tiene PuntoPatrulla y al reves, con Orden sin repetir.
+AVISO (no error) si un enemigo no puede llegar al jugador: misma rejilla y caja que usa el Pathfinding, con muros y cajas como obstaculos.
 Uso: python3 -I val/mapa.py proyecto.json [Escena]"""
-import json, sys
+import json, os, struct, sys
 p = json.load(open(sys.argv[1], encoding="utf-8"))
 escenas = [l for l in p["layouts"] if any(i["name"] == "PuntoExtraccion" for i in l["instances"])] if len(sys.argv) < 3 else [l for l in p["layouts"] if l["name"] == sys.argv[2]]
 def to_py(v):
@@ -20,7 +22,37 @@ def tm(m, n):
     i = next(i for i in m["instances"] if i["name"] == n)
     t = json.loads(next(s for s in i["stringProperties"] if s["name"] == "tilemap")["value"])
     return i["x"], i["y"], t
-COSAS = ("Player", "Portal", "Vendedor", "MesaTrabajo", "TV_MapaSelector", "Contenedor", "PuntoExtraccion", "EnemySpawner", "ItemRecolectable") + tuple(D["Enemigos"])
+COSAS = ("Player", "Portal", "Vendedor", "MesaTrabajo", "TV_MapaSelector", "Contenedor", "PuntoExtraccion", "EnemySpawner", "PuntoPatrulla", "ItemRecolectable") + tuple(D["Enemigos"])
+OBJ = {o["name"]: o for o in p["objects"]}; REC = {x["name"]: x["file"] for x in p["resources"]["resources"]}
+def caja(n):  # (izquierda, arriba, derecha, abajo) desde el origen: fotograma entero, como el Pathfinding
+    s = OBJ[n]["animations"][0]["directions"][0]["sprites"][0]; o = s["originPoint"]
+    with open(os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), REC[s["image"]]), "rb") as f: w, h = struct.unpack(">II", f.read(24)[16:])
+    return o["x"], o["y"], w - o["x"], h - o["y"]
+def aislados(m, cx, cy, rows, ts, con_hit, inicios):
+    """Enemigos [(nombre, x, y, escala)] sin camino hasta el jugador, por la rejilla del Pathfinding alineada como en lsIA.memoria."""
+    pl = next((i for i in m["instances"] if i["name"] == "Player"), None); H, W = len(rows), len(rows[0]); regiones, fuera = {}, []
+    muro = {(c, r) for r in range(H) for c in range(W) if rows[r][c] != -1 and rows[r][c] & 0x1FFFFFFF in con_hit}
+    cajas = []
+    for i in m["instances"]:
+        if i["name"] == "Contenedor": a, b, c, d = caja("Contenedor"); k = i["width"] / (a + c) if i.get("customSize") else 1; cajas.append((i["x"] - a * k, i["y"] - b * k, i["x"] + c * k, i["y"] + d * k))
+    for n, x, y, esc in inicios:
+        if (n, esc) not in regiones:
+            iz, ar, de, ab = (v * esc for v in caja(n)); C = next(b for b in OBJ[n]["behaviors"] if b["name"] == "Pathfinding")["cellWidth"]; ox, oy = iz % C, ar % C
+            def cabe(i, j):
+                l, t = i * C + ox - iz, j * C + oy - ar; q, b = l + iz + de, t + ar + ab
+                if l < cx or t < cy or q > cx + W * ts or b > cy + H * ts: return False
+                if any((c, r) in muro for r in range(int((t - cy) // ts), int((b - 1 - cy) // ts) + 1) for c in range(int((l - cx) // ts), int((q - 1 - cx) // ts) + 1)): return False
+                return not any(l < d and q > a and t < e and b > f for a, f, d, e in cajas)
+            def cerca(x, y): a, b = round((x - ox) / C), round((y - oy) / C); return [(a + i, b + j) for i in (0, -1, 1) for j in (0, -1, 1)]
+            pila = [k for k in cerca(pl["x"], pl["y"]) if cabe(*k)][:1]; vis = set(pila)
+            while pila:
+                i, j = pila.pop()
+                for k in ((i + a, j + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                    if k not in vis and cabe(*k): vis.add(k); pila.append(k)
+            regiones[n, esc] = (vis, cerca)
+        vis, cerca = regiones[n, esc]
+        if not any(k in vis for k in cerca(x, y)): fuera.append((n, round(x), round(y)))
+    return fuera
 for m in escenas:
     print("Mapa", m["name"])
     cx, cy, col = tm(m, "Colisiones"); sx, sy, su = tm(m, "Suelos"); ts = col["tileWidth"]
@@ -46,6 +78,10 @@ for m in escenas:
         if i["name"] == "Contenedor" and var(i, "Tipo", "Caja") not in D["Contenedores"]: mal("caja con Tipo desconocido", var(i, "Tipo"))
         if i["name"] == "Vendedor" and var(i, "Id", "") not in D.get("Vendedores", {}): mal("vendedor con Id desconocido", var(i, "Id"))
         if i["name"] == "PuntoExtraccion" and (var(i, "Tiempo", 0) or 0) < 0: mal("extraccion con Tiempo negativo")
+    pts = [(var(i, "Ruta", ""), var(i, "Orden", 0)) for i in m["instances"] if i["name"] == "PuntoPatrulla"]; usan = {var(i, "Ruta", "") for i in m["instances"] if i["name"] in D["Enemigos"]} - {""}
+    for x in sorted({x for x in pts if pts.count(x) > 1}): mal("PuntoPatrulla repetido (Ruta, Orden):", x)
+    for x in sorted(usan - {q[0] for q in pts}): mal("enemigo con Ruta sin PuntoPatrulla:", x)
+    for x in sorted({q[0] for q in pts} - usan): mal("PuntoPatrulla con una Ruta que no usa ningun enemigo:", repr(x))
     LAY = {l["name"]: l for l in p["layouts"]}
     pids = [var(i, "Id", "") for i in m["instances"] if i["name"] == "Portal"]
     for x in {x for x in pids if pids.count(x) > 1 or not x}: mal("Portal sin Id o repetido:", repr(x))
@@ -71,6 +107,11 @@ for m in escenas:
         r = libre(j["X"] + 16, j["Y"] + 16)
         if r: mal("Jefe", j["Jefe"], "punto", r)
         cuenta["Jefe"] = cuenta.get("Jefe", 0) + 1
+    B = {n: d["Basico"] for n, d in D["Enemigos"].items()}; con_hit = {int(x) for x in next(o for o in m["objects"] if o["name"] == "Colisiones")["content"]["tilesWithHitBox"].split(",") if x}
+    ini = [(i["name"], i["x"], i["y"], B[i["name"]].get("Escala", 1)) for i in m["instances"] if i["name"] in B]
+    ini += [(t, i["x"], i["y"], B[t].get("Escala", 1)) for i in m["instances"] if i["name"] == "EnemySpawner" for t in ([var(i, "Tipo", "")] if var(i, "Tipo", "") else [n for n in B if B[n]["TipoMovimiento"] != "fijo"])]
+    ini += [(D["Jefes"][j["Jefe"]]["Objeto"], j["X"], j["Y"], D["Jefes"][j["Jefe"]].get("Escala", 1)) for j in (D["Mapas"].get(mid, {}).get("Jefes") or []) if j.get("Jefe") in D.get("Jefes", {})]
+    for x in aislados(m, cx, cy, rows, ts, con_hit, [q for q in ini if B[q[0]]["TipoMovimiento"] != "fijo"]): print("  AVISO sin camino hasta el jugador:", x)
     if not cuenta.get("PuntoExtraccion") and m["name"] != "Santuario": mal("sin PuntoExtraccion")
     if mid and "Ficha" in D["Mapas"][mid]:  # ADR-034: la ficha (y su firma) sale de las instancias; si se edito el mapa hay que regenerarla
         import importlib.util, os
