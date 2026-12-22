@@ -16011,7 +16011,7 @@
           "name": "Fija",
           "type": "number",
           "value": 0,
-          "persistentUuid": "e089aebb-0aa5-421a-bc14-591d1a4bfe9c"
+          "persistentUuid": "2aa0f6da-1940-4c58-86d0-f4a7281d1900"
         }
       ],
       "effects": [],
@@ -16674,7 +16674,7 @@
           "name": "Fija",
           "type": "number",
           "value": 0,
-          "persistentUuid": "1ed7c45f-1777-4fb3-b2ec-002a0f0a6a35"
+          "persistentUuid": "121b61d9-16e2-4c75-bd6d-eeda782e6168"
         }
       ],
       "effects": [],
@@ -34338,7 +34338,7 @@
           "name": "Fija",
           "type": "number",
           "value": 0,
-          "persistentUuid": "03ea229c-fbe7-438f-8983-477ce8f18499"
+          "persistentUuid": "dc978238-861f-4701-ae79-6107a71961d6"
         }
       ],
       "effects": [],
@@ -48732,7 +48732,7 @@
                   "name": "Cantidad",
                   "type": "number",
                   "value": 2,
-                  "persistentUuid": "ec8855ba-0bfe-43a6-908f-0dc9e38b617e"
+                  "persistentUuid": "3a758621-b16b-416e-a0cf-4222dc383113"
                 },
                 {
                   "name": "Tipos",
@@ -48747,16 +48747,16 @@
                           "name": "Peso",
                           "type": "number",
                           "value": 5,
-                          "persistentUuid": "a20577c3-ac7c-4646-b97b-412de2f02a50"
+                          "persistentUuid": "cf0b5145-1d5f-4d9c-aed6-c173f443df47"
                         },
                         {
                           "name": "Tipo",
                           "type": "string",
                           "value": "Skorn",
-                          "persistentUuid": "3362c941-36dc-43ac-92a5-ce84674218ac"
+                          "persistentUuid": "2b14a566-c6b2-4401-8d2b-4fe48ea6a110"
                         }
                       ],
-                      "persistentUuid": "b1edc099-114f-4a92-9a49-1ad61b292643"
+                      "persistentUuid": "d7335164-0f72-46fb-b39e-374063f15d76"
                     },
                     {
                       "type": "structure",
@@ -48766,16 +48766,16 @@
                           "name": "Peso",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "e08f89fe-a348-4225-8d6a-3b7153558ac2"
+                          "persistentUuid": "79903b38-7053-4f78-8385-6d6d6b7f3837"
                         },
                         {
                           "name": "Tipo",
                           "type": "string",
                           "value": "SkornAcechador",
-                          "persistentUuid": "ecda84ca-ae59-49df-81d3-b4b5c72920b3"
+                          "persistentUuid": "94158a7a-7317-45c8-b48c-1c985040f5cd"
                         }
                       ],
-                      "persistentUuid": "0d4f67db-e754-46f8-807b-5376f3fda230"
+                      "persistentUuid": "77ec2e67-a3cb-4b7a-bfc5-2c06e3fbb47a"
                     },
                     {
                       "type": "structure",
@@ -48785,22 +48785,22 @@
                           "name": "Peso",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "277c31ae-0ab9-4eb2-8d93-b2fd7a101c04"
+                          "persistentUuid": "e307acdd-29b9-4694-83a0-d35741137444"
                         },
                         {
                           "name": "Tipo",
                           "type": "string",
                           "value": "Vastago",
-                          "persistentUuid": "e03d9db6-9740-4ba9-98e2-62625811bc13"
+                          "persistentUuid": "9c80f0cd-5dd6-4970-aa66-6911960aaac9"
                         }
                       ],
-                      "persistentUuid": "f07077c8-00fe-4a3d-bbaf-f2adac555a32"
+                      "persistentUuid": "a2d3fb5b-a747-4fc3-94e0-705f87f204f5"
                     }
                   ],
-                  "persistentUuid": "033e1ede-e82f-4b18-882e-a23c9c9185b2"
+                  "persistentUuid": "c70853d5-684d-428e-b4bb-409cf0d70eae"
                 }
               ],
-              "persistentUuid": "a37714df-b30c-468f-a2b9-7bcb5a67b0bb"
+              "persistentUuid": "0ca73cf0-26fd-4bbe-a083-f87469a979bd"
             },
             {
               "name": "Par_Robots",
@@ -48811,7 +48811,7 @@
                   "name": "Cantidad",
                   "type": "number",
                   "value": 2,
-                  "persistentUuid": "88ad26d1-4595-424a-9d06-d7293e2197ac"
+                  "persistentUuid": "4a90e5a1-16cd-4370-bbd7-27ad70725534"
                 },
                 {
                   "name": "Tipos",
@@ -48826,16 +48826,16 @@
                           "name": "Peso",
                           "type": "number",
                           "value": 5,
-                          "persistentUuid": "e12a06df-d2f6-40df-80c7-f089a94db7c8"
+                          "persistentUuid": "6a5dc262-1f4e-4f50-974a-c6d7dd67b5d4"
                         },
                         {
                           "name": "Tipo",
                           "type": "string",
                           "value": "RobotGuardia",
-                          "persistentUuid": "315e96cf-e52d-4359-9c01-2570bd5c217f"
+                          "persistentUuid": "aa1ec59c-9067-4c48-8df4-e2a60b435b5f"
                         }
                       ],
-                      "persistentUuid": "298e43d8-1873-4826-8403-89335c2e19d9"
+                      "persistentUuid": "3dbdf1c8-af2b-44ba-811e-ba9ceda4ffdf"
                     },
                     {
                       "type": "structure",
@@ -48845,16 +48845,16 @@
                           "name": "Peso",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "5bc2ffa5-af2b-4ea2-8c71-d931a3171fb6"
+                          "persistentUuid": "9b5bf43e-fc29-4f97-ba3a-c400993e6b2f"
                         },
                         {
                           "name": "Tipo",
                           "type": "string",
                           "value": "RobotAsalto",
-                          "persistentUuid": "44298ba9-c212-485c-b73e-4b9fe42b6007"
+                          "persistentUuid": "158e7b01-d8b8-4efd-a08e-3231ef35c7cd"
                         }
                       ],
-                      "persistentUuid": "83ced92f-a8bd-41b1-bc94-60222c2f5574"
+                      "persistentUuid": "f8f7a1ad-640d-49bc-b8cf-f0d47dec8d14"
                     },
                     {
                       "type": "structure",
@@ -48864,22 +48864,22 @@
                           "name": "Peso",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "2eb909f9-1f21-4741-9545-92274952c6bf"
+                          "persistentUuid": "4da302e0-4b9c-481e-a515-37d357de3c6c"
                         },
                         {
                           "name": "Tipo",
                           "type": "string",
                           "value": "RobotEscopeta",
-                          "persistentUuid": "c9fdf691-94c9-40ee-8cbc-0886c883f85a"
+                          "persistentUuid": "75ce12b5-b89e-425b-8695-21db0e303c27"
                         }
                       ],
-                      "persistentUuid": "b5b2e327-a8de-402d-88a8-5f092f1484e3"
+                      "persistentUuid": "02105bcf-c0db-490b-87bd-30a3b28e6ed9"
                     }
                   ],
-                  "persistentUuid": "1a7f6b74-d89b-4f24-9652-460dc6e0405b"
+                  "persistentUuid": "66bab8a9-d17d-4c68-9927-4a85225145c4"
                 }
               ],
-              "persistentUuid": "33a5e5a4-5c0c-4d67-b9ac-e9c4cefffa2b"
+              "persistentUuid": "d2b5c9ae-37d1-42d7-a751-d8d54deafa4f"
             },
             {
               "name": "Solo_Bruto",
@@ -48890,7 +48890,7 @@
                   "name": "Cantidad",
                   "type": "number",
                   "value": 1,
-                  "persistentUuid": "e584a84f-87b0-4b3e-8c59-196a59b86bd0"
+                  "persistentUuid": "3f9d7f71-5d41-4177-9792-56dab25cfedd"
                 },
                 {
                   "name": "Tipos",
@@ -48905,22 +48905,22 @@
                           "name": "Peso",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "95607a25-5da1-4fbc-b4f4-1a386727e9a1"
+                          "persistentUuid": "216f71d1-acdb-4f80-84d5-1d65f093823a"
                         },
                         {
                           "name": "Tipo",
                           "type": "string",
                           "value": "SkornBruto",
-                          "persistentUuid": "4d0e79c8-870d-47a3-94b1-a5aedd522eb4"
+                          "persistentUuid": "20ed4e06-18f9-4789-a675-066856fc1042"
                         }
                       ],
-                      "persistentUuid": "31bcc9ae-9803-4fbc-9203-2790e29ec1c2"
+                      "persistentUuid": "9ed3b0a1-93ec-4e1b-a895-9a801ad0f969"
                     }
                   ],
-                  "persistentUuid": "1ad937e6-7888-4ed5-b22d-5b1545f9c681"
+                  "persistentUuid": "fb9257e2-ac94-4d07-bc20-be56db747df7"
                 }
               ],
-              "persistentUuid": "3648d995-5d7e-40ca-8099-0148174a0f77"
+              "persistentUuid": "8fe99527-e9f6-4719-849f-9fab9c4704fa"
             },
             {
               "name": "Solo_Guardia",
@@ -48931,7 +48931,7 @@
                   "name": "Cantidad",
                   "type": "number",
                   "value": 1,
-                  "persistentUuid": "ff65404c-2e49-43c5-9f0a-f91c25c08320"
+                  "persistentUuid": "0b6994e1-0e12-40e5-a2c4-9a8a1b0b498f"
                 },
                 {
                   "name": "Tipos",
@@ -48946,16 +48946,16 @@
                           "name": "Peso",
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "51141713-1311-45e7-84d1-e5aaccab5b07"
+                          "persistentUuid": "f986ad44-75f9-4610-aac7-4e7dca646ab6"
                         },
                         {
                           "name": "Tipo",
                           "type": "string",
                           "value": "RobotGuardia",
-                          "persistentUuid": "3d6042f3-fbe2-427b-acba-707b80be746d"
+                          "persistentUuid": "e67c1106-cbdd-4b1d-a764-c0e6c8cabf75"
                         }
                       ],
-                      "persistentUuid": "137d7093-e64c-406e-b3f4-72c8be5c244d"
+                      "persistentUuid": "9bdc2f78-44aa-4ddd-94ce-47725ae084a9"
                     },
                     {
                       "type": "structure",
@@ -48965,22 +48965,22 @@
                           "name": "Peso",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "3e432ee8-5c34-4259-be6d-43b83d272d4d"
+                          "persistentUuid": "2553a982-a47a-4f91-9bf0-4a06b7dac633"
                         },
                         {
                           "name": "Tipo",
                           "type": "string",
                           "value": "Explorador",
-                          "persistentUuid": "ed785eb1-e5c3-4983-b902-468425615283"
+                          "persistentUuid": "23aa9354-40b9-447b-a55c-66f070de4692"
                         }
                       ],
-                      "persistentUuid": "78c75fbd-03dd-4f0e-8beb-74de0761f478"
+                      "persistentUuid": "992a1440-72de-4397-b037-4eaf3dfbcfb3"
                     }
                   ],
-                  "persistentUuid": "1602d503-c725-4acf-819e-9010639cf33e"
+                  "persistentUuid": "f3f41355-19a1-40c1-b0c1-29e8daa019ff"
                 }
               ],
-              "persistentUuid": "b8eb9d5e-d2c3-495e-a211-0377308e5e92"
+              "persistentUuid": "a86b1f82-0405-4bfa-8dcc-32754b9487dc"
             }
           ]
         },
@@ -82460,15 +82460,15 @@
                         {
                           "type": "number",
                           "value": 4,
-                          "persistentUuid": "7610bd9d-2ddd-4cb5-bf2a-6c37b5de2484"
+                          "persistentUuid": "c4c1eeb3-0676-4c83-b45b-c10b24d6a391"
                         },
                         {
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "301bd357-a132-499e-8bb9-2bdf1542c0a5"
+                          "persistentUuid": "e5a17cc6-e9e0-4d5a-b329-a0d236d7c8bd"
                         }
                       ],
-                      "persistentUuid": "49ab483a-c296-4a88-8a6b-c05f9220012d"
+                      "persistentUuid": "2bbf3496-6ae3-4bec-a1cf-060a36805ee0"
                     },
                     {
                       "name": "Salidas",
@@ -82479,25 +82479,25 @@
                           "name": "Separacion",
                           "type": "number",
                           "value": 900,
-                          "persistentUuid": "0f2f142a-0fb6-4b5f-b13e-dde88cefe1c4"
+                          "persistentUuid": "a0a5b6f0-f32b-4abb-b083-07e476aeeaca"
                         },
                         {
                           "name": "Entrada",
                           "type": "number",
                           "value": 500,
-                          "persistentUuid": "f201d2e0-9516-4afd-85be-a0e5ad59024f"
+                          "persistentUuid": "6a0a9f30-3400-4c77-990c-5785a7b36188"
                         },
                         {
                           "name": "Rutas",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "62cb1f57-cf42-4522-8843-64e565496597"
+                          "persistentUuid": "1cbb0219-748e-47d9-b98b-be740471c291"
                         },
                         {
                           "name": "Tile",
                           "type": "number",
                           "value": 19,
-                          "persistentUuid": "f272af5d-d560-4625-985d-0f101a6fc4a4"
+                          "persistentUuid": "27ca5e82-8d60-441d-99e3-06cbb922661d"
                         },
                         {
                           "name": "Interruptor",
@@ -82508,19 +82508,19 @@
                               "name": "Min",
                               "type": "number",
                               "value": 500,
-                              "persistentUuid": "73dd7ac9-2b66-4006-be5e-a765fedaa7f9"
+                              "persistentUuid": "2d8fb3fe-a2af-47e8-853a-11306582352f"
                             },
                             {
                               "name": "Max",
                               "type": "number",
                               "value": 1300,
-                              "persistentUuid": "89391269-51c0-483c-922c-878fbbb3666a"
+                              "persistentUuid": "7af231bf-daa9-49c5-a1fa-64395381ce39"
                             }
                           ],
-                          "persistentUuid": "dce30960-b24b-45b6-8148-0b4db954c648"
+                          "persistentUuid": "118d5c56-3769-4cbd-989c-e1a705f8e1b0"
                         }
                       ],
-                      "persistentUuid": "8ede9fbb-7748-4838-adee-cd7b200904d0"
+                      "persistentUuid": "de26d465-d344-40af-8793-95581a60968d"
                     },
                     {
                       "name": "Interes",
@@ -82531,19 +82531,19 @@
                           "name": "Presupuesto",
                           "type": "number",
                           "value": 5,
-                          "persistentUuid": "b2a5d853-0c8a-44d0-b44e-fb9fdd9157eb"
+                          "persistentUuid": "9bec1716-2af4-4180-9ca9-6d5a9f918fba"
                         },
                         {
                           "name": "Separacion",
                           "type": "number",
                           "value": 640,
-                          "persistentUuid": "e02355c6-374e-437c-b71e-0b2690c0c5fc"
+                          "persistentUuid": "d8f1f078-0a04-4ec9-8bb0-acc4311f4b3e"
                         },
                         {
                           "name": "Entrada",
                           "type": "number",
                           "value": 250,
-                          "persistentUuid": "1d098fb4-52b0-4d1d-a401-431e662579ca"
+                          "persistentUuid": "26993973-5c1b-4d9e-8692-a871527a7e18"
                         },
                         {
                           "name": "Lista",
@@ -82558,16 +82558,16 @@
                                   "name": "Id",
                                   "type": "string",
                                   "value": "Botiquin",
-                                  "persistentUuid": "4e1949e3-2fa5-421c-b12d-a86eeae1c4e3"
+                                  "persistentUuid": "63077375-8812-47df-8382-1bd3187fdc83"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 4,
-                                  "persistentUuid": "6edde83b-328a-4665-be60-e0380b4d4a5c"
+                                  "persistentUuid": "d2e657a2-87a4-400c-b78a-79462fbc89cb"
                                 }
                               ],
-                              "persistentUuid": "a2867606-e0b5-4ec0-9780-1cd2e32bd33b"
+                              "persistentUuid": "1c7e1c67-dd5e-4524-baa7-0222dde55071"
                             },
                             {
                               "type": "structure",
@@ -82577,16 +82577,16 @@
                                   "name": "Id",
                                   "type": "string",
                                   "value": "Banco",
-                                  "persistentUuid": "cc38d80a-9fa1-49f9-86ac-839b49794fe5"
+                                  "persistentUuid": "8b326099-11c4-46e7-bc18-b171e1242393"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 4,
-                                  "persistentUuid": "7c192ed5-e0db-4cdb-aba4-ff096615e7cd"
+                                  "persistentUuid": "d1848e6e-2353-49f3-9602-42715f4ead7b"
                                 }
                               ],
-                              "persistentUuid": "a012d2f0-74b5-4fcc-af22-93ab133ea884"
+                              "persistentUuid": "42c18382-14e7-4c3f-8dbb-1e4be223576c"
                             },
                             {
                               "type": "structure",
@@ -82596,16 +82596,16 @@
                                   "name": "Id",
                                   "type": "string",
                                   "value": "Alijo",
-                                  "persistentUuid": "4d06254e-8887-479e-805c-836edce4c626"
+                                  "persistentUuid": "352637b5-0faa-4b67-929a-6b246fb668d4"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 3,
-                                  "persistentUuid": "1853b57f-742f-42a1-b217-aca4fac279b1"
+                                  "persistentUuid": "1bc79c37-a335-4938-8ea0-ffeae10e40c9"
                                 }
                               ],
-                              "persistentUuid": "60799579-189f-4971-af81-20ecac458289"
+                              "persistentUuid": "155700d3-d9e5-4fa3-8765-ee422e46aaf1"
                             },
                             {
                               "type": "structure",
@@ -82615,16 +82615,16 @@
                                   "name": "Id",
                                   "type": "string",
                                   "value": "Nido",
-                                  "persistentUuid": "a57252c6-00d6-4700-81a6-349864df18fd"
+                                  "persistentUuid": "475603bb-d544-4dcb-9113-3358c961e862"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 3,
-                                  "persistentUuid": "ef96b6e8-6be4-41ef-8e5d-55ad8ec3a078"
+                                  "persistentUuid": "bee0dda7-964a-4c34-8796-3f1eb482fc4a"
                                 }
                               ],
-                              "persistentUuid": "6dc7d3cd-c8af-49a9-9618-53122815c819"
+                              "persistentUuid": "3de19fea-ea27-4941-a991-e65cf7608f85"
                             },
                             {
                               "type": "structure",
@@ -82634,22 +82634,22 @@
                                   "name": "Id",
                                   "type": "string",
                                   "value": "Municion",
-                                  "persistentUuid": "a89327e7-98b3-4bd2-85a9-61d512e3b753"
+                                  "persistentUuid": "a4c1135f-6380-4448-80df-860bf1f4bb49"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 1,
-                                  "persistentUuid": "3b959448-2d8c-453f-834a-19c2df07eb8b"
+                                  "persistentUuid": "382d0087-4181-40ed-ab35-a98be22a422d"
                                 }
                               ],
-                              "persistentUuid": "87f293b3-0cd7-4e13-888f-1dd3534bc721"
+                              "persistentUuid": "eaeaa57c-97c7-4ac3-881b-bb3c4df05985"
                             }
                           ],
-                          "persistentUuid": "2c7ad2aa-dd09-41d4-bcc5-01193ddc9cfa"
+                          "persistentUuid": "f0839b93-6f23-4381-ba36-6a26af58d234"
                         }
                       ],
-                      "persistentUuid": "db4473ea-7326-45ee-8510-3e58aa55e774"
+                      "persistentUuid": "4fad4573-06de-49b0-9a2b-5c55096c4657"
                     },
                     {
                       "name": "Cajas",
@@ -82660,10 +82660,10 @@
                           "name": "Separacion",
                           "type": "number",
                           "value": 320,
-                          "persistentUuid": "45c605a8-2437-416b-bcfa-569e2470dad4"
+                          "persistentUuid": "d48b0bf4-095a-4f3e-8d22-5363ea2f2212"
                         }
                       ],
-                      "persistentUuid": "fafe1fa8-05d4-4a8a-aaeb-d2f89fa1584e"
+                      "persistentUuid": "60882bf4-3da3-4c53-8c10-c1138e2c18ec"
                     },
                     {
                       "name": "Enemigos",
@@ -82674,19 +82674,19 @@
                           "name": "Separacion",
                           "type": "number",
                           "value": 400,
-                          "persistentUuid": "4f4f4e87-9da1-428c-bbe1-317713a0f698"
+                          "persistentUuid": "361b5fab-1c7e-47f5-bce0-61c0d05c496c"
                         },
                         {
                           "name": "Entrada",
                           "type": "number",
                           "value": 520,
-                          "persistentUuid": "194877ea-c545-4a1d-b408-8d1a3d6c3e77"
+                          "persistentUuid": "138a782c-53c1-42f5-b467-f27d1a8ace79"
                         },
                         {
                           "name": "Relleno",
                           "type": "number",
-                          "value": 0.5,
-                          "persistentUuid": "16dcf41b-21b5-424e-93f3-5cc46bc0f185"
+                          "value": 0.4,
+                          "persistentUuid": "b475e54f-048c-406c-af83-723a6af5753d"
                         },
                         {
                           "name": "Encuentros",
@@ -82701,22 +82701,22 @@
                                   "name": "Encuentro",
                                   "type": "string",
                                   "value": "Par_Skorn",
-                                  "persistentUuid": "d8a904cc-37b4-4513-a836-bb549d429e81"
+                                  "persistentUuid": "a0fe21a7-f44c-48ea-a1d3-02128f095346"
                                 },
                                 {
                                   "name": "Lejos",
                                   "type": "number",
                                   "value": 0,
-                                  "persistentUuid": "92f71875-a339-4fdc-a2e6-1e73d76fdf3d"
+                                  "persistentUuid": "a3363cff-7444-484b-8a8c-1906556ae380"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 5,
-                                  "persistentUuid": "4757de0f-01ff-427a-9ab3-2d21612b6bce"
+                                  "persistentUuid": "2ddacfcd-c575-433f-bd51-ec1395f34d75"
                                 }
                               ],
-                              "persistentUuid": "40f94927-06c3-46dc-b04b-4354dbc86881"
+                              "persistentUuid": "c6b9b232-3f17-447c-b86b-1c630d6da933"
                             },
                             {
                               "type": "structure",
@@ -82726,22 +82726,22 @@
                                   "name": "Encuentro",
                                   "type": "string",
                                   "value": "Solo_Guardia",
-                                  "persistentUuid": "c67435f1-fb83-4fd5-bc8b-8333daef4dd1"
+                                  "persistentUuid": "7d244190-62e4-4a5e-9cd4-9ed912549014"
                                 },
                                 {
                                   "name": "Lejos",
                                   "type": "number",
                                   "value": 0.25,
-                                  "persistentUuid": "58ab3b3e-f136-4e61-be74-f0ed6712674f"
+                                  "persistentUuid": "6d1d995d-d949-49cc-9a73-ce0bba979d07"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 2,
-                                  "persistentUuid": "a2b64871-4070-424a-8cc2-6696f19d0cfd"
+                                  "persistentUuid": "edb8f9df-a9af-4858-a63e-f0e3cb353c1e"
                                 }
                               ],
-                              "persistentUuid": "1697a411-941f-4397-9bc7-fefcfb52d58a"
+                              "persistentUuid": "d0c96a09-a72f-49c6-b810-5c1460779f96"
                             },
                             {
                               "type": "structure",
@@ -82751,31 +82751,31 @@
                                   "name": "Encuentro",
                                   "type": "string",
                                   "value": "Solo_Bruto",
-                                  "persistentUuid": "813d66ee-6b31-4def-9da8-94a1d72406a7"
+                                  "persistentUuid": "2a337a6f-0be0-4c80-b894-a17675c8ec06"
                                 },
                                 {
                                   "name": "Lejos",
                                   "type": "number",
                                   "value": 0.5,
-                                  "persistentUuid": "62e5c0f0-566f-4576-b375-9e2056617f35"
+                                  "persistentUuid": "f4d0eb98-1cf0-43d9-a019-08344323d662"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 1,
-                                  "persistentUuid": "f0c42182-3592-4d78-9938-ff4c1abad365"
+                                  "persistentUuid": "0bfa76e9-ba2a-46b8-a378-36481104e4e2"
                                 }
                               ],
-                              "persistentUuid": "61a17075-fc03-4af5-8c5b-f31da0d9bd13"
+                              "persistentUuid": "5217102b-1db5-47de-a54b-a947b0f400b6"
                             }
                           ],
-                          "persistentUuid": "66ea448c-a6bc-4587-b2a9-7ead838de317"
+                          "persistentUuid": "ebd1d779-5ee2-465b-b84d-78c68c059ef7"
                         }
                       ],
-                      "persistentUuid": "27ef13cc-6d90-44c3-8099-998abb833997"
+                      "persistentUuid": "f006707b-030f-4bde-af94-64f4d1ec2ac1"
                     }
                   ],
-                  "persistentUuid": "a7e94266-7d85-466f-a80a-c621fb654ad4"
+                  "persistentUuid": "22d110bb-5a1b-48ac-8d83-c82accf240fa"
                 },
                 {
                   "name": "Ficha",
@@ -82791,40 +82791,40 @@
                           "name": "Explorador",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "e180201d-d3ae-467b-a1c5-b2f689aacd75"
+                          "persistentUuid": "7ce9678d-fc08-41ce-a06e-64b03d1d60ca"
                         },
                         {
                           "name": "RobotGuardia",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "8314f844-cc39-4325-af82-67b09eea13d7"
+                          "persistentUuid": "e245dcff-d26b-4d7d-bb31-7babf025a7e8"
                         },
                         {
                           "name": "Skorn",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "bbbd5301-e81e-447e-86c4-9c43f1d98937"
+                          "persistentUuid": "34590b1b-320f-4963-b2c9-86d74c69f6d6"
                         },
                         {
                           "name": "SkornAcechador",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "e65c6255-37c2-4573-a1ac-f545cefe588c"
+                          "persistentUuid": "dbddd854-626f-4618-8cb4-b5b3733f4f0f"
                         },
                         {
                           "name": "SkornBruto",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "2f0d642d-5a37-4b0a-ae0c-1b711aa2f7b7"
+                          "persistentUuid": "695f2f73-49f8-4d6b-9258-5a4181162626"
                         },
                         {
                           "name": "Vastago",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "8d084f78-06c5-4578-ac07-475f655c1b20"
+                          "persistentUuid": "0d22c039-3a0d-4ffd-ba2e-90beff52e44a"
                         }
                       ],
-                      "persistentUuid": "e9167001-8b1f-4ae5-a539-d460b4e6776e"
+                      "persistentUuid": "a2e06bf6-f3db-46b0-a309-15a6e0c5a81a"
                     },
                     {
                       "name": "Zonas",
@@ -82839,16 +82839,16 @@
                               "name": "Id",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "8bf225e2-9d9f-424f-a956-7a5ccc08ed1a"
+                              "persistentUuid": "8913c1ed-a875-4ece-8082-0b4bdf3de922"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "eece4564-b6d9-4689-a4f4-e4d5a8220ab0"
+                              "persistentUuid": "d0959e18-df5c-42db-b9d6-30c324dc3615"
                             }
                           ],
-                          "persistentUuid": "46023db2-389a-4690-bec4-382d01731296"
+                          "persistentUuid": "b1b0b1fd-6865-4dbb-9bf2-203a2ace8370"
                         },
                         {
                           "type": "structure",
@@ -82858,19 +82858,19 @@
                               "name": "Id",
                               "type": "number",
                               "value": 1,
-                              "persistentUuid": "dcc0c2c9-e2d8-4f18-ad44-01895618e660"
+                              "persistentUuid": "a5187d6c-b86c-472c-ae95-2c667ce151fa"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "f9cbbe93-a50d-4d35-be2d-f05462b7135a"
+                              "persistentUuid": "fc4d7460-2ed4-447f-8f30-9619f2a97c8a"
                             }
                           ],
-                          "persistentUuid": "3b9bf2a4-c2f2-4f1a-96ff-dac851bfbda3"
+                          "persistentUuid": "9e9e2fbc-f755-47db-8cf6-78f755a9e9a6"
                         }
                       ],
-                      "persistentUuid": "8c6b950b-3324-41f4-ab36-0c62860dc1bc"
+                      "persistentUuid": "779cf495-bd11-44a2-937f-1b0b526a661d"
                     },
                     {
                       "name": "Cajas",
@@ -82881,22 +82881,22 @@
                           "name": "Caja",
                           "type": "number",
                           "value": 17,
-                          "persistentUuid": "d32d6c0e-c66b-4ceb-8396-a293802161b9"
+                          "persistentUuid": "c49f52a3-af88-446e-b655-51232be90b30"
                         },
                         {
                           "name": "CajaArmas",
                           "type": "number",
                           "value": 4,
-                          "persistentUuid": "11527118-6828-41d0-bbcb-a3384d78a9ff"
+                          "persistentUuid": "84bcce22-a865-4ea8-8a40-1aedcbe34af4"
                         },
                         {
                           "name": "CajaRica",
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "3b299f34-02fb-4c70-a732-d65aaa492a02"
+                          "persistentUuid": "9bebbf48-3618-43d4-9b2e-b967d0d63741"
                         }
                       ],
-                      "persistentUuid": "91a8b189-99b3-4e08-94f6-e06ef913d958"
+                      "persistentUuid": "a31f6c6c-5caf-4dd8-9003-a65122936bdc"
                     },
                     {
                       "name": "Extracciones",
@@ -82911,22 +82911,22 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Escalera",
-                              "persistentUuid": "204294ac-25b9-4827-8e3a-d0f646a3b923"
+                              "persistentUuid": "3824c47a-efc3-489c-8c4e-9a253e56582e"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 7,
-                              "persistentUuid": "cab683b6-565a-4da5-87de-ed37f7c4e13a"
+                              "persistentUuid": "c96a2b41-e962-42c4-b101-686b8f15aceb"
                             },
                             {
                               "name": "Tipo",
                               "type": "string",
                               "value": "Libre",
-                              "persistentUuid": "7d44ad2a-f62c-4fb7-bba4-fcc4588416cc"
+                              "persistentUuid": "6585c143-486c-4f8d-be09-1fee638634c9"
                             }
                           ],
-                          "persistentUuid": "ef4e6100-f3f6-4559-802c-138547ed8866"
+                          "persistentUuid": "0f91643d-fd89-4895-b57a-d47c593ac8af"
                         },
                         {
                           "type": "structure",
@@ -82936,22 +82936,22 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Ascensor viejo",
-                              "persistentUuid": "ecc993ce-df97-4e95-9a65-32a291e34e34"
+                              "persistentUuid": "13b2c8b7-adde-4bd2-b34c-5671ad761463"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 5,
-                              "persistentUuid": "74c32f36-c9a5-4458-a389-dc7b9b71b49d"
+                              "persistentUuid": "25adab32-533e-47b9-92ec-407c113f72bb"
                             },
                             {
                               "name": "Tipo",
                               "type": "string",
                               "value": "Ruidosa",
-                              "persistentUuid": "51d90a19-178a-4318-89f3-6d59d91706a0"
+                              "persistentUuid": "cfe75f46-c841-4819-b95e-52bc45bab135"
                             }
                           ],
-                          "persistentUuid": "7ad25c44-fbe7-402a-ad1e-da73e1b9f370"
+                          "persistentUuid": "8aad258f-a9cb-4b68-be5c-d5940ef5da0e"
                         },
                         {
                           "type": "structure",
@@ -82961,22 +82961,22 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Compuerta",
-                              "persistentUuid": "a33fdbde-67a2-49fb-a8b2-f202faa074e2"
+                              "persistentUuid": "5525ffcf-278d-4bc7-975b-33edd6bd6fb0"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 6,
-                              "persistentUuid": "4934da06-25a2-4473-9b37-30d1b7a8666a"
+                              "persistentUuid": "2299b7c2-32b3-4317-bdec-8ade91e3a103"
                             },
                             {
                               "name": "Tipo",
                               "type": "string",
                               "value": "Pago",
-                              "persistentUuid": "bfb19f74-5ec1-4e23-8256-05958f26c06c"
+                              "persistentUuid": "285c9eab-b586-45e0-9867-6c656f7cd41a"
                             }
                           ],
-                          "persistentUuid": "a85bf92f-8d9e-4047-8439-a5645846f489"
+                          "persistentUuid": "29419fb1-bac8-4597-80e1-25d288a7cecc"
                         },
                         {
                           "type": "structure",
@@ -82986,25 +82986,25 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Montacargas",
-                              "persistentUuid": "40536f2e-3b4f-4e49-8bcf-06b00662f1bf"
+                              "persistentUuid": "955b071f-2c24-4361-a8a2-d70b82cbeb2e"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 8,
-                              "persistentUuid": "2c187995-b970-49cf-8147-cfee8036eaf2"
+                              "persistentUuid": "f54336b7-0af3-4b89-8ffc-2197e2f7831f"
                             },
                             {
                               "name": "Tipo",
                               "type": "string",
                               "value": "Corriente",
-                              "persistentUuid": "e5acfabd-8623-40ed-b41c-c08adf98e923"
+                              "persistentUuid": "9cc49968-aad2-4d7e-b7e3-dcaf3c51797b"
                             }
                           ],
-                          "persistentUuid": "6786b4ed-8b54-43ae-a764-b8df6d850e79"
+                          "persistentUuid": "1dbffee8-791a-4748-a28d-d607a85c93ce"
                         }
                       ],
-                      "persistentUuid": "a72048d1-febe-4493-ae71-9165f9a11f1f"
+                      "persistentUuid": "0b0b976d-fbf3-4285-8972-3f731a1c11a8"
                     },
                     {
                       "name": "Portales",
@@ -83019,19 +83019,19 @@
                               "name": "Id",
                               "type": "string",
                               "value": "Nivel0_Bajada",
-                              "persistentUuid": "a63cf739-4b89-4328-8f11-9db963f0f6b6"
+                              "persistentUuid": "bac05157-99a5-44bb-9c95-16be69bbeb99"
                             },
                             {
                               "name": "Destino",
                               "type": "string",
                               "value": "Nivel1",
-                              "persistentUuid": "0988766c-852f-4d28-be77-13356b9d18bb"
+                              "persistentUuid": "646de51a-381c-46a5-81cf-4989d1bc941b"
                             }
                           ],
-                          "persistentUuid": "4c82beeb-5de7-4635-bb32-7f31c8d8e039"
+                          "persistentUuid": "8732b9d7-26d2-4643-8158-445add9999b8"
                         }
                       ],
-                      "persistentUuid": "3d86e8e7-7d17-4ab8-8ce7-6c319efb7898"
+                      "persistentUuid": "047a133a-6539-4a92-949c-72d8d658dc3d"
                     },
                     {
                       "name": "ZonasBotin",
@@ -83041,34 +83041,34 @@
                         {
                           "type": "string",
                           "value": "Enfermeria",
-                          "persistentUuid": "99a2df9a-8aa2-4cc8-b1f7-50be459f3bcd"
+                          "persistentUuid": "2f6a7e60-946b-4ff8-9c85-078fff3acac2"
                         },
                         {
                           "type": "string",
                           "value": "Archivo",
-                          "persistentUuid": "912fb37b-d97a-4fba-9782-0cc1f369e4bd"
+                          "persistentUuid": "25538263-9023-4399-a176-ad98a9cbc69e"
                         },
                         {
                           "type": "string",
                           "value": "Seguridad",
-                          "persistentUuid": "ca5029c4-c475-46e6-8297-30a477ed6629"
+                          "persistentUuid": "dcb3f02a-f057-4570-aa99-bcac68a813b1"
                         },
                         {
                           "type": "string",
                           "value": "Oficinas",
-                          "persistentUuid": "69459d65-c807-4602-a33b-ef2c9a9ed434"
+                          "persistentUuid": "ff79890a-e44b-4115-ab3c-8d1736679f11"
                         }
                       ],
-                      "persistentUuid": "01f4e77d-513b-46e4-abf1-7a455345abe3"
+                      "persistentUuid": "cf844ddf-3ba4-4969-a6fa-905a468d5e09"
                     },
                     {
                       "name": "Firma",
                       "type": "string",
                       "value": "381d41e339832d73",
-                      "persistentUuid": "cdc1c555-eb38-4a5e-a748-befc11761271"
+                      "persistentUuid": "9080f587-0b53-46c8-b5d3-b107e54b0083"
                     }
                   ],
-                  "persistentUuid": "75be15d9-d9f5-4207-a149-dc5992016b4b"
+                  "persistentUuid": "eaa7df3d-550f-4e7d-a843-95254d7b9aaf"
                 }
               ]
             },
@@ -83682,15 +83682,15 @@
                         {
                           "type": "number",
                           "value": 5,
-                          "persistentUuid": "9723462f-850a-4421-bcdf-435337142723"
+                          "persistentUuid": "28a247b4-667b-40f3-aba0-a27f869b7aa7"
                         },
                         {
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "9c8057cd-86d6-48d3-a10e-c04824088830"
+                          "persistentUuid": "613a804a-8df2-43ff-a508-0c3b75caf617"
                         }
                       ],
-                      "persistentUuid": "3eb6c70a-4b18-4ead-a45f-9ced175e8558"
+                      "persistentUuid": "7715892f-2726-4195-a928-f8e416efdc03"
                     },
                     {
                       "name": "Salidas",
@@ -83701,25 +83701,25 @@
                           "name": "Separacion",
                           "type": "number",
                           "value": 950,
-                          "persistentUuid": "d90a5c7c-7c2c-43d5-89b1-6f9e656054f2"
+                          "persistentUuid": "57b73922-b6e4-48f7-b10f-d3a433b71c6b"
                         },
                         {
                           "name": "Entrada",
                           "type": "number",
                           "value": 600,
-                          "persistentUuid": "67ea3483-d8dc-4de0-91aa-54fff3d52cac"
+                          "persistentUuid": "111ab8dc-6f22-43fc-a330-c6376138352f"
                         },
                         {
                           "name": "Rutas",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "24c8cda6-091e-4184-aba4-1355c961e3d7"
+                          "persistentUuid": "952dcd81-e903-4d51-b7ae-0d9a28257289"
                         },
                         {
                           "name": "Tile",
                           "type": "number",
                           "value": 19,
-                          "persistentUuid": "05c634ae-e20a-4f10-b171-dbeed3454da7"
+                          "persistentUuid": "c490a4ef-5c4d-4e3e-8a5b-a9c1dfb2012f"
                         },
                         {
                           "name": "Interruptor",
@@ -83730,19 +83730,19 @@
                               "name": "Min",
                               "type": "number",
                               "value": 500,
-                              "persistentUuid": "3eef97d8-00c2-434f-a31b-9e878deff6bf"
+                              "persistentUuid": "a459f6ce-5ec7-4124-82e6-db3397a10e31"
                             },
                             {
                               "name": "Max",
                               "type": "number",
                               "value": 1300,
-                              "persistentUuid": "a46e5745-bf44-4dd1-8568-b4defa46fe4e"
+                              "persistentUuid": "12c1edf2-fd13-4964-afb8-29a52ed0d9f4"
                             }
                           ],
-                          "persistentUuid": "00a35536-cd2f-4c61-8c58-ec60f3c44dfe"
+                          "persistentUuid": "d613b2c3-e5cc-46a5-bb32-daaf82a46f3f"
                         }
                       ],
-                      "persistentUuid": "e5ee5b1a-f196-45ab-b488-d43828ccbf41"
+                      "persistentUuid": "2a214eee-d8fe-4a76-8615-b848a1030acd"
                     },
                     {
                       "name": "Interes",
@@ -83753,19 +83753,19 @@
                           "name": "Presupuesto",
                           "type": "number",
                           "value": 7,
-                          "persistentUuid": "618e546e-8060-47d9-b859-c97496647ffe"
+                          "persistentUuid": "6d1173dd-37c8-4bac-ae0d-9c0496db6ddc"
                         },
                         {
                           "name": "Separacion",
                           "type": "number",
                           "value": 560,
-                          "persistentUuid": "3f1ea705-6b51-4a7c-910f-69e96fc53655"
+                          "persistentUuid": "ccc80d1c-de79-42f0-a1fa-c5495a208928"
                         },
                         {
                           "name": "Entrada",
                           "type": "number",
                           "value": 280,
-                          "persistentUuid": "7d70681f-d0a0-49c1-af61-7f296c216ecd"
+                          "persistentUuid": "766a602e-561e-46f2-8012-6c5f8249e490"
                         },
                         {
                           "name": "Lista",
@@ -83780,16 +83780,16 @@
                                   "name": "Id",
                                   "type": "string",
                                   "value": "Puesto",
-                                  "persistentUuid": "01df6995-b4e6-4ece-9433-1129a904aa84"
+                                  "persistentUuid": "cc9158d8-4e42-4f3b-a152-98dc7632f578"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 4,
-                                  "persistentUuid": "280a207b-c23e-4982-bdc3-16a2f983abae"
+                                  "persistentUuid": "2daf2fc3-9a1b-4e7c-b449-f6feb0b76b88"
                                 }
                               ],
-                              "persistentUuid": "20c8d2fb-6d39-403d-b410-7d118bacf202"
+                              "persistentUuid": "31ec0998-4fd7-4814-8942-d027d529834a"
                             },
                             {
                               "type": "structure",
@@ -83799,16 +83799,16 @@
                                   "name": "Id",
                                   "type": "string",
                                   "value": "Municion",
-                                  "persistentUuid": "cac1daef-0f26-4d82-adc0-290c0715706e"
+                                  "persistentUuid": "924fb8de-d589-4aae-810f-318d90e346e1"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 4,
-                                  "persistentUuid": "1b785031-ddbb-4160-8ca3-dcb62cbef1ce"
+                                  "persistentUuid": "61850692-0d01-404a-a176-bebc9c0f6284"
                                 }
                               ],
-                              "persistentUuid": "5012426e-6f5b-46ca-8dcb-f1065dca6dd6"
+                              "persistentUuid": "0febabb2-c266-4dc9-8d11-a04fd13bbdde"
                             },
                             {
                               "type": "structure",
@@ -83818,16 +83818,16 @@
                                   "name": "Id",
                                   "type": "string",
                                   "value": "Banco",
-                                  "persistentUuid": "fd4b6150-cc82-4e4e-a0dc-6863e71b1880"
+                                  "persistentUuid": "11fb575e-9b91-4f4d-acf4-8aa879050d85"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 3,
-                                  "persistentUuid": "e66f5210-f65d-4595-a6b0-8eff758806ac"
+                                  "persistentUuid": "d6b2ef07-e013-48e1-84d4-976e771ddcfc"
                                 }
                               ],
-                              "persistentUuid": "d1e77c13-6aa3-43d7-a83b-8af70d04239c"
+                              "persistentUuid": "90860942-9e5c-4474-ae44-cd5c73bd73ee"
                             },
                             {
                               "type": "structure",
@@ -83837,16 +83837,16 @@
                                   "name": "Id",
                                   "type": "string",
                                   "value": "Alijo",
-                                  "persistentUuid": "7ccddeb2-aed1-4d0f-8080-973eb0cdf3ad"
+                                  "persistentUuid": "95649dbc-3ab7-40aa-8ff5-52e7a25084cc"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 2,
-                                  "persistentUuid": "0dc166fe-6d17-4975-98b6-8a9f6e0c40ab"
+                                  "persistentUuid": "9001a7e9-96f4-4c0d-85a6-e181a05ab50d"
                                 }
                               ],
-                              "persistentUuid": "d419c898-cbd2-44e9-a773-0636611aa15f"
+                              "persistentUuid": "9b61314b-1847-46f8-8bf9-dc032e3ff5f8"
                             },
                             {
                               "type": "structure",
@@ -83856,16 +83856,16 @@
                                   "name": "Id",
                                   "type": "string",
                                   "value": "Botiquin",
-                                  "persistentUuid": "6509280b-5327-4a54-9d9b-c2fc84932292"
+                                  "persistentUuid": "4e0876b4-8553-4d71-902b-9c0c4b912892"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 2,
-                                  "persistentUuid": "aa5fe872-5cc1-45dd-953c-637cbd7535b1"
+                                  "persistentUuid": "7cbf8f4e-33c1-425a-95a4-a97debce92db"
                                 }
                               ],
-                              "persistentUuid": "6dc48263-ccd8-42e5-bed4-257e5a4afa94"
+                              "persistentUuid": "05659965-1821-4d6f-93f4-118abbbd8880"
                             },
                             {
                               "type": "structure",
@@ -83875,22 +83875,22 @@
                                   "name": "Id",
                                   "type": "string",
                                   "value": "Nido",
-                                  "persistentUuid": "a7ae0e2d-3e44-4983-ab8a-86f943b2f276"
+                                  "persistentUuid": "1fbecbc7-3f57-4468-b400-2c9d411ced58"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 1,
-                                  "persistentUuid": "3edecf48-9924-4400-90d6-c30432b3f8d0"
+                                  "persistentUuid": "7333321b-646e-4b4f-bf24-7272ec3f2e5c"
                                 }
                               ],
-                              "persistentUuid": "4af43443-7044-4368-99ec-0bc66a6707bb"
+                              "persistentUuid": "43666910-6956-4329-8415-0f68d1038318"
                             }
                           ],
-                          "persistentUuid": "ba93c73f-db67-4a35-92fb-6e83fe3bc51d"
+                          "persistentUuid": "721f8255-1d70-44b3-87b8-eb73aebc6095"
                         }
                       ],
-                      "persistentUuid": "82ece839-7de9-4470-b9cd-410161505644"
+                      "persistentUuid": "71ede972-0e5c-4c40-bd5b-4b7f9ba88399"
                     },
                     {
                       "name": "Cajas",
@@ -83901,10 +83901,10 @@
                           "name": "Separacion",
                           "type": "number",
                           "value": 260,
-                          "persistentUuid": "a7cc4b7a-39f7-4bc5-8e84-d1f97b16660d"
+                          "persistentUuid": "afd84e78-044e-4aee-8081-b4fc45f20ccb"
                         }
                       ],
-                      "persistentUuid": "6202cb9b-e1b1-47eb-8aa2-1dbe97dd83be"
+                      "persistentUuid": "410460dd-5781-466f-8a4f-d1fc83b8d2da"
                     },
                     {
                       "name": "Enemigos",
@@ -83915,19 +83915,19 @@
                           "name": "Separacion",
                           "type": "number",
                           "value": 360,
-                          "persistentUuid": "7b7100d8-9d3c-4aed-a26a-ce41a7e11fb3"
+                          "persistentUuid": "698b8b40-8c7d-4550-939b-53786659f365"
                         },
                         {
                           "name": "Entrada",
                           "type": "number",
                           "value": 520,
-                          "persistentUuid": "e631ce9a-09c7-4f95-aa36-6ed435b5e20a"
+                          "persistentUuid": "48fac9f1-a2fb-4076-bd59-897a97f3cca4"
                         },
                         {
                           "name": "Relleno",
                           "type": "number",
-                          "value": 0.5,
-                          "persistentUuid": "b420fbe7-b687-4391-a562-01c9f6264233"
+                          "value": 0.45,
+                          "persistentUuid": "c089090d-0175-4ad5-9a52-20fd94c30c55"
                         },
                         {
                           "name": "Encuentros",
@@ -83942,22 +83942,22 @@
                                   "name": "Encuentro",
                                   "type": "string",
                                   "value": "Par_Robots",
-                                  "persistentUuid": "293b9abd-98a1-49fb-9a1e-b11b67cae8a2"
+                                  "persistentUuid": "e643ce6e-9ab8-444f-88e5-5720356bfd6e"
                                 },
                                 {
                                   "name": "Lejos",
                                   "type": "number",
                                   "value": 0.2,
-                                  "persistentUuid": "5e4144af-145b-4c72-8973-a323f5f4ced3"
+                                  "persistentUuid": "c3449cf8-9cd2-4438-acd6-02aa102002f9"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 5,
-                                  "persistentUuid": "fae81901-4747-41b1-9515-b400ee45adf0"
+                                  "persistentUuid": "acc630d7-9149-437c-a36d-59b0621d3d20"
                                 }
                               ],
-                              "persistentUuid": "fdab7b5d-2a9b-4612-94ab-53a70fda2e63"
+                              "persistentUuid": "bfcf7406-57d2-4bc2-918e-6d672fe8266c"
                             },
                             {
                               "type": "structure",
@@ -83967,22 +83967,22 @@
                                   "name": "Encuentro",
                                   "type": "string",
                                   "value": "Solo_Guardia",
-                                  "persistentUuid": "f8349e06-29b4-4d28-9f24-e24afd5a5182"
+                                  "persistentUuid": "1e4a895f-b506-40a6-9b7d-81610827abe1"
                                 },
                                 {
                                   "name": "Lejos",
                                   "type": "number",
                                   "value": 0,
-                                  "persistentUuid": "11fcb164-bb85-45fc-ab9b-2f5c74b4a5b9"
+                                  "persistentUuid": "f4a343b3-dc9b-4497-90b9-0b7e1032a5f1"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 3,
-                                  "persistentUuid": "f05eab28-a60e-4758-be7e-c8e0064e8cf1"
+                                  "persistentUuid": "d25f124d-a4f7-4977-ab0e-9f116fd1c2ac"
                                 }
                               ],
-                              "persistentUuid": "c29ba347-347e-4eff-a2a8-2f0c519453f1"
+                              "persistentUuid": "b5f82c7a-509c-44de-b9f5-d84e499b1cee"
                             },
                             {
                               "type": "structure",
@@ -83992,22 +83992,22 @@
                                   "name": "Encuentro",
                                   "type": "string",
                                   "value": "Par_Skorn",
-                                  "persistentUuid": "3f4ba068-1eeb-4ea6-8e6c-cf4827321096"
+                                  "persistentUuid": "011370eb-a571-4d34-af78-e5ee0f9944fc"
                                 },
                                 {
                                   "name": "Lejos",
                                   "type": "number",
                                   "value": 0,
-                                  "persistentUuid": "9c4d137f-db99-4974-ac1f-8d05fd8e6c1e"
+                                  "persistentUuid": "0a33c728-4406-423a-be4a-2e1b5bc8a4e5"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 2,
-                                  "persistentUuid": "338c1845-e8f1-4b72-b1f3-fb2af5680a05"
+                                  "persistentUuid": "3ba52f44-d66f-4a8f-b43e-2480d38241c2"
                                 }
                               ],
-                              "persistentUuid": "0e048326-bfe9-448d-964c-2db134d36aaf"
+                              "persistentUuid": "1c214701-3dee-4d83-aeb6-0520494924c6"
                             },
                             {
                               "type": "structure",
@@ -84017,31 +84017,31 @@
                                   "name": "Encuentro",
                                   "type": "string",
                                   "value": "Solo_Bruto",
-                                  "persistentUuid": "d6d37170-a0b2-4cb3-940e-06f0523caf9a"
+                                  "persistentUuid": "6cdc6b42-9aab-4a06-9751-3f6380a1504e"
                                 },
                                 {
                                   "name": "Lejos",
                                   "type": "number",
                                   "value": 0.4,
-                                  "persistentUuid": "b4ca3cab-1550-49f0-bde2-16c9c8b4f686"
+                                  "persistentUuid": "02a492c6-5649-4e3c-9169-e0327451536e"
                                 },
                                 {
                                   "name": "Peso",
                                   "type": "number",
                                   "value": 2,
-                                  "persistentUuid": "3c8efb9d-95c6-492e-9863-0f862ef01dce"
+                                  "persistentUuid": "0a87e9cb-817e-49db-9ad2-c0055abfa0a9"
                                 }
                               ],
-                              "persistentUuid": "746c8bdb-49e8-4860-a926-32abd4d58daf"
+                              "persistentUuid": "fcb0eeaa-69c6-476b-962d-e64430fe130e"
                             }
                           ],
-                          "persistentUuid": "3a3f2ec8-0bce-4c24-8768-564c53576b90"
+                          "persistentUuid": "03380381-9ec8-44c3-8bef-a172a27fa455"
                         }
                       ],
-                      "persistentUuid": "0db59f39-b5d6-4e50-b5bf-1c2812d58a3d"
+                      "persistentUuid": "9121ac70-753a-4ae3-a70a-8561956074b2"
                     }
                   ],
-                  "persistentUuid": "2ddc8d23-7a5f-4da6-a103-8bb3866a61a3"
+                  "persistentUuid": "c7099fa2-334b-412c-b0d0-a66d07370701"
                 },
                 {
                   "name": "Ficha",
@@ -84057,52 +84057,52 @@
                           "name": "Explorador",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "89fe7ff0-3344-4cef-bdb0-57b99377f9c3"
+                          "persistentUuid": "b3fa60c5-7272-4660-a705-0f67040fbd67"
                         },
                         {
                           "name": "RobotAsalto",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "86ee6c17-b18d-4f33-b276-416b8849e6f0"
+                          "persistentUuid": "1e6ec028-0a2e-4a8c-8dc1-4d956825a4a2"
                         },
                         {
                           "name": "RobotEscopeta",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "45dc2169-9e91-49ff-a625-d11a3ce1e6f3"
+                          "persistentUuid": "7159c2f3-0f67-4f0a-8c35-bce508ff7567"
                         },
                         {
                           "name": "Skorn",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "a8ec7a57-d742-4d41-8339-5863d7a733f6"
+                          "persistentUuid": "f43c2cee-80c7-4070-b9aa-6ebe5a48bf5c"
                         },
                         {
                           "name": "SkornAcechador",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "9e74ae70-6a7c-4e5f-af81-8b7859d01ff5"
+                          "persistentUuid": "f1229c55-0694-4607-a517-24081fdab433"
                         },
                         {
                           "name": "SkornBruto",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "9af7f81c-5537-4f98-aced-42b22a85b8a9"
+                          "persistentUuid": "b56bf8d5-55a0-43b8-999e-8a944ce2fbb3"
                         },
                         {
                           "name": "UnidadPesada",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "dc101b44-dcce-4e25-a96b-959805da907f"
+                          "persistentUuid": "a26eb488-53cd-4a80-98f5-152765ffb61c"
                         },
                         {
                           "name": "Vastago",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "0da74293-dc86-47bc-a28d-1f91802bee9e"
+                          "persistentUuid": "3a17af18-3595-45dc-9eb1-ce7e4d5d7073"
                         }
                       ],
-                      "persistentUuid": "e7282b6b-173b-4146-89f1-9be8d71500b2"
+                      "persistentUuid": "b9ec39da-c149-4fe9-a312-7575f7457408"
                     },
                     {
                       "name": "Zonas",
@@ -84117,16 +84117,16 @@
                               "name": "Id",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "5ae8ad36-414b-46c7-9d41-c767db32f204"
+                              "persistentUuid": "6d739682-e071-435d-af0e-c93a98965e22"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "e0c3116f-1d89-4929-b7d8-ebcc412cdf94"
+                              "persistentUuid": "138e767b-f940-486a-8523-4f5efb9bff15"
                             }
                           ],
-                          "persistentUuid": "9f3f6d02-c591-4e61-a542-73ceaac9c302"
+                          "persistentUuid": "a1d4c910-b1f6-4ba2-8cf0-cea8936101d0"
                         },
                         {
                           "type": "structure",
@@ -84136,19 +84136,19 @@
                               "name": "Id",
                               "type": "number",
                               "value": 1,
-                              "persistentUuid": "2b9b2a42-b8f2-4766-8b18-481f0af0e9da"
+                              "persistentUuid": "921915b6-b63a-4c54-93db-1a47eb561854"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "a2e32f8a-e9f6-4a63-9d5c-41acc1fa7ba2"
+                              "persistentUuid": "8f657ec6-7042-4622-a911-a81b678b7563"
                             }
                           ],
-                          "persistentUuid": "dfe48247-d230-4a2a-ac15-334dffcc63d1"
+                          "persistentUuid": "44a9636f-2e26-4e38-88f2-72f6032d645b"
                         }
                       ],
-                      "persistentUuid": "caa4f252-fb9b-414c-88e1-9255cb57e889"
+                      "persistentUuid": "4a7752b7-6d95-4f30-a79d-526c7688488c"
                     },
                     {
                       "name": "Cajas",
@@ -84159,22 +84159,22 @@
                           "name": "CajaArmas",
                           "type": "number",
                           "value": 4,
-                          "persistentUuid": "0216d87f-94c8-485b-9c68-ee7d6d25dfac"
+                          "persistentUuid": "fb7bd26e-ef02-4c0a-80af-c6f6b13b0702"
                         },
                         {
                           "name": "Caja",
                           "type": "number",
                           "value": 16,
-                          "persistentUuid": "9a5b6acd-0d25-4b77-a30e-84052f694e9f"
+                          "persistentUuid": "92926398-f7f3-458e-88ce-21873e9d9848"
                         },
                         {
                           "name": "CajaRica",
                           "type": "number",
                           "value": 4,
-                          "persistentUuid": "098275b3-aa99-45f8-a054-57063799c672"
+                          "persistentUuid": "0a1b6140-f02f-44bb-a2f3-99a1706d0e3e"
                         }
                       ],
-                      "persistentUuid": "88252b5d-cd97-46ef-8046-35268e78e30a"
+                      "persistentUuid": "a1927ef4-6e4d-4342-96cf-8413efe23ce8"
                     },
                     {
                       "name": "Extracciones",
@@ -84189,22 +84189,22 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Conducto",
-                              "persistentUuid": "2ca39e3d-d54f-417e-b264-2a72f118cc9d"
+                              "persistentUuid": "fa11f774-8abb-49e6-bee7-164603ed1f88"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 14,
-                              "persistentUuid": "224ef2c9-831b-4b05-9e70-840e1aefc792"
+                              "persistentUuid": "6abcc66b-251f-45db-ac04-ada804654a71"
                             },
                             {
                               "name": "Tipo",
                               "type": "string",
                               "value": "Libre",
-                              "persistentUuid": "f3f686bc-2d34-43fa-b45f-1aed4e1de0d4"
+                              "persistentUuid": "c4fbf3b2-05a7-4ffa-b554-2fc14a21c8c0"
                             }
                           ],
-                          "persistentUuid": "340ded7f-4b6c-484c-82c3-0d8ccf2c9120"
+                          "persistentUuid": "ae0f546c-f4de-4038-8bbd-aa6c7f578e56"
                         },
                         {
                           "type": "structure",
@@ -84214,22 +84214,22 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Túnel",
-                              "persistentUuid": "1e77580b-06de-4922-aa96-24f0dc66a301"
+                              "persistentUuid": "5ffed08b-5b44-4c91-b13c-f6d306ed2d29"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 7,
-                              "persistentUuid": "98962870-0e39-4247-b604-5df6e8131f55"
+                              "persistentUuid": "b1b6de21-f5eb-41db-9c5b-f11e811e5a8e"
                             },
                             {
                               "name": "Tipo",
                               "type": "string",
                               "value": "Tardia",
-                              "persistentUuid": "cf4d67fd-772d-4b9f-9fc1-f6fb429fc37f"
+                              "persistentUuid": "ab7be789-258b-4315-b8e2-c758654cebcd"
                             }
                           ],
-                          "persistentUuid": "68154a6a-c1ee-4a83-bb71-46455ddce388"
+                          "persistentUuid": "01f9d191-d55a-4d18-859b-1cadadc63aa4"
                         },
                         {
                           "type": "structure",
@@ -84239,22 +84239,22 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Contrabandista",
-                              "persistentUuid": "35a55afe-1a03-4bb8-a0da-507c7486aea5"
+                              "persistentUuid": "f586e17e-7688-4f9c-9e7f-4eb96038c355"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 6,
-                              "persistentUuid": "da14e660-723d-4eac-8736-a55e3399866b"
+                              "persistentUuid": "75d9ed4c-cdae-4f63-851d-7a9e377c9d22"
                             },
                             {
                               "name": "Tipo",
                               "type": "string",
                               "value": "Contrabando",
-                              "persistentUuid": "46d43d9d-3208-4fa1-95a7-0070ceb76991"
+                              "persistentUuid": "b8191762-fde2-40b1-a5d5-0a13726a8ccc"
                             }
                           ],
-                          "persistentUuid": "7237a752-eb0b-48ce-89a3-f260cf097be1"
+                          "persistentUuid": "f65c2b49-7b89-4f12-bdaf-958cfec01215"
                         },
                         {
                           "type": "structure",
@@ -84264,25 +84264,25 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Muelle",
-                              "persistentUuid": "c5f6e993-9b99-4393-8ff3-b38bd9dbac7d"
+                              "persistentUuid": "4dabb468-a37d-492a-ac94-02d24084bdb4"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 5,
-                              "persistentUuid": "8b389f41-22b8-4766-a7e3-b4af65c77396"
+                              "persistentUuid": "38bec7c4-a166-42aa-ac06-5f2c035e780b"
                             },
                             {
                               "name": "Tipo",
                               "type": "string",
                               "value": "Ruidosa",
-                              "persistentUuid": "e9eba6b4-50df-4367-863a-105118698cba"
+                              "persistentUuid": "c4eccc36-d7a9-473b-9339-2681adc761c3"
                             }
                           ],
-                          "persistentUuid": "4dfdb5a3-36cd-4ab2-b5c0-2c40af2fa5e0"
+                          "persistentUuid": "80665ffc-4005-46ee-9c50-0894c991e4a1"
                         }
                       ],
-                      "persistentUuid": "4466643c-b371-4158-a4e5-2ac4fed1e8eb"
+                      "persistentUuid": "5a0d93d9-a232-4a4b-9c83-1e53fe93b0e4"
                     },
                     {
                       "name": "Portales",
@@ -84297,19 +84297,19 @@
                               "name": "Id",
                               "type": "string",
                               "value": "Nivel1_Subida",
-                              "persistentUuid": "b55a0ca2-4a4d-4944-a56d-3271d8199c86"
+                              "persistentUuid": "6f4d2c42-1631-4181-a100-80b24fe6a477"
                             },
                             {
                               "name": "Destino",
                               "type": "string",
                               "value": "Nivel0",
-                              "persistentUuid": "dd02a347-0dcd-44a2-a17c-9a13f7e4889c"
+                              "persistentUuid": "1b8a727d-61fb-43c8-b7aa-1dfcef410a9d"
                             }
                           ],
-                          "persistentUuid": "311e00bb-8ef8-40cc-81ee-1f9fc7b2666e"
+                          "persistentUuid": "ba3b4ecb-cda5-4cee-ac34-7f3aa1b16703"
                         }
                       ],
-                      "persistentUuid": "bef7fdbd-781f-45d1-8998-4b0043bb9aa7"
+                      "persistentUuid": "f2df0e0a-3517-47a5-acaf-6a7a3e49b449"
                     },
                     {
                       "name": "ZonasBotin",
@@ -84319,34 +84319,34 @@
                         {
                           "type": "string",
                           "value": "Deposito",
-                          "persistentUuid": "d1aae3fd-e9f6-432f-9b1a-98c8e913a3f5"
+                          "persistentUuid": "c22dc0db-3f1e-4aff-87a4-e79f1f35eb92"
                         },
                         {
                           "type": "string",
                           "value": "Taller",
-                          "persistentUuid": "4c2e001a-eceb-4693-97b3-f9043cbabe4d"
+                          "persistentUuid": "3cab34a7-07b7-4afe-952e-8db1f1a4cea7"
                         },
                         {
                           "type": "string",
                           "value": "Boveda",
-                          "persistentUuid": "89060547-39e3-474b-b54c-662c50018ac3"
+                          "persistentUuid": "e1d403ce-df68-4ccb-929d-cdd9e9ce9dc1"
                         },
                         {
                           "type": "string",
                           "value": "Armeria",
-                          "persistentUuid": "b00318ac-7932-423a-8f9c-a6d6672629b6"
+                          "persistentUuid": "b4db1d30-c4ea-4fcd-85b7-bc07c92a829b"
                         }
                       ],
-                      "persistentUuid": "49a684d1-98a7-4adb-8b59-886bb6b2f86d"
+                      "persistentUuid": "7e99668b-34d2-4c40-a98c-52624c7d9b9a"
                     },
                     {
                       "name": "Firma",
                       "type": "string",
                       "value": "26364ac509b97717",
-                      "persistentUuid": "809c2f1d-7908-4ad4-9ad3-de18909647af"
+                      "persistentUuid": "c0b58548-ec4b-4c19-a303-357e8c92c4d1"
                     }
                   ],
-                  "persistentUuid": "0a4e58ad-4b9d-4d10-a4cf-184ab0c73076"
+                  "persistentUuid": "37b35c19-d022-4ef8-bf2e-a6d1d0bb7f0e"
                 }
               ]
             }
@@ -122277,13 +122277,13 @@
                   "name": "Categoria",
                   "type": "string",
                   "value": "Supervivencia",
-                  "persistentUuid": "fdcb084e-6ee2-4904-bce2-422a87958767"
+                  "persistentUuid": "ecb68de9-276e-4e1c-99f7-01634debaa28"
                 },
                 {
                   "name": "Importancia",
                   "type": "number",
                   "value": 1,
-                  "persistentUuid": "0bd85bff-b1cd-44b0-81cd-81a8f8e13d76"
+                  "persistentUuid": "a27dff2f-1951-461e-8421-026f09dda6da"
                 },
                 {
                   "name": "Plano",
@@ -122293,30 +122293,30 @@
                     {
                       "type": "string",
                       "value": "MM...",
-                      "persistentUuid": "c168ac53-acf3-41a1-b605-06da6c984825"
+                      "persistentUuid": "89538389-e698-41a5-ad9b-1de59287ac4f"
                     },
                     {
                       "type": "string",
                       "value": "1..S.",
-                      "persistentUuid": "704020fb-bffa-4324-9b7b-cba06b68bec1"
+                      "persistentUuid": "cca026ff-d7f4-46cf-aa33-99ac07609473"
                     },
                     {
                       "type": "string",
                       "value": "..L..",
-                      "persistentUuid": "bc4d2b6d-fc6d-4d7e-821c-4712619fc11a"
+                      "persistentUuid": "68526876-2434-4928-8674-e3b05a3c5d7e"
                     },
                     {
                       "type": "string",
                       "value": ".S..M",
-                      "persistentUuid": "21a1f0ea-4a3e-4471-a535-3b3c4a12f079"
+                      "persistentUuid": "bfe7f517-7f77-48fa-9d7a-d4ab8e0d9395"
                     },
                     {
                       "type": "string",
                       "value": "...MM",
-                      "persistentUuid": "f3e8d975-3951-4a45-8c0d-4c3dcbbb329d"
+                      "persistentUuid": "4086fb0e-f4ce-4255-9985-e280d8ebd9c8"
                     }
                   ],
-                  "persistentUuid": "56e54907-17f1-4dbd-be6e-e191ec3e2807"
+                  "persistentUuid": "4c3d1e07-7c02-4706-a5e7-f94d1f4cad26"
                 },
                 {
                   "name": "Cajas",
@@ -122331,34 +122331,34 @@
                           "name": "Tipo",
                           "type": "string",
                           "value": "Caja",
-                          "persistentUuid": "c7d8d3fe-a44a-4343-9739-474c33e61032"
+                          "persistentUuid": "35f86b22-3478-41db-9f99-b163b757d590"
                         },
                         {
                           "name": "Tabla",
                           "type": "string",
                           "value": "Zona_Enfermeria",
-                          "persistentUuid": "dc3ef256-398c-40ad-9c43-a43c79669c43"
+                          "persistentUuid": "10c9a2cc-76c7-40cb-aaa3-7fd607e7dc4d"
                         }
                       ],
-                      "persistentUuid": "3b64296d-9e84-4485-ad1a-9139c9ff86f0"
+                      "persistentUuid": "805a4e22-6490-45ea-bd4e-d7c2642c34fb"
                     }
                   ],
-                  "persistentUuid": "e11e9daf-0607-449b-a194-aa2fc212e60d"
+                  "persistentUuid": "158b9e9d-3728-46af-a8e1-39df96015c2e"
                 },
                 {
                   "name": "Suelto",
                   "type": "string",
                   "value": "Suelto_Enfermeria",
-                  "persistentUuid": "c5166206-a637-41bd-a347-714e56aa9b41"
+                  "persistentUuid": "57d5a847-5ecb-4227-8675-86fd1dde6980"
                 },
                 {
                   "name": "Encuentro",
                   "type": "string",
                   "value": "",
-                  "persistentUuid": "5026c314-df52-45e1-8fae-78d3ef5375d1"
+                  "persistentUuid": "4442b6de-414b-478e-9c3c-e7e00915efab"
                 }
               ],
-              "persistentUuid": "2335d836-6321-4012-a02a-2cfe81f048b3"
+              "persistentUuid": "163a4bef-7767-4cf0-b14c-8e24f4ea7f23"
             },
             {
               "name": "Banco",
@@ -122369,13 +122369,13 @@
                   "name": "Categoria",
                   "type": "string",
                   "value": "Material",
-                  "persistentUuid": "94b69a36-3b08-45e1-8fe3-7f59fcf083ce"
+                  "persistentUuid": "57ae9ec4-9964-425f-aa95-715c7f6eb06b"
                 },
                 {
                   "name": "Importancia",
                   "type": "number",
                   "value": 1,
-                  "persistentUuid": "28aff0c5-25a3-4e09-b62f-950868463270"
+                  "persistentUuid": "b2df0a9d-9554-4f41-a0f0-3f35217e0432"
                 },
                 {
                   "name": "Plano",
@@ -122385,30 +122385,30 @@
                     {
                       "type": "string",
                       "value": "BMB..",
-                      "persistentUuid": "0d3188a6-fa81-4ce4-835d-44c0631194af"
+                      "persistentUuid": "63880e94-7aee-4f43-bf1c-982b55473c13"
                     },
                     {
                       "type": "string",
                       "value": "1..S.",
-                      "persistentUuid": "52163953-428c-4107-a762-96338239bdb9"
+                      "persistentUuid": "e4b3c6e1-63f0-4a5a-baa5-4015288c139e"
                     },
                     {
                       "type": "string",
                       "value": "..L..",
-                      "persistentUuid": "4c565e11-844b-4ca2-9bfa-8906df172cb1"
+                      "persistentUuid": "0baf3324-945b-4e3f-987a-7f7a895ce844"
                     },
                     {
                       "type": "string",
                       "value": ".S...",
-                      "persistentUuid": "359ffd6c-0289-4da4-99b8-0095018b22c0"
+                      "persistentUuid": "8e02ac5d-26d6-4907-aae8-f4b62b777db8"
                     },
                     {
                       "type": "string",
                       "value": "..BMB",
-                      "persistentUuid": "38f5914c-c30a-42dc-9431-478302358b56"
+                      "persistentUuid": "5ac465d3-dcd5-4f38-babd-6b25ed8942dc"
                     }
                   ],
-                  "persistentUuid": "0555a65b-8612-4f28-8c33-b6ae15083bf7"
+                  "persistentUuid": "ba377408-6d42-4795-84e1-f748ca3bfa2e"
                 },
                 {
                   "name": "Cajas",
@@ -122423,34 +122423,34 @@
                           "name": "Tipo",
                           "type": "string",
                           "value": "Caja",
-                          "persistentUuid": "0949f65c-7508-4484-9bb6-1281ea1e6f7d"
+                          "persistentUuid": "c027cb78-0991-45fa-baf4-85d9d67db6be"
                         },
                         {
                           "name": "Tabla",
                           "type": "string",
                           "value": "Zona_Taller",
-                          "persistentUuid": "0b81580f-9a5a-4a40-80a1-e7bdee36ef2d"
+                          "persistentUuid": "eb4bf3d4-ed06-431d-8855-29148e96e85d"
                         }
                       ],
-                      "persistentUuid": "ef96274c-0053-416f-855a-fee288b49e3c"
+                      "persistentUuid": "8de7bc9b-1ea8-47bf-878d-dc51b53c176d"
                     }
                   ],
-                  "persistentUuid": "1d04475a-18d7-49ec-a556-0429b58739e9"
+                  "persistentUuid": "4d156eeb-b0e9-43ec-b8dc-0f08f30a96c6"
                 },
                 {
                   "name": "Suelto",
                   "type": "string",
                   "value": "Suelto_Taller",
-                  "persistentUuid": "b249adb7-fd52-4b24-ba0f-98484f0271d9"
+                  "persistentUuid": "d851d0c5-f95c-4246-9506-8fc8e5e00af5"
                 },
                 {
                   "name": "Encuentro",
                   "type": "string",
                   "value": "",
-                  "persistentUuid": "5e07bc68-16a1-41a5-b58b-a15eed1a62c0"
+                  "persistentUuid": "9cf10c76-e8f9-4901-af65-296ea05ded64"
                 }
               ],
-              "persistentUuid": "852219ac-1941-443a-9303-7dcf4f809967"
+              "persistentUuid": "8459488d-0001-4d66-b65b-6f519ef11683"
             },
             {
               "name": "Alijo",
@@ -122461,13 +122461,13 @@
                   "name": "Categoria",
                   "type": "string",
                   "value": "Botin",
-                  "persistentUuid": "1d2914d1-ce1d-43cf-bc60-e49e2cb02a58"
+                  "persistentUuid": "c49e61a7-46f6-4a6b-8cc0-2325199ca0a8"
                 },
                 {
                   "name": "Importancia",
                   "type": "number",
                   "value": 2,
-                  "persistentUuid": "0b6c3dae-4b22-456a-bd6a-ec727e41deb6"
+                  "persistentUuid": "a1c5d4cf-626f-4d90-9890-428204e71a14"
                 },
                 {
                   "name": "Plano",
@@ -122477,30 +122477,30 @@
                     {
                       "type": "string",
                       "value": "BB.BB",
-                      "persistentUuid": "5d167f80-f634-4cde-96fa-7bd3880ae965"
+                      "persistentUuid": "aafcbe90-264e-44e5-99c7-6c5c8c27d617"
                     },
                     {
                       "type": "string",
                       "value": "B1..B",
-                      "persistentUuid": "4345c261-3ddb-42cf-bf28-db25b3c10afd"
+                      "persistentUuid": "04f956a5-a6a7-4b38-9311-1584491ca013"
                     },
                     {
                       "type": "string",
                       "value": "..L..",
-                      "persistentUuid": "4ef0b38e-a16c-4097-90a8-b4684f31dd75"
+                      "persistentUuid": "c559edda-379a-4136-ba7b-cdbdc880a720"
                     },
                     {
                       "type": "string",
                       "value": "B..2B",
-                      "persistentUuid": "2f30aaca-1a0c-44b6-9ade-946b1f8a691a"
+                      "persistentUuid": "b28a0d6d-3413-4ffb-a18c-c7d95951953e"
                     },
                     {
                       "type": "string",
                       "value": "BB.BB",
-                      "persistentUuid": "b9c2b6ce-f706-4bd4-aa61-8d5c34463926"
+                      "persistentUuid": "007906ae-f7d0-4141-9bcb-140c7f6590b1"
                     }
                   ],
-                  "persistentUuid": "708f7b71-2a31-43aa-a45a-4e80e4f2d942"
+                  "persistentUuid": "e8e92f42-9435-4b5d-ba09-83d42e6f8768"
                 },
                 {
                   "name": "Cajas",
@@ -122515,16 +122515,16 @@
                           "name": "Tipo",
                           "type": "string",
                           "value": "CajaRica",
-                          "persistentUuid": "3d7e18a0-7b5c-46c7-803c-d6560ee0d857"
+                          "persistentUuid": "67c8688d-3bf5-4c61-9ca7-10b7258803c2"
                         },
                         {
                           "name": "Tabla",
                           "type": "string",
                           "value": "",
-                          "persistentUuid": "33458234-1455-47aa-86e3-1eac243f1fd3"
+                          "persistentUuid": "4d5e6b38-93e5-4133-8cde-afc711608bf4"
                         }
                       ],
-                      "persistentUuid": "5560e3b8-21f2-47a5-a141-9740640a6471"
+                      "persistentUuid": "a4c6e7ab-3365-4750-a937-d05753c1b5a3"
                     },
                     {
                       "type": "structure",
@@ -122534,34 +122534,34 @@
                           "name": "Tipo",
                           "type": "string",
                           "value": "Caja",
-                          "persistentUuid": "e0538dc6-23f8-4942-99f4-450cfc22e8e8"
+                          "persistentUuid": "915b4806-7855-4501-8248-2970ba021faf"
                         },
                         {
                           "name": "Tabla",
                           "type": "string",
                           "value": "",
-                          "persistentUuid": "46c96a2c-c068-4dc4-b7c7-45a79634ded7"
+                          "persistentUuid": "b89c8766-2f3a-4335-bb69-0c3f38c141a5"
                         }
                       ],
-                      "persistentUuid": "d7d2f3ff-28b6-4a93-be23-1a74759ead3a"
+                      "persistentUuid": "7a218091-fb22-4c7b-95a8-67d732b8ae4b"
                     }
                   ],
-                  "persistentUuid": "a91253aa-68b8-4239-aecc-65d381f77a78"
+                  "persistentUuid": "dc92169a-c4d1-4110-9dca-b817dfef9df5"
                 },
                 {
                   "name": "Suelto",
                   "type": "string",
                   "value": "",
-                  "persistentUuid": "94701827-3859-4966-9947-09e67f69f056"
+                  "persistentUuid": "2c3aaf89-bf55-4936-9890-e7a18013fbf0"
                 },
                 {
                   "name": "Encuentro",
                   "type": "string",
                   "value": "",
-                  "persistentUuid": "57d74c58-3636-4783-981f-5e336ec6adfb"
+                  "persistentUuid": "95aaad33-56a3-4f51-8fb9-4134c15e32b8"
                 }
               ],
-              "persistentUuid": "9980c91c-2fe7-40b5-a0e6-bf14f13a44d9"
+              "persistentUuid": "60f14a3b-352d-4a1b-93ab-c6e2638dc606"
             },
             {
               "name": "Municion",
@@ -122572,13 +122572,13 @@
                   "name": "Categoria",
                   "type": "string",
                   "value": "Combate",
-                  "persistentUuid": "1fe2c1e1-37c0-4419-9256-9d15a144c056"
+                  "persistentUuid": "9d4c0897-3557-45a8-9da9-99583293dbaa"
                 },
                 {
                   "name": "Importancia",
                   "type": "number",
                   "value": 2,
-                  "persistentUuid": "0983d468-938c-4f4d-a4b3-90bb13d6217c"
+                  "persistentUuid": "8fd37133-764f-4429-b9c5-37a6e2f2127a"
                 },
                 {
                   "name": "Plano",
@@ -122588,30 +122588,30 @@
                     {
                       "type": "string",
                       "value": "C...C",
-                      "persistentUuid": "4c3ad7ba-957a-492b-8bb1-18aad8733d02"
+                      "persistentUuid": "b8cfedc8-414e-4b1c-9203-1e5e661d1506"
                     },
                     {
                       "type": "string",
                       "value": ".1.2.",
-                      "persistentUuid": "c3124f97-fe3f-40ff-95eb-dcce2ced8255"
+                      "persistentUuid": "0ef64ecc-86ae-4cf7-a8be-cd211ab1ba93"
                     },
                     {
                       "type": "string",
                       "value": "..L..",
-                      "persistentUuid": "2396c504-79c7-4b40-84ab-53c7fbf426e9"
+                      "persistentUuid": "610d5472-3d2b-4300-a713-3a92808fc2b6"
                     },
                     {
                       "type": "string",
-                      "value": ".S.S.",
-                      "persistentUuid": "5a5b9239-a33f-4990-b1a3-0bb568587fec"
+                      "value": ".SES.",
+                      "persistentUuid": "84321a45-1128-4109-93a6-629f99c84c27"
                     },
                     {
                       "type": "string",
                       "value": "C...C",
-                      "persistentUuid": "dbf4f60d-560f-4f34-ac47-57e9f1b6104c"
+                      "persistentUuid": "1697d175-c480-4e7b-9eb4-9fb05582908e"
                     }
                   ],
-                  "persistentUuid": "bd102d8c-9573-4a76-8432-3558b6f7ed90"
+                  "persistentUuid": "9b5ac4cf-4fd7-4189-89fd-e2827b785919"
                 },
                 {
                   "name": "Cajas",
@@ -122626,16 +122626,16 @@
                           "name": "Tipo",
                           "type": "string",
                           "value": "Caja",
-                          "persistentUuid": "c7344f41-7e2e-412a-b382-5ea8eb8a30b1"
+                          "persistentUuid": "ca728d90-659b-4313-b106-d66a8eddcf66"
                         },
                         {
                           "name": "Tabla",
                           "type": "string",
                           "value": "Zona_Municion",
-                          "persistentUuid": "34962ccc-b46d-4546-8132-92fe4a728a6f"
+                          "persistentUuid": "e07fe5f8-4c3c-416f-b47e-cd1b1b26491d"
                         }
                       ],
-                      "persistentUuid": "117f12c7-afce-444d-bdf1-7796e89cd612"
+                      "persistentUuid": "3a6f92ae-6d8a-4685-b819-93bf2ced47ac"
                     },
                     {
                       "type": "structure",
@@ -122645,34 +122645,34 @@
                           "name": "Tipo",
                           "type": "string",
                           "value": "CajaArmas",
-                          "persistentUuid": "89e59332-9d76-4c00-ad0d-00c24f1c5482"
+                          "persistentUuid": "ca628af0-18df-4b68-a508-f6e04c9d1f7a"
                         },
                         {
                           "name": "Tabla",
                           "type": "string",
                           "value": "",
-                          "persistentUuid": "39e0cded-e89d-4420-9c1f-f8e9f899d4a5"
+                          "persistentUuid": "f11d6298-0cf4-4736-bd0c-308aa56440c8"
                         }
                       ],
-                      "persistentUuid": "64c117ed-9c03-4a1e-9ca9-809574ffa71e"
+                      "persistentUuid": "ede41d79-86d5-471b-8a4f-95c9213e8a63"
                     }
                   ],
-                  "persistentUuid": "d722cdc4-2d44-437c-a824-a9e7eab8eed5"
+                  "persistentUuid": "802e2147-e8b9-4428-88a9-5495b9a7da90"
                 },
                 {
                   "name": "Suelto",
                   "type": "string",
                   "value": "Suelto_Armeria",
-                  "persistentUuid": "a01f9a46-d8ee-4144-9725-44e3040a8372"
+                  "persistentUuid": "c05ec7e5-4fa4-4908-8256-d5c14b4231fc"
                 },
                 {
                   "name": "Encuentro",
                   "type": "string",
                   "value": "Solo_Guardia",
-                  "persistentUuid": "ebf1e1c2-fb06-44d1-954c-7f3b64a2e446"
+                  "persistentUuid": "1d23fceb-ffa7-4acb-a30e-e824dfa21630"
                 }
               ],
-              "persistentUuid": "c4155d7a-340b-4f3c-9aac-e44f05fbbb9b"
+              "persistentUuid": "6de408e2-5ba3-4731-adf9-eb44ea1675bb"
             },
             {
               "name": "Nido",
@@ -122683,13 +122683,13 @@
                   "name": "Categoria",
                   "type": "string",
                   "value": "Enemigos",
-                  "persistentUuid": "d2052c4a-2b05-4f7a-a91c-c7aa434213b2"
+                  "persistentUuid": "162569ff-5a6a-4cc3-a0cd-dbeb7967693f"
                 },
                 {
                   "name": "Importancia",
                   "type": "number",
                   "value": 2,
-                  "persistentUuid": "b6c0c9c3-0976-43f2-b519-aad543576129"
+                  "persistentUuid": "1e76e02c-a438-49e5-a317-179a32dc8af0"
                 },
                 {
                   "name": "Plano",
@@ -122699,30 +122699,30 @@
                     {
                       "type": "string",
                       "value": "A...A",
-                      "persistentUuid": "f8b34560-af77-4b51-8aae-4ee1e106780e"
+                      "persistentUuid": "3951cc81-3c34-4322-88b7-76c84e4150fa"
                     },
                     {
                       "type": "string",
                       "value": "..S..",
-                      "persistentUuid": "ea9420e8-f064-4e5f-8d9d-315b85a52a9c"
+                      "persistentUuid": "2ca87fda-839e-4b69-b87f-d8e18d878b3a"
                     },
                     {
                       "type": "string",
                       "value": ".1E..",
-                      "persistentUuid": "9234cf47-a480-42a8-bd4f-91e68f21b51d"
+                      "persistentUuid": "aaf67d30-bddd-45e1-8aba-cd85dc085e1e"
                     },
                     {
                       "type": "string",
                       "value": "..S..",
-                      "persistentUuid": "c88d38d8-ef04-4e78-8d90-da7814d72f83"
+                      "persistentUuid": "70c04837-0b7a-4c48-86ac-ec38d455d75f"
                     },
                     {
                       "type": "string",
                       "value": "A...A",
-                      "persistentUuid": "e0de364f-32f4-43c0-ae29-cf77362a6a58"
+                      "persistentUuid": "bfdc15fc-167d-40cc-a4c7-4108dbb1a2ea"
                     }
                   ],
-                  "persistentUuid": "42be852e-5345-4314-b1ed-bb3527df0031"
+                  "persistentUuid": "581893e2-9f3f-4f7e-9e96-73e032ed76ee"
                 },
                 {
                   "name": "Cajas",
@@ -122737,34 +122737,34 @@
                           "name": "Tipo",
                           "type": "string",
                           "value": "Caja",
-                          "persistentUuid": "3400fbd0-6c93-4246-a37a-37dff0e1cdb1"
+                          "persistentUuid": "72e7a17c-1796-4808-b316-9030ab74e1e0"
                         },
                         {
                           "name": "Tabla",
                           "type": "string",
                           "value": "Contenedor_Rico",
-                          "persistentUuid": "6e557d68-f7a5-4316-942e-fb9c0fda2439"
+                          "persistentUuid": "5646c507-49dc-4611-ba9e-33d47e7fd39a"
                         }
                       ],
-                      "persistentUuid": "b976903d-f2e7-46af-a4c8-f229634cae47"
+                      "persistentUuid": "3a8dfb43-8565-4ca5-93ce-91e00cd84cc4"
                     }
                   ],
-                  "persistentUuid": "806f9e19-d822-4d05-bf9f-1f94a62a6fff"
+                  "persistentUuid": "1668a164-e123-4440-bb91-3d8eed1dbacb"
                 },
                 {
                   "name": "Suelto",
                   "type": "string",
                   "value": "Suelto_Pasillos",
-                  "persistentUuid": "f4c526f9-980e-4008-b4cd-72f21baac7b1"
+                  "persistentUuid": "9ac1776f-e224-41eb-87bd-6d515f8aaadf"
                 },
                 {
                   "name": "Encuentro",
                   "type": "string",
                   "value": "Patrulla_Skorn",
-                  "persistentUuid": "d7821fb7-0b13-4cff-a37f-56a25268ca8e"
+                  "persistentUuid": "e17b6286-9cf8-4209-b12a-cffb76efadcd"
                 }
               ],
-              "persistentUuid": "822a4f44-e201-4b37-8f67-5f31b80ddf73"
+              "persistentUuid": "4db2a1b4-b068-4314-b51c-89e89ea40b4f"
             },
             {
               "name": "Puesto",
@@ -122775,13 +122775,13 @@
                   "name": "Categoria",
                   "type": "string",
                   "value": "Enemigos",
-                  "persistentUuid": "6d79a270-110b-4da3-93dd-a4ab6707698e"
+                  "persistentUuid": "5c92c6e8-164b-434a-961c-fe49ba415dbc"
                 },
                 {
                   "name": "Importancia",
                   "type": "number",
                   "value": 3,
-                  "persistentUuid": "60489235-e22a-4ce3-997e-c342d0731fad"
+                  "persistentUuid": "1a24fb0a-d869-4e81-ac70-d0bd6078ea27"
                 },
                 {
                   "name": "Plano",
@@ -122791,30 +122791,30 @@
                     {
                       "type": "string",
                       "value": "C.M.C",
-                      "persistentUuid": "5509721e-c11f-44c7-b550-fdebdf28cf88"
+                      "persistentUuid": "70d1de3f-e9bf-4cf5-8bbf-27687d58f23a"
                     },
                     {
                       "type": "string",
                       "value": "1...2",
-                      "persistentUuid": "6c9c8e22-c8e3-4e7a-8e60-d1f6b8186d0c"
+                      "persistentUuid": "1d9b6209-a399-4e39-9700-fed6298ed1e4"
                     },
                     {
                       "type": "string",
                       "value": "M.E.M",
-                      "persistentUuid": "9cb7056b-994a-4c12-b0c6-6c9c51f8ca9b"
+                      "persistentUuid": "c4ae0f11-d18c-4cb0-a378-b37b89cb160b"
                     },
                     {
                       "type": "string",
                       "value": "..L..",
-                      "persistentUuid": "9e373aa0-bf6e-4ba0-9712-0612f4b65478"
+                      "persistentUuid": "0f1f6609-a83f-46d3-9235-f85c633f71fd"
                     },
                     {
                       "type": "string",
                       "value": "C.M.C",
-                      "persistentUuid": "a9128fa3-f6f7-4193-878e-98dc7d31c68f"
+                      "persistentUuid": "c5c1ad90-bc5c-4f9b-95f2-cc0e79beabc4"
                     }
                   ],
-                  "persistentUuid": "865031cc-f997-4abd-81a9-2447f6ff8873"
+                  "persistentUuid": "84a677ce-9b84-413a-a971-d2a00379fa76"
                 },
                 {
                   "name": "Cajas",
@@ -122829,16 +122829,16 @@
                           "name": "Tipo",
                           "type": "string",
                           "value": "CajaArmas",
-                          "persistentUuid": "04eda718-80f1-46e3-acd1-754f51ef8e26"
+                          "persistentUuid": "74b1621b-b46f-457e-a072-0a9f41226192"
                         },
                         {
                           "name": "Tabla",
                           "type": "string",
                           "value": "",
-                          "persistentUuid": "27202bb5-9aa5-4740-adf9-8d386113d209"
+                          "persistentUuid": "225f09dd-36bf-4497-a03f-863381e8d82b"
                         }
                       ],
-                      "persistentUuid": "84eef9f0-a0cd-4c49-bfea-b11a3fecc2a2"
+                      "persistentUuid": "f17815ea-5a5c-449d-a171-a134b7799a74"
                     },
                     {
                       "type": "structure",
@@ -122848,37 +122848,37 @@
                           "name": "Tipo",
                           "type": "string",
                           "value": "CajaRica",
-                          "persistentUuid": "483dba1f-494d-4c10-890f-a6793e7e86af"
+                          "persistentUuid": "04c5190a-b869-495f-947d-492af1398827"
                         },
                         {
                           "name": "Tabla",
                           "type": "string",
                           "value": "",
-                          "persistentUuid": "4eab1d3c-7f64-431b-b110-2ef5f6693c50"
+                          "persistentUuid": "2dfe5197-9b45-42b7-a848-f1bcc5c1915e"
                         }
                       ],
-                      "persistentUuid": "505b9582-e0d5-4079-85b3-d78636afb9d4"
+                      "persistentUuid": "00b67ddc-4a26-44bb-9e69-67792fbb5c32"
                     }
                   ],
-                  "persistentUuid": "af04fbe5-7b2d-41f3-9b2b-65ed1bf04675"
+                  "persistentUuid": "bba3d9a9-292b-4607-bd4b-9c2adc4c917f"
                 },
                 {
                   "name": "Suelto",
                   "type": "string",
                   "value": "",
-                  "persistentUuid": "62376c43-8aae-4036-9e5b-88a89f6b105e"
+                  "persistentUuid": "e9c9f780-2ef5-4cf2-91bf-b3b4598198c8"
                 },
                 {
                   "name": "Encuentro",
                   "type": "string",
                   "value": "Par_Robots",
-                  "persistentUuid": "499f9f55-0042-4d28-852a-b773bc859613"
+                  "persistentUuid": "3bb7c3b5-b805-4355-b0db-24890ca87c9a"
                 }
               ],
-              "persistentUuid": "2c185dcc-d0f3-4a60-bae2-13a444a37bec"
+              "persistentUuid": "1f3a598a-857b-42a9-b9e2-a58b2aa4a2fb"
             }
           ],
-          "persistentUuid": "fb9a132c-2b81-4522-9b8f-00ece1c76282"
+          "persistentUuid": "ef9240ad-35cf-4b27-935c-9676b0a74c6e"
         }
       ]
     },
@@ -123157,7 +123157,7 @@
               "name": "Semilla",
               "type": "number",
               "value": 0,
-              "persistentUuid": "f0541203-18a8-4448-901c-a91c0817d51b"
+              "persistentUuid": "0494b962-cf75-4b3b-a263-abbb07dcb832"
             }
           ]
         },
@@ -133780,7 +133780,7 @@
               "name": "Fija",
               "type": "number",
               "value": 1,
-              "persistentUuid": "1f60a9d0-d399-4363-b831-c2973141a6eb"
+              "persistentUuid": "5ff4b25f-e07d-4578-9ad4-c30429ef6a68"
             }
           ]
         },
@@ -139021,7 +139021,7 @@
               "name": "Fija",
               "type": "number",
               "value": 1,
-              "persistentUuid": "81de8cc9-e2e2-4dc8-8b54-1d036b6e3e67"
+              "persistentUuid": "6a539694-e501-4667-b143-e463927a192a"
             }
           ]
         },
@@ -158074,9 +158074,9 @@
                 "      return puestos;",
                 "    },",
                 "    // ---------- Puntos de interes ----------",
-                "    interes: function (scene, t, c, azar, tropa, deco, col, puestos, primera) {",
+                "    interes: function (scene, t, c, azar, tropa, deco, col, puestos, primera, jefes) {",
                 "      const P = game.lsDatos.leer(\"PuntosInteres\"), L = game.lsDatos.leer(\"Config.Salas.Leyenda\"), carga = new Array(t.sectores).fill(0), hechos = []; let queda = c.Presupuesto, lista = c.Lista.slice();",
-                "      const estorba = [\"PuntoPatrulla\", \"PuntoAparicion\", \"Portal\", \"PuntoExtraccion\", \"Interruptor\", \"EnemySpawner\", \"Puerta\"].reduce(function (l, n) { return l.concat(scene.getObjects(n).map(t.de)); }, []).concat(scene.getObjects(\"Contenedor\").map(t.de));",
+                "      const estorba = [\"PuntoPatrulla\", \"PuntoAparicion\", \"Portal\", \"PuntoExtraccion\", \"Interruptor\", \"EnemySpawner\", \"Puerta\"].reduce(function (l, n) { return l.concat(scene.getObjects(n).map(t.de)); }, []).concat(scene.getObjects(\"Contenedor\").map(t.de), jefes.map(function (j) { return t.en(j.X, j.Y); }));",
                 "      const lleno = new Uint8Array(t.N); estorba.forEach(function (i) { t.cerca(i, 3).forEach(function (j) { lleno[j] = 1; }); });",
                 "      scene.getObjects(\"ZonaTrigger\").forEach(function (z) { if (txt(z, \"Botin\")) carga[t.sector(t.de(z))]++; }); // las zonas de botin puestas a mano ya son puntos de interes",
                 "      const cajas = scene.getObjects(\"Contenedor\").filter(function (o) { return num(o, \"Fija\") !== 1 && !t.zona[t.de(o)]; });",
@@ -158138,7 +158138,7 @@
                 "      const id = game.getVariables().get(\"Expedicion\").getChild(\"MapaActual\").getAsString(), c = (game.lsDatos.leer(\"Mapas\")[id] || {}).Reparto; if (!c) return true; if (!scene.lsMapaEstado || !game.lsEnemigos || !game.lsInv || !game.lsMapa) return false;",
                 "      const t = R.terreno(scene, S, c.Sectores), col = scene.getObjects(\"Colisiones\")[0], primera = !scene.lsVisitaPrevia, dado = function (k) { let n = 0; return function () { return game.lsDatos.azar(\"Reparto|\" + id + \"|\" + k + \"|\" + n++); }; }, tropa = dado(\"Tropa\"); // aparte: al volver no se crean, y los sitios no pueden cambiar",
                 "      const puestos = c.Salidas ? R.salidas(scene, t, c.Salidas, dado(\"Salidas\"), deco) : scene.getObjects(\"PuntoExtraccion\").map(t.de);",
-                "      const hechos = c.Interes ? R.interes(scene, t, c.Interes, dado(\"Interes\"), tropa, deco, col, puestos, primera) : [];",
+                "      const hechos = c.Interes ? R.interes(scene, t, c.Interes, dado(\"Interes\"), tropa, deco, col, puestos, primera, game.lsDatos.leer(\"Mapas\")[id].Jefes || []) : [];",
                 "      if (c.Cajas) R.cajas(scene, t, c.Cajas, dado(\"Cajas\"), puestos);",
                 "      if (c.Enemigos && primera) R.enemigos(scene, t, c.Enemigos, dado(\"Enemigos\"), tropa, hechos); // al volver, los trae lsMapa",
                 "      const mal = R.validar(scene, t, c), v = game.getVariables(); mal.forEach(function (m) { console.warn(\"[Reparto] \" + id + \", semilla \" + v.get(\"Expedicion\").getChild(\"Semilla\").getAsNumber() + \": \" + m); });",

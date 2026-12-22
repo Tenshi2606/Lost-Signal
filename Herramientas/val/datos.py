@@ -255,6 +255,44 @@ for g, vs in D.get("VersionesSala", {}).items():
         if not (x.get("Peso", 0) > 0 and x.get("Luz") in (0, 1)) or len({len(q) for q in f}) != 1 or not f[0]: err(f"{w}: Peso > 0, Luz 0/1 y Plano con filas iguales"); continue
         if set("".join(f)) - set(LEY) - {"."}: err(f"{w}: letras que no estan en Config.Salas.Leyenda: {sorted(set(''.join(f)) - set(LEY) - {'.'})}")
     if len({(len(x["Plano"]), len(x["Plano"][0])) for x in vs.values()}) != 1: err(f"VersionesSala.{g}: todas sus versiones miden lo mismo")
+# Reparto de mapas (ADR-098, Docs/37): puntos de interes y reglas de cada mapa
+def _llega(f):  # casillas del Plano a las que se llega desde fuera (alrededor siempre queda un borde libre)
+    F, C = len(f) + 2, len(f[0]) + 2; g = ["." * C] + ["." + q + "." for q in f] + ["." * C]; v, pila = {(0, 0)}, [(0, 0)]
+    while pila:
+        a, b = pila.pop()
+        for z in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+            if 0 <= z[0] < F and 0 <= z[1] < C and z not in v:
+                v.add(z)
+                if g[z[0]][z[1]] not in SOLIDO: pila.append(z)
+    return {(a - 1, b - 1) for a, b in v}
+SOLIDO = {l for l, x in LEY.items() if "Colisiones" in x} | set("123456789")
+for k, x in D.get("PuntosInteres", {}).items():
+    w, f, l = f"PuntosInteres.{k}", x.get("Plano") or [""], "".join(x.get("Plano") or []); n = "".join(str(i + 1) for i in range(len(x.get("Cajas") or [])))
+    if x.get("Importancia") not in (1, 2, 3) or not x.get("Categoria"): err(f"{w}: Categoria e Importancia 1-3")
+    if len({len(q) for q in f}) != 1 or not 1 <= len(f) <= 5 or not 1 <= len(f[0]) <= 5: err(f"{w}: Plano de filas iguales, como mucho 5 x 5"); continue
+    if set(l) - set(LEY) - set(".ES" + n): err(f"{w}: letras del Plano sin significado: {sorted(set(l) - set(LEY) - set('.ES' + n))}")
+    if any(l.count(c) != 1 for c in n): err(f"{w}: cada caja sale una vez en el Plano")
+    if ("E" in l) != bool(x.get("Encuentro")) or ("S" in l) != bool(x.get("Suelto")) or l.count("E") > 1: err(f"{w}: E en el Plano si y solo si hay Encuentro (una), S si y solo si hay Suelto")
+    if x.get("Encuentro") and x["Encuentro"] not in D["Encuentros"]: err(f"{w}: Encuentro '{x['Encuentro']}' inexistente")
+    for t in [x.get("Suelto")] + [c.get("Tabla") for c in x.get("Cajas") or []]:
+        if t and t not in D["TablasLoot"]: err(f"{w}: TablaLoot '{t}' inexistente")
+    for c in x.get("Cajas") or []:
+        if c.get("Tipo") not in D["Contenedores"]: err(f"{w}: contenedor '{c.get('Tipo')}' inexistente")
+    if [1 for a, q in enumerate(f) for b, c in enumerate(q) if c in ".ES" + n and (a, b) not in _llega(f)]: err(f"{w}: hay casillas del Plano a las que no se llega")
+if set(LEY) & set("ES123456789"): err("Config.Salas.Leyenda: E, S y 1-9 son de los Planos de PuntosInteres")
+for k, m in D["Mapas"].items():
+    r = m.get("Reparto")
+    if not r: continue
+    w = f"Mapas.{k}.Reparto"; q = lambda a, *c: all(isinstance((r.get(a) or {}).get(x), (int, float)) and r[a][x] >= 0 for x in c)
+    if set(r) - {"Sectores", "Salidas", "Interes", "Cajas", "Enemigos"} or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Interes, Cajas y Enemigos"); continue
+    if "Salidas" in r and (not q("Salidas", "Separacion", "Entrada") or r["Salidas"].get("Rutas") not in (1, 2) or not 0 <= (r["Salidas"].get("Interruptor") or {}).get("Min", -1) < r["Salidas"]["Interruptor"].get("Max", 0)): err(f"{w}.Salidas: Separacion, Entrada, Rutas 1-2 e Interruptor (Min < Max)")
+    if "Cajas" in r and not q("Cajas", "Separacion"): err(f"{w}.Cajas: Separacion")
+    if "Interes" in r and (not q("Interes", "Presupuesto", "Separacion", "Entrada") or any(z.get("Id") not in D.get("PuntosInteres", {}) or not z.get("Peso", 0) > 0 for z in r["Interes"].get("Lista") or [{}])): err(f"{w}.Interes: Presupuesto, Separacion, Entrada y Lista de PuntosInteres con Peso > 0")
+    if "Enemigos" in r and (not q("Enemigos", "Separacion", "Entrada", "Relleno") or r["Enemigos"]["Relleno"] > 1 or any(z.get("Encuentro") not in D["Encuentros"] or not z.get("Peso", 0) > 0 or not 0 <= z.get("Lejos", 0) <= 1 for z in r["Enemigos"].get("Encuentros") or [{}])): err(f"{w}.Enemigos: Separacion, Entrada, Relleno 0-1 y Encuentros que existan, con Peso > 0 y Lejos 0-1")
+    if "Salidas" in r and not any(d["Tipo"] == "Libre" for d in (m.get("Ficha") or {}).get("Extracciones") or []): avisos.append(f"{w}: el mapa no tiene ninguna salida Libre")
+for k in D.get("PuntosInteres", {}):
+    if not any(z.get("Id") == k for m in D["Mapas"].values() for z in ((m.get("Reparto") or {}).get("Interes") or {}).get("Lista") or []): avisos.append(f"PuntosInteres.{k}: ningun mapa lo tiene en su lista")
+if G_["ConfigGame"]["Debug"].get("Semilla") or G_["ConfigGame"]["Debug"].get("Evento"): avisos.append("ConfigGame.Debug: Semilla o Evento puestos; antes de publicar, 0 y vacio")
 _VS = D["Config"].get("Vision", {})
 if not (_VS.get("Rapidez", 0) > 0 and 0 <= _VS.get("Opacidad", -1) <= 255 and _VS.get("CercaTecho", -1) >= 0 and _VS.get("Silueta", {}).get("Alcance", -1) >= 0 and _VS["Silueta"].get("Cada", 0) > 0): err("Config.Vision: Rapidez > 0, Opacidad 0-255, CercaTecho >= 0, Silueta.Alcance >= 0 y Silueta.Cada > 0")
 # Punteria (ADR-071) y granadas de enemigos (ADR-070)
