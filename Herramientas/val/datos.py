@@ -88,6 +88,7 @@ for k, d in I.items():
     if t not in TIPOS: err(f"Items.{k}: Tipo desconocido '{t}'")
     for c in ("Nombre", "Ancho", "Alto", "MaxPila", "Valor"):
         if c not in d: err(f"Items.{k}: falta {c}")
+    if str(d.get("Rareza")) not in D["Rarezas"]: err(f"Items.{k}: Rareza {d.get('Rareza')} no esta en DatosGame.Rarezas")
     if d.get("Ancho", 1) < 1 or d.get("Alto", 1) < 1 or d.get("MaxPila", 1) < 1: err(f"Items.{k}: Ancho/Alto/MaxPila < 1")
     if d.get("Icono") and d["Icono"] not in anim_icono: err(f"Items.{k}: Icono '{d['Icono']}' no es animacion de UI_Inv_Icono")
     if d.get("Icono") and d["Icono"] not in {a["name"] for a in next(x for x in p["objects"] if x["name"] == "ItemRecolectable")["animations"]}: err(f"Items.{k}: Icono '{d['Icono']}' no es animacion de ItemRecolectable (suelo)")
@@ -577,6 +578,8 @@ for k, m in MODS.items():
                 for a, o in val.items():
                     if a not in BASE: err(f"{w}: Stat.{a} no esta en Config.Jugador.Base")
                     if not set(o) <= {"Suma", "Mult"}: err(f"{w}: Stat.{a} solo admite Suma y Mult")
+for k, r_ in D["Rarezas"].items(): # calidades (fase 158): todo lo que se pinta de un objeto sale de aqui
+    if not r_.get("Nombre") or len(str(r_.get("Color", "")).split(";")) != 3 or set(r_.get("Rayo") or {}) != {"Alto", "Ancho", "Luz"}: err(f"Rarezas.{k}: necesita Nombre, Color r;g;b y Rayo {{Alto, Ancho, Luz}}")
 SQ = D.get("Config", {}).get("Saqueo", {}) # fase 70: busqueda objeto a objeto
 for g_ in ("Recogida", "Revelar"):
     c_ = SQ.get(g_) or {}

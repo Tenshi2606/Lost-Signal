@@ -7499,7 +7499,7 @@
             "thickness": 2
           },
           "stringParameters": {
-            "color": "255;221;0"
+            "color": "255;255;255"
           },
           "booleanParameters": {}
         }
@@ -33043,136 +33043,6 @@
                 },
                 {
                   "folded": true,
-                  "name": "ColorRareza",
-                  "persistentUuid": "378233a8-ed1e-4792-aad4-6ee933a28e2d",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "0",
-                      "persistentUuid": "0e0c9bed-4456-4566-bd9a-ba53c790259e",
-                      "type": "string",
-                      "value": "110;110;110"
-                    },
-                    {
-                      "name": "1",
-                      "persistentUuid": "1f0b463c-ba40-4d38-a39e-1bc65e9858fd",
-                      "type": "string",
-                      "value": "90;170;90"
-                    },
-                    {
-                      "name": "2",
-                      "persistentUuid": "fd47756d-75f5-49f9-86bc-2fd8f29f0fd8",
-                      "type": "string",
-                      "value": "80;130;220"
-                    },
-                    {
-                      "name": "3",
-                      "persistentUuid": "51902bf9-b3ef-4c2d-962e-093f44c92c54",
-                      "type": "string",
-                      "value": "180;100;220"
-                    }
-                  ]
-                },
-                {
-                  "folded": true,
-                  "name": "ColorTipo",
-                  "persistentUuid": "05e5b537-04f2-4e43-ac6e-30446b7ed433",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "accesorio",
-                      "persistentUuid": "0baca981-a796-44ae-8b5e-d308fee916d7",
-                      "type": "string",
-                      "value": "96;70;104"
-                    },
-                    {
-                      "name": "arma",
-                      "persistentUuid": "a5163ded-b093-4c36-8007-f7e699abdf7e",
-                      "type": "string",
-                      "value": "70;84;62"
-                    },
-                    {
-                      "name": "armadura",
-                      "persistentUuid": "691b55d4-932e-4d42-94a3-2ca6bcb3f917",
-                      "type": "string",
-                      "value": "84;96;120"
-                    },
-                    {
-                      "name": "arrojadizo",
-                      "persistentUuid": "51561884-5832-4bd4-a8a4-f57b9cc2786b",
-                      "type": "string",
-                      "value": "110;60;40"
-                    },
-                    {
-                      "name": "complemento",
-                      "persistentUuid": "8ebfd9d0-531a-469e-babd-72cea9ef3906",
-                      "type": "string",
-                      "value": "120;96;70"
-                    },
-                    {
-                      "name": "llave",
-                      "persistentUuid": "69c485c6-f1d2-436f-909c-7966335df0bd",
-                      "type": "string",
-                      "value": "60;72;104"
-                    },
-                    {
-                      "name": "material",
-                      "persistentUuid": "5fe1876e-1450-4317-80e9-b582b5fc0b25",
-                      "type": "string",
-                      "value": "72;72;72"
-                    },
-                    {
-                      "name": "mejora",
-                      "persistentUuid": "a91fdbbb-b015-4918-88b4-25e8f5cbbb40",
-                      "type": "string",
-                      "value": "70;110;120"
-                    },
-                    {
-                      "name": "mochila",
-                      "persistentUuid": "57667744-8022-46b8-897a-23fa04d97b08",
-                      "type": "string",
-                      "value": "110;90;60"
-                    },
-                    {
-                      "name": "moneda",
-                      "persistentUuid": "9215873e-c0a4-492d-b761-09f83c8c2db5",
-                      "type": "string",
-                      "value": "150;130;50"
-                    },
-                    {
-                      "name": "municion",
-                      "persistentUuid": "51eef86f-59ff-4ef3-be50-b49b33e10df8",
-                      "type": "string",
-                      "value": "96;84;44"
-                    },
-                    {
-                      "name": "pieza",
-                      "persistentUuid": "9ce98342-a3b7-4738-9fdb-33b525f2958a",
-                      "type": "string",
-                      "value": "60;84;110"
-                    },
-                    {
-                      "name": "reparacion",
-                      "persistentUuid": "9ca70973-75b4-457a-a66c-d467e5d43e29",
-                      "type": "string",
-                      "value": "56;104;64"
-                    },
-                    {
-                      "name": "valor",
-                      "persistentUuid": "9bd54b1e-6613-43c1-9075-7bbc2152578e",
-                      "type": "string",
-                      "value": "104;62;92"
-                    },
-                    {
-                      "name": "plano",
-                      "type": "string",
-                      "value": "44;84;150",
-                      "persistentUuid": "38bf0fa0-de38-4702-b755-df713e3fabb9"
-                    }
-                  ]
-                },
-                {
-                  "folded": true,
                   "name": "Mochila",
                   "persistentUuid": "7cd76a22-adab-4cec-b5de-36cc31bfc8c8",
                   "type": "structure",
@@ -36418,9 +36288,9 @@
                     },
                     {
                       "name": "PorRareza",
-                      "persistentUuid": "a8389211-7afc-47ce-9e0b-bc31ec5b03c5",
                       "type": "number",
-                      "value": 0.15
+                      "value": 0.1,
+                      "persistentUuid": "a8389211-7afc-47ce-9e0b-bc31ec5b03c5"
                     },
                     {
                       "name": "Andando",
@@ -36476,9 +36346,9 @@
                     },
                     {
                       "name": "PorRareza",
-                      "persistentUuid": "2fb9e334-8ed0-4ea2-9ec1-aa2b68201e85",
                       "type": "number",
-                      "value": 0.4
+                      "value": 0.3,
+                      "persistentUuid": "2fb9e334-8ed0-4ea2-9ec1-aa2b68201e85"
                     },
                     {
                       "name": "PorValor",
@@ -38415,118 +38285,6 @@
                   "type": "number",
                   "value": 620,
                   "persistentUuid": "52a4641f-6b32-46b3-b28c-4097eaf32957"
-                },
-                {
-                  "name": "Rareza",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "0",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Alto",
-                          "type": "number",
-                          "value": 0,
-                          "persistentUuid": "07b52882-b5b4-4708-aca5-62b8ec748a8a"
-                        },
-                        {
-                          "name": "Ancho",
-                          "type": "number",
-                          "value": 0,
-                          "persistentUuid": "4a8cc7a6-4048-4b32-8c27-3733de8af4cd"
-                        },
-                        {
-                          "name": "Luz",
-                          "type": "number",
-                          "value": 0,
-                          "persistentUuid": "f3d17f5c-c7df-435d-8e46-350a3c899685"
-                        }
-                      ],
-                      "persistentUuid": "de77f29f-5dab-4c63-9272-8915909ea10a"
-                    },
-                    {
-                      "name": "1",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Alto",
-                          "type": "number",
-                          "value": 36,
-                          "persistentUuid": "1e56e7d2-1638-4639-9317-2dedaa9c60b9"
-                        },
-                        {
-                          "name": "Ancho",
-                          "type": "number",
-                          "value": 8,
-                          "persistentUuid": "6153613e-2956-4ed1-92fa-a925b7dead3f"
-                        },
-                        {
-                          "name": "Luz",
-                          "type": "number",
-                          "value": 0,
-                          "persistentUuid": "e64f699f-2505-47ed-a8b1-5454f828d542"
-                        }
-                      ],
-                      "persistentUuid": "596d828e-ab25-4677-b55f-a9f6a975f62b"
-                    },
-                    {
-                      "name": "2",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Alto",
-                          "type": "number",
-                          "value": 66,
-                          "persistentUuid": "6c266e08-a685-4572-a4b7-8f3d1473a5d0"
-                        },
-                        {
-                          "name": "Ancho",
-                          "type": "number",
-                          "value": 10,
-                          "persistentUuid": "9a65b43e-fc68-443b-99ad-93c0c8fc20d1"
-                        },
-                        {
-                          "name": "Luz",
-                          "type": "number",
-                          "value": 70,
-                          "persistentUuid": "d7ee4428-2e18-4e29-a4d6-ef56de94132b"
-                        }
-                      ],
-                      "persistentUuid": "cb15ea7b-e778-4a41-aad5-66f02197f6a5"
-                    },
-                    {
-                      "name": "3",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Alto",
-                          "type": "number",
-                          "value": 112,
-                          "persistentUuid": "191f5792-024e-4d5e-b90f-cbd815bdf73b"
-                        },
-                        {
-                          "name": "Ancho",
-                          "type": "number",
-                          "value": 14,
-                          "persistentUuid": "ecad4dd0-a8e1-41ed-a0e9-a62161e6ebdf"
-                        },
-                        {
-                          "name": "Luz",
-                          "type": "number",
-                          "value": 110,
-                          "persistentUuid": "f930f32a-c0c2-4ae9-9064-c8fe03fc1d4f"
-                        }
-                      ],
-                      "persistentUuid": "f9208456-f6cd-4607-a846-f8531407000d"
-                    }
-                  ],
-                  "persistentUuid": "46f1732d-bd31-46c6-8183-45562713257e"
                 }
               ],
               "persistentUuid": "d43de4bf-5926-4d45-93f5-c6c27e7a56d4"
@@ -52606,6 +52364,98 @@
                         }
                       ],
                       "persistentUuid": "9a2001c2-75db-45ba-bdb6-e86861755ec7"
+                    },
+                    {
+                      "name": "Rarezas",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "0",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Common",
+                              "persistentUuid": "b6458222-60b6-4912-a540-f10a05c4356a"
+                            }
+                          ],
+                          "persistentUuid": "3ebec4b2-1fc3-41ec-a355-801492aa59d1"
+                        },
+                        {
+                          "name": "1",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Improved",
+                              "persistentUuid": "d07c5ee6-62bd-4cdb-b998-6fb2c83a692c"
+                            }
+                          ],
+                          "persistentUuid": "79564b5e-46e6-4b08-b3af-1c6ff2f0a482"
+                        },
+                        {
+                          "name": "2",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Rare",
+                              "persistentUuid": "6dc18071-bb14-494e-a36e-a1423784b28a"
+                            }
+                          ],
+                          "persistentUuid": "1333ec63-6cfa-4256-bb69-0cee8ff53f21"
+                        },
+                        {
+                          "name": "3",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Epic",
+                              "persistentUuid": "3073221d-8587-4ec6-918e-8a84095ac773"
+                            }
+                          ],
+                          "persistentUuid": "8df69139-7ad6-433c-8e6e-04132feff230"
+                        },
+                        {
+                          "name": "4",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Legendary",
+                              "persistentUuid": "8ba3753f-dc29-430a-8388-7072b503d262"
+                            }
+                          ],
+                          "persistentUuid": "0c5a7f99-bc2d-4329-9cf2-93a82b83b621"
+                        },
+                        {
+                          "name": "5",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Anomalous",
+                              "persistentUuid": "6dc92f6a-8c3f-4be7-b8c9-4fa5cae5cead"
+                            }
+                          ],
+                          "persistentUuid": "cbd935fa-70c5-4eb3-9871-a9ed218fbaff"
+                        }
+                      ],
+                      "persistentUuid": "082e8b92-2433-4484-b30a-d2eff13a0684"
                     }
                   ]
                 }
@@ -53115,9 +52965,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "5c315da0-d978-4ad0-864f-8719220f89e9",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "5c315da0-d978-4ad0-864f-8719220f89e9"
                 },
                 {
                   "name": "Tipo",
@@ -53219,9 +53069,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "bcfda2ce-a4bb-4488-88c1-29a5ec9fce07",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "bcfda2ce-a4bb-4488-88c1-29a5ec9fce07"
                 },
                 {
                   "name": "Tipo",
@@ -53323,9 +53173,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "cbbbe109-1d8f-405f-bca7-272e108c538c",
                   "type": "number",
-                  "value": 3
+                  "value": 5,
+                  "persistentUuid": "cbbbe109-1d8f-405f-bca7-272e108c538c"
                 },
                 {
                   "name": "Tipo",
@@ -53427,9 +53277,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "cfa5e05a-159f-478c-afdf-8de2c2510948",
                   "type": "number",
-                  "value": 0
+                  "value": 0,
+                  "persistentUuid": "cfa5e05a-159f-478c-afdf-8de2c2510948"
                 },
                 {
                   "name": "Tipo",
@@ -53525,9 +53375,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "89fee070-80b9-4f52-9188-0cb6ccab70c9",
                   "type": "number",
-                  "value": 1
+                  "value": 2,
+                  "persistentUuid": "89fee070-80b9-4f52-9188-0cb6ccab70c9"
                 },
                 {
                   "name": "Tipo",
@@ -53623,9 +53473,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "1555a766-f1fa-4be0-b815-9090cd83ecc4",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "1555a766-f1fa-4be0-b815-9090cd83ecc4"
                 },
                 {
                   "name": "Tipo",
@@ -53721,9 +53571,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "9de5f9b1-020d-46c9-a242-7a447536da66",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "9de5f9b1-020d-46c9-a242-7a447536da66"
                 },
                 {
                   "name": "Tipo",
@@ -53819,9 +53669,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "2cd31dd9-73d0-464e-89b9-eec43f277e59",
                   "type": "number",
-                  "value": 3
+                  "value": 4,
+                  "persistentUuid": "2cd31dd9-73d0-464e-89b9-eec43f277e59"
                 },
                 {
                   "name": "Tipo",
@@ -53918,9 +53768,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "8f12b7e1-a36c-4d93-b3dc-58d1857be15e",
                   "type": "number",
-                  "value": 2
+                  "value": 1,
+                  "persistentUuid": "8f12b7e1-a36c-4d93-b3dc-58d1857be15e"
                 },
                 {
                   "name": "Repara",
@@ -54034,9 +53884,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "c1b1fc9f-b673-4491-ac79-23abaabd67b9",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "c1b1fc9f-b673-4491-ac79-23abaabd67b9"
                 },
                 {
                   "name": "Tipo",
@@ -54152,9 +54002,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "db2477b4-8132-4db0-925e-278fe7e75e3b",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "db2477b4-8132-4db0-925e-278fe7e75e3b"
                 },
                 {
                   "name": "Tipo",
@@ -54271,9 +54121,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "8961b30b-a729-4656-be8b-dc09ab7c90ce",
                   "type": "number",
-                  "value": 1
+                  "value": 2,
+                  "persistentUuid": "8961b30b-a729-4656-be8b-dc09ab7c90ce"
                 },
                 {
                   "folded": true,
@@ -54391,9 +54241,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "cf15d60b-f0d3-4607-a05a-f9a6349e0b56",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "cf15d60b-f0d3-4607-a05a-f9a6349e0b56"
                 },
                 {
                   "folded": true,
@@ -54514,9 +54364,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "1949ed99-1543-43dc-b7a8-9f3fd9d5dc9d",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "1949ed99-1543-43dc-b7a8-9f3fd9d5dc9d"
                 },
                 {
                   "name": "Tipo",
@@ -54636,9 +54486,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "d7d9fe4a-cf80-431d-9954-6ee99a3a0edc",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "d7d9fe4a-cf80-431d-9954-6ee99a3a0edc"
                 },
                 {
                   "name": "Tipo",
@@ -54758,9 +54608,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "be64a918-041c-4b8c-ba21-e532db8e5a11",
                   "type": "number",
-                  "value": 3
+                  "value": 4,
+                  "persistentUuid": "be64a918-041c-4b8c-ba21-e532db8e5a11"
                 },
                 {
                   "name": "Tipo",
@@ -54874,9 +54724,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "40736cc3-17ae-4f15-b4df-49e62ed17fb3",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "40736cc3-17ae-4f15-b4df-49e62ed17fb3"
                 },
                 {
                   "name": "Tipo",
@@ -54960,9 +54810,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "4c694205-6721-4927-9072-2ec90eae084b",
                   "type": "number",
-                  "value": 0
+                  "value": 0,
+                  "persistentUuid": "4c694205-6721-4927-9072-2ec90eae084b"
                 },
                 {
                   "name": "Tipo",
@@ -55089,9 +54939,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "2f47c897-6a32-46ef-bd81-fd36c98eb9bb",
                   "type": "number",
-                  "value": 0
+                  "value": 0,
+                  "persistentUuid": "2f47c897-6a32-46ef-bd81-fd36c98eb9bb"
                 },
                 {
                   "name": "Repara",
@@ -55214,9 +55064,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "f60efb80-5982-4cb0-9a06-130ac547d50d",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "f60efb80-5982-4cb0-9a06-130ac547d50d"
                 },
                 {
                   "folded": true,
@@ -55314,9 +55164,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "bc50f79d-87b3-4392-b260-f09533726822",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "bc50f79d-87b3-4392-b260-f09533726822"
                 },
                 {
                   "name": "Tipo",
@@ -55427,9 +55277,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "e233f088-1a43-470b-9788-d44222ddfdba",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "e233f088-1a43-470b-9788-d44222ddfdba"
                 },
                 {
                   "folded": true,
@@ -55527,9 +55377,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "e2b50afa-e4b9-45f4-8544-5d33bca28073",
                   "type": "number",
-                  "value": 3
+                  "value": 2,
+                  "persistentUuid": "e2b50afa-e4b9-45f4-8544-5d33bca28073"
                 },
                 {
                   "name": "Tipo",
@@ -55652,9 +55502,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "37e68e50-3b5b-4492-8979-a2d0d3f402b5",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "37e68e50-3b5b-4492-8979-a2d0d3f402b5"
                 },
                 {
                   "name": "Tipo",
@@ -55772,9 +55622,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "332fbb4b-473c-4455-91e1-03d9adcc16c6",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "332fbb4b-473c-4455-91e1-03d9adcc16c6"
                 },
                 {
                   "name": "Tipo",
@@ -55858,9 +55708,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "3aa64f9d-b9ce-42d9-8198-abdad94c7b59",
                   "type": "number",
-                  "value": 2
+                  "value": 1,
+                  "persistentUuid": "3aa64f9d-b9ce-42d9-8198-abdad94c7b59"
                 },
                 {
                   "name": "Tipo",
@@ -56000,9 +55850,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "2871d748-a9d4-4367-b2f9-3f9eed24684d",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "2871d748-a9d4-4367-b2f9-3f9eed24684d"
                 },
                 {
                   "name": "Tipo",
@@ -56105,9 +55955,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "84c2e14a-e0c0-46d6-a850-88a8dc574d54",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "84c2e14a-e0c0-46d6-a850-88a8dc574d54"
                 },
                 {
                   "name": "Repara",
@@ -56210,9 +56060,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "1e6c8106-b1c8-433c-b85e-23ec08317563",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "1e6c8106-b1c8-433c-b85e-23ec08317563"
                 },
                 {
                   "name": "Tipo",
@@ -56310,9 +56160,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "84ec5b2e-2f92-44fe-b77a-b9fbb3e62d0c",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "84ec5b2e-2f92-44fe-b77a-b9fbb3e62d0c"
                 },
                 {
                   "name": "Tipo",
@@ -56410,9 +56260,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "d4a31d83-2043-4d0d-9ff5-34da9488ac2b",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "d4a31d83-2043-4d0d-9ff5-34da9488ac2b"
                 },
                 {
                   "name": "Tipo",
@@ -56510,9 +56360,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "e1a202e0-2d02-4983-b5a1-12becd631656",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "e1a202e0-2d02-4983-b5a1-12becd631656"
                 },
                 {
                   "name": "Tipo",
@@ -56610,9 +56460,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "f86e10e3-8ff3-4ffd-abdf-b4780130bec1",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "f86e10e3-8ff3-4ffd-abdf-b4780130bec1"
                 },
                 {
                   "name": "Tipo",
@@ -56703,9 +56553,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "90f1477a-ce8c-47ab-8c91-f649f0a8d120",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "90f1477a-ce8c-47ab-8c91-f649f0a8d120"
                 },
                 {
                   "name": "Tipo",
@@ -56816,9 +56666,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "f56370bd-aada-45ed-ba78-8763b0029614",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "f56370bd-aada-45ed-ba78-8763b0029614"
                 },
                 {
                   "folded": true,
@@ -56942,9 +56792,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "4eff94f6-6266-4eec-a941-3762e34777f6",
                   "type": "number",
-                  "value": 3
+                  "value": 4,
+                  "persistentUuid": "4eff94f6-6266-4eec-a941-3762e34777f6"
                 },
                 {
                   "name": "Tipo",
@@ -57054,9 +56904,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "1d1e3323-aab5-4531-a173-f25cf80fcf15",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "1d1e3323-aab5-4531-a173-f25cf80fcf15"
                 },
                 {
                   "name": "Tipo",
@@ -57152,9 +57002,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "fae50f5a-8e49-40a8-bbef-0e6848564dd8",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "fae50f5a-8e49-40a8-bbef-0e6848564dd8"
                 },
                 {
                   "name": "Tipo",
@@ -57238,9 +57088,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "0b7ae340-6bb1-4f2f-b2f7-f740e4059519",
                   "type": "number",
-                  "value": 0
+                  "value": 0,
+                  "persistentUuid": "0b7ae340-6bb1-4f2f-b2f7-f740e4059519"
                 },
                 {
                   "name": "Tipo",
@@ -57324,9 +57174,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "f9f26189-aa1f-4cf0-bdae-0a1e9ab4edc6",
                   "type": "number",
-                  "value": 0
+                  "value": 0,
+                  "persistentUuid": "f9f26189-aa1f-4cf0-bdae-0a1e9ab4edc6"
                 },
                 {
                   "name": "Tipo",
@@ -57410,9 +57260,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "bce09e0a-264a-4746-9e14-7d9fc021320f",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "bce09e0a-264a-4746-9e14-7d9fc021320f"
                 },
                 {
                   "name": "Tipo",
@@ -57496,9 +57346,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "1820d0ad-fed7-4615-91a8-d10cca95f3bc",
                   "type": "number",
-                  "value": 0
+                  "value": 0,
+                  "persistentUuid": "1820d0ad-fed7-4615-91a8-d10cca95f3bc"
                 },
                 {
                   "name": "Tipo",
@@ -57588,9 +57438,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "bfa71e05-fea9-48f3-86ba-7597cba6e5a7",
                   "type": "number",
-                  "value": 2
+                  "value": 3,
+                  "persistentUuid": "bfa71e05-fea9-48f3-86ba-7597cba6e5a7"
                 },
                 {
                   "name": "Tipo",
@@ -57694,9 +57544,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "673ceae7-e60a-4457-84d4-61c224e87bd0",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "673ceae7-e60a-4457-84d4-61c224e87bd0"
                 },
                 {
                   "name": "Tipo",
@@ -57805,9 +57655,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "7af80256-08b5-44e3-a81c-584ac00ad02c",
                   "type": "number",
-                  "value": 2
+                  "value": 3,
+                  "persistentUuid": "7af80256-08b5-44e3-a81c-584ac00ad02c"
                 },
                 {
                   "name": "Repara",
@@ -57922,9 +57772,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "7b37335f-02ab-41dc-b773-91e6ca425e35",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "7b37335f-02ab-41dc-b773-91e6ca425e35"
                 },
                 {
                   "name": "Repara",
@@ -58044,9 +57894,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "9cbf633d-53c8-4b7a-a1bd-9e8ed330be84",
                   "type": "number",
-                  "value": 3
+                  "value": 3,
+                  "persistentUuid": "9cbf633d-53c8-4b7a-a1bd-9e8ed330be84"
                 },
                 {
                   "name": "Tipo",
@@ -58162,9 +58012,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "20da08c5-96c8-44c6-b996-d459122c0823",
                   "type": "number",
-                  "value": 1
+                  "value": 1,
+                  "persistentUuid": "20da08c5-96c8-44c6-b996-d459122c0823"
                 },
                 {
                   "name": "Tipo",
@@ -58281,9 +58131,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "9f6742b4-137c-49b1-aed2-11f4d1b66514",
                   "type": "number",
-                  "value": 2
+                  "value": 3,
+                  "persistentUuid": "9f6742b4-137c-49b1-aed2-11f4d1b66514"
                 },
                 {
                   "folded": true,
@@ -58374,9 +58224,9 @@
                 },
                 {
                   "name": "Rareza",
-                  "persistentUuid": "4e36c47d-b323-4ca9-a0be-ecd77f2b1f72",
                   "type": "number",
-                  "value": 2
+                  "value": 2,
+                  "persistentUuid": "4e36c47d-b323-4ca9-a0be-ecd77f2b1f72"
                 },
                 {
                   "name": "Tipo",
@@ -58908,7 +58758,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 1,
+                  "value": 2,
                   "persistentUuid": "02cbfcb3-5dfa-4f97-98cc-0e2f0c4f98ba"
                 },
                 {
@@ -59012,7 +58862,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 1,
+                  "value": 2,
                   "persistentUuid": "e68ee521-d959-4576-9838-247274cdd86b"
                 },
                 {
@@ -59111,7 +58961,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 2,
+                  "value": 3,
                   "persistentUuid": "68afc704-bbfd-40b8-96fc-5f0b4bf0cb48"
                 },
                 {
@@ -59924,7 +59774,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 3,
+                  "value": 4,
                   "persistentUuid": "633a9efa-3761-4776-806e-736b01d507a8"
                 },
                 {
@@ -60583,7 +60433,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 3,
+                  "value": 5,
                   "persistentUuid": "b9f26b1b-558f-4643-aad9-ce9f3f3dbf85"
                 },
                 {
@@ -60958,7 +60808,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 3,
+                  "value": 4,
                   "persistentUuid": "990717d1-5120-4ee1-b670-5a2144c7826d"
                 },
                 {
@@ -61419,7 +61269,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 3,
+                  "value": 4,
                   "persistentUuid": "6c63bbc3-6c1e-4732-82bb-dde92b6a6fec"
                 },
                 {
@@ -62095,7 +61945,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 2,
+                  "value": 3,
                   "persistentUuid": "582acf03-eada-4284-a27e-93674a23bbc0"
                 },
                 {
@@ -62217,7 +62067,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 1,
+                  "value": 2,
                   "persistentUuid": "dfb2aeac-c8ef-4610-ba62-c337ad870b14"
                 },
                 {
@@ -62455,7 +62305,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 2,
+                  "value": 3,
                   "persistentUuid": "7602acc5-dbf8-4a23-8cef-f81194ddb652"
                 },
                 {
@@ -62588,7 +62438,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 2,
+                  "value": 3,
                   "persistentUuid": "bc002171-407f-49a5-9de5-9e2bcd91bc38"
                 },
                 {
@@ -62841,7 +62691,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 2,
+                  "value": 3,
                   "persistentUuid": "13be914a-31dc-46e5-a72f-3ed565fa7d98"
                 },
                 {
@@ -62968,7 +62818,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 3,
+                  "value": 5,
                   "persistentUuid": "118b2e2b-bf6f-4ef7-bc83-94201b7c4fb4"
                 },
                 {
@@ -63140,7 +62990,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 2,
+                  "value": 4,
                   "persistentUuid": "180ce898-7281-407c-b8bf-63fece56a72a"
                 },
                 {
@@ -63318,7 +63168,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 3,
+                  "value": 4,
                   "persistentUuid": "b6b3cbce-e235-4e5f-8054-add557cb6895"
                 },
                 {
@@ -63438,7 +63288,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 2,
+                  "value": 4,
                   "persistentUuid": "e0c4e112-d3a3-46f6-a903-8c3840dea5e2"
                 },
                 {
@@ -63865,7 +63715,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 2,
+                  "value": 3,
                   "persistentUuid": "46357f7c-0661-42c1-b4f4-95cf2fde636c"
                 },
                 {
@@ -63951,7 +63801,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 2,
+                  "value": 3,
                   "persistentUuid": "10e8c5e4-725e-4b59-950c-c37a2ffca403"
                 },
                 {
@@ -64037,7 +63887,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 2,
+                  "value": 4,
                   "persistentUuid": "b6d93b2e-8a7a-4653-8289-e4fbfd027160"
                 },
                 {
@@ -64209,7 +64059,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 3,
+                  "value": 4,
                   "persistentUuid": "86e78513-4747-4b8f-90c9-232c4abf4fe1"
                 },
                 {
@@ -64295,7 +64145,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 3,
+                  "value": 4,
                   "persistentUuid": "88816f9b-8e54-49ac-91ea-dd27124431a4"
                 },
                 {
@@ -64381,7 +64231,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 3,
+                  "value": 4,
                   "persistentUuid": "e833956a-589b-4db3-b4fd-c879b7943a3d"
                 },
                 {
@@ -64467,7 +64317,7 @@
                 {
                   "name": "Rareza",
                   "type": "number",
-                  "value": 3,
+                  "value": 5,
                   "persistentUuid": "a1399d7a-f04c-4a76-ba47-2fe457f2e3a9"
                 },
                 {
@@ -98083,6 +97933,290 @@
             }
           ],
           "persistentUuid": "6c514a57-4d01-4b7f-b8bc-83d1c0f3cf51"
+        },
+        {
+          "name": "Rarezas",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "0",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Común",
+                  "persistentUuid": "b5c0078d-3c6c-4df4-98a8-f18a184670fb"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "150;154;164",
+                  "persistentUuid": "51ecb15d-bdeb-4903-8983-e5647acb3e8a"
+                },
+                {
+                  "name": "Rayo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "1bf91861-9ead-40aa-acff-37ef4b7cea14"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 7,
+                      "persistentUuid": "18dc1585-3164-4580-81f4-9c73e446792f"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "adb7226b-f5a2-41cf-a01e-cfc86c06b2cd"
+                    }
+                  ],
+                  "persistentUuid": "caff701b-4579-466a-ac14-58cf77de0a0c"
+                }
+              ],
+              "persistentUuid": "a52e94e1-8e3e-4e12-bbe3-42d2475af4bc"
+            },
+            {
+              "name": "1",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Mejorado",
+                  "persistentUuid": "40c16ec1-c14a-4ac7-aec5-b5bfa1539f1a"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "76;206;98",
+                  "persistentUuid": "7aee5fb8-913e-43f1-a3c3-ef7fef187167"
+                },
+                {
+                  "name": "Rayo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 36,
+                      "persistentUuid": "f3998adc-b4bf-479d-984d-0b5d27ead577"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 8,
+                      "persistentUuid": "0e7eb5e2-65fd-48d6-8bfb-e37b266cad54"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "040d6554-8852-4ffd-86bb-34a242b256ae"
+                    }
+                  ],
+                  "persistentUuid": "a9da68a0-77d9-4513-9962-19e9a580fbd0"
+                }
+              ],
+              "persistentUuid": "7de66e72-45cb-44b7-8af7-5854e190cc02"
+            },
+            {
+              "name": "2",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Raro",
+                  "persistentUuid": "85af48e1-f15c-48b5-bb01-3e6ef00b2b5b"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "64;142;255",
+                  "persistentUuid": "b5e53b33-2bf5-44c7-a471-8bee700b91b5"
+                },
+                {
+                  "name": "Rayo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 60,
+                      "persistentUuid": "1832f87c-b9ad-4297-b64d-546a6926a58a"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 10,
+                      "persistentUuid": "1a8ee9ed-bf2b-444c-acc7-03331c9e8e3b"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 60,
+                      "persistentUuid": "99cc7492-3a25-4c7d-97fe-1b52511d17d7"
+                    }
+                  ],
+                  "persistentUuid": "a4124a80-7add-4f09-b55d-a3fc0cea3026"
+                }
+              ],
+              "persistentUuid": "db986972-afd3-4459-ae3e-c8471fbee1b4"
+            },
+            {
+              "name": "3",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Épico",
+                  "persistentUuid": "70ef25eb-9a69-4f89-a8a7-7b1f1ecfe154"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "184;92;255",
+                  "persistentUuid": "db108f7c-3e6d-41ce-ad39-9d558587c26e"
+                },
+                {
+                  "name": "Rayo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 86,
+                      "persistentUuid": "c6b44c85-6c4c-4be3-a22b-562d1ff2c8e8"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 12,
+                      "persistentUuid": "6c4e5446-cb27-4f1b-9843-08854e876009"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 85,
+                      "persistentUuid": "565dc693-8658-46be-8cc1-30293182199d"
+                    }
+                  ],
+                  "persistentUuid": "598ff8f0-ca25-4178-a6c6-b343c7824db9"
+                }
+              ],
+              "persistentUuid": "4de69742-5c74-4f97-9ec9-fab6fb87b4f2"
+            },
+            {
+              "name": "4",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Legendario",
+                  "persistentUuid": "d6cfd769-7f65-48ca-8ae7-4a8586e4042f"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "255;190;40",
+                  "persistentUuid": "ec1be203-096f-4dff-9a86-b743af2ec77d"
+                },
+                {
+                  "name": "Rayo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 116,
+                      "persistentUuid": "6f9007e7-cae5-4933-874d-96df2dce03a0"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 14,
+                      "persistentUuid": "abf6f95d-ff5d-4e62-bd1c-9cd9c8f7f842"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 115,
+                      "persistentUuid": "076e9514-a5b8-4aa8-a807-7cc45c69c777"
+                    }
+                  ],
+                  "persistentUuid": "a8d86e72-af61-4fe2-8892-38db5b76ee55"
+                }
+              ],
+              "persistentUuid": "42e526ed-2c06-4dd3-a762-f29c3e4c8d24"
+            },
+            {
+              "name": "5",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Anómalo",
+                  "persistentUuid": "7c5826ea-d48b-4d89-83cd-3500ead8c3b8"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "255;62;62",
+                  "persistentUuid": "626e79a9-5ee0-4644-acd6-750ed75ef64c"
+                },
+                {
+                  "name": "Rayo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 150,
+                      "persistentUuid": "8f4c20c7-4aa8-442f-ae21-373542497a01"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 17,
+                      "persistentUuid": "8bba65a6-82c4-47b2-af22-62eb30757e9d"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 150,
+                      "persistentUuid": "c7b11d04-4f0f-476d-89ae-f192c1782b83"
+                    }
+                  ],
+                  "persistentUuid": "21145a86-2c37-4733-9f9e-7337ae15846c"
+                }
+              ],
+              "persistentUuid": "20688587-038e-43ca-9e04-bc2284d480e4"
+            }
+          ],
+          "persistentUuid": "87901c47-bf44-4fa2-b6f2-2ea04d117488"
         }
       ]
     },
@@ -123939,10 +124073,6 @@
                 "  // ---------- Dibujo ----------",
                 "  if (!U.dib) { U.dib = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U.dib.setLayer(\"Interfaz\"); U.dib.setZOrder(1000); }",
                 "  const D = U.dib;",
-                "  const raro = cfg.getChild(\"ColorRareza\");",
-                "  const borde = function (def) { return def && raro.hasChild(String(def.Rareza)) ? raro.getChild(String(def.Rareza)).getAsString() : \"20;20;20\"; };",
-                "  const colores = cfg.getChild(\"ColorTipo\");",
-                "  const color = function (def) { return def && colores.hasChild(def.Tipo) ? colores.getChild(def.Tipo).getAsString() : \"70;70;70\"; };",
                 "  const rect = function (x, y, w, h, fill, alpha, borde) {",
                 "    D.setFillColor(fill); D.setFillOpacity(alpha);",
                 "    D.setOutlineSize(borde ? 1 : 0); D.setOutlineColor(borde || \"0;0;0\");",
@@ -123966,9 +124096,10 @@
                 "        if (act) { rect(r.x + 4, r.y + r.h - 9, r.w - 8, 5, \"16;16;20\", 255, null); rect(r.x + 4, r.y + r.h - 9, (r.w - 8) * f, 5, \"255;221;0\", 255, null); }",
                 "        return;",
                 "      }",
-                "      const du = L.dur(r.e); // barra de durabilidad abajo; borde rojo si esta inutilizado (fase 62)",
-                "      rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, color(L.def(r.e.ItemId)), 190, itemBajo && !U.drag && r.e.uid === itemBajo.e.uid ? \"255;255;255\" : du && du.dur <= 0 ? du.color : borde(L.def(r.e.ItemId)));",
-                "      if (du) { rect(r.x + 3, r.y + r.h - 6, r.w - 6, 3, \"20;20;20\", 255, null); if (du.dur > 0) rect(r.x + 3, r.y + r.h - 6, (r.w - 6) * du.frac, 3, du.color, 255, null); }",
+                "      const du = L.dur(r.e), roto = du && du.dur <= 0; // barra de durabilidad abajo; inutilizado = casilla apagada y barra entera de su color (el borde rojo es una calidad)",
+                "      L.casilla(D, r.x, r.y, r.w, r.h, r.e.ItemId, itemBajo && !U.drag && r.e.uid === itemBajo.e.uid ? \"255;255;255\" : null);",
+                "      if (roto) rect(r.x + 3, r.y + 6, r.w - 6, r.h - 9, \"0;0;0\", 150, null);",
+                "      if (du) { rect(r.x + 3, r.y + r.h - 6, r.w - 6, 3, \"20;20;20\", 255, null); rect(r.x + 3, r.y + r.h - 6, (r.w - 6) * (roto ? 1 : du.frac), 3, du.color, 255, null); }",
                 "    });",
                 "  });",
                 "  U.pestT.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.catT ? \"70;120;190\" : \"50;50;60\", 255, \"90;90;100\"); });",
@@ -123991,7 +124122,7 @@
                 "  }",
                 "  if (U.drag) {",
                 "    if (dest) rect(dest.x, dest.y, dest.w, dest.h, dest.ok ? \"60;170;80\" : \"180;60;60\", 110, null);",
-                "    rect(mx - U.drag.dx, my - U.drag.dy, U.drag.w, U.drag.h, color(L.def(U.drag.e.ItemId)), 150, \"255;255;255\");",
+                "    L.casilla(D, mx - U.drag.dx, my - U.drag.dy, U.drag.w, U.drag.h, U.drag.e.ItemId, \"255;255;255\");",
                 "  }",
                 "",
                 "  // Iconos y textos: se reconstruyen solo cuando algo cambia",
@@ -124096,6 +124227,7 @@
                 "    if (enExp) texto(rep(tx(\"Botin\"), BT.Objetos, BT.Valor) + (BT.SinValor ? tx(\"BotinSinValor\").replace(\"{k}\", BT.SinValor) : \"\"), ox + 40, oy + 20, 16);",
                 "    if (U.ctx) U.ctx.ops.forEach(function (o) { texto(tx(o.k), o.x + 10, o.y + 5, 14).setZOrder(1011); });",
                 "    U.tip = texto(\"\", 0, 0, 13, UIc.getChild(\"Texto\").getChild(\"AnchoTip\").getAsNumber()); U.tip.setZOrder(1010); // alto adaptable, ancho fijo",
+                "    U.tipN = texto(\"\", 0, 0, 13); U.tipN.setZOrder(1010); // nombre y calidad, con el color de su calidad",
                 "    U.dragObjs = [];",
                 "    if (U.drag) {",
                 "      const base = { x: mx - U.drag.dx, y: my - U.drag.dy };",
@@ -124139,7 +124271,7 @@
                 "  // Ficha del objeto bajo el raton (o la fija por Inspeccionar)",
                 "  if (U.tip) {",
                 "    const fj = U.fijo && !U.drag ? localiza(U.fijo) : null, e = !U.drag && !U.ctx && itemBajo ? itemBajo.e : (fj ? fj.r.e : null);",
-                "    U.tip.hide(!e);",
+                "    U.tip.hide(!e); U.tipN.hide(!e);",
                 "    if (e) {",
                 "      const def = L.def(e.ItemId);",
                 "      const pv = CO ? (e.Tienda ? tc(\"Precio\") + \" \" + CO.costeTexto(e.Tienda) : (CO.precioVenta(U.tienda, e) > 0 ? tc(\"TePaga\") + \" \" + CO.precioVenta(U.tienda, e) + \" \" + moneda : tc(CO.noVende(e)))) : \"\";",
@@ -124147,18 +124279,20 @@
                 "    const cm = RO ? RO.comparar(e, raiz) : null, modTxt = RO && !cm ? RO.resumen(def).join(\"  \") : \"\"; // con comparacion, los stats van en su tabla",
                 "      const du = L.dur(e), durTxt = du ? \"\\n\" + tx(\"Durabilidad\").replace(\"{dur}\", Math.ceil(du.dur)).replace(\"{max}\", du.max).replace(\"{pct}\", Math.round(du.frac * 100)).replace(\"{estado}\", g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\").getChild(\"EstadoDur\").getChild(du.estado).getAsString()) : \"\";",
                 "      const stTxt = st && !cm ? \"\\n\" + tx(\"StatsArma\").replace(/\\{(\\w+)\\}/g, function (_, k) { return typeof st[k] === \"number\" ? String(Math.round(st[k] * 100) / 100) : \"-\"; }) : \"\";",
-                "      U.tip.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + (def.Descripcion || \"\") + (modTxt ? \"\\n\" + modTxt : \"\") + durTxt + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Peso\") + \" \" + (Math.round(L.pesoDe(e) * 100) / 100) + \" kg   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (L.esKit(e) ? \"\\n\" + tx(\"DelKit\") : L.comprado(e) && !CO ? \"\\n\" + tx(\"Comprado\") : pv ? \"\\n\" + pv : \"\"));",
-                "      const cw = cm ? CM.Ancho : 0, ch = cm ? 122 + cm.filas.length * CM.Fila : 0, an = Math.max(U.tip.getWidth(), cw), al = U.tip.getHeight() + (cm ? 12 + ch : 0);",
+                "      const ra = L.rareza(e.ItemId); U.tipN.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + ra.Nombre); U.tipN.setColor(ra.Color);",
+                "      U.tip.setText(\"\\n\\n\" + (def.Descripcion || \"\") + (modTxt ? \"\\n\" + modTxt : \"\") + durTxt + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Peso\") + \" \" + (Math.round(L.pesoDe(e) * 100) / 100) + \" kg   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (L.esKit(e) ? \"\\n\" + tx(\"DelKit\") : L.comprado(e) && !CO ? \"\\n\" + tx(\"Comprado\") : pv ? \"\\n\" + pv : \"\"));",
+                "      const cw = cm ? CM.Ancho : 0, ch = cm ? 122 + cm.filas.length * CM.Fila : 0, an = Math.max(U.tip.getWidth(), U.tipN.getWidth(), cw), al = U.tip.getHeight() + (cm ? 12 + ch : 0);",
                 "      U.tip.setPosition(Math.max(ox + 8, Math.min(mx + 18, ox + W - an - 12)), Math.max(oy + 8, Math.min(my + 18, oy + H - al - 12)));",
+                "      U.tipN.setPosition(U.tip.getX(), U.tip.getY());",
                 "      comparacion(cm, e, U.tip.getX() - 6, U.tip.getY() + U.tip.getHeight() + 12);",
                 "      if (!U.dibTip) { U.dibTip = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U.dibTip.setLayer(\"Interfaz\"); U.dibTip.setZOrder(1009); }",
                 "      const T = U.dibTip; // segundo lienzo por encima de los iconos, solo para el fondo de la ficha",
-                "      T.setFillColor(\"8;8;10\"); T.setFillOpacity(250); T.setOutlineSize(1); T.setOutlineColor(borde(def));",
+                "      T.setFillColor(\"8;8;10\"); T.setFillOpacity(250); T.setOutlineSize(2); T.setOutlineColor(L.rareza(e.ItemId).Color);",
                 "      T.drawRectangle(U.tip.getX() - 6, U.tip.getY() - 4, U.tip.getX() - 6 + an + (cm ? 0 : 12), U.tip.getY() + U.tip.getHeight() + 4);",
                 "      if (cm) {",
                 "        const x = U.tip.getX() - 6, y = U.tip.getY() + U.tip.getHeight() + 12, caja = function (x0, y0, w, h, f, b) { T.setFillColor(f); T.setOutlineColor(b || f); T.setOutlineSize(b ? 1 : 0); T.drawRectangle(x0, y0, x0 + w, y0 + h); };",
                 "        caja(x, y, cw, ch, \"8;8;10\", CM.Igual);",
-                "        [cm.con, e].forEach(function (q, i) { caja(x + 8 + i * cw / 2, y + 22, cw / 2 - 16, 56, color(L.def(q.ItemId)), borde(L.def(q.ItemId))); });",
+                "        [cm.con, e].forEach(function (q, i) { L.casilla(T, x + 8 + i * cw / 2, y + 22, cw / 2 - 16, 56, q.ItemId); });",
                 "        cm.filas.forEach(function (f, i) { if (i % 2 === 0) caja(x + 4, y + 114 + i * CM.Fila, cw - 8, CM.Fila, \"30;30;36\", null); });",
                 "      }",
                 "    } else comparacion(null);",
@@ -124971,11 +125105,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 33) return;",
+                "  if (game.lsInv && game.lsInv.version === 34) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 33,",
+                "    version: 34,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -124983,6 +125117,16 @@
                 "    },",
                 "    // La ficha de un objeto (DatosGame.Items.<Id>) o null. Compartida: solo lectura (lsDatos)",
                 "    def: function (itemId) { return itemId ? game.lsDatos.leer(\"Items.\" + itemId) : null; },",
+                "    // Calidad de un objeto (fase 158, ADR-093): DatosGame.Rarezas.<n> {Nombre, Color \"r;g;b\", Rayo}. Unica fuente del color en inventario, suelo, avisos y resultados.",
+                "    rareza: function (itemId) { return game.lsDatos.leer(\"Rarezas\")[(L.def(itemId) || {}).Rareza || 0]; },",
+                "    // Casilla de un objeto en el dibujo D: fondo, borde y banda de su calidad; de Legendario en adelante, late. borde = otro color (elegido)",
+                "    casilla: function (D, x, y, w, h, itemId, borde) {",
+                "      const n = (L.def(itemId) || {}).Rareza || 0, c = L.rareza(itemId).Color;",
+                "      D.setOutlineSize(0); D.setFillColor(\"20;20;26\"); D.setFillOpacity(255); D.drawRectangle(x + 1, y + 1, x + w - 1, y + h - 1); // tapa las lineas de la cuadricula",
+                "      D.setFillColor(c); D.setFillOpacity(50 + n * 8); D.setOutlineSize(2); D.setOutlineColor(borde || c); D.drawRectangle(x + 2, y + 2, x + w - 2, y + h - 2);",
+                "      D.setOutlineSize(0); D.setFillOpacity(230); D.drawRectangle(x + 3, y + 3, x + w - 3, y + 6);",
+                "      if (n >= 4) { D.setFillOpacity(30 + 30 * Math.sin(performance.now() / 350)); D.drawRectangle(x + 3, y + 6, x + w - 3, y + h - 3); }",
+                "    },",
                 "    nombre: function (itemId) { const d = L.def(itemId); return d ? d.Nombre : itemId; },",
                 "    tam: function (itemId) { const d = L.def(itemId); return { w: Math.max(1, d && d.Ancho | 0), h: Math.max(1, d && d.Alto | 0) }; },",
                 "    grid: function (tipo) {",
@@ -126135,12 +126279,12 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// Rayo del botin (Sis_Contenedores, fase 148, ADR-086): un haz con el color de la mejor calidad sobre cada objeto del suelo y cada cuerpo que lleve algo.",
-                "//   DatosGame.Config.Rayo { Distancia px, Rareza: { <n>: { Alto px, Ancho px, Luz (radio; 0 = no ilumina) } } }. Rareza con Alto 0 = sin haz. El color es Config.Inventario.ColorRareza, el mismo del inventario.",
+                "//   DatosGame.Config.Rayo { Distancia px } y DatosGame.Rarezas.<n> { Color (el mismo del inventario), Rayo { Alto px (0 = solo el charco de luz), Ancho px, Luz (radio; 0 = no ilumina) } }.",
                 "// Solo lo que tienes a la vista: un muro o una puerta cerrada lo tapan. El de un cuerpo cambia segun le quitas cosas y se apaga al vaciarlo (su botin se tira al morir, Sis_Enemigos).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), L = game.lsInv, pl = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!L || !pl || !runtimeScene.lsExpedicion || !game.lsMapa) return;",
-                "  const cfg = game.lsDatos.leer(\"Config.Rayo\"), COL = game.lsDatos.leer(\"Config.Inventario.ColorRareza\"), dt = Math.min(0.1, runtimeScene.getTimeManager().getElapsedTime() / 1000);",
+                "  const cfg = game.lsDatos.leer(\"Config.Rayo\"), RAR = game.lsDatos.leer(\"Rarezas\"), dt = Math.min(0.1, runtimeScene.getTimeManager().getElapsedTime() / 1000);",
                 "  const S = runtimeScene.lsRayos || (runtimeScene.lsRayos = { l: [], cuando: 0, t: 0, dib: null });",
                 "  S.t += dt; S.cuando -= dt;",
                 "  if (S.cuando <= 0) { // que hay cerca, de que calidad y si se ve: 5 veces por segundo",
@@ -126153,7 +126297,7 @@
                 "      let r = -1;",
                 "      if (n === \"Cuerpo\") { const id = v.get(\"Id\").getAsString(), c = cajas.hasChild(id) ? cajas.getChild(id).toJSObject() : {}, q = c.Equipo || {}; r = Math.max.apply(null, [-1].concat((c.Contenido || []).map(rar), Object.keys(q).map(function (h) { return rar(q[h]); }))); }",
                 "      else r = rar({ ItemId: v.get(\"ItemId\").getAsString() });",
-                "      const R = cfg.Rareza[r], k = Math.max(0, d - 24) / (d || 1); if (!R || !(R.Alto > 0) || (E && !E.despejado(runtimeScene, px, py, px + (x - px) * k, py + (y - py) * k, 16))) return;",
+                "      const R = (RAR[r] || {}).Rayo, k = Math.max(0, d - 24) / (d || 1); if (!R || !(R.Ancho > 0) || (E && !E.despejado(runtimeScene, px, py, px + (x - px) * k, py + (y - py) * k, 16))) return;",
                 "      let q = S.l.find(function (z) { return z.o === o; }); if (!q) S.l.push(q = { o: o, k: 0, luz: null });",
                 "      if (q.luz && q.r !== r) { q.luz.deleteFromScene(); q.luz = null; }",
                 "      q.si = true; q.r = r; q.R = R;",
@@ -126164,10 +126308,10 @@
                 "  S.l = S.l.filter(function (q) {",
                 "    const vivo = runtimeScene.getObjects(q.o.getName()).indexOf(q.o) >= 0; q.k += ((vivo && q.si ? 1 : 0) - q.k) * Math.min(1, dt * 8);",
                 "    if (!vivo || (!q.si && q.k < 0.02)) { if (q.luz) q.luz.deleteFromScene(); return false; }",
-                "    const x = q.o.getCenterXInScene(), y = q.o.getCenterYInScene(), c = COL[q.r], claro = c.split(\";\").map(function (n) { return Math.round(+n + (255 - n) * 0.6); }).join(\";\"), pulso = 0.85 + 0.15 * Math.sin(S.t * 3 + x), N = 8, h = q.R.Alto * q.k;",
+                "    const x = q.o.getCenterXInScene(), y = q.o.getCenterYInScene(), c = RAR[q.r].Color, claro = c.split(\";\").map(function (n) { return Math.round(+n + (255 - n) * 0.6); }).join(\";\"), pulso = 0.85 + 0.15 * Math.sin(S.t * 3 + x), N = 8, h = q.R.Alto * q.k;",
                 "    if (q.R.Luz > 0) { if (!q.luz && game.lsNivel) q.luz = game.lsNivel.luz(runtimeScene, x, y, { Radio: q.R.Luz, Color: c }); if (q.luz) q.luz.setPosition(x, y); }",
                 "    D.setFillColor(c); D.setFillOpacity(70 * q.k * pulso); D.drawCircle(x, y, q.R.Ancho); // charco de luz en el suelo",
-                "    for (let i = 0; i < N; i++) { // el haz se afina y se apaga hacia arriba; dentro, un nucleo casi blanco",
+                "    for (let i = 0; i < N && h > 0; i++) { // el haz se afina y se apaga hacia arriba; dentro, un nucleo casi blanco",
                 "      const f = 1 - i / N, y1 = y - h * i / N, y0 = y1 - h / N;",
                 "      [[c, q.R.Ancho * (0.4 + 0.6 * f), 130], [claro, q.R.Ancho * 0.35 * f, 200]].forEach(function (z) { D.setFillColor(z[0]); D.setFillOpacity(z[2] * f * q.k * pulso); D.drawRectangle(x - z[1] / 2, y0, x + z[1] / 2, y1); });",
                 "    }",
@@ -126373,7 +126517,8 @@
                 "    { obj: \"ItemRecolectable\", tipo: \"Recoger\", clase: \"Suelo\", rango: P.rango(\"Recoger\"), info: function (o) {",
                 "      if (!libre(o)) return null;",
                 "      const ov = o.getVariables(), cant = Math.max(1, ov.get(\"Cantidad\").getAsNumber());",
-                "      return { nombre: L.nombre(ov.get(\"ItemId\").getAsString()) + (cant > 1 ? \" x\" + cant : \"\"), vacio: false, accion: tx(\"Recoger\"), usar: function () { empezar(o); } };",
+                "      const id = ov.get(\"ItemId\").getAsString(), color = \"#\" + L.rareza(id).Color.split(\";\").map(function (n) { return (+n).toString(16).padStart(2, \"0\"); }).join(\"\");",
+                "      return { nombre: \"[color=\" + color + \"]\" + L.nombre(id) + (cant > 1 ? \" x\" + cant : \"\") + \"[/color]\", vacio: false, accion: tx(\"Recoger\"), usar: function () { empezar(o); } };",
                 "    } }",
                 "  ];",
                 "  const OTRAS = runtimeScene.lsFuentes || {}; Object.keys(OTRAS).forEach(function (k) { FUENTES.push(Object.assign({ clase: \"\", rango: P.rango(OTRAS[k].tipo) }, OTRAS[k])); });",
@@ -131401,9 +131546,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 16) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 17) {",
                 "    const C = game.lsComercio = {",
-                "      version: 16,",
+                "      version: 17,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -131503,7 +131648,7 @@
                 "          const mat = Object.keys(pago.Coste).map(function (k) { return L.nombre(k) + \" \" + C.materiales(k) + \"/\" + pago.Coste[k]; });",
                 "          if (pago.Precio) mat.push(moneda + \" \" + C.creditos().getAsNumber() + \"/\" + pago.Precio);",
                 "          const ok = !bloq && C.puedePagar(pago);",
-                "          return { id: rid, icono: d.Icono, titulo: nombre, lineas: [bloq ? t(\"Requiere\") + \" \" + (r.Requiere || []).map(PG.nombre).join(\", \") : mat.join(\"   \"), d.Descripcion || \"\"],",
+                "          return { id: rid, icono: d.Icono, color: L.rareza(r.Resultado).Color, titulo: nombre, lineas: [bloq ? t(\"Requiere\") + \" \" + (r.Requiere || []).map(PG.nombre).join(\", \") : mat.join(\"   \"), d.Descripcion || \"\"],",
                 "            boton: bloq ? t(\"Bloqueada\") : ok ? t(\"Fabricar\") : t(\"Falta\"), ok: ok,",
                 "            hacer: function () { const k = C.fabricar(rid); return (T.hasChild(k) ? t(k) : k).replace(\"{nombre}\", nombre); } };",
                 "        });",
@@ -133260,7 +133405,7 @@
                 "          const o = scene.createObject(\"UI_Inv_Icono\"); o.setLayer(\"Interfaz\"); o.setZOrder(2001); o.setAnimationName(d.Icono); o.setScale(Math.min((lado - 10) / o.getWidth(), (lado - 10) / o.getHeight()));",
                 "          o.setPosition(x + (lado - o.getWidth()) / 2, y + (lado - o.getHeight()) / 2); if (op) o.setOpacity(op); o.hide(true); S.objs.push({ o: o, en: en }); return o;",
                 "        };",
-                "        const raro = game.lsDatos.leer(\"Config.Inventario.ColorRareza\"), colorDe = function (id) { return raro[String((L.def(id) || {}).Rareza)] || \"110;110;110\"; }, gris = \"165;165;178\", m = moneda();",
+                "        const colorDe = function (id) { return L.rareza(id).Color; }, gris = \"165;165;178\", m = moneda();",
                 "        texto(t[r.Tipo] || r.Tipo, S.x, oy + 36, 36, { color: S.color });",
                 "        texto(F.historia(r), S.x, oy + 88, 15, { en: c.Entrada / 2, ancho: W - 128 });",
                 "        // Izquierda: lo ganado o perdido, sus partes y lo mejor",
