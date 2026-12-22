@@ -42,12 +42,12 @@ function mkScene(layout){
   const svars = container(L.variables);
   const objs = {};
   const tm = { scale:1, t:1000, setTimeScale(s){this.scale=s}, getTimeScale(){return this.scale}, getTimeFromStart(){return this.t}, getElapsedTime(){return 16*this.scale} };
-  const cam = { z:2.5, getCameraZoom(){return this.z}, setCameraZoom(z){this.z=z}, getCameraX(){return 640}, getCameraY(){return 360}, getCameraWidth(){return 1280}, getCameraHeight(){return 720}, isVisible(){return true}, convertCoords(x,y,c,r){r[0]=x;r[1]=y;return r} };
+  const mkCam = z => ({ z, x:640, y:360, ver:true, getCameraZoom(){return this.z}, setCameraZoom(z){this.z=z}, getCameraX(){return this.x}, getCameraY(){return this.y}, setCameraX(v){this.x=v}, setCameraY(v){this.y=v}, show(b){this.ver=b}, getCameraWidth(){return 1280}, getCameraHeight(){return 720}, isVisible(){return this.ver}, convertCoords(x,y,c,r){r[0]=x;r[1]=y;return r} }), cam = mkCam(2.5), capas = { '': cam };
   const inputM = { cx:0, cy:0, down:false, getCursorX(){return this.cx}, getCursorY(){return this.cy}, isMouseButtonPressed(b){return b===0?this.down:!!this.right}, toques:{}, getAllTouchIdentifiers(){return Object.keys(this.toques).map(Number)}, hasTouchEnded(){return false}, getTouchX(i){return this.toques[i][0]}, getTouchY(i){return this.toques[i][1]}, wheel:0, getMouseWheelDelta(){return this.wheel} };
   const game = { getVariables:()=>globals, getInputManager:()=>inputM, getGameResolutionWidth:()=>1280, getGameResolutionHeight:()=>720 };
   const sc = { game, svars, objs, tm, cam, inputM,
-    getGame:()=>game, hasLayer:()=>true, getVariables:()=>svars, getName:()=>layout, getTimeManager:()=>tm, getLayer:()=>cam,
-    getObjects:n=>objs[n]||(objs[n]=[]), /* LISTA VIVA como el motor: deleteFromScene la modifica al momento (RuntimeInstanceContainer.markObjectForDeletion) */ getAllLayerNames:r=>{r.push('','Interfaz','Pausa')},
+    getGame:()=>game, hasLayer:n=>L.layers.some(l=>l.name===n), getVariables:()=>svars, getName:()=>layout, getTimeManager:()=>tm, getLayer:n=>capas[n]||(capas[n]=mkCam(1)),
+    getObjects:n=>objs[n]||(objs[n]=[]), /* LISTA VIVA como el motor: deleteFromScene la modifica al momento (RuntimeInstanceContainer.markObjectForDeletion) */ getAllLayerNames:r=>{r.push(...L.layers.map(l=>l.name))},
     createObject:n=>{ const o=new Obj(n); o.sc=sc; (objs[n]=objs[n]||[]).push(o); return o; } };
   const TI=toJS(proj.variables.find(v=>v.name==='DatosGame')).Interaccion.Tipos;
   sc.lsInteraccion = { props:[], best:null, proponer(t,d,s){this.props.push(t+':'+s); const pr=TI[t].Prioridad; if(!this.best||pr>this.best.pr||(pr===this.best.pr&&d<this.best.d)) this.best={t,pr,d}; }, rango(t){return TI[t]&&TI[t].Rango||50} };
@@ -64,7 +64,8 @@ const run=(code,sc)=>new Function('runtimeScene',code)(sc);
 function codeHas(t){ let r=null; const all=[...proj.layouts.map(l=>l.events),...proj.externalEvents.map(e=>e.events)];
   (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode.join('\n').includes(t))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...all)); assert(r,t); return r; }
 const mkMapa=n=>{ const sc=mkScene(n); run(codeHas('[MAPA-INICIO]'),sc); return sc; };
-const LIB=codeOf('Sis_Objetos',0), UI=codeOf('Sis_Inventario',0), EXP=[0,1,2].map(i=>codeOf('Sis_Expedicion',i)).join('\n'), CONT=codeOf('Sis_Contenedores',0);
+const CAM=[0,1,2].map(i=>codeOf('Sis_Camara',i)).join(';\n'), CINE=[0,1].map(i=>codeOf('Sis_Cinematicas',i)).join(';\n');
+const LIB=codeOf('Sis_Objetos',0), UI=codeOf('Sis_Inventario',0)+';\n'+CAM, EXP=[0,1,2].map(i=>codeOf('Sis_Expedicion',i)).join('\n'), CONT=codeOf('Sis_Contenedores',0);
 const G=n=>globals.get(n);
 const inp=(k,v)=>G('Input').getChild(k).setNumber(v);
 function frame(sc, ...codes){ for(const c of codes) run(c,sc); const I=sc.lsInteraccion; G('Interaccion').getChild('Tipo').setString(I.best?I.best.t:''); I.best=null; inp('Inventario',0); inp('Atras',0); inp('Interactuar',0); }
@@ -657,6 +658,38 @@ assert(!big.dead,'no cabe: sigue en el suelo');
 // Entrada desde el selector (fase 114): punto al azar en el primer mapa de una expedicion nueva; sin puntos, donde esta el Player
 { const X0=G('Expedicion').toJSObject(), P0=G('Perfil').toJSObject(), mr=Math.random, entra=(r,puntos)=>{ G('Expedicion').getChild('Estado').setString('Terminada'); const sc=mkMapa('Mapa_Mina'); puntos.forEach(([x,y,a])=>{ const o=sc.createObject('PuntoAparicion'); o.setPosition(x,y); o.ang=a; }); Math.random=()=>r; frame(sc,LIB,EXP); Math.random=mr; const p=sc.getObjects('Player')[0]; return [p.x,p.y,sc.lsEntrada.angulo]; };
   const l=[[100,200,90],[700,800,180]]; assert.deepEqual([entra(0,l),entra(0.99,l),entra(0,[])],[[100,200,90],[700,800,180],[500,400,null]]); G('Expedicion').fromJSObject(X0); G('Perfil').fromJSObject(P0); run(codeHas('[MAPA-INICIO]'),map); }
+// ---------- Camara y cinematicas (fase 115): seguir, limites, focos, capas; entrada al mapa andando, saltar y zonas ----------
+{ const X0=G('Expedicion').toJSObject(), P0=G('Perfil').toJSObject(), I0=G('Input').toJSObject(), CC=G('DatosGame').getChild('Config').getChild('Camara'), C0=CC.toJSObject(), DC=G('DatosGame').getChild('Cinematicas'), D0=DC.toJSObject(), TV=G('Temporal').getChild('Cinematica');
+  const cerca=(a,b,m)=>assert(Math.abs(a-b)<1,m+': '+a+' / '+b), pasos=(sc,n,...c)=>{ for(let i=0;i<n;i++) run(c.join(';\n'),sc); };
+  const nueva=()=>{ G('Expedicion').getChild('Estado').setString('Terminada'); G('Input').getChild('ApuntarX').setNumber(0); G('Input').getChild('ApuntarY').setNumber(0); const sc=mkMapa('Mapa_Mina'); return sc; };
+  // seguir: suave al andar, de golpe si lo recolocan; adelanto con tope; limites del mapa
+  CC.getChild('Adelanto').setNumber(0); let sc=mkMapa('Mapa_Mina'), pl=sc.getObjects('Player')[0]; pasos(sc,1,CAM); assert.deepEqual([sc.cam.x,sc.cam.y,sc.cam.z],[500,400,2.5]);
+  pl.x=540; pasos(sc,1,CAM); assert(sc.cam.x>500&&sc.cam.x<540,'se acerca suave'); pasos(sc,60,CAM); cerca(sc.cam.x,540,'llega');
+  pl.x=1500; pasos(sc,1,CAM); assert.equal(sc.cam.x,1500,'recolocado: corte');
+  const su=sc.createObject('Suelos'); su.x=su.y=0; su.getWidth=()=>1600; su.getHeight=()=>192; pasos(sc,90,CAM); cerca(sc.cam.x,1600-256,'borde derecho'); assert.equal(sc.cam.y,400,'eje que no llena la pantalla: libre');
+  CC.fromJSObject({...C0,Adelanto:0.5,AdelantoMax:40,Capas:{Interfaz:{Sigue:0.5,Zoom:0}}}); sc=mkMapa('Mapa_Mina'); pl=sc.getObjects('Player')[0]; G('Input').getChild('ApuntarX').setNumber(5000); G('Input').getChild('ApuntarY').setNumber(400); pasos(sc,90,CAM); cerca(sc.cam.x,540,'adelanto con tope');
+  cerca(sc.getLayer('Interfaz').x,640+(540-640)*0.5,'capa que acompana a medias'); assert.equal(sc.getLayer('Interfaz').z,1);
+  // focos: manda el ultimo, ida y vuelta con mezcla, muerte
+  const LC=sc.getGame().lsCamara, a={X:900,Y:900,ZoomX:2,Duracion:0.2}, b={Zoom:4,Duracion:0}; LC.foco(sc,'a',a); pasos(sc,3,CAM); assert(sc.cam.x>540&&sc.cam.x<900,'de camino'); pasos(sc,20,CAM); assert.deepEqual([sc.cam.x,sc.cam.y,sc.cam.z],[900,900,5]);
+  LC.foco(sc,'b',b); pasos(sc,1,CAM); assert.deepEqual([sc.cam.x,sc.cam.z],[500,4],'corte al jugador'); LC.foco(sc,'b',null); pasos(sc,1,CAM); LC.foco(sc,'a',null); pasos(sc,30,CAM); assert.equal(sc.cam.z,2.5,'vuelve');
+  sc.svars.get('EstadosGame').getChild('Muerte').setNumber(1); pasos(sc,70,CAM); assert.equal(sc.cam.z,10,'zoom de muerte'); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(0); pasos(sc,70,CAM); assert.equal(sc.cam.z,2.5,'revivir lo quita'); CC.fromJSObject(C0);
+  // entrada al mapa: anda hacia dentro sin control ni dano, HUD fuera, y lo devuelve todo
+  const ENT=codeMarked('// Cinematica en curso'), anda=sc=>{ const p=sc.getObjects('Player')[0], v=n=>G('Input').getChild(n).getAsNumber(); p.x+=(v('Derecha')-v('Izquierda'))*3; p.y+=(v('Abajo')-v('Arriba'))*3; }, fr=sc=>{ run(ENT,sc); anda(sc); run(CAM+';\n'+CINE,sc); };
+  const entra=(tr,punto)=>{ const s=nueva(); if(punto!==false){ const o=s.createObject('PuntoAparicion'); o.setPosition(300,300); o.ang=90; } frame(s,LIB,EXP); if(tr){ s.lsTransicion=true; s.tm.scale=0; } run(CAM+';\n'+CINE,s); return s; };
+  sc=entra(true); pl=sc.getObjects('Player')[0]; for(let i=0;i<50;i++) fr(sc); assert.equal(pl.y,300,'espera a la transicion'); assert.equal(sc.cam.z,3.75,'plano de entrada'); assert(!sc.getLayer('Interfaz').ver&&TV.getChild('Activa').getAsNumber()===1,'HUD fuera');
+  sc.lsTransicion=false; sc.tm.scale=1; pl.vars.get('Dano').getChild('Pendiente').setNumber(9); inp('Disparo',1); inp('Izquierda',1); fr(sc); inp('Izquierda',1); fr(sc); assert.equal(pl.x,300,'sin control'); assert.equal(G('Input').getChild('Disparo').getAsNumber(),0); assert.equal(pl.vars.get('Dano').getChild('Pendiente').getAsNumber(),0,'sin dano');
+  for(let i=0;i<60;i++) fr(sc); assert(Math.abs(pl.y-388)<8,'anda hasta su sitio: '+pl.y); assert(sc.getObjects('UI_Cine_Texto').some(o=>o.text==='Mina'&&!o.hidden),'nombre del mapa'); assert(sc.getObjects('UI_Cine_Barras')[0].rects>0);
+  for(let i=0;i<100;i++) fr(sc); assert(!sc.lsCineE&&sc.getLayer('Interfaz').ver&&TV.getChild('Activa').getAsNumber()===0&&sc.cam.z===2.5,'devuelve HUD, control y camara'); assert(sc.getObjects('UI_Cine_Barras')[0].hidden&&sc.getObjects('UI_Cine_Texto').every(o=>o.hidden));
+  const y1=pl.y; inp('Abajo',1); fr(sc); assert.equal(pl.y,y1+3,'control devuelto'); inp('Abajo',0);
+  // saltar con F; sin punto de aparicion no anda; por portal no hay cinematica
+  sc=entra(false); inp('Interactuar',1); fr(sc); assert(!sc.lsCineE,'saltada'); assert.equal(G('Input').getChild('Interactuar').getAsNumber(),0,'la tecla no hace otra cosa');
+  sc=entra(false,false); pl=sc.getObjects('Player')[0]; for(let i=0;i<30;i++) fr(sc); assert.deepEqual([pl.x,pl.y],[500,400]); sc=mkMapa('Mapa_Mina'); frame(sc,LIB); run(CAM+';\n'+CINE,sc); assert(!sc.lsCineE,'por portal no');
+  // a peticion (eventos y zonas), una vez por expedicion, y se corta si el jugador cae
+  DC.fromJSObject({Z:{Bloquea:0,Saltable:0,UnaVez:1,Barras:0,Oculta:[],Pasos:[{Tipo:'Sonido',Nombre:'Recarga'},{Tipo:'Camara',Objeto:'Portal',Id:'P2',Duracion:0},{Tipo:'Espera',Duracion:9}]}}); sc.lsExpedicion=true;
+  [['P1',50],['P2',800]].forEach(([id,x])=>{ const o=sc.createObject('Portal'); o.getVariables().get('Id').setString(id); o.setPosition(x,700); }); const z=sc.createObject('ZonaTrigger'); z.setPosition(480,380); z.getVariables().get('Cinematica').setString('Z');
+  sc.getGame().lsEnemigos=map.getGame().lsEnemigos; run(codeMarked('// Spawn por zona'),sc); assert.equal(TV.getChild('Pedir').getAsString(),'Z','la zona la pide'); pasos(sc,2,CAM,CINE); assert.deepEqual([sc.cam.x,sc.cam.y],[800,700],'mira el portal pedido');
+  sc.svars.get('EstadosGame').getChild('Muerte').setNumber(1); pasos(sc,1,CINE); assert(!sc.lsCineE,'cortada al caer'); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(0); assert.equal(sc.getGame().lsCine.jugar(sc,'Z'),false,'una por expedicion');
+  DC.fromJSObject(D0); G('Expedicion').fromJSObject(X0); G('Perfil').fromJSObject(P0); G('Input').fromJSObject(I0); run(codeHas('[MAPA-INICIO]'),map); }
 // ---------- Bloque A (fase 70, ADR-037): busqueda objeto a objeto en un panel de saqueo que no pausa el mundo ----------
 { const LI=map.getGame().lsInv, pl=map.getObjects('Player')[0], pv=pl.getVariables(), est=map.svars.get('EstadosGame'), Cc=G('DatosGame').getChild('Config'), C=Cc.getChild('Inventario').getChild('Celda').getAsNumber();
   const BQ=G('DatosGame').getChild('Contenedores').getChild('Caja').getChild('Busqueda'), bq0=BQ.getAsNumber(); BQ.setNumber(0); const mochV=G('Expedicion').getChild('Mochila'), mochila0=mochV.toJSObject(), plPos=[pl.x,pl.y]; mochV.fromJSObject([]);
@@ -967,7 +1000,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const sc=mkScene('Mapa_Mina'), CT=G('ConfigGame').getChild('Transicion'); const paso=ms=>{ T0+=ms; run(INP,sc); run(TR,sc); };
   CT.getChild('TransicionDestino').setString('Mapa_Mina'); CT.getChild('Tipo').setString('Glitch');
   paso(0); assert(sc.lsTransicion && sc.tm.scale===0,'entrada: escena congelada'); assert.equal(CT.getChild('TransicionDestino').getAsString(),'');
-  const c=sc.getObjects('Transition_Cortina')[0]; assert(c && !c.hidden && c.layer==='Pausa','cortina en la capa mas alta');
+  const c=sc.getObjects('Transition_Cortina')[0]; assert(c && !c.hidden && c.layer==='Controles','cortina en la capa mas alta');
   inp('Disparo',1); G('Input').getChild('ApuntarX').setNumber(77); paso(16); assert.equal(G('Input').getChild('Disparo').getAsNumber(),0,'teclas congeladas'); assert.equal(G('Input').getChild('ApuntarX').getAsNumber(),77,'apuntado intacto');
   for(let i=0;i<40;i++) paso(16); assert(!sc.lsTransicion && sc.tm.scale===1 && c.hidden,'entrada terminada'); assert.equal(CT.getChild('Tipo').getAsString(),'','tipo limpiado');
   for (const tipo of ['BarrasTV','Fundido','Cortina','Glitch','NoExiste']) {

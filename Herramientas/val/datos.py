@@ -111,6 +111,44 @@ for k, a in A.items():
     if a.get("TipoProyectil") not in D.get("Proyectiles", {}): err(f"Armas.{k}: TipoProyectil '{a.get('TipoProyectil')}' no esta en Proyectiles")
 OBJS = {o["name"] for o in p["objects"]}
 def anims(obj): o = next((x for x in p["objects"] if x["name"] == obj), None); return None if o is None else [an["name"] for an in o.get("animations", [])]
+# Camara y cinematicas (fase 115, lsCamara / lsCine): escenas, capas, objetos, textos, sonidos y efectos que nombran existen
+_ESC = {l["name"]: {y["name"] for y in l["layers"]} for l in p["layouts"]}; _JUEGO = {k: c for k, c in _ESC.items() if "Interfaz" in c}  # Santuario y mapas
+def capaok(n, q):
+    for k, c in _JUEGO.items():
+        if n not in c: err(f"{q}: la capa '{n}' no existe en {k}")
+def focook(x, q):
+    if x.get("Zoom", 1) <= 0 or x.get("ZoomX", 1) <= 0 or x.get("Duracion", 0) < 0: err(f"{q}: Zoom y ZoomX > 0, Duracion >= 0")
+    if x.get("Objeto") and x["Objeto"] not in OBJS: err(f"{q}: el objeto '{x['Objeto']}' no existe")
+    if ("X" in x) != ("Y" in x): err(f"{q}: X e Y van juntas")
+_CAM = D["Config"].get("Camara", {})
+for q, c in [("Config.Camara", _CAM)] + [(f"Config.Camara.Escenas.{k}", {**_CAM, **v}) for k, v in _CAM.get("Escenas", {}).items()]:
+    if not (c.get("Zoom", 0) > 0 and c.get("Suavizado", 0) >= 0 and 0 <= c.get("Adelanto", 0) < 1): err(f"{q}: Zoom > 0, Suavizado >= 0 y Adelanto entre 0 y 1")
+    if c.get("Objetivo") not in OBJS: err(f"{q}: Objetivo '{c.get('Objetivo')}' no existe")
+    for n, y in c.get("Capas", {}).items():
+        capaok(n, f"{q}.Capas")
+        if not all(isinstance(y.get(z), (int, float)) for z in ("Sigue", "Zoom")): err(f"{q}.Capas.{n}: faltan Sigue y Zoom")
+for k in _CAM.get("Escenas", {}):
+    if k not in _ESC: err(f"Config.Camara.Escenas: la escena '{k}' no existe")
+for k in ("Inventario", "Muerte"): focook(_CAM.get("Focos", {}).get(k) or err(f"Config.Camara.Focos.{k} falta") or {}, f"Config.Camara.Focos.{k}")
+_CIN = D.get("Cinematicas", {})
+for k, c in _CIN.items():
+    if not c.get("Pasos"): err(f"Cinematicas.{k}: sin Pasos")
+    if not (isinstance(c.get("Barras"), (int, float)) and isinstance(c.get("Oculta"), list)): err(f"Cinematicas.{k}: faltan Barras (0 = sin barras) y Oculta ([] = nada)")
+    for n in c.get("Oculta") or []: capaok(n, f"Cinematicas.{k}.Oculta")
+    for n, x in enumerate(c.get("Pasos") or []):
+        q, t = f"Cinematicas.{k}.Pasos[{n}]", x.get("Tipo"); focook(x, q)
+        if t not in ("Camara", "Mover", "Espera", "Texto", "Sonido", "VFX"): err(f"{q}: Tipo '{t}' no esta en TIPOS de lsCine")
+        if t in ("Espera", "Texto") and not x.get("Duracion", 0) > 0: err(f"{q}: Duracion > 0")
+        if t == "Mover" and "X" not in x and not x.get("Distancia", 0) > 0: err(f"{q}: Mover necesita Distancia o X e Y")
+        if t == "Texto" and x.get("Clave") != "@Mapa" and x.get("Clave") not in D["Textos"].get("Cinematicas", {}): err(f"{q}: Clave '{x.get('Clave')}' no esta en Textos.Cinematicas")
+        if t == "Sonido" and x.get("Nombre") not in D.get("Sonidos", {}): err(f"{q}: Sonido '{x.get('Nombre')}' no existe")
+        if t == "VFX" and x.get("Id") not in D.get("VFX", {}): err(f"{q}: VFX '{x.get('Id')}' no existe")
+for k, x in D["Mapas"].items():
+    if x.get("Cinematica") and x["Cinematica"] not in _CIN: err(f"Mapas.{k}.Cinematica: '{x['Cinematica']}' no existe")
+for l in p["layouts"]:
+    for i in l["instances"]:
+        for v in i.get("initialVariables", []) if i["name"] == "ZonaTrigger" else []:
+            if v["name"] == "Cinematica" and v.get("value") and v["value"] not in _CIN: err(f"{l['name']}: ZonaTrigger con Cinematica '{v['value']}' inexistente")
 # Explosiones y arrojadizos (fase 95, lsExplosivos): Efecto programado en lsExplosivos.EFECTOS, radio/dano coherentes
 EFX = {"Dano"}
 for k, x in D.get("Explosiones", {}).items():
