@@ -1,5 +1,7 @@
 # 10 — Base de extracción (`Lost_Signal_Extraction.json`)
 
+> Diario de cambios fase a fase hasta la 96; desde la 97, cada tema tiene su documento (`Docs/README.md`).
+
 Archivo de trabajo desde el 11-dic-2026. `Lost_Signal.json` queda congelado como referencia (hash en `09`).
 - Fase 1 (`transform.py`, project-files `lost-signal-extraction/`): fuera Señal, perks, NPC, oleadas, puntos, compra en pared, tragaperras, altares, tránsito y debug.
 - Fase 2 (`fase2.py`, project-files `lost-signal-inventario/`): fuera el Látigo; inventario por cuadrícula; base de datos de objetos. Copia previa en `Backups/Lost_Signal_Extraction_antes_inventario.json`.
@@ -20,7 +22,7 @@ Regla: un sistema nuevo = un externo `Sis_<Dominio>` en su carpeta; la lógica c
 
 ## Loop
 
-1. **Santuario (`Base_Hub`)**: Tab abre el inventario: EQUIPO (Arma1, Arma2), MOCHILA (8×6) y ALIJO (10×12). Se prepara la mochila arrastrando objetos. Si no tienes ningún arma, recibes el kit (`DatosGame.Config.KitBasico`).
+1. **Santuario (`Santuario`)**: Tab abre el inventario: EQUIPO (Arma1, Arma2), MOCHILA (8×6) y ALIJO (10×12). Se prepara la mochila arrastrando objetos. Si no tienes ningún arma, pídele el kit al Encargado (`DatosGame.Config.KitBasico`, fase 75).
 2. **Entrar al mapa**: el equipo y la mochila salen del Perfil y pasan a `Expedicion` (se arriesgan). Se guarda.
 3. **En el mapa**: F en un contenedor lo registra (abre el inventario con su cuadrícula; el botín se tira la primera vez y queda en `Contenedor.Contenido`). F en un objeto del suelo lo mete en la mochila si cabe. Arrastrar fuera de los paneles = tirarlo al suelo. Recargar gasta munición de la mochila. `Sis_Director` sube la dificultad con el tiempo.
 4. **Fin**: *Extraído* (5 s en `PuntoExtraccion`): equipo y mochila vuelven al Perfil. *Muerto*, *Abandonado* o *juego cerrado a mitad*: se pierde todo lo que llevabas.
@@ -94,7 +96,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Creditos**: `Perfil.Creditos` (se guarda). Iniciales en `DatosGame.Economia.CreditosIniciales` (150); moneda `cr`.
 - **Vendedores** (`DatosGame.Vendedores`): Chatarrero (compra casi todo a 0,4), Armero (armas y munición a 0,6), Mecánico (piezas, reparación y material a 0,6; vende piezas que cuestan créditos **y** Chatarra/Componentes = usar el botín).
 - **Tienda**: acércate a un vendedor (objeto `Vendedor`, variable `Id`) y pulsa Interactuar. Se abre el inventario con su panel a la derecha. Arrastrar a su panel = vender; desde su panel = comprar. Clic derecho = rápido. Solo mochila y equipo (el alijo se pasa antes a la mochila con Tab).
-- **Santuario** rehecho con los tiles existentes (`santuario.py`, vista en `Docs/santuario_vista.png`): almacén al oeste (cajas `Prueba_1`/`Prueba_2`), mercado al este (3 puestos), plaza, salida al sur con la TV de mapas. El jugador aparece siempre en la salida (se quitó cargar la posición).
+- **Santuario** rehecho con los tiles existentes (`santuario.py`, vista en `Docs/historico/santuario_vista.png`): almacén al oeste (cajas `Prueba_1`/`Prueba_2`), mercado al este (3 puestos), plaza, salida al sur con la TV de mapas. El jugador aparece siempre en la salida (se quitó cargar la posición).
 - **Enemigos**: patrullan en guardia (`DatosGame.Enemigos.<X>.Patrulla`: Radio, Espera, Velocidad); los de zona salen alerta hacia donde entraste; correr multiplica el oído (`Deteccion.FactorCorrer`); disparar alerta a los que estén a menos de `Config.IA.RuidoDisparo` (`Mapa.Combate.Ruido`, lo pone Sis_Armas).
 - **Plantilla de enemigo**: `Skorn`. Se borraron variables sin uso (`Stats.PuntosDano`, `Knockback.FuerzaResidual`, `Modificadores`). `val/enemigos.py` comprueba que cada enemigo tiene las mismas variables, Pathfinding, animaciones y datos.
 - **Renombres**: `Mapa_CentroComercial` → `Mapa_Gasolinera`; `TextoDaño`, `DañoJugador`, animación `Daño`, temporizador `AnimDaño`, recurso `DañoHitbox` → con `n`. Ningún PNG tocado ni borrado.
@@ -178,7 +180,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Validador: `val/datos.py` comprueba resultado, materiales, banco y Requiere. Sim: fabricar, falta de materiales y de créditos. Script `Herramientas/fases/fase36_fabricacion.py`.
 
 ## Fase 37 (14-dic-2026): parpadeo de tiles
-- `Sis_Mundo_Comun/Sis_Mundo_Transparencias`: el fundido de `Traspasables` (100) y `Decoraciones` (50) restauraba la opacidad en cuanto la colisión se perdía un fotograma; en el borde de un tile se relanzaba el tween sin parar. Ahora un temporizador (`TranspParedes`/`TranspDeco`) se reinicia mientras hay colisión y se restaura a 255 tras 0,25 s sin ella. Script `Herramientas/fases/fase37_transparencias.py`. Análisis y matriz: `Docs/15_MATRIZ_INTEGRACION.md`.
+- `Sis_Mundo_Comun/Sis_Mundo_Transparencias`: el fundido de `Traspasables` (100) y `Decoraciones` (50) restauraba la opacidad en cuanto la colisión se perdía un fotograma; en el borde de un tile se relanzaba el tween sin parar. Ahora un temporizador (`TranspParedes`/`TranspDeco`) se reinicia mientras hay colisión y se restaura a 255 tras 0,25 s sin ella. Script `Herramientas/fases/fase37_transparencias.py`. Análisis y matriz: `Docs/historico/15_MATRIZ_INTEGRACION.md`.
 
 ## Fase 38 (14-dic-2026): z-order propio para Colisiones
 - El usuario vio que el parpadeo solo ocurre en la capa `Colisiones`, y desaparece con z mayor que el jugador o sin luces. En Gasolinera y Mina `Colisiones` (z 4) empataba con `Polvo_Caminar` (z 4); ahora z 2 (libre, bajo el jugador z 5). Hipótesis: empate de z + capa de luces. Script `fase38_z_colisiones.py`. Sin probar en el motor.
@@ -208,7 +210,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `ConfigGame.Idioma = 1` (inglés) mientras no haya opción guardada.
 
 ## Fase 44 (15-dic-2026): limpieza
-- 28 recursos sin uso fuera del proyecto y 149 archivos (png/aac/wav/ttf) que ningún recurso usaba, borrados con git (recuperables del historial). Fuera el objeto `PausaTitulo`, `Temporal.Iter` y la variable de escena `Base_Hub.Mundo` (sin referencias). Script `fase44_limpieza.py`.
+- 28 recursos sin uso fuera del proyecto y 149 archivos (png/aac/wav/ttf) que ningún recurso usaba, borrados con git (recuperables del historial). Fuera el objeto `PausaTitulo`, `Temporal.Iter` y la variable de escena `Santuario.Mundo` (sin referencias). Script `fase44_limpieza.py`.
 
 ## Fase 45 (15-dic-2026): menú principal e intro (adaptado de Astraflare)
 - Intro: logo del estudio (16 fotogramas de Astraflare en `assets/intro/`, objeto `LogoEstudio` sobre `FondoIntro` negro en la capa `Layer`), espera y fundido; después la sintonía CRT de siempre. Solo la primera vez por sesión (`Menus.Estado.Intro.LogoMostrado`). Cualquier tecla/clic salta todo.
@@ -242,7 +244,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 ## Fase 50 (19-dic-2026, S5): pestañas del almacén, Taller y reparación de pago (ADR-031/033)
 - Alijo: pestañas **Todo + una por categoría** sobre la cuadrícula (con el contador `usado/cupo`). Tocar una resalta esa categoría (las demás se atenúan; el contenido y los cupos no cambian). `Config.Almacen.Desbloqueo` abre cada pestaña con su módulo (Armas ← Armería 1, Munición ← Depósito de munición 1, Medicina ← Depósito médico 1; Materiales y General siempre). Cerrada: aviso "Requiere: …". `lsInv` v14 (`catAbierta`).
-- Taller: módulo `Taller` (nivel 1: 250 + 2 Componentes) y `Mesas.Taller` (`Requiere`, `Reparar`). Sin el módulo la mesa sale bloqueada con el motivo. Munición 9 mm y Chaleco ligero pasan del Fabricador al Taller. Instancia `MesaTrabajo` Id `Taller` en Base_Hub (x 432, y 432 provisional).
+- Taller: módulo `Taller` (nivel 1: 250 + 2 Componentes) y `Mesas.Taller` (`Requiere`, `Reparar`). Sin el módulo la mesa sale bloqueada con el motivo. Munición 9 mm y Chaleco ligero pasan del Fabricador al Taller. Instancia `MesaTrabajo` Id `Taller` en Santuario (x 432, y 432 provisional).
 - Reparación de pago (D7): la lista del Taller añade una fila por chaleco dañado (equipado, mochila o alijo); precio `ceil(puntos que faltan × Config.Reparacion.CreditosPorPunto)` (0,3). Se quita la reparación automática y gratis de `salud.js` (cambio de balance). `lsComercio` v5.
 - No hecho: `Recetas.Categoria` y pestañas dentro de las mesas, estación Laboratorio, material en la reparación. Script `Herramientas/fases/fase50_almacen_taller.py`. Sin probar en GDevelop (`Docs/12`).
 
@@ -257,7 +259,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - `Herramientas/indice_mapas.py` escribe `DatosGame.Mapas.<Id>.Ficha` {Enemigos, Zonas, Cajas, Extracciones, Portales, Firma} desde las instancias de la escena. `val/mapa.py` recalcula la firma y falla si no coincide: **tras editar un mapa en GDevelop, cerrar el editor y ejecutar el script**.
 - A mano: `Mapas.<Id>.Peligro` (1-3) y `Textos.Expediciones.Mapas.<Id>.{Nombre,Descripcion}` (+ inglés).
 - `lsExpediciones` v1 (Sis_Objetos, tras `lsModulos`; el Santuario no incluye Sis_Expedicion, donde vive `lsMapa`): `filas()` y `partirA`. F junto a `TV_MapaSelector` abre el panel de lista (`menu.tipo = expediciones`); **Partir** cierra el panel y hace la transición de siempre (la lanza Sis_Comercio).
-- El grupo antiguo «Selector Mapas System» de Base_Hub queda **desactivado** (`disabled`), no borrado.
+- El grupo antiguo «Selector Mapas System» de Santuario queda **desactivado** (`disabled`), no borrado.
 - No hecho: imagen del mapa, ficha a la derecha, botón «Preparar equipo», misiones activas del mapa (S7).
 
 ## Fase 53 (19-dic-2026, S2): rodar, combate y capa temporal (ADR-035)
@@ -272,7 +274,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - No hecho: panel de estadísticas y pestañas dentro del panel.
 
 ## Fase 55 (19-dic-2026): Santuario según el boceto
-- `Herramientas/santuario.py` (generador, con vista previa: `python3 Herramientas/santuario.py "TX Tileset Grass.png" Tilemaps.png vista.png`; resultado en `Docs/santuario_vista_fase55.png`) + `fases/fase55_santuario.py`. Base_Hub pasa de 40x28 a **48x48** tiles; solo cambia el mapa y la posición de lo existente (sin objetos nuevos ni borrados).
+- `Herramientas/santuario.py` (generador, con vista previa: `python3 Herramientas/santuario.py "TX Tileset Grass.png" Tilemaps.png vista.png`; resultado en `Docs/historico/santuario_vista_fase55.png`) + `fases/fase55_santuario.py`. Santuario pasa de 40x28 a **48x48** tiles; solo cambia el mapa y la posición de lo existente (sin objetos nuevos ni borrados).
 - Lectura del boceto: recinto oval; **cinco salas redondas** alrededor de un vestíbulo (arriba-centro Expediciones: tele + Encargado; arriba-izq Almacén: cajas del alijo; arriba-der Comercio: Chatarrero y Armero; medio-izq Taller: Fabricador, Taller, Mecánico; medio-der Ingeniería: Ingeniero); pasillo central al sur; **plaza** grande (el jugador aparece aquí); muros que separan vestíbulo y plaza; entrada oeste con escalera (solo adorno, sin destino) y vegetación/rocas abajo a la derecha.
 - El reparto de salas es una interpretación: se cambia en `santuario.py` (SALAS, VENDEDORES, MESAS, CAJAS, TV) y se reaplica (ADR-021: rehacer pierde retoques a mano).
 
@@ -368,3 +370,238 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Contexto de enemigos: melee 30-36 px con 0,3 s de preparación; balas 260 px/s, radio 14.
 - Cambios: `Rodar.Duracion` 0,22 (85 → 103 px, saca del alcance melee en diagonal); `Config.Ruido.Rodar` 70 (antes rodar sonaba como andar o, agachado, como sigilo).
 - Sin cambiar: velocidades, costes y recuperación (ya cumplen las reglas; cambiarlos sin probar en el motor sería a ciegas).
+
+## Fase 69 (bloque C de la consolidación): rodar fuera de combate
+
+- Problema: rodar costaba 30 de energía siempre, también explorando y en el Santuario.
+- Cambio: `lsMovimiento` v2 con `coste(scene, cfg)`: `Rodar.Coste` solo en expedición con `Expedicion.Combate.Activo = 1` (la detección de siempre, `lsCombate`); si no, `Rodar.CosteFuera` (0). Gratis = rueda aunque no quede energía.
+- Sin cambiar: la espera de recuperación de energía se reinicia al rodar también fuera de combate (evento de Sprint); el bloque B (peso) multiplicará el coste en `coste()`.
+
+## Fase 70 (bloque A de la consolidación): búsqueda individual de botín, panel de saqueo sin pausa
+
+- Problema: abrir una caja o cuerpo hacía una espera con lupa de una sola cuenta atrás y abría el inventario, que pausa el mundo.
+- Causa técnica: `Sis_Inventario.abrir` siempre pone `EstadosGame.Pausa = 1`, `setTimeScale(0)`, vacía `menuMostrado` y hace zoom de cámara; el panel de lista de la caja era el mismo inventario.
+- Solución: `Sis_Contenedores` abre el panel con `lsInvUI.pedir.saqueo = {o}` (solo en expedición). `Sis_Inventario.abrir` con `saqueo` marca `UIAbierta` y vuelve antes de pausa, escala de tiempo y zoom; `cerrar` solo borra el contexto. Un único punto de decisión; Tab, tiendas, alijo y Santuario no pasan por ahí.
+- Búsqueda: cada objeto de `Cajas[Id].Contenido` sin descubrir lleva `Busqueda {Resto, Total}` (la crea `lsInv.preparaBusqueda` al tirar el botín). `lsInv.buscar(lista, dt)` descuenta del primero en orden Y, X; al llegar a 0 borra el campo (descubierto) y sigue el siguiente. Sin `Busqueda` = descubierto (cajas viejas, objetos del jugador). `meter` no apila sobre un objeto sin descubrir. El progreso vive en `Expedicion.Mapas.<Mapa>.Cajas[Id].Contenido`: sobrevive a portales y se borra al acabar la expedición.
+- Tiempo: `lsInv.tiempoSaqueo(id, cfg, campo)` = `(Base + (celdas-1)·PorCelda + Rareza·PorRareza + Valor·PorValor) × Categoria[cat]`, entre `Min` y `Max`; `Items.<Id>[campo]` manda. Búsqueda usa `Config.Saqueo.Revelar` / `TiempoBusqueda`; la recogida del suelo usa `Config.Saqueo.Recogida` / `TiempoRecogida` (mismo resultado que antes).
+- Cierre: Sis_Contenedores (antes de leer el resto) pone a cero disparo/recarga/armas y cierra por dirección o `Rodar`, `Rodar.Activo`, `Dano.Pendiente` o bajada de vida con la misma máxima, distancia > `Config.Saqueo.CierreDistancia`, objetivo perdido, muerte, pausa o F. Esc/Tab cierran como siempre.
+- `Contenedores.<Tipo>.Busqueda` (Caja 2,5, CajaArmas 4, CajaRica 6, Cuerpo 3, Almacen 0, Prueba 0): ya no se lee; se deja como dato inerte. Quedan también sin uso `Textos.Expedicion.Buscar/Buscando` y `Interaccion.Tipos.Buscando` (lo usa la recogida del suelo).
+- Limitación: con controles táctiles el joystick sigue desactivado con el panel abierto (`Sis_Input` lo trata como inventario); se cierra con el botón de inventario.
+- Sin probar en GDevelop: tabla fase 70 de `Docs/12`.
+
+## Fase 72: la lupa del mundo vuelve, mucho más rápida
+
+- Petición: la lupa antigua (cuenta atrás en el mundo antes de ver el botín) se queda, pero rápida; la búsqueda por objeto de la fase 70 no cambia.
+- Cambio: en un mapa, F sobre una caja/cuerpo sin abrir hace la lupa (código de antes de la fase 70: `lsBusqueda`, `Progreso`, se corta al moverte/disparar/recibir daño) y al acabar abre el panel de saqueo. Caja ya abierta (`Buscado` = 1) = panel al momento. `Contenedores.<Tipo>.Busqueda`: Caja 2,5→0,6, CajaArmas 4→1, CajaRica 6→1,5, Cuerpo 3→0,5. `lsInv.contenedor` vuelve a devolver `Busqueda`. Santuario sin lupa. Script `Herramientas/fases/fase72_lupa_rapida.py`; se revirtió la fase 71 (`FactorBusqueda`). Sin probar en GDevelop.
+
+## Fase 73 (bloque B de la consolidación): peso y carga
+
+- Problema: `Peso` era un campo reservado sin efecto; sin peso máximo ni indicador.
+- Cambio (el peso solo penaliza; la cuadrícula sigue siendo el límite duro; nunca inmoviliza): `lsInv.pesoDe/peso(raiz)` (mochila + equipo × cantidad + accesorios; alijo no pesa; `Items.<Id>.Peso` > 0 o `Config.Peso.PorTipo`). `CargaMax` = atributo base 30 de `lsStats` (suman `Mod.CargaMax` de mochila/piezas/complementos y `Efectos.Stat` de módulos). `lsStats.carga(raiz)` = {peso, max, pct, mult} con `Config.Peso.Curva` (x1 hasta 75 %, 0,85 al 100 %, 0,6 al 150 %, mínimo 0,5 al 200 %; mínimo duro 0,1 en código). El mult se aplica una vez en la capa temporal: `VelocidadAndar` × mult, `EnergiaDrenaje` ÷ mult; `lsMovimiento.coste` (rodar en combate) ÷ mult. `lsRobot` v6: `Mod.CargaMax` (incluye el hueco Mochila). Peso mostrado en la ficha de cada objeto y barra + «Carga x / y kg» bajo la mochila.
+- Datos de ejemplo (balance mío, editable): pesos por tipo, chalecos 3/5/9 kg, pistola 1 kg; mochila mediana +5, grande +10, `ServosCarga` +10.
+- No hecho: indicador de carga en el HUD de juego (solo en el inventario); la munición cargada en el arma no pesa.
+- Sin probar en GDevelop: tabla fase 73 de `Docs/12`.
+
+## Fase 74: menú de objeto (Inspeccionar / Soltar) y color de la carga
+
+- Pedido: texto de carga en verde / amarillo (cerca del límite) / rojo (pasado el máximo); tocar o mantener un objeto abre «Inspeccionar» y «Soltar»; Soltar para todos los objetos.
+- Carga: `colCarga`: verde < 75 %, amarillo de 75 % a 100 %, rojo > 100 %; la barra bajo la mochila ahora se dibuja por fotograma (antes se dibujaba junto a los textos, que solo se rehacen al cambiar, y desaparecía).
+- Menú (`U.ctx` en Sis_Inventario): tocar (soltar sin mover) o mantener ~0,45 s abre dos botones junto al objeto. Inspeccionar: un arma abre su panel de armado (antes se elegía solo al pulsarla); cualquier otro objeto deja su ficha fija (útil en táctil) hasta el siguiente clic. Soltar: tira la pila entera (con accesorios) al suelo en expedición; en el Santuario avisa (el suelo del Santuario no se guarda); en tiendas solo Inspeccionar. Arrastrar, clic derecho y doble toque no cambian (el doble toque no abre el menú).
+- Sin probar en GDevelop: tabla fase 74 de `Docs/12`.
+
+## Fase 75: kit inicial por NPC (bloque E)
+
+- El kit ya no se da solo al cargar: un perfil nuevo empieza sin equipo y el Encargado ofrece «Kit inicial» (opción `Kit` de su diálogo, panel de lista `kit`).
+- `Config.KitBasico {Objetos [{ItemId, Cantidad, Hueco?}], Condiciones {SinArma, UnaPorExpedicion}}` (antes `Arma/Municion/CantidadMunicion`). Hoy: pistola (Arma1), 36 de 9 mm, 2 selladores de cinta y mochila pequeña (hueco Mochila). Un hueco ocupado manda el objeto a la mochila; lo que no quepa, al alijo.
+- (Fase 142: `UnaPorExpedicion`/`UltimaExpedicion` ya no se usan; manda `Condiciones.Renueva`, `Docs/32` §3.)
+- `SinArma`: no hay arma en equipo, mochila **ni alijo** (un arma guardada voluntariamente no es kit perdido). `UnaPorExpedicion`: `Perfil.Kit {Entregas, UltimaExpedicion (-1 = nunca)}`; solo se repite si `Estadisticas.Expediciones` ha subido. `Perfil.Kit` se guarda (carga tolerante; partidas viejas = sin entregas, se pueden pedir).
+- lsInv v21: `kitPerdido`, `kitCumple` ("" o clave de `Textos.Kit`), `kitDar`, `kitEntregar`; `kitBasico` queda solo para la vista previa directa de un mapa. lsComercio v11: `filasKit`.
+- Sin probar en GDevelop: tabla fase 75 de `Docs/12`.
+
+## Fase 76: Inspeccionar solo armas
+
+- El menú de objeto ofrece «Inspeccionar» solo en armas y «Soltar» en todo (menos tiendas); un objeto sin opciones no abre menú.
+- El panel de accesorios se cierra al pulsar en vacío o al tocar otro objeto (arrastrar un accesorio a su hueco sigue valiendo). Los huecos bajan 20 px para no tapar el texto de carga.
+- Sin probar en GDevelop: tabla fase 76 de `Docs/12`.
+
+## Fase 77: sprites de los objetos del suelo (bloque F)
+
+- `ItemRecolectable` tiene las mismas animaciones que `UI_Inv_Icono` (mismos recursos, origen en el centro) más `Idle` (key.png, placeholder para lo que no tiene icono).
+- `lsInv.soltar(scene, {ItemId, Cantidad, Cargador, Durabilidad}, x, y)` crea el objeto con la animación `Items.<Id>.Icono` (o `Idle`) y lo reduce para que su lado mayor sea `Config.Suelo.Tam` (28 px). Una sola función para tirar (Sis_Inventario) y restaurar el suelo de un mapa (Sis_Expedicion).
+- Sprite definitivo de un objeto = animación con el nombre de su `Icono` en ambos objetos; `val/datos.py` lo exige. El área de recogida usa la caja del sprite: un icono grande reducido a 28 px queda con ~28 px (+8 de margen).
+- Sin probar en GDevelop: tabla fase 77 de `Docs/12`.
+
+## Fase 78: última posición en el Santuario (bloque I)
+
+- `Perfil.Posicion {X, Y, Guardada}`. Santuario copia la posición al moverte (ya lo hacía) y marca `Guardada = 1` y `Guardado.PosSucia = 1`.
+- Al empezar el Santuario (después de la carga, mismo fotograma) el grupo «Posicion del Santuario» pone al Player en `Perfil.Posicion` si `Guardada = 1`; si colisiona con `Colisiones` o `Solidos` vuelve a 832,1152 (el punto de la escena). Antes la posición se guardaba pero nunca se aplicaba.
+- Guarda parado, solo si la posición cambió y como mucho cada 10 s (temporizador de escena `PosGuardado`, `Guardado.PedirPosicion`).
+- Salir a una expedición pone `Guardada = 0`: al volver apareces en el punto normal, no donde cogiste la tele. Carga tolerante: sin `Guardada` = 0 (evita aplicar el 400,400 por defecto, que puede caer en un muro).
+- Sin probar en GDevelop: tabla fase 78 de `Docs/12`. Las colisiones se comprueban con la condición `CollisionNP` ya usada en Sis_Jugador (no verificable sin motor).
+
+## Fase 79: parpadeo de los menús de configuración (bloque G)
+
+- Causa (hecho comprobado en los eventos): el fundido de `SonidoButtons`/`VideoButtons` empieza en `Click.Destino`, pero sliders, interruptores y textos solo se ponían con `MenuMostrado` (tras `Wait 0.3`), así que 0,3 s se veían los valores del editor. [Hipótesis: era lo que se veía; no verificable sin motor.]
+- Arreglo: en `Sis_Config_AudioVideo`, un evento (Once) por panel con condición `Click.Destino = "SonidoOpciones" / "GeneralOpciones"` copia `ConfigGame` a sliders, interruptores y textos en ese mismo fotograma. Los eventos «Inicializar … al abrir» antiguos se dejan (ponen lo mismo).
+- Sin probar en GDevelop: tabla fase 79 de `Docs/12`.
+
+## Fase 80: instalaciones visibles por módulo (bloque H)
+
+- `DatosGame.Modulos.<Id>.Niveles[n].Instalaciones [{Id, Animacion, X, Y, Escala, Color, Sustituye[]}]`. Objeto `Instalacion` (Sprite, carpeta «Santuario») con una animación por módulo (+ `Generica`), hoy placeholder (key.png tintado y ×2); el sprite definitivo es cambiar la imagen de esa animación.
+- `lsModulos.instalaciones()` = las de los niveles 1..n menos las sustituidas (`Sustituye`); `sincroniza(scene)` borra y recrea todas las instancias solo si cambia el nivel de algún módulo (firma), así que nunca hay duplicados y se reconstruyen al cargar. Lo llama Sis_Comercio (solo Santuario).
+- Las posiciones son provisionales (dentro de cada sala del boceto, sin comprobar contra el mapa): ajustar `X/Y` en los datos tras verlas. No son sólidas ni interactivas.
+- Sin probar en GDevelop: tabla fase 80 de `Docs/12`.
+
+## Fase 81: máquina de estados de animación (lsAnim)
+
+- `DatosGame.Animaciones.<Objeto>.Estados.<Estado> {Anim, Alt}`. Jugador: Idle, Caminar, Correr, Sigilo (Alt Caminar), Rodar (Alt Correr), Muerte. Enemigos (`Animaciones.Enemigo`, vale para todo objeto de `DatosGame.Enemigos`): Idle, Caminar, Atacar, Aparecer, Herido, Muerte.
+- `lsAnim` (v1, en Sis_Jugador): `estadoJugador` deduce el estado de las variables del Player (Rodar.Activo, Sprint.Activo, Movimiento.*), `resolver` sigue la cadena `Alt` hasta una animación real, `aplicar(objeto, nombre, estado)` la pone una vez (sirve para cualquier objeto).
+- Sustituye los tres eventos que fijaban `Estado.AnimacionDeseada` (idle/walk/run) por un bloque; el evento que aplica el nombre y el sonido de pasos siguen como estaban. Con los datos actuales el resultado es el mismo que antes (rodar usa `run`).
+- Para rodar: dibujar la animación en `Player`, poner su nombre en `Animaciones.Player.Estados.Rodar.Anim`. `val/datos.py` comprueba que la animación existe en el objeto y que no hay ciclos de `Alt`.
+- Pendiente (no hecho): los enemigos y la muerte del jugador siguen fijando su animación con eventos literales; migrarlos es llamar a `lsAnim.aplicar`. Sin probar en GDevelop: tabla fase 81 de `Docs/12`.
+
+## Fase 82: orden y limpieza
+- Santuario: el comentario `[TEXTOS]` y su evento suelto van en el grupo «Textos estaticos del Hub». `Escena_Mapa`: el evento vacío de `Debug.Activo` se borró y el diagnóstico va en el grupo «Diagnostico del mapa».
+- Bug arreglado: `EnemySpawner` `Patio_B` de Mapa_Gasolinera estaba sobre una pared (1585,882 → 1600,864); `val/mapa.py` ya da 0 errores. Ficha de mapas regenerada.
+- Carpetas de objetos «Santuario», «Extraccion» e «Inventario» dentro de «Assets».
+- No hecho: renombrar objetos (riesgo alto: JSON, cadenas JS, `getObjects`; regla 4 de CLAUDE.md), limpieza amplia de recursos, bloque D. Animaciones de enemigos y muerte siguen literales.
+
+## Fase 83: comercio con casillas de trato (bloque D)
+- La tienda ya no cobra ni paga al soltar. Bajo el panel del vendedor hay dos casillas (5x4): **Comprar** (clones del stock) y **Vender**; total «Cobras / Pagas» y botón «Hacer trato». Clic derecho o doble toque pone/quita; arrastrar también.
+- Lo puesto a vender **sale de la mochila/equipo** a una lista protegida (`U.trato.venta`: no se puede tirar ni usar). Cerrar sin trato lo devuelve (`lsComercio.tratoDevolver`: mochila → alijo → `Perfil.Excedente`).
+- `lsComercio.trato` es atómico: valida interés del vendedor, dinero, material y mejoras repetidas; guarda créditos/alijo/mochila y los restaura si lo comprado no cabe (aviso «No cabe en la mochila»). Lo comprado entra siempre en la mochila (ya no hay compra directa a un hueco de equipo).
+- No hecho: pestañas por categoría de tienda (`Vendedores.<Id>.Categorias`, previstas en la propuesta). Riesgo: si el juego se cierra con la tienda abierta, lo puesto a vender se pierde (vive en memoria hasta cerrar). Sin probar en GDevelop: tabla fase 83 de `Docs/12`.
+
+## Fase 84: animación de enemigos y muerte en la máquina de estados
+- `lsAnim` v2 `enemigo()`: Muerte > Aparecer > Atacar > Herido > Caminar/Idle, animación por datos (`Animaciones.Enemigo` o la del objeto). Un bloque JS sustituye a los 4 eventos con nombres escritos a mano y al `SetName "spawn"` suelto (el `Once` de ese evento era global: ahora cada enemigo aparece con su animación y vuelve a su estado al acabar).
+- `Estado.AnimAnterior` sigue escrito con el código del estado (4 = Muerte: «Muerte Enemys» borra al enemigo al acabar esa animación). **Herido**: baja de vida; se activa al poner `Animaciones.Enemigo.Estados.Herido.Anim` (+ `Duracion`), sin ella no cambia nada.
+- Muerte del jugador: la animación sale de `Animaciones.Player.Estados.Muerte.Anim`. `val/datos.py`: la Muerte no puede quedar sin animación.
+
+## Fase 85: carpetas de objetos
+- Global: `Assets/` = 1 Jugador, 2 Armas, 3 Enemigos, 4 Saqueo (ItemRecolectable, Contenedor, Cuerpo), 5 Mundo (Zonas, Extraccion, Santuario), 6 Interfaz (HUD, Muerte, Pausa, Opciones, Transicion, Cursor, Inventario). Escenas: `1 Tiles` (Suelos, Decoraciones, Traspasables, Colisiones) siempre primera, después `2 Servicios` / `2 Temporal` / `3 Selector de Mapas`; Menu_Principal `1 Menu Principal`.
+- Solo organización del editor (no cambia ningún nombre de objeto). `val/datos.py` falla si un objeto sale 0 o 2 veces en sus carpetas o queda suelto en la raíz.
+
+## Fase 86: tienda con categorías y una sola casilla de trato
+- Las dos casillas de la fase 83 (Comprar / Vender) hacían lo mismo: ahora hay **una casilla «Trato»** (8x3, `U.trato.lista`). Con `Tienda` = compra (clon del stock), sin `Tienda` = venta (sale de la mochila, protegida). Compra y venta pueden ir juntas en el mismo trato.
+- Al colocar un objeto se ve su valor al momento: **-precio** en rojo (pagas; `+` si también pide material) o **+valor** en verde (cobras). Debajo, totales «Cobras / Pagas» y el botón «Hacer trato».
+- **Categorías** por datos: `Config.Comercio.Categorias.<Cat> {Orden, Tipos[]}` (Tipo de objeto → categoría; sin tipo conocido = `Config.Comercio.Otros`), `Vendedores.<Id>.Categorias` = orden preferido (opcional) y `Textos.Comercio.Cat<Cat>` (es/en). Pestañas sobre el panel del vendedor (solo si hay 2 o más); abre en la primera. `lsComercio.stock(id, cat)` devuelve solo esa categoría colocada desde la esquina.
+- `val/datos.py` comprueba textos de cada categoría (es/en), tipos repetidos, `Vendedores.<Id>.Categorias` y avisa del objeto a la venta sin categoría. `val/librerias.py` ahora también comprueba la **sintaxis** de cada bloque JS (con `node --check`): un `)` de más solo se veía al ejecutar `sim.js`.
+- No hecho: categoría por objeto concreto (`Items.<Id>.CatTienda`), categorías del lado de la venta. Sin probar en GDevelop: tabla fase 86 de `Docs/12`.
+
+## Fase 87: una opción «Comerciar» y de nuevo casillas Comprar / Vender
+- Corrección de lectura de la fase 86: lo duplicado eran las **opciones del NPC** («Comprar» = ver lo que vende, «Vender» = vender objetos de la mochila), que abrían la misma tienda. Ahora `Config.NPC.Opciones.Comerciar {Accion: tienda}` y los vendedores (Armero, Chatarrero, Mecánico) la usan en lugar de las dos. Texto: `Textos.NPC.Opciones/Ayudas.Comerciar` (es/en).
+- Las casillas de la tienda vuelven a ser dos, como en la fase 83 (**Comprar** y **Vender**, 5x3 cada una, `U.trato {compra, venta}`), conservando de la 86 las pestañas de categoría y el valor visible (-pagas rojo / +cobras verde). Un solo botón «Hacer trato». Textos `ZonaCompra`/`ZonaVenta`; se retira `ZonaTrato`.
+- Script: `Herramientas/fases/fase87_comerciar.py`. Sin probar en GDevelop (Docs/12, tablas 86-87).
+
+## Fase 88: Santuario, fragmentos de orbes, casillas amplias
+- **Bug (Salir en los NPC):** `cerrar()` se llamaba en mitad del fotograma y el código seguía hasta la parte de dibujo, que recreaba textos y el dibujo que nadie borraba (`U.abierto` ya era falso). Ahora el botón hace `return` tras cerrar. `sim.js` comprueba que no queda ningún `UI_Inv_Texto`.
+- **Casillas Comprar/Vender:** 6 columnas y de 3 a 6 filas según el espacio libre bajo el panel del vendedor (antes 5x3 fijas); separación 8 px.
+- **Escena `Base_Hub` → `Santuario`** (nombre, `mangledName`, `associatedLayout` de los externos, comparaciones con `EscenaBase`, bloque JS que lo fija, `itemName` del editor). Los scripts antiguos de `Herramientas/fases/` que dicen `Base_Hub` solo valen para JSON viejos; los de ahora usan `Santuario`. `UI_Hub_*` y `Textos.Hub` no cambian.
+- **Fragmentos de orbes** (`Items.FragmentoOrbe`, `Tipo: "moneda"`, `Valor` 5, pila 500): se llevan en la mochila durante la expedición; al **extraer** pasan solos a `Perfil.Creditos` (`Valor` × cantidad) y salen en el resumen (`Textos.Resumen.Fragmentos`, `Resultado.Fragmentos`, `lsExpediciones` v4). Morir o abandonar los pierde con el resto del botín. Botín en `Contenedor_Basico`, `Contenedor_Rico`, `Enemigo_Comun`, `Enemigo_Fuerte`, jefes (cantidades y pesos míos, sin balancear). `Config.Peso.PorTipo.moneda` 0,01 y `ColorTipo.moneda`. Un objeto nuevo de moneda = `Tipo: "moneda"` + `Valor`.
+- No hecho: pagar en tiendas con fragmentos sueltos del Santuario (se cobran solo al extraer); icono propio.
+- Script: `Herramientas/fases/fase88_santuario_fragmentos.py`. Sin probar en GDevelop (Docs/12).
+
+## Fase 89: Ordenar, Tomar todo y comparar con lo equipado
+- **Ordenar** (`lsInv` v24 `ordenar(lista, grid)`): junta pilas del mismo objeto (hasta `MaxPila`) y recoloca por categoría de tienda (`Config.Comercio.Categorias.Orden`: armas, munición, accesorios, equipo...) y de mayor a menor; si así no cabe todo, solo por tamaño; si tampoco, no toca nada y avisa (`Textos.Inventario.NoOrdena`). Botón junto a la mochila y en el almacén (ordena solo la sección que se ve).
+- **Tomar todo**: botón bajo cajas y cuerpos (no en el almacén ni en tiendas). Pasa objeto a objeto como el clic derecho (un arma o pieza va a su hueco libre); lo que aún no se ha descubierto se queda; si algo no cabe avisa `NoCabeTodo`.
+- **Comparar** (`lsRobot` v7 `comparar`): la ficha compara con lo que llevas puesto en el hueco compatible: piezas y complementos (integridad, protección, velocidad, carga, resistencias), mochilas (capacidad «5x4 -> 8x6» y carga) y armas (los stats de `Textos.Inventario.StatsArma` como «actual -> nuevo», con accesorios y piezas). Nada si el objeto ya va puesto.
+- Textos nuevos (es/en): `Inventario.Ordenar/TomarTodo/NoOrdena/NoCabeTodo`, `Jugador.Mod.Capacidad`. Script `Herramientas/fases/fase89_ordenar_tomar_comparar.py`.
+
+## Fase 90: viaje a expediciones roto, táctil en móvil y revisión de extensiones
+- **Bug:** en la fase 88 `lsExpediciones` pasó a `version: 4` pero su guarda de arranque siguió en `=== 3`, así que `Sis_Objetos` recreaba la librería **cada fotograma** y borraba `partirA` antes de que `Sis_Comercio` viajase: «Partir» no hacía nada. Arreglado (guarda en 4). `val/librerias.py` ahora falla si la versión de la guarda no coincide con `version:` del objeto, y `sim.js` comprueba que `partirA` sobrevive a `Sis_Objetos` (la simulación no ejecutaba los dos bloques seguidos).
+- **Táctil:** se enciende solo una vez por arranque si el agente de usuario es Android/iOS (Opciones lo puede apagar hasta el siguiente arranque; no se guarda). `Config.Tactil` se copia una vez por escena (`T.cfg`) en vez de cada fotograma. Ya existen botones de Rodar, Usar (F), Sigilo, Recargar, Arma, Correr, Inventario y disparo con apuntado automático (`AutoApuntado`).
+- **Revisión (sin cambios de código):** el jugador es escalable por datos (`lsStats` por capas, `lsRobot`, `lsMovimiento`, `lsAnim`); lo único que no escala a multijugador es `Input.*` global y un solo `Player`. Extensiones del proyecto: Health (solo espejo de `lsRobot`, sustituible), CameraShake (36 funciones; el temblor de armas ya es propio, sustituible), AdvancedProjectile, SmoothCamera y Flash (útiles, baratas), PanelSprite*/SpriteToggleSwitch (solo el menú de opciones). Sustituirlas sería refactor aparte (regla 6) y no mejora FPS; lo caro es el Pathfinding. MSAA ya está apagado en móvil (`antialisingEnabledOnMobile: false`), no hay que tocarlo.
+- Pendiente para Android: reutilizar los textos del inventario (se recrean al cambiar algo) y casillas más grandes que 40 px (`Config.Inventario.Celda` mueve todo el diseño: bloque aparte).
+
+## Fase 91 (J0 de `Docs/historico/18`): correcciones del jugador
+- **Sonido del golpe:** usaba `Player.Health` como volumen (fuerte con vida llena, mudo casi muerto). Ahora `ConfigGame.Audio.VolumenSFX` como el resto.
+- **Aviso de golpe único:** flash, temblor, sonido y sangre salen de un solo evento («Aviso de dano recibido», justo tras `supervivencia.js`) cuando `Player.Dano.Fuente != ""`. Lo activan el cuerpo a cuerpo y los proyectiles enemigos (ya dejaban `Fuente`) y cada tick de un estado (supervivencia.js pone `Fuente` = id del estado). El evento borra `Fuente`; supervivencia.js ya no. Rodar inmune borra `Fuente` junto con el daño (sin aviso). Varios golpes en el mismo fotograma dan un solo aviso.
+- **Recarga automática** (cargador a 0): exige `Pausa = 0` y `Estado.Actual = 0`, como la manual.
+- Sin variables nuevas ni cambios en `Perfil`/`Expedicion`. Script `Herramientas/fases/fase91_j0_jugador.py`.
+
+## Fase 92 (J1 de `Docs/historico/18`): reglas de acción del jugador
+- `DatosGame.Config.Jugador.Acciones.<Id> {Entradas, ImpedidaPor, Cancela}`: Rodar (impedida por Tratar/Muerto, cancela Recargar), Disparar (por Rodar/Recargar/Muerto, cancela Tratar), Recargar (por Rodar/Tratar/Muerto), Tratar (por Rodar/Recargar/Muerto), Dano (cancela Tratar; J2 añadirá Recargar).
+- `lsMovimiento` v4: `activas/accion/puede/cancela`. Sin variables nuevas: el estado sale de `Rodar.Activo`, `Curacion.Usando`, `Armas.Recarga.Recargando` y `Estado.Actual`/`EstadosGame.Muerte`. Dos activas incompatibles = `"Conflicto"`: aviso en consola una vez, `conflictos` sube y no empieza nada hasta que se resuelva (cada acción termina sola por su temporizador).
+- `entrada()` pasa al final de Sis_Input (grupo «Acciones del jugador»): ahora también ve el táctil. Antes iba antes del táctil y el botón táctil de Rodar nunca llegaba (bug).
+- La recarga automática ya no es un evento de Sis_Armas: `entrada()` pide `Input.Recargar` con cargador 0 y reserva > 0, y pasa por las mismas reglas que la manual.
+- Cambios de comportamiento aprobados: no se recarga tratando ni se trata recargando; rodar cancela la recarga; soltar un tratamiento sobre el robot respeta las reglas (`Textos.Jugador.Ocupado`). Disparar sigue cortando el tratamiento (ahora por la tabla).
+- `val/librerias.py` acepta la guarda `(game.lsX && ...)`. Script `Herramientas/fases/fase92_j1_acciones.py` (+ `fase92_lsmovimiento.js`).
+
+## Fase 93 (J2 de `Docs/historico/18`): interrupción por daño y gracia
+- `Acciones.Dano.Cancela = [Tratar, Recargar]`: un golpe que entra corta también la recarga (el cargador no cambia).
+- Un golpe que entra reinicia `RegenStamina` (como correr y rodar) con `gdjs.evtTools.runtimeScene.resetTimer` (comprobado en el código de GDJS). Los ticks de estado no la reinician: con una fuga larga la energía seguiría sin volver nunca.
+- `Config.Jugador.Gracia` (s, **0 por defecto** = comportamiento de antes): tras un golpe que entra, lo que llegue durante ese tiempo se ignora (sin daño, sin aviso, sin reiniciar la energía). La cuenta la abre solo un golpe que entra, así que una lluvia de golpes no la alarga. Vive en `runtimeScene.lsGracia` (no es variable del jugador ni se guarda; la pausa la congela). Los ticks de estado no la miran.
+- Script `Herramientas/fases/fase93_j2_gracia.py`.
+
+## Fase 94: revisión de combate (`Docs/19`) y línea libre compartida
+- Revisión de las 10 áreas de combate en `Docs/19_COMBATE.md` (qué funciona, qué es código muerto de perks y qué no se cambia).
+- `lsEnemigos` v8 `despejado(scene, x0, y0, x1, y1, paso)`: la prueba de muros de la vista de la IA pasa a la librería (ia_enemigos la llama igual; mismo resultado). La usan también las explosiones (fase 95).
+
+## Fase 95: explosiones por datos y granada (`Docs/19` §3)
+- `lsExplosivos` v1 (Sis_Armas, grupo «Sis_Armas_Explosivos»): `lanzar`, `paso`, `explotar`, `EFECTOS.Dano`. Daño a enemigos solo por `lsEnemigos.danar`; muros por `lsEnemigos.despejado`.
+- `DatosGame.Explosiones.Fragmentacion` (radio 110, 90 → 20 con caída lineal, no daña al jugador), `Items.Granada` (Tipo nuevo `arrojadizo`, alcance 260, mecha 1,5 s), `Sonidos.Explosion` (`Explosion 10.aac`, ya estaba como recurso), `Config.Jugador.Acciones.Lanzar`.
+- Objetos globales `Arrojadizo` (placeholder `projectil.png`) y `Explosion` (5 fotogramas de `assets/Explosion Generica/`, 216 px ≈ diámetro de un radio de 110, 0,07 s por fotograma).
+- Se lanza con E desde la ranura de uso rápido (supervivencia.js). Armero la vende (60), sale en `Contenedor_Armas` y `Enemigo_Fuerte`.
+- De Astraflare se tomó la idea, no los eventos: daño en un solo momento, borrar el visual al acabar, tope de 16 visuales vivos y un solo sonido si explotan varias a la vez (< 80 ms).
+- Script `Herramientas/fases/fase95_granada.py` (+ `fase95_explosivos.js`).
+
+## Fase 96: limpieza del combate y bala con explosión por datos (`Docs/19`)
+- **Quitado (nada lo activaba):** grupo `Sis_Armas_Efectos` (Explosivos, Sangrado, Veneno, Eléctrico), el sangrado de enemigos bajo un `Or()` vacío en «Dano Armas General», los cooldowns `Ataque.CooldownExplosion/CooldownSangre`, el objeto `ZonaExplosion`, `Player.Stats.RadioExplosion`, `Bala.DanoAreaPropio`, `Armas.*.DanoArea/TipoEfecto` y la animación vacía `BalaExplosiva` del objeto `Bala`.
+- **Variables de enemigo que solo se escribían** (los 5 enemigos y la escritura en `lsEnemigos.preparar`): `Sangrado.*`, `Stats.Puntos/MostrarPuntos`, `Knockback.KnockbackDirX/Y`, `Estado.FueraDeCamara`, `Movimiento.PosicionAnteriorX/Y`, `Identificacion.NombreEnemigo/TipoEnemigo`. Se queda `Identificacion.IDPropio`.
+- **Del Santuario:** evento desactivado «Selector Mapas System» (lo sustituyó `lsExpediciones` en la fase 52), el grupo «Textos estaticos del Hub» (solo rotulaba esos botones), el grupo `Selector_mapa` y sus 8 objetos de interfaz (sin instancias) y las imágenes `Muerte_Panel2/3.png`, que se quedaron sin uso. Grupo vacío «Acciones» de `Sis_Menu_Principal`.
+- **Nuevo:** `DatosGame.Proyectiles.<Id>.Explosion` (id de `Explosiones`) → `Stats.ExplosionProyectil` (`lsInv` v25) → `Bala.ExplosionPropia` al disparar. La bala explota donde choca, una sola vez: contra un enemigo al cumplirse su penetración y contra un muro (`lsExplosivos.proyectil`, v2). Sin explosión al llegar a `DistanciaMax`. Si la bala llega dentro del muro, retrocede por donde vino (hasta 24 px) para que el muro no tape su propia explosión.
+- **Datos:** `Proyectiles.BalaExplosiva` (Animacion `Bala`, Velocidad 650, Escala 1,2, `Explosion: "BalaExplosiva"`) y `Explosiones.BalaExplosiva` (radio 60, 35 → 10). Ningún arma la usa hasta que se ponga como `TipoProyectil`. Su balance es provisional.
+- Script `Herramientas/fases/fase96_combate_limpieza.py`; `val/datos.py` comprueba `Proyectiles.<Id>.Explosion`.
+
+
+## Fases 97 y 98: IA de enemigos centralizada (`Docs/20` §0, ADR-038)
+- **97:** el bloque ia_enemigos pasa a ser `lsIA` v1; estados nuevos `alerta` e `investiga`, rastreo, patrulla por puntos (`PuntoPatrulla`), torretas (`fijo`), ruidos sueltos, avisos, perfiles y `Debug.IA`. `Contenedor` es obstáculo del Pathfinding, separación solo contra `Colisiones`, suavizado 0. El golpe y el disparo empiezan con `IA.Ataca = 1`. `lsEnemigos` v9, `lsExplosivos` v3.
+- **Quitado de los enemigos** (solo lo usaba la IA vieja): `IA.Espera/PatX/PatY/Patrullando/Quieto/Repath` y `Knockback`. Lo interno vive en `e.lsIA` y no se guarda.
+- Una zona sin `Tipo` ni `Encuentro` elige entre todos los enemigos **menos los fijos**.
+- **98:** escena `Prueba_IA` (`Herramientas/prueba_ia.py`; no se llega a ella jugando) y `SkornTorreta`. `nuevo_mapa.py` admite `PATRULLAS`; `val/mapa.py` comprueba rutas y avisa de enemigos sin camino hasta el jugador.
+- Scripts `Herramientas/fases/fase97_lsia.py` (+ `fase97_lsia.js`) y `fase98_prueba_ia.py`.
+
+## Fases 99 y 100: navegación por tamaño real y orden de Sis_Enemigos (`Docs/21`, ADR-039)
+- `fase99_navegacion.py`: bloque `lsNav` v2 (márgenes exactos), `lsIA` v2, `Config.IA.FrenoCola`, `Prueba_IA` rehecha (44×72) con el laboratorio de 15 salas y su registro.
+- `fase100_orden_enemigos.py`: `Sis_Enemigos` en 11 grupos planos, mismo orden de ejecución; fuera `Mapa.Temp.UltimaPosX/Y` y el temporizador `ActualizarPath`.
+- Validadores: `val/navegacion.js` (nuevo), `val/enemigos.py` (tamaños), `val/mapa.py` (usa la misma huella).
+
+## Fases 103 a 105: armas compartidas, robots y limpieza (ADR-040)
+- **103** (`fase103_robots.py` + 3 JS): librería `lsArmas`; grupo `Sis_Enemigos_AtaqueArma`; `lsRobot` v8 (equipo, armadura y barra de cualquier dueño); tres robots provisionales con el sprite del jugador teñido. De paso: los perdigones salen a la vez (antes, uno por fotograma), `Proyectiles.<Id>.Escala` vuelve a aplicarse, un enemigo reciclado por el motor ya no hereda memoria del anterior y los cuerpos conservan color y tamaño de su variante.
+- **104** (`fase104_prueba_ia.py`): `Prueba_IA` 61×89, 16 salas de 13×9 y el laboratorio debajo, todo con tiles completos de 32. Rótulos y equipo de prueba por datos (`Carteles`, `Kit`).
+- **105** (`fase105_limpieza.py`): fuera 12 temporizadores que nadie leía (oleadas, ruletas, columnas), los objetos `PlayerCentro` y `DanoJugador`, el grupo `Jugador`, `Knockback`, 4 variables de escena y condiciones repetidas. `UI_Muerte_Oleada/Puntos` → `UI_Muerte_Objetos/Valor` (y sus textos). `Sis_Jugador`, `Sis_Jugador_Mapa` y `Sis_Armas` en grupos planos con el mismo orden de ejecución (lo comprueba el guion).
+
+## Fases 106 a 110: robots, balas, efectos y cobertura (`Docs/22`, ADR-041 a 044)
+Tabla de fases, datos y reparto en los mapas: `Docs/22` §6 y §7. Lo anterior de este documento que diga `Enemigos.<X>.Basico`, `Efectos`, `ProyectilEnemigo` o `Prueba_IA` es historia.
+
+## Fases 111 a 115: restos de robot, muerte, entradas, cámara y cinemáticas (`Docs/23`, ADR-045 a 050)
+Externos nuevos en `3 Gameplay comun`: `Sis_Camara` y `Sis_Cinematicas`, enlazados detrás de `Sis_Jugador` en Santuario y `Escena_Mapa`. Capa nueva `Cine`. Se va la extensión `SmoothCamera`.
+
+## Fases 116 a 119: base modular, almacén, comparar y menús (`Docs/24`, ADR-051 a 054)
+`Sis_Menu_Comun` = `lsMenu`; `Sis_Config_AudioVideo` = `lsOpciones` + `lsIdioma` (ahora se enlaza en Sis_EstadosGame, antes del menú de pausa). Fuera: los botones, popups, sliders e interruptores viejos, 7 diseños externos, 2 extensiones y 10 imágenes sin uso. Lo que documentos anteriores digan de `Menus.Estado.UI`, `Popup` o `PausaBotonTexto` es historia.
+
+## Fase 120: parpadeo del menú y error de color
+- `lsMenu` v2: las formas se dibujan en cada fotograma. Antes solo al cambiar algo, y el motor las borra siempre.
+- Ficha de comparar: las filas sin borde pasaban `null` a `setOutlineColor`, que corta el juego.
+- Intro: la nieve se anima con un solo tween, que se quita al terminar o al saltarla. Fuera `Menus.Estado.Intro.NoiseActual`.
+- `sim.js`: los colores se comprueban como en el motor y los dibujos se borran entre fotogramas. Con el proyecto anterior reproduce los dos fallos.
+
+## Fases 121 a 125: sonido, tele, estamina, recarga y limpieza (`Docs/25`, ADR-055 a 057)
+Todo por `lsSonido` y `DatosGame.Transiciones`; HUD de estamina y recarga nuevos; `assets/` por tipo. Los guiones `Herramientas/fases/*` y `santuario.py` que se citan más arriba están en el historial de git. Sin probar en GDevelop.
+
+## Fases 126 a 128: niveles 3D por tiles, zonas de botín y HUD (`Docs/26`, ADR-058 a 061)
+- Nuevo externo `Sis_Nivel` (carpeta 3 Gameplay comun), enlazado en `Escena_Mapa`. Objetos `Muro3D` y `LuzNivel`. Escenas `Mapa_Nivel0` y `Mapa_Nivel1`.
+- Datos nuevos: `DatosGame.Temas`, `ZonasBotin`, `Config.HUD`, `Mapas.<Id>.Tema`, `Mapas.<Id>.Ficha.ZonasBotin`; variable `Botin` en `ZonaTrigger`.
+- Retirado: objeto `PanelArma` y su imagen, grupo «Ocultar Huds» del Santuario y los tweens de opacidad de los tilemaps.
+
+## Fases 129 y 130: niveles 2D, luz, puertas y limpieza (`Docs/26` y `27`, ADR-062 y 063)
+- Nuevo externo `Sis_Puertas` (carpeta 3 Gameplay comun), enlazado en `Escena_Mapa` tras `Sis_Jugador`. `Sis_Nivel` se enlaza también en `Santuario`. Objetos `Puerta` y `SombraMuro`; `LuzNivel` con variables `Radio` y `Color`. Capa `Avisos`.
+- Datos nuevos: `DatosGame.Puertas`, `Enemigos.<X>.IA.Puertas`, `Temas.<T>.SinSombra`, `Temas.Santuario`, `Interaccion.Tipos.Puerta`, cuatro sonidos `Puerta*` (reutilizan archivos que ya estaban).
+- Retirado: escenas `Mapa_Gasolinera` y `Mapa_Mina` con sus datos, textos, sonidos e imágenes; `Muro3D`; `Traspasables`; `Sis_Mundo_Comun`; `Herramientas/mina.py`.
+- `Mejora_AccesoMina` pasa a `Mejora_AccesoNivel1` (la carga convierte las partidas viejas), `Mis_Mina` a `Mis_Nivel1` y `Mis_Limpieza` es del Nivel 0.
+
+## Fase 131: cono de visión, mensajes, interiores, patrullas y Santuario nuevo (`Docs/28`, ADR-064 a 066)
+- Librerías nuevas: `lsMensajes` (Sis_UI_HUD), `lsInterior` (Sis_Nivel), `lsPatrullas` (Sis_Enemigos). Objetos: `LuzCono`, `UI_Mensaje`, `Explorador`, `UnidadPesada`, `Umbral` (Santuario). Variables `Interior` y `Nombre` en `ZonaTrigger`.
+- Datos nuevos: `Config.Mensajes`, `Interiores`, `Temas.<T>.Cono`, `Mapas.<Id>.Patrullas`, `Config.IA.AvisaGrupo`, `IA.Alarma`, `Combate.Arma.Azar` y `.Proyectil`, cinco `Encuentros.Ronda_*`, `Lanzamisiles` y su munición.
+- Cambios de nombre: `Textos.ZonasBotin` → `Textos.Zonas`; `Config.Combate.CosteCorrerCombate` → `CosteCorrer`. Retirado: `Interaccion.Tipos.Aviso` y las tres imágenes del Santuario viejo.
+- Niveles 0 y 1 rehechos con el generador (no tenían retoques a mano): mismo plano, con zonas oscuras, rutas y menos guardias sueltos.

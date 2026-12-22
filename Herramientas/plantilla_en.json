@@ -1,0 +1,1239 @@
+{
+  "Config": {
+    "Tactil": {
+      "Botones": {
+        "Apuntar": {
+          "Texto": "AIM"
+        },
+        "Arma": {
+          "Texto": "GUN"
+        },
+        "Correr": {
+          "Texto": "RUN"
+        },
+        "Disparo": {
+          "Texto": "FIRE"
+        },
+        "Usar": {
+          "Texto": "USE"
+        }
+      }
+    }
+  },
+  "Contenedores": {
+    "Almacen": {
+      "Nombre": "Storage terminal"
+    },
+    "Caja": {
+      "Nombre": "Crate"
+    },
+    "CajaArmas": {
+      "Nombre": "Weapon crate"
+    },
+    "CajaRica": {
+      "Nombre": "Reinforced crate"
+    },
+    "Cuerpo": {
+      "Nombre": "Remains"
+    },
+    "Prueba": {
+      "Nombre": "Test crate"
+    }
+  },
+  "Estados": {
+    "SangradoGrave": {
+      "Nombre": "Severe leak"
+    },
+    "SangradoLeve": {
+      "Nombre": "Light leak"
+    }
+  },
+  "Items": {
+    "ActuadoresPrecision": {
+      "Descripcion": "Internal arms part: less spread and faster reload on all guns.",
+      "Nombre": "Precision actuators"
+    },
+    "Arma_Escopeta": {
+      "Descripcion": "Pump shotgun. 12g shells.",
+      "Nombre": "Shotgun"
+    },
+    "Arma_Lanzamisiles": {
+      "Corto": "Rocket l.",
+      "Descripcion": "A slow rocket that explodes on contact. Uses rockets.",
+      "Nombre": "Rocket launcher"
+    },
+    "Arma_Pistola": {
+      "Descripcion": "Semi-automatic pistol. 9mm.",
+      "Nombre": "Pistol"
+    },
+    "Arma_Rifle": {
+      "Descripcion": "Assault rifle. 5.56.",
+      "Nombre": "Rifle"
+    },
+    "Arma_SB24": {
+      "Descripcion": "Submachine gun. 9mm."
+    },
+    "Arma_SK9": {
+      "Descripcion": "Semi-automatic carbine. 9mm."
+    },
+    "Arma_SKD9": {
+      "Descripcion": "Marksman rifle. 7.62."
+    },
+    "Bateria": {
+      "Descripcion": "Recharge: repairs 10 and fills stamina (2 s).",
+      "Nombre": "Battery"
+    },
+    "BlindajePantalla": {
+      "Descripcion": "Internal head part: +10 head and 20% less damage there.",
+      "Nombre": "Screen plating"
+    },
+    "BrazosReforzados": {
+      "Descripcion": "Internal arms part: +15 integrity and 5% less damage.",
+      "Nombre": "Reinforced arms"
+    },
+    "CargadorAmpliado": {
+      "Descripcion": "Magazine. Capacity x1.5, reload x1.15.",
+      "Nombre": "Extended magazine"
+    },
+    "CargadorRapido": {
+      "Descripcion": "Magazine. Reload x0.7.",
+      "Nombre": "Quick magazine"
+    },
+    "ChalecoEstandar": {
+      "Descripcion": "Balanced protection: 30% less damage, a bit slower. Wears out when blocking hits; repaired at the Sanctuary.",
+      "Nombre": "Standard vest"
+    },
+    "ChalecoLigero": {
+      "Descripcion": "Thin plates: 15% less damage, no weight. Wears out when blocking hits; repaired at the Sanctuary.",
+      "Nombre": "Light vest"
+    },
+    "ChalecoPesado": {
+      "Descripcion": "Thick armor: 45% less damage, much slower. Wears out when blocking hits; repaired at the Sanctuary.",
+      "Nombre": "Heavy vest"
+    },
+    "ChasisReforzado": {
+      "Descripcion": "Internal torso part: +25 torso and 10% less damage there.",
+      "Nombre": "Reinforced chassis"
+    },
+    "Chatarra": {
+      "Descripcion": "Basic material.",
+      "Nombre": "Scrap"
+    },
+    "Cinta": {
+      "Descripcion": "Seals leaks instantly and repairs 5 (1 s).",
+      "Nombre": "Sealing tape"
+    },
+    "Compensador": {
+      "Descripcion": "Muzzle. Spread -3, noise x1.1.",
+      "Nombre": "Compensator"
+    },
+    "Componentes": {
+      "Descripcion": "Electronic parts.",
+      "Nombre": "Components"
+    },
+    "CulataTactica": {
+      "Descripcion": "Stock. Fire rate x0.9 (faster), spread -1.",
+      "Nombre": "Tactical stock"
+    },
+    "DiscoDatos": {
+      "Descripcion": "Valuable information.",
+      "Nombre": "Data disk"
+    },
+    "DisipadorImpacto": {
+      "Descripcion": "Add-on: +10 integrity and 5% less damage.",
+      "Nombre": "Impact dissipator"
+    },
+    "FiltroSellante": {
+      "Descripcion": "Add-on: resists leaks (50% light, 25% severe).",
+      "Nombre": "Sealing filter"
+    },
+    "Granada": {
+      "Corto": "Grenade",
+      "Descripcion": "Quick use: E throws it where you aim. Explodes after 1.5 s; heavy damage in the centre, less at the edge. Walls stop it and block the blast.",
+      "Nombre": "Fragmentation grenade"
+    },
+    "KitReparacion": {
+      "Descripcion": "Basic kit: repairs 40 integrity (3 s). Does not seal leaks or structural damage.",
+      "Nombre": "Repair kit"
+    },
+    "Mejora_AccesoNivel1": {
+      "Descripcion": "Opens the way down from Level 0 to Level 1.",
+      "Nombre": "Level 1 permit"
+    },
+    "Mejora_Alijo1": {
+      "Descripcion": "+2 rows in the Sanctuary stash.",
+      "Nombre": "Bigger stash I"
+    },
+    "Mejora_Alijo2": {
+      "Descripcion": "+1 row in the stash (max +3 total).",
+      "Nombre": "Bigger stash II"
+    },
+    "Mejora_Descuento": {
+      "Descripcion": "-10% on all vendor prices.",
+      "Nombre": "Supplier contract"
+    },
+    "Mejora_Extractor": {
+      "Descripcion": "-25% extraction time on every map.",
+      "Nombre": "Extraction beacon"
+    },
+    "Mejora_LicenciaArmero": {
+      "Descripcion": "The Gunsmith starts selling the SB24.",
+      "Nombre": "Gunsmith license"
+    },
+    "MiraHolo": {
+      "Descripcion": "Sight. Spread -2, range x1.15.",
+      "Nombre": "Holo sight"
+    },
+    "MochilaGrande": {
+      "Descripcion": "Expedition backpack. 8x6 grid.",
+      "Nombre": "Large backpack"
+    },
+    "MochilaMediana": {
+      "Descripcion": "Field backpack. 6x5 grid.",
+      "Nombre": "Medium backpack"
+    },
+    "MochilaPequena": {
+      "Descripcion": "Canvas backpack. 5x4 grid.",
+      "Nombre": "Small backpack"
+    },
+    "Municion_12g": {
+      "Descripcion": "For the Shotgun.",
+      "Nombre": "12g shells"
+    },
+    "Municion_556": {
+      "Descripcion": "For the Rifle.",
+      "Nombre": "5.56 ammo"
+    },
+    "Municion_762": {
+      "Descripcion": "For the SKD9.",
+      "Nombre": "7.62 ammo"
+    },
+    "Municion_9mm": {
+      "Descripcion": "For the Pistol, SB24 and SK9.",
+      "Nombre": "9mm ammo"
+    },
+    "Municion_Cohete": {
+      "Corto": "Rocket",
+      "Descripcion": "For the rocket launcher.",
+      "Nombre": "Rocket"
+    },
+    "NucleoLigero": {
+      "Descripcion": "Add-on: +5% speed.",
+      "Nombre": "Light core"
+    },
+    "PantallaRepuesto": {
+      "Descripcion": "New screen and circuits: repairs 70 and seals light leaks (5 s).",
+      "Nombre": "Advanced kit"
+    },
+    "PlacaBlindaje": {
+      "Descripcion": "Plate welded to the chassis: restores 15 lost max integrity (6 s).",
+      "Nombre": "Structural kit"
+    },
+    "PlacaTitanio": {
+      "Descripcion": "Internal torso part: +15 torso and 30% less damage there.",
+      "Nombre": "Titanium plate"
+    },
+    "ServosCarga": {
+      "Descripcion": "Internal legs part: +20 legs and 10% less damage there.",
+      "Nombre": "Load servos"
+    },
+    "Silenciador": {
+      "Descripcion": "Muzzle. Noise x0.45, range x0.9.",
+      "Nombre": "Suppressor"
+    },
+    "Tarjeta": {
+      "Descripcion": "Opens electronic doors.",
+      "Nombre": "Access card"
+    },
+    "Cables": {
+      "Corto": "Wires",
+      "Descripcion": "Crafting material.",
+      "Nombre": "Wires"
+    },
+    "Tornillos": {
+      "Corto": "Screws",
+      "Descripcion": "Crafting material.",
+      "Nombre": "Screws"
+    },
+    "Polvora": {
+      "Corto": "Powder",
+      "Descripcion": "Material: ammo and explosives.",
+      "Nombre": "Gunpowder"
+    },
+    "Aceite": {
+      "Corto": "Oil",
+      "Descripcion": "Material: sealants and moving parts.",
+      "Nombre": "Industrial oil"
+    },
+    "Refrigerante": {
+      "Corto": "Coolant",
+      "Descripcion": "Material: batteries and energy modules.",
+      "Nombre": "Coolant"
+    },
+    "PlacaCircuito": {
+      "Corto": "Circuit",
+      "Descripcion": "Material: electronics and weapon cores.",
+      "Nombre": "Circuit board"
+    },
+    "LenteOptica": {
+      "Corto": "Lens",
+      "Descripcion": "Material: sights.",
+      "Nombre": "Optical lens"
+    },
+    "AleacionLigera": {
+      "Corto": "Alloy",
+      "Descripcion": "Material: barrels and armor.",
+      "Nombre": "Light alloy"
+    },
+    "Boligrafo": {
+      "Corto": "Pen",
+      "Descripcion": "It still writes.",
+      "Nombre": "Pen"
+    },
+    "TazaCafe": {
+      "Corto": "Mug",
+      "Descripcion": "With dried leftovers.",
+      "Nombre": "Coffee mug"
+    },
+    "LibroNovela": {
+      "Corto": "Novel",
+      "Descripcion": "The ending is missing.",
+      "Nombre": "Worn novel"
+    },
+    "LibroManual": {
+      "Corto": "Manual",
+      "Descripcion": "Diagrams of machines that no longer exist.",
+      "Nombre": "Maintenance manual"
+    },
+    "LibroCuentas": {
+      "Corto": "Ledger",
+      "Descripcion": "Someone was logging night deliveries.",
+      "Nombre": "Ledger"
+    },
+    "LibroAnatomia": {
+      "Corto": "Atlas",
+      "Descripcion": "Soft tissue. How odd.",
+      "Nombre": "Anatomy atlas"
+    },
+    "FotoEnmarcada": {
+      "Corto": "Photo",
+      "Descripcion": "A family in front of a TV set.",
+      "Nombre": "Framed photo"
+    },
+    "RelojBolsillo": {
+      "Corto": "Watch",
+      "Descripcion": "Stopped at 3:07.",
+      "Nombre": "Pocket watch"
+    },
+    "DiscoMaestro": {
+      "Corto": "Master",
+      "Descripcion": "A full server copy. Highly wanted.",
+      "Nombre": "Master disk"
+    },
+    "Termometro": {
+      "Corto": "Thermo.",
+      "Descripcion": "Mercury.",
+      "Nombre": "Thermometer"
+    },
+    "Microscopio": {
+      "Corto": "Microsc.",
+      "Descripcion": "The optics are fine.",
+      "Nombre": "Portable microscope"
+    },
+    "MuestraSellada": {
+      "Corto": "Sample",
+      "Descripcion": "It moves when you look away.",
+      "Nombre": "Sealed sample"
+    },
+    "Destornillador": {
+      "Corto": "Screwdr.",
+      "Descripcion": "Magnetic.",
+      "Nombre": "Screwdriver"
+    },
+    "Multimetro": {
+      "Corto": "Multim.",
+      "Descripcion": "Reads impossible voltages.",
+      "Nombre": "Multimeter"
+    },
+    "PlanoMotor": {
+      "Corto": "Bluepr.",
+      "Descripcion": "It looks like no engine you know.",
+      "Nombre": "Engine blueprint"
+    },
+    "CeldaReactor": {
+      "Corto": "Cell",
+      "Descripcion": "Still warm. Worth a fortune.",
+      "Nombre": "Reactor cell"
+    },
+    "InsigniaGuardia": {
+      "Corto": "Badge",
+      "Descripcion": "Access level scratched off.",
+      "Nombre": "Guard badge"
+    },
+    "MiraRota": {
+      "Corto": "Br. sight",
+      "Descripcion": "Only good for its lens.",
+      "Nombre": "Broken sight"
+    },
+    "Medalla": {
+      "Corto": "Medal",
+      "Descripcion": "Robot of the month.",
+      "Nombre": "Service medal"
+    },
+    "CodigosArmeria": {
+      "Corto": "Codes",
+      "Descripcion": "Someone will pay a lot for this.",
+      "Nombre": "Armory codes"
+    },
+    "LataSellada": {
+      "Corto": "Can",
+      "Descripcion": "No label.",
+      "Nombre": "Sealed can"
+    },
+    "Casete": {
+      "Corto": "Tape",
+      "Descripcion": "Home recording.",
+      "Nombre": "Cassette"
+    },
+    "Llavero": {
+      "Corto": "Keys",
+      "Descripcion": "None of these keys open anything here.",
+      "Nombre": "Key ring"
+    },
+    "RadioPortatil": {
+      "Corto": "Radio",
+      "Descripcion": "It only picks up one signal.",
+      "Nombre": "Portable radio"
+    },
+    "FiguraTele": {
+      "Corto": "Figurine",
+      "Descripcion": "It looks like you.",
+      "Nombre": "TV figurine"
+    },
+    "Diario": {
+      "Corto": "Diary",
+      "Descripcion": "Pages about corridors that change. The Archivist wants it.",
+      "Nombre": "Archivist's diary"
+    },
+    "SelladorIndustrial": {
+      "Corto": "Ind. seal",
+      "Descripcion": "Seals any leak and repairs 20 (1.5 s).",
+      "Nombre": "Industrial sealant"
+    },
+    "CeldaRapida": {
+      "Corto": "Q. cell",
+      "Descripcion": "Fills stamina almost instantly (0.6 s).",
+      "Nombre": "Quick cell"
+    },
+    "NanoPasta": {
+      "Corto": "Nanopas.",
+      "Descripcion": "Repairs 75 integrity (4 s).",
+      "Nombre": "Nanopaste"
+    },
+    "GranadaPulso": {
+      "Corto": "Pulse",
+      "Descripcion": "Barely any damage, but it freezes nearby enemies for 2.6 s. Thrown with quick use (E).",
+      "Nombre": "Pulse grenade"
+    },
+    "BobinaRecarga": {
+      "Corto": "Coil",
+      "Descripcion": "Module: reload 20% faster.",
+      "Nombre": "Reload coil"
+    },
+    "PlacaCeramica": {
+      "Corto": "Ceramic",
+      "Descripcion": "Module: +20 integrity.",
+      "Nombre": "Ceramic plate"
+    },
+    "CanonLargo": {
+      "Corto": "Long b.",
+      "Descripcion": "Muzzle. Damage x1.1, range x1.2, noise x1.15.",
+      "Nombre": "Long barrel"
+    },
+    "MiraLarga": {
+      "Corto": "Long s.",
+      "Descripcion": "Sight. Range x1.35, spread -4, fire interval x1.05 (slower).",
+      "Nombre": "Long range sight"
+    },
+    "CargadorTambor": {
+      "Corto": "Drum",
+      "Descripcion": "Magazine. Capacity x2, reload x1.5.",
+      "Nombre": "Drum magazine"
+    },
+    "CulataPesada": {
+      "Corto": "Heavy st.",
+      "Descripcion": "Stock. Spread -5, fire interval x1.1 (slower).",
+      "Nombre": "Heavy stock"
+    },
+    "NucleoPulso": {
+      "Corto": "Pulse c.",
+      "Descripcion": "Core. Every bullet stuns for 0.35 s, damage x0.8.",
+      "Nombre": "Pulse core"
+    },
+    "NucleoExplosivo": {
+      "Corto": "Expl. c.",
+      "Descripcion": "Core. Explosive bullets that stun; damage x0.5, fire interval x1.5 (slower), magazine x0.6. Semi-automatic bullet weapons only.",
+      "Nombre": "Explosive core"
+    },
+    "NucleoAutomatico": {
+      "Corto": "Auto c.",
+      "Descripcion": "Core. The weapon fires full auto: fire interval x0.6 (faster), damage x0.75, spread +4. Semi-automatics only.",
+      "Nombre": "Automatic core"
+    },
+    "NucleoPerforante": {
+      "Corto": "Pierc. c.",
+      "Descripcion": "Core. Bullets go through 2 more enemies.",
+      "Nombre": "Piercing core"
+    },
+    "NucleoCritico": {
+      "Corto": "Crit. c.",
+      "Descripcion": "Core. 15% critical shots, fire interval x1.1 (slower).",
+      "Nombre": "Critical core"
+    },
+    "Arma_Revolver": {
+      "Corto": "Revolver",
+      "Descripcion": "Six rounds, heavy damage. 9mm.",
+      "Nombre": "Revolver"
+    },
+    "Arma_Carabina": {
+      "Corto": "Carbine",
+      "Descripcion": "Semi-automatic and accurate. 5.56.",
+      "Nombre": "Carbine"
+    },
+    "Arma_EscopetaAuto": {
+      "Corto": "Auto shotg.",
+      "Descripcion": "Empties its magazine in no time. 12g.",
+      "Nombre": "Automatic shotgun"
+    }
+  },
+  "Jefes": {
+    "SkornCapataz": {
+      "Nombre": "Skorn Overseer"
+    },
+    "VastagoAlfa": {
+      "Nombre": "Alpha Vastago"
+    }
+  },
+  "Jugador": {
+    "Equipo": {
+      "Acc1": {
+        "Etiqueta": "Add-on 1"
+      },
+      "Acc2": {
+        "Etiqueta": "Add-on 2"
+      },
+      "Acc3": {
+        "Etiqueta": "Add-on 3"
+      },
+      "Brazos": {
+        "Etiqueta": "Arms"
+      },
+      "Mochila": {
+        "Etiqueta": "Backpack"
+      },
+      "Piernas": {
+        "Etiqueta": "Legs"
+      }
+    },
+    "Partes": {
+      "Brazos": {
+        "Corto": "Arms",
+        "Nombre": "ARMS"
+      },
+      "Cabeza": {
+        "Nombre": "HEAD (TV)"
+      },
+      "Piernas": {
+        "Corto": "Legs",
+        "Nombre": "LEGS"
+      }
+    }
+  },
+  "Mesas": {
+    "Taller": {
+      "Nombre": "Workbench"
+    }
+  },
+  "Misiones": {
+    "Mis_Chatarra": {
+      "Nombre": "Material for the workshop",
+      "Texto": "Bring scrap to the stash and deliver it here."
+    },
+    "Mis_Limpieza": {
+      "Nombre": "Clear Level 0",
+      "Texto": "There are Vastagos in the corridors. Take them out."
+    },
+    "Mis_Nivel1": {
+      "Nombre": "Scout Level 1",
+      "Objetivos": [
+        {
+          "Nombre": "the far warehouse"
+        },
+        {
+          "Nombre": "the reinforced crate"
+        }
+      ],
+      "Texto": "Reach the far warehouse and open Level 1's reinforced crate. Extract to secure it."
+    },
+    "Mis_Contrato": {
+      "Nombre": "Contract: clean-up",
+      "Texto": "Steady work: take out 8 enemies and come back. Repeatable."
+    },
+    "Mis_Biblioteca": {
+      "Nombre": "Contract: library",
+      "Texto": "I buy books. You'll find them lying on tables and in offices. Repeatable.",
+      "Objetivos": [
+        {
+          "Nombre": "books"
+        }
+      ]
+    },
+    "Mis_Archivista": {
+      "Nombre": "The lost archivist",
+      "Texto": "An archivist never came back from Level 0. Find them and see what they need.",
+      "Eventos": [
+        {
+          "Texto": "Finally, someone! I left my diary in the Offices. Take it to the Sanctuary, I'll get out on my own."
+        }
+      ]
+    },
+    "Mis_Capataz": {
+      "Nombre": "Hunt the Foreman",
+      "Texto": "The diary mentions a huge Skorn on Level 0. Finish it.",
+      "Eventos": [
+        {},
+        {
+          "Texto": "Something big is moving through the corridors..."
+        }
+      ]
+    },
+    "Mis_Municion": {
+      "Nombre": "Homemade ammo",
+      "Texto": "Show me you can use the workbench.",
+      "Objetivos": [
+        {
+          "Nombre": "ammo"
+        }
+      ]
+    },
+    "Mis_Expedicion": {
+      "Nombre": "There and back",
+      "Texto": "Enter Level 1 and get out alive."
+    }
+  },
+  "Modulos": {
+    "Almacen": {
+      "Descripcion": "More rows in the stash.",
+      "Nombre": "Central storage"
+    },
+    "Armeria": {
+      "Descripcion": "Armorer licence and more weapon storage.",
+      "Nombre": "Armory"
+    },
+    "Comunicaciones": {
+      "Descripcion": "Discount, faster extraction and access to Level 1.",
+      "Nombre": "Communications"
+    },
+    "DepMedico": {
+      "Descripcion": "More medicine storage in the stash.",
+      "Nombre": "Medical depot"
+    },
+    "DepMunicion": {
+      "Descripcion": "More ammo storage in the stash.",
+      "Nombre": "Ammo depot"
+    },
+    "Reactor": {
+      "Descripcion": "More energy to sprint and recover sooner.",
+      "Nombre": "Reactor"
+    },
+    "Taller": {
+      "Descripcion": "Opens the Workshop: ammo, vests and vest repair.",
+      "Nombre": "Workshop"
+    }
+  },
+  "Puertas": {
+    "Blindada": {
+      "Nombre": "Armored door"
+    },
+    "Madera": {
+      "Nombre": "Wooden door"
+    },
+    "Metal": {
+      "Nombre": "Metal door"
+    }
+  },
+  "Ranuras": {
+    "Bocacha": {
+      "Corto": "Muz.",
+      "Nombre": "Muzzle"
+    },
+    "Cargador": {
+      "Corto": "Mag.",
+      "Nombre": "Magazine"
+    },
+    "Culata": {
+      "Corto": "Stock",
+      "Nombre": "Stock"
+    },
+    "Mira": {
+      "Corto": "Sight",
+      "Nombre": "Sight"
+    },
+    "Nucleo": {
+      "Corto": "Core",
+      "Nombre": "Core"
+    }
+  },
+  "Textos": {
+    "Botones": {
+      "Atras": "Back",
+      "Borrar": "Delete",
+      "Cambiar": "Change",
+      "Cancelar": "Cancel",
+      "Confirmar": "Confirm",
+      "Continuar": "Continue",
+      "Extras": "Extras",
+      "Jugar": "Play",
+      "Mejorar": "Upgrade",
+      "No": "No",
+      "Opciones": "Options",
+      "Reanudar": "Resume",
+      "Restablecer": "Reset",
+      "Salir": "Quit",
+      "Si": "Yes",
+      "VolverBase": "Abandon expedition",
+      "VolverMenu": "Back to menu"
+    },
+    "Cinematicas": {
+      "Saltar": "{tecla}: skip"
+    },
+    "Comercio": {
+      "Ayuda": "Drag to the Buy (from their panel) and Sell (from your inventory) slots, or right click / double tap   Each item shows what you pay (-) or get (+)   What you put up for sale is kept aside until you close   Make deal pays and charges at once   Esc: close",
+      "CatAccesorios": "Attachments",
+      "CatArmas": "Weapons",
+      "CatEquipo": "Gear",
+      "CatMateriales": "Materials",
+      "CatMejoras": "Upgrades",
+      "CatMunicion": "Ammo",
+      "CatOtros": "Other",
+      "CatReparacion": "Repair",
+      "Comerciar": "Trade with",
+      "Creditos": "CREDITS:",
+      "Hablar": "Talk to",
+      "Mejora": "Upgrade installed: {nombre}",
+      "NoCompra": "Does not buy this",
+      "NoDinero": "Not enough money or material",
+      "Precio": "Price:",
+      "SinSitio": "Does not fit in the backpack",
+      "TePaga": "Pays you:",
+      "TratoBoton": "Make deal",
+      "TratoCobras": "You get: {n}",
+      "TratoHecho": "Deal done",
+      "TratoLleno": "Does not fit in the slot",
+      "TratoMejora": "You already have that upgrade or it is repeated",
+      "TratoPagas": "You pay: {n}",
+      "TratoVacio": "Nothing in the slots",
+      "ZonaCompra": "Buy",
+      "ZonaVenta": "Sell"
+    },
+    "Creditos": {
+      "Texto": "LOST SIGNAL\n\nTENSHI2607,Reaper\nDesign, programming and art\n\nMade with GDevelop\n\nThanks for playing"
+    },
+    "Expedicion": {
+      "Abrir": "Open container",
+      "AbrirPuerta": "Open",
+      "AvisoAbandono": "The last expedition was abandoned: you lost what you carried.",
+      "Buscando": "Searching",
+      "Buscar": "Search",
+      "CerrarPuerta": "Close",
+      "Clase": {
+        "Contenedor": "crate",
+        "Cuerpo": "body",
+        "Suelo": "ground"
+      },
+      "Extrayendo": "Extracting...",
+      "JefeAviso": "Something big is roaming around...",
+      "JefeFase": "is enraged!",
+      "MapaBloqueado": "Locked. Needs: {mejora}",
+      "MochilaLlena": "Backpack full",
+      "PuertaOcupada": "Cannot close it: something is in the way",
+      "Recoger": "Pick up",
+      "Recogiendo": "Picking up",
+      "Registrar": "Search container",
+      "Restos": "Remains of",
+      "Rueda": "wheel",
+      "Vacio": "empty",
+      "Viajar": "Go to"
+    },
+    "Expediciones": {
+      "Bloqueada": "Locked",
+      "Botin": "Loot",
+      "Cajas": "Crates",
+      "Cumplido": "(met)",
+      "Desde": "Reached from {mapa}",
+      "DesdeSantuario": "Departs from the Sanctuary",
+      "Enemigos": "Enemies",
+      "Jefe": "Boss",
+      "Mapas": {
+        "Nivel0": {
+          "Descripcion": "Yellow corridors, over and over. The hum never stops.",
+          "Nombre": "Level 0"
+        },
+        "Nivel1": {
+          "Descripcion": "Dim concrete warehouses. Better loot and armed robots.",
+          "Nombre": "Level 1"
+        }
+      },
+      "Partir": "Depart",
+      "Patrullas": "Patrols: up to {n} groups, they keep coming",
+      "Peligro": "Danger",
+      "PorPortal": "Via portal",
+      "Portales": "Portals",
+      "Requiere": "Requires",
+      "Salidas": "Exits",
+      "SinImagen": "No preview",
+      "Usar": "Expeditions",
+      "Zonas": "in zones",
+      "ZonasBotin": "Areas",
+      "Categorias": {
+        "Estratos": "Strata"
+      },
+      "Oculto": "???",
+      "SinDescubrir": "Undiscovered",
+      "Pista": "A portal in {mapa} leads here",
+      "NuevoFijo": "Level discovered: {mapa}. You can now depart to it from the Sanctuary.",
+      "Nuevo": "Level discovered: {mapa}. Only reachable via portal."
+    },
+    "Fabricar": {
+      "Ayuda": "Pick a recipe and press Craft: uses material from the stash, then the backpack; the result goes to the backpack (or the stash).   Esc: close",
+      "Bloqueada": "Locked",
+      "Categorias": {
+        "Armaduras": "Armor",
+        "Armas": "Weapons",
+        "Consumibles": "Consumables",
+        "Medicina": "Medicine",
+        "Reparacion": "Repair"
+      },
+      "Error": "Unknown recipe",
+      "Fabricar": "Craft",
+      "Falta": "Missing material",
+      "Hecho": "Crafted: {nombre}",
+      "HechoAlijo": "Crafted: {nombre} (backpack full: sent to stash)",
+      "NadaCat": "Nothing here yet",
+      "Requiere": "Requires:",
+      "SinSitio": "Does not fit in the backpack or the stash",
+      "Usar": "Use",
+      "Vacia": "This bench has no recipes"
+    },
+    "HUD": {
+      "Critico": "Critical!",
+      "Estamina": "STAMINA",
+      "Ruido": "NOISE",
+      "Vida": "HEALTH"
+    },
+    "Hub": {
+      "Anterior": "< Previous",
+      "Siguiente": "Next >"
+    },
+    "Inventario": {
+      "Alijo": "STASH",
+      "AlmacenLleno": "No room left in storage",
+      "ArmaRota": "Weapon broken: repair it at the Workbench",
+      "Armado": "BUILD",
+      "Armadura": "Armor",
+      "Ayuda": "Drag: move   Right click or double tap: quick move   Guns to slots 1 and 2, backpack to its slot   Outside the panels: drop (on expedition)   Repair: drop the item on a part or press Q   Click a gun: see its BUILD (drop attachments in its slots)   Esc: close",
+      "AyudaEquipo": "Real status of your equipped gear (red = broken, no effect). Drag outside to drop.   Esc: close",
+      "AyudaSaqueo": "Searching one item at a time, the world keeps running. Grey = not found yet.   Moving, rolling, taking damage or walking away closes the panel (progress is kept)   Right click or double tap: quick move   Esc: close",
+      "Bloqueada": "Requires: {mod}",
+      "Botin": "Loot this expedition: {n} items · value ~{v} {moneda}",
+      "BotinSinValor": " (+{k} unpriced)",
+      "Capacidad": "Capacity {w}x{h}",
+      "Carga": "Load",
+      "CatArmas": "Weapons",
+      "CatGeneral": "General",
+      "CatMateriales": "Materials",
+      "CatMedicina": "Medicine",
+      "CatMunicion": "Ammo",
+      "Destruido": "DESTROYED",
+      "Durabilidad": "Durability {dur}/{max} ({pct}%) · {estado}",
+      "Equipo": "GEAR",
+      "EquipoVacio": "empty",
+      "EstadoDur": {
+        "Bueno": "Good",
+        "Critico": "Critical",
+        "Danado": "Damaged",
+        "Roto": "BROKEN"
+      },
+      "EstadoEquipo": "Equipment status",
+      "Huecos": {
+        "Arma1": "Weapon 1",
+        "Arma2": "Weapon 2"
+      },
+      "Inspeccionar": "Inspect",
+      "Mochila": "BACKPACK",
+      "MochilaLlena": "Empty the backpack first: what you carry does not fit",
+      "NoCabeTodo": "Not everything fits in your backpack",
+      "NoOrdena": "Can't sort: not everything would fit",
+      "Nuevo": "NEW",
+      "Ordenado": "Storage sorted: {n} items moved to their section",
+      "Ordenar": "Sort",
+      "OtrosObjetos": "CARRIED",
+      "Peso": "Weight",
+      "SinDesgaste": "Does not wear",
+      "SinEfecto": "No effect:",
+      "SoloExpedicion": "You can only drop items on an expedition",
+      "Soltar": "Drop",
+      "StatsArma": "Damage {Dano}  Fire rate {Cadencia}  Magazine {CapacidadCargador}  Reload {TiempoRecarga}  Spread {Spread}  Noise {Ruido}  Range {DistanciaMax}",
+      "Todo": "All",
+      "TomarTodo": "Take all",
+      "UltimaExtraido": "Last expedition: extracted with {n} loot items (~{v} {moneda})",
+      "UltimaPerdida": "Last expedition: you lost {n} loot items",
+      "VaEn": "Goes in the {cat} section",
+      "Valor": "Value:",
+      "SacarBalas": "Unload",
+      "SinSitioBalas": "No room left for all the bullets",
+      "DelKit": "From the starter kit: cannot be sold"
+    },
+    "Jugador": {
+      "AlCerrar": "- starts on close",
+      "Blindaje": "plating",
+      "Estado": "STATUS",
+      "Estructural": "Structural damage",
+      "Excedente": "Some items do not fit: they stay in the profile overflow",
+      "Integridad": "INTEGRITY",
+      "Interrumpido": "Repair interrupted (not used up)",
+      "Mod": {
+        "Arma": "Gun",
+        "Capacidad": "Capacity",
+        "Carga": "Max load",
+        "Equipado": "Equipped",
+        "Igual": "same",
+        "Integridad": "Integrity",
+        "Proteccion": "Protection",
+        "Resiste": "Resists",
+        "Velocidad": "Speed"
+      },
+      "NoSirve": "That item does not repair",
+      "Ocupado": "Not now (rolling or reloading)",
+      "Rapido": {
+        "Agotada": "Out of stock",
+        "Ayuda": "right click: clear",
+        "Ciclar": "cycle",
+        "SinEfecto": "Does nothing now",
+        "Titulo": "QUICK USE",
+        "Usar": "use",
+        "Vacia": "Slot {n} empty"
+      },
+      "Reparando": "Repairing",
+      "SoloMochila": "Move the item to the backpack first",
+      "VidaLlena": "Nothing needs repair"
+    },
+    "Kit": {
+      "Boton": "Receive",
+      "Contiene": "Includes: {lista}",
+      "Hecho": "Kit delivered",
+      "Nada": "No kit",
+      "TieneArma": "You still have a weapon (equipment, backpack or stash)",
+      "Titulo": "Starter kit",
+      "Espera": "You already got it: extract alive from an expedition to ask for another"
+    },
+    "Mapa": {
+      "Bloqueado": "Locked",
+      "Disponible": "Available"
+    },
+    "Medico": {
+      "Boton": "Repair",
+      "Cancelar": "Cancel",
+      "CancelarTitulo": "Cancel the service",
+      "Completa": "Full repair",
+      "Confirmar": "Confirm",
+      "Estado": "Integrity {act}/{max}",
+      "Estructural": "Structural damage {n} (max integrity -{n})",
+      "Falta": "Not enough credits",
+      "Hecho": "Integrity {act}/{max}",
+      "Nada": "Nothing to repair",
+      "NoHace": "You need no repair",
+      "Parcial": "Partial repair (+{n})",
+      "QuitaEstructural": "Removes {n} structural damage",
+      "Sano": "You are intact",
+      "Titulo": "Medical service"
+    },
+    "Menu": {
+      "Ayuda": "Arrows or mouse: select   Enter: confirm   Esc: back",
+      "BorrarPartida": "Delete save {n}? This cannot be undone.",
+      "Creditos": "Credits",
+      "Opciones": "Options",
+      "Partida": "SAVE {n}",
+      "PartidaDanada": "Damaged data: it will start over",
+      "PartidaInfo": "Credits {creditos}   Expeditions {expediciones}   Extractions {extracciones}",
+      "PartidaNueva": "Just created",
+      "PartidaVacia": "Empty. Start a new game",
+      "Partidas": "Saves",
+      "Pausa": "Paused",
+      "PulsaTecla": "Press a key...",
+      "SalirJuego": "Quit the game?",
+      "VolverBase": "Abandon the expedition? You will lose what you carry.",
+      "VolverMenu": "Back to the menu?"
+    },
+    "Misiones": {
+      "Aceptada": "Job accepted: {nombre}. {texto}",
+      "Aceptar": "Accept",
+      "Bloqueada": "Locked",
+      "BotonEnCurso": "In progress",
+      "Completa": "complete, deliver to {npc}",
+      "EnCurso": "Keep going with your jobs",
+      "Entregada": "Job done: {nombre} (+{creditos} cr)",
+      "Entregar": "Deliver",
+      "Explorar": "Reach {x}",
+      "Hecha": "Done",
+      "Interactuar": "Open {x}",
+      "Lleno": "You already have the maximum jobs",
+      "Matar": "Kill {x}",
+      "Maximo": "Max {n}",
+      "Recoger": "Deliver {x}",
+      "Recompensa": "Reward:",
+      "Requiere": "Requires:",
+      "SinEncargos": "No jobs for now",
+      "Ubicacion": "Gives you the location of {mapas}",
+      "Hablar": "Talk to {x}",
+      "Llegar": "Enter {x}",
+      "Extraer": "Extract from {x}",
+      "Fabricar": "Craft {x}",
+      "Hecho": "(done)",
+      "Cualquiera": "enemies",
+      "ConArma": "with {x}",
+      "MapaNuevo": "New map in the selector: {x}"
+    },
+    "Modulos": {
+      "Bloqueada": "Locked",
+      "Falta": "Not enough money or material",
+      "Instalado": "Module installed: {nombre} {n}",
+      "Instalar": "Install",
+      "Maximo": "Max level",
+      "Nivel": "Level",
+      "Requiere": "Requires"
+    },
+    "Muerte": {
+      "Bajas": "Kills:",
+      "Objetos": "Items lost:",
+      "Tiempo": "Time Survived:",
+      "Titulo": "Expedition failed",
+      "Valor": "Value lost:"
+    },
+    "NPC": {
+      "Ayudas": {
+        "Comerciar": "See what they sell and sell them items from your backpack or stash",
+        "Curarse": "Check your integrity and repair it (paid)",
+        "Entregar": "Turn in finished jobs",
+        "Fabricar": "Craft at the workbench",
+        "Hablar": "Chat for a while",
+        "Kit": "Ask for the basic gear if you lost it",
+        "Misiones": "See, accept and turn in jobs",
+        "Modulos": "Install Sanctuary modules",
+        "Reparar": "Repair weapons and vests (paid)",
+        "Salir": "Say goodbye"
+      },
+      "Opciones": {
+        "Comerciar": "Trade",
+        "Curarse": "Heal me",
+        "Entregar": "Turn in",
+        "Fabricar": "Craft",
+        "Hablar": "Talk",
+        "Kit": "Starter kit",
+        "Misiones": "Jobs",
+        "Modulos": "Modules",
+        "Reparar": "Repair",
+        "Salir": "Leave"
+      },
+      "Requiere": "Requires",
+      "Vacio": "Nothing to offer"
+    },
+    "Opciones": {
+      "Abajo": "Down",
+      "Arma1": "Weapon 1",
+      "Arma2": "Weapon 2",
+      "Arriba": "Up",
+      "CatControles": "Controls",
+      "CatSonido": "Sound",
+      "CatVideo": "Video",
+      "Correr": "Sprint",
+      "Curar": "Use quick item",
+      "Derecha": "Right",
+      "EfectoTele": "TV effect in menus",
+      "Idioma": "Language",
+      "Interactuar": "Interact",
+      "Inventario": "Inventory",
+      "Izquierda": "Left",
+      "NumerosDano": "Damage numbers",
+      "PantallaCompleta": "Fullscreen",
+      "Rapido": "Next quick item",
+      "Recargar": "Reload",
+      "Rodar": "Roll",
+      "Sigilo": "Sneak",
+      "SigueRaton": "Camera follows aim",
+      "Tactil": "Touch controls",
+      "Temblor": "Camera shake",
+      "VolumenAmbiente": "Ambience",
+      "VolumenMaster": "Master",
+      "VolumenMusica": "Music",
+      "VolumenSFX": "Effects"
+    },
+    "OpcionesAyuda": {
+      "EfectoTele": "Old TV curvature and lines in the main menu and the pause menu.",
+      "NumerosDano": "Shows the damage you deal over each enemy.",
+      "SigueRaton": "The camera moves slightly towards where you aim.",
+      "Tactil": "On-screen joystick and buttons to play with your fingers.",
+      "Temblor": "Shake when shooting, on explosions and when hit. 0 % = no shake."
+    },
+    "Reparar": {
+      "Boton": "Repair",
+      "Falta": "Not enough credits",
+      "Hecho": "Repaired: {nombre}",
+      "Titulo": "Repair {nombre}"
+    },
+    "Resumen": {
+      "Abandonado": "Expedition abandoned",
+      "AlSalir": "Carried out: {n} (value {v})",
+      "Botin": "New loot: {n} (value {v})",
+      "Boton": "Continue",
+      "Cajas": "Containers searched: {n}",
+      "Combate": "Combat and looting",
+      "Continuar": "Back to the Sanctuary",
+      "Enemigos": "Enemies killed: {n} · bosses: {j}",
+      "Extraido": "Extraction complete",
+      "Extraidos": "Brought back: {n} items (value {v})",
+      "Fragmentos": "Orb fragments cashed in: +{n}",
+      "Mapas": "Maps: {m}",
+      "Misiones": "Missions",
+      "MisionesPerdidas": "Progress lost in {n}",
+      "MisionesProgreso": "Progressed {n} · ready to hand in: {m}",
+      "Muerto": "You fell",
+      "Objetos": "Items",
+      "Perdidos": "Lost: {n} items (value {v})",
+      "Tiempo": "Time: {t}",
+      "Titulo": "Expedition summary"
+    },
+    "Teclas": {
+      "Back": "BACKSPACE",
+      "Down": "DOWN ARROW",
+      "LAlt": "L ALT",
+      "LControl": "L CTRL",
+      "LShift": "L SHIFT",
+      "Left": "LEFT ARROW",
+      "RAlt": "R ALT",
+      "RControl": "R CTRL",
+      "RShift": "R SHIFT",
+      "Right": "RIGHT ARROW",
+      "Space": "SPACE",
+      "Up": "UP ARROW"
+    },
+    "Zonas": {
+      "Armeria": "Armory",
+      "Chatarreria": "Scrapyard",
+      "Enfermeria": "Infirmary",
+      "Exploracion": "Exploration",
+      "Laboratorio": "Laboratory",
+      "Oficinas": "Offices",
+      "Refugio": "Sanctuary",
+      "Taller": "Workshop",
+      "TallerAlmacen": "Workshop & storage"
+    }
+  },
+  "Vendedores": {
+    "Armero": {
+      "Dialogo": {
+        "Charla": [
+          "Clean your weapon after every run.",
+          "Ammo from Level 1 sells well."
+        ],
+        "Descripcion": "Sells weapons, ammo and attachments; buys those too.",
+        "Saludo": "Looking for something loud?"
+      },
+      "Nombre": "Gunsmith"
+    },
+    "Chatarrero": {
+      "Dialogo": {
+        "Charla": [
+          "Gas station scrap is the easiest.",
+          "Don't bring me broken stuff... well, do."
+        ],
+        "Descripcion": "Buys almost anything, but pays little.",
+        "Saludo": "Everything is worth something. Not much, but something."
+      },
+      "Nombre": "Scrapper"
+    },
+    "Encargado": {
+      "Dialogo": {
+        "Charla": [
+          "Jobs only count if you come back alive.",
+          "Finish one before asking for another."
+        ],
+        "Descripcion": "Hands out the Sanctuary's jobs and pays on delivery.",
+        "Saludo": "There's work if you want it."
+      },
+      "Nombre": "Foreman"
+    },
+    "Ingeniero": {
+      "Dialogo": {
+        "Charla": [
+          "The Workshop unlocks repair and weapons.",
+          "The stash grows with its modules."
+        ],
+        "Descripcion": "Installs and upgrades the Sanctuary's modules.",
+        "Saludo": "With materials and credits I can expand the base."
+      },
+      "Nombre": "Engineer"
+    },
+    "Mecanico": {
+      "Dialogo": {
+        "Charla": [
+          "Extracting doesn't fix you: come see me.",
+          "Structural damage lowers your max until I repair it."
+        ],
+        "Descripcion": "Sanctuary mechanic and medic: sells parts and kits, and repairs your chassis.",
+        "Saludo": "Nice dents you've got. Want me to take a look?"
+      },
+      "Nombre": "Mechanic"
+    },
+    "Archivista": {
+      "Nombre": "Archivist"
+    }
+  },
+  "Enemigos": {
+    "Explorador": {
+      "Config": {
+        "Nombre": "Scout"
+      }
+    },
+    "SkornAcechador": {
+      "Config": {
+        "Nombre": "Skorn stalker"
+      }
+    },
+    "SkornBruto": {
+      "Config": {
+        "Nombre": "Skorn brute"
+      }
+    },
+    "UnidadPesada": {
+      "Config": {
+        "Nombre": "Heavy unit"
+      }
+    },
+    "RobotGuardia": {
+      "Config": {
+        "Nombre": "Guard robot"
+      }
+    },
+    "RobotAsalto": {
+      "Config": {
+        "Nombre": "Assault robot"
+      }
+    },
+    "RobotEscopeta": {
+      "Config": {
+        "Nombre": "Shotgun robot"
+      }
+    }
+  }
+}

@@ -12,8 +12,21 @@ def bloques(evs, vistos):
             if t in EXT and t not in vistos: yield from bloques(EXT[t]["events"], vistos | {t})
         if "inlineCode" in e: yield ("\n".join(e["inlineCode"]), "/".join(sorted(vistos)) or "escena")
         yield from bloques(e.get("events", []), vistos)
+# Sintaxis de cada bloque JS (fase 86): un parentesis de menos solo se veia al ejecutar la simulacion. Necesita `node`; sin el, se omite.
+import shutil, subprocess, tempfile, os
+def _sintaxis():
+    if not shutil.which("node"): return []
+    mal, vistos = [], set()
+    for ex in p["externalEvents"] + p["layouts"]:
+        for c, _ in bloques(ex["events"], frozenset()):
+            if c in vistos: continue
+            vistos.add(c)
+            with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f: f.write("(function (runtimeScene) {\n" + c + "\n});" if not c.lstrip().startswith("(function") and "(function (runtimeScene)" not in c else c)
+            r = subprocess.run(["node", "--check", f.name], capture_output=True, text=True); os.unlink(f.name)
+            if r.returncode: mal.append("JS con error de sintaxis (" + ex["name"] + "): " + c.strip().split("\n")[0][:70] + " -> " + (r.stderr.strip().split("\n")[-1] if r.stderr else ""))
+    return mal
 CREA = re.compile(r"(game|runtimeScene)\.(ls[A-Z]\w*) = ")
-errores, tabla, GAME = [], {}, set()
+errores, tabla, GAME = _sintaxis(), {}, set()
 for esc in p["layouts"]:
     bl = list(bloques(esc["events"], frozenset()))
     def_idx = {}
@@ -27,7 +40,7 @@ for esc in p["layouts"]:
             if d is not None and i >= d: continue
             # usada antes de crearse (o nunca creada en esta escena): debe haber guarda en el bloque
             alias = re.findall(r"const (\w+) = (?:game|runtimeScene\.getGame\(\))\." + lib + r"\b", c) + re.findall(r"(\w+) = game\." + lib + r"\b", c)
-            guard = any(re.search(r"!\s*" + re.escape(a) + r"\b", c) or re.search(r"\b" + re.escape(a) + r"\s*\?", c) or re.search(r"if \(\s*" + re.escape(a) + r"\s*\)", c) for a in alias) or re.search(r"\?\s*(game|runtimeScene\.getGame\(\))\." + lib, c) or re.search(r"(if \(!|&& |\? |\|\| !)\s*(game|runtimeScene\.getGame\(\))\." + lib, c) or re.search(lib + r"\s*\?", c)
+            guard = any(re.search(r"!\s*" + re.escape(a) + r"\b", c) or re.search(r"\b" + re.escape(a) + r"\s*\?", c) or re.search(r"if \(\s*" + re.escape(a) + r"\s*\)", c) for a in alias) or re.search(r"\?\s*(game|runtimeScene\.getGame\(\))\." + lib, c) or re.search(r"(if \(!|&& |\? |\|\| !)\s*(game|runtimeScene\.getGame\(\))\." + lib, c) or re.search(r"\(\s*(game|runtimeScene\.getGame\(\))\." + lib + r"\s*&&", c) or re.search(lib + r"\s*\?", c)
             if not guard: errores.append(f"{esc['name']}: bloque {i} ({origen[:40]}) usa {lib} " + (f"antes de crearla (bloque {d})" if d is not None else "y la escena no la crea") + " sin guarda")
     for lib, d in def_idx.items(): tabla.setdefault(lib, set()).add(bl[d][1].split("/")[-1])
 def propios(evs):
@@ -37,6 +50,10 @@ def propios(evs):
 for e in EXT.values():
     for c in propios(e["events"]):
         if re.search(r"\b(ls[A-Z]\w*)\.v !==", c): errores.append(f"{e['name']}: usa .v en vez de .version")
+        # fase 90: la guarda de version (`game.lsX.version === N`) debe coincidir con el `version: N` del objeto; si no, se recrea la libreria cada fotograma y pierde su estado
+        for lib, n in re.findall(r"game\.(ls[A-Z]\w*)\.version\s*(?:===|!==)\s*(\d+)", c):
+            vs = set(re.findall(r"^\s*version:\s*(\d+),", c, re.M))
+            if vs and n not in vs: errores.append(f"{e['name']}: {lib} comprueba la version {n} pero el objeto es {sorted(vs)}")
 print("Creadores:", {k: sorted(v) for k, v in sorted(tabla.items()) if k in GAME})
 print("\n".join(errores) if errores else "SIN ERRORES")
 sys.exit(1 if errores else 0)

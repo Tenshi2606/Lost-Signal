@@ -1,0 +1,55 @@
+# 29 — Mapas sin fin, salas que cambian y base para varios jugadores (fases 132 y 136, 22-dic-2026)
+
+Pedido por el usuario. Decisiones en `07` (ADR-067 a 069); pruebas en `12`. **Nada probado en GDevelop**: solo simulación.
+
+## 1. Mapas sin fin (`lsBucle`, `Sis_Nivel`)
+El plano se cierra sobre sí mismo: quien sale por la derecha entra por la izquierda, y lo mismo arriba y abajo. No hay muro exterior ni cambio de escena, y al jugador nunca se le mueve: es el mundo el que se recoloca a su alrededor, siempre lejos de la pantalla. Andando siempre en la misma dirección, el Nivel 0 se repite cada unos 3600 px, y el Nivel 1 cada 3840.
+
+- **Encenderlo:** `DatosGame.Mapas.<Id>.Bucle = 1`. Los niveles de `Herramientas/backrooms.py` ya salen así.
+- **A mano en GDevelop:** el borde derecho tiene que casar con el izquierdo y el de abajo con el de arriba. `val/mapa.py` avisa si no se puede llegar a algún sitio. No poner nada partido por el borde: una caja va entera a un lado.
+- **Se queda como estaba:** cajas abiertas, puertas, cuerpos y enemigos. Es el mismo sitio, no una copia.
+- **Enemigos:** persiguen y patrullan por el borde como por cualquier pasillo.
+
+Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se lee con `lsBucle.cerca(scene, x, y, rx, ry)` (su copia más cercana a `rx, ry`). Si guardas posiciones de un objeto, ponle `obj.lsMover(dx, dy)`.
+
+## 2. Salas que cambian (fase 136, ADR-073)
+**Esqueleto fijo y salas con versiones** (aprobado por el usuario). Lo que orienta no cambia nunca: entradas, salidas, portales, zonas de botín y pasos entre celdas. Lo de dentro de 26 celdas del Nivel 0 y 30 del Nivel 1 se elige al empezar cada expedición: columnas, cubículos, bloques, barricada, jardín con árboles, libre u oscura.
+
+- **Semilla:** `Expedicion.Semilla` sale al azar al empezar. Misma semilla = mismas salas, así que al ir y volver por un portal todo sigue igual, y en red todos verían lo mismo.
+- **Versión nueva:** `DatosGame.VersionesSala.<Grupo>.<Version>` {Peso, Luz (0 = quita sus lámparas), Plano}. El `Plano` son 7 filas de 7 letras: `.` libre, `C` columna, `M` murete, `B` bloque, `A` árbol, `L` lámpara. Las letras están en `Config.Salas.Leyenda` {Letra: {Colisiones y/o Decoraciones: tile}}; se pueden añadir más.
+- **Sala nueva:** una `ZonaTrigger` que tape justo el suelo de la sala (en múltiplos de 32), con `Sala` = grupo. El `Plano` mide lo mismo que la zona. En el generador, `SALAS_CAMBIAN: (cuántas, grupo)`.
+- **Comprobado por `val/mapa.py`:** cada versión en cada sala deja libres sus pasos, no encierra suelo y no tapa cajas, enemigos, entradas ni rutas. Truco: deja libres el centro, las esquinas y los bordes.
+- En el editor se ve lo que hay pintado en el nivel; la versión se escribe encima al jugar.
+
+**Sin hacer:** que una sala cambie *durante* la partida, al dar la vuelta al mapa. Habría que rehacer sus sombras y no tocar salas con enemigos, cuerpos u objetos dentro.
+
+**Otras formas, y por qué no**
+| Forma | Problema |
+|---|---|
+| Varias escenas enteras por nivel (versión A, B, C) | Hay que dibujar y mantener cada nivel tres veces; dentro de una partida no cambia nada. |
+| Todo al azar en cada partida | No se puede retocar a mano en GDevelop, y cuesta más que el nivel tenga sentido y equilibrio. |
+| Trozos infinitos generados al andar | No hay sitio al que volver: se pierden la extracción, los portales y lo que dejaste atrás. |
+
+## 3. Multijugador: qué está listo y qué falta
+No hay red. Esto es lo que se ha mirado para que añadirla no obligue a rehacer el juego.
+
+**Arreglado en la fase 132**
+| Fallaba porque | Ahora |
+|---|---|
+| Todos los enemigos miraban al primer `Player` | Cada uno elige al jugador vivo más cercano; los que llevan arma apuntan a su objetivo |
+| Las patrullas nacían lejos de un solo jugador, podían salir delante de otro | Lejos de todos |
+| Zonas de emboscada y puertas solo miraban a uno | Las dispara cualquiera; una puerta no se cierra sobre nadie |
+| Los golpes cuerpo a cuerpo salían hacia `Player` | Salen hacia donde mira el enemigo |
+
+**Regla:** `Player` es siempre el de esta pantalla. Los demás serán otro objeto, `JugadorRemoto`, con sus mismas variables. Todo lo local (cámara, HUD, inventario, cinemáticas) sigue valiendo sin tocarlo.
+
+**Falta, y es trabajo de cuando haya red**
+1. **Quién manda:** un jugador (el anfitrión) decide enemigos, patrullas, botín y puertas; los demás lo reciben. Hoy cada pantalla tiraría sus propios dados.
+2. **Separar `Expedicion`:** mezcla lo del mundo (`Mapas`) con lo personal (`Mochila`, `Equipo`, `Robot`, `Botin`). Lo primero lo llevaría el anfitrión; lo segundo, cada uno.
+3. **Daño:** cada pantalla resuelve lo que recibe su propio jugador. Falta avisar del daño hecho a un enemigo.
+4. **Pausa:** menú, cinemáticas y pausa paran el mundo entero; en red no pueden.
+5. **Mapa sin fin:** las posiciones se envían dentro de una vuelta y cada pantalla las coloca con `lsBucle.cerca`. Dos jugadores lejos el uno del otro ven cada uno su copia; un enemigo que persigue a ambos lo resuelve el anfitrión.
+6. **Muerte:** `Config.Muerte.Caido` ya deja a un jugador en el suelo esperando ayuda; falta la acción de levantarlo.
+
+## 4. Rendimiento
+Los datos de diseño se copiaban enteros cada vez que alguien los leía: unas 74 copias por fotograma (30 KB). `lsDatos` los lee una vez y los comparte: quedan unas 20 (6,5 KB). Medido sin motor, con el juego en marcha en el simulador; los FPS de verdad hay que mirarlos en GDevelop.

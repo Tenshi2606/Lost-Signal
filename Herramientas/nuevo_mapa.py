@@ -1,12 +1,20 @@
-"""Crea o rehace un mapa desde un generador (ver mina.py como plantilla).
+"""Crea o rehace un mapa desde un generador (niveles/nivel0.py como plantilla).
 Uso:  python nuevo_mapa.py proyecto.json salida.json generador.py [EscenaBase]
-- Si la escena del generador (ESCENA) no existe, la crea copiando EscenaBase (por defecto Mapa_Mina): capas, luz,
+- Si la escena del generador (ESCENA) no existe, la crea copiando EscenaBase (por defecto Mapa_Nivel0): capas, luz,
   objetos de escena y eventos (solo 'Enlace a Escena_Mapa'). Si ya existe, SE NIEGA (ADR-021: un mapa existente se edita
   en GDevelop). Solo con --rehacer (ultimo argumento) reemplaza todas sus instancias: perderias los retoques hechos a mano.
 - DatosGame.Mapas.<ID>: lo crea (copia del de la base) si falta; pone Config.Nombre, Escena y Jefes.
 - ENLACES: crea Portales en otras escenas hacia este mapa.
 El generador define: ID, ESCENA, NOMBRE, W, H, T, suelo, col, deco (listas de filas de tiles), TILE_HIT_COL, JUGADOR,
 PORTALES, EXTRACCION, CAJAS, GUARDIAS, ZONAS, SPAWNERS, JEFES, ENLACES y comprobar() (todo alcanzable).
+Opcional: APARICIONES [(tile x, tile y, angulo)] = entradas al azar desde el selector (PuntoAparicion; el angulo es hacia donde entra). Sin ella, un solo punto en JUGADOR. El Player no se coloca: se crea por codigo (ADR-051).
+Opcional: PATRULLAS [(Ruta, Orden, tile x, tile y)]; un guardia la sigue si su tupla (Tipo, x, y, mirada, Ruta, Arma) trae esa Ruta; Arma = ItemId de otra arma para un enemigo equipado ("" = la suya).
+Opcional: GRUPOS = DatosGame.Mapas.<ID>.Patrullas {Inicio, Max, Cada, Distancia, Grupos [{Encuentro, Peso, Rutas}]}: los grupos que recorren esas rutas y se reponen (Docs/28).
+Opcional: PUERTAS [(animacion de Puerta = <Tipo>_H o <Tipo>_V, tile x, tile y)] (Docs/27).
+Opcional: TEMA = Id de DatosGame.Temas (atlas de 8 x 4 y luz); ZONAS_BOTIN [(Id de ZonasBotin, tile x, tile y, ancho, alto)]; INTERIOR = Id de DatosGame.Interiores para esas zonas;
+SALAS_CAMBIAN [(Grupo de VersionesSala, tile x, tile y, ancho, alto)] = salas que eligen version en cada expedicion (Docs/29);
+REPARTO = DatosGame.Mapas.<ID>.Reparto: reglas de lsReparto para ese mapa (Docs/37; sin el, un mapa nuevo hereda las de la escena base); TIPOS_SALIDA {Nombre: tipo de DatosGame.Extracciones};
+BUCLE 1 = mapa sin fin: sus bordes casan (lsBucle, Docs/29); DESCRIPCION, PELIGRO 1-3, EN {Nombre, Descripcion}, DESDE_SANTUARIO 1 (abierto en la tele desde el principio), FIJA 1 (al descubrirlo se queda en la tele; sin ella solo se llega por portal), CATEGORIA (pestaña de la tele, por defecto Estratos), TRANSICION y SONIDO (ambiente): con ellos el mapa queda dado de alta entero, con su ficha.
 Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nada quede en una pared y que los portales casen)."""
 import sys, os, copy, importlib.util
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -14,7 +22,7 @@ from gd import *
 REHACER = "--rehacer" in sys.argv
 args = [a for a in sys.argv[1:] if a != "--rehacer"]
 src, dst, gen_path = args[:3]
-base_name = args[3] if len(args) > 3 else "Mapa_Mina"
+base_name = args[3] if len(args) > 3 else "Mapa_Nivel0"
 spec = importlib.util.spec_from_file_location("gen_mapa", gen_path); M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
 M.comprobar()
 p = cargar(src)
@@ -33,13 +41,14 @@ if sc is None:
 if child(mapas, M.ID) is None:
     de_base = next(c for c in mapas["children"] if to_py(child(c, "Escena")) == base_name)
     nuevo = copy.deepcopy(de_base); nuevos_uuid(nuevo); nuevo["name"] = M.ID; mapas["children"].append(nuevo)
+    nuevo["children"] = [c for c in nuevo["children"] if c["name"] != "Requiere"]; setchild(nuevo, "Ambiente", [])  # son del mapa copiado
 dm = child(mapas, M.ID)
 child(child(dm, "Config"), "Nombre")["value"] = M.NOMBRE
 child(dm, "Escena")["value"] = M.ESCENA
 setchild(dm, "Jefes", [{"Jefe": j, "Chance": c, "X": x * T, "Y": y * T} for j, c, x, y in M.JEFES])
 
 def plantilla(n):
-    for lay in (base, sc, escena(p, "Mapa_Gasolinera")):
+    for lay in (base, sc):
         i = next((i for i in (lay or {}).get("instances", []) if (i["name"] in enemigos if n == "Enemigo" else i["name"] == n)), None)
         if i: return i
     raise SystemExit("sin instancia de ejemplo para " + n)
@@ -49,26 +58,42 @@ def nueva(n, x, y, vars_=None, b=None, **kw):
     if vars_ is not None: i["initialVariables"] = vars_
     i.update(kw); return i
 def tm(n, g):
-    i = copy.deepcopy(plantilla(n)); i.update({"persistentUuid": U(), "x": 0, "y": 0})
+    i = copy.deepcopy(plantilla(n)); i.update({"persistentUuid": U(), "x": 0, "y": 0, "customSize": True, "width": M.W * T, "height": M.H * T})  # el tamano de la escena copiada lo dibujaria estirado
     i["stringProperties"] = [{"name": "tilemap", "value": json.dumps({"tileWidth": T, "tileHeight": T, "dimX": M.W, "dimY": M.H, "layers": [{"id": 0, "alpha": 1, "tiles": g}]}, separators=(",", ":"))}]
     return i
-jx, jy = M.JUGADOR[0] * T, M.JUGADOR[1] * T
-ins = [tm("Suelos", M.suelo), tm("Decoraciones", M.deco), tm("Colisiones", M.col), tm("Traspasables", [[-1] * M.W for _ in range(M.H)])]
-ins += [nueva("Player", jx, jy), nueva("Arma", jx, jy), nueva("PlayerCentro", jx, jy - 6), nueva("Polvo_Caminar", jx + 5, jy + 44)]
+NUEVA = {"angle": 0, "customSize": False, "depth": 0, "height": 0, "keepRatio": True, "layer": "", "name": "", "persistentUuid": "", "width": 0, "x": 0, "y": 0, "zOrder": 4, "numberProperties": [], "stringProperties": [], "initialVariables": []}
+ins = [tm("Suelos", M.suelo), tm("Decoraciones", M.deco), tm("Colisiones", M.col)]
+anim = lambda o, n: next(i for i, a in enumerate(next(x for x in p["objects"] if x["name"] == o)["animations"]) if a["name"] == n)
+dibujo = lambda o, n: [{"name": "animation", "value": anim(o, n)}]  # la animacion con la que se ve en el editor
 for k, (t, c, r) in enumerate(M.CAJAS):
-    ins.append(nueva("Contenedor", c * T + 4, r * T + 4, [ivar("Tipo", t), ivar("Id", "%s_Caja%d" % (M.ID, k + 1))]))
-for n, c, r, m in M.GUARDIAS:
+    ins.append(nueva("Contenedor", c * T + 16, r * T + 16, [ivar("Tipo", t), ivar("Id", "%s_Caja%d" % (M.ID, k + 1))], b=NUEVA, zOrder=4, numberProperties=dibujo("Contenedor", t)))
+for k, (a, c, r) in enumerate(getattr(M, "PUERTAS", [])):
+    ins.append(nueva("Puerta", c * T, r * T, [ivar("Id", "%s_Puerta%d" % (M.ID, k + 1))], b=NUEVA, zOrder=4, numberProperties=dibujo("Puerta", a)))
+for n, c, r, m, *extra in M.GUARDIAS:
     assert n in enemigos, "enemigo sin datos: " + n
-    ins.append(nueva(n, c * T, r * T, [ivar("MiradaInicial", m)], b=plantilla("Enemigo")))
+    ins.append(nueva(n, c * T + 16, r * T + 16, [V("Colocacion", {"Arma": "", "Id": "", "Mirada": m, "Ruta": "", **dict(zip(("Ruta", "Arma"), extra))})], b=plantilla("Enemigo")))
+for rt, orden, c, r in getattr(M, "PATRULLAS", []):
+    ins.append(nueva("PuntoPatrulla", c * T + 16, r * T + 16, [ivar("Ruta", rt), ivar("Orden", orden)], b=plantilla("EnemySpawner")))
+for c, r, ang in getattr(M, "APARICIONES", None) or [(*M.JUGADOR, 0)]:
+    ins.append(nueva("PuntoAparicion", c * T + 16, r * T + 16, [], b=plantilla("PuntoAparicion"), angle=ang))
 for n, t, c, r in M.EXTRACCION:
-    ins.append(nueva("PuntoExtraccion", c * T, r * T, [ivar("Nombre", n), ivar("Tiempo", t)]))
+    ins.append(nueva("PuntoExtraccion", c * T, r * T, [ivar("Nombre", n), ivar("Tiempo", t), ivar("Tipo", getattr(M, "TIPOS_SALIDA", {}).get(n, ""))]))
 for pid, dest, lleg, nom, c, r in M.PORTALES:
     ins.append(nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", dest), ivar("Llegada", lleg), ivar("Nombre", nom)]))
 for z, n, c, r, w, h in M.ZONAS:
     ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", z), ivar("Cantidad", n)], width=w * T, height=h * T, customSize=True))
+for k, (b, c, r, w, h) in enumerate(getattr(M, "ZONAS_BOTIN", [])):
+    ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", 101 + k), ivar("Cantidad", 0), ivar("Botin", b), ivar("Interior", getattr(M, "INTERIOR", ""))], width=w * T, height=h * T, customSize=True))
+for k, (g, c, r, w, h) in enumerate(getattr(M, "SALAS_CAMBIAN", [])):
+    ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", 201 + k), ivar("Cantidad", 0), ivar("Sala", g)], width=w * T, height=h * T, customSize=True))
 for sid, z, tipo, c, r in M.SPAWNERS:
-    ins.append(nueva("EnemySpawner", c * T, r * T, [ivar("IDSpawner", sid), ivar("ZonaPertenece", z), ivar("Tipo", tipo)]))
+    ins.append(nueva("EnemySpawner", c * T + 16, r * T + 16, [ivar("IDSpawner", sid), ivar("ZonaPertenece", z), ivar("Tipo", tipo)]))
 sc["instances"] = ins
+tema = getattr(M, "TEMA", "")
+if tema:
+    setchild(dm, "Tema", tema); atlas = to_py(child(child(dg, "Temas"), tema))["Tiles"]
+    for o in sc["objects"]:
+        if o["type"] == "TileMap::SimpleTileMap": o["content"].update(atlasImage=atlas, rowCount=4, columnCount=8, tileSize=32, tilesWithHitBox="")
 for o in sc["objects"]:
     if o["name"] == "Colisiones":
         o["content"]["tilesWithHitBox"] = ",".join(str(t) for t in sorted(set(int(x) for x in o["content"]["tilesWithHitBox"].split(",") if x) | set(M.TILE_HIT_COL)))
@@ -76,6 +101,21 @@ for esc, pid, lleg, c, r in M.ENLACES:
     otra = escena(p, esc); assert otra, "no existe la escena " + esc
     otra["instances"] = [i for i in otra["instances"] if not (i["name"] == "Portal" and any(v["name"] == "Id" and v["value"] == pid for v in i["initialVariables"]))]
     otra["instances"].append(nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", M.ID), ivar("Llegada", lleg), ivar("Nombre", M.NOMBRE)]))
+cfg = child(dg, "Config")
+if getattr(M, "DESCRIPCION", ""):
+    en = child(child(child(child(dg, "Idiomas"), "Traducciones"), "en"), "Textos")
+    for t, v in ((child(dg, "Textos"), {"Nombre": M.NOMBRE, "Descripcion": M.DESCRIPCION}), (en, getattr(M, "EN", {}))): setchild(child(child(t, "Expediciones"), "Mapas"), M.ID, v)
+setchild(dm, "Bucle", getattr(M, "BUCLE", 0))
+setchild(dm, "Fija", getattr(M, "FIJA", 0)); setchild(dm, "Categoria", getattr(M, "CATEGORIA", "Estratos"))
+if getattr(M, "PELIGRO", 0): setchild(dm, "Peligro", M.PELIGRO)
+if getattr(M, "GRUPOS", None): setchild(dm, "Patrullas", M.GRUPOS)
+if getattr(M, "REPARTO", None): setchild(dm, "Reparto", M.REPARTO)
+if getattr(M, "TRANSICION", ""): setchild(dm, "Transicion", M.TRANSICION)
+if getattr(M, "SONIDO", ""): setchild(child(child(cfg, "Sonido"), "Escenas"), M.ESCENA, {"Musica": "", "Ambiente": M.SONIDO})
+sal = child(child(cfg, "Expediciones"), "Salidas")
+if getattr(M, "DESDE_SANTUARIO", 0) and M.ID not in to_py(sal): sal["children"].append(V(None, M.ID))
+from indice_mapas import ficha
+setchild(dm, "Ficha", ficha(p, to_py(dg), M.ID))
 guardar(p, dst)
 print("Mapa %s (%s) %dx%d: %d cajas, %d guardias, %d extracciones, %d zonas, %d spawners, %d jefes, %d enlaces" % (
     M.ID, M.ESCENA, M.W, M.H, len(M.CAJAS), len(M.GUARDIAS), len(M.EXTRACCION), len(M.ZONAS), len(M.SPAWNERS), len(M.JEFES), len(M.ENLACES)))
