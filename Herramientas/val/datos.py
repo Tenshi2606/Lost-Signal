@@ -455,6 +455,48 @@ for _v, _d in (D.get("Vendedores") or {}).items():
         if _c not in _cats: err(f"Vendedores.{_v}.Categorias: '{_c}' no es una categoria de Config.Comercio")
     for _o in _d.get("Vende") or []:
         if _tipoCat.get((D["Items"].get(_o["ItemId"]) or {}).get("Tipo")) is None: avisos.append(f"Vendedores.{_v}: {_o['ItemId']} cae en la categoria '{_KC.get('Otros')}' (anade su Tipo a Config.Comercio.Categorias)")
+# Menus y opciones (fase 119, ADR-054): destinos, textos es/en, acciones y condiciones que existen en lsMenu, variables de ConfigGame
+_TEN = (((D.get("Idiomas") or {}).get("Traducciones") or {}).get("en") or {}).get("Textos") or {}
+_ME = py(next(v for v in p["variables"] if v["name"] == "Menus")); _CG = py(next(v for v in p["variables"] if v["name"] == "ConfigGame"))
+_js = next("\n".join(e["inlineCode"]) for x in p["externalEvents"] if x["name"] == "Sis_Menu_Comun" for g_ in x["events"] for e in g_.get("events", []) if e.get("inlineCode"))
+_jo = next("\n".join(e["inlineCode"]) for x in p["externalEvents"] if x["name"] == "Sis_Config_AudioVideo" for g_ in x["events"] for q in g_.get("events", []) for e in q.get("events", []) if e.get("inlineCode"))
+def _txt(rama, k, q):
+    if not (D["Textos"].get(rama) or {}).get(k): err(f"{q}: falta Textos.{rama}.{k}")
+_escenas = {l["name"] for l in p["layouts"]}
+for _c, _m in _ME["Data"].items():
+    if _m["Inicio"] not in _m["Menus"]: err(f"Menus.Data.{_c}.Inicio: '{_m['Inicio']}' no existe")
+    if _m.get("Titulo"): _txt("Menu", _m["Titulo"], f"Menus.Data.{_c}")
+    for _k, _d in _m["Menus"].items():
+        q = f"Menus.Data.{_c}.{_k}"
+        if _d.get("Titulo"): _txt("Menu", _d["Titulo"], q)
+        if _d.get("Volver") and _d["Volver"] not in _m["Menus"]: err(f"{q}: Volver '{_d['Volver']}' no existe")
+        if _d.get("Panel", "") not in ("", "partidas", "opciones", "texto"): err(f"{q}: Panel '{_d['Panel']}' no existe")
+        if not _d.get("Panel") and not _d.get("Botones"): err(f"{q}: sin Botones ni Panel")
+        for _b in _d.get("Botones") or []:
+            _txt("Botones", _b["Texto"], q)
+            if _b.get("Confirma"): _txt("Menu", _b["Confirma"], q)
+            if bool(_b.get("Menu")) == bool(_b.get("Accion")): err(f"{q}.{_b['Texto']}: necesita Menu o Accion (uno de los dos)")
+            if _b.get("Menu") and _b["Menu"] not in _m["Menus"]: err(f"{q}.{_b['Texto']}: el menu '{_b['Menu']}' no existe")
+            if _b.get("Accion") and f"    {_b['Accion']}: function" not in _js: err(f"{q}.{_b['Texto']}: la accion '{_b['Accion']}' no esta en ACCIONES de lsMenu")
+            if _b.get("Si") and f"{_b['Si']}: function" not in _js: err(f"{q}.{_b['Texto']}: la condicion '{_b['Si']}' no esta en COND de lsMenu")
+            if _b.get("Accion") == "Viajar" and _b.get("Destino") not in _escenas | {"@Base", "Salir"}: err(f"{q}.{_b['Texto']}: la escena '{_b.get('Destino')}' no existe")
+_OP = D["Config"]["Opciones"]
+for _c in _OP["Categorias"]: _txt("Opciones", "Cat" + _c, "Config.Opciones.Categorias")
+for _k, _d in _OP["Lista"].items():
+    q = f"Config.Opciones.{_k}"; _txt("Opciones", _k, q); _v = _CG
+    for _x in _d["Var"].split("."): _v = _v.get(_x) if isinstance(_v, dict) else None
+    if _v is None: err(f"{q}: ConfigGame.{_d['Var']} no existe")
+    if _d["Cat"] not in _OP["Categorias"]: err(f"{q}: Cat '{_d['Cat']}' no esta en Categorias")
+    if _d["Tipo"] not in ("barra", "interruptor", "idioma", "tecla"): err(f"{q}: Tipo '{_d['Tipo']}' no existe")
+    if _d["Tipo"] == "barra" and not (_d["Min"] < _d["Max"] and _d["Paso"] > 0): err(f"{q}: Min, Max y Paso no valen")
+    if _d.get("Aplica") and f"      {_d['Aplica']}: function" not in _jo: err(f"{q}: Aplica '{_d['Aplica']}' no esta en APLICA de lsOpciones")
+    if _d.get("Etiqueta") and _d["Etiqueta"] not in _CG["Input"]: err(f"{q}: ConfigGame.Input.{_d['Etiqueta']} no existe")
+_tk = [(_CG["Input"][k.split(".")[1]], k) for k in (d["Var"] for d in _OP["Lista"].values() if d["Tipo"] == "tecla")]
+for _x, _k in _tk:
+    if sum(1 for a in _tk if a[0] == _x) > 1: err(f"Config.Opciones: la tecla '{_x}' esta en dos acciones ({_k})")
+for _r in ("Menu", "Opciones", "OpcionesAyuda", "Botones"):
+    for _k in _TEN.get(_r) or {}:
+        if _k not in D["Textos"].get(_r, {}): err(f"Traducciones.en.Textos.{_r}.{_k}: no existe en la base")
 print("\n".join("AVISO " + a for a in avisos))
 print("\n".join(errores) if errores else "SIN ERRORES (%d avisos)" % len(avisos))
 sys.exit(1 if errores else 0)
