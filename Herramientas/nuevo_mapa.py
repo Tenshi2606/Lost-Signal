@@ -50,7 +50,7 @@ def nueva(n, x, y, vars_=None, b=None, **kw):
     if vars_ is not None: i["initialVariables"] = vars_
     i.update(kw); return i
 def tm(n, g):
-    i = copy.deepcopy(plantilla(n)); i.update({"persistentUuid": U(), "x": 0, "y": 0})
+    i = copy.deepcopy(plantilla(n)); i.update({"persistentUuid": U(), "x": 0, "y": 0, "customSize": True, "width": M.W * T, "height": M.H * T})  # el tamano de la escena copiada lo dibujaria estirado
     i["stringProperties"] = [{"name": "tilemap", "value": json.dumps({"tileWidth": T, "tileHeight": T, "dimX": M.W, "dimY": M.H, "layers": [{"id": 0, "alpha": 1, "tiles": g}]}, separators=(",", ":"))}]
     return i
 jx, jy = M.JUGADOR[0] * T, M.JUGADOR[1] * T

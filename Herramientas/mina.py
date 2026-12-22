@@ -38,14 +38,14 @@ PORTALES = [("Mina_Entrada", "Gasolinera", "Gasolinera_Mina", "Gasolinera", 2, 1
 EXTRACCION = [("Pozo", 8, 58, 4), ("Ascensor", 12, 60, 39)]
 CAJAS = [("Caja", 8, 4), ("Caja", 17, 18), ("Caja", 30, 4), ("CajaArmas", 38, 19), ("Caja", 46, 4), ("Caja", 60, 18),
          ("Caja", 3, 25), ("CajaArmas", 17, 40), ("CajaRica", 31, 39), ("Caja", 38, 25), ("Caja", 46, 40), ("CajaRica", 61, 31)]
-GUARDIAS = [("Skorn", 26, 10, 180), ("SkornTirador", 37, 6, 180), ("SkornAcechador", 32, 17, 270),
-            ("Vastago", 50, 5, 180), ("SkornTirador", 56, 15, 90), ("SkornBruto", 46, 13, 180),
+GUARDIAS = [("Skorn", 26, 10, 180), ("RobotGuardia", 37, 6, 180), ("SkornAcechador", 32, 17, 270),
+            ("Vastago", 50, 5, 180), ("RobotAsalto", 56, 15, 90), ("SkornBruto", 46, 13, 180),
             ("Skorn", 12, 27, 0), ("SkornAcechador", 18, 37, 270),
-            ("SkornBruto", 31, 26, 90), ("Skorn", 25, 34, 0), ("SkornTirador", 39, 34, 180),
+            ("SkornBruto", 31, 26, 90), ("Skorn", 25, 34, 0), ("RobotEscopeta", 39, 34, 180),
             ("Vastago", 47, 34, 180), ("SkornBruto", 56, 30, 180)]
 ZONAS = [(1, 3, 2, 24, 19, 19), (2, 3, 43, 24, 20, 19)]                     # IDZona, Cantidad, tile x,y,ancho,alto
 SPAWNERS = [("Tuneles_A", 1, "", 4, 41), ("Tuneles_B", 1, "Skorn", 19, 24), ("Tuneles_C", 1, "SkornAcechador", 10, 41),
-            ("Ascensor_A", 2, "", 61, 24), ("Ascensor_B", 2, "SkornTirador", 44, 41), ("Ascensor_C", 2, "Vastago", 61, 42)]
+            ("Ascensor_A", 2, "", 61, 24), ("Ascensor_B", 2, "RobotAsalto", 44, 41), ("Ascensor_C", 2, "Vastago", 61, 42)]
 JEFES = [("VastagoAlfa", 0.5, 31, 32)]                                  # Jefe (DatosGame.Jefes), probabilidad, tile
 ENLACES = []   # portales a crear en OTRAS escenas hacia aqui: (escena, Id, Llegada, tile x, tile y)
 

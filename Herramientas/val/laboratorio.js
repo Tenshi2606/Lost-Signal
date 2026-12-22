@@ -1,5 +1,5 @@
-// Laboratorio de navegacion (solo en la escena Prueba_IA; datos en sus variables Laboratorio, Carteles y Kit, que escribe Herramientas/prueba_ia.py).
-// Al previsualizar, cada sala saca sus enemigos y les ordena ir de un punto a otro con la navegacion real (lsNav), sin sentidos. Mide el RECORRIDO, no solo la ruta:
+// Laboratorio de navegacion (lo corre val/navegacion.js con las salas de laboratorio.py; hasta la fase 105 iba en la escena Prueba_IA).
+// Cada sala saca sus enemigos y les ordena ir de un punto a otro con la navegacion real (lsNav), sin sentidos. Mide el RECORRIDO, no solo la ruta:
 //   ruta = el Pathfinding dio alguna | llega = estuvo en su destino | muro = px que los muros lo apartan de su ruta | caja = px metido en una caja
 //   tirones = saltos o marcha atras sin ruta nueva | parado = mas rato seguido sin avanzar (s) | rutas = solicitudes | s = tiempo hasta llegar o rendirse
 // OK = hace lo esperado, muro y caja <= 3 px, tirones solo al cambiar de ruta, y rutas sin exceso. Resultado sobre cada sala y tabla en la consola del depurador.
@@ -9,12 +9,6 @@
   const LIMITE = 40, TOL = 3;
   let L = scene.lsLab;
   if (!L) {
-    scene.getVariables().get("Carteles").toJSObject().forEach(function (c) { const t = scene.createObject("UI_Inv_Texto"); t.setLayer(""); t.setZOrder(60); t.setCharacterSize(10); t.setColor("255;230;120"); t.setText(c.Texto); t.setPosition(c.X, c.Y); });
-    const X = game.getVariables().get("Expedicion"), I = game.lsInv, R = game.lsRobot, kit = scene.getVariables().get("Kit").toJSObject(); // equipo de prueba, solo si llegas sin arma
-    if (I && R && !X.getChild("Equipo").getChild("Arma1").getChild("ItemId").getAsString()) {
-      const eq = R.vestir(kit.Equipo); Object.keys(eq).forEach(function (k) { X.getChild("Equipo").getChild(k).fromJSObject(eq[k]); });
-      kit.Mochila.forEach(function (o) { const d = I.def(o.ItemId); for (let n = o.Cantidad; d && n > 0; n -= I.maxPila(d)) I.meter(X.getChild("Mochila"), I.nueva(o.ItemId, Math.min(n, I.maxPila(d))), "Mochila"); });
-    }
     IA.PERFILES.Laboratorio = { percibir: function (sc, c) { c.ve = false; c.herido = false; }, investiga: function (sc, c) {
       const a = c.e.lsLab; if (!a || a.fin) return IA.parar(sc, c);
       if (IA.ir(sc, c, a.dx, a.dy, 1)) { a.fin = true; a.llega = !c.nav.fallos; }

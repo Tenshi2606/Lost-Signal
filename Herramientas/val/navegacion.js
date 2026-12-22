@@ -1,6 +1,6 @@
-// Laboratorio de navegacion sin motor: ejecuta el lsNav, lsIA y registro REALES del proyecto en la escena Prueba_IA, sobre un modelo propio del Pathfinding,
+// Laboratorio de navegacion sin motor: ejecuta el lsNav, lsIA y registro REALES del proyecto en las 15 salas de laboratorio.py, sobre un modelo propio del Pathfinding,
 // de los sprites (caja, mascara, giro, escala), del tilemap y del empuje de los muros, escrito a partir del codigo de GDevelop 5.6.289 (igual en 5.7.290 en lo que toca a rutas).
-// Es una aproximacion: detecta fallos de logica y geometria, pero el resultado que vale es el de la misma escena previsualizada en GDevelop (Docs/12).
+// Es una aproximacion: detecta fallos de logica y geometria, pero lo que vale es ver a los enemigos en GDevelop (Docs/12).
 // Uso: node Herramientas/val/navegacion.js Lost_Signal_Extraction.json [--fps=60] [--publica]   (--publica = como si GDevelop no tuviera la funcion interna de los margenes exactos)
 const fs = require("fs"), path = require("path"), assert = require("assert");
 const ruta = process.argv[2], proj = JSON.parse(fs.readFileSync(ruta, "utf8")), FPS = +(process.argv.find(a => a.startsWith("--fps=")) || "--fps=60").slice(6);
@@ -15,7 +15,8 @@ class Var { constructor(p, k) { this.p = p; this.k = k; }
   setNumber(n) { this.p[this.k] = n; } setString(s) { this.p[this.k] = s; } add(n) { this.setNumber(this.getAsNumber() + n); }
   toJSObject() { return JSON.parse(JSON.stringify(this.p[this.k])); } fromJSObject(o) { this.p[this.k] = JSON.parse(JSON.stringify(o)); } }
 const caja = vars => { const r = Object.fromEntries(vars.map(v => [v.name, js(v)])); return { r, get: n => new Var(r, n) }; };
-const globales = caja(proj.variables), capa = proj.layouts.find(l => l.name === "Prueba_IA"), DEF = {};
+const globales = caja(proj.variables), capa = proj.layouts.find(l => l.name === "Mapa_Mina"), DEF = {}; // de la escena solo se usan sus objetos (tilemap)
+const SALAS = JSON.parse(require("child_process").execFileSync("python3", ["-I", path.join(__dirname, "laboratorio.py")], { encoding: "utf8" }));
 for (const o of [...proj.objects, ...capa.objects]) DEF[o.name] = o;
 const tamPNG = {}, tam = n => tamPNG[n] || (tamPNG[n] = (b => [b.readUInt32BE(16), b.readUInt32BE(20)])(fs.readFileSync(path.join(path.dirname(path.resolve(ruta)), REC[n]))));
 // ---------- objetos ----------
@@ -75,11 +76,12 @@ class Pathfinding {
     const a = this.path[this.seg], b = this.path[this.seg + 1]; if (b) { const k = this.d / this.tot; this.e.setPosition(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); } else this.e.setPosition(...this.path[this.path.length - 1]); }
 }
 // ---------- escena ----------
-const svars = caja(capa.variables), juego = { getVariables: () => globales }, sc = { objs: {}, getGame: () => juego, getVariables: () => svars, getObjects: n => sc.objs[n] || (sc.objs[n] = []), createObject: n => { const o = new Obj(sc, n); sc.getObjects(n).push(o); return o; }, getTimeManager: () => ({ getElapsedTime: () => DT * 1000, getTimeFromStart: () => reloj }) };
-let reloj = 0; MGR.sc = sc; sc.getObjects("Colisiones").push(new Muros(sc, capa.instances.find(i => i.name === "Colisiones")));
-for (const i of capa.instances) if (i.name === "Contenedor" || i.name === "Player") { const o = sc.createObject(i.name); o.setPosition(i.x, i.y); if (i.customSize) o.setScale(i.width / o.g.w); }
-const bloque = marca => { let r; (function w(es) { for (const e of es) { const c = e.inlineCode && [].concat(e.inlineCode).join("\n"); if (c && c.startsWith(marca)) r = c; w(e.events || []); } })([...proj.externalEvents.flatMap(x => x.events), ...capa.events]); assert(r, "falta el bloque " + marca); return new Function("runtimeScene", r); };
-const [ENE, NAV, IA, LAB] = ["// Sis_Enemigos: libreria", "// Navegacion de enemigos", "// IA de enemigos", "// Laboratorio de navegacion"].map(bloque), nombres = Object.keys(globales.r.DatosGame.Enemigos);
+const svars = { r: { Laboratorio: SALAS.Laboratorio, EstadosGame: { Pausa: 0, Muerte: 0 } }, get: n => new Var(svars.r, n) }, juego = { getVariables: () => globales }, sc = { objs: {}, getGame: () => juego, getVariables: () => svars, getObjects: n => sc.objs[n] || (sc.objs[n] = []), createObject: n => { const o = new Obj(sc, n); sc.getObjects(n).push(o); return o; }, getTimeManager: () => ({ getElapsedTime: () => DT * 1000, getTimeFromStart: () => reloj }) };
+let reloj = 0; MGR.sc = sc; sc.getObjects("Colisiones").push(new Muros(sc, { x: 0, y: 0, stringProperties: [{ name: "tilemap", value: JSON.stringify({ dimX: SALAS.W, dimY: SALAS.H, layers: [{ tiles: SALAS.Muros.map(f => f.map(m => m ? 42 : -1)) }] }) }] }));
+for (const [x, y] of SALAS.Cajas) { const o = sc.createObject("Contenedor"); o.setPosition(x, y); o.setScale(16 / o.g.w); }
+sc.createObject("Player").setPosition(-5000, -5000);
+const bloque = marca => { let r; (function w(es) { for (const e of es) { const c = e.inlineCode && [].concat(e.inlineCode).join("\n"); if (c && c.startsWith(marca)) r = c; w(e.events || []); } })(proj.externalEvents.flatMap(x => x.events)); assert(r, "falta el bloque " + marca); return new Function("runtimeScene", r); };
+const [ENE, NAV, IA] = ["// Sis_Enemigos: libreria", "// Navegacion de enemigos", "// IA de enemigos"].map(bloque), LAB = new Function("runtimeScene", fs.readFileSync(path.join(__dirname, "laboratorio.js"), "utf8")), nombres = Object.keys(globales.r.DatosGame.Enemigos);
 const muros = sc.getObjects("Colisiones")[0], tabla = console.table; let filas; console.table = f => { filas = f; };
 const vecinos = {}; let ms = 0, n = 0, pico = 0;
 for (let f = 0; f < 60 * FPS && !filas; f++) {
