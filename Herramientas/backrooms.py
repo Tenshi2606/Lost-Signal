@@ -5,16 +5,21 @@ El plano se cierra sobre si mismo (BUCLE 1, lsBucle): la ultima columna es vecin
 Datos: ID, ESCENA, NOMBRE, TEMA (DatosGame.Temas), SEMILLA, CELDAS (columnas, filas), HUECOS 0-1 (pasos de mas: 0 = laberinto, 1 = casi diafano), LUZ 0-1 (celdas con lampara), OSCURAS (cuantas zonas de 3 x 3 celdas se quedan sin ninguna),
   SALAS (cuantas salas grandes de 2 x 2 o 3 x 2 celdas, con columnas), PUERTAS {tipo de DatosGame.Puertas: peso, "": peso de dejar el hueco sin puerta}, PUERTA_BOTIN (tipo de las puertas de las zonas de botin),
   BOTIN [(id de ZonasBotin, celda x, celda y, ancho, alto, suelo 4 o 6, [tipos de caja])], CAJAS [tipos repartidos por el resto],
-  PORTALES [(Id, Destino, Llegada, Nombre, celda x, celda y)], EXTRACCION [(Nombre, segundos, celda x, celda y)], ENTRADAS (numero de puntos de aparicion),
+  PORTALES [(Id, Destino, Llegada, Nombre, celda x, celda y)], EXTRACCION [(Nombre, segundos, celda x, celda y, tipo de DatosGame.Extracciones; sin el, Libre)], ENTRADAS (numero de puntos de aparicion),
   RUTAS {nombre: (puntos, celdas entre punto y punto, 1 = puede pasar por puertas / 0 = solo por pasos sin puerta)}: rondas de patrulla que vuelven a su principio,
   PATRULLAS (DatosGame.Mapas.<Id>.Patrullas: que grupos las recorren; Docs/28), INTERIOR (Id de DatosGame.Interiores para las zonas de botin; "" = no se tratan como interior),
   SALAS_CAMBIAN (cuantas celdas, grupo de DatosGame.VersionesSala): esas celdas eligen su version al empezar cada expedicion (Docs/29),
   GUARDIAS [enemigo, o (enemigo, ruta) para que haga esa ronda el solo], EMBOSCADAS [(IDZona, cantidad, celda x, celda y, ancho, alto, [tipos, "" = al azar])], JEFES [(Jefe, probabilidad, celda x, celda y)].
+  ESTILO (opcional): como se pinta el mismo plano segun el entorno. {"Grosor": tiles de muro entre celdas (1 o 3), "Muro": [tiles de Colisiones], "Ruido": 0-1 (cuanto se come el borde, para que no salga recto), "Suelto": 0-1 (muros sueltos en los pasos abiertos), "Columna": tile de las esquinas}.
+    Sin el: interior de paredes finas. Bosque = arboles en grosor 3 con ruido (niveles/bosque.py); ciudad = manzanas macizas de grosor 3 y calles de 5 (niveles/ciudad.py). Las zonas de botin son siempre edificios de pared fina, con su puerta.
+  REPARTO (DatosGame.Mapas.<Id>.Reparto): reglas con las que lsReparto coloca salidas, puntos de interes, cajas y guardias en cada expedicion (Docs/37).
 Lo que no lleva celda se coloca al azar (misma semilla = mismo mapa); los guardias, lejos de las entradas."""
 import random
 P = 8; M = P // 2  # M = tile central de una celda
+INTERIOR = {"Grosor": 1, "Muro": [8], "Ruido": 0, "Suelto": 0, "Columna": 12}
 def genera(d):
     rnd = random.Random(d["SEMILLA"]); NX, NY = d["CELDAS"]; W, H = NX * P, NY * P
+    E = {**INTERIOR, **d.get("ESTILO", {})}; G = E["Grosor"] // 2; pinta = random.Random(d["SEMILLA"] * 1000 + 3)  # con su propio azar: el estilo no cambia el plano
     grid = lambda v=-1: [[v] * W for _ in range(H)]
     suelo, col, deco = grid(), grid(), grid()
     celdas = [(x, y) for y in range(NY) for x in range(NX)]
@@ -55,18 +60,26 @@ def genera(d):
         if t == "puerta":
             q = d["PUERTA_BOTIN"] if a in zona or b in zona else rnd.choices(list(d["PUERTAS"]), list(d["PUERTAS"].values()))[0]
             if q: puertas.append((q + ("_V" if vertical else "_H"), *hueco(a, b)))
+        fino = a in zona or b in zona  # un edificio
         for i in range(0, P + 1):
             if (t == "puerta" and M - 1 <= i <= M) or (t == "paso" and M - 1 <= i <= M + 1): continue
-            if vertical: col[(a[1] * P + i) % H][b[0] * P] = 8
-            else: col[b[1] * P][(a[0] * P + i) % W] = 8
+            for g in ((0,) if fino else range(-G, G + 1)):
+                if g and pinta.random() < E["Ruido"]: continue
+                x, y = ((b[0] * P + g) % W, (a[1] * P + i) % H) if vertical else ((a[0] * P + i) % W, (b[1] * P + g) % H)
+                if (x // P, y // P) in zona and not fino: continue
+                if col[y][x] != 8: col[y][x] = 8 if fino else pinta.choice(E["Muro"])
     for x in range(NX):          # esquinas sin muros alrededor: columna
         for y in range(NY):
             c, r = x * P, y * P
-            if col[r][c] == -1 and (rnd.random() < .7 or (x, y) in sala): col[r][c] = 12
+            if col[r][c] == -1 and (rnd.random() < .7 or (x, y) in sala): col[r][c] = E["Columna"]
     for x, y, w, h in salas:     # y en las salas grandes, columnas tambien entre celda y celda
         for a in range(x, x + w):
             for b in range(y + 1, y + h):
-                if col[b * P][a * P + M] == -1: col[b * P][a * P + M] = 12
+                if col[b * P][a * P + M] == -1: col[b * P][a * P + M] = E["Columna"]
+    if E["Suelto"]:              # bosque: algun arbol tambien en los claros grandes, lejos del centro de cada celda
+        for x, y in celdas:
+            a, b = pinta.choice([2, P - 2]), pinta.choice([2, P - 2])
+            if (x, y) not in zona and pinta.random() < E["Suelto"] and col[y * P + b][x * P + a] == -1: col[y * P + b][x * P + a] = pinta.choice(E["Muro"])
     # lo que pide una celda concreta y lo que se reparte al azar
     fijas = set(usadas); libres = [c for c in celdas if c not in zona and c not in usadas]; rnd.shuffle(libres)
     corto = lambda d, n: min(abs(d), n - abs(d)); lejos = lambda c, l, n: all(corto(c[0] - q[0], NX) + corto(c[1] - q[1], NY) >= n for q in l)
@@ -103,12 +116,12 @@ def genera(d):
     for t in d["GUARDIAS"]:
         t, ruta = t if isinstance(t, tuple) else (t, ""); c = rutas[ruta][0] if ruta else next(sitios, None); assert c, "no caben todos los guardias"
         guardias.append((t, *centro(c), rnd.choice([0, 90, 180, 270]), ruta)); usadas.add(c)
-    F = P - 1; ESQ = [(1, 1), (F, 1), (1, F), (F, F)]; cajas = []
+    F = P - 1; ESQ = [(1, 1), (F, 1), (1, F), (F, F)]; cajas = []; LIB = [(1 + G, 1 + G), (F - G, 1 + G), (1 + G, F - G), (F - G, F - G)]  # rincones de una celda de fuera
     for bid, x, y, w, h, _, tipos in d["BOTIN"]:
         sitios = [(cx * P + a, cy * P + b) for cx in range(x, x + w) for cy in range(y, y + h) for a, b in ESQ]; sitios = [s for s in sitios if col[s[1]][s[0]] == -1]
         for t, s in zip(tipos, rnd.sample(sitios, len(tipos))): cajas.append((t, *s))
     sitios = [c for c in libres if c not in vecinas]
-    for t, c in zip(d["CAJAS"], rnd.sample(sitios, len(d["CAJAS"]))): a, b = rnd.choice(ESQ); cajas.append((t, c[0] * P + a, c[1] * P + b))
+    for t, c in zip(d["CAJAS"], rnd.sample(sitios, len(d["CAJAS"]))): a, b = rnd.choice([q for q in LIB if not E["Suelto"] or col[c[1] * P + q[1]][c[0] * P + q[0]] == -1] or [(M, M - 1)]); cajas.append((t, c[0] * P + a, c[1] * P + b))
     # coberturas y detalles
     for c in libres:
         if c in usadas or c in vecinas or rnd.random() > .45: continue
@@ -142,7 +155,7 @@ def genera(d):
     cambian = sorted(random.Random(d["SEMILLA"] * 1000 + 7).sample(aptas, cuantas))
     m = {k: v for k, v in d.items() if k not in ("PORTALES", "EXTRACCION", "GUARDIAS", "CAJAS", "JEFES", "BOTIN", "PUERTAS", "RUTAS", "PATRULLAS", "SALAS_CAMBIAN")}
     m.update(BUCLE=1, W=W, H=H, T=32, suelo=suelo, col=col, deco=deco, TILE_HIT_COL=list(range(8, 16)), JUGADOR=ap[0][:2], APARICIONES=ap, GUARDIAS=guardias, PATRULLAS=patrullas, GRUPOS=d["PATRULLAS"], CAJAS=cajas, PUERTAS=puertas, ZONAS=zonas, SPAWNERS=spawn, ENLACES=d.get("ENLACES", []),
-             PORTALES=[(*p[:4], *centro((p[4], p[5]))) for p in d["PORTALES"]], EXTRACCION=[(e[0], e[1], *centro((e[2], e[3]))) for e in d["EXTRACCION"]], JEFES=[(j[0], j[1], *centro((j[2], j[3]))) for j in d["JEFES"]],
+             PORTALES=[(*p[:4], *centro((p[4], p[5]))) for p in d["PORTALES"]], EXTRACCION=[(e[0], e[1], *centro((e[2], e[3]))) for e in d["EXTRACCION"]], TIPOS_SALIDA={e[0]: e[4] for e in d["EXTRACCION"] if len(e) > 4}, JEFES=[(j[0], j[1], *centro((j[2], j[3]))) for j in d["JEFES"]],
              SALAS_CAMBIAN=[(grupo, x * P + 1, y * P + 1, P - 1, P - 1) for x, y in cambian],
              ZONAS_BOTIN=[(b[0], b[1] * P + 1, b[2] * P + 1, b[3] * P - 1, b[4] * P - 1) for b in d["BOTIN"]])
     def comprobar():

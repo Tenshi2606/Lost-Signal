@@ -45,7 +45,7 @@ const CASO={ santuario:function(){
 { let FINAL=0, FIN=0, PAU=0, VIA=0; const S0=SEM, N=7000, MAPA=process.env.MAPA||(SEM%2?'Nivel0':'Nivel1'), rnd=alAzar(SEM), R=n=>Math.floor(rnd()*n); Math.random=rnd;
  let T=performance.now(); performance.now=()=>T; const DN=Date.now(); Date.now=()=>DN+T;
  const ARM=Object.keys(toJS(proj.variables.find(v=>v.name==='DatosGame')).Items).filter(k=>/^Arma_/.test(k)); const it=(id,c)=>Lib.nueva(id,c), D=G('DatosGame'), I=D.getChild('Items').toJSObject(), ids=Object.keys(I), PF=G('Perfil');
- CELDA.setNumber(CELDA0);
+ CELDA.setNumber(CELDA0); D.getChild('Mapas').fromJSObject(toJS(proj.variables.find(v=>v.name==='DatosGame')).Mapas); // sim.js deja solo dos y retocados
  gdjsStub.evtTools.input={isKeyPressed:()=>false,wasKeyJustPressed:()=>false,wasKeyReleased:()=>false,lastPressedKey:()=>'',showCursor(){},hideCursor(){},keysNameToCode:{}}; gdjsStub.evtTools.window={isFullScreen:()=>false,setFullScreen(){}}; gdjsStub.evtTools.storage={elementExistsInJSONFile:()=>false,writeStringInJSONFile(){},writeNumberInJSONFile(){},readStringFromJSONFile(){},readNumberFromJSONFile(){}}; gdjs=gdjsStub;
  // bloques en el orden real de la escena
  const ex={}; let lay=null; proj.externalEvents.forEach(e=>ex[e.name]=e.events); lay=proj.layouts.find(l=>l.name==='Mapa_'+MAPA); const B=[];

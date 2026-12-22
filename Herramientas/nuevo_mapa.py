@@ -13,6 +13,7 @@ Opcional: GRUPOS = DatosGame.Mapas.<ID>.Patrullas {Inicio, Max, Cada, Distancia,
 Opcional: PUERTAS [(animacion de Puerta = <Tipo>_H o <Tipo>_V, tile x, tile y)] (Docs/27).
 Opcional: TEMA = Id de DatosGame.Temas (atlas de 8 x 4 y luz); ZONAS_BOTIN [(Id de ZonasBotin, tile x, tile y, ancho, alto)]; INTERIOR = Id de DatosGame.Interiores para esas zonas;
 SALAS_CAMBIAN [(Grupo de VersionesSala, tile x, tile y, ancho, alto)] = salas que eligen version en cada expedicion (Docs/29);
+REPARTO = DatosGame.Mapas.<ID>.Reparto: reglas de lsReparto para ese mapa (Docs/37; sin el, un mapa nuevo hereda las de la escena base); TIPOS_SALIDA {Nombre: tipo de DatosGame.Extracciones};
 BUCLE 1 = mapa sin fin: sus bordes casan (lsBucle, Docs/29); DESCRIPCION, PELIGRO 1-3, EN {Nombre, Descripcion}, DESDE_SANTUARIO 1 (abierto en la tele desde el principio), FIJA 1 (al descubrirlo se queda en la tele; sin ella solo se llega por portal), CATEGORIA (pestaña de la tele, por defecto Estratos), TRANSICION y SONIDO (ambiente): con ellos el mapa queda dado de alta entero, con su ficha.
 Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nada quede en una pared y que los portales casen)."""
 import sys, os, copy, importlib.util
@@ -76,7 +77,7 @@ for rt, orden, c, r in getattr(M, "PATRULLAS", []):
 for c, r, ang in getattr(M, "APARICIONES", None) or [(*M.JUGADOR, 0)]:
     ins.append(nueva("PuntoAparicion", c * T + 16, r * T + 16, [], b=plantilla("PuntoAparicion"), angle=ang))
 for n, t, c, r in M.EXTRACCION:
-    ins.append(nueva("PuntoExtraccion", c * T, r * T, [ivar("Nombre", n), ivar("Tiempo", t)]))
+    ins.append(nueva("PuntoExtraccion", c * T, r * T, [ivar("Nombre", n), ivar("Tiempo", t), ivar("Tipo", getattr(M, "TIPOS_SALIDA", {}).get(n, ""))]))
 for pid, dest, lleg, nom, c, r in M.PORTALES:
     ins.append(nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", dest), ivar("Llegada", lleg), ivar("Nombre", nom)]))
 for z, n, c, r, w, h in M.ZONAS:
@@ -108,6 +109,7 @@ setchild(dm, "Bucle", getattr(M, "BUCLE", 0))
 setchild(dm, "Fija", getattr(M, "FIJA", 0)); setchild(dm, "Categoria", getattr(M, "CATEGORIA", "Estratos"))
 if getattr(M, "PELIGRO", 0): setchild(dm, "Peligro", M.PELIGRO)
 if getattr(M, "GRUPOS", None): setchild(dm, "Patrullas", M.GRUPOS)
+if getattr(M, "REPARTO", None): setchild(dm, "Reparto", M.REPARTO)
 if getattr(M, "TRANSICION", ""): setchild(dm, "Transicion", M.TRANSICION)
 if getattr(M, "SONIDO", ""): setchild(child(child(cfg, "Sonido"), "Escenas"), M.ESCENA, {"Musica": "", "Ambiente": M.SONIDO})
 sal = child(child(cfg, "Expediciones"), "Salidas")
