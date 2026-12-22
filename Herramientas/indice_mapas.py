@@ -7,7 +7,7 @@ import sys, os, hashlib, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gd import *
 EXTRA = ("Contenedor", "PuntoExtraccion", "ZonaTrigger", "EnemySpawner", "Portal")
-def vars_(i): return {v["name"]: v["value"] for v in i.get("initialVariables", [])}
+def vars_(i): return {v["name"]: to_py(v) for v in i.get("initialVariables", [])}
 def relevantes(p, D, escena):
     nombres = set(D["Enemigos"]) | set(EXTRA)
     return sorted(((i["name"], round(i["x"]), round(i["y"]), json.dumps(vars_(i), sort_keys=True, ensure_ascii=False)) for i in escena["instances"] if i["name"] in nombres))

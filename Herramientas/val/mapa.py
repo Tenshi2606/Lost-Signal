@@ -64,7 +64,13 @@ for m in escenas:
         if not (sx <= x < sx + su["dimX"] * ts and sy <= y < sy + su["dimY"] * ts): return "fuera del suelo"
         if 0 <= r < len(rows) and 0 <= c < len(rows[r]) and rows[r][c] != -1: return "encima de una pared (tile %d,%d)" % (c, r)
         return ""
-    var = lambda i, n, d=None: next((v["value"] for v in i["initialVariables"] if v["name"] == n), d)
+    var = lambda i, n, d=None: next((to_py(v) for v in i["initialVariables"] if v["name"] == n), d)
+    COL = {v["name"]: v["type"] for v in next(v for v in OBJ["Skorn"]["variables"] if v["name"] == "Colocacion")["children"]}
+    def puesto(i, n): return (var(i, "Colocacion") or {}).get(n, "")
+    for i in m["instances"]:  # GDevelop cambia la estructura entera por la de la instancia: si le falta un campo, el juego lee 0
+        if i["name"] in D["Enemigos"]:
+            for v in i["initialVariables"]:
+                if v["name"] != "Colocacion" or {c["name"]: c["type"] for c in v["children"]} != COL: mal(i["name"], (round(i["x"]), round(i["y"])), "variable de instancia", v["name"], ": solo se edita Colocacion, con sus", len(COL), "campos")
     cuenta = {}
     for i in m["instances"]:
         if i["name"] not in COSAS: continue
@@ -80,7 +86,7 @@ for m in escenas:
         if i["name"] == "Contenedor" and var(i, "Tipo", "Caja") not in D["Contenedores"]: mal("caja con Tipo desconocido", var(i, "Tipo"))
         if i["name"] == "Vendedor" and var(i, "Id", "") not in D.get("Vendedores", {}): mal("vendedor con Id desconocido", var(i, "Id"))
         if i["name"] == "PuntoExtraccion" and (var(i, "Tiempo", 0) or 0) < 0: mal("extraccion con Tiempo negativo")
-    pts = [(var(i, "Ruta", ""), var(i, "Orden", 0)) for i in m["instances"] if i["name"] == "PuntoPatrulla"]; usan = {var(i, "Ruta", "") for i in m["instances"] if i["name"] in D["Enemigos"]} - {""}
+    pts = [(var(i, "Ruta", ""), var(i, "Orden", 0)) for i in m["instances"] if i["name"] == "PuntoPatrulla"]; usan = {puesto(i, "Ruta") for i in m["instances"] if i["name"] in D["Enemigos"]} - {""}
     for x in sorted({x for x in pts if pts.count(x) > 1}): mal("PuntoPatrulla repetido (Ruta, Orden):", x)
     for x in sorted(usan - {q[0] for q in pts}): mal("enemigo con Ruta sin PuntoPatrulla:", x)
     for x in sorted({q[0] for q in pts} - usan): mal("PuntoPatrulla con una Ruta que no usa ningun enemigo:", repr(x))
@@ -97,7 +103,7 @@ for m in escenas:
         if not llega: mal("Portal", var(i, "Id"), "Llegada", var(i, "Llegada"), "no existe en", otra["name"]); continue
         r = libre(i["x"] + var(i, "SalidaX", 40) + 16, i["y"] + var(i, "SalidaY", 0) + 16)  # al llegar por este portal
         if r: mal("llegada junto al portal", var(i, "Id"), r)
-    eids = [var(i, "Id", "") or "%s_%d_%d" % (i["name"], round(i["x"]), round(i["y"])) for i in m["instances"] if i["name"] in D["Enemigos"]]
+    eids = [puesto(i, "Id") or "%s_%d_%d" % (i["name"], round(i["x"]), round(i["y"])) for i in m["instances"] if i["name"] in D["Enemigos"]]
     eids += [var(i, "Id", "") or "%s_%d_%d" % (var(i, "Tipo", "Caja"), round(i["x"]), round(i["y"])) for i in m["instances"] if i["name"] == "Contenedor"]
     for x in {x for x in eids if eids.count(x) > 1}: mal("Id repetido (enemigo/caja):", x)
     mid = next((k for k, md in D["Mapas"].items() if md.get("Escena") == m["name"]), None)

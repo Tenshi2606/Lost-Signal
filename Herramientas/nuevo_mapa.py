@@ -60,7 +60,7 @@ for k, (t, c, r) in enumerate(M.CAJAS):
     ins.append(nueva("Contenedor", c * T + 4, r * T + 4, [ivar("Tipo", t), ivar("Id", "%s_Caja%d" % (M.ID, k + 1))]))
 for n, c, r, m, *extra in M.GUARDIAS:
     assert n in enemigos, "enemigo sin datos: " + n
-    ins.append(nueva(n, c * T + 16, r * T + 16, [ivar("MiradaInicial", m)] + [ivar(k, x) for k, x in zip(("Ruta", "Arma"), extra) if x], b=plantilla("Enemigo")))
+    ins.append(nueva(n, c * T + 16, r * T + 16, [V("Colocacion", {"Arma": "", "Id": "", "Mirada": m, "Ruta": "", **dict(zip(("Ruta", "Arma"), extra))})], b=plantilla("Enemigo")))
 for rt, orden, c, r in getattr(M, "PATRULLAS", []):
     ins.append(nueva("PuntoPatrulla", c * T + 16, r * T + 16, [ivar("Ruta", rt), ivar("Orden", orden)], b=plantilla("EnemySpawner")))
 for n, t, c, r in M.EXTRACCION:
