@@ -967,6 +967,7 @@
       "PartidaDanada": "Damaged data: it will start over",
       "PartidaInfo": "Credits {creditos}   Expeditions {expediciones}   Extractions {extracciones}",
       "PartidaNueva": "Just created",
+      "PartidaRecuperada": "The save was damaged. Your last good copy was loaded.",
       "PartidaVacia": "Empty. Start a new game",
       "Partidas": "Saves",
       "Pausa": "Paused",

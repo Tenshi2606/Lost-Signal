@@ -61356,6 +61356,12 @@
                               "value": "Just created"
                             },
                             {
+                              "name": "PartidaRecuperada",
+                              "persistentUuid": "90a6c3f7-994b-4f8d-b6d5-e03018cd0cf6",
+                              "type": "string",
+                              "value": "The save was damaged. Your last good copy was loaded."
+                            },
+                            {
                               "name": "PartidaVacia",
                               "persistentUuid": "8f5ba4d5-3665-4edd-ab85-84baf8bd85ce",
                               "type": "string",
@@ -113079,6 +113085,12 @@
                   "value": "Recién creada"
                 },
                 {
+                  "name": "PartidaRecuperada",
+                  "persistentUuid": "daff93d1-8b43-4947-8d16-60fe8acb1b71",
+                  "type": "string",
+                  "value": "El guardado estaba dañado. Se ha cargado la última copia buena."
+                },
+                {
                   "name": "PartidaVacia",
                   "persistentUuid": "63bfe170-7edb-4f6d-9f22-69f9da06c8e0",
                   "type": "string",
@@ -141973,7 +141985,7 @@
                         "textG": 0,
                         "textR": 0
                       },
-                      "comment": "2) Lectura del JSON del slot (clave \"Perfil\") y parseo a temporal Partida.Carga"
+                      "comment": "2) Lectura del JSON del slot (clave \"Perfil\") y parseo a temporal Partida.Carga. Si no se puede leer, se usa la copia buena"
                     },
                     {
                       "type": "BuiltinCommonInstructions::Standard",
@@ -142001,6 +142013,29 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::JsCode",
+                      "inlineCode": [
+                        "// Copia buena de la partida (P0.5, ADR-103). Cada carga legible deja su texto en el archivo \"<Partida>_Copia\"; si el guardado no se puede leer o falta, se carga esa copia y se avisa.",
+                        "// El texto danado se conserva en Perfil_Backup_Danado_v0. Borrar una partida borra tambien su copia (Sis_Menu_Comun).",
+                        "(function (runtimeScene) {",
+                        "  const game = runtimeScene.getGame(), g = game.getVariables(), P = g.get(\"Partida\"), S = P.getChild(\"Sistema\"), texto = S.getChild(\"JSONTexto\"), ST = gdjs.evtTools.storage;",
+                        "  const archivo = P.getChild(\"Actual\").getChild(\"Archivo\").getAsString(), copia = archivo + \"_Copia\";",
+                        "  const version = function (t) { try { return Number((JSON.parse(t) || {}).Version) || 0; } catch (e) { return 0; } };",
+                        "  const leido = texto.getAsString(), v = version(leido);",
+                        "  if (v >= 1) { if (v <= S.getChild(\"VersionActual\").getAsNumber()) ST.writeStringInJSONFile(copia, \"Perfil\", leido); return; }",
+                        "  if (!ST.elementExistsInJSONFile(copia, \"Perfil\")) return;",
+                        "  ST.readStringFromJSONFile(copia, \"Perfil\", null, texto);",
+                        "  if (version(texto.getAsString()) < 1) { texto.setString(leido); return; }",
+                        "  if (leido) ST.writeStringInJSONFile(archivo, \"Perfil_Backup_Danado_v0\", leido);",
+                        "  runtimeScene.getVariables().get(\"Guardado\").getChild(\"Pedir\").setNumber(1); // reescribe el guardado roto",
+                        "  if (game.lsInv) game.lsInv.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Menu\").getChild(\"PartidaRecuperada\").getAsString(), 8);",
+                        "})(runtimeScene);"
+                      ],
+                      "parameterObjects": "",
+                      "useStrict": true,
+                      "eventsSheetExpanded": false
                     },
                     {
                       "type": "BuiltinCommonInstructions::Standard",
@@ -143159,21 +143194,25 @@
                 "//   API: paso(scene, contexto, activo) cada fotograma; partida(n) -> {n, existe, info}; crear/borrar/entrar(scene, n).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsMenu && game.lsMenu.version === 2) return;",
+                "  if (game.lsMenu && game.lsMenu.version === 3) return;",
                 "  const g = game.getVariables(), M = g.get(\"Menus\"), CFG = M.getChild(\"Config\").toJSObject(), DATA = M.getChild(\"Data\").toJSObject(), E = CFG.Estilo;",
                 "  const TX = function (rama, k) { const v = g.get(\"DatosGame\").getChild(\"Textos\").getChild(rama); return k && v.hasChild(k) ? v.getChild(k).getAsString() : \"\"; };",
                 "  const I = function (k) { return g.get(\"Input\").getChild(k).getAsNumber(); };",
                 "  const op = function () { return game.lsOpciones; };",
                 "  const suena = function (scene, n) { if (game.lsSonido) game.lsSonido.tocar(scene, n); };",
                 "",
-                "  // ---------- Partidas (archivos \"Partida<n>\") ----------",
+                "  // ---------- Partidas (archivos \"Partida<n>\" y su copia buena \"Partida<n>_Copia\") ----------",
                 "  const ST = function () { return gdjs.evtTools.storage; }, archivo = function (n) { return \"Partida\" + n; }, tmp = function (k) { return g.get(\"Temporal\").getChild(\"GuardarPartida\").getChild(k); };",
-                "  const partida = function (n) {",
-                "    const f = archivo(n), r = { n: n, existe: ST().elementExistsInJSONFile(f, \"Meta/Existe\"), info: null };",
-                "    if (!r.existe || !ST().elementExistsInJSONFile(f, \"Perfil\")) return r;",
+                "  const leer = function (f) { // el perfil guardado, o null si no esta o no se puede leer",
+                "    if (!ST().elementExistsInJSONFile(f, \"Perfil\")) return null;",
                 "    tmp(\"TempCargaTexto\").setString(\"\"); ST().readStringFromJSONFile(f, \"Perfil\", null, tmp(\"TempCargaTexto\"));",
-                "    tmp(\"TempCargaValor\").setNumber(0); ST().readNumberFromJSONFile(f, \"Meta/Fecha\", null, tmp(\"TempCargaValor\"));",
-                "    try { const p = JSON.parse(tmp(\"TempCargaTexto\").getAsString()), s = p.Estadisticas || {}; r.info = { Creditos: p.Creditos | 0, Expediciones: s.Expediciones | 0, Extracciones: s.Extracciones | 0, Fecha: tmp(\"TempCargaValor\").getAsNumber() }; } catch (e) { r.danada = true; }",
+                "    try { return JSON.parse(tmp(\"TempCargaTexto\").getAsString()); } catch (e) { return null; }",
+                "  };",
+                "  const partida = function (n) {",
+                "    const f = archivo(n), p = leer(f) || leer(f + \"_Copia\"), r = { n: n, existe: !!p || ST().elementExistsInJSONFile(f, \"Meta/Existe\"), info: null };",
+                "    if (!p) { r.danada = r.existe && ST().elementExistsInJSONFile(f, \"Perfil\"); return r; }",
+                "    const s = p.Estadisticas || {}; tmp(\"TempCargaValor\").setNumber(0); ST().readNumberFromJSONFile(f, \"Meta/Fecha\", null, tmp(\"TempCargaValor\"));",
+                "    r.info = { Creditos: p.Creditos | 0, Expediciones: s.Expediciones | 0, Extracciones: s.Extracciones | 0, Fecha: tmp(\"TempCargaValor\").getAsNumber() };",
                 "    return r;",
                 "  };",
                 "  const ultima = function () { const v = tmp(\"TempCargaValor\"); v.setNumber(0); ST().readNumberFromJSONFile(\"ConfigGlobal\", \"Partida/Ultima\", null, v); const n = v.getAsNumber(); return n > 0 && partida(n).existe ? n : 0; };",
@@ -143190,7 +143229,7 @@
                 "    A.getChild(\"Archivo\").setString(f); A.getChild(\"SlotActivo\").setNumber(n);",
                 "    viajar(scene, base());",
                 "  };",
-                "  const borrar = function (scene, n) { ST().clearJSONFile(archivo(n)); };",
+                "  const borrar = function (scene, n) { ST().clearJSONFile(archivo(n)); ST().clearJSONFile(archivo(n) + \"_Copia\"); };",
                 "  // ---------- Acciones y condiciones de los botones ----------",
                 "  const ACCIONES = {",
                 "    Reanudar: function (scene) { scene.getVariables().get(\"EstadosGame\").getChild(\"Flujo\").getChild(\"Solicitud\").setString(\"Continuar\"); },",
@@ -143322,7 +143361,7 @@
                 "    if (cambia) for (let i = n; i < S.txt.length; i++) S.txt[i].hide(true);",
                 "  };",
                 "  game.lsMenu = {",
-                "    version: 2, partida: partida, ultima: ultima, entrar: entrar, borrar: borrar,",
+                "    version: 3, partida: partida, ultima: ultima, entrar: entrar, borrar: borrar,",
                 "    paso: function (scene, ctx, activo) {",
                 "      const S = scene.lsMenuUI || (scene.lsMenuUI = { txt: [], v: 0, firma: \"\" }), ahora = performance.now(), dt = Math.min(0.1, (ahora - (S.t || ahora)) / 1000); S.t = ahora; // reloj real: en pausa el tiempo del juego esta parado",
                 "      if (!activo) {",
