@@ -413,6 +413,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 - El kit ya no se da solo al cargar: un perfil nuevo empieza sin equipo y el Encargado ofrece «Kit inicial» (opción `Kit` de su diálogo, panel de lista `kit`).
 - `Config.KitBasico {Objetos [{ItemId, Cantidad, Hueco?}], Condiciones {SinArma, UnaPorExpedicion}}` (antes `Arma/Municion/CantidadMunicion`). Hoy: pistola (Arma1), 36 de 9 mm, 2 selladores de cinta y mochila pequeña (hueco Mochila). Un hueco ocupado manda el objeto a la mochila; lo que no quepa, al alijo.
+- (Fase 142: `UnaPorExpedicion`/`UltimaExpedicion` ya no se usan; manda `Condiciones.Renueva`, `Docs/32` §3.)
 - `SinArma`: no hay arma en equipo, mochila **ni alijo** (un arma guardada voluntariamente no es kit perdido). `UnaPorExpedicion`: `Perfil.Kit {Entregas, UltimaExpedicion (-1 = nunca)}`; solo se repite si `Estadisticas.Expediciones` ha subido. `Perfil.Kit` se guarda (carga tolerante; partidas viejas = sin entregas, se pueden pedir).
 - lsInv v21: `kitPerdido`, `kitCumple` ("" o clave de `Textos.Kit`), `kitDar`, `kitEntregar`; `kitBasico` queda solo para la vista previa directa de un mapa. lsComercio v11: `filasKit`.
 - Sin probar en GDevelop: tabla fase 75 de `Docs/12`.

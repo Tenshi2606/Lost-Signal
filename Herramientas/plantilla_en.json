@@ -2,6 +2,9 @@
   "Config": {
     "Tactil": {
       "Botones": {
+        "Apuntar": {
+          "Texto": "AIM"
+        },
         "Arma": {
           "Texto": "GUN"
         },
@@ -53,6 +56,11 @@
     "Arma_Escopeta": {
       "Descripcion": "Pump shotgun. 12g shells.",
       "Nombre": "Shotgun"
+    },
+    "Arma_Lanzamisiles": {
+      "Corto": "Rocket l.",
+      "Descripcion": "A slow rocket that explodes on contact. Uses rockets.",
+      "Nombre": "Rocket launcher"
     },
     "Arma_Pistola": {
       "Descripcion": "Semi-automatic pistol. 9mm.",
@@ -204,6 +212,11 @@
       "Descripcion": "For the Pistol, SB24 and SK9.",
       "Nombre": "9mm ammo"
     },
+    "Municion_Cohete": {
+      "Corto": "Rocket",
+      "Descripcion": "For the rocket launcher.",
+      "Nombre": "Rocket"
+    },
     "NucleoLigero": {
       "Descripcion": "Add-on: +5% speed.",
       "Nombre": "Light core"
@@ -232,15 +245,265 @@
       "Descripcion": "Opens electronic doors.",
       "Nombre": "Access card"
     },
-    "Arma_Lanzamisiles": {
-      "Nombre": "Rocket launcher",
-      "Corto": "Rocket l.",
-      "Descripcion": "A slow rocket that explodes on contact. Uses rockets."
+    "Cables": {
+      "Corto": "Wires",
+      "Descripcion": "Crafting material.",
+      "Nombre": "Wires"
     },
-    "Municion_Cohete": {
-      "Nombre": "Rocket",
-      "Corto": "Rocket",
-      "Descripcion": "For the rocket launcher."
+    "Tornillos": {
+      "Corto": "Screws",
+      "Descripcion": "Crafting material.",
+      "Nombre": "Screws"
+    },
+    "Polvora": {
+      "Corto": "Powder",
+      "Descripcion": "Material: ammo and explosives.",
+      "Nombre": "Gunpowder"
+    },
+    "Aceite": {
+      "Corto": "Oil",
+      "Descripcion": "Material: sealants and moving parts.",
+      "Nombre": "Industrial oil"
+    },
+    "Refrigerante": {
+      "Corto": "Coolant",
+      "Descripcion": "Material: batteries and energy modules.",
+      "Nombre": "Coolant"
+    },
+    "PlacaCircuito": {
+      "Corto": "Circuit",
+      "Descripcion": "Material: electronics and weapon cores.",
+      "Nombre": "Circuit board"
+    },
+    "LenteOptica": {
+      "Corto": "Lens",
+      "Descripcion": "Material: sights.",
+      "Nombre": "Optical lens"
+    },
+    "AleacionLigera": {
+      "Corto": "Alloy",
+      "Descripcion": "Material: barrels and armor.",
+      "Nombre": "Light alloy"
+    },
+    "Boligrafo": {
+      "Corto": "Pen",
+      "Descripcion": "It still writes.",
+      "Nombre": "Pen"
+    },
+    "TazaCafe": {
+      "Corto": "Mug",
+      "Descripcion": "With dried leftovers.",
+      "Nombre": "Coffee mug"
+    },
+    "LibroNovela": {
+      "Corto": "Novel",
+      "Descripcion": "The ending is missing.",
+      "Nombre": "Worn novel"
+    },
+    "LibroManual": {
+      "Corto": "Manual",
+      "Descripcion": "Diagrams of machines that no longer exist.",
+      "Nombre": "Maintenance manual"
+    },
+    "LibroCuentas": {
+      "Corto": "Ledger",
+      "Descripcion": "Someone was logging night deliveries.",
+      "Nombre": "Ledger"
+    },
+    "LibroAnatomia": {
+      "Corto": "Atlas",
+      "Descripcion": "Soft tissue. How odd.",
+      "Nombre": "Anatomy atlas"
+    },
+    "FotoEnmarcada": {
+      "Corto": "Photo",
+      "Descripcion": "A family in front of a TV set.",
+      "Nombre": "Framed photo"
+    },
+    "RelojBolsillo": {
+      "Corto": "Watch",
+      "Descripcion": "Stopped at 3:07.",
+      "Nombre": "Pocket watch"
+    },
+    "DiscoMaestro": {
+      "Corto": "Master",
+      "Descripcion": "A full server copy. Highly wanted.",
+      "Nombre": "Master disk"
+    },
+    "Termometro": {
+      "Corto": "Thermo.",
+      "Descripcion": "Mercury.",
+      "Nombre": "Thermometer"
+    },
+    "Microscopio": {
+      "Corto": "Microsc.",
+      "Descripcion": "The optics are fine.",
+      "Nombre": "Portable microscope"
+    },
+    "MuestraSellada": {
+      "Corto": "Sample",
+      "Descripcion": "It moves when you look away.",
+      "Nombre": "Sealed sample"
+    },
+    "Destornillador": {
+      "Corto": "Screwdr.",
+      "Descripcion": "Magnetic.",
+      "Nombre": "Screwdriver"
+    },
+    "Multimetro": {
+      "Corto": "Multim.",
+      "Descripcion": "Reads impossible voltages.",
+      "Nombre": "Multimeter"
+    },
+    "PlanoMotor": {
+      "Corto": "Bluepr.",
+      "Descripcion": "It looks like no engine you know.",
+      "Nombre": "Engine blueprint"
+    },
+    "CeldaReactor": {
+      "Corto": "Cell",
+      "Descripcion": "Still warm. Worth a fortune.",
+      "Nombre": "Reactor cell"
+    },
+    "InsigniaGuardia": {
+      "Corto": "Badge",
+      "Descripcion": "Access level scratched off.",
+      "Nombre": "Guard badge"
+    },
+    "MiraRota": {
+      "Corto": "Br. sight",
+      "Descripcion": "Only good for its lens.",
+      "Nombre": "Broken sight"
+    },
+    "Medalla": {
+      "Corto": "Medal",
+      "Descripcion": "Robot of the month.",
+      "Nombre": "Service medal"
+    },
+    "CodigosArmeria": {
+      "Corto": "Codes",
+      "Descripcion": "Someone will pay a lot for this.",
+      "Nombre": "Armory codes"
+    },
+    "LataSellada": {
+      "Corto": "Can",
+      "Descripcion": "No label.",
+      "Nombre": "Sealed can"
+    },
+    "Casete": {
+      "Corto": "Tape",
+      "Descripcion": "Home recording.",
+      "Nombre": "Cassette"
+    },
+    "Llavero": {
+      "Corto": "Keys",
+      "Descripcion": "None of these keys open anything here.",
+      "Nombre": "Key ring"
+    },
+    "RadioPortatil": {
+      "Corto": "Radio",
+      "Descripcion": "It only picks up one signal.",
+      "Nombre": "Portable radio"
+    },
+    "FiguraTele": {
+      "Corto": "Figurine",
+      "Descripcion": "It looks like you.",
+      "Nombre": "TV figurine"
+    },
+    "Diario": {
+      "Corto": "Diary",
+      "Descripcion": "Pages about corridors that change. The Archivist wants it.",
+      "Nombre": "Archivist's diary"
+    },
+    "SelladorIndustrial": {
+      "Corto": "Ind. seal",
+      "Descripcion": "Seals any leak and repairs 20 (1.5 s).",
+      "Nombre": "Industrial sealant"
+    },
+    "CeldaRapida": {
+      "Corto": "Q. cell",
+      "Descripcion": "Fills stamina almost instantly (0.6 s).",
+      "Nombre": "Quick cell"
+    },
+    "NanoPasta": {
+      "Corto": "Nanopas.",
+      "Descripcion": "Repairs 75 integrity (4 s).",
+      "Nombre": "Nanopaste"
+    },
+    "GranadaPulso": {
+      "Corto": "Pulse",
+      "Descripcion": "Barely any damage, but it freezes nearby enemies for 2.6 s. Thrown with quick use (E).",
+      "Nombre": "Pulse grenade"
+    },
+    "BobinaRecarga": {
+      "Corto": "Coil",
+      "Descripcion": "Module: reload 20% faster.",
+      "Nombre": "Reload coil"
+    },
+    "PlacaCeramica": {
+      "Corto": "Ceramic",
+      "Descripcion": "Module: +20 integrity.",
+      "Nombre": "Ceramic plate"
+    },
+    "CanonLargo": {
+      "Corto": "Long b.",
+      "Descripcion": "Muzzle. Damage x1.1, range x1.2, noise x1.15.",
+      "Nombre": "Long barrel"
+    },
+    "MiraLarga": {
+      "Corto": "Long s.",
+      "Descripcion": "Sight. Range x1.35, spread -4, fire interval x1.05 (slower).",
+      "Nombre": "Long range sight"
+    },
+    "CargadorTambor": {
+      "Corto": "Drum",
+      "Descripcion": "Magazine. Capacity x2, reload x1.5.",
+      "Nombre": "Drum magazine"
+    },
+    "CulataPesada": {
+      "Corto": "Heavy st.",
+      "Descripcion": "Stock. Spread -5, fire interval x1.1 (slower).",
+      "Nombre": "Heavy stock"
+    },
+    "NucleoPulso": {
+      "Corto": "Pulse c.",
+      "Descripcion": "Core. Every bullet stuns for 0.35 s, damage x0.8.",
+      "Nombre": "Pulse core"
+    },
+    "NucleoExplosivo": {
+      "Corto": "Expl. c.",
+      "Descripcion": "Core. Explosive bullets that stun; damage x0.5, fire interval x1.5 (slower), magazine x0.6. Semi-automatic bullet weapons only.",
+      "Nombre": "Explosive core"
+    },
+    "NucleoAutomatico": {
+      "Corto": "Auto c.",
+      "Descripcion": "Core. The weapon fires full auto: fire interval x0.6 (faster), damage x0.75, spread +4. Semi-automatics only.",
+      "Nombre": "Automatic core"
+    },
+    "NucleoPerforante": {
+      "Corto": "Pierc. c.",
+      "Descripcion": "Core. Bullets go through 2 more enemies.",
+      "Nombre": "Piercing core"
+    },
+    "NucleoCritico": {
+      "Corto": "Crit. c.",
+      "Descripcion": "Core. 15% critical shots, fire interval x1.1 (slower).",
+      "Nombre": "Critical core"
+    },
+    "Arma_Revolver": {
+      "Corto": "Revolver",
+      "Descripcion": "Six rounds, heavy damage. 9mm.",
+      "Nombre": "Revolver"
+    },
+    "Arma_Carabina": {
+      "Corto": "Carbine",
+      "Descripcion": "Semi-automatic and accurate. 5.56.",
+      "Nombre": "Carbine"
+    },
+    "Arma_EscopetaAuto": {
+      "Corto": "Auto shotg.",
+      "Descripcion": "Empties its magazine in no time. 12g.",
+      "Nombre": "Automatic shotgun"
     }
   },
   "Jefes": {
@@ -311,6 +574,51 @@
         }
       ],
       "Texto": "Reach the far warehouse and open Level 1's reinforced crate. Extract to secure it."
+    },
+    "Mis_Contrato": {
+      "Nombre": "Contract: clean-up",
+      "Texto": "Steady work: take out 8 enemies and come back. Repeatable."
+    },
+    "Mis_Biblioteca": {
+      "Nombre": "Contract: library",
+      "Texto": "I buy books. You'll find them lying on tables and in offices. Repeatable.",
+      "Objetivos": [
+        {
+          "Nombre": "books"
+        }
+      ]
+    },
+    "Mis_Archivista": {
+      "Nombre": "The lost archivist",
+      "Texto": "An archivist never came back from Level 0. Find them and see what they need.",
+      "Eventos": [
+        {
+          "Texto": "Finally, someone! I left my diary in the Offices. Take it to the Sanctuary, I'll get out on my own."
+        }
+      ]
+    },
+    "Mis_Capataz": {
+      "Nombre": "Hunt the Foreman",
+      "Texto": "The diary mentions a huge Skorn on Level 0. Finish it.",
+      "Eventos": [
+        {},
+        {
+          "Texto": "Something big is moving through the corridors..."
+        }
+      ]
+    },
+    "Mis_Municion": {
+      "Nombre": "Homemade ammo",
+      "Texto": "Show me you can use the workbench.",
+      "Objetivos": [
+        {
+          "Nombre": "ammo"
+        }
+      ]
+    },
+    "Mis_Expedicion": {
+      "Nombre": "There and back",
+      "Texto": "Enter Level 1 and get out alive."
     }
   },
   "Modulos": {
@@ -370,6 +678,10 @@
     "Mira": {
       "Corto": "Sight",
       "Nombre": "Sight"
+    },
+    "Nucleo": {
+      "Corto": "Core",
+      "Nombre": "Core"
     }
   },
   "Textos": {
@@ -444,14 +756,14 @@
       "JefeFase": "is enraged!",
       "MapaBloqueado": "Locked. Needs: {mejora}",
       "MochilaLlena": "Backpack full",
+      "PuertaOcupada": "Cannot close it: something is in the way",
       "Recoger": "Pick up",
       "Recogiendo": "Picking up",
       "Registrar": "Search container",
       "Restos": "Remains of",
       "Rueda": "wheel",
       "Vacio": "empty",
-      "Viajar": "Go to",
-      "PuertaOcupada": "Cannot close it: something is in the way"
+      "Viajar": "Go to"
     },
     "Expediciones": {
       "Bloqueada": "Locked",
@@ -464,15 +776,16 @@
       "Jefe": "Boss",
       "Mapas": {
         "Nivel0": {
-          "Nombre": "Level 0",
-          "Descripcion": "Yellow corridors, over and over. The hum never stops."
+          "Descripcion": "Yellow corridors, over and over. The hum never stops.",
+          "Nombre": "Level 0"
         },
         "Nivel1": {
-          "Nombre": "Level 1",
-          "Descripcion": "Dim concrete warehouses. Better loot and armed robots."
+          "Descripcion": "Dim concrete warehouses. Better loot and armed robots.",
+          "Nombre": "Level 1"
         }
       },
       "Partir": "Depart",
+      "Patrullas": "Patrols: up to {n} groups, they keep coming",
       "Peligro": "Danger",
       "PorPortal": "Via portal",
       "Portales": "Portals",
@@ -482,7 +795,14 @@
       "Usar": "Expeditions",
       "Zonas": "in zones",
       "ZonasBotin": "Areas",
-      "Patrullas": "Patrols: up to {n} groups, they keep coming"
+      "Categorias": {
+        "Estratos": "Strata"
+      },
+      "Oculto": "???",
+      "SinDescubrir": "Undiscovered",
+      "Pista": "A portal in {mapa} leads here",
+      "NuevoFijo": "Level discovered: {mapa}. You can now depart to it from the Sanctuary.",
+      "Nuevo": "Level discovered: {mapa}. Only reachable via portal."
     },
     "Fabricar": {
       "Ayuda": "Pick a recipe and press Craft: uses material from the stash, then the backpack; the result goes to the backpack (or the stash).   Esc: close",
@@ -569,7 +889,10 @@
       "UltimaExtraido": "Last expedition: extracted with {n} loot items (~{v} {moneda})",
       "UltimaPerdida": "Last expedition: you lost {n} loot items",
       "VaEn": "Goes in the {cat} section",
-      "Valor": "Value:"
+      "Valor": "Value:",
+      "SacarBalas": "Unload",
+      "SinSitioBalas": "No room left for all the bullets",
+      "DelKit": "From the starter kit: cannot be sold"
     },
     "Jugador": {
       "AlCerrar": "- starts on close",
@@ -608,11 +931,11 @@
     "Kit": {
       "Boton": "Receive",
       "Contiene": "Includes: {lista}",
-      "Espera": "Go on an expedition before asking for another",
       "Hecho": "Kit delivered",
       "Nada": "No kit",
       "TieneArma": "You still have a weapon (equipment, backpack or stash)",
-      "Titulo": "Starter kit"
+      "Titulo": "Starter kit",
+      "Espera": "You already got it: extract alive from an expedition to ask for another"
     },
     "Mapa": {
       "Bloqueado": "Locked",
@@ -670,7 +993,16 @@
       "Recoger": "Deliver {x}",
       "Recompensa": "Reward:",
       "Requiere": "Requires:",
-      "SinEncargos": "No jobs for now"
+      "SinEncargos": "No jobs for now",
+      "Ubicacion": "Gives you the location of {mapas}",
+      "Hablar": "Talk to {x}",
+      "Llegar": "Enter {x}",
+      "Extraer": "Extract from {x}",
+      "Fabricar": "Craft {x}",
+      "Hecho": "(done)",
+      "Cualquiera": "enemies",
+      "ConArma": "with {x}",
+      "MapaNuevo": "New map in the selector: {x}"
     },
     "Modulos": {
       "Bloqueada": "Locked",
@@ -797,14 +1129,14 @@
     },
     "Zonas": {
       "Armeria": "Armory",
-      "Enfermeria": "Infirmary",
-      "Oficinas": "Offices",
-      "Laboratorio": "Laboratory",
       "Chatarreria": "Scrapyard",
+      "Enfermeria": "Infirmary",
       "Exploracion": "Exploration",
+      "Laboratorio": "Laboratory",
+      "Oficinas": "Offices",
       "Refugio": "Sanctuary",
-      "TallerAlmacen": "Workshop & storage",
-      "Taller": "Workshop"
+      "Taller": "Workshop",
+      "TallerAlmacen": "Workshop & storage"
     }
   },
   "Vendedores": {
@@ -862,6 +1194,46 @@
         "Saludo": "Nice dents you've got. Want me to take a look?"
       },
       "Nombre": "Mechanic"
+    },
+    "Archivista": {
+      "Nombre": "Archivist"
+    }
+  },
+  "Enemigos": {
+    "Explorador": {
+      "Config": {
+        "Nombre": "Scout"
+      }
+    },
+    "SkornAcechador": {
+      "Config": {
+        "Nombre": "Skorn stalker"
+      }
+    },
+    "SkornBruto": {
+      "Config": {
+        "Nombre": "Skorn brute"
+      }
+    },
+    "UnidadPesada": {
+      "Config": {
+        "Nombre": "Heavy unit"
+      }
+    },
+    "RobotGuardia": {
+      "Config": {
+        "Nombre": "Guard robot"
+      }
+    },
+    "RobotAsalto": {
+      "Config": {
+        "Nombre": "Assault robot"
+      }
+    },
+    "RobotEscopeta": {
+      "Config": {
+        "Nombre": "Shotgun robot"
+      }
     }
   }
 }

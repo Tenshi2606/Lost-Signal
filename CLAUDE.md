@@ -5,7 +5,7 @@ Instrucciones permanentes para cualquier sesión que trabaje en este proyecto. L
 ## 1. Identidad y dirección
 
 - **Proyecto:** Lost Signal, juego 2D top-down hecho en **GDevelop 5.7.290** (`gdVersion` del JSON). El jugador es un **robot con cabeza de televisor**.
-- **Estado (22-dic-2026, fase 140):** extracción jugable. Santuario con salas (exploración, taller y almacén, armería, laboratorio, enfermería, chatarrería) y dos niveles backrooms **sin fin** (`Mapa_Nivel0`, `Mapa_Nivel1`) unidos por portales, con luz, puertas, zonas de botín, interiores y patrullas. Inventario por cuadrícula, equipo por piezas, uso rápido, supervivencia, enemigos y robots con IA común, encargos, módulos, idiomas (es/en), táctil opcional. Lo probado y lo que no: `Docs/12`.
+- **Estado (22-dic-2026, fase 145):** extracción jugable. Santuario con salas (exploración, taller y almacén, armería, laboratorio, enfermería, chatarrería) y dos niveles backrooms **sin fin** (`Mapa_Nivel0`, `Mapa_Nivel1`) unidos por portales, con luz, puertas, zonas de botín, interiores y patrullas. Inventario por cuadrícula, equipo por piezas, uso rápido, supervivencia, enemigos y robots con IA común, misiones por datos con eventos en mapas, botín suelto, módulos, idiomas (es/en), táctil opcional. Lo probado y lo que no: `Docs/12`.
 - **Dirección nueva:** **juego de extracción PvE**, single player primero, con arquitectura preparada para multijugador futuro (sin networking todavía).
 - **Loop objetivo:** Santuario → preparar → elegir mapa → expedición (explorar, combatir, lootear) → extraer → volver y gestionar recompensas.
 - **Regla de riesgo:** extraer = conservar lo transportado; morir = perder el botín de la expedición. La progresión permanente vive separada del inventario transportado.
@@ -50,6 +50,8 @@ Reglas:
 - En una instancia de enemigo solo se edita `Colocacion {Arma, Id, Mirada, Ruta}`, con los cuatro campos (ADR-045, `Docs/23` §6).
 - La integridad solo la escriben `salud.js` (máxima) y `supervivencia.js` (daño, estados, tratamientos) en `Expedicion.Robot`; `Perfil.Robot` solo lo escriben expedicion.js (al extraer/morir), la carga y el servicio médico (`lsComercio.curar`); Health es un espejo (`Vida.Actual/Maxima`), a 0 mueres (no hay muerte por cabeza). El daño entra en bruto por `Player.Dano.Pendiente` + `Dano.Fuente` (nombre del enemigo).
 - Quien dañe al jugador desde un sitio concreto pone también `pl.lsGolpeDe = [x, y]`: de ahí sale el arco que dice de qué lado llega (`lsMarcas`).
+- Un suceso que cuente para una misión se dice con `lsMisiones.evento(tipo, datos)`; nunca lógica de una misión en otro sitio (ADR-081). Aturdir, solo con `lsEnemigos.aturdir`.
+- Lo que sale del kit lleva `Estado.Kit`: quien copie un objeto o lo pase al suelo lo conserva (ADR-080).
 - Qué niveles están abiertos lo dice solo `lsExpediciones.estado(id)`; `Perfil.Mapas` guarda cómo se conoce cada uno (`Docs/31` §2).
 - El daño a un enemigo entra solo por `Enemys.Dano.Pendiente` + `Dano.Tipo` (eventos) o `lsEnemigos.danar(obj, n, tipo)` (JS); nadie más resta `Stats.VidaActual` (ADR-028).
 - El dinero es `Perfil.Creditos` (se guarda). Las compras pueden costar material (`Coste`): sale del alijo y luego de la mochila.
@@ -133,7 +135,7 @@ Tras cada cambio, comprobar como mínimo:
 2. `Sis_Enemigos` hace 13 `ForEach` sobre enemigos por fotograma. Revisado en fase 23: todos filtran por variable primero (coste lineal); lo caro es el Pathfinding, ya repartido. Medir con el profiler antes de tocarlo.
 3. (Fase 9: mitigado) Variables de enemigo: `Skorn` es la plantilla; `val/enemigos.py` avisa si otro enemigo difiere. Sigue siendo una copia por objeto (GDevelop lo exige para el grupo).
 4. (Fase 129) Gasolinera y Mina se borraron a petición del usuario; están en el historial de git. Los documentos antiguos aún las nombran.
-5. 16 de 23 objetos sin icono (`Icono` vacío): el inventario muestra texto. Faltan sprites.
+5. Los iconos de objetos son provisionales (fase 145, `Herramientas/iconos.py`); los definitivos se pintan encima de `assets/iconos/<Id>.png`.
 6. (Fase 9: ñ quitadas de identificadores) Quedan tildes en nombres de recurso que son nombres de archivo PNG (`sin título…`): no tocar sin renombrar el PNG. Los PNG sin referenciar se borraron en la fase 44 (petición del usuario).
 7. (Fase 35: HUD reordenado, sin probar en el motor) `Texto_Vida` sigue siendo pequeño; si el texto de estados no cabe, subir su tamaño en el editor.
 8. Táctil: en móvil se enciende solo la primera vez; después manda lo guardado en Opciones > Controles. Sin probar en un dispositivo real.
@@ -141,7 +143,7 @@ Tras cada cambio, comprobar como mínimo:
 11. Expedición multi-mapa (fase 29): los enemigos de zona también se guardan (Id `Zona<IDZona>_<n>`, `Vivos` con `Tipo`). Se conserva posición y vida; la IA vuelve a guardia. Colocados y jefes igual: `Muertos` (también si desaparecen sin pasar por Muriendo) y `Vivos` (posición y vida) vía `lsMapa.seguir`.
 12. Un arma con accesorios tirada al suelo suelta los accesorios aparte (el suelo solo guarda ItemId/Cantidad/Cargador). Vender un arma con accesorios los pierde: quitarlos antes.
 13. Jefe = mismo objeto que su enemigo base, más grande y teñido. Sin barra de vida propia en el HUD.
-10. Enemigos: el paso por huecos pequeños está confirmado en GDevelop (22-dic). El resto de las fases 97-140 (robots, balas, cobertura, efectos, sonido, restos de robots, muerte, entradas, cámara, cinemáticas, jugador creado, almacén, comparar, menús, tele, estamina, recarga, niveles 2D, luz, puertas, zonas de botín, HUD, cono, mensajes, interiores, patrullas, robots nuevos, Santuario, mapas sin fin, puntería, granadas de robots, transparencias, siluetas, salas que cambian, cursor, mira telescópica, marcas de combate, niveles que se descubren y maniobras de los enemigos) sigue sin probar en el motor: tablas en `Docs/12`.
+10. Enemigos: el paso por huecos pequeños está confirmado en GDevelop (22-dic). El resto de las fases 97-145 (robots, balas, cobertura, efectos, sonido, restos de robots, muerte, entradas, cámara, cinemáticas, jugador creado, almacén, comparar, menús, tele, estamina, recarga, niveles 2D, luz, puertas, zonas de botín, HUD, cono, mensajes, interiores, patrullas, robots nuevos, Santuario, mapas sin fin, puntería, granadas de robots, transparencias, siluetas, salas que cambian, cursor, mira telescópica, marcas de combate, niveles que se descubren y maniobras de los enemigos, misiones, botín suelto, aturdir, kit e iconos) sigue sin probar en el motor: tablas en `Docs/12`.
 
 ## 9. Procedimiento para futuras sesiones
 

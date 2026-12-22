@@ -477,3 +477,29 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión:** zigzag, esquivar, rodear y huir son funciones comunes que se activan con un dato del enemigo. No hay estados nuevos: se usan dentro de «persigue». El salto sube un momento la aceleración del Pathfinding, porque con la normal (400 px/s²) nadie se aparta de una bala a 1000 px/s.
 - **Descartado:** un perfil por enemigo (copiaría la lógica); un planificador de grupo (el reparto por turnos basta).
 - **Estado:** implementada (fase 140). Medida en el laboratorio sin motor; sin probar en GDevelop.
+
+## ADR-079 — Un arma es solo datos, y un accesorio puede cambiarlo todo (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `Config.ArmaBase` da los valores que falten, `Dibujo` comparte sprite y `Pon` cambia textos (tipo de disparo, proyectil). Aturdir y crítico son stats del arma, así que «Sobrecarga» es un accesorio más y no un sistema aparte. Las semiautomáticas disparan al apretar, no al soltar.
+- **Descartado:** un sistema propio de Sobrecarga con su barra; código por arma.
+- **Balance que cambió:** SB24 20 → 10 de daño y Rifle 15 → 20 (la SB24 ganaba a todo).
+- **Estado:** implementada (fase 141). Sin probar en GDevelop.
+
+## ADR-080 — El kit inicial se renueva al extraer y no vale nada (pedida por el usuario, 22-dic-2026)
+- **Decisión:** la marca va en el objeto (`Estado.Kit`), no en una lista aparte: así sobrevive a tirarlo, guardarlo o cargar la partida. Cambio aditivo: `Perfil.Version` sigue en 3.
+- **Consecuencia:** quien muere con el kit no puede pedir otro hasta extraer.
+- **Estado:** implementada (fase 142). Sin probar en GDevelop.
+
+## ADR-081 — Las misiones escuchan sucesos (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `lsMisiones.evento(tipo, datos)` compara los filtros del objetivo con los datos, sin conocer ningún tipo. Los eventos en mapas son acciones con nombre y se atan a un objetivo, no a un guion. El objeto `Vendedor` pasa a ser global para poder ponerlo en cualquier mapa.
+- **Descartado:** un motor de guiones con ramas (aún no hay ninguna misión que lo pida); eventos de GDevelop por misión.
+- **De paso:** al volver a un mapa con jefe se creaba además una copia normal suya; ahora solo vuelve el jefe.
+- **Estado:** implementada (fase 143). Sin probar en GDevelop.
+
+## ADR-082 — El botín suelto se reparte por código al entrar (pedida por el usuario, 22-dic-2026)
+- **Decisión:** los sitios salen de los tiles (mesas y suelo libre de cada zona), así que vale para cualquier mapa y para las salas que cambian sin colocar nada a mano. Tras repartirlo usa el guardado del suelo que ya había.
+- **Descartado:** un objeto «punto de botín» en cada mesa.
+- **Estado:** implementada (fase 144). Sin probar en GDevelop.
+
+## ADR-083 — Iconos provisionales generados (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `Herramientas/iconos.py` da un PNG propio a cada objeto; el definitivo se pinta encima sin tocar el proyecto. El inventario ya no enseña el nombre corto cuando hay icono: se lee en la ficha (ratón encima).
+- **Estado:** implementada (fase 145). Sin probar en GDevelop.

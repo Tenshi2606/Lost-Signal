@@ -20,6 +20,21 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fases 141-145: armas, misiones, botín suelto y objetos (`Docs/32`)
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Pistola: clic, y clic mantenido. Rifle: mantener. | La pistola dispara al apretar, una vez por clic; el rifle, en ráfaga. |
+| 2 | En el inventario, clic izquierdo en un arma cargada → Sacar balas. Luego en un libro. | Las balas van a la mochila y el arma queda a 0 sin recargarse sola. El libro solo ofrece Inspeccionar y Soltar. |
+| 3 | Granada normal y de pulso junto a un Skorn; repetir enseguida. | Se queda quieto con chispas; la segunda no lo vuelve a aturdir hasta pasados 3 s. |
+| 4 | Rodar a través de una bala o un golpe. | Sin daño y con la animación provisional. |
+| 5 | Pedir el kit, intentar venderlo, tirarlo y pedir otro. Extraer y volver. | Nadie lo compra; no hay otro kit hasta extraer. |
+| 6 | Aceptar «El archivista perdido» y entrar en el Nivel 0. | Flecha amarilla hasta el Archivista; al hablar (F), flecha hasta el diario en una mesa de las Oficinas, con robots cerca. El diario en el alijo permite entregar. |
+| 7 | «Cazar al Capataz» (sale tras la anterior). Salir por el portal y volver. | Un solo Capataz, con su vida, y la flecha sigue. |
+| 8 | Entrar en los dos niveles y mirar mesas y suelo. | Cosas sueltas que casan con la zona, **alcanzables con F desde el lado libre de la mesa**. Al volver por el portal, las mismas menos lo recogido. |
+| 9 | Abrir el inventario, la tienda y la mesa con muchos objetos. | Cada objeto con su dibujo; se entiende a 36 px; la lista de recetas pasa de página. |
+| 10 | Poner un Núcleo de cada tipo en una pistola. | Pulso: chispas y enemigo quieto; explosivo: estalla; automático: ráfaga; perforante: atraviesa. |
+| 11 | Todo lo anterior en inglés. | Sin textos en español. |
+
 ## Fases 138-140: marcas, niveles y táctica (`Docs/31`)
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|
