@@ -17,7 +17,8 @@ TL, EST, CONT, RAN = D["TablasLoot"], D.get("Estados", {}), D["Contenedores"], D
 TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave", "mejora", "moneda", "arrojadizo"}
 EFECTOS = {"AlijoFilas", "Descuento", "ExtraccionRapida"}  # Efecto de las mejoras (lsProgreso)
 MODS = D.get("Modulos", {})  # modulos del Santuario (ADR-032, lsModulos)
-def reqok(r):  # un Requiere es una mejora antigua o "Modulo:Nivel"
+def reqok(r):  # un Requiere es una mejora antigua, "Modulo:Nivel" o una mision entregada
+    if r in D.get("Misiones", {}): return True
     k = str(r).split(":")
     if len(k) == 2: return k[0] in MODS and k[1].isdigit() and 1 <= int(k[1]) <= len(MODS[k[0]].get("Niveles", []))
     return I.get(r, {}).get("Tipo") == "mejora"
@@ -283,6 +284,10 @@ for k, z in ZB.items():
     for c, n in (z.get("Tablas") or {}).items():
         tabla(f"ZonasBotin.{k}", n)
         if c not in CONT: err(f"ZonasBotin.{k}: '{c}' no es un tipo de Contenedores")
+for _w, _s in [(f"ZonasBotin.{k}", z.get("Suelto")) for k, z in ZB.items()] + [(f"Mapas.{k}", m.get("Suelto")) for k, m in D["Mapas"].items()]:  # botin suelto (fase 144)
+    if not _s: continue
+    tabla(_w + ".Suelto", _s.get("Tabla"))
+    if not 0 <= _s.get("Min", -1) <= _s.get("Max", -1) or not 0 <= _s.get("Mesa", -1) <= 1: err(f"{_w}.Suelto: Min <= Max y Mesa entre 0 y 1")
 for k, m in D["Mapas"].items():
     if not m.get("Tema"): continue
     if m["Tema"] not in TEM: err(f"Mapas.{k}: Tema '{m['Tema']}' no esta en Temas"); continue
@@ -414,7 +419,7 @@ while _cola:
     for _pt in ((_MP[_cola.pop()].get("Ficha") or {}).get("Portales") or []):
         if _pt.get("Destino") in _MP and _pt["Destino"] not in _vis: _vis.add(_pt["Destino"]); _cola.append(_pt["Destino"])
 for _k in _MP:
-    if _k not in _vis and not any(_k in (_m.get("Desbloquea") or []) for _m in D.get("Misiones", {}).values()): avisos.append(f"Mapas.{_k}: no se llega desde el Santuario (ni Salidas, ni portales, ni Misiones.Desbloquea)")
+    if _k not in _vis and not any(_k in (_m.get("Desbloquea") or []) + ((_m.get("Recompensa") or {}).get("Mapas") or []) for _m in D.get("Misiones", {}).values()): avisos.append(f"Mapas.{_k}: no se llega desde el Santuario (ni Salidas, ni portales, ni Misiones.Desbloquea)")
 # Recetas (lsComercio v3): resultado y materiales existen, el banco es un vendedor, Requiere = mejoras
 for k, r in D.get("Recetas", {}).items():
     if r.get("Resultado") not in I: err(f"Recetas.{k}: Resultado '{r.get('Resultado')}' inexistente")
@@ -435,7 +440,13 @@ for l in p["layouts"]:
 def inst(mapa, nombre, var):
     esc = D["Mapas"].get(mapa, {}).get("Escena")
     return {next((v.get("value") for v in i.get("initialVariables", []) if v["name"] == var), None) for l in p["layouts"] if l["name"] == esc for i in l["instances"] if i["name"] == nombre}
-OBJ = {"Matar", "Recoger", "Explorar", "Interactuar"}
+TIP = D["Config"]["Misiones"].get("Tipos") or {}  # <Tipo>: [filtros que admite]
+DE = {"Mapa": D["Mapas"], "Enemigo": EN, "Jefe": D.get("Jefes", {}), "Arma": D["Armas"], "ItemId": I, "Npc": D.get("Vendedores", {}), "Receta": D.get("Recetas", {})}  # de donde sale cada filtro
+ACC = {"Npc": ["Npc", "Texto"], "Encuentro": [], "Item": ["ItemId"], "Mensaje": ["Texto"], "Descubrir": ["Mapas"], "Cinematica": ["Cinematica"]}  # lo que pide cada Accion (lsMisiones, ACCIONES)
+lst = lambda v: v if isinstance(v, list) else [v]
+for t in TIP:
+    for _i, _t in (("es", D["Textos"]), ("en", D["Idiomas"]["Traducciones"]["en"]["Textos"])):
+        if not _t["Misiones"].get(t): err(f"Config.Misiones.Tipos.{t}: falta Textos.Misiones.{t} ({_i})")
 ofrecidas = {mid: v for v in D.get("Vendedores", {}).values() for mid in v.get("Misiones") or []}
 for vk, v in D.get("Vendedores", {}).items():
     for mid in v.get("Misiones") or []:
@@ -446,18 +457,41 @@ for k, m in D.get("Misiones", {}).items():
     for r in m.get("Desbloquea") or []:
         if r not in D["Mapas"]: err(f"Misiones.{k}: Desbloquea '{r}' no esta en Mapas")
     for r in m.get("Requiere") or []:
-        if not reqok(r): err(f"Misiones.{k}: Requiere '{r}' no es una mejora (las misiones son independientes)")
-    for i, o in enumerate(m.get("Objetivos") or []):
+        if not reqok(r): err(f"Misiones.{k}: Requiere '{r}' no es una mejora, Modulo:Nivel ni otra mision")
+    OB = m.get("Objetivos") or []
+    for r in (m.get("Recompensa") or {}).get("Mapas") or []:
+        if r not in D["Mapas"]: err(f"Misiones.{k}: Recompensa.Mapas '{r}' no esta en Mapas")
+    for i, o in enumerate(OB):
         t, w = o.get("Tipo"), f"Misiones.{k}.Objetivos[{i}]"
-        if t not in OBJ: err(f"{w}: Tipo '{t}' desconocido {sorted(OBJ)}"); continue
+        if t not in TIP: err(f"{w}: Tipo '{t}' desconocido {sorted(TIP)} (nuevo = Config.Misiones.Tipos + alguien que llame a lsMisiones.evento)"); continue
         if not (o.get("Cantidad") or 0) >= 1: err(f"{w}: Cantidad debe ser >= 1")
-        if t in ("Explorar", "Interactuar") and o.get("Cantidad") != 1: err(f"{w}: {t} es de una sola vez (Cantidad 1)")
-        if t != "Recoger" and o.get("Mapa") and o["Mapa"] not in D["Mapas"]: err(f"{w}: Mapa '{o['Mapa']}' inexistente")
-        if t == "Matar" and o.get("Enemigo") not in EN: err(f"{w}: Enemigo '{o.get('Enemigo')}' inexistente")
-        if t == "Recoger" and o.get("ItemId") not in I: err(f"{w}: ItemId '{o.get('ItemId')}' inexistente")
+        if t in ("Explorar", "Interactuar", "Hablar") and o.get("Cantidad") != 1: err(f"{w}: {t} es de una sola vez (Cantidad 1)")
+        for c, v in o.items():
+            if c in ("Tipo", "Cantidad", "Nombre", "Texto"): continue
+            if c not in TIP[t]: err(f"{w}: '{c}' no es un filtro de {t} {TIP[t]}")
+            for x in lst(v):
+                if c in DE and x not in DE[c]: err(f"{w}: {c} '{x}' inexistente")
+        if t == "Recoger" and not o.get("ItemId"): err(f"{w}: falta ItemId")
+        if t == "Hablar" and not o.get("Npc"): err(f"{w}: falta Npc")
+        if t == "Hablar" and o.get("Mapa") and not any(e.get("Accion") == "Npc" and e.get("Npc") == o["Npc"] and e.get("Mapa") == o["Mapa"] for e in m.get("Eventos") or []): err(f"{w}: nadie pone a {o['Npc']} en {o['Mapa']} (falta un evento Npc)")
         if t in ("Explorar", "Interactuar") and o.get("Mapa") not in D["Mapas"]: err(f"{w}: necesita Mapa")
         elif t == "Explorar" and o.get("Zona") not in inst(o["Mapa"], "ZonaTrigger", "IDZona"): err(f"{w}: la zona {o.get('Zona')} no existe en {o['Mapa']}")
         elif t == "Interactuar" and o.get("Id") not in inst(o["Mapa"], "Contenedor", "Id"): err(f"{w}: la caja '{o.get('Id')}' no existe en {o['Mapa']}")
+    for i, e in enumerate(m.get("Eventos") or []):
+        w, d = f"Misiones.{k}.Eventos[{i}]", e.get("Donde") or {}
+        if e.get("Accion") not in ACC: err(f"{w}: Accion '{e.get('Accion')}' desconocida {sorted(ACC)}"); continue
+        for c in ACC[e["Accion"]]:
+            if not e.get(c): err(f"{w}: {e['Accion']} necesita {c}")
+        if e["Accion"] == "Encuentro" and not (e.get("Encuentro") in D.get("Encuentros", {}) or e.get("Jefe") in D.get("Jefes", {})): err(f"{w}: necesita Encuentro o Jefe que exista")
+        for c in ("Mapa", "Npc", "ItemId"):
+            if e.get(c) and e[c] not in DE[c]: err(f"{w}: {c} '{e[c]}' inexistente")
+        for r in e.get("Mapas") or []:
+            if r not in D["Mapas"]: err(f"{w}: Mapas '{r}' inexistente")
+        if e.get("Cinematica") and e["Cinematica"] not in D.get("Cinematicas", {}): err(f"{w}: Cinematica '{e['Cinematica']}' inexistente")
+        if "Objetivo" in e and not 0 <= e["Objetivo"] < len(OB): err(f"{w}: Objetivo {e['Objetivo']} fuera de la lista")
+        if ("Zona" in d or d.get("Botin")) and not e.get("Mapa"): err(f"{w}: una zona necesita Mapa")
+        elif "Zona" in d and d["Zona"] not in inst(e["Mapa"], "ZonaTrigger", "IDZona"): err(f"{w}: la zona {d['Zona']} no existe en {e['Mapa']}")
+        elif d.get("Botin") and d["Botin"] not in inst(e["Mapa"], "ZonaTrigger", "Botin"): err(f"{w}: la zona de botin {d['Botin']} no existe en {e['Mapa']}")
     for it in (m.get("Recompensa") or {}).get("Items") or []:
         if it.get("ItemId") not in I: err(f"Misiones.{k}: recompensa '{it.get('ItemId')}' inexistente")
 # Armas y accesorios (fase 141): cualquier stat de Config.ArmaBase o del arma se puede tocar por datos

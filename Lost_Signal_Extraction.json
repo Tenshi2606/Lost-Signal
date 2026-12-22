@@ -20202,6 +20202,182 @@
       "variables": [],
       "effects": [],
       "behaviors": []
+    },
+    {
+      "adaptCollisionMaskAutomatically": false,
+      "assetStoreId": "",
+      "name": "Vendedor",
+      "persistentUuid": "e5a92eec-3764-4db1-8297-ece94ba65d58",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [
+        {
+          "name": "Id",
+          "persistentUuid": "2ff81e3c-28d6-4153-9537-7bcf76d1d9a5",
+          "type": "string",
+          "value": ""
+        }
+      ],
+      "effects": [],
+      "behaviors": [],
+      "animations": [
+        {
+          "name": "idle",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.4,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "33.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "34.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "35.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "36.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "objectsFolderStructure": {
@@ -20377,6 +20553,9 @@
                 "children": [
                   {
                     "objectName": "Instalacion"
+                  },
+                  {
+                    "objectName": "Vendedor"
                   }
                 ]
               },
@@ -24891,6 +25070,92 @@
                       "value": 1100
                     }
                   ]
+                },
+                {
+                  "name": "Mision",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 900,
+                      "persistentUuid": "b9799e79-daea-4ccc-98b1-5c3d92bc931a"
+                    },
+                    {
+                      "name": "Baja",
+                      "type": "number",
+                      "value": 8,
+                      "persistentUuid": "a4ac6227-8cf0-4bc8-820b-e3b177138199"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "255;214;110",
+                      "persistentUuid": "e27e80b1-7e59-4aa0-8ec0-980ab6a7943a"
+                    },
+                    {
+                      "name": "Dura",
+                      "type": "number",
+                      "value": 3.5,
+                      "persistentUuid": "2b753932-25ef-4842-8ebe-a655a4eb7b89"
+                    },
+                    {
+                      "name": "Entra",
+                      "type": "number",
+                      "value": 0.2,
+                      "persistentUuid": "7c2904f6-9f50-4ce9-9d16-b3803bf996df"
+                    },
+                    {
+                      "name": "Fondo",
+                      "type": "number",
+                      "value": 170,
+                      "persistentUuid": "b2aab847-be9f-4e39-b3dd-1c6bb8448b22"
+                    },
+                    {
+                      "name": "Mayusculas",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "fdc87d09-351c-4e00-a79c-024110d66d2b"
+                    },
+                    {
+                      "name": "Sale",
+                      "type": "number",
+                      "value": 0.4,
+                      "persistentUuid": "ba83b9bc-c1c5-4f2c-832d-9ac6f4d8c5b3"
+                    },
+                    {
+                      "name": "Separa",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "7cacfeb3-c972-49e6-a480-432b66e89802"
+                    },
+                    {
+                      "name": "Tam",
+                      "type": "number",
+                      "value": 20,
+                      "persistentUuid": "c866cf08-a614-4f77-96fb-6d946fd764d4"
+                    },
+                    {
+                      "name": "X",
+                      "type": "number",
+                      "value": 640,
+                      "persistentUuid": "c9fdbea9-2f12-4342-a183-6cdfdd14e291"
+                    },
+                    {
+                      "name": "Y",
+                      "type": "number",
+                      "value": 170,
+                      "persistentUuid": "4cb09914-b60a-40c3-808d-d8303c132f0b"
+                    },
+                    {
+                      "name": "Z",
+                      "type": "number",
+                      "value": 1100,
+                      "persistentUuid": "64001aaf-e5a9-4ef4-8947-6274b09b6598"
+                    }
+                  ],
+                  "persistentUuid": "29da24ee-c13d-4e9d-b53c-bebb9ce83242"
                 }
               ]
             },
@@ -24929,6 +25194,185 @@
                   "persistentUuid": "e25fd8d6-367a-4f5f-90a1-610d814ebafc",
                   "type": "number",
                   "value": 20
+                },
+                {
+                  "name": "Lejos",
+                  "type": "number",
+                  "value": 700,
+                  "persistentUuid": "e6a4bdb9-76d8-4ecd-9dbd-3482e13296b2"
+                },
+                {
+                  "name": "Marca",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "255;200;60",
+                      "persistentUuid": "6f2c19aa-7425-4e1a-b624-74ef97e30f09"
+                    },
+                    {
+                      "name": "Margen",
+                      "type": "number",
+                      "value": 48,
+                      "persistentUuid": "3f26758b-adb7-433d-ab15-9885f2ea6c13"
+                    },
+                    {
+                      "name": "Tam",
+                      "type": "number",
+                      "value": 9,
+                      "persistentUuid": "67c7305b-6f92-48d1-a890-923060ca7485"
+                    }
+                  ],
+                  "persistentUuid": "02577011-1929-4269-aa4d-466e9c1ba066"
+                },
+                {
+                  "name": "Tipos",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Extraer",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Mapa",
+                          "persistentUuid": "1257686f-eace-44e4-95f7-1b297ea7c59d"
+                        }
+                      ],
+                      "persistentUuid": "198d9797-48fe-4447-a217-bf226e61c497"
+                    },
+                    {
+                      "name": "Explorar",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Mapa",
+                          "persistentUuid": "fc310397-f676-4f0f-8316-58322161f3a3"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Zona",
+                          "persistentUuid": "23c3f5e7-4d52-421f-95f5-f20c67b241b2"
+                        }
+                      ],
+                      "persistentUuid": "9d096a73-a7a7-4090-bab0-155c48cddff8"
+                    },
+                    {
+                      "name": "Fabricar",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Receta",
+                          "persistentUuid": "1b3bb553-df76-4726-83c7-2f4d7a5cee54"
+                        },
+                        {
+                          "type": "string",
+                          "value": "ItemId",
+                          "persistentUuid": "8f7fa8b5-97d7-4f8c-9dc3-dcf9f333b0d9"
+                        }
+                      ],
+                      "persistentUuid": "48c3645a-0916-4002-81e6-3b17845d484f"
+                    },
+                    {
+                      "name": "Hablar",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Npc",
+                          "persistentUuid": "f81dd780-bdf8-4241-bc63-75f8f32212c7"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Mapa",
+                          "persistentUuid": "14ed395f-9b68-4a2a-8d51-92a01381ed9e"
+                        }
+                      ],
+                      "persistentUuid": "438b2a50-2a04-46e8-86ab-2b1ff065ce2f"
+                    },
+                    {
+                      "name": "Interactuar",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Mapa",
+                          "persistentUuid": "8c668ec6-9207-42d1-8c65-cc83a7f5830f"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Id",
+                          "persistentUuid": "5e775d0d-c871-4790-952f-b6eaa4c99f10"
+                        }
+                      ],
+                      "persistentUuid": "d5098d24-7ed6-4e04-b3b3-f7bc3e0d71ea"
+                    },
+                    {
+                      "name": "Llegar",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Mapa",
+                          "persistentUuid": "c8724939-37c9-430e-a94d-c0682b9b851f"
+                        }
+                      ],
+                      "persistentUuid": "f59a3f5b-def5-4d54-b3d1-d2e2098987c7"
+                    },
+                    {
+                      "name": "Matar",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Enemigo",
+                          "persistentUuid": "53a91149-797a-4908-b51f-5888d8c0c339"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Jefe",
+                          "persistentUuid": "01f4ebee-631d-48d9-afcc-17a8f50b7c97"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Arma",
+                          "persistentUuid": "33cc03c7-9811-4d48-b2e3-8ea6a0998700"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Mapa",
+                          "persistentUuid": "e6228284-fdbb-462d-beed-b9cd36dbe90b"
+                        }
+                      ],
+                      "persistentUuid": "e1e9e750-3e3a-46fb-b6de-5e94a431a5b8"
+                    },
+                    {
+                      "name": "Recoger",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "ItemId",
+                          "persistentUuid": "6a4b3c95-630e-4ca1-bd7b-0d895112e0b7"
+                        }
+                      ],
+                      "persistentUuid": "3c4797f2-7954-41f0-a7a5-634399587c34"
+                    }
+                  ],
+                  "persistentUuid": "e5472010-f9c9-4c7f-a93a-d28283f9d619"
                 }
               ]
             },
@@ -29996,9 +30440,9 @@
                     },
                     {
                       "name": "Nombre",
-                      "persistentUuid": "627f529f-4767-4bae-aa0f-bfc5e38aaca9",
                       "type": "string",
-                      "value": "Robot"
+                      "value": "Robot de asalto",
+                      "persistentUuid": "6b212811-172d-4dc1-aaec-e90b56e75e17"
                     }
                   ]
                 },
@@ -30638,9 +31082,9 @@
                     },
                     {
                       "name": "Nombre",
-                      "persistentUuid": "5b062549-7efb-41e6-8851-8d174803f4bf",
                       "type": "string",
-                      "value": "Robot"
+                      "value": "Robot escopeta",
+                      "persistentUuid": "6b5f36b0-4797-42c7-b090-0592814e9950"
                     }
                   ]
                 },
@@ -31312,9 +31756,9 @@
                     },
                     {
                       "name": "Nombre",
-                      "persistentUuid": "37a102fc-98ce-4425-92ae-b639c6cdb491",
                       "type": "string",
-                      "value": "Robot"
+                      "value": "Robot guardia",
+                      "persistentUuid": "1e6785b8-9695-4652-9dcb-ea859def6e81"
                     }
                   ]
                 },
@@ -37903,6 +38347,54 @@
                               "type": "string",
                               "value": "Gives you the location of {mapas}",
                               "persistentUuid": "da0855d7-cd10-4cf3-8cfd-9b09ff8bdf8b"
+                            },
+                            {
+                              "name": "Hablar",
+                              "type": "string",
+                              "value": "Talk to {x}",
+                              "persistentUuid": "bb381521-6287-46d5-ba28-03d3d2b76761"
+                            },
+                            {
+                              "name": "Llegar",
+                              "type": "string",
+                              "value": "Enter {x}",
+                              "persistentUuid": "1209c250-bef6-45ee-800d-4e8b1fc295ad"
+                            },
+                            {
+                              "name": "Extraer",
+                              "type": "string",
+                              "value": "Extract from {x}",
+                              "persistentUuid": "7f254e3f-9a06-423a-a318-aad6eaaa8608"
+                            },
+                            {
+                              "name": "Fabricar",
+                              "type": "string",
+                              "value": "Craft {x}",
+                              "persistentUuid": "64d7d44a-f2b6-4974-b64b-5f02df1e0c0d"
+                            },
+                            {
+                              "name": "Hecho",
+                              "type": "string",
+                              "value": "(done)",
+                              "persistentUuid": "6c5aaf44-6bd6-476f-8368-c1cd0ab9aa09"
+                            },
+                            {
+                              "name": "Cualquiera",
+                              "type": "string",
+                              "value": "enemies",
+                              "persistentUuid": "5747f3db-b66f-4d47-977f-68f1b4fe303f"
+                            },
+                            {
+                              "name": "ConArma",
+                              "type": "string",
+                              "value": "with {x}",
+                              "persistentUuid": "15b73d12-e2f0-4959-93fb-504364eb1744"
+                            },
+                            {
+                              "name": "MapaNuevo",
+                              "type": "string",
+                              "value": "New map in the selector: {x}",
+                              "persistentUuid": "3460f779-0f25-4211-b4ff-a9cffe592125"
                             }
                           ]
                         },
@@ -38935,6 +39427,168 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "name": "Enemigos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Explorador",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Config",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "Scout",
+                                  "persistentUuid": "2e72d8b1-2f7b-491b-9ed1-2d51a074ca8c"
+                                }
+                              ],
+                              "persistentUuid": "249bb74d-2641-4605-a4fe-2ab01d124f15"
+                            }
+                          ],
+                          "persistentUuid": "f489f29c-8f0e-4689-b61d-c8bd7ef0c486"
+                        },
+                        {
+                          "name": "SkornAcechador",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Config",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "Skorn stalker",
+                                  "persistentUuid": "17aed6ef-5392-4d59-b8c1-7d073f8de0c9"
+                                }
+                              ],
+                              "persistentUuid": "365fe83b-3f5e-4000-b6ba-bbfa5a99e265"
+                            }
+                          ],
+                          "persistentUuid": "b8cae2de-d879-461a-b684-6f4fc5f5b859"
+                        },
+                        {
+                          "name": "SkornBruto",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Config",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "Skorn brute",
+                                  "persistentUuid": "e4a12ed4-16fc-4a00-be25-b6fcf7d51252"
+                                }
+                              ],
+                              "persistentUuid": "70d53a7d-53fc-413a-9150-76efeca8fb22"
+                            }
+                          ],
+                          "persistentUuid": "b25289b1-b88c-44e5-80bb-528a6870992a"
+                        },
+                        {
+                          "name": "UnidadPesada",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Config",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "Heavy unit",
+                                  "persistentUuid": "a9e46e7e-eeb1-4126-a815-5492595bee61"
+                                }
+                              ],
+                              "persistentUuid": "5d68e090-f796-4d42-b6ea-ee49bd11d23c"
+                            }
+                          ],
+                          "persistentUuid": "56e4f65f-26e8-4df2-a555-bf3f2c598752"
+                        },
+                        {
+                          "name": "RobotGuardia",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Config",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "Guard robot",
+                                  "persistentUuid": "edc45b10-ccc8-4e65-ba66-4bc80f3e6e2b"
+                                }
+                              ],
+                              "persistentUuid": "17e27418-38bc-4094-95ce-4b01b0ce36a5"
+                            }
+                          ],
+                          "persistentUuid": "a3ab0dc5-1f74-4885-9879-bbe79c8bbd37"
+                        },
+                        {
+                          "name": "RobotAsalto",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Config",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "Assault robot",
+                                  "persistentUuid": "59084ebc-d8f5-4788-ae02-4ceecd72d4e1"
+                                }
+                              ],
+                              "persistentUuid": "5bd30163-97c1-43d1-b238-db0446cb3654"
+                            }
+                          ],
+                          "persistentUuid": "cbd95152-f8ef-4240-86e3-b5e87acd3884"
+                        },
+                        {
+                          "name": "RobotEscopeta",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Config",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "Shotgun robot",
+                                  "persistentUuid": "31c1e649-77d0-4867-af19-0ec3e62298de"
+                                }
+                              ],
+                              "persistentUuid": "d3396fe2-452f-44c6-93de-872d26d085dd"
+                            }
+                          ],
+                          "persistentUuid": "9f741df4-4c28-4e25-a2e9-80c4060a53db"
+                        }
+                      ],
+                      "persistentUuid": "9a2001c2-75db-45ba-bdb6-e86861755ec7"
                     }
                   ]
                 }
@@ -39175,6 +39829,32 @@
                       "value": 40
                     }
                   ]
+                },
+                {
+                  "name": "Hablar",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Habilitado",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "c7ddc688-86c7-4f2f-9d30-ed498f42e748"
+                    },
+                    {
+                      "name": "Prioridad",
+                      "type": "number",
+                      "value": 13,
+                      "persistentUuid": "59a957e3-a1dc-40ab-b7e4-2c54b7b9fb02"
+                    },
+                    {
+                      "name": "Rango",
+                      "type": "number",
+                      "value": 60,
+                      "persistentUuid": "f28633de-9bf5-4992-a23a-a877c8a60f02"
+                    }
+                  ],
+                  "persistentUuid": "a25c4850-2dc3-4865-bcf9-29430f9e91dc"
                 }
               ]
             }
@@ -57175,6 +57855,24 @@
                   "persistentUuid": "4ee1176e-cfce-4f1e-93ec-98b7d0646cb6",
                   "type": "string",
                   "value": "Nivel_Amarillo_Tiles.png"
+                },
+                {
+                  "name": "Mesas",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "number",
+                      "value": 13,
+                      "persistentUuid": "294f009f-caed-4a8b-93f6-1c6e1e4613b1"
+                    },
+                    {
+                      "type": "number",
+                      "value": 14,
+                      "persistentUuid": "9108bb53-c96d-4265-af6d-b409c374de2d"
+                    }
+                  ],
+                  "persistentUuid": "fae382ac-214f-4d73-9863-774d4e3ef468"
                 }
               ]
             },
@@ -57436,6 +58134,24 @@
                   "persistentUuid": "3b17e747-18c1-45ec-becb-4c7ba0990664",
                   "type": "string",
                   "value": "Nivel_Hormigon_Tiles.png"
+                },
+                {
+                  "name": "Mesas",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "number",
+                      "value": 13,
+                      "persistentUuid": "304e7d09-5a9f-4aed-9551-684b2c1bd768"
+                    },
+                    {
+                      "type": "number",
+                      "value": 14,
+                      "persistentUuid": "6ef5c27b-f50c-4f7b-83ba-c9933ae911b1"
+                    }
+                  ],
+                  "persistentUuid": "ac9448cc-e02f-4434-8cca-fd19f18e480e"
                 }
               ]
             },
@@ -57647,6 +58363,24 @@
                   "persistentUuid": "f345583b-be38-44ce-9544-292ca2cd12a3",
                   "type": "string",
                   "value": "Nivel_Santuario_Tiles.png"
+                },
+                {
+                  "name": "Mesas",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "number",
+                      "value": 13,
+                      "persistentUuid": "eb2ee76f-d454-4dcb-8f97-1c8ca78b79c1"
+                    },
+                    {
+                      "type": "number",
+                      "value": 14,
+                      "persistentUuid": "50a59c12-aa5e-40e0-8bb0-a76875f79a91"
+                    }
+                  ],
+                  "persistentUuid": "8fc63d54-afb2-468f-afa8-3f0f429daa00"
                 }
               ]
             }
@@ -59423,6 +60157,54 @@
                   "type": "string",
                   "value": "Te da la ubicación de {mapas}",
                   "persistentUuid": "c3949cac-e920-4d28-8520-1c1c894b05a9"
+                },
+                {
+                  "name": "Hablar",
+                  "type": "string",
+                  "value": "Hablar con {x}",
+                  "persistentUuid": "575af898-5acc-42e6-98eb-59e38ede7183"
+                },
+                {
+                  "name": "Llegar",
+                  "type": "string",
+                  "value": "Entrar en {x}",
+                  "persistentUuid": "44def21f-9b6a-4238-a914-f1f3de8e1c8b"
+                },
+                {
+                  "name": "Extraer",
+                  "type": "string",
+                  "value": "Extraer de {x}",
+                  "persistentUuid": "214ba832-f226-4188-86fa-e0660fec4454"
+                },
+                {
+                  "name": "Fabricar",
+                  "type": "string",
+                  "value": "Fabricar {x}",
+                  "persistentUuid": "aa47fbe2-96c8-4b66-9a99-2df9ecde875d"
+                },
+                {
+                  "name": "Hecho",
+                  "type": "string",
+                  "value": "(hecho)",
+                  "persistentUuid": "3335ae72-cf53-4427-960b-37599408a3bb"
+                },
+                {
+                  "name": "Cualquiera",
+                  "type": "string",
+                  "value": "enemigos",
+                  "persistentUuid": "dec4ea9d-8921-4cff-9dac-e6226d5cfdcc"
+                },
+                {
+                  "name": "ConArma",
+                  "type": "string",
+                  "value": "con {x}",
+                  "persistentUuid": "4f39c351-e49c-433c-abbb-2ecfd1226eef"
+                },
+                {
+                  "name": "MapaNuevo",
+                  "type": "string",
+                  "value": "Nuevo mapa en el selector: {x}",
+                  "persistentUuid": "ed1aeb97-ba21-4fee-8d7b-1dc8f964ab34"
                 }
               ]
             },
@@ -68753,182 +69535,6 @@
         {
           "adaptCollisionMaskAutomatically": false,
           "assetStoreId": "",
-          "name": "Vendedor",
-          "persistentUuid": "e5a92eec-3764-4db1-8297-ece94ba65d58",
-          "type": "Sprite",
-          "updateIfNotVisible": false,
-          "variables": [
-            {
-              "name": "Id",
-              "persistentUuid": "2ff81e3c-28d6-4153-9537-7bcf76d1d9a5",
-              "type": "string",
-              "value": ""
-            }
-          ],
-          "effects": [],
-          "behaviors": [],
-          "animations": [
-            {
-              "name": "idle",
-              "useMultipleDirections": false,
-              "directions": [
-                {
-                  "looping": true,
-                  "timeBetweenFrames": 0.4,
-                  "sprites": [
-                    {
-                      "hasCustomCollisionMask": true,
-                      "image": "33.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 21,
-                        "y": 17.5
-                      },
-                      "centerPoint": {
-                        "automatic": false,
-                        "name": "centre",
-                        "x": 21,
-                        "y": 17.5
-                      },
-                      "customCollisionMask": [
-                        [
-                          {
-                            "x": 16,
-                            "y": 6
-                          },
-                          {
-                            "x": 25,
-                            "y": 6
-                          },
-                          {
-                            "x": 25,
-                            "y": 32
-                          },
-                          {
-                            "x": 16,
-                            "y": 32
-                          }
-                        ]
-                      ]
-                    },
-                    {
-                      "hasCustomCollisionMask": true,
-                      "image": "34.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 21,
-                        "y": 17.5
-                      },
-                      "centerPoint": {
-                        "automatic": false,
-                        "name": "centre",
-                        "x": 21,
-                        "y": 17.5
-                      },
-                      "customCollisionMask": [
-                        [
-                          {
-                            "x": 16,
-                            "y": 6
-                          },
-                          {
-                            "x": 25,
-                            "y": 6
-                          },
-                          {
-                            "x": 25,
-                            "y": 32
-                          },
-                          {
-                            "x": 16,
-                            "y": 32
-                          }
-                        ]
-                      ]
-                    },
-                    {
-                      "hasCustomCollisionMask": true,
-                      "image": "35.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 21,
-                        "y": 17.5
-                      },
-                      "centerPoint": {
-                        "automatic": false,
-                        "name": "centre",
-                        "x": 21,
-                        "y": 17.5
-                      },
-                      "customCollisionMask": [
-                        [
-                          {
-                            "x": 16,
-                            "y": 6
-                          },
-                          {
-                            "x": 25,
-                            "y": 6
-                          },
-                          {
-                            "x": 25,
-                            "y": 32
-                          },
-                          {
-                            "x": 16,
-                            "y": 32
-                          }
-                        ]
-                      ]
-                    },
-                    {
-                      "hasCustomCollisionMask": true,
-                      "image": "36.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 21,
-                        "y": 17.5
-                      },
-                      "centerPoint": {
-                        "automatic": false,
-                        "name": "centre",
-                        "x": 21,
-                        "y": 17.5
-                      },
-                      "customCollisionMask": [
-                        [
-                          {
-                            "x": 16,
-                            "y": 6
-                          },
-                          {
-                            "x": 25,
-                            "y": 6
-                          },
-                          {
-                            "x": 25,
-                            "y": 32
-                          },
-                          {
-                            "x": 16,
-                            "y": 32
-                          }
-                        ]
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "adaptCollisionMaskAutomatically": false,
-          "assetStoreId": "",
           "name": "MesaTrabajo",
           "persistentUuid": "13061e07-00bf-4e49-b2ba-457060054f63",
           "type": "Sprite",
@@ -69057,9 +69663,6 @@
           {
             "folderName": "2 Servicios",
             "children": [
-              {
-                "objectName": "Vendedor"
-              },
               {
                 "objectName": "MesaTrabajo"
               }
@@ -89435,7 +90038,7 @@
                 "      perfil.getChild(\"Mochila\").fromJSObject(lista.filter(function (e) { return !cobrar(e); }));",
                 "      const rb = E.getChild(\"Robot\").toJSObject() || {}; perfil.getChild(\"Robot\").fromJSObject({ Actual: typeof rb.Actual === \"number\" ? rb.Actual : -1, Estructural: rb.Estructural || 0 }); // sin curar; los estados no pasan",
                 "      est.getChild(\"Extracciones\").add(1);",
-                "      if (game.lsMisiones) game.lsMisiones.consolidar(); // el progreso de misiones solo se asegura al extraer",
+                "      if (game.lsMisiones) { game.lsMisiones.evento(\"Extraer\", { Mapa: E.getChild(\"MapaActual\").getAsString() }); game.lsMisiones.consolidar(); } // el progreso de misiones solo se asegura al extraer",
                 "    } else {",
                 "      est.getChild(tipo === \"Muerto\" ? \"Muertes\" : \"Abandonos\").add(1);",
                 "      perfil.getChild(\"Robot\").fromJSObject(g.get(\"DatosGame\").getChild(\"Supervivencia\").getChild(\"TrasMuerte\").toJSObject()); // regla de muerte por datos (hoy: entero)",
@@ -89519,7 +90122,7 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// Estado de cada mapa durante la expedicion (Sis_Expedicion, despues de expedicion.js). Libreria game.lsMapa.",
-                "// Expedicion.Mapas.<MapaId> = { Visitado, Cajas{Id:{Tipo,Contenido,Buscado,Progreso}}, Muertos{Id:1}, Vivos{Id:{X,Y,Vida,Tipo,Ruta,Arma}}, Zonas{IDZona:1}, Suelo[], Cuerpos[], Puertas{Id:{Abierta,Vida}}, Patrullas{N,T} }.",
+                "// Expedicion.Mapas.<MapaId> = { Visitado, Cajas{Id:{Tipo,Contenido,Buscado,Progreso}}, Muertos{Id:1}, Vivos{Id:{X,Y,Vida,Tipo,Ruta,Arma,Jefe}}, Zonas{IDZona:1}, Suelo[], Cuerpos[], Puertas{Id:{Abierta,Vida}}, Patrullas{N,T}, Eventos{Mision_n:{X,Y}} (lsMisiones), Suelto 1 (lsNivel: ya se repartio el botin suelto) }.",
                 "// Vive solo en la expedicion: una expedicion nueva empieza con Mapas vacio (cajas, enemigos y botin nuevos).",
                 "// - Cajas: Sis_Contenedores guarda su contenido aqui directamente (no en la instancia).",
                 "// - Enemigos colocados en el editor: Id = variable de instancia Colocacion.Id o <Objeto>_<x>_<y>. Si murio, no vuelve a aparecer.",
@@ -89533,9 +90136,9 @@
                 "  const E = g.get(\"Expedicion\");",
                 "  if (!runtimeScene.lsExpedicion || E.getChild(\"Estado\").getAsString() !== \"EnCurso\") return;",
                 "  const nombresEnemigos = function () { return Object.keys(g.get(\"DatosGame\").getChild(\"Enemigos\").toJSObject() || {}); };",
-                "  if (!game.lsMapa || game.lsMapa.version !== 8) {",
+                "  if (!game.lsMapa || game.lsMapa.version !== 9) {",
                 "    game.lsMapa = {",
-                "      version: 8,",
+                "      version: 9,",
                 "      // Instrumentacion temporal: ConfigGame.Debug.Mapa = 1 -> \"[Persist] <mapa> ...\" en consola",
                 "      log: function () { if (g.get(\"ConfigGame\").getChild(\"Debug\").getChild(\"Mapa\").getAsNumber() === 1) console.log.apply(console, [\"[Persist] \" + g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()].concat([].slice.call(arguments))); },",
                 "      estado: function () { return g.get(\"Expedicion\").getChild(\"Mapas\").getChild(g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()); },",
@@ -89579,7 +90182,7 @@
                 "        (scene.lsSeguidos || []).forEach(function (e) {",
                 "          const co = e.o.getVariables().get(\"Colocacion\");",
                 "          if (scene.getObjects(e.n).indexOf(e.o) < 0 || e.o.getVariables().get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) { M.getChild(\"Muertos\").getChild(e.id).setNumber(1); return; } // murio en este mismo fotograma",
-                "          vivos[e.id] = { X: e.o.getX(), Y: e.o.getY(), Vida: e.o.getVariables().get(\"Stats\").getChild(\"VidaActual\").getAsNumber(), Tipo: e.n, Ruta: co.getChild(\"Ruta\").getAsString(), Arma: co.getChild(\"Arma\").getAsString() };",
+                "          vivos[e.id] = { X: e.o.getX(), Y: e.o.getY(), Vida: e.o.getVariables().get(\"Stats\").getChild(\"VidaActual\").getAsNumber(), Tipo: e.n, Ruta: co.getChild(\"Ruta\").getAsString(), Arma: co.getChild(\"Arma\").getAsString(), Jefe: e.o.getVariables().get(\"Identificacion\").getChild(\"Jefe\").getAsString() };",
                 "        });",
                 "        M.getChild(\"Vivos\").fromJSObject(vivos);",
                 "        game.lsMapa.log(\"volcar: vivos=\" + JSON.stringify(Object.keys(vivos)) + \" muertos=\" + JSON.stringify(Object.keys(M.getChild(\"Muertos\").toJSObject() || {})));",
@@ -89618,6 +90221,7 @@
                 "    }",
                 "    runtimeScene.lsVisitaPrevia = M.getChild(\"Visitado\").getAsNumber() === 1;",
                 "    M.getChild(\"Visitado\").setNumber(1);",
+                "    if (!runtimeScene.lsVisitaPrevia && game.lsMisiones) game.lsMisiones.evento(\"Llegar\", { Mapa: E.getChild(\"MapaActual\").getAsString() });",
                 "    const llegada = E.getChild(\"Llegada\").getAsString();",
                 "    if (!llegada && !runtimeScene.lsVisitaPrevia && E.getChild(\"MapaActual\").getAsString() === E.getChild(\"MapaId\").getAsString() && runtimeScene.getObjects(\"Player\").length) LM.aparecer(runtimeScene, runtimeScene.getObjects(\"Player\")[0]);",
                 "    if (llegada) {",
@@ -89638,6 +90242,7 @@
                 "    const vivos = M.getChild(\"Vivos\").toJSObject() || {}, muertos = M.getChild(\"Muertos\");",
                 "    Object.keys(vivos).forEach(function (id) {",
                 "      const v = vivos[id];",
+                "      if (v.Jefe) return; // los jefes los vuelve a crear quien los puso (jefes.js, lsMisiones), con sus stats",
                 "      if (!v.Tipo || muertos.hasChild(id) || (runtimeScene.lsSeguidos || []).some(function (s) { return s.id === id; })) { if (v.Tipo) LM.log(\"zona: no se recrea\", id, muertos.hasChild(id) ? \"(muerto)\" : \"(ya en escena)\"); return; }",
                 "      const o = runtimeScene.createObject(v.Tipo);",
                 "      if (!o) return;",
@@ -89655,7 +90260,8 @@
                 "    if (runtimeScene.getObjects(e.n).indexOf(e.o) < 0 || v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) {",
                 "      if (!M.getChild(\"Muertos\").hasChild(e.id)) {",
                 "        LM.log(\"muerto registrado\", e.id, e.n);",
-                "        if (game.lsMisiones) game.lsMisiones.evento(\"Matar\", { Enemigo: e.n, Mapa: E.getChild(\"MapaActual\").getAsString() });",
+                "        const pl = game.lsJugador && game.lsJugador.local(runtimeScene);",
+                "        if (game.lsMisiones) game.lsMisiones.evento(\"Matar\", { Enemigo: e.n, Jefe: v.get(\"Identificacion\").getChild(\"Jefe\").getAsString(), Arma: pl ? pl.getVariables().get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", Mapa: E.getChild(\"MapaActual\").getAsString() });",
                 "      }",
                 "      M.getChild(\"Muertos\").getChild(e.id).setNumber(1); // desaparecer = morir (el borrado puede ocurrir en el mismo fotograma que Muriendo)",
                 "      return false;",
@@ -89782,6 +90388,7 @@
                 "// (multiplican los Stats y el Combate de su enemigo), Escala, Color, TablaLoot y Nombre propios, y Fases [{ Umbral (fraccion de vida), Velocidad, Dano, Cadencia }].",
                 "// Donde salen: DatosGame.Mapas.<Id>.Jefes = [{ Jefe, Chance (0-1), X, Y }]. Se tira UNA vez por expedicion, la primera vez que",
                 "// entras a ese mapa (Expedicion.Mapas.<Id>.Jefes.<n> = Id del jefe); al volver sigue ahi. Muerto = Muertos, como cualquier enemigo.",
+                "// scene.lsJefeNuevo(id, jefe, x, y): pone un jefe en el sitio que se le diga (eventos de mision). Con el mismo id vuelve donde estaba; si ya murio, no sale.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
                 "  const LM = game.lsMapa, EN = game.lsEnemigos, L = game.lsInv;",
@@ -89792,21 +90399,11 @@
                 "  const TE = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expedicion\");",
                 "  if (!runtimeScene.lsJefes) {",
                 "    runtimeScene.lsJefes = [];",
-                "    const M = LM.estado(), mapaId = g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString();",
-                "    const dm = g.get(\"DatosGame\").getChild(\"Mapas\").getChild(mapaId);",
-                "    const lista = (dm.hasChild(\"Jefes\") && dm.getChild(\"Jefes\").toJSObject()) || [];",
-                "    if (!M.hasChild(\"Jefes\")) {",
-                "      const t = {};",
-                "      lista.forEach(function (j, i) { if (Math.random() < j.Chance) t[i] = j.Jefe; });",
-                "      M.getChild(\"Jefes\").fromJSObject(t);",
-                "    }",
-                "    const tirados = M.getChild(\"Jefes\").toJSObject() || {}, muertos = M.getChild(\"Muertos\").toJSObject() || {};",
-                "    Object.keys(tirados).forEach(function (i) {",
-                "      const id = \"Jefe_\" + mapaId + \"_\" + i, jid = tirados[i], pt = lista[i];",
-                "      if (muertos[id] || !pt || !DJ.hasChild(jid)) return;",
+                "    runtimeScene.lsJefeNuevo = function (id, jid, x, y) {",
+                "      if (LM.estado().getChild(\"Muertos\").hasChild(id) || !DJ.hasChild(jid)) return;",
                 "      const J = DJ.getChild(jid).toJSObject(), o = runtimeScene.createObject(J.Objeto);",
                 "      if (!o) { console.warn(\"[Jefes] objeto inexistente: \" + J.Objeto); return; }",
-                "      o.setPosition(pt.X, pt.Y); o.setZOrder(6);",
+                "      o.setPosition(x, y); o.setZOrder(6);",
                 "      if (!EN.preparar(runtimeScene, o, J.Objeto, false)) return;",
                 "      const v = o.getVariables(), S = v.get(\"Stats\"), dano = v.get(\"Ataque\").getChild(\"Dano\");",
                 "      v.get(\"Identificacion\").getChild(\"Jefe\").setString(jid); LM.seguir(runtimeScene, o, id);",
@@ -89815,7 +90412,17 @@
                 "      dano.setNumber(dano.getAsNumber() * J.Dano); if (J.Aturde !== undefined) o.lsAguante *= J.Aturde;",
                 "      o.setScale(J.Escala); o.setColor(J.Color);",
                 "      runtimeScene.lsJefes.push({ o: o, J: J, fase: 0 });",
-                "    });",
+                "    };",
+                "    const M = LM.estado(), mapaId = g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString();",
+                "    const dm = g.get(\"DatosGame\").getChild(\"Mapas\").getChild(mapaId);",
+                "    const lista = (dm.hasChild(\"Jefes\") && dm.getChild(\"Jefes\").toJSObject()) || [];",
+                "    if (!M.hasChild(\"Jefes\")) {",
+                "      const t = {};",
+                "      lista.forEach(function (j, i) { if (Math.random() < j.Chance) t[i] = j.Jefe; });",
+                "      M.getChild(\"Jefes\").fromJSObject(t);",
+                "    }",
+                "    const tirados = M.getChild(\"Jefes\").toJSObject() || {};",
+                "    Object.keys(tirados).forEach(function (i) { if (lista[i]) runtimeScene.lsJefeNuevo(\"Jefe_\" + mapaId + \"_\" + i, tirados[i], lista[i].X, lista[i].Y); });",
                 "    if (runtimeScene.lsJefes.length) L.aviso(runtimeScene, TE.getChild(\"JefeAviso\").getAsString(), 4);",
                 "  }",
                 "  // Fases: al bajar de cada Umbral de vida el jefe se vuelve mas rapido / pega mas / ataca mas seguido.",
@@ -90331,28 +90938,29 @@
               "inlineCode": [
                 "// Progresion (Sis_Objetos): mejoras permanentes. Una mejora es un objeto DatosGame.Items.<Id> con Tipo \"mejora\" y Efecto { AlijoFilas, Descuento, ExtraccionRapida };",
                 "// se compra a un vendedor y se guarda en Perfil.Progreso.Mejoras { ItemId: 1 }. Topes: DatosGame.Config.Progreso.",
-                "// v2 (ADR-032): fachada de DatosGame.Modulos. Los efectos salen SOLO de los modulos; tiene() acepta una mejora antigua (poseida o sustituida por un modulo) o \"Modulo:Nivel\".",
+                "// v2 (ADR-032): fachada de DatosGame.Modulos. Los efectos salen SOLO de los modulos; tiene() acepta una mejora antigua (poseida o sustituida por un modulo), \"Modulo:Nivel\" o una mision ya entregada (v3). nombre(id) = como se llama ese requisito.",
                 "// Desbloqueos: DatosGame.Mapas.<Id>.Requiere [ItemId] (portales) y DatosGame.Vendedores.<Id>.Vende[].Requiere [ItemId] (mercancia).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsProgreso && game.lsProgreso.version === 2) return;",
+                "  if (game.lsProgreso && game.lsProgreso.version === 3) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const P = game.lsProgreso = {",
-                "    version: 2,",
+                "    version: 3,",
                 "    mejoras: function () { return G().get(\"Perfil\").getChild(\"Progreso\").getChild(\"Mejoras\"); },",
                 "    def: function (id) { const i = G().get(\"DatosGame\").getChild(\"Items\"); return i.hasChild(id) ? i.getChild(id).toJSObject() : null; },",
                 "    esMejora: function (id) { const d = P.def(id); return !!d && d.Tipo === \"mejora\"; },",
                 "    tiene: function (id) {",
                 "      const M = game.lsModulos; if (String(id).indexOf(\":\") > 0) return !!M && M.tiene(id);",
+                "      if (game.lsMisiones && game.lsMisiones.def(id)) return game.lsMisiones.hecha(id);",
                 "      const m = P.mejoras(); return (m.hasChild(id) && m.getChild(id).getAsNumber() === 1) || (!!M && M.sustituida(id));",
                 "    },",
+                "    nombre: function (id) { const m = game.lsMisiones && game.lsMisiones.def(id), d = P.def(id); return m ? \"«\" + m.Nombre + \"»\" : d ? d.Nombre : game.lsModulos ? game.lsModulos.nombreReq(id) : id; },",
                 "    cumple: function (req) { return (Array.isArray(req) ? req : []).every(function (id) { return P.tiene(id); }); },",
                 "    // Nombres de las mejoras que faltan para entrar a un mapa ([] = abierto)",
                 "    faltan: function (mapaId) {",
                 "      const ms = G().get(\"DatosGame\").getChild(\"Mapas\");",
                 "      if (!ms.hasChild(mapaId) || !ms.getChild(mapaId).hasChild(\"Requiere\")) return [];",
-                "      return (ms.getChild(mapaId).getChild(\"Requiere\").toJSObject() || []).filter(function (id) { return !P.tiene(id); })",
-                "        .map(function (id) { const d = P.def(id); return d ? d.Nombre : game.lsModulos ? game.lsModulos.nombreReq(id) : id; });",
+                "      return (ms.getChild(mapaId).getChild(\"Requiere\").toJSObject() || []).filter(function (id) { return !P.tiene(id); }).map(P.nombre);",
                 "    },",
                 "    valor: function (clave) {",
                 "      if (game.lsModulos) return game.lsModulos.valor(clave);",
@@ -90382,53 +90990,157 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Misiones (Sis_Objetos): DatosGame.Misiones.<Id> { Nombre, Texto, Requiere[mejoras], Objetivos[{Tipo, Cantidad, ...}], Recompensa{Creditos, Items[{ItemId, Cantidad}]}, Desbloquea[mapas] (opcional: al aceptarla te dan su ubicacion y ya se puede salir hacia ellos; lsExpediciones) }.",
-                "// Objetivos: Matar {Enemigo, Mapa?}, Recoger {ItemId} (se entrega desde el alijo), Explorar {Mapa, Zona = IDZona de un ZonaTrigger, Nombre?}, Interactuar {Mapa, Id de caja, Nombre?} (Explorar/Interactuar = Cantidad 1).",
+                "// Misiones (Sis_Objetos): (ADR-081, Docs/32) libreria game.lsMisiones. Una mision es solo datos: DatosGame.Misiones.<Id> { Nombre, Texto, Requiere [mejoras, \"Modulo:Nivel\" u otras misiones], Secuencial 1/0 (los objetivos van en orden), Repetir 1/0 (se puede volver a aceptar),",
+                "//   Objetivos [{Tipo, Cantidad, ...filtros, Nombre?, Texto?}], Eventos [...], Recompensa {Creditos, Items [{ItemId, Cantidad}], Mapas [mapas que te descubre al entregarla]}, Desbloquea [mapas que te descubre al aceptarla] }.",
+                "// Objetivos: cada Tipo es un suceso que alguien cuenta con lsMisiones.evento(tipo, datos). Los filtros del objetivo tienen que coincidir con los datos; el que no se pone vale para todos; una lista vale para cualquiera de ella.",
+                "//   Matar {Enemigo, Jefe, Arma, Mapa} · Recoger {ItemId} (se entrega desde el alijo) · Explorar {Mapa, Zona = IDZona} · Interactuar {Mapa, Id de caja} · Hablar {Npc, Mapa} · Llegar {Mapa} · Extraer {Mapa} · Fabricar {Receta, ItemId}",
+                "//   Tipo nuevo = una linea evento(\"Tipo\", {...}) donde pase + Config.Misiones.Tipos.<Tipo> [filtros] + Textos.Misiones.<Tipo> (\"Hacer {x}\"). Nombre cambia el {x}; Texto, la frase entera.",
+                "// Eventos: lo que pasa en un mapa mientras la mision esta activa. { Mapa (sin el = cualquiera), Objetivo (indice: solo mientras ese objetivo este pendiente y le toque; sin el, hasta completar la mision), Accion, Donde, Marca 1/0 (se senala en pantalla), Texto, ... }",
+                "//   Accion: Npc {Npc, Texto} · Encuentro {Encuentro o Jefe, Alerta 1/0} · Item {ItemId, Cantidad} · Mensaje {Texto} · Descubrir {Mapas} · Cinematica {Cinematica}. Accion nueva = una funcion mas en ACCIONES.",
+                "//   Donde {X, Y} | {Zona: IDZona, Mesa} | {Botin: zona de botin, Mesa} | sin el = un PuntoPatrulla al azar a mas de Config.Misiones.Lejos px. Cada evento sale una vez por expedicion (Expedicion.Mapas.<Mapa>.Eventos.<Id>_<n> {X, Y}) y sigue ahi al volver al mapa.",
                 "// Las ofrece un vendedor: DatosGame.Vendedores.<Id>.Misiones [ids]. Estado: Perfil.Misiones { Activas{Id:{Progreso{indice:n}}}, Hechas{Id:1} }.",
                 "// El progreso de la expedicion vive en Expedicion.Misiones{Id:{indice:n}} y se consolida SOLO al extraer (consolidar); morir o abandonar lo descarta.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsMisiones && game.lsMisiones.version === 3) return;",
+                "  if (game.lsMisiones && game.lsMisiones.version === 4) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const D = function () { return G().get(\"DatosGame\"); };",
+                "  const T = function (k) { return D().getChild(\"Textos\").getChild(\"Misiones\").getChild(k).getAsString(); };",
+                "  const APARTE = { Tipo: 1, Cantidad: 1, Nombre: 1, Texto: 1 }; // lo demas de un objetivo son filtros",
+                "  const lista = function (v) { return Array.isArray(v) ? v : [v]; };",
+                "  const coincide = function (o, d) { return Object.keys(o).every(function (k) { return APARTE[k] || o[k] === \"\" || lista(o[k]).indexOf(d[k]) >= 0; }); };",
+                "  // Como se llama en pantalla cada filtro (el primero que tenga el objetivo)",
+                "  const nom = function (rama, id, de) { const x = game.lsDatos.leer(rama)[id]; return (x && de(x)) || String(id); };",
+                "  const NOMBRES = [",
+                "    [\"Jefe\", function (v) { return nom(\"Jefes\", v, function (x) { return x.Nombre; }); }], [\"Enemigo\", function (v) { return nom(\"Enemigos\", v, function (x) { return (x.Config || {}).Nombre; }); }],",
+                "    [\"ItemId\", function (v) { return game.lsInv.nombre(v); }], [\"Npc\", function (v) { return nom(\"Vendedores\", v, function (x) { return x.Nombre; }); }],",
+                "    [\"Receta\", function (v) { return nom(\"Recetas\", v, function (x) { return game.lsInv.nombre(x.Resultado); }); }], [\"Zona\", String], [\"Id\", String], [\"Mapa\", function (v) { return game.lsExpediciones.nombre(v); }]];",
+                "  const quien = function (o) {",
+                "    const n = NOMBRES.find(function (q) { return o[q[0]] !== undefined && o[q[0]] !== \"\"; });",
+                "    return (o.Nombre || (n ? lista(o[n[0]]).map(n[1]).join(\" / \") : T(\"Cualquiera\"))) + (o.Arma ? \" \" + T(\"ConArma\").replace(\"{x}\", lista(o.Arma).map(function (a) { return nom(\"Armas\", a, function () { return \"\"; }); }).join(\" / \")) : \"\");",
+                "  };",
+                "  // Que hace cada evento: (scene, evento, sitio [x, y], vuelve = ya habia salido en esta expedicion, clave) -> objeto que senalar (o nada)",
+                "  const ACCIONES = {",
+                "    Npc: function (scene, e, s) {",
+                "      const v = game.lsDatos.leer(\"Vendedores\")[e.Npc], o = scene.createObject(\"Vendedor\"); if (!o) return null;",
+                "      o.getVariables().get(\"Id\").setString(e.Npc); o.setZOrder(5); if (v.Color) o.setColor(v.Color); o.setPosition(s[0] - o.getWidth() / 2, s[1] - o.getHeight() / 2); return o;",
+                "    },",
+                "    Encuentro: function (scene, e, s, vuelve, clave) {",
+                "      const En = game.lsEnemigos, LM = game.lsMapa;",
+                "      if (e.Jefe) { scene.lsJefeNuevo(\"Mision_\" + clave + \"_0\", e.Jefe, s[0], s[1]); return null; }",
+                "      if (vuelve) return null; // los vivos los recrea lsMapa",
+                "      const d = game.lsDatos.leer(\"Encuentros\")[e.Encuentro], total = d.Tipos.reduce(function (t, q) { return t + q.Peso; }, 0);",
+                "      for (let i = 0; i < d.Cantidad; i++) {",
+                "        let r = Math.random() * total; const tipo = (d.Tipos.find(function (q) { return (r -= q.Peso) < 0; }) || d.Tipos[0]).Tipo, a = i * 2 * Math.PI / d.Cantidad; let x = s[0] + Math.cos(a) * 30, y = s[1] + Math.sin(a) * 30;",
+                "        if (!En.despejado(scene, s[0], s[1], x + Math.cos(a) * 16, y + Math.sin(a) * 16, 4)) { x = s[0]; y = s[1]; }",
+                "        const o = scene.createObject(tipo); if (!o) continue;",
+                "        o.setPosition(x, y); o.setZOrder(6); if (En.preparar(scene, o, tipo, true)) LM.seguir(scene, o, \"Mision_\" + clave + \"_\" + i); else o.deleteFromScene();",
+                "      }",
+                "      if (e.Alerta && game.lsIA) { const pl = game.lsJugador.local(scene); game.lsIA.ruido(scene, s[0], s[1], 0, 200, pl.getCenterXInScene(), pl.getCenterYInScene()); }",
+                "      return null;",
+                "    },",
+                "    Item: function (scene, e, s, vuelve) { return vuelve ? null : game.lsNivel.dejar(scene, game.lsInv.nueva(e.ItemId, e.Cantidad || 1), s); }, // al volver, el suelo ya lo trae",
+                "    Mensaje: function (scene, e, s, vuelve) { if (!vuelve) M.decir(e.Texto); },",
+                "    Descubrir: function (scene, e, s, vuelve) { if (!vuelve) M.descubre(e.Mapas); },",
+                "    Cinematica: function (scene, e, s, vuelve) { if (!vuelve) G().get(\"Temporal\").getChild(\"Cinematica\").getChild(\"Pedir\").setString(e.Cinematica); }",
+                "  };",
                 "  const M = game.lsMisiones = {",
-                "    version: 3,",
+                "    cola: [], // avisos por decir (canal Mision): los sucesos llegan de sitios sin escena",
+                "    decir: function (s) { if (s) M.cola.push(s); },",
+                "    descubre: function (mapas) { const X = game.lsExpediciones, l = X ? X.descubrir(mapas, 2) : []; if (l.length) M.decir(T(\"MapaNuevo\").replace(\"{x}\", l.map(X.nombre).join(\", \"))); return l; },",
+                "    version: 4,",
                 "    def: function (id) { const m = D().getChild(\"Misiones\"); return m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
                 "    perfil: function () { return G().get(\"Perfil\").getChild(\"Misiones\"); },",
                 "    enCurso: function () { const E = G().get(\"Expedicion\"); return E.getChild(\"Estado\").getAsString() === \"EnCurso\" ? E.getChild(\"Misiones\") : null; },",
                 "    activas: function () { return Object.keys(M.perfil().getChild(\"Activas\").toJSObject() || {}); },",
                 "    hecha: function (id) { return M.perfil().getChild(\"Hechas\").hasChild(id); },",
                 "    max: function () { const c = D().getChild(\"Config\"); return c.hasChild(\"Misiones\") ? c.getChild(\"Misiones\").getChild(\"MaxActivas\").getAsNumber() : 3; },",
-                "    // Cuanto llevas de un objetivo (Recoger = lo que tienes en el alijo)",
+                "    // Cuanto llevas de un objetivo (Recoger = lo que tienes en el alijo, y en una expedicion tambien lo que llevas encima; lo del kit inicial no vale)",
                 "    cuanto: function (id, i) {",
                 "      const m = M.def(id), o = m && m.Objetivos[i]; if (!o) return 0;",
                 "      const tope = o.Cantidad || 1;",
-                "      if (o.Tipo === \"Recoger\") return Math.min(tope, game.lsInv.contar(G().get(\"Perfil\").getChild(\"Alijo\"), function (e) { return e.ItemId === o.ItemId; }));",
+                "      if (o.Tipo === \"Recoger\") { const L = game.lsInv, n = function (r) { return L.contar(G().get(r).getChild(r === \"Perfil\" ? \"Alijo\" : \"Mochila\"), M.sirve(o)); }; return Math.min(tope, n(\"Perfil\") + (M.enCurso() ? n(\"Expedicion\") : 0)); }",
                 "      const a = M.perfil().getChild(\"Activas\"), pp = a.hasChild(id) ? a.getChild(id).getChild(\"Progreso\").toJSObject() || {} : {};",
                 "      const E = M.enCurso(), qq = E && E.hasChild(id) ? E.getChild(id).toJSObject() || {} : {};",
                 "      return Math.min(tope, (pp[i] || 0) + (qq[i] || 0));",
                 "    },",
                 "    completa: function (id) { const m = M.def(id); return !!m && m.Objetivos.every(function (o, i) { return M.cuanto(id, i) >= (o.Cantidad || 1); }); },",
-                "    // Un suceso de la expedicion: suma a los objetivos activos que coinciden (sin logica por mision: todo sale de los datos)",
-                "    evento: function (tipo, d) {",
-                "      const E = M.enCurso(); if (!E) return;",
+                "    sirve: function (o) { return function (e) { return lista(o.ItemId).indexOf(e.ItemId) >= 0 && !game.lsInv.esKit(e); }; }, // que objetos valen para un Recoger",
+                "    falta: function (id, i) { const o = M.def(id).Objetivos[i]; return !!o && M.cuanto(id, i) < (o.Cantidad || 1); },",
+                "    // Indices de los objetivos que cuentan ahora: los pendientes o, en una Secuencial, solo el primero",
+                "    pendientes: function (id) { const m = M.def(id), l = m.Objetivos.map(function (o, i) { return i; }).filter(function (i) { return M.falta(id, i); }); return m.Secuencial === 1 ? l.slice(0, 1) : l; },",
+                "    // Un suceso: suma a los objetivos activos que coinciden (sin logica por mision: todo sale de los datos). En una expedicion queda en Expedicion.Misiones hasta extraer; en el Santuario (sin Mapa) se guarda ya.",
+                "    evento: function (tipo, d, n) {",
+                "      const E = M.enCurso(); if (!E && d.Mapa) return;",
                 "      M.activas().forEach(function (id) {",
                 "        const m = M.def(id); if (!m) return;",
-                "        m.Objetivos.forEach(function (o, i) {",
-                "          if (o.Tipo !== tipo || (o.Mapa && o.Mapa !== d.Mapa)) return;",
-                "          if (tipo === \"Matar\" && o.Enemigo && o.Enemigo !== d.Enemigo) return;",
-                "          if (tipo === \"Explorar\" && o.Zona !== d.Zona) return;",
-                "          if (tipo === \"Interactuar\" && o.Id !== d.Id) return;",
-                "          if (M.cuanto(id, i) >= (o.Cantidad || 1)) return;",
-                "          E.getChild(id).getChild(String(i)).add(1);",
+                "        M.pendientes(id).forEach(function (i) {",
+                "          const o = m.Objetivos[i]; if (o.Tipo !== tipo || !coincide(o, d)) return;",
+                "          (E ? E.getChild(id) : M.perfil().getChild(\"Activas\").getChild(id).getChild(\"Progreso\")).getChild(String(i)).add(n || 1);",
+                "          if (!M.falta(id, i)) M.decir(m.Nombre + \": \" + M.texto(id, i));",
                 "        });",
+                "      });",
+                "    },",
+                "    // Un sitio [x, y] para un evento, o null si ahora no hay",
+                "    sitio: function (scene, e) {",
+                "      const w = e.Donde || {}, pl = game.lsJugador.local(scene), px = pl.getCenterXInScene(), py = pl.getCenterYInScene(), azar = function (l) { return l[Math.floor(Math.random() * l.length)] || null; };",
+                "      const cerca = function (x, y) { return game.lsBucle ? game.lsBucle.cerca(scene, x, y, px, py) : [x, y]; };",
+                "      if (w.X !== undefined) return cerca(w.X, w.Y);",
+                "      if (w.Zona !== undefined || w.Botin) {",
+                "        const z = azar(scene.getObjects(\"ZonaTrigger\").filter(function (o) { const v = o.getVariables(); return w.Botin ? v.get(\"Botin\").getAsString() === w.Botin : v.get(\"IDZona\").getAsNumber() === w.Zona; })), s = z ? game.lsNivel.sitios(scene, z) : { mesas: [], suelo: [] };",
+                "        return (w.Mesa === 1 && azar(s.mesas)) || azar(s.suelo);",
+                "      }",
+                "      return azar(scene.getObjects(\"PuntoPatrulla\").map(function (o) { return cerca(o.getCenterXInScene(), o.getCenterYInScene()); }).filter(function (q) { return Math.hypot(q[0] - px, q[1] - py) >= game.lsDatos.leer(\"Config.Misiones\").Lejos; }));",
+                "    },",
+                "    // Eventos de las misiones activas en este mapa: los pone cuando les toca y quita la marca cuando dejan de hacer falta",
+                "    eventos: function (scene, mapa) {",
+                "      const S = scene.lsMisionE; if (!game.lsMapa || !game.lsEnemigos || !scene.lsMapaEstado || (scene.lsNivelEstado && !scene.lsNivelEstado.listo)) return;",
+                "      const est = game.lsMapa.estado().getChild(\"Eventos\"); S.vivos = {};",
+                "      M.activas().forEach(function (id) {",
+                "        const m = M.def(id), pend = m && m.Eventos ? M.pendientes(id) : []; if (!pend.length) return;",
+                "        m.Eventos.forEach(function (e, k) {",
+                "          if ((e.Mapa && e.Mapa !== mapa) || (e.Objetivo !== undefined && pend.indexOf(e.Objetivo) < 0)) return;",
+                "          const clave = id + \"_\" + k; S.vivos[clave] = 1; if (S.hechos[clave]) return;",
+                "          const vuelve = est.hasChild(clave), q = vuelve ? est.getChild(clave).toJSObject() : null, s = q ? (game.lsBucle ? game.lsBucle.cerca(scene, q.X, q.Y, scene.getObjects(\"Player\")[0].getCenterXInScene(), scene.getObjects(\"Player\")[0].getCenterYInScene()) : [q.X, q.Y]) : M.sitio(scene, e);",
+                "          if (!s) return; // sin sitio ahora: se intenta en el paso siguiente",
+                "          est.getChild(clave).fromJSObject({ X: s[0], Y: s[1] });",
+                "          S.hechos[clave] = { id: id, e: e, clave: clave, o: ACCIONES[e.Accion](scene, e, s, vuelve, clave) };",
+                "        });",
+                "      });",
+                "    },",
+                "    // Lo que senala un evento: su objeto, o el enemigo suyo mas cercano que siga vivo",
+                "    meta: function (scene, h, px, py) {",
+                "      if (h.o) return scene.getObjects(h.o.getName()).indexOf(h.o) >= 0 ? h.o : null;",
+                "      let r = null, m = Infinity; (scene.lsSeguidos || []).forEach(function (s) { const d = Math.hypot(s.o.getCenterXInScene() - px, s.o.getCenterYInScene() - py); if (s.id.indexOf(\"Mision_\" + h.clave + \"_\") === 0 && d < m) { m = d; r = s.o; } }); return r;",
+                "    },",
+                "    // Hablar con los NPC de mision y senalar lo que lleva Marca (rombo encima; fuera de la pantalla, flecha en el borde)",
+                "    mostrar: function (scene, mapa) {",
+                "      const S = scene.lsMisionE, g = G(), pl = scene.getObjects(\"Player\")[0], E = scene.getVariables().get(\"EstadosGame\"); if (E.getChild(\"Pausa\").getAsNumber() === 1 || E.getChild(\"UIAbierta\").getAsNumber() === 1) return;",
+                "      const px = pl.getCenterXInScene(), py = pl.getCenterYInScene(), P = scene.lsInteraccion, I = g.get(\"Input\"), c = game.lsDatos.leer(\"Config.Misiones\").Marca, lay = scene.getLayer(\"\"), z = lay.getCameraZoom(), W = game.getGameResolutionWidth() / 2, H = game.getGameResolutionHeight() / 2;",
+                "      Object.keys(S.hechos).forEach(function (k) {",
+                "        const h = S.hechos[k], o = h.e.Accion === \"Npc\" || (h.e.Marca === 1 && S.vivos[k]) ? M.meta(scene, h, px, py) : null; if (!o) return;",
+                "        const ox = o.getCenterXInScene(), oy = o.getCenterYInScene(), d = Math.hypot(ox - px, oy - py);",
+                "        if (h.e.Accion === \"Npc\" && P && d < P.rango(\"Hablar\")) {",
+                "          const v = game.lsDatos.leer(\"Vendedores\")[h.e.Npc];",
+                "          P.proponer(\"Hablar\", d, \"[color=#ffdd00][b]［\" + g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"EtiquetaInteractuar\").getAsString() + \"］[/b][/color] [color=#00ccff]\" + D().getChild(\"Textos\").getChild(\"Comercio\").getChild(\"Hablar\").getAsString() + \"[/color] \" + v.Nombre);",
+                "          if (I.getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === \"Hablar\") { game.lsInv.aviso(scene, v.Nombre + \": \" + (h.e.Texto || (v.Dialogo || {}).Saludo || \"...\"), 6); M.evento(\"Hablar\", { Npc: h.e.Npc, Mapa: mapa }); }",
+                "        }",
+                "        if (h.e.Marca !== 1 || !S.vivos[k] || !scene.hasLayer(\"Interfaz\")) return;",
+                "        if (!S.dib) { S.dib = scene.createObject(\"UI_Inv_Dibujo\"); S.dib.setLayer(\"Interfaz\"); S.dib.setZOrder(51); }",
+                "        const L = S.dib, dx = (ox - lay.getCameraX()) * z, dy = (oy - lay.getCameraY()) * z - o.getHeight() * z / 2 - c.Tam * 2, f = Math.max(Math.abs(dx) / (W - c.Margen), Math.abs(dy) / (H - c.Margen)), a = f > 1 ? Math.atan2(dy, dx) : Math.PI / 2, x = W + (f > 1 ? dx / f : dx), y = H + (f > 1 ? dy / f : dy);",
+                "        L.setFillColor(c.Color); L.setFillOpacity(230); L.setOutlineColor(\"10;10;14\"); L.setOutlineSize(1); L.setOutlineOpacity(200);",
+                "        const en = function (g2, r) { return [x + Math.cos(a + g2) * r, y + Math.sin(a + g2) * r]; }, pt = f > 1 ? [en(0, c.Tam * 1.5), en(2.4, c.Tam), en(-2.4, c.Tam)] : [en(0, c.Tam), en(Math.PI / 2, c.Tam * 0.7), en(Math.PI, c.Tam), en(-Math.PI / 2, c.Tam * 0.7)];",
+                "        L.beginFillPath(pt[0][0], pt[0][1]); pt.slice(1).forEach(function (q) { L.drawPathLineTo(q[0], q[1]); }); L.drawPathLineTo(pt[0][0], pt[0][1]); L.endFillPath();",
                 "      });",
                 "    },",
                 "    // Explorar: el jugador dentro de una ZonaTrigger pedida (solo mira zonas que algun objetivo pendiente necesita)",
                 "    tick: function (scene) {",
                 "      const E = M.enCurso(), player = scene.getObjects(\"Player\")[0]; if (!E || !player) return;",
-                "      const mapa = G().get(\"Expedicion\").getChild(\"MapaActual\").getAsString(), zonas = [];",
-                "      M.activas().forEach(function (id) { (M.def(id) || { Objetivos: [] }).Objetivos.forEach(function (o, i) { if (o.Tipo === \"Explorar\" && o.Mapa === mapa && M.cuanto(id, i) < 1) zonas.push(o.Zona); }); });",
+                "      const mapa = G().get(\"Expedicion\").getChild(\"MapaActual\").getAsString(), zonas = [], S = scene.lsMisionE || (scene.lsMisionE = { hechos: {}, vivos: {}, t: 0, dib: null });",
+                "      if ((S.t -= scene.getTimeManager().getElapsedTime() / 1000) <= 0) { S.t = 0.25; M.eventos(scene, mapa); }",
+                "      M.mostrar(scene, mapa);",
+                "      if (M.cola.length && game.lsMensajes) game.lsMensajes.decir(scene, \"Mision\", M.cola.splice(0).join(\"\\n\"));",
+                "      M.activas().forEach(function (id) { const m = M.def(id); if (m && m.Objetivos.some(function (o) { return o.Tipo === \"Explorar\" && o.Mapa === mapa; })) M.pendientes(id).forEach(function (i) { const o = m.Objetivos[i]; if (o.Tipo === \"Explorar\" && o.Mapa === mapa) zonas.push(o.Zona); }); });",
                 "      if (!zonas.length) return;",
                 "      const px = player.getCenterXInScene(), py = player.getCenterYInScene();",
                 "      scene.getObjects(\"ZonaTrigger\").forEach(function (z) {",
@@ -90454,10 +91166,10 @@
                 "    libres: function (npc) {",
                 "      const v = D().getChild(\"Vendedores\");",
                 "      const ids = v.hasChild(npc) && v.getChild(npc).hasChild(\"Misiones\") ? v.getChild(npc).getChild(\"Misiones\").toJSObject() || [] : [];",
-                "      return ids.filter(function (id) { const m = M.def(id); return m && !M.hecha(id) && M.activas().indexOf(id) < 0 && (!game.lsProgreso || game.lsProgreso.cumple(m.Requiere)); });",
+                "      return ids.filter(function (id) { const m = M.def(id); return m && (!M.hecha(id) || m.Repetir === 1) && M.activas().indexOf(id) < 0 && (!game.lsProgreso || game.lsProgreso.cumple(m.Requiere)); });",
                 "    },",
                 "    aceptar: function (id) {",
-                "      if (!M.def(id) || M.hecha(id) || M.activas().indexOf(id) >= 0 || M.activas().length >= M.max()) return false;",
+                "      if (!M.def(id) || (M.hecha(id) && M.def(id).Repetir !== 1) || M.activas().indexOf(id) >= 0 || M.activas().length >= M.max()) return false;",
                 "      M.perfil().getChild(\"Activas\").getChild(id).getChild(\"Progreso\").fromJSObject({});",
                 "      if (game.lsExpediciones) game.lsExpediciones.descubrir(M.def(id).Desbloquea, 2);",
                 "      return true;",
@@ -90465,7 +91177,7 @@
                 "    // Entrega: quita lo que hay que entregar del alijo, paga y deja la mision hecha (lo que no cabe va a Perfil.Excedente, nunca se pierde)",
                 "    entregar: function (id) {",
                 "      const m = M.def(id), L = game.lsInv, pf = G().get(\"Perfil\"); if (!m || !M.completa(id)) return false;",
-                "      m.Objetivos.forEach(function (o) { if (o.Tipo === \"Recoger\") L.quitar(pf.getChild(\"Alijo\"), function (e) { return e.ItemId === o.ItemId; }, o.Cantidad || 1); });",
+                "      m.Objetivos.forEach(function (o) { if (o.Tipo === \"Recoger\") L.quitar(pf.getChild(\"Alijo\"), M.sirve(o), o.Cantidad || 1); });",
                 "      const r = m.Recompensa || {};",
                 "      if (r.Creditos) pf.getChild(\"Creditos\").add(r.Creditos);",
                 "      (r.Items || []).forEach(function (it) {",
@@ -90473,20 +91185,19 @@
                 "        const resto = L.meter(pf.getChild(\"Alijo\"), e, \"Alijo\");",
                 "        if (resto > 0) { const ex = pf.getChild(\"Excedente\"), l = ex.toJSObject() || []; l.push(Object.assign({}, e, { Cantidad: resto })); ex.fromJSObject(l); }",
                 "      });",
+                "      if (r.Mapas && game.lsExpediciones) game.lsExpediciones.descubrir(r.Mapas, 2);",
                 "      const a = M.perfil().getChild(\"Activas\"), t = a.toJSObject() || {}; delete t[id]; a.fromJSObject(t);",
                 "      M.perfil().getChild(\"Hechas\").getChild(id).setNumber(1); return true;",
                 "    },",
                 "    // \"Te da la ubicacion de X\" de los mapas a los que aun no puedes salir, o \"\"",
                 "    ubicacion: function (id) {",
-                "      const X = game.lsExpediciones, l = X ? (M.def(id).Desbloquea || []).filter(function (m) { return X.estado(m) !== \"abierto\"; }).map(X.nombre) : [];",
+                "      const X = game.lsExpediciones, m = M.def(id), l = X ? (m.Desbloquea || []).concat((m.Recompensa || {}).Mapas || []).filter(function (m) { return X.estado(m) !== \"abierto\"; }).map(X.nombre) : [];",
                 "      return l.length ? D().getChild(\"Textos\").getChild(\"Misiones\").getChild(\"Ubicacion\").getAsString().replace(\"{mapas}\", l.join(\", \")) : \"\";",
                 "    },",
                 "    // Texto de un objetivo (\"Matar Skorn 1/3\")",
                 "    texto: function (id, i) {",
-                "      const o = M.def(id).Objetivos[i], T = D().getChild(\"Textos\").getChild(\"Misiones\"), L = game.lsInv;",
-                "      const x = o.Tipo === \"Matar\" ? (o.Enemigo || \"?\") : o.Tipo === \"Recoger\" ? L.nombre(o.ItemId) : (o.Nombre || String(o.Zona || o.Id));",
-                "      const n = o.Cantidad || 1;",
-                "      return T.getChild(o.Tipo).getAsString().replace(\"{x}\", x) + (n > 1 ? \" \" + M.cuanto(id, i) + \"/\" + n : (M.cuanto(id, i) >= 1 ? \" (hecho)\" : \"\"));",
+                "      const o = M.def(id).Objetivos[i], n = o.Cantidad || 1;",
+                "      return (o.Texto || T(o.Tipo).replace(\"{x}\", quien(o))) + (n > 1 ? \" \" + M.cuanto(id, i) + \"/\" + n : (M.cuanto(id, i) >= 1 ? \" \" + T(\"Hecho\") : \"\"));",
                 "    },",
                 "    npcDe: function (id) {",
                 "      const v = D().getChild(\"Vendedores\").toJSObject() || {};",
@@ -90498,7 +91209,7 @@
                 "      const T = D().getChild(\"Textos\").getChild(\"Misiones\");",
                 "      return M.activas().filter(function (id) { return M.def(id); }).map(function (id) {",
                 "        const m = M.def(id);",
-                "        return m.Nombre + \": \" + (M.completa(id) ? T.getChild(\"Completa\").getAsString().replace(\"{npc}\", M.npcDe(id)) : m.Objetivos.map(function (o, i) { return M.texto(id, i); }).join(\", \"));",
+                "        return m.Nombre + \": \" + (M.completa(id) ? T.getChild(\"Completa\").getAsString().replace(\"{npc}\", M.npcDe(id)) : (m.Secuencial === 1 ? M.pendientes(id) : m.Objetivos.map(function (o, i) { return i; })).map(function (i) { return M.texto(id, i); }).join(\", \"));",
                 "      });",
                 "    },",
                 "    // Lista de encargos de un NPC para el panel de lista del inventario: { id, titulo, lineas[], boton, ok, hacer() -> aviso }",
@@ -90509,12 +91220,12 @@
                 "      return ids.filter(function (id) { return M.def(id); }).map(function (id) {",
                 "        const m = M.def(id), r = m.Recompensa || {}, activa = M.activas().indexOf(id) >= 0;",
                 "        const premio = t(\"Recompensa\") + \" \" + [r.Creditos ? r.Creditos + \" \" + moneda : \"\"].concat((r.Items || []).map(function (it) { return L.nombre(it.ItemId) + (it.Cantidad > 1 ? \" x\" + it.Cantidad : \"\"); })).filter(Boolean).join(\", \");",
-                "        const objetivos = m.Objetivos.map(function (o, i) { return M.texto(id, i); }).join(\"   \");",
+                "        const objetivos = (m.Secuencial === 1 && activa && !M.completa(id) ? M.pendientes(id) : m.Objetivos.map(function (o, i) { return i; })).map(function (i) { return M.texto(id, i); }).join(\"   \");",
                 "        const f = { id: id, titulo: m.Nombre, lineas: [activa ? objetivos : (m.Texto || objetivos), premio], boton: \"\", ok: false, hacer: null };",
-                "        if (M.hecha(id)) { f.boton = t(\"Hecha\"); f.lineas = [m.Texto || \"\", premio]; }",
+                "        if (M.hecha(id) && m.Repetir !== 1) { f.boton = t(\"Hecha\"); f.lineas = [m.Texto || \"\", premio]; }",
                 "        else if (activa && M.completa(id)) { f.boton = t(\"Entregar\"); f.ok = true; f.hacer = function () { M.entregar(id); return t(\"Entregada\").replace(\"{nombre}\", m.Nombre).replace(\"{creditos}\", String(r.Creditos || 0)); }; }",
                 "        else if (activa) f.boton = t(\"BotonEnCurso\");",
-                "        else if (game.lsProgreso && !game.lsProgreso.cumple(m.Requiere)) { f.boton = t(\"Bloqueada\"); f.lineas[1] = t(\"Requiere\") + \" \" + (m.Requiere || []).map(L.nombre).join(\", \"); }",
+                "        else if (game.lsProgreso && !game.lsProgreso.cumple(m.Requiere)) { f.boton = t(\"Bloqueada\"); f.lineas[1] = t(\"Requiere\") + \" \" + (m.Requiere || []).map(game.lsProgreso.nombre).join(\", \"); }",
                 "        else if (M.activas().length >= M.max()) f.boton = t(\"Maximo\").replace(\"{n}\", String(M.max()));",
                 "        else { f.boton = t(\"Aceptar\"); f.ok = true; const ub = M.ubicacion(id); if (ub) f.lineas[1] += \"   \" + ub; f.hacer = function () { return M.aceptar(id) ? t(\"Aceptada\").replace(\"{nombre}\", m.Nombre).replace(\"{texto}\", m.Texto || \"\") : t(\"Lleno\"); }; }",
                 "        return f;",
@@ -90603,7 +91314,7 @@
                 "      return r;",
                 "    },",
                 "    pago: function (nv) { const c = Object.assign({}, nv.Coste || {}), cr = c.Creditos || 0; delete c.Creditos; return { Precio: cr, Coste: c }; },",
-                "    nombreReq: function (r) { const k = String(r).split(\":\"); const d = k.length === 2 && Mo.def(k[0]); return d ? d.Nombre + \" \" + k[1] : game.lsInv.nombre(r); },",
+                "    nombreReq: function (r) { const k = String(r).split(\":\"); const d = k.length === 2 && Mo.def(k[0]); return d ? d.Nombre + \" \" + k[1] : game.lsMisiones && game.lsMisiones.def(r) ? game.lsProgreso.nombre(r) : game.lsInv.nombre(r); },",
                 "    cumple: function (nv) { return !game.lsProgreso || game.lsProgreso.cumple(nv.Requiere); },",
                 "    // Instala el siguiente nivel (el cobro lo hace quien llama). false si es el maximo o faltan requisitos.",
                 "    comprar: function (id) {",
@@ -90642,10 +91353,10 @@
                 "//   Se sale directo a un mapa si esta en Salidas, si te dieron su ubicacion (Misiones.<Id>.Desbloquea) o si has llegado y es Fija; uno sin Fija solo se alcanza por portal aunque lo conozcas.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsExpediciones && game.lsExpediciones.version === 6) return;",
+                "  if (game.lsExpediciones && game.lsExpediciones.version === 7) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const X = game.lsExpediciones = {",
-                "    version: 6,",
+                "    version: 7,",
                 "    partirA: \"\",",
                 "    // v3 (fase 66): resumen de la ultima expedicion (Expedicion.Resultado); Continuar cierra",
                 "    filasResumen: function () {",
@@ -90694,7 +91405,7 @@
                 "        const jefe = (m.Jefes || []).reduce(function (s, j) { return Math.max(s, j.Chance); }, 0);",
                 "        const fila = Object.assign(cat, { id: id, titulo: (x.Nombre || id) + \"   \" + t(\"Peligro\") + \" \" + (m.Peligro || 1) + \"/3\", lineas: [x.Descripcion || \"\", \"\"], boton: t(\"Partir\"), ok: true, hacer: null });",
                 "        if (E[id] === \"visto\") { fila.ok = false; fila.boton = t(\"PorPortal\"); fila.lineas[1] = t(\"Desde\").replace(\"{mapa}\", X.nombre(R[id].desde)); return fila; }",
-                "        if (game.lsProgreso && !game.lsProgreso.cumple(m.Requiere)) { fila.ok = false; fila.boton = t(\"Bloqueada\"); fila.lineas[1] = t(\"Requiere\") + \" \" + (m.Requiere || []).map(game.lsInv.nombre).join(\", \"); return fila; }",
+                "        if (game.lsProgreso && !game.lsProgreso.cumple(m.Requiere)) { fila.ok = false; fila.boton = t(\"Bloqueada\"); fila.lineas[1] = t(\"Requiere\") + \" \" + (m.Requiere || []).map(game.lsProgreso.nombre).join(\", \"); return fila; }",
                 "        fila.lineas[1] = t(\"Enemigos\") + \" \" + (suma(f.Enemigos) + (f.Zonas || []).reduce(function (s, z) { return s + z.Cantidad; }, 0)) + \"  \" + t(\"Cajas\") + \" \" + suma(f.Cajas) + \"  \" + t(\"Salidas\") + \" \" + (f.Extracciones || []).length + (jefe ? \"  \" + t(\"Jefe\") + \" \" + Math.round(jefe * 100) + \"%\" : \"\");",
                 "        fila.hacer = function () { game.lsExpediciones.partirA = m.Escena; return \"@cerrar\"; };",
                 "        return fila;",
@@ -90703,7 +91414,7 @@
                 "    // Ficha del mapa: todo sale de datos (Ficha generada, Jefes, TablasLoot de sus cajas, Requiere). Botin = objetos con mas peso en las tablas de sus cajas.",
                 "    ficha: function (id) {",
                 "      const DGv = G().get(\"DatosGame\"), Mp = DGv.getChild(\"Mapas\").toJSObject(), m = Mp[id], est = m && X.estado(id); if (!m) return null;",
-                "      const T = DGv.getChild(\"Textos\").getChild(\"Expediciones\"), t = function (k) { return T.getChild(k).getAsString(); }, L = game.lsInv, f = m.Ficha || {}, r = X.rutas()[id] || { desde: \"\" }, pide = (m.Requiere || []).length ? [t(\"Requiere\") + \": \" + m.Requiere.map(L.nombre).join(\", \") + (!game.lsProgreso || game.lsProgreso.cumple(m.Requiere) ? \" \" + t(\"Cumplido\") : \"\")] : [];",
+                "      const T = DGv.getChild(\"Textos\").getChild(\"Expediciones\"), t = function (k) { return T.getChild(k).getAsString(); }, L = game.lsInv, f = m.Ficha || {}, r = X.rutas()[id] || { desde: \"\" }, pide = (m.Requiere || []).length ? [t(\"Requiere\") + \": \" + m.Requiere.map(game.lsProgreso ? game.lsProgreso.nombre : L.nombre).join(\", \") + (!game.lsProgreso || game.lsProgreso.cumple(m.Requiere) ? \" \" + t(\"Cumplido\") : \"\")] : [];",
                 "      if (!est) return { titulo: t(\"Oculto\"), lineas: [t(\"SinDescubrir\"), t(\"Pista\").replace(\"{mapa}\", X.nombre(r.desde))].concat(pide), imagen: \"\", sinImagen: t(\"SinImagen\") };",
                 "      const EN = DGv.getChild(\"Enemigos\").toJSObject(), JE = DGv.getChild(\"Jefes\").toJSObject(), CT = DGv.getChild(\"Contenedores\").toJSObject(), TL = DGv.getChild(\"TablasLoot\").toJSObject();",
                 "      const lista = function (o, fn) { return Object.keys(o || {}).map(function (k) { return fn(k, o[k]); }).join(\", \"); };",
@@ -96378,6 +97089,7 @@
                 "          donde = \"HechoAlijo\";",
                 "        }",
                 "        C.pagar(t);",
+                "        if (game.lsMisiones) game.lsMisiones.evento(\"Fabricar\", { Receta: rid, ItemId: r.Resultado });",
                 "        return donde;",
                 "      },",
                 "      // Filas para el panel de lista: { id, titulo, lineas[], boton, ok, hacer() -> texto del aviso }",
@@ -96626,6 +97338,7 @@
                 "  const ETQ = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"EtiquetaInteractuar\").getAsString();",
                 "  const TX = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Comercio\");",
                 "  P.proponer(\"Comerciar\", dmin, \"[color=#ffdd00][b]［\" + ETQ + \"］[/b][/color] [color=#00ccff]\" + TX.getChild(v.Dialogo || v.Misiones || v.Modulos ? \"Hablar\" : \"Comerciar\").getAsString() + \"[/color] \" + v.Nombre);",
+                "  if (pulsaF && game.lsMisiones) game.lsMisiones.evento(\"Hablar\", { Npc: id });",
                 "  if (pulsaF && v.Dialogo) { C.npcResp[id] = \"\"; UI.pedir = { lista: null, tipo: \"\", titulo: v.Nombre, menu: { tipo: \"npc\", id: id } }; return; } // dialogo comun (fase 64)",
                 "  if (g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === \"Comerciar\" && v.Modulos) { // Ingeniero: lista de modulos (ADR-032)",
                 "    if (game.lsModulos) UI.pedir = { lista: null, tipo: \"\", titulo: v.Nombre, menu: { tipo: \"modulos\", id: id } };",
@@ -97528,10 +98241,13 @@
                 "//   sombra(scene, x, y, w, h)  una tira que tapa la luz (objeto SombraMuro, invisible). La usan tambien las puertas",
                 "//   zona(scene, x, y)       Id de la zona de botin de ese punto, o \"\"",
                 "//   tabla(scene, obj, tipo, normal)  tabla de botin de esa caja segun la zona en la que esta",
+                "//   sitios(scene, z)        {mesas, suelo}: puntos [x, y] libres de una zona (sin z, todo el mapa). Mesas = Temas.<T>.Mesas [tiles]; el punto queda en el borde que da a un hueco, para alcanzarlo sin subirse",
+                "//   dejar(scene, e, [x, y]) pone un objeto (lsInv.nueva) centrado en ese punto",
+                "//   Botin suelto (fase 144, ADR-082): ZonasBotin.<Id>.Suelto y Mapas.<Id>.Suelto {Tabla, Min, Max, Mesa 0-1 (cuantas veces va a una mesa si hay)}: cosas sueltas, distintas cada expedicion. esparcir() las reparte la primera vez que entras al mapa; luego son objetos del suelo normales",
                 "//   paso(scene)             una vez por fotograma: pone la luz al empezar, mueve las del jugador y dice el nombre de la zona en la que entra",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), DG = game.getVariables().get(\"DatosGame\");",
-                "  if (!game.lsNivel || game.lsNivel.version !== 5) {",
+                "  if (!game.lsNivel || game.lsNivel.version !== 6) {",
                 "    // Fallo del motor (GDevelop 5.7.290): su dibujante de tilemaps no pone el modo de mezcla y hereda el de lo ultimo pintado. Detras de una luz, que suma colores, el suelo salia blanquecino y parpadeaba.",
                 "    const pinta = game.getRenderer && game.getRenderer().getPIXIRenderer && game.getRenderer().getPIXIRenderer(), tm = pinta && pinta.plugins && pinta.plugins.tilemap;",
                 "    if (tm) tm.start = function () { this.renderer.state.set(); };",
@@ -97542,7 +98258,7 @@
                 "    const luz = function (scene, x, y, d, objeto) { const o = scene.createObject(objeto || \"LuzNivel\"); o.setLayer(\"Lighting\"); pon(o, d.Radio, d.Color); o.setPosition(x, y); return o; };",
                 "    const azar = function (s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h = Math.imul(h ^ (h >>> 15), 2246822507); h ^= h >>> 13; return (h >>> 0) / 4294967296; }; // 0-1, siempre el mismo para el mismo texto",
                 "    game.lsNivel = {",
-                "      version: 5,",
+                "      version: 6,",
                 "      sombras: function (tiles, sin, bucle) {",
                 "        const l = [], F = tiles.length, C = tiles[0].length, tapa = function (c, r) { if (bucle) { c = (c + C) % C; r = (r + F) % F; } const t = tiles[r] ? limpio(tiles[r][c]) : -1; return t >= 0 && sin.indexOf(t) < 0; };",
                 "        const H = function (c, r) { return tapa(c, r) && (!tapa(c, r - 1) || !tapa(c, r + 1)); }, V = function (c, r) { return tapa(c, r) && (!tapa(c - 1, r) || !tapa(c + 1, r)); }; // solo los bordes: dentro de un muro grueso no llega luz",
@@ -97598,10 +98314,36 @@
                 "        const id = this.zona(scene, obj.getCenterXInScene(), obj.getCenterYInScene()), Z = DG.getChild(\"ZonasBotin\");",
                 "        return id && Z.hasChild(id) && Z.getChild(id).getChild(\"Tablas\").hasChild(tipo) ? Z.getChild(id).getChild(\"Tablas\").getChild(tipo).getAsString() : normal;",
                 "      },",
+                "      sitios: function (scene, z) {",
+                "        const S = scene.lsNivelEstado, A = S && S.tiles, r = { mesas: [], suelo: [] }; if (!A) return r;",
+                "        const C = A[0].length, F = A.length, bucle = game.getVariables().get(\"Mapa\").getChild(\"Bucle\").getAsNumber() === 1, M = S.tema.Mesas || [];",
+                "        const t = function (c, f) { if (bucle) { c = ((c % C) + C) % C; f = ((f % F) + F) % F; } return A[f] && A[f][c] !== undefined ? limpio(A[f][c]) : -2; }; // -2 = fuera del mapa",
+                "        const c0 = z ? Math.round((z.getX() - S.x) / T) : 0, f0 = z ? Math.round((z.getY() - S.y) / T) : 0, c1 = c0 + (z ? Math.round(z.getWidth() / T) : C), f1 = f0 + (z ? Math.round(z.getHeight() / T) : F);",
+                "        for (let f = f0; f < f1; f++) for (let c = c0; c < c1; c++) {",
+                "          const q = t(c, f), x = S.x + (c + 0.5) * T, y = S.y + (f + 0.5) * T;",
+                "          if (q === -1) r.suelo.push([x, y]);",
+                "          else if (M.indexOf(q) >= 0) { const l = [[0, 1], [-1, 0], [1, 0], [0, -1]].find(function (d) { return t(c + d[0], f + d[1]) === -1; }); if (l) r.mesas.push([x + l[0] * 9, y + l[1] * 9]); }",
+                "        }",
+                "        return r;",
+                "      },",
+                "      dejar: function (scene, e, s) {",
+                "        const o = e && game.lsInv.soltar(scene, { ItemId: e.ItemId, Cantidad: e.Cantidad, Cargador: e.Estado && e.Estado.Cargador, Durabilidad: e.Estado && e.Estado.Durabilidad }, 0, 0); if (!o) return null;",
+                "        o.setPosition(s[0] - o.getWidth() / 2, s[1] - o.getHeight() / 2); return o;",
+                "      },",
+                "      esparcir: function (scene) {",
+                "        const Z = game.lsDatos.leer(\"ZonasBotin\"), yo = this, saca = function (l) { return l.splice(Math.floor(Math.random() * l.length), 1)[0]; };",
+                "        const reparte = function (d, z) {",
+                "          if (!d) return; const s = yo.sitios(scene, z), n = d.Min + Math.floor(Math.random() * (d.Max - d.Min + 1));",
+                "          for (let i = 0; i < n; i++) game.lsInv.tirar(d.Tabla).forEach(function (e) { const p = saca(s.mesas.length && Math.random() < d.Mesa ? s.mesas : s.suelo); if (p) yo.dejar(scene, e, p); });",
+                "        };",
+                "        scene.getObjects(\"ZonaTrigger\").forEach(function (z) { const id = z.getVariables().get(\"Botin\").getAsString(); if (id && Z[id]) reparte(Z[id].Suelto, z); });",
+                "        reparte((game.lsDatos.leer(\"Mapas\")[game.getVariables().get(\"Expedicion\").getChild(\"MapaActual\").getAsString()] || {}).Suelto, null);",
+                "      },",
                 "      paso: function (scene) {",
                 "        let S = scene.lsNivelEstado;",
                 "        if (!S) { const Q = DG.getChild(\"Temas\"), id = Q.hasChild(scene.getName()) ? scene.getName() : game.getVariables().get(\"Mapa\").getChild(\"Tema\").getAsString(); S = scene.lsNivelEstado = { tema: Q.hasChild(id) && scene.hasLayer(\"Lighting\") ? Q.getChild(id).toJSObject() : null, listo: false, luz: null, cono: null, zona: \"\" }; }",
                 "        if (S.tema && !S.listo) S.listo = this.montar(scene, S);",
+                "        if (S.listo && !S.suelto && scene.lsMapaEstado && game.lsMapa && game.lsInv) { S.suelto = true; const v = game.lsMapa.estado().getChild(\"Suelto\"); if (v.getAsNumber() !== 1) { v.setNumber(1); this.esparcir(scene); } } // al volver al mapa ya lo trae lsMapa (Suelo)",
                 "        const pl = scene.getObjects(\"Player\")[0]; if (!pl) return;",
                 "        const x = pl.getCenterXInScene(), y = pl.getCenterYInScene(); if (S.luz) S.luz.setPosition(x, y);",
                 "        if (S.cono) {",
