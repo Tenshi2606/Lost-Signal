@@ -2,6 +2,9 @@
 
 Fases 99 y 100 (22-dic-2026), ADR-039. Etiquetas: **[H]** leído en el código de GDevelop 5.6.289 (el Pathfinding es idéntico en 5.7.290, la versión con la que se abre ahora el proyecto) o en el JSON · **[M]** medido con un modelo propio, sin motor · **[NV]** no verificable sin GDevelop. **Nada de esto está probado en GDevelop: la corrección no está cerrada hasta pasar `Docs/12`.**
 
+## 0. Fase 101: la causa que faltaba (22-dic)
+Tras probar en GDevelop, los Skorn seguían sin pasar. **En el motor, `getAABB()` de un objeto sin girar devuelve el fotograma entero, no la máscara** (`runtimeobject.ts`, `updateAABB`) [H]. `lsNav` medía con él, así que la huella era la del dibujo. El modelo y `sim.js` hacían que `getAABB` devolviera la máscara, y por eso daban 15/15: el resultado anterior no valía. Ahora `lsNav.cuerpo` usa `getHitBoxes()` y el modelo imita al motor (con el código anterior da 11/15; con el nuevo, 15/15).
+
 ## 1. Cómo trabaja el Pathfinding [H]
 - Busca con A\* en celdas (16 px). En cada celda comprueba si cabe la **caja entera del fotograma** (32×32 × escala), no la máscara de colisión ni solo el centro. A esa caja le suma `extraBorder`, un único número igual para los 4 lados, que puede ser negativo.
 - **Tilemap:** es un solo obstáculo, pero la prueba solo mira los tiles que toca la caja: exacto. **Objeto suelto** (`Contenedor`): bloquea toda celda en la que la caja del enemigo se solape con la caja de la caja. Las dos pruebas son del mismo tamaño; lo que cambia es que una caja no está alineada a los tiles.

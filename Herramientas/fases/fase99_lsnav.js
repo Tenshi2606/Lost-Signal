@@ -6,13 +6,13 @@
 // El tamano sale de la mascara de colision del sprite x su escala: un enemigo nuevo no necesita configurar nada (val/enemigos.py avisa si no encaja).
 (function (runtimeScene) {
   const game = runtimeScene.getGame();
-  if (game.lsNav && game.lsNav.version === 2) return;
+  if (game.lsNav && game.lsNav.version === 3) return;
   const OBS = [], P = [0, 0], RAD = Math.PI / 180, ANILLOS = [];
   for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) ANILLOS.push([i, j]);
   ANILLOS.sort(function (a, b) { return Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]); }); // celdas alrededor de un destino, de cerca a lejos
   const mod = function (a, b) { return ((a % b) + b) % b; };
   const N = game.lsNav = {
-    version: 2,
+    version: 3,
     cfg: null, cupo: 0, todos: [], // Config.IA, rutas que quedan este fotograma y objetos vivos (los pone quien la usa con fotograma())
     medidas: { rutas: 0, fallos: 0, atascos: 0, cortes: 0, ms: 0, max: 0 },
 
@@ -24,13 +24,20 @@
       n.exacto = N.exacto(n); return n;
     },
 
+    // Caja de la mascara de colision en la escena. OJO: e.getAABB() da el fotograma ENTERO en un objeto sin girar (runtimeobject.ts), no el cuerpo.
+    cuerpo: function (e) {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; const h = e.getHitBoxes();
+      for (let i = 0; i < h.length; i++) for (let j = 0; j < h[i].vertices.length; j++) { const v = h[i].vertices[j]; if (v[0] < x0) x0 = v[0]; if (v[0] > x1) x1 = v[0]; if (v[1] < y0) y0 = v[1]; if (v[1] > y1) y1 = v[1]; }
+      return { min: [x0, y0], max: [x1, y1] };
+    },
+
     // ---------- Obstaculos ----------
     // Ajusta el Pathfinding al cuerpo real (mascara x escala x giro): rejilla con el centro de la mascara en el centro de los tiles y margenes n.l/t/r/b desde el origen.
     // Solo se recalcula si cambia la escala o el giro (al girar, la caja de un sprite asimetrico se mueve).
     huella: function (n) {
       const e = n.e, pf = n.pf, w = e.getWidth(), g = e.isFlippedX(); if (w === n.ancho && g === n.giro) return;
       n.ancho = w; n.giro = g;
-      const b = e.getAABB(), x = e.getX(), y = e.getY(), cw = pf.getCellWidth(), ch = pf.getCellHeight(), cx = (b.min[0] + b.max[0]) / 2, cy = (b.min[1] + b.max[1]) / 2;
+      const b = N.cuerpo(e), x = e.getX(), y = e.getY(), cw = pf.getCellWidth(), ch = pf.getCellHeight(), cx = (b.min[0] + b.max[0]) / 2, cy = (b.min[1] + b.max[1]) / 2;
       pf.setGridOffsetX(mod(x - cx, cw)); pf.setGridOffsetY(mod(y - cy, ch));
       n.radio = (b.max[0] - b.min[0] + b.max[1] - b.min[1]) / 4;
       n.l = x - b.min[0] - 0.5; n.t = y - b.min[1] - 0.5; n.r = b.max[0] - x + 0.5; n.b = b.max[1] - y + 0.5; // el motor resta 1 a derecha y abajo: medio px de holgura por lado

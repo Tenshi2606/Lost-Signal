@@ -611,6 +611,14 @@ Abrir la escena `Prueba_IA`, poner `ConfigGame.Debug.IA = 1` y `Debug.ConosEnemi
 | 12 | Salir por un portal y volver | Los vivos siguen en su sitio y en guardia |
 | 13 | Jefe en Gasolinera o Mina | Persigue y pega como antes, con sus fases |
 
+## Fases 101 y 102: paso de enemigos, tiles y efectos
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Previsualizar `Prueba_IA` y esperar 30 s. | 15/15 y «Margenes exactos». |
+| 2 | Gasolinera: meterse por huecos de un tile con Skorn detrás. | Pasan sin quedarse en la boca. |
+| 3 | Gasolinera y Mina: mirar muros y salas. | Sin medias paredes ni recortes de papel. |
+| 4 | Disparar y lanzar una granada a enemigos. | Partícula roja y sonido de golpe; la partícula desaparece. |
+
 ## Fases 99 y 100: navegación por tamaño real
 Escena `Prueba_IA`, previsualizar con la consola abierta. **La corrección no se da por cerrada hasta pasar esta tabla.**
 

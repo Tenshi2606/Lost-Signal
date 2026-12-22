@@ -36,7 +36,7 @@ class Obj{ constructor(name){ this.name=name; this.vars=container((objDefs[name]
   beginFillPath(){} drawPathLineTo(){} endFillPath(){} drawCircle(){}
   setFillColor(){} setFillOpacity(){} setOutlineSize(){} setOutlineColor(){} drawRectangle(){this.rects++} clear(){} getLayer(){return this.layer||''}
   getOpacity(){return 255} enableEffect(n,b){(this.fx=this.fx||{})[n]=!!b} isEffectEnabled(n){return !!(this.fx||{})[n]}
-  getAABB(){return {min:[this.x-16*this.s,this.y-16*this.s],max:[this.x+16*this.s,this.y+16*this.s]}} getAABBLeft(){return this.x-16} getAABBRight(){return this.x+16} getAABBTop(){return this.y-16} getAABBBottom(){return this.y+16} }
+  getAABB(){return {min:[this.x-16*this.s,this.y-16*this.s],max:[this.x+16*this.s,this.y+16*this.s]}} getHitBoxes(){const b=this.getAABB();return [{vertices:[b.min,[b.max[0],b.min[1]],b.max,[b.min[0],b.max[1]]]}]} getAABBLeft(){return this.x-16} getAABBRight(){return this.x+16} getAABBTop(){return this.y-16} getAABBBottom(){return this.y+16} }
 function mkScene(layout){
   const L = proj.layouts.find(l=>l.name===layout);
   const svars = container(L.variables);
@@ -370,6 +370,13 @@ const big=map.createObject('ItemRecolectable'); big.setPosition(505,400); big.ge
 for(let i=0;i<20;i++) Lib.meter(G('Expedicion').getChild('Mochila'), Lib.nueva('Bateria',1),'Mochila');
 frame(map,EXP,CONT,UI); inp('Interactuar',1); frame(map,EXP,CONT,UI);
 assert(!big.dead,'no cabe: sigue en el suelo');
+// efectos de enemigos (fase 102): particula que se borra sola, sonido y temblor por datos; lo del tipo manda
+{ const FX=codeMarked('// Efectos de enemigos'); map.getObjects('Skorn').slice().forEach(o=>o.deleteFromScene()); const antes=map.getObjects('SangreImpacto').length;
+  const d=map.createObject('Skorn'), P=d.getVariables().get('Dano').getChild('Pendiente'); P.setNumber(5); run(FX,map); assert.equal(map.getObjects('SangreImpacto').length,antes+1,'particula al recibir dano');
+  P.setNumber(0); map.lsFx.forEach(x=>x.fin=-1); run(FX,map); assert.equal(map.getObjects('SangreImpacto').length,antes,'la particula se borra');
+  const E=G('DatosGame').getChild('Enemigos').getChild('Skorn').getChild('Efectos'); E.fromJSObject({Particula:'',TemblorMuerte:0.3}); P.setNumber(5); run(FX,map); assert.equal(map.getObjects('SangreImpacto').length,antes,'Particula "" = sin particula');
+  const T=map.getObjects('Player')[0].getVariables().get('Armas').getChild('Temblor'); T.setNumber(0); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); run(FX,map); assert.equal(T.getAsNumber(),0.3,'temblor al morir');
+  T.setNumber(0); run(FX,map); assert.equal(T.getAsNumber(),0,'una sola vez'); E.fromJSObject({}); d.deleteFromScene(); }
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
 { run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===9 && EL.nombres().includes('Vastago'));
   { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Enemigos_DanoRecibido
@@ -404,7 +411,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const anda=seg=>{ for(let i=0;i<seg/0.016;i++){ vivos.forEach(e=>{ const p=e.pf; if(!p||!p.dest) return; const dx=p.dest[0]-e.x, dy=p.dest[1]-e.y, d=Math.hypot(dx,dy), a=p.v*0.016; if(d<=a){ e.setPosition(...p.dest); p.dest=null; p.sp=0; } else { e.setPosition(e.x+dx/d*a,e.y+dy/d*a); p.sp=p.v; } }); piensa(); } };
   const sk=nace('Skorn',1000,1000,{MiradaInicial:180}); const A=()=>ver(sk), enc=()=>sk.getVariables().get('Estado').getChild('Encombate').getAsNumber();
   assert.deepEqual([A().CasaX,A().CasaY,A().MiradaBase,A().Estado],[1000,1000,180,'guardia'],'puesto y mirada del editor');
-  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===2 && map.getGame().lsNav.version===2 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA;
+  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===2 && map.getGame().lsNav.version===3 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA;
   // alerta: duda Reaccion s antes de perseguir
   pl.setPosition(1000+D.Vision-20,1000); piensa(); sk.lsIA.espera=1e9; assert.equal(A().Estado,'guardia','a su espalda no te ve');
   pl.setPosition(1000-D.Vision+20,1000); piensa(); assert.equal(A().Estado,'alerta','te ve: duda'); assert.equal(enc(),0,'aun no es combate');

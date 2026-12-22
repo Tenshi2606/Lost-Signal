@@ -31,8 +31,11 @@ class Obj {
   setScale(s) { this.s = s; } isFlippedX() { return this.fl; } flipX(b) { this.fl = !!b; } getWidth() { return this.g.w * this.s; } getHeight() { return this.g.h * this.s; }
   getDrawableX() { const g = this.g; return this.fl ? this.x + (-g.ox - g.w + 2 * g.cx) * this.s : this.x - g.ox * this.s; } getDrawableY() { return this.y - this.g.oy * this.s; }
   getCenterXInScene() { return this.getDrawableX() + (this.fl ? this.g.w - this.g.cx : this.g.cx) * this.s; } getCenterYInScene() { return this.getDrawableY() + this.g.cy * this.s; }
-  getAABB() { const g = this.g, a = this.fl ? 2 * g.cx - g.m[2] : g.m[0], b = this.fl ? 2 * g.cx - g.m[0] : g.m[2]; return { min: [this.x + (a - g.ox) * this.s, this.y + (g.m[1] - g.oy) * this.s], max: [this.x + (b - g.ox) * this.s, this.y + (g.m[3] - g.oy) * this.s] }; }
-  getHitBoxesAround() { return [this.getAABB()]; } // un sprite devuelve todas sus mascaras, sin filtrar por zona
+  // Como en el motor (runtimeobject.ts): getAABB de un objeto sin girar = fotograma entero; la mascara solo sale por getHitBoxes.
+  getAABB() { const x = this.getDrawableX(), y = this.getDrawableY(); return { min: [x, y], max: [x + this.getWidth(), y + this.getHeight()] }; }
+  getHitBoxes() { const g = this.g, a = this.fl ? 2 * g.cx - g.m[2] : g.m[0], b = this.fl ? 2 * g.cx - g.m[0] : g.m[2], l = this.x + (a - g.ox) * this.s, r = this.x + (b - g.ox) * this.s, t = this.y + (g.m[1] - g.oy) * this.s, d = this.y + (g.m[3] - g.oy) * this.s; return [{ vertices: [[l, t], [r, t], [r, d], [l, d]] }]; }
+  cuerpo() { const v = this.getHitBoxes()[0].vertices; return { min: v[0], max: v[2] }; }
+  getHitBoxesAround() { return this.getHitBoxes(); } // un sprite devuelve todas sus mascaras, sin filtrar por zona
   deleteFromScene() { const a = this.sc.objs[this.name], i = a.indexOf(this); if (i >= 0) a.splice(i, 1); }
 }
 for (const m of ["setLayer", "setZOrder", "setCharacterSize", "setColor", "setAnimationName", "hide", "setFillColor", "setFillOpacity", "setOutlineSize", "drawCircle", "drawLineV2"]) Obj.prototype[m] = () => {};
@@ -85,7 +88,7 @@ for (let f = 0; f < 60 * FPS && !filas; f++) {
   const t0 = performance.now(); ENE(sc); NAV(sc); IA(sc); const t = performance.now() - t0; ms += t; n++; pico = Math.max(pico, t);
   for (const k of nombres) for (const e of sc.getObjects(k)) { // Colision con tilemap: SeparateFromObjects (por el eje mas corto, tile a tile)
     e.v.get("Estado").getChild("Inicializado").setNumber(1);
-    const b = e.getAABB(); let mx = 0, my = 0;
+    const b = e.cuerpo(); let mx = 0, my = 0;
     for (const h of muros.getHitBoxesAround(b.min[0], b.min[1], b.max[0], b.max[1])) { const a = [b.max[0] - h.min[0], h.max[0] - b.min[0], b.max[1] - h.min[1], h.max[1] - b.min[1]], m = Math.min(...a); if (m <= 0) continue; const q = a.indexOf(m), s = q % 2 ? m : -m; if (q < 2) { if (Math.abs(s) > Math.abs(mx)) mx = s; } else if (Math.abs(s) > Math.abs(my)) my = s; }
     if (mx || my) e.setPosition(e.x + mx, e.y + my);
   }

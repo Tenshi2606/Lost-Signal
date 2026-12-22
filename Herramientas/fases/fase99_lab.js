@@ -43,8 +43,8 @@
         const x0 = pf.getLastNodeX(), y0 = pf.getLastNodeY(), tx = pf.getNextNodeX() - x0, ty = pf.getNextNodeY() - y0, q = tx * tx + ty * ty, k = q ? Math.max(0, Math.min(1, ((x - x0) * tx + (y - y0) * ty) / q)) : 0;
         a.muro = Math.max(a.muro, Math.hypot(x - x0 - tx * k, y - y0 - ty * k));
       }
-      const b = e.getAABB();
-      scene.getObjects("Contenedor").forEach(function (o) { const h = o.getAABB(), p = Math.min(b.max[0] - h.min[0], h.max[0] - b.min[0], b.max[1] - h.min[1], h.max[1] - b.min[1]); if (p > a.caja) a.caja = p; });
+      const b = N.cuerpo(e);
+      scene.getObjects("Contenedor").forEach(function (o) { const h = N.cuerpo(o), p = Math.min(b.max[0] - h.min[0], h.max[0] - b.min[0], b.max[1] - h.min[1], h.max[1] - b.min[1]); if (p > a.caja) a.caja = p; });
       if (L.t > LIMITE) a.fin = true;
     });
     if (!s.actores.every(function (a) { return a.fin; })) { quedan++; return; }
