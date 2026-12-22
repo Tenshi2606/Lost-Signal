@@ -25985,6 +25985,46 @@
                   "children": [
                     {
                       "folded": true,
+                      "name": "Mapa_Nivel0",
+                      "persistentUuid": "d1f80bf7-50a3-4da5-9118-de273d0caf62",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Ambiente",
+                          "persistentUuid": "95f4dab1-19e8-48d9-ac73-09832f78089f",
+                          "type": "string",
+                          "value": "AmbienteNivel"
+                        },
+                        {
+                          "name": "Musica",
+                          "persistentUuid": "470fbe1d-e15d-4ef2-8df1-0f31019442ff",
+                          "type": "string",
+                          "value": ""
+                        }
+                      ]
+                    },
+                    {
+                      "folded": true,
+                      "name": "Mapa_Nivel1",
+                      "persistentUuid": "7597ce4b-2ccb-4278-b017-614df73443e2",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Ambiente",
+                          "persistentUuid": "9862bd60-d7a0-443b-a804-631d98c31ad9",
+                          "type": "string",
+                          "value": "AmbienteNivel"
+                        },
+                        {
+                          "name": "Musica",
+                          "persistentUuid": "4ad2f585-2d3e-4931-8abf-3713f0b71aa7",
+                          "type": "string",
+                          "value": ""
+                        }
+                      ]
+                    },
+                    {
+                      "folded": true,
                       "name": "Menu_Principal",
                       "persistentUuid": "3d360d01-0488-4c51-b387-1f3764e8a72c",
                       "type": "structure",
@@ -26022,46 +26062,6 @@
                           "value": ""
                         }
                       ]
-                    },
-                    {
-                      "name": "Mapa_Nivel0",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Musica",
-                          "type": "string",
-                          "value": "",
-                          "persistentUuid": "470fbe1d-e15d-4ef2-8df1-0f31019442ff"
-                        },
-                        {
-                          "name": "Ambiente",
-                          "type": "string",
-                          "value": "AmbienteNivel",
-                          "persistentUuid": "95f4dab1-19e8-48d9-ac73-09832f78089f"
-                        }
-                      ],
-                      "persistentUuid": "d1f80bf7-50a3-4da5-9118-de273d0caf62"
-                    },
-                    {
-                      "name": "Mapa_Nivel1",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Musica",
-                          "type": "string",
-                          "value": "",
-                          "persistentUuid": "4ad2f585-2d3e-4931-8abf-3713f0b71aa7"
-                        },
-                        {
-                          "name": "Ambiente",
-                          "type": "string",
-                          "value": "AmbienteNivel",
-                          "persistentUuid": "9862bd60-d7a0-443b-a804-631d98c31ad9"
-                        }
-                      ],
-                      "persistentUuid": "7597ce4b-2ccb-4278-b017-614df73443e2"
                     }
                   ]
                 },
@@ -34780,44 +34780,44 @@
                               "type": "structure",
                               "children": [
                                 {
-                                  "name": "Nivel0",
-                                  "type": "structure",
                                   "folded": true,
+                                  "name": "Nivel0",
+                                  "persistentUuid": "eb821f75-a801-4b7c-baf0-b357b601bd58",
+                                  "type": "structure",
                                   "children": [
                                     {
-                                      "name": "Nombre",
+                                      "name": "Descripcion",
+                                      "persistentUuid": "7d81b79f-4e85-46eb-916f-a86262d882ea",
                                       "type": "string",
-                                      "value": "Level 0",
-                                      "persistentUuid": "ee48892b-6beb-4695-997c-0b453b88e8b5"
+                                      "value": "Yellow corridors, over and over. The hum never stops."
                                     },
                                     {
-                                      "name": "Descripcion",
+                                      "name": "Nombre",
+                                      "persistentUuid": "ee48892b-6beb-4695-997c-0b453b88e8b5",
                                       "type": "string",
-                                      "value": "Yellow corridors, over and over. The hum never stops.",
-                                      "persistentUuid": "7d81b79f-4e85-46eb-916f-a86262d882ea"
+                                      "value": "Level 0"
                                     }
-                                  ],
-                                  "persistentUuid": "eb821f75-a801-4b7c-baf0-b357b601bd58"
+                                  ]
                                 },
                                 {
-                                  "name": "Nivel1",
-                                  "type": "structure",
                                   "folded": true,
+                                  "name": "Nivel1",
+                                  "persistentUuid": "99a8e593-49e2-49b1-aa36-0307689fbccb",
+                                  "type": "structure",
                                   "children": [
                                     {
-                                      "name": "Nombre",
+                                      "name": "Descripcion",
+                                      "persistentUuid": "68719622-04c2-4896-af41-b63a5942a7dc",
                                       "type": "string",
-                                      "value": "Level 1",
-                                      "persistentUuid": "5fed20e0-958d-4004-838b-f8831f783e2e"
+                                      "value": "Dim concrete warehouses. Better loot and armed robots."
                                     },
                                     {
-                                      "name": "Descripcion",
+                                      "name": "Nombre",
+                                      "persistentUuid": "5fed20e0-958d-4004-838b-f8831f783e2e",
                                       "type": "string",
-                                      "value": "Dim concrete warehouses. Better loot and armed robots.",
-                                      "persistentUuid": "68719622-04c2-4896-af41-b63a5942a7dc"
+                                      "value": "Level 1"
                                     }
-                                  ],
-                                  "persistentUuid": "99a8e593-49e2-49b1-aa36-0307689fbccb"
+                                  ]
                                 }
                               ]
                             },
@@ -36705,15 +36705,15 @@
                             },
                             {
                               "name": "Taller",
+                              "persistentUuid": "e156f5ac-e6c8-402c-907e-c8d0242fcf5b",
                               "type": "string",
-                              "value": "Workshop",
-                              "persistentUuid": "e156f5ac-e6c8-402c-907e-c8d0242fcf5b"
+                              "value": "Workshop"
                             },
                             {
                               "name": "TallerAlmacen",
+                              "persistentUuid": "4f297b3f-906d-435a-b369-260a23421304",
                               "type": "string",
-                              "value": "Workshop & storage",
-                              "persistentUuid": "4f297b3f-906d-435a-b369-260a23421304"
+                              "value": "Workshop & storage"
                             }
                           ]
                         }
@@ -43549,6 +43549,12 @@
                   "children": []
                 },
                 {
+                  "name": "Bucle",
+                  "persistentUuid": "bea0267e-773d-47c1-9468-034f438f404e",
+                  "type": "number",
+                  "value": 1
+                },
+                {
                   "name": "Cinematica",
                   "persistentUuid": "b5a6ad5b-1972-468f-a9fb-910cf48b3d9d",
                   "type": "string",
@@ -43617,455 +43623,449 @@
                   ]
                 },
                 {
+                  "folded": true,
+                  "name": "Ficha",
+                  "persistentUuid": "c8167ee0-59cd-447c-9ab2-2b8c603f22ee",
+                  "type": "structure",
+                  "children": [
+                    {
+                      "folded": true,
+                      "name": "Cajas",
+                      "persistentUuid": "a4678327-5f5d-4b56-96d6-eef48d793705",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Caja",
+                          "persistentUuid": "0f1839c6-0b90-40c4-95af-d8fd42d2ee8d",
+                          "type": "number",
+                          "value": 15
+                        },
+                        {
+                          "name": "CajaArmas",
+                          "persistentUuid": "f888b55d-40e8-42bb-b770-4d54d7efc415",
+                          "type": "number",
+                          "value": 2
+                        },
+                        {
+                          "name": "CajaRica",
+                          "persistentUuid": "7d19b2f2-81e4-422b-b789-5cbb3de33b41",
+                          "type": "number",
+                          "value": 1
+                        }
+                      ]
+                    },
+                    {
+                      "folded": true,
+                      "name": "Enemigos",
+                      "persistentUuid": "870b5048-8525-4e33-9301-63c4dc9db88a",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Explorador",
+                          "persistentUuid": "a2118da7-1721-48f3-8e1f-151ffb638037",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "RobotGuardia",
+                          "persistentUuid": "f2165688-e28d-4ee0-8339-48a41b98a53a",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "Skorn",
+                          "persistentUuid": "cdf25c66-6d17-42f0-87b1-c45e6baa1cc2",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "SkornAcechador",
+                          "persistentUuid": "ad11df6c-9c17-48d0-9357-5a18730e0436",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "SkornBruto",
+                          "persistentUuid": "7eb3f316-6018-4eee-b676-54eecb0b1404",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "Vastago",
+                          "persistentUuid": "2f1216db-897c-42a1-acb5-994bd9dbfb19",
+                          "type": "number",
+                          "value": 2
+                        }
+                      ]
+                    },
+                    {
+                      "folded": true,
+                      "name": "Extracciones",
+                      "persistentUuid": "fd6cac03-bd8d-4b3d-a448-9d64b2692bf3",
+                      "type": "array",
+                      "children": [
+                        {
+                          "folded": true,
+                          "persistentUuid": "499e0a2e-76c8-45d3-bc41-d6f97edb3c4d",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "persistentUuid": "14170ca6-05a8-4f98-b56a-184feeef6ab9",
+                              "type": "string",
+                              "value": "Escalera"
+                            },
+                            {
+                              "name": "Tiempo",
+                              "persistentUuid": "8d3f7947-ca6d-43f4-bac1-55dd701a7d97",
+                              "type": "number",
+                              "value": 7
+                            }
+                          ]
+                        },
+                        {
+                          "folded": true,
+                          "persistentUuid": "d6486751-9d27-45ec-9fdc-feab421754e0",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "persistentUuid": "650aee84-3bfb-4273-9d34-68d098c30061",
+                              "type": "string",
+                              "value": "Montacargas"
+                            },
+                            {
+                              "name": "Tiempo",
+                              "persistentUuid": "0f4901b6-d84a-445f-89de-96396d0281d7",
+                              "type": "number",
+                              "value": 11
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Firma",
+                      "persistentUuid": "23fad9bd-3b9f-4c1c-8738-57bc6c171997",
+                      "type": "string",
+                      "value": "fdcd28e1c2651d77"
+                    },
+                    {
+                      "folded": true,
+                      "name": "Portales",
+                      "persistentUuid": "a0ba73bd-811e-48f8-bf5b-cccba4297a90",
+                      "type": "array",
+                      "children": [
+                        {
+                          "folded": true,
+                          "persistentUuid": "59c0ed57-4f8c-4479-b9db-69d46efe4985",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Destino",
+                              "persistentUuid": "cb246aef-cc61-46d5-b7d2-6dcabfdf6b1a",
+                              "type": "string",
+                              "value": "Nivel1"
+                            },
+                            {
+                              "name": "Id",
+                              "persistentUuid": "44cd4467-fb55-4722-a645-a859ca932a04",
+                              "type": "string",
+                              "value": "Nivel0_Bajada"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "folded": true,
+                      "name": "Zonas",
+                      "persistentUuid": "6743bf79-2cb0-4dd4-9496-b8ba69104cb8",
+                      "type": "array",
+                      "children": [
+                        {
+                          "folded": true,
+                          "persistentUuid": "efbce389-9a4e-41d1-b2af-ad492ba160c8",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Cantidad",
+                              "persistentUuid": "07e70ac6-c77b-4a44-9847-8dc4a0d20920",
+                              "type": "number",
+                              "value": 2
+                            },
+                            {
+                              "name": "Id",
+                              "persistentUuid": "9957d76b-7e84-440d-b290-0c6d05875090",
+                              "type": "number",
+                              "value": 2
+                            }
+                          ]
+                        },
+                        {
+                          "folded": true,
+                          "persistentUuid": "639c902e-de10-4f23-9ce2-7ee1c0eaaeb8",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Cantidad",
+                              "persistentUuid": "26fbdf79-61c7-42ee-a4a1-a43cb0782b6a",
+                              "type": "number",
+                              "value": 3
+                            },
+                            {
+                              "name": "Id",
+                              "persistentUuid": "cf02f0ee-a6fc-415f-99c9-f62a1d16a864",
+                              "type": "number",
+                              "value": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "folded": true,
+                      "name": "ZonasBotin",
+                      "persistentUuid": "73717815-b940-40fa-9c65-34881b2269c7",
+                      "type": "array",
+                      "children": [
+                        {
+                          "persistentUuid": "ae26ea34-dd66-432b-aed4-0c62af4841e8",
+                          "type": "string",
+                          "value": "Enfermeria"
+                        },
+                        {
+                          "persistentUuid": "a7c1b988-b7fc-4875-a664-a741953f1957",
+                          "type": "string",
+                          "value": "Oficinas"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
                   "name": "Imagen",
                   "persistentUuid": "3634a2ba-3afb-461e-8cad-67665bf0189a",
                   "type": "string",
                   "value": ""
                 },
                 {
+                  "folded": true,
                   "name": "Jefes",
+                  "persistentUuid": "29ff64b3-6b7d-4390-92d8-58fe8014b10f",
                   "type": "array",
+                  "children": []
+                },
+                {
                   "folded": true,
-                  "children": [],
-                  "persistentUuid": "29ff64b3-6b7d-4390-92d8-58fe8014b10f"
-                },
-                {
-                  "name": "Tema",
-                  "type": "string",
-                  "value": "Amarillo",
-                  "persistentUuid": "aa90e468-2e18-431f-b7e8-289871f242ce"
-                },
-                {
-                  "name": "Bucle",
-                  "type": "number",
-                  "value": 1,
-                  "persistentUuid": "bea0267e-773d-47c1-9468-034f438f404e"
-                },
-                {
-                  "name": "Peligro",
-                  "type": "number",
-                  "value": 1,
-                  "persistentUuid": "c181d135-d1e5-49b3-9bf6-1f135010a475"
-                },
-                {
                   "name": "Patrullas",
+                  "persistentUuid": "59920dc6-03c2-4c31-a42c-34551cc4f864",
                   "type": "structure",
-                  "folded": true,
                   "children": [
                     {
-                      "name": "Inicio",
-                      "type": "number",
-                      "value": 3,
-                      "persistentUuid": "53affb0e-4ff4-4f77-a617-b9ecf2b902bc"
-                    },
-                    {
-                      "name": "Max",
-                      "type": "number",
-                      "value": 4,
-                      "persistentUuid": "1577ea52-8bb4-4166-a826-376682f74978"
-                    },
-                    {
                       "name": "Cada",
+                      "persistentUuid": "1cd0d37a-bfbc-41aa-b41e-dd4de05f999a",
                       "type": "number",
-                      "value": 50,
-                      "persistentUuid": "1cd0d37a-bfbc-41aa-b41e-dd4de05f999a"
+                      "value": 50
                     },
                     {
                       "name": "Distancia",
+                      "persistentUuid": "71bc50a0-166e-421f-a7ce-3d0164a01185",
                       "type": "number",
-                      "value": 700,
-                      "persistentUuid": "71bc50a0-166e-421f-a7ce-3d0164a01185"
+                      "value": 700
                     },
                     {
-                      "name": "Grupos",
-                      "type": "array",
                       "folded": true,
+                      "name": "Grupos",
+                      "persistentUuid": "9716e525-5ea5-40c0-9890-38ea93c71cc6",
+                      "type": "array",
                       "children": [
                         {
-                          "type": "structure",
                           "folded": true,
+                          "persistentUuid": "582870a3-4d20-489a-bc01-a4dfce257c00",
+                          "type": "structure",
                           "children": [
                             {
                               "name": "Encuentro",
+                              "persistentUuid": "97f84db7-20b2-49da-8f4c-d3f2c274221d",
                               "type": "string",
-                              "value": "Ronda_Skorn",
-                              "persistentUuid": "97f84db7-20b2-49da-8f4c-d3f2c274221d"
+                              "value": "Ronda_Skorn"
                             },
                             {
                               "name": "Peso",
+                              "persistentUuid": "b4a55126-70f3-47ef-9c93-f3360bd01e6e",
                               "type": "number",
-                              "value": 6,
-                              "persistentUuid": "b4a55126-70f3-47ef-9c93-f3360bd01e6e"
+                              "value": 6
                             },
                             {
-                              "name": "Rutas",
-                              "type": "array",
                               "folded": true,
+                              "name": "Rutas",
+                              "persistentUuid": "fcb5ead7-3e6c-49d8-a199-7c7ec36f304a",
+                              "type": "array",
                               "children": [
                                 {
+                                  "persistentUuid": "5fdb02ec-8ad0-4993-b09c-9527495fc5e4",
                                   "type": "string",
-                                  "value": "Skorn_A",
-                                  "persistentUuid": "5fdb02ec-8ad0-4993-b09c-9527495fc5e4"
+                                  "value": "Skorn_A"
                                 },
                                 {
+                                  "persistentUuid": "216d201c-9185-448a-8c18-8073f34a393c",
                                   "type": "string",
-                                  "value": "Skorn_B",
-                                  "persistentUuid": "216d201c-9185-448a-8c18-8073f34a393c"
+                                  "value": "Skorn_B"
                                 },
                                 {
+                                  "persistentUuid": "e4520692-4ec8-45c0-a51a-ecd603ee432e",
                                   "type": "string",
-                                  "value": "Skorn_C",
-                                  "persistentUuid": "e4520692-4ec8-45c0-a51a-ecd603ee432e"
+                                  "value": "Skorn_C"
                                 }
-                              ],
-                              "persistentUuid": "fcb5ead7-3e6c-49d8-a199-7c7ec36f304a"
+                              ]
                             }
-                          ],
-                          "persistentUuid": "582870a3-4d20-489a-bc01-a4dfce257c00"
+                          ]
                         },
                         {
-                          "type": "structure",
                           "folded": true,
+                          "persistentUuid": "6f40d283-ac67-4dd8-891d-ce05e3271c0b",
+                          "type": "structure",
                           "children": [
                             {
                               "name": "Encuentro",
+                              "persistentUuid": "4f4464a9-be7f-4345-9d00-b1a3b7340430",
                               "type": "string",
-                              "value": "Ronda_SkornBruto",
-                              "persistentUuid": "4f4464a9-be7f-4345-9d00-b1a3b7340430"
+                              "value": "Ronda_SkornBruto"
                             },
                             {
                               "name": "Peso",
+                              "persistentUuid": "8d51e7e8-d9a2-43c0-8d81-b18db6630f58",
                               "type": "number",
-                              "value": 1,
-                              "persistentUuid": "8d51e7e8-d9a2-43c0-8d81-b18db6630f58"
+                              "value": 1
                             },
                             {
-                              "name": "Rutas",
-                              "type": "array",
                               "folded": true,
+                              "name": "Rutas",
+                              "persistentUuid": "51c3b3f3-01b6-48a0-b13a-ffe2b9472740",
+                              "type": "array",
                               "children": [
                                 {
+                                  "persistentUuid": "d98ffd46-49a4-4e21-a9c1-e264864569d0",
                                   "type": "string",
-                                  "value": "Skorn_A",
-                                  "persistentUuid": "d98ffd46-49a4-4e21-a9c1-e264864569d0"
+                                  "value": "Skorn_A"
                                 },
                                 {
+                                  "persistentUuid": "68a1731a-5723-4d51-8aaf-3bec40b70532",
                                   "type": "string",
-                                  "value": "Skorn_B",
-                                  "persistentUuid": "68a1731a-5723-4d51-8aaf-3bec40b70532"
+                                  "value": "Skorn_B"
                                 }
-                              ],
-                              "persistentUuid": "51c3b3f3-01b6-48a0-b13a-ffe2b9472740"
+                              ]
                             }
-                          ],
-                          "persistentUuid": "6f40d283-ac67-4dd8-891d-ce05e3271c0b"
+                          ]
                         },
                         {
-                          "type": "structure",
                           "folded": true,
+                          "persistentUuid": "628ffe82-d4bb-4351-a662-a94c7c1025e9",
+                          "type": "structure",
                           "children": [
                             {
                               "name": "Encuentro",
+                              "persistentUuid": "da49fab3-831c-4e71-81b2-08151ac55f5a",
                               "type": "string",
-                              "value": "Ronda_Robots",
-                              "persistentUuid": "da49fab3-831c-4e71-81b2-08151ac55f5a"
+                              "value": "Ronda_Robots"
                             },
                             {
                               "name": "Peso",
+                              "persistentUuid": "3ec8152b-2219-431b-8f73-45587a922c04",
                               "type": "number",
-                              "value": 2,
-                              "persistentUuid": "3ec8152b-2219-431b-8f73-45587a922c04"
+                              "value": 2
                             },
                             {
-                              "name": "Rutas",
-                              "type": "array",
                               "folded": true,
+                              "name": "Rutas",
+                              "persistentUuid": "b75e5063-9519-4687-91c5-c398337192da",
+                              "type": "array",
                               "children": [
                                 {
+                                  "persistentUuid": "de5a72ab-acfa-4770-bd03-215a63c9f797",
                                   "type": "string",
-                                  "value": "Robots_A",
-                                  "persistentUuid": "de5a72ab-acfa-4770-bd03-215a63c9f797"
+                                  "value": "Robots_A"
                                 },
                                 {
+                                  "persistentUuid": "219d6571-edbd-4a71-8ccb-af9f778d686d",
                                   "type": "string",
-                                  "value": "Robots_B",
-                                  "persistentUuid": "219d6571-edbd-4a71-8ccb-af9f778d686d"
+                                  "value": "Robots_B"
                                 }
-                              ],
-                              "persistentUuid": "b75e5063-9519-4687-91c5-c398337192da"
+                              ]
                             }
-                          ],
-                          "persistentUuid": "628ffe82-d4bb-4351-a662-a94c7c1025e9"
+                          ]
                         },
                         {
-                          "type": "structure",
                           "folded": true,
+                          "persistentUuid": "7980c28c-38fe-4df5-abe0-a0ae1ea59fc6",
+                          "type": "structure",
                           "children": [
                             {
                               "name": "Encuentro",
+                              "persistentUuid": "59e68e8b-9235-491a-b13b-3cb647648bcf",
                               "type": "string",
-                              "value": "Ronda_Pesada",
-                              "persistentUuid": "59e68e8b-9235-491a-b13b-3cb647648bcf"
+                              "value": "Ronda_Pesada"
                             },
                             {
                               "name": "Peso",
+                              "persistentUuid": "534bb861-790e-44d3-a35c-17460dea9136",
                               "type": "number",
-                              "value": 1,
-                              "persistentUuid": "534bb861-790e-44d3-a35c-17460dea9136"
+                              "value": 1
                             },
                             {
-                              "name": "Rutas",
-                              "type": "array",
                               "folded": true,
+                              "name": "Rutas",
+                              "persistentUuid": "481584a8-e7f3-475f-ad6a-caacaf998d5c",
+                              "type": "array",
                               "children": [
                                 {
+                                  "persistentUuid": "deb97559-0267-4239-b4c5-56e90c2e914a",
                                   "type": "string",
-                                  "value": "Robots_A",
-                                  "persistentUuid": "deb97559-0267-4239-b4c5-56e90c2e914a"
+                                  "value": "Robots_A"
                                 },
                                 {
+                                  "persistentUuid": "fd13c8b6-0e84-4d08-8cd6-de32f618d793",
                                   "type": "string",
-                                  "value": "Robots_B",
-                                  "persistentUuid": "fd13c8b6-0e84-4d08-8cd6-de32f618d793"
+                                  "value": "Robots_B"
                                 }
-                              ],
-                              "persistentUuid": "481584a8-e7f3-475f-ad6a-caacaf998d5c"
+                              ]
                             }
-                          ],
-                          "persistentUuid": "7980c28c-38fe-4df5-abe0-a0ae1ea59fc6"
+                          ]
                         }
-                      ],
-                      "persistentUuid": "9716e525-5ea5-40c0-9890-38ea93c71cc6"
+                      ]
+                    },
+                    {
+                      "name": "Inicio",
+                      "persistentUuid": "53affb0e-4ff4-4f77-a617-b9ecf2b902bc",
+                      "type": "number",
+                      "value": 3
+                    },
+                    {
+                      "name": "Max",
+                      "persistentUuid": "1577ea52-8bb4-4166-a826-376682f74978",
+                      "type": "number",
+                      "value": 4
                     }
-                  ],
-                  "persistentUuid": "59920dc6-03c2-4c31-a42c-34551cc4f864"
+                  ]
+                },
+                {
+                  "name": "Peligro",
+                  "persistentUuid": "c181d135-d1e5-49b3-9bf6-1f135010a475",
+                  "type": "number",
+                  "value": 1
+                },
+                {
+                  "name": "Tema",
+                  "persistentUuid": "aa90e468-2e18-431f-b7e8-289871f242ce",
+                  "type": "string",
+                  "value": "Amarillo"
                 },
                 {
                   "name": "Transicion",
+                  "persistentUuid": "ef4b0659-d34b-426b-81ad-ddbfc832fe46",
                   "type": "string",
-                  "value": "Glitch",
-                  "persistentUuid": "ef4b0659-d34b-426b-81ad-ddbfc832fe46"
-                },
-                {
-                  "name": "Ficha",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "Enemigos",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Explorador",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "a2118da7-1721-48f3-8e1f-151ffb638037"
-                        },
-                        {
-                          "name": "RobotGuardia",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "f2165688-e28d-4ee0-8339-48a41b98a53a"
-                        },
-                        {
-                          "name": "Skorn",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "cdf25c66-6d17-42f0-87b1-c45e6baa1cc2"
-                        },
-                        {
-                          "name": "SkornAcechador",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "ad11df6c-9c17-48d0-9357-5a18730e0436"
-                        },
-                        {
-                          "name": "SkornBruto",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "7eb3f316-6018-4eee-b676-54eecb0b1404"
-                        },
-                        {
-                          "name": "Vastago",
-                          "type": "number",
-                          "value": 2,
-                          "persistentUuid": "2f1216db-897c-42a1-acb5-994bd9dbfb19"
-                        }
-                      ],
-                      "persistentUuid": "870b5048-8525-4e33-9301-63c4dc9db88a"
-                    },
-                    {
-                      "name": "Zonas",
-                      "type": "array",
-                      "folded": true,
-                      "children": [
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Id",
-                              "type": "number",
-                              "value": 2,
-                              "persistentUuid": "9957d76b-7e84-440d-b290-0c6d05875090"
-                            },
-                            {
-                              "name": "Cantidad",
-                              "type": "number",
-                              "value": 2,
-                              "persistentUuid": "07e70ac6-c77b-4a44-9847-8dc4a0d20920"
-                            }
-                          ],
-                          "persistentUuid": "efbce389-9a4e-41d1-b2af-ad492ba160c8"
-                        },
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Id",
-                              "type": "number",
-                              "value": 1,
-                              "persistentUuid": "cf02f0ee-a6fc-415f-99c9-f62a1d16a864"
-                            },
-                            {
-                              "name": "Cantidad",
-                              "type": "number",
-                              "value": 3,
-                              "persistentUuid": "26fbdf79-61c7-42ee-a4a1-a43cb0782b6a"
-                            }
-                          ],
-                          "persistentUuid": "639c902e-de10-4f23-9ce2-7ee1c0eaaeb8"
-                        }
-                      ],
-                      "persistentUuid": "6743bf79-2cb0-4dd4-9496-b8ba69104cb8"
-                    },
-                    {
-                      "name": "Cajas",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Caja",
-                          "type": "number",
-                          "value": 15,
-                          "persistentUuid": "0f1839c6-0b90-40c4-95af-d8fd42d2ee8d"
-                        },
-                        {
-                          "name": "CajaArmas",
-                          "type": "number",
-                          "value": 2,
-                          "persistentUuid": "f888b55d-40e8-42bb-b770-4d54d7efc415"
-                        },
-                        {
-                          "name": "CajaRica",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "7d19b2f2-81e4-422b-b789-5cbb3de33b41"
-                        }
-                      ],
-                      "persistentUuid": "a4678327-5f5d-4b56-96d6-eef48d793705"
-                    },
-                    {
-                      "name": "Extracciones",
-                      "type": "array",
-                      "folded": true,
-                      "children": [
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Nombre",
-                              "type": "string",
-                              "value": "Escalera",
-                              "persistentUuid": "14170ca6-05a8-4f98-b56a-184feeef6ab9"
-                            },
-                            {
-                              "name": "Tiempo",
-                              "type": "number",
-                              "value": 7,
-                              "persistentUuid": "8d3f7947-ca6d-43f4-bac1-55dd701a7d97"
-                            }
-                          ],
-                          "persistentUuid": "499e0a2e-76c8-45d3-bc41-d6f97edb3c4d"
-                        },
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Nombre",
-                              "type": "string",
-                              "value": "Montacargas",
-                              "persistentUuid": "650aee84-3bfb-4273-9d34-68d098c30061"
-                            },
-                            {
-                              "name": "Tiempo",
-                              "type": "number",
-                              "value": 11,
-                              "persistentUuid": "0f4901b6-d84a-445f-89de-96396d0281d7"
-                            }
-                          ],
-                          "persistentUuid": "d6486751-9d27-45ec-9fdc-feab421754e0"
-                        }
-                      ],
-                      "persistentUuid": "fd6cac03-bd8d-4b3d-a448-9d64b2692bf3"
-                    },
-                    {
-                      "name": "Portales",
-                      "type": "array",
-                      "folded": true,
-                      "children": [
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Id",
-                              "type": "string",
-                              "value": "Nivel0_Bajada",
-                              "persistentUuid": "44cd4467-fb55-4722-a645-a859ca932a04"
-                            },
-                            {
-                              "name": "Destino",
-                              "type": "string",
-                              "value": "Nivel1",
-                              "persistentUuid": "cb246aef-cc61-46d5-b7d2-6dcabfdf6b1a"
-                            }
-                          ],
-                          "persistentUuid": "59c0ed57-4f8c-4479-b9db-69d46efe4985"
-                        }
-                      ],
-                      "persistentUuid": "a0ba73bd-811e-48f8-bf5b-cccba4297a90"
-                    },
-                    {
-                      "name": "ZonasBotin",
-                      "type": "array",
-                      "folded": true,
-                      "children": [
-                        {
-                          "type": "string",
-                          "value": "Enfermeria",
-                          "persistentUuid": "ae26ea34-dd66-432b-aed4-0c62af4841e8"
-                        },
-                        {
-                          "type": "string",
-                          "value": "Oficinas",
-                          "persistentUuid": "a7c1b988-b7fc-4875-a664-a741953f1957"
-                        }
-                      ],
-                      "persistentUuid": "73717815-b940-40fa-9c65-34881b2269c7"
-                    },
-                    {
-                      "name": "Firma",
-                      "type": "string",
-                      "value": "fdcd28e1c2651d77",
-                      "persistentUuid": "23fad9bd-3b9f-4c1c-8738-57bc6c171997"
-                    }
-                  ],
-                  "persistentUuid": "c8167ee0-59cd-447c-9ab2-2b8c603f22ee"
+                  "value": "Glitch"
                 }
               ]
             },
@@ -44081,6 +44081,12 @@
                   "persistentUuid": "873b5190-a3d5-4681-9a2c-aed63bb413da",
                   "type": "array",
                   "children": []
+                },
+                {
+                  "name": "Bucle",
+                  "persistentUuid": "3e763f0b-fd1e-44cb-9d5e-3ae17f4d854b",
+                  "type": "number",
+                  "value": 1
                 },
                 {
                   "name": "Cinematica",
@@ -44151,10 +44157,523 @@
                   ]
                 },
                 {
+                  "folded": true,
+                  "name": "Ficha",
+                  "persistentUuid": "e7a3681c-a93c-49fd-adaf-da9573a11e06",
+                  "type": "structure",
+                  "children": [
+                    {
+                      "folded": true,
+                      "name": "Cajas",
+                      "persistentUuid": "96a285b9-b292-44a1-9d16-4607b8e8f020",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Caja",
+                          "persistentUuid": "cbbc747c-af8c-4d7b-a586-1a5f208f2f01",
+                          "type": "number",
+                          "value": 14
+                        },
+                        {
+                          "name": "CajaArmas",
+                          "persistentUuid": "61fa1436-eb42-417b-bfb0-978dbf950501",
+                          "type": "number",
+                          "value": 3
+                        },
+                        {
+                          "name": "CajaRica",
+                          "persistentUuid": "3df94c7b-79da-45ce-82b0-29691747ca12",
+                          "type": "number",
+                          "value": 1
+                        }
+                      ]
+                    },
+                    {
+                      "folded": true,
+                      "name": "Enemigos",
+                      "persistentUuid": "80b5cc66-c0fd-4d2a-b7fb-07933dfcb6ee",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Explorador",
+                          "persistentUuid": "47e4f74b-6092-4ef6-a777-5df3895f0fcf",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "RobotAsalto",
+                          "persistentUuid": "26e56007-0fa3-4358-b511-b5d0e6df8562",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "RobotEscopeta",
+                          "persistentUuid": "3cedb795-9086-4a5d-918c-5055facc3f91",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "Skorn",
+                          "persistentUuid": "2a68ae93-e324-4879-8f5f-9d94e670cf93",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "SkornAcechador",
+                          "persistentUuid": "62fe8d09-02bf-4441-8430-4ea7f69ff4a7",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "SkornBruto",
+                          "persistentUuid": "fab04318-bc55-4d4d-9e45-61e2f9af4e85",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "UnidadPesada",
+                          "persistentUuid": "755d9c0b-8695-4253-b264-32f3e308c088",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "Vastago",
+                          "persistentUuid": "7b7261e3-286c-4513-9dcc-f149011ba546",
+                          "type": "number",
+                          "value": 1
+                        }
+                      ]
+                    },
+                    {
+                      "folded": true,
+                      "name": "Extracciones",
+                      "persistentUuid": "9cf0965a-3c7e-4de2-b263-f38b9a35b90c",
+                      "type": "array",
+                      "children": [
+                        {
+                          "folded": true,
+                          "persistentUuid": "fa1e90f1-3c94-4d64-ad09-efa6e4d6de6f",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "persistentUuid": "516a5147-3876-43a6-a4bd-7c75863e79b6",
+                              "type": "string",
+                              "value": "Conducto"
+                            },
+                            {
+                              "name": "Tiempo",
+                              "persistentUuid": "78ccd974-c9c0-42ee-b5b4-92cca7ffd5e5",
+                              "type": "number",
+                              "value": 14
+                            }
+                          ]
+                        },
+                        {
+                          "folded": true,
+                          "persistentUuid": "742a08b4-42af-45f0-a928-b1280a954cac",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "persistentUuid": "c18e9072-f85e-467e-a716-cf949c1af89b",
+                              "type": "string",
+                              "value": "Muelle"
+                            },
+                            {
+                              "name": "Tiempo",
+                              "persistentUuid": "ecd0ce3f-8bbd-4beb-91ae-55668a7e4558",
+                              "type": "number",
+                              "value": 9
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Firma",
+                      "persistentUuid": "552c83f4-9c27-460e-b012-0d093702f1d2",
+                      "type": "string",
+                      "value": "ed45deae1c5b5b96"
+                    },
+                    {
+                      "folded": true,
+                      "name": "Portales",
+                      "persistentUuid": "fcf1b0d5-9189-438e-8325-d2f66efd37ef",
+                      "type": "array",
+                      "children": [
+                        {
+                          "folded": true,
+                          "persistentUuid": "dd369450-e8f5-455e-8685-13d97f1c66b3",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Destino",
+                              "persistentUuid": "a3f7994c-bee3-48b4-b77e-c0107924adda",
+                              "type": "string",
+                              "value": "Nivel0"
+                            },
+                            {
+                              "name": "Id",
+                              "persistentUuid": "2cbee679-7d67-4a24-9f13-59c9a981d57d",
+                              "type": "string",
+                              "value": "Nivel1_Subida"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "folded": true,
+                      "name": "Zonas",
+                      "persistentUuid": "7454c288-3a70-46b9-a3a8-8ebdcbfa7d97",
+                      "type": "array",
+                      "children": [
+                        {
+                          "folded": true,
+                          "persistentUuid": "cdbd9ac2-8939-4245-b074-1e4d6928af00",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Cantidad",
+                              "persistentUuid": "8dabbac9-81e5-4139-b1e8-cf67fdc96cf0",
+                              "type": "number",
+                              "value": 3
+                            },
+                            {
+                              "name": "Id",
+                              "persistentUuid": "3007b9ad-7617-45a1-ad04-ad2b9cdd2e59",
+                              "type": "number",
+                              "value": 2
+                            }
+                          ]
+                        },
+                        {
+                          "folded": true,
+                          "persistentUuid": "4060d307-ec37-44e4-9b26-df3d8b1c8104",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Cantidad",
+                              "persistentUuid": "3053b363-0d22-46ac-9f20-921b32f0df47",
+                              "type": "number",
+                              "value": 3
+                            },
+                            {
+                              "name": "Id",
+                              "persistentUuid": "96b2165e-357d-41ab-aee9-67a1d94b1109",
+                              "type": "number",
+                              "value": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "folded": true,
+                      "name": "ZonasBotin",
+                      "persistentUuid": "6c6cbb95-96c2-4b6d-9b98-9474060e9daa",
+                      "type": "array",
+                      "children": [
+                        {
+                          "persistentUuid": "88fe4c1a-f76a-41ad-a7e1-a042af4b4608",
+                          "type": "string",
+                          "value": "Taller"
+                        },
+                        {
+                          "persistentUuid": "9e4b12b0-e8d7-46f5-af13-46ed812dbd65",
+                          "type": "string",
+                          "value": "Armeria"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
                   "name": "Imagen",
                   "persistentUuid": "458022e8-4bdb-4bfe-bdbb-8f35655dc359",
                   "type": "string",
                   "value": ""
+                },
+                {
+                  "folded": true,
+                  "name": "Jefes",
+                  "persistentUuid": "230bf454-83ac-4bc2-9885-6def790c1c74",
+                  "type": "array",
+                  "children": [
+                    {
+                      "folded": true,
+                      "persistentUuid": "afae880d-dacb-43c1-869c-60a369a7a866",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Chance",
+                          "persistentUuid": "548d1520-ef39-44b5-ba0f-257dcb31de0b",
+                          "type": "number",
+                          "value": 0.4
+                        },
+                        {
+                          "name": "Jefe",
+                          "persistentUuid": "221c0052-af3a-44f5-9e69-d9468de5345d",
+                          "type": "string",
+                          "value": "SkornCapataz"
+                        },
+                        {
+                          "name": "X",
+                          "persistentUuid": "a6279222-16af-4366-a0af-d1533099e507",
+                          "type": "number",
+                          "value": 2176
+                        },
+                        {
+                          "name": "Y",
+                          "persistentUuid": "521a7409-57be-4d6e-986a-96d1ca1d3935",
+                          "type": "number",
+                          "value": 128
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "folded": true,
+                  "name": "Patrullas",
+                  "persistentUuid": "9cafc5b5-4c5f-43a0-8ea2-e764c2f7bc50",
+                  "type": "structure",
+                  "children": [
+                    {
+                      "name": "Cada",
+                      "persistentUuid": "1827478b-bdc7-4d1e-accb-f76ac71db3a5",
+                      "type": "number",
+                      "value": 45
+                    },
+                    {
+                      "name": "Distancia",
+                      "persistentUuid": "e01997c7-8017-482d-9b09-a5bf081d4bf4",
+                      "type": "number",
+                      "value": 700
+                    },
+                    {
+                      "folded": true,
+                      "name": "Grupos",
+                      "persistentUuid": "d212b905-b615-4245-ad55-05b6e5f0c05d",
+                      "type": "array",
+                      "children": [
+                        {
+                          "folded": true,
+                          "persistentUuid": "130b84ac-1031-4100-9223-e360c01baec9",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Encuentro",
+                              "persistentUuid": "7705ed09-3d97-4635-8917-8db76671c554",
+                              "type": "string",
+                              "value": "Ronda_Robots"
+                            },
+                            {
+                              "name": "Peso",
+                              "persistentUuid": "47f05afb-8414-4f3c-b2aa-e2d670656cdb",
+                              "type": "number",
+                              "value": 5
+                            },
+                            {
+                              "folded": true,
+                              "name": "Rutas",
+                              "persistentUuid": "d355af89-5330-48b0-a71b-fd0838394124",
+                              "type": "array",
+                              "children": [
+                                {
+                                  "persistentUuid": "f221c7fd-61e0-4528-8050-bdef102ffb5a",
+                                  "type": "string",
+                                  "value": "Robots_A"
+                                },
+                                {
+                                  "persistentUuid": "d90891c7-e594-42c9-bf64-c47aa941df1d",
+                                  "type": "string",
+                                  "value": "Robots_B"
+                                },
+                                {
+                                  "persistentUuid": "9ea5733b-9160-4452-8713-71b83882e073",
+                                  "type": "string",
+                                  "value": "Robots_C"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "folded": true,
+                          "persistentUuid": "e4cd2765-db8d-4de1-83dc-6f18d7a4e0e1",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Encuentro",
+                              "persistentUuid": "dfed05ba-8e46-4f19-bbb8-cc8153fa450a",
+                              "type": "string",
+                              "value": "Ronda_Pesada"
+                            },
+                            {
+                              "name": "Peso",
+                              "persistentUuid": "b2e0b416-878b-458d-a34f-1d68b2bccaf3",
+                              "type": "number",
+                              "value": 2
+                            },
+                            {
+                              "folded": true,
+                              "name": "Rutas",
+                              "persistentUuid": "09a15365-9691-49fc-ac29-5fbc1d862980",
+                              "type": "array",
+                              "children": [
+                                {
+                                  "persistentUuid": "d5dd1b39-b77c-4868-9fab-3ab82dadb41f",
+                                  "type": "string",
+                                  "value": "Robots_A"
+                                },
+                                {
+                                  "persistentUuid": "5ab9fa0e-5e2e-4883-a17c-230af897ea0e",
+                                  "type": "string",
+                                  "value": "Robots_B"
+                                },
+                                {
+                                  "persistentUuid": "d65c5656-bee7-4486-860a-2c81571fc633",
+                                  "type": "string",
+                                  "value": "Robots_C"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "folded": true,
+                          "persistentUuid": "7b0721f2-a477-410a-afb4-6e256a5bce0d",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Encuentro",
+                              "persistentUuid": "36093cbc-3e3a-4b39-ae99-f48454d5f0f4",
+                              "type": "string",
+                              "value": "Ronda_Skorn"
+                            },
+                            {
+                              "name": "Peso",
+                              "persistentUuid": "171032ce-90fd-4705-b60d-a40ed27b9d4d",
+                              "type": "number",
+                              "value": 3
+                            },
+                            {
+                              "folded": true,
+                              "name": "Rutas",
+                              "persistentUuid": "831a4d73-19f7-4626-8955-cdb6bdcf7938",
+                              "type": "array",
+                              "children": [
+                                {
+                                  "persistentUuid": "ea700781-1169-4e69-b33b-d25f10efd848",
+                                  "type": "string",
+                                  "value": "Skorn_A"
+                                },
+                                {
+                                  "persistentUuid": "a3b78667-638f-4956-b40a-e9c870134c61",
+                                  "type": "string",
+                                  "value": "Skorn_B"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "folded": true,
+                          "persistentUuid": "efdbdf79-1dab-4f1d-a85c-bce2474003e3",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Encuentro",
+                              "persistentUuid": "ad06b5c4-9776-4495-a376-cc1615719996",
+                              "type": "string",
+                              "value": "Ronda_SkornBruto"
+                            },
+                            {
+                              "name": "Peso",
+                              "persistentUuid": "7a9d220d-465d-4585-af98-fe8ce4c7466c",
+                              "type": "number",
+                              "value": 2
+                            },
+                            {
+                              "folded": true,
+                              "name": "Rutas",
+                              "persistentUuid": "e58946e5-705c-47fd-810d-76acac4df05f",
+                              "type": "array",
+                              "children": [
+                                {
+                                  "persistentUuid": "97a36203-00fd-4275-bf1e-c5637eb14beb",
+                                  "type": "string",
+                                  "value": "Skorn_A"
+                                },
+                                {
+                                  "persistentUuid": "1b2c3db7-7911-48f5-9868-5157eca45535",
+                                  "type": "string",
+                                  "value": "Skorn_B"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "folded": true,
+                          "persistentUuid": "11394b1c-cfd1-49bc-bc26-c8042c1f2234",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Encuentro",
+                              "persistentUuid": "3c206a36-243b-4bad-8a68-608d68b68104",
+                              "type": "string",
+                              "value": "Ronda_Explorador"
+                            },
+                            {
+                              "name": "Peso",
+                              "persistentUuid": "c2c11b7d-eb3f-40cb-816d-7bbe333d88d6",
+                              "type": "number",
+                              "value": 1
+                            },
+                            {
+                              "folded": true,
+                              "name": "Rutas",
+                              "persistentUuid": "168661ec-08f9-4a15-8a20-bd10844fac35",
+                              "type": "array",
+                              "children": [
+                                {
+                                  "persistentUuid": "84e7dd00-d393-4904-9aff-943d41cff00d",
+                                  "type": "string",
+                                  "value": "Explora_A"
+                                },
+                                {
+                                  "persistentUuid": "1f1b5cc6-b7ef-4df0-ad9b-285df932584a",
+                                  "type": "string",
+                                  "value": "Explora_B"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Inicio",
+                      "persistentUuid": "c1679b38-477b-4494-8fdf-bb00f2ff8264",
+                      "type": "number",
+                      "value": 3
+                    },
+                    {
+                      "name": "Max",
+                      "persistentUuid": "000f6652-bf2f-455e-83c4-4a268e803eb6",
+                      "type": "number",
+                      "value": 5
+                    }
+                  ]
+                },
+                {
+                  "name": "Peligro",
+                  "persistentUuid": "9aefbab4-9dd3-43ac-85cb-dff0f0a40f18",
+                  "type": "number",
+                  "value": 2
                 },
                 {
                   "folded": true,
@@ -44170,535 +44689,16 @@
                   ]
                 },
                 {
-                  "name": "Jefes",
-                  "type": "array",
-                  "folded": true,
-                  "children": [
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Jefe",
-                          "type": "string",
-                          "value": "SkornCapataz",
-                          "persistentUuid": "221c0052-af3a-44f5-9e69-d9468de5345d"
-                        },
-                        {
-                          "name": "Chance",
-                          "type": "number",
-                          "value": 0.4,
-                          "persistentUuid": "548d1520-ef39-44b5-ba0f-257dcb31de0b"
-                        },
-                        {
-                          "name": "X",
-                          "type": "number",
-                          "value": 2176,
-                          "persistentUuid": "a6279222-16af-4366-a0af-d1533099e507"
-                        },
-                        {
-                          "name": "Y",
-                          "type": "number",
-                          "value": 128,
-                          "persistentUuid": "521a7409-57be-4d6e-986a-96d1ca1d3935"
-                        }
-                      ],
-                      "persistentUuid": "afae880d-dacb-43c1-869c-60a369a7a866"
-                    }
-                  ],
-                  "persistentUuid": "230bf454-83ac-4bc2-9885-6def790c1c74"
-                },
-                {
                   "name": "Tema",
+                  "persistentUuid": "cc2a2dde-6828-4953-b29c-ba077f79574e",
                   "type": "string",
-                  "value": "Hormigon",
-                  "persistentUuid": "cc2a2dde-6828-4953-b29c-ba077f79574e"
-                },
-                {
-                  "name": "Bucle",
-                  "type": "number",
-                  "value": 1,
-                  "persistentUuid": "3e763f0b-fd1e-44cb-9d5e-3ae17f4d854b"
-                },
-                {
-                  "name": "Peligro",
-                  "type": "number",
-                  "value": 2,
-                  "persistentUuid": "9aefbab4-9dd3-43ac-85cb-dff0f0a40f18"
-                },
-                {
-                  "name": "Patrullas",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "Inicio",
-                      "type": "number",
-                      "value": 3,
-                      "persistentUuid": "c1679b38-477b-4494-8fdf-bb00f2ff8264"
-                    },
-                    {
-                      "name": "Max",
-                      "type": "number",
-                      "value": 5,
-                      "persistentUuid": "000f6652-bf2f-455e-83c4-4a268e803eb6"
-                    },
-                    {
-                      "name": "Cada",
-                      "type": "number",
-                      "value": 45,
-                      "persistentUuid": "1827478b-bdc7-4d1e-accb-f76ac71db3a5"
-                    },
-                    {
-                      "name": "Distancia",
-                      "type": "number",
-                      "value": 700,
-                      "persistentUuid": "e01997c7-8017-482d-9b09-a5bf081d4bf4"
-                    },
-                    {
-                      "name": "Grupos",
-                      "type": "array",
-                      "folded": true,
-                      "children": [
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Encuentro",
-                              "type": "string",
-                              "value": "Ronda_Robots",
-                              "persistentUuid": "7705ed09-3d97-4635-8917-8db76671c554"
-                            },
-                            {
-                              "name": "Peso",
-                              "type": "number",
-                              "value": 5,
-                              "persistentUuid": "47f05afb-8414-4f3c-b2aa-e2d670656cdb"
-                            },
-                            {
-                              "name": "Rutas",
-                              "type": "array",
-                              "folded": true,
-                              "children": [
-                                {
-                                  "type": "string",
-                                  "value": "Robots_A",
-                                  "persistentUuid": "f221c7fd-61e0-4528-8050-bdef102ffb5a"
-                                },
-                                {
-                                  "type": "string",
-                                  "value": "Robots_B",
-                                  "persistentUuid": "d90891c7-e594-42c9-bf64-c47aa941df1d"
-                                },
-                                {
-                                  "type": "string",
-                                  "value": "Robots_C",
-                                  "persistentUuid": "9ea5733b-9160-4452-8713-71b83882e073"
-                                }
-                              ],
-                              "persistentUuid": "d355af89-5330-48b0-a71b-fd0838394124"
-                            }
-                          ],
-                          "persistentUuid": "130b84ac-1031-4100-9223-e360c01baec9"
-                        },
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Encuentro",
-                              "type": "string",
-                              "value": "Ronda_Pesada",
-                              "persistentUuid": "dfed05ba-8e46-4f19-bbb8-cc8153fa450a"
-                            },
-                            {
-                              "name": "Peso",
-                              "type": "number",
-                              "value": 2,
-                              "persistentUuid": "b2e0b416-878b-458d-a34f-1d68b2bccaf3"
-                            },
-                            {
-                              "name": "Rutas",
-                              "type": "array",
-                              "folded": true,
-                              "children": [
-                                {
-                                  "type": "string",
-                                  "value": "Robots_A",
-                                  "persistentUuid": "d5dd1b39-b77c-4868-9fab-3ab82dadb41f"
-                                },
-                                {
-                                  "type": "string",
-                                  "value": "Robots_B",
-                                  "persistentUuid": "5ab9fa0e-5e2e-4883-a17c-230af897ea0e"
-                                },
-                                {
-                                  "type": "string",
-                                  "value": "Robots_C",
-                                  "persistentUuid": "d65c5656-bee7-4486-860a-2c81571fc633"
-                                }
-                              ],
-                              "persistentUuid": "09a15365-9691-49fc-ac29-5fbc1d862980"
-                            }
-                          ],
-                          "persistentUuid": "e4cd2765-db8d-4de1-83dc-6f18d7a4e0e1"
-                        },
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Encuentro",
-                              "type": "string",
-                              "value": "Ronda_Skorn",
-                              "persistentUuid": "36093cbc-3e3a-4b39-ae99-f48454d5f0f4"
-                            },
-                            {
-                              "name": "Peso",
-                              "type": "number",
-                              "value": 3,
-                              "persistentUuid": "171032ce-90fd-4705-b60d-a40ed27b9d4d"
-                            },
-                            {
-                              "name": "Rutas",
-                              "type": "array",
-                              "folded": true,
-                              "children": [
-                                {
-                                  "type": "string",
-                                  "value": "Skorn_A",
-                                  "persistentUuid": "ea700781-1169-4e69-b33b-d25f10efd848"
-                                },
-                                {
-                                  "type": "string",
-                                  "value": "Skorn_B",
-                                  "persistentUuid": "a3b78667-638f-4956-b40a-e9c870134c61"
-                                }
-                              ],
-                              "persistentUuid": "831a4d73-19f7-4626-8955-cdb6bdcf7938"
-                            }
-                          ],
-                          "persistentUuid": "7b0721f2-a477-410a-afb4-6e256a5bce0d"
-                        },
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Encuentro",
-                              "type": "string",
-                              "value": "Ronda_SkornBruto",
-                              "persistentUuid": "ad06b5c4-9776-4495-a376-cc1615719996"
-                            },
-                            {
-                              "name": "Peso",
-                              "type": "number",
-                              "value": 2,
-                              "persistentUuid": "7a9d220d-465d-4585-af98-fe8ce4c7466c"
-                            },
-                            {
-                              "name": "Rutas",
-                              "type": "array",
-                              "folded": true,
-                              "children": [
-                                {
-                                  "type": "string",
-                                  "value": "Skorn_A",
-                                  "persistentUuid": "97a36203-00fd-4275-bf1e-c5637eb14beb"
-                                },
-                                {
-                                  "type": "string",
-                                  "value": "Skorn_B",
-                                  "persistentUuid": "1b2c3db7-7911-48f5-9868-5157eca45535"
-                                }
-                              ],
-                              "persistentUuid": "e58946e5-705c-47fd-810d-76acac4df05f"
-                            }
-                          ],
-                          "persistentUuid": "efdbdf79-1dab-4f1d-a85c-bce2474003e3"
-                        },
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Encuentro",
-                              "type": "string",
-                              "value": "Ronda_Explorador",
-                              "persistentUuid": "3c206a36-243b-4bad-8a68-608d68b68104"
-                            },
-                            {
-                              "name": "Peso",
-                              "type": "number",
-                              "value": 1,
-                              "persistentUuid": "c2c11b7d-eb3f-40cb-816d-7bbe333d88d6"
-                            },
-                            {
-                              "name": "Rutas",
-                              "type": "array",
-                              "folded": true,
-                              "children": [
-                                {
-                                  "type": "string",
-                                  "value": "Explora_A",
-                                  "persistentUuid": "84e7dd00-d393-4904-9aff-943d41cff00d"
-                                },
-                                {
-                                  "type": "string",
-                                  "value": "Explora_B",
-                                  "persistentUuid": "1f1b5cc6-b7ef-4df0-ad9b-285df932584a"
-                                }
-                              ],
-                              "persistentUuid": "168661ec-08f9-4a15-8a20-bd10844fac35"
-                            }
-                          ],
-                          "persistentUuid": "11394b1c-cfd1-49bc-bc26-c8042c1f2234"
-                        }
-                      ],
-                      "persistentUuid": "d212b905-b615-4245-ad55-05b6e5f0c05d"
-                    }
-                  ],
-                  "persistentUuid": "9cafc5b5-4c5f-43a0-8ea2-e764c2f7bc50"
+                  "value": "Hormigon"
                 },
                 {
                   "name": "Transicion",
+                  "persistentUuid": "df7f2fe1-4635-4185-aee1-aa5de0fe71b7",
                   "type": "string",
-                  "value": "Glitch",
-                  "persistentUuid": "df7f2fe1-4635-4185-aee1-aa5de0fe71b7"
-                },
-                {
-                  "name": "Ficha",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "Enemigos",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Explorador",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "47e4f74b-6092-4ef6-a777-5df3895f0fcf"
-                        },
-                        {
-                          "name": "RobotAsalto",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "26e56007-0fa3-4358-b511-b5d0e6df8562"
-                        },
-                        {
-                          "name": "RobotEscopeta",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "3cedb795-9086-4a5d-918c-5055facc3f91"
-                        },
-                        {
-                          "name": "Skorn",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "2a68ae93-e324-4879-8f5f-9d94e670cf93"
-                        },
-                        {
-                          "name": "SkornAcechador",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "62fe8d09-02bf-4441-8430-4ea7f69ff4a7"
-                        },
-                        {
-                          "name": "SkornBruto",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "fab04318-bc55-4d4d-9e45-61e2f9af4e85"
-                        },
-                        {
-                          "name": "UnidadPesada",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "755d9c0b-8695-4253-b264-32f3e308c088"
-                        },
-                        {
-                          "name": "Vastago",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "7b7261e3-286c-4513-9dcc-f149011ba546"
-                        }
-                      ],
-                      "persistentUuid": "80b5cc66-c0fd-4d2a-b7fb-07933dfcb6ee"
-                    },
-                    {
-                      "name": "Zonas",
-                      "type": "array",
-                      "folded": true,
-                      "children": [
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Id",
-                              "type": "number",
-                              "value": 2,
-                              "persistentUuid": "3007b9ad-7617-45a1-ad04-ad2b9cdd2e59"
-                            },
-                            {
-                              "name": "Cantidad",
-                              "type": "number",
-                              "value": 3,
-                              "persistentUuid": "8dabbac9-81e5-4139-b1e8-cf67fdc96cf0"
-                            }
-                          ],
-                          "persistentUuid": "cdbd9ac2-8939-4245-b074-1e4d6928af00"
-                        },
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Id",
-                              "type": "number",
-                              "value": 1,
-                              "persistentUuid": "96b2165e-357d-41ab-aee9-67a1d94b1109"
-                            },
-                            {
-                              "name": "Cantidad",
-                              "type": "number",
-                              "value": 3,
-                              "persistentUuid": "3053b363-0d22-46ac-9f20-921b32f0df47"
-                            }
-                          ],
-                          "persistentUuid": "4060d307-ec37-44e4-9b26-df3d8b1c8104"
-                        }
-                      ],
-                      "persistentUuid": "7454c288-3a70-46b9-a3a8-8ebdcbfa7d97"
-                    },
-                    {
-                      "name": "Cajas",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "CajaArmas",
-                          "type": "number",
-                          "value": 3,
-                          "persistentUuid": "61fa1436-eb42-417b-bfb0-978dbf950501"
-                        },
-                        {
-                          "name": "Caja",
-                          "type": "number",
-                          "value": 14,
-                          "persistentUuid": "cbbc747c-af8c-4d7b-a586-1a5f208f2f01"
-                        },
-                        {
-                          "name": "CajaRica",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "3df94c7b-79da-45ce-82b0-29691747ca12"
-                        }
-                      ],
-                      "persistentUuid": "96a285b9-b292-44a1-9d16-4607b8e8f020"
-                    },
-                    {
-                      "name": "Extracciones",
-                      "type": "array",
-                      "folded": true,
-                      "children": [
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Nombre",
-                              "type": "string",
-                              "value": "Conducto",
-                              "persistentUuid": "516a5147-3876-43a6-a4bd-7c75863e79b6"
-                            },
-                            {
-                              "name": "Tiempo",
-                              "type": "number",
-                              "value": 14,
-                              "persistentUuid": "78ccd974-c9c0-42ee-b5b4-92cca7ffd5e5"
-                            }
-                          ],
-                          "persistentUuid": "fa1e90f1-3c94-4d64-ad09-efa6e4d6de6f"
-                        },
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Nombre",
-                              "type": "string",
-                              "value": "Muelle",
-                              "persistentUuid": "c18e9072-f85e-467e-a716-cf949c1af89b"
-                            },
-                            {
-                              "name": "Tiempo",
-                              "type": "number",
-                              "value": 9,
-                              "persistentUuid": "ecd0ce3f-8bbd-4beb-91ae-55668a7e4558"
-                            }
-                          ],
-                          "persistentUuid": "742a08b4-42af-45f0-a928-b1280a954cac"
-                        }
-                      ],
-                      "persistentUuid": "9cf0965a-3c7e-4de2-b263-f38b9a35b90c"
-                    },
-                    {
-                      "name": "Portales",
-                      "type": "array",
-                      "folded": true,
-                      "children": [
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Id",
-                              "type": "string",
-                              "value": "Nivel1_Subida",
-                              "persistentUuid": "2cbee679-7d67-4a24-9f13-59c9a981d57d"
-                            },
-                            {
-                              "name": "Destino",
-                              "type": "string",
-                              "value": "Nivel0",
-                              "persistentUuid": "a3f7994c-bee3-48b4-b77e-c0107924adda"
-                            }
-                          ],
-                          "persistentUuid": "dd369450-e8f5-455e-8685-13d97f1c66b3"
-                        }
-                      ],
-                      "persistentUuid": "fcf1b0d5-9189-438e-8325-d2f66efd37ef"
-                    },
-                    {
-                      "name": "ZonasBotin",
-                      "type": "array",
-                      "folded": true,
-                      "children": [
-                        {
-                          "type": "string",
-                          "value": "Taller",
-                          "persistentUuid": "88fe4c1a-f76a-41ad-a7e1-a042af4b4608"
-                        },
-                        {
-                          "type": "string",
-                          "value": "Armeria",
-                          "persistentUuid": "9e4b12b0-e8d7-46f5-af13-46ed812dbd65"
-                        }
-                      ],
-                      "persistentUuid": "6c6cbb95-96c2-4b6d-9b98-9474060e9daa"
-                    },
-                    {
-                      "name": "Firma",
-                      "type": "string",
-                      "value": "ed45deae1c5b5b96",
-                      "persistentUuid": "552c83f4-9c27-460e-b012-0d093702f1d2"
-                    }
-                  ],
-                  "persistentUuid": "e7a3681c-a93c-49fd-adaf-da9573a11e06"
+                  "value": "Glitch"
                 }
               ]
             }
@@ -55732,44 +55732,44 @@
                   "type": "structure",
                   "children": [
                     {
-                      "name": "Nivel0",
-                      "type": "structure",
                       "folded": true,
+                      "name": "Nivel0",
+                      "persistentUuid": "117f9d25-4a8a-4e07-8be6-62715c12e488",
+                      "type": "structure",
                       "children": [
                         {
-                          "name": "Nombre",
+                          "name": "Descripcion",
+                          "persistentUuid": "af846bb6-d3db-4c98-856c-6507b6482852",
                           "type": "string",
-                          "value": "Nivel 0",
-                          "persistentUuid": "50ef3050-47dc-45da-a0cf-5ded92e1c40c"
+                          "value": "Pasillos amarillos que se repiten. El zumbido no para nunca."
                         },
                         {
-                          "name": "Descripcion",
+                          "name": "Nombre",
+                          "persistentUuid": "50ef3050-47dc-45da-a0cf-5ded92e1c40c",
                           "type": "string",
-                          "value": "Pasillos amarillos que se repiten. El zumbido no para nunca.",
-                          "persistentUuid": "af846bb6-d3db-4c98-856c-6507b6482852"
+                          "value": "Nivel 0"
                         }
-                      ],
-                      "persistentUuid": "117f9d25-4a8a-4e07-8be6-62715c12e488"
+                      ]
                     },
                     {
-                      "name": "Nivel1",
-                      "type": "structure",
                       "folded": true,
+                      "name": "Nivel1",
+                      "persistentUuid": "180996d6-e332-4357-a73e-f477cc921119",
+                      "type": "structure",
                       "children": [
                         {
-                          "name": "Nombre",
+                          "name": "Descripcion",
+                          "persistentUuid": "161784f7-fe97-41fc-9397-53cbda981daa",
                           "type": "string",
-                          "value": "Nivel 1",
-                          "persistentUuid": "e5f6e827-3ab7-4b90-84b6-f2a8296510fa"
+                          "value": "Almacenes de hormigon a media luz. Hay mejor botin y robots armados."
                         },
                         {
-                          "name": "Descripcion",
+                          "name": "Nombre",
+                          "persistentUuid": "e5f6e827-3ab7-4b90-84b6-f2a8296510fa",
                           "type": "string",
-                          "value": "Almacenes de hormigon a media luz. Hay mejor botin y robots armados.",
-                          "persistentUuid": "161784f7-fe97-41fc-9397-53cbda981daa"
+                          "value": "Nivel 1"
                         }
-                      ],
-                      "persistentUuid": "180996d6-e332-4357-a73e-f477cc921119"
+                      ]
                     }
                   ]
                 },
@@ -57687,15 +57687,15 @@
                 },
                 {
                   "name": "Taller",
+                  "persistentUuid": "45bd6ad2-80e7-4b68-9966-3f4e0a9407bc",
                   "type": "string",
-                  "value": "Taller",
-                  "persistentUuid": "45bd6ad2-80e7-4b68-9966-3f4e0a9407bc"
+                  "value": "Taller"
                 },
                 {
                   "name": "TallerAlmacen",
+                  "persistentUuid": "d08bdfcc-ff41-4b56-9138-3cb92f3e21b7",
                   "type": "string",
-                  "value": "Taller y almacén",
-                  "persistentUuid": "d08bdfcc-ff41-4b56-9138-3cb92f3e21b7"
+                  "value": "Taller y almacén"
                 }
               ]
             }
@@ -64274,7 +64274,7 @@
       "title": "",
       "v": 0,
       "uiSettings": {
-        "grid": false,
+        "grid": true,
         "gridType": "rectangular",
         "gridWidth": 32,
         "gridHeight": 32,
@@ -64284,7 +64284,7 @@
         "gridOffsetZ": 0,
         "gridColor": 10401023,
         "gridAlpha": 0.8,
-        "snap": false,
+        "snap": true,
         "zoomFactor": 1.2293425495982726,
         "windowMask": false,
         "selectedLayer": "",
@@ -64529,7 +64529,6 @@
         {
           "angle": 0,
           "customSize": false,
-          "depth": 0,
           "height": 0,
           "keepRatio": true,
           "layer": "",
@@ -64537,7 +64536,7 @@
           "persistentUuid": "388db241-f8f2-4bde-bfbd-cdeed732b25a",
           "width": 0,
           "x": 112,
-          "y": 304,
+          "y": 272,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -64702,15 +64701,14 @@
         {
           "angle": 0,
           "customSize": false,
-          "depth": 0,
           "height": 0,
           "keepRatio": true,
           "layer": "",
           "name": "MesaTrabajo",
           "persistentUuid": "43ebdeef-5b08-4a19-90a0-dd4334d9f3fb",
           "width": 0,
-          "x": 208,
-          "y": 432,
+          "x": 272,
+          "y": 264,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -65064,15 +65062,14 @@
         {
           "angle": 0,
           "customSize": false,
-          "depth": 1,
           "height": 32,
           "keepRatio": true,
           "layer": "Lighting",
           "name": "LuzNivel",
           "persistentUuid": "8b8f5608-f81b-4403-a017-f881a2880995",
           "width": 32,
-          "x": 112,
-          "y": 304,
+          "x": 106,
+          "y": 278,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -65176,15 +65173,14 @@
         {
           "angle": 0,
           "customSize": false,
-          "depth": 1,
           "height": 32,
           "keepRatio": true,
           "layer": "Lighting",
           "name": "LuzNivel",
           "persistentUuid": "a0886094-12f8-4d72-adb5-f30bc8247b99",
           "width": 32,
-          "x": 208,
-          "y": 432,
+          "x": 278,
+          "y": 266,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -68681,36 +68677,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "fe0a479e-4062-49a5-9ee3-aad31f402644",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "4a23f3da-0931-4bd3-aedc-41b5efd483cc",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "4a23f3da-0931-4bd3-aedc-41b5efd483cc"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "8793fa1e-fd94-4b16-ac7e-1a05c0f8daf2",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "8793fa1e-fd94-4b16-ac7e-1a05c0f8daf2"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "9721fc0c-6586-43ab-b9e6-11b2fcc26646",
                   "type": "number",
-                  "value": 270,
-                  "persistentUuid": "9721fc0c-6586-43ab-b9e6-11b2fcc26646"
+                  "value": 270
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "01183636-66d0-4ece-9836-9c2fd305bb83",
                   "type": "string",
-                  "value": "Explora",
-                  "persistentUuid": "01183636-66d0-4ece-9836-9c2fd305bb83"
+                  "value": "Explora"
                 }
-              ],
-              "persistentUuid": "fe0a479e-4062-49a5-9ee3-aad31f402644"
+              ]
             }
           ]
         },
@@ -68731,36 +68727,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "9ae22a82-7f45-41b5-99bc-31ce290c08ee",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "eb4bc3f7-edfc-49c4-b969-2b1d4d09ed6d",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "eb4bc3f7-edfc-49c4-b969-2b1d4d09ed6d"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "356fff3f-44e6-4a95-9d8f-48fa051b5bc0",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "356fff3f-44e6-4a95-9d8f-48fa051b5bc0"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "0651217b-cfc2-4d10-807a-8e605027980a",
                   "type": "number",
-                  "value": 270,
-                  "persistentUuid": "0651217b-cfc2-4d10-807a-8e605027980a"
+                  "value": 270
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "493e8958-80f3-42f2-9590-d5bc305d6209",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "493e8958-80f3-42f2-9590-d5bc305d6209"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "9ae22a82-7f45-41b5-99bc-31ce290c08ee"
+              ]
             }
           ]
         },
@@ -68781,36 +68777,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "fa711462-5345-41ee-a317-cb916db35c3c",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "0420c860-c175-464b-b424-2359b31440d2",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "0420c860-c175-464b-b424-2359b31440d2"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "9e4e38ee-d189-492b-9af9-ce381f19fce1",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "9e4e38ee-d189-492b-9af9-ce381f19fce1"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "b622e1a1-0a17-4770-ad94-7a92edb14b94",
                   "type": "number",
-                  "value": 90,
-                  "persistentUuid": "b622e1a1-0a17-4770-ad94-7a92edb14b94"
+                  "value": 90
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "6f3a3e60-89a6-4147-a1e6-edd53037be4a",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "6f3a3e60-89a6-4147-a1e6-edd53037be4a"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "fa711462-5345-41ee-a317-cb916db35c3c"
+              ]
             }
           ]
         },
@@ -68831,36 +68827,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "55f223ab-4824-4033-9236-d73de7d29477",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "e2c34cd5-7647-4a67-ad23-0c9fcccbcc4b",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "e2c34cd5-7647-4a67-ad23-0c9fcccbcc4b"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "d42a7eef-4937-4d52-be44-bcd88c5be9f3",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "d42a7eef-4937-4d52-be44-bcd88c5be9f3"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "30ce1597-ef0f-4a1a-b1aa-6c4833b45b59",
                   "type": "number",
-                  "value": 90,
-                  "persistentUuid": "30ce1597-ef0f-4a1a-b1aa-6c4833b45b59"
+                  "value": 90
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "de26e7c4-7e70-458d-a169-842abc552c8e",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "de26e7c4-7e70-458d-a169-842abc552c8e"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "55f223ab-4824-4033-9236-d73de7d29477"
+              ]
             }
           ]
         },
@@ -68881,36 +68877,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "9b51f3d8-d77b-481d-9e55-359406f7147f",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "ce605738-18d1-4ac8-856f-c7d8443fd19f",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "ce605738-18d1-4ac8-856f-c7d8443fd19f"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "a78bb58c-4989-42c0-bad7-bdd006e7ce23",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "a78bb58c-4989-42c0-bad7-bdd006e7ce23"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "1af51ee1-b8b0-4398-8c9c-732e6a70e445",
                   "type": "number",
-                  "value": 270,
-                  "persistentUuid": "1af51ee1-b8b0-4398-8c9c-732e6a70e445"
+                  "value": 270
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "669ca1b6-e8f6-4ec7-905f-11296aa70078",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "669ca1b6-e8f6-4ec7-905f-11296aa70078"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "9b51f3d8-d77b-481d-9e55-359406f7147f"
+              ]
             }
           ]
         },
@@ -68931,36 +68927,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "bb8a1f4d-09ba-426c-bd28-617747d05ca7",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "db49d937-e8ce-4768-ba7d-21943ac5111e",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "db49d937-e8ce-4768-ba7d-21943ac5111e"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "ff16d0f5-ef9b-4d3d-a66c-7b0595a02592",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "ff16d0f5-ef9b-4d3d-a66c-7b0595a02592"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "5b9e6d37-95a1-4c30-85f8-37ee05b722b4",
                   "type": "number",
-                  "value": 90,
-                  "persistentUuid": "5b9e6d37-95a1-4c30-85f8-37ee05b722b4"
+                  "value": 90
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "a2f4a1cd-ef9e-4e97-80fe-d773eef949e8",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "a2f4a1cd-ef9e-4e97-80fe-d773eef949e8"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "bb8a1f4d-09ba-426c-bd28-617747d05ca7"
+              ]
             }
           ]
         },
@@ -68981,36 +68977,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "b278642a-3504-4d95-bacc-ef0fb7c12b8e",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "010e219c-e46e-407a-948c-21b5ae4495dd",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "010e219c-e46e-407a-948c-21b5ae4495dd"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "a1e46d35-615d-4324-a1d2-f86eb8475983",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "a1e46d35-615d-4324-a1d2-f86eb8475983"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "1f919a02-433e-49f2-b436-b700cd1dc9b3",
                   "type": "number",
-                  "value": 270,
-                  "persistentUuid": "1f919a02-433e-49f2-b436-b700cd1dc9b3"
+                  "value": 270
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "b4bcbd2f-e9d7-46b4-8898-5d1e744830d8",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "b4bcbd2f-e9d7-46b4-8898-5d1e744830d8"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "b278642a-3504-4d95-bacc-ef0fb7c12b8e"
+              ]
             }
           ]
         },
@@ -73558,36 +73554,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "356c0b5f-9445-4d2a-902b-656d26ea7b08",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "6baf5ba0-5230-4aac-add9-d419cb91d4de",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "6baf5ba0-5230-4aac-add9-d419cb91d4de"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "10fd44b4-8814-42a8-8317-ac60c3dffdb6",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "10fd44b4-8814-42a8-8317-ac60c3dffdb6"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "a30e6222-7cb6-449b-9d23-4f61f0b006b9",
                   "type": "number",
-                  "value": 0,
-                  "persistentUuid": "a30e6222-7cb6-449b-9d23-4f61f0b006b9"
+                  "value": 0
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "4cafa4e0-420b-46f9-ad85-049440dd400c",
                   "type": "string",
-                  "value": "Explora_A",
-                  "persistentUuid": "4cafa4e0-420b-46f9-ad85-049440dd400c"
+                  "value": "Explora_A"
                 }
-              ],
-              "persistentUuid": "356c0b5f-9445-4d2a-902b-656d26ea7b08"
+              ]
             }
           ]
         },
@@ -73608,36 +73604,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "7d667810-9d99-4e4d-8dc0-7c223535dad1",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "a958c531-c017-46a0-892c-80cb086e2d68",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "a958c531-c017-46a0-892c-80cb086e2d68"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "cdb9e148-bd10-4887-b2a2-ef49fb8f55d8",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "cdb9e148-bd10-4887-b2a2-ef49fb8f55d8"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "6f631bba-d2bc-4e09-b47f-084c619669a9",
                   "type": "number",
-                  "value": 180,
-                  "persistentUuid": "6f631bba-d2bc-4e09-b47f-084c619669a9"
+                  "value": 180
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "cce186e7-2413-4179-a793-0e30aa2d2949",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "cce186e7-2413-4179-a793-0e30aa2d2949"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "7d667810-9d99-4e4d-8dc0-7c223535dad1"
+              ]
             }
           ]
         },
@@ -73658,36 +73654,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "69aec7ac-3ac3-4b99-9d6b-74263498a3c4",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "266b8c43-bdef-4f43-b201-444cf20e41c0",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "266b8c43-bdef-4f43-b201-444cf20e41c0"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "107da701-c1e2-4f35-9705-96e8cb827a0a",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "107da701-c1e2-4f35-9705-96e8cb827a0a"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "a55b2bd8-d289-4ee9-b28f-0b2b177f1fa9",
                   "type": "number",
-                  "value": 180,
-                  "persistentUuid": "a55b2bd8-d289-4ee9-b28f-0b2b177f1fa9"
+                  "value": 180
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "7aedd8cc-c76b-4773-be2d-54f8a29ce3a4",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "7aedd8cc-c76b-4773-be2d-54f8a29ce3a4"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "69aec7ac-3ac3-4b99-9d6b-74263498a3c4"
+              ]
             }
           ]
         },
@@ -73708,36 +73704,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "1285e115-07c5-436d-8a0b-ef4a9d8f2a55",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "993b5664-47cf-49a3-8ecc-d29ff6c42b2a",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "993b5664-47cf-49a3-8ecc-d29ff6c42b2a"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "bf3b0aad-9f2a-497c-adb9-1cc04648c45e",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "bf3b0aad-9f2a-497c-adb9-1cc04648c45e"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "1ac29465-807a-459e-b217-fc7e896ccc4c",
                   "type": "number",
-                  "value": 270,
-                  "persistentUuid": "1ac29465-807a-459e-b217-fc7e896ccc4c"
+                  "value": 270
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "6fcde1b9-3bc0-48bc-9239-e8c074757456",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "6fcde1b9-3bc0-48bc-9239-e8c074757456"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "1285e115-07c5-436d-8a0b-ef4a9d8f2a55"
+              ]
             }
           ]
         },
@@ -73758,36 +73754,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "4c680035-0e94-40fc-82b7-5adbf249ff6c",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "80bbe1c4-0cd3-4602-a7da-918629b06eac",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "80bbe1c4-0cd3-4602-a7da-918629b06eac"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "eea1e4ad-10c9-43f6-9681-dc0bba7b66a4",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "eea1e4ad-10c9-43f6-9681-dc0bba7b66a4"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "735cfd54-0998-4742-8918-ac6e0123f322",
                   "type": "number",
-                  "value": 180,
-                  "persistentUuid": "735cfd54-0998-4742-8918-ac6e0123f322"
+                  "value": 180
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "8ba8c42d-aba4-41cf-b5db-abc9d6055b1c",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "8ba8c42d-aba4-41cf-b5db-abc9d6055b1c"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "4c680035-0e94-40fc-82b7-5adbf249ff6c"
+              ]
             }
           ]
         },
@@ -73808,36 +73804,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "bc34fc7f-fcfb-4cdf-b175-4e0607a27143",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "f496066c-24d7-4de5-ad8a-c8897c198941",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "f496066c-24d7-4de5-ad8a-c8897c198941"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "a9653148-1117-4c8a-9b13-ab34adf049a8",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "a9653148-1117-4c8a-9b13-ab34adf049a8"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "b2e59f95-de87-4985-abfa-820a8a131b0d",
                   "type": "number",
-                  "value": 180,
-                  "persistentUuid": "b2e59f95-de87-4985-abfa-820a8a131b0d"
+                  "value": 180
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "c8d4a641-1138-48bc-aa2e-b35c67f388a2",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "c8d4a641-1138-48bc-aa2e-b35c67f388a2"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "bc34fc7f-fcfb-4cdf-b175-4e0607a27143"
+              ]
             }
           ]
         },
@@ -73858,36 +73854,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "b5363036-d661-491c-b18b-fdeab96ddbe2",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "f2946d98-b3f3-4807-a606-b499c5c9c596",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "f2946d98-b3f3-4807-a606-b499c5c9c596"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "f24bd39a-7a4e-4666-8a65-e7c54a79e3c4",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "f24bd39a-7a4e-4666-8a65-e7c54a79e3c4"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "c327064c-fd06-4f6b-a413-d66123b94e13",
                   "type": "number",
-                  "value": 270,
-                  "persistentUuid": "c327064c-fd06-4f6b-a413-d66123b94e13"
+                  "value": 270
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "8d89fbc7-2eb1-410d-a526-3d10b7df224f",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "8d89fbc7-2eb1-410d-a526-3d10b7df224f"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "b5363036-d661-491c-b18b-fdeab96ddbe2"
+              ]
             }
           ]
         },
@@ -73908,36 +73904,36 @@
           "stringProperties": [],
           "initialVariables": [
             {
-              "name": "Colocacion",
-              "type": "structure",
               "folded": true,
+              "name": "Colocacion",
+              "persistentUuid": "8a354d39-60c9-4c23-a0b5-545dda29b4a9",
+              "type": "structure",
               "children": [
                 {
                   "name": "Arma",
+                  "persistentUuid": "76a3e3f1-ed31-4cc8-ab60-91c3c15c5bc7",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "76a3e3f1-ed31-4cc8-ab60-91c3c15c5bc7"
+                  "value": ""
                 },
                 {
                   "name": "Id",
+                  "persistentUuid": "1ba5d261-6a16-490e-b1d8-29af0821396c",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "1ba5d261-6a16-490e-b1d8-29af0821396c"
+                  "value": ""
                 },
                 {
                   "name": "Mirada",
+                  "persistentUuid": "4755cba0-ab2f-4ad5-9978-cfb570579104",
                   "type": "number",
-                  "value": 90,
-                  "persistentUuid": "4755cba0-ab2f-4ad5-9978-cfb570579104"
+                  "value": 90
                 },
                 {
                   "name": "Ruta",
+                  "persistentUuid": "4a50031b-b3cd-4c1e-90a2-098bd439e116",
                   "type": "string",
-                  "value": "",
-                  "persistentUuid": "4a50031b-b3cd-4c1e-90a2-098bd439e116"
+                  "value": ""
                 }
-              ],
-              "persistentUuid": "8a354d39-60c9-4c23-a0b5-545dda29b4a9"
+              ]
             }
           ]
         },
