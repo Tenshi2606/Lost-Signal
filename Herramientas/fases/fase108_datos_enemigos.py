@@ -77,7 +77,7 @@ cambia_js(p, "// Cuerpos: cada enemigo", ("// DatosGame.Enemigos.<Obj>.Basico.Ta
  ('Nombre: restos + " " + (b.Nombre || nombre)', 'Nombre: b.Nombre ? restos + " " + b.Nombre : restos'),
  ("""      const suelta = defs.getChild(nombre).hasChild("Arma") ? defs.getChild(nombre).getChild("Arma").getChild("Soltar").getAsNumber() : 0;
       if (o.lsEquipo && suelta > 0) c.Lleva = Object.keys(o.lsEquipo).map(function (k) { return o.lsEquipo[k]; }).filter(function () { return Math.random() < suelta; }); // lo que llevaba puesto, con su desgaste y su cargador""",
-  """      if (game.lsEnemigos) c.Lleva = game.lsEnemigos.botin(o, nombre); // armas, piezas, municion y objetos de su Loot"""))
+  """      const EL = game.lsEnemigos; if (EL) c.Lleva = EL.botin(o, nombre); // armas, piezas, municion y objetos de su Loot"""))
 cambia_js(p, "// IA de enemigos (Sis_Enemigos", ("game.lsIA.version !== 3", "game.lsIA.version !== 4"), ("      version: 3,", "      version: 4,"),
  ("//   Basico.TipoMovimiento: melee (se acerca) | rango (guarda distancia RangoMinimo-RangoOptimo) | fijo (torreta: no anda). Basico.TipoAtaque: melee | distancia | arma.",
   "//   IA.Movimiento: melee (se acerca) | rango (guarda distancia: Combate.Distancia) | fijo (torreta: no anda). Combate.Tipo: melee | arma. Todo lo que sigue esta en Enemigos.<X>.IA:"),

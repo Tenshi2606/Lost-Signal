@@ -111,14 +111,22 @@ for k, a in A.items():
     if a.get("TipoProyectil") not in D.get("Proyectiles", {}): err(f"Armas.{k}: TipoProyectil '{a.get('TipoProyectil')}' no esta en Proyectiles")
 OBJS = {o["name"] for o in p["objects"]}
 def anims(obj): o = next((x for x in p["objects"] if x["name"] == obj), None); return None if o is None else [an["name"] for an in o.get("animations", [])]
-# Explosiones y arrojadizos (fase 95, lsExplosivos): Efecto programado en lsExplosivos.EFECTOS, radio/dano coherentes, visual y sonido existentes
+# Explosiones y arrojadizos (fase 95, lsExplosivos): Efecto programado en lsExplosivos.EFECTOS, radio/dano coherentes
 EFX = {"Dano"}
 for k, x in D.get("Explosiones", {}).items():
     if x.get("Efecto", "Dano") not in EFX: err(f"Explosiones.{k}: Efecto '{x.get('Efecto')}' sin programar en lsExplosivos.EFECTOS ({sorted(EFX)})")
     if not (x.get("Radio", 0) > 0 and x.get("Dano", 0) >= x.get("DanoMin", 0) >= 0): err(f"Explosiones.{k}: Radio > 0 y Dano >= DanoMin >= 0")
-    v = x.get("Visual") or {}
-    if v.get("Objeto") and (anims(v["Objeto"]) is None or (v.get("Animacion") and v["Animacion"] not in anims(v["Objeto"]))): err(f"Explosiones.{k}: Visual {v.get('Objeto')}/{v.get('Animacion')} no existe")
-    if x.get("Sonido") and x["Sonido"] not in D.get("Sonidos", {}): err(f"Explosiones.{k}: Sonido '{x['Sonido']}' no esta en Sonidos")
+# Efectos (fase 109, lsFx): objeto, animacion y sonido existen; todo el que nombra un efecto nombra uno que hay
+VF = D.get("VFX", {})
+for k, x in VF.items():
+    if x.get("Objeto") and (anims(x["Objeto"]) is None or (x.get("Animacion") and x["Animacion"] not in anims(x["Objeto"]))): err(f"VFX.{k}: {x['Objeto']}/{x.get('Animacion')} no existe")
+    if x.get("Sonido") and x["Sonido"] not in D.get("Sonidos", {}): err(f"VFX.{k}: Sonido '{x['Sonido']}' no esta en Sonidos")
+_cv = D["Config"]["VFX"]
+_usan = [("Config.VFX." + c, _cv[c]) for c in ("Disparo", "Muro")] + [(f"Config.VFX.{b}.{c}", v) for b in ("Jugador", "Enemigo") for c, v in _cv[b].items()]
+_usan += [(f"{r}.{k}.VFX.{c}", v) for r in ("Enemigos", "Jefes") for k, x in D[r].items() for c, v in (x.get("VFX") or {}).items()]
+_usan += [(f"Explosiones.{k}.VFX", x.get("VFX")) for k, x in D.get("Explosiones", {}).items()] + [(f"Mapas.{k}.Ambiente", a.get("VFX")) for k, x in D["Mapas"].items() for a in x.get("Ambiente") or []]
+for q, v in _usan:
+    if v and v not in VF: err(f"{q}: '{v}' no esta en VFX")
 for k, it in I.items():
     if it.get("Tipo") != "arrojadizo": continue
     if it.get("Explosion") not in D.get("Explosiones", {}): err(f"Items.{k}: Explosion '{it.get('Explosion')}' no esta en Explosiones")

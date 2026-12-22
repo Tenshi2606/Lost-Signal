@@ -1,4 +1,4 @@
-// Laboratorio de navegacion sin motor: ejecuta el lsNav, lsIA y registro REALES del proyecto en las 15 salas de laboratorio.py, sobre un modelo propio del Pathfinding,
+// Laboratorio de navegacion y de combate a distancia sin motor: ejecuta el lsNav, lsIA y registro REALES del proyecto en las 15 salas de laboratorio.py, sobre un modelo propio del Pathfinding,
 // de los sprites (caja, mascara, giro, escala), del tilemap y del empuje de los muros, escrito a partir del codigo de GDevelop 5.6.289 (igual en 5.7.290 en lo que toca a rutas).
 // Es una aproximacion: detecta fallos de logica y geometria, pero lo que vale es ver a los enemigos en GDevelop (Docs/12).
 // Uso: node Herramientas/val/navegacion.js Lost_Signal_Extraction.json [--fps=60] [--publica]   (--publica = como si GDevelop no tuviera la funcion interna de los margenes exactos)
@@ -41,12 +41,13 @@ class Obj {
 }
 for (const m of ["setLayer", "setZOrder", "setCharacterSize", "setColor", "setAnimationName", "hide", "setFillColor", "setFillOpacity", "setOutlineSize", "drawCircle", "drawLineV2"]) Obj.prototype[m] = () => {};
 Obj.prototype.setText = function (t) { this.text = t; };
+const caja4 = c => { c.vertices = [c.min, [c.max[0], c.min[1]], c.max, [c.min[0], c.max[1]]]; return c; };
 class Muros extends Obj { // Simple tilemap: solo devuelve los tiles que toca la zona
   constructor(sc, inst) { super(sc, "Colisiones"); this.x = inst.x; this.y = inst.y; this.t = JSON.parse(inst.stringProperties.find(s => s.name === "tilemap").value); this.f = this.t.layers[0].tiles; this.hit = new Set(DEF.Colisiones.content.tilesWithHitBox.split(",").map(Number)); }
   solido(c, r) { const t = (this.f[r] || [])[c]; return t !== undefined && t !== -1 && this.hit.has(t & 0x1FFFFFFF); }
   getWidth() { return this.t.dimX * 32; } getHeight() { return this.t.dimY * 32; } getDrawableX() { return this.x; } getDrawableY() { return this.y; }
   isCollidingWithPoint(x, y) { return this.solido(Math.floor((x - this.x) / 32), Math.floor((y - this.y) / 32)); }
-  getHitBoxesAround(l, t, r, b) { const o = []; for (let j = Math.floor((t - this.y) / 32); j <= Math.floor((b - this.y) / 32); j++) for (let i = Math.floor((l - this.x) / 32); i <= Math.floor((r - this.x) / 32); i++) if (this.solido(i, j)) o.push({ min: [this.x + i * 32, this.y + j * 32], max: [this.x + i * 32 + 32, this.y + j * 32 + 32] }); return o; }
+  getHitBoxesAround(l, t, r, b) { const o = []; for (let j = Math.floor((t - this.y) / 32); j <= Math.floor((b - this.y) / 32); j++) for (let i = Math.floor((l - this.x) / 32); i <= Math.floor((r - this.x) / 32); i++) if (this.solido(i, j)) o.push(caja4({ min: [this.x + i * 32, this.y + j * 32], max: [this.x + i * 32 + 32, this.y + j * 32 + 32] })); return o; }
 }
 const MGR = { getAllObstaclesAround(x, y, r, res) { res.length = 0; for (const n of ["Colisiones", "Contenedor"]) for (const o of MGR.sc.getObjects(n)) { const a = o.getDrawableX(), b = o.getDrawableY(); if (a <= x + r && a + o.getWidth() >= x - r && b <= y + r && b + o.getHeight() >= y - r) res.push({ owner: o, isImpassable: () => true }); } } };
 globalThis.gdjs = { PathfindingObstaclesManager: { getManager: () => MGR } };
@@ -83,16 +84,19 @@ sc.createObject("Player").setPosition(-5000, -5000);
 const bloque = marca => { let r; (function w(es) { for (const e of es) { const c = e.inlineCode && [].concat(e.inlineCode).join("\n"); if (c && c.startsWith(marca)) r = c; w(e.events || []); } })(proj.externalEvents.flatMap(x => x.events)); assert(r, "falta el bloque " + marca); return new Function("runtimeScene", r); };
 const [ENE, NAV, IA] = ["// Sis_Enemigos: libreria", "// Navegacion de enemigos", "// IA de enemigos"].map(bloque), LAB = new Function("runtimeScene", fs.readFileSync(path.join(__dirname, "laboratorio.js"), "utf8")), nombres = Object.keys(globales.r.DatosGame.Enemigos);
 const muros = sc.getObjects("Colisiones")[0], tabla = console.table; let filas; console.table = f => { filas = f; };
+function empuja(e, muros) { // Colision con tilemap: SeparateFromObjects (por el eje mas corto, tile a tile)
+  const b = e.cuerpo(); let mx = 0, my = 0;
+  for (const h of muros.getHitBoxesAround(b.min[0], b.min[1], b.max[0], b.max[1])) { const a = [b.max[0] - h.min[0], h.max[0] - b.min[0], b.max[1] - h.min[1], h.max[1] - b.min[1]], m = Math.min(...a); if (m <= 0) continue; const q = a.indexOf(m), s = q % 2 ? m : -m; if (q < 2) { if (Math.abs(s) > Math.abs(mx)) mx = s; } else if (Math.abs(s) > Math.abs(my)) my = s; }
+  if (mx || my) e.setPosition(e.x + mx, e.y + my);
+}
 const vecinos = {}; let ms = 0, n = 0, pico = 0;
 for (let f = 0; f < 60 * FPS && !filas; f++) {
   reloj += DT * 1000;
   for (const k of nombres) for (const e of sc.getObjects(k)) e.pf.paso(); // el comportamiento mueve antes de los eventos
   const t0 = performance.now(); ENE(sc); NAV(sc); IA(sc); const t = performance.now() - t0; ms += t; n++; pico = Math.max(pico, t);
-  for (const k of nombres) for (const e of sc.getObjects(k)) { // Colision con tilemap: SeparateFromObjects (por el eje mas corto, tile a tile)
+  for (const k of nombres) for (const e of sc.getObjects(k)) {
     e.v.get("Estado").getChild("Inicializado").setNumber(1);
-    const b = e.cuerpo(); let mx = 0, my = 0;
-    for (const h of muros.getHitBoxesAround(b.min[0], b.min[1], b.max[0], b.max[1])) { const a = [b.max[0] - h.min[0], h.max[0] - b.min[0], b.max[1] - h.min[1], h.max[1] - b.min[1]], m = Math.min(...a); if (m <= 0) continue; const q = a.indexOf(m), s = q % 2 ? m : -m; if (q < 2) { if (Math.abs(s) > Math.abs(mx)) mx = s; } else if (Math.abs(s) > Math.abs(my)) my = s; }
-    if (mx || my) e.setPosition(e.x + mx, e.y + my);
+    empuja(e, muros);
   }
   LAB(sc);
 }
@@ -100,4 +104,27 @@ console.table = tabla; assert(filas, "el laboratorio no termino"); console.table
 console.log("IA completa: " + (ms / n).toFixed(3) + " ms/fotograma, pico " + pico.toFixed(1) + " ms (Node, no el motor)");
 const mal = filas.filter(f => !f.ok); assert.equal(filas.length, 15); 
 if (mal.length) { console.log("MAL: " + mal.map(f => f.sala).join(" | ")); process.exit(1); }
+
+// ---------- Combate a distancia: un robot de cada tipo contra un jugador quieto, en una sala con un muro corto y dos cajas ----------
+const W = 24, H = 20, borde = (i, j) => !i || !j || i === W - 1 || j === H - 1, res = [];
+for (const tipo of nombres.filter(k => globales.r.DatosGame.Enemigos[k].IA.Movimiento === "rango")) {
+  sc.objs = {}; for (const k of Object.keys(sc)) if (k.startsWith("ls")) delete sc[k];
+  sc.getObjects("Colisiones").push(new Muros(sc, { x: 0, y: 0, stringProperties: [{ name: "tilemap", value: JSON.stringify({ dimX: W, dimY: H, layers: [{ tiles: Array.from({ length: H }, (_, j) => Array.from({ length: W }, (_, i) => borde(i, j) || (i === 13 && j > 4 && j < 9) ? 42 : -1)) }] }) }] }));
+  for (const [x, y] of [[416, 400], [560, 200]]) { const o = sc.createObject("Contenedor"); o.setPosition(x, y); }
+  const pl = sc.createObject("Player"), e = sc.createObject(tipo), N = juego.lsNav; pl.setPosition(250, 320); e.setPosition(520, 420); juego.lsEnemigos.preparar(sc, e, tipo, false);
+  const v = e.v, a = n => v.get("IA").getChild(n), arma = e.lsArmado = { recarga: false }, r = { tipo, dispara: 0, tapado: 0, cubierto: 0, sitios: 0, dist: 0 }; let quieto = null, n = 0;
+  v.get("Estado").getChild("Inicializado").setNumber(1); a("Estado").setString("persigue");
+  for (let f = 0; f < 60 * FPS; f++) {
+    reloj += DT * 1000; arma.recarga = f % (8 * FPS) > 6 * FPS; e.pf.paso(); NAV(sc); IA(sc); empuja(e, sc.getObjects("Colisiones")[0]);
+    const h = e.cuerpo(), libre = N.recta(sc, e.getCenterXInScene(), e.getCenterYInScene(), pl.getCenterXInScene(), pl.getCenterYInScene(), 2) > 1; assert(!muroToca(h), tipo + " dentro de un muro");
+    if (a("Ataca").getAsNumber() === 1) { r.dispara += DT; if (!libre) r.tapado += DT; r.dist += Math.hypot(e.x - pl.x, e.y - pl.y); n++; }
+    if (!libre) r.cubierto += DT;
+    if (e.pf.getSpeed() < 1) { if (!quieto || Math.hypot(e.x - quieto[0], e.y - quieto[1]) > 24) { quieto = [e.x, e.y]; r.sitios++; } }
+  }
+  r.dist = Math.round(r.dist / n); for (const k of ["dispara", "tapado", "cubierto"]) r[k] = +r[k].toFixed(1); res.push(r);
+}
+function muroToca(b) { return sc.getObjects("Colisiones")[0].getHitBoxesAround(b.min[0] + 2, b.min[1] + 2, b.max[0] - 2, b.max[1] - 2).length > 0; }
+console.table(res); const de = t => res.find(r => r.tipo === t);
+for (const r of res) { const S = globales.r.DatosGame.Enemigos[r.tipo].Combate.Distancia; assert(r.dispara > 10, r.tipo + " casi no dispara"); assert(r.tapado < 1, r.tipo + " dispara con la bala tapada"); assert(r.dist > S.Minima * 0.7 && r.dist < S.Ataque, r.tipo + " fuera de su distancia"); }
+if (de("RobotGuardia") && de("RobotEscopeta")) { assert(de("RobotGuardia").cubierto > 5, "el prudente usa coberturas"); assert(de("RobotGuardia").cubierto > de("RobotEscopeta").cubierto, "el agresivo se cubre menos"); }
 console.log("LABORATORIO OK (modelo, no motor)");

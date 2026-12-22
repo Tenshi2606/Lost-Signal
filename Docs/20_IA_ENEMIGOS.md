@@ -1,5 +1,7 @@
 # 20 — IA de enemigos (P5): hallazgos, arquitectura y lo implementado
 
+> Fase 108: donde este documento diga `Basico`, `Deteccion`, `Patrulla` o `Dano` directamente bajo `Enemigos.<X>`, hoy es `Stats/Config/Combate/IA` (`Docs/22` §2). `Prueba_IA` ya no existe.
+
 Estado: **implementado en las fases 97 y 98 (22-dic-2026), ADR-038 aceptada. Sin probar en GDevelop** (tabla en `Docs/12`). §0 es lo que hay; §1–§8 son el análisis y la propuesta del 21-dic, tal como se aprobó. Etiquetas: **[H]** hecho comprobado (leído en el JSON o en el código fuente de GDevelop 5.6.289) · **[M]** medido sin motor (script sobre el JSON) · **[Hip]** hipótesis · **[NV]** no verificable sin ejecutar GDevelop.
 
 ## 0. Lo implementado
@@ -16,9 +18,10 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 
 | Quiero… | Dónde |
 |---|---|
-| Enemigo que reacciona más tarde / rastrea más / llama a otros | `Enemigos.<X>.Deteccion` `Reaccion` (s), `Busqueda` (px), `Avisa` (px, 0 = no) |
-| Torreta | `Basico.TipoMovimiento: "fijo"` (ejemplo: `SkornTorreta`) |
+| Enemigo que reacciona más tarde / rastrea más / llama a otros | `Enemigos.<X>.IA.Deteccion` `Reaccion` (s), `Busqueda` (px), `Avisa` (px, 0 = no) |
+| Torreta | `IA.Movimiento: "fijo"` |
 | Patrulla por puntos | en el mapa, `PuntoPatrulla` con `Ruta` y `Orden`; en la instancia del enemigo, `Ruta` = ese nombre. Va en bucle y usa `Patrulla.Espera/Velocidad` |
+| Robot más prudente o más agresivo | `Enemigos.<X>.IA.Tactica` (`Docs/22` §4) |
 | Patrulla al azar | `Patrulla.Radio` (0 = quieto en su puesto) |
 | Que algo haga ruido | `Explosiones.<Id>.Ruido`, o en JS `lsIA.ruido(scene, x, y, nivel)` |
 | Que un objeto estorbe a los enemigos | darle el comportamiento «Obstáculo de pathfinding» en GDevelop. `lsIA` lo reconoce solo |

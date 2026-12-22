@@ -34,7 +34,7 @@ El motor solo comprueba los extremos de cada paso. Si un paso diagonal roza una 
 ### Función interna: qué se usa y qué pasa si desaparece
 El Pathfinding solo ofrece un margen, igual para los 4 lados; con dibujos de cuerpo descentrado eso dejaba pisar cajas hasta 12 px. El usuario eligió (22-dic) dar los 4 exactos con `pf._searchContext.setObjectSize`, que es interno de GDevelop [H: igual en 5.6.289 y 5.7.290]. Se sustituye por instancia; no se toca el motor ni otros objetos.
 - **Si no existe**, `lsNav.aproxima` usa solo funciones públicas: vale contra muros y puede pisar algo una caja.
-- **Al actualizar GDevelop:** previsualizar `Prueba_IA`. El resumen de la consola dice «Margenes exactos» o «APROXIMADOS». Si dice exactos pero alguna sala falla, revisar `setObjectSize` (izquierda, arriba, derecha, abajo).
+- **Al actualizar GDevelop:** jugar con `ConfigGame.Debug.IA = 1`: si la línea `[IA]` de la consola acaba en «MARGENES APROXIMADOS», la función interna ya no existe. Si no lo dice pero los enemigos se atascan, revisar `setObjectSize` (izquierda, arriba, derecha, abajo).
 - **Límite que queda:** el motor busca cajas hasta 32 px del origen del objeto. Un cuerpo que pase de ahí podría pisarlas; `val/enemigos.py` avisa (hoy ninguno).
 
 Descartado: redibujar los fotogramas (arte por cada enemigo) y un A\* propio (duplica el motor).
@@ -58,19 +58,14 @@ Descartado: redibujar los fotogramas (arte por cada enemigo) y un A\* propio (du
 | No avanza `Atascado` s | Otra ruta; a la tercera lo da por imposible |
 | Sin cupo en el fotograma | Lo pide en el siguiente |
 
-## 5. Laboratorio (`Prueba_IA`)
-Previsualizar la escena: 15 salas (debajo de las 16 salas de combate, fase 104) se prueban solas. Resultado encima de cada sala y tabla en la consola: ruta, llegan, muro (px que lo aparta de su ruta), caja (px dentro de una caja), tirones, parado, rutas pedidas y segundos. Sala nueva = un dibujo en `SALAS` de `Herramientas/prueba_ia.py`.
+## 5. Laboratorio (sin escena desde la fase 106)
+Quince salas dibujadas en `Herramientas/val/laboratorio.py`. Mide: ruta, llegan, muro (px que lo aparta de su ruta), caja (px dentro de una caja), tirones, parado, rutas pedidas y segundos. Sala nueva = un dibujo en `SALAS`.
 `node Herramientas/val/navegacion.js` corre el mismo código sobre un modelo propio del motor (escrito a partir de su código; no es el motor).
 
-Resultado del modelo [M]: 15 de 15 a 60, 30 y 20 fps, y también con `--publica` (como si faltara la función interna). 1 ruta por enemigo, 2 si cambia el destino o se corta. El coste real se mide en GDevelop [NV].
+Resultado del modelo [M]: 15 de 15 a 60, 30 y 20 fps; con `--publica` (como si faltara la función interna) 14 de 15: en la 8 un enemigo pisa 6 px de una caja. 1 ruta por enemigo, 2 si cambia el destino o se corta. El coste real se mide en GDevelop [NV].
 
 ## 6. Eventos (fase 100)
 `Sis_Enemigos` pasa de grupos anidados a 11 planos `Sis_Enemigos_<Qué hace>`, **en el mismo orden de ejecución** (el guion lo comprueba): DanoRecibido, Aparecer, AtaqueMelee, Animacion, Muerte, Navegacion, IA, AtaqueDistancia, Colisiones, Preparar, Balas (de cualquiera, fase 103); AtaqueArma va tras AtaqueDistancia. Fuera: el evento `Mapa.Temp.UltimaPosX/Y` y el temporizador `ActualizarPath` (nadie los leía). La fase 105 hizo lo mismo con `Sis_Jugador`, `Sis_Jugador_Mapa` y `Sis_Armas`.
 
-## 7. Robots armados (fase 103, ADR-040)
-Un enemigo con arma es solo datos, con cualquier objeto del grupo `Enemys`:
-- `Basico.TipoAtaque: "arma"`; `Dano` multiplica el del arma y `CadenciaAtaque` es la pausa entre ráfagas. El cargador, la recarga, la dispersión y el sonido son los del arma.
-- `Equipo {<hueco del jugador>: ItemId}`: `Arma1` es el arma; las piezas dan vida, velocidad y armadura igual que al jugador.
-- `Arma {Rafaga, Punteria (grados de error), Velocidad (x bala), Giro (suavidad al apuntar), Soltar (0-1)}`.
-- Variable `Arma` en la instancia: cambia el arma de ese enemigo.
-- Falta: cubrirse, sprite propio, ver el equipo puesto en el dibujo, sonido de recarga.
+## 7. Robots armados
+Ver `Docs/22`.

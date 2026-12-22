@@ -593,6 +593,28 @@ Nada de esto se ha visto aún en el motor.
 | 8 | Menú principal: Jugar, Opciones, Extras, Salir | Igual que antes |
 
 
+## Fases 106 a 110: robots, balas, efectos y cobertura (pendientes)
+`ConfigGame.Debug.IA = 1` y consola abierta. Las tablas de abajo que hablan de `Prueba_IA`, tiradores o torretas ya no se pueden seguir: esa escena y esos enemigos no existen.
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Abrir el proyecto y previsualizar Santuario, Gasolinera y Mina. | Sin errores en consola; la línea `[IA]` no dice «MARGENES APROXIMADOS». |
+| 2 | Andar, correr y rodar en el Santuario y en un mapa. | Polvo por detrás; al parar se apaga. |
+| 3 | Disparar a un Skorn quieto de lejos, a bocajarro y en movimiento, con cada arma. | Cada bala que le cruza el cuerpo le da una vez; partícula y sonido de golpe. |
+| 4 | Disparar a un muro, a una caja y pegado a una pared con el arma metida en ella. | La bala muere en la superficie con una chispa gris; nunca sale por el otro lado. |
+| 5 | Arma con penetración contra dos enemigos en fila. | Hiere a los dos, una vez a cada uno. |
+| 6 | Gasolinera: Guardia en (512, 192) y (1312, 448). | Pistola en la mano, sin nombre encima, solo barra. Dispara con pausas. |
+| 7 | Ponerse detrás de una caja a la vista de un robot. | No dispara contra la caja: se mueve hasta tener tiro. |
+| 8 | Dispararle o esperar a que recargue. | El Guardia busca muro o caja casi siempre, el Asalto a veces, el de escopeta casi nunca. Vuelve a salir. |
+| 9 | Mina: Asalto en (1792, 480). | Al vaciar el rifle saca la pistola; después vuelve al rifle. Se oye el cambio y la recarga, más bajo de lejos. |
+| 10 | Rodear a un robot a cubierto. | Al tenerte a tiro deja de esperar y dispara. |
+| 11 | Matar robots y abrir el cuerpo («Restos», sin nombre). | A veces arma descargada o pieza gastada, casi siempre munición de su calibre. |
+| 12 | Granada junto a varios enemigos. | Visual, sonido y temblor como antes; un solo golpe de sonido. |
+| 13 | Matar un jefe. | Más partículas y temblor. |
+| 14 | Gasolinera y Mina: buscar las chispas de ambiente en las paredes. | Chispas sueltas cada pocos segundos; si alguna queda mal, cambiar X, Y en `Mapas.<Id>.Ambiente`. |
+| 15 | Bajar el volumen de efectos en Opciones. | Todos los sonidos de arriba bajan. |
+| 16 | Una expedición entera en cada mapa. | Los encuentros se sienten justos; mirar FPS y ms de `[IA]`. |
+
 ## Fases 97 y 98: IA de enemigos
 Abrir la escena `Prueba_IA`, poner `ConfigGame.Debug.IA = 1` y `Debug.ConosEnemigos = 1`, y previsualizar. Amarillo = guardia, naranja = alerta, rojo = te persigue, azul = busca o vuelve; las líneas son las rutas.
 | # | Prueba | Esperado |

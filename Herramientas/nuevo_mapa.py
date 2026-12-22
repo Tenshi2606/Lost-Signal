@@ -55,7 +55,7 @@ def tm(n, g):
     return i
 jx, jy = M.JUGADOR[0] * T, M.JUGADOR[1] * T
 ins = [tm("Suelos", M.suelo), tm("Decoraciones", M.deco), tm("Colisiones", M.col), tm("Traspasables", [[-1] * M.W for _ in range(M.H)])]
-ins += [nueva("Player", jx, jy), nueva("Arma", jx, jy), nueva("Polvo_Caminar", jx + 5, jy + 44)]
+ins += [nueva("Player", jx, jy), nueva("Arma", jx, jy)]
 for k, (t, c, r) in enumerate(M.CAJAS):
     ins.append(nueva("Contenedor", c * T + 4, r * T + 4, [ivar("Tipo", t), ivar("Id", "%s_Caja%d" % (M.ID, k + 1))]))
 for n, c, r, m, *extra in M.GUARDIAS:

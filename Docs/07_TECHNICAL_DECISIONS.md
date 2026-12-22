@@ -270,7 +270,7 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 ## ADR-039 — Navegación por tamaño real en `lsNav` (aceptada en lo aditivo, 22-dic-2026)
 - **Contexto:** el Pathfinding prueba la caja del fotograma, no el cuerpo: tras la fase 97 varios enemigos no pasaban por huecos de un tile (causas en `Docs/21` §2).
 - **Decisión:** `lsNav` (obstáculos, rutas, movimiento, separación) aparte de `lsIA` v2 (percepción y comportamiento). La huella se calcula sola de la máscara × escala y se aplica a cada instancia: rejilla con `setGridOffset` y los 4 márgenes exactos con la función interna `_searchContext.setObjectSize` (**elegido por el usuario**, 22-dic); si no existe, vuelve solo a `setExtraBorder`. Sin configuración global ni por enemigo.
-- **Coste asumido:** revisar `Prueba_IA` al actualizar GDevelop (`Docs/21` §3).
+- **Coste asumido:** al actualizar GDevelop, mirar la consola con `Debug.IA` (desde la fase 106 ya no hay `Prueba_IA`) (`Docs/21` §3).
 - **Descartado:** encoger obstáculos, quitar colisiones, A\* propio.
 - **Estado:** implementada (fases 99-101). El usuario confirmó en GDevelop que los enemigos pasan por huecos pequeños (22-dic).
 
@@ -278,5 +278,27 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 - **Contexto:** sostener y disparar un arma eran eventos atados a `Player`; un enemigo con arma habría obligado a copiarlos. El usuario pidió una base común, sin duplicar.
 - **Decisión:** `lsArmas` (Sis_Armas) sostiene, apunta, balancea, da retroceso y dispara para cualquier objeto. El jugador solo le pasa su ratón y su cargador; `Sis_Enemigos_AtaqueArma` le pasa el objetivo de `lsIA` y el arma de `Enemigos.<X>.Equipo`. Mismos datos (`Armas`, `Proyectiles`, `Feedback`) y mismo objeto `Bala` (`Bala.Enemigo` = nombre de quien dispara, "" = jugador). `lsRobot` v8 calcula piezas, armadura y barra de cualquier equipo.
 - **Descartado:** un objeto de bala propio para enemigos (dos sistemas de impacto) y mover el jugador a la IA (no comparten entrada).
-- **Sin migrar:** `SkornTirador` y `SkornTorreta` siguen con `ProyectilEnemigo`: funcionan y no usan armas del jugador.
+- **Después (fase 106):** el usuario pidió quitar `SkornTirador` y `SkornTorreta`; con ellos se fue `ProyectilEnemigo`.
 - **Estado:** implementada (fase 103). Sin probar en GDevelop.
+
+## ADR-041 — Datos de enemigos por categorías (pedida por el usuario, 22-dic-2026)
+- **Contexto:** `Basico` mezclaba 17 campos y cada fase añadía ramas sueltas (`Dano`, `Efectos`, `Arma`…).
+- **Decisión:** `Enemigos.<X>` = `Config, Stats, Equipo, Combate, IA, Loot, VFX` (`Docs/22` §2). `Equipo` usa los huecos del jugador. El botín sale de `Loot` y de lo que lleva puesto; su munición solo existe como botín.
+- **Migración:** un solo guion convierte datos y lectores; sin capa de compatibilidad (los datos de enemigos no se guardan). `val/enemigos.py` rechaza la forma vieja.
+- **Estado:** implementada (fase 108). Sin probar en GDevelop.
+
+## ADR-042 — El choque de las balas se mira por tramo (aceptada en lo aditivo, 22-dic-2026)
+- **Contexto:** `CollisionNP` una vez por fotograma dejaba que balas rápidas se saltaran cuerpos y esquinas, y las balas perforantes herían varias veces al mismo.
+- **Decisión:** se conservan `Bala`, `AdvancedProjectile` y `lsArmas.disparar`; `lsArmas.balas` recorre el tramo entre dos posiciones contra los sólidos del Pathfinding (`lsNav.recta`) y las máscaras. Sustituye a los eventos de choque.
+- **Descartado:** subpasos o bajar la velocidad (no arreglan los FPS bajos); otro objeto de bala.
+- **Estado:** implementada (fase 107). Sin probar en GDevelop.
+
+## ADR-043 — Efectos y sonido con una sola puerta: `lsFx` y `lsSonido` v2 (pedida por el usuario, 22-dic-2026)
+- **Contexto:** cuatro caminos distintos para crear efectos y solo el disparo del enemigo miraba la distancia.
+- **Decisión:** `DatosGame.VFX` + `lsFx` para jugador, enemigos, jefes, armas, explosiones y ambiente, con tope y distancia; `lsSonido` con posición y sin repetición. Un efecto lleva su sonido y su temblor.
+- **Estado:** implementada (fase 109). Sin probar en GDevelop.
+
+## ADR-044 — Combate a distancia dentro de `persigue` (22-dic-2026)
+- **Decisión:** sin estados nuevos en `IA.Estado` (los leen otros sistemas): `lsIA.tirador` lleva fases internas y prueba puntos de la rejilla de `lsNav`; `IA.Tactica` da el carácter. Una búsqueda por fotograma entre todos.
+- **Descartado:** marcadores de cobertura a mano (trabajo por mapa) y mallas de cobertura precalculadas.
+- **Estado:** implementada (fase 110). Sin probar en GDevelop.

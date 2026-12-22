@@ -36,7 +36,7 @@ Revisión del combate tras J0-J2 (`Docs/18`). No se reconstruye nada que funcion
   - `TipoDano` (color del número).
   - `Muros` (1 = un muro tapa).
   - `Jugador` (multiplicador del daño al jugador; 0 = no le daña).
-  - `Temblor`, `Sonido` y `Visual {Objeto, Animacion, Escala, Duracion}`.
+  - `VFX` (fase 109; antes `Temblor`, `Sonido` y `Visual`).
 - Objeto: `Items.<Id>` de Tipo `arrojadizo`, con `Explosion` y `Lanzar {Alcance, Velocidad, Mecha, Objeto, Animacion, Giro}`.
 
 **Ciclo de vida.**

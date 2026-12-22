@@ -44,6 +44,7 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
     pide = dict(CAMPOS)
     if K.get("Tipo") == "arma": pide.update({"Combate.Arma": ["Rafaga", "Cadencia", "Recarga", "Dispersion", "VelocidadBala", "Giro"], "Loot": ["Arma", "Piezas"], "Loot.Municion": ["Chance", "Min", "Max"]})
     else: pide["Combate.Golpe"] = ["Preparacion", "Duracion"]
+    if mov == "rango": pide["IA.Tactica"] = ["Agresividad", "BuscaCobertura", "Exposicion", "Recuperacion"]
     for sec, campos in pide.items():
         d = E
         for x in sec.split("."): d = (d or {}).get(x) or {}
