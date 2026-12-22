@@ -73,9 +73,12 @@ for k in ("Ancho", "Alto", "Separacion", "Opacidad"):
 for k in ("Fondo", "Borde", "FondoFila", "BordeFila"):
     if len(str(UIc.get("Lista", {}).get(k, "")).split(";")) != 3: err(f"Config.UI.Lista.{k}: debe ser 'r;g;b'")
 for k, pn in (UIc.get("Paneles") or {}).items():
-    if not re.fullmatch(r"ls[A-Z]\w+", str(pn.get("Lib", ""))) or not pn.get("Filas"): err(f"Config.UI.Paneles.{k}: Lib (lsXxx) y Filas obligatorios")
-    a_, _, b_ = str(pn.get("Vacio", "")).partition(".")
-    if not D.get("Textos", {}).get(a_, {}).get(b_): err(f"Config.UI.Paneles.{k}: Vacio '{pn.get('Vacio')}' no esta en DatosGame.Textos")
+    ps_ = pn.get("Pestanas") or [pn]
+    for x in ps_:
+        if not re.fullmatch(r"ls[A-Z]\w+", str(x.get("Lib", ""))) or not x.get("Filas"): err(f"Config.UI.Paneles.{k}: Lib (lsXxx) y Filas obligatorios")
+    for c_, v_ in [("Vacio", pn.get("Vacio")), ("Ayuda", pn.get("Ayuda"))] + [("Pestanas.Texto", x.get("Texto")) for x in ps_ if x is not pn]:
+        a_, _, b_ = str(v_).partition(".")
+        if not D.get("Textos", {}).get(a_, {}).get(b_): err(f"Config.UI.Paneles.{k}: {c_} '{v_}' no esta en DatosGame.Textos")
 CBT = D.get("Config", {}).get("Combate", {})
 for k in ("TiempoSalida", "DistMax", "CosteCorrer", "CosteCorrerFuera"):
     if not isinstance(CBT.get(k), (int, float)) or CBT[k] < 0: err(f"Config.Combate.{k}: falta o es negativo")
@@ -722,13 +725,16 @@ for _k, _d in _OP["Lista"].items():
     for _x in _d["Var"].split("."): _v = _v.get(_x) if isinstance(_v, dict) else None
     if _v is None: err(f"{q}: ConfigGame.{_d['Var']} no existe")
     if _d["Cat"] not in _OP["Categorias"]: err(f"{q}: Cat '{_d['Cat']}' no esta en Categorias")
-    if _d["Tipo"] not in ("barra", "interruptor", "idioma", "tecla"): err(f"{q}: Tipo '{_d['Tipo']}' no existe")
+    if _d["Tipo"] not in ("barra", "interruptor", "idioma", "tecla", "lista"): err(f"{q}: Tipo '{_d['Tipo']}' no existe")
     if _d["Tipo"] == "barra" and not (_d["Min"] < _d["Max"] and _d["Paso"] > 0): err(f"{q}: Min, Max y Paso no valen")
     if _d.get("Aplica") and f"      {_d['Aplica']}: function" not in _jo: err(f"{q}: Aplica '{_d['Aplica']}' no esta en APLICA de lsOpciones")
+    for _x in _d.get("Valores", []): _x in D["Textos"]["Listas"].get(_k, {}) or err(f"{q}: falta Textos.Listas.{_k}.{_x}")
     if _d.get("Etiqueta") and _d["Etiqueta"] not in _CG["Input"]: err(f"{q}: ConfigGame.Input.{_d['Etiqueta']} no existe")
 _tk = [(_CG["Input"][k.split(".")[1]], k) for k in (d["Var"] for d in _OP["Lista"].values() if d["Tipo"] == "tecla")]
 for _x, _k in _tk:
     if sum(1 for a in _tk if a[0] == _x) > 1: err(f"Config.Opciones: la tecla '{_x}' esta en dos acciones ({_k})")
+for _x in _OP["Lista"]["PunteroColor"]["Valores"]:
+    if _x not in D["Config"]["Puntero"]["Colores"]: err(f"Config.Puntero.Colores.{_x}: falta (Opciones PunteroColor)")
 for _r in ("Menu", "Opciones", "OpcionesAyuda", "Botones"):
     for _k in _TEN.get(_r) or {}:
         if _k not in D["Textos"].get(_r, {}): err(f"Traducciones.en.Textos.{_r}.{_k}: no existe en la base")
