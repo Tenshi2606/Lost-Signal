@@ -7,6 +7,7 @@ Uso:  python nuevo_mapa.py proyecto.json salida.json generador.py [EscenaBase]
 - ENLACES: crea Portales en otras escenas hacia este mapa.
 El generador define: ID, ESCENA, NOMBRE, W, H, T, suelo, col, deco (listas de filas de tiles), TILE_HIT_COL, JUGADOR,
 PORTALES, EXTRACCION, CAJAS, GUARDIAS, ZONAS, SPAWNERS, JEFES, ENLACES y comprobar() (todo alcanzable).
+Opcional: APARICIONES [(tile x, tile y, angulo)] = entradas al azar desde el selector (PuntoAparicion; el angulo es hacia donde entra).
 Opcional: PATRULLAS [(Ruta, Orden, tile x, tile y)]; un guardia la sigue si su tupla (Tipo, x, y, mirada, Ruta, Arma) trae esa Ruta; Arma = ItemId de otra arma para un enemigo equipado ("" = la suya).
 Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nada quede en una pared y que los portales casen)."""
 import sys, os, copy, importlib.util
@@ -63,6 +64,8 @@ for n, c, r, m, *extra in M.GUARDIAS:
     ins.append(nueva(n, c * T + 16, r * T + 16, [V("Colocacion", {"Arma": "", "Id": "", "Mirada": m, "Ruta": "", **dict(zip(("Ruta", "Arma"), extra))})], b=plantilla("Enemigo")))
 for rt, orden, c, r in getattr(M, "PATRULLAS", []):
     ins.append(nueva("PuntoPatrulla", c * T + 16, r * T + 16, [ivar("Ruta", rt), ivar("Orden", orden)], b=plantilla("EnemySpawner")))
+for c, r, ang in getattr(M, "APARICIONES", []):
+    ins.append(nueva("PuntoAparicion", c * T + 16, r * T + 16, [], b=plantilla("PuntoAparicion"), angle=ang))
 for n, t, c, r in M.EXTRACCION:
     ins.append(nueva("PuntoExtraccion", c * T, r * T, [ivar("Nombre", n), ivar("Tiempo", t)]))
 for pid, dest, lleg, nom, c, r in M.PORTALES:

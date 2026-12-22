@@ -4,9 +4,10 @@ Ids de enemigos/cajas unicos, cada DatosGame.Mapas.<Id>.Escena existe,
 vendedores con Id en DatosGame.Vendedores (Santuario: python3 -I val/mapa.py proyecto.json Santuario),
 IDs de spawner unicos, cada spawner tiene su zona, cajas con Tipo valido, puntos de extraccion con Tiempo >= 0.
 patrullas: cada Ruta de un enemigo tiene PuntoPatrulla y al reves, con Orden sin repetir.
+puntos de aparicion: libres, con sitio para entrar andando (3 tiles hacia su flecha), unidos por suelo al resto; AVISO si hay enemigos cerca o el mapa tiene menos de 2.
 AVISO (no error) si un enemigo no puede llegar al jugador: misma rejilla y huella que usa el Pathfinding (lsNav), con muros y cajas como obstaculos.
 Uso: python3 -I val/mapa.py proyecto.json [Escena]"""
-import json, os, struct, sys
+import json, math, os, struct, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from gd import huella
 p = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -78,6 +79,24 @@ for m in escenas:
         w = i["width"] if i.get("customSize") else 32; h = i["height"] if i.get("customSize") else 32
         r = libre(i["x"] + w / 2, i["y"] + h / 2)
         if r: mal(i["name"], (round(i["x"]), round(i["y"])), r)
+    pj = next((i for i in m["instances"] if i["name"] == "Player"), None); aps = [i for i in m["instances"] if i["name"] == "PuntoAparicion"]
+    cajas = [(i["x"] - 4, i["y"] - 4, i["x"] + 36, i["y"] + 36) for i in m["instances"] if i["name"] == "Contenedor"]
+    ocupado = lambda x, y: libre(x, y) or next(("encima de una caja" for a, b, c, d in cajas if a <= x <= c and b <= y <= d), "")
+    if aps and pj:
+        t0 = (int(pj["x"] // ts), int(pj["y"] // ts)); vis, pila = {t0}, [t0]
+        while pila:
+            c, r = pila.pop()
+            for k in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)):
+                if k not in vis and not libre(k[0] * ts + ts / 2, k[1] * ts + ts / 2): vis.add(k); pila.append(k)
+        peligro = [(i["x"], i["y"]) for i in m["instances"] if i["name"] in D["Enemigos"]]
+        for i in aps:
+            q = (round(i["x"]), round(i["y"])); a = math.radians(i["angle"])
+            if (int(i["x"] // ts), int(i["y"] // ts)) not in vis: mal("PuntoAparicion", q, "aislado del resto del mapa")
+            r = next((r for d in range(0, 97, 16) for s in (-10, 10) for r in [ocupado(i["x"] + math.cos(a) * d - math.sin(a) * s, i["y"] + math.sin(a) * d + math.cos(a) * s)] if r), "")
+            if r: mal("PuntoAparicion", q, "sin sitio para entrar hacia su flecha:", r)
+            if peligro and min(math.hypot(x - i["x"], y - i["y"]) for x, y in peligro) < 200: print("  AVISO PuntoAparicion", q, "con un enemigo a menos de 200 px")
+        cuenta["PuntoAparicion"] = len(aps)
+    if len(aps) < 2 and m["name"] != "Santuario": print("  AVISO", m["name"], "con", len(aps), "PuntoAparicion: siempre se entra por el mismo sitio")
     zonas = {var(i, "IDZona") for i in m["instances"] if i["name"] == "ZonaTrigger"}
     ids = [var(i, "IDSpawner") for i in m["instances"] if i["name"] == "EnemySpawner"]
     for x in {x for x in ids if ids.count(x) > 1}: mal("IDSpawner repetido:", x)

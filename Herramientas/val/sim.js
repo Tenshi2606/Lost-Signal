@@ -654,6 +654,9 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   // soltar la pistola del jugador en el hueco del robot la guarda alli (intercambio a mano)
   const P=(x,y,d)=>{ mouse(map,x,y,d); run(UI,map); }; P(60,90,true); P(800,90,true); P(800,90,false); assert.equal(cj().Equipo.Arma1.ItemId,'Arma_Pistola','se puede dejar algo en su hueco'); assert(!E().Equipo.Arma1.ItemId);
   cierra(); c2.deleteFromScene(); G('Expedicion').fromJSObject(X0); map.lsAviso=null; }
+// Entrada desde el selector (fase 114): punto al azar en el primer mapa de una expedicion nueva; sin puntos, donde esta el Player
+{ const X0=G('Expedicion').toJSObject(), P0=G('Perfil').toJSObject(), mr=Math.random, entra=(r,puntos)=>{ G('Expedicion').getChild('Estado').setString('Terminada'); const sc=mkMapa('Mapa_Mina'); puntos.forEach(([x,y,a])=>{ const o=sc.createObject('PuntoAparicion'); o.setPosition(x,y); o.ang=a; }); Math.random=()=>r; frame(sc,LIB,EXP); Math.random=mr; const p=sc.getObjects('Player')[0]; return [p.x,p.y,sc.lsEntrada.angulo]; };
+  const l=[[100,200,90],[700,800,180]]; assert.deepEqual([entra(0,l),entra(0.99,l),entra(0,[])],[[100,200,90],[700,800,180],[500,400,null]]); G('Expedicion').fromJSObject(X0); G('Perfil').fromJSObject(P0); run(codeHas('[MAPA-INICIO]'),map); }
 // ---------- Bloque A (fase 70, ADR-037): busqueda objeto a objeto en un panel de saqueo que no pausa el mundo ----------
 { const LI=map.getGame().lsInv, pl=map.getObjects('Player')[0], pv=pl.getVariables(), est=map.svars.get('EstadosGame'), Cc=G('DatosGame').getChild('Config'), C=Cc.getChild('Inventario').getChild('Celda').getAsNumber();
   const BQ=G('DatosGame').getChild('Contenedores').getChild('Caja').getChild('Busqueda'), bq0=BQ.getAsNumber(); BQ.setNumber(0); const mochV=G('Expedicion').getChild('Mochila'), mochila0=mochV.toJSObject(), plPos=[pl.x,pl.y]; mochV.fromJSObject([]);
@@ -828,7 +831,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
 // ---------- Portales: ir a la Mina y volver sin perder la expedicion ni el estado del mapa ----------
 { const pl=map.getObjects('Player')[0]; const moch0=JSON.stringify(E().Mochila); const runId=E().Id;
   const cajaId=Object.keys(E().Mapas.Gasolinera.Cajas)[0], cajaAntes=JSON.stringify(E().Mapas.Gasolinera.Cajas[cajaId]);
-  const LMs=map.getGame().lsMapa; assert.equal(LMs.version,5);
+  const LMs=map.getGame().lsMapa; assert.equal(LMs.version,6);
   const sk=map.createObject('Skorn'); sk.setPosition(800,800); LMs.seguir(map,sk,'Skorn_800_800');
   sk.getVariables().get('Estado').getChild('Muriendo').setNumber(1); frame(map,EXP); assert.equal(E().Mapas.Gasolinera.Muertos.Skorn_800_800,1,'muerte registrada');
   const sk3=map.createObject('Skorn'); sk3.setPosition(850,850); LMs.seguir(map,sk3,'Skorn_850_850'); sk3.deleteFromScene(); frame(map,EXP); assert.equal(E().Mapas.Gasolinera.Muertos.Skorn_850_850,1,'desaparecer = muerto (borrado sin pasar por Muriendo)');
@@ -844,10 +847,10 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   assert.equal(E().Transito,1); assert.equal(G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').getAsString(),'Mapa_Mina'); assert(map.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').getAsNumber()>=1);
   frame(map,EXP,CONT,UI); assert.equal(E().Estado,'EnCurso','el portal no es abandono'); assert.equal(E().Mapas.Gasolinera.Suelo.find(s=>s.ItemId==='Chatarra').Cantidad,4,'suelo guardado'); assert.equal(E().Mapas.Gasolinera.Zonas['7'],1);
   // escena Mina
-  const mina=mkMapa('Mapa_Mina'); const pm=mina.createObject('Portal'); pm.setPosition(64,384); ['Id','Destino','Llegada'].forEach((k,i)=>pm.getVariables().get(k).setString(['Mina_Entrada','Gasolinera','Gasolinera_Mina'][i])); pm.getVariables().get('SalidaX').setNumber(40);
+  const mina=mkMapa('Mapa_Mina'); const pm=mina.createObject('Portal'); pm.setPosition(64,384); ['Id','Destino','Llegada'].forEach((k,i)=>pm.getVariables().get(k).setString(['Mina_Entrada','Gasolinera','Gasolinera_Mina'][i])); pm.getVariables().get('SalidaX').setNumber(40); const paM=mina.createObject('PuntoAparicion'); paM.setPosition(9,9);
   frame(mina,LIB,EXP,CONT,UI);
   assert.deepEqual([E().Estado,E().Id,E().MapaActual,E().Transito],['EnCurso',runId,'Mina',0],'misma expedicion en la Mina'); assert.equal(JSON.stringify(E().Mochila),moch0,'mochila intacta');
-  const plm=mina.getObjects('Player')[0]; assert.deepEqual([plm.x,plm.y],[104,384],'aparece junto al portal de llegada');
+  const plm=mina.getObjects('Player')[0]; assert.deepEqual([plm.x,plm.y],[104,384],'aparece junto al portal de llegada'); assert(paM.hidden&&!mina.lsEntrada,'entre mapas no hay punto al azar'); 
   const cm=mina.createObject('Contenedor'); cm.getVariables().get('Id').setString('Mina_Caja1'); cm.setPosition(plm.x+5,plm.y); frame(mina,EXP,CONT,UI); inp('Interactuar',1); frame(mina,EXP,CONT,UI);
   frame(mina,EXP,CONT,UI); assert(E().Mapas.Mina.Cajas.Mina_Caja1,'caja de la mina en su mapa'); mina.lsBusqueda=null; inp('Atras',1); frame(mina,UI); frame(mina,UI); cm.deleteFromScene();
   pm.setPosition(plm.x,plm.y); frame(mina,EXP,CONT,UI); inp('Interactuar',1); frame(mina,EXP,CONT,UI); assert.equal(G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').getAsString(),'Mapa_Gasolinera');

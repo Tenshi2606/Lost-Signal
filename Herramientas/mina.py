@@ -44,6 +44,7 @@ GUARDIAS = [("Skorn", 26, 10, 180), ("RobotGuardia", 37, 6, 180), ("SkornAcechad
             ("SkornBruto", 31, 26, 90), ("Skorn", 25, 34, 0), ("RobotEscopeta", 39, 34, 180),
             ("Vastago", 47, 34, 180), ("SkornBruto", 56, 30, 180)]
 ZONAS = [(1, 3, 2, 24, 19, 19), (2, 3, 43, 24, 20, 19)]                     # IDZona, Cantidad, tile x,y,ancho,alto
+APARICIONES = [(3, 3, 90), (16, 4, 180), (3, 19, 0), (28, 41, 0)]  # (tile x, tile y, angulo hacia donde entra el jugador)
 SPAWNERS = [("Tuneles_A", 1, "", 4, 41), ("Tuneles_B", 1, "Skorn", 19, 24), ("Tuneles_C", 1, "SkornAcechador", 10, 41),
             ("Ascensor_A", 2, "", 61, 24), ("Ascensor_B", 2, "RobotAsalto", 44, 41), ("Ascensor_C", 2, "Vastago", 61, 42)]
 JEFES = [("VastagoAlfa", 0.5, 31, 32)]                                  # Jefe (DatosGame.Jefes), probabilidad, tile
@@ -63,7 +64,7 @@ def alcanzable():
 def comprobar():
     ok = alcanzable()
     pts = [("jugador", JUGADOR)] + [(j[0], (j[2], j[3])) for j in JEFES] + [(p[0], (p[4], p[5])) for p in PORTALES] + [(e[0], (e[2], e[3])) for e in EXTRACCION]
-    pts += [("caja", (c, r)) for _, c, r in CAJAS] + [(g[0], (g[1], g[2])) for g in GUARDIAS] + [(s[0], (s[3], s[4])) for s in SPAWNERS]
+    pts += [("aparicion", (c, r)) for c, r, _ in APARICIONES] + [("caja", (c, r)) for _, c, r in CAJAS] + [(g[0], (g[1], g[2])) for g in GUARDIAS] + [(s[0], (s[3], s[4])) for s in SPAWNERS]
     malos = [(n, p) for n, p in pts if p not in ok]
     assert not malos, malos
     return len(ok)

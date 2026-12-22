@@ -1343,6 +1343,14 @@
         "name": "assets/PuntoPatrulla.png",
         "smoothed": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/PuntoAparicion.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/PuntoAparicion.png",
+        "smoothed": false,
+        "userAdded": true
       }
     ]
   },
@@ -16923,6 +16931,48 @@
           ]
         }
       ]
+    },
+    {
+      "adaptCollisionMaskAutomatically": false,
+      "assetStoreId": "",
+      "name": "PuntoAparicion",
+      "persistentUuid": "3d366375-8d3a-460f-8828-232a7aef3cbc",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [],
+      "effects": [],
+      "behaviors": [],
+      "animations": [
+        {
+          "name": "",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/PuntoAparicion.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 16
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "objectsFolderStructure": {
@@ -17087,6 +17137,9 @@
                   },
                   {
                     "objectName": "Portal"
+                  },
+                  {
+                    "objectName": "PuntoAparicion"
                   }
                 ]
               },
@@ -57727,6 +57780,70 @@
               "persistentUuid": "5fdb9c40-e4e0-48b8-9596-9da1604622a3"
             }
           ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "PuntoAparicion",
+          "persistentUuid": "3cb26220-fe2b-42de-abdb-0ca73a0acb9a",
+          "width": 32,
+          "x": 112,
+          "y": 144,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 270,
+          "customSize": false,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "PuntoAparicion",
+          "persistentUuid": "4fa8236b-0fc4-462a-817b-535175cc1ecd",
+          "width": 32,
+          "x": 112,
+          "y": 528,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 270,
+          "customSize": false,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "PuntoAparicion",
+          "persistentUuid": "fc374943-5302-4850-954e-862a4dd49cb7",
+          "width": 32,
+          "x": 592,
+          "y": 848,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 180,
+          "customSize": false,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "PuntoAparicion",
+          "persistentUuid": "06005e9f-b87d-4136-bb23-24f280afe0bd",
+          "width": 32,
+          "x": 816,
+          "y": 848,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
         }
       ],
       "objects": [
@@ -59715,6 +59832,74 @@
               "value": "Vastago"
             }
           ]
+        },
+        {
+          "angle": 90,
+          "customSize": false,
+          "depth": 1,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "PuntoAparicion",
+          "persistentUuid": "edb4397a-a4bf-406a-9b49-7fedefffc3e3",
+          "width": 32,
+          "x": 112,
+          "y": 112,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 180,
+          "customSize": false,
+          "depth": 1,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "PuntoAparicion",
+          "persistentUuid": "6244dfae-eac3-42de-bd58-2d86c358b362",
+          "width": 32,
+          "x": 528,
+          "y": 144,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "depth": 1,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "PuntoAparicion",
+          "persistentUuid": "0f2b523b-ddd1-4ec2-912f-de785beb20a4",
+          "width": 32,
+          "x": 112,
+          "y": 624,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "depth": 1,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "PuntoAparicion",
+          "persistentUuid": "0f4307f8-12ad-417b-9c07-f609c25955a3",
+          "width": 32,
+          "x": 912,
+          "y": 1328,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
         }
       ],
       "objects": [
@@ -75568,6 +75753,7 @@
                 "// - Cajas: Sis_Contenedores guarda su contenido aqui directamente (no en la instancia).",
                 "// - Enemigos colocados en el editor: Id = variable de instancia Colocacion.Id o <Objeto>_<x>_<y>. Si murio, no vuelve a aparecer.",
                 "// - Zonas de spawn disparadas no se repiten. Objetos del suelo se guardan al salir por un Portal y se recrean al volver.",
+                "// - Entrada desde el selector (fase 114): en el primer mapa de una expedicion nueva, un PuntoAparicion al azar (su angulo = hacia donde entra). Queda en runtimeScene.lsEntrada {x, y, angulo} para la cinematica de entrada.",
                 "// - Llegada por Portal: el jugador aparece junto al Portal con Id = Expedicion.Llegada.",
                 "// Enemigos de zona (spawn): Id \"Zona<IDZona>_<n>\" (zona.js); si siguen vivos al salir se guardan en Vivos con su Tipo y se recrean al volver (posicion y vida; la IA vuelve a empezar en guardia).",
                 "(function (runtimeScene) {",
@@ -75576,9 +75762,9 @@
                 "  const E = g.get(\"Expedicion\");",
                 "  if (!runtimeScene.lsExpedicion || E.getChild(\"Estado\").getAsString() !== \"EnCurso\") return;",
                 "  const nombresEnemigos = function () { return Object.keys(g.get(\"DatosGame\").getChild(\"Enemigos\").toJSObject() || {}); };",
-                "  if (!game.lsMapa || game.lsMapa.version !== 5) {",
+                "  if (!game.lsMapa || game.lsMapa.version !== 6) {",
                 "    game.lsMapa = {",
-                "      version: 5,",
+                "      version: 6,",
                 "      // Instrumentacion temporal: ConfigGame.Debug.Mapa = 1 -> \"[Persist] <mapa> ...\" en consola",
                 "      log: function () { if (g.get(\"ConfigGame\").getChild(\"Debug\").getChild(\"Mapa\").getAsNumber() === 1) console.log.apply(console, [\"[Persist] \" + g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()].concat([].slice.call(arguments))); },",
                 "      estado: function () { return g.get(\"Expedicion\").getChild(\"Mapas\").getChild(g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()); },",
@@ -75596,6 +75782,12 @@
                 "        return o;",
                 "      },",
                 "      idDe: function (o) { const id = o.getVariables().get(\"Colocacion\").getChild(\"Id\").getAsString(); return id || o.getName() + \"_\" + Math.round(o.getX()) + \"_\" + Math.round(o.getY()); },",
+                "      // Coloca al jugador en un PuntoAparicion al azar; sin puntos se queda donde esta el Player en el editor",
+                "      aparecer: function (scene, player) {",
+                "        const l = scene.getObjects(\"PuntoAparicion\"), q = l.length ? l[Math.floor(Math.random() * l.length)] : null;",
+                "        if (q) player.setPosition(q.getX(), q.getY());",
+                "        return (scene.lsEntrada = { x: player.getX(), y: player.getY(), angulo: q ? q.getAngle() : null });",
+                "      },",
                 "      // Sigue a un enemigo con Id estable: si desaparece de la escena (muerto por cualquier via) queda en Muertos;",
                 "      // si el mapa ya se visito y salio vivo (Vivos) vuelve a su sitio y con su vida. Colocados y jefes.",
                 "      seguir: function (scene, o, id) {",
@@ -75655,6 +75847,8 @@
                 "    runtimeScene.lsVisitaPrevia = M.getChild(\"Visitado\").getAsNumber() === 1;",
                 "    M.getChild(\"Visitado\").setNumber(1);",
                 "    const llegada = E.getChild(\"Llegada\").getAsString();",
+                "    runtimeScene.getObjects(\"PuntoAparicion\").forEach(function (o) { o.hide(true); });",
+                "    if (!llegada && !runtimeScene.lsVisitaPrevia && E.getChild(\"MapaActual\").getAsString() === E.getChild(\"MapaId\").getAsString() && runtimeScene.getObjects(\"Player\").length) LM.aparecer(runtimeScene, runtimeScene.getObjects(\"Player\")[0]);",
                 "    if (llegada) {",
                 "      E.getChild(\"Llegada\").setString(\"\");",
                 "      const portal = runtimeScene.getObjects(\"Portal\").find(function (p) { return p.getVariables().get(\"Id\").getAsString() === llegada; });",
