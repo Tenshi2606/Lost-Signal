@@ -91,8 +91,6 @@ const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misio
 const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===33);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
-// fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
-const RES0=()=>G('DatosGame').getChild('Config').getChild('Expediciones').getChild('Resumen'); RES0().setNumber(0); // (funcion: lsIdioma recrea DatosGame)
 const DLG0={}; ['Armero','Chatarrero','Encargado','Ingeniero','Mecanico'].forEach(k=>{ const v=G('DatosGame').getChild('Vendedores').getChild(k); DLG0[k]=v.getChild('Dialogo').toJSObject(); v.removeChild('Dialogo'); });
 run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
@@ -1620,7 +1618,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Input').fromJSObject(snapI); mpv.get('Vida').getChild('Actual').setNumber(100); }
 // fase 54 (S7): el panel de lista es comun y sale de datos (Config.UI): un proveedor nuevo funciona sin tocar Sis_Inventario
 { const UIc=G('DatosGame').getChild('Config').getChild('UI'), COM=HUB(), gm=hub.getGame();
-  assert.deepEqual(Object.keys(UIc.getChild('Paneles').toJSObject()).sort(),['equipo','expediciones','fabricar','kit','medico','misiones','modulos','npc','resumen']); assert.equal(UIc.getChild('Paneles').getChild('expediciones').getChild('Ficha').getAsString(),'ficha');
+  assert.deepEqual(Object.keys(UIc.getChild('Paneles').toJSObject()).sort(),['equipo','expediciones','fabricar','kit','medico','misiones','modulos','npc']); assert.equal(UIc.getChild('Paneles').getChild('expediciones').getChild('Ficha').getAsString(),'ficha');
   let llamadas=0; gm.lsPrueba={ filas:(id)=>{ llamadas++; return [{id:'a'+id,titulo:'Fila de prueba',lineas:['uno','dos'],boton:'Pulsa',ok:true,hacer:()=>'hecho!'}]; } };
   UIc.getChild('Paneles').getChild('prueba').fromJSObject({Lib:'lsPrueba',Filas:'filas',Vacio:'Fabricar.Vacia'});
   hub.lsInvUI.pedir={lista:null,tipo:'',titulo:'Prueba',menu:{tipo:'prueba',id:'X'}}; frame(hub,COM,UI); frame(hub,COM,UI);
@@ -1683,6 +1681,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   CH.setNumber(1); PFv.getChild('Robot').fromJSObject({Actual:60,Estructural:10}); let sc=nueva();
   assert.deepEqual(EG.getChild('Robot').toJSObject(),{Actual:60,Estructural:10,Estados:{}},'sale con la integridad del perfil');
   EG.getChild('Robot').fromJSObject({Actual:45,Estructural:12,Estados:{SangradoLeve:{Pilas:1,Resto:5,Tick:1}}});
+  PFv.getChild('Estadisticas').getChild('MejorBotin').setNumber(0);
   const pe=sc.createObject('PuntoExtraccion'), pl=sc.getObjects('Player')[0]; pe.setPosition(pl.x,pl.y); pe.getVariables().get('Tiempo').setNumber(0.001); run(EXP,sc); run(EXP,sc);
   assert.equal(EG.getChild('Resultado').getChild('Tipo').getAsString(),'Extraido'); assert.deepEqual(PFv.getChild('Robot').toJSObject(),{Actual:45,Estructural:12},'extraer: vuelve con 45, sin curar ni estados');
   // Santuario: salud.js muestra la del perfil (no cura sola)
@@ -1772,24 +1771,33 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   { const ch=Lib.nueva('Chatarra',5); ch.Estado.Comprado=1; Lib.meter(EG.getChild('Mochila'),ch,'Mochila'); } EG.getChild('Stats').getChild('Kills').setNumber(4);
   EG.getChild('Mapas').fromJSObject({Nivel1:{Visitado:1,Muertos:{Jefe_Nivel1_0:1,Skorn_3:1},Cajas:{A:{Buscado:1},B:{Buscado:0}}},Nivel0:{Visitado:0}});
   EG.getChild('Misiones').fromJSObject({Mis_Limpieza:{0:3},Mis_Chatarra:{0:0}});
+  PFv.getChild('Estadisticas').getChild('MejorBotin').setNumber(0);
   const pe=sc.createObject('PuntoExtraccion'), pl=sc.getObjects('Player')[0]; pe.setPosition(pl.x,pl.y); pe.getVariables().get('Tiempo').setNumber(0.001); run(EXP,sc); run(EXP,sc);
   assert(PFv.getChild('Mochila').toJSObject().some(e=>e.ItemId==='Chatarra')&&!PFv.getChild('Mochila').toJSObject().some(Lib.comprado),'extraer quita la marca de comprado');
   let R=EG.getChild('Resultado').toJSObject(); assert.equal(R.Tipo,'Extraido');
   assert.deepEqual([R.Inicio,R.Botin,R.Unidades,R.Kills,R.Jefes,R.Cajas,R.Misiones,R.Listas,R.Visto],[31,5,36,4,1,1,1,1,0],'resumen: '+JSON.stringify(R)); assert.deepEqual(R.Mapas,['Nivel1'],'solo mapas visitados'); assert(R.Duracion>=125&&R.Duracion<130,'tiempo real');
-  const fl=X.filasResumen(), F=id=>fl.find(f=>f.id===id); assert.equal(F('resultado').lineas[1],'Tiempo: 2:05'); assert(/Nivel 1/.test(F('resultado').lineas[0]));
-  assert(/Vuelve contigo: 36/.test(F('objetos').titulo) && /al salir: 31/.test(F('objetos').lineas[0]) && /Botín nuevo: 5/.test(F('objetos').lineas[1]),'distingue lo que llevabas, el botin y lo que vuelve');
-  assert(/eliminados: 4 · jefes: 1/.test(F('combate').lineas[0]) && /registrados: 1/.test(F('combate').lineas[1])); assert(/listas para entregar: 1/.test(F('misiones').lineas[0])); assert.equal(F('continuar').hacer(),'@cerrar');
-  // Santuario: se abre una vez al volver; Continuar cierra; no se repite
-  RES0().setNumber(1); const U=()=>hub.lsInvUI; if(U()&&U().abierto){ inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); }
-  frame(hub,COM,UI); frame(hub,COM,UI); assert(U().abierto && U().menu.tipo==='resumen','abre el resumen al volver'); assert.equal(EG.getChild('Resultado').getChild('Visto').getAsNumber(),1);
-  const b=U().botones.find(x=>x.fila&&x.fila.id==='continuar'); hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); assert(!U().abierto,'Continuar cierra');
-  frame(hub,COM,UI); frame(hub,COM,UI); assert(!U().abierto,'no se vuelve a abrir');
+  // final de partida (fase 155): se abre una vez, en el mapa; la primera pulsacion termina la cuenta y la segunda vuelve al Santuario
+  let T0=1000; const perfOld=globalThis.performance; Object.defineProperty(globalThis,'performance',{value:{now:()=>T0},configurable:true,writable:true});
+  const REs=codeMarked('// Final de partida (Sis_Resumen'), son=[], ab=s=>s.lsFinal, txt=s=>ab(s).objs.map(q=>q.o.text), pasa=(s,seg)=>{ T0+=seg*1000; run(REs,s); };
+  const listo=s=>{ s.getGame().lsExpediciones=X; s.getGame().lsSonido={tocar:(_,n)=>son.push(n),pide:n=>son.push(n)}; }; listo(sc); run(REs,sc); const F=sc.getGame().lsResumen; assert(ab(sc),'se abre al extraer'); assert.equal(EG.getChild('Resultado').getChild('Visto').getAsNumber(),1); assert.equal(sc.tm.scale,0); assert.equal(sc.svars.get('EstadosGame').getChild('UIAbierta').getAsNumber(),1);
+  const K=F.cuentas(R); assert.equal(K.total,R.BotinValor,'ganado = botin nuevo'); assert.equal(K.botin.n,5); assert.equal(K.equipo.n,31); assert.equal(K.botin.v+K.equipo.v+K.caja.v,R.Valor,'todo cuadra con lo que llevas'); assert.equal(K.mejor.ItemId,'Chatarra');
+  assert.equal(R.Record,1); assert.equal(PFv.getChild('Estadisticas').getChild('MejorBotin').getAsNumber(),R.BotinValor); assert(/^Saliste de Nivel 1 tras 2:05\. Lo mejor que te llevas es .+ x5, \d+ cr\. Misiones listas para entregar: 1/.test(F.historia(R)),F.historia(R));
+  assert(ab(sc).objs.every(q=>!/undefined|NaN|\{/.test(q.o.text)),txt(sc).join('|')); const UT=()=>sc.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').getAsNumber(); assert.equal(UT(),0);
+  pasa(sc,1); inp('MenuAceptar',1); pasa(sc,0.01); assert.equal(UT(),0,'termina la cuenta'); inp('MenuAceptar',0); pasa(sc,0.01); assert.equal(ab(sc).txt,'+'+R.BotinValor+' cr'); assert(son.includes('CuentaFin')); assert.equal(UT(),0); inp('MenuAceptar',1); pasa(sc,0.01); assert.equal(UT(),1,'continua'); inp('MenuAceptar',0); assert.equal(G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').getAsString(),G('Partida').getChild('Actual').getChild('EscenaBase').getAsString()); assert.equal(sc.tm.scale,1);
+  sc.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').setNumber(0); G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').setString('');
+  listo(hub); hub.lsFinal=null; run(REs,hub); assert(!ab(hub),'en el Santuario no se repite');
+  // abandonar: sale al llegar al Santuario y Continuar solo la cierra
+  { const u=hub.svars.get('EstadosGame').getChild('UIAbierta'); u.setNumber(0); EG.getChild('Resultado').fromJSObject(Object.assign({},R,{Tipo:'Abandonado',Visto:0})); run(REs,sc); hub.lsTransicion=false; run(REs,hub); assert(ab(hub),'abandonar: al llegar'); assert.equal(F.cuentas(EG.getChild('Resultado').toJSObject()).total,-R.Valor); pasa(hub,30); inp('MenuAceptar',1); pasa(hub,0.01); inp('MenuAceptar',0); assert.equal(u.getAsNumber(),1); run(REs,hub); assert.equal(u.getAsNumber(),0); assert(!ab(hub)); assert.equal(hub.getObjects('UI_Inv_Icono').length,0); hub.getGame().lsSonido=undefined; }
   // morir: lo llevado se pierde y el progreso de misiones tambien
   PFv.getChild('Mochila').fromJSObject([]); Lib.meter(PFv.getChild('Mochila'),Lib.nueva('Chatarra',2),'Mochila'); sc=nueva(); EG.getChild('Misiones').fromJSObject({Mis_Limpieza:{0:3}}); // completa, pero al morir no cuenta como lista
   sc.svars.get('EstadosGame').getChild('Muerte').setNumber(2); run(EXP,sc); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(0); R=EG.getChild('Resultado').toJSObject();
   assert.deepEqual([R.Tipo,R.Inicio,R.Botin,R.Unidades,R.Kills,R.Jefes,R.Misiones,R.Listas],['Muerto',2,0,2,0,0,1,0],'muerte: '+JSON.stringify(R));
-  const f2=X.filasResumen(); assert(/Perdido: 2/.test(f2.find(f=>f.id==='objetos').titulo) && /perdido en 1/.test(f2.find(f=>f.id==='misiones').lineas[0]),'muerte: perdidas');
-  CH.setNumber(ch0); PFv.fromJSObject(snapP); EG.fromJSObject(snapE); RES0().setNumber(0); }
+  R.Causa='Skorn'; assert(/^Skorn te derribó en Nivel 1 a los \d+:\d\d\. Pierdes \d+ cr en total; lo que más duele es /.test(F.historia(R)),F.historia(R)); listo(sc); run(REs,sc); assert(!ab(sc),'espera a que acabe la animacion de muerte'); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(3); run(REs,sc); assert(ab(sc)); assert(F.cuentas(R).total<0);
+  pasa(sc,30); inp('MenuAceptar',1); pasa(sc,0.01); inp('MenuAceptar',0); assert.equal(sc.svars.get('EstadosGame').getChild('Muerte').getAsNumber(),4); assert.equal(G('ConfigGame').getChild('Transicion').getChild('Tipo').getAsString(),'Senal'); G('ConfigGame').getChild('Transicion').getChild('Tipo').setString(''); G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').setString('');
+  Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true});
+  // la caja fuerte: lo nuevo de dentro cuenta al extraer y se salva al morir
+  { const l=[{ItemId:'Chatarra',Cantidad:3,Valor:30,Nuevo:1,Caja:1},{ItemId:'Cinta',Cantidad:1,Valor:8,Nuevo:1,Caja:0},{ItemId:'Cinta',Cantidad:1,Valor:8,Nuevo:0,Caja:0}]; assert.equal(F.cuentas({Tipo:'Extraido',Lista:l}).total,38); assert.equal(F.cuentas({Tipo:'Muerto',Lista:l}).total,-16); assert.deepEqual(F.reparte([25,0,3],10,4),[3,0,1]); assert.deepEqual(F.reparte([90,90,90],10,4),[2,1,1]); }
+  CH.setNumber(ch0); PFv.fromJSObject(snapP); EG.fromJSObject(snapE); }
 // fase 67 (bloque F): textos largos envueltos y cortados con "…" dentro de su caja (filas, botones, ficha, ficha flotante), sin reducir la letra
 { const UIc=G('DatosGame').getChild('Config').getChild('UI'), COM=HUB(), gm=hub.getGame(), largo=n=>Array.from({length:n},(_,i)=>'palabra'+i).join(' ');
   gm.lsPrueba={ filas:()=>[{id:'a',titulo:largo(30),lineas:[largo(40),largo(40)],boton:'Te faltan muchísimos créditos',ok:true,hacer:()=>''},{id:'b',titulo:'Corta',lineas:['uno',''],ok:false}],

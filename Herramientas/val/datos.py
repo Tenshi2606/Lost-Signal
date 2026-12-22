@@ -630,6 +630,21 @@ if sum((nv.get("Efectos") or {}).get("CajaFuerte", 0) for m in MODS.values() for
 for t_ in CF["NoAcepta"]:
     if t_ not in {d.get("Tipo") for d in I.values()}: err(f"Config.CajaFuerte.NoAcepta: ningun objeto es de tipo '{t_}'")
 
+# Final de partida (fase 155): cada resultado con color, bloques, textos e historia
+RZ, TZ = D["Config"]["Resumen"], D["Textos"]["Resumen"]
+_cl = {"salida", "mapa", "tiempo", "causa", "mejor", "mejorValor", "moneda", "n", "v", "nCaja", "vCaja", "fragmentos", "bajas", "jefes", "misiones", "listas", "record"}
+for t_ in ("Extraido", "Muerto", "Abandonado"):
+    if t_ not in RZ["Colores"] or t_ not in TZ or t_ not in TZ["Total"] or t_ not in TZ["Mejor"]: err(f"Final de partida {t_}: falta su color o alguno de sus textos")
+    for b_ in RZ["Bloques"].get(t_) or [None]:
+        if b_ not in ("botin", "caja", "equipo") or b_ not in TZ["Bloques"][t_]: err(f"Config.Resumen.Bloques.{t_}: '{b_}' no existe o no tiene texto")
+    for fr in TZ["Historia"].get(t_) or []:
+        for o_ in fr:
+            for k in re.findall(r"\{(\w+)\}", o_):
+                if k not in _cl: err(f"Textos.Resumen.Historia.{t_}: clave {{{k}}} desconocida ({sorted(_cl)})")
+for k in RZ["Datos"]:
+    if k not in TZ["Datos"]: err(f"Textos.Resumen.Datos.{k}: falta")
+for k, v in RZ["Sonido"].items(): suena(f"Config.Resumen.Sonido.{k}", v)
+
 # Maquina de estados de animacion (fase 81)
 _ANI = D.get("Animaciones") or {}
 _OB = {o["name"]: {a["name"] for a in o.get("animations", [])} for o in p["objects"]}
