@@ -4,6 +4,7 @@ Ids de enemigos/cajas unicos, cada DatosGame.Mapas.<Id>.Escena existe,
 vendedores con Id en DatosGame.Vendedores (Santuario: python3 -I val/mapa.py proyecto.json Santuario),
 IDs de spawner unicos, cada spawner tiene su zona, cajas con Tipo valido, puntos de extraccion con Tiempo >= 0.
 patrullas: cada Ruta de un enemigo tiene PuntoPatrulla y al reves, con Orden sin repetir.
+mapas sin fin (Mapas.<Id>.Bucle = 1, Docs/29): los tres tilemaps en (0, 0) y del mismo tamano; todo se mira dando la vuelta por los bordes.
 puertas (Docs/27): su animacion existe y su tipo esta en DatosGame.Puertas, Id unico, sobre suelo libre y con muro a los dos lados. Para el resto de comprobaciones cuentan como abiertas.
 puntos de aparicion: libres, con sitio para entrar andando (3 tiles hacia su flecha), unidos por suelo al resto; AVISO si hay enemigos cerca o el mapa tiene menos de 2.
 AVISO (no error) si un enemigo no puede llegar al jugador: misma rejilla y huella que usa el Pathfinding (lsNav), con muros y cajas como obstaculos.
@@ -37,7 +38,7 @@ def centro(i):  # centro real de una instancia: su punto de origen no siempre es
     if n not in OBJ or not OBJ[n].get("animations"): return i["x"] + 16, i["y"] + 16
     a, b, c, d = caja(n); kx = i["width"] / (a + c) if i.get("customSize") else 1; ky = i["height"] / (b + d) if i.get("customSize") else 1
     return i["x"] + (c - a) / 2 * kx, i["y"] + (d - b) / 2 * ky
-def aislados(m, cx, cy, rows, ts, con_hit, inicios):
+def aislados(m, cx, cy, rows, ts, con_hit, inicios, bucle):
     """Enemigos [(nombre, x, y, escala)] sin camino hasta el jugador, por la rejilla del Pathfinding ajustada como en lsNav.huella."""
     pl = next(i for i in m["instances"] if i["name"] == "PuntoAparicion"); H, W = len(rows), len(rows[0]); regiones, fuera = {}, []
     muro = {(c, r) for r in range(H) for c in range(W) if rows[r][c] != -1 and rows[r][c] & 0x1FFFFFFF in con_hit}
@@ -49,14 +50,14 @@ def aislados(m, cx, cy, rows, ts, con_hit, inicios):
             C = 16; iz, ar, de, ab, ox, oy = huella(p, sys.argv[1], n, esc)[:6]
             def cabe(i, j):
                 l, t = i * C + ox - iz, j * C + oy - ar; q, b = l + iz + de, t + ar + ab
-                if l < cx or t < cy or q > cx + W * ts or b > cy + H * ts: return False
-                if any((c, r) in muro for r in range(int((t - cy) // ts), int((b - 1 - cy) // ts) + 1) for c in range(int((l - cx) // ts), int((q - 1 - cx) // ts) + 1)): return False
+                if not bucle and (l < cx or t < cy or q > cx + W * ts or b > cy + H * ts): return False
+                if any((c % W, r % H) in muro for r in range(int((t - cy) // ts), int((b - 1 - cy) // ts) + 1) for c in range(int((l - cx) // ts), int((q - 1 - cx) // ts) + 1)): return False
                 return not any(l < d and q > a and t < e and b > f for a, f, d, e in cajas)
             def cerca(x, y): a, b = round((x - ox) / C), round((y - oy) / C); return [(a + i, b + j) for i in (0, -1, 1) for j in (0, -1, 1)]
             pila = [k for k in cerca(pl["x"], pl["y"]) if cabe(*k)][:1]; vis = set(pila)
             while pila:
                 i, j = pila.pop()
-                for k in ((i + a, j + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                for k in (((i + a) % (W * ts // C), (j + b) % (H * ts // C)) if bucle else (i + a, j + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
                     if k not in vis and cabe(*k): vis.add(k); pila.append(k)
             regiones[n, esc] = (vis, cerca)
         vis, cerca = regiones[n, esc]
@@ -72,8 +73,12 @@ if errores: sys.exit("%d ERRORES" % errores)
 for m in escenas:
     print("Mapa", m["name"])
     cx, cy, col = tm(m, "Colisiones"); sx, sy, su = tm(m, "Suelos"); ts = col["tileWidth"]
-    rows = col["layers"][0]["tiles"]
+    rows = col["layers"][0]["tiles"]; bucle = next((md for md in D["Mapas"].values() if md.get("Escena") == m["name"]), {}).get("Bucle") == 1
+    if bucle:
+        de, d2 = tm(m, "Decoraciones"), (col["dimX"], col["dimY"])
+        if (cx, cy, sx, sy, de[0], de[1]) != (0,) * 6 or (su["dimX"], su["dimY"]) != d2 or (de[2]["dimX"], de[2]["dimY"]) != d2: mal("Bucle: los tres tilemaps tienen que estar en (0, 0) y medir lo mismo")
     def libre(x, y):
+        if bucle: x %= col["dimX"] * ts; y %= col["dimY"] * ts
         c, r = int((x - cx) // ts), int((y - cy) // ts)
         if not (sx <= x < sx + su["dimX"] * ts and sy <= y < sy + su["dimY"] * ts): return "fuera del suelo"
         if 0 <= r < len(rows) and 0 <= c < len(rows[r]) and rows[r][c] != -1: return "encima de una pared (tile %d,%d)" % (c, r)
@@ -99,6 +104,7 @@ for m in escenas:
         while pila:
             c, r = pila.pop()
             for k in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)):
+                if bucle: k = (k[0] % col["dimX"], k[1] % col["dimY"])
                 if k not in vis and not libre(k[0] * ts + ts / 2, k[1] * ts + ts / 2): vis.add(k); pila.append(k)
         peligro = [(i["x"], i["y"]) for i in m["instances"] if i["name"] in D["Enemigos"]]
         for i in aps:
@@ -161,7 +167,7 @@ for m in escenas:
     ini = [(i["name"], i["x"], i["y"], B[i["name"]].get("Escala", 1)) for i in m["instances"] if i["name"] in B]
     ini += [(t, i["x"], i["y"], B[t].get("Escala", 1)) for i in m["instances"] if i["name"] == "EnemySpawner" for t in ([var(i, "Tipo", "")] if var(i, "Tipo", "") else [n for n in B if B[n]["Movimiento"] != "fijo"])]
     ini += [(D["Jefes"][j["Jefe"]]["Objeto"], j["X"], j["Y"], D["Jefes"][j["Jefe"]].get("Escala", 1)) for j in (D["Mapas"].get(mid, {}).get("Jefes") or []) if j.get("Jefe") in D.get("Jefes", {})]
-    for x in aislados(m, cx, cy, rows, ts, con_hit, [q for q in ini if B[q[0]]["Movimiento"] != "fijo"]): print("  AVISO sin camino hasta el jugador:", x)
+    for x in aislados(m, cx, cy, rows, ts, con_hit, [q for q in ini if B[q[0]]["Movimiento"] != "fijo"], bucle): print("  AVISO sin camino hasta el jugador:", x)
     if not cuenta.get("PuntoExtraccion") and m["name"] != "Santuario": mal("sin PuntoExtraccion")
     if mid and "Ficha" in D["Mapas"][mid]:  # ADR-034: la ficha (y su firma) sale de las instancias; si se edito el mapa hay que regenerarla
         import importlib.util, os

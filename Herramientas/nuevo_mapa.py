@@ -12,7 +12,7 @@ Opcional: PATRULLAS [(Ruta, Orden, tile x, tile y)]; un guardia la sigue si su t
 Opcional: GRUPOS = DatosGame.Mapas.<ID>.Patrullas {Inicio, Max, Cada, Distancia, Grupos [{Encuentro, Peso, Rutas}]}: los grupos que recorren esas rutas y se reponen (Docs/28).
 Opcional: PUERTAS [(animacion de Puerta = <Tipo>_H o <Tipo>_V, tile x, tile y)] (Docs/27).
 Opcional: TEMA = Id de DatosGame.Temas (atlas de 8 x 4 y luz); ZONAS_BOTIN [(Id de ZonasBotin, tile x, tile y, ancho, alto)]; INTERIOR = Id de DatosGame.Interiores para esas zonas;
-DESCRIPCION, PELIGRO 1-3, EN {Nombre, Descripcion}, DESDE_SANTUARIO 1 (sale en la tele), TRANSICION y SONIDO (ambiente): con ellos el mapa queda dado de alta entero, con su ficha.
+BUCLE 1 = mapa sin fin: sus bordes casan (lsBucle, Docs/29); DESCRIPCION, PELIGRO 1-3, EN {Nombre, Descripcion}, DESDE_SANTUARIO 1 (sale en la tele), TRANSICION y SONIDO (ambiente): con ellos el mapa queda dado de alta entero, con su ficha.
 Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nada quede en una pared y que los portales casen)."""
 import sys, os, copy, importlib.util
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -101,6 +101,7 @@ cfg = child(dg, "Config")
 if getattr(M, "DESCRIPCION", ""):
     en = child(child(child(child(dg, "Idiomas"), "Traducciones"), "en"), "Textos")
     for t, v in ((child(dg, "Textos"), {"Nombre": M.NOMBRE, "Descripcion": M.DESCRIPCION}), (en, getattr(M, "EN", {}))): setchild(child(child(t, "Expediciones"), "Mapas"), M.ID, v)
+setchild(dm, "Bucle", getattr(M, "BUCLE", 0))
 if getattr(M, "PELIGRO", 0): setchild(dm, "Peligro", M.PELIGRO)
 if getattr(M, "GRUPOS", None): setchild(dm, "Patrullas", M.GRUPOS)
 if getattr(M, "TRANSICION", ""): setchild(dm, "Transicion", M.TRANSICION)

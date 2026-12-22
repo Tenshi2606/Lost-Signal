@@ -11,7 +11,7 @@ function altavoz(toc=[]){ const c={}, T={ toc, canales:c, playSound:(s,f,l,v,t)=
 function toJS(v){ if(v.type==='structure'){const o={};for(const c of v.children||[])o[c.name]=toJS(c);return o}
   if(v.type==='array')return (v.children||[]).map(toJS); return v.value; }
 class V{ constructor(p,k){this.p=p;this.k=k}
-  get x(){return this.p[this.k]} set x(v){this.p[this.k]=v}
+  get x(){return this.p[this.k]} set x(v){this.p[this.k]=v; V.cambios=(V.cambios||0)+1}
   getChild(n){ if(this.x===undefined||this.x===null||typeof this.x!=='object') this.x={}; if(this.x[n]===undefined)this.x[n]={}; return new V(this.x,n) }
   getChildrenCount(){const x=this.x;return Array.isArray(x)?x.length:(x&&typeof x==='object'?Object.keys(x).length:0)}
   hasChild(n){return this.x!==null&&typeof this.x==='object'&&this.x[n]!==undefined}
@@ -19,7 +19,7 @@ class V{ constructor(p,k){this.p=p;this.k=k}
   setNumber(n){this.x=n} setString(s){this.x=s} add(n){this.x=this.getAsNumber()+n}
   toJSObject(){return JSON.parse(JSON.stringify(this.x===undefined?0:this.x))}
   fromJSObject(o){this.x=JSON.parse(JSON.stringify(o))}
-  removeChild(n){ if(this.x&&typeof this.x==='object') delete this.x[n]; }
+  removeChild(n){ if(this.x&&typeof this.x==='object') { delete this.x[n]; V.cambios++; } }
   getAllChildren(){const o={}; if(this.x&&typeof this.x==='object') for(const k of Object.keys(this.x)) o[k]=new V(this.x,k); return o} }
 const cont = obj => { const root={}; return { root, get:n=>new V(root,n) }; };
 function container(vars){ const c=cont(); for(const v of vars) c.root[v.name]=toJS(v); return c; }
@@ -59,15 +59,18 @@ function mkScene(layout){
   const TI=toJS(proj.variables.find(v=>v.name==='DatosGame')).Interaccion.Tipos;
   sc.lsInteraccion = { props:[], best:null, proponer(t,d,s){this.props.push(t+':'+s); const pr=TI[t].Prioridad; if(!this.best||pr>this.best.pr||(pr===this.best.pr&&d<this.best.d)) this.best={t,pr,d}; }, rango(t){return TI[t]&&TI[t].Rango||50} };
   const pl = sc.createObject('Player'); pl.setPosition(500,400); sc.createObject('Arma');
-  return sc;
+  baseComun(sc); return sc;
 }
+// Sis_Base, la primera de cada escena. Las pruebas cambian DatosGame sobre la marcha (el juego no): lsDatos olvida sus copias tras cada cambio. Y las da congeladas: quien escriba en una copia compartida, falla aqui
+const congela=o=>{ if(o&&typeof o==='object'&&!Object.isFrozen(o)){ Object.freeze(o); Object.values(o).forEach(congela); } return o; };
+function baseComun(sc){ new Function('runtimeScene',codeOf('Sis_Base',0))(sc); const D=sc.game.lsDatos, leer=D.leer; let n=V.cambios; D.leer=r=>{ if(V.cambios!==n){ n=V.cambios; D.limpiar(); } return congela(leer(r)); }; }
 function codeOf(sheet, idx){ const e=proj.externalEvents.find(x=>x.name===sheet); const js=[]; (function w(evs){for(const x of evs){if(x.inlineCode)js.push(x.inlineCode.join('\n'));w(x.events||[])}})(e.events); return js[idx]; }
 function codeIncl(t){ let r=null; (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode.join('\n').includes(t))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...proj.externalEvents.map(e=>e.events))); assert(r,t); return r; }
 function codeMarked(marca){ let r=null; const all=[...proj.layouts.map(l=>l.events),...proj.externalEvents.map(e=>e.events)];
   (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode[0].includes(marca))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...all)); assert(r,marca); return r; }
 // Integridad del robot + Estadisticas del jugador (lsStats): el segundo bloque calcula la velocidad que antes salia del primero
 const SALSTA=()=>codeMarked('// Integridad del robot')+'\n'+codeMarked('// Estadisticas del jugador');
-const run=(code,sc)=>new Function('runtimeScene',code)(sc);
+const run=(code,sc)=>new Function('runtimeScene','"use strict";'+code)(sc); // estricto, como lo ejecuta GDevelop
 function codeHas(t){ let r=null; const all=[...proj.layouts.map(l=>l.events),...proj.externalEvents.map(e=>e.events)];
   (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode.join('\n').includes(t))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...all)); assert(r,t); return r; }
 const mkMapa=n=>{ const sc=mkScene(n); run(codeHas('[MAPA-INICIO]'),sc); return sc; };
@@ -83,7 +86,7 @@ const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getCh
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,2);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===27);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===28);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -395,7 +398,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   for(let i=0;i<30;i++){ pl.setX(pl.x+3); run(VX,map); run(PO,map); } assert.equal(nP().length,1,'un emisor'); assert.equal(Math.abs(nP()[0].ang),180,'sale por detras'); assert.equal(nP()[0].x,pl.x); assert(nP()[0].emite);
   mv.setNumber(0); for(let i=0;i<3;i++){ run(VX,map); run(PO,map); } assert(!nP()[0].emite,'parado no levanta polvo'); pasa(0.7); assert.equal(nP().length,0); pl.setPosition(x0,pl.y); gdjs.evtTools.sound.playSound=ps; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
-{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===14 && EL.nombres().includes('Vastago'));
+{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===15 && EL.nombres().includes('Vastago'));
   { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Enemigos_DanoRecibido
     assert(EL.danar(d,10,'Fuego') && EL.danar(d,5)); assert.deepEqual([P().Pendiente,P().Tipo],[15,'Normal'],'suma y el ultimo tipo manda');
     assert(!EL.danar(d,0) && !EL.danar(null,5),'nada que danar'); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); assert(!EL.danar(d,5),'muriendo no recibe'); d.deleteFromScene(); }
@@ -428,7 +431,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const anda=seg=>{ for(let i=0;i<seg/0.016;i++){ vivos.forEach(e=>{ const p=e.pf; if(!p||!p.dest) return; const dx=p.dest[0]-e.x, dy=p.dest[1]-e.y, d=Math.hypot(dx,dy), a=p.v*0.016; if(d<=a){ e.setPosition(...p.dest); p.dest=null; p.sp=0; } else { e.setPosition(e.x+dx/d*a,e.y+dy/d*a); p.sp=p.v; } }); piensa(); } };
   const sk=nace('Skorn',1000,1000,{Mirada:180}); const A=()=>ver(sk), enc=()=>sk.getVariables().get('Estado').getChild('Encombate').getAsNumber();
   assert.deepEqual([A().CasaX,A().CasaY,A().MiradaBase,A().Estado],[1000,1000,180,'guardia'],'puesto y mirada del editor');
-  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===7 && map.getGame().lsNav.version===4 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA;
+  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===8 && map.getGame().lsNav.version===5 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA;
   // alerta: duda Reaccion s antes de perseguir
   pl.setPosition(1000+D.Vision-20,1000); piensa(); sk.lsIA.espera=1e9; assert.equal(A().Estado,'guardia','a su espalda no te ve');
   pl.setPosition(1000-D.Vision+20,1000); piensa(); assert.equal(A().Estado,'alerta','te ve: duda'); assert.equal(enc(),0,'aun no es combate');
@@ -1768,7 +1771,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   map.lsGracia=0; G('Expedicion').getChild('Estado').setString('EnCurso'); RB.fromJSObject({Actual:60,Estructural:0,Estados:{SangradoLeve:{Pilas:1,Resto:40,Tick:0.01}}}); run(SAL,map); map.timersReset=[]; nada(); assert(vida()<60,'el tick quita'); assert.equal(map.timersReset.length,0,'el tick no reinicia la energia');
   GR.setNumber(0); map.lsGracia=0; G('Expedicion').fromJSObject(snapE); pv.get('Dano').getChild('Fuente').setString(''); RE.setNumber(0); run(SAL,map); }
 // fase 94: linea libre de muros compartida (lsEnemigos despejado; la usan la IA y las explosiones)
-{ run(codeMarked('// Sis_Enemigos: libreria'),map); const E=map.getGame().lsEnemigos; assert.equal(E.version,14);
+{ run(codeMarked('// Sis_Enemigos: libreria'),map); const E=map.getGame().lsEnemigos; assert.equal(E.version,15);
   const mu=map.createObject('Colisiones'); mu.muro=[5000,5010];
   assert(E.despejado(map,4900,100,4990,100,8),'sin muro en medio'); assert(!E.despejado(map,4900,100,5100,100,8),'el muro tapa'); assert(E.despejado(map,5100,100,5200,100),'paso por defecto');
   mu.deleteFromScene(); }
@@ -1867,10 +1870,10 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
     ['Colisiones','Decoraciones'].forEach(n=>{ const o=sc.createObject(n), t=TILES(L,n); o.setPosition(0,0); o.getTileMap=()=>cargado.ok?{toJSObject:()=>JSON.parse(JSON.stringify(t)),getTileWidth:()=>32}:null; });
     L.instances.filter(i=>['ZonaTrigger','LuzNivel'].includes(i.name)).forEach(i=>{ const o=sc.createObject(i.name); o.setPosition(i.x,i.y); o.getWidth=()=>i.width; o.getHeight=()=>i.height; (i.initialVariables||[]).forEach(v=>o.vars.root[v.name]=toJS(v)); }); return sc; };
   const L_=Lib, ok={ok:false};
-  for(const esc of ['Santuario',...Object.values(D0().Mapas).map(m=>m.Escena)]){ const id=Object.keys(D0().Mapas).find(k=>D0().Mapas[k].Escena===esc), M=D0().Mapas[id], T=D0().Temas[id?M.Tema:esc]; if(id) G('Mapa').getChild('Tema').setString(M.Tema); ok.ok=false; const sc=monta(esc,ok), N=()=>sc.getGame().lsNivel, LE=proj.layouts.find(l=>l.name===esc);
+  for(const esc of ['Santuario',...Object.values(D0().Mapas).map(m=>m.Escena)]){ const id=Object.keys(D0().Mapas).find(k=>D0().Mapas[k].Escena===esc), M=D0().Mapas[id], T=D0().Temas[id?M.Tema:esc]; if(id){ G('Mapa').getChild('Tema').setString(M.Tema); G('Mapa').getChild('Bucle').setNumber(M.Bucle||0); } ok.ok=false; const sc=monta(esc,ok), N=()=>sc.getGame().lsNivel, LE=proj.layouts.find(l=>l.name===esc);
     run(NIV,sc); assert.equal(sc.getObjects('SombraMuro').length,0,'espera a que carguen los tilemaps'); ok.ok=true; run(NIV,sc); run(NIV,sc);
-    const col=TILES(LE,'Colisiones').layers[0].tiles, so=sc.getObjects('SombraMuro'), solido=(x,y)=>{ const t=(col[Math.floor(y/32)]||[])[Math.floor(x/32)]; return t!==undefined&&t!==-1; }; assert(so.length>20&&so.length<450,esc+' tiras: '+so.length);
-    so.forEach(o=>{ assert(o.hidden,'las sombras no se ven'); for(let x=o.x+1;x<o.x+o.w;x+=8) for(let y=o.y+1;y<o.y+o.h;y+=8) assert(solido(x,y),esc+': tira fuera del muro en '+x+','+y); });
+    const col=TILES(LE,'Colisiones').layers[0].tiles, so=sc.getObjects('SombraMuro'), F=col.length, C=col[0].length, bu=!!(M&&M.Bucle===1), solido=(x,y)=>{ let c=Math.floor(x/32), f=Math.floor(y/32); if(bu){ c=(c+C)%C; f=(f+F)%F; } const t=(col[f]||[])[c]; return t!==undefined&&t!==-1; }; assert(so.length>20&&so.length<450,esc+' tiras: '+so.length);
+    so.forEach(o=>{ assert(o.hidden,'las sombras no se ven'); if(bu) assert(Math.max(o.w,o.h)<48*32,esc+': una tira de sombra tan larga cambiaria de lado a la vista (lsBucle)'); for(let x=o.x+1;x<o.x+o.w;x+=8) for(let y=o.y+1;y<o.y+o.h;y+=8) assert(solido(x,y),esc+': tira fuera del muro en '+x+','+y); });
     const nl=TILES(LE,'Decoraciones').layers[0].tiles.flat().filter(t=>T.Luces.some(q=>q.Tile===t)).length+LE.instances.filter(i=>i.name==='LuzNivel').length; assert(nl>10); assert.equal(sc.getObjects('LuzNivel').length,nl+1,'una por lampara y la del jugador'); assert(sc.getObjects('LuzNivel').every(o=>o.radio>0&&/^\d+;\d+;\d+$/.test(o.color))); assert.deepEqual(sc.getLayer('Lighting').fondo,T.Ambiente.split(';').map(Number));
     const pj=sc.getObjects('Player')[0]; pj.setPosition(300,300); run(NIV,sc); assert(sc.getObjects('LuzNivel').some(l=>l.x===300&&l.y===300),'la luz sigue al jugador'); if(!id) continue;
     // cada zona de botin tiene su tabla, su aviso al entrar y sus cajas dentro
@@ -1878,6 +1881,19 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
       const caja=sc.createObject('Contenedor'); caja.setPosition(x,y); assert.equal(N().tabla(sc,caja,'Caja','normal'),tb.Caja); assert.equal(N().tabla(sc,caja,'CajaRica','normal'),'normal','lo que la zona no cambia sigue igual'); caja.setPosition(-500,-500); assert.equal(N().tabla(sc,caja,'Caja','normal'),'normal'); caja.deleteFromScene();
       pj.setPosition(-500,-500); run(NIV,sc); const dice=[]; sc.getGame().lsMensajes={decir:(s,c,t)=>dice.push(c+':'+t)}; pj.setPosition(x,y); run(NIV,sc); run(NIV,sc); assert.deepEqual(dice,['Zona:'+D0().Textos.Zonas[b]],'una vez al entrar'); });
     assert.deepEqual(M.Ficha.ZonasBotin.slice().sort(),sc.getObjects('ZonaTrigger').map(z=>z.vars.get('Botin').getAsString()).filter(Boolean).sort()); }
+  // fase 132 (ADR-067): mapa sin fin. Copias de los tilemaps, lo lejano pasa al otro lado con sus datos, cerca() y lo que no se toca
+  { const BUC=codeMarked('// Mapas sin fin'), sc=mkMapa('Mapa_Nivel0'), pj=sc.getObjects('Player')[0], W=112*32, H=72*32; assert.equal(G('Mapa').getChild('Bucle').getAsNumber(),1); const cuenta=n=>sc.getObjects(n).length;
+    const mapa=n=>{ const o=sc.createObject(n); o.getWidth=()=>W; o.getHeight=()=>H; o.getCenterXInScene=()=>o.x+W/2; o.getCenterYInScene=()=>o.y+H/2; o.getStringProperties=()=>[{name:'tilemap',value:'{}'}]; return o; };
+    ['Colisiones','Suelos','Decoraciones'].forEach(mapa); sc.createObjectsFrom=l=>l.forEach(d=>{ assert(d.customSize&&d.width===W&&d.stringProperties[0].name==='tilemap'); mapa(d.name).setPosition(d.x,d.y); }); sc.getAdhocListOfAllInstances=()=>Object.values(sc.objs).flat();
+    const dib=Obj.prototype.drawRectangle; delete Obj.prototype.drawRectangle; /* en el motor solo lo tienen los dibujos */ const caja=sc.createObject('Contenedor'), bala=sc.createObject('Bala'), hud=sc.createObject('ItemRecolectable'); caja.setPosition(100,200); bala.setPosition(100,200); hud.setPosition(100,200); hud.setLayer('UI_HUD'); let mov=null; caja.lsMover=(x,y)=>{ mov=[x,y]; };
+    pj.setPosition(W-300,H-200); run(BUC,sc); assert.equal(cuenta('Colisiones'),1,'espera a que el mapa este montado'); sc.lsMapaEstado=true; sc.lsNivelEstado={listo:true}; run(BUC,sc); const Bu=sc.game.lsBucle;
+    assert.deepEqual([cuenta('Colisiones'),cuenta('Suelos'),cuenta('Decoraciones')],[9,4,4]); assert.deepEqual([caja.x,caja.y],[W+100,H+200],'la caja del otro borde esta al lado'); assert.deepEqual(mov,[W,H]); assert.deepEqual([bala.x,hud.x,pj.x],[100,100,W-300]);
+    ['Colisiones','Suelos'].forEach(n=>[[-256,-144],[256,144],[-256,144]].forEach(([x,y])=>assert.equal(sc.getObjects(n).filter(o=>pj.x+x>=o.x&&pj.x+x<o.x+W&&pj.y+y>=o.y&&pj.y+y<o.y+H).length,1,n+' cubre la pantalla')));
+    assert.deepEqual(Bu.cerca(sc,100,200,5*W+90,-3*H+190),[5*W+100,-3*H+200]); pj.setPosition(-7*W+50,50); run(BUC,sc); assert.equal(caja.x,W+100,'no mira en cada fotograma'); sc.tm.t+=16; for(let i=0;i<20;i++) run(BUC,sc); assert.deepEqual([caja.x,caja.y],[-7*W+100,200]);
+    const otro=mkMapa('Mapa_Nivel1'); assert.deepEqual(Bu.cerca(otro,1,2,90000,0),[1,2],'sin bucle, el mismo punto'); Obj.prototype.drawRectangle=dib; }
+  // fase 132 (ADR-069): con mas de un jugador, el local es siempre Player y un enemigo va a por el vivo mas cercano
+  { const sc=mkMapa('Mapa_Nivel0'), J=sc.game.lsJugador, a=sc.getObjects('Player')[0]; a.setPosition(0,0); assert.equal(J.cercano(sc,900,0),a); objDefs.JugadorRemoto=objDefs.Player; const b=sc.createObject('JugadorRemoto'); b.setPosition(1000,0); b.vars.get('Vida').getChild('Actual').setNumber(50);
+    assert.deepEqual([J.todos(sc).length,J.local(sc)===a,J.cercano(sc,900,0)===b,J.cercano(sc,100,0)===a],[2,true,true,true]); assert.equal(sc.getObjects('Player').length,1,'todos() no toca la lista del motor'); b.vars.get('Vida').getChild('Actual').setNumber(0); assert.equal(J.cercano(sc,900,0),a,'un caido no cuenta'); delete objDefs.JugadorRemoto; }
   // sombras: solo el borde de un muro grueso, sin rendija donde se cruzan dos muros, y lo de SinSombra (y los volteos) no confunde
   { run(NIV,hub); const N=hub.getGame().lsNivel, S=(t,sin)=>N.sombras(t,sin||[]); assert.deepEqual(S([[-1,-1,-1],[8,8,8],[-1,-1,-1]]),[[0,34,96,8]]); assert.deepEqual(S([[8]]),[[6,2,20,8]]); assert.deepEqual(S([[8,8],[-1,-1]],[8]),[]); assert.deepEqual(S([[-1,-1],[0x80000000|13,13],[-1,-1]],[13]),[],'volteado');
     const c=S([[8,8,8],[8,-1,-1],[8,-1,-1]]); assert(c.some(q=>q[0]===0&&q[2]===96)&&c.some(q=>q[1]===2&&q[3]>=72),'esquina cerrada: '+JSON.stringify(c)); }
