@@ -20,6 +20,22 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fases 116 a 119: jugador, almacén, comparar y menús (`Docs/24`) — sin probar
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Previsualizar `Menu_Principal`. | Intro y luego el menú a la derecha. Ratón y flechas mueven la selección; el efecto de tele no descoloca los clics. |
+| 2 | Jugar > partida vacía. | Entra al Santuario con una partida nueva. |
+| 3 | Volver al menú (Esc). | Sale «Continuar» y la partida con créditos, expediciones y fecha. |
+| 4 | Borrar una partida: No, Esc y luego Sí. | Solo se borra con Sí; las otras siguen. |
+| 5 | Opciones: volumen, pantalla completa, idioma, efecto de tele. Cerrar y abrir el juego. | Se aplican al momento y se conservan. |
+| 6 | Opciones > Controles: cambiar Interactuar por E. | E pasa a interactuar y F a usar objeto; el HUD muestra las letras nuevas. Restablecer lo devuelve. |
+| 7 | Temblor a 0 y Números de daño en No; disparar. | Sin sacudida y sin números. |
+| 8 | Esc en un mapa: Reanudar, Opciones, Esc, Abandonar. | Reanudar no dispara; Esc en Opciones vuelve a la pausa; Abandonar pregunta. |
+| 9 | Entrar al Santuario y a los dos mapas; pasar por portales; morir. | Siempre hay un jugador con su arma, solo uno. |
+| 10 | Almacén: armas en General y en Armas, con Armas llena. Ordenar. | General lo acepta todo; Ordenar reparte y no se pierde nada. |
+| 11 | Ratón sobre un chaleco y un arma con otro equipado. | Ficha con los dos iconos; verde lo que mejora y rojo lo que empeora. |
+| 12 | Mirar inventario, tienda y saqueo. | Casillas con líneas claras; nada se solapa ni se sale. |
+
 ## Fases 111 a 115: robots, muerte, entradas, cámara y cinemáticas (`Docs/23`)
 Sin probar en el motor. Consola abierta.
 

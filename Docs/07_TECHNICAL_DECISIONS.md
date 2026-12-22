@@ -331,3 +331,22 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 - **Decisión:** lista de pasos en `DatosGame.Cinematicas`. El jugador anda porque la cinemática escribe en `Input`: usa el movimiento, las animaciones y las colisiones de siempre. No congela a los enemigos; con `Bloquea` el jugador no recibe daño.
 - **Descartado:** línea de tiempo con curvas y editor propio; mover al jugador por coordenadas (atravesaría muros).
 - **Estado:** implementada (fase 115). Sin probar en GDevelop.
+
+## ADR-051 — El jugador no se coloca en las escenas (pedida por el usuario, 22-dic-2026)
+- **Decisión:** ninguna escena tiene instancias de `Player` ni `Arma`; un bloque de `Sis_Objetos` lo crea en el primer `PuntoAparicion` y `lsArmas` crea su arma. `val/mapa.py` falla si una escena los tiene o no tiene punto.
+- **Estado:** implementada (fase 116). Sin probar en GDevelop.
+
+## ADR-052 — General guarda todo; las demás secciones, solo lo suyo (pedida por el usuario, 22-dic-2026)
+- **Contexto:** al ampliar la sección de armas, General dejaba de aceptarlas y con Armas llena no se podía guardar nada.
+- **Decisión:** el sitio libre es el único límite. Ordenar reparte lo de General a su sección mientras quepa y ordena todas. Si algo no cabe se queda donde estaba.
+- **Estado:** implementada (fase 117). Cambia ADR-031/036 (cupos por categoría). Sin probar en GDevelop.
+
+## ADR-053 — Comparar como ficha con iconos y casillas más pequeñas (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `lsRobot.comparar` da filas con el valor de cada objeto y su diferencia; verde = mejora, rojo = empeora. En `Config.UI.Comparar.MenosEsMejor` (peso, ruido, dispersión, recarga, cadencia) bajar es mejorar. Casilla de 40 a 36 px y líneas propias.
+- **Estado:** implementada (fase 118). Sin probar en GDevelop.
+
+## ADR-054 — Menús y opciones por datos: `lsMenu` y `lsOpciones` (pedida por el usuario, 22-dic-2026)
+- **Contexto:** el menú principal y el de pausa eran dos copias de los mismos eventos, con botones de texto, esperas y tweens; cada opción tenía sus eventos y se guardaba solo al pulsar Atrás. Crear una partida iba a una escena «Base» que ya no existe.
+- **Decisión:** una librería dibuja y maneja los dos menús desde `Menus.Data`; otra lleva las opciones desde `DatosGame.Config.Opciones` y guarda al cambiar. Mismas claves de guardado: las partidas y opciones de antes valen.
+- **Descartado:** extensiones de botones o sliders (se retiran `PanelSpriteSlider` y `SpriteToggleSwitch`); menú por objetos en el editor (dos sitios que mantener).
+- **Estado:** implementada (fase 119). Sin probar en GDevelop.

@@ -573,3 +573,6 @@ Tabla de fases, datos y reparto en los mapas: `Docs/22` §6 y §7. Lo anterior d
 
 ## Fases 111 a 115: restos de robot, muerte, entradas, cámara y cinemáticas (`Docs/23`, ADR-045 a 050)
 Externos nuevos en `3 Gameplay comun`: `Sis_Camara` y `Sis_Cinematicas`, enlazados detrás de `Sis_Jugador` en Santuario y `Escena_Mapa`. Capa nueva `Cine`. Se va la extensión `SmoothCamera`.
+
+## Fases 116 a 119: base modular, almacén, comparar y menús (`Docs/24`, ADR-051 a 054)
+`Sis_Menu_Comun` = `lsMenu`; `Sis_Config_AudioVideo` = `lsOpciones` + `lsIdioma` (ahora se enlaza en Sis_EstadosGame, antes del menú de pausa). Fuera: los botones, popups, sliders e interruptores viejos, 7 diseños externos, 2 extensiones y 10 imágenes sin uso. Lo que documentos anteriores digan de `Menus.Estado.UI`, `Popup` o `PausaBotonTexto` es historia.
