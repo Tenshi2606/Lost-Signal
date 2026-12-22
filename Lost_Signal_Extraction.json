@@ -1378,6 +1378,12 @@
               "persistentUuid": "334359d2-4fd1-4118-8e95-e4b35c7545a8",
               "type": "string",
               "value": "\"idle\""
+            },
+            {
+              "name": "Revivir",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "56321116-29e1-48f2-b9c8-5f1398495cd0"
             }
           ]
         },
@@ -22347,6 +22353,52 @@
                   "value": "ImpactoMuro"
                 }
               ]
+            },
+            {
+              "name": "Muerte",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Caido",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "937cd8bb-670b-46b1-b65f-4d432418653b"
+                },
+                {
+                  "name": "Resumen",
+                  "type": "number",
+                  "value": 10,
+                  "persistentUuid": "fd951828-0166-4f76-99e8-e092f4b92f26"
+                },
+                {
+                  "name": "Zoom",
+                  "type": "number",
+                  "value": 10,
+                  "persistentUuid": "d2e4db00-735f-45e5-b838-78d80770a64b"
+                },
+                {
+                  "name": "Revivir",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Integridad",
+                      "type": "number",
+                      "value": 0.4,
+                      "persistentUuid": "ffd2ebab-809f-419d-b6ec-2cbee4fa2dc0"
+                    },
+                    {
+                      "name": "Inmune",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "3deec22d-89f5-44d1-b192-307359688d83"
+                    }
+                  ],
+                  "persistentUuid": "bd7b2c67-596d-4bba-b73d-c67e82a989f6"
+                }
+              ],
+              "persistentUuid": "b2402936-164d-4cae-a5e7-c5f2bc69d995"
             }
           ]
         },
@@ -56124,28 +56176,6 @@
           ]
         },
         {
-          "folded": true,
-          "name": "Mundo",
-          "persistentUuid": "c2d4c5d1-88bc-4fda-b25f-040fe2fac85e",
-          "type": "structure",
-          "children": [
-            {
-              "folded": true,
-              "name": "Muerte",
-              "persistentUuid": "750fba8f-33a5-456a-8f46-4681dee4b928",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "TiempoStats",
-                  "persistentUuid": "c25e03f6-d557-4b07-99ba-497b9a07f43f",
-                  "type": "number",
-                  "value": 10
-                }
-              ]
-            }
-          ]
-        },
-        {
           "name": "EstadosGame",
           "persistentUuid": "ca1f2705-ab30-4ac8-98bd-3412d1df491c",
           "type": "structure",
@@ -58079,28 +58109,6 @@
                   "persistentUuid": "a4cef036-569d-4c45-a1f1-28415f8fb9c9",
                   "type": "number",
                   "value": 0
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "folded": true,
-          "name": "Mundo",
-          "persistentUuid": "20ace04c-217a-4ae4-a15c-d7cbf83e332c",
-          "type": "structure",
-          "children": [
-            {
-              "folded": true,
-              "name": "Muerte",
-              "persistentUuid": "4cafd527-e011-4985-9929-9a66b05246f4",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "TiempoStats",
-                  "persistentUuid": "8960f04a-0b85-4a16-92c3-81d3759e973d",
-                  "type": "number",
-                  "value": 10
                 }
               ]
             }
@@ -72250,7 +72258,7 @@
                 "textG": 0,
                 "textR": 0
               },
-              "comment": "FLUJO DE PARTIDA: unica fuente de estado de juego (Jugando / Pausa / Muerte). Nadie cambia EstadosGame.Pausa a mano: se pide con EstadosGame.Flujo.Solicitud = \"Pausa\" | \"Continuar\" | \"Muerte\". Este procesador valida la transicion y ejecuta los ganchos de entrada/salida; una solicitud invalida se descarta. EstadosGame.Pausa / Muerte quedan como banderas derivadas para los sistemas que ya las leen."
+              "comment": "FLUJO DE PARTIDA: unica fuente de estado de juego (Jugando / Pausa / Muerte). Nadie cambia EstadosGame.Pausa a mano: se pide con EstadosGame.Flujo.Solicitud = \"Pausa\" | \"Continuar\" | \"Muerte\" | \"Revivir\". Este procesador valida la transicion y ejecuta los ganchos de entrada/salida; una solicitud invalida se descarta. EstadosGame.Pausa / Muerte quedan como banderas derivadas para los sistemas que ya las leen."
             },
             {
               "type": "BuiltinCommonInstructions::Comment",
@@ -72899,7 +72907,7 @@
                 "textG": 0,
                 "textR": 0
               },
-              "comment": "Muerte (la secuencia sigue en Sis_Jugador_Muerte con EstadosGame.Muerte 1/2)"
+              "comment": "Muerte y vuelta a la vida (la secuencia vive en Sis_Jugador_Muerte: EstadosGame.Muerte 0-4)"
             },
             {
               "type": "BuiltinCommonInstructions::Standard",
@@ -72924,6 +72932,53 @@
                     "EstadosGame.Flujo.Estado",
                     "=",
                     "\"Muerte\""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetStringVariable"
+                  },
+                  "parameters": [
+                    "EstadosGame.Flujo.Solicitud",
+                    "=",
+                    "\"\""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "StringVariable"
+                  },
+                  "parameters": [
+                    "EstadosGame.Flujo.Estado",
+                    "=",
+                    "\"Muerte\""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "StringVariable"
+                  },
+                  "parameters": [
+                    "EstadosGame.Flujo.Solicitud",
+                    "=",
+                    "\"Revivir\""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetStringVariable"
+                  },
+                  "parameters": [
+                    "EstadosGame.Flujo.Estado",
+                    "=",
+                    "\"Jugando\""
                   ]
                 },
                 {
@@ -75356,7 +75411,7 @@
                 "  const enCurso = E.getChild(\"Estado\").getAsString() === \"EnCurso\";",
                 "  const estados = sv.get(\"EstadosGame\");",
                 "  const pausa = estados.getChild(\"Pausa\").getAsNumber() === 1;",
-                "  const muerto = estados.getChild(\"Muerte\").getAsNumber() >= 1;",
+                "  const caido = estados.getChild(\"Muerte\").getAsNumber() >= 1, muerto = estados.getChild(\"Muerte\").getAsNumber() >= 2; // caido (1) aun se puede revivir: la run sigue abierta (fase 113)",
                 "",
                 "  // ---------- Armas: los huecos salen del equipo; el cargador vive en la instancia del arma ----------",
                 "  const a1 = L.armaId(eqv.getChild(\"Arma1\").toJSObject());",
@@ -75444,7 +75499,7 @@
                 "  if (enCurso && saliendo && destino !== runtimeScene.getName() && E.getChild(\"Transito\").getAsNumber() !== 1) { terminar(\"Abandonado\"); return; }",
                 "  runtimeScene.lsBotinT = (runtimeScene.lsBotinT || 0) - dt;",
                 "  if (enCurso && (pausa || runtimeScene.lsBotinT <= 0)) { runtimeScene.lsBotinT = 0.25; botin(false); } // con el inventario abierto, al momento",
-                "  if (!enCurso || pausa || muerto) return;",
+                "  if (!enCurso || pausa || caido) return;",
                 "",
                 "  // ---------- Extraccion (contenedores y objetos del suelo: Sis_Contenedores) ----------",
                 "  const P = runtimeScene.lsInteraccion;",
@@ -77086,535 +77141,749 @@
                 "textG": 0,
                 "textR": 0
               },
-              "comment": "Sis_Jugador_Mapa: Jugador solo en mapas: muerte y curacion con objetos."
+              "comment": "MUERTE DEL JUGADOR (fase 113). EstadosGame.Muerte = fase: 0 vivo, 1 caido, 2 muerto, 3 resumen, 4 saliendo. Tiempos y zoom en DatosGame.Config.Muerte. El resto del juego solo mira si es 0 o no; Sis_Expedicion cierra la run (pierdes el botin) desde la fase 2."
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Detectar Muerte"
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
+              "colorB": 70,
+              "colorG": 228,
+              "colorR": 60,
+              "creationTime": 0,
+              "folded": true,
+              "name": "Muerte_1_Caer",
+              "source": "",
+              "type": "BuiltinCommonInstructions::Group",
+              "events": [
                 {
-                  "type": {
-                    "value": "Health::Health::IsDead"
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
                   },
-                  "parameters": [
-                    "Player",
-                    "Health",
-                    ""
-                  ]
+                  "comment": "0 -> 1. Integridad a 0: animacion, sonido, HUD fuera y camara encima. Aun no se pierde nada."
                 },
                 {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Muerte",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Pausa",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Once"
-                  },
-                  "parameters": []
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Flujo.Solicitud",
-                    "=",
-                    "\"Muerte\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Muerte",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberObjectVariable"
-                  },
-                  "parameters": [
-                    "Player",
-                    "Estado.Actual",
-                    "=",
-                    "3"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "AnimatableCapability::AnimatableBehavior::SetName"
-                  },
-                  "parameters": [
-                    "Player",
-                    "Animation",
-                    "=",
-                    "GlobalVariableString(DatosGame.Animaciones.Player.Estados.Muerte.Anim)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "PlaySound"
-                  },
-                  "parameters": [
-                    "",
-                    "95fe7f6a064b3e17dce2774ad92cee83f877d2d6dda1cd16d79b876ca572911c_Death.aac",
-                    "",
-                    "ConfigGame.Audio.VolumenSFX",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
-                  },
-                  "parameters": [
-                    "HUD",
-                    "Tween",
-                    "Opacity",
-                    "\"interfaz\"",
-                    "0",
-                    "\"linear\"",
-                    "0.5",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenCameraZoom2"
-                  },
-                  "parameters": [
-                    "",
-                    "\"Zoomuerte\"",
-                    "Player.Animation::Duration()",
-                    "\"Player\"",
-                    "\"linear\"",
-                    "10"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Animación terminó → mostrar stats"
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Muerte",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "AnimatableCapability::AnimatableBehavior::HasAnimationEnded"
-                  },
-                  "parameters": [
-                    "Player",
-                    "Animation"
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "Health::Health::IsDead"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Health",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Pausa",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::Once"
+                      },
+                      "parameters": []
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Flujo.Solicitud",
+                        "=",
+                        "\"Muerte\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Estado.Actual",
+                        "=",
+                        "3"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "AnimatableCapability::AnimatableBehavior::SetName"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Animation",
+                        "=",
+                        "GlobalVariableString(DatosGame.Animaciones.Player.Estados.Muerte.Anim)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PlaySound"
+                      },
+                      "parameters": [
+                        "",
+                        "95fe7f6a064b3e17dce2774ad92cee83f877d2d6dda1cd16d79b876ca572911c_Death.aac",
+                        "",
+                        "ConfigGame.Audio.VolumenSFX",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
+                      },
+                      "parameters": [
+                        "HUD",
+                        "Tween",
+                        "Opacity",
+                        "\"interfaz\"",
+                        "0",
+                        "\"linear\"",
+                        "0.5",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Tween::TweenCameraZoom2"
+                      },
+                      "parameters": [
+                        "",
+                        "\"Zoomuerte\"",
+                        "Player.Animation::Duration()",
+                        "\"Player\"",
+                        "\"linear\"",
+                        "GlobalVariable(DatosGame.Config.Muerte.Zoom)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ResetTimer"
+                      },
+                      "parameters": [
+                        "",
+                        "\"Muerte\""
+                      ]
+                    }
                   ]
                 }
               ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "AnimatableCapability::AnimatableBehavior::PauseAnimation"
-                  },
-                  "parameters": [
-                    "Player",
-                    "Animation"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
-                  },
-                  "parameters": [
-                    "UI_Muerte",
-                    "Tween",
-                    "Opacity",
-                    "\"Muerte\"",
-                    "255",
-                    "\"easeInQuart\"",
-                    "3",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
-                  },
-                  "parameters": [
-                    "UI_Muerte_Fondo",
-                    "Tween",
-                    "Opacity",
-                    "\"Muerte\"",
-                    "200",
-                    "\"linear\"",
-                    "6",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-                  },
-                  "parameters": [
-                    "UI_Muerte_Objetos",
-                    "Text",
-                    "=",
-                    "ToString(GlobalVariable(Expedicion.Resultado.Objetos))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-                  },
-                  "parameters": [
-                    "UI_Muerte_Kills",
-                    "Text",
-                    "=",
-                    "ToString(GlobalVariable(Expedicion.Stats.Kills))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-                  },
-                  "parameters": [
-                    "UI_Muerte_Tiempo",
-                    "Text",
-                    "=",
-                    " ToString(floor(TimerElapsedTime(\"TimerJuego\") / 60)) \n  + GlobalVariableString(DatosGame.Textos.Muerte.UnidadMinutos) \n  + ToString(floor(mod(TimerElapsedTime(\"TimerJuego\"), 60))) \n  + GlobalVariableString(DatosGame.Textos.Muerte.UnidadSegundos)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "TextContainerCapability::TextContainerBehavior::SetValue"
-                  },
-                  "parameters": [
-                    "UI_Muerte_Valor",
-                    "Text",
-                    "=",
-                    "ToString(GlobalVariable(Expedicion.Resultado.Valor))"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Muerte",
-                    "=",
-                    "2"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ResetTimer"
-                  },
-                  "parameters": [
-                    "Player",
-                    "\"TiempoStats\""
-                  ]
-                }
-              ]
+              "parameters": []
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Iniciar CTR"
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
+              "colorB": 70,
+              "colorG": 228,
+              "colorR": 60,
+              "creationTime": 0,
+              "folded": true,
+              "name": "Muerte_2_Caido",
+              "source": "",
+              "type": "BuiltinCommonInstructions::Group",
+              "events": [
                 {
-                  "type": {
-                    "value": "NumberVariable"
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
                   },
-                  "parameters": [
-                    "EstadosGame.Muerte",
-                    "=",
-                    "2"
+                  "comment": "1 -> 0 si alguien pone Player.Estado.Revivir = 1 (supervivencia.js devuelve Config.Muerte.Revivir.Integridad de la maxima, quita los estados y da Inmune s). 1 -> 2 a los Config.Muerte.Caido s (0 = al momento)."
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Estado.Revivir",
+                        "=",
+                        "1"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Estado.Actual",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Flujo.Solicitud",
+                        "=",
+                        "\"Revivir\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
+                      },
+                      "parameters": [
+                        "HUD",
+                        "Tween",
+                        "Opacity",
+                        "\"interfaz\"",
+                        "255",
+                        "\"linear\"",
+                        "0.5",
+                        ""
+                      ]
+                    }
                   ]
                 },
                 {
-                  "type": {
-                    "value": "CompareTimer"
-                  },
-                  "parameters": [
-                    "Player",
-                    "\"TiempoStats\"",
-                    ">=",
-                    "Mundo.Muerte.TiempoStats"
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "CompareTimer"
+                      },
+                      "parameters": [
+                        "",
+                        "\"Muerte\"",
+                        ">=",
+                        "GlobalVariable(DatosGame.Config.Muerte.Caido)"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "2"
+                      ]
+                    }
                   ]
                 },
                 {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Once"
-                  },
-                  "parameters": []
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Estado.Revivir",
+                        "=",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        ">",
+                        "1"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Estado.Revivir",
+                        "=",
+                        "0"
+                      ]
+                    }
+                  ]
                 }
               ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "HideCursor"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "PlaySound"
-                  },
-                  "parameters": [
-                    "",
-                    "a0504f03501150f453bf2d3b3877abbcb96efd6296e366cc1cbf00c75220eb3b_door.aac",
-                    "",
-                    "ConfigGame.Audio.VolumenSFX",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenNumberEffectPropertyTween"
-                  },
-                  "parameters": [
-                    "",
-                    "\"Inter\"",
-                    "15",
-                    "\"Pausa\"",
-                    "\"CTR\"",
-                    "\"noise\"",
-                    "\"easeInQuart\"",
-                    "5"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetLayerEffectParameter"
-                  },
-                  "parameters": [
-                    "",
-                    "\"Pausa\"",
-                    "\"CRT\"",
-                    "\"curvature\"",
-                    "5.0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetLayerEffectParameter"
-                  },
-                  "parameters": [
-                    "",
-                    "\"Pausa\"",
-                    "\"CRT\"",
-                    "\"animationSpeed\"",
-                    "3.0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
-                  },
-                  "parameters": [
-                    "UI_Muerte",
-                    "Tween",
-                    "Opacity",
-                    "\"Muerte\"",
-                    "0",
-                    "\"easeInQuart\"",
-                    "2.5",
-                    "no"
-                  ]
-                }
-              ]
+              "parameters": []
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Iniciar transición"
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
+              "colorB": 70,
+              "colorG": 228,
+              "colorR": 60,
+              "creationTime": 0,
+              "folded": true,
+              "name": "Muerte_3_Resumen",
+              "source": "",
+              "type": "BuiltinCommonInstructions::Group",
+              "events": [
                 {
-                  "type": {
-                    "value": "Tween::SceneTweenHasFinished"
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
                   },
-                  "parameters": [
-                    "",
-                    "\"Inter\""
-                  ]
+                  "comment": "2 -> 3. Con la expedicion ya cerrada y la animacion terminada, el resumen (Expedicion.Resultado)."
                 },
                 {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "EstadosGame.Muerte",
-                    "=",
-                    "2"
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "2"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "StringVariable"
+                      },
+                      "parameters": [
+                        "Expedicion.Estado",
+                        "=",
+                        "\"Terminada\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "AnimatableCapability::AnimatableBehavior::HasAnimationEnded"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Animation"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "AnimatableCapability::AnimatableBehavior::PauseAnimation"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Animation"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
+                      },
+                      "parameters": [
+                        "UI_Muerte",
+                        "Tween",
+                        "Opacity",
+                        "\"Muerte\"",
+                        "255",
+                        "\"easeInQuart\"",
+                        "3",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
+                      },
+                      "parameters": [
+                        "UI_Muerte_Fondo",
+                        "Tween",
+                        "Opacity",
+                        "\"Muerte\"",
+                        "200",
+                        "\"linear\"",
+                        "6",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+                      },
+                      "parameters": [
+                        "UI_Muerte_Objetos",
+                        "Text",
+                        "=",
+                        "ToString(GlobalVariable(Expedicion.Resultado.Objetos))"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+                      },
+                      "parameters": [
+                        "UI_Muerte_Kills",
+                        "Text",
+                        "=",
+                        "ToString(GlobalVariable(Expedicion.Stats.Kills))"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+                      },
+                      "parameters": [
+                        "UI_Muerte_Tiempo",
+                        "Text",
+                        "=",
+                        " ToString(floor(TimerElapsedTime(\"TimerJuego\") / 60)) \n  + GlobalVariableString(DatosGame.Textos.Muerte.UnidadMinutos) \n  + ToString(floor(mod(TimerElapsedTime(\"TimerJuego\"), 60))) \n  + GlobalVariableString(DatosGame.Textos.Muerte.UnidadSegundos)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "TextContainerCapability::TextContainerBehavior::SetValue"
+                      },
+                      "parameters": [
+                        "UI_Muerte_Valor",
+                        "Text",
+                        "=",
+                        "ToString(GlobalVariable(Expedicion.Resultado.Valor))"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "3"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ResetTimer"
+                      },
+                      "parameters": [
+                        "",
+                        "\"Muerte\""
+                      ]
+                    }
                   ]
-                },
-                {
-                  "type": {
-                    "value": "NumberVariable"
-                  },
-                  "parameters": [
-                    "UI.Transiciones.TransicionEstado",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Once"
-                  },
-                  "parameters": []
                 }
               ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "UI.Transiciones.TransicionEstado",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetStringVariable"
-                  },
-                  "parameters": [
-                    "ConfigGame.Transicion.TransicionDestino",
-                    "=",
-                    "GlobalVariableString(Partida.Actual.EscenaBase)"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetNumberVariable"
-                  },
-                  "parameters": [
-                    "ConfigGame.Transicion.Espera",
-                    "=",
-                    "0.3"
-                  ]
-                }
-              ]
+              "parameters": []
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 224,
-                "g": 16,
-                "r": 189,
-                "textB": 255,
-                "textG": 255,
-                "textR": 255
-              },
-              "comment": "Sonido al cerrar la transicion (fase 2)"
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
+              "colorB": 70,
+              "colorG": 228,
+              "colorR": 60,
+              "creationTime": 0,
+              "folded": true,
+              "name": "Muerte_4_Salir",
+              "source": "",
+              "type": "BuiltinCommonInstructions::Group",
+              "events": [
                 {
-                  "type": {
-                    "value": "NumberVariable"
+                  "type": "BuiltinCommonInstructions::Comment",
+                  "color": {
+                    "b": 109,
+                    "g": 230,
+                    "r": 255,
+                    "textB": 0,
+                    "textG": 0,
+                    "textR": 0
                   },
-                  "parameters": [
-                    "UI.Transiciones.TransicionEstado",
-                    "=",
-                    "2"
+                  "comment": "3 -> 4 a los Config.Muerte.Resumen s: apagon de TV y vuelta al Santuario."
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "3"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "CompareTimer"
+                      },
+                      "parameters": [
+                        "",
+                        "\"Muerte\"",
+                        ">=",
+                        "GlobalVariable(DatosGame.Config.Muerte.Resumen)"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "4"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "HideCursor"
+                      },
+                      "parameters": [
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "PlaySound"
+                      },
+                      "parameters": [
+                        "",
+                        "a0504f03501150f453bf2d3b3877abbcb96efd6296e366cc1cbf00c75220eb3b_door.aac",
+                        "",
+                        "ConfigGame.Audio.VolumenSFX",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Tween::TweenNumberEffectPropertyTween"
+                      },
+                      "parameters": [
+                        "",
+                        "\"Inter\"",
+                        "15",
+                        "\"Pausa\"",
+                        "\"CTR\"",
+                        "\"noise\"",
+                        "\"easeInQuart\"",
+                        "5"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetLayerEffectParameter"
+                      },
+                      "parameters": [
+                        "",
+                        "\"Pausa\"",
+                        "\"CTR\"",
+                        "\"curvature\"",
+                        "5.0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetLayerEffectParameter"
+                      },
+                      "parameters": [
+                        "",
+                        "\"Pausa\"",
+                        "\"CTR\"",
+                        "\"animationSpeed\"",
+                        "3.0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Tween::TweenBehavior::AddObjectOpacityTween3"
+                      },
+                      "parameters": [
+                        "UI_Muerte",
+                        "Tween",
+                        "Opacity",
+                        "\"Muerte\"",
+                        "0",
+                        "\"easeInQuart\"",
+                        "2.5",
+                        "no"
+                      ]
+                    }
                   ]
                 },
                 {
-                  "type": {
-                    "value": "BuiltinCommonInstructions::Once"
-                  },
-                  "parameters": []
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "EstadosGame.Muerte",
+                        "=",
+                        "4"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Tween::SceneTweenHasFinished"
+                      },
+                      "parameters": [
+                        "",
+                        "\"Inter\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "UI.Transiciones.TransicionEstado",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::Once"
+                      },
+                      "parameters": []
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "UI.Transiciones.TransicionEstado",
+                        "=",
+                        "1"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetStringVariable"
+                      },
+                      "parameters": [
+                        "ConfigGame.Transicion.TransicionDestino",
+                        "=",
+                        "GlobalVariableString(Partida.Actual.EscenaBase)"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "ConfigGame.Transicion.Espera",
+                        "=",
+                        "0.3"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "UI.Transiciones.TransicionEstado",
+                        "=",
+                        "2"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::Once"
+                      },
+                      "parameters": []
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "PlaySound"
+                      },
+                      "parameters": [
+                        "",
+                        "af9caa91b4a9144db7087ef9a7942ee0b555c8fdcda899abe139704412140250_Woosh 3.aac",
+                        "",
+                        "ConfigGame.Audio.VolumenSFX",
+                        "1"
+                      ]
+                    }
+                  ]
                 }
               ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "PlaySound"
-                  },
-                  "parameters": [
-                    "",
-                    "af9caa91b4a9144db7087ef9a7942ee0b555c8fdcda899abe139704412140250_Woosh 3.aac",
-                    "",
-                    "ConfigGame.Audio.VolumenSFX",
-                    "1"
-                  ]
-                }
-              ]
+              "parameters": []
             }
           ],
           "parameters": []
@@ -77655,6 +77924,7 @@
                 "//    Aviso de golpe (flash, temblor, sonido): evento «Aviso de dano recibido» justo despues de este bloque; se activa con Dano.Fuente != \"\" (golpes, proyectiles y cada tick de un estado).",
                 "// 2) Estados: DatosGame.Estados.<Id> { Nombre, Corto, Color, Duracion (s, 0 = hasta tratarlo), Intervalo (s), DanoTick (por pila),",
                 "//    MaxApilado, Modo \"acumula\" | \"actualiza\", Sonido }. En Expedicion.Robot.Estados.<Id> = { Pilas, Resto, Tick }.",
+                "// 1b) Revivir (fase 113): Player.Estado.Revivir = 1; los eventos de Muerte_2_Caido ya lo han puesto en pie (EstadosGame.Muerte 0) y aqui vuelve su integridad.",
                 "// 3b) Arrojadizos (fase 95): Tipo \"arrojadizo\" en la ranura elegida = E lo lanza (lsExplosivos, Sis_Armas).",
                 "// 3) Tratamientos: Tipo \"reparacion\" { Repara, Estructural, Quita [Ids de estado], TiempoUso, Energia (1 = llena stamina) }.",
                 "//    Q (Input.Rapido) cambia la ranura de uso rapido y E (Input.Curar) usa el objeto de la ranura elegida (Perfil.Rapido, lsInv.rapido*). En el inventario se suelta sobre el robot (empieza al cerrar).",
@@ -77683,6 +77953,17 @@
                 "    L.aviso(runtimeScene, c.Nombre, 2);",
                 "    sonido(c.Sonido);",
                 "  };",
+                "",
+                "  // ---------- Revivir ----------",
+                "  const RV = pv.get(\"Estado\").getChild(\"Revivir\");",
+                "  if (RV.getAsNumber() === 1 && est.getChild(\"Muerte\").getAsNumber() === 0) {",
+                "    RV.setNumber(0);",
+                "    if (A.getAsNumber() <= 0) {",
+                "      const q = DG.getChild(\"Config\").getChild(\"Muerte\").getChild(\"Revivir\").toJSObject();",
+                "      A.setNumber(Math.max(1, Math.round(R.maxima(E, ES.getAsNumber()) * q.Integridad))); EV.fromJSObject({});",
+                "      pv.get(\"Dano\").getChild(\"Pendiente\").setNumber(0); pv.get(\"Dano\").getChild(\"Fuente\").setString(\"\"); runtimeScene.lsGracia = q.Inmune;",
+                "    }",
+                "  }",
                 "",
                 "  // ---------- Dano ----------",
                 "  const D = pv.get(\"Dano\"), DP = D.getChild(\"Pendiente\");",

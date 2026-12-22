@@ -98,3 +98,7 @@ def evento_js(codigo, objetos=""):
     return {"type": "BuiltinCommonInstructions::JsCode", "inlineCode": codigo.rstrip("\n").split("\n"), "parameterObjects": objetos, "useStrict": True, "eventsSheetExpanded": False}
 def comentario(texto):
     return {"type": "BuiltinCommonInstructions::Comment", "color": {"b": 109, "g": 230, "r": 255, "textB": 0, "textG": 0, "textR": 0}, "comment": texto}
+def instr(tipo, *params): return {"type": {"value": tipo}, "parameters": list(params)}
+def evento(condiciones, acciones): return {"type": "BuiltinCommonInstructions::Standard", "conditions": condiciones, "actions": acciones}
+def grupo_nuevo(nombre, eventos, color=(60, 228, 70)):
+    return {"colorB": color[2], "colorG": color[1], "colorR": color[0], "creationTime": 0, "folded": True, "name": nombre, "source": "", "type": "BuiltinCommonInstructions::Group", "events": eventos, "parameters": []}

@@ -931,7 +931,7 @@ assert.equal(G('Perfil').getChild('Creditos').getAsNumber(),CR0+7*FV,'fragmentos
 assert(P().Mochila.some(e=>e.ItemId==='Arma_Pistola'),'mochila vuelve al perfil');
 { const pr=P().Misiones.Activas.Mis_Test.Progreso; assert.deepEqual(pr,{0:1,1:1,2:1},'extraer asegura el progreso de misiones'); assert.deepEqual(E().Misiones,{},'progreso de la expedicion limpio');
   // morir descarta lo no asegurado: el progreso nuevo no llega al Perfil
-  G('Expedicion').getChild('Estado').setString('EnCurso'); G('Expedicion').getChild('Misiones').getChild('Mis_Test').getChild('0').setNumber(1); map.svars.get('EstadosGame').getChild('Muerte').setNumber(1); frame(map,EXP,CONT,UI);
+  G('Expedicion').getChild('Estado').setString('EnCurso'); G('Expedicion').getChild('Misiones').getChild('Mis_Test').getChild('0').setNumber(1); map.svars.get('EstadosGame').getChild('Muerte').setNumber(2); frame(map,EXP,CONT,UI);
   assert.equal(E().Resultado.Tipo,'Muerto'); assert.deepEqual(P().Misiones.Activas.Mis_Test.Progreso,{0:1,1:1,2:1},'morir descarta'); map.svars.get('EstadosGame').getChild('Muerte').setNumber(0);
   G('DatosGame').getChild('Misiones').fromJSObject(Object.fromEntries(Object.entries(G('DatosGame').getChild('Misiones').toJSObject()).filter(([k])=>k!=='Mis_Test'))); G('Perfil').getChild('Misiones').fromJSObject({Activas:{},Hechas:{}}); }
 // fase 61 (B6): botin de la expedicion = lo que entra durante la run (no lo que llevabas), sin precios inventados, se reinicia al empezar
@@ -947,7 +947,7 @@ assert(P().Mochila.some(e=>e.ItemId==='Arma_Pistola'),'mochila vuelve al perfil'
   Lib.meter(EM,Lib.nueva('ChalecoLigero',1),'Mochila'); tick(); assert.equal(B().Objetos,16,'un chaleco recogido');
   const vEsp=15*(val('Municion_9mm')||0)+(val('ChalecoLigero')||0); assert.equal(B().Valor,vEsp,'valor = Items.Valor x cantidad'); assert.equal(B().SinValor,[['Municion_9mm',15],['ChalecoLigero',1]].reduce((s,[id,n])=>s+(val(id)>0?0:n),0),'sin precio aparte');
   Lib.quitar(EM,e=>e.ItemId==='Municion_9mm',5); tick(); assert.equal(B().Objetos,11,'tirar parte del botin lo descuenta');
-  sc.svars.get('EstadosGame').getChild('Muerte').setNumber(1); run(EXP,sc); const R=EG.getChild('Resultado').toJSObject(); assert.equal(R.Tipo,'Muerto'); assert.deepEqual([R.Botin,R.BotinValor],[11,B().Valor],'el resultado refleja el botin (perdido al morir)'); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(0);
+  sc.svars.get('EstadosGame').getChild('Muerte').setNumber(2); run(EXP,sc); const R=EG.getChild('Resultado').toJSObject(); assert.equal(R.Tipo,'Muerto'); assert.deepEqual([R.Botin,R.BotinValor],[11,B().Valor],'el resultado refleja el botin (perdido al morir)'); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(0);
   assert.equal(PFv.getChild('Mochila').toJSObject().length,0,'morir: el botin no vuelve al perfil');
   // el inventario lo muestra (en la expedicion) y el Santuario el de la ultima
   const U=hub.lsInvUI; inp('Inventario',1); frame(hub,UI); inp('Inventario',0); assert(U.objs.some(o=>/perdiste 11 objetos de botin|perdiste 11 objetos de botín/.test(o.text)),'Santuario: ultima expedicion '+U.objs.map(o=>o.text).filter(t=>/xpedici/.test(t)).join('|')); inp('Inventario',1); frame(hub,UI); inp('Inventario',0); frame(hub,UI);
@@ -1484,7 +1484,13 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   // Santuario: salud.js muestra la del perfil (no cura sola)
   run(SAL,hub); const hv=hub.getObjects('Player')[0].getVariables().get('Vida').toJSObject(); assert.deepEqual([hv.Actual,hv.Maxima],[45,88],'Santuario 45/88 (100 - 12 estructural)');
   // morir: regla por datos (hoy entero)
-  sc=nueva(); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(1); run(EXP,sc); assert.deepEqual(PFv.getChild('Robot').toJSObject(),{Actual:-1,Estructural:0},'morir: Supervivencia.TrasMuerte');
+  sc=nueva(); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(2); run(EXP,sc); assert.deepEqual(PFv.getChild('Robot').toJSObject(),{Actual:-1,Estructural:0},'morir: Supervivencia.TrasMuerte');
+  // fase 113: caido (1) no cierra la run y se puede revivir; muerto (2) si
+  { sc=nueva(); const mu=sc.svars.get('EstadosGame').getChild('Muerte'), pv=sc.getObjects('Player')[0].getVariables(), RB=G('Expedicion').getChild('Robot'), q=G('DatosGame').getChild('Config').getChild('Muerte').getChild('Revivir').toJSObject(), SU=codeMarked('// Supervivencia en expedicion'); run(SALSTA(),sc);
+    RB.fromJSObject({Actual:0,Estructural:0,Estados:{Fuga:{Pilas:1,Resto:9,Tick:1}}}); mu.setNumber(1); run(EXP,sc); assert.equal(G('Expedicion').getChild('Estado').getAsString(),'EnCurso','caido: la run sigue');
+    pv.get('Estado').getChild('Revivir').setNumber(1); run(SU,sc); assert.equal(RB.getChild('Actual').getAsNumber(),0,'los eventos lo ponen en pie primero'); mu.setNumber(0); pv.get('Dano').getChild('Pendiente').setNumber(50); run(SU,sc);
+    const mx=sc.game.lsRobot.maxima(G('Expedicion'),0); assert.equal(RB.getChild('Actual').getAsNumber(),Math.round(mx*q.Integridad),'revive con parte de su integridad'); assert.deepEqual(RB.getChild('Estados').toJSObject(),{}); assert(sc.lsGracia>q.Inmune-0.1); assert.equal(pv.get('Estado').getChild('Revivir').getAsNumber(),0);
+    pv.get('Dano').getChild('Pendiente').setNumber(10); run(SU,sc); assert.equal(RB.getChild('Actual').getAsNumber(),Math.round(mx*q.Integridad),'inmune un momento'); mu.setNumber(2); run(EXP,sc); assert.equal(G('Expedicion').getChild('Resultado').getChild('Tipo').getAsString(),'Muerto'); }
   // medico: estado, parcial, completa, confirmar en dos pasos, sin dinero no cobra
   const CO=hub.getGame().lsComercio, cr=()=>PFv.getChild('Creditos').getAsNumber(), f=id=>CO.filasMedico().find(x=>x.id===id), M=G('DatosGame').getChild('Config').getChild('Medico').toJSObject();
   PFv.getChild('Robot').fromJSObject({Actual:45,Estructural:12}); PFv.getChild('Creditos').setNumber(10); CO.medicoPend=null;
@@ -1575,7 +1581,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   frame(hub,COM,UI); frame(hub,COM,UI); assert(!U().abierto,'no se vuelve a abrir');
   // morir: lo llevado se pierde y el progreso de misiones tambien
   PFv.getChild('Mochila').fromJSObject([]); Lib.meter(PFv.getChild('Mochila'),Lib.nueva('Chatarra',2),'Mochila'); sc=nueva(); EG.getChild('Misiones').fromJSObject({Mis_Limpieza:{0:3}}); // completa, pero al morir no cuenta como lista
-  sc.svars.get('EstadosGame').getChild('Muerte').setNumber(1); run(EXP,sc); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(0); R=EG.getChild('Resultado').toJSObject();
+  sc.svars.get('EstadosGame').getChild('Muerte').setNumber(2); run(EXP,sc); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(0); R=EG.getChild('Resultado').toJSObject();
   assert.deepEqual([R.Tipo,R.Inicio,R.Botin,R.Unidades,R.Kills,R.Jefes,R.Misiones,R.Listas],['Muerto',2,0,2,0,0,1,0],'muerte: '+JSON.stringify(R));
   const f2=X.filasResumen(); assert(/Perdido: 2/.test(f2.find(f=>f.id==='objetos').titulo) && /perdido en 1/.test(f2.find(f=>f.id==='misiones').lineas[0]),'muerte: perdidas');
   CH.setNumber(ch0); PFv.fromJSObject(snapP); EG.fromJSObject(snapE); RES0().setNumber(0); }
