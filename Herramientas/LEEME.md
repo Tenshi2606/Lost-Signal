@@ -23,3 +23,7 @@ Un mapa nuevo necesita un portal para llegar: ponlo en `ENLACES` del generador (
 - `python3 Herramientas/nuevo_item.py Lost_Signal_Extraction.json Lost_Signal_Extraction.json CintaDoble Cinta '{"Repara": 40, "Valor": 30}' --loot Contenedor_Basico=10`
 - `python3 Herramientas/nuevo_arma.py Lost_Signal_Extraction.json Lost_Signal_Extraction.json Revolver Pistola '{"Arma": {"Dano": 35}, "Item": {"Valor": 90}}' --loot Contenedor_Armas=8`
 - Copian un objeto/arma existente y cambian solo lo que pasas. No sobrescriben Ids existentes, rechazan claves que la base no tiene (erratas) y solo guardan si `val/datos.py` pasa. Cierra GDevelop antes.
+
+## Arte y sonido provisionales
+- `python3 Herramientas/arte_mundo.py Lost_Signal_Extraction.json`: salidas, generadores y máquinas de los módulos (necesita Pillow).
+- `python3 Herramientas/sonidos.py Lost_Signal_Extraction.json`: disparos, impactos, acciones, salidas y resultados (necesita numpy). El definitivo se guarda encima con el mismo nombre en `assets/sonidos/`.

@@ -51,8 +51,8 @@ Objeto invisible `PuntoAparicion`: colócalo en el mapa y gíralo hacia donde de
 |---|---|---|
 | 0 → 1 caído | `Muerte_1_Caer` | animación, sonido, HUD fuera. Aún no se pierde nada |
 | 1 → 0 o 2 | `Muerte_2_Caido` | `Player.Estado.Revivir = 1` lo levanta; a los `Config.Muerte.Caido` s (hoy 0) muere |
-| 2 → 3 resumen | `Muerte_3_Resumen` | se cierra la expedición y sale el resumen |
-| 3 → 4 salir | `Muerte_4_Salir` | a los `Config.Muerte.Resumen` s, vuelta al Santuario |
+| 2 → 3 resultados | `Muerte_3_Resumen` | se cierra la expedición y `lsResumen` enseña los resultados (`Docs/34` §6) |
+| 3 → 4 salir | `lsResumen.continuar` | al continuar, vuelta al Santuario |
 
 Para revivir (objeto, compañero): subir `Config.Muerte.Caido` y poner `Player.Estado.Revivir = 1` a tiempo. `Config.Muerte.Revivir {Integridad, Inmune}` dice cómo se levanta. Hoy nada del juego lo pide.
 

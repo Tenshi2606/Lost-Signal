@@ -865,3 +865,26 @@ Escena `Prueba_IA`, previsualizar con la consola abierta. **El paso por huecos p
 | 11 | Taller: receta con plano sin tenerlo. | Bloqueada y dice qué plano pide. |
 | 12 | Inspeccionar un plano en expedición, luego en el Santuario, y otro repetido. | Pide extraerlo; se gasta y abre la receta; el repetido no se gasta. |
 | 13 | Guardar, salir y continuar. | El plano aprendido y el punto naranja siguen. |
+
+## Fases 151 a 156: salidas, llaves, sonido, módulos, caja fuerte y resultados
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Nivel 0: ir al Montacargas, buscar su generador y encenderlo. | «Sin corriente», chispas y ruido al encender; la salida queda abierta con su luz. |
+| 2 | Compuerta sin material y con 2 Componentes y 4 Chatarra. | Primero avisa y suena a negado; luego los gasta y abre a los 12 s. |
+| 3 | Ascensor viejo: llamarlo y aguantar. | Sirena; 4 grupos llegan desde fuera de la pantalla, ninguno aparece a la vista; a los 50 s se abre. |
+| 4 | Nivel 1: Túnel antes y después de 5 minutos; Contrabandista con y sin 300 créditos. | Cuenta atrás en el cartel; se cobran los créditos una sola vez. |
+| 5 | Encender o llamar una salida, cruzar el portal y volver. | Sigue como la dejaste. |
+| 6 | Puerta con llave sin la llave, con ella en la mochila y con ella en la caja fuerte. | Dice qué llave pide; se gasta una y queda abierta. Un robot no la abre. |
+| 7 | Entrar en las 4 salas cerradas. | 3 cajas mejores en cada una; se puede salir. |
+| 8 | Disparar cada arma contra pared, robot y Skorn; recibir daño. | Cada arma suena distinta y los tres impactos también. Ninguno satura al disparar en automático. |
+| 9 | Coger algo común y algo raro; soltar en el inventario, fabricar, curar, comprar, construir. | Cada acción suena; lo raro, más llamativo. |
+| 10 | Santuario: taller y almacén sin construir nada; construir un módulo; F en su máquina. | Se ven las bases; la máquina aparece con chispas y luz; F abre el panel en ese módulo. Se puede andar entre ellas. |
+| 11 | Construir Soporte vital y Servos. | Sube la integridad máxima, la carga y la velocidad. |
+| 12 | Caja fuerte: construirla, meter un objeto, intentar un arma, salir y morir. | El arma no entra; el objeto sigue tras morir. |
+| 13 | Extraer con botín. | Una pantalla: cuenta que sube, objetos, lo mejor, frase; F una vez la termina, otra vuelve. En el Santuario no sale nada más. |
+| 14 | Morir con botín y con algo en la caja fuerte. | Misma pantalla en rojo con lo perdido y lo salvado. No se repite en el Santuario. |
+| 15 | Morir o extraer sin nada; abandonar desde la pausa. | Frases sin huecos; al abandonar sale al llegar al Santuario. |
+| 16 | Tab en expedición, pestaña Salidas, antes y después de ver una. | Solo dice dónde están las que has visto y el rumbo es el bueno. |
+| 17 | Opciones: color y tamaño de la mira, marcas, rayos y resultados sin espera. Cerrar y abrir el juego. | Cambian al momento y se guardan. |
+| 18 | Todo lo anterior en inglés. | Sin textos en español. |

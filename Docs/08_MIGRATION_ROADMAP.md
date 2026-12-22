@@ -207,3 +207,5 @@ Depende de: Fase 3–4.
 ## 22-dic-2026: fases 141-145 hechas (armas y accesorios por datos, sacar balas, aturdir, esquiva que protege, kit por extracción, misiones por datos con eventos en mapas, botín suelto, 52 objetos con icono provisional; `Docs/32`). Siguiente: probarlas en GDevelop (`Docs/12`) y ajustar precios y daño.
 
 ## 22-dic-2026: fases 146-150 hechas (objetos comprados que no se venden hasta extraerlos, recogida con clic derecho y selector único, rayo del botín, sitios por objeto, planos; `Docs/33`). Siguiente: probarlas en GDevelop (`Docs/12`). Sugerencias de extracción pasadas al usuario, sin aprobar.
+
+## 22-dic-2026: fases 151-156 hechas (salidas con condición, puertas con llave, sonido por arma y de impactos, máquinas de los módulos, caja fuerte, una sola pantalla de resultados, pestaña de salidas y opciones; `Docs/34`). Siguiente: probarlas en GDevelop (`Docs/12`). Después, según la revisión (`Docs/34` §8): dificultad y botín por nivel, y partir `Sis_Inventario`.

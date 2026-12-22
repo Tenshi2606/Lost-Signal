@@ -527,3 +527,26 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 ## ADR-088 — Planos como requisito de receta (pedida por el usuario, 22-dic-2026)
 - **Decisión:** un plano es un objeto y un requisito más de `lsProgreso.tiene`; no hay sistema nuevo. Se aprende solo en el Santuario, así que perderlo en la expedición es un riesgo. `Perfil.Planos` es aditivo: `Perfil.Version` sigue en 3.
 - **Estado:** implementada (fase 150). Sin probar en GDevelop.
+
+## ADR-089 — Salidas por tipos y un registro común de lo que se usa (pedida por el usuario, 22-dic-2026)
+- **Decisión:** una salida es un punto con un tipo, y un tipo es una lista de condiciones en datos. Lo que se usa con F se apunta en `runtimeScene.lsFuentes`; decide un solo selector.
+- **Descartado:** un objeto o un evento por clase de salida (cinco copias de la misma cuenta atrás).
+- **Regla:** cada nivel conserva una salida libre.
+- **Estado:** implementada (fase 151). Sin probar en GDevelop.
+
+## ADR-090 — Llaves como objetos que se gastan (pedida por el usuario, 22-dic-2026)
+- **Decisión:** la llave es un objeto normal y la puerta dice cuál quiere. Se gasta, y la puerta queda abierta esa expedición.
+- **Descartado:** llaves permanentes (la sala dejaría de ser una apuesta) y que los robots abran esas puertas.
+- **Estado:** implementada (fase 152). Sin probar en GDevelop.
+
+## ADR-091 — Máquinas puestas en el editor y caja fuerte por módulo (pedida por el usuario, 22-dic-2026)
+- **Decisión:** la posición de cada máquina la dice la escena y no los datos. La caja fuerte es un efecto de módulo y vive en `Perfil`, así que no hay nada que copiar al empezar o al terminar una expedición.
+- **Límite puesto a propósito:** no acepta armas, mochilas ni planos, y es de 2 o 4 casillas. Con más, morir dejaría de doler.
+- **Compatibilidad:** `Perfil.CajaFuerte` es aditivo; `Perfil.Version` sigue en 3.
+- **Estado:** implementada (fase 154). Sin probar en GDevelop.
+
+## ADR-092 — Una sola pantalla de resultados (pedida por el usuario, 22-dic-2026)
+- **Problema:** al morir salía un resumen en el mapa y otro en el Santuario; al extraer, solo el del Santuario.
+- **Decisión:** `Sis_Resumen` enseña los tres resultados con la misma pantalla y es quien lleva al Santuario. Los objetos de la pantalla de muerte antigua se borraron.
+- **Descartado:** un diseño externo con objetos fijos (el número de objetos cambia en cada partida).
+- **Estado:** implementada (fase 155). Sin probar en GDevelop.

@@ -42,4 +42,8 @@ Quien sabe pasar puertas prefiere un rodeo corto a abrir una (coste 8 celdas de 
 - `lsPuertas.abrir / cerrar / golpear(scene, puerta, daño)` sirven para otros sistemas.
 
 ## 5. Lo que no hace (sin pedir)
-- Tus balas y explosiones no rompen puertas; no hay llaves ni cerraduras; el Santuario no tiene puertas.
+- Tus balas y explosiones no rompen puertas; el Santuario no tiene puertas.
+
+## 6. Llaves (fase 152, ADR-090)
+- Variable de instancia `Llave` = Id de un objeto de `Tipo: "llave"`; vacía = puerta normal. `Candado` y `Acceso` son irrompibles y tienen su dibujo.
+- La llave se gasta (`Puertas.<Id>.Llave` = 1) y desde entonces se abre como las demás esa expedición. Los enemigos no la abren ni la rompen mientras esté cerrada con llave.
