@@ -3,6 +3,8 @@
 Pedido: robots con equipo y botín propios, IA de combate, balas fiables, efectos comunes, datos ordenados, robots en los mapas reales.
 **Nada de esto está probado en GDevelop**: las pruebas automáticas corren el código real sobre dobles del motor. Tabla para probar: `Docs/12`.
 
+> Fase 131: `Combate.Arma.Azar` y `.Proyectil`, `IA.Alarma` y `Combate.Tipo = "ninguno"` están en `Docs/28` §5.
+
 ## 1. Qué había (auditoría)
 | Tema | Hallazgo | Evidencia |
 |---|---|---|

@@ -12,7 +12,7 @@ Trabajan sobre el JSON con GDevelop CERRADO (o recarga el proyecto despues). Esc
 | Robot enemigo nuevo | `python nuevo_enemigo.py ../Lost_Signal_Extraction.json salida.json Nombre RobotGuardia '{"Equipo":{"Arma1":"Arma_Rifle"},"IA":{"Tactica":{"Agresividad":0.8}}}'` |
 | Comprobar mapas | `python val/mapa.py salida.json` |
 | Comprobar enemigos (y por qué pasillos cabe cada uno) | `python val/enemigos.py salida.json` |
-| Laboratorio sin motor: 15 salas de navegación (`val/laboratorio.py`) un combate con cada robot y las puertas | `node val/navegacion.js salida.json` |
+| Laboratorio sin motor: 15 salas de navegación (`val/laboratorio.py`) un combate con cada robot, las puertas, la alarma y las patrullas en los mapas de verdad (`--semilla=N` cambia el azar) | `node val/navegacion.js salida.json` |
 
 Los guiones `fases/` ya aplicados se borraron en la fase 124: están en el historial de git. `plantilla_en.json` es la plantilla para traducir.
 

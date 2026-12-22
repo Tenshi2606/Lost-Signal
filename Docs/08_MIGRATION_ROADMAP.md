@@ -193,3 +193,5 @@ Depende de: Fase 3–4.
 - Bug conocido del sistema actual (no se arregla porque se sustituye): items siempre comprueban `LlaveOro`.
 
 ## 12-dic-2026: fases 11-16 hechas (ADR-016). Siguiente: fase 17 (rendimiento: pasar ForEach de Sis_Enemigos a JS; mina grande).
+
+## 22-dic-2026: fase 131 hecha (cono de visión, mensajes, interiores, patrullas, Explorador, Unidad pesada, Santuario nuevo; `Docs/28`). Siguiente: probarla en GDevelop (`Docs/12`) y ajustar luz y número de enemigos.

@@ -43,7 +43,7 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
     if "Basico" in E: mal(n, "tiene datos viejos (Basico): copia la forma de otro enemigo (Docs/22 §2)")
     pide = dict(CAMPOS)
     if K.get("Tipo") == "arma": pide.update({"Combate.Arma": ["Rafaga", "Cadencia", "Recarga", "Dispersion", "VelocidadBala", "Giro"], "Loot": ["Arma", "Piezas"], "Loot.Municion": ["Chance", "Min", "Max"]})
-    else: pide["Combate.Golpe"] = ["Preparacion", "Duracion"]
+    elif K.get("Tipo") != "ninguno": pide["Combate.Golpe"] = ["Preparacion", "Duracion"]
     if mov == "rango": pide["IA.Tactica"] = ["Agresividad", "BuscaCobertura", "Exposicion", "Recuperacion"]
     for sec, campos in pide.items():
         d = E
@@ -52,7 +52,7 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
             if not isinstance(d.get(c), (int, float)): mal(n, "falta %s.%s" % (sec, c))
     if "Cuerpo" in G and n not in {x["name"] for x in G["Cuerpo"]["animations"]}: mal(n, "sin animacion en el objeto Cuerpo (ultimo fotograma de su death)")
     if mov not in ("melee", "rango", "fijo"): mal(n, "IA.Movimiento desconocido", mov)
-    if K.get("Tipo") not in ("melee", "arma"): mal(n, "Combate.Tipo desconocido", K.get("Tipo"))
+    if K.get("Tipo") not in ("melee", "arma", "ninguno"): mal(n, "Combate.Tipo desconocido", K.get("Tipo"))
 tallas = [(n, n, d["Config"].get("Escala") or 1) for n, d in D["Enemigos"].items() if n in G] + [("jefe " + k, j["Objeto"], j.get("Escala") or 1) for k, j in D["Jefes"].items() if j["Objeto"] in G]
 for quien, n, e in tallas:
     h = huella(p, sys.argv[1], n, e); an, al = h[6:]; pasa = lambda t: 1 if t <= 32 else 2

@@ -2,6 +2,8 @@
 
 Pedido por el usuario. Decisión en `07` (ADR-063); pruebas en `12`. **No probado en GDevelop**: solo simulación.
 
+> Fase 131: el jugador pegado a una puerta ya no impide cerrarla; solo si está en medio del hueco.
+
 ## 1. Qué hace una puerta
 - Se abre y se cierra con la tecla de interactuar (F). Se dibuja deslizando sus hojas dentro del muro.
 - **Cerrada tapa** el paso, la vista de los enemigos, las balas, las granadas y la luz. El ruido la atraviesa.

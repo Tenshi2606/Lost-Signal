@@ -20,6 +20,21 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fase 131: cono, interiores, patrullas, robots nuevos y Santuario
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Cargar una partida antigua. | Empiezas en la entrada del Santuario nuevo, no dentro de un muro. |
+| 2 | Entrar y salir de cada sala del Santuario. | Lo de fuera se apaga, la cámara se queda en el centro y el nombre sale grande arriba y se va rápido. Al salir vuelve todo. |
+| 3 | Comprar algo, fabricar, curarte. | El aviso sale abajo en su franja; el prompt de la tecla no cambia. |
+| 4 | Correr y rodar en el Santuario y en el Nivel 0 sin enemigos. | En el Santuario no gasta; en el nivel sí. |
+| 5 | Nivel 0: apuntar alrededor en una zona oscura y bajo una lámpara. | A oscuras el cono se nota y los muros lo cortan; con luz casi no. Lo de fuera se ve, más oscuro. Sin parpadeos. |
+| 6 | Abrir una puerta y cerrarla sin moverse. | Se cierra. En medio del hueco, no, y lo dice. |
+| 7 | Seguir a un grupo de lejos. | Van juntos, esperan en cada punto y siguen. Los robots abren puertas. |
+| 8 | Matar un grupo y esperar un minuto. | Sale otro lejos de ti, no delante. |
+| 9 | Dejarse ver por el Explorador. | Suena la alarma, se aparta y acuden enemigos cercanos. |
+| 10 | Unidad pesada (segura en el Nivel 1, rara en el 0). | Lenta; sus balas se esquivan y explotan. A veces, misiles. |
+| 11 | Inventario, morir y cinemática dentro de una sala. | Mandan sobre la cámara de la sala. |
+
 ## Fases 129 y 130: niveles 2D, luz, puertas y cajas (`Docs/26` y `27`) — sin probar
 
 | # | Qué hacer | Qué debe pasar |

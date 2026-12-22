@@ -83,7 +83,7 @@ const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getCh
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,2);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===26);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===27);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -395,7 +395,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   for(let i=0;i<30;i++){ pl.setX(pl.x+3); run(VX,map); run(PO,map); } assert.equal(nP().length,1,'un emisor'); assert.equal(Math.abs(nP()[0].ang),180,'sale por detras'); assert.equal(nP()[0].x,pl.x); assert(nP()[0].emite);
   mv.setNumber(0); for(let i=0;i<3;i++){ run(VX,map); run(PO,map); } assert(!nP()[0].emite,'parado no levanta polvo'); pasa(0.7); assert.equal(nP().length,0); pl.setPosition(x0,pl.y); gdjs.evtTools.sound.playSound=ps; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
-{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===13 && EL.nombres().includes('Vastago'));
+{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===14 && EL.nombres().includes('Vastago'));
   { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Enemigos_DanoRecibido
     assert(EL.danar(d,10,'Fuego') && EL.danar(d,5)); assert.deepEqual([P().Pendiente,P().Tipo],[15,'Normal'],'suma y el ultimo tipo manda');
     assert(!EL.danar(d,0) && !EL.danar(null,5),'nada que danar'); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); assert(!EL.danar(d,5),'muriendo no recibe'); d.deleteFromScene(); }
@@ -428,7 +428,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const anda=seg=>{ for(let i=0;i<seg/0.016;i++){ vivos.forEach(e=>{ const p=e.pf; if(!p||!p.dest) return; const dx=p.dest[0]-e.x, dy=p.dest[1]-e.y, d=Math.hypot(dx,dy), a=p.v*0.016; if(d<=a){ e.setPosition(...p.dest); p.dest=null; p.sp=0; } else { e.setPosition(e.x+dx/d*a,e.y+dy/d*a); p.sp=p.v; } }); piensa(); } };
   const sk=nace('Skorn',1000,1000,{Mirada:180}); const A=()=>ver(sk), enc=()=>sk.getVariables().get('Estado').getChild('Encombate').getAsNumber();
   assert.deepEqual([A().CasaX,A().CasaY,A().MiradaBase,A().Estado],[1000,1000,180,'guardia'],'puesto y mirada del editor');
-  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===6 && map.getGame().lsNav.version===4 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA;
+  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===7 && map.getGame().lsNav.version===4 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA;
   // alerta: duda Reaccion s antes de perseguir
   pl.setPosition(1000+D.Vision-20,1000); piensa(); sk.lsIA.espera=1e9; assert.equal(A().Estado,'guardia','a su espalda no te ve');
   pl.setPosition(1000-D.Vision+20,1000); piensa(); assert.equal(A().Estado,'alerta','te ve: duda'); assert.equal(enc(),0,'aun no es combate');
@@ -807,8 +807,8 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   // efecto una sola vez: velocidad x mult; correr (en combate) gasta 1/mult; rodar en combate cuesta 1/mult
   Lib.peso=()=>60; run(STA,hub); near(M.getChild('VelocidadActual').getAsNumber(),160*0.6,'150 %: velocidad x0,6'); assert(M.getChild('VelocidadActual').getAsNumber()>0);
   hub.lsExpedicion=true; const CBa=G('Expedicion').getChild('Combate').getChild('Activo'), cba0=CBa.getAsNumber(); CBa.setNumber(1); G('Expedicion').getChild('Mochila').fromJSObject([]); Object.keys(e0).forEach(k=>G('Expedicion').getChild('Equipo').getChild(k).fromJSObject(Lib.vacio())); G('Expedicion').getChild('Equipo').getChild('Mochila').fromJSObject(Lib.nueva('MochilaGrande',1)); Lib.peso=()=>60; run(STA,hub);
-  near(SP.getChild('StaminaDrenaje').getAsNumber(),CB.getChild('CosteCorrerCombate').getAsNumber()/0.6,'drenaje x 1/mult'); run(MOV,hub); const LM=hub.getGame().lsMovimiento; near(LM.coste(hub,LM.cfg()),30/0.6,'rodar en combate / mult');
-  CBa.setNumber(0); near(LM.coste(hub,LM.cfg()),0,'fuera de combate sigue gratis'); CBa.setNumber(cba0); hub.lsExpedicion=false;
+  near(SP.getChild('StaminaDrenaje').getAsNumber(),CB.getChild('CosteCorrer').getAsNumber()/0.6,'drenaje x 1/mult'); run(MOV,hub); const LM=hub.getGame().lsMovimiento; near(LM.coste(hub,LM.cfg()),30/0.6,'rodar en partida / mult');
+  CBa.setNumber(0); near(LM.coste(hub,LM.cfg()),30/0.6,'fuera de combate cuesta igual (fase 131)'); CBa.setNumber(cba0); hub.lsExpedicion=false;
   Lib.peso=peso0; XM.fromJSObject(xm0); XE.fromJSObject(xe0); PM.fromJSObject(m0); Object.keys(e0).forEach(k=>PE.getChild(k).fromJSObject(e0[k])); run(STA,hub); near(M.getChild('VelocidadActual').getAsNumber()>0?1:0,1);
   // inventario: barra + "Carga x / y kg" bajo la mochila y peso en la ficha
   inp('Inventario',1); frame(map,EXP,CONT,UI); assert(map.lsInvUI.abierto,'abre el inventario'); frame(map,UI); assert(map.getObjects('UI_Inv_Texto').some(o=>/^Carga [\d.]+ \/ \d+ kg$/.test(o.text)),'texto de carga'); inp('Inventario',1); frame(map,EXP,CONT,UI); assert(!map.lsInvUI.abierto); }
@@ -887,7 +887,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
 // ---------- Portales: ir a el Nivel 1 y volver sin perder la expedicion ni el estado del mapa ----------
 { const pl=map.getObjects('Player')[0]; const moch0=JSON.stringify(E().Mochila); const runId=E().Id;
   const cajaId=Object.keys(E().Mapas.Nivel0.Cajas)[0], cajaAntes=JSON.stringify(E().Mapas.Nivel0.Cajas[cajaId]);
-  const LMs=map.getGame().lsMapa; assert.equal(LMs.version,7);
+  const LMs=map.getGame().lsMapa; assert.equal(LMs.version,8);
   const sk=map.createObject('Skorn'); sk.setPosition(800,800); LMs.seguir(map,sk,'Skorn_800_800');
   sk.getVariables().get('Estado').getChild('Muriendo').setNumber(1); frame(map,EXP); assert.equal(E().Mapas.Nivel0.Muertos.Skorn_800_800,1,'muerte registrada');
   const sk3=map.createObject('Skorn'); sk3.setPosition(850,850); LMs.seguir(map,sk3,'Skorn_850_850'); sk3.deleteFromScene(); frame(map,EXP); assert.equal(E().Mapas.Nivel0.Muertos.Skorn_850_850,1,'desaparecer = muerto (borrado sin pasar por Muriendo)');
@@ -950,7 +950,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     en5.find(o=>o.getVariables().get('Identificacion').getChild('IdMapa').getAsString()==='Zona3_0').getVariables().get('Stats').getChild('VidaActual').setNumber(7); en5.find(o=>o.getVariables().get('Identificacion').getChild('IdMapa').getAsString()==='Zona3_0').setPosition(777,555);
     en5.find(o=>o.getVariables().get('Identificacion').getChild('IdMapa').getAsString()==='Zona3_1').getVariables().get('Estado').getChild('Muriendo').setNumber(1); frame(g5,EXP);
     const ult=g5.createObject('Skorn'); ult.setPosition(333,333); g5.getGame().lsMapa.seguir(g5,ult,'Skorn_333_333'); ult.getVariables().get('Estado').getChild('Muriendo').setNumber(1); // muere en el fotograma del portal
-    g5.getGame().lsMapa.volcar(g5); assert.equal(Mp.getChild('Muertos').toJSObject().Skorn_333_333,1,'muerto en el mismo fotograma que el portal: registrado'); assert.equal(Mp.getChild('Muertos').toJSObject().Zona3_1,1,'el muerto de zona queda muerto'); assert.deepEqual(Mp.getChild('Vivos').toJSObject().Zona3_0,{X:777,Y:555,Vida:7,Tipo:'Skorn'},'el vivo se guarda con su vida y tipo');
+    g5.getGame().lsMapa.volcar(g5); assert.equal(Mp.getChild('Muertos').toJSObject().Skorn_333_333,1,'muerto en el mismo fotograma que el portal: registrado'); assert.equal(Mp.getChild('Muertos').toJSObject().Zona3_1,1,'el muerto de zona queda muerto'); assert.deepEqual(Mp.getChild('Vivos').toJSObject().Zona3_0,{X:777,Y:555,Vida:7,Tipo:'Skorn',Ruta:'',Arma:''},'el vivo se guarda con su vida y tipo');
     G('Expedicion').getChild('Transito').setNumber(1);
     const g6=mkMapa('Mapa_Nivel0'); run(SEN,g6); const z6=g6.createObject('ZonaTrigger'); z6.setPosition(480,380); z6.getVariables().get('IDZona').setNumber(3); z6.getVariables().get('Cantidad').setNumber(2); const s6=g6.createObject('EnemySpawner'); s6.setPosition(700,300); s6.getVariables().get('ZonaPertenece').setNumber(3); s6.getVariables().get('Tipo').setString('Skorn');
     frame(g6,LIB,EXP); frame(g6,EXP); run(SZ,g6); frame(g6,EXP);
@@ -1352,7 +1352,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   assert.equal(hub.getVariables().get('Guardado').getChild('Pedir').getAsNumber(),1,'se pide guardar'); assert.deepEqual(P1.Excedente,[]);
   carga(P1); const P2=Pf(); assert.deepEqual(cnt([P2.Alijo,P2.Excedente]),esperado,'idempotente'); assert.equal(P2.Alijo.length,P1.Alijo.length);
   // fase 78: la posicion solo cuenta si venia marcada como guardada (partidas viejas: 0)
-  carga(guardado({Posicion:{X:700,Y:800,Guardada:1}})); assert.deepEqual([Pf().Posicion.X,Pf().Posicion.Y,Pf().Posicion.Guardada],[700,800,1],'posicion guardada se carga'); carga(guardado()); assert.equal(Pf().Posicion.Guardada,0,'partida vieja: sin posicion');
+  carga(guardado({Posicion:{X:700,Y:800,Guardada:1}})); assert.equal(Pf().Posicion.Guardada,0,'del Santuario anterior: se descarta una vez'); assert.equal(Pf().Migraciones.SantuarioNuevo,1); carga(guardado({Posicion:{X:700,Y:800,Guardada:1},Migraciones:{SantuarioNuevo:1}})); assert.deepEqual([Pf().Posicion.X,Pf().Posicion.Y,Pf().Posicion.Guardada],[700,800,1],'posicion guardada se carga'); carga(guardado()); assert.equal(Pf().Posicion.Guardada,0,'partida vieja: sin posicion');
   // con la marca puesta no se vuelve a migrar aunque la caja tenga algo
   const g1=guardado({Migraciones:{CajasSantuario:1}}); carga(g1); assert.equal(Pf().Contenedores.Prueba_1.Contenido.length,2,'con marca: no se toca'); assert.deepEqual(cnt([Pf().Alijo]),cnt([g1.Alijo]));
   // alijo diminuto: lo que no cabe fisicamente va a Excedente (no se pierde)
@@ -1367,7 +1367,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 46 (S1, ADR-030): lsStats reproduce EXACTAMENTE los valores y la velocidad de antes; capas, resumen y proveedores sin ciclos
 { const STA=SALSTA(), pv=hub.getObjects('Player')[0].getVariables(), PE=G('Perfil').getChild('Equipo'), snap=PE.toJSObject(), M=pv.get('Movimiento'), SP=pv.get('Sprint');
   const poner=(k,id)=>PE.getChild(k).fromJSObject(id?Lib.nueva(id,1):Lib.vacio()); let n=0;
-  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,9); assert.equal(St.version,4);
+  run(STA,hub); const Rb=hub.getGame().lsRobot, St=hub.getGame().lsStats; assert.equal(Rb.version,9); assert.equal(St.version,5);
   // valores de Config.Jugador.Base = los que tenia el Player antes de S1
   assert.deepEqual([M.getChild('VelocidadBase').getAsNumber(),M.getChild('MultiplicadorSigilo').getAsNumber(),SP.getChild('MultiplicadorSprint').getAsNumber(),SP.getChild('StaminaMaxima').getAsNumber(),SP.getChild('StaminaDrenaje').getAsNumber(),SP.getChild('StaminaRegen').getAsNumber(),SP.getChild('RegenDelay').getAsNumber(),SP.getChild('UmbralRecuperacion').getAsNumber()],[160,0.5,1.6,100,0,20,1.2,25],'S1 conserva los valores (B4: correr fuera de combate no gasta: drenaje 0)');
   ['','ChalecoLigero','ChalecoEstandar','ChalecoPesado','ChasisReforzado'].forEach(t=>['','NucleoLigero'].forEach(a=>['','DisipadorImpacto'].forEach(c=>{
@@ -1450,12 +1450,12 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 { let MEJ; const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), MA=hub.getGame().lsExpediciones, est=hub.svars.get('EstadosGame'), SAL=G('DatosGame').getChild('Config').getChild('Expediciones').getChild('Salidas');
   assert.equal(MA.version,5); MEJ=PF().getChild('Progreso').getChild('Mejoras'); MEJ.getChild('Mejora_AccesoNivel1').setNumber(1); PF().getChild('Santuario').getChild('Modulos').fromJSObject({});
   G('DatosGame').getChild('Mapas').getChild('Nivel0').getChild('Jefes').fromJSObject([]);
-  assert.deepEqual(MA.rutas(),{Nivel0:{desde:''},Nivel1:{desde:'Nivel0'}},'B5: el Nivel 1 se alcanza por el portal del Nivel 0'); assert(MA.ficha('Nivel0').lineas.some(l=>/Zonas: .*Enfermeria/.test(l)),'la ficha dice que zonas de botin hay');
+  assert.deepEqual(MA.rutas(),{Nivel0:{desde:''},Nivel1:{desde:'Nivel0'}},'B5: el Nivel 1 se alcanza por el portal del Nivel 0'); assert(MA.ficha('Nivel0').lineas.some(l=>/Zonas: .*Enfermería/.test(l)),'la ficha dice que zonas de botin hay');
   let f=MA.filas(); assert.deepEqual(f.map(x=>x.id),['Nivel0','Nivel1']);
-  const g0=f[0], m0=f[1]; assert(g0.ok && /Peligro 1\/3/.test(g0.titulo) && /Enemigos 16 +Cajas 18 +Salidas 2/.test(g0.lineas[1]),'fila: '+g0.titulo+' | '+g0.lineas[1]);
+  const g0=f[0], m0=f[1]; assert(g0.ok && /Peligro 1\/3/.test(g0.titulo) && /Enemigos 12 +Cajas 18 +Salidas 2/.test(g0.lineas[1]),'fila: '+g0.titulo+' | '+g0.lineas[1]);
   assert(!m0.ok && !m0.hacer && m0.boton==='Por portal' && /Se llega desde Nivel 0/.test(m0.lineas[1]),'B5: el Nivel 1 no es destino directo aunque este abierto: '+m0.lineas[1]);
   const fm=MA.ficha('Nivel1'); assert(/Nivel 1 +Peligro 2\/3/.test(fm.titulo) && fm.imagen==='' && fm.sinImagen,'ficha: titulo y marcador de imagen');
-  ['Se llega desde Nivel 0','Requiere: .*\\(cumplido\\)','Enemigos: .*Skorn bruto x2.*\\(\\+6 en zonas\\)','Jefe: Capataz Skorn 40%','Botin: ','Salidas: .*Muelle 9 s','Portales: Nivel 0'].forEach(r=>assert(fm.lineas.some(l=>new RegExp(r).test(l)),'ficha Nivel 1: '+r+' | '+fm.lineas.join(' / ')));
+  ['Se llega desde Nivel 0','Requiere: .*\\(cumplido\\)','Patrullas: hasta 5 grupos','Enemigos: .*Unidad pesada x1.*\\(\\+6 en zonas\\)','Jefe: Capataz Skorn 40%','Botin: ','Salidas: .*Muelle 9 s','Portales: Nivel 0'].forEach(r=>assert(fm.lineas.some(l=>new RegExp(r).test(l)),'ficha Nivel 1: '+r+' | '+fm.lineas.join(' / ')));
   assert(/Sales desde el Santuario/.test(MA.ficha('Nivel0').lineas[0]));
   // salida configurable por datos: si el Santuario saliera a el Nivel 1, se respetaria su requisito
   SAL.fromJSObject(['Nivel1']); MEJ.getChild('Mejora_AccesoNivel1').setNumber(0); f=MA.filas(); assert.deepEqual(f.map(x=>x.id),['Nivel1','Nivel0']); assert(!f[0].ok && /Requiere/.test(f[0].lineas[1]) && /Bloqueado/.test(f[0].boton),'salida cerrada muestra lo que falta');
@@ -1477,7 +1477,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 53 (S2, ADR-035): rodar, estado de combate y capa temporal de lsStats
 { const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'), STA2=codeMarked('// Estadisticas del jugador'), CMB=codeMarked('// Estado de combate (Sis_Enemigos'), COL2=codeMarked('// Enemigos colocados a mano');
   const gm=hub.getGame(), pl=hub.getObjects('Player')[0], pv=pl.getVariables(), R=k=>pv.get('Rodar').getChild(k), I=k=>G('Input').getChild(k), M=k=>pv.get('Movimiento').getChild(k), ST=pv.get('Sprint').getChild('StaminaActual'), est2=hub.svars.get('EstadosGame');
-  const snapI=G('Input').toJSObject(); run(MOV,hub); const LM=gm.lsMovimiento; assert.equal(LM.version,4);
+  const snapI=G('Input').toJSObject(); run(MOV,hub); const LM=gm.lsMovimiento; assert.equal(LM.version,5);
   const CFG=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Rodar'); assert.deepEqual(['Velocidad','Duracion','Coste','Recuperacion','Inmune','CosteFuera'].map(k=>CFG.getChild(k).getAsNumber()),[470,0.22,30,0.8,0,0],'G (fase 68): rodar ~103 px, sin invulnerabilidad'); assert(CFG.getChild('Velocidad').getAsNumber()<=600);
   const reset=()=>{ ['Disparo','Recargar','Arma1','Arma2','Interactuar','InteractuarMantener','Curar','Rapido','Correr','Sigilo','Rodar','Derecha','Izquierda','Arriba','Abajo'].forEach(k=>inp(k,0)); R('Activo').setNumber(0); R('Tiempo').setNumber(0); R('Recuperacion').setNumber(0); ST.setNumber(100); est2.getChild('Muerte').setNumber(0); est2.getChild('Pausa').setNumber(0); pv.get('Curacion').getChild('Usando').setNumber(0); pv.get('Estado').getChild('Actual').setNumber(0); };
   // fase 69: fuera de combate (y en el Santuario) rodar es gratis; en combate cuesta Coste
@@ -1508,12 +1508,12 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   sk2.getVariables().get('Estado').getChild('Encombate').setNumber(0); mpv.get('Vida').getChild('Actual').setNumber(mpv.get('Vida').getChild('Actual').getAsNumber()-5); run(CMB,map); assert.equal(act(),1,'perder integridad entra en combate');
   sk2.deleteFromScene();
   // ---- capa temporal de lsStats: el coste de correr sale de la config segun el combate ----
-  const SP=pv.get('Sprint').getChild('StaminaDrenaje'), PV0=pv; hub.lsExpedicion=true; const cc=cfgC.getChild('CosteCorrerCombate').getAsNumber(), cf=cfgC.getChild('CosteCorrerFuera').getAsNumber();
-  assert.equal(cc,20); assert.equal(cf,0,'B4: correr fuera de combate no gasta');
-  CB.getChild('Activo').setNumber(0); cfgC.getChild('CosteCorrerFuera').setNumber(0); run(STA2,hub); assert.equal(SP.getAsNumber(),0,'fuera de combate correr gratis si se configura');
-  CB.getChild('Activo').setNumber(1); run(STA2,hub); assert.equal(SP.getAsNumber(),20,'en combate cuesta CosteCorrerCombate');
+  const SP=pv.get('Sprint').getChild('StaminaDrenaje'), PV0=pv; hub.lsExpedicion=true; const cc=cfgC.getChild('CosteCorrer').getAsNumber(), cf=cfgC.getChild('CosteCorrerFuera').getAsNumber();
+  assert.equal(cc,20); assert.equal(cf,0,'en el Santuario correr no gasta');
+  CB.getChild('Activo').setNumber(0); run(STA2,hub); assert.equal(SP.getAsNumber(),20,'en partida cuesta aunque no haya combate (fase 131)');
+  CB.getChild('Activo').setNumber(1); run(STA2,hub); assert.equal(SP.getAsNumber(),20,'y en combate, lo mismo');
   G('Expedicion').getChild('Efectos').getChild('Prueba').fromJSObject({Mult:{VelocidadAndar:2},Suma:{}}); run(STA2,hub); assert.equal(pv.get('Movimiento').getChild('VelocidadActual').getAsNumber(),320,'un efecto temporal multiplica la velocidad');
-  G('Expedicion').getChild('Efectos').fromJSObject({}); cfgC.getChild('CosteCorrerFuera').setNumber(cf); CB.getChild('Activo').setNumber(0); delete hub.lsExpedicion; run(STA2,hub); assert.equal(SP.getAsNumber(),0,'Santuario: correr gratis');
+  G('Expedicion').getChild('Efectos').fromJSObject({}); CB.getChild('Activo').setNumber(0); delete hub.lsExpedicion; run(STA2,hub); assert.equal(SP.getAsNumber(),0,'Santuario: correr gratis');
   G('Input').fromJSObject(snapI); mpv.get('Vida').getChild('Actual').setNumber(100); }
 // fase 54 (S7): el panel de lista es comun y sale de datos (Config.UI): un proveedor nuevo funciona sin tocar Sis_Inventario
 { const UIc=G('DatosGame').getChild('Config').getChild('UI'), COM=codeMarked('// Sis_Comercio'), gm=hub.getGame();
@@ -1721,7 +1721,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   assert(n(PM.toJSObject(),'Cinta').length && n(PM.toJSObject(),'Chatarra')[0].Cantidad===3,'tomado'); assert.deepEqual(caja.map(e=>e.ItemId),['Componentes'],'lo oculto se queda');
   inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); frame(hub,COM,UI); G('Perfil').fromJSObject(snapP); hub.lsAviso=null; }
 // fase 92 (J1): reglas de accion (Config.Jugador.Acciones, lsMovimiento v4)
-{ const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'); run(MOV,map); const LM=map.getGame().lsMovimiento; assert.equal(LM.version,4);
+{ const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'); run(MOV,map); const LM=map.getGame().lsMovimiento; assert.equal(LM.version,5);
   assert(codeMarked('// Reglas de accion y rodar'),'entrada() al final de Sis_Input');
   const pv=map.getObjects('Player')[0].getVariables(), est=map.svars.get('EstadosGame'), snapI=G('Input').toJSObject(), AA=G('Expedicion').getChild('ArmaActual'), snapA=AA.toJSObject(), exp0=map.lsExpedicion;
   const RO=pv.get('Rodar').getChild('Activo'), CU=pv.get('Curacion').getChild('Usando'), RE=pv.get('Armas').getChild('Recarga').getChild('Recargando'), I=k=>G('Input').getChild(k).getAsNumber();
@@ -1768,14 +1768,14 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   map.lsGracia=0; G('Expedicion').getChild('Estado').setString('EnCurso'); RB.fromJSObject({Actual:60,Estructural:0,Estados:{SangradoLeve:{Pilas:1,Resto:40,Tick:0.01}}}); run(SAL,map); map.timersReset=[]; nada(); assert(vida()<60,'el tick quita'); assert.equal(map.timersReset.length,0,'el tick no reinicia la energia');
   GR.setNumber(0); map.lsGracia=0; G('Expedicion').fromJSObject(snapE); pv.get('Dano').getChild('Fuente').setString(''); RE.setNumber(0); run(SAL,map); }
 // fase 94: linea libre de muros compartida (lsEnemigos despejado; la usan la IA y las explosiones)
-{ run(codeMarked('// Sis_Enemigos: libreria'),map); const E=map.getGame().lsEnemigos; assert.equal(E.version,13);
+{ run(codeMarked('// Sis_Enemigos: libreria'),map); const E=map.getGame().lsEnemigos; assert.equal(E.version,14);
   const mu=map.createObject('Colisiones'); mu.muro=[5000,5010];
   assert(E.despejado(map,4900,100,4990,100,8),'sin muro en medio'); assert(!E.despejado(map,4900,100,5100,100,8),'el muro tapa'); assert(E.despejado(map,5100,100,5200,100),'paso por defecto');
   mu.deleteFromScene(); }
 // fase 95: granadas y explosiones (lsExplosivos): area con caida, muros, ciclo de vida, uso rapido y reglas
 { const EX=codeMarked('// Explosivos (Sis_Armas'), SUP=codeMarked('// Supervivencia en expedicion'), SAL=SALSTA();
   const VXE=codeMarked('// Efectos visuales (Sis_Objetos'), durE=G('DatosGame').getChild('VFX').getChild('Explosion').getChild('Duracion').getAsNumber();
-  run(codeMarked('// Sis_Enemigos: libreria'),map); run(codeMarked('// Movimiento (Sis_Jugador_Control'),map); run(VXE,map); run(EX,map); const X=map.getGame().lsExplosivos; assert.equal(X.version,5);
+  run(codeMarked('// Sis_Enemigos: libreria'),map); run(codeMarked('// Movimiento (Sis_Jugador_Control'),map); run(VXE,map); run(EX,map); const X=map.getGame().lsExplosivos; assert.equal(X.version,6);
   const exp0=map.lsExpedicion, snapE=G('Expedicion').toJSObject(), snapR=G('Perfil').getChild('Rapido').toJSObject(), snapI=G('Input').toJSObject(); map.lsExpedicion=true;
   const pl=map.getObjects('Player')[0], pv=pl.getVariables(), px0=pl.x, py0=pl.y, XD=G('DatosGame').getChild('Explosiones').getChild('Fragmentacion'), D=XD.toJSObject();
   const PD=()=>pv.get('Dano').getChild('Pendiente').getAsNumber();
@@ -1869,18 +1869,23 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const L_=Lib, ok={ok:false};
   for(const esc of ['Santuario',...Object.values(D0().Mapas).map(m=>m.Escena)]){ const id=Object.keys(D0().Mapas).find(k=>D0().Mapas[k].Escena===esc), M=D0().Mapas[id], T=D0().Temas[id?M.Tema:esc]; if(id) G('Mapa').getChild('Tema').setString(M.Tema); ok.ok=false; const sc=monta(esc,ok), N=()=>sc.getGame().lsNivel, LE=proj.layouts.find(l=>l.name===esc);
     run(NIV,sc); assert.equal(sc.getObjects('SombraMuro').length,0,'espera a que carguen los tilemaps'); ok.ok=true; run(NIV,sc); run(NIV,sc);
-    const col=TILES(LE,'Colisiones').layers[0].tiles, so=sc.getObjects('SombraMuro'), solido=(x,y)=>{ const t=(col[Math.floor(y/32)]||[])[Math.floor(x/32)]; return t!==undefined&&t!==-1; }; assert(so.length>50&&so.length<450,esc+' tiras: '+so.length);
+    const col=TILES(LE,'Colisiones').layers[0].tiles, so=sc.getObjects('SombraMuro'), solido=(x,y)=>{ const t=(col[Math.floor(y/32)]||[])[Math.floor(x/32)]; return t!==undefined&&t!==-1; }; assert(so.length>20&&so.length<450,esc+' tiras: '+so.length);
     so.forEach(o=>{ assert(o.hidden,'las sombras no se ven'); for(let x=o.x+1;x<o.x+o.w;x+=8) for(let y=o.y+1;y<o.y+o.h;y+=8) assert(solido(x,y),esc+': tira fuera del muro en '+x+','+y); });
     const nl=TILES(LE,'Decoraciones').layers[0].tiles.flat().filter(t=>T.Luces.some(q=>q.Tile===t)).length+LE.instances.filter(i=>i.name==='LuzNivel').length; assert(nl>10); assert.equal(sc.getObjects('LuzNivel').length,nl+1,'una por lampara y la del jugador'); assert(sc.getObjects('LuzNivel').every(o=>o.radio>0&&/^\d+;\d+;\d+$/.test(o.color))); assert.deepEqual(sc.getLayer('Lighting').fondo,T.Ambiente.split(';').map(Number));
     const pj=sc.getObjects('Player')[0]; pj.setPosition(300,300); run(NIV,sc); assert(sc.getObjects('LuzNivel').some(l=>l.x===300&&l.y===300),'la luz sigue al jugador'); if(!id) continue;
     // cada zona de botin tiene su tabla, su aviso al entrar y sus cajas dentro
     sc.getObjects('ZonaTrigger').filter(z=>z.vars.get('Botin').getAsString()).forEach(z=>{ const b=z.vars.get('Botin').getAsString(), tb=D0().ZonasBotin[b].Tablas, x=z.x+20, y=z.y+20; assert.equal(N().zona(sc,x,y),b);
       const caja=sc.createObject('Contenedor'); caja.setPosition(x,y); assert.equal(N().tabla(sc,caja,'Caja','normal'),tb.Caja); assert.equal(N().tabla(sc,caja,'CajaRica','normal'),'normal','lo que la zona no cambia sigue igual'); caja.setPosition(-500,-500); assert.equal(N().tabla(sc,caja,'Caja','normal'),'normal'); caja.deleteFromScene();
-      pj.setPosition(-500,-500); run(NIV,sc); sc.lsAviso=null; pj.setPosition(x,y); run(NIV,sc); assert.equal(sc.lsAviso.texto,D0().Textos.ZonasBotin[b]); sc.lsAviso=null; run(NIV,sc); assert.equal(sc.lsAviso,null,'una vez al entrar'); });
+      pj.setPosition(-500,-500); run(NIV,sc); const dice=[]; sc.getGame().lsMensajes={decir:(s,c,t)=>dice.push(c+':'+t)}; pj.setPosition(x,y); run(NIV,sc); run(NIV,sc); assert.deepEqual(dice,['Zona:'+D0().Textos.Zonas[b]],'una vez al entrar'); });
     assert.deepEqual(M.Ficha.ZonasBotin.slice().sort(),sc.getObjects('ZonaTrigger').map(z=>z.vars.get('Botin').getAsString()).filter(Boolean).sort()); }
   // sombras: solo el borde de un muro grueso, sin rendija donde se cruzan dos muros, y lo de SinSombra (y los volteos) no confunde
   { run(NIV,hub); const N=hub.getGame().lsNivel, S=(t,sin)=>N.sombras(t,sin||[]); assert.deepEqual(S([[-1,-1,-1],[8,8,8],[-1,-1,-1]]),[[0,34,96,8]]); assert.deepEqual(S([[8]]),[[6,2,20,8]]); assert.deepEqual(S([[8,8],[-1,-1]],[8]),[]); assert.deepEqual(S([[-1,-1],[0x80000000|13,13],[-1,-1]],[13]),[],'volteado');
     const c=S([[8,8,8],[8,-1,-1],[8,-1,-1]]); assert(c.some(q=>q[0]===0&&q[2]===96)&&c.some(q=>q[1]===2&&q[3]>=72),'esquina cerrada: '+JSON.stringify(c)); }
+  // cono de vision (fase 131): apunta con el raton, se queda quieto en pausa y falta donde Radio es 0
+  { ok.ok=true; G('Mapa').getChild('Tema').setString(D0().Mapas.Nivel0.Tema); const sc=monta('Mapa_Nivel0',ok), pj=sc.getObjects('Player')[0], C=D0().Temas[D0().Mapas.Nivel0.Tema].Cono; pj.setPosition(300,300); inp('ApuntarX',300); inp('ApuntarY',500); run(NIV,sc); run(NIV,sc);
+    const c=sc.getObjects('LuzCono'); assert.equal(c.length,1); assert.equal(c[0].radio,C.Radio); assert.equal(c[0].color,C.Color); assert.deepEqual([c[0].x,c[0].y,Math.round(c[0].getAngle())],[300,300,90]); const e=sc.getVariables().get('EstadosGame').getChild('Pausa'); e.setNumber(1); inp('ApuntarX',900); run(NIV,sc); assert.equal(Math.round(c[0].getAngle()),90,'en pausa no gira'); e.setNumber(0);
+    const am=D0().Temas.Amarillo, sum=(...l)=>l.map(x=>x.split(';').map(Number)).reduce((a,b)=>a.map((v,i)=>v+b[i])); sum(am.Ambiente,am.Luces[0].Color).forEach(v=>assert(v<=255,'una lampara no quema el color'));
+    const s2=monta('Santuario',ok); run(NIV,s2); run(NIV,s2); assert.equal(s2.getObjects('LuzCono').length,0,'Santuario sin cono'); }
   // puertas: abrir, cerrar, no pillar a nadie, romper, cerrarse sola y recordar su estado al volver
   { const sc=mkMapa('Mapa_Nivel0'), pj=sc.getObjects('Player')[0], g=sc.getGame(), est={}, son=[]; sc.lsExpedicion={}; g.lsInv=Lib; run(codeMarked('// Sis_Enemigos: libreria'),sc); run(codeMarked('// Navegacion de enemigos'),sc); g.lsNav.todos.length=0; G('Expedicion').getChild('Estado').setString('EnCurso');
     g.lsMapa={estado:()=>new V(est,'m')}; g.lsSonido={tocar:(s,n)=>son.push(n)}; run(NIV,sc);
@@ -1889,9 +1894,26 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
     pj.separateFromObjects=()=>{}; pj.setPosition(600,360); const o=crea(sc,'Metal_H',568,384), LP=()=>g.lsPuertas, q=()=>LP().lista(sc)[0], pasa=(n,F)=>{ for(let i=0;i<n;i++){ sc.lsInteraccion.best=null; sc.lsInteraccion.props=[]; inp('Interactuar',F&&!i?1:0); G('Interaccion').getChild('Tipo').setString(F&&!i?'Puerta':''); run(PUE,sc); } inp('Interactuar',0); };
     pasa(1); assert(q().tapa&&o.fr===0&&o.obs.imp); assert(LP().corta(sc,600,300,600,500),'cerrada: tapa la linea'); assert(!LP().corta(sc,700,300,700,500)); assert(!g.lsEnemigos.despejado(sc,600,300,600,500)); assert(sc.lsInteraccion.props.some(t=>/^Puerta:.*Abrir.*Puerta metalica/.test(t)),sc.lsInteraccion.props.join()); assert.equal(sc.getObjects('SombraMuro').length,1);
     pasa(1,true); assert(q().abierta&&q().tapa,'mientras se abre sigue tapando'); pasa(40); assert(!q().tapa&&!o.obs.imp&&o.fr===o.getAnimationFrameCount()-2); assert.equal(sc.getObjects('SombraMuro')[0].tapaLuz,false); assert(!LP().corta(sc,600,300,600,500)); assert(sc.lsInteraccion.props.some(t=>/Cerrar/.test(t))); assert.deepEqual(son,['PuertaAbrir']);
-    pj.setPosition(600,400); assert.equal(LP().cerrar(sc,q()),false,'contigo dentro no se cierra'); pasa(400); assert(q().abierta,'ni sola'); pj.setPosition(600,300); pasa(2); assert(!q().abierta&&q().tapa,'se cierra sola a los Cierra s'); assert.equal(son[1],'PuertaCerrar');
+    pj.setPosition(600,372); pasa(1,true); assert(!q().abierta,'pegado a ella se cierra: antes habia que alejarse y volver'); pasa(40); pasa(1,true); assert(q().abierta,'y se abre otra vez'); pasa(40); son.length=1;
+    pj.setPosition(600,400); assert.equal(LP().cerrar(sc,q()),false,'contigo dentro no se cierra'); pasa(1,true); assert(q().abierta&&/algo en medio/.test(sc.lsAviso.texto),'y lo dice'); pasa(400); assert(q().abierta,'ni sola'); pj.setPosition(600,300); pasa(2); assert(!q().abierta&&q().tapa,'se cierra sola a los Cierra s'); assert.equal(son[1],'PuertaCerrar');
     pj.setPosition(600,900); LP().golpear(sc,q(),100); assert(q().tapa&&!q().rota); LP().golpear(sc,q(),100); assert(q().rota&&!q().tapa&&o.fr===o.getAnimationFrameCount()-1,'rota'); assert.deepEqual(son.slice(2),['PuertaGolpe','PuertaRota']); assert.equal(est.m.Puertas.P1.Vida,-20);
     const [,q2,o2]=otra('Metal_H'); assert(q2.rota&&!o2.obs.imp,'al volver al mapa sigue rota'); est.m={}; const [L3,q3,,s3]=otra('Blindada_V'); L3.golpear(s3,q3,9999); assert(q3.tapa,'Vida 0 = irrompible'); }
+  // mensajes (fase 131, ADR-064): cada canal por su lado; el ultimo sustituye al anterior; aparecen y se van solos
+  { const MEN=codeMarked('// Mensajes en pantalla'), sc=mkMapa('Mapa_Nivel0'), C=D0().Config.Mensajes, T=()=>sc.getObjects('UI_Mensaje').filter(o=>!o.hidden).map(o=>o.text); run(MEN,sc); assert.equal(sc.getObjects('UI_Mensaje').length,0);
+    sc.getGame().lsMensajes.decir(sc,'Zona','Taller'); Lib.aviso(sc,'Mochila llena',1); for(let i=0;i<20;i++) run(MEN,sc); assert.deepEqual(T(),['T A L L E R','Mochila llena']); const [z,a]=sc.getObjects('UI_Mensaje'); assert.equal(z.op,255); assert(z.y<200&&a.y>500,'la zona arriba y el aviso abajo'); assert(z.tam>a.tam);
+    Lib.aviso(sc,'Otra cosa',1); for(let i=0;i<20;i++) run(MEN,sc); assert.deepEqual(T(),['T A L L E R','Otra cosa']); assert.equal(sc.getObjects('UI_Mensaje').length,2,'un texto por canal');
+    for(let i=0;i<(C.Zona.Entra+C.Zona.Dura+C.Zona.Sale+3)/0.016;i++) run(MEN,sc); assert.deepEqual(T(),[],'se van solos'); }
+  // interiores (fase 131, ADR-065): dentro, la camara fija en el centro y lo de fuera apagado; fuera, todo vuelve; la muerte y el inventario mandan mas
+  { ok.ok=true; const INT=codeMarked('// Interiores (Sis_Nivel'), sc=monta('Mapa_Nivel0',ok), pj=sc.getObjects('Player')[0], z=sc.getObjects('ZonaTrigger').find(o=>o.vars.get('Botin').getAsString()==='Enfermeria'), q=(n)=>{ for(let i=0;i<n;i++){ sc.lsInteraccion.best=null; run(INT,sc); run(CAM,sc); } }, cam=()=>{ const l=sc.getLayer(''); return [Math.round(l.getCameraX()),Math.round(l.getCameraY())]; };
+    pj.setPosition(z.x-300,z.y+100); q(200); const Z0=sc.getLayer('').getCameraZoom(); assert(!sc.lsInteriorE.dib,'fuera no se dibuja nada');
+    pj.setPosition(z.x+40,z.y+60); q(300); const I=D0().Interiores.Sala; assert.deepEqual(cam(),[Math.round(z.x+z.getWidth()/2),Math.round(z.y+z.getHeight()/2)],'en el centro de la sala'); pj.setPosition(z.x+200,z.y+150); q(100); assert.deepEqual(cam(),[Math.round(z.x+z.getWidth()/2),Math.round(z.y+z.getHeight()/2)],'no sigue al jugador');
+    const Zi=sc.getLayer('').getCameraZoom(); assert(Zi<=Z0*I.ZoomMax+1e-6&&Zi>=Z0*I.ZoomMin-1e-6); assert(1280/Zi>=z.getWidth()&&720/Zi>=z.getHeight(),'cabe entera'); assert.equal(sc.lsInteriorE.k,1); const d=sc.lsInteriorE.dib, r0=d.rects; q(1); assert.equal(d.rects-r0,4,'cuatro lados de sombra'); assert.equal(d.getLayer(),'Avisos');
+    pj.setPosition(z.x+z.getWidth()+5,z.y+100); q(2); assert(sc.lsInteriorE.z,'en el umbral no parpadea'); pj.setPosition(z.x+z.getWidth()+60,z.y+100); q(300); assert.equal(sc.lsInteriorE.k,0); assert.equal(sc.getLayer('').getCameraZoom(),Z0,'fuera, la camara de siempre'); const r1=d.rects; q(1); assert.equal(d.rects,r1); }
+  // Unidad pesada (fase 131): su arma sale al azar, sus balas explotan, y su explosion hiere al jugador y no a los suyos
+  { const sc=mkMapa('Mapa_Nivel0'), rnd=Math.random, g=sc.getGame(); g.lsInv=Lib; run(codeMarked('// Sis_Enemigos: libreria'),sc); run(codeMarked('// Explosivos (Sis_Armas'),sc); g.lsSonido={tocar(){}};
+    const saca=v=>{ Math.random=()=>v; const e=sc.createObject('UnidadPesada'); g.lsEnemigos.preparar(sc,e,'UnidadPesada',false); Math.random=rnd; return e.vars.get('Colocacion').getChild('Arma').getAsString(); }; assert.equal(saca(0.5),'Arma_SKD9'); assert.equal(saca(0.99),'Arma_Lanzamisiles'); const Az=D0().Enemigos.UnidadPesada.Combate.Arma.Azar; assert(Az[1].Peso/(Az[0].Peso+Az[1].Peso)<=0.2,'poca probabilidad');
+    const st=(a,p)=>Lib.statsArma(Lib.nueva(a,1),[],p); assert.equal(st('Arma_SKD9','BalaExplosiva').ExplosionProyectil,'BalaExplosiva'); assert.equal(st('Arma_SKD9').ExplosionProyectil||'',''); assert.equal(st('Arma_Lanzamisiles','BalaExplosiva').ExplosionProyectil,'Misil','la que ya explota conserva la suya');
+    const pj=sc.getObjects('Player')[0], P=pj.vars.get('Dano'), s=sc.createObject('Skorn'); pj.setPosition(9000,500); s.setPosition(9010,500); s.vars.get('Estado').getChild('Inicializado').setNumber(1); P.getChild('Pendiente').setNumber(0); g.lsExplosivos.explotar(sc,9000,500,'Misil','UnidadPesada'); assert.equal(P.getChild('Pendiente').getAsNumber(),D0().Explosiones.Misil.Dano); assert.equal(P.getChild('Fuente').getAsString(),'UnidadPesada'); assert.equal(s.vars.get('Dano').getChild('Pendiente').getAsNumber(),0); }
   // la caja usa la tabla de su zona al abrirse
   { ok.ok=true; const sc=monta('Mapa_Nivel0',ok); run(NIV,sc); const z=sc.getObjects('ZonaTrigger').find(o=>o.vars.get('Botin').getAsString()==='Enfermeria'), b=sc.createObject('Contenedor'), tira=Lib.tirar, pide=[];
     b.vars.get('Tipo').setString('Caja'); b.vars.get('Id').setString('CajaZona'); b.setPosition(z.x+30,z.y+30); sc.getObjects('Player')[0].setPosition(z.x+30,z.y+40); G('Expedicion').getChild('Estado').setString('EnCurso'); G('Expedicion').getChild('MapaActual').setString('Nivel0'); sc.getGame().lsMapa={estado:()=>G('Expedicion').getChild('Mapas').getChild('Nivel0')};

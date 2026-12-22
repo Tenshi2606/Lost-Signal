@@ -596,3 +596,9 @@ Todo por `lsSonido` y `DatosGame.Transiciones`; HUD de estamina y recarga nuevos
 - Datos nuevos: `DatosGame.Puertas`, `Enemigos.<X>.IA.Puertas`, `Temas.<T>.SinSombra`, `Temas.Santuario`, `Interaccion.Tipos.Puerta`, cuatro sonidos `Puerta*` (reutilizan archivos que ya estaban).
 - Retirado: escenas `Mapa_Gasolinera` y `Mapa_Mina` con sus datos, textos, sonidos e imágenes; `Muro3D`; `Traspasables`; `Sis_Mundo_Comun`; `Herramientas/mina.py`.
 - `Mejora_AccesoMina` pasa a `Mejora_AccesoNivel1` (la carga convierte las partidas viejas), `Mis_Mina` a `Mis_Nivel1` y `Mis_Limpieza` es del Nivel 0.
+
+## Fase 131: cono de visión, mensajes, interiores, patrullas y Santuario nuevo (`Docs/28`, ADR-064 a 066)
+- Librerías nuevas: `lsMensajes` (Sis_UI_HUD), `lsInterior` (Sis_Nivel), `lsPatrullas` (Sis_Enemigos). Objetos: `LuzCono`, `UI_Mensaje`, `Explorador`, `UnidadPesada`, `Umbral` (Santuario). Variables `Interior` y `Nombre` en `ZonaTrigger`.
+- Datos nuevos: `Config.Mensajes`, `Interiores`, `Temas.<T>.Cono`, `Mapas.<Id>.Patrullas`, `Config.IA.AvisaGrupo`, `IA.Alarma`, `Combate.Arma.Azar` y `.Proyectil`, cinco `Encuentros.Ronda_*`, `Lanzamisiles` y su munición.
+- Cambios de nombre: `Textos.ZonasBotin` → `Textos.Zonas`; `Config.Combate.CosteCorrerCombate` → `CosteCorrer`. Retirado: `Interaccion.Tipos.Aviso` y las tres imágenes del Santuario viejo.
+- Niveles 0 y 1 rehechos con el generador (no tenían retoques a mano): mismo plano, con zonas oscuras, rutas y menos guardias sueltos.

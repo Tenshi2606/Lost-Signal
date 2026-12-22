@@ -1,11 +1,13 @@
 """Niveles laberinticos por semilla (ADR-060 y 062, Docs/26). genera(datos) devuelve lo que nuevo_mapa.py espera de un generador.
 Un nivel nuevo = copiar niveles/nivel0.py y cambiar sus datos; luego: python3 nuevo_mapa.py proyecto.json salida.json niveles/mi_nivel.py
 El plano son CELDAS de 8 x 8 tiles (1 de muro + 7 libres). Entre dos celdas hay muro, un paso de 3 tiles, un hueco de 2 (con o sin puerta) o nada; todo queda siempre unido.
-Datos: ID, ESCENA, NOMBRE, TEMA (DatosGame.Temas), SEMILLA, CELDAS (columnas, filas), HUECOS 0-1 (pasos de mas: 0 = laberinto, 1 = casi diafano), LUZ 0-1 (celdas con lampara),
+Datos: ID, ESCENA, NOMBRE, TEMA (DatosGame.Temas), SEMILLA, CELDAS (columnas, filas), HUECOS 0-1 (pasos de mas: 0 = laberinto, 1 = casi diafano), LUZ 0-1 (celdas con lampara), OSCURAS (cuantas zonas de 3 x 3 celdas se quedan sin ninguna),
   SALAS (cuantas salas grandes de 2 x 2 o 3 x 2 celdas, con columnas), PUERTAS {tipo de DatosGame.Puertas: peso, "": peso de dejar el hueco sin puerta}, PUERTA_BOTIN (tipo de las puertas de las zonas de botin),
   BOTIN [(id de ZonasBotin, celda x, celda y, ancho, alto, suelo 4 o 6, [tipos de caja])], CAJAS [tipos repartidos por el resto],
   PORTALES [(Id, Destino, Llegada, Nombre, celda x, celda y)], EXTRACCION [(Nombre, segundos, celda x, celda y)], ENTRADAS (numero de puntos de aparicion),
-  GUARDIAS [enemigos], EMBOSCADAS [(IDZona, cantidad, celda x, celda y, ancho, alto, [tipos, "" = al azar])], JEFES [(Jefe, probabilidad, celda x, celda y)].
+  RUTAS {nombre: (puntos, celdas entre punto y punto, 1 = puede pasar por puertas / 0 = solo por pasos sin puerta)}: rondas de patrulla que vuelven a su principio,
+  PATRULLAS (DatosGame.Mapas.<Id>.Patrullas: que grupos las recorren; Docs/28), INTERIOR (Id de DatosGame.Interiores para las zonas de botin; "" = no se tratan como interior),
+  GUARDIAS [enemigo, o (enemigo, ruta) para que haga esa ronda el solo], EMBOSCADAS [(IDZona, cantidad, celda x, celda y, ancho, alto, [tipos, "" = al azar])], JEFES [(Jefe, probabilidad, celda x, celda y)].
 Lo que no lleva celda se coloca al azar (misma semilla = mismo mapa); los guardias, lejos de las entradas."""
 import random
 P = 8; M = P // 2  # M = tile central de una celda
@@ -74,9 +76,31 @@ def genera(d):
     ap = [(*centro(c), hacia(c)) for c in entradas]
     vecinas = {(c[0] + dx, c[1] + dy) for c in entradas for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))}
     libres = [c for c in libres if c not in entradas]
-    guardias = []
-    for t, c in zip(d["GUARDIAS"], [c for c in libres if lejos(c, entradas, 3)]): x, y = centro(c); guardias.append((t, x, y, rnd.choice([0, 90, 180, 270]))); usadas.add(c)
-    assert len(guardias) == len(d["GUARDIAS"]), "no caben todos los guardias"
+    # rondas: de punto en punto por celdas unidas para quien la hace (los que no abren puertas, sin ellas), y vuelta al primero
+    def red(abre):
+        r = {c: [] for c in celdas if c not in zona and c not in entradas}; ph = {q[1:] for q in puertas}
+        for (a, b), t in paso.items():
+            pv = (b[0] * P, a[1] * P + M - 1) if b[0] > a[0] else (a[0] * P + M - 1, b[1] * P)
+            if t and a in r and b in r and (abre or pv not in ph): r[a].append(b); r[b].append(a)
+        return r
+    def distancias(r, c):
+        v, cola = {c: 0}, [c]
+        for x in cola:
+            for y in r[x]:
+                if y not in v: v[y] = v[x] + 1; cola.append(y)
+        return v
+    rutas, patrullas = {}, []
+    for n, (puntos, salto, abre) in d["RUTAS"].items():
+        r = red(abre); mejor = max((distancias(r, c) for c in r), key=len); ini = [c for c in mejor if not any(c in q for q in rutas.values())] or list(mejor); q = [rnd.choice(sorted(ini))]
+        while len(q) < puntos:
+            v = distancias(r, q[-1]); quedan = [c for c in v if c not in q and c not in usadas]; assert quedan, "la ruta %s no cabe: menos puntos o mas HUECOS" % n
+            cerca = min(abs(v[c] - salto) for c in quedan); q.append(rnd.choice(sorted(c for c in quedan if abs(v[c] - salto) == cerca)))
+        rutas[n] = q; patrullas += [(n, i, *centro(c)) for i, c in enumerate(q)]
+    en_ruta = {c for q in rutas.values() for c in q}; usadas |= en_ruta
+    guardias = []; sitios = iter([c for c in libres if lejos(c, entradas, 3) and c not in en_ruta])
+    for t in d["GUARDIAS"]:
+        t, ruta = t if isinstance(t, tuple) else (t, ""); c = rutas[ruta][0] if ruta else next(sitios, None); assert c, "no caben todos los guardias"
+        guardias.append((t, *centro(c), rnd.choice([0, 90, 180, 270]), ruta)); usadas.add(c)
     F = P - 1; ESQ = [(1, 1), (F, 1), (1, F), (F, F)]; cajas = []
     for bid, x, y, w, h, _, tipos in d["BOTIN"]:
         sitios = [(cx * P + a, cy * P + b) for cx in range(x, x + w) for cy in range(y, y + h) for a, b in ESQ]; sitios = [s for s in sitios if col[s[1]][s[0]] == -1]
@@ -89,9 +113,10 @@ def genera(d):
         x, y = centro(c); t = rnd.choice([13, 13, 14]); a, b = rnd.choice([((0, 0), (1, 0)), ((0, 0), (0, 1)), ((-1, 0), (0, 0), (1, 0)), ((0, 0),)]) if t == 13 else ((0, 0), (1, 0)), 0
         for dx, dy in a:
             if col[y + dy][x + dx] == -1: col[y + dy][x + dx] = t
+    oscuras = {(x + a, y + b) for x, y in rnd.sample([(x, y) for x in range(0, NX - 2) for y in range(0, NY - 2)], d["OSCURAS"]) for a in range(3) for b in range(3)}
     for c in celdas:
         x, y = centro(c)
-        if col[y][x] == -1 and (c in zona or rnd.random() < d["LUZ"]): deco[y][x] = rnd.choice([16, 17])
+        if col[y][x] == -1 and (c in zona or c not in oscuras and rnd.random() < d["LUZ"]): deco[y][x] = rnd.choice([16, 17])
         for _ in range(rnd.choice([0, 1, 2, 3])):
             a, b = c[0] * P + rnd.randint(1, F), c[1] * P + rnd.randint(1, F)
             if col[b][a] == -1 and deco[b][a] == -1: deco[b][a] = rnd.choice([20, 20, 21, 22, 23, 24, 26, 27])
@@ -108,8 +133,8 @@ def genera(d):
         for i, t in enumerate(tipos):
             c = cs[i % len(cs)]; s = next(q for q in rnd.sample([(2, 2), (F - 1, 2), (2, F - 1), (F - 1, F - 1)], 4) if col[c[1] * P + q[1]][c[0] * P + q[0]] == -1 and (c[0] * P + q[0], c[1] * P + q[1]) not in {(k[1], k[2]) for k in cajas})
             spawn.append(("%s_Z%d_%d" % (d["ID"], z, i + 1), z, t, c[0] * P + s[0], c[1] * P + s[1]))
-    m = {k: v for k, v in d.items() if k not in ("PORTALES", "EXTRACCION", "GUARDIAS", "CAJAS", "JEFES", "BOTIN", "PUERTAS")}
-    m.update(W=W, H=H, T=32, suelo=suelo, col=col, deco=deco, TILE_HIT_COL=list(range(8, 16)), JUGADOR=ap[0][:2], APARICIONES=ap, GUARDIAS=guardias, CAJAS=cajas, PUERTAS=puertas, ZONAS=zonas, SPAWNERS=spawn, ENLACES=d.get("ENLACES", []),
+    m = {k: v for k, v in d.items() if k not in ("PORTALES", "EXTRACCION", "GUARDIAS", "CAJAS", "JEFES", "BOTIN", "PUERTAS", "RUTAS", "PATRULLAS")}
+    m.update(W=W, H=H, T=32, suelo=suelo, col=col, deco=deco, TILE_HIT_COL=list(range(8, 16)), JUGADOR=ap[0][:2], APARICIONES=ap, GUARDIAS=guardias, PATRULLAS=patrullas, GRUPOS=d["PATRULLAS"], CAJAS=cajas, PUERTAS=puertas, ZONAS=zonas, SPAWNERS=spawn, ENLACES=d.get("ENLACES", []),
              PORTALES=[(*p[:4], *centro((p[4], p[5]))) for p in d["PORTALES"]], EXTRACCION=[(e[0], e[1], *centro((e[2], e[3]))) for e in d["EXTRACCION"]], JEFES=[(j[0], j[1], *centro((j[2], j[3]))) for j in d["JEFES"]],
              ZONAS_BOTIN=[(b[0], b[1] * P + 1, b[2] * P + 1, b[3] * P - 1, b[4] * P - 1) for b in d["BOTIN"]])
     def comprobar():
@@ -118,7 +143,7 @@ def genera(d):
             c, r = pila.pop()
             for q in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)):
                 if q not in vis and col[q[1]][q[0]] == -1: vis.add(q); pila.append(q)
-        pts = [a[:2] for a in ap] + [p[4:] for p in m["PORTALES"]] + [e[2:] for e in m["EXTRACCION"]] + [g[1:3] for g in guardias] + [c[1:] for c in cajas] + [s[3:] for s in spawn] + [j[2:] for j in m["JEFES"]]
+        pts = [a[:2] for a in ap] + [p[4:] for p in m["PORTALES"]] + [e[2:] for e in m["EXTRACCION"]] + [q[2:] for q in patrullas] + [g[1:3] for g in guardias] + [c[1:] for c in cajas] + [s[3:] for s in spawn] + [j[2:] for j in m["JEFES"]]
         malos = [q for q in pts if q not in vis]; assert not malos, malos
     m["comprobar"] = comprobar
     return m

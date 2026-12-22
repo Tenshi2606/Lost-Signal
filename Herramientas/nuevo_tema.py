@@ -80,9 +80,9 @@ def tema(p, nombre, col, img, cambios=None):
     """Da de alta los recursos y DatosGame.Temas.<nombre>."""
     rs = p["resources"]["resources"]
     if not any(x["name"] == img for x in rs): rs.append({"file": "assets/mundo/" + img, "kind": "image", "metadata": "", "name": img, "smoothed": False, "userAdded": True})
-    luz = [round(150 * v / max(col["Suelo"])) for v in col["Suelo"]]; tubo = ";".join(map(str, luz))
+    luz = [round(178 * v / max(col["Suelo"])) for v in col["Suelo"]]; tubo = ";".join(map(str, luz))
     # Ambiente + lampara no pasan de 255: si se pasan, el color se quema
-    d = {"Tiles": img, "Ambiente": ";".join(str(v * 2 // 3) for v in luz), "LuzJugador": {"Radio": 150, "Color": "50;54;60"}, "SinSombra": [13, 14],
+    d = {"Tiles": img, "Ambiente": ";".join(str(v * 3 // 7) for v in luz), "LuzJugador": {"Radio": 150, "Color": "50;54;60"}, "Cono": {"Radio": 330, "Color": "124;122;112"}, "SinSombra": [13, 14],
          "Luces": [{"Tile": 16, "Radio": 240, "Color": tubo}, {"Tile": 17, "Radio": 240, "Color": tubo}, {"Tile": 18, "Radio": 130, "Color": "170;40;30"}, {"Tile": 19, "Radio": 130, "Color": "40;170;90"}]}
     dg = gvar(p, "DatosGame")
     if not child(dg, "Temas"): setchild(dg, "Temas", {})

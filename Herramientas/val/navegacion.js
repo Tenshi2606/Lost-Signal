@@ -1,9 +1,10 @@
 // Laboratorio de navegacion y de combate a distancia sin motor: ejecuta el lsNav, lsIA y registro REALES del proyecto en las 15 salas de laboratorio.py, sobre un modelo propio del Pathfinding,
 // de los sprites (caja, mascara, giro, escala), del tilemap y del empuje de los muros, escrito a partir del codigo de GDevelop 5.6.289 (igual en 5.7.290 en lo que toca a rutas).
 // Es una aproximacion: detecta fallos de logica y geometria, pero lo que vale es ver a los enemigos en GDevelop (Docs/12).
-// Uso: node Herramientas/val/navegacion.js Lost_Signal_Extraction.json [--fps=60] [--publica]   (--publica = como si GDevelop no tuviera la funcion interna de los margenes exactos)
+// Uso: node Herramientas/val/navegacion.js Lost_Signal_Extraction.json [--fps=60] [--publica] [--semilla=1] [--ronda=240]   (--publica = como si GDevelop no tuviera la funcion interna de los margenes exactos)
 const fs = require("fs"), path = require("path"), assert = require("assert");
 const ruta = process.argv[2], proj = JSON.parse(fs.readFileSync(ruta, "utf8")), FPS = +(process.argv.find(a => a.startsWith("--fps=")) || "--fps=60").slice(6);
+let semilla = +(process.argv.find(a => a.startsWith("--semilla=")) || "--semilla=1").slice(10); Math.random = () => { semilla = (semilla + 0x6D2B79F5) | 0; let t = Math.imul(semilla ^ (semilla >>> 15), 1 | semilla); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; // azar con semilla: el mismo resultado cada vez
 const DT = 1 / FPS, REC = Object.fromEntries(proj.resources.resources.map(r => [r.name, r.file]));
 // ---------- variables ----------
 const js = v => v.type === "structure" ? Object.fromEntries((v.children || []).map(c => [c.name, js(c)])) : v.type === "array" ? (v.children || []).map(js) : v.value;
@@ -110,7 +111,7 @@ if (mal.length) { console.log("MAL: " + mal.map(f => f.sala).join(" | ")); proce
 
 // ---------- Combate a distancia: un robot de cada tipo contra un jugador quieto, en una sala con un muro corto y dos cajas ----------
 const W = 24, H = 20, borde = (i, j) => !i || !j || i === W - 1 || j === H - 1, res = [];
-for (const tipo of nombres.filter(k => globales.r.DatosGame.Enemigos[k].IA.Movimiento === "rango")) {
+for (const tipo of nombres.filter(k => globales.r.DatosGame.Enemigos[k].Combate.Tipo === "arma")) {
   sc.objs = {}; for (const k of Object.keys(sc)) if (k.startsWith("ls")) delete sc[k];
   sc.getObjects("Colisiones").push(new Muros(sc, { x: 0, y: 0, stringProperties: [{ name: "tilemap", value: JSON.stringify({ dimX: W, dimY: H, layers: [{ tiles: Array.from({ length: H }, (_, j) => Array.from({ length: W }, (_, i) => borde(i, j) || (i === 13 && j > 4 && j < 9) ? 8 : -1)) }] }) }] }));
   for (const [x, y] of [[416, 400], [560, 200]]) { const o = sc.createObject("Contenedor"); o.setPosition(x, y); }
@@ -151,4 +152,27 @@ for (const [tipo, puerta] of [["RobotGuardia", "Metal"], ["SkornBruto", "Madera"
 }
 console.table(puertas);
 for (const r of puertas) { const E = globales.r.DatosGame.Enemigos[r.tipo].IA.Puertas, D = globales.r.DatosGame.Puertas[r.puerta.slice(0, -2)], debe = E === "abre" ? D.Robots === 1 : E === "rompe" && D.Vida > 0; assert.equal(r.pasa, debe, r.tipo + " ante " + r.puerta); assert.equal(r.rota, debe && E === "rompe"); }
+
+// ---------- Alarma del Explorador (IA.Alarma): te ve, guarda la distancia, y los que estan tras un muro acuden ----------
+{ sc.objs = {}; for (const k of Object.keys(sc)) if (k.startsWith("ls")) delete sc[k]; const vfx = [], dt = globales.r.DatosGame.Enemigos.Explorador.Combate.Distancia; juego.lsFx = { crear: (s, id) => vfx.push(id), rastro() {} };
+  sc.getObjects("Colisiones").push(new Muros(sc, { x: 0, y: 0, stringProperties: [{ name: "tilemap", value: JSON.stringify({ dimX: W, dimY: H, layers: [{ tiles: Array.from({ length: H }, (_, j) => Array.from({ length: W }, (_, i) => borde(i, j) || (i === 13 && j > 3) ? 8 : -1)) }] }) }] }));
+  const pl = sc.createObject("Player"), pon = (t, x, y) => { const e = sc.createObject(t); e.setPosition(x, y); juego.lsEnemigos.preparar(sc, e, t, false); e.v.get("Estado").getChild("Inicializado").setNumber(1); return e; }, est = e => e.v.get("IA").getChild("Estado").getAsString();
+  pl.setPosition(120, 320); const x = pon("Explorador", 340, 320), k = pon("Skorn", 600, 520), v = pon("RobotGuardia", 640, 420); v.lsArmado = { recarga: false }; x.v.get("Colocacion").getChild("Mirada").setNumber(180); let acude = [0, 0], cerca = 1e9;
+  for (let f = 0; f < 14 * FPS; f++) { reloj += DT * 1000; for (const e of [x, k, v]) e.pf.paso(); ENE(sc); NAV(sc); IA(sc); for (const e of [x, k, v]) empuja(e, sc.getObjects("Colisiones")[0]); if (f > 8 * FPS) cerca = Math.min(cerca, Math.hypot(x.x - pl.x, x.y - pl.y)); [k, v].forEach((e, i) => { if (vfx.length && est(e) !== "guardia" && est(e) !== "alerta") acude[i] = 1; }); }
+  console.log("Explorador: alarmas " + vfx.length + ", acuden " + acude + ", a " + Math.round(cerca) + " px como poco"); assert(vfx.length >= 2 && vfx.length <= 4 && vfx.every(q => q === "Alarma"), "da la alarma cada IA.Alarma.Cada s"); assert.deepEqual(acude, [1, 1], "los de detras del muro acuden"); assert(cerca > dt.Minima * 0.6, "guarda la distancia"); }
+
+// ---------- Patrullas (lsPatrullas): los mapas de verdad, con sus muros, cajas, puertas y rutas, y el jugador escondido en una entrada ----------
+const PAT = bloque("// Patrullas (Sis_Enemigos"), rondas = [];
+for (const [mid, md] of Object.entries(globales.r.DatosGame.Mapas)) { const c = md.Patrullas, L = proj.layouts.find(l => l.name === md.Escena); if (!c) continue;
+  sc.objs = {}; for (const k of Object.keys(sc)) if (k.startsWith("ls")) delete sc[k]; svars.r.MapaPrueba = {}; sc.lsExpedicion = {}; globales.r.Expedicion.MapaActual = mid; sc.lsSeguidos = []; juego.lsMapa = { estado: () => new Var(svars.r, "MapaPrueba"), log() {}, seguir: (s, e, id) => s.lsSeguidos.push({ o: e, id }) };
+  const N = juego.lsNav; sc.getObjects("Colisiones").push(new Muros(sc, L.instances.find(i => i.name === "Colisiones")));
+  for (const i of L.instances) if (["Contenedor", "Puerta", "PuntoPatrulla"].includes(i.name)) { const o = sc.createObject(i.name), a = (i.numberProperties.find(q => q.name === "animation") || {}).value; if (a !== undefined) o.anima(a); o.setPosition(i.x, i.y); for (const v of i.initialVariables) o.v.r[v.name] = js(v); }
+  const ap = L.instances.find(i => i.name === "PuntoAparicion"), pl = sc.createObject("Player"); pl.separateFromObjects = () => {}; pl.setPosition(ap.x, ap.y); const vivos = () => nombres.flatMap(k => sc.getObjects(k)), visto = {}, SEG = +(process.argv.find(a => a.startsWith("--ronda=")) || "--ronda=240").slice(8); let max = 0, muro = 0, ms = 0;
+  for (let f = 0; f < SEG * FPS; f++) { reloj += DT * 1000; for (const e of vivos()) e.pf.paso(); const t0 = performance.now(); ENE(sc); NAV(sc); PU(sc); PAT(sc); IA(sc); ms += performance.now() - t0; pl.setPosition(ap.x, ap.y);
+    for (const e of vivos()) { e.v.get("Estado").getChild("Inicializado").setNumber(1); e.v.get("Estado").getChild("SpawnAnimacion").setNumber(0); if (!e.lsArmado) e.lsArmado = { recarga: false }; empuja(e, sc.getObjects("Colisiones")[0]); }
+    const G = sc.lsPat.grupos; for (const k of Object.keys(G)) { const q = visto[k] || (visto[k] = { ruta: G[k].ruta, puntos: new Set(), n: G[k].m.length, sep: [] }); q.puntos.add(G[k].iR); if (f % FPS === 0) q.sep.push(Math.max(...G[k].m.map(e => Math.hypot(e.x - G[k].m[0].x, e.y - G[k].m[0].y)))); } max = Math.max(max, Object.keys(G).length);
+    if (f === Math.round(20 * FPS)) for (const e of sc.lsPat.grupos[1].m) { e.v.get("Estado").getChild("Muriendo").setNumber(1); e.deleteFromScene(); } } // el primer grupo cae: tiene que salir otro
+  for (const [k, q] of Object.entries(visto)) rondas.push({ mapa: mid, grupo: k, ruta: q.ruta, son: q.n, puntos: q.puntos.size, juntos: Math.round(q.sep.sort((a, b) => a - b)[q.sep.length >> 1]) });
+  console.log(mid + ": hasta " + max + " grupos, " + (ms / SEG / FPS).toFixed(2) + " ms/fotograma"); assert(max <= c.Max, "no pasa de Max"); assert(Object.keys(visto).length > c.Inicio, "se reponen"); }
+console.table(rondas); for (const r of rondas) if (r.grupo > 1 && r.grupo <= 3) assert(r.puntos >= 3, r.mapa + " grupo " + r.grupo + " no recorre su ruta"), assert(r.juntos < 160, r.mapa + " grupo " + r.grupo + " no va junto");
 console.log("LABORATORIO OK (modelo, no motor)");

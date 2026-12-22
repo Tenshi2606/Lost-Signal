@@ -29,6 +29,7 @@ Al empezar la escena lee `Colisiones` y pone tiras finas invisibles (`SombraMuro
 | Luz de una lámpara del nivel | `Temas.<Tema>.Luces [{Tile, Radio, Color}]`: una por cada tile de lámpara |
 | Luz suelta | objeto `LuzNivel` en la capa `Lighting`, con sus variables `Radio` y `Color` (así está hecho el Santuario) |
 | Luz del jugador | `Temas.<Tema>.LuzJugador {Radio, Color}` (Radio 0 = no) |
+| Cono de visión | `Temas.<Tema>.Cono {Radio, Color}` (Radio 0 = no; `Docs/28` §1) |
 | Que un tile de colisión no dé sombra | `Temas.<Tema>.SinSombra [tiles]` (muretes, plantas) |
 | Qué tema usa una escena | el que se llame como la escena (`Temas.Santuario`) o `Mapas.<Id>.Tema` |
 
@@ -45,7 +46,7 @@ Al empezar la escena lee `Colisiones` y pone tiras finas invisibles (`SombraMuro
 | Nivel 1 (almacén de hormigón, peligro 2) | 121 × 81 tiles | se baja desde el 0 con el Permiso del Nivel 1; 54 puertas, 18 cajas, robots |
 
 Nivel nuevo:
-1. Copiar `Herramientas/niveles/nivel0.py` y cambiar los datos: semilla, tamaño, salas grandes, huecos, luz, puertas, zonas, enemigos, portales, salidas. Cada uno se explica al principio de `backrooms.py`.
+1. Copiar `Herramientas/niveles/nivel0.py` y cambiar los datos: semilla, tamaño, salas grandes, huecos, luz, puertas, zonas, enemigos, portales, salidas. (también rutas y patrullas, `Docs/28` §4). Cada uno se explica al principio de `backrooms.py`.
 2. `python3 Herramientas/nuevo_mapa.py Lost_Signal_Extraction.json Lost_Signal_Extraction.json Herramientas/niveles/mi_nivel.py` (GDevelop cerrado). Deja hecho el mapa, los textos, el sonido y la ficha.
 3. `python3 -I Herramientas/val/mapa.py Lost_Signal_Extraction.json`.
 4. Retocarlo a mano en GDevelop y, si se mueve algo, repetir `indice_mapas.py`. También se puede dibujar un nivel entero a mano: las sombras salen de los tiles.
@@ -56,7 +57,7 @@ El portal del nivel anterior se añade a mano o con `ENLACES`. Tema nuevo: `Herr
 El objeto `Contenedor` tiene una animación por tipo (`Caja`, `CajaArmas`, `CajaRica`, `Almacen`) con dos fotogramas: cerrada y abierta. Son provisionales (`assets/mundo/cajas/`). Tipo nuevo = entrada en `DatosGame.Contenedores` + animación con su nombre.
 
 ## 6. Zonas con botín propio (fase 127)
-Una `ZonaTrigger` con la variable `Botin` = Id de `DatosGame.ZonasBotin`. Las cajas que estén dentro usan la tabla de la zona: `ZonasBotin.<Id>.Tablas {<Tipo de caja>: <TablaLoot>}`; un tipo que no esté ahí conserva su tabla. Al entrar sale el nombre (`Textos.ZonasBotin.<Id>`) y el suelo es distinto.
+Una `ZonaTrigger` con la variable `Botin` = Id de `DatosGame.ZonasBotin`. Las cajas que estén dentro usan la tabla de la zona: `ZonasBotin.<Id>.Tablas {<Tipo de caja>: <TablaLoot>}`; un tipo que no esté ahí conserva su tabla. Al entrar sale el nombre (`Textos.Zonas.<Id>`) y el suelo es distinto.
 
 | Zona | Dónde | Qué da |
 |---|---|---|

@@ -118,9 +118,10 @@ for m in escenas:
         if i["name"] == "Vendedor" and var(i, "Id", "") not in D.get("Vendedores", {}): mal("vendedor con Id desconocido", var(i, "Id"))
         if i["name"] == "PuntoExtraccion" and (var(i, "Tiempo", 0) or 0) < 0: mal("extraccion con Tiempo negativo")
     pts = [(var(i, "Ruta", ""), var(i, "Orden", 0)) for i in m["instances"] if i["name"] == "PuntoPatrulla"]; usan = {puesto(i, "Ruta") for i in m["instances"] if i["name"] in D["Enemigos"]} - {""}
+    pat = (next((md for md in D["Mapas"].values() if md.get("Escena") == m["name"]), {}).get("Patrullas") or {}).get("Grupos") or []; usan |= {r for g in pat for r in g["Rutas"] or [q[0] for q in pts]}
     for x in sorted({x for x in pts if pts.count(x) > 1}): mal("PuntoPatrulla repetido (Ruta, Orden):", x)
-    for x in sorted(usan - {q[0] for q in pts}): mal("enemigo con Ruta sin PuntoPatrulla:", x)
-    for x in sorted({q[0] for q in pts} - usan): mal("PuntoPatrulla con una Ruta que no usa ningun enemigo:", repr(x))
+    for x in sorted(usan - {q[0] for q in pts}): mal("Ruta sin PuntoPatrulla (de un enemigo o de Mapas.<Id>.Patrullas):", x)
+    for x in sorted({q[0] for q in pts} - usan): mal("PuntoPatrulla con una Ruta que no usa ningun enemigo ni patrulla:", repr(x))
     LAY = {l["name"]: l for l in p["layouts"]}
     pids = [var(i, "Id", "") for i in m["instances"] if i["name"] == "Portal"]
     for x in {x for x in pids if pids.count(x) > 1 or not x}: mal("Portal sin Id o repetido:", repr(x))

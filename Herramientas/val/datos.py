@@ -76,7 +76,7 @@ for k, pn in (UIc.get("Paneles") or {}).items():
     a_, _, b_ = str(pn.get("Vacio", "")).partition(".")
     if not D.get("Textos", {}).get(a_, {}).get(b_): err(f"Config.UI.Paneles.{k}: Vacio '{pn.get('Vacio')}' no esta en DatosGame.Textos")
 CBT = D.get("Config", {}).get("Combate", {})
-for k in ("TiempoSalida", "DistMax", "CosteCorrerCombate", "CosteCorrerFuera"):
+for k in ("TiempoSalida", "DistMax", "CosteCorrer", "CosteCorrerFuera"):
     if not isinstance(CBT.get(k), (int, float)) or CBT[k] < 0: err(f"Config.Combate.{k}: falta o es negativo")
 if not D.get("Config", {}).get("Tactil", {}).get("Botones", {}).get("Rodar"): err("Config.Tactil.Botones.Rodar falta")
 for k, d in I.items():
@@ -230,7 +230,7 @@ TEM, ZB = D.get("Temas", {}), D.get("ZonasBotin", {}); LAY = {l["name"]: l for l
 for k, t in TEM.items():
     if t.get("Tiles", "") and t["Tiles"] not in recursos: err(f"Temas.{k}: Tiles '{t['Tiles']}' no es un recurso")
     if t.get("Ambiente") and not re.fullmatch(r"\d+;\d+;\d+", t["Ambiente"]): err(f"Temas.{k}: Ambiente = \"r;g;b\" o \"\" (sin luces)")
-    if not isinstance(t.get("SinSombra"), list) or "Radio" not in t.get("LuzJugador", {}): err(f"Temas.{k}: falta SinSombra (lista) o LuzJugador.Radio")
+    if not isinstance(t.get("SinSombra"), list) or any("Radio" not in t.get(c, {}) for c in ("LuzJugador", "Cono")): err(f"Temas.{k}: falta SinSombra (lista), LuzJugador.Radio o Cono.Radio")
     for x in t.get("Luces") or []:
         if not (x.get("Radio", 0) > 0 and x.get("Tile", -1) >= 0): err(f"Temas.{k}.Luces, tile {x.get('Tile')}: Tile y Radio > 0")
 # Capas de las escenas jugables: base, Lighting (oscurece solo el mundo) y Avisos (barras y lupas, sin oscurecer). Cada tipo de cosa va siempre en su orden Z
@@ -259,7 +259,7 @@ for o in p["objects"]:
         a = next((a for a in o["animations"] if a["name"] == k), None)
         if not a or len(a["directions"][0]["sprites"]) != 2: err(f"Contenedores.{k}: al objeto Contenedor le falta la animacion {k} con 2 fotogramas (cerrada y abierta)")
 for k, z in ZB.items():
-    if not D["Textos"].get("ZonasBotin", {}).get(k): err(f"Textos.ZonasBotin.{k}: falta")
+    if not D["Textos"].get("Zonas", {}).get(k): err(f"Textos.Zonas.{k}: falta")
     for c, n in (z.get("Tablas") or {}).items():
         tabla(f"ZonasBotin.{k}", n)
         if c not in CONT: err(f"ZonasBotin.{k}: '{c}' no es un tipo de Contenedores")
@@ -273,6 +273,15 @@ for l in p["layouts"]:
     for i in l["instances"]:
         for v in i.get("initialVariables", []) if i["name"] == "ZonaTrigger" else []:
             if v["name"] == "Botin" and v.get("value") and v["value"] not in ZB: err(f"{l['name']}: ZonaTrigger con Botin '{v['value']}' que no esta en ZonasBotin")
+            if v["name"] == "Interior" and v.get("value") and v["value"] not in D.get("Interiores", {}): err(f"{l['name']}: ZonaTrigger con Interior '{v['value']}' que no esta en Interiores")
+            if v["name"] == "Nombre" and v.get("value") and v["value"] not in D["Textos"]["Zonas"]: err(f"{l['name']}: ZonaTrigger con Nombre '{v['value']}' que no esta en Textos.Zonas")
+# Interiores (ADR-065) y mensajes (ADR-064)
+for k, x in D.get("Interiores", {}).items():
+    if not (0 <= x.get("Oscurece", -1) <= 1 and x.get("Margen", -1) >= 0 and x.get("Duracion", 0) > 0 and 0 < x.get("ZoomMin", 0) <= x.get("ZoomMax", 0)): err(f"Interiores.{k}: Oscurece 0-1, Margen >= 0, Duracion > 0 y 0 < ZoomMin <= ZoomMax")
+for k in ("Zona", "Aviso"):
+    if k not in D["Config"].get("Mensajes", {}): err(f"Config.Mensajes.{k}: falta")
+for k, x in D["Config"].get("Mensajes", {}).items():
+    if not all(isinstance(x.get(c), (int, float)) for c in ("X", "Y", "Ancho", "Tam", "Mayusculas", "Separa", "Entra", "Dura", "Sale", "Baja", "Fondo", "Z")) or min(x["Entra"], x["Sale"], x["Tam"], x["Ancho"]) <= 0 or not re.fullmatch(r"\d+;\d+;\d+", x.get("Color", "")): err(f"Config.Mensajes.{k}: falta un numero, Entra/Sale/Tam/Ancho > 0 o Color no es \"r;g;b\"")
 # HUD (Config.HUD): textos y bloques dentro de la pantalla
 _H = D["Config"].get("HUD", {})
 for e in _H.get("Etiquetas", []):
@@ -293,6 +302,13 @@ for k, e in EN.items():
         if not w: err(f"Enemigos.{k}: Combate.Tipo arma sin Equipo.Arma1")
         elif K["Distancia"]["Ataque"] > w["DistanciaMax"]: err(f"Enemigos.{k}: Combate.Distancia.Ataque mayor que el alcance de su arma")
         elif not any(d.get("Tipo") == "municion" and d.get("Calibre") == w.get("Calibre") for d in I.values()): err(f"Enemigos.{k}: ningun objeto de municion para el calibre de su arma")
+    AR, AL = K.get("Arma") or {}, e["IA"].get("Alarma")
+    for z in AR.get("Azar") or []:  # su arma sale al azar de aqui: las mismas reglas que Equipo.Arma1
+        w = A.get((I.get(z.get("ItemId")) or {}).get("ArmaId"))
+        if not w or not z.get("Peso", 0) > 0: err(f"Enemigos.{k}: Combate.Arma.Azar '{z.get('ItemId')}' no es un arma o no tiene Peso > 0")
+        elif K["Distancia"]["Ataque"] > w["DistanciaMax"]: err(f"Enemigos.{k}: Combate.Distancia.Ataque mayor que el alcance de {z['ItemId']}")
+    if AR.get("Proyectil") and AR["Proyectil"] not in D["Proyectiles"]: err(f"Enemigos.{k}: Combate.Arma.Proyectil '{AR['Proyectil']}' no esta en Proyectiles")
+    if AL and not (AL.get("Alcance", 0) > 0 and AL.get("Cada", 0) > 0 and AL.get("VFX") in VF): err(f"Enemigos.{k}: IA.Alarma necesita Alcance y Cada > 0 y un VFX que exista")
     tabla(f"Enemigos.{k}", lo.get("Tabla"))
     for r in (lo.get("Objetos") or []) + ([lo["Municion"]] if lo.get("Municion") else []):
         if "ItemId" in r and r["ItemId"] not in I: err(f"Enemigos.{k}: Loot.Objetos '{r['ItemId']}' no esta en Items")
@@ -321,6 +337,10 @@ for k, m in D["Mapas"].items():
     if m.get("Transicion") and m["Transicion"] not in D.get("Transiciones", {}): err(f"Mapas.{k}: Transicion '{m['Transicion']}' no existe")
     for r in m.get("Requiere") or []:
         if not reqok(r): err(f"Mapas.{k}: Requiere '{r}' no es una mejora")
+    pa = m.get("Patrullas") or {}
+    if pa and not (0 <= pa.get("Inicio", -1) <= pa.get("Max", -1) and pa.get("Cada", 0) > 0 and pa.get("Distancia", 0) > 0 and pa.get("Grupos")): err(f"Mapas.{k}.Patrullas: Inicio <= Max, Cada y Distancia > 0, y algun grupo")
+    for q in pa.get("Grupos") or []:
+        if q.get("Encuentro") not in D["Encuentros"] or not q.get("Peso", 0) > 0 or not isinstance(q.get("Rutas"), list): err(f"Mapas.{k}.Patrullas: grupo sin Encuentro que exista, Peso > 0 o Rutas (lista): {q}")
     for j in m.get("Jefes") or []:
         if j.get("Jefe") not in D.get("Jefes", {}): err(f"Mapas.{k}: Jefe '{j.get('Jefe')}' no existe")
 for k, v in D.get("Vendedores", {}).items():

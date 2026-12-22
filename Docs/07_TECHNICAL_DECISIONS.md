@@ -397,3 +397,19 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 - **Decisión:** un solo objeto `Puerta`; el tipo es el nombre de su animación y sus datos están en `DatosGame.Puertas`. Es un obstáculo de pathfinding que se quita al abrirse. `Enemigos.<X>.IA.Puertas` dice si la abre, la rompe o la trata como un muro; solo mientras ese enemigo pide ruta, las que sabe pasar no le cuentan.
 - **Descartado:** un objeto por tipo de puerta (cada tipo obligaría a tocar eventos) y una segunda rejilla de navegación por clase de enemigo.
 - **Estado:** implementada (fase 130). Comprobada en el laboratorio sin motor; sin probar en GDevelop.
+
+## ADR-064 — Mensajes por canales, aparte del prompt: `lsMensajes` (pedida por el usuario, 22-dic-2026)
+- **Contexto:** los avisos se colaban en el prompt de interacción con más prioridad que él: por eso no se podía cerrar una puerta recién abierta, y el nombre de una zona salía donde las teclas.
+- **Decisión:** el prompt solo dice qué se puede hacer. Lo que sale un momento va por canales de `Config.Mensajes`, cada uno con su sitio y su aspecto. `lsInv.aviso` no cambia para quien lo llama.
+- **Estado:** implementada (fase 131). Sin probar en GDevelop.
+
+## ADR-065 — Interiores en la misma escena: `lsInterior` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un interior es una `ZonaTrigger` con `Interior`. Lo de fuera se tapa con cuatro rectángulos en la capa `Avisos` y la cámara va con un foco de `lsCamara` por debajo de los del inventario, la muerte y las cinemáticas.
+- **Descartado:** una escena por interior (cambio de escena, estado que guardar) y ocultar objetos uno a uno (caro, y cada objeto nuevo habría que añadirlo).
+- **Límite:** rectángulos. Una estructura en L necesitaría unir zonas.
+- **Estado:** implementada (fase 131). Sin probar en GDevelop.
+
+## ADR-066 — Patrullas en grupo que se reponen: `lsPatrullas` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un repartidor por mapa saca grupos (`Encuentros`) en rutas (`PuntoPatrulla`) y los repone. El grupo comparte el punto al que va; cada uno sigue con la IA de siempre, así que un grupo se rompe y se rehace solo. Los vivos se guardan con el mapa por su Id, como el resto.
+- **Descartado:** un jefe de grupo al que siguen los demás (si muere, hay que elegir otro) y formaciones fijas (no caben por puertas y pasillos).
+- **Estado:** implementada (fase 131). Comprobada sin motor en los dos niveles reales; sin probar en GDevelop.

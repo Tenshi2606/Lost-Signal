@@ -9,8 +9,9 @@ El generador define: ID, ESCENA, NOMBRE, W, H, T, suelo, col, deco (listas de fi
 PORTALES, EXTRACCION, CAJAS, GUARDIAS, ZONAS, SPAWNERS, JEFES, ENLACES y comprobar() (todo alcanzable).
 Opcional: APARICIONES [(tile x, tile y, angulo)] = entradas al azar desde el selector (PuntoAparicion; el angulo es hacia donde entra). Sin ella, un solo punto en JUGADOR. El Player no se coloca: se crea por codigo (ADR-051).
 Opcional: PATRULLAS [(Ruta, Orden, tile x, tile y)]; un guardia la sigue si su tupla (Tipo, x, y, mirada, Ruta, Arma) trae esa Ruta; Arma = ItemId de otra arma para un enemigo equipado ("" = la suya).
+Opcional: GRUPOS = DatosGame.Mapas.<ID>.Patrullas {Inicio, Max, Cada, Distancia, Grupos [{Encuentro, Peso, Rutas}]}: los grupos que recorren esas rutas y se reponen (Docs/28).
 Opcional: PUERTAS [(animacion de Puerta = <Tipo>_H o <Tipo>_V, tile x, tile y)] (Docs/27).
-Opcional: TEMA = Id de DatosGame.Temas (atlas de 8 x 4 y luz); ZONAS_BOTIN [(Id de ZonasBotin, tile x, tile y, ancho, alto)];
+Opcional: TEMA = Id de DatosGame.Temas (atlas de 8 x 4 y luz); ZONAS_BOTIN [(Id de ZonasBotin, tile x, tile y, ancho, alto)]; INTERIOR = Id de DatosGame.Interiores para esas zonas;
 DESCRIPCION, PELIGRO 1-3, EN {Nombre, Descripcion}, DESDE_SANTUARIO 1 (sale en la tele), TRANSICION y SONIDO (ambiente): con ellos el mapa queda dado de alta entero, con su ficha.
 Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nada quede en una pared y que los portales casen)."""
 import sys, os, copy, importlib.util
@@ -80,7 +81,7 @@ for pid, dest, lleg, nom, c, r in M.PORTALES:
 for z, n, c, r, w, h in M.ZONAS:
     ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", z), ivar("Cantidad", n)], width=w * T, height=h * T, customSize=True))
 for k, (b, c, r, w, h) in enumerate(getattr(M, "ZONAS_BOTIN", [])):
-    ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", 101 + k), ivar("Cantidad", 0), ivar("Botin", b)], width=w * T, height=h * T, customSize=True))
+    ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", 101 + k), ivar("Cantidad", 0), ivar("Botin", b), ivar("Interior", getattr(M, "INTERIOR", ""))], width=w * T, height=h * T, customSize=True))
 for sid, z, tipo, c, r in M.SPAWNERS:
     ins.append(nueva("EnemySpawner", c * T + 16, r * T + 16, [ivar("IDSpawner", sid), ivar("ZonaPertenece", z), ivar("Tipo", tipo)]))
 sc["instances"] = ins
@@ -101,6 +102,7 @@ if getattr(M, "DESCRIPCION", ""):
     en = child(child(child(child(dg, "Idiomas"), "Traducciones"), "en"), "Textos")
     for t, v in ((child(dg, "Textos"), {"Nombre": M.NOMBRE, "Descripcion": M.DESCRIPCION}), (en, getattr(M, "EN", {}))): setchild(child(child(t, "Expediciones"), "Mapas"), M.ID, v)
 if getattr(M, "PELIGRO", 0): setchild(dm, "Peligro", M.PELIGRO)
+if getattr(M, "GRUPOS", None): setchild(dm, "Patrullas", M.GRUPOS)
 if getattr(M, "TRANSICION", ""): setchild(dm, "Transicion", M.TRANSICION)
 if getattr(M, "SONIDO", ""): setchild(child(child(cfg, "Sonido"), "Escenas"), M.ESCENA, {"Musica": "", "Ambiente": M.SONIDO})
 sal = child(child(cfg, "Expediciones"), "Salidas")
