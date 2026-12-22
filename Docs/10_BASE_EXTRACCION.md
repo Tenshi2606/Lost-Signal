@@ -590,3 +590,9 @@ Todo por `lsSonido` y `DatosGame.Transiciones`; HUD de estamina y recarga nuevos
 - Nuevo externo `Sis_Nivel` (carpeta 3 Gameplay comun), enlazado en `Escena_Mapa`. Objetos `Muro3D` y `LuzNivel`. Escenas `Mapa_Nivel0` y `Mapa_Nivel1`.
 - Datos nuevos: `DatosGame.Temas`, `ZonasBotin`, `Config.HUD`, `Mapas.<Id>.Tema`, `Mapas.<Id>.Ficha.ZonasBotin`; variable `Botin` en `ZonaTrigger`.
 - Retirado: objeto `PanelArma` y su imagen, grupo «Ocultar Huds» del Santuario y los tweens de opacidad de los tilemaps.
+
+## Fases 129 y 130: niveles 2D, luz, puertas y limpieza (`Docs/26` y `27`, ADR-062 y 063)
+- Nuevo externo `Sis_Puertas` (carpeta 3 Gameplay comun), enlazado en `Escena_Mapa` tras `Sis_Jugador`. `Sis_Nivel` se enlaza también en `Santuario`. Objetos `Puerta` y `SombraMuro`; `LuzNivel` con variables `Radio` y `Color`. Capa `Avisos`.
+- Datos nuevos: `DatosGame.Puertas`, `Enemigos.<X>.IA.Puertas`, `Temas.<T>.SinSombra`, `Temas.Santuario`, `Interaccion.Tipos.Puerta`, cuatro sonidos `Puerta*` (reutilizan archivos que ya estaban).
+- Retirado: escenas `Mapa_Gasolinera` y `Mapa_Mina` con sus datos, textos, sonidos e imágenes; `Muro3D`; `Traspasables`; `Sis_Mundo_Comun`; `Herramientas/mina.py`.
+- `Mejora_AccesoMina` pasa a `Mejora_AccesoNivel1` (la carga convierte las partidas viejas), `Mis_Mina` a `Mis_Nivel1` y `Mis_Limpieza` es del Nivel 0.

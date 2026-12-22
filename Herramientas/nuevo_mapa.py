@@ -1,6 +1,6 @@
-"""Crea o rehace un mapa desde un generador (ver mina.py como plantilla).
+"""Crea o rehace un mapa desde un generador (niveles/nivel0.py como plantilla).
 Uso:  python nuevo_mapa.py proyecto.json salida.json generador.py [EscenaBase]
-- Si la escena del generador (ESCENA) no existe, la crea copiando EscenaBase (por defecto Mapa_Mina): capas, luz,
+- Si la escena del generador (ESCENA) no existe, la crea copiando EscenaBase (por defecto Mapa_Nivel0): capas, luz,
   objetos de escena y eventos (solo 'Enlace a Escena_Mapa'). Si ya existe, SE NIEGA (ADR-021: un mapa existente se edita
   en GDevelop). Solo con --rehacer (ultimo argumento) reemplaza todas sus instancias: perderias los retoques hechos a mano.
 - DatosGame.Mapas.<ID>: lo crea (copia del de la base) si falta; pone Config.Nombre, Escena y Jefes.
@@ -9,7 +9,8 @@ El generador define: ID, ESCENA, NOMBRE, W, H, T, suelo, col, deco (listas de fi
 PORTALES, EXTRACCION, CAJAS, GUARDIAS, ZONAS, SPAWNERS, JEFES, ENLACES y comprobar() (todo alcanzable).
 Opcional: APARICIONES [(tile x, tile y, angulo)] = entradas al azar desde el selector (PuntoAparicion; el angulo es hacia donde entra). Sin ella, un solo punto en JUGADOR. El Player no se coloca: se crea por codigo (ADR-051).
 Opcional: PATRULLAS [(Ruta, Orden, tile x, tile y)]; un guardia la sigue si su tupla (Tipo, x, y, mirada, Ruta, Arma) trae esa Ruta; Arma = ItemId de otra arma para un enemigo equipado ("" = la suya).
-Opcional (fase 127): TEMA = Id de DatosGame.Temas (atlas de 8 x 4, muros 3D y capa de luz); ZONAS_BOTIN [(Id de ZonasBotin, tile x, tile y, ancho, alto)];
+Opcional: PUERTAS [(animacion de Puerta = <Tipo>_H o <Tipo>_V, tile x, tile y)] (Docs/27).
+Opcional: TEMA = Id de DatosGame.Temas (atlas de 8 x 4 y luz); ZONAS_BOTIN [(Id de ZonasBotin, tile x, tile y, ancho, alto)];
 DESCRIPCION, PELIGRO 1-3, EN {Nombre, Descripcion}, DESDE_SANTUARIO 1 (sale en la tele), TRANSICION y SONIDO (ambiente): con ellos el mapa queda dado de alta entero, con su ficha.
 Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nada quede en una pared y que los portales casen)."""
 import sys, os, copy, importlib.util
@@ -18,7 +19,7 @@ from gd import *
 REHACER = "--rehacer" in sys.argv
 args = [a for a in sys.argv[1:] if a != "--rehacer"]
 src, dst, gen_path = args[:3]
-base_name = args[3] if len(args) > 3 else "Mapa_Mina"
+base_name = args[3] if len(args) > 3 else "Mapa_Nivel0"
 spec = importlib.util.spec_from_file_location("gen_mapa", gen_path); M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
 M.comprobar()
 p = cargar(src)
@@ -44,7 +45,7 @@ child(dm, "Escena")["value"] = M.ESCENA
 setchild(dm, "Jefes", [{"Jefe": j, "Chance": c, "X": x * T, "Y": y * T} for j, c, x, y in M.JEFES])
 
 def plantilla(n):
-    for lay in (base, sc, escena(p, "Mapa_Gasolinera")):
+    for lay in (base, sc):
         i = next((i for i in (lay or {}).get("instances", []) if (i["name"] in enemigos if n == "Enemigo" else i["name"] == n)), None)
         if i: return i
     raise SystemExit("sin instancia de ejemplo para " + n)
@@ -57,9 +58,14 @@ def tm(n, g):
     i = copy.deepcopy(plantilla(n)); i.update({"persistentUuid": U(), "x": 0, "y": 0, "customSize": True, "width": M.W * T, "height": M.H * T})  # el tamano de la escena copiada lo dibujaria estirado
     i["stringProperties"] = [{"name": "tilemap", "value": json.dumps({"tileWidth": T, "tileHeight": T, "dimX": M.W, "dimY": M.H, "layers": [{"id": 0, "alpha": 1, "tiles": g}]}, separators=(",", ":"))}]
     return i
-ins = [tm("Suelos", M.suelo), tm("Decoraciones", M.deco), tm("Colisiones", M.col), tm("Traspasables", [[-1] * M.W for _ in range(M.H)])]
+NUEVA = {"angle": 0, "customSize": False, "depth": 0, "height": 0, "keepRatio": True, "layer": "", "name": "", "persistentUuid": "", "width": 0, "x": 0, "y": 0, "zOrder": 4, "numberProperties": [], "stringProperties": [], "initialVariables": []}
+ins = [tm("Suelos", M.suelo), tm("Decoraciones", M.deco), tm("Colisiones", M.col)]
+anim = lambda o, n: next(i for i, a in enumerate(next(x for x in p["objects"] if x["name"] == o)["animations"]) if a["name"] == n)
+dibujo = lambda o, n: [{"name": "animation", "value": anim(o, n)}]  # la animacion con la que se ve en el editor
 for k, (t, c, r) in enumerate(M.CAJAS):
-    ins.append(nueva("Contenedor", c * T + 16, r * T + 16, [ivar("Tipo", t), ivar("Id", "%s_Caja%d" % (M.ID, k + 1))]))
+    ins.append(nueva("Contenedor", c * T + 16, r * T + 16, [ivar("Tipo", t), ivar("Id", "%s_Caja%d" % (M.ID, k + 1))], b=NUEVA, zOrder=4, numberProperties=dibujo("Contenedor", t)))
+for k, (a, c, r) in enumerate(getattr(M, "PUERTAS", [])):
+    ins.append(nueva("Puerta", c * T, r * T, [ivar("Id", "%s_Puerta%d" % (M.ID, k + 1))], b=NUEVA, zOrder=4, numberProperties=dibujo("Puerta", a)))
 for n, c, r, m, *extra in M.GUARDIAS:
     assert n in enemigos, "enemigo sin datos: " + n
     ins.append(nueva(n, c * T + 16, r * T + 16, [V("Colocacion", {"Arma": "", "Id": "", "Mirada": m, "Ruta": "", **dict(zip(("Ruta", "Arma"), extra))})], b=plantilla("Enemigo")))
@@ -83,8 +89,6 @@ if tema:
     setchild(dm, "Tema", tema); atlas = to_py(child(child(dg, "Temas"), tema))["Tiles"]
     for o in sc["objects"]:
         if o["type"] == "TileMap::SimpleTileMap": o["content"].update(atlasImage=atlas, rowCount=4, columnCount=8, tileSize=32, tilesWithHitBox="")
-    if not any(l["name"] == "Lighting" for l in sc["layers"]):
-        luz = copy.deepcopy(sc["layers"][0]); luz.update(name="Lighting", isLightingLayer=True, followBaseLayerCamera=True, cameras=[], effects=[]); sc["layers"].insert(1, luz)
 for o in sc["objects"]:
     if o["name"] == "Colisiones":
         o["content"]["tilesWithHitBox"] = ",".join(str(t) for t in sorted(set(int(x) for x in o["content"]["tilesWithHitBox"].split(",") if x) | set(M.TILE_HIT_COL)))
@@ -101,7 +105,6 @@ if getattr(M, "TRANSICION", ""): setchild(dm, "Transicion", M.TRANSICION)
 if getattr(M, "SONIDO", ""): setchild(child(child(cfg, "Sonido"), "Escenas"), M.ESCENA, {"Musica": "", "Ambiente": M.SONIDO})
 sal = child(child(cfg, "Expediciones"), "Salidas")
 if getattr(M, "DESDE_SANTUARIO", 0) and M.ID not in to_py(sal): sal["children"].append(V(None, M.ID))
-if tema: setchild(child(child(cfg, "Camara"), "Escenas"), M.ESCENA, {"Limites": 0})  # con muros 3D el jugador va siempre en el centro: si no, un muro del borde lo taparia
 from indice_mapas import ficha
 setchild(dm, "Ficha", ficha(p, to_py(dg), M.ID))
 guardar(p, dst)

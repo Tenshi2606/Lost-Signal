@@ -82,6 +82,9 @@ Sustituye a: los 12 eventos del polvo y su instancia en cada escena, `Config.Efe
 | Mina | (1792, 480) | Asalto | tirador |
 | Mina | (1248, 1088) | Escopeta | tirador |
 | Mina | spawner `Ascensor_B` | Asalto | tirador |
+
+> Fase 129: Gasolinera y Mina ya no existen. Los robots están ahora en el Nivel 0 (1 Guardia) y el Nivel 1 (3 Guardia, 1 Asalto, 1 Escopeta); las posiciones, en el editor.
+
 Los encuentros de zona (`Encuentros`) también pueden sacar robots, con poco peso. La Mina, más difícil, tiene los fuertes.
 
 ## 8. Comprobado sin motor

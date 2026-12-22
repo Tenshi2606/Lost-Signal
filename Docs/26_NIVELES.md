@@ -1,0 +1,76 @@
+# 26 — Niveles por tiles en 2D: luz, orden Z, zonas de botín y HUD (fases 126-129, 22-dic-2026)
+
+Pedido por el usuario. Decisiones en `07` (ADR-060 a 062); pruebas en `12`. **Nada probado en GDevelop**: solo simulación y dibujos simulados. Los muros 3D de la fase 126 se quitaron en la 129 a petición del usuario.
+
+## 1. Los tiles
+Un tema (el aspecto de un nivel) = **una imagen de 8 × 4 tiles de 32 px**, siempre en el mismo orden. Cambiar de tema es cambiar la imagen.
+
+| Capa | Tiles | Cuáles |
+|---|---|---|
+| Suelos (Z 0) | 0-7 | 0-3 normal, 4-5 zona de botín 1, 6-7 zona de botín 2 |
+| Decoraciones (Z 1) | 16-31 | 16-17 lámpara, 18 luz de emergencia, 19 luz de salida, 20-27 detalles, 28 sombra al pie del muro, 29-31 libres |
+| Colisiones (Z 3) | 8-15 | 8 muro visto desde arriba, 9 cara del muro, 10-11 cara con detalle, 12 columna, 13 murete, 14 bloque, 15 libre |
+
+La altura se lee porque el tile de más abajo de cada muro es su **cara** (9-11) y lleva sombra debajo (28). No hay transparencias ni nada que cambie en marcha. La imagen (`assets/mundo/Nivel_<Tema>_Tiles.png`) es **provisional**: se pinta encima con el mismo tamaño.
+
+## 2. Por qué parpadeaban los tiles, y el arreglo
+**Comprobado en el código de GDevelop 5.7.290 y reproducido con su versión de Pixi (7.4.2)**
+- El dibujante de tilemaps de Pixi no elige cómo mezclar colores: hereda el modo de lo último que se dibujó. Las luces **suman** color; el tilemap que tocaba dibujar después salía sumado también: blanquecino, y a ratos sí y a ratos no según el orden. Por eso solo pasaba con luces y solo en los tilemaps.
+- `lsNivel` lo corrige al arrancar con una línea (`plugins.tilemap.start`). El objeto 3D escondido que se usaba como truco ya no hace falta.
+- Es una función interna del motor: si al actualizar GDevelop el suelo vuelve a verse blanquecino, mirar ahí. Interruptor: `Temas.<T>.Ambiente` = "" quita las luces.
+- Un tween de opacidad en un tilemap lo reconstruye entero en cada fotograma: no usarlos (ya no queda ninguno).
+
+## 3. Luz (`lsNivel`, evento externo `Sis_Nivel`)
+Al empezar la escena lee `Colisiones` y pone tiras finas invisibles (`SombraMuro`) por el borde de los muros: la luz **no los atraviesa**, pero ilumina su cara. Son unas 300 por nivel y no se mueven: el motor solo recalcula las luces que cambian (la del jugador, o las que toca una puerta).
+
+| Quiero | Dónde |
+|---|---|
+| Luz general | `DatosGame.Temas.<Tema>.Ambiente` ("r;g;b"; "" = sin luces) |
+| Luz de una lámpara del nivel | `Temas.<Tema>.Luces [{Tile, Radio, Color}]`: una por cada tile de lámpara |
+| Luz suelta | objeto `LuzNivel` en la capa `Lighting`, con sus variables `Radio` y `Color` (así está hecho el Santuario) |
+| Luz del jugador | `Temas.<Tema>.LuzJugador {Radio, Color}` (Radio 0 = no) |
+| Que un tile de colisión no dé sombra | `Temas.<Tema>.SinSombra [tiles]` (muretes, plantas) |
+| Qué tema usa una escena | el que se llame como la escena (`Temas.Santuario`) o `Mapas.<Id>.Tema` |
+
+`Ambiente` + lámpara no debería pasar de 255 por canal: si se pasa, el color se quema.
+
+**Capas** de toda escena jugable, de abajo arriba: base (el mundo), `Lighting`, `Avisos` (barras de vida, lupas, números de daño: siguen a la cámara pero no se oscurecen) y las de interfaz.
+
+**Orden Z** en la base (lo comprueba `val/datos.py`): 0 suelo, 1 decoración, 2 portales y salidas, 3 muros, 4 puertas, cajas, cuerpos, objetos e instalaciones, 5 jugador, balas y vendedores, 6 enemigos; el arma, uno más que quien la lleva.
+
+## 4. Niveles backrooms
+| Nivel | Tamaño | Qué tiene |
+|---|---|---|
+| Nivel 0 (oficinas amarillas, peligro 1) | 113 × 73 tiles | sale en la tele; 53 puertas, 18 cajas, 5 entradas, 2 salidas |
+| Nivel 1 (almacén de hormigón, peligro 2) | 121 × 81 tiles | se baja desde el 0 con el Permiso del Nivel 1; 54 puertas, 18 cajas, robots |
+
+Nivel nuevo:
+1. Copiar `Herramientas/niveles/nivel0.py` y cambiar los datos: semilla, tamaño, salas grandes, huecos, luz, puertas, zonas, enemigos, portales, salidas. Cada uno se explica al principio de `backrooms.py`.
+2. `python3 Herramientas/nuevo_mapa.py Lost_Signal_Extraction.json Lost_Signal_Extraction.json Herramientas/niveles/mi_nivel.py` (GDevelop cerrado). Deja hecho el mapa, los textos, el sonido y la ficha.
+3. `python3 -I Herramientas/val/mapa.py Lost_Signal_Extraction.json`.
+4. Retocarlo a mano en GDevelop y, si se mueve algo, repetir `indice_mapas.py`. También se puede dibujar un nivel entero a mano: las sombras salen de los tiles.
+
+El portal del nivel anterior se añade a mano o con `ENLACES`. Tema nuevo: `Herramientas/nuevo_tema.py`.
+
+## 5. Cajas
+El objeto `Contenedor` tiene una animación por tipo (`Caja`, `CajaArmas`, `CajaRica`, `Almacen`) con dos fotogramas: cerrada y abierta. Son provisionales (`assets/mundo/cajas/`). Tipo nuevo = entrada en `DatosGame.Contenedores` + animación con su nombre.
+
+## 6. Zonas con botín propio (fase 127)
+Una `ZonaTrigger` con la variable `Botin` = Id de `DatosGame.ZonasBotin`. Las cajas que estén dentro usan la tabla de la zona: `ZonasBotin.<Id>.Tablas {<Tipo de caja>: <TablaLoot>}`; un tipo que no esté ahí conserva su tabla. Al entrar sale el nombre (`Textos.ZonasBotin.<Id>`) y el suelo es distinto.
+
+| Zona | Dónde | Qué da |
+|---|---|---|
+| Enfermería | Nivel 0 | Cinta, kits, placas, pantallas |
+| Oficinas | Nivel 0 | Discos de datos, fragmentos de orbe |
+| Taller | Nivel 1 | Chatarra, componentes, baterías, piezas |
+| Armería | Nivel 1 | Munición, granadas; sus cajas de armas, armas |
+
+## 7. HUD (fase 128)
+- Abajo a la izquierda, un solo bloque: ruido, vida (con el número dentro) y estamina. El número salía media línea más arriba porque el texto estaba centrado sobre su propia Y: `Texto_Vida` tiene que seguir con alineación vertical **arriba** (fase 129).
+- Abajo a la derecha, el arma: nombre, balas en grande, reserva y una barra del cargador que se pone roja al 25 %. Sin arma no sale. Con botones táctiles pasa arriba.
+- Abajo en el centro, el uso rápido. Arriba a la izquierda, las misiones.
+- Todo en `DatosGame.Config.HUD`, `HUDVida`, `HUDEnergia`, `UsoRapido`, `Misiones` y `Ruido.Medidor`.
+
+## 8. Límites conocidos
+- En el editor los niveles se ven a plena luz: la luz sale al previsualizar.
+- Los enemigos no proyectan sombra.

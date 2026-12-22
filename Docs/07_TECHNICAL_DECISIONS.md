@@ -370,13 +370,13 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 - **Contexto:** el usuario quiere mapas estilo backrooms en 3D, hechos con tiles, sin parpadeos al dar transparencia. Un tween de opacidad en un tilemap lo reconstruye entero en cada fotograma.
 - **Decisión:** 32 tiles por tema en un orden fijo; al empezar, `lsNivel` convierte los tiles de `Colisiones` en cubos `Muro3D` según `DatosGame.Temas`. La colisión y el pathfinding siguen siendo los del tilemap. Los tweens de opacidad de tilemaps se cambian por un cambio único.
 - **Descartado:** colocar cubos a mano en el editor (dos dibujos que mantener) y un juego entero en 3D (habría que rehacer movimiento, balas e IA).
-- **Estado:** implementada (fase 126). Sin probar en GDevelop.
+- **Estado:** retirada en la fase 129 (el usuario prefiere 2D); la sustituye ADR-062.
 
 ## ADR-059 — Luz 2D solo en los niveles con tema (pedida por el usuario, 22-dic-2026)
 - **Contexto:** la fase 43 quitó la capa `Lighting` porque los tilemaps parpadeaban. Con un objeto 3D en el proyecto el motor dibuja capa por capa.
 - **Decisión:** `Lighting` vuelve solo en los niveles con `Tema`, creada por datos y con un interruptor (`Temas.<T>.Ambiente` = ""). Gasolinera, Mina y Santuario siguen sin luz.
 - **Descartado:** luces 3D (no iluminan lo 2D: suelo y robots se quedarían igual).
-- **Estado:** implementada (fase 126). Sin medir ni probar en GDevelop.
+- **Estado:** sustituida por ADR-062 (fase 129): la luz vuelve a todas las escenas jugables.
 
 ## ADR-060 — Niveles laberínticos por semilla y zonas de botín (pedida por el usuario, 22-dic-2026)
 - **Decisión:** `backrooms.py` genera el plano desde unos pocos datos y `nuevo_mapa.py` lo da de alta entero. Es un punto de partida que luego se edita en GDevelop (ADR-021), no un mapa distinto en cada partida. El botín por zona es una variable de `ZonaTrigger` y una tabla en `DatosGame.ZonasBotin`.
@@ -385,3 +385,15 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 ## ADR-061 — HUD en bloques y por datos (pedida por el usuario, 22-dic-2026)
 - **Decisión:** `DatosGame.Config.HUD` lleva fondos, etiquetas y el arma; se retira el dibujo `PanelArma`. Las barras existentes solo cambian de sitio.
 - **Estado:** implementada (fase 128). Sin probar en GDevelop.
+
+## ADR-062 — Niveles 2D con luz y sombras: `lsNivel` v2 (pedida por el usuario, 22-dic-2026)
+- **Contexto:** el usuario quiere los niveles completamente en 2D, con luces y tilemaps, sin parpadeos y con el orden Z correcto, y el Santuario iluminado. La causa del parpadeo se encontró en Pixi: el dibujante de tilemaps hereda el modo de mezcla de las luces.
+- **Decisión:** fuera los cubos 3D. El muro se lee por su cara y su sombra, dibujadas en los tiles. `lsNivel` corrige el modo de mezcla al arrancar y pone tiras invisibles con «Obstáculo de luz» en el borde de los muros. Capas `Lighting` y `Avisos` y un orden Z fijo en todas las escenas jugables, comprobados por `val/datos.py`. Gasolinera, Mina, `Traspasables` y `Sis_Mundo_Comun` se borran.
+- **Descartado:** seguir con el objeto 3D escondido como truco (no siempre bastaba) y un obstáculo de luz por tile (unos 3000 por nivel).
+- **Riesgo:** el arreglo toca una pieza interna del motor (`renderer.plugins.tilemap`). Si cambia, solo se pierde el arreglo; las luces se apagan con un dato.
+- **Estado:** implementada (fase 129). El fallo y el arreglo, comprobados con Pixi 7.4.2 fuera de GDevelop; sin probar en GDevelop.
+
+## ADR-063 — Puertas por datos y cómo las pasa cada enemigo: `lsPuertas` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un solo objeto `Puerta`; el tipo es el nombre de su animación y sus datos están en `DatosGame.Puertas`. Es un obstáculo de pathfinding que se quita al abrirse. `Enemigos.<X>.IA.Puertas` dice si la abre, la rompe o la trata como un muro; solo mientras ese enemigo pide ruta, las que sabe pasar no le cuentan.
+- **Descartado:** un objeto por tipo de puerta (cada tipo obligaría a tocar eventos) y una segunda rejilla de navegación por clase de enemigo.
+- **Estado:** implementada (fase 130). Comprobada en el laboratorio sin motor; sin probar en GDevelop.

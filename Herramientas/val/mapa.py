@@ -4,6 +4,7 @@ Ids de enemigos/cajas unicos, cada DatosGame.Mapas.<Id>.Escena existe,
 vendedores con Id en DatosGame.Vendedores (Santuario: python3 -I val/mapa.py proyecto.json Santuario),
 IDs de spawner unicos, cada spawner tiene su zona, cajas con Tipo valido, puntos de extraccion con Tiempo >= 0.
 patrullas: cada Ruta de un enemigo tiene PuntoPatrulla y al reves, con Orden sin repetir.
+puertas (Docs/27): su animacion existe y su tipo esta en DatosGame.Puertas, Id unico, sobre suelo libre y con muro a los dos lados. Para el resto de comprobaciones cuentan como abiertas.
 puntos de aparicion: libres, con sitio para entrar andando (3 tiles hacia su flecha), unidos por suelo al resto; AVISO si hay enemigos cerca o el mapa tiene menos de 2.
 AVISO (no error) si un enemigo no puede llegar al jugador: misma rejilla y huella que usa el Pathfinding (lsNav), con muros y cajas como obstaculos.
 Uso: python3 -I val/mapa.py proyecto.json [Escena]"""
@@ -133,9 +134,19 @@ for m in escenas:
         if not llega: mal("Portal", var(i, "Id"), "Llegada", var(i, "Llegada"), "no existe en", otra["name"]); continue
         r = libre(i["x"] + var(i, "SalidaX", 40) + 16, i["y"] + var(i, "SalidaY", 0) + 16)  # al llegar por este portal
         if r: mal("llegada junto al portal", var(i, "Id"), r)
+    for i in m["instances"]:
+        if i["name"] != "Puerta": continue
+        k = next((int(v["value"]) for v in i["numberProperties"] if v["name"] == "animation"), 0); a = OBJ["Puerta"]["animations"][k]["name"] if k < len(OBJ["Puerta"]["animations"]) else ""; q = (a, round(i["x"]), round(i["y"])); H = a.endswith("_H")
+        if a[:-2] not in D.get("Puertas", {}) or a[-2:] not in ("_H", "_V"): mal("Puerta con animacion sin datos", q); continue
+        dentro = [(16, 16), (48, 16)] if H else [(16, 16), (16, 48)]; lados = [(-16, 16), (80, 16)] if H else [(16, -16), (16, 80)]
+        for x, y in dentro:
+            if libre(i["x"] + x, i["y"] + y): mal("Puerta", q, libre(i["x"] + x, i["y"] + y))
+        if not all(libre(i["x"] + x, i["y"] + y) for x, y in lados): mal("Puerta", q, "sin muro a los dos lados: se pasa por el borde")
+        cuenta["Puerta"] = cuenta.get("Puerta", 0) + 1
     eids = [puesto(i, "Id") or "%s_%d_%d" % (i["name"], round(i["x"]), round(i["y"])) for i in m["instances"] if i["name"] in D["Enemigos"]]
     eids += [var(i, "Id", "") or "%s_%d_%d" % (var(i, "Tipo", "Caja"), round(i["x"]), round(i["y"])) for i in m["instances"] if i["name"] == "Contenedor"]
-    for x in {x for x in eids if eids.count(x) > 1}: mal("Id repetido (enemigo/caja):", x)
+    eids += [var(i, "Id", "") or "Puerta_%d_%d" % (round(i["x"]), round(i["y"])) for i in m["instances"] if i["name"] == "Puerta"]
+    for x in {x for x in eids if eids.count(x) > 1}: mal("Id repetido (enemigo, caja o puerta):", x)
     mid = next((k for k, md in D["Mapas"].items() if md.get("Escena") == m["name"]), None)
     for j in (D["Mapas"].get(mid, {}).get("Jefes") or []):  # jefes: Id valido, objeto enemigo, punto libre, 0 <= Chance <= 1
         J = D.get("Jefes", {}).get(j.get("Jefe"))

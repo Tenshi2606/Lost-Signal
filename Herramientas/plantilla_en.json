@@ -62,7 +62,7 @@
   "Mejora_Alijo2": {"Nombre": "Bigger stash II", "Descripcion": "+1 row in the stash (max +3 total)."},
   "Mejora_Descuento": {"Nombre": "Supplier contract", "Descripcion": "-10% on all vendor prices."},
   "Mejora_Extractor": {"Nombre": "Extraction beacon", "Descripcion": "-25% extraction time on every map."},
-  "Mejora_AccesoMina": {"Nombre": "Mine permit", "Descripcion": "Opens the way to the Mine from the Gas Station."},
+  "Mejora_AccesoNivel1": {"Nombre": "Level 1 permit", "Descripcion": "Opens the way down from Level 0 to Level 1."},
   "Mejora_LicenciaArmero": {"Nombre": "Gunsmith license", "Descripcion": "The Gunsmith starts selling the SB24."}
  },
  "Vendedores": {"Chatarrero": {"Nombre": "Scrapper"}, "Armero": {"Nombre": "Gunsmith"}, "Mecanico": {"Nombre": "Mechanic"}, "Ingeniero": {"Nombre": "Engineer"}, "Encargado": {"Nombre": "Foreman"}},
@@ -70,11 +70,11 @@
  "Contenedores": {"Caja": {"Nombre": "Crate"}, "CajaArmas": {"Nombre": "Weapon crate"}, "Prueba": {"Nombre": "Test crate"}, "Cuerpo": {"Nombre": "Remains"}, "CajaRica": {"Nombre": "Reinforced crate"}},
  "Estados": {"SangradoLeve": {"Nombre": "Light leak"}, "SangradoGrave": {"Nombre": "Severe leak"}},
  "Jefes": {"VastagoAlfa": {"Nombre": "Alpha Vastago"}, "SkornCapataz": {"Nombre": "Skorn Overseer"}},
- "Mapas": {"Gasolinera": {"Config": {"Nombre": "Gas Station"}}, "Mina": {"Config": {"Nombre": "Mine"}}},
+ "Puertas": {"Madera": {"Nombre": "Wooden door"}, "Metal": {"Nombre": "Metal door"}, "Blindada": {"Nombre": "Armored door"}},
  "Misiones": {
-  "Mis_Limpieza": {"Nombre": "Clear the Gas Station", "Texto": "There are Vastagos in the workshop. Take them out."},
+  "Mis_Limpieza": {"Nombre": "Clear Level 0", "Texto": "There are Vastagos in the corridors. Take them out."},
   "Mis_Chatarra": {"Nombre": "Material for the workshop", "Texto": "Bring scrap to the stash and deliver it here."},
-  "Mis_Mina": {"Nombre": "Scout the Mine", "Texto": "Reach the elevator and open the Mine's reinforced crate. Extract to secure it.", "Objetivos": [{"Nombre": "the elevator area"}, {"Nombre": "the reinforced crate"}]}
+  "Mis_Nivel1": {"Nombre": "Scout Level 1", "Texto": "Reach the far warehouse and open Level 1's reinforced crate. Extract to secure it.", "Objetivos": [{"Nombre": "the far warehouse"}, {"Nombre": "the reinforced crate"}]}
  },
  "Ranuras": {"Bocacha": {"Nombre": "Muzzle", "Corto": "Muz."}, "Mira": {"Nombre": "Sight", "Corto": "Sight"}, "Cargador": {"Nombre": "Magazine", "Corto": "Mag."}, "Culata": {"Nombre": "Stock", "Corto": "Stock"}},
  "Jugador": {

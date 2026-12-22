@@ -20,7 +20,23 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
-## Fases 126 a 128: niveles 3D, zonas de botín y HUD (`Docs/26`) — sin probar
+## Fases 129 y 130: niveles 2D, luz, puertas y cajas (`Docs/26` y `27`) — sin probar
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Previsualizar el Santuario y andar por todas las salas. | Cada sala con su luz; suelo y muros no parpadean ni se ven blanquecinos. Consola sin errores. |
+| 2 | Tele → Nivel 0. Andar un minuto. | Pasillos amarillos en 2D con charcos de luz; la luz no atraviesa muros ni puertas cerradas. Si algo parpadea, vaciar `DatosGame.Temas.Amarillo.Ambiente` y decir si se arregla. |
+| 3 | Mirar la barra de vida. | El número, centrado dentro de la barra. |
+| 4 | F junto a una puerta, y otra vez F. | Se abre deslizando y se cierra. Cerrada no pasas, ni pasan tus balas. Quedarse en medio: no se cierra. |
+| 5 | Puerta metálica: abrirla y alejarse. | Se cierra sola a los 6 s. |
+| 6 | Que te persiga un Skorn normal y cerrar la puerta. | Se queda fuera, te busca un rato y vuelve. |
+| 7 | Lo mismo con un robot y con un Skorn bruto. | El robot la abre; el bruto la golpea hasta romperla. |
+| 8 | Abrir cajas. | Se ven cerradas y, al abrirlas, abiertas; las lupas y barras no salen oscurecidas. |
+| 9 | Nivel 0 → Nivel 1 con el Permiso del Nivel 1, y volver. | Las puertas siguen como las dejaste. Sin el permiso, el portal lo pide. |
+| 10 | FPS en los dos niveles (depurador). | Cerca de 60. |
+| 11 | Continuar una partida de antes. | Carga igual; si tenías el Permiso de la Mina, ahora es el del Nivel 1. |
+
+## Fases 126 a 128: zonas de botín y HUD (`Docs/26`; el 3D y la Gasolinera ya no existen) — sin probar
 
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|

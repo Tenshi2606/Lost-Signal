@@ -225,16 +225,39 @@ def tabla(origen, n):
     usadas.add(n)
     if n and n not in TL: err(f"{origen}: TablaLoot '{n}' no esta en TablasLoot")
 for k, c in CONT.items(): tabla(f"Contenedores.{k}", c.get("TablaLoot"))
-# Niveles por tiles (ADR-058, lsNivel): imagenes y tiles de cada tema, tema de cada mapa y zonas de botin
-TEM, ZB = D.get("Temas", {}), D.get("ZonasBotin", {})
+# Niveles por tiles (ADR-062, lsNivel): tiles y luces de cada tema, tema de cada mapa y zonas de botin
+TEM, ZB = D.get("Temas", {}), D.get("ZonasBotin", {}); LAY = {l["name"]: l for l in p["layouts"]}
 for k, t in TEM.items():
-    if t.get("Tiles") not in recursos: err(f"Temas.{k}: Tiles '{t.get('Tiles')}' no es un recurso")
-    if not t.get("Muros"): err(f"Temas.{k}: sin Muros")
-    for q, lo, hi in (("Muros", 8, 15), ("Luces", 16, 31)):
-        for x in t.get(q) or []:
-            if not lo <= x.get("Tile", -1) <= hi: err(f"Temas.{k}.{q}: Tile {x.get('Tile')} fuera de {lo}-{hi}")
-            if q == "Muros" and not (x.get("Altura", 0) > 0 and all(x.get(c) in recursos for c in ("Cara", "Lado", "Techo"))): err(f"Temas.{k}.Muros, tile {x.get('Tile')}: Altura > 0 y Cara, Lado y Techo con el nombre de un recurso")
-            if q == "Luces" and not x.get("Radio", 0) > 0: err(f"Temas.{k}.Luces, tile {x.get('Tile')}: Radio > 0")
+    if t.get("Tiles", "") and t["Tiles"] not in recursos: err(f"Temas.{k}: Tiles '{t['Tiles']}' no es un recurso")
+    if t.get("Ambiente") and not re.fullmatch(r"\d+;\d+;\d+", t["Ambiente"]): err(f"Temas.{k}: Ambiente = \"r;g;b\" o \"\" (sin luces)")
+    if not isinstance(t.get("SinSombra"), list) or "Radio" not in t.get("LuzJugador", {}): err(f"Temas.{k}: falta SinSombra (lista) o LuzJugador.Radio")
+    for x in t.get("Luces") or []:
+        if not (x.get("Radio", 0) > 0 and x.get("Tile", -1) >= 0): err(f"Temas.{k}.Luces, tile {x.get('Tile')}: Tile y Radio > 0")
+# Capas de las escenas jugables: base, Lighting (oscurece solo el mundo) y Avisos (barras y lupas, sin oscurecer). Cada tipo de cosa va siempre en su orden Z
+ORDENZ = {"Suelos": 0, "Decoraciones": 1, "Portal": 2, "PuntoExtraccion": 2, "Colisiones": 3, "Contenedor": 4, "Puerta": 4}
+for l in p["layouts"]:
+    if l["name"].startswith("Menu_"): continue
+    if [x["name"] for x in l["layers"]][1:3] != ["Lighting", "Avisos"] or not l["layers"][1]["isLightingLayer"]: err(f"{l['name']}: encima de la capa base van Lighting (de iluminacion) y Avisos, en ese orden")
+    for i in l["instances"]:
+        if i["name"] in ORDENZ and i["zOrder"] != ORDENZ[i["name"]]: err(f"{l['name']}: {i['name']} ({i['x']:.0f}, {i['y']:.0f}) con orden Z {i['zOrder']}; debe ser {ORDENZ[i['name']]}")
+        if i["name"] == "LuzNivel" and i["layer"] != "Lighting": err(f"{l['name']}: LuzNivel fuera de la capa Lighting")
+# Puertas (ADR-063, lsPuertas): datos, animaciones y que hace cada enemigo
+PU = D.get("Puertas", {}); _ap = {a["name"]: a for o in p["objects"] if o["name"] == "Puerta" for a in o["animations"]}
+for k, d in PU.items():
+    if not d.get("Nombre") or d.get("Robots") not in (0, 1) or not d.get("Duracion", 0) > 0 or min(d.get("Vida", -1), d.get("Cierra", -1)) < 0: err(f"Puertas.{k}: Nombre, Robots 0/1, Duracion > 0, Vida y Cierra >= 0")
+    for c in ("Abrir", "Cerrar", "Golpe", "Romper"): suena(f"Puertas.{k}.Sonidos.{c}", d.get("Sonidos", {}).get(c))
+    for v in ("_H", "_V"):
+        a = _ap.pop(k + v, None)
+        if not a or len(a["directions"][0]["sprites"]) < 3: err(f"Puertas.{k}: al objeto Puerta le falta la animacion {k + v} (cerrada, ..., abierta, rota)")
+for a in _ap: err(f"Objeto Puerta: la animacion {a} no es <Tipo>_H ni <Tipo>_V de DatosGame.Puertas")
+for k, e in EN.items():
+    if e["IA"].get("Puertas") not in ("", "abre", "rompe"): err(f"Enemigos.{k}.IA.Puertas: \"abre\", \"rompe\" o \"\"")
+for o in p["objects"]:
+    if o["name"] != "Contenedor": continue
+    for k in CONT:
+        if k in ("Cuerpo", "Prueba"): continue
+        a = next((a for a in o["animations"] if a["name"] == k), None)
+        if not a or len(a["directions"][0]["sprites"]) != 2: err(f"Contenedores.{k}: al objeto Contenedor le falta la animacion {k} con 2 fotogramas (cerrada y abierta)")
 for k, z in ZB.items():
     if not D["Textos"].get("ZonasBotin", {}).get(k): err(f"Textos.ZonasBotin.{k}: falta")
     for c, n in (z.get("Tablas") or {}).items():
@@ -243,8 +266,7 @@ for k, z in ZB.items():
 for k, m in D["Mapas"].items():
     if not m.get("Tema"): continue
     if m["Tema"] not in TEM: err(f"Mapas.{k}: Tema '{m['Tema']}' no esta en Temas"); continue
-    l = next((x for x in p["layouts"] if x["name"] == m.get("Escena")), None)
-    if l and TEM[m["Tema"]].get("Ambiente") and [x["name"] for x in l["layers"]][1:2] != ["Lighting"]: err(f"{l['name']}: su tema tiene luz y le falta la capa Lighting justo encima de la capa base")
+    l = LAY.get(m.get("Escena"))
     for o in l["objects"] if l else []:
         if o["type"] == "TileMap::SimpleTileMap" and o["content"]["atlasImage"] != TEM[m["Tema"]].get("Tiles"): err(f"{l['name']}: {o['name']} no usa la imagen de su tema")
 for l in p["layouts"]:
