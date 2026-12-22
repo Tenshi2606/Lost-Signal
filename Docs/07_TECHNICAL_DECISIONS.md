@@ -452,3 +452,12 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 ## ADR-073 — Salas con versiones elegidas por semilla (aprobada por el usuario, 22-dic-2026)
 - **Decisión:** `lsNivel` escribe en los tilemaps la versión de cada sala antes de poner sombras, luces y copias del mapa sin fin. La elección sale de la semilla de la expedición, el nivel y el sitio de la sala; no se guarda nada más.
 - **Estado:** implementada (fase 136); el cambio durante la partida queda fuera. Sin probar en GDevelop.
+
+## ADR-074 — Un solo dueño del cursor y la mira telescópica como dato del arma (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un bloque de `Sis_UI_HUD` decide cada fotograma si se ve el cursor según `Pausa`, `UIAbierta` y `Tactil`. La mira es `Armas.<X>.Telescopica`; la dibuja `lsArmas` en la capa `Interfaz` y `lsCamara` usa su adelanto.
+- **Descartado:** mostrar y ocultar el cursor en cada panel (se olvida en el siguiente); alejar el zoom con el franco (los tiles se ven pequeños y se pierde la nitidez); un accesorio de mira (se puede añadir luego: hoy el arma ya la trae).
+- **Estado:** implementada (fase 137). Sin probar en GDevelop.
+
+## ADR-075 — Los mapas se comparan entre sí en `val/datos.py` (22-dic-2026)
+- **Decisión:** como GDevelop copia capas, variables y tilemaps en cada escena, el validador exige que todos los mapas las tengan iguales. `sim.js` prueba el centro de expediciones con dos mapas conocidos y ya no falla al añadir otros.
+- **Estado:** implementada (fase 137). Los límites que quedan están en `Docs/26` §9.

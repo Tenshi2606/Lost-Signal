@@ -27,6 +27,8 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Silueta del que ataca escondido | `Config.Vision.Silueta` {Alcance, Cada}; color en el efecto `Silueta` del enemigo | `lsVision` |
 | Versión de una sala / sala que cambia (fase 136, `Docs/29` §2) | `VersionesSala.<Grupo>.<Version>` {Peso, Luz, Plano} / `ZonaTrigger` con `Sala` = grupo. Tras poner la zona, `indice_mapas.py`. Comprobar con `val/mapa.py` | `lsNivel` |
 | Precisión de las armas (fase 134, `Docs/30` §2) | `Armas.<X>.Stats.Spread` (grados sin apuntar) y `Config.Punteria` | `lsArmas` |
+| Mira telescópica de un arma (fase 137, `Docs/30` §5) | `Armas.<X>.Telescopica` {Radio, Oscuro, Apuntado, Adelanto, AdelantoMax}: copiar la de `SKD9` | `lsArmas`, `lsCamara` |
+| Pantalla nueva que use el ratón (fase 137) | poner `EstadosGame.UIAbierta` = 1 al abrirla y 0 al cerrarla: el cursor sale solo | `Sis_UI_HUD` (Raton) |
 | Granadas de un enemigo (fase 133, `Docs/30` §4) | `Enemigos.<X>.Combate.Granada` {ItemId, Explosion, Cantidad, Cada, Oculto, Min} | `lsIA`, `lsExplosivos` |
 | Cono de visión (fase 131, `Docs/28` §1) | `Temas.<Id>.Cono {Radio, Color}` (Radio 0 = sin cono); forma = `assets/efectos/Luz_Cono.png` | `lsNivel` |
 | Mensaje en pantalla (fase 131, ADR-064) | `lsInv.aviso(scene, texto, s)` (abajo) o `lsMensajes.decir(scene, canal, texto)`; canal nuevo = entrada en `Config.Mensajes`. El prompt es solo para teclas. Comprobar con `val/datos.py` | `lsMensajes` (Sis_UI_HUD) |

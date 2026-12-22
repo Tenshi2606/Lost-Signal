@@ -77,3 +77,13 @@ Una `ZonaTrigger` con la variable `Botin` = Id de `DatosGame.ZonasBotin`. Las ca
 ## 8. Límites conocidos
 - En el editor los niveles se ven a plena luz: la luz sale al previsualizar.
 - Los enemigos no proyectan sombra.
+
+## 9. Límites con muchos mapas (revisión de la fase 137, ADR-075)
+Prueba: 7 mapas más creados con `nuevo_mapa.py` (9 en total, uno de 240×192). Se crean sin tocar código y pasan los validadores y `sim.js`. Límites, por importancia:
+1. **Todos los mapas son igual de difíciles y dan lo mismo.** `Mapas.<Id>.Peligro` es solo un texto: la vida y el daño de los enemigos y el botín de las cajas (`Contenedores.<Tipo>.TablaLoot`) son iguales en todos. Hoy solo se cambia por zona (`ZonasBotin`), con jefes o con otros enemigos. Sin resolver.
+2. **Lo común se copia en cada escena** (capas, variables, tilemaps y sus tiles sólidos). Añadir una capa obliga a tocar todas. No se puede evitar en GDevelop, pero `val/datos.py` ya avisa si un mapa se queda atrás, y también si le falta tema, sonido o entrada en `Mapas`.
+3. **Tiles por tema.** Atlas de 32 y los 8 sólidos (8-15) ya están usados: un mueble sólido nuevo pide ampliar el atlas, y ese rango está escrito en `nuevo_tema.py`, `nuevo_mapa.py`, `datos.py` y `tilesWithHitBox`.
+4. **Tamaño de un mapa sin fin.** Se guardan 9 copias de los muros: 112×72 son unos 72.000 tiles; 240×192, unos 415.000. Mejor no pasar de unos 150×150 hasta medirlo en el motor.
+5. **Un solo archivo de proyecto.** Cada mapa suma entre 0,2 y 0,7 MB: dos ramas que lo editen a la vez chocan.
+6. **`nuevo_mapa.py --rehacer` borra los retoques hechos a mano** en ese mapa.
+7. Un portal puede volver a un mapa distinto del que saliste y ningún validador lo dice (puede ser a propósito). Las salas interiores solo pueden ser rectángulos.

@@ -20,6 +20,17 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fase 137: ratón y mira telescópica (`Docs/30` §5)
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Andar por el Santuario y por un mapa. | No se ve la flecha del ratón, solo el punto del juego (con arma, también la cruz, clara y no negra). |
+| 2 | Abrir pausa, inventario, una caja, una tienda, un diálogo y el selector de mapas; cerrarlos. | Sale la flecha y se va el punto; al cerrar, al revés. |
+| 3 | Pausa → Volver al menú; morir; extraer. | En el menú y en el resumen hay flecha. |
+| 4 | Con el SKD9, mantener clic derecho y mover el ratón. | Mira redonda, lo de fuera casi negro, el HUD se sigue viendo, la cámara llega más lejos y el tiro va donde marca la cruz. Al soltar vuelve sola. |
+| 5 | Lo mismo con el rifle. | Sin mira telescópica, solo la cruz. |
+| 6 | Con la mira puesta: recargar, rodar, abrir el inventario. | La mira se quita. |
+| 7 | Táctil: botón MIRA con el SKD9. | La mira sigue al punto al que apuntas. |
+
 ## Fases 133-136: visión, puntería, enemigos y salas (`Docs/30`, `29` §2)
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|

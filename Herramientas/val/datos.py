@@ -105,6 +105,8 @@ for k, d in I.items():
     for e in ((d.get("Mod") or {}).get("Resist") or {}): 
         if e not in EST: err(f"Items.{k}: Mod.Resist '{e}' no esta en Estados")
 for k, a in A.items():
+    te = a.get("Telescopica")
+    if te is not None and not (isinstance(te, dict) and all(isinstance(te.get(c), (int, float)) and te[c] > 0 for c in ("Radio", "Oscuro", "Apuntado", "Adelanto", "AdelantoMax")) and te["Oscuro"] <= 1 and te["Apuntado"] < 1): err(f"Armas.{k}.Telescopica: Radio, Oscuro (0-1), Apuntado (<1), Adelanto y AdelantoMax > 0")
     if a.get("Calibre") and not any(d.get("Tipo") == "municion" and d.get("Calibre") == a["Calibre"] for d in I.values()): err(f"Armas.{k}: no hay municion de calibre {a['Calibre']}")
     for r in a.get("Ranuras") or []:
         if r not in RAN: err(f"Armas.{k}: ranura '{r}' no esta en Ranuras")
@@ -363,6 +365,21 @@ for k, m in D["Mapas"].items():
         if q.get("Encuentro") not in D["Encuentros"] or not q.get("Peso", 0) > 0 or not isinstance(q.get("Rutas"), list): err(f"Mapas.{k}.Patrullas: grupo sin Encuentro que exista, Peso > 0 o Rutas (lista): {q}")
     for j in m.get("Jefes") or []:
         if j.get("Jefe") not in D.get("Jefes", {}): err(f"Mapas.{k}: Jefe '{j.get('Jefe')}' no existe")
+# Varios mapas (ADR-075): GDevelop copia capas, variables y tilemaps en cada escena, asi que todas deben ir iguales; y cada mapa, con su tema y su sonido
+def _limpia(v): return {k: _limpia(x) for k, x in v.items() if k != "persistentUuid"} if isinstance(v, dict) else [_limpia(x) for x in v] if isinstance(v, list) else v
+_mapas = [l for l in p["layouts"] if any(i["name"] == "PuntoExtraccion" for i in l["instances"])]
+for l in _mapas:
+    n, base = l["name"], _mapas[0]
+    if not any(m.get("Escena") == n for m in D["Mapas"].values()): err(f"{n}: ninguna entrada de DatosGame.Mapas la usa")
+    if n not in CS.get("Escenas", {}): err(f"{n}: falta Config.Sonido.Escenas.{n} (musica y ambiente)")
+    for c in ("events", "layers", "variables"):
+        if _limpia(l[c]) != _limpia(base[c]): err(f"{n}: {c} distinto de {base['name']} (lo comun a los mapas se cambia en todas las escenas)")
+    if [o["name"] for o in l["objects"]] != [o["name"] for o in base["objects"]]: err(f"{n}: objetos de escena distintos de {base['name']}")
+    for o, b in zip(l["objects"], base["objects"]):
+        if o.get("content", {}).get("tilesWithHitBox") != b.get("content", {}).get("tilesWithHitBox"): err(f"{n}: {o['name']} no tiene los mismos tiles solidos que {base['name']}")
+for k, m in D["Mapas"].items():
+    if m.get("Tema") not in D["Temas"]: err(f"Mapas.{k}: Tema '{m.get('Tema')}' no esta en DatosGame.Temas")
+    if k not in D["Idiomas"]["Traducciones"]["en"].get("Textos", {}).get("Expediciones", {}).get("Mapas", {}): avisos.append(f"Mapas.{k}: sin nombre en ingles (saldra en espanol)")
 for k, v in D.get("Vendedores", {}).items():
     for t in v.get("Compra") or []:
         if t not in TIPOS: err(f"Vendedores.{k}: Compra tipo '{t}' desconocido")
