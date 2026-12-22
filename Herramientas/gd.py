@@ -66,3 +66,39 @@ def args_loot():
         if a[i] == "--loot": loot.append(a[i + 1]); del a[i:i + 2]
         else: i += 1
     return a, loot
+def huella(p, ruta, nombre, escala=1, C=16):
+    """Como ve el Pathfinding a un enemigo (misma cuenta que lsNav.huella): (izquierda, arriba, derecha, abajo, rejilla x, rejilla y, ancho, alto)."""
+    import os, struct
+    o = next(x for x in p["objects"] if x["name"] == nombre); s = o["animations"][0]["directions"][0]["sprites"][0]
+    f = next(x["file"] for x in p["resources"]["resources"] if x["name"] == s["image"])
+    with open(os.path.join(os.path.dirname(os.path.abspath(ruta)), f), "rb") as h: w, hh = struct.unpack(">II", h.read(24)[16:])
+    ox, oy = s["originPoint"]["x"], s["originPoint"]["y"]; m = s["customCollisionMask"][0] if s["hasCustomCollisionMask"] else [{"x": 0, "y": 0}, {"x": w, "y": hh}]
+    x0, x1 = min(q["x"] for q in m), max(q["x"] for q in m); y0, y1 = min(q["y"] for q in m), max(q["y"] for q in m)
+    cx, cy, mx, my = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 * escala, (y1 - y0) / 2 * escala
+    return ((ox - x0) * escala - 0.5, (oy - y0) * escala - 0.5, (x1 - ox) * escala + 0.5, (y1 - oy) * escala + 0.5, ((ox - cx) * escala) % C, ((oy - cy) * escala) % C, 2 * mx, 2 * my)
+def bloque_js(p, marca):
+    """El unico evento JavaScript del proyecto cuya primera linea contiene `marca`."""
+    r = []
+    def w(es):
+        for e in es:
+            if e.get("inlineCode") and marca in e["inlineCode"][0]: r.append(e)
+            w(e.get("events", []))
+    for x in p["externalEvents"] + p["layouts"]: w(x["events"])
+    assert len(r) == 1, "%d bloques con %r" % (len(r), marca)
+    return r[0]
+def cambia_js(p, marca, *cambios):
+    """Sustituye texto en ese bloque; cada (viejo, nuevo) debe aparecer una vez (o las que diga el tercer valor)."""
+    e = bloque_js(p, marca); s = "\n".join(e["inlineCode"])
+    for viejo, nuevo, *n in cambios:
+        assert s.count(viejo) == (n[0] if n else 1), "%s: %d veces: %s" % (marca, s.count(viejo), viejo)
+        s = s.replace(viejo, nuevo)
+    e["inlineCode"] = s.split("\n")
+def grupo(p, externo, nombre): return next(e for e in next(x for x in p["externalEvents"] if x["name"] == externo)["events"] if e.get("name") == nombre)
+def evento_js(codigo, objetos=""):
+    return {"type": "BuiltinCommonInstructions::JsCode", "inlineCode": codigo.rstrip("\n").split("\n"), "parameterObjects": objetos, "useStrict": True, "eventsSheetExpanded": False}
+def comentario(texto):
+    return {"type": "BuiltinCommonInstructions::Comment", "color": {"b": 109, "g": 230, "r": 255, "textB": 0, "textG": 0, "textR": 0}, "comment": texto}
+def instr(tipo, *params): return {"type": {"value": tipo}, "parameters": list(params)}
+def evento(condiciones, acciones): return {"type": "BuiltinCommonInstructions::Standard", "conditions": condiciones, "actions": acciones}
+def grupo_nuevo(nombre, eventos, color=(60, 228, 70)):
+    return {"colorB": color[2], "colorG": color[1], "colorR": color[0], "creationTime": 0, "folded": True, "name": nombre, "source": "", "type": "BuiltinCommonInstructions::Group", "events": eventos, "parameters": []}

@@ -4,7 +4,23 @@
 > Decisiones en `07` (ADR-017 a ADR-023, aceptadas el 14-dic-2026). Una etapa = una o varias sesiones pequeñas y verificables; no mezclar refactor, funcionalidad y balance (CLAUDE.md §3.6).
 > Campos: **Sis**=sistema · **Hoy**=estado actual · **Prob**=problema · **Obj**=objetivo · **Trab**=trabajo · **Dep**=dependencias · **Ries**=riesgos · **Prio** (P0 crítica … P3) · **Dif** (S/M/L) · **Acep**=criterios de aceptación · **Pruebas**.
 
-## Consolidación (19-dic-2026; plan aprobado en `Docs/17`, un PR por bloque; orden C → A → B → E → F → D → I → G → H; no se empieza un bloque sin validar el anterior)
+## P5 — IA de enemigos centralizada (22-dic-2026; `Docs/20` §0, ADR-038)
+- ☑ **F0–F5** en las fases 97 (`lsIA`, navegación, comportamientos, ataque, perfiles, `Debug.IA`) y 98 (escena `Prueba_IA`, `SkornTorreta`). **Sin probar en GDevelop** (`Docs/12`, tabla fases 97-98).
+- ◐ **Navegación por tamaño real** (fases 99-100, ADR-039, `Docs/21`): `lsNav`, `lsIA` v2, laboratorio de 15 salas en `Prueba_IA`, `Sis_Enemigos` en 11 grupos. Paso por huecos pequeños **confirmado por el usuario en GDevelop** (22-dic); el resto de la tabla de `Docs/12`, no.
+- ☑ Fases 101-102: huella por máscara (bug de `getAABB`), muros con tiles completos, efectos de enemigos por datos. El paso está confirmado; faltan los efectos.
+- ☑ **Fase 103** (ADR-040): `lsArmas` y equipo comunes a jugador y enemigos; `RobotGuardia`, `RobotAsalto`, `RobotEscopeta` (provisionales). **Fase 104**: `Prueba_IA` rediseñada, 16 salas + laboratorio. **Fase 105**: limpieza y orden de Sis_Jugador, Sis_Jugador_Mapa y Sis_Armas. Falta probar en GDevelop (`Docs/12`).
+- ☑ Márgenes exactos (elegido por el usuario; `lsNav` v2, `Docs/21` §3). ☑ Robots armados (`Docs/21` §7). ☐ Balance de los robots con partidas reales; sprite propio.
+- ☑ **Fases 129-130** (`Docs/26` y `27`, ADR-062 y 063): niveles en 2D con luz y sombras, Nivel 0 y 1 más grandes, Santuario iluminado, puertas, cajas provisionales, número de vida centrado; fuera el 3D, Gasolinera y Mina. Falta probar en GDevelop (`Docs/12`). ☐ Arte definitivo de puertas y cajas.
+- ☑ **Fases 126-128** (`Docs/26`, ADR-058 a 061): temas de 32 tiles, Nivel 0 y Nivel 1, zonas de botín y HUD en bloques (los muros 3D se quitaron en la 129). Falta probar en GDevelop (`Docs/12`). ☐ Arte definitivo de los temas (hoy provisional). ☐ Más niveles.
+- ☑ **Fases 121-125** (`Docs/25`, ADR-055 a 057): gestor de sonido, efecto de tele por datos, estamina, recarga en el jugador, limpieza y carpetas de `assets/`. Falta probar en GDevelop (`Docs/12`). ☐ Sonidos y música definitivos (hoy provisionales).
+- ☑ **Fase 120**: el menú parpadeaba y la ficha de comparar cortaba el juego (visto por el usuario en GDevelop). Corregido; falta que lo confirme.
+- ☑ **Fases 116-119** (`Docs/24`, ADR-051 a 054): jugador creado por código, almacén General para todo, ficha de comparar, menús y opciones por datos. Falta probar en GDevelop (`Docs/12`). ☐ Música; ☐ sprites de los objetos sin icono.
+- ☑ **Fases 111-115** (`Docs/23`, ADR-045 a 050): variables de enemigos por estructuras, restos de robot como panel de equipo, muerte por fases con revivir, entradas al azar, cámara y cinemáticas. Falta probar en GDevelop (`Docs/12`). ☐ Algo del juego que reviva al jugador; ☐ cinemáticas de jefes.
+- ☑ **Fases 106-110** (`Docs/22`, ADR-041 a 044): fuera tiradores y `Prueba_IA`; balas por tramo; datos por categorías, `Arma2` y botín; `lsFx` y sonido por distancia; cobertura; robots en Gasolinera y Mina. **Sin probar en GDevelop** (`Docs/12`).
+- ☐ Medir en el motor con `Debug.IA` y ajustar balance (`Reaccion`, `Busqueda`, `Avisa`) en una sesión aparte.
+- ☐ IA propia de jefes: solo está el hueco (`lsIA.PERFILES`).
+
+## Consolidación (19-dic-2026; plan aprobado en `Docs/historico/17`, un PR por bloque; orden C → A → B → E → F → D → I → G → H; no se empieza un bloque sin validar el anterior)
 - Fase 73 (bloque B, PR): peso y carga (`lsInv.peso`, `lsStats.carga`, `Config.Peso`, `CargaMax`). Sin probar en GDevelop (`Docs/12`, tabla fase 73).
 - Fase 70 (bloque A, PR): búsqueda individual de botín, panel de saqueo sin pausa (`lsInv` v19, `Config.Saqueo.Revelar`). Sin probar en GDevelop (`Docs/12`, tabla fase 70).
 - Fase 69 (bloque C, PR): rodar gratis fuera de combate (`Rodar.CosteFuera` 0; `lsMovimiento.coste` usa `Expedicion.Combate.Activo`). Sin probar en GDevelop.
@@ -28,8 +44,8 @@
 
 - ☐ **C** pulido visual: pendiente de que el usuario pruebe B1–B6 en GDevelop y diga qué textos o paneles se ven mal (sin captura no se puede medir el texto real). Candidatos: indicador visible del sigilo en el HUD, imágenes de los mapas (`Mapas.<Id>.Imagen`), panel de estadísticas.
 - ☑ **D** pruebas manuales de B1–B6, recorrido completo y muerte en `Docs/12`.
-## Rediseño del Santuario (19-dic-2026; plan completo en `Docs/16`, ADR-030..035 en `Docs/07`, estado: propuesta hasta aprobación)
-Orden aprobado por el usuario: **S0 → S1 → S3 → S3b → S4 → S5 → S6 → S2 → S7.** Un PR por bloque; pruebas en tres niveles (estática = validadores, simulación = `sim.js`, GDevelop = `Docs/12`). Criterios y pruebas por bloque: `Docs/16` §F.
+## Rediseño del Santuario (19-dic-2026; plan completo en `Docs/historico/16`, ADR-030..035 en `Docs/07`, estado: propuesta hasta aprobación)
+Orden aprobado por el usuario: **S0 → S1 → S3 → S3b → S4 → S5 → S6 → S2 → S7.** Un PR por bloque; pruebas en tres niveles (estática = validadores, simulación = `sim.js`, GDevelop = `Docs/12`). Criterios y pruebas por bloque: `Docs/historico/16` §F.
 - ☑ **S0** documentación: ADR-030..035, este roadmap, orden de arranque en `Docs/13`. Sin cambios de juego. Prerrequisito de S1: probar en GDevelop las fases 31–45 (tabla de abajo).
 - ☑ **Santuario nuevo** (fase 55): Santuario 48x48 según el boceto del usuario (cinco salas redondas, pasillo central, plaza); sin probar en GDevelop; reparto de salas = mi lectura del dibujo
 - ☑ **S7** panel de lista común por datos: `Config.UI` (fase 54; sin probar en GDevelop; falta panel de estadísticas y pestañas del panel)
@@ -59,13 +75,13 @@ Probadas por el usuario: fases 1–30 (`Docs/12`, fases 26–30). **Ninguna de l
 
 ## Estado (14-dic-2026)
 Hecho: **0.1** (ADR-017), **0.2** (`.gitignore`: `*.autosave`, `__pycache__`), **0.3** (CLAUDE.md al día), **1.1** parcial: fases 26-30 probadas en GDevelop por el usuario (`Docs/12`); **2.1** (ADR-020, fase 31, `val/librerias.py`), **3.3** (ADR-021: `nuevo_mapa.py` no rehace mapas existentes). ADR-017..023 aceptadas.
-Pendiente que depende del usuario/motor: **1.2** línea base con el profiler (sin ella no se optimiza: 2.5), confirmar el alcance de la alfa (`Docs/14_ALCANCE_ALFA.md`, ADR-023).
+Pendiente que depende del usuario/motor: **1.2** línea base con el profiler (sin ella no se optimiza: 2.5), confirmar el alcance de la alfa (`Docs/historico/14_ALCANCE_ALFA.md`, ADR-023).
 Hecho también: **B2 = 3.1** `val/datos.py` (ids cruzados de items, armas, munición, accesorios, piezas, loot, contenedores, vendedores, enemigos, jefes, mapas, estados, sonidos, iconos y huecos; probado con datos rotos a propósito).
 Hecho: **B3 = 3.4** (fase 32) `DatosGame.Encuentros` + `ZonaTrigger.Encuentro`; sin chance ni jefe (los jefes ya van por `Mapas.<Id>.Jefes`). Sin probar en GDevelop.
 Hecho: **B4 = 3.2** `nuevo_item.py` / `nuevo_arma.py` (copian uno existente, no sobrescriben, rechazan erratas, guardan solo si `val/datos.py` pasa; opción `--loot`).
 Hecho: **B5 = 4.1** progresión (fase 33): mejoras permanentes (alijo, descuento, extracción rápida), desbloqueo de mapas y de ventas. Sin probar en GDevelop.
 Hecho: **B6 = 4.2** misiones (fase 34): 4 tipos de objetivo, máx. 3, consolidación al extraer, Encargado, HUD. Sin probar en GDevelop.
-**Etapa actual: integración (Docs/15).** **Siguientes bloques (orden):** B4 = 3.2 `nuevo_item.py`/`nuevo_arma.py` → (alcance alfa confirmado) B5 = 4.1 progresión mínima → B6 = 4.2 misiones mínimas → B7 = 4.3 fabricación mínima. Cada bloque: un PR, con objetivo, contratos, criterios, validaciones, riesgos y estado de pruebas.
+**Etapa actual: integración (Docs/historico/15).** **Siguientes bloques (orden):** B4 = 3.2 `nuevo_item.py`/`nuevo_arma.py` → (alcance alfa confirmado) B5 = 4.1 progresión mínima → B6 = 4.2 misiones mínimas → B7 = 4.3 fabricación mínima. Cada bloque: un PR, con objetivo, contratos, criterios, validaciones, riesgos y estado de pruebas.
 
 ## Roadmap por etapas
 
@@ -177,3 +193,25 @@ Depende de: Fase 3–4.
 - Bug conocido del sistema actual (no se arregla porque se sustituye): items siempre comprueban `LlaveOro`.
 
 ## 12-dic-2026: fases 11-16 hechas (ADR-016). Siguiente: fase 17 (rendimiento: pasar ForEach de Sis_Enemigos a JS; mina grande).
+
+## 22-dic-2026: fase 131 hecha (cono de visión, mensajes, interiores, patrullas, Explorador, Unidad pesada, Santuario nuevo; `Docs/28`). Siguiente: probarla en GDevelop (`Docs/12`) y ajustar luz y número de enemigos.
+
+## 22-dic-2026: fase 132 hecha (mapas sin fin, base para varios jugadores, datos leídos una vez, taller con almacén, documentación ordenada; `Docs/29`). Siguiente, si el usuario lo aprueba: salas con versiones (`Docs/29` §2). Antes: probar en GDevelop (`Docs/12`).
+
+## 22-dic-2026: fases 133-136 hechas (enemigos que no dan la espalda y granadas, apuntar con precisión, velocidad base, lo que tapa la vista, silueta y salas con versiones; `Docs/30` y `29` §2). Siguiente: probarlas en GDevelop (`Docs/12`) y ajustar números. Si gusta: salas que cambien también durante la partida.
+
+## 22-dic-2026: fase 137 hecha (cursor solo en menús, mira telescópica del SKD9, revisión para muchos mapas; `Docs/30` §5 y `Docs/26` §9). Siguiente: probarla en GDevelop (`Docs/12`). Propuesto, sin aprobar: dificultad y botín por mapa.
+
+## 22-dic-2026: fases 138-140 hechas (marcas de daño, acierto y muerte; niveles que se descubren y selector por categorías; enemigos que zigzaguean, esquivan, rodean y huyen; `Docs/31`). Siguiente: probarlas en GDevelop (`Docs/12`) y ajustar números. Falta contenido: niveles nuevos que aprovechen `Fija` y `Desbloquea`.
+
+## 22-dic-2026: fases 141-145 hechas (armas y accesorios por datos, sacar balas, aturdir, esquiva que protege, kit por extracción, misiones por datos con eventos en mapas, botín suelto, 52 objetos con icono provisional; `Docs/32`). Siguiente: probarlas en GDevelop (`Docs/12`) y ajustar precios y daño.
+
+## 22-dic-2026: fases 146-150 hechas (objetos comprados que no se venden hasta extraerlos, recogida con clic derecho y selector único, rayo del botín, sitios por objeto, planos; `Docs/33`). Siguiente: probarlas en GDevelop (`Docs/12`). Sugerencias de extracción pasadas al usuario, sin aprobar.
+
+## 22-dic-2026: fases 151-156 hechas (salidas con condición, puertas con llave, sonido por arma y de impactos, máquinas de los módulos, caja fuerte, una sola pantalla de resultados, pestaña de salidas y opciones; `Docs/34`). Siguiente: probarlas en GDevelop (`Docs/12`). Después, según la revisión (`Docs/34` §8): dificultad y botín por nivel, y partir `Sis_Inventario`.
+
+## 22-dic-2026: fase 157 hecha (revisión de errores). Corregido: el juego se cortaba al apuntar con mira telescópica (`lsArmas.dibujaMira` leía un color que la fase 156 quitó; visto por el usuario en GDevelop) y los dos botones del ratón a la vez duplicaban un objeto en el inventario. Nuevo `val/azar.js`: partidas al azar con todos los bloques JavaScript de la escena. Siguiente: seguir probando en GDevelop (`Docs/12`).
+
+## 22-dic-2026: fases 158-161 hechas (seis calidades con un solo color por objeto, Banco de desguace, eventos al azar y pelea entre bandos, 20 armas nuevas con energía; `Docs/35`). Era el último bloque de contenido según el usuario. Siguiente: fase de pulido. Empezar por probar en GDevelop las tablas pendientes de `Docs/12` y ajustar números.
+
+## 22-dic-2026: fases 162-164 hechas (filtro de tele también durante el juego; 8 accesorios, 6 armaduras y conjuntos de equipo para enemigos, `Docs/36`; reparto de mapas por reglas y semilla, y estilos de mapa, `Docs/37`). Siguiente: probarlo en GDevelop (`Docs/12`) y ajustar `Reparto` y los números de `Docs/36` §5 jugando.

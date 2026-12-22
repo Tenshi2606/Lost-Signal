@@ -1,5 +1,7 @@
 # 10 — Base de extracción (`Lost_Signal_Extraction.json`)
 
+> Diario de cambios fase a fase hasta la 96; desde la 97, cada tema tiene su documento (`Docs/README.md`).
+
 Archivo de trabajo desde el 11-dic-2026. `Lost_Signal.json` queda congelado como referencia (hash en `09`).
 - Fase 1 (`transform.py`, project-files `lost-signal-extraction/`): fuera Señal, perks, NPC, oleadas, puntos, compra en pared, tragaperras, altares, tránsito y debug.
 - Fase 2 (`fase2.py`, project-files `lost-signal-inventario/`): fuera el Látigo; inventario por cuadrícula; base de datos de objetos. Copia previa en `Backups/Lost_Signal_Extraction_antes_inventario.json`.
@@ -94,7 +96,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Creditos**: `Perfil.Creditos` (se guarda). Iniciales en `DatosGame.Economia.CreditosIniciales` (150); moneda `cr`.
 - **Vendedores** (`DatosGame.Vendedores`): Chatarrero (compra casi todo a 0,4), Armero (armas y munición a 0,6), Mecánico (piezas, reparación y material a 0,6; vende piezas que cuestan créditos **y** Chatarra/Componentes = usar el botín).
 - **Tienda**: acércate a un vendedor (objeto `Vendedor`, variable `Id`) y pulsa Interactuar. Se abre el inventario con su panel a la derecha. Arrastrar a su panel = vender; desde su panel = comprar. Clic derecho = rápido. Solo mochila y equipo (el alijo se pasa antes a la mochila con Tab).
-- **Santuario** rehecho con los tiles existentes (`santuario.py`, vista en `Docs/santuario_vista.png`): almacén al oeste (cajas `Prueba_1`/`Prueba_2`), mercado al este (3 puestos), plaza, salida al sur con la TV de mapas. El jugador aparece siempre en la salida (se quitó cargar la posición).
+- **Santuario** rehecho con los tiles existentes (`santuario.py`, vista en `Docs/historico/santuario_vista.png`): almacén al oeste (cajas `Prueba_1`/`Prueba_2`), mercado al este (3 puestos), plaza, salida al sur con la TV de mapas. El jugador aparece siempre en la salida (se quitó cargar la posición).
 - **Enemigos**: patrullan en guardia (`DatosGame.Enemigos.<X>.Patrulla`: Radio, Espera, Velocidad); los de zona salen alerta hacia donde entraste; correr multiplica el oído (`Deteccion.FactorCorrer`); disparar alerta a los que estén a menos de `Config.IA.RuidoDisparo` (`Mapa.Combate.Ruido`, lo pone Sis_Armas).
 - **Plantilla de enemigo**: `Skorn`. Se borraron variables sin uso (`Stats.PuntosDano`, `Knockback.FuerzaResidual`, `Modificadores`). `val/enemigos.py` comprueba que cada enemigo tiene las mismas variables, Pathfinding, animaciones y datos.
 - **Renombres**: `Mapa_CentroComercial` → `Mapa_Gasolinera`; `TextoDaño`, `DañoJugador`, animación `Daño`, temporizador `AnimDaño`, recurso `DañoHitbox` → con `n`. Ningún PNG tocado ni borrado.
@@ -178,7 +180,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - Validador: `val/datos.py` comprueba resultado, materiales, banco y Requiere. Sim: fabricar, falta de materiales y de créditos. Script `Herramientas/fases/fase36_fabricacion.py`.
 
 ## Fase 37 (14-dic-2026): parpadeo de tiles
-- `Sis_Mundo_Comun/Sis_Mundo_Transparencias`: el fundido de `Traspasables` (100) y `Decoraciones` (50) restauraba la opacidad en cuanto la colisión se perdía un fotograma; en el borde de un tile se relanzaba el tween sin parar. Ahora un temporizador (`TranspParedes`/`TranspDeco`) se reinicia mientras hay colisión y se restaura a 255 tras 0,25 s sin ella. Script `Herramientas/fases/fase37_transparencias.py`. Análisis y matriz: `Docs/15_MATRIZ_INTEGRACION.md`.
+- `Sis_Mundo_Comun/Sis_Mundo_Transparencias`: el fundido de `Traspasables` (100) y `Decoraciones` (50) restauraba la opacidad en cuanto la colisión se perdía un fotograma; en el borde de un tile se relanzaba el tween sin parar. Ahora un temporizador (`TranspParedes`/`TranspDeco`) se reinicia mientras hay colisión y se restaura a 255 tras 0,25 s sin ella. Script `Herramientas/fases/fase37_transparencias.py`. Análisis y matriz: `Docs/historico/15_MATRIZ_INTEGRACION.md`.
 
 ## Fase 38 (14-dic-2026): z-order propio para Colisiones
 - El usuario vio que el parpadeo solo ocurre en la capa `Colisiones`, y desaparece con z mayor que el jugador o sin luces. En Gasolinera y Mina `Colisiones` (z 4) empataba con `Polvo_Caminar` (z 4); ahora z 2 (libre, bajo el jugador z 5). Hipótesis: empate de z + capa de luces. Script `fase38_z_colisiones.py`. Sin probar en el motor.
@@ -272,7 +274,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - No hecho: panel de estadísticas y pestañas dentro del panel.
 
 ## Fase 55 (19-dic-2026): Santuario según el boceto
-- `Herramientas/santuario.py` (generador, con vista previa: `python3 Herramientas/santuario.py "TX Tileset Grass.png" Tilemaps.png vista.png`; resultado en `Docs/santuario_vista_fase55.png`) + `fases/fase55_santuario.py`. Santuario pasa de 40x28 a **48x48** tiles; solo cambia el mapa y la posición de lo existente (sin objetos nuevos ni borrados).
+- `Herramientas/santuario.py` (generador, con vista previa: `python3 Herramientas/santuario.py "TX Tileset Grass.png" Tilemaps.png vista.png`; resultado en `Docs/historico/santuario_vista_fase55.png`) + `fases/fase55_santuario.py`. Santuario pasa de 40x28 a **48x48** tiles; solo cambia el mapa y la posición de lo existente (sin objetos nuevos ni borrados).
 - Lectura del boceto: recinto oval; **cinco salas redondas** alrededor de un vestíbulo (arriba-centro Expediciones: tele + Encargado; arriba-izq Almacén: cajas del alijo; arriba-der Comercio: Chatarrero y Armero; medio-izq Taller: Fabricador, Taller, Mecánico; medio-der Ingeniería: Ingeniero); pasillo central al sur; **plaza** grande (el jugador aparece aquí); muros que separan vestíbulo y plaza; entrada oeste con escalera (solo adorno, sin destino) y vegetación/rocas abajo a la derecha.
 - El reparto de salas es una interpretación: se cambia en `santuario.py` (SALAS, VENDEDORES, MESAS, CAJAS, TV) y se reaplica (ADR-021: rehacer pierde retoques a mano).
 
@@ -411,6 +413,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 - El kit ya no se da solo al cargar: un perfil nuevo empieza sin equipo y el Encargado ofrece «Kit inicial» (opción `Kit` de su diálogo, panel de lista `kit`).
 - `Config.KitBasico {Objetos [{ItemId, Cantidad, Hueco?}], Condiciones {SinArma, UnaPorExpedicion}}` (antes `Arma/Municion/CantidadMunicion`). Hoy: pistola (Arma1), 36 de 9 mm, 2 selladores de cinta y mochila pequeña (hueco Mochila). Un hueco ocupado manda el objeto a la mochila; lo que no quepa, al alijo.
+- (Fase 142: `UnaPorExpedicion`/`UltimaExpedicion` ya no se usan; manda `Condiciones.Renueva`, `Docs/32` §3.)
 - `SinArma`: no hay arma en equipo, mochila **ni alijo** (un arma guardada voluntariamente no es kit perdido). `UnaPorExpedicion`: `Perfil.Kit {Entregas, UltimaExpedicion (-1 = nunca)}`; solo se repite si `Estadisticas.Expediciones` ha subido. `Perfil.Kit` se guarda (carga tolerante; partidas viejas = sin entregas, se pueden pedir).
 - lsInv v21: `kitPerdido`, `kitCumple` ("" o clave de `Textos.Kit`), `kitDar`, `kitEntregar`; `kitBasico` queda solo para la vista previa directa de un mapa. lsComercio v11: `filasKit`.
 - Sin probar en GDevelop: tabla fase 75 de `Docs/12`.
@@ -510,8 +513,95 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 - **Revisión (sin cambios de código):** el jugador es escalable por datos (`lsStats` por capas, `lsRobot`, `lsMovimiento`, `lsAnim`); lo único que no escala a multijugador es `Input.*` global y un solo `Player`. Extensiones del proyecto: Health (solo espejo de `lsRobot`, sustituible), CameraShake (36 funciones; el temblor de armas ya es propio, sustituible), AdvancedProjectile, SmoothCamera y Flash (útiles, baratas), PanelSprite*/SpriteToggleSwitch (solo el menú de opciones). Sustituirlas sería refactor aparte (regla 6) y no mejora FPS; lo caro es el Pathfinding. MSAA ya está apagado en móvil (`antialisingEnabledOnMobile: false`), no hay que tocarlo.
 - Pendiente para Android: reutilizar los textos del inventario (se recrean al cambiar algo) y casillas más grandes que 40 px (`Config.Inventario.Celda` mueve todo el diseño: bloque aparte).
 
-## Fase 91 (J0 de `Docs/18`): correcciones del jugador
+## Fase 91 (J0 de `Docs/historico/18`): correcciones del jugador
 - **Sonido del golpe:** usaba `Player.Health` como volumen (fuerte con vida llena, mudo casi muerto). Ahora `ConfigGame.Audio.VolumenSFX` como el resto.
 - **Aviso de golpe único:** flash, temblor, sonido y sangre salen de un solo evento («Aviso de dano recibido», justo tras `supervivencia.js`) cuando `Player.Dano.Fuente != ""`. Lo activan el cuerpo a cuerpo y los proyectiles enemigos (ya dejaban `Fuente`) y cada tick de un estado (supervivencia.js pone `Fuente` = id del estado). El evento borra `Fuente`; supervivencia.js ya no. Rodar inmune borra `Fuente` junto con el daño (sin aviso). Varios golpes en el mismo fotograma dan un solo aviso.
 - **Recarga automática** (cargador a 0): exige `Pausa = 0` y `Estado.Actual = 0`, como la manual.
 - Sin variables nuevas ni cambios en `Perfil`/`Expedicion`. Script `Herramientas/fases/fase91_j0_jugador.py`.
+
+## Fase 92 (J1 de `Docs/historico/18`): reglas de acción del jugador
+- `DatosGame.Config.Jugador.Acciones.<Id> {Entradas, ImpedidaPor, Cancela}`: Rodar (impedida por Tratar/Muerto, cancela Recargar), Disparar (por Rodar/Recargar/Muerto, cancela Tratar), Recargar (por Rodar/Tratar/Muerto), Tratar (por Rodar/Recargar/Muerto), Dano (cancela Tratar; J2 añadirá Recargar).
+- `lsMovimiento` v4: `activas/accion/puede/cancela`. Sin variables nuevas: el estado sale de `Rodar.Activo`, `Curacion.Usando`, `Armas.Recarga.Recargando` y `Estado.Actual`/`EstadosGame.Muerte`. Dos activas incompatibles = `"Conflicto"`: aviso en consola una vez, `conflictos` sube y no empieza nada hasta que se resuelva (cada acción termina sola por su temporizador).
+- `entrada()` pasa al final de Sis_Input (grupo «Acciones del jugador»): ahora también ve el táctil. Antes iba antes del táctil y el botón táctil de Rodar nunca llegaba (bug).
+- La recarga automática ya no es un evento de Sis_Armas: `entrada()` pide `Input.Recargar` con cargador 0 y reserva > 0, y pasa por las mismas reglas que la manual.
+- Cambios de comportamiento aprobados: no se recarga tratando ni se trata recargando; rodar cancela la recarga; soltar un tratamiento sobre el robot respeta las reglas (`Textos.Jugador.Ocupado`). Disparar sigue cortando el tratamiento (ahora por la tabla).
+- `val/librerias.py` acepta la guarda `(game.lsX && ...)`. Script `Herramientas/fases/fase92_j1_acciones.py` (+ `fase92_lsmovimiento.js`).
+
+## Fase 93 (J2 de `Docs/historico/18`): interrupción por daño y gracia
+- `Acciones.Dano.Cancela = [Tratar, Recargar]`: un golpe que entra corta también la recarga (el cargador no cambia).
+- Un golpe que entra reinicia `RegenStamina` (como correr y rodar) con `gdjs.evtTools.runtimeScene.resetTimer` (comprobado en el código de GDJS). Los ticks de estado no la reinician: con una fuga larga la energía seguiría sin volver nunca.
+- `Config.Jugador.Gracia` (s, **0 por defecto** = comportamiento de antes): tras un golpe que entra, lo que llegue durante ese tiempo se ignora (sin daño, sin aviso, sin reiniciar la energía). La cuenta la abre solo un golpe que entra, así que una lluvia de golpes no la alarga. Vive en `runtimeScene.lsGracia` (no es variable del jugador ni se guarda; la pausa la congela). Los ticks de estado no la miran.
+- Script `Herramientas/fases/fase93_j2_gracia.py`.
+
+## Fase 94: revisión de combate (`Docs/19`) y línea libre compartida
+- Revisión de las 10 áreas de combate en `Docs/19_COMBATE.md` (qué funciona, qué es código muerto de perks y qué no se cambia).
+- `lsEnemigos` v8 `despejado(scene, x0, y0, x1, y1, paso)`: la prueba de muros de la vista de la IA pasa a la librería (ia_enemigos la llama igual; mismo resultado). La usan también las explosiones (fase 95).
+
+## Fase 95: explosiones por datos y granada (`Docs/19` §3)
+- `lsExplosivos` v1 (Sis_Armas, grupo «Sis_Armas_Explosivos»): `lanzar`, `paso`, `explotar`, `EFECTOS.Dano`. Daño a enemigos solo por `lsEnemigos.danar`; muros por `lsEnemigos.despejado`.
+- `DatosGame.Explosiones.Fragmentacion` (radio 110, 90 → 20 con caída lineal, no daña al jugador), `Items.Granada` (Tipo nuevo `arrojadizo`, alcance 260, mecha 1,5 s), `Sonidos.Explosion` (`Explosion 10.aac`, ya estaba como recurso), `Config.Jugador.Acciones.Lanzar`.
+- Objetos globales `Arrojadizo` (placeholder `projectil.png`) y `Explosion` (5 fotogramas de `assets/Explosion Generica/`, 216 px ≈ diámetro de un radio de 110, 0,07 s por fotograma).
+- Se lanza con E desde la ranura de uso rápido (supervivencia.js). Armero la vende (60), sale en `Contenedor_Armas` y `Enemigo_Fuerte`.
+- De Astraflare se tomó la idea, no los eventos: daño en un solo momento, borrar el visual al acabar, tope de 16 visuales vivos y un solo sonido si explotan varias a la vez (< 80 ms).
+- Script `Herramientas/fases/fase95_granada.py` (+ `fase95_explosivos.js`).
+
+## Fase 96: limpieza del combate y bala con explosión por datos (`Docs/19`)
+- **Quitado (nada lo activaba):** grupo `Sis_Armas_Efectos` (Explosivos, Sangrado, Veneno, Eléctrico), el sangrado de enemigos bajo un `Or()` vacío en «Dano Armas General», los cooldowns `Ataque.CooldownExplosion/CooldownSangre`, el objeto `ZonaExplosion`, `Player.Stats.RadioExplosion`, `Bala.DanoAreaPropio`, `Armas.*.DanoArea/TipoEfecto` y la animación vacía `BalaExplosiva` del objeto `Bala`.
+- **Variables de enemigo que solo se escribían** (los 5 enemigos y la escritura en `lsEnemigos.preparar`): `Sangrado.*`, `Stats.Puntos/MostrarPuntos`, `Knockback.KnockbackDirX/Y`, `Estado.FueraDeCamara`, `Movimiento.PosicionAnteriorX/Y`, `Identificacion.NombreEnemigo/TipoEnemigo`. Se queda `Identificacion.IDPropio`.
+- **Del Santuario:** evento desactivado «Selector Mapas System» (lo sustituyó `lsExpediciones` en la fase 52), el grupo «Textos estaticos del Hub» (solo rotulaba esos botones), el grupo `Selector_mapa` y sus 8 objetos de interfaz (sin instancias) y las imágenes `Muerte_Panel2/3.png`, que se quedaron sin uso. Grupo vacío «Acciones» de `Sis_Menu_Principal`.
+- **Nuevo:** `DatosGame.Proyectiles.<Id>.Explosion` (id de `Explosiones`) → `Stats.ExplosionProyectil` (`lsInv` v25) → `Bala.ExplosionPropia` al disparar. La bala explota donde choca, una sola vez: contra un enemigo al cumplirse su penetración y contra un muro (`lsExplosivos.proyectil`, v2). Sin explosión al llegar a `DistanciaMax`. Si la bala llega dentro del muro, retrocede por donde vino (hasta 24 px) para que el muro no tape su propia explosión.
+- **Datos:** `Proyectiles.BalaExplosiva` (Animacion `Bala`, Velocidad 650, Escala 1,2, `Explosion: "BalaExplosiva"`) y `Explosiones.BalaExplosiva` (radio 60, 35 → 10). Ningún arma la usa hasta que se ponga como `TipoProyectil`. Su balance es provisional.
+- Script `Herramientas/fases/fase96_combate_limpieza.py`; `val/datos.py` comprueba `Proyectiles.<Id>.Explosion`.
+
+
+## Fases 97 y 98: IA de enemigos centralizada (`Docs/20` §0, ADR-038)
+- **97:** el bloque ia_enemigos pasa a ser `lsIA` v1; estados nuevos `alerta` e `investiga`, rastreo, patrulla por puntos (`PuntoPatrulla`), torretas (`fijo`), ruidos sueltos, avisos, perfiles y `Debug.IA`. `Contenedor` es obstáculo del Pathfinding, separación solo contra `Colisiones`, suavizado 0. El golpe y el disparo empiezan con `IA.Ataca = 1`. `lsEnemigos` v9, `lsExplosivos` v3.
+- **Quitado de los enemigos** (solo lo usaba la IA vieja): `IA.Espera/PatX/PatY/Patrullando/Quieto/Repath` y `Knockback`. Lo interno vive en `e.lsIA` y no se guarda.
+- Una zona sin `Tipo` ni `Encuentro` elige entre todos los enemigos **menos los fijos**.
+- **98:** escena `Prueba_IA` (`Herramientas/prueba_ia.py`; no se llega a ella jugando) y `SkornTorreta`. `nuevo_mapa.py` admite `PATRULLAS`; `val/mapa.py` comprueba rutas y avisa de enemigos sin camino hasta el jugador.
+- Scripts `Herramientas/fases/fase97_lsia.py` (+ `fase97_lsia.js`) y `fase98_prueba_ia.py`.
+
+## Fases 99 y 100: navegación por tamaño real y orden de Sis_Enemigos (`Docs/21`, ADR-039)
+- `fase99_navegacion.py`: bloque `lsNav` v2 (márgenes exactos), `lsIA` v2, `Config.IA.FrenoCola`, `Prueba_IA` rehecha (44×72) con el laboratorio de 15 salas y su registro.
+- `fase100_orden_enemigos.py`: `Sis_Enemigos` en 11 grupos planos, mismo orden de ejecución; fuera `Mapa.Temp.UltimaPosX/Y` y el temporizador `ActualizarPath`.
+- Validadores: `val/navegacion.js` (nuevo), `val/enemigos.py` (tamaños), `val/mapa.py` (usa la misma huella).
+
+## Fases 103 a 105: armas compartidas, robots y limpieza (ADR-040)
+- **103** (`fase103_robots.py` + 3 JS): librería `lsArmas`; grupo `Sis_Enemigos_AtaqueArma`; `lsRobot` v8 (equipo, armadura y barra de cualquier dueño); tres robots provisionales con el sprite del jugador teñido. De paso: los perdigones salen a la vez (antes, uno por fotograma), `Proyectiles.<Id>.Escala` vuelve a aplicarse, un enemigo reciclado por el motor ya no hereda memoria del anterior y los cuerpos conservan color y tamaño de su variante.
+- **104** (`fase104_prueba_ia.py`): `Prueba_IA` 61×89, 16 salas de 13×9 y el laboratorio debajo, todo con tiles completos de 32. Rótulos y equipo de prueba por datos (`Carteles`, `Kit`).
+- **105** (`fase105_limpieza.py`): fuera 12 temporizadores que nadie leía (oleadas, ruletas, columnas), los objetos `PlayerCentro` y `DanoJugador`, el grupo `Jugador`, `Knockback`, 4 variables de escena y condiciones repetidas. `UI_Muerte_Oleada/Puntos` → `UI_Muerte_Objetos/Valor` (y sus textos). `Sis_Jugador`, `Sis_Jugador_Mapa` y `Sis_Armas` en grupos planos con el mismo orden de ejecución (lo comprueba el guion).
+
+## Fases 106 a 110: robots, balas, efectos y cobertura (`Docs/22`, ADR-041 a 044)
+Tabla de fases, datos y reparto en los mapas: `Docs/22` §6 y §7. Lo anterior de este documento que diga `Enemigos.<X>.Basico`, `Efectos`, `ProyectilEnemigo` o `Prueba_IA` es historia.
+
+## Fases 111 a 115: restos de robot, muerte, entradas, cámara y cinemáticas (`Docs/23`, ADR-045 a 050)
+Externos nuevos en `3 Gameplay comun`: `Sis_Camara` y `Sis_Cinematicas`, enlazados detrás de `Sis_Jugador` en Santuario y `Escena_Mapa`. Capa nueva `Cine`. Se va la extensión `SmoothCamera`.
+
+## Fases 116 a 119: base modular, almacén, comparar y menús (`Docs/24`, ADR-051 a 054)
+`Sis_Menu_Comun` = `lsMenu`; `Sis_Config_AudioVideo` = `lsOpciones` + `lsIdioma` (ahora se enlaza en Sis_EstadosGame, antes del menú de pausa). Fuera: los botones, popups, sliders e interruptores viejos, 7 diseños externos, 2 extensiones y 10 imágenes sin uso. Lo que documentos anteriores digan de `Menus.Estado.UI`, `Popup` o `PausaBotonTexto` es historia.
+
+## Fase 120: parpadeo del menú y error de color
+- `lsMenu` v2: las formas se dibujan en cada fotograma. Antes solo al cambiar algo, y el motor las borra siempre.
+- Ficha de comparar: las filas sin borde pasaban `null` a `setOutlineColor`, que corta el juego.
+- Intro: la nieve se anima con un solo tween, que se quita al terminar o al saltarla. Fuera `Menus.Estado.Intro.NoiseActual`.
+- `sim.js`: los colores se comprueban como en el motor y los dibujos se borran entre fotogramas. Con el proyecto anterior reproduce los dos fallos.
+
+## Fases 121 a 125: sonido, tele, estamina, recarga y limpieza (`Docs/25`, ADR-055 a 057)
+Todo por `lsSonido` y `DatosGame.Transiciones`; HUD de estamina y recarga nuevos; `assets/` por tipo. Los guiones `Herramientas/fases/*` y `santuario.py` que se citan más arriba están en el historial de git. Sin probar en GDevelop.
+
+## Fases 126 a 128: niveles 3D por tiles, zonas de botín y HUD (`Docs/26`, ADR-058 a 061)
+- Nuevo externo `Sis_Nivel` (carpeta 3 Gameplay comun), enlazado en `Escena_Mapa`. Objetos `Muro3D` y `LuzNivel`. Escenas `Mapa_Nivel0` y `Mapa_Nivel1`.
+- Datos nuevos: `DatosGame.Temas`, `ZonasBotin`, `Config.HUD`, `Mapas.<Id>.Tema`, `Mapas.<Id>.Ficha.ZonasBotin`; variable `Botin` en `ZonaTrigger`.
+- Retirado: objeto `PanelArma` y su imagen, grupo «Ocultar Huds» del Santuario y los tweens de opacidad de los tilemaps.
+
+## Fases 129 y 130: niveles 2D, luz, puertas y limpieza (`Docs/26` y `27`, ADR-062 y 063)
+- Nuevo externo `Sis_Puertas` (carpeta 3 Gameplay comun), enlazado en `Escena_Mapa` tras `Sis_Jugador`. `Sis_Nivel` se enlaza también en `Santuario`. Objetos `Puerta` y `SombraMuro`; `LuzNivel` con variables `Radio` y `Color`. Capa `Avisos`.
+- Datos nuevos: `DatosGame.Puertas`, `Enemigos.<X>.IA.Puertas`, `Temas.<T>.SinSombra`, `Temas.Santuario`, `Interaccion.Tipos.Puerta`, cuatro sonidos `Puerta*` (reutilizan archivos que ya estaban).
+- Retirado: escenas `Mapa_Gasolinera` y `Mapa_Mina` con sus datos, textos, sonidos e imágenes; `Muro3D`; `Traspasables`; `Sis_Mundo_Comun`; `Herramientas/mina.py`.
+- `Mejora_AccesoMina` pasa a `Mejora_AccesoNivel1` (la carga convierte las partidas viejas), `Mis_Mina` a `Mis_Nivel1` y `Mis_Limpieza` es del Nivel 0.
+
+## Fase 131: cono de visión, mensajes, interiores, patrullas y Santuario nuevo (`Docs/28`, ADR-064 a 066)
+- Librerías nuevas: `lsMensajes` (Sis_UI_HUD), `lsInterior` (Sis_Nivel), `lsPatrullas` (Sis_Enemigos). Objetos: `LuzCono`, `UI_Mensaje`, `Explorador`, `UnidadPesada`, `Umbral` (Santuario). Variables `Interior` y `Nombre` en `ZonaTrigger`.
+- Datos nuevos: `Config.Mensajes`, `Interiores`, `Temas.<T>.Cono`, `Mapas.<Id>.Patrullas`, `Config.IA.AvisaGrupo`, `IA.Alarma`, `Combate.Arma.Azar` y `.Proyectil`, cinco `Encuentros.Ronda_*`, `Lanzamisiles` y su munición.
+- Cambios de nombre: `Textos.ZonasBotin` → `Textos.Zonas`; `Config.Combate.CosteCorrerCombate` → `CosteCorrer`. Retirado: `Interaccion.Tipos.Aviso` y las tres imágenes del Santuario viejo.
+- Niveles 0 y 1 rehechos con el generador (no tenían retoques a mano): mismo plano, con zonas oscuras, rutas y menos guardias sueltos.

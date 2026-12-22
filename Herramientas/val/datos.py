@@ -1,25 +1,27 @@
 """Validador cruzado de DatosGame (roadmap 3.1): ids rotos entre objetos, armas, municion, accesorios, piezas, loot,
 contenedores, vendedores, enemigos, jefes, mapas, estados, transiciones, sonidos, iconos y huecos de equipo.
 Uso: python3 -I Herramientas/val/datos.py Lost_Signal_Extraction.json   (sale con 1 si hay errores; los avisos no fallan)"""
-import json, re, sys
+import json, os, re, sys
 p = json.load(open(sys.argv[1], encoding="utf-8"))
 def py(v):
     t = v.get("type")
     if t == "structure": return {c["name"]: py(c) for c in v.get("children", [])}
     if t == "array": return [py(c) for c in v.get("children", [])]
     return v.get("value")
-D = py(next(v for v in p["variables"] if v["name"] == "DatosGame"))
+G_ = {v["name"]: py(v) for v in p["variables"]}
+D = G_["DatosGame"]
 errores, avisos = [], []
 def err(m): errores.append(m)
 I, A, EN, J = D["Items"], D["Armas"], D["Enemigos"], D["Jugador"]
 TL, EST, CONT, RAN = D["TablasLoot"], D.get("Estados", {}), D["Contenedores"], D.get("Ranuras", {})
-TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave", "mejora", "moneda"}
+TIPOS = {"arma", "municion", "accesorio", "reparacion", "pieza", "complemento", "mochila", "material", "valor", "llave", "mejora", "moneda", "arrojadizo", "plano"}
 EFECTOS = {"AlijoFilas", "Descuento", "ExtraccionRapida"}  # Efecto de las mejoras (lsProgreso)
 MODS = D.get("Modulos", {})  # modulos del Santuario (ADR-032, lsModulos)
-def reqok(r):  # un Requiere es una mejora antigua o "Modulo:Nivel"
+def reqok(r):  # un Requiere es una mejora antigua, un plano, "Modulo:Nivel" o una mision entregada
+    if r in D.get("Misiones", {}): return True
     k = str(r).split(":")
     if len(k) == 2: return k[0] in MODS and k[1].isdigit() and 1 <= int(k[1]) <= len(MODS[k[0]].get("Niveles", []))
-    return I.get(r, {}).get("Tipo") == "mejora"
+    return I.get(r, {}).get("Tipo") in ("mejora", "plano")
 escenas = {l["name"] for l in p["layouts"]}
 objetos = {o["name"] for o in p["objects"]} | {o["name"] for l in p["layouts"] for o in l["objects"]}
 recursos = {r["name"] for r in p["resources"]["resources"]}
@@ -71,11 +73,14 @@ for k in ("Ancho", "Alto", "Separacion", "Opacidad"):
 for k in ("Fondo", "Borde", "FondoFila", "BordeFila"):
     if len(str(UIc.get("Lista", {}).get(k, "")).split(";")) != 3: err(f"Config.UI.Lista.{k}: debe ser 'r;g;b'")
 for k, pn in (UIc.get("Paneles") or {}).items():
-    if not re.fullmatch(r"ls[A-Z]\w+", str(pn.get("Lib", ""))) or not pn.get("Filas"): err(f"Config.UI.Paneles.{k}: Lib (lsXxx) y Filas obligatorios")
-    a_, _, b_ = str(pn.get("Vacio", "")).partition(".")
-    if not D.get("Textos", {}).get(a_, {}).get(b_): err(f"Config.UI.Paneles.{k}: Vacio '{pn.get('Vacio')}' no esta en DatosGame.Textos")
+    ps_ = pn.get("Pestanas") or [pn]
+    for x in ps_:
+        if not re.fullmatch(r"ls[A-Z]\w+", str(x.get("Lib", ""))) or not x.get("Filas"): err(f"Config.UI.Paneles.{k}: Lib (lsXxx) y Filas obligatorios")
+    for c_, v_ in [("Vacio", pn.get("Vacio")), ("Ayuda", pn.get("Ayuda"))] + [("Pestanas.Texto", x.get("Texto")) for x in ps_ if x is not pn]:
+        a_, _, b_ = str(v_).partition(".")
+        if not D.get("Textos", {}).get(a_, {}).get(b_): err(f"Config.UI.Paneles.{k}: {c_} '{v_}' no esta en DatosGame.Textos")
 CBT = D.get("Config", {}).get("Combate", {})
-for k in ("TiempoSalida", "DistMax", "CosteCorrerCombate", "CosteCorrerFuera"):
+for k in ("TiempoSalida", "DistMax", "CosteCorrer", "CosteCorrerFuera"):
     if not isinstance(CBT.get(k), (int, float)) or CBT[k] < 0: err(f"Config.Combate.{k}: falta o es negativo")
 if not D.get("Config", {}).get("Tactil", {}).get("Botones", {}).get("Rodar"): err("Config.Tactil.Botones.Rodar falta")
 for k, d in I.items():
@@ -83,6 +88,7 @@ for k, d in I.items():
     if t not in TIPOS: err(f"Items.{k}: Tipo desconocido '{t}'")
     for c in ("Nombre", "Ancho", "Alto", "MaxPila", "Valor"):
         if c not in d: err(f"Items.{k}: falta {c}")
+    if str(d.get("Rareza")) not in D["Rarezas"]: err(f"Items.{k}: Rareza {d.get('Rareza')} no esta en DatosGame.Rarezas")
     if d.get("Ancho", 1) < 1 or d.get("Alto", 1) < 1 or d.get("MaxPila", 1) < 1: err(f"Items.{k}: Ancho/Alto/MaxPila < 1")
     if d.get("Icono") and d["Icono"] not in anim_icono: err(f"Items.{k}: Icono '{d['Icono']}' no es animacion de UI_Inv_Icono")
     if d.get("Icono") and d["Icono"] not in {a["name"] for a in next(x for x in p["objects"] if x["name"] == "ItemRecolectable")["animations"]}: err(f"Items.{k}: Icono '{d['Icono']}' no es animacion de ItemRecolectable (suelo)")
@@ -104,19 +110,123 @@ for k, d in I.items():
     for e in ((d.get("Mod") or {}).get("Resist") or {}): 
         if e not in EST: err(f"Items.{k}: Mod.Resist '{e}' no esta en Estados")
 for k, a in A.items():
+    te = a.get("Telescopica")
+    if te is not None and not (isinstance(te, dict) and all(isinstance(te.get(c), (int, float)) and te[c] > 0 for c in ("Radio", "Oscuro", "Apuntado", "Adelanto", "AdelantoMax")) and te["Oscuro"] <= 1 and te["Apuntado"] < 1): err(f"Armas.{k}.Telescopica: Radio, Oscuro (0-1), Apuntado (<1), Adelanto y AdelantoMax > 0")
     if a.get("Calibre") and not any(d.get("Tipo") == "municion" and d.get("Calibre") == a["Calibre"] for d in I.values()): err(f"Armas.{k}: no hay municion de calibre {a['Calibre']}")
     for r in a.get("Ranuras") or []:
         if r not in RAN: err(f"Armas.{k}: ranura '{r}' no esta en Ranuras")
     if not any(d.get("ArmaId") == k for d in I.values()): avisos.append(f"Armas.{k}: ningun objeto la usa (no se puede conseguir)")
     if a.get("TipoProyectil") not in D.get("Proyectiles", {}): err(f"Armas.{k}: TipoProyectil '{a.get('TipoProyectil')}' no esta en Proyectiles")
 OBJS = {o["name"] for o in p["objects"]}
+def anims(obj): o = next((x for x in p["objects"] if x["name"] == obj), None); return None if o is None else [an["name"] for an in o.get("animations", [])]
+# Camara y cinematicas (fase 115, lsCamara / lsCine): escenas, capas, objetos, textos, sonidos y efectos que nombran existen
+_ESC = {l["name"]: {y["name"] for y in l["layers"]} for l in p["layouts"]}; _JUEGO = {k: c for k, c in _ESC.items() if "Interfaz" in c}  # Santuario y mapas
+def capaok(n, q):
+    for k, c in _JUEGO.items():
+        if n not in c: err(f"{q}: la capa '{n}' no existe en {k}")
+def focook(x, q):
+    if x.get("Zoom", 1) <= 0 or x.get("ZoomX", 1) <= 0 or x.get("Duracion", 0) < 0: err(f"{q}: Zoom y ZoomX > 0, Duracion >= 0")
+    if x.get("Objeto") and x["Objeto"] not in OBJS: err(f"{q}: el objeto '{x['Objeto']}' no existe")
+    if ("X" in x) != ("Y" in x): err(f"{q}: X e Y van juntas")
+_CAM = D["Config"].get("Camara", {})
+for q, c in [("Config.Camara", _CAM)] + [(f"Config.Camara.Escenas.{k}", {**_CAM, **v}) for k, v in _CAM.get("Escenas", {}).items()]:
+    if not (c.get("Zoom", 0) > 0 and c.get("Suavizado", 0) >= 0 and 0 <= c.get("Adelanto", 0) < 1): err(f"{q}: Zoom > 0, Suavizado >= 0 y Adelanto entre 0 y 1")
+    if c.get("Objetivo") not in OBJS: err(f"{q}: Objetivo '{c.get('Objetivo')}' no existe")
+    for n, y in c.get("Capas", {}).items():
+        capaok(n, f"{q}.Capas")
+        if not all(isinstance(y.get(z), (int, float)) for z in ("Sigue", "Zoom")): err(f"{q}.Capas.{n}: faltan Sigue y Zoom")
+for k in _CAM.get("Escenas", {}):
+    if k not in _ESC: err(f"Config.Camara.Escenas: la escena '{k}' no existe")
+for k in ("Inventario", "Muerte"): focook(_CAM.get("Focos", {}).get(k) or err(f"Config.Camara.Focos.{k} falta") or {}, f"Config.Camara.Focos.{k}")
+_CIN = D.get("Cinematicas", {})
+for k, c in _CIN.items():
+    if not c.get("Pasos"): err(f"Cinematicas.{k}: sin Pasos")
+    if not (isinstance(c.get("Barras"), (int, float)) and isinstance(c.get("Oculta"), list)): err(f"Cinematicas.{k}: faltan Barras (0 = sin barras) y Oculta ([] = nada)")
+    for n in c.get("Oculta") or []: capaok(n, f"Cinematicas.{k}.Oculta")
+    for n, x in enumerate(c.get("Pasos") or []):
+        q, t = f"Cinematicas.{k}.Pasos[{n}]", x.get("Tipo"); focook(x, q)
+        if t not in ("Camara", "Mover", "Espera", "Texto", "Sonido", "VFX"): err(f"{q}: Tipo '{t}' no esta en TIPOS de lsCine")
+        if t in ("Espera", "Texto") and not x.get("Duracion", 0) > 0: err(f"{q}: Duracion > 0")
+        if t == "Mover" and "X" not in x and not x.get("Distancia", 0) > 0: err(f"{q}: Mover necesita Distancia o X e Y")
+        if t == "Texto" and x.get("Clave") != "@Mapa" and x.get("Clave") not in D["Textos"].get("Cinematicas", {}): err(f"{q}: Clave '{x.get('Clave')}' no esta en Textos.Cinematicas")
+        if t == "Sonido" and x.get("Nombre") not in D.get("Sonidos", {}): err(f"{q}: Sonido '{x.get('Nombre')}' no existe")
+        if t == "VFX" and x.get("Id") not in D.get("VFX", {}): err(f"{q}: VFX '{x.get('Id')}' no existe")
+for k, x in D["Mapas"].items():
+    if x.get("Cinematica") and x["Cinematica"] not in _CIN: err(f"Mapas.{k}.Cinematica: '{x['Cinematica']}' no existe")
+for l in p["layouts"]:
+    for i in l["instances"]:
+        for v in i.get("initialVariables", []) if i["name"] == "ZonaTrigger" else []:
+            if v["name"] == "Cinematica" and v.get("value") and v["value"] not in _CIN: err(f"{l['name']}: ZonaTrigger con Cinematica '{v['value']}' inexistente")
+# Explosiones y arrojadizos (fase 95, lsExplosivos): Efecto programado en lsExplosivos.EFECTOS, radio/dano coherentes
+EFX = {"Dano"}
+for k, x in D.get("Explosiones", {}).items():
+    if x.get("Efecto", "Dano") not in EFX: err(f"Explosiones.{k}: Efecto '{x.get('Efecto')}' sin programar en lsExplosivos.EFECTOS ({sorted(EFX)})")
+    if not (x.get("Radio", 0) > 0 and x.get("Dano", 0) >= x.get("DanoMin", 0) >= 0): err(f"Explosiones.{k}: Radio > 0 y Dano >= DanoMin >= 0")
+# Sonido (ADR-055, lsSonido): grupos, fondo de cada escena, y todo el que nombra un sonido (datos, eventos o JS) nombra uno que hay
+SON, CS, AUD = D.get("Sonidos", {}), D["Config"].get("Sonido", {}), G_["ConfigGame"]["Audio"]
+def suena(donde, n):
+    if n and n not in SON: err(f"{donde}: el sonido '{n}' no esta en DatosGame.Sonidos")
+for k, v in CS.get("Grupos", {}).items():
+    if v not in AUD: err(f"Config.Sonido.Grupos.{k}: ConfigGame.Audio.{v} no existe")
+for k, s in SON.items():
+    if s.get("Recurso") not in recursos: err(f"Sonidos.{k}: Recurso '{s.get('Recurso')}' no es un recurso del proyecto")
+    if s.get("Grupo") not in CS.get("Grupos", {}): err(f"Sonidos.{k}: Grupo '{s.get('Grupo')}' no esta en Config.Sonido.Grupos")
+    if not 0 < s.get("Volumen", 1) <= 1: err(f"Sonidos.{k}: Volumen entre 0 y 1")
+for k, e in CS.get("Escenas", {}).items():
+    if k not in escenas: err(f"Config.Sonido.Escenas.{k}: no existe esa escena")
+    for c in ("Musica", "Ambiente"):
+        suena(f"Config.Sonido.Escenas.{k}.{c}", e.get(c))
+        if e.get(c) in SON and not SON[e[c]].get("Bucle"): err(f"Config.Sonido.Escenas.{k}.{c}: '{e[c]}' necesita Bucle = 1")
+suena("Config.FeedbackArma.Sonido", D["Config"]["FeedbackArma"].get("Sonido"))
+for k, x in D["Armas"].items(): suena(f"Armas.{k}.Feedback.Sonido", x.get("Feedback", {}).get("Sonido"))
+for k, x in D["Items"].items(): suena(f"Items.{k}.Sonido", x.get("Sonido"))
+for k in ("Normal", "Raro"): suena(f"Config.Saqueo.Sonido.{k}", D["Config"]["Saqueo"]["Sonido"].get(k))
+for k, s in EST.items(): suena(f"Estados.{k}.Sonido", s.get("Sonido"))
+_ev = json.dumps([p["externalEvents"], [l["events"] for l in p["layouts"]]], ensure_ascii=False)
+for n in re.findall(r'"Temporal\.Sonido\.(?:Tocar|Parar)", "\\"(\w+)\\""', _ev) + re.findall(r'(?:lsSonido\.tocar|suena|sonido)\((?:\w+, )?\\"(\w+)', _ev): suena("Eventos", n)
+if re.search(r'"value": "(?:PlaySound|PlayMusic)', _ev): err("Un evento usa PlaySound/PlayMusic: anade el sonido a DatosGame.Sonidos y su nombre a Temporal.Sonido.Tocar")
+# Transiciones (ADR-056)
+for k, t in D.get("Transiciones", {}).items():
+    if t.get("Estilo") not in ("barras", "fundido", "cortina", "glitch", "tele"): err(f"Transiciones.{k}: Estilo '{t.get('Estilo')}' desconocido")
+    for c in ("SonidoSalida", "SonidoMientras", "SonidoEntrada"): suena(f"Transiciones.{k}.{c}", t.get(c))
+    if t.get("SonidoMientras") in SON and not SON[t["SonidoMientras"]].get("Bucle"): err(f"Transiciones.{k}.SonidoMientras: necesita Bucle = 1")
+_ct = G_["ConfigGame"]["Transicion"]
+for q, v in [("ConfigGame.Transicion.PorDefecto", _ct["PorDefecto"]), ("Menus.Config.Intro.Transicion", G_["Menus"]["Config"]["Intro"]["Transicion"])] + [("ConfigGame.Transicion.PorDestino." + k, v) for k, v in _ct["PorDestino"].items()]:
+    if v not in D.get("Transiciones", {}): err(f"{q}: la transicion '{v}' no existe")
+for l in p["layouts"]:
+    _fx = {y["name"]: [e["name"] for e in y["effects"]] for y in l["layers"]}  # los nombres que enciende y apaga lsOpciones (opcion Efecto de tele)
+    if "CRT" not in _fx[""] or ("Pausa" in _fx and "CTR" not in _fx["Pausa"]): err(f"{l['name']}: el filtro de tele va en la capa base (CRT) y en Pausa (CTR): el motor solo lo dibuja donde la capa tiene contenido")
+    if l["layers"][-1]["name"] != "Transicion": err(f"{l['name']}: la capa mas alta debe ser Transicion (con el efecto CRT Estatica)")
+    if l.get("stopSoundsOnStartup"): err(f"{l['name']}: quitar «parar musica y sonidos al empezar la escena» (lo hace lsSonido)")
+# Archivos de recursos (solo si el JSON esta en la carpeta del proyecto)
+_dir = os.path.dirname(os.path.abspath(sys.argv[1]))
+if os.path.isdir(os.path.join(_dir, "assets")):
+    for r in p["resources"]["resources"]:
+        if not os.path.exists(os.path.join(_dir, r["file"])): err(f"Recurso {r['name']}: falta el archivo {r['file']}")
+# Efectos (fase 109, lsFx): objeto, animacion y sonido existen; todo el que nombra un efecto nombra uno que hay
+VF = D.get("VFX", {})
+for k, x in VF.items():
+    if x.get("Objeto") and (anims(x["Objeto"]) is None or (x.get("Animacion") and x["Animacion"] not in anims(x["Objeto"]))): err(f"VFX.{k}: {x['Objeto']}/{x.get('Animacion')} no existe")
+    if x.get("Sonido") and x["Sonido"] not in D.get("Sonidos", {}): err(f"VFX.{k}: Sonido '{x['Sonido']}' no esta en Sonidos")
+_cv = D["Config"]["VFX"]
+_usan = [("Config.VFX." + c, _cv[c]) for c in ("Disparo", "Muro")] + [(f"Config.VFX.{b}.{c}", v) for b in ("Jugador", "Enemigo") for c, v in _cv[b].items()]
+_usan += [(f"{r}.{k}.VFX.{c}", v) for r in ("Enemigos", "Jefes") for k, x in D[r].items() for c, v in (x.get("VFX") or {}).items()]
+_usan += [(f"Explosiones.{k}.VFX", x.get("VFX")) for k, x in D.get("Explosiones", {}).items()] + [(f"Mapas.{k}.Ambiente", a.get("VFX")) for k, x in D["Mapas"].items() for a in x.get("Ambiente") or []]
+for q, v in _usan:
+    if v and v not in VF: err(f"{q}: '{v}' no esta en VFX")
+for k, it in I.items():
+    if it.get("Tipo") != "arrojadizo": continue
+    if it.get("Explosion") not in D.get("Explosiones", {}): err(f"Items.{k}: Explosion '{it.get('Explosion')}' no esta en Explosiones")
+    L_ = it.get("Lanzar") or {}
+    if not all(L_.get(c, 0) > 0 for c in ("Alcance", "Velocidad", "Mecha")): err(f"Items.{k}: Lanzar necesita Alcance, Velocidad y Mecha > 0")
+    if anims(L_.get("Objeto", "Arrojadizo")) is None or (L_.get("Animacion") and L_["Animacion"] not in anims(L_.get("Objeto", "Arrojadizo"))): err(f"Items.{k}: Lanzar.Objeto/Animacion no existe")
 for k, pr in D.get("Proyectiles", {}).items():
     if pr.get("Objeto") not in OBJS: err(f"Proyectiles.{k}: Objeto '{pr.get('Objeto')}' no existe")
     o = next((x for x in p["objects"] if x["name"] == pr.get("Objeto")), None)
     if o and pr.get("Animacion") not in [an["name"] for an in o.get("animations", [])]: err(f"Proyectiles.{k}: el objeto {pr['Objeto']} no tiene la animacion '{pr.get('Animacion')}'")
     if not 0 < pr.get("Velocidad", 0) <= 1000: err(f"Proyectiles.{k}: Velocidad entre 1 y 1000 (StartingSpeed del comportamiento)")
-    s = (a.get("Feedback") or {}).get("Sonido")
-    if s and s not in recursos: err(f"Armas.{k}: Feedback.Sonido '{s}' no es un recurso")
+    if pr.get("Explosion") and pr["Explosion"] not in D.get("Explosiones", {}): err(f"Proyectiles.{k}: Explosion '{pr['Explosion']}' no esta en Explosiones")
+    suena(f"Armas.{k}.Feedback.Sonido", (a.get("Feedback") or {}).get("Sonido"))
 for k, t in TL.items():
     for e in t.get("Entradas", []):
         if e.get("ItemId") == "": continue  # entrada "nada" (con su Peso)
@@ -127,11 +237,164 @@ def tabla(origen, n):
     usadas.add(n)
     if n and n not in TL: err(f"{origen}: TablaLoot '{n}' no esta en TablasLoot")
 for k, c in CONT.items(): tabla(f"Contenedores.{k}", c.get("TablaLoot"))
+# Niveles por tiles (ADR-062, lsNivel): tiles y luces de cada tema, tema de cada mapa y zonas de botin
+TEM, ZB = D.get("Temas", {}), D.get("ZonasBotin", {}); LAY = {l["name"]: l for l in p["layouts"]}
+for k, t in TEM.items():
+    if t.get("Tiles", "") and t["Tiles"] not in recursos: err(f"Temas.{k}: Tiles '{t['Tiles']}' no es un recurso")
+    if t.get("Ambiente") and not re.fullmatch(r"\d+;\d+;\d+", t["Ambiente"]): err(f"Temas.{k}: Ambiente = \"r;g;b\" o \"\" (sin luces)")
+    if not isinstance(t.get("SinSombra"), list) or any("Radio" not in t.get(c, {}) for c in ("LuzJugador", "Cono")): err(f"Temas.{k}: falta SinSombra (lista), LuzJugador.Radio o Cono.Radio")
+    for x in t.get("Luces") or []:
+        if not (x.get("Radio", 0) > 0 and x.get("Tile", -1) >= 0): err(f"Temas.{k}.Luces, tile {x.get('Tile')}: Tile y Radio > 0")
+    for x in t.get("Altos") or []:  # lo que sobresale de un tile solido (lsVision, Docs/30)
+        if x.get("Animacion") not in {a["name"] for o in p["objects"] if o["name"] == "Alto" for a in o["animations"]} or not (8 <= x.get("Tile", -1) <= 15 and 0 <= x.get("Opacidad", -1) <= 255 and x.get("Base", -1) >= 0): err(f"Temas.{k}.Altos, tile {x.get('Tile')}: Animacion del objeto Alto, Tile solido 8-15, Base >= 0 y Opacidad 0-255")
+# Salas que cambian (Docs/29): cada version es un rectangulo de letras de la leyenda con el suelo libre unido
+LEY = D["Config"].get("Salas", {}).get("Leyenda", {})
+for g, vs in D.get("VersionesSala", {}).items():
+    for k, x in vs.items():
+        w, f = f"VersionesSala.{g}.{k}", x.get("Plano") or [""]
+        if not (x.get("Peso", 0) > 0 and x.get("Luz") in (0, 1)) or len({len(q) for q in f}) != 1 or not f[0]: err(f"{w}: Peso > 0, Luz 0/1 y Plano con filas iguales"); continue
+        if set("".join(f)) - set(LEY) - {"."}: err(f"{w}: letras que no estan en Config.Salas.Leyenda: {sorted(set(''.join(f)) - set(LEY) - {'.'})}")
+    if len({(len(x["Plano"]), len(x["Plano"][0])) for x in vs.values()}) != 1: err(f"VersionesSala.{g}: todas sus versiones miden lo mismo")
+# Reparto de mapas (ADR-098, Docs/37): puntos de interes y reglas de cada mapa
+def _llega(f):  # casillas del Plano a las que se llega desde fuera (alrededor siempre queda un borde libre)
+    F, C = len(f) + 2, len(f[0]) + 2; g = ["." * C] + ["." + q + "." for q in f] + ["." * C]; v, pila = {(0, 0)}, [(0, 0)]
+    while pila:
+        a, b = pila.pop()
+        for z in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):
+            if 0 <= z[0] < F and 0 <= z[1] < C and z not in v:
+                v.add(z)
+                if g[z[0]][z[1]] not in SOLIDO: pila.append(z)
+    return {(a - 1, b - 1) for a, b in v}
+SOLIDO = {l for l, x in LEY.items() if "Colisiones" in x} | set("123456789")
+for k, x in D.get("PuntosInteres", {}).items():
+    w, f, l = f"PuntosInteres.{k}", x.get("Plano") or [""], "".join(x.get("Plano") or []); n = "".join(str(i + 1) for i in range(len(x.get("Cajas") or [])))
+    if x.get("Importancia") not in (1, 2, 3) or not x.get("Categoria"): err(f"{w}: Categoria e Importancia 1-3")
+    if len({len(q) for q in f}) != 1 or not 1 <= len(f) <= 5 or not 1 <= len(f[0]) <= 5: err(f"{w}: Plano de filas iguales, como mucho 5 x 5"); continue
+    if set(l) - set(LEY) - set(".ES" + n): err(f"{w}: letras del Plano sin significado: {sorted(set(l) - set(LEY) - set('.ES' + n))}")
+    if any(l.count(c) != 1 for c in n): err(f"{w}: cada caja sale una vez en el Plano")
+    if ("E" in l) != bool(x.get("Encuentro")) or ("S" in l) != bool(x.get("Suelto")) or l.count("E") > 1: err(f"{w}: E en el Plano si y solo si hay Encuentro (una), S si y solo si hay Suelto")
+    if x.get("Encuentro") and x["Encuentro"] not in D["Encuentros"]: err(f"{w}: Encuentro '{x['Encuentro']}' inexistente")
+    for t in [x.get("Suelto")] + [c.get("Tabla") for c in x.get("Cajas") or []]:
+        if t and t not in D["TablasLoot"]: err(f"{w}: TablaLoot '{t}' inexistente")
+    for c in x.get("Cajas") or []:
+        if c.get("Tipo") not in D["Contenedores"]: err(f"{w}: contenedor '{c.get('Tipo')}' inexistente")
+    if [1 for a, q in enumerate(f) for b, c in enumerate(q) if c in ".ES" + n and (a, b) not in _llega(f)]: err(f"{w}: hay casillas del Plano a las que no se llega")
+if set(LEY) & set("ES123456789"): err("Config.Salas.Leyenda: E, S y 1-9 son de los Planos de PuntosInteres")
+for k, m in D["Mapas"].items():
+    r = m.get("Reparto")
+    if not r: continue
+    w = f"Mapas.{k}.Reparto"; q = lambda a, *c: all(isinstance((r.get(a) or {}).get(x), (int, float)) and r[a][x] >= 0 for x in c)
+    if set(r) - {"Sectores", "Salidas", "Interes", "Cajas", "Enemigos"} or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Interes, Cajas y Enemigos"); continue
+    if "Salidas" in r and (not q("Salidas", "Separacion", "Entrada") or r["Salidas"].get("Rutas") not in (1, 2) or not 0 <= (r["Salidas"].get("Interruptor") or {}).get("Min", -1) < r["Salidas"]["Interruptor"].get("Max", 0)): err(f"{w}.Salidas: Separacion, Entrada, Rutas 1-2 e Interruptor (Min < Max)")
+    if "Cajas" in r and not q("Cajas", "Separacion"): err(f"{w}.Cajas: Separacion")
+    if "Interes" in r and (not q("Interes", "Presupuesto", "Separacion", "Entrada") or any(z.get("Id") not in D.get("PuntosInteres", {}) or not z.get("Peso", 0) > 0 for z in r["Interes"].get("Lista") or [{}])): err(f"{w}.Interes: Presupuesto, Separacion, Entrada y Lista de PuntosInteres con Peso > 0")
+    if "Enemigos" in r and (not q("Enemigos", "Separacion", "Entrada", "Relleno") or r["Enemigos"]["Relleno"] > 1 or any(z.get("Encuentro") not in D["Encuentros"] or not z.get("Peso", 0) > 0 or not 0 <= z.get("Lejos", 0) <= 1 for z in r["Enemigos"].get("Encuentros") or [{}])): err(f"{w}.Enemigos: Separacion, Entrada, Relleno 0-1 y Encuentros que existan, con Peso > 0 y Lejos 0-1")
+    if "Salidas" in r and not any(d["Tipo"] == "Libre" for d in (m.get("Ficha") or {}).get("Extracciones") or []): avisos.append(f"{w}: el mapa no tiene ninguna salida Libre")
+for k in D.get("PuntosInteres", {}):
+    if not any(z.get("Id") == k for m in D["Mapas"].values() for z in ((m.get("Reparto") or {}).get("Interes") or {}).get("Lista") or []): avisos.append(f"PuntosInteres.{k}: ningun mapa lo tiene en su lista")
+if G_["ConfigGame"]["Debug"].get("Semilla") or G_["ConfigGame"]["Debug"].get("Evento"): avisos.append("ConfigGame.Debug: Semilla o Evento puestos; antes de publicar, 0 y vacio")
+_VS = D["Config"].get("Vision", {})
+if not (_VS.get("Rapidez", 0) > 0 and 0 <= _VS.get("Opacidad", -1) <= 255 and _VS.get("CercaTecho", -1) >= 0 and _VS.get("Silueta", {}).get("Alcance", -1) >= 0 and _VS["Silueta"].get("Cada", 0) > 0): err("Config.Vision: Rapidez > 0, Opacidad 0-255, CercaTecho >= 0, Silueta.Alcance >= 0 y Silueta.Cada > 0")
+# Punteria (ADR-071) y granadas de enemigos (ADR-070)
+_PU = D["Config"].get("Punteria", {})
+if any(not isinstance(_PU.get(c), (int, float)) for c in ("Agrupa", "Apuntado", "Calor", "CalorBaja", "CalorMax", "Moverse", "Perdigones", "Soltar", "Tiempo", "Velocidad")) or min(_PU["Tiempo"], _PU["Soltar"], _PU["Velocidad"]) <= 0: err("Config.Punteria: falta un numero, o Tiempo, Soltar o Velocidad no son > 0")
+for k, e in EN.items():
+    g = (e.get("Combate") or {}).get("Granada")
+    if g and (I.get(g.get("ItemId"), {}).get("Tipo") != "arrojadizo" or g.get("Explosion") not in D["Explosiones"] or min(g.get("Cantidad", 0), g.get("Cada", 0), g.get("Oculto", 0)) <= 0): err(f"Enemigos.{k}.Combate.Granada: ItemId arrojadizo, Explosion de Explosiones, Cantidad, Cada y Oculto > 0")
+# Capas de las escenas jugables: base, Lighting (oscurece solo el mundo) y Avisos (barras y lupas, sin oscurecer). Cada tipo de cosa va siempre en su orden Z
+ORDENZ = {"Suelos": 0, "Decoraciones": 1, "Portal": 2, "PuntoExtraccion": 2, "Colisiones": 3, "Contenedor": 4, "Puerta": 4}
+for l in p["layouts"]:
+    if l["name"].startswith("Menu_"): continue
+    if [x["name"] for x in l["layers"]][1:3] != ["Lighting", "Avisos"] or not l["layers"][1]["isLightingLayer"]: err(f"{l['name']}: encima de la capa base van Lighting (de iluminacion) y Avisos, en ese orden")
+    for i in l["instances"]:
+        if i["name"] in ORDENZ and i["zOrder"] != ORDENZ[i["name"]]: err(f"{l['name']}: {i['name']} ({i['x']:.0f}, {i['y']:.0f}) con orden Z {i['zOrder']}; debe ser {ORDENZ[i['name']]}")
+        if i["name"] == "LuzNivel" and i["layer"] != "Lighting": err(f"{l['name']}: LuzNivel fuera de la capa Lighting")
+# Puertas (ADR-063, lsPuertas): datos, animaciones y que hace cada enemigo
+PU = D.get("Puertas", {}); _ap = {a["name"]: a for o in p["objects"] if o["name"] == "Puerta" for a in o["animations"]}
+for k, d in PU.items():
+    if not d.get("Nombre") or d.get("Robots") not in (0, 1) or not d.get("Duracion", 0) > 0 or min(d.get("Vida", -1), d.get("Cierra", -1)) < 0: err(f"Puertas.{k}: Nombre, Robots 0/1, Duracion > 0, Vida y Cierra >= 0")
+    for c in ("Abrir", "Cerrar", "Golpe", "Romper"): suena(f"Puertas.{k}.Sonidos.{c}", d.get("Sonidos", {}).get(c))
+    for v in ("_H", "_V"):
+        a = _ap.pop(k + v, None)
+        if not a or len(a["directions"][0]["sprites"]) < 3: err(f"Puertas.{k}: al objeto Puerta le falta la animacion {k + v} (cerrada, ..., abierta, rota)")
+for a in _ap: err(f"Objeto Puerta: la animacion {a} no es <Tipo>_H ni <Tipo>_V de DatosGame.Puertas")
+for k, e in EN.items():
+    if e["IA"].get("Puertas") not in ("", "abre", "rompe"): err(f"Enemigos.{k}.IA.Puertas: \"abre\", \"rompe\" o \"\"")
+for o in p["objects"]:
+    if o["name"] != "Contenedor": continue
+    for k in CONT:
+        if k in ("Cuerpo", "Prueba"): continue
+        a = next((a for a in o["animations"] if a["name"] == k), None)
+        if not a or len(a["directions"][0]["sprites"]) != 2: err(f"Contenedores.{k}: al objeto Contenedor le falta la animacion {k} con 2 fotogramas (cerrada y abierta)")
+for k, z in ZB.items():
+    if not D["Textos"].get("Zonas", {}).get(k): err(f"Textos.Zonas.{k}: falta")
+    for c, n in (z.get("Tablas") or {}).items():
+        tabla(f"ZonasBotin.{k}", n)
+        if c not in CONT: err(f"ZonasBotin.{k}: '{c}' no es un tipo de Contenedores")
+for _w, _s in [(f"ZonasBotin.{k}", z.get("Suelto")) for k, z in ZB.items()] + [(f"Mapas.{k}", m.get("Suelto")) for k, m in D["Mapas"].items()]:  # botin suelto (fase 144)
+    if not _s: continue
+    tabla(_w + ".Suelto", _s.get("Tabla"))
+    if not 0 <= _s.get("Min", -1) <= _s.get("Max", -1): err(f"{_w}.Suelto: Min <= Max")
+_MU = {k for t in TEM.values() for k in t.get("Sitios", {})} | {"Suelo"}  # sitios donde puede salir un objeto (fase 149)
+for k, t in TEM.items():
+    if set(t.get("Sitios", {})) != _MU - {"Suelo"} or not all(t["Sitios"].values()): err(f"Temas.{k}: Sitios tiene que tener los mismos muebles que los demas temas, con algun tile")
+for _w, _s in [(f"Config.Sitios.{k}", v) for k, v in D["Config"]["Sitios"].items()] + [(f"Items.{k}.Sitio", d["Sitio"]) for k, d in D["Items"].items() if "Sitio" in d]:
+    if not _s or set(_s) - _MU: err(f"{_w}: usa {sorted(_MU)}")
+for t in sorted({d["Tipo"] for d in D["Items"].values()} - set(D["Config"]["Sitios"])): err(f"Config.Sitios: falta el tipo '{t}'")
+for k, m in D["Mapas"].items():
+    if not m.get("Tema"): continue
+    if m["Tema"] not in TEM: err(f"Mapas.{k}: Tema '{m['Tema']}' no esta en Temas"); continue
+    l = LAY.get(m.get("Escena"))
+    for o in l["objects"] if l else []:
+        if o["type"] == "TileMap::SimpleTileMap" and o["content"]["atlasImage"] != TEM[m["Tema"]].get("Tiles"): err(f"{l['name']}: {o['name']} no usa la imagen de su tema")
+for l in p["layouts"]:
+    for i in l["instances"]:
+        for v in i.get("initialVariables", []) if i["name"] == "ZonaTrigger" else []:
+            if v["name"] == "Botin" and v.get("value") and v["value"] not in ZB: err(f"{l['name']}: ZonaTrigger con Botin '{v['value']}' que no esta en ZonasBotin")
+            if v["name"] == "Interior" and v.get("value") and v["value"] not in D.get("Interiores", {}): err(f"{l['name']}: ZonaTrigger con Interior '{v['value']}' que no esta en Interiores")
+            if v["name"] == "Sala" and v.get("value") and v["value"] not in D.get("VersionesSala", {}): err(f"{l['name']}: ZonaTrigger con Sala '{v['value']}' que no esta en VersionesSala")
+            if v["name"] == "Nombre" and v.get("value") and v["value"] not in D["Textos"]["Zonas"]: err(f"{l['name']}: ZonaTrigger con Nombre '{v['value']}' que no esta en Textos.Zonas")
+# Interiores (ADR-065) y mensajes (ADR-064)
+for k, x in D.get("Interiores", {}).items():
+    if not re.fullmatch(r"(\d+;\d+;\d+)?", x.get("Techo", "falta")): err(f"Interiores.{k}: Techo = \"r;g;b\" o \"\" (sin techo)")
+    if not (0 <= x.get("Oscurece", -1) <= 1 and x.get("Margen", -1) >= 0 and x.get("Duracion", 0) > 0 and 0 < x.get("ZoomMin", 0) <= x.get("ZoomMax", 0)): err(f"Interiores.{k}: Oscurece 0-1, Margen >= 0, Duracion > 0 y 0 < ZoomMin <= ZoomMax")
+for k in ("Zona", "Aviso"):
+    if k not in D["Config"].get("Mensajes", {}): err(f"Config.Mensajes.{k}: falta")
+for k, x in D["Config"].get("Mensajes", {}).items():
+    if not all(isinstance(x.get(c), (int, float)) for c in ("X", "Y", "Ancho", "Tam", "Mayusculas", "Separa", "Entra", "Dura", "Sale", "Baja", "Fondo", "Z")) or min(x["Entra"], x["Sale"], x["Tam"], x["Ancho"]) <= 0 or not re.fullmatch(r"\d+;\d+;\d+", x.get("Color", "")): err(f"Config.Mensajes.{k}: falta un numero, Entra/Sale/Tam/Ancho > 0 o Color no es \"r;g;b\"")
+# HUD (Config.HUD): textos y bloques dentro de la pantalla
+_H = D["Config"].get("HUD", {})
+for e in _H.get("Etiquetas", []):
+    if not D["Textos"]["HUD"].get(e.get("Clave")): err(f"Config.HUD.Etiquetas: falta Textos.HUD.{e.get('Clave')}")
+for q, b in [("Paneles", x) for x in _H.get("Paneles", [])] + [("Arma", _H.get("Arma", {}))]:
+    if not (0 <= b.get("X", -1) and 0 <= b.get("Y", -1) and b["X"] + b["Ancho"] <= 1280 and b["Y"] + b["Alto"] <= 720): err(f"Config.HUD.{q}: se sale de la pantalla")
 for k, e in EN.items():
     if k not in objetos: err(f"Enemigos.{k}: no existe el objeto {k}")
-    tabla(f"Enemigos.{k}", (e.get("Basico") or {}).get("TablaLoot"))
-    for s in ((e.get("Dano") or {}).get("Estados") or []):
-        if s.get("Id") not in EST: err(f"Enemigos.{k}: Dano.Estados '{s.get('Id')}' no esta en Estados")
+    for h, i in (e.get("Equipo") or {}).items():  # mismos huecos y objetos que el jugador
+        if i == "": continue  # hueco vacio
+        q = J["Equipo"].get(h); d = I.get(i)
+        if not q: err(f"Enemigos.{k}: Equipo.{h} no es un hueco de Jugador.Equipo")
+        elif not d: err(f"Enemigos.{k}: Equipo.{h} '{i}' no esta en Items")
+        elif d.get("Tipo") != q.get("Acepta") or (d.get("Tipo") == "pieza" and d.get("Parte") != q.get("Parte")): err(f"Enemigos.{k}: Equipo.{h} no acepta {i}")
+    K = e.get("Combate") or {}; lo = e.get("Loot") or {}
+    if K.get("Tipo") == "arma":
+        w = A.get((I.get((e.get("Equipo") or {}).get("Arma1")) or {}).get("ArmaId"))
+        if not w: err(f"Enemigos.{k}: Combate.Tipo arma sin Equipo.Arma1")
+        elif K["Distancia"]["Ataque"] > w["DistanciaMax"]: err(f"Enemigos.{k}: Combate.Distancia.Ataque mayor que el alcance de su arma")
+        elif not any(d.get("Tipo") == "municion" and d.get("Calibre") == w.get("Calibre") for d in I.values()): err(f"Enemigos.{k}: ningun objeto de municion para el calibre de su arma")
+    AR, AL = K.get("Arma") or {}, e["IA"].get("Alarma")
+    for z in AR.get("Azar") or []:  # su arma sale al azar de aqui: las mismas reglas que Equipo.Arma1
+        w = A.get((I.get(z.get("ItemId")) or {}).get("ArmaId"))
+        if not w or not z.get("Peso", 0) > 0: err(f"Enemigos.{k}: Combate.Arma.Azar '{z.get('ItemId')}' no es un arma o no tiene Peso > 0")
+        elif K["Distancia"]["Ataque"] > w["DistanciaMax"]: err(f"Enemigos.{k}: Combate.Distancia.Ataque mayor que el alcance de {z['ItemId']}")
+    if AR.get("Proyectil") and AR["Proyectil"] not in D["Proyectiles"]: err(f"Enemigos.{k}: Combate.Arma.Proyectil '{AR['Proyectil']}' no esta en Proyectiles")
+    if AL and not (AL.get("Alcance", 0) > 0 and AL.get("Cada", 0) > 0 and AL.get("VFX") in VF): err(f"Enemigos.{k}: IA.Alarma necesita Alcance y Cada > 0 y un VFX que exista")
+    tabla(f"Enemigos.{k}", lo.get("Tabla"))
+    for r in (lo.get("Objetos") or []) + ([lo["Municion"]] if lo.get("Municion") else []):
+        if "ItemId" in r and r["ItemId"] not in I: err(f"Enemigos.{k}: Loot.Objetos '{r['ItemId']}' no esta en Items")
+        if not 0 <= r.get("Chance", -1) <= 1 or not 1 <= r.get("Min", 0) <= r.get("Max", 0): err(f"Enemigos.{k}: Loot con Chance fuera de 0-1 o Min > Max: {r}")
+    for s in ((K.get("Efectos") or {}).get("Estados") or []):
+        if s.get("Id") not in EST: err(f"Enemigos.{k}: Combate.Efectos.Estados '{s.get('Id')}' no esta en Estados")
 for k, e in D.get("Encuentros", {}).items():
     if not e.get("Tipos"): err(f"Encuentros.{k}: sin Tipos")
     for t in e.get("Tipos") or []:
@@ -151,11 +414,33 @@ for k, m in D["Mapas"].items():
     if not isinstance(m.get("Imagen", ""), str): err(f"Mapas.{k}: Imagen debe ser texto (animacion de UI_Inv_Icono o vacio)")
     for c in ("Nombre", "Descripcion"):
         if not D.get("Textos", {}).get("Expediciones", {}).get("Mapas", {}).get(k, {}).get(c): err(f"Textos.Expediciones.Mapas.{k}.{c} vacio")
+    if m.get("Fija") not in (0, 1): err(f"Mapas.{k}: Fija debe ser 0 o 1 (1 = al descubrirlo se queda en el selector)")
+    for _i, _t in (("es", D["Textos"]), ("en", D["Idiomas"]["Traducciones"]["en"]["Textos"])):
+        if not m.get("Categoria") or not _t["Expediciones"].get("Categorias", {}).get(m["Categoria"]): err(f"Mapas.{k}: Categoria '{m.get('Categoria')}' sin nombre en Textos.Expediciones.Categorias ({_i})")
     if m.get("Transicion") and m["Transicion"] not in D.get("Transiciones", {}): err(f"Mapas.{k}: Transicion '{m['Transicion']}' no existe")
     for r in m.get("Requiere") or []:
         if not reqok(r): err(f"Mapas.{k}: Requiere '{r}' no es una mejora")
+    pa = m.get("Patrullas") or {}
+    if pa and not (0 <= pa.get("Inicio", -1) <= pa.get("Max", -1) and pa.get("Cada", 0) > 0 and pa.get("Distancia", 0) > 0 and pa.get("Grupos")): err(f"Mapas.{k}.Patrullas: Inicio <= Max, Cada y Distancia > 0, y algun grupo")
+    for q in pa.get("Grupos") or []:
+        if q.get("Encuentro") not in D["Encuentros"] or not q.get("Peso", 0) > 0 or not isinstance(q.get("Rutas"), list): err(f"Mapas.{k}.Patrullas: grupo sin Encuentro que exista, Peso > 0 o Rutas (lista): {q}")
     for j in m.get("Jefes") or []:
         if j.get("Jefe") not in D.get("Jefes", {}): err(f"Mapas.{k}: Jefe '{j.get('Jefe')}' no existe")
+# Varios mapas (ADR-075): GDevelop copia capas, variables y tilemaps en cada escena, asi que todas deben ir iguales; y cada mapa, con su tema y su sonido
+def _limpia(v): return {k: _limpia(x) for k, x in v.items() if k != "persistentUuid"} if isinstance(v, dict) else [_limpia(x) for x in v] if isinstance(v, list) else v
+_mapas = [l for l in p["layouts"] if any(i["name"] == "PuntoExtraccion" for i in l["instances"])]
+for l in _mapas:
+    n, base = l["name"], _mapas[0]
+    if not any(m.get("Escena") == n for m in D["Mapas"].values()): err(f"{n}: ninguna entrada de DatosGame.Mapas la usa")
+    if n not in CS.get("Escenas", {}): err(f"{n}: falta Config.Sonido.Escenas.{n} (musica y ambiente)")
+    for c in ("events", "layers", "variables"):
+        if _limpia(l[c]) != _limpia(base[c]): err(f"{n}: {c} distinto de {base['name']} (lo comun a los mapas se cambia en todas las escenas)")
+    if [o["name"] for o in l["objects"]] != [o["name"] for o in base["objects"]]: err(f"{n}: objetos de escena distintos de {base['name']}")
+    for o, b in zip(l["objects"], base["objects"]):
+        if o.get("content", {}).get("tilesWithHitBox") != b.get("content", {}).get("tilesWithHitBox"): err(f"{n}: {o['name']} no tiene los mismos tiles solidos que {base['name']}")
+for k, m in D["Mapas"].items():
+    if m.get("Tema") not in D["Temas"]: err(f"Mapas.{k}: Tema '{m.get('Tema')}' no esta en DatosGame.Temas")
+    if k not in D["Idiomas"]["Traducciones"]["en"].get("Textos", {}).get("Expediciones", {}).get("Mapas", {}): avisos.append(f"Mapas.{k}: sin nombre en ingles (saldra en espanol)")
 for k, v in D.get("Vendedores", {}).items():
     for t in v.get("Compra") or []:
         if t not in TIPOS: err(f"Vendedores.{k}: Compra tipo '{t}' desconocido")
@@ -187,7 +472,10 @@ while _cola:
     for _pt in ((_MP[_cola.pop()].get("Ficha") or {}).get("Portales") or []):
         if _pt.get("Destino") in _MP and _pt["Destino"] not in _vis: _vis.add(_pt["Destino"]); _cola.append(_pt["Destino"])
 for _k in _MP:
-    if _k not in _vis: avisos.append(f"Mapas.{_k}: no se llega desde el Santuario (ni Salidas ni portales)")
+    if _k not in _vis and not any(_k in (_m.get("Desbloquea") or []) + ((_m.get("Recompensa") or {}).get("Mapas") or []) for _m in D.get("Misiones", {}).values()): avisos.append(f"Mapas.{_k}: no se llega desde el Santuario (ni Salidas, ni portales, ni Misiones.Desbloquea)")
+for k in [k for k, d in I.items() if d["Tipo"] == "plano"]:  # planos (fase 150)
+    if not any(k in (r.get("Requiere") or []) for r in D["Recetas"].values()): err(f"Items.{k}: es un plano y ninguna receta lo pide en Requiere")
+    if not any(e.get("ItemId") == k for t in TL.values() for e in t["Entradas"]): avisos.append(f"Items.{k}: el plano no sale en ninguna tabla de botin")
 # Recetas (lsComercio v3): resultado y materiales existen, el banco es un vendedor, Requiere = mejoras
 for k, r in D.get("Recetas", {}).items():
     if r.get("Resultado") not in I: err(f"Recetas.{k}: Resultado '{r.get('Resultado')}' inexistente")
@@ -208,31 +496,103 @@ for l in p["layouts"]:
 def inst(mapa, nombre, var):
     esc = D["Mapas"].get(mapa, {}).get("Escena")
     return {next((v.get("value") for v in i.get("initialVariables", []) if v["name"] == var), None) for l in p["layouts"] if l["name"] == esc for i in l["instances"] if i["name"] == nombre}
-OBJ = {"Matar", "Recoger", "Explorar", "Interactuar"}
+TIP = D["Config"]["Misiones"].get("Tipos") or {}  # <Tipo>: [filtros que admite]
+DE = {"Mapa": D["Mapas"], "Enemigo": EN, "Jefe": D.get("Jefes", {}), "Arma": D["Armas"], "ItemId": I, "Npc": D.get("Vendedores", {}), "Receta": D.get("Recetas", {})}  # de donde sale cada filtro
+ACC = {"Npc": ["Npc", "Texto"], "Encuentro": [], "Item": ["ItemId"], "Botin": ["Tabla"], "Pelea": ["Bandos"], "Mensaje": ["Texto"], "Descubrir": ["Mapas"], "Cinematica": ["Cinematica"]}  # lo que pide cada Accion (lsMisiones, ACCIONES)
+lst = lambda v: v if isinstance(v, list) else [v]
+for t in TIP:
+    for _i, _t in (("es", D["Textos"]), ("en", D["Idiomas"]["Traducciones"]["en"]["Textos"])):
+        if not _t["Misiones"].get(t): err(f"Config.Misiones.Tipos.{t}: falta Textos.Misiones.{t} ({_i})")
 ofrecidas = {mid: v for v in D.get("Vendedores", {}).values() for mid in v.get("Misiones") or []}
 for vk, v in D.get("Vendedores", {}).items():
     for mid in v.get("Misiones") or []:
         if mid not in D.get("Misiones", {}): err(f"Vendedores.{vk}: Misiones incluye '{mid}' inexistente")
+def acciones(ac, de, OB):  # las de una mision (Eventos) y las de un evento de mapa (Acciones)
+    for i, e in enumerate(ac or []):
+        w, d = f"{de}[{i}]", e.get("Donde") or {}
+        if e.get("Accion") not in ACC: err(f"{w}: Accion '{e.get('Accion')}' desconocida {sorted(ACC)}"); continue
+        for c in ACC[e["Accion"]]:
+            if not e.get(c): err(f"{w}: {e['Accion']} necesita {c}")
+        if e["Accion"] == "Encuentro" and not (e.get("Encuentro") in D.get("Encuentros", {}) or e.get("Jefe") in D.get("Jefes", {})): err(f"{w}: necesita Encuentro o Jefe que exista")
+        for c in ("Mapa", "Npc", "ItemId"):
+            if e.get(c) and e[c] not in DE[c]: err(f"{w}: {c} '{e[c]}' inexistente")
+        for r in e.get("Mapas") or []:
+            if r not in D["Mapas"]: err(f"{w}: Mapas '{r}' inexistente")
+        if e.get("Cinematica") and e["Cinematica"] not in D.get("Cinematicas", {}): err(f"{w}: Cinematica '{e['Cinematica']}' inexistente")
+        if "Objetivo" in e and not 0 <= e["Objetivo"] < len(OB): err(f"{w}: Objetivo {e['Objetivo']} fuera de la lista")
+        if ("Zona" in d or d.get("Botin")) and not e.get("Mapa"): err(f"{w}: una zona necesita Mapa")
+        elif "Zona" in d and d["Zona"] not in inst(e["Mapa"], "ZonaTrigger", "IDZona"): err(f"{w}: la zona {d['Zona']} no existe en {e['Mapa']}")
+        elif d.get("Botin") and d["Botin"] not in inst(e["Mapa"], "ZonaTrigger", "Botin"): err(f"{w}: la zona de botin {d['Botin']} no existe en {e['Mapa']}")
+        if e.get("Tabla") and e["Tabla"] not in D["TablasLoot"]: err(f"{w}: Tabla '{e['Tabla']}' inexistente")
+        if e["Accion"] == "Pelea":
+            if len({b.get("Bando") for b in e["Bandos"]}) < 2: err(f"{w}: una pelea necesita dos bandos distintos")
+            for b in e["Bandos"]:
+                if b.get("Bando") not in D["Bandos"] or not b["Bando"].isalpha(): err(f"{w}: Bando '{b.get('Bando')}' no esta en DatosGame.Bandos (solo letras: va en el Id)")
+                for t in (D["Encuentros"].get(b.get("Encuentro")) or {"Tipos": [{}]})["Tipos"]:
+                    if (EN.get(t.get("Tipo")) or {"Combate": {}})["Combate"].get("Tipo") != "arma": err(f"{w}: {b.get('Encuentro')}: en una pelea solo valen enemigos con arma ({t.get('Tipo')})")
 for k, m in D.get("Misiones", {}).items():
     if k not in ofrecidas: avisos.append(f"Misiones.{k}: ningun vendedor la ofrece")
     if not m.get("Objetivos"): err(f"Misiones.{k}: sin Objetivos")
+    for r in m.get("Desbloquea") or []:
+        if r not in D["Mapas"]: err(f"Misiones.{k}: Desbloquea '{r}' no esta en Mapas")
     for r in m.get("Requiere") or []:
-        if not reqok(r): err(f"Misiones.{k}: Requiere '{r}' no es una mejora (las misiones son independientes)")
-    for i, o in enumerate(m.get("Objetivos") or []):
+        if not reqok(r): err(f"Misiones.{k}: Requiere '{r}' no es una mejora, Modulo:Nivel ni otra mision")
+    OB = m.get("Objetivos") or []
+    for r in (m.get("Recompensa") or {}).get("Mapas") or []:
+        if r not in D["Mapas"]: err(f"Misiones.{k}: Recompensa.Mapas '{r}' no esta en Mapas")
+    for i, o in enumerate(OB):
         t, w = o.get("Tipo"), f"Misiones.{k}.Objetivos[{i}]"
-        if t not in OBJ: err(f"{w}: Tipo '{t}' desconocido {sorted(OBJ)}"); continue
+        if t not in TIP: err(f"{w}: Tipo '{t}' desconocido {sorted(TIP)} (nuevo = Config.Misiones.Tipos + alguien que llame a lsMisiones.evento)"); continue
         if not (o.get("Cantidad") or 0) >= 1: err(f"{w}: Cantidad debe ser >= 1")
-        if t in ("Explorar", "Interactuar") and o.get("Cantidad") != 1: err(f"{w}: {t} es de una sola vez (Cantidad 1)")
-        if t != "Recoger" and o.get("Mapa") and o["Mapa"] not in D["Mapas"]: err(f"{w}: Mapa '{o['Mapa']}' inexistente")
-        if t == "Matar" and o.get("Enemigo") not in EN: err(f"{w}: Enemigo '{o.get('Enemigo')}' inexistente")
-        if t == "Recoger" and o.get("ItemId") not in I: err(f"{w}: ItemId '{o.get('ItemId')}' inexistente")
+        if t in ("Explorar", "Interactuar", "Hablar") and o.get("Cantidad") != 1: err(f"{w}: {t} es de una sola vez (Cantidad 1)")
+        for c, v in o.items():
+            if c in ("Tipo", "Cantidad", "Nombre", "Texto"): continue
+            if c not in TIP[t]: err(f"{w}: '{c}' no es un filtro de {t} {TIP[t]}")
+            for x in lst(v):
+                if c in DE and x not in DE[c]: err(f"{w}: {c} '{x}' inexistente")
+        if t == "Recoger" and not o.get("ItemId"): err(f"{w}: falta ItemId")
+        if t == "Hablar" and not o.get("Npc"): err(f"{w}: falta Npc")
+        if t == "Hablar" and o.get("Mapa") and not any(e.get("Accion") == "Npc" and e.get("Npc") == o["Npc"] and e.get("Mapa") == o["Mapa"] for e in m.get("Eventos") or []): err(f"{w}: nadie pone a {o['Npc']} en {o['Mapa']} (falta un evento Npc)")
         if t in ("Explorar", "Interactuar") and o.get("Mapa") not in D["Mapas"]: err(f"{w}: necesita Mapa")
         elif t == "Explorar" and o.get("Zona") not in inst(o["Mapa"], "ZonaTrigger", "IDZona"): err(f"{w}: la zona {o.get('Zona')} no existe en {o['Mapa']}")
         elif t == "Interactuar" and o.get("Id") not in inst(o["Mapa"], "Contenedor", "Id"): err(f"{w}: la caja '{o.get('Id')}' no existe en {o['Mapa']}")
+    acciones(m.get("Eventos"), f"Misiones.{k}.Eventos", OB)
     for it in (m.get("Recompensa") or {}).get("Items") or []:
         if it.get("ItemId") not in I: err(f"Misiones.{k}: recompensa '{it.get('ItemId')}' inexistente")
-for k, s in D.get("Sonidos", {}).items():
-    if s.get("Recurso") not in recursos: err(f"Sonidos.{k}: Recurso '{s.get('Recurso')}' no es un recurso del proyecto")
+# Eventos del mapa (fase 160)
+for k, e in D["Eventos"].items():
+    if not e.get("Texto") or not e.get("Acciones"): err(f"Eventos.{k}: sin Texto o sin Acciones")
+    if not 0 <= e["Desde"]["Min"] <= e["Desde"]["Max"]: err(f"Eventos.{k}: Desde necesita 0 <= Min <= Max")
+    acciones(e.get("Acciones"), f"Eventos.{k}.Acciones", [])
+    if not any(q.get("Evento") == k for m in D["Mapas"].values() for q in (m.get("Eventos") or {}).get("Lista") or []): avisos.append(f"Eventos.{k}: ningun mapa lo tiene en su lista")
+for k, m in D["Mapas"].items():
+    v = m.get("Eventos")
+    if not v: continue
+    if not 0 <= v["Min"] <= v["Max"]: err(f"Mapas.{k}.Eventos: necesita 0 <= Min <= Max")
+    for q in v["Lista"]:
+        if q.get("Evento") not in D["Eventos"] or not (q.get("Peso") or 0) > 0: err(f"Mapas.{k}.Eventos: '{q.get('Evento')}' inexistente o sin Peso")
+# Armas y accesorios (fase 141): cualquier stat de Config.ArmaBase o del arma se puede tocar por datos
+_AB = D["Config"].get("ArmaBase") or {}; _AAR = {a["name"] for a in next(o for o in p["objects"] if o["name"] == "Arma")["animations"]}
+_NUM = {c for a in A.values() for c, v in a.items() if isinstance(v, (int, float))} | set(_AB); _TXT = {"TipoDisparo": {"Auto", "Semiautomatico"}, "TipoProyectil": set(D["Proyectiles"])}
+for k, a in A.items():
+    if (a.get("Dibujo") or k) not in _AAR: err(f"Armas.{k}: Dibujo '{a.get('Dibujo') or k}' no es animacion del objeto Arma")
+    for c, v in _TXT.items():
+        if a.get(c) not in v: err(f"Armas.{k}: {c} '{a.get(c)}' desconocido {sorted(v)}")
+    for r in a.get("Ranuras") or []:
+        if r not in RAN: err(f"Armas.{k}: Ranura '{r}' no esta en DatosGame.Ranuras")
+for k, d in I.items():
+    if d.get("Tipo") != "accesorio": continue
+    for q in ("Mult", "Suma"):
+        for c in d.get(q) or {}:
+            if c not in _NUM | {"VelocidadProyectil", "EscalaProyectil"}: err(f"Items.{k}: {q}.{c} no es un numero de las armas (Config.ArmaBase)")
+    for c, v in (d.get("Pon") or {}).items():
+        if c in _TXT and v not in _TXT[c]: err(f"Items.{k}: Pon.{c} '{v}' desconocido {sorted(_TXT[c])}")
+        elif c not in _TXT and c not in _NUM: err(f"Items.{k}: Pon.{c} no es un campo de las armas")
+_cal = [d.get("Calibre") for d in I.values() if d.get("Tipo") == "municion"]
+for c in set(_cal):
+    if _cal.count(c) > 1: err(f"Items: {_cal.count(c)} municiones de calibre {c} (una por calibre: el cargador no recuerda cual era)")
+_kc = D["Config"]["KitBasico"].get("Condiciones") or {}
+if _kc.get("Renueva") not in ("", None, "Expediciones", "Extracciones", "Muertes", "Abandonos"): err(f"Config.KitBasico.Condiciones.Renueva: '{_kc.get('Renueva')}' no es un contador de Perfil.Estadisticas")
 for k, h in J["Equipo"].items():
     if h.get("Acepta") not in TIPOS: err(f"Jugador.Equipo.{k}: Acepta '{h.get('Acepta')}' desconocido")
     if h.get("Parte") and h["Parte"] not in J["Partes"]: err(f"Jugador.Equipo.{k}: Parte '{h['Parte']}' no esta en Partes")
@@ -255,7 +615,7 @@ def capa(base, ov, ruta):  # una traduccion solo puede tapar textos que existen 
 for cod, tr in (IDI.get("Traducciones") or {}).items():
     if cod not in (IDI.get("Lista") or {}): err(f"Idiomas.Traducciones.{cod}: no esta en Lista")
     capa(D, tr, f"Idiomas.Traducciones.{cod}")
-EFMOD = {"AlijoFilas", "Descuento", "ExtraccionRapida", "AlmacenCupo", "Stat"}
+EFMOD = {"Desarme", "AlijoFilas", "Descuento", "ExtraccionRapida", "AlmacenCupo", "Stat", "Integridad", "CajaFuerte"}
 SUST = {}
 for k, m in MODS.items():
     if not m.get("Nombre") or not m.get("Niveles"): err(f"Modulos.{k}: faltan Nombre o Niveles")
@@ -279,6 +639,8 @@ for k, m in MODS.items():
                 for a, o in val.items():
                     if a not in BASE: err(f"{w}: Stat.{a} no esta en Config.Jugador.Base")
                     if not set(o) <= {"Suma", "Mult"}: err(f"{w}: Stat.{a} solo admite Suma y Mult")
+for k, r_ in D["Rarezas"].items(): # calidades (fase 158): todo lo que se pinta de un objeto sale de aqui
+    if not r_.get("Nombre") or len(str(r_.get("Color", "")).split(";")) != 3 or set(r_.get("Rayo") or {}) != {"Alto", "Ancho", "Luz"}: err(f"Rarezas.{k}: necesita Nombre, Color r;g;b y Rayo {{Alto, Ancho, Luz}}")
 SQ = D.get("Config", {}).get("Saqueo", {}) # fase 70: busqueda objeto a objeto
 for g_ in ("Recogida", "Revelar"):
     c_ = SQ.get(g_) or {}
@@ -314,30 +676,90 @@ for k in TL:
     if k not in usadas: avisos.append(f"TablasLoot.{k}: ninguna fuente la usa")
 for k, d in I.items():
     fuentes = any(e.get("ItemId") == k for t in TL.values() for e in t.get("Entradas", [])) or any(e.get("ItemId") == k for v in D.get("Vendedores", {}).values() for e in v.get("Vende") or []) or any(r.get('Resultado') == k for r in D.get('Recetas', {}).values()) or k in kb.values()
-    if not fuentes and not (d.get("Tipo") == "mejora" and MODS): avisos.append(f"Items.{k}: no sale en loot ni tiendas (no se puede conseguir)")
-# Instalaciones visibles de los modulos (fase 80)
-_inst = next((o for o in p["objects"] if o["name"] == "Instalacion"), None)
-_anims = {a["name"] for a in (_inst or {}).get("animations", [])}
-_ids = {}
-for mk, m in (D.get("Modulos") or {}).items():
-    for n, nv in enumerate(m.get("Niveles") or [], 1):
-        for x in nv.get("Instalaciones") or []:
-            if not _inst: err(f"Modulos.{mk}: hay Instalaciones pero no existe el objeto Instalacion")
-            if x.get("Id") in _ids: err(f"Modulos.{mk}.{n}: instalacion '{x.get('Id')}' repetida")
-            _ids[x.get("Id")] = (mk, n)
-            if x.get("Animacion", "Generica") not in _anims: err(f"Modulos.{mk}.{n}.{x.get('Id')}: animacion '{x.get('Animacion')}' no existe en Instalacion")
-            if not all(isinstance(x.get(c), (int, float)) for c in ("X", "Y")): err(f"Modulos.{mk}.{n}.{x.get('Id')}: X/Y deben ser numeros")
-for mk, m in (D.get("Modulos") or {}).items():
-    for n, nv in enumerate(m.get("Niveles") or [], 1):
-        for x in nv.get("Instalaciones") or []:
-            for sd in x.get("Sustituye") or []:
-                if sd not in _ids: err(f"Modulos.{mk}.{n}.{x['Id']}: Sustituye '{sd}' inexistente")
+    if not fuentes and not any(e.get("ItemId") == k for m in D.get("Misiones", {}).values() for e in (m.get("Eventos") or []) + ((m.get("Recompensa") or {}).get("Items") or [])) and not (d.get("Tipo") == "mejora" and MODS): avisos.append(f"Items.{k}: no sale en loot ni tiendas (no se puede conseguir)")
+# Equipo con efecto propio (fase 163, ADR-097): atributos, sensores, rescate, abrir sin llave y conjuntos de enemigos
+_BA = D["Config"]["Jugador"]["Base"]; _SE = D["Config"]["Sensores"]
+for k, t in _SE["Tipos"].items():
+    if t["Forma"] not in ("circulo", "cuadro", "rombo"): err(f"Config.Sensores.Tipos.{k}.Forma: circulo, cuadro o rombo")
+    for o in t["Objetos"]:
+        if o != "*Enemigos" and not any(x["name"] == o for x in p["objects"]): err(f"Config.Sensores.Tipos.{k}: no existe el objeto {o}")
+    for i in t["Items"]:
+        if i not in TIPOS: err(f"Config.Sensores.Tipos.{k}.Items: tipo '{i}' desconocido")
+for k, d in D["Items"].items():
+    for a, o in ((d.get("Mod") or {}).get("Stat") or {}).items():
+        if a not in _BA or not set(o) or set(o) - {"Suma", "Mult"}: err(f"Items.{k}.Mod.Stat.{a}: un atributo de Config.Jugador.Base con Suma y/o Mult")
+    q = [c for c in ("Sensor", "Rescate", "AbreLlaves") if c in d]
+    if q and d["Tipo"] not in ("pieza", "complemento", "mochila"): err(f"Items.{k}: {q} solo vale en algo que se lleva puesto")
+    if "Sensor" in d:
+        z = d["Sensor"]
+        if not (z.get("Cada", 0) > 0 and 0 < z.get("Muestra", 0) <= z["Cada"]): err(f"Items.{k}.Sensor: Cada > 0 y Muestra entre 0 y Cada")
+        for b in z["Busca"]:
+            if b not in _SE["Tipos"]: err(f"Items.{k}.Sensor.Busca: '{b}' no esta en Config.Sensores.Tipos")
+    if "Rescate" in d and not (d.get("DurabilidadMax", 0) > 0 and 0 < d["Rescate"]["Umbral"] < 1): err(f"Items.{k}.Rescate: necesita DurabilidadMax (al usarse queda a 0) y Umbral entre 0 y 1")
+    for i in (d.get("AbreLlaves") or {}).get("Coste", {}):
+        if i not in D["Items"]: err(f"Items.{k}.AbreLlaves.Coste: no existe {i}")
+for k, c in D["Conjuntos"].items():
+    for h, i in c.items():
+        d = D["Items"].get(i)
+        if not d: err(f"Conjuntos.{k}.{h}: no existe {i}")
+        elif d["Tipo"] == "pieza" and d.get("Parte") != h: err(f"Conjuntos.{k}.{h}: {i} va en {d.get('Parte')}")
+for k, e in D["Enemigos"].items():
+    for q in e.get("Conjuntos") or []:
+        if q["Conjunto"] and q["Conjunto"] not in D["Conjuntos"]: err(f"Enemigos.{k}.Conjuntos: no existe {q['Conjunto']}")
+
+# Maquinas de los modulos (fase 154): cada modulo tiene la suya colocada en el Santuario, un dibujo por nivel (en la maquina y en la ficha) y texto para sus atributos
+_an = {o["name"]: {a["name"] for a in o.get("animations", [])} for o in p["objects"]}
+_pu = [next((v["value"] for v in i["initialVariables"] if v["name"] == "Modulo"), "") for i in next(l for l in p["layouts"] if l["name"] == "Santuario")["instances"] if i["name"] == "Instalacion"]
+if "Base" not in _an["Instalacion"]: err("Instalacion: falta la animacion Base (modulo sin construir)")
+for x in _pu:
+    if x not in MODS: err(f"Santuario: maquina (Instalacion) con Modulo '{x}' que no existe")
+for mk, m in MODS.items():
+    if _pu.count(mk) != 1: err(f"Modulos.{mk}: {_pu.count(mk)} maquinas en el Santuario; coloca una Instalacion con Modulo = {mk}")
+    for n in range(1, len(m.get("Niveles") or []) + 1):
+        for o_, a_ in (("Instalacion", f"{mk}{n}"), ("UI_Inv_Icono", f"Maquina_{mk}{n}")):
+            if a_ not in _an[o_]: err(f"Modulos.{mk}: falta la animacion {a_} en {o_} (Herramientas/arte_mundo.py)")
+    for k in m.get("Notas") or {}:
+        if k not in {f"N{n + 1}" for n in range(len(m["Niveles"]))}: err(f"Modulos.{mk}.Notas.{k}: no es un nivel")
+for a_ in BASE:
+    if a_ not in D["Textos"]["Modulos"]["Atributos"]: err(f"Textos.Modulos.Atributos.{a_}: falta")
+CF = D["Config"]["CajaFuerte"]
+if sum((nv.get("Efectos") or {}).get("CajaFuerte", 0) for m in MODS.values() for nv in m["Niveles"]) > len(CF["Tamanos"]): err("Config.CajaFuerte.Tamanos: faltan tamanos para los niveles que la dan")
+for t_ in CF["NoAcepta"]:
+    if t_ not in {d.get("Tipo") for d in I.values()}: err(f"Config.CajaFuerte.NoAcepta: ningun objeto es de tipo '{t_}'")
+
+# Desarmar (fase 159): cada calidad da material que existe; el modulo nunca devuelve mas de lo que vale el objeto (fabricar y desarmar no da dinero)
+DS = D["Config"]["Desarme"]
+for r_ in D["Rarezas"]:
+    l_ = DS["Materiales"].get(r_) or []
+    if not l_ or abs(sum(q["Parte"] for q in l_) - 1) > 1e-6: err(f"Config.Desarme.Materiales.{r_}: falta o sus Partes no suman 1")
+    for q in l_:
+        if I.get(q["ItemId"], {}).get("Tipo") != "material" or not I[q["ItemId"]]["Valor"] > 0: err(f"Config.Desarme.Materiales.{r_}: '{q['ItemId']}' no es un material con Valor")
+if sum((nv.get("Efectos") or {}).get("Desarme", 0) for m in MODS.values() for nv in m["Niveles"]) > 1 + 1e-9: err("Modulos: el efecto Desarme suma mas de 1 (se ganaria dinero fabricando y desarmando)")
+for t_ in DS["Tipos"]:
+    if t_ not in TIPOS: err(f"Config.Desarme.Tipos: '{t_}' desconocido")
+for mk, m in MODS.items():
+    if m.get("Panel") and m["Panel"] not in D["Config"]["UI"]["Paneles"]: err(f"Modulos.{mk}.Panel: '{m['Panel']}' no esta en Config.UI.Paneles")
+
+# Final de partida (fase 155): cada resultado con color, bloques, textos e historia
+RZ, TZ = D["Config"]["Resumen"], D["Textos"]["Resumen"]
+_cl = {"salida", "mapa", "tiempo", "causa", "mejor", "mejorValor", "moneda", "n", "v", "nCaja", "vCaja", "fragmentos", "bajas", "jefes", "misiones", "listas", "record"}
+for t_ in ("Extraido", "Muerto", "Abandonado"):
+    if t_ not in RZ["Colores"] or t_ not in TZ or t_ not in TZ["Total"] or t_ not in TZ["Mejor"]: err(f"Final de partida {t_}: falta su color o alguno de sus textos")
+    for b_ in RZ["Bloques"].get(t_) or [None]:
+        if b_ not in ("botin", "caja", "equipo") or b_ not in TZ["Bloques"][t_]: err(f"Config.Resumen.Bloques.{t_}: '{b_}' no existe o no tiene texto")
+    for fr in TZ["Historia"].get(t_) or []:
+        for o_ in fr:
+            for k in re.findall(r"\{(\w+)\}", o_):
+                if k not in _cl: err(f"Textos.Resumen.Historia.{t_}: clave {{{k}}} desconocida ({sorted(_cl)})")
+for k in RZ["Datos"]:
+    if k not in TZ["Datos"]: err(f"Textos.Resumen.Datos.{k}: falta")
+for k, v in RZ["Sonido"].items(): suena(f"Config.Resumen.Sonido.{k}", v)
 
 # Maquina de estados de animacion (fase 81)
 _ANI = D.get("Animaciones") or {}
 _OB = {o["name"]: {a["name"] for a in o.get("animations", [])} for o in p["objects"]}
 for _n, _a in _ANI.items():
-    _obs = list(D.get("Enemigos", {}).keys()) if _n == "Enemigo" else [_n]
+    _obs = [k for k, e in EN.items() if ((e.get("Config") or {}).get("Animaciones") or "Enemigo") == _n and (k == _n or k not in _ANI)] or [_n]  # un objeto, o un juego comun a varios enemigos (Config.Animaciones)
     _st = _a.get("Estados") or {}
     for _e, _d in _st.items():
         if _d.get("Alt") and _d["Alt"] not in _st: err(f"Animaciones.{_n}.{_e}: Alt '{_d['Alt']}' no es un estado")
@@ -378,6 +800,51 @@ for _v, _d in (D.get("Vendedores") or {}).items():
         if _c not in _cats: err(f"Vendedores.{_v}.Categorias: '{_c}' no es una categoria de Config.Comercio")
     for _o in _d.get("Vende") or []:
         if _tipoCat.get((D["Items"].get(_o["ItemId"]) or {}).get("Tipo")) is None: avisos.append(f"Vendedores.{_v}: {_o['ItemId']} cae en la categoria '{_KC.get('Otros')}' (anade su Tipo a Config.Comercio.Categorias)")
+# Menus y opciones (fase 119, ADR-054): destinos, textos es/en, acciones y condiciones que existen en lsMenu, variables de ConfigGame
+_TEN = (((D.get("Idiomas") or {}).get("Traducciones") or {}).get("en") or {}).get("Textos") or {}
+_ME = py(next(v for v in p["variables"] if v["name"] == "Menus")); _CG = py(next(v for v in p["variables"] if v["name"] == "ConfigGame"))
+_js = next("\n".join(e["inlineCode"]) for x in p["externalEvents"] if x["name"] == "Sis_Menu_Comun" for g_ in x["events"] for e in g_.get("events", []) if e.get("inlineCode"))
+_jo = next("\n".join(e["inlineCode"]) for x in p["externalEvents"] if x["name"] == "Sis_Config_AudioVideo" for g_ in x["events"] for q in g_.get("events", []) for e in q.get("events", []) if e.get("inlineCode"))
+def _txt(rama, k, q):
+    if not (D["Textos"].get(rama) or {}).get(k): err(f"{q}: falta Textos.{rama}.{k}")
+_escenas = {l["name"] for l in p["layouts"]}
+for _c, _m in _ME["Data"].items():
+    if _m["Inicio"] not in _m["Menus"]: err(f"Menus.Data.{_c}.Inicio: '{_m['Inicio']}' no existe")
+    if _m.get("Titulo"): _txt("Menu", _m["Titulo"], f"Menus.Data.{_c}")
+    for _k, _d in _m["Menus"].items():
+        q = f"Menus.Data.{_c}.{_k}"
+        if _d.get("Titulo"): _txt("Menu", _d["Titulo"], q)
+        if _d.get("Volver") and _d["Volver"] not in _m["Menus"]: err(f"{q}: Volver '{_d['Volver']}' no existe")
+        if _d.get("Panel", "") not in ("", "partidas", "opciones", "texto"): err(f"{q}: Panel '{_d['Panel']}' no existe")
+        if not _d.get("Panel") and not _d.get("Botones"): err(f"{q}: sin Botones ni Panel")
+        for _b in _d.get("Botones") or []:
+            _txt("Botones", _b["Texto"], q)
+            if _b.get("Confirma"): _txt("Menu", _b["Confirma"], q)
+            if bool(_b.get("Menu")) == bool(_b.get("Accion")): err(f"{q}.{_b['Texto']}: necesita Menu o Accion (uno de los dos)")
+            if _b.get("Menu") and _b["Menu"] not in _m["Menus"]: err(f"{q}.{_b['Texto']}: el menu '{_b['Menu']}' no existe")
+            if _b.get("Accion") and f"    {_b['Accion']}: function" not in _js: err(f"{q}.{_b['Texto']}: la accion '{_b['Accion']}' no esta en ACCIONES de lsMenu")
+            if _b.get("Si") and f"{_b['Si']}: function" not in _js: err(f"{q}.{_b['Texto']}: la condicion '{_b['Si']}' no esta en COND de lsMenu")
+            if _b.get("Accion") == "Viajar" and _b.get("Destino") not in _escenas | {"@Base", "Salir"}: err(f"{q}.{_b['Texto']}: la escena '{_b.get('Destino')}' no existe")
+_OP = D["Config"]["Opciones"]
+for _c in _OP["Categorias"]: _txt("Opciones", "Cat" + _c, "Config.Opciones.Categorias")
+for _k, _d in _OP["Lista"].items():
+    q = f"Config.Opciones.{_k}"; _txt("Opciones", _k, q); _v = _CG
+    for _x in _d["Var"].split("."): _v = _v.get(_x) if isinstance(_v, dict) else None
+    if _v is None: err(f"{q}: ConfigGame.{_d['Var']} no existe")
+    if _d["Cat"] not in _OP["Categorias"]: err(f"{q}: Cat '{_d['Cat']}' no esta en Categorias")
+    if _d["Tipo"] not in ("barra", "interruptor", "idioma", "tecla", "lista"): err(f"{q}: Tipo '{_d['Tipo']}' no existe")
+    if _d["Tipo"] == "barra" and not (_d["Min"] < _d["Max"] and _d["Paso"] > 0): err(f"{q}: Min, Max y Paso no valen")
+    if _d.get("Aplica") and f"      {_d['Aplica']}: function" not in _jo: err(f"{q}: Aplica '{_d['Aplica']}' no esta en APLICA de lsOpciones")
+    for _x in _d.get("Valores", []): _x in D["Textos"]["Listas"].get(_k, {}) or err(f"{q}: falta Textos.Listas.{_k}.{_x}")
+    if _d.get("Etiqueta") and _d["Etiqueta"] not in _CG["Input"]: err(f"{q}: ConfigGame.Input.{_d['Etiqueta']} no existe")
+_tk = [(_CG["Input"][k.split(".")[1]], k) for k in (d["Var"] for d in _OP["Lista"].values() if d["Tipo"] == "tecla")]
+for _x, _k in _tk:
+    if sum(1 for a in _tk if a[0] == _x) > 1: err(f"Config.Opciones: la tecla '{_x}' esta en dos acciones ({_k})")
+for _x in _OP["Lista"]["PunteroColor"]["Valores"]:
+    if _x not in D["Config"]["Puntero"]["Colores"]: err(f"Config.Puntero.Colores.{_x}: falta (Opciones PunteroColor)")
+for _r in ("Menu", "Opciones", "OpcionesAyuda", "Botones"):
+    for _k in _TEN.get(_r) or {}:
+        if _k not in D["Textos"].get(_r, {}): err(f"Traducciones.en.Textos.{_r}.{_k}: no existe en la base")
 print("\n".join("AVISO " + a for a in avisos))
 print("\n".join(errores) if errores else "SIN ERRORES (%d avisos)" % len(avisos))
 sys.exit(1 if errores else 0)

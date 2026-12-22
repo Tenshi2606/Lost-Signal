@@ -142,7 +142,7 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 
 ## ADR-020 — Arranque y convención de librerías `ls*`
 - **Contexto:** cada librería se crea de forma perezosa dentro de un bloque que corre por fotograma; el orden de enlaces es una dependencia implícita; `lsRobot` usa `v` y el resto `version`.
-- **Propuesta:** unificar a `version`; documentar el orden obligatorio (Docs/11 §3) y añadir a `sim.js` una comprobación de que cada librería existe antes de su primer uso. No mover el código a otro sitio hasta que haga falta.
+- **Propuesta:** unificar a `version`; documentar el orden obligatorio (Docs/historico/11 §3) y añadir a `sim.js` una comprobación de que cada librería existe antes de su primer uso. No mover el código a otro sitio hasta que haga falta.
 - **Riesgo:** bajo si es solo convención y test; medio si se centraliza el arranque.
 - **Estado:** aceptada y hecha (14-dic-2026, fase 31): `lsRobot` pasa a `version: 3`; contratos y orden en `Docs/13_LIBRERIAS.md`; `val/librerias.py` comprueba orden, guardas y convención.
 
@@ -160,7 +160,7 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 ## ADR-023 — Alcance de misiones, progresión permanente y fabricación para la alfa
 - **Contexto:** los tres sistemas no existen (MISSING). Son decisiones de diseño, no técnicas.
 - **Recomendación:** definir primero el mínimo para la alfa y diseñarlo como datos (`DatosGame.Misiones`, `Recetas`, `Perfil.Progreso`) con una librería por dominio. El usuario debe decidir qué entra en la alfa (ver `08`, Etapa 4).
-- **Estado:** aceptada en principio (14-dic-2026): alcance mínimo funcional para misiones, progresión y fabricación. El alcance concreto de la alfa se fija en `Docs/14_ALCANCE_ALFA.md` (aprobado el 14-dic-2026 con ajustes).
+- **Estado:** aceptada en principio (14-dic-2026): alcance mínimo funcional para misiones, progresión y fabricación. El alcance concreto de la alfa se fija en `Docs/historico/14_ALCANCE_ALFA.md` (aprobado el 14-dic-2026 con ajustes).
 
 ## ADR-024 — Corrección de la persistencia de enemigos y de las pruebas sin motor (aceptado, 14-dic-2026)
 - **Contexto:** enemigos muertos reaparecían al volver de otro mapa (causa: borrado mientras se recorre la lista viva de `getObjects`, ver `10`, fase 26). El simulador lo ocultaba porque devolvía una copia filtrada.
@@ -193,7 +193,7 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - **Necesitan tu aprobación:** ADR-018 (política JS), ADR-019 (versión de guardado: ya se aplica de hecho, pide formalizar), ADR-021 (mapas: generador vs editor), ADR-022 (partir Sis_Inventario: aplazada, recomiendo no hacerlo), ADR-023 (alcance de misiones/progresión/fabricación: decisión de diseño).
 
 ### ADR-028 — Daño a enemigos centralizado y proyectiles por datos (aceptada, 15-dic-2026, pedida por el usuario)
-- **Decisión:** toda fuente de daño a un enemigo suma a `Enemys.Dano.Pendiente` y pone `Dano.Tipo`; el grupo `Sis_Combate_AplicarDano` (inicio de `Sis_Combate_Enemigos`, antes de la muerte) lo aplica una vez por fotograma (vida, número, color, flash, sangre). JS: `lsEnemigos.danar(obj, n, tipo)`. Igual que el jugador (`Player.Dano.Pendiente` → supervivencia.js).
+- **Decisión:** toda fuente de daño a un enemigo suma a `Enemys.Dano.Pendiente` y pone `Dano.Tipo`; el grupo `Sis_Enemigos_DanoRecibido` (inicio de `Sis_Combate_Enemigos`, antes de la muerte) lo aplica una vez por fotograma (vida, número, color, flash, sangre). JS: `lsEnemigos.danar(obj, n, tipo)`. Igual que el jugador (`Player.Dano.Pendiente` → supervivencia.js).
 - **Proyectiles:** `DatosGame.Proyectiles.<Id>` {Objeto, Animacion, Velocidad ≤ 1000, Escala, Efecto}; `lsInv.statsArma` los copia a `Stats` (los accesorios pueden modificarlos).
 - **Coste:** el daño de la bala se aplica al principio del fotograma siguiente (1 fotograma). Velocidad máxima 1000 (StartingSpeed del comportamiento; subirla exige cambiar el comportamiento en el editor).
 
@@ -203,8 +203,8 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 - **Persistencia:** `ConfigGame.Idioma` (índice en `Orden`) en ConfigGlobal `Idioma/Indice`, como el resto de opciones (no va en la partida).
 - **Coste:** cambiar de idioma solo desde el menú principal (los textos puestos al empezar una escena se refrescan al cambiar de escena). Sin iconos de bandera (Astraflare los tiene): un botón que cicla.
 
-## Rediseño del Santuario (propuestas del 19-dic-2026, plan en `Docs/16`; estado: **propuesta** hasta que el usuario las apruebe)
-Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se implementa en su bloque (`Docs/08`, S1–S7), un PR por bloque.
+## Rediseño del Santuario (propuestas del 19-dic-2026, plan en `Docs/historico/16`; estado: **propuesta** hasta que el usuario las apruebe)
+Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). Cada ADR se implementa en su bloque (`Docs/08`, S1–S7), un PR por bloque.
 
 ### ADR-030 — `lsStats`: cálculo central de atributos del jugador (hecho en S1, fase 46; pendiente de aprobación formal)
 - **Decisión:** `valor(a) = clamp((Base[a] + ΣSuma[a]) × ΠMult[a], Min[a], Max[a])`. Base en `DatosGame.Config.Jugador.Base`. Proveedores = funciones puras `(game, raiz) → {Suma, Mult}`: `lsRobot.stats` (equipo), `lsModulos.stats` (Santuario, S4) y temporales (S2). Los proveedores no llaman a `lsStats`; solo lo llaman los consumidores (Sis_Jugador escribe espejos en `Player.*`, HUD, panel de estadísticas). S1 recalcula una vez por fotograma (lo mismo que ya hacía `salud.js` con la velocidad); la marca "sucio" se añade solo si el profiler lo pide. `clamp` con `Limites` no se usa todavía (`lsRobot` ya acota la velocidad de módulos a 0,5–1,5); se añade con el primer atributo que lo necesite.
@@ -258,4 +258,331 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 ## ADR-037 — Panel de saqueo sin pausa y búsqueda por objeto (aceptado, 19-dic-2026; implementado en la fase 70, pendiente de probar en GDevelop)
 - **Contexto:** abrir una caja o un cuerpo abre el inventario, que pausa el juego (escala de tiempo 0). Con pausa, revelar objetos uno a uno sería esperar sin riesgo.
 - **Decisión (del usuario):** en expedición el panel de saqueo no pausa el mundo. Se revela un objeto a la vez en orden de cuadrícula (`Busqueda` por objeto, progreso propio); al acabar uno empieza el siguiente; cerrar el panel para la búsqueda sin perder progreso; un desconocido no se recoge ni muestra su identidad. Se quita la cuenta atrás por caja (lupa). Tab y el Santuario siguen con pausa. Búsqueda ≠ recogida del suelo (comparten fórmula de tiempo, no estado).
-- **Consecuencias:** Sis_Inventario distingue panel de saqueo (sin pausa, cierra al moverte/rodar/recibir daño/alejarte) de inventario con pausa; Sis_Contenedores abre directamente; `Contenedores.<Tipo>.Busqueda` queda sin efecto. Detalle y política en `Docs/17` §A.
+- **Consecuencias:** Sis_Inventario distingue panel de saqueo (sin pausa, cierra al moverte/rodar/recibir daño/alejarte) de inventario con pausa; Sis_Contenedores abre directamente; `Contenedores.<Tipo>.Busqueda` queda sin efecto. Detalle y política en `Docs/historico/17` §A.
+
+## ADR-038 — IA de enemigos centralizada en `lsIA` (aceptada, 22-dic-2026; P5)
+- **Contexto:** ya hay una IA común en JS (ia_enemigos) para todos los enemigos, por datos. Faltan comportamientos (alerta, investigar ruidos, búsqueda, patrulla por puntos, torretas), reparto del trabajo por fotograma y un arreglo de navegación. Causas leídas en el código de GDevelop 5.6.289: `Contenedor` está en `Solidos` pero no es obstáculo de pathfinding (pelea con `SeparateFromObjects`); el suavizado recorta esquinas sin mirar obstáculos; tras un fallo de ruta se sigue la ruta vieja; el A\* se rinde tras 50 × distancia recta en celdas (el aviso `No path was found…`). Detalle en `Docs/20`.
+- **Opciones:** (a) partir ia_enemigos en la librería `lsIA` (`defs/percibir/decidir/navegar/ruido`, tabla de comportamientos y de perfiles) con los mismos estados y variables; (b) reescribir la IA por eventos; (c) extensión de navmesh. 
+- **Decisión propuesta:** (a). Pathfinding nativo de rejilla (16 px, una sola configuración) tras corregir obstáculos y separación (F1). La IA decide el ataque (`IA.Ataca`); daño, hitbox y proyectiles no cambian (ADR-028). Estado de la IA sin guardar, como hoy. Fases F0–F5 de `Docs/20` §6, una por PR; F2 es refactor puro.
+- **Decidido por el usuario (22-dic):** separación solo contra `Colisiones` y cajas como obstáculos; `PuntoPatrulla` como objeto marcador; escena `Prueba_IA` dentro del proyecto; todas las fases de una vez.
+- **Estado:** aceptada e implementada (fases 97-98, `Docs/20` §0). Sin probar en GDevelop.
+
+## ADR-039 — Navegación por tamaño real en `lsNav` (aceptada en lo aditivo, 22-dic-2026)
+- **Contexto:** el Pathfinding prueba la caja del fotograma, no el cuerpo: tras la fase 97 varios enemigos no pasaban por huecos de un tile (causas en `Docs/21` §2).
+- **Decisión:** `lsNav` (obstáculos, rutas, movimiento, separación) aparte de `lsIA` v2 (percepción y comportamiento). La huella se calcula sola de la máscara × escala y se aplica a cada instancia: rejilla con `setGridOffset` y los 4 márgenes exactos con la función interna `_searchContext.setObjectSize` (**elegido por el usuario**, 22-dic); si no existe, vuelve solo a `setExtraBorder`. Sin configuración global ni por enemigo.
+- **Coste asumido:** al actualizar GDevelop, mirar la consola con `Debug.IA` (desde la fase 106 ya no hay `Prueba_IA`) (`Docs/21` §3).
+- **Descartado:** encoger obstáculos, quitar colisiones, A\* propio.
+- **Estado:** implementada (fases 99-101). El usuario confirmó en GDevelop que los enemigos pasan por huecos pequeños (22-dic).
+
+## ADR-040 — Armas y equipo con un dueño cualquiera: `lsArmas` y `lsRobot` (aceptada, 22-dic-2026)
+- **Contexto:** sostener y disparar un arma eran eventos atados a `Player`; un enemigo con arma habría obligado a copiarlos. El usuario pidió una base común, sin duplicar.
+- **Decisión:** `lsArmas` (Sis_Armas) sostiene, apunta, balancea, da retroceso y dispara para cualquier objeto. El jugador solo le pasa su ratón y su cargador; `Sis_Enemigos_AtaqueArma` le pasa el objetivo de `lsIA` y el arma de `Enemigos.<X>.Equipo`. Mismos datos (`Armas`, `Proyectiles`, `Feedback`) y mismo objeto `Bala` (`Bala.Enemigo` = nombre de quien dispara, "" = jugador). `lsRobot` v8 calcula piezas, armadura y barra de cualquier equipo.
+- **Descartado:** un objeto de bala propio para enemigos (dos sistemas de impacto) y mover el jugador a la IA (no comparten entrada).
+- **Después (fase 106):** el usuario pidió quitar `SkornTirador` y `SkornTorreta`; con ellos se fue `ProyectilEnemigo`.
+- **Estado:** implementada (fase 103). Sin probar en GDevelop.
+
+## ADR-041 — Datos de enemigos por categorías (pedida por el usuario, 22-dic-2026)
+- **Contexto:** `Basico` mezclaba 17 campos y cada fase añadía ramas sueltas (`Dano`, `Efectos`, `Arma`…).
+- **Decisión:** `Enemigos.<X>` = `Config, Stats, Equipo, Combate, IA, Loot, VFX` (`Docs/22` §2). `Equipo` usa los huecos del jugador. El botín sale de `Loot` y de lo que lleva puesto; su munición solo existe como botín.
+- **Migración:** un solo guion convierte datos y lectores; sin capa de compatibilidad (los datos de enemigos no se guardan). `val/enemigos.py` rechaza la forma vieja.
+- **Estado:** implementada (fase 108). Sin probar en GDevelop.
+
+## ADR-042 — El choque de las balas se mira por tramo (aceptada en lo aditivo, 22-dic-2026)
+- **Contexto:** `CollisionNP` una vez por fotograma dejaba que balas rápidas se saltaran cuerpos y esquinas, y las balas perforantes herían varias veces al mismo.
+- **Decisión:** se conservan `Bala`, `AdvancedProjectile` y `lsArmas.disparar`; `lsArmas.balas` recorre el tramo entre dos posiciones contra los sólidos del Pathfinding (`lsNav.recta`) y las máscaras. Sustituye a los eventos de choque.
+- **Descartado:** subpasos o bajar la velocidad (no arreglan los FPS bajos); otro objeto de bala.
+- **Estado:** implementada (fase 107). Sin probar en GDevelop.
+
+## ADR-043 — Efectos y sonido con una sola puerta: `lsFx` y `lsSonido` v2 (pedida por el usuario, 22-dic-2026)
+- **Contexto:** cuatro caminos distintos para crear efectos y solo el disparo del enemigo miraba la distancia.
+- **Decisión:** `DatosGame.VFX` + `lsFx` para jugador, enemigos, jefes, armas, explosiones y ambiente, con tope y distancia; `lsSonido` con posición y sin repetición. Un efecto lleva su sonido y su temblor.
+- **Estado:** implementada (fase 109). Sin probar en GDevelop.
+
+## ADR-044 — Combate a distancia dentro de `persigue` (22-dic-2026)
+- **Decisión:** sin estados nuevos en `IA.Estado` (los leen otros sistemas): `lsIA.tirador` lleva fases internas y prueba puntos de la rejilla de `lsNav`; `IA.Tactica` da el carácter. Una búsqueda por fotograma entre todos.
+- **Descartado:** marcadores de cobertura a mano (trabajo por mapa) y mallas de cobertura precalculadas.
+- **Estado:** implementada (fase 110). Sin probar en GDevelop.
+
+## ADR-045 — Variables de instancia de los enemigos por estructuras (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `Colocacion, Identificacion, Stats, Ataque, Dano, Estado, IA` (`Docs/23` §6). En el mapa solo se edita `Colocacion`. Un guion convierte objetos, instancias, eventos y JS a la vez.
+- **Límite:** GDevelop sustituye la estructura entera al cambiar un campo en una instancia; por eso `Colocacion` lleva siempre sus cuatro campos y `val/mapa.py` lo comprueba.
+- **Estado:** implementada (fase 111). Sin probar en GDevelop.
+
+## ADR-046 — Restos de un robot como panel de equipo (pedida por el usuario, 22-dic-2026)
+- **Decisión:** el mismo panel del inventario pinta las casillas del cuerpo con los huecos de `Enemigos.<X>.Equipo` y las posiciones de `Jugador.Equipo`; no hay una interfaz aparte. Lo que se rompe se enseña destruido en vez de desaparecer. Un robot lleva un arma (el usuario lo pidió): `RobotAsalto` pierde la segunda; el código sigue admitiendo `Arma2`.
+- **Estado:** implementada (fase 112). Sin probar en GDevelop.
+
+## ADR-047 — Muerte por fases, con un estado «caído» que se puede deshacer (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `EstadosGame.Muerte` 0-4 en cuatro grupos; la expedición se cierra en la 2, no al caer. `Config.Muerte.Caido` = 0 deja el juego como estaba. Revivir es una petición (`Player.Estado.Revivir`), la haga quien la haga.
+- **Descartado:** muerte por jugador para multijugador: no hay red todavía (sigue siendo una variable de escena).
+- **Estado:** implementada (fase 113). Sin probar en GDevelop.
+
+## ADR-048 — Puntos de aparición al azar (pedida por el usuario, 22-dic-2026)
+- **Decisión:** objeto marcador `PuntoAparicion`; el ángulo de la instancia dice hacia dónde entra. Solo en el primer mapa de una expedición; los portales no cambian.
+- **Estado:** implementada (fase 114). Sin probar en GDevelop.
+
+## ADR-049 — Una sola dueña de la cámara: `lsCamara` (pedida por el usuario, 22-dic-2026)
+- **Contexto:** la movían cuatro sitios (extensión `SmoothCamera`, evento de arranque, JS del inventario, tween de la muerte) y cada uno devolvía el zoom a su manera.
+- **Decisión:** datos en `Config.Camara`; los demás piden un foco. Se borra la extensión `SmoothCamera`: estaba a 0,99 (sin suavizado apreciable) y dos dueños se pisarían.
+- **Descartado:** cámara por jugador o pantalla partida (no hace falta en un jugador).
+- **Estado:** implementada (fase 115). Sin probar en GDevelop.
+
+## ADR-050 — Cinemáticas por datos: `lsCine` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** lista de pasos en `DatosGame.Cinematicas`. El jugador anda porque la cinemática escribe en `Input`: usa el movimiento, las animaciones y las colisiones de siempre. No congela a los enemigos; con `Bloquea` el jugador no recibe daño.
+- **Descartado:** línea de tiempo con curvas y editor propio; mover al jugador por coordenadas (atravesaría muros).
+- **Estado:** implementada (fase 115). Sin probar en GDevelop.
+
+## ADR-051 — El jugador no se coloca en las escenas (pedida por el usuario, 22-dic-2026)
+- **Decisión:** ninguna escena tiene instancias de `Player` ni `Arma`; un bloque de `Sis_Objetos` lo crea en el primer `PuntoAparicion` y `lsArmas` crea su arma. `val/mapa.py` falla si una escena los tiene o no tiene punto.
+- **Estado:** implementada (fase 116). Sin probar en GDevelop.
+
+## ADR-052 — General guarda todo; las demás secciones, solo lo suyo (pedida por el usuario, 22-dic-2026)
+- **Contexto:** al ampliar la sección de armas, General dejaba de aceptarlas y con Armas llena no se podía guardar nada.
+- **Decisión:** el sitio libre es el único límite. Ordenar reparte lo de General a su sección mientras quepa y ordena todas. Si algo no cabe se queda donde estaba.
+- **Estado:** implementada (fase 117). Cambia ADR-031/036 (cupos por categoría). Sin probar en GDevelop.
+
+## ADR-053 — Comparar como ficha con iconos y casillas más pequeñas (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `lsRobot.comparar` da filas con el valor de cada objeto y su diferencia; verde = mejora, rojo = empeora. En `Config.UI.Comparar.MenosEsMejor` (peso, ruido, dispersión, recarga, cadencia) bajar es mejorar. Casilla de 40 a 36 px y líneas propias.
+- **Estado:** implementada (fase 118). Sin probar en GDevelop.
+
+## ADR-054 — Menús y opciones por datos: `lsMenu` y `lsOpciones` (pedida por el usuario, 22-dic-2026)
+- **Contexto:** el menú principal y el de pausa eran dos copias de los mismos eventos, con botones de texto, esperas y tweens; cada opción tenía sus eventos y se guardaba solo al pulsar Atrás. Crear una partida iba a una escena «Base» que ya no existe.
+- **Decisión:** una librería dibuja y maneja los dos menús desde `Menus.Data`; otra lleva las opciones desde `DatosGame.Config.Opciones` y guarda al cambiar. Mismas claves de guardado: las partidas y opciones de antes valen.
+- **Descartado:** extensiones de botones o sliders (se retiran `PanelSpriteSlider` y `SpriteToggleSwitch`); menú por objetos en el editor (dos sitios que mantener).
+- **Estado:** implementada (fase 119). Sin probar en GDevelop.
+
+## ADR-055 — Un solo gestor de sonido por datos: `lsSonido` v3 (pedida por el usuario, 22-dic-2026)
+- **Contexto:** 12 eventos usaban `PlaySound` con el archivo escrito a mano y sin forma de pararlos: al saltar el logo su sonido seguía hasta el final.
+- **Decisión:** `Sis_Sonido` lleva todos los sonidos por nombre, con grupos (cada uno su volumen en Opciones), música y ambiente por escena, fundidos y parada. Los eventos solo piden nombres por `Temporal.Sonido.Tocar/Parar`. `stopSoundsOnStartup` se apaga en las escenas para poder fundir. `val/datos.py` falla si un evento usa `PlaySound`.
+- **Descartado:** usar canales de GDevelop desde eventos (otro sitio que mantener) y una extensión.
+- **Estado:** implementada (fase 121). Sin probar en GDevelop.
+
+## ADR-056 — El efecto de tele es una transición más (pedida por el usuario, 22-dic-2026)
+- **Contexto:** la nieve del arranque vivía en eventos y tweens propios del menú; solo salía ahí y dejaba ver el menú detrás.
+- **Decisión:** estilo `tele` en `DatosGame.Transiciones` y una capa `Transicion` arriba del todo con el efecto CRT. Gris que tapa + grano, y los dos bajan a la vez. Qué transición se usa por escena de destino: `ConfigGame.Transicion.PorDestino`.
+- **Estado:** implementada (fase 122). Sin probar en GDevelop.
+
+## ADR-057 — Estamina dibujada por código, recarga en el jugador y limpieza (pedida por el usuario, 22-dic-2026)
+- **Decisión:** la barra de estamina se dibuja como la de integridad y se retira la extensión que solo usaba ella. La recarga la enseña `lsArmas.sostener` con el arma y una barra sobre la cabeza. Los guiones de fases ya aplicados salen del repositorio (historial de git) y los recursos se ordenan por tipo.
+- **Estado:** implementada (fases 123-125). Sin probar en GDevelop.
+
+## ADR-058 — Un nivel se dibuja con tiles y sus muros 3D se levantan solos: `lsNivel` (pedida por el usuario, 22-dic-2026)
+- **Contexto:** el usuario quiere mapas estilo backrooms en 3D, hechos con tiles, sin parpadeos al dar transparencia. Un tween de opacidad en un tilemap lo reconstruye entero en cada fotograma.
+- **Decisión:** 32 tiles por tema en un orden fijo; al empezar, `lsNivel` convierte los tiles de `Colisiones` en cubos `Muro3D` según `DatosGame.Temas`. La colisión y el pathfinding siguen siendo los del tilemap. Los tweens de opacidad de tilemaps se cambian por un cambio único.
+- **Descartado:** colocar cubos a mano en el editor (dos dibujos que mantener) y un juego entero en 3D (habría que rehacer movimiento, balas e IA).
+- **Estado:** retirada en la fase 129 (el usuario prefiere 2D); la sustituye ADR-062.
+
+## ADR-059 — Luz 2D solo en los niveles con tema (pedida por el usuario, 22-dic-2026)
+- **Contexto:** la fase 43 quitó la capa `Lighting` porque los tilemaps parpadeaban. Con un objeto 3D en el proyecto el motor dibuja capa por capa.
+- **Decisión:** `Lighting` vuelve solo en los niveles con `Tema`, creada por datos y con un interruptor (`Temas.<T>.Ambiente` = ""). Gasolinera, Mina y Santuario siguen sin luz.
+- **Descartado:** luces 3D (no iluminan lo 2D: suelo y robots se quedarían igual).
+- **Estado:** sustituida por ADR-062 (fase 129): la luz vuelve a todas las escenas jugables.
+
+## ADR-060 — Niveles laberínticos por semilla y zonas de botín (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `backrooms.py` genera el plano desde unos pocos datos y `nuevo_mapa.py` lo da de alta entero. Es un punto de partida que luego se edita en GDevelop (ADR-021), no un mapa distinto en cada partida. El botín por zona es una variable de `ZonaTrigger` y una tabla en `DatosGame.ZonasBotin`.
+- **Estado:** implementada (fase 127). Sin probar en GDevelop.
+
+## ADR-061 — HUD en bloques y por datos (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `DatosGame.Config.HUD` lleva fondos, etiquetas y el arma; se retira el dibujo `PanelArma`. Las barras existentes solo cambian de sitio.
+- **Estado:** implementada (fase 128). Sin probar en GDevelop.
+
+## ADR-062 — Niveles 2D con luz y sombras: `lsNivel` v2 (pedida por el usuario, 22-dic-2026)
+- **Contexto:** el usuario quiere los niveles completamente en 2D, con luces y tilemaps, sin parpadeos y con el orden Z correcto, y el Santuario iluminado. La causa del parpadeo se encontró en Pixi: el dibujante de tilemaps hereda el modo de mezcla de las luces.
+- **Decisión:** fuera los cubos 3D. El muro se lee por su cara y su sombra, dibujadas en los tiles. `lsNivel` corrige el modo de mezcla al arrancar y pone tiras invisibles con «Obstáculo de luz» en el borde de los muros. Capas `Lighting` y `Avisos` y un orden Z fijo en todas las escenas jugables, comprobados por `val/datos.py`. Gasolinera, Mina, `Traspasables` y `Sis_Mundo_Comun` se borran.
+- **Descartado:** seguir con el objeto 3D escondido como truco (no siempre bastaba) y un obstáculo de luz por tile (unos 3000 por nivel).
+- **Riesgo:** el arreglo toca una pieza interna del motor (`renderer.plugins.tilemap`). Si cambia, solo se pierde el arreglo; las luces se apagan con un dato.
+- **Estado:** implementada (fase 129). El fallo y el arreglo, comprobados con Pixi 7.4.2 fuera de GDevelop; sin probar en GDevelop.
+
+## ADR-063 — Puertas por datos y cómo las pasa cada enemigo: `lsPuertas` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un solo objeto `Puerta`; el tipo es el nombre de su animación y sus datos están en `DatosGame.Puertas`. Es un obstáculo de pathfinding que se quita al abrirse. `Enemigos.<X>.IA.Puertas` dice si la abre, la rompe o la trata como un muro; solo mientras ese enemigo pide ruta, las que sabe pasar no le cuentan.
+- **Descartado:** un objeto por tipo de puerta (cada tipo obligaría a tocar eventos) y una segunda rejilla de navegación por clase de enemigo.
+- **Estado:** implementada (fase 130). Comprobada en el laboratorio sin motor; sin probar en GDevelop.
+
+## ADR-064 — Mensajes por canales, aparte del prompt: `lsMensajes` (pedida por el usuario, 22-dic-2026)
+- **Contexto:** los avisos se colaban en el prompt de interacción con más prioridad que él: por eso no se podía cerrar una puerta recién abierta, y el nombre de una zona salía donde las teclas.
+- **Decisión:** el prompt solo dice qué se puede hacer. Lo que sale un momento va por canales de `Config.Mensajes`, cada uno con su sitio y su aspecto. `lsInv.aviso` no cambia para quien lo llama.
+- **Estado:** implementada (fase 131). Sin probar en GDevelop.
+
+## ADR-065 — Interiores en la misma escena: `lsInterior` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un interior es una `ZonaTrigger` con `Interior`. Lo de fuera se tapa con cuatro rectángulos en la capa `Avisos` y la cámara va con un foco de `lsCamara` por debajo de los del inventario, la muerte y las cinemáticas.
+- **Descartado:** una escena por interior (cambio de escena, estado que guardar) y ocultar objetos uno a uno (caro, y cada objeto nuevo habría que añadirlo).
+- **Límite:** rectángulos. Una estructura en L necesitaría unir zonas.
+- **Estado:** implementada (fase 131). Sin probar en GDevelop.
+
+## ADR-066 — Patrullas en grupo que se reponen: `lsPatrullas` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un repartidor por mapa saca grupos (`Encuentros`) en rutas (`PuntoPatrulla`) y los repone. El grupo comparte el punto al que va; cada uno sigue con la IA de siempre, así que un grupo se rompe y se rehace solo. Los vivos se guardan con el mapa por su Id, como el resto.
+- **Descartado:** un jefe de grupo al que siguen los demás (si muere, hay que elegir otro) y formaciones fijas (no caben por puertas y pasillos).
+- **Estado:** implementada (fase 131). Comprobada sin motor en los dos niveles reales; sin probar en GDevelop.
+
+## ADR-067 — Mapas sin fin: `lsBucle` (pedida por el usuario, 22-dic-2026)
+- **Contexto:** el usuario quiere que los niveles parezcan infinitos: que sus lados se conecten y se pueda andar siempre en la misma dirección.
+- **Decisión:** el plano se cierra sobre sí mismo (como un rollo) y lo que se mueve es el mundo, no el jugador: cada 0,25 s, lo que queda a más de media vuelta pasa al otro lado. Media vuelta son 1150 px o más, bastante más de lo que enseña la pantalla, así que no se ve nunca. De los tilemaps hay copias alrededor. El generador hace los bordes a juego y `val/mapa.py` lo comprueba.
+- **Descartado:** teletransportar al jugador (salta la cámara, las balas, los enemigos que le siguen y, en red, los demás jugadores); generar trozos nuevos sin parar (nada de volver a un sitio, el botín y las patrullas pierden su lugar, y no se podría editar a mano en GDevelop).
+- **Coste:** tilemaps repetidos (3 × 3 los muros, 2 × 2 el resto) y un repaso de posiciones cuatro veces por segundo.
+- **Límite:** las coordenadas crecen. Un punto fijo del mapa se lee con `cerca()`.
+- **Estado:** implementada (fase 132). Comprobada sin motor (patrullas y persecuciones de varias vueltas, varias semillas); sin probar en GDevelop.
+
+## ADR-068 — Datos de diseño leídos una vez: `lsDatos` (fase 132, 22-dic-2026)
+- **Contexto:** unas 74 copias de ramas de `DatosGame` por fotograma (unos 30 KB) solo para leerlas.
+- **Decisión:** una copia compartida por rama, creada la primera vez que se pide. Quedan unas 20 copias (6,5 KB), que son de estado, no de datos.
+- **Riesgo:** si alguien escribe en la copia, lo ven todos. `sim.js` las congela: escribir en una hace fallar la prueba.
+- **Estado:** implementada. Medido sin motor.
+
+## ADR-069 — Más de un jugador: `lsJugador` (fase 132, 22-dic-2026)
+- **Decisión:** el objeto `Player` es siempre el de esta pantalla; un jugador remoto será **otro objeto** (`JugadorRemoto`) con las mismas variables. Los más de cien usos de `Player` en eventos, cámara, HUD e inventario siguen siendo correctos sin tocarlos. Las reglas que valen para cualquiera preguntan a `lsJugador`: a quién ve y ataca cada enemigo, dónde nacen las patrullas, qué zona se dispara, si una puerta puede cerrarse.
+- **Descartado:** varias instancias de `Player` (cada evento que lo nombra actuaría sobre todos a la vez).
+- **Estado:** implementada la parte de reglas; no hay red. Lo que falta: `Docs/29` §3.
+
+## ADR-070 — Un enemigo que vuelve a su sitio no está sordo (pedida por el usuario, 22-dic-2026)
+- **Contexto:** al volver ignoraba al jugador a propósito, para que no se quedara enganchado en el borde de su `Correa`. Resultado: daba la espalda con el jugador pegado.
+- **Decisión:** quien ya no está en guardia nota al jugador en todas direcciones a `Config.IA.Reengancha` px, y la `Correa` solo lo retira si no lo ve y no está herido. Las granadas usan `lsExplosivos` (las mismas del jugador) y solo salen contra alguien a cubierto.
+- **Estado:** implementada (fase 133). Comprobada en el laboratorio sin motor; sin probar en GDevelop.
+
+## ADR-071 — Precisión al apuntar con el `Spread` que ya había (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `Stats.Spread` pasa a ser el error sin apuntar también en las armas de un tiro (en ellas no hacía nada), y así los accesorios que lo bajan sirven. `Config.Punteria` dice cuánto queda al apuntar, moverse o disparar seguido.
+- **Descartado:** un dato de precisión nuevo por arma (dos números para lo mismo).
+- **Estado:** implementada (fase 134). Sin probar en GDevelop ni en un móvil.
+
+## ADR-072 — Lo que tapa la vista sale de los tiles: `lsVision` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** la parte alta de una columna o un árbol es un sprite que el juego pone sobre su tile, solo para los que se ven en pantalla, y que se reutiliza. Un solo bloque decide transparencia, orden y siluetas. La silueta es un efecto del propio enemigo, que pasa a la capa `Avisos`.
+- **Descartado:** dibujar lo alto en otro tilemap (no se puede hacer transparente una sola columna, y cambiar su opacidad lo reconstruye entero); un objeto por árbol colocado a mano (hay que repetirlo en cada nivel y se desencaja del tile).
+- **Límite:** el orden es por objeto, no por la Y de cada uno: con alguien delante y alguien detrás a la vez, se ven los dos.
+- **Estado:** implementada (fase 135). Sin probar en GDevelop.
+
+## ADR-073 — Salas con versiones elegidas por semilla (aprobada por el usuario, 22-dic-2026)
+- **Decisión:** `lsNivel` escribe en los tilemaps la versión de cada sala antes de poner sombras, luces y copias del mapa sin fin. La elección sale de la semilla de la expedición, el nivel y el sitio de la sala; no se guarda nada más.
+- **Estado:** implementada (fase 136); el cambio durante la partida queda fuera. Sin probar en GDevelop.
+
+## ADR-074 — Un solo dueño del cursor y la mira telescópica como dato del arma (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un bloque de `Sis_UI_HUD` decide cada fotograma si se ve el cursor según `Pausa`, `UIAbierta` y `Tactil`. La mira es `Armas.<X>.Telescopica`; la dibuja `lsArmas` en la capa `Interfaz` y `lsCamara` usa su adelanto.
+- **Descartado:** mostrar y ocultar el cursor en cada panel (se olvida en el siguiente); alejar el zoom con el franco (los tiles se ven pequeños y se pierde la nitidez); un accesorio de mira (se puede añadir luego: hoy el arma ya la trae).
+- **Estado:** implementada (fase 137). Sin probar en GDevelop.
+
+## ADR-075 — Los mapas se comparan entre sí en `val/datos.py` (22-dic-2026)
+- **Decisión:** como GDevelop copia capas, variables y tilemaps en cada escena, el validador exige que todos los mapas las tengan iguales. `sim.js` prueba el centro de expediciones con dos mapas conocidos y ya no falla al añadir otros.
+- **Estado:** implementada (fase 137). Los límites que quedan están en `Docs/26` §9.
+
+## ADR-076 — Marcas de combate en una librería propia: `lsMarcas` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** quien hace el daño deja su origen en `Player.lsGolpeDe` y solo se dibuja si el golpe entra. El acierto se cuelga de `lsEnemigos.danar`, por donde solo pasa el daño del jugador; la muerte, de la cuenta de `Expedicion.Stats.Kills`.
+- **Descartado:** marcar en cada arma (se olvida en la siguiente).
+- **Límite:** en un cuerpo a cuerpo con varios enemigos iguales encima, señala al más cercano.
+- **Estado:** implementada (fase 138). Sin probar en GDevelop.
+
+## ADR-077 — Los niveles se descubren y se fijan por datos (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `Perfil.Mapas` guarda solo cómo se conoce cada mapa; que quede abierto lo dicen los datos (`Fija`, `Salidas`, `Desbloquea`), así que cambiar un dato vale también para partidas ya empezadas. Descubrir se guarda al llegar, no al extraer. Cambio aditivo: `Perfil.Version` sigue en 3.
+- **Descartado:** guardar «desbloqueado» en el perfil; un sistema de categorías nuevo (el panel de lista ya tenía pestañas).
+- **Estado:** implementada (fase 139). Sin probar en GDevelop.
+
+## ADR-078 — Maniobras de los enemigos como datos opcionales de `lsIA` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** zigzag, esquivar, rodear y huir son funciones comunes que se activan con un dato del enemigo. No hay estados nuevos: se usan dentro de «persigue». El salto sube un momento la aceleración del Pathfinding, porque con la normal (400 px/s²) nadie se aparta de una bala a 1000 px/s.
+- **Descartado:** un perfil por enemigo (copiaría la lógica); un planificador de grupo (el reparto por turnos basta).
+- **Estado:** implementada (fase 140). Medida en el laboratorio sin motor; sin probar en GDevelop.
+
+## ADR-079 — Un arma es solo datos, y un accesorio puede cambiarlo todo (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `Config.ArmaBase` da los valores que falten, `Dibujo` comparte sprite y `Pon` cambia textos (tipo de disparo, proyectil). Aturdir y crítico son stats del arma, así que «Sobrecarga» es un accesorio más y no un sistema aparte. Las semiautomáticas disparan al apretar, no al soltar.
+- **Descartado:** un sistema propio de Sobrecarga con su barra; código por arma.
+- **Balance que cambió:** SB24 20 → 10 de daño y Rifle 15 → 20 (la SB24 ganaba a todo).
+- **Estado:** implementada (fase 141). Sin probar en GDevelop.
+
+## ADR-080 — El kit inicial se renueva al extraer y no vale nada (pedida por el usuario, 22-dic-2026)
+- **Decisión:** la marca va en el objeto (`Estado.Kit`), no en una lista aparte: así sobrevive a tirarlo, guardarlo o cargar la partida. Cambio aditivo: `Perfil.Version` sigue en 3.
+- **Consecuencia:** quien muere con el kit no puede pedir otro hasta extraer.
+- **Estado:** implementada (fase 142). Sin probar en GDevelop.
+
+## ADR-081 — Las misiones escuchan sucesos (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `lsMisiones.evento(tipo, datos)` compara los filtros del objetivo con los datos, sin conocer ningún tipo. Los eventos en mapas son acciones con nombre y se atan a un objetivo, no a un guion. El objeto `Vendedor` pasa a ser global para poder ponerlo en cualquier mapa.
+- **Descartado:** un motor de guiones con ramas (aún no hay ninguna misión que lo pida); eventos de GDevelop por misión.
+- **De paso:** al volver a un mapa con jefe se creaba además una copia normal suya; ahora solo vuelve el jefe.
+- **Estado:** implementada (fase 143). Sin probar en GDevelop.
+
+## ADR-082 — El botín suelto se reparte por código al entrar (pedida por el usuario, 22-dic-2026)
+- **Decisión:** los sitios salen de los tiles (mesas y suelo libre de cada zona), así que vale para cualquier mapa y para las salas que cambian sin colocar nada a mano. Tras repartirlo usa el guardado del suelo que ya había.
+- **Descartado:** un objeto «punto de botín» en cada mesa.
+- **Estado:** implementada (fase 144). Sin probar en GDevelop.
+
+## ADR-083 — Iconos provisionales generados (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `Herramientas/iconos.py` da un PNG propio a cada objeto; el definitivo se pinta encima sin tocar el proyecto. El inventario ya no enseña el nombre corto cuando hay icono: se lee en la ficha (ratón encima).
+- **Estado:** implementada (fase 145). Sin probar en GDevelop.
+
+## ADR-084 — Lo comprado no se vende hasta extraerlo (pedida por el usuario, 22-dic-2026)
+- **Decisión:** marca en el objeto (`Estado.Comprado`), igual que la del kit y con el mismo código. Se quita al extraer. Lo fabricado con material marcado hereda la marca, para que fabricar no la limpie.
+- **Límite:** las balas compradas la pierden dentro de un arma encontrada (seguir cada bala no compensa).
+- **Estado:** implementada (fase 146). Sin probar en GDevelop.
+
+## ADR-085 — Un solo selector para todo lo que se usa, y el clic derecho recoge (pedida por el usuario, 22-dic-2026)
+- **Decisión:** las puertas entran en el selector de cajas, cuerpos y suelo; manda lo señalado. El clic derecho (o un toque) usa lo señalado y no empieza a apuntar hasta soltarlo.
+- **Cambia:** el clic izquierdo ya no recoge (disparaba y recogía a la vez); andar no corta la recogida.
+- **Estado:** implementada (fase 147). Sin probar en GDevelop.
+
+## ADR-086 — Rayo del botín y botín decidido al morir (pedida por el usuario, 22-dic-2026)
+- **Decisión:** el rayo se dibuja con Shape Painter encima de la luz y usa las luces de `lsNivel`. El botín del cuerpo se tira al morir el enemigo.
+- **Descartado:** un sprite o partículas por objeto (más instancias, y el color y el alto ya son datos).
+- **Estado:** implementada (fase 148). Sin probar en GDevelop.
+
+## ADR-087 — El sitio de cada objeto es un dato (pedida por el usuario, 22-dic-2026)
+- **Decisión:** el tema dice qué tiles son cada mueble y el objeto dice en qué muebles puede estar. Sustituye a `Temas.<T>.Mesas` y a `Suelto.Mesa` (una proporción sin relación con el objeto).
+- **Descartado:** un punto de botín por mueble colocado a mano (no vale para las salas que cambian).
+- **Estado:** implementada (fase 149). Sin probar en GDevelop.
+
+## ADR-088 — Planos como requisito de receta (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un plano es un objeto y un requisito más de `lsProgreso.tiene`; no hay sistema nuevo. Se aprende solo en el Santuario, así que perderlo en la expedición es un riesgo. `Perfil.Planos` es aditivo: `Perfil.Version` sigue en 3.
+- **Estado:** implementada (fase 150). Sin probar en GDevelop.
+
+## ADR-089 — Salidas por tipos y un registro común de lo que se usa (pedida por el usuario, 22-dic-2026)
+- **Decisión:** una salida es un punto con un tipo, y un tipo es una lista de condiciones en datos. Lo que se usa con F se apunta en `runtimeScene.lsFuentes`; decide un solo selector.
+- **Descartado:** un objeto o un evento por clase de salida (cinco copias de la misma cuenta atrás).
+- **Regla:** cada nivel conserva una salida libre.
+- **Estado:** implementada (fase 151). Sin probar en GDevelop.
+
+## ADR-090 — Llaves como objetos que se gastan (pedida por el usuario, 22-dic-2026)
+- **Decisión:** la llave es un objeto normal y la puerta dice cuál quiere. Se gasta, y la puerta queda abierta esa expedición.
+- **Descartado:** llaves permanentes (la sala dejaría de ser una apuesta) y que los robots abran esas puertas.
+- **Estado:** implementada (fase 152). Sin probar en GDevelop.
+
+## ADR-091 — Máquinas puestas en el editor y caja fuerte por módulo (pedida por el usuario, 22-dic-2026)
+- **Decisión:** la posición de cada máquina la dice la escena y no los datos. La caja fuerte es un efecto de módulo y vive en `Perfil`, así que no hay nada que copiar al empezar o al terminar una expedición.
+- **Límite puesto a propósito:** no acepta armas, mochilas ni planos, y es de 2 o 4 casillas. Con más, morir dejaría de doler.
+- **Compatibilidad:** `Perfil.CajaFuerte` es aditivo; `Perfil.Version` sigue en 3.
+- **Estado:** implementada (fase 154). Sin probar en GDevelop.
+
+## ADR-092 — Una sola pantalla de resultados (pedida por el usuario, 22-dic-2026)
+- **Problema:** al morir salía un resumen en el mapa y otro en el Santuario; al extraer, solo el del Santuario.
+- **Decisión:** `Sis_Resumen` enseña los tres resultados con la misma pantalla y es quien lleva al Santuario. Los objetos de la pantalla de muerte antigua se borraron.
+- **Descartado:** un diseño externo con objetos fijos (el número de objetos cambia en cada partida).
+- **Estado:** implementada (fase 155). Sin probar en GDevelop.
+
+## ADR-093 — Los colores de calidad en un solo sitio (pedida por el usuario, 22-dic-2026)
+- **Problema:** el inventario pintaba por tipo de objeto, el suelo por calidad y los resultados con otra tabla: el mismo objeto cambiaba de color.
+- **Decisión:** `DatosGame.Rarezas.<0-5>` {Nombre, Color, Rayo} y dos funciones, `lsInv.rareza` y `lsInv.casilla`. Se quitan `Config.Inventario.ColorRareza`, `ColorTipo` y `Config.Rayo.Rareza`.
+- **Descartado:** seguir distinguiendo el tipo por color (ya lo dice el icono).
+- **Estado:** implementada (fase 158). Sin probar en GDevelop.
+
+## ADR-094 — Desarmar como módulo del Santuario (pedida por el usuario, 22-dic-2026)
+- **Decisión:** un módulo con panel propio (`Modulos.<Id>.Panel`), no una pestaña más del Taller. El material sale del valor del objeto y de su calidad, y nunca vale más que él.
+- **Descartado:** devolver los ingredientes de la receta: casi ningún objeto tiene receta.
+- **Estado:** implementada (fase 159). Sin probar en GDevelop.
+
+## ADR-095 — Los eventos de mapa usan el motor de los de misión (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `lsMisiones` ya sabía poner enemigos, jefes y objetos en un mapa, señalarlos y recordarlos. Los eventos al azar son los mismos datos sin misión, sorteados una vez por mapa y expedición.
+- **Bandos:** solo existen dentro de una pelea (`o.lsBando`, sacado del Id). El resto de enemigos sigue sin atacarse entre sí. La pelea espera a que haya un jugador cerca, porque lejos nadie la vería.
+- **Descartado:** bandos permanentes por tipo de enemigo (cambiaría todas las patrullas) y una librería nueva de eventos.
+- **Límite:** entre bandos solo valen enemigos con arma; el golpe cuerpo a cuerpo está en eventos y solo busca al jugador.
+- **Estado:** implementada (fase 160). Sin probar en GDevelop.
+
+## ADR-096 — Dibujos de armas por código y calibre de energía (pedida por el usuario, 22-dic-2026)
+- **Decisión:** 20 armas nuevas solo con datos. Su dibujo, su icono y su sonido provisionales salen de herramientas del repositorio, y se sustituyen pintando encima del archivo. Las de energía comparten un calibre nuevo y proyectiles propios (`Laser`, `Rayo`, `Plasma`, `Estatica`, `Esquirla`).
+- **Nombres:** inventados; ninguna lleva el de un arma o marca real.
+- **Estado:** implementada (fase 161). Sin probar en GDevelop.
+
+## ADR-097 — Accesorios con efecto y conjuntos de equipo solo con datos (pedida por el usuario, 22-dic-2026)
+- **Decisión:** los accesorios nuevos usan los huecos `Acc1-3` y tres campos de objeto (`Sensor`, `Rescate`, `AbreLlaves`). Una pieza puede cambiar cualquier atributo de `lsStats` con `Mod.Stat`, con la misma forma que los módulos. Un enemigo elige conjunto de `DatosGame.Conjuntos`, con los mismos objetos que el jugador.
+- **Descartado:** huecos nuevos, un sistema de habilidades activas con tecla propia y armaduras solo para enemigos.
+- **Detalle:** `Docs/36`. **Estado:** implementada (fase 163). Sin probar en GDevelop.
+
+## ADR-098 — El mapa se reparte por reglas sobre un plano fijo (pedida por el usuario, 22-dic-2026)
+- **Problema:** salidas a 256-362 px unas de otras en un mapa sin fin, 7 de 12 sectores vacíos en el Nivel 0 y siempre la misma distribución.
+- **Decisión:** el plano sigue siendo el del editor. Una librería, `lsReparto`, coloca salidas, puntos de interés, cajas y guardias al empezar, según `Mapas.<Id>.Reparto` y la semilla. Todo usa la misma función para elegir sitio. Lo puesto a mano con `Fija`, ruta o Id manda.
+- **Por qué no un plano nuevo en cada expedición:** habría que hacer en marcha puertas, zonas, rutas de patrulla e interiores, y se perdería lo retocado a mano. La recomendación se dejó en la propuesta; si el usuario elige otra opción, `lsReparto` sirve igual.
+- **Entornos:** un solo generador de planos con `ESTILO` por datos; no hay uno por tipo de mapa.
+- **Límites:** el contenido de las cajas, el botín suelto y las patrullas no dependen de la semilla. Un claro de 7 x 7 es obligatorio para un punto de interés.
+- **Detalle:** `Docs/37`. **Estado:** implementada (fase 164). Sin probar en GDevelop.

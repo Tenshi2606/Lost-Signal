@@ -34,7 +34,7 @@ El juego actual es un **shooter de supervivencia por oleadas** con:
 - Menú principal con 3 ranuras de guardado, opciones de audio/vídeo, popup Sí/No.
 - Llaves/objetos de misión que abren obstáculos y zonas.
 
-Mucha infraestructura es reutilizable (entrada, transiciones, guardado versionado, interacción, IA de enemigos, armas data-driven). La capa de reglas (oleadas, puntos, compras en pared, tragaperras, recompensa al morir) es incompatible con la extracción. Ver `04_MIGRATION_DIAGNOSIS.md`.
+Mucha infraestructura es reutilizable (entrada, transiciones, guardado versionado, interacción, IA de enemigos, armas data-driven). La capa de reglas (oleadas, puntos, compras en pared, tragaperras, recompensa al morir) es incompatible con la extracción. Ver `historico/04_MIGRATION_DIAGNOSIS.md`.
 
 ## Pilares de diseño (para decisiones técnicas)
 

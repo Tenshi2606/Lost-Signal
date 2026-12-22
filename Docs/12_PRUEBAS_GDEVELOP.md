@@ -20,6 +20,179 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fases 141-145: armas, misiones, botín suelto y objetos (`Docs/32`)
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Pistola: clic, y clic mantenido. Rifle: mantener. | La pistola dispara al apretar, una vez por clic; el rifle, en ráfaga. |
+| 2 | En el inventario, clic izquierdo en un arma cargada → Sacar balas. Luego en un libro. | Las balas van a la mochila y el arma queda a 0 sin recargarse sola. El libro solo ofrece Inspeccionar y Soltar. |
+| 3 | Granada normal y de pulso junto a un Skorn; repetir enseguida. | Se queda quieto con chispas; la segunda no lo vuelve a aturdir hasta pasados 3 s. |
+| 4 | Rodar a través de una bala o un golpe. | Sin daño y con la animación provisional. |
+| 5 | Pedir el kit, intentar venderlo, tirarlo y pedir otro. Extraer y volver. | Nadie lo compra; no hay otro kit hasta extraer. |
+| 6 | Aceptar «El archivista perdido» y entrar en el Nivel 0. | Flecha amarilla hasta el Archivista; al hablar (F), flecha hasta el diario en una mesa de las Oficinas, con robots cerca. El diario en el alijo permite entregar. |
+| 7 | «Cazar al Capataz» (sale tras la anterior). Salir por el portal y volver. | Un solo Capataz, con su vida, y la flecha sigue. |
+| 8 | Entrar en los dos niveles y mirar mesas y suelo. | Cosas sueltas que casan con la zona, **alcanzables con F desde el lado libre de la mesa**. Al volver por el portal, las mismas menos lo recogido. |
+| 9 | Abrir el inventario, la tienda y la mesa con muchos objetos. | Cada objeto con su dibujo; se entiende a 36 px; la lista de recetas pasa de página. |
+| 10 | Poner un Núcleo de cada tipo en una pistola. | Pulso: chispas y enemigo quieto; explosivo: estalla; automático: ráfaga; perforante: atraviesa. |
+| 11 | Todo lo anterior en inglés. | Sin textos en español. |
+
+## Fases 138-140: marcas, niveles y táctica (`Docs/31`)
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Dejar que te disparen y te peguen desde lados distintos. | Arco rojo alrededor de ti, hacia quien te ha dado; se apaga en algo más de un segundo. |
+| 2 | Disparar a un enemigo y matarlo. | Cruz blanca y clic al dar; cruz roja con aro y otro sonido al matar. Sin parpadeos. |
+| 3 | Una granada cerca (tuya y de un robot). | El arco señala a la explosión. |
+| 4 | Partida nueva: tele del Santuario. | Pestaña «Estratos 1/2», Nivel 0 con «Partir» y un «???». |
+| 5 | Comprar el permiso, cruzar el portal al Nivel 1 y morir allí. | Aviso «Nivel descubierto»; al volver, el Nivel 1 tiene «Partir». Cerrar y continuar: sigue. |
+| 6 | Otra partida: con el permiso, aceptar «Reconocer el Nivel 1». | El encargo dice que da la ubicación y el Nivel 1 se abre sin haber ido. |
+| 7 | Que te vea un Explorador. | Alarma casi al momento y huye. No se queda temblando contra una pared. |
+| 8 | Que te vea un Skorn de lejos; luego tres a la vez. | Uno corre en zigzag; en grupo, alguno te entra por el lado. |
+| 9 | Disparar a un robot con pistola, tiro a tiro y a ráfagas. | A veces salta a un lado. No atraviesa muros ni cajas. |
+| 10 | Pelear con robots junto a cajas y recargar delante de ellos. | Se tapan enteros, asoman y disparan; mientras recargas, se acercan. |
+
+## Fase 137: ratón y mira telescópica (`Docs/30` §5)
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Andar por el Santuario y por un mapa. | No se ve la flecha del ratón, solo el punto del juego (con arma, también la cruz, clara y no negra). |
+| 2 | Abrir pausa, inventario, una caja, una tienda, un diálogo y el selector de mapas; cerrarlos. | Sale la flecha y se va el punto; al cerrar, al revés. |
+| 3 | Pausa → Volver al menú; morir; extraer. | En el menú y en el resumen hay flecha. |
+| 4 | Con el SKD9, mantener clic derecho y mover el ratón. | Mira redonda, lo de fuera casi negro, el HUD se sigue viendo, la cámara llega más lejos y el tiro va donde marca la cruz. Al soltar vuelve sola. |
+| 5 | Lo mismo con el rifle. | Sin mira telescópica, solo la cruz. |
+| 6 | Con la mira puesta: recargar, rodar, abrir el inventario. | La mira se quita. |
+| 7 | Táctil: botón MIRA con el SKD9. | La mira sigue al punto al que apuntas. |
+
+## Fases 133-136: visión, puntería, enemigos y salas (`Docs/30`, `29` §2)
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Andar alrededor de una columna y de un árbol (Nivel 0). | Detrás: se vuelve transparente y te ves. Delante: quedas por encima. Sin saltos ni parpadeo. La base choca. |
+| 2 | Acercarse a una zona de botín (Oficinas, Enfermería). | Tiene techo; al llegar a la puerta desaparece y se ve lo de dentro. |
+| 3 | Que un enemigo te ataque y ponerte tras un muro, una columna o un techo. | Se ve su silueta amarilla, también a oscuras. Al verlo o al dejar de atacarte, vuelve a su aspecto normal. |
+| 4 | Disparar a una pared sin apuntar, luego con clic derecho mantenido, y luego andando. | Sin apuntar se abre; apuntando va casi recto; andando empeora. La retícula lo enseña. |
+| 5 | Apuntar y a la vez correr, rodar, recargar y abrir el inventario. | No corres mientras apuntas; las demás cortan el apuntado. |
+| 6 | Móvil o táctil: arrastrar FUEGO, tocarlo, y el botón MIRA. | Arrastrar apunta a mano y con precisión; tocar dispara como antes; MIRA se queda puesto. No se pisa con otros botones. |
+| 7 | Andar y correr un rato. | ¿Se siente bien? Números en `Config.Jugador.Base`. |
+| 8 | Alejarte de un Skorn hasta que vuelva a su sitio y seguirlo de cerca por la espalda. | Se gira y te ataca. |
+| 9 | Huir de cada enemigo andando y corriendo. | Hay que alejarse bastante para que te deje. |
+| 10 | Pelear con un robot Guardia o Asalto y quedarte unos segundos tras una cobertura. | Aviso, círculo en el suelo y granada donde estabas; da tiempo a salir. Nunca varias a la vez. |
+| 11 | Empezar varias expediciones al Nivel 0 y mirar las salas; ir y volver por el portal. | Cambian de una expedición a otra; dentro de la misma siguen igual. Enemigos y balas respetan los muebles nuevos. |
+| 12 | Mirar los FPS en el Nivel 1. | Como antes. |
+
+## Fase 132: mapas sin fin y taller con almacén (`Docs/29`)
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Nivel 0: andar siempre hacia la derecha unos 40 s (y luego hacia abajo). | Nunca hay borde. Vuelves a pasar por el mismo sitio sin corte, parpadeo ni salto de cámara. |
+| 2 | Dejar una caja abierta, una puerta rota o un cuerpo y dar la vuelta entera. | Siguen ahí, como los dejaste. |
+| 3 | Dar la vuelta con un enemigo persiguiéndote. | Te sigue por todo el camino; no desaparece ni aparece delante. |
+| 4 | Mirar las luces y sombras mientras se anda. | Iguales en todas partes; ningún muro sin sombra ni luz que falte. |
+| 5 | Salir por el portal o la extracción tras dar varias vueltas. | Funcionan donde los veas. Al volver por el portal, el mapa está como lo dejaste. |
+| 6 | Mirar los FPS en el Nivel 1 andando y luchando. | Igual o mejor que antes. Si baja, anotar dónde. |
+| 7 | Santuario: entrar en «Taller y almacén» por las dos puertas. | Una sola sala grande con el terminal y la mesa nueva; F funciona en los dos. |
+| 8 | Cambiar de idioma con el juego empezado. | Todos los textos cambian al momento. |
+
+## Fase 131: cono, interiores, patrullas, robots nuevos y Santuario
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Cargar una partida antigua. | Empiezas en la entrada del Santuario nuevo, no dentro de un muro. |
+| 2 | Entrar y salir de cada sala del Santuario. | Lo de fuera se apaga, la cámara se queda en el centro y el nombre sale grande arriba y se va rápido. Al salir vuelve todo. |
+| 3 | Comprar algo, fabricar, curarte. | El aviso sale abajo en su franja; el prompt de la tecla no cambia. |
+| 4 | Correr y rodar en el Santuario y en el Nivel 0 sin enemigos. | En el Santuario no gasta; en el nivel sí. |
+| 5 | Nivel 0: apuntar alrededor en una zona oscura y bajo una lámpara. | A oscuras el cono se nota y los muros lo cortan; con luz casi no. Lo de fuera se ve, más oscuro. Sin parpadeos. |
+| 6 | Abrir una puerta y cerrarla sin moverse. | Se cierra. En medio del hueco, no, y lo dice. |
+| 7 | Seguir a un grupo de lejos. | Van juntos, esperan en cada punto y siguen. Los robots abren puertas. |
+| 8 | Matar un grupo y esperar un minuto. | Sale otro lejos de ti, no delante. |
+| 9 | Dejarse ver por el Explorador. | Suena la alarma, se aparta y acuden enemigos cercanos. |
+| 10 | Unidad pesada (segura en el Nivel 1, rara en el 0). | Lenta; sus balas se esquivan y explotan. A veces, misiles. |
+| 11 | Inventario, morir y cinemática dentro de una sala. | Mandan sobre la cámara de la sala. |
+
+## Fases 129 y 130: niveles 2D, luz, puertas y cajas (`Docs/26` y `27`) — sin probar
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Previsualizar el Santuario y andar por todas las salas. | Cada sala con su luz; suelo y muros no parpadean ni se ven blanquecinos. Consola sin errores. |
+| 2 | Tele → Nivel 0. Andar un minuto. | Pasillos amarillos en 2D con charcos de luz; la luz no atraviesa muros ni puertas cerradas. Si algo parpadea, vaciar `DatosGame.Temas.Amarillo.Ambiente` y decir si se arregla. |
+| 3 | Mirar la barra de vida. | El número, centrado dentro de la barra. |
+| 4 | F junto a una puerta, y otra vez F. | Se abre deslizando y se cierra. Cerrada no pasas, ni pasan tus balas. Quedarse en medio: no se cierra. |
+| 5 | Puerta metálica: abrirla y alejarse. | Se cierra sola a los 6 s. |
+| 6 | Que te persiga un Skorn normal y cerrar la puerta. | Se queda fuera, te busca un rato y vuelve. |
+| 7 | Lo mismo con un robot y con un Skorn bruto. | El robot la abre; el bruto la golpea hasta romperla. |
+| 8 | Abrir cajas. | Se ven cerradas y, al abrirlas, abiertas; las lupas y barras no salen oscurecidas. |
+| 9 | Nivel 0 → Nivel 1 con el Permiso del Nivel 1, y volver. | Las puertas siguen como las dejaste. Sin el permiso, el portal lo pide. |
+| 10 | FPS en los dos niveles (depurador). | Cerca de 60. |
+| 11 | Continuar una partida de antes. | Carga igual; si tenías el Permiso de la Mina, ahora es el del Nivel 1. |
+
+## Fases 126 a 128: zonas de botín y HUD (`Docs/26`; el 3D y la Gasolinera ya no existen) — sin probar
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Tele del Santuario → Nivel 0. | Pasillos amarillos con muros en 3D que se inclinan al andar; el jugador nunca queda tapado. Consola sin errores. |
+| 2 | Andar un minuto por el Nivel 0 mirando suelo y muros. | Nada parpadea ni se ve blanquecino. Si pasa, poner `DatosGame.Temas.Amarillo.Ambiente` vacío y decir si se arregla. |
+| 3 | Mirar los FPS (depurador) en el Nivel 0 y el 1. | Cerca de 60. |
+| 4 | Pegarse a los muros, disparar contra ellos y dejar que te persigan. | Chocan jugador, balas y enemigos justo donde está el muro. |
+| 5 | Entrar en la Enfermería (suelo verde) y abrir sus cajas; igual en Oficinas (suelo azul). | Sale el nombre de la zona y el botín es de ese tipo. |
+| 6 | Portal de luz roja → Nivel 1, y volver. | Cambia al nivel de hormigón; al volver, cajas y enemigos siguen como estaban. |
+| 7 | Extraer por una luz verde en cada nivel. | Extrae y sale el resumen. |
+| 8 | Gasolinera: pasar por debajo de los tejados o paredes que se aclaran. | Se aclaran de golpe, sin parpadeo. |
+| 9 | HUD: recibir daño, correr, disparar hasta dejar pocas balas, cambiar de arma. | Todo legible; el número va dentro de la barra; las balas se ponen rojas al 25 %. |
+| 10 | HUD en el Santuario y con el menú de pausa. | En el Santuario no sale el arma ni el ruido; en pausa se oculta todo. |
+
+## Fases 121 a 125: sonido, tele, estamina y recarga (`Docs/25`) — sin probar
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Abrir el proyecto. | Ningún recurso en rojo (los archivos están ahora en `assets/`). |
+| 2 | Arrancar y saltar el logo con una tecla. | Su sonido se corta. Estática que lo tapa todo y se desvanece; el menú aparece detrás y empieza la música. |
+| 3 | Arrancar y dejar acabar el logo. | Igual, sin saltos. |
+| 4 | Volver al menú desde el Santuario y desde un mapa. | La tele se apaga, estática y el menú, como al arrancar. |
+| 5 | Opciones > Sonido: mover General, Música, Efectos y Ambiente. | Cada una cambia lo suyo al momento, también lo que ya suena. |
+| 6 | Opciones: apagar «Efecto de tele» y volver al menú. | Un fundido normal, sin estática. |
+| 7 | Menú y pausa: moverse, aceptar, atrás. Abrir y cerrar el inventario. Recoger un objeto. | Cada cosa con su sonido, sin repetirse ni solaparse. |
+| 8 | Santuario > Gasolinera > Mina. | Cada escena con su ambiente; se funden al cambiar. |
+| 9 | Correr hasta agotar la estamina y esperar. | El tramo gastado sigue en blanco un momento; ámbar, roja y parpadeo al agotarse, con su sonido; llena, se atenúa. |
+| 10 | Recargar con cada arma, mirando a los dos lados; cortar una recarga rodando. | El arma baja y se inclina; barra sobre la cabeza que destella al terminar. Si se corta, desaparece. Nada abajo. |
+| 11 | Dejar que un robot recargue. | Baja el arma. |
+| 12 | Pausar con música, ambiente y pasos sonando. | Sin cortes raros; los pasos se paran. |
+| 13 | Morir y salir de la pantalla de muerte. | Transición de tele. |
+
+## Fase 120: parpadeo del menú y error de color — sin probar
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Menú principal: esperar 10 s sin tocar nada; luego mover la selección y entrar en cada submenú. | Panel y botones fijos, sin parpadeo. |
+| 2 | Pulsar una tecla a mitad de la intro, durante la nieve. | El menú sale limpio al momento; la nieve no vuelve. |
+| 3 | Pausa en el Santuario y en un mapa, 10 s. | Igual: sin parpadeo. |
+| 4 | Ratón sobre un arma o pieza con otra equipada (la ficha de comparar). | Sale la tabla; ningún error de JavaScript. |
+
+## Fases 116 a 119: jugador, almacén, comparar y menús (`Docs/24`) — sin probar
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Previsualizar `Menu_Principal`. | Intro y luego el menú a la derecha. Ratón y flechas mueven la selección; el efecto de tele no descoloca los clics. |
+| 2 | Jugar > partida vacía. | Entra al Santuario con una partida nueva. |
+| 3 | Volver al menú (Esc). | Sale «Continuar» y la partida con créditos, expediciones y fecha. |
+| 4 | Borrar una partida: No, Esc y luego Sí. | Solo se borra con Sí; las otras siguen. |
+| 5 | Opciones: volumen, pantalla completa, idioma, efecto de tele. Cerrar y abrir el juego. | Se aplican al momento y se conservan. |
+| 6 | Opciones > Controles: cambiar Interactuar por E. | E pasa a interactuar y F a usar objeto; el HUD muestra las letras nuevas. Restablecer lo devuelve. |
+| 7 | Temblor a 0 y Números de daño en No; disparar. | Sin sacudida y sin números. |
+| 8 | Esc en un mapa: Reanudar, Opciones, Esc, Abandonar. | Reanudar no dispara; Esc en Opciones vuelve a la pausa; Abandonar pregunta. |
+| 9 | Entrar al Santuario y a los dos mapas; pasar por portales; morir. | Siempre hay un jugador con su arma, solo uno. |
+| 10 | Almacén: armas en General y en Armas, con Armas llena. Ordenar. | General lo acepta todo; Ordenar reparte y no se pierde nada. |
+| 11 | Ratón sobre un chaleco y un arma con otro equipado. | Ficha con los dos iconos; verde lo que mejora y rojo lo que empeora. |
+| 12 | Mirar inventario, tienda y saqueo. | Casillas con líneas claras; nada se solapa ni se sale. |
+
+## Fases 111 a 115: robots, muerte, entradas, cámara y cinemáticas (`Docs/23`)
+Sin probar en el motor. Consola abierta.
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Salir a Gasolinera desde el selector varias veces. Igual con la Mina. | Sales en puntos distintos. Barras de cine, el robot entra andando, sale el nombre del mapa y la cámara se abre. A los 2 s tienes el control y el HUD. |
+| 2 | Repetir y pulsar F al empezar. | Se corta y puedes jugar al momento; F no abre nada más. |
+| 3 | Pasar de Gasolinera a la Mina por el portal y volver. | Sales por la puerta que toca, sin cinemática. |
+| 4 | Andar, correr, rodar y apuntar lejos. | La cámara sigue suave y se adelanta un poco hacia donde apuntas; los tiles no tiemblan. La puntería no se va. |
+| 5 | Ir a los cuatro bordes de cada mapa y del Santuario. | No se ve nada fuera del mapa. |
+| 6 | Abrir y cerrar el inventario; abrir una caja. | Zoom suave con Tab; sin zoom al saquear. Vuelve a su sitio. |
+| 7 | Recibir un golpe y lanzar una granada. | La cámara tiembla y vuelve a su sitio. |
+| 8 | Matar un robot y abrir el cuerpo. | Casillas de equipo como las tuyas, con un arma y accesorios; debajo, lo que llevaba. Lo roto sale DESTRUIDO y no se coge. Arrastrar, doble toque y Tomar todo funcionan. |
+| 9 | Morir. | La cámara se acerca, sale el resumen con su botín perdido, apagón de TV (ahora sí se curva la imagen) y vuelta al Santuario. |
+| 10 | `Config.Muerte.Caido` = 5; al caer, poner en el depurador `Player.Estado.Revivir` = 1. | Se levanta con el 40 % de integridad y no pierde nada. Volver a poner 0. |
+| 11 | Poner `Cinematica` = `Entrada` en una `ZonaTrigger`. | Sale al pisarla (la cámara y el texto; solo anda si has entrado por el selector). |
+| 12 | Enemigos con ruta, con arma propia y jefes. | Igual que antes: solo han cambiado de sitio sus variables. |
+
 ## Fase 33 (B5): progresión — pruebas en GDevelop (pendientes)
 
 | # | Haz esto | Esperado | Mira |
@@ -64,7 +237,7 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 ## Fase 37: parpadeo de tiles
 | # | Pasos | Esperado | Si falla |
 |---|---|---|---|
-| 1 | En la Gasolinera, camina pegado a paredes y árboles (tiles de `Traspasables`) y a la decoración. | La capa se funde suave al entrar y vuelve 0,25 s después de salir; sin parpadeo en el borde. | Desactiva el grupo "Z Indez ..." en `Sis_Mundo_Comun` para aislar; luego prueba `antialiasingMode` (ver `Docs/15`). |
+| 1 | En la Gasolinera, camina pegado a paredes y árboles (tiles de `Traspasables`) y a la decoración. | La capa se funde suave al entrar y vuelve 0,25 s después de salir; sin parpadeo en el borde. | Desactiva el grupo "Z Indez ..." en `Sis_Mundo_Comun` para aislar; luego prueba `antialiasingMode` (ver `Docs/historico/15`). |
 | 2 | Quédate quieto cerca de luces. | Los tiles no parpadean. | Apaga la capa `Lighting` para comprobar si son las luces. |
 
 ## Fase 38: z de Colisiones
@@ -75,8 +248,8 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 ## Fase 40: daño centralizado y proyectiles
 | # | Pasos | Esperado | Si falla |
 |---|---|---|---|
-| 1 | Dispara a un enemigo con cada arma. | Pierde vida, sale el número (amarillo en crítico), parpadea y sangra; muere al llegar a 0. | Grupo `Sis_Combate_AplicarDano` en Sis_Enemigos. |
-| 2 | Pon `DatosGame.Armas.Pistola.TipoProyectil = "BalaExplosiva"` y dispara. | Bala más lenta y grande con animación BalaExplosiva; explota (daño de fuego). Vuelve a ponerlo en "Bala". | `DatosGame.Proyectiles`. |
+| 1 | Dispara a un enemigo con cada arma. | Pierde vida, sale el número (amarillo en crítico), parpadea y sangra; muere al llegar a 0. | Grupo `Sis_Enemigos_DanoRecibido` en Sis_Enemigos. |
+| 2 | Pon `DatosGame.Armas.Pistola.TipoProyectil = "BalaExplosiva"` y dispara (fase 96: ya no usa la vía vieja de perks). | Bala más lenta y grande con el dibujo normal; al tocar un enemigo o un muro explota (radio 60, daño de fuego) y el enemigo recibe también el golpe de la bala. Vuelve a ponerlo en "Bala". | `DatosGame.Proyectiles`. |
 
 ## Fase 41: mesa de trabajo, encargos, tienda, doble toque
 | # | Pasos | Esperado | Si falla |
@@ -545,3 +718,221 @@ Nada de esto se ha visto aún en el motor.
 | 4 | Dos enemigos golpean en el mismo fotograma | Un solo aviso, el daño se suma |
 | 5 | Quedarte con cargador 0 y abrir la pausa (o morir) | No empieza ninguna recarga hasta reanudar |
 | 6 | Sangrado largo: ¿el aviso cada segundo molesta? | Decidir si los ticks avisan solo con sonido (hoy: igual que un golpe) |
+
+## Fase 92 (J1): reglas de acción
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Tratando (E), pulsar R | No recarga; al acabar el tratamiento, si el cargador está a 0, recarga sola |
+| 2 | Recargando, pulsar E (o soltar un tratamiento sobre el robot en Tab) | No empieza; con Tab sale «Ahora no puedes» |
+| 3 | Recargando, rodar | Rueda y la recarga se cancela (el cargador no cambia) |
+| 4 | Tratando, disparar | El tratamiento se corta sin gastar el objeto y el disparo sale una vez |
+| 5 | Rodando, disparar / recargar / E | Nada de eso ocurre |
+| 6 | Táctil: botón Rodar | Rueda (antes no hacía nada) |
+| 7 | Vaciar el cargador disparando | Recarga sola como antes |
+| 8 | Consola del depurador durante todo lo anterior | Ningún `[Acciones] conflicto` |
+
+## Fase 93 (J2): interrupción por daño y gracia
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Recargando, recibir un golpe | La recarga se corta; hay que volver a recargar |
+| 2 | Correr hasta gastar energía, recibir un golpe al empezar a recuperarla | La energía tarda otra vez `RegenDelay` en volver |
+| 3 | Con fuga activa, sin golpes | La energía se recupera normal |
+| 4 | `Gracia = 0` (por defecto), dos enemigos pegando | Igual que antes |
+| 5 | `Gracia = 0,4`, dos enemigos pegando | Tras un golpe, ~0,4 s sin daño ni aviso; decidir si se queda |
+
+## Fase 95: granada y explosiones
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Comprar una granada al Armero, ponerla en uso rápido (Q), E apuntando a un enemigo | Sale volando hacia el puntero (máx. ~260 px), gira, explota a los 1,5 s |
+| 2 | Mirar la explosión | Se ven los 5 fotogramas de `Explosion Generica` y desaparece; suena `Explosion 10`; tiembla la cámara |
+| 3 | Enemigo en el centro / en el borde | Número grande en el centro, pequeño en el borde; el que está detrás de un muro no recibe nada |
+| 4 | Lanzar contra una pared cercana | Se para en la pared y explota allí |
+| 5 | Jugador dentro del radio | No recibe daño (`Jugador` 0) |
+| 6 | Recargando, rodando o tratando, pulsar E con la granada | No se lanza ni se gasta |
+| 7 | Pausar con la granada en el aire | Se queda quieta; al volver sigue la mecha |
+| 8 | Lanzar y cambiar de mapa por un portal antes de que explote | Desaparece sin error en consola |
+| 9 | Peso, pestaña Munición de la tienda y del almacén | La granada sale en Munición, pesa 0,4 |
+
+## Fase 96: limpieza del combate y bala con explosión
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Abrir el proyecto en GDevelop y las 4 escenas | Sin avisos de objeto, grupo o variable que falte (`ZonaExplosion`, `Selector_mapa`, `UI_Boton*`, `Sangrado`...) |
+| 2 | Disparar con la pistola y el rifle a un enemigo | Igual que antes: daño, número, críticos con su color, penetración |
+| 3 | Disparar a una pared | La bala desaparece como antes, sin explosión |
+| 4 | Con `BalaExplosiva`, disparar de cerca a una pared y a un enemigo con otro detrás de un muro | Explota una vez; el muro tapa al enemigo de detrás |
+| 5 | Matar enemigos de las 3 clases y ver su cuerpo y su botín | Igual que antes (se quitaron variables de enemigo que solo se escribían) |
+| 6 | Guardar, salir al Santuario y volver a una expedición | Sin errores en la consola; los enemigos conservados vuelven como antes |
+| 7 | Santuario: acercarse a la tele de expediciones (F) y a los vendedores | Panel de expediciones normal; ya no hay textos sueltos del selector viejo |
+| 8 | Menú principal: Jugar, Opciones, Extras, Salir | Igual que antes |
+
+
+## Fases 106 a 110: robots, balas, efectos y cobertura (pendientes)
+`ConfigGame.Debug.IA = 1` y consola abierta. Las tablas de abajo que hablan de `Prueba_IA`, tiradores o torretas ya no se pueden seguir: esa escena y esos enemigos no existen.
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Abrir el proyecto y previsualizar Santuario, Gasolinera y Mina. | Sin errores en consola; la línea `[IA]` no dice «MARGENES APROXIMADOS». |
+| 2 | Andar, correr y rodar en el Santuario y en un mapa. | Polvo por detrás; al parar se apaga. |
+| 3 | Disparar a un Skorn quieto de lejos, a bocajarro y en movimiento, con cada arma. | Cada bala que le cruza el cuerpo le da una vez; partícula y sonido de golpe. |
+| 4 | Disparar a un muro, a una caja y pegado a una pared con el arma metida en ella. | La bala muere en la superficie con una chispa gris; nunca sale por el otro lado. |
+| 5 | Arma con penetración contra dos enemigos en fila. | Hiere a los dos, una vez a cada uno. |
+| 6 | Gasolinera: Guardia en (512, 192) y (1312, 448). | Pistola en la mano, sin nombre encima, solo barra. Dispara con pausas. |
+| 7 | Ponerse detrás de una caja a la vista de un robot. | No dispara contra la caja: se mueve hasta tener tiro. |
+| 8 | Dispararle o esperar a que recargue. | El Guardia busca muro o caja casi siempre, el Asalto a veces, el de escopeta casi nunca. Vuelve a salir. |
+| 9 | Mina: Asalto en (1792, 480). | Al vaciar el rifle saca la pistola; después vuelve al rifle. Se oye el cambio y la recarga, más bajo de lejos. |
+| 10 | Rodear a un robot a cubierto. | Al tenerte a tiro deja de esperar y dispara. |
+| 11 | Matar robots y abrir el cuerpo («Restos», sin nombre). | A veces arma descargada o pieza gastada, casi siempre munición de su calibre. |
+| 12 | Granada junto a varios enemigos. | Visual, sonido y temblor como antes; un solo golpe de sonido. |
+| 13 | Matar un jefe. | Más partículas y temblor. |
+| 14 | Gasolinera y Mina: buscar las chispas de ambiente en las paredes. | Chispas sueltas cada pocos segundos; si alguna queda mal, cambiar X, Y en `Mapas.<Id>.Ambiente`. |
+| 15 | Bajar el volumen de efectos en Opciones. | Todos los sonidos de arriba bajan. |
+| 16 | Una expedición entera en cada mapa. | Los encuentros se sienten justos; mirar FPS y ms de `[IA]`. |
+
+## Fases 97 y 98: IA de enemigos
+Abrir la escena `Prueba_IA`, poner `ConfigGame.Debug.IA = 1` y `Debug.ConosEnemigos = 1`, y previsualizar. Amarillo = guardia, naranja = alerta, rojo = te persigue, azul = busca o vuelve; las líneas son las rutas.
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Abrir el proyecto y las 5 escenas | Sin avisos; `PuntoPatrulla` (círculo azul con flecha) está en Assets/3 Enemigos/Herramientas |
+| 2 | Oeste: que el Skorn te persiga entre los pilares y por el hueco de 1 tile | Sin temblor ni saltos en esquinas; pasa por el hueco |
+| 3 | Norte: mirar al Skorn sin que te vea | Recorre los 4 puntos en orden y en bucle; el acechador del sur pasea cerca de su sitio |
+| 4 | Dejarte ver un instante y esconderte | Naranja, luego azul: va donde te vio, rastrea unos 3 s y vuelve |
+| 5 | Noreste: acercarte al Skorn encerrado tras la caja | Se queda quieto mirándote; no atraviesa la caja; sin lluvia de avisos `No path` |
+| 6 | Este: cruzar por delante de la torreta y cubrirte | Dispara solo viéndote; nunca se mueve |
+| 7 | Sur: tirador | Se aparta si te acercas y se queda quieto a media distancia mientras dispara |
+| 8 | Sureste: entrar en la zona (salen 8) | Te rodean sin amontonarse; mirar en consola ms/fotograma y rutas/s |
+| 9 | Pegarte a una pared con un enemigo al otro lado | No te pega a través del muro |
+| 10 | Granada o disparo lejos de un guardia | Va a mirar (azul), sin contar como combate, y vuelve |
+| 11 | Gasolinera y Mina, junto a las cajas | Las rodean sin temblar; la búsqueda y la recogida igual que antes |
+| 12 | Salir por un portal y volver | Los vivos siguen en su sitio y en guardia |
+| 13 | Jefe en Gasolinera o Mina | Persigue y pega como antes, con sus fases |
+
+## Fases 103 a 105: robots armados, mapa de prueba y limpieza
+Escena `Prueba_IA` (sin arma, se recibe el equipo de prueba al empezar). Consola abierta.
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Moverse y apuntar con cada arma, también a la izquierda. | El arma se sostiene, gira, flota en reposo y retrocede como antes. |
+| 2 | Disparar la escopeta. | Todos los perdigones salen a la vez. |
+| 3 | Sala «Robot guardia»: mirarlo antes de que te vea y luego acercarse. | Patrulla con la pistola en la mano; al verte apunta girando suave y dispara. Nombre y barra encima, con línea de armadura. |
+| 4 | Salas «Robots de asalto» y «Robot de choque». | Ráfagas de 3 con el rifle; perdigones con la escopeta. Recargan al vaciar el cargador. |
+| 5 | Sala «Arsenal». | Cada robot usa un arma distinta (variable `Arma` de la instancia). |
+| 6 | Dispararles con y sin armadura. | Baja primero la línea de armadura; el daño absorbido es menor cuando se gasta. |
+| 7 | Matar un robot y abrir el cuerpo. | Mismo color; lleva su arma y sus piezas. |
+| 8 | Dejarse disparar detrás de un muro y en abierto. | Las balas chocan en muros; en abierto bajan la integridad y cortan recarga o cura. No hieren a otros enemigos. |
+| 9 | «Escuadra mixta» y «Gentío». | Nadie se amontona ni atraviesa muros. Mirar FPS. |
+| 10 | Recorrer las demás salas y el laboratorio. | Cada tipo hace lo que dice su rótulo; laboratorio 15/15. |
+| 11 | Morir en Gasolinera. | Pantalla de muerte con objetos y valor perdidos; vuelve al Santuario. |
+| 12 | Pausar y reanudar recargando y corriendo. | Nada se queda parado (se quitaron temporizadores viejos de la pausa). |
+
+## Fases 101 y 102: paso de enemigos, tiles y efectos
+Confirmado por el usuario (22-dic): los enemigos ya pasan por huecos pequeños. El resto, sin confirmar.
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Previsualizar `Prueba_IA` y esperar 30 s. | 15/15 y «Margenes exactos». |
+| 2 | Gasolinera: meterse por huecos de un tile con Skorn detrás. | Pasan sin quedarse en la boca. |
+| 3 | Gasolinera y Mina: mirar muros y salas. | Sin medias paredes ni recortes de papel. |
+| 4 | Disparar y lanzar una granada a enemigos. | Partícula roja y sonido de golpe; la partícula desaparece. |
+
+## Fases 99 y 100: navegación por tamaño real
+Escena `Prueba_IA`, previsualizar con la consola abierta. **El paso por huecos pequeños está confirmado por el usuario (22-dic).** Las salas 2 y 6 ahora se llaman por su rótulo.
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Previsualizar y esperar unos 30 s sin moverse. | Cada sala del laboratorio (abajo) acaba en verde; en la consola sale la tabla y «[Laboratorio] n/15». Copiar esa tabla en el PR. Debe decir 15/15 y «Margenes exactos». |
+| 2 | Esquinas (O): ponerse al otro lado del hueco de un tile, también arrimado a cada pared. | Los Skorn lo cruzan sin temblar. |
+| 3 | Gasolinera y Mina: huir por pasillos de un tile con Vástago, bruto y acechador detrás. | Todos pasan; ninguno se queda en la boca. |
+| 4 | Lo mismo con un jefe. | El Capataz pasa por un tile; el Vástago Alfa solo por los verticales (en horizontal mide 45 px de alto) y da la vuelta si no. |
+| 5 | Rodear una caja con enemigos detrás. | La rodean sin pisarla, también el bruto y el Capataz. |
+| 6 | Gentío (SE): 8 a la vez y quedarse quieto en un pasillo. | Hacen cola, no se amontonan en un punto y siguen atacando. |
+| 7 | `ConfigGame.Debug.IA = 1`. | Consola: ms/fotograma, rutas/s, atascos y cortadas. Quieto el jugador, rutas/s baja a casi 0. |
+| 8 | Combate normal: disparar, granada, morir, cuerpo con botín, torreta, tirador. | Igual que antes (la fase 100 solo reordena grupos). |
+
+## Fases 146 a 150: objetos comprados, recogida, rayo, sitios y planos
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Comprar algo y arrastrarlo a la casilla de vender. | Punto naranja y aviso de que hay que extraerlo; no suma nada. |
+| 2 | Meter y sacar objetos de las casillas del vendedor. | El total cambia en el mismo momento, en los dos lados. |
+| 3 | Llevar un objeto comprado, extraer y venderlo. | El punto naranja ya no está y se vende. |
+| 4 | Entregar una misión con los objetos en la mochila. | Cuentan y se gastan de la mochila. |
+| 5 | Tirar varios objetos junto a una puerta y pasar el ratón por encima de cada uno y de la puerta. | El contorno sigue al ratón; clic derecho coge ese objeto o abre la puerta. Nunca se queda trabado. |
+| 6 | Clic derecho en tres objetos seguidos; mantener F entre varios; andar mientras recoges. | Los coge uno tras otro. |
+| 7 | Clic derecho sobre un objeto y mantener; clic derecho sin nada debajo. | Lo primero no apunta; lo segundo sí. |
+| 8 | Tocar un objeto en pantalla táctil. | Lo recoge. |
+| 9 | Tirar un objeto raro y matar enemigos en una zona oscura. | Rayo con el color de la mejor rareza y luz alrededor; lo común no tiene. El del cuerpo se va al registrarlo. |
+| 10 | Recorrer salas con botín suelto. | Tazas y discos en mesas, piezas y cajas en estanterías, chatarra en el suelo pegada a la pared. Nada delante de puertas. |
+| 11 | Taller: receta con plano sin tenerlo. | Bloqueada y dice qué plano pide. |
+| 12 | Inspeccionar un plano en expedición, luego en el Santuario, y otro repetido. | Pide extraerlo; se gasta y abre la receta; el repetido no se gasta. |
+| 13 | Guardar, salir y continuar. | El plano aprendido y el punto naranja siguen. |
+
+## Fases 151 a 156: salidas, llaves, sonido, módulos, caja fuerte y resultados
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Nivel 0: ir al Montacargas, buscar su generador y encenderlo. | «Sin corriente», chispas y ruido al encender; la salida queda abierta con su luz. |
+| 2 | Compuerta sin material y con 2 Componentes y 4 Chatarra. | Primero avisa y suena a negado; luego los gasta y abre a los 12 s. |
+| 3 | Ascensor viejo: llamarlo y aguantar. | Sirena; 4 grupos llegan desde fuera de la pantalla, ninguno aparece a la vista; a los 50 s se abre. |
+| 4 | Nivel 1: Túnel antes y después de 5 minutos; Contrabandista con y sin 300 créditos. | Cuenta atrás en el cartel; se cobran los créditos una sola vez. |
+| 5 | Encender o llamar una salida, cruzar el portal y volver. | Sigue como la dejaste. |
+| 6 | Puerta con llave sin la llave, con ella en la mochila y con ella en la caja fuerte. | Dice qué llave pide; se gasta una y queda abierta. Un robot no la abre. |
+| 7 | Entrar en las 4 salas cerradas. | 3 cajas mejores en cada una; se puede salir. |
+| 8 | Disparar cada arma contra pared, robot y Skorn; recibir daño. | Cada arma suena distinta y los tres impactos también. Ninguno satura al disparar en automático. |
+| 9 | Coger algo común y algo raro; soltar en el inventario, fabricar, curar, comprar, construir. | Cada acción suena; lo raro, más llamativo. |
+| 10 | Santuario: taller y almacén sin construir nada; construir un módulo; F en su máquina. | Se ven las bases; la máquina aparece con chispas y luz; F abre el panel en ese módulo. Se puede andar entre ellas. |
+| 11 | Construir Soporte vital y Servos. | Sube la integridad máxima, la carga y la velocidad. |
+| 12 | Caja fuerte: construirla, meter un objeto, intentar un arma, salir y morir. | El arma no entra; el objeto sigue tras morir. |
+| 13 | Extraer con botín. | Una pantalla: cuenta que sube, objetos, lo mejor, frase; F una vez la termina, otra vuelve. En el Santuario no sale nada más. |
+| 14 | Morir con botín y con algo en la caja fuerte. | Misma pantalla en rojo con lo perdido y lo salvado. No se repite en el Santuario. |
+| 15 | Morir o extraer sin nada; abandonar desde la pausa. | Frases sin huecos; al abandonar sale al llegar al Santuario. |
+| 16 | Tab en expedición, pestaña Salidas, antes y después de ver una. | Solo dice dónde están las que has visto y el rumbo es el bueno. |
+| 17 | Opciones: color y tamaño de la mira, marcas, rayos y resultados sin espera. Cerrar y abrir el juego. | Cambian al momento y se guardan. |
+| 18 | Todo lo anterior en inglés. | Sin textos en español. |
+
+## Fase 157 (revisión de errores)
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Apuntar con el SKD9 (mira telescópica) con cada color de mira de Opciones. | No sale ningún error; la mira usa ese color. |
+| 2 | En el inventario, pulsar los dos botones del ratón a la vez sobre un objeto. | El objeto no se duplica. |
+
+## Fases 158 a 161: calidades, desarmar, eventos y armas
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Mirar el mismo objeto en el alijo, la tienda, el suelo y la pantalla de resultados. | El mismo color en todas partes. |
+| 2 | Tirar al suelo un objeto de cada calidad. | Gris: solo luz en el suelo. Los demás, un rayo cada vez mayor. |
+| 3 | Santuario: construir el Banco de desguace (chatarrería) y pulsar F en él. | Lista de lo que se puede desarmar con lo que da. |
+| 4 | Desarmar un arma cargada y con accesorios; desarmar algo Épico. | Vuelven balas y accesorios; lo Épico pide confirmar. |
+| 5 | `ConfigGame.Debug.Evento` = `Pelea_Bandos` y seguir la flecha naranja. | Al acercarte, azules y rojos se disparan; se hieren entre ellos; si te acercas más, te atacan. |
+| 6 | Dejar que se maten y registrar los cuerpos. | Tus bajas no suben; los cuerpos tienen botín. |
+| 7 | En plena pelea, cruzar un portal y volver. | Siguen los vivos con su color. |
+| 8 | El mismo truco con `Nido`, `Convoy`, `Suministros`, `Caceria`, `Jefe_Capataz` y `Jefe_Alfa`. | Aviso, flecha y lo suyo en un sitio accesible. |
+| 9 | Vaciar `Debug.Evento` y entrar varias veces. | Entre 0 y 2 eventos, distintos cada vez. |
+| 10 | Disparar las 20 armas nuevas. | La bala sale de la boca del cañón, el dibujo está en la mano y no al revés, cada una suena distinta. |
+| 11 | Halcón y Behemot: apuntar. | Mira telescópica sin errores. |
+| 12 | Armas de energía contra robots y muros. | Se ven sus proyectiles; Pulso, Arco y Mando Cero aturden; Nova explota. |
+| 13 | Matar varios robots guardia y de asalto. | Llevan armas distintas y a veces las sueltan. |
+| 14 | Todo lo anterior en inglés. | Sin textos en español. |
+
+## Fases 162 a 164: filtro de tele, accesorios y reparto de mapas
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Jugar con el filtro de tele encendido, en el Santuario y en los dos niveles. | Se ve durante el juego, sin parpadeo y con el HUD limpio. |
+| 2 | Pausar y reanudar varias veces; apagarlo y encenderlo en Opciones. | Igual en juego y en pausa; al apagarlo se va de los dos sitios. |
+| 3 | Mirar los FPS con y sin filtro. | Sin bajada clara. |
+| 4 | Equipar el Radar de pulso cerca de enemigos. | Dial arriba a la derecha con puntos rojos; suena y puede atraerlos. |
+| 5 | Localizador de salidas y Detector de recursos. | Rombo verde con el nombre de la salida más cercana; cuadros y puntos para cajas y materiales. |
+| 6 | Inyector de emergencia: bajar del 25 %. | Repara 30 una vez, corta la fuga y queda gastado hasta repararlo. |
+| 7 | Suelas de goma y Guante de saqueo. | El medidor de ruido sube menos; registrar y recoger va más rápido. |
+| 8 | Decodificador ante una puerta de llave, sin la llave. | Pide 4 Componentes, hace ruido y abre. |
+| 9 | Ponerse las seis armaduras nuevas. | Comparar muestra sus cambios; Chaleco de carga sube la carga. |
+| 10 | Matar varios robots guardia y de asalto. | A veces llevan casco, visor o piernas y los sueltan. |
+| 11 | Entrar cuatro veces en cada nivel (`ConfigGame.Debug.Mapa = 1`). | Las salidas cambian de sitio y nunca están juntas; la consola escribe la semilla y no dice `[Reparto] ...: no se llega`. |
+| 12 | Poner `ConfigGame.Debug.Semilla = 7` y entrar dos veces. | Mismo mapa: entrada, salidas, cajas y puntos de interés. Volver a 0 al acabar. |
+| 13 | Ir a un punto de interés (estanterías, árboles, columnas en un claro). | Sus muebles chocan, tapan la luz y las balas, y la caja se abre. |
+| 14 | Dejar que un enemigo te persiga alrededor de uno. | Lo rodea; no lo atraviesa. |
+| 15 | Nivel 0: encender el interruptor del Montacargas. | Está lejos de la salida pero no en la otra punta; da corriente. |
+| 16 | Cruzar un portal y volver. | Salidas, cajas, muebles y enemigos vivos siguen donde estaban. |
+| 17 | Mirar cómo carga un nivel. | Sin parón ni salidas que cambian de sitio a la vista. |
