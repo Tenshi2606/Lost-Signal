@@ -1,13 +1,13 @@
 """Tipo de puerta nuevo (ADR-063, Docs/27): dibuja sus imagenes provisionales, anade las animaciones <Tipo>_H y <Tipo>_V al objeto Puerta y crea DatosGame.Puertas.<Tipo>.
 Uso:  python3 nueva_puerta.py proyecto.json salida.json Tipo '{"Nombre":"Puerta de cristal","Vida":20}' '[r,g,b]'
-Los datos que no pongas salen de BASE (abajo). Vida 0 = irrompible; Robots 0 = los enemigos no saben abrirla; Cierra s = se cierra sola (0 = no).
+Los datos que no pongas salen de BASE (abajo). Vida 0 = irrompible; Robots 0 = los enemigos no saben abrirla; Cierra s = se cierra sola (0 = no); Gasta 1 = la llave (variable Llave de la puerta) se gasta al abrir.
 Imagenes: assets/mundo/puertas/Puerta_<Tipo>_<H o V><n>.png, H de 64 x 32 px y V de 32 x 64. Para el arte definitivo se pinta encima, o en GDevelop se cambian los fotogramas: el primero es cerrada, el penultimo abierta y el ultimo rota (los de en medio, los que quieras).
 Necesita Pillow."""
 import sys, os, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gd import *
 from PIL import Image, ImageDraw
-BASE = {"Nombre": "Puerta", "Vida": 60, "Robots": 1, "Duracion": 0.3, "Cierra": 0, "Sonidos": {"Abrir": "PuertaAbrir", "Cerrar": "PuertaCerrar", "Golpe": "PuertaGolpe", "Romper": "PuertaRota"}}
+BASE = {"Nombre": "Puerta", "Vida": 60, "Robots": 1, "Duracion": 0.3, "Cierra": 0, "Gasta": 0, "Sonidos": {"Abrir": "PuertaAbrir", "Cerrar": "PuertaCerrar", "Golpe": "PuertaGolpe", "Romper": "PuertaRota"}}
 PASOS = 4  # cerrada, dos en medio y abierta; el siguiente fotograma es la rota
 def dibuja(c, vertical, i):
     a = lambda f: tuple(max(0, min(255, int(v * f))) for v in c) + (255,)

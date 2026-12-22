@@ -59,6 +59,7 @@ F = {
 TIPO = {"arma": ("tubo", "#8a9a80"), "municion": ("balas", "#d8b060"), "reparacion": ("cruz", "#4f9e62"), "arrojadizo": ("granada", "#8a7040"), "pieza": ("chapa", "#5f86ad"), "complemento": ("engranaje", "#b08a58"),
         "accesorio": ("tubo", "#96709e"), "mochila": ("mochila", "#8a7048"), "material": ("tornillo", "#8c8c94"), "valor": ("orbe", "#b06a9c"), "moneda": ("orbe", "#e0c050"), "llave": ("tarjeta", "#6a86c8"), "mejora": ("estrella", "#58b0c0")}
 DIBUJO = {
+ "LlaveArchivo": ("llave", "#d8b84a"), "LlaveDeposito": ("llave", "#7fb06a"), "TarjetaRoja": ("tarjeta", "#c84038"),
  "Municion_9mm": ("balas", "#d8b060"), "Municion_556": ("balas", "#7fae5c"), "Municion_762": ("balas", "#c0673f"), "Municion_12g": ("cartucho", "#c24a40"), "Municion_Cohete": ("cohete", "#7f8f5a"),
  "Cinta": ("rollo", "#c9c4b4"), "KitReparacion": ("cruz", "#4f9e62"), "PantallaRepuesto": ("cruz", "#4a86c0"), "PlacaBlindaje": ("chapa", "#8d9aa8"), "Bateria": ("pila", "#d08a30"), "SelladorIndustrial": ("rollo", "#e08a3c"), "CeldaRapida": ("pila", "#40b0c8"), "NanoPasta": ("bote", "#7a68c8"),
  "Chatarra": ("chatarra", "#8f7f6c"), "Componentes": ("engranaje", "#9aa0a8"), "Cables": ("cable", "#c8503c"), "Tornillos": ("tornillo", "#a8a8b0"), "PlacaCircuito": ("placa", "#3f8f56"), "LenteOptica": ("rollo", "#8cc8e0"), "Polvora": ("bote", "#5c5450"), "Refrigerante": ("bote", "#4a9ad0"), "Aceite": ("bote", "#c0a030"), "AleacionLigera": ("chapa", "#b8c4d0"),

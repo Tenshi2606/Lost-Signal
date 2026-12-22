@@ -176,6 +176,23 @@ for m in escenas:
     eids = [puesto(i, "Id") or "%s_%d_%d" % (i["name"], round(i["x"]), round(i["y"])) for i in m["instances"] if i["name"] in D["Enemigos"]]
     eids += [var(i, "Id", "") or "%s_%d_%d" % (var(i, "Tipo", "Caja"), round(i["x"]), round(i["y"])) for i in m["instances"] if i["name"] == "Contenedor"]
     eids += [var(i, "Id", "") or "Puerta_%d_%d" % (round(i["x"]), round(i["y"])) for i in m["instances"] if i["name"] == "Puerta"]
+    # puertas con llave (fase 152): la llave existe y se puede encontrar, y sin ninguna llave se llega a todas las salidas, portales y entradas
+    cer = set()
+    for i in m["instances"]:
+        k = var(i, "Llave", "") if i["name"] == "Puerta" else ""
+        if not k: continue
+        if k not in D["Items"]: mal("Puerta", var(i, "Id"), "pide una llave que no esta en DatosGame.Items:", k)
+        elif not any(e["ItemId"] == k and e["Peso"] > 0 for t, d in D["TablasLoot"].items() if t != "Prueba" for e in d["Entradas"]): mal("Puerta", var(i, "Id"), ": la llave", k, "no sale en ninguna tabla de botin")
+        H = OBJ["Puerta"]["animations"][next((int(v["value"]) for v in i["numberProperties"] if v["name"] == "animation"), 0)]["name"].endswith("_H"); cer |= {(int(i["x"] // ts) + (a if H else 0), int(i["y"] // ts) + (0 if H else a)) for a in (0, 1)}
+    if cer and pj:
+        v2, pila = {t0}, [t0]
+        while pila:
+            c, r = pila.pop()
+            for k in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)):
+                if bucle: k = (k[0] % col["dimX"], k[1] % col["dimY"])
+                if k not in v2 and k not in cer and not libre(k[0] * ts + ts / 2, k[1] * ts + ts / 2): v2.add(k); pila.append(k)
+        for i in m["instances"]:
+            if i["name"] in ("PuntoExtraccion", "Portal", "PuntoAparicion", "Interruptor", "PuntoPatrulla") and tuple(int(q // ts) for q in centro(i)) not in v2: mal(i["name"], (round(i["x"]), round(i["y"])), "detras de una puerta con llave (o aislado)")
     for x in {x for x in eids if eids.count(x) > 1}: mal("Id repetido (enemigo, caja o puerta):", x)
     mid = next((k for k, md in D["Mapas"].items() if md.get("Escena") == m["name"]), None)
     for j in (D["Mapas"].get(mid, {}).get("Jefes") or []):  # jefes: Id valido, objeto enemigo, punto libre, 0 <= Chance <= 1
