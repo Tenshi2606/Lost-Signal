@@ -194,6 +194,8 @@ _ct = G_["ConfigGame"]["Transicion"]
 for q, v in [("ConfigGame.Transicion.PorDefecto", _ct["PorDefecto"]), ("Menus.Config.Intro.Transicion", G_["Menus"]["Config"]["Intro"]["Transicion"])] + [("ConfigGame.Transicion.PorDestino." + k, v) for k, v in _ct["PorDestino"].items()]:
     if v not in D.get("Transiciones", {}): err(f"{q}: la transicion '{v}' no existe")
 for l in p["layouts"]:
+    _fx = {y["name"]: [e["name"] for e in y["effects"]] for y in l["layers"]}  # los nombres que enciende y apaga lsOpciones (opcion Efecto de tele)
+    if "CRT" not in _fx[""] or ("Pausa" in _fx and "CTR" not in _fx["Pausa"]): err(f"{l['name']}: el filtro de tele va en la capa base (CRT) y en Pausa (CTR): el motor solo lo dibuja donde la capa tiene contenido")
     if l["layers"][-1]["name"] != "Transicion": err(f"{l['name']}: la capa mas alta debe ser Transicion (con el efecto CRT Estatica)")
     if l.get("stopSoundsOnStartup"): err(f"{l['name']}: quitar «parar musica y sonidos al empezar la escena» (lo hace lsSonido)")
 # Archivos de recursos (solo si el JSON esta en la carpeta del proyecto)

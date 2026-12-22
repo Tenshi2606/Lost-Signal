@@ -121236,7 +121236,29 @@
               "width": 0
             }
           ],
-          "effects": []
+          "effects": [
+            {
+              "effectType": "CRT",
+              "name": "CRT",
+              "doubleParameters": {
+                "animationFrequency": 60,
+                "animationSpeed": 1,
+                "curvature": 1,
+                "lineContrast": 0.15,
+                "lineWidth": 1,
+                "noise": 0.08,
+                "noiseSize": 1,
+                "padding": 0,
+                "vignetting": 0.3,
+                "vignettingAlpha": 1,
+                "vignettingBlur": 0.3
+              },
+              "stringParameters": {},
+              "booleanParameters": {
+                "verticalLine": true
+              }
+            }
+          ]
         },
         {
           "ambientLightColorB": 200,
@@ -126841,7 +126863,29 @@
               "width": 0
             }
           ],
-          "effects": []
+          "effects": [
+            {
+              "effectType": "CRT",
+              "name": "CRT",
+              "doubleParameters": {
+                "animationFrequency": 60,
+                "animationSpeed": 1,
+                "curvature": 1,
+                "lineContrast": 0.15,
+                "lineWidth": 1,
+                "noise": 0.08,
+                "noiseSize": 1,
+                "padding": 0,
+                "vignetting": 0.3,
+                "vignettingAlpha": 1,
+                "vignettingBlur": 0.3
+              },
+              "stringParameters": {},
+              "booleanParameters": {
+                "verticalLine": true
+              }
+            }
+          ]
         },
         {
           "ambientLightColorB": 200,
@@ -133503,7 +133547,29 @@
               "width": 0
             }
           ],
-          "effects": []
+          "effects": [
+            {
+              "effectType": "CRT",
+              "name": "CRT",
+              "doubleParameters": {
+                "animationFrequency": 60,
+                "animationSpeed": 1,
+                "curvature": 1,
+                "lineContrast": 0.15,
+                "lineWidth": 1,
+                "noise": 0.08,
+                "noiseSize": 1,
+                "padding": 0,
+                "vignetting": 0.3,
+                "vignettingAlpha": 1,
+                "vignettingBlur": 0.3
+              },
+              "stringParameters": {},
+              "booleanParameters": {
+                "verticalLine": true
+              }
+            }
+          ]
         },
         {
           "ambientLightColorB": 200,
@@ -134152,7 +134218,7 @@
                     "//   API: cargar(scene), categorias(), lista(cat) -> ids, def(id), valor(id), texto(id), frac(id), elegido(id) -> clave de una \"lista\", poner(scene, id, valor), mover(scene, id, -1|1), restablecer(scene, cat).",
                     "(function (runtimeScene) {",
                     "  const game = runtimeScene.getGame();",
-                    "  if (!game.lsOpciones || game.lsOpciones.version !== 2) {",
+                    "  if (!game.lsOpciones || game.lsOpciones.version !== 3) {",
                     "    const ant = game.lsOpciones, g = game.getVariables(), CG = g.get(\"ConfigGame\"), ARCHIVO = \"ConfigGlobal\";",
                     "    const datos = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Opciones\").toJSObject();",
                     "    const TX = function (rama, k) { const v = g.get(\"DatosGame\").getChild(\"Textos\").getChild(rama); return v.hasChild(k) ? v.getChild(k).getAsString() : \"\"; };",
@@ -134163,10 +134229,10 @@
                     "      Volumen: function (scene, v) { game.getSoundManager().setGlobalVolume(v); },",
                     "      Pantalla: function (scene, v) { const w = gdjs.evtTools.window; if (w.isFullScreen(scene) !== (v === 1)) w.setFullScreen(scene, v === 1, true); },",
                     "      Idioma: function (scene, v) { const L = game.lsIdioma, c = L ? L.codigos()[v] : \"\"; if (c && L.actual !== c) L.aplicar(c); },",
-                    "      CRT: function (scene, v) { [[\"\", \"CRT\"], [\"Pausa\", \"CTR\"]].forEach(function (e) { if (scene.hasLayer(e[0])) scene.getLayer(e[0]).enableEffect(e[1], v === 1); }); }",
+                    "      CRT: function (scene, v) { [[\"\", \"CRT\"], [\"Pausa\", \"CTR\"]].forEach(function (e) { if (!scene.hasLayer(e[0])) return; const y = scene.getLayer(e[0]); y.enableEffect(e[1], v === 1); y.setEffectDoubleParameter(e[1], \"animationFrequency\", Infinity); }); } // solo se ve donde su capa tiene algo dibujado: por eso va en la base y no solo en Pausa. Infinity = grano nuevo en cada fotograma, tambien en pausa (tiempo de la escena parado)",
                     "    };",
                     "    const O = {",
-                    "      version: 2,",
+                    "      version: 3,",
                     "      defecto: ant ? ant.defecto : null, // valores del proyecto, tomados una vez antes de leer el archivo",
                     "      categorias: function () { return datos.Categorias; },",
                     "      def: function (id) { return datos.Lista[id]; },",
