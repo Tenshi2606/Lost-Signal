@@ -36391,6 +36391,50 @@
                               "persistentUuid": "b1828657-41b3-493a-9336-e2ed56c1f4e6",
                               "type": "string",
                               "value": "Areas"
+                            },
+                            {
+                              "name": "Categorias",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Estratos",
+                                  "type": "string",
+                                  "value": "Strata",
+                                  "persistentUuid": "94a08126-ddc3-46db-a648-e20da0bfa7e8"
+                                }
+                              ],
+                              "persistentUuid": "693a238b-0fcc-4b28-bfd3-216b64f4a130"
+                            },
+                            {
+                              "name": "Oculto",
+                              "type": "string",
+                              "value": "???",
+                              "persistentUuid": "8812f644-21b6-4f5f-bae5-41fcbf806f29"
+                            },
+                            {
+                              "name": "SinDescubrir",
+                              "type": "string",
+                              "value": "Undiscovered",
+                              "persistentUuid": "726b89cd-f530-40da-a7e4-5d26bbe03aeb"
+                            },
+                            {
+                              "name": "Pista",
+                              "type": "string",
+                              "value": "A portal in {mapa} leads here",
+                              "persistentUuid": "97097c5e-2ae7-4196-aa5d-e189e3d65c08"
+                            },
+                            {
+                              "name": "NuevoFijo",
+                              "type": "string",
+                              "value": "Level discovered: {mapa}. You can now depart to it from the Sanctuary.",
+                              "persistentUuid": "c3e1ba20-e744-4120-8235-8d06f2d46976"
+                            },
+                            {
+                              "name": "Nuevo",
+                              "type": "string",
+                              "value": "Level discovered: {mapa}. Only reachable via portal.",
+                              "persistentUuid": "1a142d37-78c0-4684-892d-e24731b9b1d8"
                             }
                           ]
                         },
@@ -37459,6 +37503,12 @@
                               "persistentUuid": "54ccd5b5-00cf-4698-acf5-c3c751cec954",
                               "type": "string",
                               "value": "No jobs for now"
+                            },
+                            {
+                              "name": "Ubicacion",
+                              "type": "string",
+                              "value": "Gives you the location of {mapas}",
+                              "persistentUuid": "da0855d7-cd10-4cf3-8cfd-9b09ff8bdf8b"
                             }
                           ]
                         },
@@ -45621,6 +45671,18 @@
                   "persistentUuid": "ef4b0659-d34b-426b-81ad-ddbfc832fe46",
                   "type": "string",
                   "value": "Glitch"
+                },
+                {
+                  "name": "Categoria",
+                  "type": "string",
+                  "value": "Estratos",
+                  "persistentUuid": "15c4c818-61fe-4582-bbe6-0cad0f6c636f"
+                },
+                {
+                  "name": "Fija",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "5e86d096-fdee-4edf-9ccb-69682d5d09d3"
                 }
               ]
             },
@@ -46254,6 +46316,18 @@
                   "persistentUuid": "df7f2fe1-4635-4185-aee1-aa5de0fe71b7",
                   "type": "string",
                   "value": "Glitch"
+                },
+                {
+                  "name": "Categoria",
+                  "type": "string",
+                  "value": "Estratos",
+                  "persistentUuid": "57d55b8f-6463-4a5f-a4fa-73647d5226fc"
+                },
+                {
+                  "name": "Fija",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "71d5beaa-3678-47f4-87b0-046c921f7637"
                 }
               ]
             }
@@ -46731,6 +46805,19 @@
                   "persistentUuid": "07f178ee-4e9d-4960-8372-2996e684ac85",
                   "type": "string",
                   "value": "Llega a la nave del fondo y abre la caja reforzada del Nivel 1. Extrae para asegurarlo."
+                },
+                {
+                  "name": "Desbloquea",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Nivel1",
+                      "persistentUuid": "a740aa90-9499-43db-9ade-1cc0f657a5b8"
+                    }
+                  ],
+                  "persistentUuid": "393bc66a-5a11-4e2d-9bdd-486bd22e39f8"
                 }
               ]
             }
@@ -57768,6 +57855,50 @@
                   "persistentUuid": "21f5cedc-97ce-484d-aa35-27ef57ebbfe0",
                   "type": "string",
                   "value": "Zonas"
+                },
+                {
+                  "name": "Categorias",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Estratos",
+                      "type": "string",
+                      "value": "Estratos",
+                      "persistentUuid": "533536d1-9f38-4b35-ba2a-2334846d8579"
+                    }
+                  ],
+                  "persistentUuid": "b45ffba2-5445-4553-b3f6-efce42d8b2d3"
+                },
+                {
+                  "name": "Oculto",
+                  "type": "string",
+                  "value": "???",
+                  "persistentUuid": "dbbb09a5-9373-4453-8ba8-b52adf213126"
+                },
+                {
+                  "name": "SinDescubrir",
+                  "type": "string",
+                  "value": "Sin descubrir",
+                  "persistentUuid": "643732f8-4478-4821-8757-ea0ed1fbc222"
+                },
+                {
+                  "name": "Pista",
+                  "type": "string",
+                  "value": "Un portal de {mapa} lleva hasta aquí",
+                  "persistentUuid": "b554ffa2-8401-4303-b73a-1d831a63e8e9"
+                },
+                {
+                  "name": "NuevoFijo",
+                  "type": "string",
+                  "value": "Nivel descubierto: {mapa}. Ya puedes salir hacia él desde el Santuario.",
+                  "persistentUuid": "3a1d4007-6bf5-4153-b3ec-8d9ba570a59a"
+                },
+                {
+                  "name": "Nuevo",
+                  "type": "string",
+                  "value": "Nivel descubierto: {mapa}. Solo se llega por portal.",
+                  "persistentUuid": "4bb7ef74-da9b-40ac-b6a3-ad04509a37a1"
                 }
               ]
             },
@@ -58842,6 +58973,12 @@
                   "persistentUuid": "5ade2e1a-a2d3-4292-b484-8985e24f3c98",
                   "type": "string",
                   "value": "No hay encargos por ahora"
+                },
+                {
+                  "name": "Ubicacion",
+                  "type": "string",
+                  "value": "Te da la ubicación de {mapas}",
+                  "persistentUuid": "c3949cac-e920-4d28-8520-1c1c894b05a9"
                 }
               ]
             },
@@ -64385,6 +64522,13 @@
           "persistentUuid": "af903d5c-cf54-431f-acc5-7c81de478475",
           "type": "number",
           "value": 3
+        },
+        {
+          "name": "Mapas",
+          "type": "structure",
+          "folded": true,
+          "children": [],
+          "persistentUuid": "7b1a5bc8-b95d-48ea-a0cf-9cff52580e69"
         }
       ]
     },
@@ -81945,7 +82089,11 @@
                         "    { const md = g.get(\"DatosGame\").getChild(\"Misiones\"), cm = c.Misiones || {}, act = {}, hec = {};",
                         "      Object.keys(cm.Activas || {}).forEach(function (k) { if (!md.hasChild(k)) return; const pr = {}, src = (cm.Activas[k] && cm.Activas[k].Progreso) || {}; Object.keys(src).forEach(function (i) { pr[i] = num(src[i], 0); }); act[k] = { Progreso: pr }; });",
                         "      Object.keys(cm.Hechas || {}).forEach(function (k) { if (cm.Hechas[k] === 1) hec[k] = 1; });",
-                        "      perfil.getChild(\"Misiones\").getChild(\"Activas\").fromJSObject(act); perfil.getChild(\"Misiones\").getChild(\"Hechas\").fromJSObject(hec); }",
+                        "      perfil.getChild(\"Misiones\").getChild(\"Activas\").fromJSObject(act); perfil.getChild(\"Misiones\").getChild(\"Hechas\").fromJSObject(hec);",
+                        "      // Mapas descubiertos (fase 139): solo los que siguen en los datos. Partidas viejas: los que daban sus misiones",
+                        "      const mm = {}, X = game.lsExpediciones; Object.keys(c.Mapas || {}).forEach(function (k) { if (g.get(\"DatosGame\").getChild(\"Mapas\").hasChild(k) && (c.Mapas[k] === 1 || c.Mapas[k] === 2)) mm[k] = c.Mapas[k]; });",
+                        "      perfil.getChild(\"Mapas\").fromJSObject(mm);",
+                        "      if (X) Object.keys(act).concat(Object.keys(hec)).forEach(function (k) { if (md.hasChild(k)) X.descubrir(md.getChild(k).toJSObject().Desbloquea, 2); }); }",
                         "    if (version >= 2) {",
                         "      let sobra = cargarCuadricula(perfil.getChild(\"Alijo\"), c.Alijo, \"Alijo\", version >= 3);",
                         "      // Huecos de equipo (DatosGame.Jugador.Equipo): solo se carga lo que encaja en su hueco. Antes que la mochila: la mochila equipada da su tamano.",
@@ -88746,6 +88894,12 @@
                 "    botin(true); // lo que llevas al salir no es botin",
                 "    E.getChild(\"Inicio\").fromJSObject(Object.assign({ T: Date.now() }, cuenta()));",
                 "    }",
+                "    // Llegar a un mapa lo descubre, para siempre aunque mueras (fase 139). En una previsualizacion suelta no se guarda nada",
+                "    const X = game.lsExpediciones;",
+                "    if (X && g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() === 1 && X.descubrir([mapaId], 1).length) {",
+                "      sv.get(\"Guardado\").getChild(\"Pedir\").setNumber(1);",
+                "      L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expediciones\").getChild(X.estado(mapaId) === \"abierto\" ? \"NuevoFijo\" : \"Nuevo\").getAsString().replace(\"{mapa}\", X.nombre(mapaId)), 6);",
+                "    }",
                 "  }",
                 "",
                 "  // (despues del inicio: fromJSObject recrea los hijos y las referencias anteriores quedarian obsoletas)",
@@ -89282,11 +89436,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 28) return;",
+                "  if (game.lsInv && game.lsInv.version === 29) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 28,",
+                "    version: 29,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -89607,7 +89761,7 @@
                 "    perfilDefecto: function () {",
                 "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioNuevo: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, UltimaExpedicion: -1 }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
-                "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
+                "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
                 "    },",
                 "    // Si el jugador no tiene ningun arma (equipo, mochila ni alijo) recibe el kit basico. Devuelve true si lo dio.",
                 "    kitBasico: function (equipoVar, mochilaVar, alijoVar) {",
@@ -89755,17 +89909,17 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Misiones (Sis_Objetos): DatosGame.Misiones.<Id> { Nombre, Texto, Requiere[mejoras], Objetivos[{Tipo, Cantidad, ...}], Recompensa{Creditos, Items[{ItemId, Cantidad}]} }.",
+                "// Misiones (Sis_Objetos): DatosGame.Misiones.<Id> { Nombre, Texto, Requiere[mejoras], Objetivos[{Tipo, Cantidad, ...}], Recompensa{Creditos, Items[{ItemId, Cantidad}]}, Desbloquea[mapas] (opcional: al aceptarla te dan su ubicacion y ya se puede salir hacia ellos; lsExpediciones) }.",
                 "// Objetivos: Matar {Enemigo, Mapa?}, Recoger {ItemId} (se entrega desde el alijo), Explorar {Mapa, Zona = IDZona de un ZonaTrigger, Nombre?}, Interactuar {Mapa, Id de caja, Nombre?} (Explorar/Interactuar = Cantidad 1).",
                 "// Las ofrece un vendedor: DatosGame.Vendedores.<Id>.Misiones [ids]. Estado: Perfil.Misiones { Activas{Id:{Progreso{indice:n}}}, Hechas{Id:1} }.",
                 "// El progreso de la expedicion vive en Expedicion.Misiones{Id:{indice:n}} y se consolida SOLO al extraer (consolidar); morir o abandonar lo descarta.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsMisiones && game.lsMisiones.version === 2) return;",
+                "  if (game.lsMisiones && game.lsMisiones.version === 3) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const D = function () { return G().get(\"DatosGame\"); };",
                 "  const M = game.lsMisiones = {",
-                "    version: 2,",
+                "    version: 3,",
                 "    def: function (id) { const m = D().getChild(\"Misiones\"); return m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
                 "    perfil: function () { return G().get(\"Perfil\").getChild(\"Misiones\"); },",
                 "    enCurso: function () { const E = G().get(\"Expedicion\"); return E.getChild(\"Estado\").getAsString() === \"EnCurso\" ? E.getChild(\"Misiones\") : null; },",
@@ -89831,7 +89985,9 @@
                 "    },",
                 "    aceptar: function (id) {",
                 "      if (!M.def(id) || M.hecha(id) || M.activas().indexOf(id) >= 0 || M.activas().length >= M.max()) return false;",
-                "      M.perfil().getChild(\"Activas\").getChild(id).getChild(\"Progreso\").fromJSObject({}); return true;",
+                "      M.perfil().getChild(\"Activas\").getChild(id).getChild(\"Progreso\").fromJSObject({});",
+                "      if (game.lsExpediciones) game.lsExpediciones.descubrir(M.def(id).Desbloquea, 2);",
+                "      return true;",
                 "    },",
                 "    // Entrega: quita lo que hay que entregar del alijo, paga y deja la mision hecha (lo que no cabe va a Perfil.Excedente, nunca se pierde)",
                 "    entregar: function (id) {",
@@ -89846,6 +90002,11 @@
                 "      });",
                 "      const a = M.perfil().getChild(\"Activas\"), t = a.toJSObject() || {}; delete t[id]; a.fromJSObject(t);",
                 "      M.perfil().getChild(\"Hechas\").getChild(id).setNumber(1); return true;",
+                "    },",
+                "    // \"Te da la ubicacion de X\" de los mapas a los que aun no puedes salir, o \"\"",
+                "    ubicacion: function (id) {",
+                "      const X = game.lsExpediciones, l = X ? (M.def(id).Desbloquea || []).filter(function (m) { return X.estado(m) !== \"abierto\"; }).map(X.nombre) : [];",
+                "      return l.length ? D().getChild(\"Textos\").getChild(\"Misiones\").getChild(\"Ubicacion\").getAsString().replace(\"{mapas}\", l.join(\", \")) : \"\";",
                 "    },",
                 "    // Texto de un objetivo (\"Matar Skorn 1/3\")",
                 "    texto: function (id, i) {",
@@ -89882,7 +90043,7 @@
                 "        else if (activa) f.boton = t(\"BotonEnCurso\");",
                 "        else if (game.lsProgreso && !game.lsProgreso.cumple(m.Requiere)) { f.boton = t(\"Bloqueada\"); f.lineas[1] = t(\"Requiere\") + \" \" + (m.Requiere || []).map(L.nombre).join(\", \"); }",
                 "        else if (M.activas().length >= M.max()) f.boton = t(\"Maximo\").replace(\"{n}\", String(M.max()));",
-                "        else { f.boton = t(\"Aceptar\"); f.ok = true; f.hacer = function () { return M.aceptar(id) ? t(\"Aceptada\").replace(\"{nombre}\", m.Nombre).replace(\"{texto}\", m.Texto || \"\") : t(\"Lleno\"); }; }",
+                "        else { f.boton = t(\"Aceptar\"); f.ok = true; const ub = M.ubicacion(id); if (ub) f.lineas[1] += \"   \" + ub; f.hacer = function () { return M.aceptar(id) ? t(\"Aceptada\").replace(\"{nombre}\", m.Nombre).replace(\"{texto}\", m.Texto || \"\") : t(\"Lleno\"); }; }",
                 "        return f;",
                 "      });",
                 "    },",
@@ -90004,12 +90165,14 @@
                 "// Centro de expediciones (Sis_Objetos, ADR-034): libreria game.lsExpediciones. Datos: DatosGame.Mapas.<Id> { Escena, Peligro, Requiere, Ficha (indice_mapas.py), Jefes }, DatosGame.Textos.Expediciones.",
                 "// filas() -> filas del panel de lista del inventario { id, titulo, lineas[], boton, ok, hacer() }. Partir deja la escena en partirA y Sis_Comercio (que tiene la escena) hace la transicion.",
                 "// v2 (fase 60): solo se parte a Config.Expediciones.Salidas; los demas mapas se alcanzan por Ficha.Portales (rutas()) y salen sin boton. ficha(id) = tarjeta del mapa elegido.",
+                "// v6 (fase 139, ADR-077): los mapas se descubren. Perfil.Mapas {<Id>: 1 = has llegado, 2 = te han dado su ubicacion}. Mapas.<Id> {Categoria (pestana; su nombre en Textos.Expediciones.Categorias), Fija 1/0}.",
+                "//   Se sale directo a un mapa si esta en Salidas, si te dieron su ubicacion (Misiones.<Id>.Desbloquea) o si has llegado y es Fija; uno sin Fija solo se alcanza por portal aunque lo conozcas.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsExpediciones && game.lsExpediciones.version === 5) return;",
+                "  if (game.lsExpediciones && game.lsExpediciones.version === 6) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const X = game.lsExpediciones = {",
-                "    version: 5,",
+                "    version: 6,",
                 "    partirA: \"\",",
                 "    // v3 (fase 66): resumen de la ultima expedicion (Expedicion.Resultado); Continuar cierra",
                 "    filasResumen: function () {",
@@ -90029,16 +90192,35 @@
                 "      while (cola.length) { const a = cola.shift(); ((Mp[a].Ficha || {}).Portales || []).forEach(function (pt) { if (Mp[pt.Destino] && !r[pt.Destino]) { r[pt.Destino] = { desde: a }; cola.push(pt.Destino); } }); }",
                 "      return r;",
                 "    },",
+                "    // \"abierto\" (sale desde el Santuario) | \"visto\" (conocido, solo por portal) | \"\" (sin descubrir)",
+                "    estado: function (id) {",
+                "      const DGv = G().get(\"DatosGame\"), P = G().get(\"Perfil\").getChild(\"Mapas\"), n = P.hasChild(id) ? P.getChild(id).getAsNumber() : 0;",
+                "      if (n === 2 || DGv.getChild(\"Config\").getChild(\"Expediciones\").getChild(\"Salidas\").toJSObject().indexOf(id) >= 0) return \"abierto\";",
+                "      return !n ? \"\" : DGv.getChild(\"Mapas\").getChild(id).getChild(\"Fija\").getAsNumber() === 1 ? \"abierto\" : \"visto\";",
+                "    },",
+                "    // Marca mapas como descubiertos (n = 1 al llegar, 2 al recibir su ubicacion; nunca baja). Devuelve los que cambian de estado",
+                "    descubrir: function (ids, n) {",
+                "      const P = G().get(\"Perfil\").getChild(\"Mapas\"), Mp = G().get(\"DatosGame\").getChild(\"Mapas\");",
+                "      return (ids || []).filter(function (id) {",
+                "        if (!Mp.hasChild(id)) return false;",
+                "        const antes = X.estado(id); if (!P.hasChild(id) || P.getChild(id).getAsNumber() < n) P.getChild(id).setNumber(n);",
+                "        return X.estado(id) !== antes;",
+                "      });",
+                "    },",
                 "    nombre: function (id) { const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expediciones\").getChild(\"Mapas\"); return T.hasChild(id) && T.getChild(id).hasChild(\"Nombre\") ? T.getChild(id).getChild(\"Nombre\").getAsString() : id; },",
                 "    filas: function () {",
                 "      const DGv = G().get(\"DatosGame\"), T = DGv.getChild(\"Textos\").getChild(\"Expediciones\"), t = function (k) { return T.getChild(k).getAsString(); };",
-                "      const Mp = DGv.getChild(\"Mapas\").toJSObject(), Tm = T.getChild(\"Mapas\").toJSObject(), R = X.rutas();",
+                "      const Mp = DGv.getChild(\"Mapas\").toJSObject(), Tm = T.getChild(\"Mapas\").toJSObject(), Tc = T.getChild(\"Categorias\").toJSObject(), R = X.rutas();",
                 "      const suma = function (o) { return Object.keys(o || {}).reduce(function (s, k) { return s + o[k]; }, 0); };",
-                "      return Object.keys(R).map(function (id) {",
-                "        const m = Mp[id], f = m.Ficha || {}, x = Tm[id] || {};",
+                "      Object.keys(Mp).forEach(function (id) { if (!R[id]) R[id] = { desde: \"\" }; }); // sin portal: solo por mision",
+                "      const E = {}; Object.keys(R).forEach(function (id) { E[id] = X.estado(id); });",
+                "      const cuenta = function (c) { const l = Object.keys(Mp).filter(function (id) { return Mp[id].Categoria === c; }); return (Tc[c] || c) + \"  \" + l.filter(function (id) { return E[id]; }).length + \"/\" + l.length; };",
+                "      return Object.keys(R).filter(function (id) { return E[id] || E[R[id].desde]; }).map(function (id) { // lo que no conoces solo asoma si un portal que conoces lleva alli",
+                "        const m = Mp[id], f = m.Ficha || {}, x = Tm[id] || {}, cat = { cat: m.Categoria, catNombre: cuenta(m.Categoria) };",
+                "        if (!E[id]) return Object.assign(cat, { id: id, titulo: t(\"Oculto\"), lineas: [t(\"SinDescubrir\"), t(\"Pista\").replace(\"{mapa}\", X.nombre(R[id].desde))], boton: \"\", ok: false, hacer: null });",
                 "        const jefe = (m.Jefes || []).reduce(function (s, j) { return Math.max(s, j.Chance); }, 0);",
-                "        const fila = { id: id, titulo: (x.Nombre || id) + \"   \" + t(\"Peligro\") + \" \" + (m.Peligro || 1) + \"/3\", lineas: [x.Descripcion || \"\", \"\"], boton: t(\"Partir\"), ok: true, hacer: null };",
-                "        if (R[id].desde) { fila.ok = false; fila.boton = t(\"PorPortal\"); fila.lineas[1] = t(\"Desde\").replace(\"{mapa}\", X.nombre(R[id].desde)); return fila; }",
+                "        const fila = Object.assign(cat, { id: id, titulo: (x.Nombre || id) + \"   \" + t(\"Peligro\") + \" \" + (m.Peligro || 1) + \"/3\", lineas: [x.Descripcion || \"\", \"\"], boton: t(\"Partir\"), ok: true, hacer: null });",
+                "        if (E[id] === \"visto\") { fila.ok = false; fila.boton = t(\"PorPortal\"); fila.lineas[1] = t(\"Desde\").replace(\"{mapa}\", X.nombre(R[id].desde)); return fila; }",
                 "        if (game.lsProgreso && !game.lsProgreso.cumple(m.Requiere)) { fila.ok = false; fila.boton = t(\"Bloqueada\"); fila.lineas[1] = t(\"Requiere\") + \" \" + (m.Requiere || []).map(game.lsInv.nombre).join(\", \"); return fila; }",
                 "        fila.lineas[1] = t(\"Enemigos\") + \" \" + (suma(f.Enemigos) + (f.Zonas || []).reduce(function (s, z) { return s + z.Cantidad; }, 0)) + \"  \" + t(\"Cajas\") + \" \" + suma(f.Cajas) + \"  \" + t(\"Salidas\") + \" \" + (f.Extracciones || []).length + (jefe ? \"  \" + t(\"Jefe\") + \" \" + Math.round(jefe * 100) + \"%\" : \"\");",
                 "        fila.hacer = function () { game.lsExpediciones.partirA = m.Escena; return \"@cerrar\"; };",
@@ -90047,15 +90229,15 @@
                 "    },",
                 "    // Ficha del mapa: todo sale de datos (Ficha generada, Jefes, TablasLoot de sus cajas, Requiere). Botin = objetos con mas peso en las tablas de sus cajas.",
                 "    ficha: function (id) {",
-                "      const DGv = G().get(\"DatosGame\"), Mp = DGv.getChild(\"Mapas\").toJSObject(), m = Mp[id]; if (!m) return null;",
-                "      const T = DGv.getChild(\"Textos\").getChild(\"Expediciones\"), t = function (k) { return T.getChild(k).getAsString(); }, L = game.lsInv, f = m.Ficha || {}, r = X.rutas()[id] || { desde: \"\" };",
+                "      const DGv = G().get(\"DatosGame\"), Mp = DGv.getChild(\"Mapas\").toJSObject(), m = Mp[id], est = m && X.estado(id); if (!m) return null;",
+                "      const T = DGv.getChild(\"Textos\").getChild(\"Expediciones\"), t = function (k) { return T.getChild(k).getAsString(); }, L = game.lsInv, f = m.Ficha || {}, r = X.rutas()[id] || { desde: \"\" }, pide = (m.Requiere || []).length ? [t(\"Requiere\") + \": \" + m.Requiere.map(L.nombre).join(\", \") + (!game.lsProgreso || game.lsProgreso.cumple(m.Requiere) ? \" \" + t(\"Cumplido\") : \"\")] : [];",
+                "      if (!est) return { titulo: t(\"Oculto\"), lineas: [t(\"SinDescubrir\"), t(\"Pista\").replace(\"{mapa}\", X.nombre(r.desde))].concat(pide), imagen: \"\", sinImagen: t(\"SinImagen\") };",
                 "      const EN = DGv.getChild(\"Enemigos\").toJSObject(), JE = DGv.getChild(\"Jefes\").toJSObject(), CT = DGv.getChild(\"Contenedores\").toJSObject(), TL = DGv.getChild(\"TablasLoot\").toJSObject();",
                 "      const lista = function (o, fn) { return Object.keys(o || {}).map(function (k) { return fn(k, o[k]); }).join(\", \"); };",
                 "      const peso = {}; Object.keys(f.Cajas || {}).forEach(function (c) { const tb = TL[(CT[c] || {}).TablaLoot] || {}; (tb.Entradas || []).forEach(function (e) { if (e.ItemId) peso[e.ItemId] = (peso[e.ItemId] || 0) + (e.Peso || 1) * f.Cajas[c]; }); });",
                 "      const botin = Object.keys(peso).sort(function (a, b) { return peso[b] - peso[a]; }).slice(0, 4).map(L.nombre).join(\", \");",
-                "      const zonas = (f.Zonas || []).reduce(function (s, z) { return s + z.Cantidad; }, 0), cumple = !game.lsProgreso || game.lsProgreso.cumple(m.Requiere);",
-                "      const l = [r.desde ? t(\"Desde\").replace(\"{mapa}\", X.nombre(r.desde)) : t(\"DesdeSantuario\")];",
-                "      if ((m.Requiere || []).length) l.push(t(\"Requiere\") + \": \" + m.Requiere.map(L.nombre).join(\", \") + (cumple ? \" \" + t(\"Cumplido\") : \"\"));",
+                "      const zonas = (f.Zonas || []).reduce(function (s, z) { return s + z.Cantidad; }, 0);",
+                "      const l = [est === \"visto\" ? t(\"Desde\").replace(\"{mapa}\", X.nombre(r.desde)) : t(\"DesdeSantuario\")].concat(pide);",
                 "      l.push(t(\"Enemigos\") + \": \" + lista(Object.keys(f.Enemigos || {}).reduce(function (s, k) { const q = ((EN[k] || {}).Config || {}).Nombre || k; s[q] = (s[q] || 0) + f.Enemigos[k]; return s; }, {}), function (k, n) { return k + \" x\" + n; }) + (zonas ? \" (+\" + zonas + \" \" + t(\"Zonas\") + \")\" : \"\"));",
                 "      if (m.Patrullas) l.push(t(\"Patrullas\").replace(\"{n}\", m.Patrullas.Max));",
                 "      if ((m.Jefes || []).length) l.push(t(\"Jefe\") + \": \" + m.Jefes.map(function (j) { return ((JE[j.Jefe] || {}).Nombre || j.Jefe) + \" \" + Math.round(j.Chance * 100) + \"%\"; }).join(\", \"));",

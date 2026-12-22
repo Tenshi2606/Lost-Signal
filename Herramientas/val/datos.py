@@ -356,6 +356,9 @@ for k, m in D["Mapas"].items():
     if not isinstance(m.get("Imagen", ""), str): err(f"Mapas.{k}: Imagen debe ser texto (animacion de UI_Inv_Icono o vacio)")
     for c in ("Nombre", "Descripcion"):
         if not D.get("Textos", {}).get("Expediciones", {}).get("Mapas", {}).get(k, {}).get(c): err(f"Textos.Expediciones.Mapas.{k}.{c} vacio")
+    if m.get("Fija") not in (0, 1): err(f"Mapas.{k}: Fija debe ser 0 o 1 (1 = al descubrirlo se queda en el selector)")
+    for _i, _t in (("es", D["Textos"]), ("en", D["Idiomas"]["Traducciones"]["en"]["Textos"])):
+        if not m.get("Categoria") or not _t["Expediciones"].get("Categorias", {}).get(m["Categoria"]): err(f"Mapas.{k}: Categoria '{m.get('Categoria')}' sin nombre en Textos.Expediciones.Categorias ({_i})")
     if m.get("Transicion") and m["Transicion"] not in D.get("Transiciones", {}): err(f"Mapas.{k}: Transicion '{m['Transicion']}' no existe")
     for r in m.get("Requiere") or []:
         if not reqok(r): err(f"Mapas.{k}: Requiere '{r}' no es una mejora")
@@ -411,7 +414,7 @@ while _cola:
     for _pt in ((_MP[_cola.pop()].get("Ficha") or {}).get("Portales") or []):
         if _pt.get("Destino") in _MP and _pt["Destino"] not in _vis: _vis.add(_pt["Destino"]); _cola.append(_pt["Destino"])
 for _k in _MP:
-    if _k not in _vis: avisos.append(f"Mapas.{_k}: no se llega desde el Santuario (ni Salidas ni portales)")
+    if _k not in _vis and not any(_k in (_m.get("Desbloquea") or []) for _m in D.get("Misiones", {}).values()): avisos.append(f"Mapas.{_k}: no se llega desde el Santuario (ni Salidas, ni portales, ni Misiones.Desbloquea)")
 # Recetas (lsComercio v3): resultado y materiales existen, el banco es un vendedor, Requiere = mejoras
 for k, r in D.get("Recetas", {}).items():
     if r.get("Resultado") not in I: err(f"Recetas.{k}: Resultado '{r.get('Resultado')}' inexistente")
@@ -440,6 +443,8 @@ for vk, v in D.get("Vendedores", {}).items():
 for k, m in D.get("Misiones", {}).items():
     if k not in ofrecidas: avisos.append(f"Misiones.{k}: ningun vendedor la ofrece")
     if not m.get("Objetivos"): err(f"Misiones.{k}: sin Objetivos")
+    for r in m.get("Desbloquea") or []:
+        if r not in D["Mapas"]: err(f"Misiones.{k}: Desbloquea '{r}' no esta en Mapas")
     for r in m.get("Requiere") or []:
         if not reqok(r): err(f"Misiones.{k}: Requiere '{r}' no es una mejora (las misiones son independientes)")
     for i, o in enumerate(m.get("Objetivos") or []):

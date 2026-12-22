@@ -46,6 +46,8 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
     if K.get("Tipo") == "arma": pide.update({"Combate.Arma": ["Rafaga", "Cadencia", "Recarga", "Dispersion", "VelocidadBala", "Giro"], "Loot": ["Arma", "Piezas"], "Loot.Municion": ["Chance", "Min", "Max"]})
     elif K.get("Tipo") != "ninguno": pide["Combate.Golpe"] = ["Preparacion", "Duracion"]
     if mov == "rango": pide["IA.Tactica"] = ["Agresividad", "BuscaCobertura", "Exposicion", "Recuperacion"]
+    for man, campos in (("Zigzag", ["Paso", "Ancho", "Velocidad"]), ("Esquiva", ["Chance", "Distancia", "Paso", "Velocidad", "Impulso", "Cada"]), ("Huida", ["Distancia", "Aliados", "Velocidad"])): # Docs/31 §3
+        if man in E["IA"] or (man == "Huida" and E["IA"].get("Perfil") == "vigia"): pide["IA." + man] = campos
     for sec, campos in pide.items():
         d = E
         for x in sec.split("."): d = (d or {}).get(x) or {}

@@ -38,7 +38,7 @@ Grupos que recorren rutas de `PuntoPatrulla` juntos: todos van al mismo punto, a
 | 1 | 3 | 5 | 45 s | robots (lo normal), unidad pesada, skorns, skorn bruto, explorador |
 
 ## 5. Enemigos nuevos
-- **Explorador** (`Enemigos.Explorador`): esfera pequeña y rápida, sin arma. Hace una ronda larga por el mapa. Si te ve, mantiene la distancia y da la alarma cada 5 s: suena, se ve y acuden todos los que estén a 700 px. `IA.Alarma {Alcance, Cada, VFX}` sirve para cualquier enemigo. `Combate.Tipo = "ninguno"` = no ataca.
+- **Explorador** (`Enemigos.Explorador`): esfera pequeña y rápida, sin arma. Hace una ronda larga por el mapa. Si te ve, da la alarma y huye (fase 140, `Docs/31` §3; antes mantenía la distancia). Da la alarma cada 5 s: suena, se ve y acuden todos los que estén a 700 px. `IA.Alarma {Alcance, Cada, VFX}` sirve para cualquier enemigo. `Combate.Tipo = "ninguno"` = no ataca.
 - **Unidad pesada** (`Enemigos.UnidadPesada`): 140 de vida y chaleco, lenta; dispara despacio balas lentas que explotan. Un 15 % lleva lanzamisiles. `Combate.Arma.Proyectil` = qué dispara en vez de la bala de su arma; `Combate.Arma.Azar [{ItemId, Peso}]` = qué arma le toca.
 - **Lanzamisiles** (`Armas.Lanzamisiles`, munición `Municion_Cohete`): un misil lento de 60 de daño en 95 px. También en cajas ricas, muy raro. Tus explosiones no te hieren (`Explosiones.Misil.Jugador` = 0, igual que la granada); las de un enemigo sí, y a los suyos no.
 

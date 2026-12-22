@@ -461,3 +461,19 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 ## ADR-075 — Los mapas se comparan entre sí en `val/datos.py` (22-dic-2026)
 - **Decisión:** como GDevelop copia capas, variables y tilemaps en cada escena, el validador exige que todos los mapas las tengan iguales. `sim.js` prueba el centro de expediciones con dos mapas conocidos y ya no falla al añadir otros.
 - **Estado:** implementada (fase 137). Los límites que quedan están en `Docs/26` §9.
+
+## ADR-076 — Marcas de combate en una librería propia: `lsMarcas` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** quien hace el daño deja su origen en `Player.lsGolpeDe` y solo se dibuja si el golpe entra. El acierto se cuelga de `lsEnemigos.danar`, por donde solo pasa el daño del jugador; la muerte, de la cuenta de `Expedicion.Stats.Kills`.
+- **Descartado:** marcar en cada arma (se olvida en la siguiente).
+- **Límite:** en un cuerpo a cuerpo con varios enemigos iguales encima, señala al más cercano.
+- **Estado:** implementada (fase 138). Sin probar en GDevelop.
+
+## ADR-077 — Los niveles se descubren y se fijan por datos (pedida por el usuario, 22-dic-2026)
+- **Decisión:** `Perfil.Mapas` guarda solo cómo se conoce cada mapa; que quede abierto lo dicen los datos (`Fija`, `Salidas`, `Desbloquea`), así que cambiar un dato vale también para partidas ya empezadas. Descubrir se guarda al llegar, no al extraer. Cambio aditivo: `Perfil.Version` sigue en 3.
+- **Descartado:** guardar «desbloqueado» en el perfil; un sistema de categorías nuevo (el panel de lista ya tenía pestañas).
+- **Estado:** implementada (fase 139). Sin probar en GDevelop.
+
+## ADR-078 — Maniobras de los enemigos como datos opcionales de `lsIA` (pedida por el usuario, 22-dic-2026)
+- **Decisión:** zigzag, esquivar, rodear y huir son funciones comunes que se activan con un dato del enemigo. No hay estados nuevos: se usan dentro de «persigue». El salto sube un momento la aceleración del Pathfinding, porque con la normal (400 px/s²) nadie se aparta de una bala a 1000 px/s.
+- **Descartado:** un perfil por enemigo (copiaría la lógica); un planificador de grupo (el reparto por turnos basta).
+- **Estado:** implementada (fase 140). Medida en el laboratorio sin motor; sin probar en GDevelop.

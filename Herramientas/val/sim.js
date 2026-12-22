@@ -87,7 +87,7 @@ const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getCh
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,2); assert.equal(hub.getGame().lsModulos.version,2);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===28);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===29);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -284,7 +284,7 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   assert.deepEqual(LM.stats(),{Suma:{},Mult:{}},'las mejoras antiguas no tocan los stats'); assert.deepEqual(MO(),{},'no se escribe nada: idempotente');
   G('Perfil').getChild('Alijo').fromJSObject([]); G('Perfil').getChild('Excedente').fromJSObject([]); G('Perfil').getChild('Progreso').getChild('Mejoras').fromJSObject({}); G('Perfil').getChild('Santuario').getChild('Modulos').fromJSObject({}); ing.deleteFromScene(); }
 // ---------- Misiones (B6): el Encargado del Santuario ----------
-{ const COM=codeMarked('// Sis_Comercio'), MI=hub.getGame().lsMisiones; assert.equal(MI.version,2);
+{ const COM=codeMarked('// Sis_Comercio'), MI=hub.getGame().lsMisiones; assert.equal(MI.version,3);
   const Pm=()=>P().Misiones, cr=()=>G('Perfil').getChild('Creditos').getAsNumber(), av=()=>hub.lsAviso&&hub.lsAviso.texto;
   G('Perfil').getChild('Mochila').fromJSObject([]); G('Perfil').getChild('Alijo').fromJSObject([]); G('Perfil').getChild('Creditos').setNumber(0);
   assert.deepEqual(Pm(),{Activas:{},Hechas:{}}); assert.deepEqual(MI.libres('Encargado'),['Mis_Limpieza','Mis_Chatarra'],'Mis_Nivel1 pide el Permiso del Nivel 1');
@@ -294,6 +294,9 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   hablar(); assert(/Encargo aceptado: Limpiar el Nivel 0/.test(av()),av()); assert.deepEqual(Object.keys(Pm().Activas),['Mis_Limpieza']);
   hablar(); assert.deepEqual(Object.keys(Pm().Activas).sort(),['Mis_Chatarra','Mis_Limpieza']);
   hablar(); assert(/Sigue con tus encargos/.test(av()),'nada nuevo que aceptar'); assert.equal(Object.keys(Pm().Activas).length,2);
+  // la mision que da una ubicacion abre su mapa al aceptarla (fase 139)
+  { const p0=G('Perfil').toJSObject(), X=hub.getGame().lsExpediciones, PM=G('Perfil').getChild('Mapas'); PM.fromJSObject({}); G('Perfil').getChild('Progreso').getChild('Mejoras').getChild('Mejora_AccesoNivel1').setNumber(1); G('Perfil').getChild('Misiones').getChild('Activas').fromJSObject({});
+    const fi=()=>MI.filas('Encargado').find(q=>q.id==='Mis_Nivel1'); assert(/ubicación de Nivel 1/.test(fi().lineas[1]),fi().lineas[1]); assert.equal(X.estado('Nivel1'),''); fi().hacer(); assert.equal(X.estado('Nivel1'),'abierto'); assert.equal(PM.getChild('Nivel1').getAsNumber(),2); assert.equal(MI.ubicacion('Mis_Nivel1'),'','ya la tienes'); G('Perfil').fromJSObject(p0); }
   // tope de activas
   G('DatosGame').getChild('Config').getChild('Misiones').getChild('MaxActivas').setNumber(2); G('Perfil').getChild('Progreso').getChild('Mejoras').getChild('Mejora_AccesoNivel1').setNumber(1);
   hablar(); assert(/maximo de encargos/.test(av()),av()); assert(!Pm().Activas.Mis_Nivel1,'tope de 2'); G('DatosGame').getChild('Config').getChild('Misiones').getChild('MaxActivas').setNumber(3);
@@ -313,6 +316,9 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   const g0=G('Perfil').toJSObject(), carga=d=>{ G('Partida').getChild('Carga').fromJSObject(d); G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(1); G('Partida').getChild('Sistema').getChild('VersionLeida').setNumber(3); run(codeMarked('// Aplica Partida.Carga'),hub); };
   g0.Misiones.Activas.Mis_Fantasma={Progreso:{0:1}}; G('Perfil').getChild('Misiones').fromJSObject({Activas:{},Hechas:{}}); carga(g0);
   assert.deepEqual(Pm(),{Activas:{Mis_Limpieza:{Progreso:{0:2}},Mis_Nivel1:{Progreso:{}}},Hechas:{Mis_Chatarra:1}},'misiones recargadas (la que ya no existe se descarta)'); assert.equal(MI.cuanto('Mis_Limpieza',0),2);
+  // mapas descubiertos (fase 139): se guardan; los de mapas que ya no existen o con basura se descartan; una partida vieja recupera los de sus misiones
+  { const Mp=()=>G('Perfil').getChild('Mapas').toJSObject(), con=(mapas,mis)=>{ const d=JSON.parse(JSON.stringify(g0)); d.Mapas=mapas; if(!mis) delete d.Misiones; carga(d); return Mp(); };
+    assert.deepEqual(con({Nivel1:1,Fantasma:2,Nivel0:'x'}),{Nivel1:1}); assert.deepEqual(con(undefined),{},'partida vieja sin misiones'); assert.deepEqual(con(undefined,true),{Nivel1:2},'partida vieja con el encargo aceptado'); }
   const viejo=JSON.parse(JSON.stringify(g0)); delete viejo.Misiones; carga(viejo); assert.deepEqual(Pm(),{Activas:{},Hechas:{}},'partida vieja: sin misiones');
   G('Perfil').getChild('Misiones').fromJSObject({Activas:{},Hechas:{}}); G('Perfil').getChild('Alijo').fromJSObject([]); G('Perfil').getChild('Progreso').getChild('Mejoras').fromJSObject({}); G('Perfil').getChild('Creditos').setNumber(100); npc.deleteFromScene(); }
 // creditos: se guardan; partida vieja sin creditos = iniciales
@@ -1515,9 +1521,16 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 // fase 52 (S6, ADR-034) + fase 60 (B5): centro de expediciones por conexiones (Config.Expediciones.Salidas + portales), ficha y Partir
 { let MEJ; const COM=codeMarked('// Sis_Comercio'), snap=G('Perfil').toJSObject(), PF=()=>G('Perfil'), MA=hub.getGame().lsExpediciones, est=hub.svars.get('EstadosGame'), SAL=G('DatosGame').getChild('Config').getChild('Expediciones').getChild('Salidas');
   { const Q=G('DatosGame').getChild('Mapas'), d=Q.toJSObject(); Q.fromJSObject({Nivel0:d.Nivel0,Nivel1:d.Nivel1}); SAL.fromJSObject(['Nivel0']); } // este bloque prueba las reglas con dos mapas conocidos; que cada mapa este bien lo miran datos.py y mapa.py
-  assert.equal(MA.version,5); MEJ=PF().getChild('Progreso').getChild('Mejoras'); MEJ.getChild('Mejora_AccesoNivel1').setNumber(1); PF().getChild('Santuario').getChild('Modulos').fromJSObject({});
+  assert.equal(MA.version,6); PF().getChild('Mapas').fromJSObject({}); MEJ=PF().getChild('Progreso').getChild('Mejoras'); MEJ.getChild('Mejora_AccesoNivel1').setNumber(1); PF().getChild('Santuario').getChild('Modulos').fromJSObject({});
   G('DatosGame').getChild('Mapas').getChild('Nivel0').getChild('Jefes').fromJSObject([]);
   assert.deepEqual(MA.rutas(),{Nivel0:{desde:''},Nivel1:{desde:'Nivel0'}},'B5: el Nivel 1 se alcanza por el portal del Nivel 0'); assert(MA.ficha('Nivel0').lineas.some(l=>/Zonas: .*Enfermería/.test(l)),'la ficha dice que zonas de botin hay');
+  // descubrir (fase 139): al empezar solo el Nivel 0; lo que hay tras su portal asoma sin nombre; llegar lo abre si es Fija; la mision lo abre aunque no lo sea
+  const DM=G('DatosGame').getChild('Mapas'), PM=PF().getChild('Mapas'), n1=()=>MA.filas().find(x=>x.id==='Nivel1');
+  assert.deepEqual([MA.estado('Nivel0'),MA.estado('Nivel1')],['abierto','']); assert(n1().titulo==='???' && !n1().boton && !n1().hacer && /Nivel 0/.test(n1().lineas[1]),'asoma sin nombre: '+JSON.stringify(n1())); assert(n1().cat==='Estratos' && n1().catNombre==='Estratos  1/2',n1().catNombre);
+  { const q=MA.ficha('Nivel1'); assert(q.titulo==='???' && !/Botin|Enemigos/.test(q.lineas.join('|')) && q.lineas.length===3,'la ficha tampoco lo cuenta: '+q.lineas); }
+  { const d=DM.toJSObject(); DM.fromJSObject(Object.assign({},d,{Secreto:Object.assign({},d.Nivel1,{Ficha:{},Requiere:[],Fija:0})})); assert.deepEqual(MA.filas().map(x=>x.id),['Nivel0','Nivel1'],'sin portal ni mision no aparece'); MA.descubrir(['Secreto'],2); assert(MA.filas().find(x=>x.id==='Secreto').ok,'con su ubicacion se sale directo'); DM.fromJSObject(d); PM.fromJSObject({}); }
+  assert.deepEqual(MA.descubrir(['Nivel1','NoExiste'],1),['Nivel1']); assert.deepEqual(MA.descubrir(['Nivel1'],1),[],'solo una vez'); assert(n1().ok && n1().hacer && n1().catNombre==='Estratos  2/2','es Fija: ya se sale directo');
+  DM.getChild('Nivel1').getChild('Fija').setNumber(0); assert.equal(MA.estado('Nivel1'),'visto'); assert.deepEqual(MA.descubrir(['Nivel1'],2),['Nivel1']); assert(n1().ok,'por mision, aunque no sea Fija'); MA.descubrir(['Nivel1'],1); assert.equal(PM.getChild('Nivel1').getAsNumber(),2,'nunca baja'); PM.getChild('Nivel1').setNumber(1); // sigue: conocido, sin Fija
   let f=MA.filas(); assert.deepEqual(f.map(x=>x.id),['Nivel0','Nivel1']);
   const g0=f[0], m0=f[1]; assert(g0.ok && /Peligro 1\/3/.test(g0.titulo) && /Enemigos 12 +Cajas 18 +Salidas 2/.test(g0.lineas[1]),'fila: '+g0.titulo+' | '+g0.lineas[1]);
   assert(!m0.ok && !m0.hacer && m0.boton==='Por portal' && /Se llega desde Nivel 0/.test(m0.lineas[1]),'B5: el Nivel 1 no es destino directo aunque este abierto: '+m0.lineas[1]);
@@ -1525,8 +1538,9 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   ['Se llega desde Nivel 0','Requiere: .*\\(cumplido\\)','Patrullas: hasta 5 grupos','Enemigos: .*Unidad pesada x1.*\\(\\+6 en zonas\\)','Jefe: Capataz Skorn 40%','Botin: ','Salidas: .*Muelle 9 s','Portales: Nivel 0'].forEach(r=>assert(fm.lineas.some(l=>new RegExp(r).test(l)),'ficha Nivel 1: '+r+' | '+fm.lineas.join(' / ')));
   assert(/Sales desde el Santuario/.test(MA.ficha('Nivel0').lineas[0]));
   // salida configurable por datos: si el Santuario saliera a el Nivel 1, se respetaria su requisito
+  DM.getChild('Nivel1').getChild('Fija').setNumber(1);
   SAL.fromJSObject(['Nivel1']); MEJ.getChild('Mejora_AccesoNivel1').setNumber(0); f=MA.filas(); assert.deepEqual(f.map(x=>x.id),['Nivel1','Nivel0']); assert(!f[0].ok && /Requiere/.test(f[0].lineas[1]) && /Bloqueado/.test(f[0].boton),'salida cerrada muestra lo que falta');
-  MEJ.getChild('Mejora_AccesoNivel1').setNumber(1); assert(MA.filas()[0].ok,'con la mejora se abre'); SAL.fromJSObject(['Nivel0']);
+  MEJ.getChild('Mejora_AccesoNivel1').setNumber(1); assert(MA.filas()[0].ok,'con la mejora se abre'); SAL.fromJSObject(['Nivel0']); DM.getChild('Nivel1').getChild('Fija').setNumber(0);
   const pl=hub.getObjects('Player')[0], tv=hub.createObject('TV_MapaSelector'); tv.setPosition(pl.getX()+10,pl.getY());
   hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); assert(hub.lsInteraccion.props.some(x=>x.includes('Expediciones')),'prompt de la tele');
   inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI); inp('Interactuar',0);
@@ -1638,7 +1652,12 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   G('Expedicion').fromJSObject(snapE); G('Perfil').fromJSObject(snapP); run(SAL,map); }
 // fase 63 (bloque B): integridad persistente (extraer no cura, morir = Supervivencia.TrasMuerte), carga y servicio medico
 { const SAL=SALSTA(), PFv=G('Perfil'), snapP=PFv.toJSObject(), CH=G('Partida').getChild('Sistema').getChild('CargaHecha'), ch0=CH.getAsNumber(), EG=G('Expedicion'), snapE=EG.toJSObject();
-  const nueva=()=>{ const sc=mkScene('Mapa_Nivel1'); sc.game.lsInv=Lib; sc.lsInteraccion={rango:()=>200,proponer:()=>{}}; EG.getChild('Estado').setString(''); run(EXP,sc); return sc; };
+  const nueva=()=>{ const sc=mkScene('Mapa_Nivel1'); sc.game.lsInv=Lib; sc.game.lsExpediciones=hub.getGame().lsExpediciones; sc.lsInteraccion={rango:()=>200,proponer:()=>{}}; EG.getChild('Estado').setString(''); run(EXP,sc); return sc; };
+  // llegar a un mapa lo descubre y lo guarda, una vez; en una previsualizacion suelta no (fase 139)
+  { const id=G('Partida').getChild('MapaId'), i0=id.getAsString(), PM=PFv.getChild('Mapas'); id.setString('Nivel1'); PM.fromJSObject({}); CH.setNumber(0); nueva(); assert.deepEqual(PM.toJSObject(),{},'previsualizar no descubre');
+    CH.setNumber(1); let q=nueva(); assert.deepEqual(PM.toJSObject(),{Nivel1:1}); assert(/Nivel descubierto: Nivel 1/.test(q.lsAviso.texto),'avisa'); assert.equal(q.svars.get('Guardado').getChild('Pedir').getAsNumber(),1);
+    q.svars.get('EstadosGame').getChild('Muerte').setNumber(2); run(EXP,q); assert.deepEqual(PM.toJSObject(),{Nivel1:1},'morir no lo borra'); q=nueva(); assert(!q.lsAviso||!/descubierto/.test(q.lsAviso.texto),'la segunda vez no avisa');
+    PM.fromJSObject({}); const t=mkScene('Mapa_Nivel1'); t.game.lsInv=Lib; t.game.lsExpediciones=hub.getGame().lsExpediciones; t.lsInteraccion={rango:()=>200,proponer:()=>{}}; EG.getChild('Estado').setString('EnCurso'); EG.getChild('Mapas').fromJSObject({}); EG.getChild('Transito').setNumber(1); run(EXP,t); assert.deepEqual(PM.toJSObject(),{Nivel1:1},'tambien por un portal'); id.setString(i0); }
   CH.setNumber(1); PFv.getChild('Robot').fromJSObject({Actual:60,Estructural:10}); let sc=nueva();
   assert.deepEqual(EG.getChild('Robot').toJSObject(),{Actual:60,Estructural:10,Estados:{}},'sale con la integridad del perfil');
   EG.getChild('Robot').fromJSObject({Actual:45,Estructural:12,Estados:{SangradoLeve:{Pilas:1,Resto:5,Tick:1}}});

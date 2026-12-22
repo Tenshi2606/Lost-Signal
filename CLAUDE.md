@@ -5,7 +5,7 @@ Instrucciones permanentes para cualquier sesión que trabaje en este proyecto. L
 ## 1. Identidad y dirección
 
 - **Proyecto:** Lost Signal, juego 2D top-down hecho en **GDevelop 5.7.290** (`gdVersion` del JSON). El jugador es un **robot con cabeza de televisor**.
-- **Estado (22-dic-2026, fase 137):** extracción jugable. Santuario con salas (exploración, taller y almacén, armería, laboratorio, enfermería, chatarrería) y dos niveles backrooms **sin fin** (`Mapa_Nivel0`, `Mapa_Nivel1`) unidos por portales, con luz, puertas, zonas de botín, interiores y patrullas. Inventario por cuadrícula, equipo por piezas, uso rápido, supervivencia, enemigos y robots con IA común, encargos, módulos, idiomas (es/en), táctil opcional. Lo probado y lo que no: `Docs/12`.
+- **Estado (22-dic-2026, fase 140):** extracción jugable. Santuario con salas (exploración, taller y almacén, armería, laboratorio, enfermería, chatarrería) y dos niveles backrooms **sin fin** (`Mapa_Nivel0`, `Mapa_Nivel1`) unidos por portales, con luz, puertas, zonas de botín, interiores y patrullas. Inventario por cuadrícula, equipo por piezas, uso rápido, supervivencia, enemigos y robots con IA común, encargos, módulos, idiomas (es/en), táctil opcional. Lo probado y lo que no: `Docs/12`.
 - **Dirección nueva:** **juego de extracción PvE**, single player primero, con arquitectura preparada para multijugador futuro (sin networking todavía).
 - **Loop objetivo:** Santuario → preparar → elegir mapa → expedición (explorar, combatir, lootear) → extraer → volver y gestionar recompensas.
 - **Regla de riesgo:** extraer = conservar lo transportado; morir = perder el botín de la expedición. La progresión permanente vive separada del inventario transportado.
@@ -32,7 +32,7 @@ Todo lo que se añade a menudo vive en `DatosGame` y lo leen sistemas genéricos
 **La tabla «quiero añadir… → dónde» está en `Docs/GUIA_CONTENIDO.md`.** Búscala antes de tocar nada (`grep -i "<lo que sea>" Docs/GUIA_CONTENIDO.md`): casi todo ya es un dato.
 
 Reglas:
-- Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla; nunca `v`): `lsInv`, `lsSonido`, `lsProgreso`, `lsMisiones`, `lsMapa`, `lsRobot`, `lsArmas`, `lsFx`, `lsEnemigos`, `lsNav`, `lsIA`, `lsComercio`, `lsIdioma`, `lsMenu`, `lsOpciones`, `lsNivel`, `lsInterior`, `lsMensajes`, `lsPatrullas`, `lsPuertas`, `lsDatos`, `lsJugador`, `lsBucle`, `lsVision`. Contratos y orden: `Docs/13_LIBRERIAS.md`. Nada de copiar lógica entre externos: se llama a la librería. Quien la use antes de su creador, con guarda.
+- Una librería JS por dominio en `runtimeScene.getGame().ls<Dominio>` con `version` (subirla al cambiarla; nunca `v`): `lsInv`, `lsSonido`, `lsProgreso`, `lsMisiones`, `lsMapa`, `lsRobot`, `lsArmas`, `lsFx`, `lsEnemigos`, `lsNav`, `lsIA`, `lsComercio`, `lsIdioma`, `lsMenu`, `lsOpciones`, `lsNivel`, `lsInterior`, `lsMensajes`, `lsMarcas`, `lsPatrullas`, `lsPuertas`, `lsDatos`, `lsJugador`, `lsBucle`, `lsVision`. Contratos y orden: `Docs/13_LIBRERIAS.md`. Nada de copiar lógica entre externos: se llama a la librería. Quien la use antes de su creador, con guarda.
 - En JS, `getAABB()` es el fotograma entero: el cuerpo (máscara) sale de `getHitBoxes()` o `lsNav.cuerpo(obj)`.
 - `DatosGame` se lee en JS con `game.lsDatos.leer("Rama.Sub")` (copia compartida, **solo lectura**: para cambiar algo, haz tu copia). Nada de `toJSObject()` de datos de diseño en cada fotograma (ADR-068).
 - `Player` es siempre el jugador de esta pantalla. Una regla que valga para cualquiera (a quién ve un enemigo, quién dispara una zona) pregunta a `game.lsJugador` (`cercano`, `todos`), no a `getObjects("Player")[0]` (ADR-069, `Docs/29` §3).
@@ -49,6 +49,8 @@ Reglas:
 - La cámara del mundo solo la mueve `lsCamara` (nada de acciones de cámara ni zoom en otros sitios; se pide un foco). Solo `lsCine` quita el control al jugador.
 - En una instancia de enemigo solo se edita `Colocacion {Arma, Id, Mirada, Ruta}`, con los cuatro campos (ADR-045, `Docs/23` §6).
 - La integridad solo la escriben `salud.js` (máxima) y `supervivencia.js` (daño, estados, tratamientos) en `Expedicion.Robot`; `Perfil.Robot` solo lo escriben expedicion.js (al extraer/morir), la carga y el servicio médico (`lsComercio.curar`); Health es un espejo (`Vida.Actual/Maxima`), a 0 mueres (no hay muerte por cabeza). El daño entra en bruto por `Player.Dano.Pendiente` + `Dano.Fuente` (nombre del enemigo).
+- Quien dañe al jugador desde un sitio concreto pone también `pl.lsGolpeDe = [x, y]`: de ahí sale el arco que dice de qué lado llega (`lsMarcas`).
+- Qué niveles están abiertos lo dice solo `lsExpediciones.estado(id)`; `Perfil.Mapas` guarda cómo se conoce cada uno (`Docs/31` §2).
 - El daño a un enemigo entra solo por `Enemys.Dano.Pendiente` + `Dano.Tipo` (eventos) o `lsEnemigos.danar(obj, n, tipo)` (JS); nadie más resta `Stats.VidaActual` (ADR-028).
 - El dinero es `Perfil.Creditos` (se guarda). Las compras pueden costar material (`Coste`): sale del alijo y luego de la mochila.
 - Lo que se guarda solo está en `Perfil`; la run en `Expedicion`; `DatosGame` no se escribe en juego (única excepción: `lsIdioma` cambia sus textos, ADR-029). No comparar textos visibles en eventos (se traducen): comparar claves o `DatosGame.Textos.*`.
@@ -139,7 +141,7 @@ Tras cada cambio, comprobar como mínimo:
 11. Expedición multi-mapa (fase 29): los enemigos de zona también se guardan (Id `Zona<IDZona>_<n>`, `Vivos` con `Tipo`). Se conserva posición y vida; la IA vuelve a guardia. Colocados y jefes igual: `Muertos` (también si desaparecen sin pasar por Muriendo) y `Vivos` (posición y vida) vía `lsMapa.seguir`.
 12. Un arma con accesorios tirada al suelo suelta los accesorios aparte (el suelo solo guarda ItemId/Cantidad/Cargador). Vender un arma con accesorios los pierde: quitarlos antes.
 13. Jefe = mismo objeto que su enemigo base, más grande y teñido. Sin barra de vida propia en el HUD.
-10. Enemigos: el paso por huecos pequeños está confirmado en GDevelop (22-dic). El resto de las fases 97-137 (robots, balas, cobertura, efectos, sonido, restos de robots, muerte, entradas, cámara, cinemáticas, jugador creado, almacén, comparar, menús, tele, estamina, recarga, niveles 2D, luz, puertas, zonas de botín, HUD, cono, mensajes, interiores, patrullas, robots nuevos, Santuario, mapas sin fin, puntería, granadas de robots, transparencias, siluetas, salas que cambian, cursor y mira telescópica) sigue sin probar en el motor: tablas en `Docs/12`.
+10. Enemigos: el paso por huecos pequeños está confirmado en GDevelop (22-dic). El resto de las fases 97-140 (robots, balas, cobertura, efectos, sonido, restos de robots, muerte, entradas, cámara, cinemáticas, jugador creado, almacén, comparar, menús, tele, estamina, recarga, niveles 2D, luz, puertas, zonas de botín, HUD, cono, mensajes, interiores, patrullas, robots nuevos, Santuario, mapas sin fin, puntería, granadas de robots, transparencias, siluetas, salas que cambian, cursor, mira telescópica, marcas de combate, niveles que se descubren y maniobras de los enemigos) sigue sin probar en el motor: tablas en `Docs/12`.
 
 ## 9. Procedimiento para futuras sesiones
 

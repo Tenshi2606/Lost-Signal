@@ -1,7 +1,7 @@
 """Nivel 0: oficinas amarillas sin fin. Datos de backrooms.genera (alli se explica cada uno)."""
 from backrooms import genera
 globals().update(genera(dict(
-    ID="Nivel0", ESCENA="Mapa_Nivel0", NOMBRE="Nivel 0", TEMA="Amarillo", SEMILLA=7, CELDAS=(14, 9), HUECOS=.4, LUZ=.8, OSCURAS=5, SALAS=6,
+    ID="Nivel0", ESCENA="Mapa_Nivel0", NOMBRE="Nivel 0", FIJA=1, TEMA="Amarillo", SEMILLA=7, CELDAS=(14, 9), HUECOS=.4, LUZ=.8, OSCURAS=5, SALAS=6,
     PUERTAS={"Madera": 4, "Metal": 1, "": 4}, PUERTA_BOTIN="Madera",
     DESCRIPCION="Pasillos amarillos que se repiten. El zumbido no para nunca.", PELIGRO=1, DESDE_SANTUARIO=1, SONIDO="AmbienteNivel", TRANSICION="Glitch",
     EN={"Nombre": "Level 0", "Descripcion": "Yellow corridors, over and over. The hum never stops."},

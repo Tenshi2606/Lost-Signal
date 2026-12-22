@@ -201,3 +201,5 @@ Depende de: Fase 3–4.
 ## 22-dic-2026: fases 133-136 hechas (enemigos que no dan la espalda y granadas, apuntar con precisión, velocidad base, lo que tapa la vista, silueta y salas con versiones; `Docs/30` y `29` §2). Siguiente: probarlas en GDevelop (`Docs/12`) y ajustar números. Si gusta: salas que cambien también durante la partida.
 
 ## 22-dic-2026: fase 137 hecha (cursor solo en menús, mira telescópica del SKD9, revisión para muchos mapas; `Docs/30` §5 y `Docs/26` §9). Siguiente: probarla en GDevelop (`Docs/12`). Propuesto, sin aprobar: dificultad y botín por mapa.
+
+## 22-dic-2026: fases 138-140 hechas (marcas de daño, acierto y muerte; niveles que se descubren y selector por categorías; enemigos que zigzaguean, esquivan, rodean y huyen; `Docs/31`). Siguiente: probarlas en GDevelop (`Docs/12`) y ajustar números. Falta contenido: niveles nuevos que aprovechen `Fija` y `Desbloquea`.

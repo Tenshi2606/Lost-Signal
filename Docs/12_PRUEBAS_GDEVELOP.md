@@ -20,6 +20,20 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fases 138-140: marcas, niveles y táctica (`Docs/31`)
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Dejar que te disparen y te peguen desde lados distintos. | Arco rojo alrededor de ti, hacia quien te ha dado; se apaga en algo más de un segundo. |
+| 2 | Disparar a un enemigo y matarlo. | Cruz blanca y clic al dar; cruz roja con aro y otro sonido al matar. Sin parpadeos. |
+| 3 | Una granada cerca (tuya y de un robot). | El arco señala a la explosión. |
+| 4 | Partida nueva: tele del Santuario. | Pestaña «Estratos 1/2», Nivel 0 con «Partir» y un «???». |
+| 5 | Comprar el permiso, cruzar el portal al Nivel 1 y morir allí. | Aviso «Nivel descubierto»; al volver, el Nivel 1 tiene «Partir». Cerrar y continuar: sigue. |
+| 6 | Otra partida: con el permiso, aceptar «Reconocer el Nivel 1». | El encargo dice que da la ubicación y el Nivel 1 se abre sin haber ido. |
+| 7 | Que te vea un Explorador. | Alarma casi al momento y huye. No se queda temblando contra una pared. |
+| 8 | Que te vea un Skorn de lejos; luego tres a la vez. | Uno corre en zigzag; en grupo, alguno te entra por el lado. |
+| 9 | Disparar a un robot con pistola, tiro a tiro y a ráfagas. | A veces salta a un lado. No atraviesa muros ni cajas. |
+| 10 | Pelear con robots junto a cajas y recargar delante de ellos. | Se tapan enteros, asoman y disparan; mientras recargas, se acercan. |
+
 ## Fase 137: ratón y mira telescópica (`Docs/30` §5)
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|
