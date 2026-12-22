@@ -550,7 +550,7 @@ def capa(base, ov, ruta):  # una traduccion solo puede tapar textos que existen 
 for cod, tr in (IDI.get("Traducciones") or {}).items():
     if cod not in (IDI.get("Lista") or {}): err(f"Idiomas.Traducciones.{cod}: no esta en Lista")
     capa(D, tr, f"Idiomas.Traducciones.{cod}")
-EFMOD = {"AlijoFilas", "Descuento", "ExtraccionRapida", "AlmacenCupo", "Stat"}
+EFMOD = {"AlijoFilas", "Descuento", "ExtraccionRapida", "AlmacenCupo", "Stat", "Integridad", "CajaFuerte"}
 SUST = {}
 for k, m in MODS.items():
     if not m.get("Nombre") or not m.get("Niveles"): err(f"Modulos.{k}: faltan Nombre o Niveles")
@@ -610,23 +610,25 @@ for k in TL:
 for k, d in I.items():
     fuentes = any(e.get("ItemId") == k for t in TL.values() for e in t.get("Entradas", [])) or any(e.get("ItemId") == k for v in D.get("Vendedores", {}).values() for e in v.get("Vende") or []) or any(r.get('Resultado') == k for r in D.get('Recetas', {}).values()) or k in kb.values()
     if not fuentes and not any(e.get("ItemId") == k for m in D.get("Misiones", {}).values() for e in (m.get("Eventos") or []) + ((m.get("Recompensa") or {}).get("Items") or [])) and not (d.get("Tipo") == "mejora" and MODS): avisos.append(f"Items.{k}: no sale en loot ni tiendas (no se puede conseguir)")
-# Instalaciones visibles de los modulos (fase 80)
-_inst = next((o for o in p["objects"] if o["name"] == "Instalacion"), None)
-_anims = {a["name"] for a in (_inst or {}).get("animations", [])}
-_ids = {}
-for mk, m in (D.get("Modulos") or {}).items():
-    for n, nv in enumerate(m.get("Niveles") or [], 1):
-        for x in nv.get("Instalaciones") or []:
-            if not _inst: err(f"Modulos.{mk}: hay Instalaciones pero no existe el objeto Instalacion")
-            if x.get("Id") in _ids: err(f"Modulos.{mk}.{n}: instalacion '{x.get('Id')}' repetida")
-            _ids[x.get("Id")] = (mk, n)
-            if x.get("Animacion", "Generica") not in _anims: err(f"Modulos.{mk}.{n}.{x.get('Id')}: animacion '{x.get('Animacion')}' no existe en Instalacion")
-            if not all(isinstance(x.get(c), (int, float)) for c in ("X", "Y")): err(f"Modulos.{mk}.{n}.{x.get('Id')}: X/Y deben ser numeros")
-for mk, m in (D.get("Modulos") or {}).items():
-    for n, nv in enumerate(m.get("Niveles") or [], 1):
-        for x in nv.get("Instalaciones") or []:
-            for sd in x.get("Sustituye") or []:
-                if sd not in _ids: err(f"Modulos.{mk}.{n}.{x['Id']}: Sustituye '{sd}' inexistente")
+# Maquinas de los modulos (fase 154): cada modulo tiene la suya colocada en el Santuario, un dibujo por nivel (en la maquina y en la ficha) y texto para sus atributos
+_an = {o["name"]: {a["name"] for a in o.get("animations", [])} for o in p["objects"]}
+_pu = [next((v["value"] for v in i["initialVariables"] if v["name"] == "Modulo"), "") for i in next(l for l in p["layouts"] if l["name"] == "Santuario")["instances"] if i["name"] == "Instalacion"]
+if "Base" not in _an["Instalacion"]: err("Instalacion: falta la animacion Base (modulo sin construir)")
+for x in _pu:
+    if x not in MODS: err(f"Santuario: maquina (Instalacion) con Modulo '{x}' que no existe")
+for mk, m in MODS.items():
+    if _pu.count(mk) != 1: err(f"Modulos.{mk}: {_pu.count(mk)} maquinas en el Santuario; coloca una Instalacion con Modulo = {mk}")
+    for n in range(1, len(m.get("Niveles") or []) + 1):
+        for o_, a_ in (("Instalacion", f"{mk}{n}"), ("UI_Inv_Icono", f"Maquina_{mk}{n}")):
+            if a_ not in _an[o_]: err(f"Modulos.{mk}: falta la animacion {a_} en {o_} (Herramientas/arte_mundo.py)")
+    for k in m.get("Notas") or {}:
+        if k not in {f"N{n + 1}" for n in range(len(m["Niveles"]))}: err(f"Modulos.{mk}.Notas.{k}: no es un nivel")
+for a_ in BASE:
+    if a_ not in D["Textos"]["Modulos"]["Atributos"]: err(f"Textos.Modulos.Atributos.{a_}: falta")
+CF = D["Config"]["CajaFuerte"]
+if sum((nv.get("Efectos") or {}).get("CajaFuerte", 0) for m in MODS.values() for nv in m["Niveles"]) > len(CF["Tamanos"]): err("Config.CajaFuerte.Tamanos: faltan tamanos para los niveles que la dan")
+for t_ in CF["NoAcepta"]:
+    if t_ not in {d.get("Tipo") for d in I.values()}: err(f"Config.CajaFuerte.NoAcepta: ningun objeto es de tipo '{t_}'")
 
 # Maquina de estados de animacion (fase 81)
 _ANI = D.get("Animaciones") or {}

@@ -2,7 +2,7 @@
 Uso:  python3 Herramientas/arte_mundo.py proyecto.json [--rehacer]      (necesita Pillow; cierra GDevelop antes)
 - Pinta solo los PNG que faltan (assets/mundo/salidas y assets/mundo/maquinas) y pone sus animaciones en PuntoExtraccion, Interruptor e Instalacion. Con --rehacer los vuelve a pintar todos.
 - Dibujo definitivo: pinta encima del PNG con el mismo nombre y no uses --rehacer despues.
-- Maquinas: una animacion por dibujo, <Dibujo><nivel> (Reactor1, Reactor2...); DatosGame.Modulos.<Id>.Maquina.Dibujo dice cual usa cada modulo. Base = el hueco sin construir.
+- Maquinas: una animacion por dibujo, <Dibujo><nivel> (Reactor1, Reactor2...), con <Dibujo> = id del modulo (DatosGame.Modulos). Base = el hueco sin construir.
 - Maquina nueva: una funcion mas en MAQUINAS que pinta sobre un lienzo de 64 x 64 segun su nivel."""
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

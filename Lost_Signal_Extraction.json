@@ -16796,6 +16796,644 @@
               ]
             }
           ]
+        },
+        {
+          "name": "Maquina_Almacen1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Almacen1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Almacen2",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Almacen2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Armeria1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Armeria1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Armeria2",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Armeria2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_DepMunicion1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_DepMunicion1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_DepMunicion2",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_DepMunicion2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_DepMedico1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_DepMedico1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_DepMedico2",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_DepMedico2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Reactor1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Reactor1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Reactor2",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Reactor2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Reactor3",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Reactor3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Comunicaciones1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Comunicaciones1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Comunicaciones2",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Comunicaciones2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Comunicaciones3",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Comunicaciones3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Taller1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Taller1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_SoporteVital1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_SoporteVital1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_SoporteVital2",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_SoporteVital2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_SoporteVital3",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_SoporteVital3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Servos1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Servos1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_Servos2",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_Servos2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_CajaFuerte1",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_CajaFuerte1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Maquina_CajaFuerte2",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Maquina_CajaFuerte2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -20289,7 +20927,14 @@
       "persistentUuid": "901671f3-7fec-49c9-842d-4a1d48465189",
       "type": "Sprite",
       "updateIfNotVisible": false,
-      "variables": [],
+      "variables": [
+        {
+          "name": "Modulo",
+          "type": "string",
+          "value": "",
+          "persistentUuid": "8846666e-dc35-4a3b-b8e8-bae296f862c8"
+        }
+      ],
       "effects": [],
       "behaviors": [
         {
@@ -20298,390 +20943,6 @@
         }
       ],
       "animations": [
-        {
-          "name": "Generica",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": true,
-                  "image": "key.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 8,
-                    "y": 8
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": [
-                    [
-                      {
-                        "x": 1,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 15
-                      },
-                      {
-                        "x": 1,
-                        "y": 15
-                      }
-                    ]
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Almacen",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": true,
-                  "image": "key.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 8,
-                    "y": 8
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": [
-                    [
-                      {
-                        "x": 1,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 15
-                      },
-                      {
-                        "x": 1,
-                        "y": 15
-                      }
-                    ]
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Armeria",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": true,
-                  "image": "key.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 8,
-                    "y": 8
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": [
-                    [
-                      {
-                        "x": 1,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 15
-                      },
-                      {
-                        "x": 1,
-                        "y": 15
-                      }
-                    ]
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "DepMunicion",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": true,
-                  "image": "key.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 8,
-                    "y": 8
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": [
-                    [
-                      {
-                        "x": 1,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 15
-                      },
-                      {
-                        "x": 1,
-                        "y": 15
-                      }
-                    ]
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "DepMedico",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": true,
-                  "image": "key.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 8,
-                    "y": 8
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": [
-                    [
-                      {
-                        "x": 1,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 15
-                      },
-                      {
-                        "x": 1,
-                        "y": 15
-                      }
-                    ]
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Reactor",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": true,
-                  "image": "key.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 8,
-                    "y": 8
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": [
-                    [
-                      {
-                        "x": 1,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 15
-                      },
-                      {
-                        "x": 1,
-                        "y": 15
-                      }
-                    ]
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Comunicaciones",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": true,
-                  "image": "key.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 8,
-                    "y": 8
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": [
-                    [
-                      {
-                        "x": 1,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 15
-                      },
-                      {
-                        "x": 1,
-                        "y": 15
-                      }
-                    ]
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Taller",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": true,
-                  "image": "key.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 8,
-                    "y": 8
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": [
-                    [
-                      {
-                        "x": 1,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 1
-                      },
-                      {
-                        "x": 15,
-                        "y": 15
-                      },
-                      {
-                        "x": 1,
-                        "y": 15
-                      }
-                    ]
-                  ]
-                }
-              ]
-            }
-          ]
-        },
         {
           "name": "Base",
           "useMultipleDirections": false,
@@ -29738,6 +29999,9 @@
         },
         {
           "name": "MesaTrabajo"
+        },
+        {
+          "name": "Instalacion"
         }
       ]
     },
@@ -37958,6 +38222,12 @@
                           "persistentUuid": "cccc256c-e942-4492-8bc5-8184c60b6527",
                           "type": "string",
                           "value": "Misiones.SinEncargos"
+                        },
+                        {
+                          "name": "Ficha",
+                          "type": "string",
+                          "value": "ficha",
+                          "persistentUuid": "89beb028-717b-4b85-b5ca-f4d069de5c82"
                         }
                       ]
                     },
@@ -38945,6 +39215,103 @@
                 }
               ],
               "persistentUuid": "269571fa-6943-4685-9350-f7b83d5bf153"
+            },
+            {
+              "name": "CajaFuerte",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Tamanos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "w",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "f4a61028-e443-489e-b309-b7c8a7767ee8"
+                        },
+                        {
+                          "name": "h",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "1a05f7c4-743d-401e-aacc-88bf110f1f00"
+                        }
+                      ],
+                      "persistentUuid": "1ba9ea33-9b71-4671-89b3-87d02b092c88"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "w",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "161319a8-a753-48d5-ae20-d8e9a2aa03ea"
+                        },
+                        {
+                          "name": "h",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "77123a6f-c120-4a5f-b7d7-94e57da2ed82"
+                        }
+                      ],
+                      "persistentUuid": "299127c1-af04-48f4-8bdb-902f0a2bdff7"
+                    }
+                  ],
+                  "persistentUuid": "a9304f24-d4c6-419a-b46a-f1fc1c515c39"
+                },
+                {
+                  "name": "NoAcepta",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "arma",
+                      "persistentUuid": "1af744dc-586c-4ff7-9b4b-5c652d405491"
+                    },
+                    {
+                      "type": "string",
+                      "value": "mochila",
+                      "persistentUuid": "7e789deb-0b6a-4213-91b0-e38a8e37510a"
+                    },
+                    {
+                      "type": "string",
+                      "value": "plano",
+                      "persistentUuid": "de13c2db-63a8-432b-9f78-65b2510388f4"
+                    }
+                  ],
+                  "persistentUuid": "d600ab58-2746-4df4-8983-84b6422d81e5"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "200;170;80",
+                  "persistentUuid": "ff0cd949-b6f0-4e15-8838-a23dc81059f1"
+                }
+              ],
+              "persistentUuid": "b55f615e-bdb4-4b5b-8617-b60873129c5f"
+            },
+            {
+              "name": "Modulos",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "RangoMaquina",
+                  "type": "number",
+                  "value": 34,
+                  "persistentUuid": "2a57e071-ec3d-49cb-8158-6dfc4a08a873"
+                }
+              ],
+              "persistentUuid": "277c6720-0015-4549-853f-d6c7e8a59693"
             }
           ]
         },
@@ -48032,6 +48399,20 @@
                               "persistentUuid": "ad2a9f51-7571-433b-b712-8def1ad7d114",
                               "type": "string",
                               "value": "Armory"
+                            },
+                            {
+                              "name": "Notas",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "N1",
+                                  "type": "string",
+                                  "value": "the Armorer sells the full catalogue",
+                                  "persistentUuid": "2b7a9bae-3514-4e34-a1bd-c9fbaf669a9e"
+                                }
+                              ],
+                              "persistentUuid": "3ab94864-166e-43f3-8e8f-c18d09aa42b8"
                             }
                           ]
                         },
@@ -48052,6 +48433,20 @@
                               "persistentUuid": "db3e3b35-3d1d-43d4-94ce-85df0761f7f0",
                               "type": "string",
                               "value": "Communications"
+                            },
+                            {
+                              "name": "Notas",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "N3",
+                                  "type": "string",
+                                  "value": "access to Level 1",
+                                  "persistentUuid": "f295be27-702f-4a5c-bcc1-18f70d5d5f45"
+                                }
+                              ],
+                              "persistentUuid": "5aeaad98-fbaf-4af5-8141-578ff94568b7"
                             }
                           ]
                         },
@@ -48132,8 +48527,82 @@
                               "persistentUuid": "40a779f5-823c-4b17-abeb-e6baf3c12e32",
                               "type": "string",
                               "value": "Workshop"
+                            },
+                            {
+                              "name": "Notas",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "N1",
+                                  "type": "string",
+                                  "value": "Workshop recipes and vest repair",
+                                  "persistentUuid": "a5cc90a5-c5c3-4e60-a2fe-81c19b140db2"
+                                }
+                              ],
+                              "persistentUuid": "8e161bb0-ce81-4853-b9ad-eae9b556a4e6"
                             }
                           ]
+                        },
+                        {
+                          "name": "SoporteVital",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Life support",
+                              "persistentUuid": "749595f0-ca1e-4c74-bd9a-a466dfa05454"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Reinforces the chassis: more maximum integrity.",
+                              "persistentUuid": "e1497ecc-3e08-4201-a908-26a12d18c7af"
+                            }
+                          ],
+                          "persistentUuid": "fcabf191-aaa6-4a3b-ae16-2c8e0f6667d5"
+                        },
+                        {
+                          "name": "Servos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Servo bench",
+                              "persistentUuid": "18dfe404-f0dd-49a4-aced-b95159f0c0fc"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Tunes your motors: carry more and walk faster.",
+                              "persistentUuid": "d86c31e2-901c-4514-9771-8ed29ae2a4c4"
+                            }
+                          ],
+                          "persistentUuid": "c595aee5-dc0c-4174-b024-cd0873cb79f4"
+                        },
+                        {
+                          "name": "CajaFuerte",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Safe",
+                              "persistentUuid": "29e395d6-14f7-42cc-82f5-8eec1b0eb0cb"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "A small box you carry with you: what you keep inside is not lost when you die.",
+                              "persistentUuid": "0d382e4a-9ed6-4762-bd38-5b86090c9b4b"
+                            }
+                          ],
+                          "persistentUuid": "75027412-ec1f-43d5-85d7-23de64f5775a"
                         }
                       ]
                     },
@@ -49568,6 +50037,18 @@
                               "type": "string",
                               "value": "Extract it first: blueprints are read in the Sanctuary",
                               "persistentUuid": "72df57d3-1b87-4969-94ea-a81bf459fd55"
+                            },
+                            {
+                              "name": "CajaFuerte",
+                              "type": "string",
+                              "value": "Safe",
+                              "persistentUuid": "b4679ae3-e54d-409b-a056-c409526ef829"
+                            },
+                            {
+                              "name": "CajaNo",
+                              "type": "string",
+                              "value": "That can't go in the safe",
+                              "persistentUuid": "d129a515-e495-433e-98f8-f3395af8a624"
                             }
                           ]
                         },
@@ -50246,6 +50727,172 @@
                               "persistentUuid": "50cbf44d-8ace-47d8-ba51-cf7954f98938",
                               "type": "string",
                               "value": "Requires"
+                            },
+                            {
+                              "name": "Titulo",
+                              "type": "string",
+                              "value": "Sanctuary modules",
+                              "persistentUuid": "5c8ae0b1-ebbd-4da6-b67b-8db3fb6d637f"
+                            },
+                            {
+                              "name": "Construir",
+                              "type": "string",
+                              "value": "Build",
+                              "persistentUuid": "2ecca50e-9018-4a70-be4d-672196b33756"
+                            },
+                            {
+                              "name": "Mejorar",
+                              "type": "string",
+                              "value": "Upgrade",
+                              "persistentUuid": "da963063-0aa8-4713-b977-825f4e1bb4d0"
+                            },
+                            {
+                              "name": "Ver",
+                              "type": "string",
+                              "value": "View",
+                              "persistentUuid": "02efcd20-2cb2-4fcd-add1-90fe7319ede6"
+                            },
+                            {
+                              "name": "SinConstruir",
+                              "type": "string",
+                              "value": "Not built. It goes in the workshop and storage room.",
+                              "persistentUuid": "f9cb4719-a73c-4dcc-9318-a3839308774a"
+                            },
+                            {
+                              "name": "Hecho",
+                              "type": "string",
+                              "value": "[Done]",
+                              "persistentUuid": "662d5974-f9e8-4f6d-9d32-072d5d2dd7ec"
+                            },
+                            {
+                              "name": "Siguiente",
+                              "type": "string",
+                              "value": "[Next]",
+                              "persistentUuid": "128d2395-9d75-44cc-a8df-9f7312267aa4"
+                            },
+                            {
+                              "name": "Despues",
+                              "type": "string",
+                              "value": "[Later]",
+                              "persistentUuid": "a270ff31-dcfd-46d9-8218-063f3689c706"
+                            },
+                            {
+                              "name": "Efectos",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "AlijoFilas",
+                                  "type": "string",
+                                  "value": "{n} more rows in storage",
+                                  "persistentUuid": "9f36f498-5916-463a-acd3-bb35a18df6a1"
+                                },
+                                {
+                                  "name": "Descuento",
+                                  "type": "string",
+                                  "value": "{p}% off in shops",
+                                  "persistentUuid": "364add18-7d25-404e-a811-f9f0726c1abf"
+                                },
+                                {
+                                  "name": "ExtraccionRapida",
+                                  "type": "string",
+                                  "value": "you extract {p}% faster",
+                                  "persistentUuid": "c6c2286b-4c03-4868-9924-88b090fd8310"
+                                },
+                                {
+                                  "name": "AlmacenCupo",
+                                  "type": "string",
+                                  "value": "{n} more slots in {c}",
+                                  "persistentUuid": "d02a8906-5e65-4636-bd8b-c73f8113ad0f"
+                                },
+                                {
+                                  "name": "Integridad",
+                                  "type": "string",
+                                  "value": "+{n} maximum integrity",
+                                  "persistentUuid": "58bf14b3-18db-4410-8f85-f6688e43cf9c"
+                                },
+                                {
+                                  "name": "CajaFuerte",
+                                  "type": "string",
+                                  "value": "{w}x{h} safe",
+                                  "persistentUuid": "54aa1818-b9d3-4707-9d00-d5a7e9e1ce8a"
+                                },
+                                {
+                                  "name": "Suma",
+                                  "type": "string",
+                                  "value": "{n} {a}",
+                                  "persistentUuid": "0e4bff94-19e3-4d76-a7a6-f7e2e0627619"
+                                },
+                                {
+                                  "name": "Mult",
+                                  "type": "string",
+                                  "value": "{p}% {a}",
+                                  "persistentUuid": "f9721093-4a5f-4c19-945b-2e688c1f1744"
+                                }
+                              ],
+                              "persistentUuid": "6205ccc8-95f4-47df-a16e-f2af917985d8"
+                            },
+                            {
+                              "name": "Atributos",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "CargaMax",
+                                  "type": "string",
+                                  "value": "maximum load",
+                                  "persistentUuid": "5689ed6f-aaca-4824-a741-783cbc65b97b"
+                                },
+                                {
+                                  "name": "EnergiaDrenaje",
+                                  "type": "string",
+                                  "value": "energy use",
+                                  "persistentUuid": "d888ff12-6bd2-4748-bcf0-7bfbe731952e"
+                                },
+                                {
+                                  "name": "EnergiaMax",
+                                  "type": "string",
+                                  "value": "maximum energy",
+                                  "persistentUuid": "d70fd438-5b7c-4c3d-82f4-fd72d54beadf"
+                                },
+                                {
+                                  "name": "EnergiaRegen",
+                                  "type": "string",
+                                  "value": "energy recovered per second",
+                                  "persistentUuid": "3b097457-aa78-44d9-8610-2a25e8d5dabc"
+                                },
+                                {
+                                  "name": "EnergiaRegenRetardo",
+                                  "type": "string",
+                                  "value": "energy recovery delay",
+                                  "persistentUuid": "f2038277-2e01-41c3-b19f-2a1c61b5dee2"
+                                },
+                                {
+                                  "name": "EnergiaUmbral",
+                                  "type": "string",
+                                  "value": "minimum energy to sprint",
+                                  "persistentUuid": "7244cb0f-d111-4098-9705-091ea1466607"
+                                },
+                                {
+                                  "name": "FactorAgachado",
+                                  "type": "string",
+                                  "value": "stealth speed",
+                                  "persistentUuid": "b593b66b-6594-4d61-a952-88b04ed94847"
+                                },
+                                {
+                                  "name": "FactorCorrer",
+                                  "type": "string",
+                                  "value": "sprint speed",
+                                  "persistentUuid": "64d560df-2545-4f23-92a5-6d4fcb6fce88"
+                                },
+                                {
+                                  "name": "VelocidadAndar",
+                                  "type": "string",
+                                  "value": "walking speed",
+                                  "persistentUuid": "509709d7-e62c-4e4e-b04a-993f4e07784a"
+                                }
+                              ],
+                              "persistentUuid": "506eb3a1-3c91-4948-afcb-feed77bc6cec"
                             }
                           ]
                         },
@@ -67499,64 +68146,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "973a0a04-f309-461c-9c69-bc75449e3adb",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "703ef38b-72a9-4180-910d-f6d6f7c11083",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "fa4be037-e3a1-43d0-b25b-40667f1256b5",
-                                  "type": "string",
-                                  "value": "Almacen"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "442b28f8-2004-421a-9818-f5fc98a0318c",
-                                  "type": "string",
-                                  "value": "180;140;90"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "b60e98ce-2c88-4156-b41b-e5b208bf796a",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "d13018da-89d0-40a9-b935-1d8041155ca6",
-                                  "type": "string",
-                                  "value": "Estanteria1"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "fc6ae722-d4cf-47a1-9508-d4176aa8ef22",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "38dd17c0-0f12-40c4-9341-42bd1eef19eb",
-                                  "type": "number",
-                                  "value": 208
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "17d447d0-f2b6-4c58-ad0d-5b20818b9c13",
-                                  "type": "number",
-                                  "value": 304
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "2b353c26-9b82-46a6-aa6c-47293edec4c4",
                           "type": "array",
@@ -67618,64 +68207,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "e93c6917-fe66-4745-bc25-d883e6e9591b",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "0648aa40-8533-4114-932c-0ccedbc4f567",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "85a0ac9b-54e0-4958-b8fd-e3d8df605167",
-                                  "type": "string",
-                                  "value": "Almacen"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "0549dd74-9e0c-4309-8e9f-8fdb592d0023",
-                                  "type": "string",
-                                  "value": "200;160;100"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "094ed58b-fd1c-4482-9155-c750625db25d",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "9452e54b-9f0a-4532-87cc-974563d82ac7",
-                                  "type": "string",
-                                  "value": "Estanteria2"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "43100d4d-6b28-4496-a8f1-b184559f542d",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "55045622-8f5d-416e-b90d-6a56cc2103e4",
-                                  "type": "number",
-                                  "value": 272
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "701faec3-b2cd-4116-a2fd-bd8ee34e3a18",
-                                  "type": "number",
-                                  "value": 304
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "6e86ef60-f3bd-4a05-8db7-59618a01fe27",
                           "type": "array",
@@ -67709,6 +68240,26 @@
                   "persistentUuid": "6fdda7ab-6e7e-4c65-8828-ef11557cdaf6",
                   "type": "number",
                   "value": 1
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "33b9a519-ec9b-44b6-8860-4d50844bf45d"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "110;84;50",
+                      "persistentUuid": "157d11bd-68a7-42fb-bbbb-83c7bb047e39"
+                    }
+                  ],
+                  "persistentUuid": "e6233c8e-478a-433c-b1dd-8e0faacfd926"
                 }
               ]
             },
@@ -67766,64 +68317,6 @@
                                   "persistentUuid": "bb952e95-5d97-46da-8ac2-dd2dabd863d8",
                                   "type": "number",
                                   "value": 5
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "3a18ba4b-d6ac-4c18-b830-06b1c61fb613",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "dba06cbe-cd59-40c4-a9b9-1f5a1da34264",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "c9dbf0cf-04d0-40b7-95b9-b09b644b1f27",
-                                  "type": "string",
-                                  "value": "Armeria"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "7c54a45e-a7c3-4095-85a6-1fb9136827f6",
-                                  "type": "string",
-                                  "value": "160;160;170"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "c941bec1-7454-4bfb-b9fe-459184d3d262",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "70b66bff-50b5-442b-a8c9-117fb0cc0f2a",
-                                  "type": "string",
-                                  "value": "Rack1"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "9b6aabb9-4068-4dc7-9c58-7bd6fe1705b8",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "d9ce5c0a-1f34-429c-9183-ca4739a3306b",
-                                  "type": "number",
-                                  "value": 944
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "9e577e4b-8c21-4e1d-bf35-0335eeed7aaa",
-                                  "type": "number",
-                                  "value": 304
                                 }
                               ]
                             }
@@ -67900,64 +68393,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "9fc30f1a-c481-414f-b7cd-d75e868b956b",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "0da32d73-a5f5-4e2e-87e8-072923efd403",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "b6526f3c-52ce-40b2-ac2d-001b14f6d2fd",
-                                  "type": "string",
-                                  "value": "Armeria"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "43a6b593-30ca-4893-bd77-cfb002a26d31",
-                                  "type": "string",
-                                  "value": "190;190;200"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "e4d271ec-df13-46b8-9fb5-fb3062c5847b",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "42b83dc6-093d-4cff-9909-ae61704a240c",
-                                  "type": "string",
-                                  "value": "Rack2"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "4bc6d848-5c5e-401b-a553-44eed757ff96",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "914905c2-abda-43b8-8d0f-c9254b89768a",
-                                  "type": "number",
-                                  "value": 976
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "6506d2c6-c4de-4034-9041-67f1d70518b3",
-                                  "type": "number",
-                                  "value": 336
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "08e3732b-dadf-4c8c-b2ba-217851e6c84d",
                           "type": "array",
@@ -67985,6 +68420,40 @@
                   "persistentUuid": "fd579ff6-5d1f-4a79-93aa-ead804eff539",
                   "type": "number",
                   "value": 2
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "b432fef4-4f9d-42b2-a895-03e3d1935629"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "96;96;110",
+                      "persistentUuid": "b348a814-fcd2-4bc3-89bb-20e7eb0c8c19"
+                    }
+                  ],
+                  "persistentUuid": "a307ab73-d977-41b4-814b-9c0acfc4c70d"
+                },
+                {
+                  "name": "Notas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "N1",
+                      "type": "string",
+                      "value": "el Armero vende todo su catalogo",
+                      "persistentUuid": "5b0807e3-1e1a-4f3e-86a4-0e3fe17dfc11"
+                    }
+                  ],
+                  "persistentUuid": "3d51e00e-3a78-4d8c-8656-638cec5e0663"
                 }
               ]
             },
@@ -68036,64 +68505,6 @@
                               "persistentUuid": "baedb9b6-6830-4697-a88d-1e5c95ca4729",
                               "type": "number",
                               "value": 0.1
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "398a7481-8be2-419a-88bf-9e9dd6440bc9",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "f934fdac-d974-48d5-874b-7e815a122617",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "0c574717-4a35-4742-8ace-2635b0f2675d",
-                                  "type": "string",
-                                  "value": "Comunicaciones"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "8ba252ea-46ec-4388-9ee7-2a60d4bd4507",
-                                  "type": "string",
-                                  "value": "150;120;220"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "d6e46d2c-7bd5-4e4c-9d8e-007f726c7be4",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "7f026543-cba4-44bd-9002-793e5619ee86",
-                                  "type": "string",
-                                  "value": "Antena1"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "964fb6d9-6d98-4033-af94-eacd4c3eb203",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "eea6cfbd-7217-45be-b5fc-a72bb7c3ee9d",
-                                  "type": "number",
-                                  "value": 752
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "95cd04da-8b92-4ad1-a097-26b78050ed31",
-                                  "type": "number",
-                                  "value": 528
-                                }
-                              ]
                             }
                           ]
                         },
@@ -68160,64 +68571,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "09d09b7a-85aa-4c35-b44f-a64472a8e8a9",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "92e6cddc-11cc-4b10-950c-fca9ee482884",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "f800ca0e-725e-4365-9f6b-4be46c48da5b",
-                                  "type": "string",
-                                  "value": "Comunicaciones"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "563541ae-e5df-413a-bd60-3d2dbbe469ab",
-                                  "type": "string",
-                                  "value": "170;140;240"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "47898a8b-8305-4270-8b28-ba40d8a03ca4",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "bc5ccc70-8c4a-4605-890f-8b0470e1b259",
-                                  "type": "string",
-                                  "value": "Antena2"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "00016b79-b5fe-4907-a6dc-78029e6ccb44",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "5be98bc7-c9c8-459e-b4ff-14f3005626ff",
-                                  "type": "number",
-                                  "value": 752
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "eeae1537-3230-48c7-8803-384c4ebbcd58",
-                                  "type": "number",
-                                  "value": 592
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "46a4570c-a431-468d-b85a-067a2d4aa02a",
                           "type": "array",
@@ -68272,64 +68625,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "7c0562c8-ae2b-47ea-aff8-f634bb71ec11",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "05ce7347-b5c7-4120-93e9-b1d2f10aef60",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "80282e5b-5eeb-447a-9f12-7f3dda393a90",
-                                  "type": "string",
-                                  "value": "Comunicaciones"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "36fb717b-db14-4fce-bfe8-cd76b7f5e9a3",
-                                  "type": "string",
-                                  "value": "190;160;255"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "c0806382-6e01-42c1-97e5-42624d062d9b",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "88c93502-c4ec-4d48-bb36-9fd6ef4511dd",
-                                  "type": "string",
-                                  "value": "Antena3"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "10b80871-fc0f-47e9-828a-247d65080ccb",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "979e055b-af89-4063-8154-29531e438622",
-                                  "type": "number",
-                                  "value": 784
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "349d56fe-1886-4757-8b3d-446e571e2ed5",
-                                  "type": "number",
-                                  "value": 624
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "15b0f898-1d9d-4ae6-b3a9-09ffa181d560",
                           "type": "array",
@@ -68363,6 +68658,40 @@
                   "persistentUuid": "15759186-5aa9-488d-a55e-7f3f7529534c",
                   "type": "number",
                   "value": 6
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "0df48a8b-35c4-4a70-af47-8a504fef14d2"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "90;70;150",
+                      "persistentUuid": "7f88ad83-6617-4d0f-8d90-69d266ed940c"
+                    }
+                  ],
+                  "persistentUuid": "a7ef2377-cdcb-4a69-b6fa-da16ca718df1"
+                },
+                {
+                  "name": "Notas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "N3",
+                      "type": "string",
+                      "value": "acceso al Nivel 1",
+                      "persistentUuid": "7e668648-1582-4bb1-9555-2a14a14b18c4"
+                    }
+                  ],
+                  "persistentUuid": "9c26d5a3-72cd-4486-928c-a4567ec4cfbe"
                 }
               ]
             },
@@ -68433,64 +68762,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "a05108d6-e330-43f8-90cb-9ae1f6d2c442",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "6ee3ddee-78b3-4d9d-90ed-d9cd1771d290",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "284c1e7e-91de-4b67-990f-fe9542238455",
-                                  "type": "string",
-                                  "value": "DepMedico"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "1d88207c-bcd7-4550-87a5-58e3386dbdb8",
-                                  "type": "string",
-                                  "value": "220;90;90"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "a62e3d4f-d9ba-48d6-b012-ff64da44bf41",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "97e5bf12-e56c-4255-a9c6-35702d6e5295",
-                                  "type": "string",
-                                  "value": "Medico1"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "385e475c-73db-4a8a-b384-86920bf9d584",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "999a4ef6-8f8b-4bfc-a298-ab55d54dc0db",
-                                  "type": "number",
-                                  "value": 272
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "9264de62-0690-47dc-81bc-790096f595a0",
-                                  "type": "number",
-                                  "value": 752
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "2fd017ad-93a3-41ed-932e-acc1fa467cf4",
                           "type": "array",
@@ -68554,64 +68825,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "256486f0-3bc0-4a93-a910-7ce28e9d66fb",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "79c712d8-13d4-4c7e-8c21-c3a792518c1e",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "2da0cce1-2ec8-4d38-be3c-68ca257feb13",
-                                  "type": "string",
-                                  "value": "DepMedico"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "a8c80a4a-31ea-4ecf-a684-71b0ea8f2d49",
-                                  "type": "string",
-                                  "value": "240;120;120"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "e1d8a127-69c1-40c7-8a40-3c92bdc20015",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "bd4e582c-2c7c-4104-8f56-0526e5bc095e",
-                                  "type": "string",
-                                  "value": "Medico2"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "911753ca-e4db-4077-b8a5-ceac1427ed98",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "0226bc37-7650-4660-8f50-47dad6e7be5f",
-                                  "type": "number",
-                                  "value": 304
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "81b37b0c-df44-4feb-bc78-31b9aa3ca952",
-                                  "type": "number",
-                                  "value": 816
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "c7ead768-20d2-40ef-a711-1db36264bebe",
                           "type": "array",
@@ -68639,6 +68852,26 @@
                   "persistentUuid": "c52e2291-62d4-4e75-89d8-38a977ac699e",
                   "type": "number",
                   "value": 4
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "f1446410-c4a8-4d9a-bddd-2ff39387647e"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "110;44;44",
+                      "persistentUuid": "355c993c-cabe-494b-a9df-7684b3c6c38a"
+                    }
+                  ],
+                  "persistentUuid": "f6f8fa5e-eccb-4cd5-8cb9-b2d83c5c8d35"
                 }
               ]
             },
@@ -68709,64 +68942,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "f87f05e7-b03f-4a24-b0c0-46a456db2172",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "b94fb083-2c5f-47fc-a489-5e9911be46c1",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "86a2babe-19b9-4271-b3c4-07bfac4ccc39",
-                                  "type": "string",
-                                  "value": "DepMunicion"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "69aa1d69-8d70-47cb-b9bc-0fbd8b5ce942",
-                                  "type": "string",
-                                  "value": "200;170;60"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "c989039b-f307-4549-b3aa-85660fa44a1e",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "644c8a27-e767-44d0-8b9c-b6a57e4b6a01",
-                                  "type": "string",
-                                  "value": "Municion1"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "d7dd835e-822c-49a7-85d8-57ff0c734898",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "9fa545f3-d565-4a30-a40a-4d256aac471f",
-                                  "type": "number",
-                                  "value": 752
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "eb2d8a28-f50f-42af-9af6-f09a1a6f2b27",
-                                  "type": "number",
-                                  "value": 400
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "e6b66756-0e3b-4c2e-9fe8-2f265c4ac753",
                           "type": "array",
@@ -68830,64 +69005,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "118eaa3e-7a82-438c-9f82-e574545943e6",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "1e905a56-efdc-4706-88e7-d087a907be79",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "93ff5604-8320-4359-b5e0-0ed770a1f68a",
-                                  "type": "string",
-                                  "value": "DepMunicion"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "c2f47f7c-e280-4cb4-a2ce-92606a346fb8",
-                                  "type": "string",
-                                  "value": "230;200;70"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "fc3e100a-e6cb-40a1-b0fc-34aa189ce88b",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "bed9a0ab-22f2-4d02-bb1e-14d7e4cfe928",
-                                  "type": "string",
-                                  "value": "Municion2"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "059a6ed0-182d-442a-9b6d-1f4b3d07641a",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "bd7c9658-4996-4eac-bdbb-aa9f34442a8b",
-                                  "type": "number",
-                                  "value": 784
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "2b60b999-8f1a-45c6-9e68-f65687f873d5",
-                                  "type": "number",
-                                  "value": 432
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "d621dd53-7658-4a2e-93a0-5a4b28d46aa2",
                           "type": "array",
@@ -68915,6 +69032,26 @@
                   "persistentUuid": "f7df0cc9-5108-497a-b0ef-44c1b00b8d43",
                   "type": "number",
                   "value": 3
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "83f5fa30-3e3f-4d45-b394-461277a6df71"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "120;100;36",
+                      "persistentUuid": "7893527c-73a5-4254-a105-8ae79807a372"
+                    }
+                  ],
+                  "persistentUuid": "15e47255-0689-4b9c-ab82-0ec796d297e0"
                 }
               ]
             },
@@ -69007,64 +69144,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "d4501a0e-87eb-447f-b314-c813c15dcdd9",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "13e9203a-4663-442c-b7ff-60e552520a33",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "4bbd9a91-384b-41d5-8bcc-901a32f74b4a",
-                                  "type": "string",
-                                  "value": "Reactor"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "1b99aead-166c-48f2-83d9-57ee702b4cf2",
-                                  "type": "string",
-                                  "value": "90;200;220"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "b4cedafe-cc53-4fe7-af07-6a8cddfffac3",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "f6f7051b-b202-40be-beb4-7abbb093fb2d",
-                                  "type": "string",
-                                  "value": "Reactor1"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "66d9b975-fbdf-4c13-a08e-37933bea4e08",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "4d0551b0-6d6e-47e1-bfc2-236687c92404",
-                                  "type": "number",
-                                  "value": 976
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "1d7922e0-d8e8-4b57-b2ba-0b5a3bfa66c0",
-                                  "type": "number",
-                                  "value": 528
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "87388145-0f27-471e-b3e2-eed28ff05b96",
                           "type": "array",
@@ -69143,70 +69222,6 @@
                                       "value": 4
                                     }
                                   ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "f58c9c09-34c2-49c7-84c2-532fc858eb55",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "167197c9-3d7e-4b6c-a717-52a706ce57b0",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "c0d50e8a-8e04-4b0a-81df-b5dd3411f057",
-                                  "type": "string",
-                                  "value": "Reactor"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "beca2683-9de6-4584-b39f-66135cd26108",
-                                  "type": "string",
-                                  "value": "70;220;240"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "e9f8c2f0-1c70-4585-940c-3b446015a33b",
-                                  "type": "number",
-                                  "value": 3
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "671c88bf-454d-4945-942f-72892e91308a",
-                                  "type": "string",
-                                  "value": "Reactor2"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "ad69fc06-6eb7-40af-8ffb-9105f871b5b3",
-                                  "type": "array",
-                                  "children": [
-                                    {
-                                      "persistentUuid": "05bf2766-2a3c-4828-9e2c-c9dfa43757da",
-                                      "type": "string",
-                                      "value": "Reactor1"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "214e8d4a-3fc7-485b-bf6d-8bd89fd53d6f",
-                                  "type": "number",
-                                  "value": 976
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "086f6396-9e4e-4da8-9c42-7417ae1f5390",
-                                  "type": "number",
-                                  "value": 560
                                 }
                               ]
                             }
@@ -69299,64 +69314,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "92bb5241-ee18-4a4c-b81d-e086434b4372",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "bdd044c8-7254-4c81-b96c-ac71e598bb67",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "ea4c288b-24fb-4135-b552-be1bc238aae1",
-                                  "type": "string",
-                                  "value": "Reactor"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "c598a3e7-22e7-4cc2-bea7-eb77e9da73bb",
-                                  "type": "string",
-                                  "value": "120;240;255"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "aac595fa-64e9-43fd-8de9-dbfc128432f7",
-                                  "type": "number",
-                                  "value": 3
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "435f0128-2d88-454a-991d-74352eda42a6",
-                                  "type": "string",
-                                  "value": "Reactor3"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "afd1df63-39f3-4ab6-974c-43d17b60b4b8",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "8db264ef-d856-4c1e-9cc3-a17b608bbb74",
-                                  "type": "number",
-                                  "value": 944
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "557b07f9-6789-4a6b-87a5-5a67b380862e",
-                                  "type": "number",
-                                  "value": 624
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "bd2efbd5-a7b8-471c-967c-df0eb446ebef",
                           "type": "array",
@@ -69384,6 +69341,26 @@
                   "persistentUuid": "d4346ce3-6f63-43eb-b01c-5c3e5542cb99",
                   "type": "number",
                   "value": 5
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 150,
+                      "persistentUuid": "f394a849-f6fd-4205-9718-a225e1e2e286"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "60;150;180",
+                      "persistentUuid": "3c5a5cb6-6d73-4572-87b0-a6daec8a2459"
+                    }
+                  ],
+                  "persistentUuid": "5e8aaf01-4310-4dd1-909c-f7b20a91e053"
                 }
               ]
             },
@@ -69439,64 +69416,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Instalaciones",
-                          "persistentUuid": "84fb827b-5cc5-46dd-b382-b280e58408d3",
-                          "type": "array",
-                          "children": [
-                            {
-                              "folded": true,
-                              "persistentUuid": "b3d51a6a-e64e-44c1-b26b-918b5cd0b1b1",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Animacion",
-                                  "persistentUuid": "3e8a76ed-68e3-45f3-8693-8c5f01c9cdc8",
-                                  "type": "string",
-                                  "value": "Taller"
-                                },
-                                {
-                                  "name": "Color",
-                                  "persistentUuid": "bfa32511-5699-461e-9a42-244edff52e83",
-                                  "type": "string",
-                                  "value": "230;140;60"
-                                },
-                                {
-                                  "name": "Escala",
-                                  "persistentUuid": "b48655c4-12aa-4e94-8c44-4f9148909e16",
-                                  "type": "number",
-                                  "value": 2
-                                },
-                                {
-                                  "name": "Id",
-                                  "persistentUuid": "59d673c5-6947-4add-acb5-05f3d8b90936",
-                                  "type": "string",
-                                  "value": "Banco1"
-                                },
-                                {
-                                  "folded": true,
-                                  "name": "Sustituye",
-                                  "persistentUuid": "4aabf808-d731-4bba-b1f9-ab864fb89c84",
-                                  "type": "array",
-                                  "children": []
-                                },
-                                {
-                                  "name": "X",
-                                  "persistentUuid": "e0719200-04e4-4bea-aa02-3bbfd911a544",
-                                  "type": "number",
-                                  "value": 304
-                                },
-                                {
-                                  "name": "Y",
-                                  "persistentUuid": "6275aecd-4a09-46e3-91ec-bdc72c72d400",
-                                  "type": "number",
-                                  "value": 432
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "4eb57f01-55c3-4e9f-af24-50237e5e9e25",
                           "type": "array",
@@ -69524,8 +69443,659 @@
                   "persistentUuid": "d32ddc26-a74f-40af-8413-8b1b83c45352",
                   "type": "number",
                   "value": 7
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "f302b8de-83aa-4010-92b2-0c2905e9bd18"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "130;84;36",
+                      "persistentUuid": "d4895616-5b59-4bed-8dc5-ec85f4eed411"
+                    }
+                  ],
+                  "persistentUuid": "6d20957a-de4a-4d9a-9240-29e660272f0d"
+                },
+                {
+                  "name": "Notas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "N1",
+                      "type": "string",
+                      "value": "recetas del Taller y reparar chalecos",
+                      "persistentUuid": "9347bcab-5281-4cc0-abda-db1986cec882"
+                    }
+                  ],
+                  "persistentUuid": "d9aa01aa-b305-4c1f-9092-0013f5d2d539"
                 }
               ]
+            },
+            {
+              "name": "SoporteVital",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Orden",
+                  "type": "number",
+                  "value": 8,
+                  "persistentUuid": "7813ffdf-f707-4f95-8f3d-d42a13bb553f"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Soporte vital",
+                  "persistentUuid": "4d866600-de8e-45c8-9133-099acf94642e"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Refuerza el chasis: mas integridad maxima.",
+                  "persistentUuid": "59a2481e-ed4a-46d8-b419-0971ee6f5454"
+                },
+                {
+                  "name": "Niveles",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 300,
+                              "persistentUuid": "c15b1575-d0d3-40d9-b725-9c88f67475db"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "7869c401-10d3-471a-b682-dfbef1d2171f"
+                            }
+                          ],
+                          "persistentUuid": "79e314bf-ec8b-4833-b005-6f017aa7e6d6"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Integridad",
+                              "type": "number",
+                              "value": 10,
+                              "persistentUuid": "7e0217e3-abfa-4e83-a7b6-9c0639451575"
+                            }
+                          ],
+                          "persistentUuid": "a325d055-604f-4944-9847-d4a2b810a73a"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "c93480c5-2c56-47db-99c9-827d8e51cf50"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "ec8c9fa7-e515-490f-ad6b-c421ea865dbf"
+                        }
+                      ],
+                      "persistentUuid": "9899f4e9-d742-4ecd-9e2c-ff3d8683fb9a"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 500,
+                              "persistentUuid": "4e3cbc4e-47d0-4da4-b827-a8fa7fed74f0"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "aa27c054-5ee7-471d-bbde-26bdab9381b0"
+                            }
+                          ],
+                          "persistentUuid": "e1bc7167-ca65-4251-8711-2e40a34d17e7"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Integridad",
+                              "type": "number",
+                              "value": 10,
+                              "persistentUuid": "3e86f246-1c03-4777-ab90-e88b4a9176d9"
+                            }
+                          ],
+                          "persistentUuid": "f7bfc357-0295-4ea5-afbd-fb1a0043b527"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "7a215151-0edf-48bf-a1fc-a3a253aa1864"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "b886f7f2-d44c-4047-8967-c1cdf9df116f"
+                        }
+                      ],
+                      "persistentUuid": "05707553-48cd-4a84-9c5e-db1f482fb944"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 800,
+                              "persistentUuid": "72607688-2b66-4110-a613-3cf2aa039349"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 5,
+                              "persistentUuid": "88e12177-ab5c-40c6-981f-fb8e09705b98"
+                            }
+                          ],
+                          "persistentUuid": "00ebfcdf-876a-4029-8470-a5e398464583"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Integridad",
+                              "type": "number",
+                              "value": 10,
+                              "persistentUuid": "dfc8e3f1-6b67-4e73-a7d7-bc138eec27b2"
+                            }
+                          ],
+                          "persistentUuid": "c4ac9700-393b-44cb-affc-123b38d9b82a"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "3ceb72be-d00b-4fc2-8ea0-8c73129c1706"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "cad529b9-533d-4266-9ed4-d8c6b36e6477"
+                        }
+                      ],
+                      "persistentUuid": "c92c9b92-59e0-4b71-ae70-449f7ca27953"
+                    }
+                  ],
+                  "persistentUuid": "f77a1472-bc99-484f-a7ae-0a60f403b0df"
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "73bfb6f6-73ef-4b7b-b866-b4cceea7acaa"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "60;130;90",
+                      "persistentUuid": "328158be-8817-4ae2-9e35-9b0a5100bb52"
+                    }
+                  ],
+                  "persistentUuid": "76369f7c-9686-4ed0-9022-14ee2c6ec030"
+                }
+              ],
+              "persistentUuid": "4ead7469-f02b-4910-827b-b7adddea63d3"
+            },
+            {
+              "name": "Servos",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Orden",
+                  "type": "number",
+                  "value": 9,
+                  "persistentUuid": "c71fc74a-4c43-4a8c-bb68-a6c793242aa6"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Banco de servos",
+                  "persistentUuid": "b76e7784-67ed-439e-862c-f28cbcc8c0e8"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Ajusta tus motores: cargas mas y andas mas rapido.",
+                  "persistentUuid": "8b091840-047b-4369-9d64-679b9286181c"
+                },
+                {
+                  "name": "Niveles",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 300,
+                              "persistentUuid": "5d2ddc61-0ace-46ff-9bc1-2dcf64b9f7c9"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "661e76f2-2518-4f93-b205-867c1e6befb9"
+                            },
+                            {
+                              "name": "Chatarra",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "c03f5868-adc9-4163-bc53-5b69ce60fcc7"
+                            }
+                          ],
+                          "persistentUuid": "69c0787b-13d3-43d4-a3ef-a672a9111ab3"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Stat",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "CargaMax",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Suma",
+                                      "type": "number",
+                                      "value": 5,
+                                      "persistentUuid": "8fb4c9ea-4019-48c9-987c-ebbef4df51cf"
+                                    }
+                                  ],
+                                  "persistentUuid": "4e63ad04-3313-4541-838c-f3aeaa1156e4"
+                                }
+                              ],
+                              "persistentUuid": "dd95034b-900f-46f3-a504-e2db27d2eada"
+                            }
+                          ],
+                          "persistentUuid": "6ae48aee-3b05-4bbc-92f5-57e0e658dcb2"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "29b2f83f-9fd6-412c-9eaf-73e5766fe0cd"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "b98ebee0-03f5-46ba-8994-8edaae13d1a1"
+                        }
+                      ],
+                      "persistentUuid": "afa692e5-8def-4d5c-99b2-d353e37bb4e5"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 600,
+                              "persistentUuid": "f2c62a45-b65f-49b2-b72c-50085eff1ca6"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "ccd6f17e-4791-4985-957c-b457c7a62a9d"
+                            },
+                            {
+                              "name": "Chatarra",
+                              "type": "number",
+                              "value": 6,
+                              "persistentUuid": "dac47359-e31f-4b44-84d0-3136a35a0a83"
+                            }
+                          ],
+                          "persistentUuid": "06423f22-5894-4012-b771-5eab252bcfc6"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Stat",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "CargaMax",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Suma",
+                                      "type": "number",
+                                      "value": 5,
+                                      "persistentUuid": "e98c9c60-ad5d-41ca-8997-b315c683377a"
+                                    }
+                                  ],
+                                  "persistentUuid": "ab2eca65-84cd-43f9-897a-7e32c2f09f50"
+                                },
+                                {
+                                  "name": "VelocidadAndar",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Mult",
+                                      "type": "number",
+                                      "value": 1.05,
+                                      "persistentUuid": "6006865f-6a1d-4809-be25-2f1cb1dd867e"
+                                    }
+                                  ],
+                                  "persistentUuid": "60da0df8-c200-4b7b-a740-547a59ac59c9"
+                                }
+                              ],
+                              "persistentUuid": "2521afb6-559b-473a-a395-61b14698b862"
+                            }
+                          ],
+                          "persistentUuid": "e5f13686-4d78-4715-ae9e-ff9f4184018c"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "6da6f64c-2726-4fed-b89e-4c453688dd43"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "f0d04a68-9d98-49a9-ae8b-2f8be0673364"
+                        }
+                      ],
+                      "persistentUuid": "75e2833f-35af-4e58-98bd-d404c518c205"
+                    }
+                  ],
+                  "persistentUuid": "890d32f7-b6bb-4d63-b935-ed1c28e3c161"
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "616e6ec4-d8aa-4978-bcb2-82fadff3c545"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "120;90;50",
+                      "persistentUuid": "2f0a6840-faba-440a-8085-26776294a0b2"
+                    }
+                  ],
+                  "persistentUuid": "4123ef02-542b-41f6-b7e7-57b5ee92ed68"
+                }
+              ],
+              "persistentUuid": "a126e1ff-4831-493d-944d-16f3248d2a3a"
+            },
+            {
+              "name": "CajaFuerte",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Orden",
+                  "type": "number",
+                  "value": 10,
+                  "persistentUuid": "297f7da7-73e8-44fa-a958-848127c6909c"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Caja fuerte",
+                  "persistentUuid": "03624cb7-7752-4062-b7c5-e5c84df6a96e"
+                },
+                {
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Una caja pequena que llevas contigo: lo que guardes dentro no se pierde al morir.",
+                  "persistentUuid": "fc890a3d-b097-4e4e-b2a2-34229a7ee3ca"
+                },
+                {
+                  "name": "Niveles",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 400,
+                              "persistentUuid": "1301ad0f-d44f-4c28-9522-5ab80977b660"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "933c782a-ce96-4fdb-9b7f-eb2b6e44c5d2"
+                            },
+                            {
+                              "name": "Chatarra",
+                              "type": "number",
+                              "value": 5,
+                              "persistentUuid": "39442fc7-7ac6-4dad-9819-5c6307999944"
+                            }
+                          ],
+                          "persistentUuid": "e7e5635a-9b3b-45c1-bd9d-7741fe8ba417"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "CajaFuerte",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "51940d1c-a4fc-4011-8b31-008b835f1b31"
+                            }
+                          ],
+                          "persistentUuid": "6b5aa529-71f1-4d7e-b5af-249ca1aac770"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "ba3f2e8a-c7bd-4fcc-a9ff-2cd97304003b"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "a7af6b5a-9a6d-41c6-8dcc-39ca9cc570c8"
+                        }
+                      ],
+                      "persistentUuid": "02086e4d-b398-44d6-ae66-295e5381daf9"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Creditos",
+                              "type": "number",
+                              "value": 900,
+                              "persistentUuid": "37ac1e5e-107b-4f53-b4d8-4500fc355f52"
+                            },
+                            {
+                              "name": "Componentes",
+                              "type": "number",
+                              "value": 6,
+                              "persistentUuid": "bfac0856-2b47-485b-a548-4d849ee7e2bc"
+                            }
+                          ],
+                          "persistentUuid": "45be2c3f-d25a-451c-bcf8-64c2d291a88a"
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "CajaFuerte",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "0a9f2a6d-1078-4712-9e55-5a77fb2f7761"
+                            }
+                          ],
+                          "persistentUuid": "8b82caa0-3537-46ad-80ca-f40eebf3aa83"
+                        },
+                        {
+                          "name": "Requiere",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "string",
+                              "value": "Almacen:2",
+                              "persistentUuid": "26583ef1-2e74-4ccc-8423-b97a69f71ac8"
+                            }
+                          ],
+                          "persistentUuid": "78923531-da97-4412-8fd3-9dc94eec00fa"
+                        },
+                        {
+                          "name": "Sustituye",
+                          "type": "array",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "3f34ca4d-568e-4068-bf0c-6d856c5ee952"
+                        }
+                      ],
+                      "persistentUuid": "0dbfd5d5-0440-4703-853f-0c05ec26368e"
+                    }
+                  ],
+                  "persistentUuid": "00208a2a-2207-4263-826e-d72a5c4e18c0"
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "1e748107-18ee-417f-9291-8f536654d528"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "120;104;50",
+                      "persistentUuid": "68d2e832-e797-4c45-8c25-4483c1d3c87c"
+                    }
+                  ],
+                  "persistentUuid": "368ea43e-3d37-497f-89be-57e181bd9a1e"
+                }
+              ],
+              "persistentUuid": "26304da7-8b6e-4fa4-9a46-504e5c4b38d0"
             }
           ]
         },
@@ -89039,6 +89609,18 @@
                   "type": "string",
                   "value": "Sácalo de la expedición: los planos se leen en el Santuario",
                   "persistentUuid": "7d993554-f682-4ee2-8f0d-ac9d01010fc3"
+                },
+                {
+                  "name": "CajaFuerte",
+                  "type": "string",
+                  "value": "Caja fuerte",
+                  "persistentUuid": "c3e77fa9-cb76-4f5e-9380-ced106be6153"
+                },
+                {
+                  "name": "CajaNo",
+                  "type": "string",
+                  "value": "Eso no se puede guardar en la caja fuerte",
+                  "persistentUuid": "67b440c5-55eb-457d-86e7-8502e68a37b8"
                 }
               ]
             },
@@ -89723,6 +90305,172 @@
                   "persistentUuid": "da270636-250a-4b41-874e-7b788899a029",
                   "type": "string",
                   "value": "Requiere"
+                },
+                {
+                  "name": "Titulo",
+                  "type": "string",
+                  "value": "Modulos del Santuario",
+                  "persistentUuid": "e9608f88-d888-4209-9b15-1b781eff7ee6"
+                },
+                {
+                  "name": "Construir",
+                  "type": "string",
+                  "value": "Construir",
+                  "persistentUuid": "97b258ed-a8ab-4658-9459-87b4183d022b"
+                },
+                {
+                  "name": "Mejorar",
+                  "type": "string",
+                  "value": "Mejorar",
+                  "persistentUuid": "0f2751a5-bc5d-4aa6-8b99-60fa8224e412"
+                },
+                {
+                  "name": "Ver",
+                  "type": "string",
+                  "value": "Ver",
+                  "persistentUuid": "5353aaf6-9520-4266-b8d9-a63e4de3b298"
+                },
+                {
+                  "name": "SinConstruir",
+                  "type": "string",
+                  "value": "Sin construir. Se coloca en el taller y almacen.",
+                  "persistentUuid": "85a07fc9-1ef0-4303-8f79-27321a8289ba"
+                },
+                {
+                  "name": "Hecho",
+                  "type": "string",
+                  "value": "[Hecho]",
+                  "persistentUuid": "114f1cf8-7189-41e7-a883-4f53297d97b5"
+                },
+                {
+                  "name": "Siguiente",
+                  "type": "string",
+                  "value": "[Siguiente]",
+                  "persistentUuid": "3a43b235-2c53-472f-9232-13f09cbdd729"
+                },
+                {
+                  "name": "Despues",
+                  "type": "string",
+                  "value": "[Despues]",
+                  "persistentUuid": "695d5694-4699-43e2-b24a-306f6cf8057a"
+                },
+                {
+                  "name": "Efectos",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "AlijoFilas",
+                      "type": "string",
+                      "value": "{n} filas mas en el almacen",
+                      "persistentUuid": "de91045d-c127-4d37-8221-08cf57045137"
+                    },
+                    {
+                      "name": "Descuento",
+                      "type": "string",
+                      "value": "{p}% de descuento en tiendas",
+                      "persistentUuid": "81ec5db0-ef0c-4c62-b524-c1b92829d1f4"
+                    },
+                    {
+                      "name": "ExtraccionRapida",
+                      "type": "string",
+                      "value": "extraes un {p}% mas rapido",
+                      "persistentUuid": "6a1e59d3-1e52-479a-8a63-a75bb545c352"
+                    },
+                    {
+                      "name": "AlmacenCupo",
+                      "type": "string",
+                      "value": "{n} huecos mas en {c}",
+                      "persistentUuid": "b3dc5c81-5044-4564-bd7e-169bd357c3d5"
+                    },
+                    {
+                      "name": "Integridad",
+                      "type": "string",
+                      "value": "+{n} de integridad maxima",
+                      "persistentUuid": "93c7bb76-affe-4a37-85fb-eb95cf0c2f83"
+                    },
+                    {
+                      "name": "CajaFuerte",
+                      "type": "string",
+                      "value": "caja fuerte de {w}x{h}",
+                      "persistentUuid": "8d9fb1af-44ad-4007-aeec-558fbb083333"
+                    },
+                    {
+                      "name": "Suma",
+                      "type": "string",
+                      "value": "{n} de {a}",
+                      "persistentUuid": "58676e0e-e2ac-4c93-ac8b-58b84185ec1f"
+                    },
+                    {
+                      "name": "Mult",
+                      "type": "string",
+                      "value": "{p}% de {a}",
+                      "persistentUuid": "533e2971-4e76-46b7-9d00-82d9c522d626"
+                    }
+                  ],
+                  "persistentUuid": "bd20ccfc-4258-4fb7-937c-a5318b6a638a"
+                },
+                {
+                  "name": "Atributos",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "CargaMax",
+                      "type": "string",
+                      "value": "carga maxima",
+                      "persistentUuid": "f580ec3f-39c8-4bdb-b663-a336100555d9"
+                    },
+                    {
+                      "name": "EnergiaDrenaje",
+                      "type": "string",
+                      "value": "gasto de energia",
+                      "persistentUuid": "5854967a-f16b-41a1-ac65-3fd103ad5346"
+                    },
+                    {
+                      "name": "EnergiaMax",
+                      "type": "string",
+                      "value": "energia maxima",
+                      "persistentUuid": "12cf3070-d6f8-4654-aa54-4bdfa5ebc3e7"
+                    },
+                    {
+                      "name": "EnergiaRegen",
+                      "type": "string",
+                      "value": "energia recuperada por segundo",
+                      "persistentUuid": "c9195bb9-bc1b-4fff-b49d-468e2d771fe8"
+                    },
+                    {
+                      "name": "EnergiaRegenRetardo",
+                      "type": "string",
+                      "value": "espera para recuperar energia",
+                      "persistentUuid": "17c482f9-07cf-4162-9a95-6ca65723e229"
+                    },
+                    {
+                      "name": "EnergiaUmbral",
+                      "type": "string",
+                      "value": "energia minima para correr",
+                      "persistentUuid": "4cdf9f9a-4183-45c6-aed5-1951c2fc070a"
+                    },
+                    {
+                      "name": "FactorAgachado",
+                      "type": "string",
+                      "value": "velocidad en sigilo",
+                      "persistentUuid": "78e1c222-ba0a-4164-96d1-31e2f675b4c1"
+                    },
+                    {
+                      "name": "FactorCorrer",
+                      "type": "string",
+                      "value": "velocidad al correr",
+                      "persistentUuid": "656b4485-92ca-4ecc-bf88-6893f8125a6d"
+                    },
+                    {
+                      "name": "VelocidadAndar",
+                      "type": "string",
+                      "value": "velocidad al andar",
+                      "persistentUuid": "6d2ce209-5f19-47f8-a076-e93a2c4da416"
+                    }
+                  ],
+                  "persistentUuid": "7d4f60e9-fe5d-412f-b4c2-0132cca17feb"
                 }
               ]
             },
@@ -91881,6 +92629,86 @@
                   "value": 6
                 }
               ]
+            },
+            {
+              "name": "Construir",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "e35ad179-b85d-47b0-94ce-6cf76ec9848f"
+                },
+                {
+                  "name": "Baja",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "4dc48fdd-6e8e-4a66-91cc-ef936d2a839d"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 24,
+                  "persistentUuid": "85597862-0ad8-4643-a223-bff6175fa567"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "150;240;255",
+                  "persistentUuid": "09bfe03f-fe53-4253-a1e0-13b6c84f1ed6"
+                },
+                {
+                  "name": "ColorFin",
+                  "type": "string",
+                  "value": "60;120;200",
+                  "persistentUuid": "08d1989e-23fc-4afe-97a6-4557c7cca13e"
+                },
+                {
+                  "name": "Duracion",
+                  "type": "number",
+                  "value": 0.8,
+                  "persistentUuid": "8cafcdf6-250f-45d8-acc1-d95348c8126e"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "10d70344-0e98-42c0-b990-75f0c4024234"
+                },
+                {
+                  "name": "Flujo",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "945258cf-bdb0-4f6c-a31f-5a2f12f9638c"
+                },
+                {
+                  "name": "Objeto",
+                  "type": "string",
+                  "value": "SangreImpacto",
+                  "persistentUuid": "c309df9c-7142-4aef-83a2-08b9e5fe1d51"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "a5fe6872-19ce-477e-bd72-330ed76b4635"
+                },
+                {
+                  "name": "Temblor",
+                  "type": "number",
+                  "value": 0.1,
+                  "persistentUuid": "35c00884-ed47-4f00-9501-47388cc62db0"
+                },
+                {
+                  "name": "Z",
+                  "type": "number",
+                  "value": 6,
+                  "persistentUuid": "2f9a2767-6ebb-48b6-b935-650fc730bc79"
+                }
+              ],
+              "persistentUuid": "4e879529-cbc4-410d-a83a-1d7c2dd6cc87"
             }
           ]
         },
@@ -97255,6 +98083,13 @@
           "folded": true,
           "children": [],
           "persistentUuid": "ea848c77-8dfe-42d1-b64a-ef7f1b8e48b0"
+        },
+        {
+          "name": "CajaFuerte",
+          "type": "array",
+          "folded": true,
+          "children": [],
+          "persistentUuid": "e48892b3-fe7a-485f-ade3-62105baf4fce"
         }
       ]
     },
@@ -100792,6 +101627,276 @@
               "name": "Color",
               "type": "string",
               "value": "120;84;40"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Instalacion",
+          "persistentUuid": "1e1b1140-c32f-4a6f-ae4b-3eb8b6980a81",
+          "width": 0,
+          "x": 36,
+          "y": 300,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 1
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Modulo",
+              "type": "string",
+              "value": "Almacen"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Instalacion",
+          "persistentUuid": "fd7cad7c-a889-49f9-a3e2-ced7257ec2cd",
+          "width": 0,
+          "x": 36,
+          "y": 376,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 21
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Modulo",
+              "type": "string",
+              "value": "CajaFuerte"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Instalacion",
+          "persistentUuid": "f7b3b649-438d-411f-8f3c-1a262fafade4",
+          "width": 0,
+          "x": 36,
+          "y": 452,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 5
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Modulo",
+              "type": "string",
+              "value": "DepMunicion"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Instalacion",
+          "persistentUuid": "9ff41224-bb30-447f-bb15-94aa51b77a7f",
+          "width": 0,
+          "x": 36,
+          "y": 528,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 7
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Modulo",
+              "type": "string",
+              "value": "DepMedico"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Instalacion",
+          "persistentUuid": "e59b4cad-8db1-4084-b0ab-823404b5b193",
+          "width": 0,
+          "x": 164,
+          "y": 424,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 9
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Modulo",
+              "type": "string",
+              "value": "Reactor"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Instalacion",
+          "persistentUuid": "a94f056b-61d3-47ac-a966-f64562f49dc3",
+          "width": 0,
+          "x": 284,
+          "y": 392,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 3
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Modulo",
+              "type": "string",
+              "value": "Armeria"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Instalacion",
+          "persistentUuid": "6835800a-ea51-4871-a212-49013a125806",
+          "width": 0,
+          "x": 284,
+          "y": 460,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 15
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Modulo",
+              "type": "string",
+              "value": "Taller"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Instalacion",
+          "persistentUuid": "933341b6-5837-4a9a-8b96-9d4fed987aa8",
+          "width": 0,
+          "x": 100,
+          "y": 600,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 19
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Modulo",
+              "type": "string",
+              "value": "Servos"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Instalacion",
+          "persistentUuid": "724471ae-d747-4d30-963f-7536702942cf",
+          "width": 0,
+          "x": 186,
+          "y": 600,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 16
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Modulo",
+              "type": "string",
+              "value": "SoporteVital"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Instalacion",
+          "persistentUuid": "c6d3aa99-af5c-4291-945d-2e65ac54106d",
+          "width": 0,
+          "x": 276,
+          "y": 608,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 12
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Modulo",
+              "type": "string",
+              "value": "Comunicaciones"
             }
           ]
         }
@@ -115490,7 +116595,7 @@
                         "        if (valida(e) && L.encaja(L.def(e.ItemId), s)) perfil.getChild(\"Equipo\").getChild(s).fromJSObject(limpia(e));",
                         "        else if (valida(e)) sobra.push(limpia(e)); // no encaja (hueco o objeto cambiado): no se pierde",
                         "      });",
-                        "      if (version >= 3) sobra = sobra.concat(cargarCuadricula(perfil.getChild(\"Mochila\"), c.Mochila, \"Mochila\", true));",
+                        "      if (version >= 3) sobra = sobra.concat(cargarCuadricula(perfil.getChild(\"Mochila\"), c.Mochila, \"Mochila\", true), cargarCuadricula(perfil.getChild(\"CajaFuerte\"), c.CajaFuerte, \"CajaFuerte\", true));",
                         "      // Politica de seguridad: nada se borra. Lo que no cabe en la mochila (p. ej. mochila mas pequena) pasa al alijo; si el alijo tampoco puede, queda en Perfil.Excedente (se guarda y se reintenta al cargar).",
                         "      const previo = (Array.isArray(c.Excedente) ? c.Excedente : []).map(renombra).filter(valida).map(limpia);",
                         "      const resto = [];",
@@ -119049,7 +120154,7 @@
               "inlineCode": [
                 "// Integridad del robot (Santuario y mapas, cada fotograma). Config: DatosGame.Supervivencia. Estado de la expedicion:",
                 "// Expedicion.Robot { Actual (-1 = llena), Estructural, Estados{} } (dura toda la expedicion, tambien al cruzar portales).",
-                "// Maxima = IntegridadBase + BonusMaxima de las piezas (huecos Acepta \"pieza\") - Estructural, nunca menos que IntegridadMinima.",
+                "// Maxima = IntegridadBase + BonusMaxima de las piezas (huecos Acepta \"pieza\") + modulos del Santuario (Integridad) - Estructural, nunca menos que IntegridadMinima.",
                 "// Deja Player.Vida.Actual/Maxima (los eventos de abajo lo pasan a Health: a 0 mueres). La velocidad y el sprint los calcula el bloque \"Estadisticas del jugador\" (lsStats).",
                 "// En el Santuario la integridad es la de Perfil.Robot {Actual (-1 = llena), Estructural} (fase 63: no se cura sola; servicio medico).",
                 "// game.lsRobot: utilidades que comparten supervivencia.js (dano, estados, tratamientos), el inventario y el HUD.",
@@ -119146,7 +120251,7 @@
                 "      return { con: eq[k], filas: filas };",
                 "    },",
                 "    // Integridad maxima con un dano estructural dado",
-                "    maxima: function (raiz, estr) { const c = game.lsRobot.cfg(); return Math.max(c.IntegridadMinima, c.IntegridadBase + game.lsRobot.modulos(raiz).bonus - estr); },",
+                "    maxima: function (raiz, estr) { const c = game.lsRobot.cfg(); return Math.max(c.IntegridadMinima, c.IntegridadBase + game.lsRobot.modulos(raiz).bonus + (game.lsModulos ? game.lsModulos.valor(\"Integridad\") : 0) - estr); },",
                 "    // Pieza con durabilidad equipada (chaleco: pieza de Torso con DurabilidadMax): { v (variable del objeto), def, dur, max } o null",
                 "    armadura: function (raiz) {",
                 "      const eq = raiz.getChild(\"Equipo\"), A = game.lsRobot.armaduraDe(eq.toJSObject() || {});",
@@ -121603,6 +122708,8 @@
                 "  });",
                 "  const mochilaP = { x: ox + 40, y: oy + 120 + 2 * C, w: gm.w, h: gm.h, v: raiz.getChild(\"Mochila\"), tipo: \"Mochila\", titulo: tx(\"Mochila\") };",
                 "  paneles.push(mochilaP);",
+                "  const gc = L.grid(\"CajaFuerte\"), cajaP = gc.w ? { x: mochilaP.x + gm.w * C + 14, y: mochilaP.y + 58, w: gc.w, h: gc.h, v: perfil.getChild(\"CajaFuerte\"), tipo: \"CajaFuerte\", titulo: tx(\"CajaFuerte\"), tam: 12, borde: g.get(\"DatosGame\").getChild(\"Config\").getChild(\"CajaFuerte\").getChild(\"Color\").getAsString() } : null; // al lado de la mochila; en la expedicion es la misma del Santuario",
+                "  if (cajaP) paneles.push(cajaP);",
                 "  // Uso rapido: panel por ranura. No guarda objetos (v es un adaptador de solo lectura sobre Perfil.Rapido): soltar un consumible lo enlaza y el objeto vuelve a su sitio.",
                 "  const TR = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Rapido\").toJSObject();",
                 "  L.rapidoSlots().forEach(function (id, i) {",
@@ -121694,6 +122801,7 @@
                 "  // Ficha (Config.UI.Paneles.<tipo>.Ficha): la fila elegida (U.menu.sel) se describe debajo de la lista, que se encoge a sus filas",
                 "  const FI = lista && PNL.Ficha && typeof MN[PNL.Ficha] === \"function\" ? function (id) { return MN[PNL.Ficha](id); } : null;",
                 "  if (FI) { LP.n = Math.min(LP.n, Math.max(1, lista.length)); if (!lista.some(function (f) { return f.id === U.menu.sel; })) U.menu.sel = lista.length ? lista[0].id : \"\"; }",
+                "  if (FI && U.menu.va !== U.menu.sel) { if (U.menu.va === undefined) U.pag = Math.floor(lista.findIndex(function (f) { return f.id === U.menu.sel; }) / LP.n); U.menu.va = U.menu.sel; } // se abre en la pagina de la fila pedida",
                 "  if (lista) U.pag = Math.max(0, Math.min(U.pag || 0, Math.ceil(lista.length / LP.n) - 1));",
                 "  let visibles = lista ? lista.slice(U.pag * LP.n, U.pag * LP.n + LP.n) : [];",
                 "  const creditos = perfil.getChild(\"Creditos\").getAsNumber(), moneda = g.get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
@@ -121778,8 +122886,9 @@
                 "      } };",
                 "    }",
                 "    const cx = Math.round((mx - d.dx - p.x) / C), cy = Math.round((my - d.dy - p.y) / C);",
+                "    const cajaMal = p === cajaP && !L.cajaAcepta(d.e.ItemId);",
                 "    const secOk = !p.sec || (d.tipo === \"Alijo\" && L.sec(d.e) === p.sec) || L.acepta(p.sec, d.e.ItemId); // General acepta todo; las demas, su categoria",
-                "    return { x: p.x + cx * C, y: p.y + cy * C, w: t.w * C, h: t.h * C, ok: secOk && L.libre(propia, t.w, t.h, cx, cy, grid), secMal: !secOk, hacer: function () {",
+                "    return { x: p.x + cx * C, y: p.y + cy * C, w: t.w * C, h: t.h * C, ok: !cajaMal && secOk && L.libre(propia, t.w, t.h, cx, cy, grid), secMal: !secOk, cajaMal: cajaMal, hacer: function () {",
                 "      d.e.X = cx; d.e.Y = cy; if (p.sec) d.e.Seccion = p.sec; else delete d.e.Seccion; lista.push(d.e); p.v.fromJSObject(lista); return true;",
                 "    } };",
                 "  };",
@@ -121809,7 +122918,8 @@
                 "  if (CO && pulsaDer && !U.drag && itemBajo && puedeSacar(panelBajo)) rapidoTienda(panelBajo, itemBajo.e);",
                 "  const moverRapido = function (p, e) {",
                 "    const huecoLibre = p.slot && !p.cuerpo ? null : paneles.find(function (s) { return s.slot && !s.cuerpo && acepta(s, L.def(e.ItemId)) && !s.v.toJSObject().ItemId; });",
-                "    const hasta = huecoLibre || (p === mochilaP ? otroP : mochilaP);",
+                "    const hasta = huecoLibre || (p === mochilaP ? otroP || cajaP : mochilaP); // sin otro panel, de la mochila a la caja fuerte",
+                "    if (hasta && hasta === cajaP && !L.cajaAcepta(e.ItemId)) { L.aviso(runtimeScene, tx(\"CajaNo\"), 2); return; }",
                 "    if (hasta) {",
                 "      if (p.slot) p.v.fromJSObject(L.vacio());",
                 "      else p.v.fromJSObject(p.v.toJSObject().filter(function (x) { return x.uid !== e.uid; }));",
@@ -121895,7 +123005,7 @@
                 "    else if (!dest) { if (!(enExp && tirarAlSuelo(d.e))) devolver(d); }",
                 "    else if (d.tienda || d.zonaC) { if (!(dest.ok && dest.hacer())) { if (dest.aviso) L.aviso(runtimeScene, tc(dest.aviso), 2); devolver(d); } }",
                 "    else if (dest.aviso && !dest.ok) { L.aviso(runtimeScene, tc(dest.aviso), 2); devolver(d); }",
-                "    else if (!(dest.ok && dest.hacer())) { if (dest.secMal) L.aviso(runtimeScene, tx(\"VaEn\").replace(\"{cat}\", tx(\"Cat\" + L.seccion(d.e.ItemId))), 2); devolver(d); }",
+                "    else if (!(dest.ok && dest.hacer())) { if (dest.cajaMal) L.aviso(runtimeScene, tx(\"CajaNo\"), 2); else if (dest.secMal) L.aviso(runtimeScene, tx(\"VaEn\").replace(\"{cat}\", tx(\"Cat\" + L.seccion(d.e.ItemId))), 2); devolver(d); }",
                 "    // Doble toque (sin mover): mover rapido el objeto, como el clic derecho",
                 "    if (U.toque && Math.hypot(mx - U.toque.x, my - U.toque.y) < 8) {",
                 "      const ahora = performance.now(), uid = U.toque.uid;",
@@ -121977,7 +123087,7 @@
                 "  const colCarga = function (K) { return K.pct > 1 ? \"235;70;60\" : K.pct >= 0.75 ? \"240;200;60\" : \"90;200;110\"; };",
                 "  if (!U.saqueo) rect(ox, oy, W, H, \"0;0;0\", 90, null); // oscurece la escena: el foco queda en el jugador y los paneles (en el saqueo se ve el mundo)",
                 "  paneles.forEach(function (p) {",
-                "    rect(p.x - 6, p.y - 6, p.w * C + 12, p.h * C + 12, \"16;16;20\", 225, \"90;90;100\");",
+                "    rect(p.x - 6, p.y - 6, p.w * C + 12, p.h * C + 12, \"16;16;20\", 225, p.borde || \"90;90;100\");",
                 "    if (p === mochilaP && KC) { const by = p.y + p.h * C + 8; rect(p.x, by, p.w * C, 4, \"34;34;40\", 255, null); rect(p.x, by, p.w * C * Math.min(1, KC.pct), 4, colCarga(KC), 255, null); }",
                 "    rect(p.x, p.y, p.w * C, p.h * C, CA.Fondo, 255, null); // casillas: fondo y una linea por fila y columna (no un rectangulo por casilla)",
                 "    const gr = CA.Grosor, nx = p.slot ? 1 : p.w, ny = p.slot ? 1 : p.h, aw = p.w * C, ah = p.h * C;",
@@ -122062,7 +123172,7 @@
                 "    paneles.forEach(function (p) {",
                 "      const lista = items(p);",
                 "            if (p === mochilaP && KC) texto(tx(\"Carga\") + \" \" + (Math.round(KC.peso * 10) / 10) + \" / \" + Math.round(KC.max) + \" kg\", p.x, p.y + p.h * C + 14, 13).setColor(colCarga(KC));",
-                "      if (p.titulo) texto(p.titulo + (p.slot ? \"\" : \"   \" + lista.reduce(function (s, r) { return s + (r.w / C) * (r.h / C); }, 0) + \"/\" + p.w * p.h), p.x, p.y - (p.sec || p.tabs ? 50 : 28), 16);",
+                "      if (p.titulo) texto(p.titulo + (p.slot ? \"\" : \"   \" + lista.reduce(function (s, r) { return s + (r.w / C) * (r.h / C); }, 0) + \"/\" + p.w * p.h), p.x, p.y - (p.sec || p.tabs ? 50 : p.tam ? 24 : 28), p.tam || 16);",
                 "      if (p.tipo === \"Alijo\" && !p.tienda) { const A = p.v.toJSObject(); U.pest.forEach(function (k) { const t = texto(tx(\"Cat\" + k.cat), 0, 0, 11); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); }); }",
                 "      if (p.slot && !lista.length) texto(p.etiqueta, p.x + 4, p.y + 2, p.w < 2 ? 11 : 12, p.w * C - 5, p.h * C - 4);",
                 "      if (p.roto && !lista.length) { const dr = L.def(p.roto) || {}; texto((dr.Corto || dr.Nombre || p.roto) + \" \" + tx(\"Destruido\"), p.x + 4, p.y + 20, 11, p.w * C - 8, p.h * C - 22).setColor(\"200;90;80\"); } // lo llevaba, pero no ha sobrevivido",
@@ -122262,14 +123372,14 @@
                 "      },",
                 "      // Lo que cuesta llamarla: [{texto, ok}]",
                 "      coste: function (d) {",
-                "        const c = d.Coste || {}, L = game.lsInv, l = (c.Items || []).map(function (it) { const n = L.contar(E().getChild(\"Mochila\"), function (e) { return e.ItemId === it.ItemId; }); return { texto: L.nombre(it.ItemId) + \" \" + Math.min(n, it.Cantidad) + \"/\" + it.Cantidad, ok: n >= it.Cantidad }; });",
+                "        const c = d.Coste || {}, L = game.lsInv, l = (c.Items || []).map(function (it) { const n = L.llevas(it.ItemId); return { texto: L.nombre(it.ItemId) + \" \" + Math.min(n, it.Cantidad) + \"/\" + it.Cantidad, ok: n >= it.Cantidad }; });",
                 "        if (c.Creditos > 0) l.push({ texto: c.Creditos + \" \" + G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString(), ok: G().get(\"Perfil\").getChild(\"Creditos\").getAsNumber() >= c.Creditos });",
                 "        return l;",
                 "      },",
                 "      llamar: function (scene, o) {",
                 "        const d = X.def(o), c = d.Coste || {}; if (X.estado(o).fase !== \"llamar\") return false;",
                 "        if (X.coste(d).some(function (q) { return !q.ok; })) { suena(scene, \"Denegado\", o); game.lsInv.aviso(scene, T(\"FaltaPago\"), 2.5); return false; }",
-                "        (c.Items || []).forEach(function (it) { game.lsInv.quitar(E().getChild(\"Mochila\"), function (e) { return e.ItemId === it.ItemId; }, it.Cantidad); });",
+                "        (c.Items || []).forEach(function (it) { game.lsInv.gasta(it.ItemId, it.Cantidad); });",
                 "        if (c.Creditos > 0) G().get(\"Perfil\").getChild(\"Creditos\").add(-c.Creditos);",
                 "        memoria(nombre(o)).getChild(\"Llamada\").setNumber(E().getChild(\"Tiempo\").getAsNumber());",
                 "        suena(scene, (d.Sonidos || {}).Llamar, o);",
@@ -122381,7 +123491,7 @@
                 "  const botin = function (base) {",
                 "    const pil = {}, uni = {}, ver = function (e) { if (!e || !e.ItemId) return; if (L.maxPila(L.def(e.ItemId)) > 1) pil[e.ItemId] = (pil[e.ItemId] || 0) + e.Cantidad; else uni[e.uid] = e.ItemId;",
                 "      const pz = e.Estado && e.Estado.Piezas; Object.keys(pz || {}).forEach(function (k) { ver(pz[k]); }); };",
-                "    (E.getChild(\"Mochila\").toJSObject() || []).forEach(ver); const q = E.getChild(\"Equipo\").toJSObject() || {}; Object.keys(q).forEach(function (k) { ver(q[k]); });",
+                "    L.bolsas().forEach(function (v) { (v.toJSObject() || []).forEach(ver); }); const q = E.getChild(\"Equipo\").toJSObject() || {}; Object.keys(q).forEach(function (k) { ver(q[k]); });",
                 "    const B = E.getChild(\"BotinBase\"); if (base) B.fromJSObject({ Pilas: pil, Unicos: uni });",
                 "    const b = B.toJSObject(), bp = b.Pilas || {}, bu = b.Unicos || {}, r = { Objetos: 0, Valor: 0, SinValor: 0 };",
                 "    const suma = function (id, n) { if (n <= 0) return; const v = (L.def(id) || {}).Valor; r.Objetos += n; if (v > 0) r.Valor += v * n; else r.SinValor += n; };",
@@ -122508,6 +123618,7 @@
                 "    let jefes = 0, cajas = 0; Object.keys(Mp).forEach(function (m) { jefes += Object.keys(Mp[m].Muertos || {}).filter(function (k) { return k.indexOf(\"Jefe_\") === 0; }).length;",
                 "      cajas += Object.keys(Mp[m].Cajas || {}).filter(function (k) { return Mp[m].Cajas[k].Buscado === 1; }).length; });",
                 "    if (tipo === \"Extraido\") {",
+                "      const cf = perfil.getChild(\"CajaFuerte\"), lc = cf.toJSObject() || []; lc.forEach(L.limpiaMarca); cf.fromJSObject(lc);",
                 "      llevado.forEach(L.limpiaMarca); // extraido: lo comprado ya se puede vender (son los mismos objetos que equipo y lista)",
                 "      perfil.getChild(\"Equipo\").fromJSObject(equipo);",
                 "      const cobrar = function (e) { const d = L.def(e.ItemId); return !!d && d.Tipo === \"moneda\"; }; // fragmentos de orbe (fase 88): pasan solos a creditos",
@@ -122957,11 +124068,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 32) return;",
+                "  if (game.lsInv && game.lsInv.version === 33) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 32,",
+                "    version: 33,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -122978,10 +124089,17 @@
                 "        const eq = raiz.getChild(\"Equipo\");",
                 "        return L.gridMochila(eq.hasChild(\"Mochila\") ? L.def(eq.getChild(\"Mochila\").getChild(\"ItemId\").getAsString()) : null);",
                 "      }",
+                "      if (tipo === \"CajaFuerte\") return game.lsDatos.leer(\"Config.CajaFuerte.Tamanos\")[game.lsModulos ? game.lsModulos.valor(\"CajaFuerte\") - 1 : -1] || { w: 0, h: 0 };",
                 "      const c = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Inventario\").getChild(tipo);",
                 "      const extra = tipo === \"Alijo\" && game.lsProgreso ? game.lsProgreso.filasAlijo() : 0; // mejoras de alijo",
                 "      return { w: c.getChild(\"Ancho\").getAsNumber(), h: c.getChild(\"Alto\").getAsNumber() + extra };",
                 "    },",
+                "    // Caja fuerte (fase 154, ADR-091): Perfil.CajaFuerte, la misma en el Santuario y en la expedicion; lo que hay dentro no se pierde al morir. Su tamano lo da el modulo",
+                "    cajaAcepta: function (id) { const d = L.def(id); return !!d && game.lsDatos.leer(\"Config.CajaFuerte.NoAcepta\").indexOf(d.Tipo) < 0; },",
+                "    // Lo que llevas encima en la expedicion fuera del equipo: mochila y caja fuerte (llaves y pagos valen de las dos)",
+                "    llevas: function (id) { return L.bolsas().reduce(function (s, v) { return s + L.contar(v, function (e) { return e.ItemId === id; }); }, 0); },",
+                "    gasta: function (id, n) { L.bolsas().forEach(function (v) { if (n > 0) n -= L.quitar(v, function (e) { return e.ItemId === id; }, n); }); },",
+                "    bolsas: function () { return [G().get(\"Expedicion\").getChild(\"Mochila\"), G().get(\"Perfil\").getChild(\"CajaFuerte\")]; },",
                 "    // Tamano de la mochila con esa mochila puesta (null = sin mochila).",
                 "    gridMochila: function (def) {",
                 "      if (def && def.Tipo === \"mochila\") return { w: def.CapAncho, h: def.CapAlto };",
@@ -123302,7 +124420,7 @@
                 "      return (d && d.Sonido) || (raro ? c.Raro : soloRaro ? \"\" : c.Normal);",
                 "    },",
                 "    perfilDefecto: function () {",
-                "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioNuevo: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1 }, Robot: { Actual: -1, Estructural: 0 },",
+                "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], CajaFuerte: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioNuevo: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1 }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
                 "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
                 "    },",
@@ -123727,14 +124845,14 @@
               "inlineCode": [
                 "// Modulos del Santuario (Sis_Objetos, ADR-032): DatosGame.Modulos.<Id> { Orden, Nombre, Descripcion, Niveles[{ Coste{Creditos, ItemId:n}, Requiere[], Efectos{}, Sustituye[Mejora_*] }] }.",
                 "// Estado: Perfil.Santuario.Modulos.<Id>.Nivel. nivel = max(guardado, nivel que sustituye a una mejora antigua poseida) (idempotente; Perfil.Progreso.Mejoras no se toca).",
-                "// Efectos (lista cerrada): AlijoFilas, Descuento, ExtraccionRapida, AlmacenCupo{Cat:n}, Stat{Atributo:{Suma|Mult}}. Se suman los de los niveles 1..nivel. lsProgreso es la fachada de las mejoras antiguas.",
+                "// Efectos (lista cerrada): AlijoFilas, Descuento, ExtraccionRapida, AlmacenCupo{Cat:n}, Stat{Atributo:{Suma|Mult}}, Integridad, CajaFuerte (tamanos en Config.CajaFuerte). Se suman los de los niveles 1..nivel. lsProgreso es la fachada de las mejoras antiguas.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsModulos && game.lsModulos.version === 2) return;",
+                "  if (game.lsModulos && game.lsModulos.version === 3) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const D = function () { return G().get(\"DatosGame\"); };",
                 "  const Mo = game.lsModulos = {",
-                "    version: 2,",
+                "    version: 3,",
                 "    // shortcut: estructura (niveles, efectos, costes) cacheada; los textos se leen frescos. Si se editan los datos en juego, recargar la escena.",
                 "    est: function () { return Mo._est || (Mo._est = D().getChild(\"Modulos\").toJSObject() || {}); },",
                 "    def: function (id) { const m = D().getChild(\"Modulos\"); return m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
@@ -123753,24 +124871,53 @@
                 "    // la mejora antigua cuenta como puesta si un nivel instalado la sustituye",
                 "    sustituida: function (mejora) { const t = Mo.est(); return Object.keys(t).some(function (id) { const n = Mo.nivel(id); return t[id].Niveles.some(function (nv, i) { return i < n && (nv.Sustituye || []).indexOf(mejora) >= 0; }); }); },",
                 "    efectos: function () { const t = Mo.est(), r = []; Object.keys(t).forEach(function (id) { const n = Mo.nivel(id); for (let i = 0; i < n; i++) r.push(t[id].Niveles[i].Efectos || {}); }); return r; },",
-                "    // Instalaciones visibles (fase 80): las de los niveles 1..n de cada modulo, menos las que otra instalacion activa sustituye. Solo datos + Perfil.",
-                "    instalaciones: function () {",
-                "      const t = Mo.est(), r = [];",
-                "      Object.keys(t).forEach(function (id) { const n = Mo.nivel(id); for (let i = 0; i < n; i++) (t[id].Niveles[i].Instalaciones || []).forEach(function (x) { r.push(x); }); });",
-                "      const fuera = {}; r.forEach(function (x) { (x.Sustituye || []).forEach(function (s) { fuera[s] = 1; }); });",
-                "      return r.filter(function (x) { return !fuera[x.Id]; });",
-                "    },",
-                "    // Reconstruye las instancias solo si cambio algun nivel; siempre borra y recrea (nunca se duplican).",
+                "    // Maquinas del Santuario (fase 154, ADR-091): cada instancia de Instalacion colocada en el editor (variable Modulo) ensena su modulo: animacion Base sin construir, <Modulo><nivel> construido, con su luz (Modulos.<Id>.Luz).",
+                "    // Solo toca las instancias cuando cambia algun nivel; la que acaba de subir echa chispas (VFX Construir).",
                 "    sincroniza: function (scene) {",
-                "      const sig = Mo.ids().map(function (id) { return Mo.nivel(id); }).join(\",\");",
-                "      if (scene.lsInstSig === sig) return;",
-                "      scene.lsInstSig = sig;",
-                "      scene.getObjects(\"Instalacion\").slice().forEach(function (o) { o.deleteFromScene(); });",
-                "      Mo.instalaciones().forEach(function (x) {",
-                "        const o = scene.createObject(\"Instalacion\"); if (!o) return;",
-                "        o.setAnimationName(x.Animacion || \"Generica\"); o.setScale(x.Escala || 1); if (x.Color) o.setColor(x.Color);",
-                "        o.setPosition(x.X, x.Y); o.setZOrder(4);",
+                "      const ahora = {}; Mo.ids().forEach(function (id) { ahora[id] = Mo.nivel(id); });",
+                "      const sig = JSON.stringify(ahora), antes = scene.lsMaquinas; if (antes && antes.sig === sig) return;",
+                "      scene.lsMaquinas = { sig: sig, nivel: ahora };",
+                "      scene.getObjects(\"Instalacion\").forEach(function (o) {",
+                "        const id = o.getVariables().get(\"Modulo\").getAsString(), n = ahora[id], d = Mo.est()[id]; if (!d) { console.warn(\"[Modulos] maquina sin modulo: \" + id); return; }",
+                "        const x = o.getCenterXInScene(), y = o.getCenterYInScene();",
+                "        o.setAnimationName(n ? id + n : \"Base\");",
+                "        if (o.lsLuz) { o.lsLuz.deleteFromScene(); o.lsLuz = null; }",
+                "        if (n && d.Luz && game.lsNivel) o.lsLuz = game.lsNivel.luz(scene, x, y, d.Luz);",
+                "        if (antes && n > antes.nivel[id] && game.lsFx) game.lsFx.crear(scene, \"Construir\", x, y);",
                 "      });",
+                "    },",
+                "    // Fuente del selector comun (Sis_Contenedores): F en una maquina abre el panel de modulos en el suyo",
+                "    fuente: function (scene) {",
+                "      return { obj: \"Instalacion\", tipo: \"Comerciar\", rango: D().getChild(\"Config\").getChild(\"Modulos\").getChild(\"RangoMaquina\").getAsNumber(),",
+                "        dist: function (o, x, y) { return Math.hypot(Math.max(o.getAABBLeft() - x, 0, x - o.getAABBRight()), Math.max(o.getAABBTop() - y, 0, y - o.getAABBBottom())); },",
+                "        info: function (o) {",
+                "          const id = o.getVariables().get(\"Modulo\").getAsString(), d = Mo.def(id); if (!d) return null;",
+                "          const T = D().getChild(\"Textos\").getChild(\"Modulos\"), t = function (k) { return T.getChild(k).getAsString(); }, n = Mo.nivel(id), mx = d.Niveles.length;",
+                "          return { nombre: d.Nombre + (n ? \"  \" + t(\"Nivel\") + \" \" + n + \"/\" + mx : \"\"), ultimo: n >= mx, accion: t(!n ? \"Construir\" : n < mx ? \"Mejorar\" : \"Ver\"), usar: function () {",
+                "            (scene.lsInvUI || (scene.lsInvUI = {})).pedir = { lista: null, tipo: \"\", titulo: t(\"Titulo\"), menu: { tipo: \"modulos\", id: \"\", sel: id } };",
+                "          } };",
+                "        } };",
+                "    },",
+                "    // Lo que da un nivel, en palabras (Textos.Modulos.Efectos y Textos.Modulos.Atributos): sirve para cualquier modulo",
+                "    textoEfectos: function (id, i) {",
+                "      const T = game.lsDatos.leer(\"Textos.Modulos\"), CT = game.lsDatos.leer(\"Textos.Inventario\"), nv = Mo.est()[id].Niveles[i], ef = nv.Efectos || {}, r = [];",
+                "      const pon = function (k, v) { r.push(Object.keys(v).reduce(function (s, q) { return s.replace(\"{\" + q + \"}\", v[q]); }, T.Efectos[k])); };",
+                "      Object.keys(ef).forEach(function (k) {",
+                "        const v = ef[k];",
+                "        if (k === \"Stat\") Object.keys(v).forEach(function (a) { const o = v[a]; if (o.Suma) pon(\"Suma\", { n: (o.Suma > 0 ? \"+\" : \"\") + o.Suma, a: T.Atributos[a] }); if (o.Mult) pon(\"Mult\", { p: (o.Mult > 1 ? \"+\" : \"\") + Math.round((o.Mult - 1) * 100), a: T.Atributos[a] }); });",
+                "        else if (k === \"AlmacenCupo\") Object.keys(v).forEach(function (c) { pon(k, { n: v[c], c: CT[\"Cat\" + c] }); });",
+                "        else if (k === \"CajaFuerte\") { const c = game.lsDatos.leer(\"Config.CajaFuerte.Tamanos\"), q = c[Math.min(c.length, Mo.est()[id].Niveles.slice(0, i + 1).reduce(function (n, z) { return n + ((z.Efectos || {}).CajaFuerte || 0); }, 0)) - 1]; pon(k, { w: q.w, h: q.h }); }",
+                "        else pon(k, { n: v, p: Math.round(v * 100) });",
+                "      });",
+                "      const nota = (Mo.def(id).Notas || {})[\"N\" + (i + 1)]; if (nota) r.push(nota);",
+                "      return r.join(\", \");",
+                "    },",
+                "    // Ficha del panel de modulos (Config.UI.Paneles.modulos.Ficha): dibujo de la maquina y lo que da cada nivel",
+                "    ficha: function (id) {",
+                "      const d = Mo.def(id), T = game.lsDatos.leer(\"Textos.Modulos\"); if (!d) return null;",
+                "      const n = Mo.nivel(id), mx = d.Niveles.length;",
+                "      return { titulo: d.Nombre + \"  \" + T.Nivel + \" \" + n + \"/\" + mx, imagen: \"Maquina_\" + id + Math.min(mx, n + 1), lado: [d.Descripcion || \"\", n ? \"\" : T.SinConstruir],",
+                "        lineas: Mo.est()[id].Niveles.map(function (nv, i) { return (i < n ? T.Hecho : i === n ? T.Siguiente : T.Despues) + \" \" + T.Nivel + \" \" + (i + 1) + \": \" + Mo.textoEfectos(id, i); }) };",
                 "    },",
                 "    valor: function (clave) { return Mo.efectos().reduce(function (s, e) { return s + (typeof e[clave] === \"number\" ? e[clave] : 0); }, 0); },",
                 "    cupo: function (cat) { return Mo.efectos().reduce(function (s, e) { return s + (e.AlmacenCupo && typeof e.AlmacenCupo[cat] === \"number\" ? e.AlmacenCupo[cat] : 0); }, 0); },",
@@ -123796,7 +124943,7 @@
                 "      const T = D().getChild(\"Textos\").getChild(\"Modulos\"), t = function (k) { return T.getChild(k).getAsString(); }, C = game.lsComercio;",
                 "      return Mo.ids().map(function (id) {",
                 "        const d = Mo.def(id), n = Mo.nivel(id), mx = d.Niveles.length;",
-                "        const f = { id: id, titulo: d.Nombre + \"  \" + t(\"Nivel\") + \" \" + n + \"/\" + mx, lineas: [d.Descripcion || \"\", \"\"], boton: t(\"Maximo\"), ok: false, hacer: null };",
+                "        const f = { id: id, titulo: d.Nombre + \"  \" + t(\"Nivel\") + \" \" + n + \"/\" + mx, lineas: [n < mx ? \"+ \" + Mo.textoEfectos(id, n) : d.Descripcion || \"\", \"\"], boton: t(\"Maximo\"), ok: false, hacer: null };",
                 "        if (n >= mx) return f;",
                 "        const nv = Mo.est()[id].Niveles[n], pago = Mo.pago(nv); // niveles de la estructura cacheada; de def() solo los textos",
                 "        if (!Mo.cumple(nv)) { f.boton = t(\"Bloqueada\"); f.lineas[1] = t(\"Requiere\") + \" \" + (nv.Requiere || []).map(Mo.nombreReq).join(\", \"); return f; }",
@@ -129813,7 +130960,7 @@
                 "  const P = runtimeScene.lsInteraccion;",
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!P || !player || runtimeScene.lsExpedicion) return;",
-                "  if (game.lsModulos && game.lsModulos.sincroniza) game.lsModulos.sincroniza(runtimeScene); // instalaciones segun el nivel de cada modulo (fase 80)",
+                "  if (game.lsModulos && game.lsModulos.sincroniza) game.lsModulos.sincroniza(runtimeScene); // maquinas segun el nivel de cada modulo (fase 154)",
                 "  if (game.lsExpediciones && game.lsExpediciones.partirA) { // Partir (centro de expediciones): la misma transicion que el selector antiguo",
                 "    const esc = game.lsExpediciones.partirA, gv = G(); game.lsExpediciones.partirA = \"\";",
                 "    gv.get(\"Partida\").getChild(\"Actual\").getChild(\"EscenaBase\").setString(\"Santuario\");",
@@ -129861,6 +131008,7 @@
                 "    } };",
                 "  } };",
                 "  S.MesaTrabajo = { obj: \"MesaTrabajo\", tipo: \"Comerciar\", info: function (o) { const id = idDe(o), m = C.mesa(id); return m ? { nombre: m.Nombre, accion: t(\"Fabricar\", \"Usar\"), usar: panel(m.Nombre, \"fabricar\", id) } : null; } };",
+                "  if (game.lsModulos) S.Instalacion = game.lsModulos.fuente(runtimeScene);",
                 "  S.TV_MapaSelector = { obj: \"TV_MapaSelector\", tipo: \"Comerciar\", info: function () { return game.lsExpediciones ? { nombre: \"\", accion: t(\"Expediciones\", \"Usar\"), usar: panel(t(\"Expediciones\", \"Usar\"), \"expediciones\", \"\") } : null; } };",
                 "})(runtimeScene);"
               ],
@@ -131127,7 +132275,7 @@
                 "      },",
                 "      corta: function (scene, x0, y0, x1, y1) { return P.lista(scene).some(function (q) { return q.tapa && N.toca(x0, y0, x1, y1, q.l, q.a, q.r, q.b) <= 1; }); },",
                 "      llave: function (q) { return q.v.getChild(\"Llave\").getAsNumber() === 1 ? \"\" : q.o.getVariables().get(\"Llave\").getAsString(); },",
-                "      tiene: function (id) { return game.lsInv.contar(g.get(\"Expedicion\").getChild(\"Mochila\"), function (e) { return e.ItemId === id; }) > 0; },",
+                "      tiene: function (id) { return game.lsInv.llevas(id) > 0; },",
                 "      fuente: function (scene) {",
                 "        const t = function (k) { return DG.getChild(\"Textos\").getChild(\"Expedicion\").getChild(k).getAsString(); }, de = function (o) { return P.lista(scene).find(function (q) { return q.o === o; }); };",
                 "        return { obj: \"Puerta\", tipo: \"Puerta\", dist: function (o, x, y) { const q = de(o); return q ? Math.hypot(Math.max(q.l - x, 0, x - q.r), Math.max(q.a - y, 0, y - q.b)) : Infinity; }, info: function (o) {",
@@ -131148,7 +132296,7 @@
                 "        const k = P.llave(q);",
                 "        if (k) {",
                 "          if (!P.tiene(k)) { if (game.lsSonido) game.lsSonido.tocar(scene, \"Denegado\"); return; }",
-                "          if (q.def.Gasta === 1) game.lsInv.quitar(g.get(\"Expedicion\").getChild(\"Mochila\"), function (e) { return e.ItemId === k; }, 1);",
+                "          if (q.def.Gasta === 1) game.lsInv.gasta(k, 1);",
                 "          q.v.getChild(\"Llave\").setNumber(1); if (game.lsSonido) game.lsSonido.tocar(scene, \"LlaveAbre\", q.x, q.y);",
                 "          game.lsInv.aviso(scene, DG.getChild(\"Textos\").getChild(\"Expedicion\").getChild(q.def.Gasta === 1 ? \"LlaveGastada\" : \"LlaveUsada\").getAsString().replace(\"{llave}\", game.lsInv.nombre(k)), 2.5);",
                 "        }",

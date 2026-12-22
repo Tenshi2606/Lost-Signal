@@ -87,8 +87,8 @@ const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getCh
 // ---------- Santuario ----------
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
-const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,4); assert.equal(hub.getGame().lsModulos.version,2);
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===32);
+const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(hub.getGame().lsProgreso.version,4); assert.equal(hub.getGame().lsModulos.version,3);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===33);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 // fase 66: el resumen al volver se prueba al final (RES0); las pruebas viejas del Santuario no lo abren
@@ -251,7 +251,7 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   const ing=hub.createObject('Vendedor'); ing.getVariables().get('Id').setString('Ingeniero'); ing.setPosition(530,400);
   hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI);
   const U=hub.lsInvUI; assert(U.abierto && U.menu && U.menu.tipo==='modulos' && !U.tienda,'el Ingeniero abre la lista de modulos');
-  assert.deepEqual(LM.ids(),['Almacen','Armeria','DepMunicion','DepMedico','Reactor','Comunicaciones','Taller']);
+  { const Q=G('DatosGame').getChild('Modulos').toJSObject(); assert.deepEqual(LM.ids(),Object.keys(Q).sort((a,b)=>Q[a].Orden-Q[b].Orden)); }
   const boton=id=>U.botones.find(b=>b.fila&&b.fila.id===id), click=id=>{ const b=boton(id); hub.inputM.cx=b.x+5; hub.inputM.cy=b.y+5; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); };
   assert(boton('Almacen').ok && /Almacen central/.test(boton('Almacen').fila.titulo) && /0\/2/.test(boton('Almacen').fila.titulo));
   click('Almacen'); assert.equal(cr(),880,'paga 120'); assert.equal(MO().Almacen.Nivel,1); assert.equal(P().Mochila.length,0,'el modulo no va a la mochila');
@@ -360,6 +360,12 @@ assert.equal(E().ArmaActual.Reserva,1);
   const [cx,cy]=pos('CargadorAmpliado'); mouse(map,cx,cy,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,516,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,516,false); frame(map,EXP,CONT,UI);
   assert.equal(E().Equipo.Arma2.Estado.Piezas.Cargador.ItemId,'CargadorAmpliado','arrastrar a la ranura');
   clic(...pos('CulataTactica'),true); assert(moch.toJSObject().some(e=>e.ItemId==='CulataTactica'),'sin ranura: no se mueve');
+  { // caja fuerte (fase 154): clic derecho en la mochila la guarda; un arma no entra; desde la caja vuelve a la mochila
+    const N=G('Perfil').getChild('Santuario').getChild('Modulos').getChild('CajaFuerte').getChild('Nivel'), CF=G('Perfil').getChild('CajaFuerte'), m1=moch.toJSObject(); N.setNumber(1); moch.fromJSObject([]); Lib.meter(moch,Lib.nueva('Componentes',1),'Mochila'); Lib.meter(moch,Lib.nueva('Mira',1)||Lib.nueva('Cinta',1),'Mochila');
+    map.getGame().lsModulos=hub.getGame().lsModulos; map.lsInvUI.sucio=true; frame(map,EXP,CONT,UI); assert(map.getObjects('UI_Inv_Texto').some(t=>/^Caja fuerte/.test(t.text)),'se ve su panel'); clic(...pos('Componentes'),true); assert.deepEqual(CF.toJSObject().map(e=>e.ItemId),['Componentes']); assert.equal(moch.toJSObject().length,1);
+    const cx=40+Lib.grid('Mochila').w*C+14+5; clic(cx,200+58+5,true); assert.equal(CF.toJSObject().length,0,'vuelve'); assert(moch.toJSObject().some(e=>e.ItemId==='Componentes'));
+    moch.fromJSObject([]); Lib.meter(moch,Lib.nueva('Arma_Pistola',1),'Mochila'); frame(map,EXP,CONT,UI); const eq=G('Expedicion').getChild('Equipo').getChild('Arma1'), e1=eq.toJSObject(); eq.fromJSObject(Lib.nueva('Arma_Rifle',1)); clic(...pos('Arma_Pistola'),true); assert.equal(CF.toJSObject().length,0,'un arma no entra'); assert.equal(moch.toJSObject().length,1); eq.fromJSObject(e1);
+    N.setNumber(0); moch.fromJSObject(m1); frame(map,EXP,CONT,UI); }
   assert(map.lsInvUI.armaSel,'armado abierto'); clic(900,650); assert(!map.lsInvUI.armaSel,'pulsar en vacio cierra el armado (fase 76)');
   mouse(map,260,80,false); frame(map,EXP,CONT,UI); assert(/Ruido 38\.25/.test(map.lsInvUI.tip.text)&&/Cargador 18/.test(map.lsInvUI.tip.text),'ficha con stats: '+map.lsInvUI.tip.text);
   inp('Inventario',1); frame(map,EXP,CONT,UI); frame(map,EXP,CONT,UI);
@@ -887,18 +893,25 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     assert.equal(hub.getObjects('ItemRecolectable').length,n0,'no se tira en el Santuario'); assert(PM.toJSObject().some(e=>e.ItemId==='Cinta'),'sigue en la mochila'); assert(hub.lsAviso&&/expedicion/.test(hub.lsAviso.texto),'avisa'); inp('Inventario',1); frame(hub,UI); PM.fromJSObject(pm0); hub.lsAviso=null; }
 }
 // ---------- Fase 77: objetos del suelo con su sprite ----------
-{ const IR=objDefs.ItemRecolectable.animations.map(a=>a.name); assert(IR.includes('Idle')); objDefs.UI_Inv_Icono.animations.forEach(a=>assert(IR.includes(a.name),'ItemRecolectable tiene '+a.name));
+{ const IR=objDefs.ItemRecolectable.animations.map(a=>a.name); assert(IR.includes('Idle')); objDefs.UI_Inv_Icono.animations.filter(a=>!a.name.startsWith('Maquina_')).forEach(a=>assert(IR.includes(a.name),'ItemRecolectable tiene '+a.name));
   const a=Lib.soltar(map,{ItemId:'Arma_Pistola',Cantidad:1,Cargador:7,Durabilidad:-1},100,120), b=Lib.soltar(map,{ItemId:'Cinta',Cantidad:3},50,60);
   assert.equal(a.anim,'Pistola','arma: su icono'); assert.equal(b.anim,'Cinta','su propio icono'); assert.equal(a.getVariables().get('Cargador').getAsNumber(),7); assert.equal(b.getVariables().get('Cargador').getAsNumber(),-1); assert.equal(b.getVariables().get('Cantidad').getAsNumber(),3);
   assert(a.s<=28/64+1e-9,'icono grande se reduce a Config.Suelo.Tam'); assert.equal(a.x,100); a.deleteFromScene(); b.deleteFromScene(); }
-// ---------- Fase 80: instalaciones visibles por modulo (se derivan del nivel guardado; sin duplicados) ----------
-{ const MOD=hub.getGame().lsModulos, MS=G('Perfil').getChild('Santuario').getChild('Modulos'), ms0=MS.toJSObject(), n=()=>hub.getObjects('Instalacion').length, ids=()=>MOD.instalaciones().map(x=>x.Id).sort().join();
-  MS.fromJSObject({}); hub.lsInstSig=null; MOD.sincroniza(hub); assert.equal(n(),0,'sin modulos no hay instalaciones');
-  MS.fromJSObject({Almacen:{Nivel:1}}); MOD.sincroniza(hub); assert.equal(n(),1); assert.equal(ids(),'Estanteria1'); assert.equal(hub.getObjects('Instalacion')[0].anim,'Almacen');
-  MOD.sincroniza(hub); MOD.sincroniza(hub); assert.equal(n(),1,'sincronizar de nuevo no duplica');
-  MS.fromJSObject({Almacen:{Nivel:2},Reactor:{Nivel:1}}); MOD.sincroniza(hub); assert.equal(ids(),'Estanteria1,Estanteria2,Reactor1'); assert.equal(n(),3);
-  MS.fromJSObject({Reactor:{Nivel:2}}); MOD.sincroniza(hub); assert.equal(ids(),'Reactor2','nivel 2 sustituye a la instalacion del nivel 1'); assert.equal(n(),1);
-  MS.fromJSObject({}); MOD.sincroniza(hub); assert.equal(n(),0,'bajar el nivel las quita'); MS.fromJSObject(ms0); hub.lsInstSig=null; MOD.sincroniza(hub); MS.fromJSObject(ms0); hub.getObjects('Instalacion').slice().forEach(o=>o.deleteFromScene()); hub.lsInstSig=null; }
+// ---------- Fase 154: una maquina por modulo; su dibujo sale del nivel guardado, F la abre y su nivel da lo que dice ----------
+{ const sc=mkScene('Santuario'), g=sc.getGame(), MOD=hub.getGame().lsModulos, D0=G('DatosGame').toJSObject(), MS=G('Perfil').getChild('Santuario').getChild('Modulos'), ms0=MS.toJSObject(), fx=[], ids=Object.keys(D0.Modulos), F=MOD.fuente(sc); g.lsModulos=MOD; g.lsInv=Lib;
+  hub.getGame().lsFx=Object.assign({},hub.getGame().lsFx,{crear:(s,n)=>fx.push(n)}); const fx0=hub.getGame().lsFx;
+  const os=ids.map((id,i)=>{ const o=sc.createObject('Instalacion'); o.vars.get('Modulo').setString(id); o.setPosition(i*100,0); return o; }), de=id=>os[ids.indexOf(id)];
+  MS.fromJSObject({}); MOD.sincroniza(sc); assert(os.every(o=>o.anim==='Base'),'sin construir: solo la base'); assert.equal(fx.length,0,'al entrar no hay efecto');
+  assert.equal(F.info(de('Reactor')).accion,'Construir'); F.info(de('Reactor')).usar(); assert.deepEqual([sc.lsInvUI.pedir.menu.tipo,sc.lsInvUI.pedir.menu.sel],['modulos','Reactor']);
+  MS.fromJSObject({Reactor:{Nivel:2}}); MOD.sincroniza(sc); assert.equal(de('Reactor').anim,'Reactor2'); assert.equal(de('Almacen').anim,'Base'); MOD.sincroniza(sc); assert(/Nivel 2\/3/.test(F.info(de('Reactor')).nombre)); assert.equal(F.info(de('Reactor')).accion,'Mejorar');
+  assert.equal(sc.getObjects('Instalacion').length,ids.length,'nunca crea ni borra');
+  ids.forEach(id=>{ const f=MOD.ficha(id); assert.equal(f.lineas.length,D0.Modulos[id].Niveles.length); f.lineas.forEach(l=>assert(!/undefined|\{|: $/.test(l),id+': '+l)); });
+  MS.fromJSObject({SoporteVital:{Nivel:2}}); assert.equal(MOD.valor('Integridad'),20);
+  // caja fuerte: tamano por nivel, tipos que no entran, llaves de dentro valen
+  assert.deepEqual(Lib.grid('CajaFuerte'),{w:0,h:0}); MS.fromJSObject({CajaFuerte:{Nivel:1}}); assert.deepEqual(Lib.grid('CajaFuerte'),D0.Config.CajaFuerte.Tamanos[0]); MS.fromJSObject({CajaFuerte:{Nivel:2}}); assert.deepEqual(Lib.grid('CajaFuerte'),D0.Config.CajaFuerte.Tamanos[1]);
+  assert(!Lib.cajaAcepta('Arma_Pistola')&&Lib.cajaAcepta('LlaveArchivo')); const CF=G('Perfil').getChild('CajaFuerte'), mo0=G('Expedicion').getChild('Mochila').toJSObject(), cf0=CF.toJSObject(); G('Expedicion').getChild('Mochila').fromJSObject([]); CF.fromJSObject([]); Lib.meter(CF,Lib.nueva('Chatarra',3),'CajaFuerte'); Lib.meter(G('Expedicion').getChild('Mochila'),Lib.nueva('Chatarra',2),'Mochila');
+  assert.equal(Lib.llevas('Chatarra'),5); Lib.gasta('Chatarra',4); assert.equal(Lib.llevas('Chatarra'),1); assert.equal(G('Expedicion').getChild('Mochila').toJSObject().length,0,'primero la mochila');
+  G('Expedicion').getChild('Mochila').fromJSObject(mo0||[]); CF.fromJSObject(cf0||[]); MS.fromJSObject(ms0); }
 // ---------- Fase 81: maquina de estados de animacion (lsAnim): el estado del jugador elige la animacion; Rodar cae a Correr hasta tener la suya ----------
 { const ANI=codeMarked('// Animaciones (Sis_Jugador_Control'), pl=map.getObjects('Player')[0], v=pl.getVariables(), set=(a,b,x)=>v.get(a).getChild(b).setNumber(x), des=()=>v.get('Estado').getChild('AnimacionDeseada').getAsString(), AN=G('DatosGame').getChild('Animaciones');
   const e0=v.get('Estado').getChild('Actual').getAsNumber(); set('Estado','Actual',0); set('Rodar','Activo',0); set('Sprint','Activo',0); set('Movimiento','EstaMoviendose',0); set('Movimiento','Sigilo',0);
