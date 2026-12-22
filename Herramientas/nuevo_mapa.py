@@ -7,7 +7,7 @@ Uso:  python nuevo_mapa.py proyecto.json salida.json generador.py [EscenaBase]
 - ENLACES: crea Portales en otras escenas hacia este mapa.
 El generador define: ID, ESCENA, NOMBRE, W, H, T, suelo, col, deco (listas de filas de tiles), TILE_HIT_COL, JUGADOR,
 PORTALES, EXTRACCION, CAJAS, GUARDIAS, ZONAS, SPAWNERS, JEFES, ENLACES y comprobar() (todo alcanzable).
-Opcional: APARICIONES [(tile x, tile y, angulo)] = entradas al azar desde el selector (PuntoAparicion; el angulo es hacia donde entra).
+Opcional: APARICIONES [(tile x, tile y, angulo)] = entradas al azar desde el selector (PuntoAparicion; el angulo es hacia donde entra). Sin ella, un solo punto en JUGADOR. El Player no se coloca: se crea por codigo (ADR-051).
 Opcional: PATRULLAS [(Ruta, Orden, tile x, tile y)]; un guardia la sigue si su tupla (Tipo, x, y, mirada, Ruta, Arma) trae esa Ruta; Arma = ItemId de otra arma para un enemigo equipado ("" = la suya).
 Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nada quede en una pared y que los portales casen)."""
 import sys, os, copy, importlib.util
@@ -54,9 +54,7 @@ def tm(n, g):
     i = copy.deepcopy(plantilla(n)); i.update({"persistentUuid": U(), "x": 0, "y": 0, "customSize": True, "width": M.W * T, "height": M.H * T})  # el tamano de la escena copiada lo dibujaria estirado
     i["stringProperties"] = [{"name": "tilemap", "value": json.dumps({"tileWidth": T, "tileHeight": T, "dimX": M.W, "dimY": M.H, "layers": [{"id": 0, "alpha": 1, "tiles": g}]}, separators=(",", ":"))}]
     return i
-jx, jy = M.JUGADOR[0] * T, M.JUGADOR[1] * T
 ins = [tm("Suelos", M.suelo), tm("Decoraciones", M.deco), tm("Colisiones", M.col), tm("Traspasables", [[-1] * M.W for _ in range(M.H)])]
-ins += [nueva("Player", jx, jy), nueva("Arma", jx, jy)]
 for k, (t, c, r) in enumerate(M.CAJAS):
     ins.append(nueva("Contenedor", c * T + 4, r * T + 4, [ivar("Tipo", t), ivar("Id", "%s_Caja%d" % (M.ID, k + 1))]))
 for n, c, r, m, *extra in M.GUARDIAS:
@@ -64,7 +62,7 @@ for n, c, r, m, *extra in M.GUARDIAS:
     ins.append(nueva(n, c * T + 16, r * T + 16, [V("Colocacion", {"Arma": "", "Id": "", "Mirada": m, "Ruta": "", **dict(zip(("Ruta", "Arma"), extra))})], b=plantilla("Enemigo")))
 for rt, orden, c, r in getattr(M, "PATRULLAS", []):
     ins.append(nueva("PuntoPatrulla", c * T + 16, r * T + 16, [ivar("Ruta", rt), ivar("Orden", orden)], b=plantilla("EnemySpawner")))
-for c, r, ang in getattr(M, "APARICIONES", []):
+for c, r, ang in getattr(M, "APARICIONES", None) or [(*M.JUGADOR, 0)]:
     ins.append(nueva("PuntoAparicion", c * T + 16, r * T + 16, [], b=plantilla("PuntoAparicion"), angle=ang))
 for n, t, c, r in M.EXTRACCION:
     ins.append(nueva("PuntoExtraccion", c * T, r * T, [ivar("Nombre", n), ivar("Tiempo", t)]))

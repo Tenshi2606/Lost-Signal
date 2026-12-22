@@ -25,7 +25,7 @@ def tm(m, n):
     i = next(i for i in m["instances"] if i["name"] == n)
     t = json.loads(next(s for s in i["stringProperties"] if s["name"] == "tilemap")["value"])
     return i["x"], i["y"], t
-COSAS = ("Player", "Portal", "Vendedor", "MesaTrabajo", "TV_MapaSelector", "Contenedor", "PuntoExtraccion", "EnemySpawner", "PuntoPatrulla", "ItemRecolectable") + tuple(D["Enemigos"])
+COSAS = ("PuntoAparicion", "Portal", "Vendedor", "MesaTrabajo", "TV_MapaSelector", "Contenedor", "PuntoExtraccion", "EnemySpawner", "PuntoPatrulla", "ItemRecolectable") + tuple(D["Enemigos"])
 OBJ = {o["name"]: o for o in p["objects"]}; REC = {x["name"]: x["file"] for x in p["resources"]["resources"]}
 def caja(n):  # (izquierda, arriba, derecha, abajo) desde el origen: fotograma entero
     s = OBJ[n]["animations"][0]["directions"][0]["sprites"][0]; o = s["originPoint"]
@@ -33,7 +33,7 @@ def caja(n):  # (izquierda, arriba, derecha, abajo) desde el origen: fotograma e
     return o["x"], o["y"], w - o["x"], h - o["y"]
 def aislados(m, cx, cy, rows, ts, con_hit, inicios):
     """Enemigos [(nombre, x, y, escala)] sin camino hasta el jugador, por la rejilla del Pathfinding ajustada como en lsNav.huella."""
-    pl = next((i for i in m["instances"] if i["name"] == "Player"), None); H, W = len(rows), len(rows[0]); regiones, fuera = {}, []
+    pl = next(i for i in m["instances"] if i["name"] == "PuntoAparicion"); H, W = len(rows), len(rows[0]); regiones, fuera = {}, []
     muro = {(c, r) for r in range(H) for c in range(W) if rows[r][c] != -1 and rows[r][c] & 0x1FFFFFFF in con_hit}
     cajas = []
     for i in m["instances"]:
@@ -56,6 +56,13 @@ def aislados(m, cx, cy, rows, ts, con_hit, inicios):
         vis, cerca = regiones[n, esc]
         if not any(k in vis for k in cerca(x, y)): fuera.append((n, round(x), round(y)))
     return fuera
+for m in p["layouts"]:  # el jugador y su arma se crean por codigo en un PuntoAparicion (ADR-051)
+    if m["name"].startswith("Menu_"): continue
+    hay = {i["name"] for i in m["instances"]}
+    for n in ("Player", "Arma"):
+        if n in hay: mal(m["name"], "lleva una instancia de", n + ": borrala, se crea por codigo")
+    if "PuntoAparicion" not in hay: mal(m["name"], "sin PuntoAparicion: el jugador no tiene donde aparecer")
+if errores: sys.exit("%d ERRORES" % errores)
 for m in escenas:
     print("Mapa", m["name"])
     cx, cy, col = tm(m, "Colisiones"); sx, sy, su = tm(m, "Suelos"); ts = col["tileWidth"]
@@ -79,10 +86,10 @@ for m in escenas:
         w = i["width"] if i.get("customSize") else 32; h = i["height"] if i.get("customSize") else 32
         r = libre(i["x"] + w / 2, i["y"] + h / 2)
         if r: mal(i["name"], (round(i["x"]), round(i["y"])), r)
-    pj = next((i for i in m["instances"] if i["name"] == "Player"), None); aps = [i for i in m["instances"] if i["name"] == "PuntoAparicion"]
+    aps = [i for i in m["instances"] if i["name"] == "PuntoAparicion"]; pj = aps[0] if aps else None
     cajas = [(i["x"] - 4, i["y"] - 4, i["x"] + 36, i["y"] + 36) for i in m["instances"] if i["name"] == "Contenedor"]
     ocupado = lambda x, y: libre(x, y) or next(("encima de una caja" for a, b, c, d in cajas if a <= x <= c and b <= y <= d), "")
-    if aps and pj:
+    if pj:
         t0 = (int(pj["x"] // ts), int(pj["y"] // ts)); vis, pila = {t0}, [t0]
         while pila:
             c, r = pila.pop()

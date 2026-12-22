@@ -37102,6 +37102,12 @@
                   "value": "BarrasTV"
                 },
                 {
+                  "name": "Cinematica",
+                  "type": "string",
+                  "value": "Entrada",
+                  "persistentUuid": "59c1e64e-f142-435d-affd-4a63876c37ec"
+                },
+                {
                   "name": "Ficha",
                   "type": "structure",
                   "folded": true,
@@ -37115,22 +37121,22 @@
                           "name": "RobotGuardia",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "0d9fbf39-2a85-4f95-844c-6b9cc4bb1181"
+                          "persistentUuid": "62075a06-5699-49b3-ac9c-79b9d3034452"
                         },
                         {
                           "name": "Skorn",
                           "type": "number",
                           "value": 6,
-                          "persistentUuid": "21a89281-1474-4b25-bbb9-808cc56f9424"
+                          "persistentUuid": "6b7854a4-4046-4294-a776-30bd7d567aaa"
                         },
                         {
                           "name": "Vastago",
                           "type": "number",
                           "value": 4,
-                          "persistentUuid": "918ce39b-014d-4c8c-8686-1ae764006e1f"
+                          "persistentUuid": "95d859db-24f4-4c4e-82e7-0d77743f18da"
                         }
                       ],
-                      "persistentUuid": "0587ef02-dd9a-4974-b80a-9b91ed003725"
+                      "persistentUuid": "2910cd28-051c-40de-83ba-37e20e682452"
                     },
                     {
                       "name": "Zonas",
@@ -37145,16 +37151,16 @@
                               "name": "Id",
                               "type": "number",
                               "value": 1,
-                              "persistentUuid": "085fa7cb-d99d-4f87-86f0-92df780789be"
+                              "persistentUuid": "ba8bd9eb-6267-45b3-ba5f-f517bdc8e758"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "af50cc62-1b77-4c03-9075-62f70e0e3b5c"
+                              "persistentUuid": "319e6005-cad7-4bff-83fb-85146f476374"
                             }
                           ],
-                          "persistentUuid": "5bcaeaf4-ce8b-4737-8610-86a4c55ac6dd"
+                          "persistentUuid": "d1055fbb-673f-4994-a049-1b7eb5884545"
                         },
                         {
                           "type": "structure",
@@ -37164,19 +37170,19 @@
                               "name": "Id",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "784b5d7f-22b0-465e-977c-92b850608582"
+                              "persistentUuid": "e23dea28-149c-4e4e-8b04-8f523504b0cd"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "f9753479-e12d-44eb-a66f-3170984586b9"
+                              "persistentUuid": "e3432d9d-3520-4bda-a0e9-9e9ad91c1c28"
                             }
                           ],
-                          "persistentUuid": "97eed8f3-1986-4d47-9cff-30514ba78e1b"
+                          "persistentUuid": "f57ccce0-67e3-484d-9b25-9b53a2308c52"
                         }
                       ],
-                      "persistentUuid": "b31f1502-7a9f-4dfc-b1de-7a070e3e2b78"
+                      "persistentUuid": "0f51056a-3e14-49f5-8897-487f88c3e503"
                     },
                     {
                       "name": "Cajas",
@@ -37187,22 +37193,22 @@
                           "name": "Caja",
                           "type": "number",
                           "value": 9,
-                          "persistentUuid": "0b1ac62c-f0c0-422f-b51c-fa44510129d1"
+                          "persistentUuid": "31d1392f-e641-4474-b43e-bd3e81074abb"
                         },
                         {
                           "name": "CajaArmas",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "18f1f5f0-5d2b-4948-ad3b-4731d359ad12"
+                          "persistentUuid": "07402e1c-b192-42f3-8aee-05e7692549d8"
                         },
                         {
                           "name": "CajaRica",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "c1a79951-f0c0-4956-b673-ae0efbb62f2b"
+                          "persistentUuid": "d41008e0-3cb0-45e9-85ff-20e159af9dd0"
                         }
                       ],
-                      "persistentUuid": "e70280d3-e794-40dc-be7b-02ea922f294b"
+                      "persistentUuid": "f1f9be2f-5f53-46ab-9962-249251958120"
                     },
                     {
                       "name": "Extracciones",
@@ -37217,16 +37223,16 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Callejon",
-                              "persistentUuid": "c0ebdf0b-f086-489f-87f1-27a3b9501556"
+                              "persistentUuid": "4e674d50-8ec9-4f16-a8aa-c7ac1966b076"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 6,
-                              "persistentUuid": "3ffd0401-b800-4300-830d-8bfb9f8210c5"
+                              "persistentUuid": "e97524f9-d054-47ff-abd2-364c87200f38"
                             }
                           ],
-                          "persistentUuid": "3d2f3229-a7f3-466f-97f3-108f14dc44eb"
+                          "persistentUuid": "328e11ee-f828-47ed-ab58-364e699c1a75"
                         },
                         {
                           "type": "structure",
@@ -37236,19 +37242,19 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Carretera",
-                              "persistentUuid": "52eead3f-f89a-4d7f-87c3-7fa8f26593a9"
+                              "persistentUuid": "54233c53-4ee4-49b9-bf26-241a2ea46f65"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 10,
-                              "persistentUuid": "d67d82e5-b3b6-4fb0-b26f-a252432e9bce"
+                              "persistentUuid": "eb9f1ecd-95ac-4118-b3ce-70aa6c76eb18"
                             }
                           ],
-                          "persistentUuid": "0f5292ab-521f-48db-a10e-766fe29b5b1a"
+                          "persistentUuid": "94843629-2b89-4c90-a47d-5178c453997c"
                         }
                       ],
-                      "persistentUuid": "78175d09-8e71-4774-9314-5abf4e1458f5"
+                      "persistentUuid": "35b4fe1d-bf0f-4056-bbdb-a85b6c15c430"
                     },
                     {
                       "name": "Portales",
@@ -37263,34 +37269,28 @@
                               "name": "Id",
                               "type": "string",
                               "value": "Gasolinera_Mina",
-                              "persistentUuid": "cc566f80-b049-4466-8ba5-8fd6ec23fa2c"
+                              "persistentUuid": "10c52277-e22b-4ed2-8a07-e728e8d5f6e6"
                             },
                             {
                               "name": "Destino",
                               "type": "string",
                               "value": "Mina",
-                              "persistentUuid": "474ec08a-d109-4d07-a7da-ebde0623beee"
+                              "persistentUuid": "1a915080-eb7e-4dae-89d3-5b3bb740e970"
                             }
                           ],
-                          "persistentUuid": "f1de65df-e967-4e15-9b5d-6776f48304db"
+                          "persistentUuid": "5c3d2359-9ea8-4bc2-bbca-a04325586d15"
                         }
                       ],
-                      "persistentUuid": "2ef4d3b3-267c-408d-afef-792a371fafde"
+                      "persistentUuid": "1eae303c-ee1c-4e2f-90cf-bec549cd0810"
                     },
                     {
                       "name": "Firma",
                       "type": "string",
                       "value": "2a2395b10a807423",
-                      "persistentUuid": "deafc58b-a55e-4633-a64d-45bb83e9e97a"
+                      "persistentUuid": "db35a721-82c5-43a1-b70d-5633e801b66c"
                     }
                   ],
-                  "persistentUuid": "54b2a0a9-b8d3-420a-bf11-7aeb71f4995c"
-                },
-                {
-                  "name": "Cinematica",
-                  "type": "string",
-                  "value": "Entrada",
-                  "persistentUuid": "59c1e64e-f142-435d-affd-4a63876c37ec"
+                  "persistentUuid": "2ba502f2-2925-413b-b8e6-9a7ae731d5e1"
                 }
               ]
             },
@@ -37541,6 +37541,12 @@
                   "value": "Glitch"
                 },
                 {
+                  "name": "Cinematica",
+                  "type": "string",
+                  "value": "Entrada",
+                  "persistentUuid": "915a4899-3fd6-4431-b16c-e96d3506fd31"
+                },
+                {
                   "name": "Ficha",
                   "type": "structure",
                   "folded": true,
@@ -37554,46 +37560,46 @@
                           "name": "RobotAsalto",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "6e3fa0ce-7fb2-46a6-8f1e-e7e90e20d434"
+                          "persistentUuid": "ef0d6537-8ca3-4b7e-86f4-107359c5b822"
                         },
                         {
                           "name": "RobotEscopeta",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "66ca90d1-334a-4cb3-b0bf-e98201461e19"
+                          "persistentUuid": "a2de307c-2a6a-4c35-91d9-67a2f8c93a2c"
                         },
                         {
                           "name": "RobotGuardia",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "b0185a48-7300-48be-8ecc-05677dbf9f45"
+                          "persistentUuid": "7b7c871b-e833-4581-858e-35c8e7ded43e"
                         },
                         {
                           "name": "Skorn",
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "27c08d25-7e6b-4b23-8b74-160c1baa273e"
+                          "persistentUuid": "980ab94e-797c-4d6b-bba4-4fe5bbdddaf7"
                         },
                         {
                           "name": "SkornAcechador",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "d215d7fc-8243-447f-837c-2c10e50f0415"
+                          "persistentUuid": "3a2e9db7-d5bf-4d42-a388-2d6442e85c13"
                         },
                         {
                           "name": "SkornBruto",
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "c982a2bb-8864-4595-8083-da788a3f5b82"
+                          "persistentUuid": "ada13929-bd6d-467c-9f3a-8805cca60c5c"
                         },
                         {
                           "name": "Vastago",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "02d45634-bd99-4b38-97c3-4d52eb49f344"
+                          "persistentUuid": "ec936c2f-11d1-4013-a8fb-2e0aa1670f58"
                         }
                       ],
-                      "persistentUuid": "4c5a9289-538f-42dd-a18b-2c540ba37d78"
+                      "persistentUuid": "20f99a7a-0f72-48a5-a57e-26c611980c3a"
                     },
                     {
                       "name": "Zonas",
@@ -37608,16 +37614,16 @@
                               "name": "Id",
                               "type": "number",
                               "value": 1,
-                              "persistentUuid": "7275e48c-68f0-42fe-8aaf-763c93209518"
+                              "persistentUuid": "562a8a4e-35be-4af8-9c22-ac180cd6045c"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "9efe3903-0c6a-42e7-9b2f-2012938917a5"
+                              "persistentUuid": "caf6dc2f-05a1-42e9-8926-2e026713e0a6"
                             }
                           ],
-                          "persistentUuid": "c89e2dd3-e8cc-48c4-8691-e5ec9d7f1bae"
+                          "persistentUuid": "859d73e3-5966-4d46-96bf-a68bb66e6c5a"
                         },
                         {
                           "type": "structure",
@@ -37627,19 +37633,19 @@
                               "name": "Id",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "4f71119b-9fe8-4a3e-82fb-b5a6171f2814"
+                              "persistentUuid": "2dbb53c2-9af1-438e-b17d-87bdcb311458"
                             },
                             {
                               "name": "Cantidad",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "2de125ae-a814-4cc3-96ce-b999c755ae5e"
+                              "persistentUuid": "b55c0e7d-035a-493c-8d2f-0ce1e27621e7"
                             }
                           ],
-                          "persistentUuid": "6deeabf0-2547-4b69-8ba7-73ff7eceeaa2"
+                          "persistentUuid": "d8f8a70d-8df5-405c-8597-ff6bc29f0a40"
                         }
                       ],
-                      "persistentUuid": "ac64e98f-731f-4933-beba-d59773f582d3"
+                      "persistentUuid": "22bbce1b-671d-4ffb-9d5d-19aaeb66e0dd"
                     },
                     {
                       "name": "Cajas",
@@ -37650,22 +37656,22 @@
                           "name": "Caja",
                           "type": "number",
                           "value": 8,
-                          "persistentUuid": "be7361d6-4c80-4ddb-9439-eec834c62ba4"
+                          "persistentUuid": "f9cd993d-b909-4c64-b37c-c15abee89e43"
                         },
                         {
                           "name": "CajaArmas",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "28ab2ad7-94a2-4cbf-9c0c-2653773153db"
+                          "persistentUuid": "81c97046-4ef9-4ddf-93ad-b4ff772e4f79"
                         },
                         {
                           "name": "CajaRica",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "f7b56aa6-1b22-4ffb-b59b-041437c29062"
+                          "persistentUuid": "f9685cf0-3425-4360-82d1-8bd0da4a0c46"
                         }
                       ],
-                      "persistentUuid": "4ae54c1b-baa8-4b97-9b7a-7fd0069f97e2"
+                      "persistentUuid": "95408d69-5b40-4f17-b3cb-7aa604f73d9f"
                     },
                     {
                       "name": "Extracciones",
@@ -37680,16 +37686,16 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Pozo",
-                              "persistentUuid": "fc40ca44-9237-42de-b53c-48f654435799"
+                              "persistentUuid": "20bd9f27-94a5-434a-b543-a01d76ea7522"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 8,
-                              "persistentUuid": "0793975c-5031-441d-bc14-0f38031da265"
+                              "persistentUuid": "16e68d7b-d6ca-43f4-8a15-5ee021c1198f"
                             }
                           ],
-                          "persistentUuid": "39dc82d3-5317-43ae-8b5a-43986cdba86f"
+                          "persistentUuid": "30aaba2c-4ebf-4827-b8da-5fd2012c9a43"
                         },
                         {
                           "type": "structure",
@@ -37699,19 +37705,19 @@
                               "name": "Nombre",
                               "type": "string",
                               "value": "Ascensor",
-                              "persistentUuid": "f10a6b63-f42f-4884-9918-195be04b923c"
+                              "persistentUuid": "ec41e776-bace-4af4-8f17-9d96bea08fcc"
                             },
                             {
                               "name": "Tiempo",
                               "type": "number",
                               "value": 12,
-                              "persistentUuid": "db9dc2aa-272a-4f2c-ae38-7abe4196455a"
+                              "persistentUuid": "5a3332a6-12cb-4089-9898-e1e4697dabf2"
                             }
                           ],
-                          "persistentUuid": "62f5dd2c-7c7f-4ab2-85dc-5cf2f85d6ca0"
+                          "persistentUuid": "3aed4025-0800-4cfb-841a-380d89fed04f"
                         }
                       ],
-                      "persistentUuid": "57be87eb-a64e-4aea-a163-855fb550e1a3"
+                      "persistentUuid": "bce335ac-48d5-4f9a-a7b2-27e8765ea7a8"
                     },
                     {
                       "name": "Portales",
@@ -37726,34 +37732,28 @@
                               "name": "Id",
                               "type": "string",
                               "value": "Mina_Entrada",
-                              "persistentUuid": "04ed5b07-352f-4f11-a029-27c2f3d70ee3"
+                              "persistentUuid": "623454e2-44ae-4c8b-8c27-321ade076d02"
                             },
                             {
                               "name": "Destino",
                               "type": "string",
                               "value": "Gasolinera",
-                              "persistentUuid": "14300baa-6948-403a-9943-5299d554b093"
+                              "persistentUuid": "0337d20c-a694-40ef-bf1c-fe03288425fb"
                             }
                           ],
-                          "persistentUuid": "4295de56-7367-4ca5-87d1-f8f99e9dc9f2"
+                          "persistentUuid": "cd9189db-bb5a-42a0-b0e4-cc60f55632e2"
                         }
                       ],
-                      "persistentUuid": "e7e6772a-5258-48c4-a1c6-2ef5c72e0636"
+                      "persistentUuid": "0ce80e97-e0a4-4dae-9bae-bdd3667ee138"
                     },
                     {
                       "name": "Firma",
                       "type": "string",
                       "value": "930f4078b94504a0",
-                      "persistentUuid": "00974f72-ae33-4f3f-9187-f5f4178c138b"
+                      "persistentUuid": "1d8f9630-6696-4b62-9a3a-1e8add39c18b"
                     }
                   ],
-                  "persistentUuid": "b991e0af-b90b-4ada-97c9-53b1a23badf4"
-                },
-                {
-                  "name": "Cinematica",
-                  "type": "string",
-                  "value": "Entrada",
-                  "persistentUuid": "915a4899-3fd6-4431-b16c-e96d3506fd31"
+                  "persistentUuid": "fca2ef1b-f39b-42eb-9386-2edb7f2dbffb"
                 }
               ]
             }
@@ -54990,22 +54990,6 @@
       "instances": [
         {
           "angle": 0,
-          "customSize": true,
-          "depth": 0,
-          "height": 32,
-          "layer": "",
-          "name": "Player",
-          "persistentUuid": "1b6ba2b5-cec7-4e74-8fd5-4e5df2b5b58b",
-          "width": 32,
-          "x": 832,
-          "y": 1152,
-          "zOrder": 5,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
           "customSize": false,
           "height": 0,
           "keepRatio": true,
@@ -55314,6 +55298,23 @@
               "value": "Taller"
             }
           ]
+        },
+        {
+          "angle": 270,
+          "customSize": false,
+          "depth": 1,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "PuntoAparicion",
+          "persistentUuid": "f92f503f-dcb4-4a56-940e-17b1ce87e385",
+          "width": 32,
+          "x": 832,
+          "y": 1152,
+          "zOrder": 1,
+          "numberProperties": [],
+          "stringProperties": [],
+          "initialVariables": []
         }
       ],
       "objects": [
@@ -56114,7 +56115,7 @@
                       "parameters": [
                         "Player",
                         "=",
-                        "832"
+                        "PuntoAparicion.X()"
                       ]
                     },
                     {
@@ -56124,7 +56125,7 @@
                       "parameters": [
                         "Player",
                         "=",
-                        "1152"
+                        "PuntoAparicion.Y()"
                       ]
                     }
                   ]
@@ -56153,7 +56154,7 @@
                       "parameters": [
                         "Player",
                         "=",
-                        "832"
+                        "PuntoAparicion.X()"
                       ]
                     },
                     {
@@ -56163,7 +56164,7 @@
                       "parameters": [
                         "Player",
                         "=",
-                        "1152"
+                        "PuntoAparicion.Y()"
                       ]
                     }
                   ]
@@ -56689,38 +56690,6 @@
         }
       ],
       "instances": [
-        {
-          "angle": 0,
-          "customSize": true,
-          "depth": 0,
-          "height": 32,
-          "layer": "",
-          "name": "Player",
-          "persistentUuid": "1b6ba2b5-cec7-4e74-8fd5-4e5df2b5b58b",
-          "width": 32,
-          "x": 96,
-          "y": 416,
-          "zOrder": 5,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": true,
-          "depth": 2.6315789473684204,
-          "height": 32,
-          "layer": "",
-          "name": "Arma",
-          "persistentUuid": "946b9f7a-da3c-4006-abb1-c0aac7df3f33",
-          "width": 32,
-          "x": 122,
-          "y": 416,
-          "zOrder": 5,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
         {
           "angle": 0,
           "customSize": true,
@@ -58796,38 +58765,6 @@
               "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":64,\"dimY\":44,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]]}]}"
             }
           ],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": true,
-          "depth": 0,
-          "height": 32,
-          "layer": "",
-          "name": "Player",
-          "persistentUuid": "9187d710-8995-470f-825a-0705c83d8562",
-          "width": 32,
-          "x": 128,
-          "y": 320,
-          "zOrder": 5,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": true,
-          "depth": 2.6315789473684204,
-          "height": 32,
-          "layer": "",
-          "name": "Arma",
-          "persistentUuid": "4b229504-bbf8-499d-b9d6-9beebbbfb14c",
-          "width": 32,
-          "x": 128,
-          "y": 320,
-          "zOrder": 5,
-          "numberProperties": [],
-          "stringProperties": [],
           "initialVariables": []
         },
         {
@@ -76161,9 +76098,9 @@
                 "  const E = g.get(\"Expedicion\");",
                 "  if (!runtimeScene.lsExpedicion || E.getChild(\"Estado\").getAsString() !== \"EnCurso\") return;",
                 "  const nombresEnemigos = function () { return Object.keys(g.get(\"DatosGame\").getChild(\"Enemigos\").toJSObject() || {}); };",
-                "  if (!game.lsMapa || game.lsMapa.version !== 6) {",
+                "  if (!game.lsMapa || game.lsMapa.version !== 7) {",
                 "    game.lsMapa = {",
-                "      version: 6,",
+                "      version: 7,",
                 "      // Instrumentacion temporal: ConfigGame.Debug.Mapa = 1 -> \"[Persist] <mapa> ...\" en consola",
                 "      log: function () { if (g.get(\"ConfigGame\").getChild(\"Debug\").getChild(\"Mapa\").getAsNumber() === 1) console.log.apply(console, [\"[Persist] \" + g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()].concat([].slice.call(arguments))); },",
                 "      estado: function () { return g.get(\"Expedicion\").getChild(\"Mapas\").getChild(g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()); },",
@@ -76181,7 +76118,7 @@
                 "        return o;",
                 "      },",
                 "      idDe: function (o) { const id = o.getVariables().get(\"Colocacion\").getChild(\"Id\").getAsString(); return id || o.getName() + \"_\" + Math.round(o.getX()) + \"_\" + Math.round(o.getY()); },",
-                "      // Coloca al jugador en un PuntoAparicion al azar; sin puntos se queda donde esta el Player en el editor",
+                "      // Coloca al jugador en un PuntoAparicion al azar; sin puntos se queda donde se creo",
                 "      aparecer: function (scene, player) {",
                 "        const l = scene.getObjects(\"PuntoAparicion\"), q = l.length ? l[Math.floor(Math.random() * l.length)] : null;",
                 "        if (q) player.setPosition(q.getX(), q.getY());",
@@ -76246,7 +76183,6 @@
                 "    runtimeScene.lsVisitaPrevia = M.getChild(\"Visitado\").getAsNumber() === 1;",
                 "    M.getChild(\"Visitado\").setNumber(1);",
                 "    const llegada = E.getChild(\"Llegada\").getAsString();",
-                "    runtimeScene.getObjects(\"PuntoAparicion\").forEach(function (o) { o.hide(true); });",
                 "    if (!llegada && !runtimeScene.lsVisitaPrevia && E.getChild(\"MapaActual\").getAsString() === E.getChild(\"MapaId\").getAsString() && runtimeScene.getObjects(\"Player\").length) LM.aparecer(runtimeScene, runtimeScene.getObjects(\"Player\")[0]);",
                 "    if (llegada) {",
                 "      E.getChild(\"Llegada\").setString(\"\");",
@@ -77430,6 +77366,48 @@
                 "    };",
                 "  }",
                 "  game.lsFx.paso(runtimeScene);",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "colorB": 70,
+          "colorG": 228,
+          "colorR": 60,
+          "creationTime": 0,
+          "folded": true,
+          "name": "Jugador creado por codigo",
+          "source": "",
+          "type": "BuiltinCommonInstructions::Group",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Las escenas no llevan Player: se crea aqui, antes que todos los sistemas, en el primer PuntoAparicion. El arma la crea lsArmas (Sis_Armas)."
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Jugador creado por codigo (Sis_Objetos, fase 116, ADR-051): si la escena no tiene Player, lo crea en su primer PuntoAparicion.",
+                "// Despues lo recolocan lsMapa (punto al azar o portal de llegada) y el Santuario (posicion guardada).",
+                "(function (runtimeScene) {",
+                "  if (runtimeScene.getObjects(\"Player\").length) return;",
+                "  const p = runtimeScene.createObject(\"Player\"), l = runtimeScene.getObjects(\"PuntoAparicion\"), cam = runtimeScene.getLayer(\"\");",
+                "  l.forEach(function (o) { o.hide(true); });",
+                "  if (!l.length) console.error(\"[Jugador] \" + runtimeScene.getName() + \" no tiene ningun PuntoAparicion: aparece en el centro de la camara\");",
+                "  p.setPosition(l.length ? l[0].getX() : cam.getCameraX(), l.length ? l[0].getY() : cam.getCameraY()); p.setZOrder(5);",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",
@@ -79135,7 +79113,7 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// Armas en mano (Sis_Armas, fase 103, ADR-040): libreria game.lsArmas = sostener, apuntar y disparar un arma, igual para el jugador y para cualquier enemigo con arma.",
-                "//   crear(scene, dueno)            objeto Arma para un enemigo (la del jugador es la instancia puesta en el mapa: delJugador).",
+                "//   crear(scene, dueno)            objeto Arma para un enemigo. delJugador(scene) = la del jugador (sin lsDueno); si no existe, la crea.",
                 "//   sostener(scene, arma, m)       m = {id (ArmaId = animacion), x, y, angulo, izquierda, quieto, giro, fase}. Coloca, gira, voltea, balancea en reposo y aplica el retroceso.",
                 "//                                  giro 0 = apunta al momento (jugador); > 0 = gira suave (por segundo, igual a cualquier FPS). Devuelve los grados que le faltan para apuntar.",
                 "//   disparar(scene, arma, st, o)   st = lsInv.statsArma. o = {id, dano, critico {Prob, Mult}, penetracion, error (grados), velocidad (x), enemigo (nombre del que dispara; \"\" = jugador), desde [x, y] (centro del que dispara)}.",
@@ -79147,21 +79125,25 @@
                 "// Despues de la libreria: el arma del jugador en este fotograma.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsArmas || game.lsArmas.version !== 2) {",
+                "  if (!game.lsArmas || game.lsArmas.version !== 3) {",
                 "    const RAD = Math.PI / 180, LADO = 32, ESCALA_BALA = 0.5, GROSOR = 2, cache = {};",
                 "    const D = function () { return game.getVariables().get(\"DatosGame\"); };",
                 "    const mano = function (arma) { return arma.lsMano || (arma.lsMano = { ang: null, retro: 0, max: 0, vuelve: 0.08 }); };",
                 "    const atras = function (arma, S) { const a = arma.getAngle() * RAD; arma.setPosition(arma.getX() - Math.cos(a) * S.retro, arma.getY() - Math.sin(a) * S.retro); };",
                 "    const efecto = function (scene, cual, x, y, ang) { if (game.lsFx) game.lsFx.crear(scene, D().getChild(\"Config\").getChild(\"VFX\").getChild(cual).getAsString(), x, y, ang); };",
                 "    const A = game.lsArmas = {",
-                "      version: 2,",
+                "      version: 3,",
                 "      // shortcut: cacheado por arma (DatosGame no cambia en juego)",
                 "      cfg: function (id) {",
                 "        if (cache[id]) return cache[id];",
                 "        const base = D().getChild(\"Config\").getChild(\"FeedbackArma\").toJSObject(), armas = D().getChild(\"Armas\");",
                 "        return (cache[id] = Object.assign(base, id && armas.hasChild(id) && armas.getChild(id).hasChild(\"Feedback\") ? armas.getChild(id).getChild(\"Feedback\").toJSObject() : {}));",
                 "      },",
-                "      delJugador: function (scene) { return scene.getObjects(\"Arma\").find(function (a) { return !a.lsDueno; }) || null; },",
+                "      delJugador: function (scene) {",
+                "        const pl = scene.getObjects(\"Player\")[0]; if (!pl) return null;",
+                "        const a = scene.getObjects(\"Arma\").find(function (x) { return !x.lsDueno; }) || A.crear(scene, pl);",
+                "        if (a) a.lsDueno = null; return a;",
+                "      },",
                 "      crear: function (scene, dueno) {",
                 "        const a = scene.createObject(\"Arma\"); if (!a) return null;",
                 "        const k = LADO * Math.abs(dueno.getScale());",
