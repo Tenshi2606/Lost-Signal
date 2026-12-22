@@ -8,6 +8,7 @@ Datos: ID, ESCENA, NOMBRE, TEMA (DatosGame.Temas), SEMILLA, CELDAS (columnas, fi
   PORTALES [(Id, Destino, Llegada, Nombre, celda x, celda y)], EXTRACCION [(Nombre, segundos, celda x, celda y)], ENTRADAS (numero de puntos de aparicion),
   RUTAS {nombre: (puntos, celdas entre punto y punto, 1 = puede pasar por puertas / 0 = solo por pasos sin puerta)}: rondas de patrulla que vuelven a su principio,
   PATRULLAS (DatosGame.Mapas.<Id>.Patrullas: que grupos las recorren; Docs/28), INTERIOR (Id de DatosGame.Interiores para las zonas de botin; "" = no se tratan como interior),
+  SALAS_CAMBIAN (cuantas celdas, grupo de DatosGame.VersionesSala): esas celdas eligen su version al empezar cada expedicion (Docs/29),
   GUARDIAS [enemigo, o (enemigo, ruta) para que haga esa ronda el solo], EMBOSCADAS [(IDZona, cantidad, celda x, celda y, ancho, alto, [tipos, "" = al azar])], JEFES [(Jefe, probabilidad, celda x, celda y)].
 Lo que no lleva celda se coloca al azar (misma semilla = mismo mapa); los guardias, lejos de las entradas."""
 import random
@@ -135,9 +136,14 @@ def genera(d):
         for i, t in enumerate(tipos):
             c = cs[i % len(cs)]; s = next(q for q in rnd.sample([(2, 2), (F - 1, 2), (2, F - 1), (F - 1, F - 1)], 4) if col[c[1] * P + q[1]][c[0] * P + q[0]] == -1 and (c[0] * P + q[0], c[1] * P + q[1]) not in {(k[1], k[2]) for k in cajas})
             spawn.append(("%s_Z%d_%d" % (d["ID"], z, i + 1), z, t, c[0] * P + s[0], c[1] * P + s[1]))
-    m = {k: v for k, v in d.items() if k not in ("PORTALES", "EXTRACCION", "GUARDIAS", "CAJAS", "JEFES", "BOTIN", "PUERTAS", "RUTAS", "PATRULLAS")}
+    # celdas que cambian: sueltas, sin nada importante dentro. Con su propio azar, para no mover el resto del mapa
+    cuantas, grupo = d.get("SALAS_CAMBIAN", (0, "")); emboscada = {(a, b) for e in d["EMBOSCADAS"] for a in range(e[2], e[2] + e[4]) for b in range(e[3], e[3] + e[5])}
+    aptas = [c for c in celdas if c not in zona and c not in sala and c not in usadas and c not in entradas and c not in emboscada]; assert len(aptas) >= cuantas, "solo caben %d celdas que cambian" % len(aptas)
+    cambian = sorted(random.Random(d["SEMILLA"] * 1000 + 7).sample(aptas, cuantas))
+    m = {k: v for k, v in d.items() if k not in ("PORTALES", "EXTRACCION", "GUARDIAS", "CAJAS", "JEFES", "BOTIN", "PUERTAS", "RUTAS", "PATRULLAS", "SALAS_CAMBIAN")}
     m.update(BUCLE=1, W=W, H=H, T=32, suelo=suelo, col=col, deco=deco, TILE_HIT_COL=list(range(8, 16)), JUGADOR=ap[0][:2], APARICIONES=ap, GUARDIAS=guardias, PATRULLAS=patrullas, GRUPOS=d["PATRULLAS"], CAJAS=cajas, PUERTAS=puertas, ZONAS=zonas, SPAWNERS=spawn, ENLACES=d.get("ENLACES", []),
              PORTALES=[(*p[:4], *centro((p[4], p[5]))) for p in d["PORTALES"]], EXTRACCION=[(e[0], e[1], *centro((e[2], e[3]))) for e in d["EXTRACCION"]], JEFES=[(j[0], j[1], *centro((j[2], j[3]))) for j in d["JEFES"]],
+             SALAS_CAMBIAN=[(grupo, x * P + 1, y * P + 1, P - 1, P - 1) for x, y in cambian],
              ZONAS_BOTIN=[(b[0], b[1] * P + 1, b[2] * P + 1, b[3] * P - 1, b[4] * P - 1) for b in d["BOTIN"]])
     def comprobar():
         vis, pila = {ap[0][:2]}, [ap[0][:2]]

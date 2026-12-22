@@ -233,6 +233,18 @@ for k, t in TEM.items():
     if not isinstance(t.get("SinSombra"), list) or any("Radio" not in t.get(c, {}) for c in ("LuzJugador", "Cono")): err(f"Temas.{k}: falta SinSombra (lista), LuzJugador.Radio o Cono.Radio")
     for x in t.get("Luces") or []:
         if not (x.get("Radio", 0) > 0 and x.get("Tile", -1) >= 0): err(f"Temas.{k}.Luces, tile {x.get('Tile')}: Tile y Radio > 0")
+    for x in t.get("Altos") or []:  # lo que sobresale de un tile solido (lsVision, Docs/30)
+        if x.get("Animacion") not in {a["name"] for o in p["objects"] if o["name"] == "Alto" for a in o["animations"]} or not (8 <= x.get("Tile", -1) <= 15 and 0 <= x.get("Opacidad", -1) <= 255 and x.get("Base", -1) >= 0): err(f"Temas.{k}.Altos, tile {x.get('Tile')}: Animacion del objeto Alto, Tile solido 8-15, Base >= 0 y Opacidad 0-255")
+# Salas que cambian (Docs/29): cada version es un rectangulo de letras de la leyenda con el suelo libre unido
+LEY = D["Config"].get("Salas", {}).get("Leyenda", {})
+for g, vs in D.get("VersionesSala", {}).items():
+    for k, x in vs.items():
+        w, f = f"VersionesSala.{g}.{k}", x.get("Plano") or [""]
+        if not (x.get("Peso", 0) > 0 and x.get("Luz") in (0, 1)) or len({len(q) for q in f}) != 1 or not f[0]: err(f"{w}: Peso > 0, Luz 0/1 y Plano con filas iguales"); continue
+        if set("".join(f)) - set(LEY) - {"."}: err(f"{w}: letras que no estan en Config.Salas.Leyenda: {sorted(set(''.join(f)) - set(LEY) - {'.'})}")
+    if len({(len(x["Plano"]), len(x["Plano"][0])) for x in vs.values()}) != 1: err(f"VersionesSala.{g}: todas sus versiones miden lo mismo")
+_VS = D["Config"].get("Vision", {})
+if not (_VS.get("Rapidez", 0) > 0 and 0 <= _VS.get("Opacidad", -1) <= 255 and _VS.get("CercaTecho", -1) >= 0 and _VS.get("Silueta", {}).get("Alcance", -1) >= 0 and _VS["Silueta"].get("Cada", 0) > 0): err("Config.Vision: Rapidez > 0, Opacidad 0-255, CercaTecho >= 0, Silueta.Alcance >= 0 y Silueta.Cada > 0")
 # Capas de las escenas jugables: base, Lighting (oscurece solo el mundo) y Avisos (barras y lupas, sin oscurecer). Cada tipo de cosa va siempre en su orden Z
 ORDENZ = {"Suelos": 0, "Decoraciones": 1, "Portal": 2, "PuntoExtraccion": 2, "Colisiones": 3, "Contenedor": 4, "Puerta": 4}
 for l in p["layouts"]:
@@ -274,9 +286,11 @@ for l in p["layouts"]:
         for v in i.get("initialVariables", []) if i["name"] == "ZonaTrigger" else []:
             if v["name"] == "Botin" and v.get("value") and v["value"] not in ZB: err(f"{l['name']}: ZonaTrigger con Botin '{v['value']}' que no esta en ZonasBotin")
             if v["name"] == "Interior" and v.get("value") and v["value"] not in D.get("Interiores", {}): err(f"{l['name']}: ZonaTrigger con Interior '{v['value']}' que no esta en Interiores")
+            if v["name"] == "Sala" and v.get("value") and v["value"] not in D.get("VersionesSala", {}): err(f"{l['name']}: ZonaTrigger con Sala '{v['value']}' que no esta en VersionesSala")
             if v["name"] == "Nombre" and v.get("value") and v["value"] not in D["Textos"]["Zonas"]: err(f"{l['name']}: ZonaTrigger con Nombre '{v['value']}' que no esta en Textos.Zonas")
 # Interiores (ADR-065) y mensajes (ADR-064)
 for k, x in D.get("Interiores", {}).items():
+    if not re.fullmatch(r"(\d+;\d+;\d+)?", x.get("Techo", "falta")): err(f"Interiores.{k}: Techo = \"r;g;b\" o \"\" (sin techo)")
     if not (0 <= x.get("Oscurece", -1) <= 1 and x.get("Margen", -1) >= 0 and x.get("Duracion", 0) > 0 and 0 < x.get("ZoomMin", 0) <= x.get("ZoomMax", 0)): err(f"Interiores.{k}: Oscurece 0-1, Margen >= 0, Duracion > 0 y 0 < ZoomMin <= ZoomMax")
 for k in ("Zona", "Aviso"):
     if k not in D["Config"].get("Mensajes", {}): err(f"Config.Mensajes.{k}: falta")

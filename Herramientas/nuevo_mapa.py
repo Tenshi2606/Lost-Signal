@@ -12,6 +12,7 @@ Opcional: PATRULLAS [(Ruta, Orden, tile x, tile y)]; un guardia la sigue si su t
 Opcional: GRUPOS = DatosGame.Mapas.<ID>.Patrullas {Inicio, Max, Cada, Distancia, Grupos [{Encuentro, Peso, Rutas}]}: los grupos que recorren esas rutas y se reponen (Docs/28).
 Opcional: PUERTAS [(animacion de Puerta = <Tipo>_H o <Tipo>_V, tile x, tile y)] (Docs/27).
 Opcional: TEMA = Id de DatosGame.Temas (atlas de 8 x 4 y luz); ZONAS_BOTIN [(Id de ZonasBotin, tile x, tile y, ancho, alto)]; INTERIOR = Id de DatosGame.Interiores para esas zonas;
+SALAS_CAMBIAN [(Grupo de VersionesSala, tile x, tile y, ancho, alto)] = salas que eligen version en cada expedicion (Docs/29);
 BUCLE 1 = mapa sin fin: sus bordes casan (lsBucle, Docs/29); DESCRIPCION, PELIGRO 1-3, EN {Nombre, Descripcion}, DESDE_SANTUARIO 1 (sale en la tele), TRANSICION y SONIDO (ambiente): con ellos el mapa queda dado de alta entero, con su ficha.
 Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nada quede en una pared y que los portales casen)."""
 import sys, os, copy, importlib.util
@@ -82,6 +83,8 @@ for z, n, c, r, w, h in M.ZONAS:
     ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", z), ivar("Cantidad", n)], width=w * T, height=h * T, customSize=True))
 for k, (b, c, r, w, h) in enumerate(getattr(M, "ZONAS_BOTIN", [])):
     ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", 101 + k), ivar("Cantidad", 0), ivar("Botin", b), ivar("Interior", getattr(M, "INTERIOR", ""))], width=w * T, height=h * T, customSize=True))
+for k, (g, c, r, w, h) in enumerate(getattr(M, "SALAS_CAMBIAN", [])):
+    ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", 201 + k), ivar("Cantidad", 0), ivar("Sala", g)], width=w * T, height=h * T, customSize=True))
 for sid, z, tipo, c, r in M.SPAWNERS:
     ins.append(nueva("EnemySpawner", c * T + 16, r * T + 16, [ivar("IDSpawner", sid), ivar("ZonaPertenece", z), ivar("Tipo", tipo)]))
 sc["instances"] = ins

@@ -128,6 +128,29 @@ for m in escenas:
     for x in sorted({x for x in pts if pts.count(x) > 1}): mal("PuntoPatrulla repetido (Ruta, Orden):", x)
     for x in sorted(usan - {q[0] for q in pts}): mal("Ruta sin PuntoPatrulla (de un enemigo o de Mapas.<Id>.Patrullas):", x)
     for x in sorted({q[0] for q in pts} - usan): mal("PuntoPatrulla con una Ruta que no usa ningun enemigo ni patrulla:", repr(x))
+    # Salas que cambian (lsNivel, Docs/29): cualquier version cabe en su sitio, no tapa a nadie, no se parte en dos y deja libres sus pasos
+    LEY = D["Config"]["Salas"]["Leyenda"]
+    for z in m["instances"]:
+        g = var(z, "Sala", "") if z["name"] == "ZonaTrigger" else ""
+        if not g: continue
+        w, h, c0, r0 = z["width"] / ts, z["height"] / ts, (z["x"] - cx) / ts, (z["y"] - cy) / ts; q = (g, round(z["x"]), round(z["y"]))
+        if any(v != int(v) for v in (w, h, c0, r0)): mal("Sala", q, "no encaja en los tiles"); continue
+        w, h, c0, r0 = int(w), int(h), int(c0), int(r0); fuera = lambda c, r: not libre(cx + (c0 + c + .5) * ts, cy + (r0 + r + .5) * ts)
+        bordes = [[((c, r), fuera(c + dx, r + dy)) for c, r in l] for l, dx, dy in (([(c, 0) for c in range(w)], 0, -1), ([(c, h - 1) for c in range(w)], 0, 1), ([(0, r) for r in range(h)], -1, 0), ([(w - 1, r) for r in range(h)], 1, 0))]
+        dentro = {(int((x - z["x"]) // ts), int((y - z["y"]) // ts)): i["name"] for i in m["instances"] if i["name"] in COSAS + ("PuntoPatrulla",) for x, y in [centro(i)] if z["x"] <= x < z["x"] + w * ts and z["y"] <= y < z["y"] + h * ts}
+        for k, v in D["VersionesSala"].get(g, {}).items():
+            pl = v["Plano"]
+            if (len(pl), len(pl[0])) != (h, w): mal("Sala", q, k, "no mide", w, "x", h); continue
+            ok = {(c, r) for r in range(h) for c in range(w) if "Colisiones" not in LEY.get(pl[r][c], {})}; vis, pila = set(), [next(iter(ok))]
+            while pila:
+                c, r = pila.pop()
+                if (c, r) in ok and (c, r) not in vis: vis.add((c, r)); pila += [(c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)]
+            if vis != ok: mal("Sala", q, k, "deja suelo encerrado")
+            for s, n in dentro.items():
+                if s not in ok: mal("Sala", q, k, "tapa un", n, "en", s)
+            for b in bordes:
+                paso = [s for s, a in b if a]
+                if any(s not in ok for s in paso) and (len(paso) <= 3 or not any(s in ok for s in paso)): mal("Sala", q, k, "tapa un paso")
     LAY = {l["name"]: l for l in p["layouts"]}
     pids = [var(i, "Id", "") for i in m["instances"] if i["name"] == "Portal"]
     for x in {x for x in pids if pids.count(x) > 1 or not x}: mal("Portal sin Id o repetido:", repr(x))

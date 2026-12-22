@@ -36,6 +36,7 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
     pf = next((b for b in o["behaviors"] if b["type"] == "PathfindingBehavior::PathfindingBehavior" and b["name"] == "Pathfinding"), None)
     if not pf: mal(n, "sin comportamiento Pathfinding")
     elif (pf["cellWidth"], pf["cellHeight"], pf["extraBorder"], pf["smoothingMaxCellGap"], pf["allowDiagonals"]) != (16, 16, 0, 0, True): mal(n, "Pathfinding con valores propios: celda 16x16, margen 0, suavizado 0, diagonales si (lsNav lo ajusta al tamano)")
+    if not any(e["name"] == "Silueta" for e in o["effects"]): mal(n, "sin el efecto Silueta (copialo de", PLANTILLA + "): no se veria al atacar escondido (Docs/30)")
     anims = {a["name"] for a in o.get("animations", [])}
     AN = D["Animaciones"]; E = D["Enemigos"][n]; K = E.get("Combate") or {}; mov = (E.get("IA") or {}).get("Movimiento")
     for a in {e["Anim"] for e in AN[n if n in AN else (E.get("Config") or {}).get("Animaciones") or "Enemigo"]["Estados"].values() if e["Anim"]}:
