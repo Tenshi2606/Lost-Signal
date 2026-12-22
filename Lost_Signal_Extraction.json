@@ -1901,6 +1901,38 @@
         "preloadAsSound": false,
         "preloadInCache": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/jugador/roll1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/roll1.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/roll2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/roll2.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/roll3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/roll3.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/roll4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/roll4.png",
+        "smoothed": false,
+        "userAdded": false
       }
     ]
   },
@@ -3119,6 +3151,162 @@
                 {
                   "hasCustomCollisionMask": true,
                   "image": "52.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "roll",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.055,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/roll1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/roll2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/roll3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/roll4.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -5791,6 +5979,12 @@
           "name": "Durabilidad",
           "type": "number",
           "value": -1
+        },
+        {
+          "name": "Kit",
+          "type": "number",
+          "value": 0,
+          "persistentUuid": "2b0baf80-d6ea-4819-8da9-d2dec4b79b74"
         }
       ],
       "effects": [
@@ -20707,9 +20901,9 @@
                         },
                         {
                           "name": "Anim",
-                          "persistentUuid": "6e544447-65c1-4bf4-a717-fd71c234032a",
                           "type": "string",
-                          "value": ""
+                          "value": "roll",
+                          "persistentUuid": "ea0885c8-384e-4165-acb0-7cf5dcc84244"
                         }
                       ]
                     },
@@ -20988,6 +21182,11 @@
                       "persistentUuid": "7394c497-9894-4a78-98ea-454383e86b27",
                       "type": "string",
                       "value": "Culata"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Nucleo",
+                      "persistentUuid": "2de364b6-f64a-4179-82c4-939b617ca839"
                     }
                   ]
                 },
@@ -21236,6 +21435,11 @@
                       "persistentUuid": "3b4e2013-122e-4261-9eb1-e6f4bbd7814d",
                       "type": "string",
                       "value": "Cargador"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Nucleo",
+                      "persistentUuid": "3bf0c246-e38d-4b35-b1c5-ba7522a8eca2"
                     }
                   ]
                 },
@@ -21294,12 +21498,6 @@
                   "persistentUuid": "71c54106-ddc9-4142-96a7-4d0bba0bc109",
                   "type": "number",
                   "value": 30
-                },
-                {
-                  "name": "Dano",
-                  "persistentUuid": "911c6347-3d75-41f4-87f0-1c961f0855d9",
-                  "type": "number",
-                  "value": 15
                 },
                 {
                   "name": "DistanciaMax",
@@ -21382,6 +21580,11 @@
                       "persistentUuid": "cc95af90-e2ea-42ba-9c1b-6a0fabf0847d",
                       "type": "string",
                       "value": "Culata"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Nucleo",
+                      "persistentUuid": "93c0eda2-2eef-45b3-8a49-f11c42b4a386"
                     }
                   ]
                 },
@@ -21414,6 +21617,12 @@
                   "persistentUuid": "45195951-8132-4f18-acb6-4b3f5b97c4eb",
                   "type": "string",
                   "value": "Bala"
+                },
+                {
+                  "name": "Dano",
+                  "type": "number",
+                  "value": 20,
+                  "persistentUuid": "6d8773ab-5726-45e9-8bb3-ae882f592215"
                 }
               ]
             },
@@ -21438,12 +21647,6 @@
                 {
                   "name": "CapacidadCargador",
                   "persistentUuid": "f17590d7-21e5-43e7-8366-94afd6f263e9",
-                  "type": "number",
-                  "value": 20
-                },
-                {
-                  "name": "Dano",
-                  "persistentUuid": "a30f3eb9-35ec-4b59-accd-4bbfcb0da548",
                   "type": "number",
                   "value": 20
                 },
@@ -21534,6 +21737,11 @@
                       "persistentUuid": "ba5d421e-f7c4-4107-b131-b98baabcd0d3",
                       "type": "string",
                       "value": "Culata"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Nucleo",
+                      "persistentUuid": "49882145-166e-4560-821f-cb4a80a3d634"
                     }
                   ]
                 },
@@ -21566,6 +21774,12 @@
                   "persistentUuid": "6f127878-88f7-4913-8e0a-3c8d8d430670",
                   "type": "string",
                   "value": "Bala"
+                },
+                {
+                  "name": "Dano",
+                  "type": "number",
+                  "value": 10,
+                  "persistentUuid": "23065954-a6ea-422b-a90e-084742e32326"
                 }
               ]
             },
@@ -21674,6 +21888,11 @@
                       "persistentUuid": "92bf1806-75ec-4c74-a19c-dd0a76527363",
                       "type": "string",
                       "value": "Culata"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Nucleo",
+                      "persistentUuid": "69e53ff4-2756-4ebc-81dc-f343693478f8"
                     }
                   ]
                 },
@@ -21820,6 +22039,11 @@
                       "persistentUuid": "a9649cd2-f8f7-4649-8c1b-39189bd4d593",
                       "type": "string",
                       "value": "Culata"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Nucleo",
+                      "persistentUuid": "1edbb8e5-978c-4d47-acbf-ecb53580a2a0"
                     }
                   ]
                 },
@@ -24319,12 +24543,6 @@
                       "value": 0.22
                     },
                     {
-                      "name": "Inmune",
-                      "persistentUuid": "1b0f2b23-40c6-4dc4-b4e9-55a06f0d2b1b",
-                      "type": "number",
-                      "value": 0
-                    },
-                    {
                       "name": "Recuperacion",
                       "persistentUuid": "cfb5f20d-164a-4aff-9ce2-8ac029c8ef88",
                       "type": "number",
@@ -24335,6 +24553,12 @@
                       "persistentUuid": "143b473b-3498-4f8e-a64a-560c4c5b27a6",
                       "type": "number",
                       "value": 470
+                    },
+                    {
+                      "name": "Inmune",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "cd6ec2c6-2843-44ae-ae9a-50a6a6869edf"
                     }
                   ]
                 }
@@ -24346,26 +24570,6 @@
               "persistentUuid": "6692a6b1-f8de-4130-a679-4800ede035ed",
               "type": "structure",
               "children": [
-                {
-                  "folded": true,
-                  "name": "Condiciones",
-                  "persistentUuid": "fb308923-b849-495c-be24-ce9dde2f0bdd",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "SinArma",
-                      "persistentUuid": "6dafdbb5-c896-45e9-bd07-1295c9ba4e74",
-                      "type": "number",
-                      "value": 1
-                    },
-                    {
-                      "name": "UnaPorExpedicion",
-                      "persistentUuid": "50da7269-a881-4332-8b67-ea4ebbb88808",
-                      "type": "number",
-                      "value": 1
-                    }
-                  ]
-                },
                 {
                   "folded": true,
                   "name": "Objetos",
@@ -24461,6 +24665,26 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "name": "Condiciones",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "SinArma",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "45b54f0a-7f33-45ae-8605-a25619bcdc5f"
+                    },
+                    {
+                      "name": "Renueva",
+                      "type": "string",
+                      "value": "Extracciones",
+                      "persistentUuid": "09e1eb0b-040d-47b4-ae57-b861eb528d0d"
+                    }
+                  ],
+                  "persistentUuid": "8b2c031e-ee0b-43b2-bc1a-3086e8f4f888"
                 }
               ]
             },
@@ -28366,6 +28590,102 @@
                 }
               ],
               "persistentUuid": "773da51b-277a-4610-a602-e1f8c0de9297"
+            },
+            {
+              "name": "ArmaBase",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Aturde",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "615d65f1-1226-475a-a583-31c4284a73c9"
+                },
+                {
+                  "name": "Critico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "1772270a-3464-406e-9ccf-cd4b3c484d20"
+                },
+                {
+                  "name": "Penetracion",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "7dcef90d-7b66-4631-906d-1772215e7d5b"
+                },
+                {
+                  "name": "Proyectiles",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "840f0ca2-ba53-466d-b96f-b272e74882c4"
+                },
+                {
+                  "name": "Spread",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "2fd94cca-bb57-43ed-8830-7cea1109a384"
+                },
+                {
+                  "name": "Ruido",
+                  "type": "number",
+                  "value": 100,
+                  "persistentUuid": "58d3135b-e2b5-4456-a48c-f4b830aaa564"
+                }
+              ],
+              "persistentUuid": "ddf52b50-eae5-4139-8cc6-6ffe5c1a7bdd"
+            },
+            {
+              "name": "Gatillo",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Memoria",
+                  "type": "number",
+                  "value": 0.15,
+                  "persistentUuid": "74307a48-3c11-45c2-b37f-ced3fdbc1f71"
+                }
+              ],
+              "persistentUuid": "3893e420-8ebb-4e4b-9e85-9e4f45ed819b"
+            },
+            {
+              "name": "Aturdir",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Inmune",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "f31d1ec8-2822-4b24-bafd-89e0a6b30a7b"
+                },
+                {
+                  "name": "Max",
+                  "type": "number",
+                  "value": 4,
+                  "persistentUuid": "a404e7a9-731b-4241-8465-dcd7ad96a5e8"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "255;225;90",
+                  "persistentUuid": "2321bee7-1bf9-400c-92f8-9bae2802a32a"
+                },
+                {
+                  "name": "Radio",
+                  "type": "number",
+                  "value": 11,
+                  "persistentUuid": "b26410bc-23c4-458d-b692-4f2225d203aa"
+                },
+                {
+                  "name": "VFX",
+                  "type": "string",
+                  "value": "Chispas",
+                  "persistentUuid": "7a9c13e9-b835-42c6-8733-b5f8e00aa017"
+                }
+              ],
+              "persistentUuid": "d61015f5-5a4e-452e-be37-2dcdf3456fe2"
             }
           ]
         },
@@ -32531,6 +32851,12 @@
                       "persistentUuid": "29361b4d-56bb-4848-bef6-600a24f237cc",
                       "type": "number",
                       "value": 55
+                    },
+                    {
+                      "name": "Aturde",
+                      "type": "number",
+                      "value": 0.6,
+                      "persistentUuid": "69aea950-c7a1-424e-91e9-dfb8929bbd25"
                     }
                   ]
                 },
@@ -33092,6 +33418,12 @@
                       "persistentUuid": "91b00259-34a0-4187-8fbc-9421f4d7f72a",
                       "type": "number",
                       "value": 140
+                    },
+                    {
+                      "name": "Aturde",
+                      "type": "number",
+                      "value": 0.4,
+                      "persistentUuid": "be5b3e6b-262c-40ac-928f-3cde8d7c03ba"
                     }
                   ]
                 },
@@ -33675,6 +34007,12 @@
                   "persistentUuid": "8f0e8e0b-e968-4d88-ab21-00744571c1d4",
                   "type": "string",
                   "value": "ExplosionPequena"
+                },
+                {
+                  "name": "Aturde",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "570bbfa2-3794-485e-9125-5aa4b663dd84"
                 }
               ]
             },
@@ -33737,6 +34075,12 @@
                   "persistentUuid": "ca0bdec7-1a9c-4a00-8616-15e1b570ba01",
                   "type": "string",
                   "value": "Explosion"
+                },
+                {
+                  "name": "Aturde",
+                  "type": "number",
+                  "value": 1.4,
+                  "persistentUuid": "0e16d75b-b769-4e28-b965-4b3edcd7ceeb"
                 }
               ]
             },
@@ -33799,6 +34143,12 @@
                   "persistentUuid": "b170efd7-9c66-46a7-ad09-abeb0287ad0e",
                   "type": "string",
                   "value": "Explosion"
+                },
+                {
+                  "name": "Aturde",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "8a08e851-e4b5-4367-98ed-673684445aad"
                 }
               ]
             },
@@ -33861,6 +34211,12 @@
                   "persistentUuid": "bf51cbc9-3bf6-41b0-b86a-ab7e5762de6a",
                   "type": "string",
                   "value": "Explosion"
+                },
+                {
+                  "name": "Aturde",
+                  "type": "number",
+                  "value": 1.6,
+                  "persistentUuid": "b5f41223-aaa4-4e94-98e9-4f69fa68dac4"
                 }
               ]
             }
@@ -35759,6 +36115,26 @@
                               "value": "Sight"
                             }
                           ]
+                        },
+                        {
+                          "name": "Nucleo",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Core",
+                              "persistentUuid": "b3372fdc-69d7-42a5-8019-d74cb46edc70"
+                            },
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Core",
+                              "persistentUuid": "be4b5453-6442-4302-a492-907fd37a6efb"
+                            }
+                          ],
+                          "persistentUuid": "c39e1002-bc4c-444e-8c8b-0978b9f85af5"
                         }
                       ]
                     },
@@ -36929,6 +37305,24 @@
                               "persistentUuid": "13432881-f70c-455b-a234-05c119ff817e",
                               "type": "string",
                               "value": "Value:"
+                            },
+                            {
+                              "name": "SacarBalas",
+                              "type": "string",
+                              "value": "Unload",
+                              "persistentUuid": "330b6404-6c1a-45ce-b7d6-213ea700642e"
+                            },
+                            {
+                              "name": "SinSitioBalas",
+                              "type": "string",
+                              "value": "No room left for all the bullets",
+                              "persistentUuid": "669455ac-364d-441f-a0fa-76bf68162249"
+                            },
+                            {
+                              "name": "DelKit",
+                              "type": "string",
+                              "value": "From the starter kit: cannot be sold",
+                              "persistentUuid": "eacf5ce9-7f52-418d-95ad-88da05df434d"
                             }
                           ]
                         },
@@ -37143,12 +37537,6 @@
                               "value": "Includes: {lista}"
                             },
                             {
-                              "name": "Espera",
-                              "persistentUuid": "a2e240ce-7610-4a28-a73f-cfe4e750e3df",
-                              "type": "string",
-                              "value": "Go on an expedition before asking for another"
-                            },
-                            {
                               "name": "Hecho",
                               "persistentUuid": "9e258f1d-9843-40bf-a558-97f091f690a2",
                               "type": "string",
@@ -37171,6 +37559,12 @@
                               "persistentUuid": "f698864f-be8b-4397-9fd1-e47372307076",
                               "type": "string",
                               "value": "Starter kit"
+                            },
+                            {
+                              "name": "Espera",
+                              "type": "string",
+                              "value": "You already got it: extract alive from an expedition to ask for another",
+                              "persistentUuid": "1aa4cb63-8f48-46c6-a79c-e98ff973335c"
                             }
                           ]
                         },
@@ -44394,6 +44788,12 @@
                   "persistentUuid": "f952dcbd-52a7-4f64-9cf9-df3d41fc71d1",
                   "type": "number",
                   "value": 3
+                },
+                {
+                  "name": "Aturde",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "82e76926-2305-49dc-9f5c-b86e2d750fdb"
                 }
               ]
             },
@@ -44497,6 +44897,12 @@
                   "persistentUuid": "14cdd31c-92b2-4058-9de2-31bd9b5c11b2",
                   "type": "number",
                   "value": 4
+                },
+                {
+                  "name": "Aturde",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "0f883a45-2746-40b3-b2a3-b357a27474db"
                 }
               ]
             }
@@ -49331,6 +49737,26 @@
                   "value": "Mira"
                 }
               ]
+            },
+            {
+              "name": "Nucleo",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Corto",
+                  "type": "string",
+                  "value": "Núcleo",
+                  "persistentUuid": "7f1c9ca3-5259-4355-9e47-c3a1fd8dced5"
+                },
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Núcleo",
+                  "persistentUuid": "a1eca018-70f6-4901-808c-6bda86dfd073"
+                }
+              ],
+              "persistentUuid": "86329edc-f9bf-4211-8d29-c5a257129cd0"
             }
           ]
         },
@@ -58393,6 +58819,24 @@
                   "persistentUuid": "0137df85-042f-4b79-80b2-b728d3092dba",
                   "type": "string",
                   "value": "Valor:"
+                },
+                {
+                  "name": "SacarBalas",
+                  "type": "string",
+                  "value": "Sacar balas",
+                  "persistentUuid": "62cc8228-d2d8-45c2-b45e-73b8364df1c4"
+                },
+                {
+                  "name": "SinSitioBalas",
+                  "type": "string",
+                  "value": "No queda sitio para todas las balas",
+                  "persistentUuid": "b18a4e92-63e5-4157-8430-b1a76476eb6d"
+                },
+                {
+                  "name": "DelKit",
+                  "type": "string",
+                  "value": "Del kit inicial: no se puede vender",
+                  "persistentUuid": "b359a241-a249-4a1c-b789-92b5968af9d1"
                 }
               ]
             },
@@ -58607,12 +59051,6 @@
                   "value": "Incluye: {lista}"
                 },
                 {
-                  "name": "Espera",
-                  "persistentUuid": "48967b30-75f6-4256-b0a9-7de2e2e6734e",
-                  "type": "string",
-                  "value": "Sal a una expedición antes de pedir otro"
-                },
-                {
                   "name": "Hecho",
                   "persistentUuid": "a86d1f5f-5092-412e-969a-662d1405fe4c",
                   "type": "string",
@@ -58635,6 +59073,12 @@
                   "persistentUuid": "1e3b555d-6b9c-43f6-82bc-6be3eb79c071",
                   "type": "string",
                   "value": "Kit inicial"
+                },
+                {
+                  "name": "Espera",
+                  "type": "string",
+                  "value": "Ya lo recibiste: extrae con vida de una expedición para pedir otro",
+                  "persistentUuid": "6ec7d635-34eb-43b1-8a85-937a3af89580"
                 }
               ]
             },
@@ -82051,7 +82495,7 @@
                         "  const valida = function (e) { return e && typeof e.ItemId === \"string\" && L.def(e.ItemId) && num(e.Cantidad, 0) > 0; };",
                         "  const limpia = function (e) {",
                         "    return { uid: typeof e.uid === \"string\" && e.uid ? e.uid : L.uid(), ItemId: e.ItemId, Cantidad: e.Cantidad,",
-                        "      X: num(e.X, 0) | 0, Y: num(e.Y, 0) | 0, Estado: Object.assign({ Cargador: num(e.Estado && e.Estado.Cargador, 0) }, e.Estado && e.Estado.Piezas ? { Piezas: e.Estado.Piezas } : {}, e.Estado && typeof e.Estado.Durabilidad === \"number\" ? { Durabilidad: e.Estado.Durabilidad } : {}) };",
+                        "      X: num(e.X, 0) | 0, Y: num(e.Y, 0) | 0, Estado: Object.assign({ Cargador: num(e.Estado && e.Estado.Cargador, 0) }, e.Estado && e.Estado.Piezas ? { Piezas: e.Estado.Piezas } : {}, e.Estado && typeof e.Estado.Durabilidad === \"number\" ? { Durabilidad: e.Estado.Durabilidad } : {}, e.Estado && e.Estado.Kit === 1 ? { Kit: 1 } : {}, e.Estado && e.Estado.BalasKit > 0 ? { BalasKit: num(e.Estado.BalasKit, 0) } : {}) };",
                         "  };",
                         "  // Conserva la posicion guardada si sigue siendo valida; si no (o es v2), busca hueco. Lo que no cabe se pierde.",
                         "  const cargarCuadricula = function (destVar, origen, tipo, conPosicion) {",
@@ -82168,7 +82612,7 @@
                         "      perfil.getChild(\"Rapido\").fromJSObject(Array.isArray(c.Rapido) ? c.Rapido.map(function (x) { return typeof x === \"string\" ? x : \"\"; }) : []);",
                         "      perfil.getChild(\"Rapido\").fromJSObject(L.rapidoSlots());",
                         "      if (typeof c.ExpedicionEnCurso === \"string\") perfil.getChild(\"ExpedicionEnCurso\").setString(c.ExpedicionEnCurso);",
-                        "      if (c.Kit) perfil.getChild(\"Kit\").fromJSObject({ Entregas: num(c.Kit.Entregas, 0), UltimaExpedicion: num(c.Kit.UltimaExpedicion, -1) });",
+                        "      if (c.Kit) perfil.getChild(\"Kit\").fromJSObject({ Entregas: num(c.Kit.Entregas, 0), Marca: num(c.Kit.Marca, -1) });",
                         "      const est = perfil.getChild(\"Estadisticas\");",
                         "      [\"Expediciones\", \"Extracciones\", \"Muertes\", \"Abandonos\"].forEach(function (k) {",
                         "        if (c.Estadisticas) est.getChild(k).setNumber(num(c.Estadisticas[k], 0));",
@@ -84304,13 +84748,13 @@
                     "// que ya existen (ACTIVA): Rodar = Rodar.Activo, Tratar = Curacion.Usando, Recargar = Armas.Recarga.Recargando, Muerto = Estado.Actual 3 o EstadosGame.Muerte. Disparar y Dano son instantaneas.",
                     "// accion(scene) = \"Libre\" | id | \"Conflicto\" (dos activas incompatibles: aviso en consola, no se esconde). puede(scene, id) = ninguna de ImpedidaPor activa y sin conflicto.",
                     "// cancela(scene, id) = para las de Cancela que esten activas (devuelve sus ids). entrada() apaga las Entradas de lo que no puede empezar y cancela lo que choca con lo que empieza.",
-                    "// Recarga automatica (cargador 0 y reserva > 0): entrada() pide Input.Recargar si puede (antes la iniciaba un evento de Sis_Armas sin mirar el tratamiento).",
+                    "// Recarga automatica (cargador 0 y reserva > 0, salvo si acabas de sacarle las balas a mano, hasta que dispares o recargues): entrada() pide Input.Recargar si puede (antes la iniciaba un evento de Sis_Armas sin mirar el tratamiento).",
                     "// Apuntar (fase 134): solo en partida y sin panel abierto (alli el clic derecho mueve objetos); mientras apuntas no se corre.",
                     "// Sigilo: C alterna (Sis_Jugador). Rodar reinicia la espera de recuperacion de energia (evento en Sprint del Jugador).",
                     "(function (runtimeScene) {",
                     "  const game = runtimeScene.getGame();",
                     "  const player = runtimeScene.getObjects(\"Player\")[0];",
-                    "  if (!game.lsMovimiento || game.lsMovimiento.version !== 6) {",
+                    "  if (!game.lsMovimiento || game.lsMovimiento.version !== 7) {",
                     "    const g = function () { return game.getVariables(); };",
                     "    const BLOQUEA = [\"Arma1\", \"Arma2\", \"Interactuar\", \"InteractuarMantener\", \"Rapido\", \"Correr\", \"Sigilo\"]; // Disparo, Recargar y Curar: por Acciones",
                     "    const ACTIVA = {",
@@ -84324,7 +84768,7 @@
                     "      Recargar: function (pv) { pv.get(\"Armas\").getChild(\"Recarga\").getChild(\"Recargando\").setNumber(0); }",
                     "    };",
                     "    game.lsMovimiento = {",
-                    "      version: 6,",
+                    "      version: 7,",
                     "      conflictos: 0, // veces que se vio un conflicto (diagnostico)",
                     "      cfg: function () { return game.lsDatos.leer(\"Config.Jugador.Rodar\"); },",
                     "      reglas: function () { return game.lsDatos.leer(\"Config.Jugador.Acciones\"); },",
@@ -84382,7 +84826,8 @@
                     "        // Recarga automatica: se pide como una recarga normal, asi pasa por las mismas reglas y el mismo evento",
                     "        if (scene.lsExpedicion && g().get(\"Expedicion\").hasChild(\"ArmaActual\")) {",
                     "          const AA = g().get(\"Expedicion\").getChild(\"ArmaActual\");",
-                    "          if (AA.getChild(\"Cargador\").getAsNumber() === 0 && AA.getChild(\"Reserva\").getAsNumber() > 0 && !ACTIVA.Recargar(pv)) I.getChild(\"Recargar\").setNumber(1);",
+                    "          if (scene.lsDescargada && (AA.getChild(\"Uid\").getAsString() !== scene.lsDescargada || I.getChild(\"Recargar\").getAsNumber() === 1 || (I.getChild(\"Disparo\").getAsNumber() === 1 && est.getChild(\"UIAbierta\").getAsNumber() === 0))) scene.lsDescargada = \"\";",
+                    "          if (!scene.lsDescargada && AA.getChild(\"Cargador\").getAsNumber() === 0 && AA.getChild(\"Reserva\").getAsNumber() > 0 && !ACTIVA.Recargar(pv)) I.getChild(\"Recargar\").setNumber(1);",
                     "        }",
                     "        // Reglas: lo que no puede empezar pierde su entrada; lo que empieza cancela lo suyo",
                     "        Object.keys(reglas).forEach(function (id) {",
@@ -88382,7 +88827,7 @@
                 "    }",
                 "    const lista = p.v.toJSObject(), grid = p.sec ? L.gridAlijo(p.sec) : L.grid(p.tipo), propia = p.sec ? lista.filter(function (e) { return L.sec(e) === p.sec; }) : lista;",
                 "    const bajo = itemBajo && itemBajo.e.uid !== d.e.uid ? itemBajo.e : null;",
-                "    if (bajo && bajo.ItemId === d.e.ItemId && L.maxPila(def) > 1) { // apilar sobre una pila igual",
+                "    if (bajo && L.mismo(bajo, d.e) && L.maxPila(def) > 1) { // apilar sobre una pila igual",
                 "      const n = Math.min(d.e.Cantidad, L.maxPila(def) - bajo.Cantidad);",
                 "      return { x: itemBajo.x, y: itemBajo.y, w: itemBajo.w, h: itemBajo.h, ok: n > 0, pila: n, hacer: function () {",
                 "        lista.forEach(function (e) { if (e.uid === bajo.uid) e.Cantidad += n; });",
@@ -88399,7 +88844,7 @@
                 "    } };",
                 "  };",
                 "  const tirarAlSuelo = function (e) {",
-                "    if (!L.soltar(runtimeScene, { ItemId: e.ItemId, Cantidad: e.Cantidad, Cargador: L.armaId(e) ? e.Estado.Cargador : -1, Durabilidad: e.Estado && e.Estado.Durabilidad },",
+                "    if (!L.soltar(runtimeScene, { ItemId: e.ItemId, Cantidad: e.Cantidad, Cargador: L.armaId(e) ? e.Estado.Cargador : -1, Durabilidad: e.Estado && e.Estado.Durabilidad, Kit: L.esKit(e) ? 1 : e.Estado && e.Estado.BalasKit > 0 ? 2 : 0 },",
                 "      player.getCenterXInScene() + Math.random() * 30 - 15, player.getCenterYInScene() + Math.random() * 30 - 15)) return false;",
                 "    // shortcut: el suelo solo guarda ItemId/Cantidad/Cargador, asi que los accesorios del arma caen sueltos al lado.",
                 "    const pz = (e.Estado && e.Estado.Piezas) || {};",
@@ -88434,13 +88879,13 @@
                 "    }",
                 "  };",
                 "  if (!CO && pulsaDer && !U.drag && itemBajo && puedeSacar(panelBajo)) moverRapido(panelBajo, itemBajo.e);",
-                "  // ---------- Menu de un objeto (fase 74): tocar o mantener = Inspeccionar / Soltar ----------",
+                "  // ---------- Menu de un objeto (fase 74): tocar o mantener = Inspeccionar / Soltar / Sacar balas ----------",
                 "  // U.ctx = { uid, x, y, w, h, ops[{k, x, y, w, h}] }. Arrastrar, clic derecho y doble toque siguen igual. Soltar vale para todos los objetos (solo en expedicion; el suelo no se guarda).",
                 "  const localiza = function (uid) { for (const q of paneles) { if (q.rapido !== undefined) continue; const r = items(q).find(function (z) { return !z.oculto && z.e.uid === uid; }); if (r) return { p: q, r: r }; } return null; };",
                 "  const abreCtx = function (uid) {",
                 "    const f = localiza(uid); if (!f) return;",
                 "    U.armaSel = null; // tocar un objeto cierra el armado",
-                "    const ks = (L.armaId(f.r.e) ? [\"Inspeccionar\"] : []).concat(f.p.tienda || f.p.zona ? [] : [\"Soltar\"]); if (!ks.length) return;",
+                "    const suyo = !f.p.tienda && !f.p.zona, ks = [\"Inspeccionar\"].concat(suyo ? [\"Soltar\"] : [], suyo && L.armaId(f.r.e) && f.r.e.Estado.Cargador > 0 ? [\"SacarBalas\"] : []);",
                 "    const w = 130, h = 26, x = Math.min(f.r.x + f.r.w + 6, ox + W - w - 8), y = Math.min(f.r.y, oy + H - ks.length * (h + 2) - 8);",
                 "    U.ctx = { uid: uid, x: x, y: y, w: w, h: h, ops: ks.map(function (k, i) { return { k: k, x: x, y: y + i * (h + 2), w: w, h: h }; }) }; U.sucio = true;",
                 "  };",
@@ -88448,6 +88893,16 @@
                 "  const accionCtx = function (k, uid) {",
                 "    const f = localiza(uid); if (!f) return;",
                 "    if (k === \"Inspeccionar\") { if (L.armaId(f.r.e) && !f.p.tienda && !f.p.zona) U.armaSel = uid; else U.fijo = uid; U.sucio = true; return; }",
+                "    if (k === \"SacarBalas\") { // a la mochila; en el Santuario, lo que no quepa va al almacen",
+                "      let queda = L.descargar(f.r.e, mochilaP.v, \"Mochila\");",
+                "      if (queda > 0 && !enExp) { f.r.e.Estado.Cargador = queda; queda = L.descargar(f.r.e, perfil.getChild(\"Alijo\"), \"Alijo\"); }",
+                "      const bk = f.r.e.Estado.BalasKit || 0;",
+                "      const l = f.p.slot ? null : f.p.v.toJSObject(), v = l ? f.p.v.getChild(l.findIndex(function (z) { return z.uid === uid; })) : f.p.v; // despues de meter: la lista se ha reescrito",
+                "      v.getChild(\"Estado\").getChild(\"Cargador\").setNumber(queda); v.getChild(\"Estado\").getChild(\"BalasKit\").setNumber(bk);",
+                "      const AA = E.getChild(\"ArmaActual\"); if (enExp && AA.getChild(\"Uid\").getAsString() === uid) { AA.getChild(\"Cargador\").setNumber(queda); runtimeScene.lsDescargada = uid; } // no son disparos ni se recarga sola",
+                "      if (queda > 0) L.aviso(runtimeScene, tx(\"SinSitioBalas\"), 2);",
+                "      U.sucio = true; return;",
+                "    }",
                 "    if (!enExp) { L.aviso(runtimeScene, tx(\"SoloExpedicion\"), 2); return; }",
                 "    if (f.p.slot) f.p.v.fromJSObject(L.vacio()); else f.p.v.fromJSObject(f.p.v.toJSObject().filter(function (z) { return z.uid !== uid; }));",
                 "    if (tirarAlSuelo(f.r.e)) { if (U.armaSel === uid) U.armaSel = null; } else devolver({ e: f.r.e, v: f.p.v, slot: !!f.p.slot });",
@@ -88765,7 +89220,7 @@
                 "    const cm = RO ? RO.comparar(e, raiz) : null, modTxt = RO && !cm ? RO.resumen(def).join(\"  \") : \"\"; // con comparacion, los stats van en su tabla",
                 "      const du = L.dur(e), durTxt = du ? \"\\n\" + tx(\"Durabilidad\").replace(\"{dur}\", Math.ceil(du.dur)).replace(\"{max}\", du.max).replace(\"{pct}\", Math.round(du.frac * 100)).replace(\"{estado}\", g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\").getChild(\"EstadoDur\").getChild(du.estado).getAsString()) : \"\";",
                 "      const stTxt = st && !cm ? \"\\n\" + tx(\"StatsArma\").replace(/\\{(\\w+)\\}/g, function (_, k) { return typeof st[k] === \"number\" ? String(Math.round(st[k] * 100) / 100) : \"-\"; }) : \"\";",
-                "      U.tip.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + (def.Descripcion || \"\") + (modTxt ? \"\\n\" + modTxt : \"\") + durTxt + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Peso\") + \" \" + (Math.round(L.pesoDe(e) * 100) / 100) + \" kg   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (pv ? \"\\n\" + pv : \"\"));",
+                "      U.tip.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + (def.Descripcion || \"\") + (modTxt ? \"\\n\" + modTxt : \"\") + durTxt + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Peso\") + \" \" + (Math.round(L.pesoDe(e) * 100) / 100) + \" kg   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (L.esKit(e) ? \"\\n\" + tx(\"DelKit\") : pv ? \"\\n\" + pv : \"\"));",
                 "      const cw = cm ? CM.Ancho : 0, ch = cm ? 122 + cm.filas.length * CM.Fila : 0, an = Math.max(U.tip.getWidth(), cw), al = U.tip.getHeight() + (cm ? 12 + ch : 0);",
                 "      U.tip.setPosition(Math.max(ox + 8, Math.min(mx + 18, ox + W - an - 12)), Math.max(oy + 8, Math.min(my + 18, oy + H - al - 12)));",
                 "      comparacion(cm, e, U.tip.getX() - 6, U.tip.getY() + U.tip.getHeight() + 12);",
@@ -88930,6 +89385,7 @@
                 "    const du = tiros > 0 ? L.dur(inst.toJSObject()) : null; // desgaste por bala gastada: Items.<Id>.Desgaste (fase 62)",
                 "    if (du) ie.getChild(\"Durabilidad\").setNumber(Math.max(0, du.dur - tiros * (du.def.Desgaste || 0)));",
                 "    ie.getChild(\"Cargador\").setNumber(A.getChild(\"Cargador\").getAsNumber());",
+                "    if (ie.getChild(\"BalasKit\").getAsNumber() > A.getChild(\"Cargador\").getAsNumber()) ie.getChild(\"BalasKit\").setNumber(A.getChild(\"Cargador\").getAsNumber());",
                 "  }",
                 "  // Arma inutilizada (durabilidad 0): no dispara. Sis_Armas va despues y dispara con Input.Disparo (Auto) o Input.DisparoSoltar (semi); aviso al apretar",
                 "  const duA = inst ? L.dur(inst.toJSObject()) : null, IA = g.get(\"Input\"), disp = IA.getChild(\"Disparo\");",
@@ -88951,7 +89407,10 @@
                 "  const calibre = nombreArma && armasDef.hasChild(nombreArma) ? armasDef.getChild(nombreArma).getChild(\"Calibre\").getAsString() : \"\";",
                 "  const consumir = A.getChild(\"Consumir\").getAsNumber();",
                 "  if (consumir > 0) {",
-                "    if (calibre) L.quitar(mochila, L.esMunicion(calibre), consumir);",
+                "    if (calibre) { // las balas del kit siguen siendo del kit dentro del cargador",
+                "      const bal = L.esMunicion(calibre), kit = function () { return L.contar(mochila, function (e) { return bal(e) && L.esKit(e); }); }, k0 = kit(); L.quitar(mochila, bal, consumir);",
+                "      const nk = k0 - kit(); if (nk > 0) inst.getChild(\"Estado\").getChild(\"BalasKit\").add(nk);",
+                "    }",
                 "    A.getChild(\"Consumir\").setNumber(0);",
                 "  }",
                 "  A.getChild(\"Reserva\").setNumber(calibre ? L.contar(mochila, L.esMunicion(calibre)) : 0);",
@@ -89126,7 +89585,7 @@
                 "        game.lsMapa.log(\"volcar: vivos=\" + JSON.stringify(Object.keys(vivos)) + \" muertos=\" + JSON.stringify(Object.keys(M.getChild(\"Muertos\").toJSObject() || {})));",
                 "        M.getChild(\"Suelo\").fromJSObject(scene.getObjects(\"ItemRecolectable\").filter(function (o) { return o.getVariables().get(\"Recogido\").getAsNumber() === 0; }).map(function (o) {",
                 "          const v = o.getVariables();",
-                "          return { ItemId: v.get(\"ItemId\").getAsString(), Cantidad: v.get(\"Cantidad\").getAsNumber(), Cargador: v.get(\"Cargador\").getAsNumber(), Durabilidad: v.get(\"Durabilidad\").getAsNumber(), X: o.getX(), Y: o.getY() };",
+                "          return { ItemId: v.get(\"ItemId\").getAsString(), Cantidad: v.get(\"Cantidad\").getAsNumber(), Cargador: v.get(\"Cargador\").getAsNumber(), Durabilidad: v.get(\"Durabilidad\").getAsNumber(), Kit: v.get(\"Kit\").getAsNumber(), X: o.getX(), Y: o.getY() };",
                 "        }));",
                 "        scene.getObjects(\"ZonaTrigger\").forEach(function (z) {",
                 "          if (z.getVariables().get(\"Disparada\").getAsNumber() === 1) M.getChild(\"Zonas\").getChild(String(z.getVariables().get(\"IDZona\").getAsNumber())).setNumber(1);",
@@ -89353,7 +89812,7 @@
                 "      v.get(\"Identificacion\").getChild(\"Jefe\").setString(jid); LM.seguir(runtimeScene, o, id);",
                 "      const vida = S.getChild(\"VidaMaxima\").getAsNumber() * J.Vida;",
                 "      S.getChild(\"VidaMaxima\").setNumber(vida); S.getChild(\"VidaActual\").setNumber(vida); v.get(\"IA\").getChild(\"VidaVista\").setNumber(vida);",
-                "      dano.setNumber(dano.getAsNumber() * J.Dano);",
+                "      dano.setNumber(dano.getAsNumber() * J.Dano); if (J.Aturde !== undefined) o.lsAguante *= J.Aturde;",
                 "      o.setScale(J.Escala); o.setColor(J.Color);",
                 "      runtimeScene.lsJefes.push({ o: o, J: J, fase: 0 });",
                 "    });",
@@ -89426,7 +89885,7 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// Sis_Objetos: libreria compartida (runtimeScene.getGame().lsInv). Unica puerta para crear/mover instancias de objeto.",
-                "// Instancia = { uid, ItemId, Cantidad, X, Y, Estado: { Cargador } }. X/Y = celda superior izquierda en su cuadricula.",
+                "// Instancia = { uid, ItemId, Cantidad, X, Y, Estado: { Cargador, Kit 1 = vino del kit inicial (no se vende ni se junta con lo demas), BalasKit = cuantas balas del cargador son del kit } }. X/Y = celda superior izquierda en su cuadricula.",
                 "// Base de datos: DatosGame.Items (objetos), DatosGame.TablasLoot (botin), DatosGame.Contenedores (tipos de contenedor).",
                 "// Cuadriculas: \"Mochila\"/\"Alijo\" (DatosGame.Config.Inventario) o un {w, h} (contenedores).",
                 "// \"Mochila\" = la mochila equipada (hueco Equipo.Mochila, objeto Tipo \"mochila\" con CapAncho/CapAlto) o, sin mochila, Config.Inventario.Mochila.",
@@ -89436,11 +89895,11 @@
                 "//      statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 29) return;",
+                "  if (game.lsInv && game.lsInv.version === 31) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 29,",
+                "    version: 31,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -89493,6 +89952,9 @@
                 "      }",
                 "      return inst;",
                 "    },",
+                "    // Se pueden apilar: el mismo objeto y los dos (o ninguno) del kit inicial",
+                "    esKit: function (e) { return !!(e && e.Estado && e.Estado.Kit); },",
+                "    mismo: function (a, b) { return a.ItemId === b.ItemId && L.esKit(a) === L.esKit(b); },",
                 "    // true si un objeto w x h cabe en (x,y) sin pisar a nadie (salvo 'ignorar').",
                 "    libre: function (lista, w, h, x, y, grid, ignorar) {",
                 "      if (x < 0 || y < 0 || x + w > grid.w || y + h > grid.h) return false;",
@@ -89510,7 +89972,7 @@
                 "      const area = function (e) { const t = L.tam(e.ItemId); return t.w * t.h; }, r = [];",
                 "      JSON.parse(JSON.stringify(lista)).forEach(function (e) {",
                 "        const d = L.def(e.ItemId), max = d ? L.maxPila(d) : 1;",
-                "        if (max > 1 && !e.Busqueda) r.forEach(function (o) { if (e.Cantidad > 0 && o.ItemId === e.ItemId && !o.Busqueda && o.Cantidad < max) { const n = Math.min(e.Cantidad, max - o.Cantidad); o.Cantidad += n; e.Cantidad -= n; } });",
+                "        if (max > 1 && !e.Busqueda) r.forEach(function (o) { if (e.Cantidad > 0 && L.mismo(o, e) && !o.Busqueda && o.Cantidad < max) { const n = Math.min(e.Cantidad, max - o.Cantidad); o.Cantidad += n; e.Cantidad -= n; } });",
                 "        if (e.Cantidad > 0) r.push(e);",
                 "      });",
                 "      const porTipo = function (a, b) { return ord(a) - ord(b) || area(b) - area(a) || (a.ItemId < b.ItemId ? -1 : a.ItemId > b.ItemId ? 1 : 0) || b.Cantidad - a.Cantidad; };",
@@ -89564,7 +90026,7 @@
                 "      if (max > 1) {",
                 "        for (const e of lista) {",
                 "          if (resto <= 0) break;",
-                "          if (e.ItemId !== inst.ItemId || e.Cantidad >= max || e.Busqueda) continue; // un objeto sin descubrir no se apila",
+                "          if (!L.mismo(e, inst) || e.Cantidad >= max || e.Busqueda) continue; // un objeto sin descubrir no se apila",
                 "          const n = Math.min(resto, max - e.Cantidad); e.Cantidad += n; resto -= n;",
                 "        }",
                 "      }",
@@ -89627,13 +90089,16 @@
                 "      return lista.reduce(function (s, e) { const d = L.def(e.ItemId); return s + (d ? d.Valor * e.Cantidad : 0); }, 0);",
                 "    },",
                 "    armaId: function (inst) { const d = inst && L.def(inst.ItemId); return d && d.Tipo === \"arma\" ? d.ArmaId : \"\"; },",
-                "    // Stats del arma = DatosGame.Armas.<ArmaId> con los accesorios puestos (Mult multiplica, Suma suma).",
+                "    // Stats del arma = Config.ArmaBase + DatosGame.Armas.<ArmaId> con los accesorios puestos: Pon cambia valores (TipoDisparo, TipoProyectil...), Mult multiplica y Suma suma cualquier numero.",
+                "    // Un stat nuevo para todas las armas = un campo en Config.ArmaBase; asi los accesorios pueden tocarlo aunque el arma no lo tenga.",
                 "    // mods (opcional, de lsRobot.modulos().arma): { Mult: {Stat: x}, Suma: {Stat: +} } de las piezas del robot (brazos), encima de los accesorios.",
                 "    // proyectil (opcional, enemigos): dispara ese en lugar del suyo, salvo que el suyo ya explote.",
                 "    statsArma: function (inst, mods, proyectil) {",
                 "      const id = L.armaId(inst), armas = G().get(\"DatosGame\").getChild(\"Armas\");",
                 "      if (!id || !armas.hasChild(id)) return {};",
-                "      const s = armas.getChild(id).toJSObject(), piezas = (inst.Estado && inst.Estado.Piezas) || {};",
+                "      const s = Object.assign({}, game.lsDatos.leer(\"Config.ArmaBase\"), armas.getChild(id).toJSObject()), piezas = (inst.Estado && inst.Estado.Piezas) || {};",
+                "      const acc = Object.keys(piezas).map(function (r) { const d = piezas[r] && L.def(piezas[r].ItemId); return d && L.encajaPieza(d, id, r) ? d : null; }).filter(Boolean);",
+                "      acc.forEach(function (d) { Object.assign(s, d.Pon); });",
                 "      // Proyectil por datos (DatosGame.Proyectiles.<TipoProyectil>) antes de los accesorios: asi pueden modificarlo",
                 "      const PR = G().get(\"DatosGame\").getChild(\"Proyectiles\");",
                 "      if (proyectil && !(PR.hasChild(s.TipoProyectil) && PR.getChild(s.TipoProyectil).hasChild(\"Explosion\"))) s.TipoProyectil = proyectil;",
@@ -89641,9 +90106,7 @@
                 "      s.ObjetoProyectil = pr.Objeto || \"Bala\"; s.AnimProyectil = pr.Animacion || s.TipoProyectil || \"Bala\";",
                 "      s.VelocidadProyectil = pr.Velocidad || 1000; s.EscalaProyectil = pr.Escala || 1;",
                 "      s.ExplosionProyectil = pr.Explosion || \"\"; // Explosiones.<Id>: la bala explota al chocar",
-                "      Object.keys(piezas).forEach(function (r) {",
-                "        const d = piezas[r] && L.def(piezas[r].ItemId);",
-                "        if (!d || !L.encajaPieza(d, id, r)) return;",
+                "      acc.forEach(function (d) {",
                 "        Object.keys(d.Mult || {}).forEach(function (k) { if (typeof s[k] === \"number\") s[k] *= d.Mult[k]; });",
                 "        Object.keys(d.Suma || {}).forEach(function (k) { if (typeof s[k] === \"number\") s[k] += d.Suma[k]; });",
                 "      });",
@@ -89653,8 +90116,17 @@
                 "      }",
                 "      s.Spread = Math.max(0, s.Spread || 0);",
                 "      s.VelocidadProyectil = Math.min(1000, Math.max(50, s.VelocidadProyectil)); // shortcut: StartingSpeed del comportamiento = 1000 (solo se puede bajar con MaxSpeed)",
-                "      s.CapacidadCargador = Math.max(1, Math.round(s.CapacidadCargador || 1));",
+                "      s.CapacidadCargador = Math.max(1, Math.round(s.CapacidadCargador || 1)); s.Cadencia = Math.max(0.03, s.Cadencia); s.Proyectiles = Math.max(1, Math.round(s.Proyectiles));",
                 "      return s;",
+                "    },",
+                "    // Objeto de municion de un calibre (uno por calibre: val/datos.py)",
+                "    municionDe: function (calibre) { const I = game.lsDatos.leer(\"Items\"); return Object.keys(I).find(function (k) { return I[k].Tipo === \"municion\" && I[k].Calibre === calibre; }) || \"\"; },",
+                "    // Sacar las balas de un arma: las mete en arrVar y devuelve las que se quedan en el cargador por falta de sitio (o todas si no hay arma o municion)",
+                "    descargar: function (inst, arrVar, tipo) {",
+                "      const n = (inst.Estado && inst.Estado.Cargador) || 0, a = game.lsDatos.leer(\"Armas\")[L.armaId(inst)], id = a ? L.municionDe(a.Calibre) : \"\";",
+                "      if (!(n > 0) || !id) return n;",
+                "      const kit = Math.min(n, inst.Estado.BalasKit || 0), de = function (c, k) { const m = L.nueva(id, c); if (k) m.Estado.Kit = 1; return c > 0 ? L.meter(arrVar, m, tipo) : 0; };",
+                "      const quedan = de(kit, true); inst.Estado.BalasKit = quedan; return quedan + de(n - kit, false);",
                 "    },",
                 "    encajaPieza: function (def, armaId, ranura) {",
                 "      const armas = G().get(\"DatosGame\").getChild(\"Armas\");",
@@ -89759,7 +90231,7 @@
                 "      return { activo: true, revelado: true };",
                 "    },",
                 "    perfilDefecto: function () {",
-                "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioNuevo: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, UltimaExpedicion: -1 }, Robot: { Actual: -1, Estructural: 0 },",
+                "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioNuevo: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1 }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
                 "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0 } };",
                 "    },",
@@ -89778,7 +90250,7 @@
                 "      os.sort(function (a, b) { return (b.Hueco === \"Mochila\" ? 1 : 0) - (a.Hueco === \"Mochila\" ? 1 : 0); });",
                 "      let n = 0;",
                 "      os.forEach(function (o) {",
-                "        const inst = L.nueva(o.ItemId, o.Cantidad || 1); if (!inst) return;",
+                "        const inst = L.nueva(o.ItemId, o.Cantidad || 1); if (!inst) return; inst.Estado.Kit = 1; if (inst.Estado.Cargador > 0) inst.Estado.BalasKit = inst.Estado.Cargador;",
                 "        if (o.Hueco && equipoVar.hasChild(o.Hueco) && !equipoVar.getChild(o.Hueco).toJSObject().ItemId) { equipoVar.getChild(o.Hueco).fromJSObject(inst); n++; return; }",
                 "        let resto = L.meter(mochilaVar, inst, \"Mochila\");",
                 "        if (resto > 0 && alijoVar) { inst.Cantidad = resto; resto = L.meter(alijoVar, inst, \"Alijo\"); }",
@@ -89786,7 +90258,7 @@
                 "      });",
                 "      return n > 0;",
                 "    },",
-                "    // Objeto del suelo (fase 77): d = {ItemId, Cantidad, Cargador, Durabilidad}. Animacion = Items.<Id>.Icono o Idle (placeholder); lado mayor = Config.Suelo.Tam.",
+                "    // Objeto del suelo (fase 77): d = {ItemId, Cantidad, Cargador, Durabilidad, Kit (1 = del kit; 2 = solo sus balas)}. Animacion = Items.<Id>.Icono o Idle (placeholder); lado mayor = Config.Suelo.Tam.",
                 "    soltar: function (scene, d, x, y) {",
                 "      const o = scene.createObject(\"ItemRecolectable\"); if (!o) return null;",
                 "      const def = L.def(d.ItemId), v = o.getVariables();",
@@ -89795,7 +90267,7 @@
                 "      if (m > tam) o.setScale(tam / m);",
                 "      o.setPosition(x, y); o.setZOrder(4);",
                 "      v.get(\"ItemId\").setString(d.ItemId); v.get(\"Cantidad\").setNumber(d.Cantidad); v.get(\"Recogido\").setNumber(0);",
-                "      v.get(\"Cargador\").setNumber(typeof d.Cargador === \"number\" ? d.Cargador : -1); v.get(\"Durabilidad\").setNumber(typeof d.Durabilidad === \"number\" ? d.Durabilidad : -1);",
+                "      v.get(\"Cargador\").setNumber(typeof d.Cargador === \"number\" ? d.Cargador : -1); v.get(\"Durabilidad\").setNumber(typeof d.Durabilidad === \"number\" ? d.Durabilidad : -1); v.get(\"Kit\").setNumber(d.Kit || 0);",
                 "      return o;",
                 "    },",
                 "    // Kit perdido = ningun arma en equipo, mochila ni alijo (la que esta guardada en el alijo cuenta como tenida).",
@@ -89805,17 +90277,18 @@
                 "      const tiene = function (v) { return L.contar(v, function (e) { return !!L.armaId(e); }) > 0; };",
                 "      return !tiene(perfil.getChild(\"Mochila\")) && !tiene(perfil.getChild(\"Alijo\"));",
                 "    },",
+                "    // Condiciones: SinArma; Renueva = contador de Perfil.Estadisticas que tiene que subir desde la ultima entrega (Extracciones = una por estancia en el Santuario).",
                 "    // \"\" = se puede entregar; si no, la clave de Textos.Kit con el motivo. Condiciones por datos.",
                 "    kitCumple: function (perfil) {",
                 "      const c = game.lsDatos.leer(\"Config.KitBasico.Condiciones\");",
                 "      if (c.SinArma && !L.kitPerdido(perfil)) return \"TieneArma\";",
-                "      if (c.UnaPorExpedicion && perfil.getChild(\"Kit\").getChild(\"UltimaExpedicion\").getAsNumber() >= perfil.getChild(\"Estadisticas\").getChild(\"Expediciones\").getAsNumber()) return \"Espera\";",
+                "      if (c.Renueva && perfil.getChild(\"Kit\").getChild(\"Marca\").getAsNumber() >= perfil.getChild(\"Estadisticas\").getChild(c.Renueva).getAsNumber()) return \"Espera\";",
                 "      return \"\";",
                 "    },",
                 "    // Entrega y anota (Perfil.Kit). Devuelve false si no se cumple.",
                 "    kitEntregar: function (perfil) {",
                 "      if (L.kitCumple(perfil) || !L.kitDar(perfil.getChild(\"Equipo\"), perfil.getChild(\"Mochila\"), perfil.getChild(\"Alijo\"))) return false;",
-                "      const K = perfil.getChild(\"Kit\"); K.getChild(\"Entregas\").add(1); K.getChild(\"UltimaExpedicion\").setNumber(perfil.getChild(\"Estadisticas\").getChild(\"Expediciones\").getAsNumber());",
+                "      const K = perfil.getChild(\"Kit\"); K.getChild(\"Entregas\").add(1); const r = game.lsDatos.leer(\"Config.KitBasico.Condiciones\").Renueva; K.getChild(\"Marca\").setNumber(r ? perfil.getChild(\"Estadisticas\").getChild(r).getAsNumber() : 0);",
                 "      return true;",
                 "    },",
                 "    // Aviso corto abajo, aparte del prompt (canal Aviso de lsMensajes, que lo recoge de aqui).",
@@ -90573,6 +91046,7 @@
                 "    const cargador = ov.get(\"Cargador\").getAsNumber();",
                 "    if (nueva && cargador >= 0) nueva.Estado.Cargador = cargador; // arma tirada antes: conserva su cargador",
                 "    const durS = ov.get(\"Durabilidad\").getAsNumber();",
+                "    const kitS = ov.get(\"Kit\").getAsNumber(); if (nueva && kitS === 1) nueva.Estado.Kit = 1; if (nueva && kitS > 0 && nueva.Estado.Cargador > 0) nueva.Estado.BalasKit = nueva.Estado.Cargador;",
                 "    if (nueva && durS >= 0) nueva.Estado.Durabilidad = durS; // y su durabilidad (fase 62)",
                 "    const resto = nueva ? L.meter(L.raiz(runtimeScene).getChild(\"Mochila\"), nueva, \"Mochila\") : 0;",
                 "    if (resto > 0) {",
@@ -91968,6 +92442,8 @@
                 "//                                  giro 0 = apunta al momento (jugador); > 0 = gira suave (por segundo, igual a cualquier FPS). Devuelve los grados que le faltan para apuntar.",
                 "//   disparar(scene, arma, st, o)   st = lsInv.statsArma. o = {id, dano, critico {Prob, Mult}, penetracion, error (grados), velocidad (x), enemigo (nombre del que dispara; \"\" = jugador), desde [x, y] (centro del que dispara)}.",
                 "//                                  Crea las balas y el fogonazo (lsFx), suena segun la distancia (lsSonido) y da el retroceso. Los limites de cada bala los pone el evento «Bala recien creada» (Sis_Enemigos_Balas).",
+                "//   gatillo(scene)                 semiautomaticas: con raton disparan al APRETAR (Input.DisparoSoltar = 1 durante Config.Gatillo.Memoria s, asi un clic dado un poco antes de tiempo no se pierde). Con tactil sigue siendo al soltar.",
+                "//   dibujo(id)                     animacion del objeto Arma: Armas.<Id>.Dibujo o, sin el, el propio Id. Muchas armas pueden compartir un dibujo.",
                 "//   balas(scene)                   todas las balas, una vez por fotograma (Sis_Enemigos_Balas): mira el tramo recorrido desde el fotograma anterior, asi una bala rapida no se salta",
                 "//                                  a nadie ni una esquina. Gana lo primero que toca: muro o caja (lsNav.recta), enemigo o jugador; cada cuerpo una vez por bala.",
                 "//                                  El primer tramo sale del centro del que dispara: con la boca del arma metida en un muro, la bala se queda en el muro.",
@@ -91979,19 +92455,26 @@
                 "// Despues de la libreria: el arma del jugador en este fotograma.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsArmas || game.lsArmas.version !== 8) {",
+                "  if (!game.lsArmas || game.lsArmas.version !== 9) {",
                 "    const RAD = Math.PI / 180, LADO = 32, ESCALA_BALA = 0.5, GROSOR = 2, cache = {};",
                 "    const D = function () { return game.getVariables().get(\"DatosGame\"); };",
                 "    const mano = function (arma) { return arma.lsMano || (arma.lsMano = { ang: null, retro: 0, max: 0, vuelve: 0.08 }); };",
                 "    const atras = function (arma, S) { const a = arma.getAngle() * RAD; arma.setPosition(arma.getX() - Math.cos(a) * S.retro, arma.getY() - Math.sin(a) * S.retro); };",
                 "    const efecto = function (scene, cual, x, y, ang) { if (game.lsFx) game.lsFx.crear(scene, D().getChild(\"Config\").getChild(\"VFX\").getChild(cual).getAsString(), x, y, ang); };",
                 "    const A = game.lsArmas = {",
-                "      version: 8,",
+                "      version: 9,",
                 "      // shortcut: cacheado por arma (DatosGame no cambia en juego)",
                 "      cfg: function (id) {",
                 "        if (cache[id]) return cache[id];",
                 "        const base = D().getChild(\"Config\").getChild(\"FeedbackArma\").toJSObject(), armas = D().getChild(\"Armas\");",
                 "        return (cache[id] = Object.assign(base, id && armas.hasChild(id) && armas.getChild(id).hasChild(\"Feedback\") ? armas.getChild(id).getChild(\"Feedback\").toJSObject() : {}));",
+                "      },",
+                "      dibujo: function (id) { const a = game.lsDatos.leer(\"Armas\")[id]; return (a && a.Dibujo) || id; },",
+                "      gatillo: function (scene) {",
+                "        const I = game.getVariables().get(\"Input\"), CI = game.getVariables().get(\"ConfigGame\").getChild(\"Input\"), pl = scene.getObjects(\"Player\")[0]; if (!pl || CI.getChild(\"Tactil\").getAsNumber() === 1) return;",
+                "        const T = scene.lsGatillo || (scene.lsGatillo = { antes: true, resta: 0 }), ya = I.getChild(\"Click\").getAsNumber() === 1, vale = I.getChild(\"Disparo\").getAsNumber() === 1 || pl.getVariables().get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1;",
+                "        T.resta = ya && !T.antes && vale ? game.lsDatos.leer(\"Config.Gatillo\").Memoria : Math.max(0, T.resta - scene.getTimeManager().getElapsedTime() / 1000);",
+                "        T.antes = ya; I.getChild(\"DisparoSoltar\").setNumber(T.resta > 0 ? 1 : 0);",
                 "      },",
                 "      delJugador: function (scene) {",
                 "        const pl = scene.getObjects(\"Player\")[0]; if (!pl) return null;",
@@ -92005,7 +92488,7 @@
                 "      },",
                 "      sostener: function (scene, arma, m) {",
                 "        const S = mano(arma), tm = scene.getTimeManager(), dt = tm.getElapsedTime() / 1000, f = A.cfg(m.id);",
-                "        if (m.id && arma.getAnimationName() !== m.id) arma.setAnimationName(m.id);",
+                "        const dib = A.dibujo(m.id); if (dib && arma.getAnimationName() !== dib) arma.setAnimationName(dib);",
                 "        const falta = S.ang === null ? 0 : ((m.angulo - S.ang) % 360 + 540) % 360 - 180;",
                 "        S.ang = S.ang === null || !(m.giro > 0) ? m.angulo : S.ang + falta * (1 - Math.exp(-m.giro * dt));",
                 "        arma.setPosition(m.x, m.y + (m.quieto ? Math.sin(tm.getTimeFromStart() / 1000 * f.FlotaRitmo + (m.fase || 0)) * f.FlotaPx : 0));",
@@ -92028,7 +92511,7 @@
                 "          v.get(\"DanoPropio\").setNumber(o.dano * (crit ? o.critico.Mult : 1)); v.get(\"EfectoPropio\").setString(crit ? \"Critico\" : \"\");",
                 "          v.get(\"ExplosionPropia\").setString(st.ExplosionProyectil || \"\"); v.get(\"PenetracionB\").setNumber(o.penetracion || 0); v.get(\"EnemigosAtravesados\").setNumber(0);",
                 "          v.get(\"Enemigo\").setString(o.enemigo || \"\"); v.get(\"VelocidadMax\").setNumber(st.VelocidadProyectil * (o.velocidad || 1)); v.get(\"DistanciaMax\").setNumber(st.DistanciaMax); v.get(\"Nueva\").setNumber(1);",
-                "          b.lsTramo = { x: o.desde ? o.desde[0] : x, y: o.desde ? o.desde[1] : y, dados: [] };",
+                "          b.lsTramo = { x: o.desde ? o.desde[0] : x, y: o.desde ? o.desde[1] : y, dados: [], aturde: st.Aturde || 0 };",
                 "        }",
                 "        efecto(scene, \"Disparo\", x, y, arma.getAngle());",
                 "        if (game.lsSonido) game.lsSonido.tocar(scene, f.Sonido, x, y, f);",
@@ -92050,7 +92533,7 @@
                 "            const tocados = blancos.filter(function (e) { return T.dados.indexOf(e) < 0; }).map(function (e) { return { e: e, q: corte(e) }; }).filter(function (t) { return t.q < muro && t.q <= 1; }).sort(function (a, c) { return a.q - c.q; });",
                 "            for (let i = 0; i < tocados.length && !dado; i++) {",
                 "              T.dados.push(tocados[i].e); v.get(\"EnemigosAtravesados\").add(1);",
-                "              E.danar(tocados[i].e, v.get(\"DanoPropio\").getAsNumber(), v.get(\"EfectoPropio\").getAsString() === \"Critico\" ? \"Critico\" : \"Normal\");",
+                "              E.danar(tocados[i].e, v.get(\"DanoPropio\").getAsNumber(), v.get(\"EfectoPropio\").getAsString() === \"Critico\" ? \"Critico\" : \"Normal\"); E.aturdir(tocados[i].e, T.aturde);",
                 "              if (pl) pl.getVariables().get(\"Armas\").getChild(\"Impacto\").setNumber(1);",
                 "              if (T.dados.length > v.get(\"PenetracionB\").getAsNumber()) { fin = tocados[i].q; dado = true; }",
                 "            }",
@@ -92121,7 +92604,8 @@
                 "        const pl = scene.getObjects(\"Player\")[0], arma = A.delJugador(scene); if (!pl || !arma) return;",
                 "        const pv = pl.getVariables(), g = game.getVariables(), st = g.get(\"Expedicion\").getChild(\"ArmaActual\").getChild(\"Stats\").toJSObject(), S = pv.get(\"Stats\"), id = pv.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString();",
                 "        const c = game.lsDatos.leer(\"Config.Punteria\"), P = scene.lsPunteria || { k: 0, calor: 0, grados: 0 }; if (st.Proyectiles > 1) st.Spread *= 1 + (c.Agrupa - 1) * P.k;",
-                "        A.disparar(scene, arma, st, { id: id, error: P.grados, dano: st.Dano, critico: { Prob: S.getChild(\"ProbabilidadCritico\").getAsNumber(), Mult: S.getChild(\"DanoCritico\").getAsNumber() }, penetracion: (st.Penetracion || 0) + S.getChild(\"PenetracionExtra\").getAsNumber(), enemigo: \"\", desde: [pl.getPointX(\"Center\"), pl.getPointY(\"Center\")] });",
+                "        A.disparar(scene, arma, st, { id: id, error: P.grados, dano: st.Dano, critico: { Prob: S.getChild(\"ProbabilidadCritico\").getAsNumber() + (st.Critico || 0), Mult: S.getChild(\"DanoCritico\").getAsNumber() }, penetracion: (st.Penetracion || 0) + S.getChild(\"PenetracionExtra\").getAsNumber(), enemigo: \"\", desde: [pl.getPointX(\"Center\"), pl.getPointY(\"Center\")] });",
+                "        if (scene.lsGatillo) scene.lsGatillo.resta = 0;",
                 "        P.calor = Math.min(c.CalorMax, P.calor + c.Calor);",
                 "        if (A.cfg(id).Temblor > 0) pv.get(\"Armas\").getChild(\"Temblor\").setNumber(A.cfg(id).Temblor);",
                 "        g.get(\"Mapa\").getChild(\"Combate\").getChild(\"Ruido\").setNumber(1);",
@@ -92148,6 +92632,16 @@
           "source": "",
           "type": "BuiltinCommonInstructions::Group",
           "events": [
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Gatillo (Sis_Armas, fase 141): las semiautomaticas disparan al apretar",
+                "const W = runtimeScene.getGame().lsArmas; if (W) W.gatillo(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
             {
               "type": "BuiltinCommonInstructions::Comment",
               "color": {
@@ -92573,6 +93067,17 @@
                     "Temporal.Sonido.Tocar",
                     "\"Recarga\""
                   ]
+                },
+                {
+                  "type": {
+                    "value": "SetStringObjectVariable"
+                  },
+                  "parameters": [
+                    "Player",
+                    "Armas.Slots.NombreAnterior",
+                    "=",
+                    "Player.VariableString(Armas.Slots.NombreActual)"
+                  ]
                 }
               ]
             },
@@ -92845,7 +93350,7 @@
                 "// Explosivos (Sis_Armas, fase 95): game.lsExplosivos. Granadas y cualquier explosion, por datos:",
                 "//   DatosGame.Explosiones.<Id> {Efecto (que hace: \"Dano\"; humo, cegadora, incendiaria = otra entrada en EFECTOS), Radio px, Dano (centro), DanoMin (borde; caida lineal),",
                 "//   Ruido (0-100: lo que oyen los enemigos, como Config.Ruido),",
-                "//     TipoDano (color del numero), Muros 1/0 (un muro tapa), Jugador (x dano al jugador de sus propias explosiones; 0 = no le danan), VFX (DatosGame.VFX: lo que se ve, suena y tiembla)}",
+                "//     Aturde (s que deja aturdido a cada enemigo alcanzado; con Dano 0 = granada aturdidora), TipoDano (color del numero), Muros 1/0 (un muro tapa), Jugador (x dano al jugador de sus propias explosiones; 0 = no le danan), VFX (DatosGame.VFX: lo que se ve, suena y tiembla)}",
                 "//   Items.<Id> Tipo \"arrojadizo\" {Explosion (Id de arriba), Lanzar {Alcance px, Velocidad px/s, Mecha s, Objeto, Animacion, Giro grados/s}}: se lanza con E desde el uso rapido (supervivencia.js).",
                 "//   Proyectiles.<Id>.Explosion = id de Explosiones: la bala explota donde choca (proyectil(), llamado desde Sis_Enemigos).",
                 "//   lanzar(scene, itemId, x0, y0, tx, ty, o)  o (enemigos) = {de: su nombre, Explosion: otra en lugar de la del objeto}: dana al jugador, no a los suyos, y se ve su radio en el suelo (Config.IA.AvisoGranada) para poder apartarse.",
@@ -92855,12 +93360,12 @@
                 "// El dano a enemigos entra solo por lsEnemigos.danar (ADR-028); al jugador por Player.Dano.Pendiente (supervivencia.js: armadura, gracia y aviso).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsExplosivos || game.lsExplosivos.version !== 8) {",
+                "  if (!game.lsExplosivos || game.lsExplosivos.version !== 9) {",
                 "    const g = function () { return game.getVariables(); };",
                 "    const DG = function () { return g().get(\"DatosGame\"); };",
                 "    const enMuro = function (scene, x, y) { return scene.getObjects(\"Colisiones\").some(function (m) { return m.isCollidingWithPoint(x, y); }) || (!!game.lsPuertas && game.lsPuertas.corta(scene, x, y, x, y)); }; // muro o puerta cerrada",
                 "    game.lsExplosivos = {",
-                "      version: 8,",
+                "      version: 9,",
                 "      def: function (id) { const X = DG().getChild(\"Explosiones\"); return id && X.hasChild(id) ? X.getChild(id).toJSObject() : null; },",
                 "      // Linea libre de muros (tilemap Colisiones), la misma prueba que la vista de los enemigos",
                 "      libre: function (scene, x0, y0, x1, y1) { const E = game.lsEnemigos; return !E || !E.despejado || E.despejado(scene, x0, y0, x1, y1, 8); },",
@@ -92875,7 +93380,7 @@
                 "              if (es.getChild(\"Inicializado\").getAsNumber() !== 1 || es.getChild(\"Muriendo\").getAsNumber() === 1) return;",
                 "              const ex = e.getCenterXInScene(), ey = e.getCenterYInScene(), dist = Math.hypot(ex - x, ey - y);",
                 "              if (dist > R || (d.Muros !== 0 && !X.libre(scene, x, y, ex, ey))) return;",
-                "              if (E.danar(e, n(dist), d.TipoDano || \"Normal\")) tocados++;",
+                "              const dado = E.danar(e, n(dist), d.TipoDano || \"Normal\"), quieto = E.aturdir(e, d.Aturde || 0); if (dado || quieto) tocados++;",
                 "            });",
                 "          });",
                 "          const pl = scene.getObjects(\"Player\")[0];",
@@ -94545,7 +95050,7 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav;",
                 "  if (!N) return;",
-                "  if (!game.lsIA || game.lsIA.version !== 10) {",
+                "  if (!game.lsIA || game.lsIA.version !== 11) {",
                 "    const RAD = Math.PI / 180;",
                 "    const K = {}; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
                 "    const difAng = function (a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); };",
@@ -94554,7 +95059,7 @@
                 "    const aqui = function (scene, c, q) { return game.lsBucle ? game.lsBucle.cerca(scene, q.x, q.y, c.e.getX(), c.e.getY()) : [q.x, q.y]; };",
                 "    const casa = function (c) { c.vCasaX.setNumber(c.e.getX()); c.vCasaY.setNumber(c.e.getY()); };",
                 "    const L = game.lsIA = {",
-                "      version: 10,",
+                "      version: 11,",
                 "      medidas: { ms: 0, max: 0, frames: 0, activos: 0, t: 0 },",
                 "",
                 "      // Definiciones convertidas una vez por escena (DatosGame no cambia en juego)",
@@ -94922,6 +95427,7 @@
                 "          for (let j = 0; j < os.length; j++) {",
                 "            const c = os[j].lsIA;",
                 "            if (c.vInicializado.getAsNumber() !== 1 || c.vMuriendo.getAsNumber() === 1 || c.vSpawn.getAsNumber() === 1) continue;",
+                "            if (os[j].lsAturde && L.aturdido(scene, c, os[j], dt)) continue;",
                 "            c.t -= dt; c.dt += dt;",
                 "            if (c.t > 0 && !(balas && c.ve && c.def.IA.Esquiva && c.tSalto <= c.dt)) continue; // con balas tuyas en el aire, quien sabe esquivar esta atento cada fotograma",
                 "            c.ex = c.e.getCenterXInScene(); c.ey = c.e.getCenterYInScene();",
@@ -94937,6 +95443,16 @@
                 "        }",
                 "        if (medir) L.medir(performance.now() - t0, dt, activos);",
                 "        if (medir || dbg.getChild(\"ConosEnemigos\").getAsNumber() === 1) L.dibujar(scene, medir, dbg.getChild(\"ConosEnemigos\").getAsNumber() === 1);",
+                "      },",
+                "",
+                "      // Aturdido (lsEnemigos.aturdir): quieto, sin atacar ni pensar, con unas chispas girando sobre la cabeza. true = este fotograma no hace nada",
+                "      aturdido: function (scene, c, e, dt) {",
+                "        const A = e.lsAturde; if (A.t <= 0) { if ((A.inmune -= dt) <= 0) e.lsAturde = null; return false; }",
+                "        A.t -= dt; N.parar(scene, c.nav); c.vAtaca.setNumber(0); c.dt = 0;",
+                "        const At = e.getVariables().get(\"Ataque\"); if (At.getChild(\"Fase\").getAsNumber() > 0) { At.getChild(\"Fase\").setNumber(0); At.getChild(\"HitboxCreada\").setNumber(0); const pf = e.getBehavior(\"Pathfinding\"); if (pf) pf.setMaxSpeed(e.getVariables().get(\"Stats\").getChild(\"VelocidadActual\").getAsNumber()); }",
+                "        const d = scene.lsDibAturde || (scene.lsDibAturde = scene.createObject(\"UI_Inv_Dibujo\")), f = game.lsDatos.leer(\"Config.Aturdir\"); d.setLayer(\"Avisos\"); d.setZOrder(55); d.setOutlineSize(0); d.setFillColor(f.Color); d.setFillOpacity(255);",
+                "        for (let i = 0; i < 3; i++) { const a = K.t * 6 + i * 2.1; d.drawCircle(e.getCenterXInScene() + Math.cos(a) * f.Radio, e.getDrawableY() - 4 + Math.sin(a) * f.Radio * 0.35, 1.8); }",
+                "        return true;",
                 "      },",
                 "",
                 "      // ---------- Depuracion ----------",
@@ -95047,9 +95563,9 @@
                 "// lsEnemigos.preparar lo viste (e.lsEquipo). Dispara cuando la IA lo decide (IA.Ataca = 1). e.lsArmado.recarga = el arma en la mano se esta recargando (la IA aprovecha para cubrirse).",
                 "// Encima solo lleva la barra de integridad y chaleco (Config.BarraEnemigo y los colores de Config.HUDVida): sin nombre ni textos.",
                 "(function (runtimeScene) {",
-                "  const scene = runtimeScene, game = scene.getGame(), W = game.lsArmas, L = game.lsInv, R = game.lsRobot, I = game.lsIA, S0 = game.lsSonido;",
+                "  const scene = runtimeScene, game = scene.getGame(), W = game.lsArmas, L = game.lsInv, R = game.lsRobot, I = game.lsIA, S0 = game.lsSonido, E0 = game.lsEnemigos;",
                 "  const est = scene.getVariables().get(\"EstadosGame\"), dt = scene.getTimeManager().getElapsedTime() / 1000;",
-                "  if (!W || !L || !R || !I || dt <= 0 || est.getChild(\"Pausa\").getAsNumber() === 1) return;",
+                "  if (!W || !L || !R || !I || !E0 || dt <= 0 || est.getChild(\"Pausa\").getAsNumber() === 1) return;",
                 "  const RAD = Math.PI / 180, D = I.defs(scene);",
                 "  const G = scene.lsArmados || (scene.lsArmados = { lista: [], cfg: null, dib: null }), suena = function (n, x, y) { if (S0) S0.tocar(scene, n, x, y); };",
                 "  if (!G.cfg) {",
@@ -95090,7 +95606,7 @@
                 "      M.armas.forEach(function (w, i) { if (w.rec > 0 && (w.rec -= dt) <= 0) { w.inst.Estado.Cargador = w.st.CapacidadCargador; if (i === M.i) suena(\"RecargaFin\", x, y); } });",
                 "      if (M.i && M.armas[0].rec <= 0 && M.raf === M.a.Rafaga) saca(0); // la principal ya esta lista",
                 "      let w = M.armas[M.i];",
-                "      const ve = vivo && ia.getChild(\"SinVer\").getAsNumber() === 0 && (estado === \"persigue\" || estado === \"alerta\"), ang = ve ? Math.atan2(py - y, px - x) / RAD : ia.getChild(\"Mirada\").getAsNumber();",
+                "      const ve = vivo && !E0.aturdido(e) && ia.getChild(\"SinVer\").getAsNumber() === 0 && (estado === \"persigue\" || estado === \"alerta\"), ang = ve ? Math.atan2(py - y, px - x) / RAD : ia.getChild(\"Mirada\").getAsNumber();",
                 "      const falta = W.sostener(scene, M.arma, { id: w.id, x: x, y: y, angulo: ang, izquierda: Math.cos(ang * RAD) < 0, quieto: !pf || pf.getSpeed() <= 1, giro: M.a.Giro, fase: e.id, recarga: w.rec > 0 ? 1 - w.rec / (w.st.TiempoRecarga * M.a.Recarga) : -1 });",
                 "      M.cd = Math.max(0, M.cd - dt);",
                 "      if (w.rec <= 0 && M.cd <= 0 && vivo && M.def.Combate.Tipo === \"arma\" && ia.getChild(\"Ataca\").getAsNumber() === 1 && Es.getChild(\"Inicializado\").getAsNumber() === 1 && Es.getChild(\"SpawnAnimacion\").getAsNumber() === 0 && falta <= D.IA.ErrorDisparo) {",
@@ -95109,7 +95625,7 @@
                 "    const Q = M.gr, c = e.lsIA;",
                 "    if (Q && Q.n > 0 && c) {",
                 "      const C = M.def.Combate.Granada; Q.cd -= dt;",
-                "      Q.oculto = (estado === \"persigue\" || estado === \"busca\") && vivo && !c.tiro ? Q.oculto + dt : 0;",
+                "      Q.oculto = (estado === \"persigue\" || estado === \"busca\") && vivo && !c.tiro && !E0.aturdido(e) ? Q.oculto + dt : 0;",
                 "      if (Q.oculto >= C.Oculto && Q.cd <= 0 && G.granada <= 0 && ia.getChild(\"SinVer\").getAsNumber() < C.Oculto + 3) {",
                 "        Q.cd = 0.5; // si no hay por donde, lo vuelve a mirar en medio segundo",
                 "        const it = L.def(C.ItemId), ex = C.Explosion || it.Explosion, q = tiroGranada(x, y, ia.getChild(\"UltX\").getAsNumber(), ia.getChild(\"UltY\").getAsNumber(), it.Lanzar.Alcance, game.lsExplosivos.def(ex).Radio, C.Min);",
@@ -95281,9 +95797,9 @@
                 "// preparar() la aplica a una instancia. La usan los enemigos colocados a mano y el spawn por zona.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsEnemigos && game.lsEnemigos.version === 16) return;",
+                "  if (game.lsEnemigos && game.lsEnemigos.version === 17) return;",
                 "  game.lsEnemigos = {",
-                "    version: 16,",
+                "    version: 17,",
                 "    // Linea de (x0,y0) a (x1,y1) sin muros (tilemap Colisiones) ni puertas cerradas, probando un punto cada `paso` px. La usan la vista de la IA y las explosiones (fase 94).",
                 "    despejado: function (scene, x0, y0, x1, y1, paso) {",
                 "      if (game.lsPuertas && game.lsPuertas.corta(scene, x0, y0, x1, y1)) return false;",
@@ -95298,6 +95814,16 @@
                 "      if (game.lsMarcas) game.lsMarcas.acierto(e.getRuntimeScene(), \"Acierto\"); // aqui solo entra el dano del jugador",
                 "      return true;",
                 "    },",
+                "    // Aturdir s segundos (fase 141): no piensa, no anda y no ataca; lsIA.paso lleva la cuenta. Al acabar es inmune Config.Aturdir.Inmune s (nadie se queda clavado para siempre).",
+                "    // Enemigos.<X>.Stats.Aturde y Jefes.<X>.Aturde multiplican la duracion (0 = inmune). Lo piden Explosiones.<Id>.Aturde y el stat Aturde de las armas y sus accesorios.",
+                "    aturdir: function (e, s) {",
+                "      const v = e.getVariables(), A = e.lsAturde, c = game.lsDatos.leer(\"Config.Aturdir\"), t = Math.min(c.Max, s * (e.lsAguante === undefined ? 1 : e.lsAguante));",
+                "      if (!(t > 0) || (A && (A.t > 0 || A.inmune > 0)) || v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return false;",
+                "      e.lsAturde = { t: t, inmune: c.Inmune };",
+                "      if (game.lsFx) game.lsFx.crear(e.getRuntimeScene(), c.VFX, e.getCenterXInScene(), e.getDrawableY());",
+                "      return true;",
+                "    },",
+                "    aturdido: function (e) { return !!e.lsAturde && e.lsAturde.t > 0; },",
                 "    // Lo que deja al morir ademas de su Tabla: { Equipo {un hueco por clave de Enemigos.<X>.Equipo: el objeto, vacio, o vacio con Destruido = ItemId}, Lleva [municion y objetos] }.",
                 "    // Loot {Arma y Piezas 0-1 (que cada cosa puesta sobreviva, con su desgaste; el arma sale descargada), Municion {Chance, Min, Max} (del calibre de cada arma que lleva), Objetos [{ItemId, Chance, Min, Max}]}",
                 "    botin: function (e, nombre) {",
@@ -95322,6 +95848,7 @@
                 "      const datos = g.get(\"DatosGame\").getChild(\"Enemigos\");",
                 "      if (!datos.hasChild(nombre)) { console.warn(\"[Enemigos] sin datos en DatosGame.Enemigos: \" + nombre); return false; }",
                 "      const def = datos.getChild(nombre).toJSObject(), C = def.Config, K = def.Combate, golpe = K.Golpe || {}, dist = K.Distancia, v = e.getVariables(), Co = v.get(\"Colocacion\");",
+                "      e.lsAturde = null; e.lsAguante = def.Stats.Aturde === undefined ? 1 : def.Stats.Aturde;",
                 "      let vida = def.Stats.Vida, vel = def.Stats.Velocidad;",
                 "      // Equipo (fase 103): los mismos objetos que el jugador; dan integridad, proteccion y velocidad. Lo usan los bloques de enemigos equipados y su cuerpo",
                 "      const R = game.lsRobot, viste = def.Equipo && R;",
@@ -95768,9 +96295,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 13) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 14) {",
                 "    const C = game.lsComercio = {",
-                "      version: 13,",
+                "      version: 14,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -95806,7 +96333,7 @@
                 "      // Lo que te paga por una instancia (0 = no le interesa)",
                 "      precioVenta: function (id, e) {",
                 "        const v = C.vendedor(id), d = e && L.def(e.ItemId);",
-                "        if (!v || !d || (v.Compra || []).indexOf(d.Tipo) < 0) return 0;",
+                "        if (!v || !d || (v.Compra || []).indexOf(d.Tipo) < 0 || L.esKit(e)) return 0; // lo del kit inicial no se vende",
                 "        return Math.max(1, Math.floor(d.Valor * v.FactorCompra)) * e.Cantidad;",
                 "      },",
                 "      // Materiales: alijo primero, luego mochila (Perfil)",

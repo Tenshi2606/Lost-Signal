@@ -460,6 +460,28 @@ for k, m in D.get("Misiones", {}).items():
         elif t == "Interactuar" and o.get("Id") not in inst(o["Mapa"], "Contenedor", "Id"): err(f"{w}: la caja '{o.get('Id')}' no existe en {o['Mapa']}")
     for it in (m.get("Recompensa") or {}).get("Items") or []:
         if it.get("ItemId") not in I: err(f"Misiones.{k}: recompensa '{it.get('ItemId')}' inexistente")
+# Armas y accesorios (fase 141): cualquier stat de Config.ArmaBase o del arma se puede tocar por datos
+_AB = D["Config"].get("ArmaBase") or {}; _AAR = {a["name"] for a in next(o for o in p["objects"] if o["name"] == "Arma")["animations"]}
+_NUM = {c for a in A.values() for c, v in a.items() if isinstance(v, (int, float))} | set(_AB); _TXT = {"TipoDisparo": {"Auto", "Semiautomatico"}, "TipoProyectil": set(D["Proyectiles"])}
+for k, a in A.items():
+    if (a.get("Dibujo") or k) not in _AAR: err(f"Armas.{k}: Dibujo '{a.get('Dibujo') or k}' no es animacion del objeto Arma")
+    for c, v in _TXT.items():
+        if a.get(c) not in v: err(f"Armas.{k}: {c} '{a.get(c)}' desconocido {sorted(v)}")
+    for r in a.get("Ranuras") or []:
+        if r not in RAN: err(f"Armas.{k}: Ranura '{r}' no esta en DatosGame.Ranuras")
+for k, d in I.items():
+    if d.get("Tipo") != "accesorio": continue
+    for q in ("Mult", "Suma"):
+        for c in d.get(q) or {}:
+            if c not in _NUM | {"VelocidadProyectil", "EscalaProyectil"}: err(f"Items.{k}: {q}.{c} no es un numero de las armas (Config.ArmaBase)")
+    for c, v in (d.get("Pon") or {}).items():
+        if c in _TXT and v not in _TXT[c]: err(f"Items.{k}: Pon.{c} '{v}' desconocido {sorted(_TXT[c])}")
+        elif c not in _TXT and c not in _NUM: err(f"Items.{k}: Pon.{c} no es un campo de las armas")
+_cal = [d.get("Calibre") for d in I.values() if d.get("Tipo") == "municion"]
+for c in set(_cal):
+    if _cal.count(c) > 1: err(f"Items: {_cal.count(c)} municiones de calibre {c} (una por calibre: el cargador no recuerda cual era)")
+_kc = D["Config"]["KitBasico"].get("Condiciones") or {}
+if _kc.get("Renueva") not in ("", None, "Expediciones", "Extracciones", "Muertes", "Abandonos"): err(f"Config.KitBasico.Condiciones.Renueva: '{_kc.get('Renueva')}' no es un contador de Perfil.Estadisticas")
 for k, h in J["Equipo"].items():
     if h.get("Acepta") not in TIPOS: err(f"Jugador.Equipo.{k}: Acepta '{h.get('Acepta')}' desconocido")
     if h.get("Parte") and h["Parte"] not in J["Partes"]: err(f"Jugador.Equipo.{k}: Parte '{h['Parte']}' no esta en Partes")
