@@ -35712,6 +35712,251 @@
                 }
               ],
               "persistentUuid": "d43de4bf-5926-4d45-93f5-c6c27e7a56d4"
+            },
+            {
+              "name": "Sitios",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "accesorio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "c7f15f05-3e9a-42a4-8b1f-cbb7c77a62b7"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "b1892961-cab4-4ceb-9eb9-b374c58e8273"
+                    }
+                  ],
+                  "persistentUuid": "1694374a-caf1-44b5-a32e-6c07ee6a0536"
+                },
+                {
+                  "name": "arma",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "ab53d8bd-2aea-4949-808f-40ff11903dd9"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "bf271da5-5d74-432d-af3c-2c5ddcadec93"
+                    }
+                  ],
+                  "persistentUuid": "e9324984-08b1-4dd0-bedf-747f11b19ef0"
+                },
+                {
+                  "name": "arrojadizo",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "f0fe8323-0ac3-4584-bdbf-0b4662b034a4"
+                    }
+                  ],
+                  "persistentUuid": "42b24579-1f1f-4356-834b-068b42773219"
+                },
+                {
+                  "name": "complemento",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "a2f2675c-580a-40a4-9424-aa4f64e20bcf"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Suelo",
+                      "persistentUuid": "71d57c3e-da50-47de-b577-cd2eb8fd37a0"
+                    }
+                  ],
+                  "persistentUuid": "bd0f1ef8-bb2a-4e31-8832-687217505845"
+                },
+                {
+                  "name": "llave",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "340f8e31-a5a9-46b8-b774-d930b402a273"
+                    }
+                  ],
+                  "persistentUuid": "6cfa783c-7339-4552-963f-9e6401b80f7b"
+                },
+                {
+                  "name": "material",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "008e0ecf-5638-454d-8087-c9a5d9bcf5e3"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Suelo",
+                      "persistentUuid": "3ae2b8a5-dfd1-4dd3-900a-fb819cd7a8f8"
+                    }
+                  ],
+                  "persistentUuid": "bc603f7d-b10f-4ac8-8d30-cf52cfc14dd5"
+                },
+                {
+                  "name": "mejora",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "e66c2f52-a9a1-438a-b256-d30fa272b77b"
+                    }
+                  ],
+                  "persistentUuid": "e6cbed18-1ee3-4bad-a295-490da20b735f"
+                },
+                {
+                  "name": "mochila",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "eec78d09-a8eb-4f62-a456-fb03239f5c9f"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Suelo",
+                      "persistentUuid": "9f10e1c4-e5b2-4e06-84c8-1f12e5692530"
+                    }
+                  ],
+                  "persistentUuid": "a5b6bf21-f863-45ea-9608-586121bdadaf"
+                },
+                {
+                  "name": "moneda",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Suelo",
+                      "persistentUuid": "ad1c4ab4-80d8-4f68-a288-6732dfd38515"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "8f626e34-2566-4e4e-8913-9f1423ab8876"
+                    }
+                  ],
+                  "persistentUuid": "d94c5552-d69b-447f-9f8b-0602d2e602b3"
+                },
+                {
+                  "name": "municion",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "57aa3cc7-ddb9-46a2-9659-a233d097ab1b"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "f8ff23a6-96b0-4716-96ca-4ab3f0ae9501"
+                    }
+                  ],
+                  "persistentUuid": "293f2696-d92c-4a34-b93a-f670d9775f9d"
+                },
+                {
+                  "name": "pieza",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "6ba37f79-58af-4764-a9b4-8241cd1615ba"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Suelo",
+                      "persistentUuid": "a1cdcb2f-32dc-4a6f-9d9d-27a698a55332"
+                    }
+                  ],
+                  "persistentUuid": "14614401-7c47-4d4b-a08c-4d00a2b53ea5"
+                },
+                {
+                  "name": "plano",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "f02e37c8-e8eb-4e97-a7a4-8413dee16e58"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "91f5aef4-8497-4204-887c-6e9804d0a4be"
+                    }
+                  ],
+                  "persistentUuid": "e803fa20-5d7e-4d18-9d38-80f770ceedab"
+                },
+                {
+                  "name": "reparacion",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "c0c46a79-902b-425b-b23d-232cffd637b6"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "9e2a5006-fd6c-4fb3-8935-adc34ef55ae6"
+                    }
+                  ],
+                  "persistentUuid": "9655044e-a9b6-4335-95bb-3f1b4a1ea0ef"
+                },
+                {
+                  "name": "valor",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "649dd56f-20b9-406b-865a-3f4ae4768288"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "07dca50e-a5b1-44e5-94ce-747029096aaa"
+                    }
+                  ],
+                  "persistentUuid": "7b92f9ef-137e-4744-8ad6-6c1ec447f9da"
+                }
+              ],
+              "persistentUuid": "6c8dc7d3-3e2f-4def-8210-4fab96670300"
             }
           ]
         },
@@ -50182,6 +50427,19 @@
                   "type": "string",
                   "value": "Chatarra",
                   "persistentUuid": "21bb2b24-661e-4f41-a9eb-250ae7ceb89a"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Suelo",
+                      "persistentUuid": "27341872-973f-4b87-8f88-c8596d2dbefb"
+                    }
+                  ],
+                  "persistentUuid": "bdeea2e2-7767-4a7f-9e52-b3d56279bfc4"
                 }
               ]
             },
@@ -50736,6 +50994,19 @@
                   "type": "string",
                   "value": "DiscoDatos",
                   "persistentUuid": "79735856-8ef0-4916-a65c-7ba921c9d4a3"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "21dca200-cc9a-409f-8df2-e312b02fbaff"
+                    }
+                  ],
+                  "persistentUuid": "31d2315f-c2b6-4336-adb4-8efb19a09a15"
                 }
               ]
             },
@@ -53741,6 +54012,24 @@
                   "type": "string",
                   "value": "Tornillos",
                   "persistentUuid": "850c6faf-686a-4c55-9eff-b5a8ca9799ba"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "7421eb8e-84f1-42c1-83d6-49fe10b1e741"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Suelo",
+                      "persistentUuid": "5e64d106-f88f-462c-8d09-5a7b9245e7f5"
+                    }
+                  ],
+                  "persistentUuid": "894099d7-45b2-4346-83af-c6118d54b59c"
                 }
               ],
               "persistentUuid": "b8eafb94-9970-499e-bddf-b55bafe78461"
@@ -54085,6 +54374,24 @@
                   "type": "string",
                   "value": "PlacaCircuito",
                   "persistentUuid": "4c41db07-868f-40ed-9615-812f994edb4c"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "609ecef5-6daa-4237-a835-119baf5f9833"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "72b0b2a3-0553-4cbc-9da3-afd37a361b34"
+                    }
+                  ],
+                  "persistentUuid": "334dd6c4-3d2e-477f-9e11-814c09e508fd"
                 }
               ],
               "persistentUuid": "9fc69f56-16fa-4589-9985-27de9b67e35b"
@@ -54171,6 +54478,19 @@
                   "type": "string",
                   "value": "LenteOptica",
                   "persistentUuid": "c1cbabd0-d51c-4209-b2c5-58782a4e188f"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "f9039ae3-fcba-4fbc-8c4f-cb2cfba6669a"
+                    }
+                  ],
+                  "persistentUuid": "674e6125-00f7-4f36-a49e-319595b21358"
                 }
               ],
               "persistentUuid": "54c39fe2-52e1-43c2-b0e5-876a77defb36"
@@ -54343,6 +54663,19 @@
                   "type": "string",
                   "value": "Boligrafo",
                   "persistentUuid": "26a94534-58ca-4c4f-8384-7db85603e7df"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "8a51ac24-10f9-41e1-9bdf-ac72468bfb3a"
+                    }
+                  ],
+                  "persistentUuid": "14b05a90-4949-4438-a8b8-7538295adfee"
                 }
               ],
               "persistentUuid": "b949152d-cb7e-4355-8201-b964492dafb4"
@@ -54429,6 +54762,19 @@
                   "type": "string",
                   "value": "TazaCafe",
                   "persistentUuid": "3d3054fe-68b7-42c5-a6b2-276aa860de14"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "6ef2aea9-f679-4fd6-95f9-f76ecca3a774"
+                    }
+                  ],
+                  "persistentUuid": "9f175247-1d26-4227-86ed-c77354ac483c"
                 }
               ],
               "persistentUuid": "29745036-035d-4a6a-a29e-53c3d83a6a05"
@@ -54859,6 +55205,19 @@
                   "type": "string",
                   "value": "FotoEnmarcada",
                   "persistentUuid": "5997b160-20c0-410f-a736-df1f2d7fb73c"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "c70988ec-4640-41da-8836-a904c70f3f7f"
+                    }
+                  ],
+                  "persistentUuid": "bab481dc-864f-4435-bcf9-f2ff9bd177e2"
                 }
               ],
               "persistentUuid": "fecc63b5-bb53-48cf-9e8d-d58108637aed"
@@ -55031,6 +55390,19 @@
                   "type": "string",
                   "value": "DiscoMaestro",
                   "persistentUuid": "748444ed-5580-462d-a9e4-d73fef9ac96c"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "3ab0a0ce-ac62-4815-8bdc-54ebf2b16da0"
+                    }
+                  ],
+                  "persistentUuid": "b5c7212e-0c06-42d1-b25f-746ee07871b6"
                 }
               ],
               "persistentUuid": "8843096d-7488-423a-a1c5-7014e408b0ca"
@@ -55117,6 +55489,19 @@
                   "type": "string",
                   "value": "Termometro",
                   "persistentUuid": "7fcfa8c8-7221-4087-a230-024544bd627d"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "1c579603-62b9-46f9-ad1e-3ac651778ad1"
+                    }
+                  ],
+                  "persistentUuid": "f72f5175-8321-4f37-88c3-fb548d877351"
                 }
               ],
               "persistentUuid": "024737e5-fece-4057-bf71-11f739a51758"
@@ -55203,6 +55588,19 @@
                   "type": "string",
                   "value": "Microscopio",
                   "persistentUuid": "c12088dc-cb80-4cb7-8cfc-ac9504ed9503"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "55aeb030-15e8-43c5-81fe-d6fe89a08ee5"
+                    }
+                  ],
+                  "persistentUuid": "aecb00c4-0304-40d1-a687-1e792dd8c0da"
                 }
               ],
               "persistentUuid": "fd22a37f-48b0-4d76-a8fa-6a7746794625"
@@ -55375,6 +55773,24 @@
                   "type": "string",
                   "value": "Destornillador",
                   "persistentUuid": "fe6acafa-5940-4b7d-8f5c-f6ee9f28db0a"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "56efd8e5-c745-4277-9772-d789a1d56c9a"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Suelo",
+                      "persistentUuid": "068909c6-2de7-4839-818e-1c3988bcb21e"
+                    }
+                  ],
+                  "persistentUuid": "5246142d-b877-47eb-9caa-7b4529c1d801"
                 }
               ],
               "persistentUuid": "0c94c675-7e04-4fef-8866-506c9aefee0d"
@@ -55633,6 +56049,19 @@
                   "type": "string",
                   "value": "CeldaReactor",
                   "persistentUuid": "2dd2784c-b908-4408-bb7d-880dac6cf0dc"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "c7af8aaf-aed2-46ab-afd2-7252439b4221"
+                    }
+                  ],
+                  "persistentUuid": "2c61170c-65ed-45b0-a5e4-cf41a6b71897"
                 }
               ],
               "persistentUuid": "5f190a89-6a04-4144-baf8-08cf06c8bd66"
@@ -55719,6 +56148,24 @@
                   "type": "string",
                   "value": "InsigniaGuardia",
                   "persistentUuid": "c2dccc58-1199-4819-b522-d5d445b16c04"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "7638a451-6df3-4012-8df3-5e914cfc13f3"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Suelo",
+                      "persistentUuid": "8eee36bf-506d-4e1a-a00c-c4d20e735b20"
+                    }
+                  ],
+                  "persistentUuid": "9148ccb2-283a-452c-9248-e01590040b0c"
                 }
               ],
               "persistentUuid": "4b05e89c-18f9-4c03-98a5-31642a41a9b7"
@@ -56063,6 +56510,19 @@
                   "type": "string",
                   "value": "LataSellada",
                   "persistentUuid": "899b7e09-4803-42d1-bae7-b7fbc067ddec"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Estanteria",
+                      "persistentUuid": "ebdeb18b-83dd-45da-a16f-8ccf68fb8841"
+                    }
+                  ],
+                  "persistentUuid": "1ee1e9ae-924b-44ee-9c5b-a99315b39eb4"
                 }
               ],
               "persistentUuid": "8d87c05f-33aa-4a3a-87f2-aa6fb3899c97"
@@ -56235,6 +56695,24 @@
                   "type": "string",
                   "value": "Llavero",
                   "persistentUuid": "81b77f4d-cfd0-4987-a4e8-4d36d4abdbf3"
+                },
+                {
+                  "name": "Sitio",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Mesa",
+                      "persistentUuid": "802283b0-0e22-400f-be74-64cecfaa646a"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Suelo",
+                      "persistentUuid": "aa9e50d1-98e0-4938-9fda-9cefdd8cb59f"
+                    }
+                  ],
+                  "persistentUuid": "066488c7-427a-4364-8875-cb70c30ea870"
                 }
               ],
               "persistentUuid": "ee7adb91-d002-4ba9-91f0-60835de58b5b"
@@ -59756,227 +60234,6 @@
                   ]
                 },
                 {
-                  "folded": true,
-                  "name": "Ficha",
-                  "persistentUuid": "868bfe21-9b00-43fc-b9b8-8354529a13cb",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "folded": true,
-                      "name": "Cajas",
-                      "persistentUuid": "f22f1603-5fd8-4be6-aec3-16d3c5c6e16e",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Caja",
-                          "persistentUuid": "3851efd9-91ff-47cb-a2b2-92c7d545ee58",
-                          "type": "number",
-                          "value": 15
-                        },
-                        {
-                          "name": "CajaArmas",
-                          "persistentUuid": "d26f070f-1357-422e-807f-42b4733e6a06",
-                          "type": "number",
-                          "value": 2
-                        },
-                        {
-                          "name": "CajaRica",
-                          "persistentUuid": "e9934b17-82ee-44ea-a4ad-2c642fd9ca9c",
-                          "type": "number",
-                          "value": 1
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "name": "Enemigos",
-                      "persistentUuid": "2db57e57-8423-45f7-a47f-1d68393e2738",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Explorador",
-                          "persistentUuid": "b3be755d-d599-40a1-8e1e-465122b00723",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "RobotGuardia",
-                          "persistentUuid": "e8ae31d9-eb40-477d-b0fa-e0623c331dd5",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Skorn",
-                          "persistentUuid": "00438de9-e15a-4081-b77e-28080c2a946f",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "SkornAcechador",
-                          "persistentUuid": "4a02877d-a0a1-49ad-9fce-06a1eb89c902",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "SkornBruto",
-                          "persistentUuid": "3f32e07c-536a-4956-a3b6-c247c683b954",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Vastago",
-                          "persistentUuid": "0bdc22da-a9b8-4d10-8c3e-04335f5d1300",
-                          "type": "number",
-                          "value": 2
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "name": "Extracciones",
-                      "persistentUuid": "7226f2f1-4724-4a41-86d1-a3bf6adee4a5",
-                      "type": "array",
-                      "children": [
-                        {
-                          "folded": true,
-                          "persistentUuid": "8d1202f7-1a40-417d-8ab6-2ddae581c129",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Nombre",
-                              "persistentUuid": "d77651d5-1aa2-4b4b-8ff9-72c24e74c58e",
-                              "type": "string",
-                              "value": "Escalera"
-                            },
-                            {
-                              "name": "Tiempo",
-                              "persistentUuid": "dbc08784-9c91-40a8-bf7a-a036ffcf85bf",
-                              "type": "number",
-                              "value": 7
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
-                          "persistentUuid": "c53ea75c-25dd-4e51-be47-7f377247cea1",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Nombre",
-                              "persistentUuid": "08b19d67-88d4-4227-b8ec-9254aaac8665",
-                              "type": "string",
-                              "value": "Montacargas"
-                            },
-                            {
-                              "name": "Tiempo",
-                              "persistentUuid": "0757c940-f921-47cb-8eb4-e5ad1f55940f",
-                              "type": "number",
-                              "value": 11
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "name": "Firma",
-                      "persistentUuid": "5dcc1c99-a855-466d-b3fd-71aedf6e0e9a",
-                      "type": "string",
-                      "value": "a7a69364d0040cf8"
-                    },
-                    {
-                      "folded": true,
-                      "name": "Portales",
-                      "persistentUuid": "ee559556-0fda-4d46-ae79-2a05c02ed89b",
-                      "type": "array",
-                      "children": [
-                        {
-                          "folded": true,
-                          "persistentUuid": "00481db9-8fba-4a08-8f0e-46ceac401966",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Destino",
-                              "persistentUuid": "86dcd2d2-82e5-4a2a-9364-341a3115f241",
-                              "type": "string",
-                              "value": "Nivel1"
-                            },
-                            {
-                              "name": "Id",
-                              "persistentUuid": "e254a1dd-6d3f-409c-b73f-2f0e973e6aa1",
-                              "type": "string",
-                              "value": "Nivel0_Bajada"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "name": "Zonas",
-                      "persistentUuid": "31a80f86-6753-4db4-b289-df2fb2da30d4",
-                      "type": "array",
-                      "children": [
-                        {
-                          "folded": true,
-                          "persistentUuid": "f19c635e-bf05-4043-bd03-735aa8e0e68e",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Cantidad",
-                              "persistentUuid": "e11c71e7-a243-4a38-8955-8ffe7afd6e05",
-                              "type": "number",
-                              "value": 2
-                            },
-                            {
-                              "name": "Id",
-                              "persistentUuid": "eb85def9-9f09-442a-aca3-746e19fdd78e",
-                              "type": "number",
-                              "value": 2
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
-                          "persistentUuid": "0d94fd99-50c4-4cbf-8dac-933687e7742b",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Cantidad",
-                              "persistentUuid": "36600141-5f89-4ac2-b92b-879c1dcb45ef",
-                              "type": "number",
-                              "value": 3
-                            },
-                            {
-                              "name": "Id",
-                              "persistentUuid": "f6f23d39-e268-46c7-80d5-1c4b5aa8b56a",
-                              "type": "number",
-                              "value": 1
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "name": "ZonasBotin",
-                      "persistentUuid": "7e8223c2-61b6-44c8-8fc3-1e900047a96f",
-                      "type": "array",
-                      "children": [
-                        {
-                          "persistentUuid": "3bb73f19-d1bd-46f0-a3da-3678d60c3c01",
-                          "type": "string",
-                          "value": "Enfermeria"
-                        },
-                        {
-                          "persistentUuid": "88578a0f-a4ac-48b5-aa52-395b6072a1ff",
-                          "type": "string",
-                          "value": "Oficinas"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
                   "name": "Imagen",
                   "persistentUuid": "3634a2ba-3afb-461e-8cad-67665bf0189a",
                   "type": "string",
@@ -60224,12 +60481,6 @@
                       "persistentUuid": "fa2016b7-7274-4a86-9a49-1e7306c2ed95"
                     },
                     {
-                      "name": "Mesa",
-                      "type": "number",
-                      "value": 0.7,
-                      "persistentUuid": "c27c07a4-8a75-4572-bbc7-826ae42e9f50"
-                    },
-                    {
                       "name": "Min",
                       "type": "number",
                       "value": 11,
@@ -60243,6 +60494,227 @@
                     }
                   ],
                   "persistentUuid": "17bb8484-4e44-4599-b92a-c47375df8c82"
+                },
+                {
+                  "name": "Ficha",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Enemigos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Explorador",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "79e218ba-8a4e-4461-aedb-fa1547d764e1"
+                        },
+                        {
+                          "name": "RobotGuardia",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "e9399243-7e22-42d6-a691-641a8762e85c"
+                        },
+                        {
+                          "name": "Skorn",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "521c9f49-4b86-4a6e-9a2b-9d953b940efd"
+                        },
+                        {
+                          "name": "SkornAcechador",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8243e31e-49f1-4541-8a1d-e407baa18899"
+                        },
+                        {
+                          "name": "SkornBruto",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "fa9090b0-f775-48f4-a7e6-374df54425bf"
+                        },
+                        {
+                          "name": "Vastago",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "f4690a34-869d-485c-bc59-38317f1e6312"
+                        }
+                      ],
+                      "persistentUuid": "52b1f9d6-59dc-45e1-8b06-cbf604f2bbb2"
+                    },
+                    {
+                      "name": "Zonas",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Id",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "a72f6d08-7875-40c9-a1f1-e373f6887bb9"
+                            },
+                            {
+                              "name": "Cantidad",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "4f5c4b7f-60a1-4f65-8f7a-bf29cacefe31"
+                            }
+                          ],
+                          "persistentUuid": "66bbca9f-ed8c-4c97-b718-8be6ebb75ed2"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Id",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "b7a401ae-20ec-4377-bd61-cfd04d2b3c8a"
+                            },
+                            {
+                              "name": "Cantidad",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "823ccd64-15bc-4d1e-b483-9e928ea26b7b"
+                            }
+                          ],
+                          "persistentUuid": "135bc072-8e7e-401a-99fd-2964834099e0"
+                        }
+                      ],
+                      "persistentUuid": "70a10683-25dd-4825-9d6b-8112a176f45d"
+                    },
+                    {
+                      "name": "Cajas",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Caja",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "2000ecc5-46ba-43df-9504-6ea4bf81610d"
+                        },
+                        {
+                          "name": "CajaArmas",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "bdcc9190-dbf3-4d29-a44f-1518df1ce705"
+                        },
+                        {
+                          "name": "CajaRica",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "9c45267b-4b73-481f-b19c-aaad549398c5"
+                        }
+                      ],
+                      "persistentUuid": "a00da8da-5619-416d-830f-1206dcce214d"
+                    },
+                    {
+                      "name": "Extracciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Escalera",
+                              "persistentUuid": "541346bc-595a-4f1c-96e9-64f41e1c2257"
+                            },
+                            {
+                              "name": "Tiempo",
+                              "type": "number",
+                              "value": 7,
+                              "persistentUuid": "709bc325-a75f-41b3-9fba-87155dd23cf0"
+                            }
+                          ],
+                          "persistentUuid": "3e381f87-ec3f-4e48-ac80-9ef2ee4ba4bc"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Montacargas",
+                              "persistentUuid": "aaa5a034-e939-49e1-b1dc-f128cc7541d9"
+                            },
+                            {
+                              "name": "Tiempo",
+                              "type": "number",
+                              "value": 11,
+                              "persistentUuid": "c64174f7-a3c9-4213-b186-0a7918a4823e"
+                            }
+                          ],
+                          "persistentUuid": "fb53b494-3c96-4b18-a767-8018417108bf"
+                        }
+                      ],
+                      "persistentUuid": "be8d5909-85cb-45aa-99cc-e1b2a4e7b2ea"
+                    },
+                    {
+                      "name": "Portales",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Id",
+                              "type": "string",
+                              "value": "Nivel0_Bajada",
+                              "persistentUuid": "8e497b8e-5f68-4408-8cbf-30492d940d55"
+                            },
+                            {
+                              "name": "Destino",
+                              "type": "string",
+                              "value": "Nivel1",
+                              "persistentUuid": "a7637365-807a-4169-99ea-aae61585a45a"
+                            }
+                          ],
+                          "persistentUuid": "fecb27d8-a40f-4213-9ce2-5afd869404f4"
+                        }
+                      ],
+                      "persistentUuid": "13b42e69-932a-46a0-9dad-b29fc99d4feb"
+                    },
+                    {
+                      "name": "ZonasBotin",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Enfermeria",
+                          "persistentUuid": "dc9c3765-798c-4c0f-a49d-7672f8d02b3b"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Oficinas",
+                          "persistentUuid": "50b08fcd-705a-4d3f-a7f0-da0dd6a5bc23"
+                        }
+                      ],
+                      "persistentUuid": "ea10b14d-3fa2-412c-8c0e-46d00df3ffb3"
+                    },
+                    {
+                      "name": "Firma",
+                      "type": "string",
+                      "value": "2c5ce6405a66f2ce",
+                      "persistentUuid": "65415481-44b8-4eab-a7f2-2a701f16edff"
+                    }
+                  ],
+                  "persistentUuid": "0cb1be69-93fe-4c02-9798-6731a10425d9"
                 }
               ]
             },
@@ -60330,239 +60802,6 @@
                       "persistentUuid": "baef91fc-956a-4519-b48d-9e96cdaa4c75",
                       "type": "number",
                       "value": 5
-                    }
-                  ]
-                },
-                {
-                  "folded": true,
-                  "name": "Ficha",
-                  "persistentUuid": "573d2bb9-4d56-494c-a736-83f86a6ca230",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "folded": true,
-                      "name": "Cajas",
-                      "persistentUuid": "7bef46fc-8811-452c-8a0a-c5ef21ffb164",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Caja",
-                          "persistentUuid": "9361f2b9-c1ef-4f8b-9645-2bbbc4e49fa1",
-                          "type": "number",
-                          "value": 14
-                        },
-                        {
-                          "name": "CajaArmas",
-                          "persistentUuid": "4206642b-1f54-4945-8822-c0c37563b77d",
-                          "type": "number",
-                          "value": 3
-                        },
-                        {
-                          "name": "CajaRica",
-                          "persistentUuid": "59e80e7a-2d28-40cb-8ac2-b6e0edc4c144",
-                          "type": "number",
-                          "value": 1
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "name": "Enemigos",
-                      "persistentUuid": "4cd5288f-4fa4-4bc1-9da8-1522c9f9df34",
-                      "type": "structure",
-                      "children": [
-                        {
-                          "name": "Explorador",
-                          "persistentUuid": "4c2e019a-6265-4a31-ac84-0255f58b1b5c",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "RobotAsalto",
-                          "persistentUuid": "b4600ada-f743-4c37-9e38-4f545c41e4ba",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "RobotEscopeta",
-                          "persistentUuid": "f9e92edb-00e0-4699-b26c-58178b60ed66",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Skorn",
-                          "persistentUuid": "e24a9482-775f-45d1-83af-7e8eb53eefab",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "SkornAcechador",
-                          "persistentUuid": "196a9085-2551-4b2e-a22c-f73dfdf7fe57",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "SkornBruto",
-                          "persistentUuid": "604daa4e-a2f9-4625-86ab-ef8a52416356",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "UnidadPesada",
-                          "persistentUuid": "faece4ee-e83a-4171-840e-bf2628710afb",
-                          "type": "number",
-                          "value": 1
-                        },
-                        {
-                          "name": "Vastago",
-                          "persistentUuid": "2a04b49c-fbc2-49b8-b64d-8da6699e4262",
-                          "type": "number",
-                          "value": 1
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "name": "Extracciones",
-                      "persistentUuid": "47b614e0-3fbb-42c6-a521-e3d6b106921d",
-                      "type": "array",
-                      "children": [
-                        {
-                          "folded": true,
-                          "persistentUuid": "1a7a86c3-297c-452d-909b-6c233690ddef",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Nombre",
-                              "persistentUuid": "72e82eba-ea50-4544-87a6-c07e4fc8e39e",
-                              "type": "string",
-                              "value": "Conducto"
-                            },
-                            {
-                              "name": "Tiempo",
-                              "persistentUuid": "250bc01c-5402-4889-84c9-664fe747ebfd",
-                              "type": "number",
-                              "value": 14
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
-                          "persistentUuid": "1c9f17cc-9111-475d-b791-a7b18e41f45b",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Nombre",
-                              "persistentUuid": "10f1ce4c-ce71-469b-88ad-094949d815d0",
-                              "type": "string",
-                              "value": "Muelle"
-                            },
-                            {
-                              "name": "Tiempo",
-                              "persistentUuid": "932c1d99-6409-4d08-87ca-b453df8d9506",
-                              "type": "number",
-                              "value": 9
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "name": "Firma",
-                      "persistentUuid": "94effea6-d434-48fc-9f21-87cb2dcdc44a",
-                      "type": "string",
-                      "value": "b4571bc57632baa6"
-                    },
-                    {
-                      "folded": true,
-                      "name": "Portales",
-                      "persistentUuid": "43d888c2-8529-45e7-a139-af4ad1f380d7",
-                      "type": "array",
-                      "children": [
-                        {
-                          "folded": true,
-                          "persistentUuid": "129e8df8-b049-4ec8-8f75-b13abf0316eb",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Destino",
-                              "persistentUuid": "91b472e4-7ecb-4b39-af18-04437270c794",
-                              "type": "string",
-                              "value": "Nivel0"
-                            },
-                            {
-                              "name": "Id",
-                              "persistentUuid": "d577e26e-540d-45cd-9529-c70eebf6c51f",
-                              "type": "string",
-                              "value": "Nivel1_Subida"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "name": "Zonas",
-                      "persistentUuid": "87b9ed19-0cfb-4404-a85b-2423de7351cc",
-                      "type": "array",
-                      "children": [
-                        {
-                          "folded": true,
-                          "persistentUuid": "ff9954a5-6874-46d0-8e1a-6c4c4213f290",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Cantidad",
-                              "persistentUuid": "d9cb4624-6dba-4ade-aa29-4dccd0934e22",
-                              "type": "number",
-                              "value": 3
-                            },
-                            {
-                              "name": "Id",
-                              "persistentUuid": "c7b22e4d-1f6a-4795-8210-4af369a18ad5",
-                              "type": "number",
-                              "value": 2
-                            }
-                          ]
-                        },
-                        {
-                          "folded": true,
-                          "persistentUuid": "f1c5a6d9-c696-4445-a305-1aadd5f6e7cc",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Cantidad",
-                              "persistentUuid": "0d1a2b64-09ea-485a-9af6-ac07c8173417",
-                              "type": "number",
-                              "value": 3
-                            },
-                            {
-                              "name": "Id",
-                              "persistentUuid": "c4d67138-d23a-470c-90c3-ca1eed869b7f",
-                              "type": "number",
-                              "value": 1
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "folded": true,
-                      "name": "ZonasBotin",
-                      "persistentUuid": "7835f0ef-02cb-4ed1-867c-b6926057b9e2",
-                      "type": "array",
-                      "children": [
-                        {
-                          "persistentUuid": "d69b60bf-a5ad-410c-9699-acf604179c38",
-                          "type": "string",
-                          "value": "Taller"
-                        },
-                        {
-                          "persistentUuid": "c5fe0cc2-ff1a-41ba-9c1f-10f92570d8bd",
-                          "type": "string",
-                          "value": "Armeria"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -60901,12 +61140,6 @@
                       "persistentUuid": "bf052fd3-875a-49cf-8edc-8674208aa12c"
                     },
                     {
-                      "name": "Mesa",
-                      "type": "number",
-                      "value": 0.7,
-                      "persistentUuid": "d8abbcfc-3108-434c-83b7-07e8a2e7d2c1"
-                    },
-                    {
                       "name": "Min",
                       "type": "number",
                       "value": 13,
@@ -60920,6 +61153,239 @@
                     }
                   ],
                   "persistentUuid": "8f54f6de-ab50-40bd-bf0b-6daf157dab36"
+                },
+                {
+                  "name": "Ficha",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Enemigos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Explorador",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c40b8d79-d73d-4767-b4a4-8c3d8e3064dc"
+                        },
+                        {
+                          "name": "RobotAsalto",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "ffabe7c0-6261-4cb6-95bf-059ccce0071d"
+                        },
+                        {
+                          "name": "RobotEscopeta",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "4d474ab2-67e4-4d88-bdca-2b5ad8453608"
+                        },
+                        {
+                          "name": "Skorn",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "7ba6296f-a052-4637-8f52-1fd7111a33e3"
+                        },
+                        {
+                          "name": "SkornAcechador",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "31b12acb-c4a9-472f-bc5d-dc333ccf4259"
+                        },
+                        {
+                          "name": "SkornBruto",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "de0732c7-cc3c-4c35-909e-2dea53bc881c"
+                        },
+                        {
+                          "name": "UnidadPesada",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "878fca31-436c-4bf8-ad27-347c54778868"
+                        },
+                        {
+                          "name": "Vastago",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d8c4ac21-de83-4519-987e-f9b879a02008"
+                        }
+                      ],
+                      "persistentUuid": "4c6c2e37-f34b-40b9-b151-05a6d39c78b4"
+                    },
+                    {
+                      "name": "Zonas",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Id",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "a2951c75-0204-4e76-9eaf-8f8b931ddeff"
+                            },
+                            {
+                              "name": "Cantidad",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "4dbb896f-1131-4437-85f8-abb3b6c47f53"
+                            }
+                          ],
+                          "persistentUuid": "bc8ffd67-5df7-4112-8354-724f86d1be05"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Id",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "4ba5cb1e-7497-4b2f-87f4-eb9151b672b1"
+                            },
+                            {
+                              "name": "Cantidad",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "51549552-cd55-4d6a-a9e9-a9dde6f81a96"
+                            }
+                          ],
+                          "persistentUuid": "89af97a4-7da1-4297-b19a-75d75843b088"
+                        }
+                      ],
+                      "persistentUuid": "1c16fc0f-2673-4226-9771-1d224716ff16"
+                    },
+                    {
+                      "name": "Cajas",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "CajaArmas",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "cc00de09-9646-4338-b4b3-65e82da421cb"
+                        },
+                        {
+                          "name": "Caja",
+                          "type": "number",
+                          "value": 14,
+                          "persistentUuid": "edda2b41-4571-4f7a-b895-2444395d1787"
+                        },
+                        {
+                          "name": "CajaRica",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8957cecc-4e08-4190-897c-afcfa4082eb8"
+                        }
+                      ],
+                      "persistentUuid": "198631f1-d7e9-44c7-887a-e8b2a9498838"
+                    },
+                    {
+                      "name": "Extracciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Conducto",
+                              "persistentUuid": "9fdd3cdf-3ac0-4cf5-b45e-d24b94438148"
+                            },
+                            {
+                              "name": "Tiempo",
+                              "type": "number",
+                              "value": 14,
+                              "persistentUuid": "95007f01-846c-48e3-b48c-901cdc5ba38d"
+                            }
+                          ],
+                          "persistentUuid": "cadd2427-50e6-4aae-8293-a53dd4e6b0cd"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Muelle",
+                              "persistentUuid": "fa160fc8-d1d2-499b-b788-c3ab4de8d7e1"
+                            },
+                            {
+                              "name": "Tiempo",
+                              "type": "number",
+                              "value": 9,
+                              "persistentUuid": "97ddbf47-e4f1-4a24-aff8-03683e0253ba"
+                            }
+                          ],
+                          "persistentUuid": "4a2c3d86-b626-4e6e-a554-7322a5eb16ff"
+                        }
+                      ],
+                      "persistentUuid": "a6924193-95e1-4198-bf49-980d35ad1dc1"
+                    },
+                    {
+                      "name": "Portales",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Id",
+                              "type": "string",
+                              "value": "Nivel1_Subida",
+                              "persistentUuid": "7813c3c8-ec60-46c1-a18a-fd8183d4980d"
+                            },
+                            {
+                              "name": "Destino",
+                              "type": "string",
+                              "value": "Nivel0",
+                              "persistentUuid": "28d87a05-819e-4987-aadb-ec8708015908"
+                            }
+                          ],
+                          "persistentUuid": "58bedc5d-d937-4618-aa00-8a4db2bb3ed3"
+                        }
+                      ],
+                      "persistentUuid": "10827643-b618-448f-a4df-457990aeaf5d"
+                    },
+                    {
+                      "name": "ZonasBotin",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Taller",
+                          "persistentUuid": "736b507e-3390-4f9b-b1cf-3c2060ad2d08"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Armeria",
+                          "persistentUuid": "59330cb6-5413-485b-8160-9698d2845f71"
+                        }
+                      ],
+                      "persistentUuid": "37d71590-e40d-406b-8b59-34338f6be606"
+                    },
+                    {
+                      "name": "Firma",
+                      "type": "string",
+                      "value": "5b6c82e4621d29c2",
+                      "persistentUuid": "ee579489-0457-432f-8a0e-7eab085d8e9c"
+                    }
+                  ],
+                  "persistentUuid": "aed9213a-14fd-4822-a473-595374522cab"
                 }
               ]
             }
@@ -61815,12 +62281,6 @@
                               "type": "string",
                               "value": "Oficinas",
                               "persistentUuid": "f0264919-4843-410e-9795-fc9e4fa0ca28"
-                            },
-                            {
-                              "name": "Mesa",
-                              "type": "number",
-                              "value": 1,
-                              "persistentUuid": "82807f60-eba2-4440-893b-b77e8b3b02ba"
                             }
                           ],
                           "persistentUuid": "76a14ded-2b9c-4f18-9bb1-a5754d233d28"
@@ -77028,22 +77488,38 @@
                   "value": "Nivel_Amarillo_Tiles.png"
                 },
                 {
-                  "name": "Mesas",
-                  "type": "array",
+                  "name": "Sitios",
+                  "type": "structure",
                   "folded": true,
                   "children": [
                     {
-                      "type": "number",
-                      "value": 13,
-                      "persistentUuid": "294f009f-caed-4a8b-93f6-1c6e1e4613b1"
+                      "name": "Mesa",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 13,
+                          "persistentUuid": "10d0d187-784e-476c-8ea2-65330682cd21"
+                        }
+                      ],
+                      "persistentUuid": "632a24dc-fdd6-4827-8fa3-e90178360f04"
                     },
                     {
-                      "type": "number",
-                      "value": 14,
-                      "persistentUuid": "9108bb53-c96d-4265-af6d-b409c374de2d"
+                      "name": "Estanteria",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 14,
+                          "persistentUuid": "6cecd902-b2ef-48f1-b2cf-6f00135196d7"
+                        }
+                      ],
+                      "persistentUuid": "5587e302-4579-40d0-85bc-c45995b6c0c0"
                     }
                   ],
-                  "persistentUuid": "fae382ac-214f-4d73-9863-774d4e3ef468"
+                  "persistentUuid": "565c3022-16fb-4247-86a5-d432e237161e"
                 }
               ]
             },
@@ -77307,22 +77783,38 @@
                   "value": "Nivel_Hormigon_Tiles.png"
                 },
                 {
-                  "name": "Mesas",
-                  "type": "array",
+                  "name": "Sitios",
+                  "type": "structure",
                   "folded": true,
                   "children": [
                     {
-                      "type": "number",
-                      "value": 13,
-                      "persistentUuid": "304e7d09-5a9f-4aed-9551-684b2c1bd768"
+                      "name": "Mesa",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 13,
+                          "persistentUuid": "b719e61e-47c6-4918-9ecb-df95d755e8a8"
+                        }
+                      ],
+                      "persistentUuid": "c5085a2a-464f-49b8-889a-d544e2cc1c58"
                     },
                     {
-                      "type": "number",
-                      "value": 14,
-                      "persistentUuid": "6ef5c27b-f50c-4f7b-83ba-c9933ae911b1"
+                      "name": "Estanteria",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 14,
+                          "persistentUuid": "ba7454b5-07c9-47e8-ac13-5ad39d901821"
+                        }
+                      ],
+                      "persistentUuid": "2d10fdf7-90ee-41d5-a02c-fc24a844ba8e"
                     }
                   ],
-                  "persistentUuid": "ac9448cc-e02f-4434-8cca-fd19f18e480e"
+                  "persistentUuid": "f74de49d-3d2c-4179-af58-e4d6936a203f"
                 }
               ]
             },
@@ -77536,22 +78028,38 @@
                   "value": "Nivel_Santuario_Tiles.png"
                 },
                 {
-                  "name": "Mesas",
-                  "type": "array",
+                  "name": "Sitios",
+                  "type": "structure",
                   "folded": true,
                   "children": [
                     {
-                      "type": "number",
-                      "value": 13,
-                      "persistentUuid": "eb2ee76f-d454-4dcb-8f97-1c8ca78b79c1"
+                      "name": "Mesa",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 13,
+                          "persistentUuid": "85fd19f4-9d04-49d2-a0ca-b48e57037857"
+                        }
+                      ],
+                      "persistentUuid": "4522bafb-878e-4c8f-9387-73b6288cbc3c"
                     },
                     {
-                      "type": "number",
-                      "value": 14,
-                      "persistentUuid": "50a59c12-aa5e-40e0-8bb0-a76875f79a91"
+                      "name": "Estanteria",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 14,
+                          "persistentUuid": "bd81ef86-3f91-4e7b-a8a6-c0e49361302f"
+                        }
+                      ],
+                      "persistentUuid": "ae97fd58-8b3c-4ef3-8e1f-5df5f783a0cc"
                     }
                   ],
-                  "persistentUuid": "8fc63d54-afb2-468f-afa8-3f0f429daa00"
+                  "persistentUuid": "7d3d38f0-47dd-4114-b9ef-d05c8e83c691"
                 }
               ]
             }
@@ -84375,6 +84883,702 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "Enfermeria",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Camillas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "4a9212aa-c092-48f3-bef0-a75e4d4a803f"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "c52267a4-76ce-4151-843f-b09542e3594c"
+                    },
+                    {
+                      "name": "Plano",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "..BB..BB......B",
+                          "persistentUuid": "5673515a-b1c6-45dc-98b9-f2e29121e9b5"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "2c0983be-ad80-4200-a37b-c2a4fbb34c97"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "5f5d8e17-4d8e-4979-88b7-5ff61d021f0d"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....MM..MM..M..",
+                          "persistentUuid": "a51ad576-f289-4c52-b680-05c42f3829d1"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "e32bd187-3e5e-4aec-9307-86ed65d2154e"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "56694308-ba6f-47e7-84f7-979ce51e4d5d"
+                        },
+                        {
+                          "type": "string",
+                          "value": "..BB..BB......B",
+                          "persistentUuid": "78fc0378-c18f-48d5-87b8-b45770f176f8"
+                        }
+                      ],
+                      "persistentUuid": "531f4025-af9a-4850-aeb5-05f994f64d02"
+                    }
+                  ],
+                  "persistentUuid": "d0799249-c9ce-412f-9fa1-99d61d5d071a"
+                },
+                {
+                  "name": "Consulta",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "8c5bf23d-a392-4201-a85b-27179ff6f586"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "a5799e17-22b2-474f-8454-bfc6c40eca28"
+                    },
+                    {
+                      "name": "Plano",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "...BBB.......B.",
+                          "persistentUuid": "58bb6bb3-f9bd-4bf4-8c6b-200ef02cbf26"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "ebc028d1-3e49-4813-95d8-305a04ef20cd"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".M...M..M......",
+                          "persistentUuid": "22729fdc-bfde-4a0b-8fba-fa3f8822cf62"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".M...M..M....M.",
+                          "persistentUuid": "a17c48f9-542b-4cc8-b316-82239551ed70"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".M...M..M......",
+                          "persistentUuid": "a5bd363d-59dc-42fc-ab42-4f97f455136c"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "2b4ea0eb-65c9-4889-b794-1b05a388954b"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...BBB.......B.",
+                          "persistentUuid": "e3b4d7d5-5914-4d7a-8123-e0b5d1dad3c8"
+                        }
+                      ],
+                      "persistentUuid": "a4084a14-cec9-4852-a94c-b92d1ca26152"
+                    }
+                  ],
+                  "persistentUuid": "9861e324-3b11-44ee-806f-a48cfd65df32"
+                }
+              ],
+              "persistentUuid": "010e7427-b550-48ea-bcdf-7b37d040c1e3"
+            },
+            {
+              "name": "Taller",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bancos",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "85f458a9-1206-43c1-97d5-dd4924b0acd8"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "969d74d3-437c-41d4-8d35-3caf882d23bb"
+                    },
+                    {
+                      "name": "Plano",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "..BBB..BB......BB..BB..",
+                          "persistentUuid": "680f7945-2912-45e9-bf84-4afca1946fc5"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".......................",
+                          "persistentUuid": "9103609d-eca3-48ab-9e1c-b5d4181a0fde"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".......................",
+                          "persistentUuid": "31c61e5b-a2cb-465a-8e8d-1578a4d41281"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....MMM..M...MMM....M..",
+                          "persistentUuid": "d1003eb9-223b-4fa1-a0c9-316542ee8ddd"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".......................",
+                          "persistentUuid": "64d39303-7576-4dd5-8a7f-4bbf863439ea"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".......................",
+                          "persistentUuid": "4ed4c43f-8e4e-49b0-9ec3-177f9488932b"
+                        },
+                        {
+                          "type": "string",
+                          "value": "..BBB..BB....BB....BB..",
+                          "persistentUuid": "a7ffa983-e5bd-4b12-bc6e-6d38b61c629e"
+                        }
+                      ],
+                      "persistentUuid": "a4066de6-532e-4fa2-84a5-4b200cebb1ed"
+                    }
+                  ],
+                  "persistentUuid": "b28bdc39-49a5-4112-9863-ac271a5427a2"
+                },
+                {
+                  "name": "Montaje",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "ec22f18b-d747-4e99-90e8-385a7d561451"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "05fb5e91-2298-4b89-8bd8-0b5bb508d1b7"
+                    },
+                    {
+                      "name": "Plano",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": ".BB..BB......B...BB....",
+                          "persistentUuid": "a99de4bb-db27-4986-95ec-10f835565731"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".......................",
+                          "persistentUuid": "e99f83f4-bde3-4431-965c-243f489b2a97"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".M....M..M....M..M..M..",
+                          "persistentUuid": "e00fad5a-a2f6-4340-a7cd-1fadf2cf56fc"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".M....M..M....M..M..M..",
+                          "persistentUuid": "cc8cb75d-4ef4-49d3-bad5-74f4df42b519"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".M....M..M....M..M..M..",
+                          "persistentUuid": "314a4d4c-b266-4a11-8d14-a7ebaf1a22ac"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".......................",
+                          "persistentUuid": "cbe45c8d-f791-4948-8309-51721dded5b8"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".BB..BB......B...BB....",
+                          "persistentUuid": "8af92713-2141-42a4-a277-8647c3f6eae4"
+                        }
+                      ],
+                      "persistentUuid": "484a7ca8-b98c-4524-8588-76f2d11740fd"
+                    }
+                  ],
+                  "persistentUuid": "97ba1bd4-a8be-4add-83db-375f38f91861"
+                }
+              ],
+              "persistentUuid": "68e97560-88ff-4225-92b7-d93c718e366a"
+            },
+            {
+              "name": "Oficinas",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Escritorios",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "4b8a8375-6f76-4c48-a854-7a44c3fae9e3"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "4ab5f8ea-abfd-4e7e-a0ce-9c3e2baae0a6"
+                    },
+                    {
+                      "name": "Plano",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "...BB...BB...B.",
+                          "persistentUuid": "ded2162e-4c3e-4542-bf82-8419ea9e3c95"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "30828111-8dfb-457a-bb87-85fba20b4e0d"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "f2b2ab31-5d2b-4407-b8a7-dcaae1a34ac5"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....MM..MM..M..",
+                          "persistentUuid": "1454d109-0e65-49db-96ee-5c831ea2dc81"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....M...M...M..",
+                          "persistentUuid": "f36e3d01-8e9e-48c9-87fb-c9ae03f983c3"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "08e3ed45-c927-423f-9144-ca35775a417a"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".MM..........M.",
+                          "persistentUuid": "a2d534b9-11f2-4582-b6c8-f89aed924ce0"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".M.....C.....M.",
+                          "persistentUuid": "882eddab-6244-4bef-ae3f-28fa8ac92296"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "f266217f-85c9-4479-adcf-9825135b9fc4"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "3fcf51c2-4296-4a15-b214-f8f04866ce14"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....MM..MM.....",
+                          "persistentUuid": "b02b4cfd-4037-4385-bc78-5c5f17e59f80"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....M....M.....",
+                          "persistentUuid": "ffe16f43-9bcc-4889-acf0-563b2877c552"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "c29e9e59-4cd4-4001-99a2-cbfe166619d0"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "a25ecd8c-379a-4fce-8a10-9747b8cdf4ba"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....B...BB..B..",
+                          "persistentUuid": "967c4cc8-8856-43cf-9081-60160f6966d0"
+                        }
+                      ],
+                      "persistentUuid": "f4ab3178-d866-40a1-a7c4-9a248bc6d638"
+                    }
+                  ],
+                  "persistentUuid": "10bb1296-5f4e-4d67-867a-6136bfe65c33"
+                },
+                {
+                  "name": "Archivo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "14d23f22-5cb5-4b89-94f3-5cfbe777032f"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "0b84ec5a-923c-4756-bf5b-b8fd56ba6b81"
+                    },
+                    {
+                      "name": "Plano",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": ".BB......BB....",
+                          "persistentUuid": "ad7b752d-b2da-48bf-b560-23e34cbf192c"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "5897ff71-9dca-4f99-a131-0ccfebfbeb7a"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "54537d61-6bdd-4765-9eea-aca15ca1398e"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....BBB.BBB....",
+                          "persistentUuid": "783d8af8-8e1b-4a8d-b7fa-e9cffdabd811"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "28a21a4c-c400-4fff-9d6a-a22fda8e2ca3"
+                        },
+                        {
+                          "type": "string",
+                          "value": "MM..........MM.",
+                          "persistentUuid": "5f1b2910-a797-402d-9f36-97781e2c4f8a"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "66fcc82c-0e1b-4145-b5d4-dc214c3c70a6"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".......C.......",
+                          "persistentUuid": "b8849fa2-9964-4522-80c0-e6034b61dfd1"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "50a51652-fd12-4897-8b14-7b54442ee56e"
+                        },
+                        {
+                          "type": "string",
+                          "value": "..MM.......MM..",
+                          "persistentUuid": "aa4bd488-642e-4cb0-90d1-45c08236a40e"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "d8bf01e8-c57d-48e8-9820-dd8a6b16de95"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....BBB.BBB....",
+                          "persistentUuid": "e192ec29-1dc4-4750-9413-d2211cca66b0"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "a04a013e-14d5-4437-8398-f5424f487aa3"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "d25729ae-daf6-4216-9bf4-541af5a7ff9c"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".........B..B..",
+                          "persistentUuid": "796c05c5-edb0-4c00-a6f7-16fb3f365f09"
+                        }
+                      ],
+                      "persistentUuid": "66b43732-f557-4aca-8812-f90c35f759d3"
+                    }
+                  ],
+                  "persistentUuid": "7773dc2d-66ca-44ed-b035-b462c524d650"
+                }
+              ],
+              "persistentUuid": "1346b182-4f77-4891-ba2d-11388ae7cbd3"
+            },
+            {
+              "name": "Armeria",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bancos",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "167eeca8-70d1-4391-94f0-0e0039a81edd"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "9cdcc390-34ea-4a7c-a21e-e597327d1566"
+                    },
+                    {
+                      "name": "Plano",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "..BB..BB....BB.",
+                          "persistentUuid": "bc0f5e37-26f0-44a1-a66e-e25b5ffa0903"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "4aa743a4-dcc6-4690-8245-740124d5a881"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "6bca542f-32c1-48a9-be2a-aa109610d9de"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....BB...BB....",
+                          "persistentUuid": "169b8f79-696e-4e56-a9cc-b42bafa24a03"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "d7e26af8-161b-4d89-a899-4307636ad56a"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....MMM.MMM....",
+                          "persistentUuid": "67d16b7a-ea49-4e7e-b70f-b342120bbb0d"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "0e373b9f-98f3-4035-a8da-12d6c5e9f814"
+                        },
+                        {
+                          "type": "string",
+                          "value": "..M....C....M..",
+                          "persistentUuid": "ee109643-f7b1-4909-99da-fec5489bc1a8"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "efa309cd-8d93-4e7c-9d5b-1570efe0a5a6"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....MMM.MMM....",
+                          "persistentUuid": "463fa1b9-e31e-468c-bcdc-1cfcddf4f740"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "8fbe5989-8352-455d-ba3e-56c3d47d6f6b"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....BB...BB....",
+                          "persistentUuid": "6290d900-af63-46d2-b8e2-2628917cbb0c"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "fe7f4afa-7855-44c5-9fc1-0838ec3944b5"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "ef3ffcba-9516-451d-8ea2-d83667b89ef3"
+                        },
+                        {
+                          "type": "string",
+                          "value": "....BBB.....BB.",
+                          "persistentUuid": "16a4c52d-2ea7-4f2e-8a03-165736176370"
+                        }
+                      ],
+                      "persistentUuid": "cf0947ae-1fff-4ab6-9baa-cb1b6ae2ca5a"
+                    }
+                  ],
+                  "persistentUuid": "6e45eed2-45dd-4cb1-941c-18c802a8a46f"
+                },
+                {
+                  "name": "Taquillas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "bdea1bb8-2eba-48e1-9899-9a88edd34416"
+                    },
+                    {
+                      "name": "Luz",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "976f6187-fb3b-41d4-8d68-1f1379c0276e"
+                    },
+                    {
+                      "name": "Plano",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "...B...B.....B.",
+                          "persistentUuid": "a20fdc74-ce0c-4afd-982b-7b2d364e8026"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "396a88f0-3f37-4ed8-8f1b-6b0bbe7871ab"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".....M...M...M.",
+                          "persistentUuid": "484f47db-6aed-4a91-9464-4ef9c0b05aa9"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".....M...M...M.",
+                          "persistentUuid": "d86d2e8c-15b2-42c3-96ff-66675bb7c93a"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".....M...M...M.",
+                          "persistentUuid": "c161e156-df7e-4dc2-96a8-87de9b7b913a"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "455f6e4e-812d-4a47-93b3-205cde3ff212"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "f3d8fc7a-1a38-4887-8817-459ae9dd66d6"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...BB..C..BB...",
+                          "persistentUuid": "eb21afef-28a0-4564-83af-1f62b1356d94"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "2905d0df-f8fc-4eee-86a4-5fbeeb5e422f"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "e3031362-904d-4005-a0f8-da55d8125e36"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".....M...M...M.",
+                          "persistentUuid": "62c8f9e0-a1b8-4e5e-bd8e-1958fb28df3b"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".....M...M...M.",
+                          "persistentUuid": "67579cba-0b59-4362-8e48-079f1a7c7f19"
+                        },
+                        {
+                          "type": "string",
+                          "value": ".....M...M...M.",
+                          "persistentUuid": "bfa6e86b-cae8-4a46-9b25-c97269bad9ff"
+                        },
+                        {
+                          "type": "string",
+                          "value": "...............",
+                          "persistentUuid": "a4ee4c24-872e-41d3-9aeb-99d5499f1b84"
+                        },
+                        {
+                          "type": "string",
+                          "value": "......B.B...B..",
+                          "persistentUuid": "52856d30-a4e4-4b34-8567-024e3ab3df44"
+                        }
+                      ],
+                      "persistentUuid": "fc371e0f-22b9-4820-a1c5-0d3de98973f4"
+                    }
+                  ],
+                  "persistentUuid": "3482b91a-6bbb-4c9c-a4f5-c25e33a9399c"
+                }
+              ],
+              "persistentUuid": "357f892d-ba60-4627-94e2-c0ba5e91e8b4"
             }
           ]
         },
@@ -84414,12 +85618,6 @@
                       "type": "number",
                       "value": 6,
                       "persistentUuid": "7af79d15-5643-440b-aca5-461218c537aa"
-                    },
-                    {
-                      "name": "Mesa",
-                      "type": "number",
-                      "value": 0.8,
-                      "persistentUuid": "92eb4aba-4293-43eb-8331-147f490e1eb2"
                     },
                     {
                       "name": "Min",
@@ -84470,12 +85668,6 @@
                       "persistentUuid": "4258338a-5154-43cc-a1a7-7d711efde14b"
                     },
                     {
-                      "name": "Mesa",
-                      "type": "number",
-                      "value": 0.8,
-                      "persistentUuid": "7502414a-be2d-4430-b46e-1754ff42f49c"
-                    },
-                    {
                       "name": "Min",
                       "type": "number",
                       "value": 4,
@@ -84524,12 +85716,6 @@
                       "persistentUuid": "d96871a7-2c8f-428f-8f00-4ae051a8d274"
                     },
                     {
-                      "name": "Mesa",
-                      "type": "number",
-                      "value": 0.8,
-                      "persistentUuid": "bde92667-fd65-45b3-bba7-6cae2ae45f48"
-                    },
-                    {
                       "name": "Min",
                       "type": "number",
                       "value": 6,
@@ -84576,12 +85762,6 @@
                       "type": "number",
                       "value": 6,
                       "persistentUuid": "b08e21d6-7013-4d32-a414-04bd34c777d4"
-                    },
-                    {
-                      "name": "Mesa",
-                      "type": "number",
-                      "value": 0.8,
-                      "persistentUuid": "7101dcf5-c51b-4c71-af32-865171abff39"
                     },
                     {
                       "name": "Min",
@@ -93941,6 +95121,12 @@
               "name": "Interior",
               "type": "string",
               "value": "Edificio"
+            },
+            {
+              "name": "Sala",
+              "type": "string",
+              "value": "Enfermeria",
+              "persistentUuid": "bf8a30e8-0ba5-4558-adfc-7865b2ff720c"
             }
           ]
         },
@@ -93979,6 +95165,12 @@
               "name": "Interior",
               "type": "string",
               "value": "Edificio"
+            },
+            {
+              "name": "Sala",
+              "type": "string",
+              "value": "Oficinas",
+              "persistentUuid": "0bb47137-a151-4c4e-a55e-e9360826a367"
             }
           ]
         },
@@ -100034,6 +101226,12 @@
               "name": "Interior",
               "type": "string",
               "value": "Edificio"
+            },
+            {
+              "name": "Sala",
+              "type": "string",
+              "value": "Armeria",
+              "persistentUuid": "971dda3e-f284-4db8-a670-b705fc8f36c1"
             }
           ]
         },
@@ -100072,6 +101270,12 @@
               "name": "Interior",
               "type": "string",
               "value": "Edificio"
+            },
+            {
+              "name": "Sala",
+              "type": "string",
+              "value": "Taller",
+              "persistentUuid": "0200cddc-c1bc-40c7-b8d6-75228cf0528f"
             }
           ]
         },
@@ -110724,7 +111928,7 @@
                 "//   Tipo nuevo = una linea evento(\"Tipo\", {...}) donde pase + Config.Misiones.Tipos.<Tipo> [filtros] + Textos.Misiones.<Tipo> (\"Hacer {x}\"). Nombre cambia el {x}; Texto, la frase entera.",
                 "// Eventos: lo que pasa en un mapa mientras la mision esta activa. { Mapa (sin el = cualquiera), Objetivo (indice: solo mientras ese objetivo este pendiente y le toque; sin el, hasta completar la mision), Accion, Donde, Marca 1/0 (se senala en pantalla), Texto, ... }",
                 "//   Accion: Npc {Npc, Texto} · Encuentro {Encuentro o Jefe, Alerta 1/0} · Item {ItemId, Cantidad} · Mensaje {Texto} · Descubrir {Mapas} · Cinematica {Cinematica}. Accion nueva = una funcion mas en ACCIONES.",
-                "//   Donde {X, Y} | {Zona: IDZona, Mesa} | {Botin: zona de botin, Mesa} | sin el = un PuntoPatrulla al azar a mas de Config.Misiones.Lejos px. Cada evento sale una vez por expedicion (Expedicion.Mapas.<Mapa>.Eventos.<Id>_<n> {X, Y}) y sigue ahi al volver al mapa.",
+                "//   Donde {X, Y} | {Zona: IDZona} | {Botin: zona de botin} (un objeto sale donde le toca: Items.<Id>.Sitio) | sin el = un PuntoPatrulla al azar a mas de Config.Misiones.Lejos px. Cada evento sale una vez por expedicion (Expedicion.Mapas.<Mapa>.Eventos.<Id>_<n> {X, Y}) y sigue ahi al volver al mapa.",
                 "// Las ofrece un vendedor: DatosGame.Vendedores.<Id>.Misiones [ids]. Estado: Perfil.Misiones { Activas{Id:{Progreso{indice:n}}}, Hechas{Id:1} }.",
                 "// El progreso de la expedicion vive en Expedicion.Misiones{Id:{indice:n}} y se consolida SOLO al extraer (consolidar); morir o abandonar lo descarta.",
                 "(function (runtimeScene) {",
@@ -110814,8 +112018,8 @@
                 "      const cerca = function (x, y) { return game.lsBucle ? game.lsBucle.cerca(scene, x, y, px, py) : [x, y]; };",
                 "      if (w.X !== undefined) return cerca(w.X, w.Y);",
                 "      if (w.Zona !== undefined || w.Botin) {",
-                "        const z = azar(scene.getObjects(\"ZonaTrigger\").filter(function (o) { const v = o.getVariables(); return w.Botin ? v.get(\"Botin\").getAsString() === w.Botin : v.get(\"IDZona\").getAsNumber() === w.Zona; })), s = z ? game.lsNivel.sitios(scene, z) : { mesas: [], suelo: [] };",
-                "        return (w.Mesa === 1 && azar(s.mesas)) || azar(s.suelo);",
+                "        const z = azar(scene.getObjects(\"ZonaTrigger\").filter(function (o) { const v = o.getVariables(); return w.Botin ? v.get(\"Botin\").getAsString() === w.Botin : v.get(\"IDZona\").getAsNumber() === w.Zona; })), s = z ? game.lsNivel.sitios(scene, z) : { Libre: [] };",
+                "        return (e.ItemId && game.lsNivel.lugar(s, e.ItemId)) || azar(s.Libre); // un objeto, donde le toca (lsNivel.lugar)",
                 "      }",
                 "      return azar(scene.getObjects(\"PuntoPatrulla\").map(function (o) { return cerca(o.getCenterXInScene(), o.getCenterYInScene()); }).filter(function (q) { return Math.hypot(q[0] - px, q[1] - py) >= game.lsDatos.leer(\"Config.Misiones\").Lejos; }));",
                 "    },",
@@ -118037,10 +119241,12 @@
                 "//   sombra(scene, x, y, w, h)  una tira que tapa la luz (objeto SombraMuro, invisible). La usan tambien las puertas",
                 "//   zona(scene, x, y)       Id de la zona de botin de ese punto, o \"\"",
                 "//   tabla(scene, obj, tipo, normal)  tabla de botin de esa caja segun la zona en la que esta",
-                "//   sitios(scene, z)        {mesas, suelo}: puntos [x, y] libres de una zona (sin z, todo el mapa). Mesas = Temas.<T>.Mesas [tiles]; el punto queda en el borde que da a un hueco, para alcanzarlo sin subirse",
+                "//   sitios(scene, z)        {<Mueble>: [...], Suelo, Libre}: puntos [x, y] de una zona (sin z, todo el mapa). Muebles = Temas.<T>.Sitios {<Nombre>: [tiles]} (Mesa, Estanteria...); el punto queda en el borde que da a un hueco, para alcanzarlo sin subirse.",
+                "//     Suelo = junto a un muro o mueble y lejos de puertas, portales, salidas y cajas; Libre = cualquier hueco (enemigos y NPC)",
+                "//   lugar(s, itemId)        saca de sitios() un punto donde puede estar ese objeto, o null. Donde puede estar: Items.<Id>.Sitio [\"Mesa\", \"Estanteria\", \"Suelo\"] o, sin el, Config.Sitios.<Tipo> (fase 149, ADR-087)",
                 "//   luz(scene, x, y, {Radio, Color})  luz suelta en la capa Lighting; quien la crea la mueve y la borra",
                 "//   dejar(scene, e, [x, y]) pone un objeto (lsInv.nueva) centrado en ese punto",
-                "//   Botin suelto (fase 144, ADR-082): ZonasBotin.<Id>.Suelto y Mapas.<Id>.Suelto {Tabla, Min, Max, Mesa 0-1 (cuantas veces va a una mesa si hay)}: cosas sueltas, distintas cada expedicion. esparcir() las reparte la primera vez que entras al mapa; luego son objetos del suelo normales",
+                "//   Botin suelto (fase 144, ADR-082): ZonasBotin.<Id>.Suelto y Mapas.<Id>.Suelto {Tabla, Min, Max}: cosas sueltas, distintas cada expedicion. esparcir() las reparte la primera vez que entras al mapa; luego son objetos del suelo normales",
                 "//   paso(scene)             una vez por fotograma: pone la luz al empezar, mueve las del jugador y dice el nombre de la zona en la que entra",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), DG = game.getVariables().get(\"DatosGame\");",
@@ -118113,26 +119319,40 @@
                 "        return id && Z.hasChild(id) && Z.getChild(id).getChild(\"Tablas\").hasChild(tipo) ? Z.getChild(id).getChild(\"Tablas\").getChild(tipo).getAsString() : normal;",
                 "      },",
                 "      sitios: function (scene, z) {",
-                "        const S = scene.lsNivelEstado, A = S && S.tiles, r = { mesas: [], suelo: [] }; if (!A) return r;",
-                "        const C = A[0].length, F = A.length, bucle = game.getVariables().get(\"Mapa\").getChild(\"Bucle\").getAsNumber() === 1, M = S.tema.Mesas || [];",
+                "        const S = scene.lsNivelEstado, A = S && S.tiles, r = { Suelo: [], Libre: [] }; if (!A) return r;",
+                "        const C = A[0].length, F = A.length, bucle = game.getVariables().get(\"Mapa\").getChild(\"Bucle\").getAsNumber() === 1, M = S.tema.Sitios || {}, K = Object.keys(M); K.forEach(function (k) { r[k] = []; });",
+                "        const estorba = [\"Puerta\", \"Portal\", \"PuntoExtraccion\", \"Contenedor\", \"PuntoAparicion\"].reduce(function (l, n) { return l.concat(scene.getObjects(n).map(function (o) { return [o.getCenterXInScene(), o.getCenterYInScene()]; })); }, []), LADOS = [[0, 1], [-1, 0], [1, 0], [0, -1]];",
                 "        const t = function (c, f) { if (bucle) { c = ((c % C) + C) % C; f = ((f % F) + F) % F; } return A[f] && A[f][c] !== undefined ? limpio(A[f][c]) : -2; }; // -2 = fuera del mapa",
                 "        const c0 = z ? Math.round((z.getX() - S.x) / T) : 0, f0 = z ? Math.round((z.getY() - S.y) / T) : 0, c1 = c0 + (z ? Math.round(z.getWidth() / T) : C), f1 = f0 + (z ? Math.round(z.getHeight() / T) : F);",
                 "        for (let f = f0; f < f1; f++) for (let c = c0; c < c1; c++) {",
                 "          const q = t(c, f), x = S.x + (c + 0.5) * T, y = S.y + (f + 0.5) * T;",
-                "          if (q === -1) r.suelo.push([x, y]);",
-                "          else if (M.indexOf(q) >= 0) { const l = [[0, 1], [-1, 0], [1, 0], [0, -1]].find(function (d) { return t(c + d[0], f + d[1]) === -1; }); if (l) r.mesas.push([x + l[0] * 9, y + l[1] * 9]); }",
+                "          if (q === -1) {",
+                "            r.Libre.push([x, y]);",
+                "            if (LADOS.some(function (d) { return t(c + d[0], f + d[1]) >= 0; }) && !estorba.some(function (e) { return Math.hypot(e[0] - x, e[1] - y) < 56; })) r.Suelo.push([x, y]);",
+                "            continue;",
+                "          }",
+                "          const k = K.find(function (n) { return M[n].indexOf(q) >= 0; }), l = k && LADOS.find(function (d) { return t(c + d[0], f + d[1]) === -1; });",
+                "          if (l) r[k].push([x + l[0] * 9, y + l[1] * 9]);",
                 "        }",
                 "        return r;",
+                "      },",
+                "      lugar: function (s, itemId) {",
+                "        const d = game.lsInv.def(itemId) || {}, l = (d.Sitio || game.lsDatos.leer(\"Config.Sitios\")[d.Tipo] || [\"Suelo\"]).filter(function (k) { return s[k] && s[k].length; }), q = s[l[Math.floor(Math.random() * l.length)]];",
+                "        return q ? q.splice(Math.floor(Math.random() * q.length), 1)[0] : null;",
                 "      },",
                 "      dejar: function (scene, e, s) {",
                 "        const o = e && game.lsInv.soltar(scene, { ItemId: e.ItemId, Cantidad: e.Cantidad, Cargador: e.Estado && e.Estado.Cargador, Durabilidad: e.Estado && e.Estado.Durabilidad }, 0, 0); if (!o) return null;",
                 "        o.setPosition(s[0] - o.getWidth() / 2, s[1] - o.getHeight() / 2); return o;",
                 "      },",
                 "      esparcir: function (scene) {",
-                "        const Z = game.lsDatos.leer(\"ZonasBotin\"), yo = this, saca = function (l) { return l.splice(Math.floor(Math.random() * l.length), 1)[0]; };",
+                "        const Z = game.lsDatos.leer(\"ZonasBotin\"), yo = this;",
                 "        const reparte = function (d, z) {",
                 "          if (!d) return; const s = yo.sitios(scene, z), n = d.Min + Math.floor(Math.random() * (d.Max - d.Min + 1));",
-                "          for (let i = 0; i < n; i++) game.lsInv.tirar(d.Tabla).forEach(function (e) { const p = saca(s.mesas.length && Math.random() < d.Mesa ? s.mesas : s.suelo); if (p) yo.dejar(scene, e, p); });",
+                "          for (let i = 0; i < n; i++) for (let j = 0; j < 5; j++) { // si aqui no hay un sitio para lo que ha salido, se vuelve a tirar",
+                "            const es = game.lsInv.tirar(d.Tabla); let puesto = !es.length;",
+                "            es.forEach(function (e) { const p = yo.lugar(s, e.ItemId); if (p) { yo.dejar(scene, e, p); puesto = true; } });",
+                "            if (puesto) break;",
+                "          }",
                 "        };",
                 "        scene.getObjects(\"ZonaTrigger\").forEach(function (z) { const id = z.getVariables().get(\"Botin\").getAsString(); if (id && Z[id]) reparte(Z[id].Suelto, z); });",
                 "        reparte((game.lsDatos.leer(\"Mapas\")[game.getVariables().get(\"Expedicion\").getChild(\"MapaActual\").getAsString()] || {}).Suelto, null);",

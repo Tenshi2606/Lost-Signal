@@ -2,7 +2,7 @@
 Uso:  python3 nuevo_tema.py proyecto.json salida.json Nombre '{"Suelo":[r,g,b],"Muro":[r,g,b],"Zona1":[r,g,b],"Zona2":[r,g,b],"Papel":1}'
 Imagen: assets/mundo/Nivel_<Nombre>_Tiles.png = 8 x 4 tiles de 32 px, el mismo orden en todos los temas. Para el arte definitivo se pinta encima con el mismo tamano. No pisa una imagen que ya exista.
   0-3 suelo normal | 4-5 suelo de zona 1 | 6-7 suelo de zona 2
-  8 muro visto desde arriba | 9 cara del muro (el que tiene suelo debajo) | 10-11 cara con detalle | 12 columna | 13 murete | 14 bloque | 15 maceta con tronco (colision)
+  8 muro visto desde arriba | 9 cara del muro (el que tiene suelo debajo) | 10-11 cara con detalle | 12 columna | 13 mesa | 14 estanteria | 15 maceta con tronco (colision). Las mesas y estanterias son donde sale el botin (Temas.<T>.Sitios)
   16 lampara | 17 lampara vertical | 18 luz de emergencia | 19 luz de salida | 20-27 mancha, grieta, papel, cable, rejilla, flecha, charco, escombro | 28 sombra al pie de un muro | 29-31 libres (decoracion, sin colision)
 Ademas dibuja assets/mundo/altos/Columna_<Nombre>.png (lo que sobresale del tile 12) y la anade al objeto Alto (Temas.<Nombre>.Altos, Docs/30).
 Necesita Pillow."""
@@ -44,11 +44,25 @@ def cara(c, papel, rnd, i=0):  # borde de arriba, pared y zocalo; i 1-2 = con de
     d.rectangle([0, 0, T, 5], fill=a(.3)); d.line([0, 6, T, 6], fill=a(1.2)); d.line([0, 7, T, 7], fill=a(.75))
     d.rectangle([0, T - 5, T, T], fill=a(.45)); d.line([0, T - 6, T, T - 6], fill=a(.68))
     return im
-def bulto(c, i, rnd):  # 12 columna, 13 murete, 14 bloque, 15 maceta: el suelo se ve alrededor
+def mueble(c, i, rnd):  # 13 mesa (se une con la de al lado), 14 estanteria con cajas; madera tenida con el color del muro
+    im = Image.new("RGBA", (T, T), (0, 0, 0, 0)); d = ImageDraw.Draw(im); m = tuple((2 * v + w) // 3 for v, w in zip((132, 92, 56), c)); a = lambda f, q=m: (*k(q, f), 255)
+    if i == 1:
+        d.rectangle([0, 5, 31, 22], fill=a(1.05)); d.line([0, 5, 31, 5], fill=a(1.4)); d.line([0, 11, 31, 11], fill=a(.93)); d.line([0, 17, 31, 17], fill=a(.93)); d.rectangle([0, 22, 31, 25], fill=a(.6)); [d.rectangle([x, 26, x + 3, 30], fill=a(.42)) for x in (1, 27)]
+    else:
+        d.rectangle([1, 0, 30, 30], fill=a(.36)); d.rectangle([1, 0, 30, 5], fill=a(1.1)); d.line([1, 0, 30, 0], fill=a(1.4)); d.rectangle([1, 6, 2, 30], fill=a(.8)); d.rectangle([29, 6, 30, 30], fill=a(.8))
+        for y in (17, 28):  # dos baldas
+            x = 4
+            while x < 27:
+                w, h = rnd.randint(3, 7), rnd.randint(5, 9); q = rnd.choice(((150, 70, 58), (70, 104, 140), (170, 150, 90), (92, 124, 84), (150, 150, 150)))
+                if x + w <= 28: d.rectangle([x, y - h, x + w - 1, y - 1], fill=a(1, q)); d.line([x, y - h, x + w - 1, y - h], fill=a(1.3, q))
+                x += w + rnd.randint(0, 2)
+            d.rectangle([3, y, 28, y + 1], fill=a(.95))
+    q = im.getchannel("A"); im = grano(im, rnd, 4); im.putalpha(q); return im
+def bulto(c, i, rnd):  # 12 columna, 13-14 muebles, 15 maceta: el suelo se ve alrededor
+    if i in (1, 2): return mueble(c, i, rnd)
     im = Image.new("RGBA", (T, T), (0, 0, 0, 0)); d = ImageDraw.Draw(im); a = lambda f: (*k(c, f), 255)
-    l, t, r, b, h = ((5, 1, 26, 30, 11), (0, 6, 31, 28, 9), (2, 3, 29, 30, 14), (2, 8, 29, 30, 13))[i]
-    d.rectangle([l, t, r, b], fill=a((.9, .8, .62, .7)[i])); d.rectangle([l, t, r, t + h], fill=a((.36, .5, .8, .9)[i])); d.line([l, t + h + 1, r, t + h + 1], fill=a(1.1)); d.rectangle([l, b - 2, r, b], fill=a(.4))
-    if i == 2: d.rectangle([l + 4, t + 3, r - 4, t + h - 3], outline=a(.6)); d.line([l, t + h + 7, r, t + h + 7], fill=a(.48))
+    l, t, r, b, h = ((5, 1, 26, 30, 11), 0, 0, (2, 8, 29, 30, 13))[i]
+    d.rectangle([l, t, r, b], fill=a(.9 if i == 0 else .7)); d.rectangle([l, t, r, t + h], fill=a(.36 if i == 0 else .9)); d.line([l, t + h + 1, r, t + h + 1], fill=a(1.1)); d.rectangle([l, b - 2, r, b], fill=a(.4))
     if i == 3: d.rectangle([l + 3, t + 3, r - 3, t + h - 3], fill=(58, 40, 26, 255)); d.rectangle([12, 0, 19, t + h - 5], fill=(84, 58, 36, 255)); d.line([13, 0, 13, t + h - 6], fill=(112, 80, 50, 255)); d.line([18, 0, 18, t + h - 6], fill=(58, 38, 24, 255))
     m = im.getchannel("A"); im = grano(im, rnd, 4); im.putalpha(m); return im
 def columna(atlas):  # lo que sobresale de la columna: la tapa del tile 12, subida, y su cara repetida hasta casar con el
@@ -108,7 +122,7 @@ def tema(p, nombre, col, img, cambios=None):
     recurso(p, "assets/mundo/" + img)
     luz = [round(178 * v / max(col["Suelo"])) for v in col["Suelo"]]; tubo = ";".join(map(str, luz))
     # Ambiente + lampara no pasan de 255: si se pasan, el color se quema
-    d = {"Tiles": img, "Ambiente": ";".join(str(v * 3 // 7) for v in luz), "LuzJugador": {"Radio": 150, "Color": "50;54;60"}, "Cono": {"Radio": 330, "Color": "124;122;112"}, "SinSombra": [13, 14, 15], "Altos": altos(p, nombre),
+    d = {"Tiles": img, "Ambiente": ";".join(str(v * 3 // 7) for v in luz), "LuzJugador": {"Radio": 150, "Color": "50;54;60"}, "Cono": {"Radio": 330, "Color": "124;122;112"}, "SinSombra": [13, 14, 15], "Sitios": {"Mesa": [13], "Estanteria": [14]}, "Altos": altos(p, nombre),
          "Luces": [{"Tile": 16, "Radio": 240, "Color": tubo}, {"Tile": 17, "Radio": 240, "Color": tubo}, {"Tile": 18, "Radio": 130, "Color": "170;40;30"}, {"Tile": 19, "Radio": 130, "Color": "40;170;90"}]}
     dg = gvar(p, "DatosGame")
     if not child(dg, "Temas"): setchild(dg, "Temas", {})

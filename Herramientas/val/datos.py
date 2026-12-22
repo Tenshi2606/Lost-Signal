@@ -287,7 +287,13 @@ for k, z in ZB.items():
 for _w, _s in [(f"ZonasBotin.{k}", z.get("Suelto")) for k, z in ZB.items()] + [(f"Mapas.{k}", m.get("Suelto")) for k, m in D["Mapas"].items()]:  # botin suelto (fase 144)
     if not _s: continue
     tabla(_w + ".Suelto", _s.get("Tabla"))
-    if not 0 <= _s.get("Min", -1) <= _s.get("Max", -1) or not 0 <= _s.get("Mesa", -1) <= 1: err(f"{_w}.Suelto: Min <= Max y Mesa entre 0 y 1")
+    if not 0 <= _s.get("Min", -1) <= _s.get("Max", -1): err(f"{_w}.Suelto: Min <= Max")
+_MU = {k for t in TEM.values() for k in t.get("Sitios", {})} | {"Suelo"}  # sitios donde puede salir un objeto (fase 149)
+for k, t in TEM.items():
+    if set(t.get("Sitios", {})) != _MU - {"Suelo"} or not all(t["Sitios"].values()): err(f"Temas.{k}: Sitios tiene que tener los mismos muebles que los demas temas, con algun tile")
+for _w, _s in [(f"Config.Sitios.{k}", v) for k, v in D["Config"]["Sitios"].items()] + [(f"Items.{k}.Sitio", d["Sitio"]) for k, d in D["Items"].items() if "Sitio" in d]:
+    if not _s or set(_s) - _MU: err(f"{_w}: usa {sorted(_MU)}")
+for t in sorted({d["Tipo"] for d in D["Items"].values()} - set(D["Config"]["Sitios"])): err(f"Config.Sitios: falta el tipo '{t}'")
 for k, m in D["Mapas"].items():
     if not m.get("Tema"): continue
     if m["Tema"] not in TEM: err(f"Mapas.{k}: Tema '{m['Tema']}' no esta en Temas"); continue
