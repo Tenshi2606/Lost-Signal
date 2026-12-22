@@ -415,7 +415,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   for(let i=0;i<30;i++){ pl.setX(pl.x+3); run(VX,map); run(PO,map); } assert.equal(nP().length,1,'un emisor'); assert.equal(Math.abs(nP()[0].ang),180,'sale por detras'); assert.equal(nP()[0].x,pl.x); assert(nP()[0].emite);
   mv.setNumber(0); for(let i=0;i<3;i++){ run(VX,map); run(PO,map); } assert(!nP()[0].emite,'parado no levanta polvo'); pasa(0.7); assert.equal(nP().length,0); pl.setPosition(x0,pl.y); gdjs.evtTools.sound.playSound=ps; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
-{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===20 && EL.nombres().includes('Vastago'));
+{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===21 && EL.nombres().includes('Vastago'));
   { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Enemigos_DanoRecibido
     assert(EL.danar(d,10,'Fuego') && EL.danar(d,5)); assert.deepEqual([P().Pendiente,P().Tipo],[15,'Normal'],'suma y el ultimo tipo manda');
     assert(!EL.danar(d,0) && !EL.danar(null,5),'nada que danar'); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); assert(!EL.danar(d,5),'muriendo no recibe'); d.deleteFromScene(); }
@@ -735,8 +735,8 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   assert.deepEqual([p.length,p[0].x,p[0].y,q.hidden,sc.getObjects('Arma').length],[1,123,456,true,1]); sc.game.lsArmas.crear(sc,sc.createObject('RobotGuardia')); run(AR,sc); assert.equal(sc.getObjects('Arma').length,2,'el arma de un robot no cuenta como la del jugador');
   proj.layouts.filter(l=>l.name!=='Menu_Principal').forEach(l=>assert(!l.instances.some(i=>i.name==='Player'||i.name==='Arma')&&l.instances.some(i=>i.name==='PuntoAparicion'),l.name)); }
 // Entrada desde el selector (fase 114): punto al azar en el primer mapa de una expedicion nueva; sin puntos, donde esta el Player
-{ const X0=G('Expedicion').toJSObject(), P0=G('Perfil').toJSObject(), mr=Math.random, entra=(r,puntos)=>{ G('Expedicion').getChild('Estado').setString('Terminada'); const sc=mkMapa('Mapa_Nivel1'); puntos.forEach(([x,y,a])=>{ const o=sc.createObject('PuntoAparicion'); o.setPosition(x,y); o.ang=a; }); Math.random=()=>r; frame(sc,LIB,EXP); Math.random=mr; const p=sc.getObjects('Player')[0]; return [p.x,p.y,sc.lsEntrada.angulo]; };
-  const l=[[100,200,90],[700,800,180]]; assert.deepEqual([entra(0,l),entra(0.99,l),entra(0,[])],[[100,200,90],[700,800,180],[500,400,null]]); G('Expedicion').fromJSObject(X0); G('Perfil').fromJSObject(P0); run(codeHas('[MAPA-INICIO]'),map); }
+{ const X0=G('Expedicion').toJSObject(), P0=G('Perfil').toJSObject(), entra=(r,puntos)=>{ G('Expedicion').getChild('Estado').setString('Terminada'); const sc=mkMapa('Mapa_Nivel1'), Se=G('ConfigGame').getChild('Debug').getChild('Semilla'); puntos.forEach(([x,y,a])=>{ const o=sc.createObject('PuntoAparicion'); o.setPosition(x,y); o.ang=a; }); Se.setNumber(r); frame(sc,LIB,EXP); Se.setNumber(0); assert.equal(G('Expedicion').getChild('Semilla').getAsNumber(),r,'la semilla de ConfigGame.Debug manda'); const p=sc.getObjects('Player')[0]; return [p.x,p.y,sc.lsEntrada.angulo].join(); };
+  const l=[[100,200,90],[700,800,180]], sale=[...Array(12)].map((_,n)=>entra(n+1,l)); assert.deepEqual([...new Set(sale)].sort(),['100,200,90','700,800,180'],'segun la semilla'); assert.equal(entra(3,l),sale[2],'misma semilla, misma entrada'); assert.equal(entra(5,[]),'500,400,'); G('Expedicion').fromJSObject(X0); G('Perfil').fromJSObject(P0); run(codeHas('[MAPA-INICIO]'),map); }
 // ---------- Camara y cinematicas (fase 115): seguir, limites, focos, capas; entrada al mapa andando, saltar y zonas ----------
 { const X0=G('Expedicion').toJSObject(), P0=G('Perfil').toJSObject(), I0=G('Input').toJSObject(), CC=G('DatosGame').getChild('Config').getChild('Camara'), C0=CC.toJSObject(), DC=G('DatosGame').getChild('Cinematicas'), D0=DC.toJSObject(), TV=G('Temporal').getChild('Cinematica');
   const cerca=(a,b,m)=>assert(Math.abs(a-b)<1,m+': '+a+' / '+b), pasos=(sc,n,...c)=>{ for(let i=0;i<n;i++) run(c.join(';\n'),sc); };
@@ -936,7 +936,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
 // ---------- Jefes: tirada por % al entrar al mapa, fases por vida, botin propio, no reaparece muerto ----------
 { const JEF=codeHas('// Jefes (Sis_Expedicion)'), LOOT=codeHas('// Cuerpos: cada enemigo'); const M=()=>E().Mapas.Nivel0;
   G('DatosGame').getChild('Mapas').getChild('Nivel0').getChild('Jefes').fromJSObject([{Jefe:'SkornCapataz',Chance:0.3,X:1440,Y:576}]);
-  const r0=Math.random; Math.random=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); Math.random=r0;
+  const LD=map.getGame().lsDatos, r0=LD.azar; LD.azar=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); LD.azar=r0;
   assert.deepEqual(M().Jefes,{0:'SkornCapataz'},'tirada guardada');
   const jf=map.getObjects('Skorn').find(o=>o.getVariables().get('Identificacion').getChild('Jefe').getAsString()==='SkornCapataz'); assert(jf,'jefe creado');
   const S=jf.getVariables().get('Stats'); assert.equal(S.getChild('VidaMaxima').getAsNumber(),75); assert.equal(jf.s,1.3); assert.equal(jf.color,'255;210;120'); assert(/grande/.test(map.lsAviso.texto));
@@ -946,7 +946,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   jf.getVariables().get('Estado').getChild('Muriendo').setNumber(1); run(LOOT,map); frame(map,EXP);
   const cu=map.getObjects('Cuerpo').slice(-1)[0]; assert.equal(cu.getVariables().get('TablaLoot').getAsString(),'Jefe_Capataz'); assert(/Restos de Capataz Skorn/.test(cu.getVariables().get('Nombre').getAsString()));
   assert.equal(M().Muertos.Jefe_Nivel0_0,1,'muerte del jefe registrada');
-  jf.deleteFromScene(); map.lsJefes=null; Math.random=()=>0; run(JEF,map); Math.random=r0; assert(!map.getObjects('Skorn').some(o=>o.getVariables().get('Identificacion').getChild('Jefe').getAsString()),'muerto no reaparece');
+  jf.deleteFromScene(); map.lsJefes=null; LD.azar=()=>0; run(JEF,map); LD.azar=r0; assert(!map.getObjects('Skorn').some(o=>o.getVariables().get('Identificacion').getChild('Jefe').getAsString()),'muerto no reaparece');
   cu.deleteFromScene(); G('Expedicion').getChild('Mapas').getChild('Nivel0').getChild('Cuerpos').fromJSObject(M().Cuerpos.slice(0,-1)); map.lsAviso=null; }
 // ---------- Portales: ir a el Nivel 1 y volver sin perder la expedicion ni el estado del mapa ----------
 { const pl=map.getObjects('Player')[0]; const moch0=JSON.stringify(E().Mochila); const runId=E().Id;
@@ -1988,7 +1988,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 { const NIV=codeMarked('// Niveles por tiles'), PUE=codeMarked('// Puertas (Sis_Puertas'), HUDC=codeMarked('// Paneles del HUD'), snap=['Mapa','Expedicion','Partida'].map(n=>[n,G(n).toJSObject()]), D0=()=>G('DatosGame').toJSObject();
   const P0=Obj.prototype, extra={ setRadius(r){this.radio=r}, activateBehavior(n,b){this.tapaLuz=b} }; Object.assign(P0,extra);
   const TILES=(L,n)=>JSON.parse(L.instances.find(i=>i.name===n).stringProperties.find(s=>s.name==='tilemap').value);
-  const monta=(esc,cargado)=>{ const L=proj.layouts.find(l=>l.name===esc), sc=mkMapa(esc); sc.lsExpedicion={}; sc.getGame().lsInv=L_; sc.getLayer('Lighting').setClearColor=function(...c){ this.fondo=c; };
+  const monta=(esc,cargado)=>{ const L=proj.layouts.find(l=>l.name===esc), sc=mkMapa(esc); sc.lsExpedicion={}; sc.getGame().lsInv=L_; sc.getGame().lsReparto={hacer:()=>true}; /* el reparto tiene su prueba: val/reparto.js */ sc.getLayer('Lighting').setClearColor=function(...c){ this.fondo=c; };
     ['Colisiones','Decoraciones'].forEach(n=>{ const o=sc.createObject(n), t=TILES(L,n); o.setPosition(0,0); o.getTileMap=()=>cargado.ok?{toJSObject:()=>JSON.parse(JSON.stringify(t)),getTileWidth:()=>32}:null; const F=t.layers[0].tiles; o.setTileAtGridCoordinates=(v,c,r)=>{ assert(Number.isInteger(v)&&F[r][c]!==undefined); F[r][c]=v; }; o.removeTileAtGridCoordinates=(c,r)=>{ F[r][c]=-1; }; });
     L.instances.filter(i=>['ZonaTrigger','LuzNivel'].includes(i.name)).forEach(i=>{ const o=sc.createObject(i.name); o.setPosition(i.x,i.y); o.getWidth=()=>i.width; o.getHeight=()=>i.height; (i.initialVariables||[]).forEach(v=>o.vars.root[v.name]=toJS(v)); }); return sc; };
   const L_=Lib, ok={ok:false};
@@ -2126,7 +2126,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
         if(E.Acciones[0].Accion==='Pelea'){ const q=b=>n.filter(s=>s.o.lsBando===b); assert.equal(q('Centinelas').length,3); assert.equal(q('Renegados').length,3); assert.equal(q('Renegados')[0].o.color,D0().Bandos.Renegados.Color); const c=b=>q(b)[0].o; assert(Math.hypot(c('Centinelas').x-c('Renegados').x,c('Centinelas').y-c('Renegados').y)>60,'separados'); }
         sc.getGame().lsMapa.volcar(sc); sc=ve(mapa); const antes=sc.getObjects('ItemRecolectable').length; tk(sc); assert.equal(Object.keys(sc.lsMisionE.hechos).length,E.Acciones.length,'al volver sigue'); assert.equal(sc.lsDichos.length,0,'sin repetir el aviso'); assert.equal(sc.getObjects('ItemRecolectable').length,antes,'ni el botin'); }
       // sorteo: entre Min y Max, sin repetir, una vez por expedicion
-      DE.setString(''); const sc=ve('Nivel1'), MI=sc.getGame().lsMisiones, vistos=new Set(), nn=new Set(); for(let i=0;i<200;i++){ EXs.getChild('Mapas').fromJSObject({}); const l=MI.sorteo('Nivel1',100); nn.add(l.length); l.forEach(q=>{ vistos.add(q.Evento); assert(q.T>=100); }); assert.equal(new Set(l.map(q=>q.Evento)).size,l.length); assert.deepEqual(MI.sorteo('Nivel1',900),l); } assert.deepEqual([...nn].sort(),[0,1,2]); assert.equal(vistos.size,D0().Mapas.Nivel1.Eventos.Lista.length); Ti.setNumber(0); }
+      DE.setString(''); const sc=ve('Nivel1'), MI=sc.getGame().lsMisiones, vistos=new Set(), nn=new Set(); for(let i=0;i<200;i++){ EXs.getChild('Mapas').fromJSObject({}); EXs.getChild('Semilla').setNumber(i+1); const l=MI.sorteo('Nivel1',100); nn.add(l.length); l.forEach(q=>{ vistos.add(q.Evento); assert(q.T>=100); }); assert.equal(new Set(l.map(q=>q.Evento)).size,l.length); assert.deepEqual(MI.sorteo('Nivel1',900),l); } assert.deepEqual([...nn].sort(),[0,1,2]); assert.equal(vistos.size,D0().Mapas.Nivel1.Eventos.Lista.length); Ti.setNumber(0); }
     { const ES=D0(), EN=D0().Idiomas.Traducciones.en; for(const [id,m] of Object.entries(ES.Misiones)){ const t=EN.Misiones[id]||{}; assert(t.Nombre&&t.Texto,id+' sin ingles'); m.Objetivos.forEach((o,i)=>['Nombre','Texto'].forEach(c=>assert(!o[c]||((t.Objetivos||[])[i]||{})[c],id+'.Objetivos.'+i+'.'+c+' sin ingles'))); (m.Eventos||[]).forEach((e,i)=>assert(!e.Texto||((t.Eventos||[])[i]||{}).Texto,id+'.Eventos.'+i+' sin ingles')); }
       for(const [id,d] of Object.entries(ES.Items)) if(d.Tipo!=='moneda') assert(d.Icono&&EN.Items[id]&&(EN.Items[id].Nombre||d.Tipo==='arma')&&EN.Items[id].Descripcion,id+': icono e ingles'); }
     // la tienda ensena todo lo que vende (cabe en su cuadricula)

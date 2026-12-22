@@ -42,7 +42,7 @@ const CASO={ santuario:function(){
  }
  console.log('AZAR santuario '+SEM+': '+Object.keys(cnt).length+' pantallas'); process.exit(0); }
 }, mapa:function(){
-{ let FINAL=0, FIN=0, PAU=0, VIA=0; const S0=SEM, N=7000, MAPA=SEM%2?'Nivel0':'Nivel1', rnd=alAzar(SEM), R=n=>Math.floor(rnd()*n); Math.random=rnd;
+{ let FINAL=0, FIN=0, PAU=0, VIA=0; const S0=SEM, N=7000, MAPA=process.env.MAPA||(SEM%2?'Nivel0':'Nivel1'), rnd=alAzar(SEM), R=n=>Math.floor(rnd()*n); Math.random=rnd;
  let T=performance.now(); performance.now=()=>T; const DN=Date.now(); Date.now=()=>DN+T;
  const ARM=Object.keys(toJS(proj.variables.find(v=>v.name==='DatosGame')).Items).filter(k=>/^Arma_/.test(k)); const it=(id,c)=>Lib.nueva(id,c), D=G('DatosGame'), I=D.getChild('Items').toJSObject(), ids=Object.keys(I), PF=G('Perfil');
  CELDA.setNumber(CELDA0);
@@ -62,7 +62,7 @@ const CASO={ santuario:function(){
   const G0=sc.game; const SM={setGlobalVolume(){},getGlobalVolume:()=>100,setMusicVolume(){}}; G0.getSoundManager=()=>SM; G0.getRenderer=()=>({getPIXIRenderer:()=>null});
   const gl=sc.getLayer; sc.getLayer=n=>{ const c=gl(n); c.setClearColor=()=>{}; c.setAmbientLightColor=()=>{}; c.hasEffect=()=>true; return c; };
   const im2=sc.inputM; Object.assign(im2,{isKeyPressed:()=>false,wasKeyJustPressed:()=>false,wasKeyReleased:()=>false,getLastPressedKey:()=>0});
-  const mapaDe=(o,base)=>{ const q=lay.instances.find(z=>z.name===o.name); const t=base||JSON.parse(q.stringProperties.find(z=>z.name==='tilemap').value); const F=t.layers[0].tiles; const w=F[0].length*32,h=F.length*32; o.getWidth=()=>w; o.getHeight=()=>h; o.getCenterXInScene=()=>o.x+w/2; o.getCenterYInScene=()=>o.y+h/2; o.F=t; o.getStringProperties=()=>[{name:'tilemap',value:JSON.stringify(t)}]; o.getTileMap=()=>({toJSObject:()=>JSON.parse(JSON.stringify(t)),getTileWidth:()=>32}); o.setTileAtGridCoordinates=(v,c,r)=>{F[r][c]=v;}; o.removeTileAtGridCoordinates=(c,r)=>{F[r][c]=-1;}; };
+  const mapaDe=(o,base)=>{ const q=lay.instances.find(z=>z.name===o.name); const t=base||JSON.parse(q.stringProperties.find(z=>z.name==='tilemap').value); const F=t.layers[0].tiles; const w=F[0].length*32,h=F.length*32; o.getWidth=()=>w; o.getHeight=()=>h; o.getCenterXInScene=()=>o.x+w/2; o.getCenterYInScene=()=>o.y+h/2; o.F=t; o.getStringProperties=()=>[{name:'tilemap',value:JSON.stringify(t)}]; o.getTileMap=()=>({toJSObject:()=>JSON.parse(JSON.stringify(t)),getTileWidth:()=>32}); o.setTileAtGridCoordinates=(v,c,r)=>{F[r][c]=v;}; o.removeTileAtGridCoordinates=(c,r)=>{F[r][c]=-1;}; o.getTileAtGridCoordinates=(c,r)=>F[r][c]===-1?-1:F[r][c]&0x1FFFFFFF; };
   ['Colisiones','Suelos','Decoraciones'].forEach(n=>mapaDe(sc.objs[n][0]));
   sc.createObjectsFrom=l=>l.forEach(d=>{ const o=sc.createObject(d.name); mapaDe(o,JSON.parse(d.stringProperties[0].value)); o.setPosition(d.x,d.y); }); sc.getAdhocListOfAllInstances=()=>Object.values(sc.objs).flat();
   return sc; };
@@ -71,6 +71,7 @@ const CASO={ santuario:function(){
  let sc=nueva(), t=0; const paso=()=>{ T+=16; sc.tm.t+=16; for(const b of B){ if(b.una&&sc.dentro) continue; try{ b.f(sc); }catch(e){ console.error('t='+t+' bloque '+b.n); throw e; } } sc.dentro=1; };
  const im=()=>sc.inputM; const E=()=>G('Expedicion').toJSObject();
  const K=['Arriba','Abajo','Izquierda','Derecha'];
+ if(process.env.PRUEBA) require(process.env.PRUEBA)({nueva,paso:(q)=>{ sc=q; paso(); },G,assert,avisos,MAPA,Lib,I}); // val/reparto.js usa este mismo montaje
  for(t=0;t<N;t++){ 
   if(t%20===0) K.forEach(k=>inp(k,R(3)===0?1:0)); inp('Correr',R(2)); ['Interactuar','Rodar','Recargar','Inventario','Atras','Rapido','Curar','CambiarArma','Granada'].forEach(k=>{ if(G('Input').hasChild(k)) inp(k,R(k==='Inventario'?200:k==='Atras'?150:25)===0?1:0); });
   if(R(20)===0) inp('Disparo',R(2)); if(R(60)===0) inp('Apuntar',R(2)); inp('ApuntarX',sc.getObjects('Player')[0]?sc.getObjects('Player')[0].x+R(600)-300:0); inp('ApuntarY',R(600));
