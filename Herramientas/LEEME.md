@@ -6,13 +6,13 @@ Trabajan sobre el JSON con GDevelop CERRADO (o recarga el proyecto despues). Esc
 |---|---|
 | Enemigo nuevo (variante) | `python nuevo_enemigo.py ../Lost_Signal_Extraction.json salida.json Nombre Skorn '{"Stats":{"Vida":40},"Config":{"Color":"255;200;0","Escala":1.1}}'` |
 | Mapa nuevo | copia `mina.py`, cambia ID/ESCENA/NOMBRE y los datos, luego `python nuevo_mapa.py ../Lost_Signal_Extraction.json salida.json mi_mapa.py`. Un mapa que ya existe NO se rehace (ADR-021): se edita en GDevelop. `--rehacer` lo fuerza y pierde los retoques a mano |
-| Vista previa de un mapa | `python mina.py ../Tilemap.png ../Tilemaps.png vista.png` (necesita Pillow) |
+| Vista previa de un mapa | `python mina.py ../assets/mundo/Tilemap.png ../assets/mundo/Tilemaps.png vista.png` (necesita Pillow) |
 | Robot enemigo nuevo | `python nuevo_enemigo.py ../Lost_Signal_Extraction.json salida.json Nombre RobotGuardia '{"Equipo":{"Arma1":"Arma_Rifle"},"IA":{"Tactica":{"Agresividad":0.8}}}'` |
 | Comprobar mapas | `python val/mapa.py salida.json` |
 | Comprobar enemigos (y por qué pasillos cabe cada uno) | `python val/enemigos.py salida.json` |
 | Laboratorio sin motor: 15 salas de navegación (`val/laboratorio.py`) y un combate con cada robot | `node val/navegacion.js salida.json` |
 
-Los guiones `fases/fase98_*` a `fase105_*` son historia: algunos usan `prueba_ia.py`, que ya no existe (sus salas de navegación están en `val/laboratorio.py`).
+Los guiones `fases/` ya aplicados se borraron en la fase 124: están en el historial de git. `plantilla_en.json` es la plantilla para traducir.
 
 Un mapa nuevo necesita un portal para llegar: ponlo en `ENLACES` del generador (crea el Portal en la otra escena).
 

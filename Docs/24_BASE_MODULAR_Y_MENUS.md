@@ -26,4 +26,4 @@ Ficha con los dos objetos, sus iconos y una tabla (equipado, nuevo, diferencia).
 - Las formas se dibujan en cada fotograma (el motor las borra); los textos, solo cuando algo cambia (fase 120).
 
 ## 5. Opciones (fase 119)
-`DatosGame.Config.Opciones.Lista.<Id>`. Tipos: `barra`, `interruptor`, `idioma`, `tecla`. El valor por defecto es el que tenga `ConfigGame` en el proyecto. Si una tecla ya está usada, las dos acciones se intercambian. `Música` se guarda, pero el juego aún no tiene música: sonará con ella la que se ponga en el canal 1.
+`DatosGame.Config.Opciones.Lista.<Id>`. Tipos: `barra`, `interruptor`, `idioma`, `tecla`. El valor por defecto es el que tenga `ConfigGame` en el proyecto. Si una tecla ya está usada, las dos acciones se intercambian. La música y los volúmenes los lleva `lsSonido` (`Docs/25`).

@@ -350,3 +350,18 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/16` §A). Cada ADR se
 - **Decisión:** una librería dibuja y maneja los dos menús desde `Menus.Data`; otra lleva las opciones desde `DatosGame.Config.Opciones` y guarda al cambiar. Mismas claves de guardado: las partidas y opciones de antes valen.
 - **Descartado:** extensiones de botones o sliders (se retiran `PanelSpriteSlider` y `SpriteToggleSwitch`); menú por objetos en el editor (dos sitios que mantener).
 - **Estado:** implementada (fase 119). Sin probar en GDevelop.
+
+## ADR-055 — Un solo gestor de sonido por datos: `lsSonido` v3 (pedida por el usuario, 22-dic-2026)
+- **Contexto:** 12 eventos usaban `PlaySound` con el archivo escrito a mano y sin forma de pararlos: al saltar el logo su sonido seguía hasta el final.
+- **Decisión:** `Sis_Sonido` lleva todos los sonidos por nombre, con grupos (cada uno su volumen en Opciones), música y ambiente por escena, fundidos y parada. Los eventos solo piden nombres por `Temporal.Sonido.Tocar/Parar`. `stopSoundsOnStartup` se apaga en las escenas para poder fundir. `val/datos.py` falla si un evento usa `PlaySound`.
+- **Descartado:** usar canales de GDevelop desde eventos (otro sitio que mantener) y una extensión.
+- **Estado:** implementada (fase 121). Sin probar en GDevelop.
+
+## ADR-056 — El efecto de tele es una transición más (pedida por el usuario, 22-dic-2026)
+- **Contexto:** la nieve del arranque vivía en eventos y tweens propios del menú; solo salía ahí y dejaba ver el menú detrás.
+- **Decisión:** estilo `tele` en `DatosGame.Transiciones` y una capa `Transicion` arriba del todo con el efecto CRT. Gris que tapa + grano, y los dos bajan a la vez. Qué transición se usa por escena de destino: `ConfigGame.Transicion.PorDestino`.
+- **Estado:** implementada (fase 122). Sin probar en GDevelop.
+
+## ADR-057 — Estamina dibujada por código, recarga en el jugador y limpieza (pedida por el usuario, 22-dic-2026)
+- **Decisión:** la barra de estamina se dibuja como la de integridad y se retira la extensión que solo usaba ella. La recarga la enseña `lsArmas.sostener` con el arma y una barra sobre la cabeza. Los guiones de fases ya aplicados salen del repositorio (historial de git) y los recursos se ordenan por tipo.
+- **Estado:** implementada (fases 123-125). Sin probar en GDevelop.

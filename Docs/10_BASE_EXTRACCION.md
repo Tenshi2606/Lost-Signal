@@ -582,3 +582,6 @@ Externos nuevos en `3 Gameplay comun`: `Sis_Camara` y `Sis_Cinematicas`, enlazad
 - Ficha de comparar: las filas sin borde pasaban `null` a `setOutlineColor`, que corta el juego.
 - Intro: la nieve se anima con un solo tween, que se quita al terminar o al saltarla. Fuera `Menus.Estado.Intro.NoiseActual`.
 - `sim.js`: los colores se comprueban como en el motor y los dibujos se borran entre fotogramas. Con el proyecto anterior reproduce los dos fallos.
+
+## Fases 121 a 125: sonido, tele, estamina, recarga y limpieza (`Docs/25`, ADR-055 a 057)
+Todo por `lsSonido` y `DatosGame.Transiciones`; HUD de estamina y recarga nuevos; `assets/` por tipo. Los guiones `Herramientas/fases/*` y `santuario.py` que se citan más arriba están en el historial de git. Sin probar en GDevelop.

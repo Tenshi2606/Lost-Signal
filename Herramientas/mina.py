@@ -73,7 +73,7 @@ def tilemap_json(g):
     import json
     return json.dumps({"tileWidth": T, "tileHeight": T, "dimX": W, "dimY": H, "layers": [{"id": 0, "alpha": 1, "tiles": g}]}, separators=(",", ":"))
 
-if __name__ == "__main__":  # vista previa: python3 mina.py Tilemap.png Tilemaps.png salida.png
+if __name__ == "__main__":  # vista previa: python3 mina.py ../assets/mundo/Tilemap.png ../assets/mundo/Tilemaps.png salida.png
     import sys
     print("alcanzables:", comprobar())
     from PIL import Image, ImageDraw

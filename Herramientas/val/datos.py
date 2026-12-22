@@ -1,14 +1,15 @@
 """Validador cruzado de DatosGame (roadmap 3.1): ids rotos entre objetos, armas, municion, accesorios, piezas, loot,
 contenedores, vendedores, enemigos, jefes, mapas, estados, transiciones, sonidos, iconos y huecos de equipo.
 Uso: python3 -I Herramientas/val/datos.py Lost_Signal_Extraction.json   (sale con 1 si hay errores; los avisos no fallan)"""
-import json, re, sys
+import json, os, re, sys
 p = json.load(open(sys.argv[1], encoding="utf-8"))
 def py(v):
     t = v.get("type")
     if t == "structure": return {c["name"]: py(c) for c in v.get("children", [])}
     if t == "array": return [py(c) for c in v.get("children", [])]
     return v.get("value")
-D = py(next(v for v in p["variables"] if v["name"] == "DatosGame"))
+G_ = {v["name"]: py(v) for v in p["variables"]}
+D = G_["DatosGame"]
 errores, avisos = [], []
 def err(m): errores.append(m)
 I, A, EN, J = D["Items"], D["Armas"], D["Enemigos"], D["Jugador"]
@@ -154,6 +155,42 @@ EFX = {"Dano"}
 for k, x in D.get("Explosiones", {}).items():
     if x.get("Efecto", "Dano") not in EFX: err(f"Explosiones.{k}: Efecto '{x.get('Efecto')}' sin programar en lsExplosivos.EFECTOS ({sorted(EFX)})")
     if not (x.get("Radio", 0) > 0 and x.get("Dano", 0) >= x.get("DanoMin", 0) >= 0): err(f"Explosiones.{k}: Radio > 0 y Dano >= DanoMin >= 0")
+# Sonido (ADR-055, lsSonido): grupos, fondo de cada escena, y todo el que nombra un sonido (datos, eventos o JS) nombra uno que hay
+SON, CS, AUD = D.get("Sonidos", {}), D["Config"].get("Sonido", {}), G_["ConfigGame"]["Audio"]
+def suena(donde, n):
+    if n and n not in SON: err(f"{donde}: el sonido '{n}' no esta en DatosGame.Sonidos")
+for k, v in CS.get("Grupos", {}).items():
+    if v not in AUD: err(f"Config.Sonido.Grupos.{k}: ConfigGame.Audio.{v} no existe")
+for k, s in SON.items():
+    if s.get("Recurso") not in recursos: err(f"Sonidos.{k}: Recurso '{s.get('Recurso')}' no es un recurso del proyecto")
+    if s.get("Grupo") not in CS.get("Grupos", {}): err(f"Sonidos.{k}: Grupo '{s.get('Grupo')}' no esta en Config.Sonido.Grupos")
+    if not 0 < s.get("Volumen", 1) <= 1: err(f"Sonidos.{k}: Volumen entre 0 y 1")
+for k, e in CS.get("Escenas", {}).items():
+    if k not in escenas: err(f"Config.Sonido.Escenas.{k}: no existe esa escena")
+    for c in ("Musica", "Ambiente"):
+        suena(f"Config.Sonido.Escenas.{k}.{c}", e.get(c))
+        if e.get(c) in SON and not SON[e[c]].get("Bucle"): err(f"Config.Sonido.Escenas.{k}.{c}: '{e[c]}' necesita Bucle = 1")
+suena("Config.FeedbackArma.Sonido", D["Config"]["FeedbackArma"].get("Sonido"))
+for k, s in EST.items(): suena(f"Estados.{k}.Sonido", s.get("Sonido"))
+_ev = json.dumps([p["externalEvents"], [l["events"] for l in p["layouts"]]], ensure_ascii=False)
+for n in re.findall(r'"Temporal\.Sonido\.(?:Tocar|Parar)", "\\"(\w+)\\""', _ev) + re.findall(r'(?:lsSonido\.tocar|suena|sonido)\((?:\w+, )?\\"(\w+)', _ev): suena("Eventos", n)
+if re.search(r'"value": "(?:PlaySound|PlayMusic)', _ev): err("Un evento usa PlaySound/PlayMusic: anade el sonido a DatosGame.Sonidos y su nombre a Temporal.Sonido.Tocar")
+# Transiciones (ADR-056)
+for k, t in D.get("Transiciones", {}).items():
+    if t.get("Estilo") not in ("barras", "fundido", "cortina", "glitch", "tele"): err(f"Transiciones.{k}: Estilo '{t.get('Estilo')}' desconocido")
+    for c in ("SonidoSalida", "SonidoMientras", "SonidoEntrada"): suena(f"Transiciones.{k}.{c}", t.get(c))
+    if t.get("SonidoMientras") in SON and not SON[t["SonidoMientras"]].get("Bucle"): err(f"Transiciones.{k}.SonidoMientras: necesita Bucle = 1")
+_ct = G_["ConfigGame"]["Transicion"]
+for q, v in [("ConfigGame.Transicion.PorDefecto", _ct["PorDefecto"]), ("Menus.Config.Intro.Transicion", G_["Menus"]["Config"]["Intro"]["Transicion"])] + [("ConfigGame.Transicion.PorDestino." + k, v) for k, v in _ct["PorDestino"].items()]:
+    if v not in D.get("Transiciones", {}): err(f"{q}: la transicion '{v}' no existe")
+for l in p["layouts"]:
+    if l["layers"][-1]["name"] != "Transicion": err(f"{l['name']}: la capa mas alta debe ser Transicion (con el efecto CRT Estatica)")
+    if l.get("stopSoundsOnStartup"): err(f"{l['name']}: quitar «parar musica y sonidos al empezar la escena» (lo hace lsSonido)")
+# Archivos de recursos (solo si el JSON esta en la carpeta del proyecto)
+_dir = os.path.dirname(os.path.abspath(sys.argv[1]))
+if os.path.isdir(os.path.join(_dir, "assets")):
+    for r in p["resources"]["resources"]:
+        if not os.path.exists(os.path.join(_dir, r["file"])): err(f"Recurso {r['name']}: falta el archivo {r['file']}")
 # Efectos (fase 109, lsFx): objeto, animacion y sonido existen; todo el que nombra un efecto nombra uno que hay
 VF = D.get("VFX", {})
 for k, x in VF.items():
@@ -177,8 +214,7 @@ for k, pr in D.get("Proyectiles", {}).items():
     if o and pr.get("Animacion") not in [an["name"] for an in o.get("animations", [])]: err(f"Proyectiles.{k}: el objeto {pr['Objeto']} no tiene la animacion '{pr.get('Animacion')}'")
     if not 0 < pr.get("Velocidad", 0) <= 1000: err(f"Proyectiles.{k}: Velocidad entre 1 y 1000 (StartingSpeed del comportamiento)")
     if pr.get("Explosion") and pr["Explosion"] not in D.get("Explosiones", {}): err(f"Proyectiles.{k}: Explosion '{pr['Explosion']}' no esta en Explosiones")
-    s = (a.get("Feedback") or {}).get("Sonido")
-    if s and s not in recursos: err(f"Armas.{k}: Feedback.Sonido '{s}' no es un recurso")
+    suena(f"Armas.{k}.Feedback.Sonido", (a.get("Feedback") or {}).get("Sonido"))
 for k, t in TL.items():
     for e in t.get("Entradas", []):
         if e.get("ItemId") == "": continue  # entrada "nada" (con su Peso)
@@ -308,8 +344,6 @@ for k, m in D.get("Misiones", {}).items():
         elif t == "Interactuar" and o.get("Id") not in inst(o["Mapa"], "Contenedor", "Id"): err(f"{w}: la caja '{o.get('Id')}' no existe en {o['Mapa']}")
     for it in (m.get("Recompensa") or {}).get("Items") or []:
         if it.get("ItemId") not in I: err(f"Misiones.{k}: recompensa '{it.get('ItemId')}' inexistente")
-for k, s in D.get("Sonidos", {}).items():
-    if s.get("Recurso") not in recursos: err(f"Sonidos.{k}: Recurso '{s.get('Recurso')}' no es un recurso del proyecto")
 for k, h in J["Equipo"].items():
     if h.get("Acepta") not in TIPOS: err(f"Jugador.Equipo.{k}: Acepta '{h.get('Acepta')}' desconocido")
     if h.get("Parte") and h["Parte"] not in J["Partes"]: err(f"Jugador.Equipo.{k}: Parte '{h['Parte']}' no esta en Partes")

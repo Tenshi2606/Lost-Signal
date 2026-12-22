@@ -20,6 +20,23 @@ Todo lo de abajo pasó la simulación sin motor (`node Herramientas/val/sim.js L
 | 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
 
 
+## Fases 121 a 125: sonido, tele, estamina y recarga (`Docs/25`) — sin probar
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Abrir el proyecto. | Ningún recurso en rojo (los archivos están ahora en `assets/`). |
+| 2 | Arrancar y saltar el logo con una tecla. | Su sonido se corta. Estática que lo tapa todo y se desvanece; el menú aparece detrás y empieza la música. |
+| 3 | Arrancar y dejar acabar el logo. | Igual, sin saltos. |
+| 4 | Volver al menú desde el Santuario y desde un mapa. | La tele se apaga, estática y el menú, como al arrancar. |
+| 5 | Opciones > Sonido: mover General, Música, Efectos y Ambiente. | Cada una cambia lo suyo al momento, también lo que ya suena. |
+| 6 | Opciones: apagar «Efecto de tele» y volver al menú. | Un fundido normal, sin estática. |
+| 7 | Menú y pausa: moverse, aceptar, atrás. Abrir y cerrar el inventario. Recoger un objeto. | Cada cosa con su sonido, sin repetirse ni solaparse. |
+| 8 | Santuario > Gasolinera > Mina. | Cada escena con su ambiente; se funden al cambiar. |
+| 9 | Correr hasta agotar la estamina y esperar. | El tramo gastado sigue en blanco un momento; ámbar, roja y parpadeo al agotarse, con su sonido; llena, se atenúa. |
+| 10 | Recargar con cada arma, mirando a los dos lados; cortar una recarga rodando. | El arma baja y se inclina; barra sobre la cabeza que destella al terminar. Si se corta, desaparece. Nada abajo. |
+| 11 | Dejar que un robot recargue. | Baja el arma. |
+| 12 | Pausar con música, ambiente y pasos sonando. | Sin cortes raros; los pasos se paran. |
+| 13 | Morir y salir de la pantalla de muerte. | Transición de tele. |
+
 ## Fase 120: parpadeo del menú y error de color — sin probar
 | # | Qué hacer | Qué debe pasar |
 |---|---|---|

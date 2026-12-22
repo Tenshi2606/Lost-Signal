@@ -3,7 +3,11 @@ const fs = require('fs'), assert = require('assert');
 const proj = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 // obstaculos del Pathfinding: muros y cajas, como en el proyecto
 const MANAGER={getManager:sc=>({getAllObstaclesAround(x,y,r,res){ res.length=0; ['Colisiones','Contenedor'].forEach(n=>sc.getObjects(n).forEach(o=>res.push({owner:o,isImpassable:()=>true}))); }})};
-const gdjsStub={PathfindingObstaclesManager:MANAGER,evtTools:{sound:{playSound(){}},runtimeScene:{resetTimer(sc,n){ (sc.timersReset||(sc.timersReset=[])).push(n); }}}}; globalThis.gdjs=gdjsStub;
+const gdjsStub={PathfindingObstaclesManager:MANAGER,evtTools:{sound:altavoz(),runtimeScene:{resetTimer(sc,n){ (sc.timersReset||(sc.timersReset=[])).push(n); },getTimerElapsedTimeInSecondsOrNaN:(sc,n)=>sc.temporizador&&n in sc.temporizador?sc.temporizador[n]:NaN}}}; globalThis.gdjs=gdjsStub;
+// Doble de gdjs.evtTools.sound: `toc` apunta cada sonido [recurso, volumen, tono]; canales = lo que suena en cada canal
+function altavoz(toc=[]){ const c={}, T={ toc, canales:c, playSound:(s,f,l,v,t)=>{ toc.push([f,v,t]); }, preloadSound(){} };
+  ['Sound','Music'].forEach(k=>{ T['play'+k+'OnChannel']=(s,f,ch,l,v,t)=>{ assert(Number.isInteger(ch)); toc.push([f,v,t]); c[k+ch]={f,l,v,on:true}; }; T['stop'+k+'OnChannel']=(s,ch)=>{ if(c[k+ch]) c[k+ch].on=false; }; T['set'+k+'OnChannelVolume']=(s,ch,v)=>{ if(c[k+ch]) c[k+ch].v=v; }; T['is'+k+'OnChannelPlaying']=(s,ch)=>!!(c[k+ch]&&c[k+ch].on); });
+  T.suena=f=>Object.values(c).filter(x=>x.on&&x.f===f)[0]; return T; }
 function toJS(v){ if(v.type==='structure'){const o={};for(const c of v.children||[])o[c.name]=toJS(c);return o}
   if(v.type==='array')return (v.children||[]).map(toJS); return v.value; }
 class V{ constructor(p,k){this.p=p;this.k=k}
@@ -45,7 +49,7 @@ function mkScene(layout){
   const svars = container(L.variables);
   const objs = {};
   const tm = { scale:1, t:1000, setTimeScale(s){this.scale=s}, getTimeScale(){return this.scale}, getTimeFromStart(){return this.t}, getElapsedTime(){return 16*this.scale} };
-  const mkCam = z => ({ z, x:640, y:360, ver:true, getCameraZoom(){return this.z}, setCameraZoom(z){this.z=z}, getCameraX(){return this.x}, getCameraY(){return this.y}, setCameraX(v){this.x=v}, setCameraY(v){this.y=v}, show(b){this.ver=b}, getCameraWidth(){return 1280}, getCameraHeight(){return 720}, isVisible(){return this.ver}, convertCoords(x,y,c,r){r[0]=x;r[1]=y;return r} }), cam = mkCam(2.5), capas = { '': cam };
+  const mkCam = z => ({ z, x:640, y:360, ver:true, getCameraZoom(){return this.z}, setCameraZoom(z){this.z=z}, getCameraX(){return this.x}, getCameraY(){return this.y}, setCameraX(v){this.x=v}, setCameraY(v){this.y=v}, show(b){this.ver=b}, getCameraWidth(){return 1280}, getCameraHeight(){return 720}, isVisible(){return this.ver}, convertCoords(x,y,c,r){r[0]=x;r[1]=y;return r}, fx:{}, enableEffect(n,b){ (this.fx[n]=this.fx[n]||{}).on=b; }, setEffectDoubleParameter(n,p,v){ assert(typeof v==='number'&&!Number.isNaN(v),p); (this.fx[n]=this.fx[n]||{})[p]=v; } }), cam = mkCam(2.5), capas = { '': cam };
   const inputM = { cx:0, cy:0, down:false, getCursorX(){return this.cx}, getCursorY(){return this.cy}, isMouseButtonPressed(b){return b===0?this.down:!!this.right}, toques:{}, getAllTouchIdentifiers(){return Object.keys(this.toques).map(Number)}, hasTouchEnded(){return false}, getTouchX(i){return this.toques[i][0]}, getTouchY(i){return this.toques[i][1]}, wheel:0, getMouseWheelDelta(){return this.wheel} };
   const game = { getVariables:()=>globals, getInputManager:()=>inputM, getGameResolutionWidth:()=>1280, getGameResolutionHeight:()=>720 };
   const sc = { game, svars, objs, tm, cam, inputM,
@@ -375,8 +379,8 @@ for(let i=0;i<20;i++) Lib.meter(G('Expedicion').getChild('Mochila'), Lib.nueva('
 frame(map,EXP,CONT,UI); inp('Interactuar',1); frame(map,EXP,CONT,UI);
 assert(!big.dead,'no cabe: sigue en el suelo');
 // efectos (fase 109, lsFx): por datos, para cualquiera; cada tipo, jefe o explosion cambia lo suyo; se borran solos; tope, distancia y rastros
-{ const FX=codeMarked('// Efectos de enemigos'), VX=codeMarked('// Efectos visuales (Sis_Objetos'), SO=codeMarked('// Sonidos por datos'); map.getObjects('Skorn').slice().forEach(o=>o.deleteFromScene()); run(SO,map); run(VX,map); const F=map.getGame().lsFx, pl=map.getObjects('Player')[0];
-  const nS=()=>map.getObjects('SangreImpacto').length, pasa=s=>{ for(let i=0;i<s/0.016;i++){ map.tm.t+=16; run(VX,map); } }, toc=[], ps=gdjs.evtTools.sound.playSound; gdjs.evtTools.sound.playSound=(s,f,l,v)=>toc.push([f,v]);
+{ const FX=codeMarked('// Efectos de enemigos'), VX=codeMarked('// Efectos visuales (Sis_Objetos'), SO=codeMarked('// Gestor de sonido (Sis_Sonido'), perfOld=globalThis.performance; let T0=1000; Object.defineProperty(globalThis,'performance',{value:{now:()=>T0},configurable:true,writable:true}); map.getObjects('Skorn').slice().forEach(o=>o.deleteFromScene()); run(SO,map); run(VX,map); const F=map.getGame().lsFx, pl=map.getObjects('Player')[0];
+  const nS=()=>map.getObjects('SangreImpacto').length, pasa=s=>{ for(let i=0;i<s/0.016;i++){ map.tm.t+=16; T0+=16; run(VX,map); } }, toc=[], ps=gdjs.evtTools.sound.playSound; gdjs.evtTools.sound.playSound=(s,f,l,v)=>toc.push([f,v]);
   assert.equal(map.lsVfx.ambiente.length,G('Mapa').getChild('Ambiente').toJSObject().length,'ambiente del mapa'); map.lsVfx.ambiente.length=0;
   const d=map.createObject('Skorn'), dv=d.getVariables(), P=dv.get('Dano').getChild('Pendiente'); d.setPosition(pl.x+90,pl.y); P.setNumber(5); run(FX,map); assert.equal(nS(),1,'particula al recibir dano'); assert.equal(toc.length,1,'y su sonido'); const v1=toc[0][1];
   run(FX,map); assert.equal(toc.length,1,'dos golpes a la vez suenan una vez'); P.setNumber(0); pasa(0.6); assert.equal(nS(),0,'se borran solas');
@@ -389,7 +393,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   // rastro: uno por objeto mientras anda, por detras; se apaga y se borra al parar
   const PO=codeMarked('// Polvo del jugador'), mv=pl.getVariables().get('Movimiento').getChild('EstaMoviendose'), x0=pl.x, nP=()=>map.getObjects('Polvo_Caminar'); mv.setNumber(1);
   for(let i=0;i<30;i++){ pl.setX(pl.x+3); run(VX,map); run(PO,map); } assert.equal(nP().length,1,'un emisor'); assert.equal(Math.abs(nP()[0].ang),180,'sale por detras'); assert.equal(nP()[0].x,pl.x); assert(nP()[0].emite);
-  mv.setNumber(0); for(let i=0;i<3;i++){ run(VX,map); run(PO,map); } assert(!nP()[0].emite,'parado no levanta polvo'); pasa(0.7); assert.equal(nP().length,0); pl.setPosition(x0,pl.y); gdjs.evtTools.sound.playSound=ps; }
+  mv.setNumber(0); for(let i=0;i<3;i++){ run(VX,map); run(PO,map); } assert(!nP()[0].emite,'parado no levanta polvo'); pasa(0.7); assert.equal(nP().length,0); pl.setPosition(x0,pl.y); gdjs.evtTools.sound.playSound=ps; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
 { run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===12 && EL.nombres().includes('Vastago'));
   { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Enemigos_DanoRecibido
@@ -1018,22 +1022,31 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const sc=mkScene('Mapa_Mina'), CT=G('ConfigGame').getChild('Transicion'); const paso=ms=>{ T0+=ms; run(INP,sc); run(TR,sc); };
   CT.getChild('TransicionDestino').setString('Mapa_Mina'); CT.getChild('Tipo').setString('Glitch');
   paso(0); assert(sc.lsTransicion && sc.tm.scale===0,'entrada: escena congelada'); assert.equal(CT.getChild('TransicionDestino').getAsString(),'');
-  const c=sc.getObjects('Transition_Cortina')[0]; assert(c && !c.hidden && c.layer==='Controles','cortina en la capa mas alta');
+  const c=sc.getObjects('Transition_Cortina')[0]; assert(c && !c.hidden && c.layer==='Transicion'&&proj.layouts.every(l=>l.layers.slice(-1)[0].name==='Transicion'),'cortina en la capa mas alta de cada escena');
   inp('Disparo',1); G('Input').getChild('ApuntarX').setNumber(77); paso(16); assert.equal(G('Input').getChild('Disparo').getAsNumber(),0,'teclas congeladas'); assert.equal(G('Input').getChild('ApuntarX').getAsNumber(),77,'apuntado intacto');
   for(let i=0;i<40;i++) paso(16); assert(!sc.lsTransicion && sc.tm.scale===1 && c.hidden,'entrada terminada'); assert.equal(CT.getChild('Tipo').getAsString(),'','tipo limpiado');
-  for (const tipo of ['BarrasTV','Fundido','Cortina','Glitch','NoExiste']) {
+  for (const tipo of ['BarrasTV','Fundido','Cortina','Glitch','Senal','NoExiste']) {
     CT.getChild('Tipo').setString(tipo); CT.getChild('Espera').setNumber(0.2);
     const s2=mkScene('Mapa_Mina'), U2=s2.svars.get('UI').getChild('Transiciones'); const p2=ms=>{ T0+=ms; run(TR,s2); };
     p2(0); assert(!s2.lsTransicion,'sin destino no hay entrada'); U2.getChild('TransicionEstado').setNumber(1); p2(16); assert(s2.lsTransicion && s2.tm.scale===0,'salida congela '+tipo);
     for(let i=0;i<29;i++) p2(16); assert.notEqual(U2.getChild('TransicionEstado').getAsNumber(),9,'aun tapando '+tipo);
     for(let i=0;i<40;i++) p2(16); assert.equal(U2.getChild('TransicionEstado').getAsNumber(),9,'pantalla tapada '+tipo); assert(s2.getObjects('Transition_Cortina')[0].rects>0,'dibuja '+tipo);
   }
+  // tele: al volver al menu por PorDestino, tambien al entrar; estatica que lo tapa todo y se desvanece, con su sonido; con la opcion apagada, fundido
+  CT.getChild('Tipo').setString(''); const SO=codeMarked('// Gestor de sonido (Sis_Sonido'), av=altavoz(), sold=gdjs.evtTools.sound; gdjs.evtTools.sound=av; const RS=n=>G('DatosGame').getChild('Sonidos').getChild(n).getChild('Recurso').getAsString(), SEN=G('DatosGame').getChild('Transiciones').getChild('Senal').toJSObject();
+  const nuevaE=n=>{ const s=mkScene(n); if(nuevaE.lib) s.game.lsSonido=nuevaE.lib; return s; }, tic=(s,ms)=>{ T0+=ms; run(SO,s); nuevaE.lib=s.game.lsSonido; run(TR,s); }, fxE=s=>s.getLayer('Transicion').fx.Estatica||{};
+  let h=nuevaE('Santuario'); tic(h,16); tic(h,16); assert(!h.lsTransicion); assert(av.suena(RS('AmbienteSantuario')),'fondo del Santuario');
+  CT.getChild('TransicionDestino').setString('Menu_Principal'); h.svars.get('UI').getChild('Transiciones').getChild('TransicionEstado').setNumber(1); for(let i=0;i<60;i++) tic(h,16); assert.equal(h.lsTr.d.Estilo,'tele','PorDestino'); assert(av.suena(RS('TeleEstatica'))); assert.equal(fxE(h).on,true); assert.equal(fxE(h).noise,SEN.Ruido); assert.equal(fxE(h).animationFrequency,Infinity);
+  h=nuevaE('Menu_Principal'); tic(h,16); assert(h.lsTransicion&&h.lsTr.fase==='entrada'&&fxE(h).noise===SEN.Ruido,'se entra sin ver nada'); assert(av.suena(RS('TeleEstatica')),'la estatica sigue al cambiar de escena');
+  for(let i=0;i<SEN.Tapada/0.016-2;i++) tic(h,16); assert.equal(h.lsTr.k,1,'tapada un momento'); let ant=9; for(let i=0;h.lsTransicion&&i<400;i++){ tic(h,16); if(h.lsTransicion){ assert(fxE(h).noise<=ant); ant=fxE(h).noise; } } assert(!h.lsTransicion&&fxE(h).on===false&&ant<0.05,'se desvanece poco a poco y se apaga'); for(let i=0;i<60;i++) tic(h,16); assert(!av.suena(RS('TeleEstatica'))); assert(!av.suena(RS('AmbienteSantuario'))); assert(av.suena(RS('MusicaMenu')),'musica del menu');
+  h.svars.get('UI').getChild('Transiciones').getChild('Entrar').setString('Senal'); tic(h,16); assert(h.lsTransicion&&h.lsTr.k===1,'entrada pedida sin cambiar de escena (fin del logo)'); assert.equal(h.svars.get('UI').getChild('Transiciones').getChild('Entrar').getAsString(),'');
+  G('ConfigGame').getChild('Video').getChild('EfectoTele').setNumber(0); tic(h,16); assert.equal(fxE(h).on,false,'opcion apagada: sin estatica'); G('ConfigGame').getChild('Video').getChild('EfectoTele').setNumber(1); gdjs.evtTools.sound=sold;
   CT.getChild('Tipo').setString(''); CT.getChild('Espera').setNumber(1); Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // sensacion de disparo por arma: sonido con su tono, retroceso, temblor y pausa de impacto
 { const AR=codeMarked('// Armas en mano'), DIS=codeMarked('// Disparo del jugador'); let T0=5000; const perfOld=globalThis.performance;
   Object.defineProperty(globalThis,'performance',{value:{now:()=>T0},configurable:true,writable:true});
-  const sonidos=[]; globalThis.gdjs={PathfindingObstaclesManager:MANAGER,evtTools:{sound:{playSound:(sc,f,l,v,t)=>sonidos.push([f,v,t])}}};
-  const sc=mkScene('Mapa_Mina'); sc.lsExpedicion={}; sc.game.lsInv=Lib; run(codeMarked('// Sonidos por datos'),sc); run(codeMarked('// Efectos visuales (Sis_Objetos'),sc); const pl=sc.getObjects('Player')[0], pv=pl.getVariables(), PA=pv.get('Armas'), ar=sc.getObjects('Arma')[0], IN=G('Input');
+  const sonidos=[]; globalThis.gdjs={PathfindingObstaclesManager:MANAGER,evtTools:{sound:altavoz(sonidos),runtimeScene:gdjsStub.evtTools.runtimeScene}};
+  const sc=mkScene('Mapa_Mina'); sc.lsExpedicion={}; sc.game.lsInv=Lib; run(codeMarked('// Gestor de sonido (Sis_Sonido'),sc); run(codeMarked('// Efectos visuales (Sis_Objetos'),sc); const pl=sc.getObjects('Player')[0], pv=pl.getVariables(), PA=pv.get('Armas'), ar=sc.getObjects('Arma')[0], IN=G('Input');
   const n0=PA.getChild('Slots').getChild('NombreActual'), stE=G('Expedicion').getChild('ArmaActual').getChild('Stats'), st0=stE.toJSObject(), esc=Lib.nueva('Arma_Escopeta',1); esc.Estado.Piezas={};
   n0.setString(''); run(AR,sc); assert(ar.hidden,'sin arma no se ve'); n0.setString('Escopeta'); stE.fromJSObject(Lib.statsArma(esc)); const F=sc.game.lsArmas.cfg('Escopeta'), ST=stE.toJSObject();
   IN.getChild('ApuntarX').setNumber(pl.x-100); IN.getChild('ApuntarY').setNumber(pl.y); pv.get('Movimiento').getChild('EstaMoviendose').setNumber(1); run(AR,sc);
@@ -1043,6 +1056,10 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   assert.equal(sonidos.length,1); assert(sonidos[0][2]>=F.TonoMin&&sonidos[0][2]<=F.TonoMax,'tono de la escopeta'); assert.equal(ar.x,pl.x-F.Retroceso,'retroceso'); assert.equal(PA.getChild('Temblor').getAsNumber(),F.Temblor); assert.equal(G('Mapa').getChild('Combate').getChild('Ruido').getAsNumber(),1);
   for(let i=0;i<8;i++) run(AR,sc); assert.equal(ar.x,pl.x,'vuelve a su sitio'); pv.get('Movimiento').getChild('EstaMoviendose').setNumber(0); run(AR,sc); assert(Math.abs(ar.y-pl.y)<=F.FlotaPx,'flota en reposo');
   pv.get('Stats').getChild('ProbabilidadCritico').setNumber(1); run(DIS,sc); assert.equal(sc.getObjects('Bala').slice(-1)[0].vars.get('EfectoPropio').getAsString(),'Critico'); pv.get('Stats').getChild('ProbabilidadCritico').setNumber(0);
+  { const RC=PA.getChild('Recarga').getChild('Recargando'), tr=stE.getChild('TiempoRecarga').getAsNumber(), barra=()=>sc.lsBarraRecarga&&sc.lsBarraRecarga.dib; sc.temporizador={TiempoRecarga:0}; pv.get('Movimiento').getChild('EstaMoviendose').setNumber(1); assert(!barra(),'sin recargar no hay barra'); RC.setNumber(1); sc.temporizador.TiempoRecarga=tr*0.5; run(AR,sc);
+    assert(Math.abs(ar.ang-F.Recarga.Giro)<1e-9&&ar.y===pl.y+F.Recarga.Baja,'el arma baja mientras recarga'); const B=barra(), re=[]; B.drawRectangle=(a,b,c,d)=>re.push([a,b,c,d]); run(AR,sc); assert(Math.abs((re[1][2]-re[1][0])-F.Recarga.Ancho/2)<1e-9,'media barra'); assert(re[1][3]<pl.getDrawableY(),'encima del jugador');
+    IN.getChild('ApuntarX').setNumber(pl.x-100); run(AR,sc); assert(Math.abs(ar.ang-(180-F.Recarga.Giro))<1e-9,'mirando a la izquierda tambien baja hacia el suelo'); IN.getChild('ApuntarX').setNumber(pl.x+100); sc.temporizador.TiempoRecarga=tr*0.98; run(AR,sc); RC.setNumber(0); re.length=0; run(AR,sc); assert.equal(re.length,2,'destello al terminar'); assert.equal(ar.ang,0); T0+=F.Recarga.Destello*1000+20; re.length=0; run(AR,sc); assert.equal(re.length,0);
+    RC.setNumber(1); sc.temporizador.TiempoRecarga=tr*0.3; run(AR,sc); RC.setNumber(0); re.length=0; run(AR,sc); assert.equal(re.length,0,'cortada: desaparece sin destello'); }
   PA.getChild('Impacto').setNumber(1); run(AR,sc); assert.equal(sc.tm.scale,0.05,'pausa de impacto'); T0+=F.PausaImpacto*1000+1; run(AR,sc); assert.equal(sc.tm.scale,1,'vuelve el tiempo');
   sc.svars.get('EstadosGame').getChild('Muerte').setNumber(1); run(AR,sc); assert(ar.op<255,'muerto: el arma se desvanece'); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(0); ar.op=255;
   // ---------- enemigos equipados ----------
@@ -1070,20 +1087,34 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   Object.values(sc.objs).forEach(l=>l.slice().forEach(o=>o.deleteFromScene())); G('Expedicion').fromJSObject(X0); stE.fromJSObject(st0); n0.setString('');
   globalThis.gdjs=gdjsStub; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // silueta del HUD, sonidos por datos, diagnostico de mapa
-{ const HUD=codeMarked('// Barra de integridad en el HUD'), SAL=SALSTA(), SON=codeMarked('// Sonidos por datos'), DBG=codeMarked('// Diagnostico del mapa'); let T0=9000; const perfOld=globalThis.performance;
+{ const HUD=codeMarked('// Barra de integridad en el HUD'), SAL=SALSTA(), SON=codeMarked('// Gestor de sonido (Sis_Sonido'), DBG=codeMarked('// Diagnostico del mapa'); let T0=9000; const perfOld=globalThis.performance;
   Object.defineProperty(globalThis,'performance',{value:{now:()=>T0},configurable:true,writable:true});
-  const toc=[]; globalThis.gdjs={evtTools:{sound:{playSound:(sc,f,l,v,t)=>toc.push([f,v,t])}}};
-  const sc=mkScene('Mapa_Mina'); sc.hasLayer=()=>true; sc.game.lsInv=Lib; sc.lsExpedicion={}; const sta=sc.createObject('UI_BarraStamina'), tx=sc.createObject('Texto_Vida');
+  const toc=[]; globalThis.gdjs={evtTools:{sound:altavoz(toc)}};
+  const sc=mkScene('Mapa_Mina'); sc.hasLayer=()=>true; sc.game.lsInv=Lib; sc.lsExpedicion={}; const tx=sc.createObject('Texto_Vida');
   G('Expedicion').getChild('Robot').fromJSObject({Actual:-1,Estructural:0,Estados:{}}); run(SAL,sc); run(HUD,sc);
   const D=sc.lsHudVida.dib, cols=[]; D.setFillColor=c=>cols.push(c); const HV=G('DatosGame').getChild('Config').getChild('HUDVida').toJSObject();
   run(HUD,sc); assert.equal(tx.text,'100/100','texto actual/maxima'); assert(cols.includes(HV.Colores[0].Color),'sano = verde');
   G('Expedicion').getChild('Robot').fromJSObject({Actual:20,Estructural:30,Estados:{SangradoLeve:{Pilas:2,Resto:5,Tick:1}}}); run(SAL,sc); cols.length=0; run(HUD,sc);
   assert(cols.includes('255;255;255'),'destello al golpe'); assert(cols.includes(HV.Perdida),'zona gris = maxima perdida'); assert.equal(tx.text,'20/70   FUGA x2','estados en el texto');
   T0+=HV.Destello*1000+10; cols.length=0; run(HUD,sc); assert(cols.includes(HV.Colores[1].Color),'20 de 70 = amarillo');
-  sta.hide(true); const r0=D.rects; run(HUD,sc); assert.equal(D.rects,r0,'sin HUD no hay barra');
+  tx.setOpacity(0); const r0=D.rects; run(HUD,sc); assert.equal(D.rects,r0,'sin HUD no hay barra'); tx.setOpacity(255);
+  { const EN=codeMarked('// Barra de energia en el HUD'), c=G('DatosGame').getChild('Config').getChild('HUDEnergia').toJSObject(), sp=sc.getObjects('Player')[0].vars.get('Sprint'), sound=[], pon=v=>sp.getChild('StaminaActual').setNumber(v); sc.game.lsSonido={tocar:(s,n)=>sound.push(n)};
+    run(EN,sc); const B=sc.lsHudEnergia.dib, col=[]; let ops=[]; B.setFillColor=x=>col.push(x); B.setFillOpacity=o=>ops.push(o); for(let i=0;i<120;i++){ T0+=16; run(EN,sc); } ops=[]; col.length=0; run(EN,sc); assert(col.includes(c.Color)&&Math.abs(Math.max(...ops)-255*c.Reposo)<3,'llena: atenuada'); assert(Math.abs(ops[1]-255*c.Reposo)<3);
+    pon(60); T0+=16; col.length=0; run(EN,sc); assert(sc.lsHudEnergia.sigue>0.6,'lo gastado baja despues'); assert(col.includes(c.Gasto)); pon(20); T0+=16; col.length=0; run(EN,sc); assert(col.includes(c.ColorBajo),'poca energia'); assert.deepEqual(sound,[]);
+    pon(0); sp.getChild('Agotado').setNumber(1); for(let i=0;i<5;i++){ T0+=16; col.length=0; run(EN,sc); } assert.deepEqual(sound,['EnergiaAgotada'],'avisa una vez'); assert(col.includes(c.ColorAgotado)); sp.getChild('Agotado').setNumber(0); pon(100); for(let i=0;i<200;i++){ T0+=16; run(EN,sc); } assert.equal(sc.lsHudEnergia.sigue,1);
+    tx.setOpacity(0); col.length=0; run(EN,sc); assert.equal(col.length,0,'se oculta con el HUD'); tx.setOpacity(255); delete sc.game.lsSonido; }
   G('Expedicion').getChild('Robot').fromJSObject({Actual:-1,Estructural:0,Estados:{}});
   run(SON,sc); sc.game.lsSonido.tocar(sc,'Viajar'); assert.equal(toc.length,1,'suena'); assert.equal(toc[0][0],G('DatosGame').getChild('Sonidos').getChild('Viajar').getChild('Recurso').getAsString());
   sc.game.lsSonido.tocar(sc,'NoExiste'); assert.equal(toc.length,1,'sin datos no suena');
+  { const av=gdjs.evtTools.sound, L=sc.game.lsSonido, RS=n=>G('DatosGame').getChild('Sonidos').getChild(n).getChild('Recurso').getAsString(), Q=G('Temporal').getChild('Sonido'), AU=G('ConfigGame').getChild('Audio'), tic=(s,n)=>{ for(let i=0;i<(n||1);i++){ T0+=16; run(SON,s); } }; assert.equal(L.version,3);
+    // logo: suena, se salta y se corta al momento; mientras, el fondo del menu espera
+    const m=mkScene('Menu_Principal'); m.game.lsSonido=L; tic(m); Q.getChild('Callado').setNumber(1); Q.getChild('Tocar').fromJSObject(['IntroEstudio']); tic(m,30); assert(av.suena(RS('IntroEstudio'))); assert.equal(Q.getChild('Tocar').getChildrenCount(),0,'cola vacia'); assert(!av.suena(RS('MusicaMenu')),'el logo va sin musica');
+    Q.getChild('Parar').fromJSObject(['IntroEstudio']); Q.getChild('Callado').setNumber(0); tic(m,20); assert(!av.suena(RS('IntroEstudio')),'saltar el logo corta su sonido'); assert(!L.suena('IntroEstudio')); tic(m,120);
+    const mu=av.suena(RS('MusicaMenu')), sm=G('DatosGame').getChild('Sonidos').getChild('MusicaMenu').getChild('Volumen').getAsNumber(); assert(mu&&mu.l,'en bucle'); assert(Math.abs(mu.v-AU.getChild('VolumenMusica').getAsNumber()*sm)<1e-6,'entra poco a poco hasta su volumen'); const va=AU.getChild('VolumenMusica').getAsNumber(); AU.getChild('VolumenMusica').setNumber(0); tic(m); assert.equal(mu.v,0,'la opcion de musica manda sobre lo que ya suena'); AU.getChild('VolumenMusica').setNumber(va);
+    const h=mkScene('Santuario'); h.game.lsSonido=L; tic(h,2); assert(av.suena(RS('MusicaMenu')),'se funde, no se corta'); tic(h,120); assert(!av.suena(RS('MusicaMenu'))&&av.suena(RS('AmbienteSantuario')),'cada escena, su fondo'); const n0=toc.length, h2=mkScene('Santuario'); h2.game.lsSonido=L; tic(h2,120); assert.equal(toc.length,n0,'mismo fondo: sigue sin reiniciarse');
+    L.tocar(h2,'Pasos'); L.tocar(h2,'Pasos'); assert.equal(Object.values(av.canales).filter(c=>c.on&&c.f===RS('Pasos')).length,1,'Unico: uno a la vez'); L.parar(h2,'Pasos',0); L.parar(h2,'Pasos',0);
+    const usados=JSON.stringify([proj.externalEvents,proj.layouts.map(l=>l.events)]); assert(!/"value":"(PlaySound|PlayMusic)/.test(usados),'ningun evento suena por su cuenta'); proj.externalEvents.forEach(e=>{ if(e.name!=='Sis_Sonido') assert(!/tools\.sound|sound\.play|playSound/i.test(JSON.stringify(e)),e.name+' usa el sonido sin el gestor'); });
+    const D9=G('DatosGame').getChild('Sonidos'); [...usados.matchAll(/"Temporal\.Sonido\.(?:Tocar|Parar)","\\"(\w+)\\""/g)].forEach(x=>assert(D9.hasChild(x[1]),'sonido '+x[1])); [...usados.matchAll(/lsSonido\.tocar\([^,]+, \\"(\w+)/g)].forEach(x=>assert(D9.hasChild(x[1]),'sonido '+x[1])); }
   G('ConfigGame').getChild('Debug').getChild('Mapa').setNumber(1); const log0=console.log, logs=[]; console.log=(...a)=>logs.push(a);
   sc.tm.t=0; run(DBG,sc); assert.equal(logs.length,0,'espera al primer fotograma'); sc.tm.t=16; run(DBG,sc); run(DBG,sc); console.log=log0; assert.equal(logs.length,1,'un log por mapa'); assert(/\[Mapa\]/.test(logs[0][0]));
   G('ConfigGame').getChild('Debug').getChild('Mapa').setNumber(0);
