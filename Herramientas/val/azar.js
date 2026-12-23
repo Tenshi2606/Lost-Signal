@@ -76,7 +76,7 @@ const CASO={ santuario:function(){
   if(t%20===0) K.forEach(k=>inp(k,R(3)===0?1:0)); inp('Correr',R(2)); ['Interactuar','Rodar','Recargar','Inventario','Atras','Rapido','Curar','CambiarArma','Granada','Mapa'].forEach(k=>{ if(G('Input').hasChild(k)) inp(k,R(k==='Inventario'||k==='Mapa'?200:k==='Atras'?150:25)===0?1:0); });
   if(R(20)===0) inp('Disparo',R(2)); if(R(60)===0) inp('Apuntar',R(2)); inp('ApuntarX',sc.getObjects('Player')[0]?sc.getObjects('Player')[0].x+R(600)-300:0); inp('ApuntarY',R(600));
   if(R(3)===0){ im().cx=R(1280); im().cy=R(720); } if(R(6)===0) im().down=!im().down; im().right=R(12)===0;
-  const pl=sc.getObjects('Player')[0]; if(pl&&t%60===0){ const q=['Contenedor','ItemRecolectable','Cuerpo','PuntoExtraccion','Interruptor','Puerta','Portal','ZonaTrigger','Vastago','RobotGuardia'][R(10)], l=sc.getObjects(q); if(l.length){ const o=l[R(l.length)]; pl.setPosition(o.x+20,o.y+20); } }
+  const pl=sc.getObjects('Player')[0]; if(pl&&t%60===0){ const q=['Contenedor','ItemRecolectable','Cuerpo','PuntoExtraccion','Interruptor','Puerta','Portal','ZonaTrigger','Vastago','RobotGuardia','Terminal'][R(11)], l=sc.getObjects(q); if(l.length){ const o=l[R(l.length)]; pl.setPosition(o.x+20,o.y+20); } }
   if(R(300)===0){ const e=['Skorn','RobotGuardia','Vastago'][R(3)], l=sc.getObjects(e); if(l.length) l[0].vars.get('Estado').getChild('Muriendo').setNumber(1); }
   sc.getObjects('Bala').slice().forEach(b=>{ b.edad=(b.edad||0)+1; const a=b.getAngle()*Math.PI/180; b.setPosition(b.x+Math.cos(a)*14,b.y+Math.sin(a)*14); if(b.edad>60) b.deleteFromScene(); });
   sc.getObjects('Effect_Arma').slice().forEach(b=>{ if((b.edad=(b.edad||0)+1)>10) b.deleteFromScene(); });

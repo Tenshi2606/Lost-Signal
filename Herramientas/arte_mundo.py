@@ -1,6 +1,6 @@
 """Dibujos provisionales de cosas del mundo (fases 151 y 154, Docs/34): salidas, generadores y maquinas de los modulos.
 Uso:  python3 Herramientas/arte_mundo.py proyecto.json [--rehacer]      (necesita Pillow; cierra GDevelop antes)
-- Pinta solo los PNG que faltan (assets/mundo/salidas y assets/mundo/maquinas) y pone sus animaciones en PuntoExtraccion, Interruptor e Instalacion. Con --rehacer los vuelve a pintar todos.
+- Pinta solo los PNG que faltan (assets/mundo/salidas y assets/mundo/maquinas) y pone sus animaciones en PuntoExtraccion, Interruptor, Terminal e Instalacion. Con --rehacer los vuelve a pintar todos.
 - Dibujo definitivo: pinta encima del PNG con el mismo nombre y no uses --rehacer despues.
 - Maquinas: una animacion por dibujo, <Dibujo><nivel> (Reactor1, Reactor2...), con <Dibujo> = id del modulo (DatosGame.Modulos). Base = el hueco sin construir.
 - Maquina nueva: una funcion mas en MAQUINAS que pinta sobre un lienzo de 64 x 64 segun su nivel."""
@@ -97,6 +97,8 @@ def salida(l, abierta):  # plataforma con franjas y flechas: el color de cada ti
 def generador(l, on):
     l.sombra(6, 46, 58, 62); l.caja(8, 18, 56, 54, "#7a6a2c"); l.caja(12, 10, 30, 20, "#5a5f6b"); l.tubo(24, 10, 24, 3, 34, 3, c="#6a7078"); [l.d.line([14, y, 30, y], fill=rgb("#2a2c33"), width=2) for y in (28, 33, 38, 43)]
     l.caja(35, 24, 52, 48, "#3a3d46"); l.d.rectangle([42, 29, 45, 43], fill=rgb("#14141a")); y = 29 if on else 39; l.d.rectangle([39, y, 48, y + 4], fill=rgb("#d84848" if not on else "#5fd06a"), outline=rgb("#14141a")); l.luz(48, 14, "#7dff9a" if on else "#ff5a4a", 2)
+def terminal(l):  # poste con pantalla inclinada y antena: se distingue del generador de lejos
+    l.sombra(12, 48, 52, 62); l.caja(18, 44, 46, 56, "#33363f"); l.caja(26, 32, 38, 46, "#4a505c"); l.tubo(46, 14, 46, 3, c="#8a93a0"); l.luz(46, 3, "#5acde1", 2); l.caja(12, 12, 52, 36, "#4a5563"); l.pantalla(16, 16, 48, 32, "#5acde1", 4); l.d.rectangle([36, 20, 44, 28], outline=rgb("#5acde1"))
 def pon(p, ruta, objeto, nombre, carpeta, pinta, rehacer):
     f = "assets/mundo/%s/%s.png" % (carpeta, nombre); real = os.path.join(os.path.dirname(os.path.abspath(ruta)), f); rec = nombre + ".png"; o = next(x for x in p["objects"] if x["name"] == objeto); an = nombre.split("_", 1)[1]
     if rehacer or not os.path.exists(real): os.makedirs(os.path.dirname(real), exist_ok=True); l = L(); pinta(l); l.im.save(real)
@@ -106,6 +108,7 @@ def pon(p, ruta, objeto, nombre, carpeta, pinta, rehacer):
 def todo(p, ruta, rehacer=False):
     for n, a in (("Cerrada", 0), ("Abierta", 1)): pon(p, ruta, "PuntoExtraccion", "Salida_" + n, "salidas", lambda l, a=a: salida(l, a), rehacer)
     for n, a in (("Apagado", 0), ("Encendido", 1)): pon(p, ruta, "Interruptor", "Generador_" + n, "salidas", lambda l, a=a: generador(l, a), rehacer)
+    pon(p, ruta, "Terminal", "Sector_Terminal", "salidas", terminal, rehacer)
     if next(x for x in p["objects"] if x["name"] == "Instalacion"):
         pon(p, ruta, "Instalacion", "Maquina_Base", "maquinas", lambda l: m_base(l, 0), rehacer)
         for k, (f, n) in MAQUINAS.items():

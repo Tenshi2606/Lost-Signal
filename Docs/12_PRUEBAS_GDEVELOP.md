@@ -38,6 +38,18 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 181: terminales y señales
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Buscar un terminal: poste con pantalla y luz azul. Hay 4 en el Nivel 0 y 5 en el Nivel 1. | Se ve de lejos y no tapa el paso. |
+| 2 | F encima de él. | Aviso, sonido, y los enemigos cercanos van a mirar. |
+| 3 | M. | Los muros de ese sector en gris, sin relleno. El porcentaje no sube. Aros naranjas con nombre y segundos. |
+| 4 | Esperar a que se acaben los segundos. | Los aros se apagan y desaparecen; los muros grises se quedan. |
+| 5 | Ir a una anomalía. | Hay algo: un alijo, un puesto, un nido... Al llegar, el aro pasa a ser el lugar con su nombre. |
+| 6 | Extraer o morir y volver a ese nivel. | El contorno sigue; las señales no. |
+| 7 | Con el localizador de salidas puesto, mirar el mapa tras un pulso. | La salida más cercana sale 30 s. |
+
 ## Fases 178 a 180: sonido
 
 Con auriculares o altavoces normales. Los sonidos son provisionales: importa si se reconocen y si molestan, no si son bonitos.

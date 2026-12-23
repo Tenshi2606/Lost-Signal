@@ -20,7 +20,7 @@ Nada de esto se ha probado en GDevelop: tabla de pruebas en `Docs/12`.
 | `GuanteSaqueo` | 2 | 100 | registras y recoges un 50 % más rápido | recargas un 12 % más lento |
 | `Decodificador` | 3 | 170 | abre puertas de llave hasta calidad 2 por 4 Componentes | 1,5 kg y mucho ruido (520 px) |
 
-Un sensor nuevo es un objeto con `Sensor` {Busca [tipos], Alcance px (0 = sin límite), Cada s, Muestra s, Ruido px, Max, Nombre 1}. Los tipos que se pueden buscar y el dibujo del dial: `Config.Sensores`. Rescate: `Rescate` {Umbral 0-1, Repara, Quita [estados]}. Forzar puertas: `AbreLlaves` {Rareza, Coste, Ruido}.
+Un sensor nuevo es un objeto con `Sensor` {Busca [tipos], Alcance px (0 = sin límite), Cada s, Muestra s, Ruido px, Max, Nombre 1, Senal s}. `Senal` (solo si busca nada más que salidas) deja lo encontrado en el mapa ese tiempo. Los tipos que se pueden buscar y el dibujo del dial: `Config.Sensores`. Rescate: `Rescate` {Umbral 0-1, Repara, Quita [estados]}. Forzar puertas: `AbreLlaves` {Rareza, Coste, Ruido}.
 
 ## 3. Armaduras nuevas
 | Id | Parte | Calidad | Valor | Bueno | Malo |

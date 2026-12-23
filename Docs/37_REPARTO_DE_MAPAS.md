@@ -20,6 +20,7 @@ El apartado que falta no se toca. Un mapa sin `Reparto` se queda como está en e
 - `Sectores [columnas, filas]`: todo se reparte primero en los sectores con menos cosas.
 - `Salidas {Separacion, Entrada, Rutas, Tile, Interruptor {Min, Max}}`: píxeles entre salidas y hasta cualquier entrada o portal. `Rutas 2` = tiene que haber dos caminos distintos. El interruptor queda entre Min y Max de su salida.
 - `Interes {Presupuesto, Separacion, Entrada, Lista [{Id, Peso}]}`: se eligen puntos hasta gastar el presupuesto; cada uno cuesta su `Importancia` y los importantes salen más lejos de las entradas.
+- `Terminales {Cantidad, Separacion, Entrada}` (fase 181): como mucho uno por sector. Lo que dan y cuánto dura: `Config.Mapa.Terminal`.
 - `Cajas {Separacion}`: las sueltas van a rincones.
 - `Enemigos {Separacion, Entrada, Relleno, Encuentros [{Encuentro, Peso, Lejos}]}`: reparte los guardias, y cada sector vacío recibe un grupo con probabilidad `Relleno`. `Lejos` 0-1 = desde qué parte del camino puede salir ese grupo: lo duro, lejos.
 
