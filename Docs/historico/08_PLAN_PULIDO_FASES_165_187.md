@@ -1,6 +1,8 @@
-# 08 — Roadmap de pulido
+# 08 — Plan de pulido (fases 165-187)
 
-Único plan vigente (aprobado por el usuario el 22-dic-2026; revisión aprobada el 23-dic). El porqué de cada tarea, con cifras: informe «Lost Signal: auditoría integral y plan de pulido» (https://claude.ai/artifact/41g4m8w88h6CPehyRstKnq). El plan anterior y el registro de las fases 0-164: `historico/08_ROADMAP_FASES_0_164.md`.
+> Cerrado el 23-dic-2026. Lo que quedaba pendiente está en `../08_MIGRATION_ROADMAP.md`, con su Id viejo entre paréntesis.
+
+Único plan vigente (aprobado por el usuario el 22-dic-2026; revisión aprobada el 23-dic). El porqué de cada tarea, con cifras: informe «Lost Signal: auditoría integral y plan de pulido» (https://claude.ai/artifact/41g4m8w88h6CPehyRstKnq). El plan anterior y el registro de las fases 0-164: `08_ROADMAP_FASES_0_164.md`.
 
 - Un PR por tarea. No mezclar refactor, funcionalidad y balance (`CLAUDE.md` §3.6).
 - Pruebas: **V** validadores, **S** caso nuevo en simulación, **M** en GDevelop. Con M, no se da por terminada hasta verla en el motor.

@@ -1,0 +1,105 @@
+# 08 — Lista de tareas (estabilización)
+
+Única lista de trabajo del proyecto desde el 23-dic-2026. Objetivo del usuario: corregir, pulir y dejar una base en la que añadir contenido sea configurar datos. **Nada de contenido nuevo por cantidad.** El plan anterior (fases 165-187), con lo ya hecho y sus criterios: `historico/08_PLAN_PULIDO_FASES_165_187.md`.
+
+- **Prioridad:** P0 bugs y estabilidad · P1 sistemas principales · P2 sensación y presentación · P3 rendimiento · P4 organización y herramientas · P5 guías. (Los «P1.3» del plan anterior son otra numeración: aquí salen solo entre paréntesis.)
+- **Estado:** ☐ pendiente · ◐ hecha y simulada, falta GDevelop · ☑ probada en GDevelop · ⏸ espera al usuario.
+- **Tipo:** bug · límite de diseño · deuda · rendimiento · mejora. Un bug solo es «confirmado» si se ha reproducido o se ve en el código; si no, es hipótesis.
+- **Pruebas:** V validadores · S simulación (`sim.js`, `navegacion.js`, `azar.js`…) · M en GDevelop.
+- Una tarea por cambio. Si una tarea destapa otra mayor, se apunta aquí y no se amplía la primera. Una tarea nueva lleva los mismos campos.
+- Se cierra cuando funciona, se integra, guarda bien, no va más lento, se ve y se oye, y no rompe lo que había.
+
+## Orden recomendado
+EST-02 y EST-03 (bugs con causa conocida), lo que salga de EST-04, EST-05, y después EST-13. Lo marcado ⏸ depende de que el usuario juegue.
+
+## P0 — Bugs y estabilidad
+
+### ◐ EST-01 Los enemigos se mueven con el juego en pausa · bug confirmado (fase 188)
+- **Problema:** en el menú de pausa algunos enemigos seguían andando, a saltos. Lo vio el usuario.
+- **Evidencia y causa:** el menú de pausa solo paraba la capa base (`Sis_EstadosGame`, `ChangeLayerTimeScale`). `lsVision` pasa a la capa `Avisos` al enemigo que combate detrás de un muro (silueta), y ahí el Pathfinding seguía su ruta: usa el tiempo de la capa del objeto (leído en el código del motor 5.7.290). La IA sí estaba parada. El inventario no fallaba: para el tiempo de toda la escena.
+- **Solución:** la pausa para y reanuda también `Avisos`. De paso, los ataques del jefe dejan de recargarse en pausa (`lsIA` contaba con el reloj de la escena).
+- **Toca:** `Sis_EstadosGame`, `lsIA` v20, `val/datos.py`. **Riesgo:** bajo; lo que vive en `Avisos` (barras, lupas, números) también se para. **Dep:** ninguna.
+- **Acepta:** en pausa nada del mundo se mueve y al volver sigue desde el mismo sitio. **Pruebas:** V (falla si la pausa olvida una capa) · M (`Docs/12` «Fase 188»).
+
+### ☐ EST-02 Vender un arma pierde sus accesorios y sus balas · bug confirmado (leído en el código)
+- **Problema:** el vendedor paga solo el arma; lo montado y lo cargado desaparece sin avisar.
+- **Evidencia y causa:** `lsComercio.precioVenta` cuenta `Items.<Id>.Valor` y `trato` no mira `Estado.Piezas` ni `Estado.Cargador`. Desarmar sí los devuelve (`lsComercio.desarmar`).
+- **Solución:** que el trato los devuelva a la mochila o al almacén con la misma cuenta que `desarmar`; si no caben, no hay trato.
+- **Toca:** `lsComercio`. **Riesgo:** medio, mueve objetos del jugador: todo o nada, como hoy. **Dep:** ninguna.
+- **Acepta:** tras vender, accesorios y balas están en tu inventario, sin duplicarse. **Pruebas:** S (caso nuevo y `azar.js`) · M.
+
+### ☐ EST-03 `nuevo_mapa.py` puede quedarse con el nivel de otra escena · bug confirmado (reproducido)
+- **Problema:** con una escena nueva y un `ID` que ya existe, reescribe `DatosGame.Mapas.<ID>` y su cartografía: la escena vieja se queda sin datos. Solo se nota al pasar los validadores.
+- **Evidencia y causa:** copia de `nivel0.py` cambiando solo `ESCENA`. La herramienta comprueba que la escena no exista, no que el `ID` sea de otra.
+- **Solución:** negarse si `Mapas.<ID>.Escena` es de otra escena. **Toca:** `Herramientas/nuevo_mapa.py`. **Riesgo:** nulo para el juego. **Dep:** ninguna.
+- **Acepta:** se niega con un mensaje claro y no escribe nada. **Pruebas:** repetir el caso.
+
+### ⏸ EST-04 Recorrido corto en GDevelop (P0.2, P0.4) · riesgo
+- **Problema:** casi todo lo hecho desde la fase 97 está simulado, no probado en el motor. El usuario ha dicho el 23-dic que lo que ha jugado va bien.
+- **Solución:** los 25 pasos de `Docs/12`; cada fallo entra aquí como tarea propia.
+- **Acepta:** cada paso con su resultado. **Pruebas:** M (usuario).
+
+## P1 — Sistemas principales
+
+### ⏸ EST-05 Región de prueba de la ciudad (P5.3) · validación
+- **Problema:** `Mapa_Centro` solo está simulado. **Solución:** los nueve pasos de `Docs/12` «Fase 187».
+- **Acepta:** transiciones, persistencia, IA, interiores, rendimiento y mapa, los seis. **Pruebas:** M (usuario). La ciudad completa (P5.4-P5.6) queda aparcada hasta entonces.
+
+### ⏸ EST-06 Vida del Capataz (P4.6) · decisión del usuario
+- **Problema:** con `Jefes.SkornCapataz.Vida` = 3 (tres veces la de un Skorn) cae antes de enseñar sus fases. **Solución:** probar 6, 12 y 20 con equipo inicial, azul y morado.
+- **Acepta:** la elige el usuario. **Pruebas:** M.
+
+### ⏸ EST-07 Economía y cartografía en el Santuario (P2.5, C6) · balance
+- **Problema:** precios de módulos y del acceso al Nivel 1 puestos sin medir. **Solución:** ajustar con cinco expediciones reales; después, el módulo de cartografía.
+- **Acepta:** llegar al Nivel 1 pide varias expediciones buenas. **Dep:** EST-04. **Pruebas:** S (`botin.js`) · M.
+
+### ☐ EST-08 Un arma tirada al suelo suelta sus accesorios aparte · límite de diseño
+- **Evidencia:** `tirarAlSuelo` en `Sis_Inventario`; el objeto del suelo guarda `ItemId`, cantidad, cargador, durabilidad y marcas, no las piezas. No se pierde nada, pero hay que recogerlo por separado.
+- **Solución:** guardar `Piezas` en el suelo. **Toca:** `lsInv.soltar`, recogida, `lsMapa.volcar`. **Riesgo:** medio (persistencia del mapa). Solo si molesta al usuario.
+- **Acepta:** se recoge igual que se tiró, también tras cruzar un portal. **Pruebas:** S · M.
+
+## P2 — Sensación y presentación
+
+### ◐ EST-09 Barra de vida pequeña en todos los enemigos · mejora pedida (fase 188)
+- **Problema:** solo la tenían los enemigos con equipo. **Solución:** la misma barra para todos, más pequeña (20 × 2 px), solo si está alerta o herido y nada lo tapa. Un jefe con barra propia arriba no la repite.
+- **Toca:** `Sis_Enemigos` (enemigos equipados), `lsVision` v2, `Config.BarraEnemigo`. **Riesgo:** bajo.
+- **Acepta:** se lee de un vistazo y no estorba ni delata a quien está tras un muro. **Pruebas:** S · M («Fase 188»).
+
+### ☐ EST-10 La duración de los resultados cuenta la pausa · bug confirmado, leve (leído en el código)
+- **Evidencia y causa:** `Sis_Expedicion` calcula `Duracion` con `Date.now()`. `Expedicion.Tiempo` ya cuenta solo lo jugado.
+- **Solución:** usar `Expedicion.Tiempo`. **Riesgo:** bajo; comprobar antes que nada más dependa del reloj real. **Acepta:** pausar no suma. **Pruebas:** S.
+
+### ⏸ EST-11 Repaso de interfaz y de lo que se sienta mal (P3.4) · mejora
+- **Solución:** solo lo que el usuario vea o sienta mal; cada cosa, su tarea. **Dep:** EST-04. **Pruebas:** M.
+
+## P3 — Rendimiento
+
+### ⏸ EST-12 Medir en GDevelop (P0.3) · rendimiento
+- **Problema:** no hay ninguna medida del motor. Candidatos, sin confirmar: los 13 `ForEach` de `Sis_Enemigos`, el filtro de tele y la luz.
+- **Solución:** pasos 23 a 25 del recorrido corto. Nada se optimiza antes. **Acepta:** FPS y los tres costes mayores de cada escena. **Pruebas:** M (usuario).
+
+## P4 — Organización y herramientas
+
+### ☐ EST-13 Probar las herramientas de contenido con un comando · deuda
+- **Evidencia:** el 23-dic `nuevo_item`, `nuevo_arma`, `nuevo_enemigo` (Skorn y robot), `nueva_puerta`, `nuevo_tema` y `nuevo_mapa` pasaron en una copia los cuatro validadores. Se comprobó a mano: nada avisa si un cambio de datos rompe una de ellas.
+- **Solución:** un validador que haga eso mismo en una carpeta temporal. **Dep:** EST-03. **Riesgo:** nulo para el juego. **Acepta:** una orden, menos de un minuto. **Pruebas:** romper una a propósito.
+
+### ☐ EST-14 Limpieza de ramas en GitHub · organización, necesita permiso
+- **Evidencia:** 62 ramas ya están enteras en `main`. Otras 13 tienen un commit que no está tal cual: 11 parecen fases que entraron por otra vía (sin comprobar una a una) y dos guardan commits propios del usuario (`j0-correcciones`, `project-thread-ebctr1`), que no se tocan. **Riesgo:** borrar no se deshace fácil: solo con su permiso.
+
+## P5 — Guías
+
+### ☐ EST-15 Guía central de contenido · documentación
+- **Evidencia:** `GUIA_CONTENIDO.md` ya dice dónde va cada cosa, y `13` los contratos y el orden de arranque. Falta el paso a paso de cada tipo de contenido, cómo probarlo y los errores comunes.
+- **Solución:** completar `GUIA_CONTENIDO.md`, sin documento nuevo. **Dep:** P0 cerrado y EST-13. **Acepta:** una sesión nueva añade un arma, un enemigo, un patrón de jefe y un mapa siguiéndola, sin leer código.
+
+### ☐ EST-16 Adelgazar `Docs/12` · documentación
+- **Evidencia:** más de 1190 líneas con el detalle de cada fase; solo el recorrido corto es imprescindible. **Solución:** al pasar EST-04, archivar en `historico/` lo que ya se haya visto. **Dep:** EST-04.
+
+## Revisado y sin tarea
+- Variables repetidas en los nueve enemigos: GDevelop lo exige; `val/enemigos.py` avisa si difieren.
+- Abrir una caja o el mapa (M) no para el juego: es una decisión (ADR-037 y ADR-104), no el fallo de EST-01.
+- Cerrar el juego a mitad de una expedición pierde lo llevado: regla de riesgo del juego.
+
+## Decisiones aprobadas que siguen valiendo (usuario, 23-dic-2026)
+Lo cartografiado se conserva al morir; el mapa abierto se cierra al moverse; excepciones de rareza de ADR-099 con la recompensa dorada de `Mis_Capataz`; la Unidad pesada deja su arma inservible; las tiendas venden hasta el tope del nivel más alto abierto. **Fuera:** minimapa permanente, aviso de sector en el HUD, más armas o jefes, otro generador de mapas y cambiar la navegación.
