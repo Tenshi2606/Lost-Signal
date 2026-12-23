@@ -34,6 +34,9 @@ def mangle(n): return "".join(ch if ch.isalnum() else "_%d" % ord(ch) for ch in 
 sc = escena(p, M.ESCENA)
 if sc is not None and not REHACER:
     sys.exit("La escena %s ya existe: se edita en GDevelop (ADR-021). Para rehacerla desde el generador y PERDER los retoques a mano, anade --rehacer." % M.ESCENA)
+previo = child(mapas, M.ID)
+if previo is not None and to_py(child(previo, "Escena")) != M.ESCENA:
+    sys.exit("El ID %s ya es de la escena %s: pon otro ID en el generador (con este se perderian los datos de ese mapa)." % (M.ID, to_py(child(previo, "Escena"))))
 if sc is None:
     sc = copy.deepcopy(base); nuevos_uuid(sc); sc["name"] = M.ESCENA; sc["mangledName"] = mangle(M.ESCENA)
     p["layouts"].append(sc)
