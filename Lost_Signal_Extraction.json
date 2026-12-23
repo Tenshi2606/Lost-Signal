@@ -5325,6 +5325,62 @@
         "name": "Niebla.png",
         "smoothed": true,
         "userAdded": true
+      },
+      {
+        "file": "assets/iconos/Hueco_Fusil.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/Hueco_Fusil.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Hueco_Cabeza.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/Hueco_Cabeza.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Hueco_Torso.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/Hueco_Torso.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Hueco_Brazos.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/Hueco_Brazos.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Hueco_Piernas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/Hueco_Piernas.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Hueco_Mochila.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/Hueco_Mochila.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Hueco_Complemento.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/Hueco_Complemento.png",
+        "smoothed": false,
+        "userAdded": false
       }
     ]
   },
@@ -23144,6 +23200,209 @@
                 {
                   "hasCustomCollisionMask": false,
                   "image": "assets/iconos/Plano_PiernasCarrera.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hueco_Fusil",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/Hueco_Fusil.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hueco_Cabeza",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/Hueco_Cabeza.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hueco_Torso",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/Hueco_Torso.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hueco_Brazos",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/Hueco_Brazos.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hueco_Piernas",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/Hueco_Piernas.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hueco_Mochila",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/Hueco_Mochila.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hueco_Complemento",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/Hueco_Complemento.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -64551,18 +64810,6 @@
                               "persistentUuid": "5050464f-748c-45ca-b932-cee412d7a59b"
                             },
                             {
-                              "name": "Ayuda",
-                              "type": "string",
-                              "value": "Click: select (its ammo and attachments turn green; a weapon shows its slots)   Right click: options   Double click, or run + click: quick move   Drag: move; an attachment or its ammo onto a weapon loads it; a repair item onto the robot; outside the panels, discard (on expedition)   Esc: close",
-                              "persistentUuid": "f892cab5-e7be-4ba4-b24f-eea226beeee1"
-                            },
-                            {
-                              "name": "AyudaTactil",
-                              "type": "string",
-                              "value": "Tap: select (its ammo and attachments turn green; a weapon shows its slots)   Hold: options   Double tap: quick move   Drag: move; an attachment or its ammo onto a weapon loads it; a repair item onto the robot; outside the panels, discard (on expedition)",
-                              "persistentUuid": "8e009f18-12ec-4959-8922-db98d91cf919"
-                            },
-                            {
                               "name": "Equipar",
                               "type": "string",
                               "value": "Equip",
@@ -64657,6 +64904,24 @@
                               "type": "string",
                               "value": "PARTS",
                               "persistentUuid": "8944247e-21bb-4ccf-897e-c74e127aba73"
+                            },
+                            {
+                              "name": "Cargando",
+                              "type": "string",
+                              "value": "Loading",
+                              "persistentUuid": "8b1f6a8f-bd3a-4a6b-b513-24f21da7de13"
+                            },
+                            {
+                              "name": "Ayuda",
+                              "type": "string",
+                              "value": "Right click: options   Double click: quick move   Drag: move, equip, attach to a weapon or load it   Esc: close",
+                              "persistentUuid": "a83d3b31-1b46-474b-b051-49815163bae0"
+                            },
+                            {
+                              "name": "AyudaTactil",
+                              "type": "string",
+                              "value": "Hold: options   Double tap: quick move   Drag: move, equip, attach to a weapon or load it",
+                              "persistentUuid": "cba20ca3-7b1b-46bc-91f6-6621da148209"
                             }
                           ]
                         },
@@ -64793,12 +65058,6 @@
                                   "persistentUuid": "689315a2-08d9-43f0-8e11-084567f4883c",
                                   "type": "string",
                                   "value": "Out of stock"
-                                },
-                                {
-                                  "name": "Ayuda",
-                                  "persistentUuid": "6861b498-e9ff-4b8a-837d-28ce259290c3",
-                                  "type": "string",
-                                  "value": "right click: clear"
                                 },
                                 {
                                   "name": "Ciclar",
@@ -69242,7 +69501,7 @@
                   "name": "Corto",
                   "persistentUuid": "26c0483b-9727-4eb7-a725-4f7ea1953cbc",
                   "type": "string",
-                  "value": "Blind. TV"
+                  "value": "TV+"
                 },
                 {
                   "name": "Descripcion",
@@ -85977,6 +86236,12 @@
                           "value": 3
                         }
                       ]
+                    },
+                    {
+                      "name": "Icono",
+                      "type": "string",
+                      "value": "Hueco_Complemento",
+                      "persistentUuid": "347790d4-5c3d-4683-877d-7a3593fb4dd8"
                     }
                   ]
                 },
@@ -86035,6 +86300,12 @@
                           "value": 3
                         }
                       ]
+                    },
+                    {
+                      "name": "Icono",
+                      "type": "string",
+                      "value": "Hueco_Complemento",
+                      "persistentUuid": "de0271ab-4328-42cf-abcb-782453d825ac"
                     }
                   ]
                 },
@@ -86093,6 +86364,12 @@
                           "value": 3
                         }
                       ]
+                    },
+                    {
+                      "name": "Icono",
+                      "type": "string",
+                      "value": "Hueco_Complemento",
+                      "persistentUuid": "e6875d08-e5aa-4baa-962f-795b00b88fc5"
                     }
                   ]
                 },
@@ -86125,6 +86402,12 @@
                       "persistentUuid": "bc4af247-227e-4503-b811-d8bad5c34603",
                       "type": "string",
                       "value": ""
+                    },
+                    {
+                      "name": "Icono",
+                      "type": "string",
+                      "value": "Hueco_Fusil",
+                      "persistentUuid": "edeb8155-7d35-413a-bdba-e657e2f5173a"
                     }
                   ]
                 },
@@ -86157,6 +86440,12 @@
                       "persistentUuid": "9907cca9-30e5-44b3-a1e1-2a7b58b8cad7",
                       "type": "string",
                       "value": ""
+                    },
+                    {
+                      "name": "Icono",
+                      "type": "string",
+                      "value": "Hueco_Fusil",
+                      "persistentUuid": "2aa21e28-d0d1-4662-8f3f-7dea21d945ec"
                     }
                   ]
                 },
@@ -86215,6 +86504,12 @@
                           "value": 1
                         }
                       ]
+                    },
+                    {
+                      "name": "Icono",
+                      "type": "string",
+                      "value": "Hueco_Brazos",
+                      "persistentUuid": "0924966d-7e62-4d88-ba77-b37451c4931d"
                     }
                   ]
                 },
@@ -86273,6 +86568,12 @@
                           "value": 0
                         }
                       ]
+                    },
+                    {
+                      "name": "Icono",
+                      "type": "string",
+                      "value": "Hueco_Cabeza",
+                      "persistentUuid": "bb807981-6d20-486d-9404-6bf3d9922304"
                     }
                   ]
                 },
@@ -86331,6 +86632,12 @@
                           "value": 1
                         }
                       ]
+                    },
+                    {
+                      "name": "Icono",
+                      "type": "string",
+                      "value": "Hueco_Mochila",
+                      "persistentUuid": "ff1ac51d-69ca-46cb-8c06-710393e85df5"
                     }
                   ]
                 },
@@ -86389,6 +86696,12 @@
                           "value": 2
                         }
                       ]
+                    },
+                    {
+                      "name": "Icono",
+                      "type": "string",
+                      "value": "Hueco_Piernas",
+                      "persistentUuid": "e1bf8501-dda2-4c3a-a1b4-2396b863629b"
                     }
                   ]
                 },
@@ -86447,6 +86760,12 @@
                           "value": 1
                         }
                       ]
+                    },
+                    {
+                      "name": "Icono",
+                      "type": "string",
+                      "value": "Hueco_Torso",
+                      "persistentUuid": "ba8d97b0-9771-4e67-838e-b08c6db08446"
                     }
                   ]
                 }
@@ -121250,18 +121569,6 @@
                   "persistentUuid": "3ab558aa-cc25-4a15-8abf-d78d36aae087"
                 },
                 {
-                  "name": "Ayuda",
-                  "type": "string",
-                  "value": "Clic: elegir (en verde, sus balas y accesorios; un arma enseña sus ranuras)   Clic derecho: opciones   Doble clic, o correr + clic: mover rápido   Arrastrar: mover; un accesorio o sus balas sobre un arma se le ponen; una reparación, sobre el robot; fuera de los paneles, tirar (en expedición)   Esc: cerrar",
-                  "persistentUuid": "51b6261f-707c-4365-b0b2-c6f7a9e48913"
-                },
-                {
-                  "name": "AyudaTactil",
-                  "type": "string",
-                  "value": "Tocar: elegir (en verde, sus balas y accesorios; un arma enseña sus ranuras)   Mantener: opciones   Doble toque: mover rápido   Arrastrar: mover; un accesorio o sus balas sobre un arma se le ponen; una reparación, sobre el robot; fuera de los paneles, tirar (en expedición)",
-                  "persistentUuid": "1c81d649-20b3-4806-9850-2fca3aa598f1"
-                },
-                {
                   "name": "Equipar",
                   "type": "string",
                   "value": "Equipar",
@@ -121356,6 +121663,24 @@
                   "type": "string",
                   "value": "PIEZAS",
                   "persistentUuid": "47345c10-0594-4013-9a7e-3ee0b5b6ccae"
+                },
+                {
+                  "name": "Cargando",
+                  "type": "string",
+                  "value": "Cargando",
+                  "persistentUuid": "d633591a-6c81-4412-95f1-d72682681430"
+                },
+                {
+                  "name": "Ayuda",
+                  "type": "string",
+                  "value": "Clic derecho: opciones   Doble clic: mover rápido   Arrastrar: mover, equipar, montar en un arma o cargarla   Esc: cerrar",
+                  "persistentUuid": "db39b304-1a1b-4d54-9638-08ba24c6b2e1"
+                },
+                {
+                  "name": "AyudaTactil",
+                  "type": "string",
+                  "value": "Mantener: opciones   Doble toque: mover rápido   Arrastrar: mover, equipar, montar en un arma o cargarla",
+                  "persistentUuid": "c5bfaa18-dd70-4e1e-a1eb-a1720aacc0e2"
                 }
               ]
             },
@@ -121492,12 +121817,6 @@
                       "persistentUuid": "19fc6a1e-1ae3-463c-ae18-36b7da59ac73",
                       "type": "string",
                       "value": "Sin existencias"
-                    },
-                    {
-                      "name": "Ayuda",
-                      "persistentUuid": "cab9086a-1961-4c88-864e-a262bcaaeb2a",
-                      "type": "string",
-                      "value": "clic derecho: vaciar"
                     },
                     {
                       "name": "Ciclar",
@@ -161247,6 +161566,7 @@
                 "// mochila y armadura debajo. ESTADO (game.lsRobot, salud.js): integridad, dano estructural, armadura y estados. En expedicion,",
                 "// soltar un objeto de reparacion de la mochila sobre la barra lo deja en Player.Curacion y empieza al cerrar (supervivencia.js).",
                 "// Tienda, almacen, panel de lista, robot, menu de objeto y ficha son PARTES: bloques propios, antes de este (game.lsInvPartes.<Nombre>, ADR-105).",
+                "// Cargar un arma arrastrando balas tarda su TiempoRecarga (fase 202): U.carga {arma, bala, t, total}. Si coges el arma o las balas, o cierras, no se carga ninguna.",
                 "// Aqui queda lo comun: abrir y cerrar, huecos, mochila, caja, uso rapido, armado, arrastrar y soltar, casillas y textos.",
                 "// Contrato de una parte { version, y los pasos que necesite }. Se llaman en el orden de los bloques, con K = lo comun de este fotograma:",
                 "//   abrir(K), cerrar(K)       al abrir y al cerrar",
@@ -161318,7 +161638,7 @@
                 "    limpiar();",
                 "    [U.dib, U.dibTip, U.dibCtx, U.dibNum].forEach(function (o) { if (o) o.deleteFromScene(); });",
                 "    U.dib = null; U.dibTip = null; U.dibCtx = null; U.dibNum = null;",
-                "    Object.assign(U, { abierto: false, otro: null, equipo: null, tienda: null, menu: null, drag: null, soltarUIA: true, ctx: null, fijo: null, sel: null, armaSel: null });",
+                "    Object.assign(U, { abierto: false, otro: null, equipo: null, tienda: null, menu: null, drag: null, carga: null, soltarUIA: true, ctx: null, fijo: null, sel: null, armaSel: null });",
                 "    if (U.saqueo) { U.saqueo = null; U.cerrar = false; return; } // no habia pausa que deshacer",
                 "    est.getChild(\"Pausa\").setNumber(0);",
                 "    runtimeScene.getTimeManager().setTimeScale(1);",
@@ -161452,16 +161772,14 @@
                 "    const a = p.tienda || p.zona || p.rapido !== undefined ? \"\" : L.armaId(r.e);",
                 "    return a && def && L.encajaPieza(def, a, def.Ranura) ? { slot: true, pieza: def.Ranura, armaId: a, x: r.x, y: r.y, w: r.w / C, h: r.h / C, v: pieza(r.e.uid, def.Ranura) } : null;",
                 "  };",
-                "  // Balas sobre un arma: la cargan (fase 199); lo que sobra vuelve a su sitio",
+                "  // Balas sobre un arma: la cargan (fases 199 y 202); mientras, las balas esperan en su sitio",
+                "  const fbArma = function (e) { return game.lsArmas ? game.lsArmas.cfg(L.armaId(e)) : leer(\"Config.FeedbackArma\"); };",
                 "  const modsArma = game.lsRobot ? game.lsRobot.modulos(raiz).arma : null;",
                 "  const enCargador = function (p, r, d) {",
                 "    if (p.tienda || p.zona || d.tienda || p.rapido !== undefined) return null;",
                 "    const n = L.cabenBalas(r.e, d.e, modsArma); if (n < 0) return null;",
                 "    return { x: r.x, y: r.y, w: r.w, h: r.h, ok: n > 0, lleno: n === 0, hacer: function () {",
-                "      const e = armaDe(r.e.uid).getChild(\"Estado\"), c = e.getChild(\"Cargador\"), AA = E.getChild(\"ArmaActual\"); c.add(n); if (L.esKit(d.e)) e.getChild(\"BalasKit\").add(n);",
-                "      if (enExp && AA.getChild(\"Uid\").getAsString() === r.e.uid) AA.getChild(\"Cargador\").setNumber(c.getAsNumber()); // si no, contaria como disparos",
-                "      suena((game.lsArmas ? game.lsArmas.cfg(L.armaId(r.e)) : leer(\"Config.FeedbackArma\")).SonidoRecargaFin);",
-                "      d.e.Cantidad -= n; if (d.e.Cantidad > 0) devolver(d); return true;",
+                "      devolver(d); U.carga = { arma: r.e.uid, bala: d.e.uid, t: 0, total: L.statsArma(r.e, modsArma).TiempoRecarga, r: performance.now() }; suena(fbArma(r.e).SonidoRecarga); return true;",
                 "    } };",
                 "  };",
                 "  // Donde se equipa: tus huecos y, si es un accesorio, las armas que llevas puestas; los libres, primero",
@@ -161602,6 +161920,18 @@
                 "  K.va = function (e) { return !!foco && L.vaCon(foco, e.ItemId); };",
                 "  const seElige = function (p) { const d = U.drag; return !!d && p.slot && !p.cuerpo && !d.tienda && !d.zonaC && (p.rapido !== undefined ? L.rapidoCompat(L.def(d.e.ItemId)) : acepta(p, L.def(d.e.ItemId))); }; // huecos donde vale lo que arrastras",
                 "",
+                "  if (U.carga) { // reloj real: con el inventario abierto el juego suele estar en pausa",
+                "    const q = U.carga, a = localiza(q.arma), b = localiza(q.bala), n = a && b ? L.cabenBalas(a.r.e, b.r.e, modsArma) : 0, ahora = performance.now();",
+                "    q.t += Math.min(0.1, (ahora - q.r) / 1000); q.r = ahora;",
+                "    if (n <= 0) { U.carga = null; U.sucio = true; }",
+                "    else if (q.t >= q.total) {",
+                "      b.p.v.fromJSObject(b.p.v.toJSObject().filter(function (x) { if (x.uid === q.bala) x.Cantidad -= n; return x.Cantidad > 0; }));",
+                "      const e = armaDe(q.arma).getChild(\"Estado\"), c = e.getChild(\"Cargador\"), AA = E.getChild(\"ArmaActual\"); c.add(n); if (L.esKit(b.r.e)) e.getChild(\"BalasKit\").add(n);",
+                "      if (enExp && AA.getChild(\"Uid\").getAsString() === q.arma) AA.getChild(\"Cargador\").setNumber(c.getAsNumber()); // si no, contaria como disparos",
+                "      suena(fbArma(a.r.e).SonidoRecargaFin); U.carga = null; U.sucio = true;",
+                "    }",
+                "  }",
+                "",
                 "  // ---------- Dibujo ----------",
                 "  // Lienzos del panel (Shape Painter): se crean al usarlos y se borran al cerrar",
                 "  const lienzo = function (k, z) { if (!U[k]) { U[k] = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U[k].setLayer(\"Interfaz\"); U[k].setZOrder(z); } return U[k]; };",
@@ -161626,7 +161956,7 @@
                 "      let fin = p.x + p.w * C; if (p.slot) paneles.forEach(function (q) { if (q.slot && q.y === p.y && q.x >= fin && q.x - fin < 20) fin = q.x + q.w * C; });",
                 "      cabecera(p.x, p.y - (p.sec || p.tabs ? 54 : 32), fin - p.x);",
                 "    }",
-                "    marco(p.x, p.y, p.w * C, p.h * C, p.borde);",
+                "    if (!p.slot || p.borde) marco(p.x, p.y, p.w * C, p.h * C, p.borde); // un hueco suelto es solo su casilla",
                 "    if (p === mochilaP && KC) { const by = p.y + p.h * C + 8; rect(p.x, by, p.w * C, 4, \"34;34;40\", 255, null); rect(p.x, by, p.w * C * Math.min(1, KC.pct), 4, colCarga(KC), 255, null); }",
                 "    rect(p.x, p.y, p.w * C, p.h * C, CA.Fondo, 255, null); // casillas: fondo y una linea por fila y columna (no un rectangulo por casilla)",
                 "    const gr = CA.Grosor, nx = p.slot ? 1 : p.w, ny = p.slot ? 1 : p.h, aw = p.w * C, ah = p.h * C;",
@@ -161647,6 +161977,8 @@
                 "      if (du) { rect(r.x + 3, r.y + r.h - 6, r.w - 6, 3, \"20;20;20\", 255, null); rect(r.x + 3, r.y + r.h - 6, (r.w - 6) * (roto ? 1 : du.frac), 3, du.color, 255, null); }",
                 "    });",
                 "  });",
+                "  const enCarga = U.carga && localiza(U.carga.arma);",
+                "  if (enCarga) { const r = enCarga.r, f = Math.min(1, U.carga.t / U.carga.total); rect(r.x + 1, r.y + 1, r.w - 2, r.h - 2, MA.Fondo, 150, null); rect(r.x + 8, r.y + r.h / 2 + 10, r.w - 16, 6, BO.Fondo, 255, null); rect(r.x + 8, r.y + r.h / 2 + 10, (r.w - 16) * f, 6, BO.Marca, 255, null); }",
                 "  cada(\"pintar\");",
                 "  if (U.drag) {",
                 "    if (dest) rect(dest.x, dest.y, dest.w, dest.h, dest.ok ? \"60;170;80\" : \"180;60;60\", 110, null);",
@@ -161692,6 +162024,7 @@
                 "    return creados;",
                 "  };",
                 "  Object.assign(K, { texto: texto, textoEn: textoEn, apila: apila, icono: icono, dibujarItem: dibujarItem });",
+                "  const vacio = panelBajo && panelBajo.slot ? panelBajo.hueco : \"\"; if (vacio !== U.vacio) { U.vacio = vacio; U.sucio = true; }",
                 "  if (U.sucio) {",
                 "    U.sucio = false;",
                 "    limpiar();",
@@ -161699,15 +162032,17 @@
                 "      const lista = items(p);",
                 "      if (p === mochilaP && KC) texto(tx(\"Carga\") + \" \" + (Math.round(KC.peso * 10) / 10) + \" / \" + Math.round(KC.max) + \" kg\", p.x, p.y + p.h * C + 14, 13).setColor(colCarga(KC));",
                 "      if (p.titulo) texto(p.titulo + (p.slot ? \"\" : \"   \" + lista.reduce(function (s, r) { return s + (r.w / C) * (r.h / C); }, 0) + \"/\" + p.w * p.h), p.x + (p.tam ? 0 : 3), p.y - (p.sec || p.tabs ? 50 : p.tam ? 24 : 28), p.tam || 15).setColor(MA.Titulo);",
-                "      if (p.slot && !lista.length) { const t = textoEn(p.etiqueta, { x: p.x, y: p.y, w: p.w * C, h: p.h * C }, 11, p.w * C - 5, p.h * C - 4); t.setTextAlignment(\"center\"); t.setColor(CA.Nombre); }",
+                "      if (p.slot && !lista.length) { // vacio: la silueta de lo que va; su nombre, al pasar por encima",
+                "        const f = (J.Equipo[p.hueco] || {}).Icono; if (f) icono(f, p.x + p.w * C / 2, p.y + p.h * C / 2, p.w * C - 16, p.h * C - 16);",
+                "        if (!f || p === panelBajo) textoEn(p.etiqueta, { x: p.x, y: f ? p.y + p.h * C - 15 : p.y, w: p.w * C, h: f ? 14 : p.h * C }, 10).setColor(CA.Nombre);",
+                "      }",
                 "      if (p.roto && !lista.length) { const dr = L.def(p.roto) || {}; texto((dr.Corto || dr.Nombre || p.roto) + \" \" + tx(\"Destruido\"), p.x + 4, p.y + 20, 11, p.w * C - 8, p.h * C - 22).setColor(\"200;90;80\"); } // lo llevaba, pero no ha sobrevivido",
                 "      lista.forEach(dibujarItem);",
                 "    });",
                 "    if (K.robot) texto(tx(\"Piezas\"), xPartes + 3, fila(0) - 28, 15).setColor(MA.Titulo);",
                 "    cada(\"textos\");",
-                "    texto(U.saqueo ? tx(\"AyudaSaqueo\") : primera(\"ayuda\") || tx(tactil ? \"AyudaTactil\" : \"Ayuda\"), ox + 40, oy + H - 44, 12, W - 80, 38).setColor(CA.Nombre);",
-                "    const rapidos = paneles.filter(function (p) { return p.rapido != null; }), ur = rapidos[rapidos.length - 1];",
-                "    if (ur) texto(TR.Ayuda, ur.x + ur.w * C + 12, ur.y + ur.h * C - 14, 11).setColor(CA.Nombre);",
+                "    texto(U.saqueo ? tx(\"AyudaSaqueo\") : primera(\"ayuda\") || tx(tactil ? \"AyudaTactil\" : \"Ayuda\"), ox + 40, oy + H - 34, 12, W - 80, 30).setColor(CA.Nombre);",
+                "    if (enCarga) textoEn(tx(\"Cargando\"), { x: enCarga.r.x, y: enCarga.r.y, w: enCarga.r.w, h: enCarga.r.h - 14 }, 12);",
                 "    if (!enExp) texto(tc(\"Creditos\") + \" \" + creditos + \" \" + moneda, ox + 40, oy + 12, 16);",
                 "    const rep = function (s, n, v) { return s.replace(\"{n}\", n).replace(\"{v}\", Math.round(v)).replace(\"{moneda}\", moneda); };",
                 "    if (enExp) texto(rep(tx(\"Botin\"), BT.Objetos, BT.Valor) + (BT.SinValor ? tx(\"BotinSinValor\").replace(\"{k}\", BT.SinValor) : \"\"), ox + 40, oy + 12, 15);",
