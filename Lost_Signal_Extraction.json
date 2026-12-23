@@ -64459,13 +64459,13 @@
                             {
                               "name": "Ayuda",
                               "type": "string",
-                              "value": "Click: select (its ammo and attachments turn green; a weapon shows its slots)   Right click: options   Double click, or run + click: quick move   Drag: move; an attachment onto a weapon fits it; a repair item onto the robot; outside the panels, discard (on expedition)   Esc: close",
+                              "value": "Click: select (its ammo and attachments turn green; a weapon shows its slots)   Right click: options   Double click, or run + click: quick move   Drag: move; an attachment or its ammo onto a weapon loads it; a repair item onto the robot; outside the panels, discard (on expedition)   Esc: close",
                               "persistentUuid": "f892cab5-e7be-4ba4-b24f-eea226beeee1"
                             },
                             {
                               "name": "AyudaTactil",
                               "type": "string",
-                              "value": "Tap: select (its ammo and attachments turn green; a weapon shows its slots)   Hold: options   Double tap: quick move   Drag: move; an attachment onto a weapon fits it; a repair item onto the robot; outside the panels, discard (on expedition)",
+                              "value": "Tap: select (its ammo and attachments turn green; a weapon shows its slots)   Hold: options   Double tap: quick move   Drag: move; an attachment or its ammo onto a weapon loads it; a repair item onto the robot; outside the panels, discard (on expedition)",
                               "persistentUuid": "8e009f18-12ec-4959-8922-db98d91cf919"
                             },
                             {
@@ -64551,6 +64551,12 @@
                               "type": "string",
                               "value": "Map",
                               "persistentUuid": "b7dc6001-8c3c-484a-a3aa-a57e87626fcb"
+                            },
+                            {
+                              "name": "ArmaLlena",
+                              "type": "string",
+                              "value": "The weapon is already full.",
+                              "persistentUuid": "bee64e68-7fcc-4a0a-bf20-f26c778fb80d"
                             }
                           ]
                         },
@@ -121146,13 +121152,13 @@
                 {
                   "name": "Ayuda",
                   "type": "string",
-                  "value": "Clic: elegir (en verde, sus balas y accesorios; un arma enseña sus ranuras)   Clic derecho: opciones   Doble clic, o correr + clic: mover rápido   Arrastrar: mover; un accesorio sobre un arma se le pone; una reparación, sobre el robot; fuera de los paneles, tirar (en expedición)   Esc: cerrar",
+                  "value": "Clic: elegir (en verde, sus balas y accesorios; un arma enseña sus ranuras)   Clic derecho: opciones   Doble clic, o correr + clic: mover rápido   Arrastrar: mover; un accesorio o sus balas sobre un arma se le ponen; una reparación, sobre el robot; fuera de los paneles, tirar (en expedición)   Esc: cerrar",
                   "persistentUuid": "51b6261f-707c-4365-b0b2-c6f7a9e48913"
                 },
                 {
                   "name": "AyudaTactil",
                   "type": "string",
-                  "value": "Tocar: elegir (en verde, sus balas y accesorios; un arma enseña sus ranuras)   Mantener: opciones   Doble toque: mover rápido   Arrastrar: mover; un accesorio sobre un arma se le pone; una reparación, sobre el robot; fuera de los paneles, tirar (en expedición)",
+                  "value": "Tocar: elegir (en verde, sus balas y accesorios; un arma enseña sus ranuras)   Mantener: opciones   Doble toque: mover rápido   Arrastrar: mover; un accesorio o sus balas sobre un arma se le ponen; una reparación, sobre el robot; fuera de los paneles, tirar (en expedición)",
                   "persistentUuid": "1c81d649-20b3-4806-9850-2fca3aa598f1"
                 },
                 {
@@ -121238,6 +121244,12 @@
                   "type": "string",
                   "value": "Mapa",
                   "persistentUuid": "d8ef1eb8-5bca-4338-9884-bd5d8431b3ab"
+                },
+                {
+                  "name": "ArmaLlena",
+                  "type": "string",
+                  "value": "El arma ya está llena.",
+                  "persistentUuid": "cdbc0886-49af-4857-b7cb-eec021e15356"
                 }
               ]
             },
@@ -161333,6 +161345,18 @@
                 "    const a = p.tienda || p.zona || p.rapido !== undefined ? \"\" : L.armaId(r.e);",
                 "    return a && def && L.encajaPieza(def, a, def.Ranura) ? { slot: true, pieza: def.Ranura, armaId: a, x: r.x, y: r.y, w: r.w / C, h: r.h / C, v: pieza(r.e.uid, def.Ranura) } : null;",
                 "  };",
+                "  // Balas sobre un arma: la cargan (fase 199); lo que sobra vuelve a su sitio",
+                "  const modsArma = game.lsRobot ? game.lsRobot.modulos(raiz).arma : null;",
+                "  const enCargador = function (p, r, d) {",
+                "    if (p.tienda || p.zona || d.tienda || p.rapido !== undefined) return null;",
+                "    const n = L.cabenBalas(r.e, d.e, modsArma); if (n < 0) return null;",
+                "    return { x: r.x, y: r.y, w: r.w, h: r.h, ok: n > 0, lleno: n === 0, hacer: function () {",
+                "      const e = armaDe(r.e.uid).getChild(\"Estado\"), c = e.getChild(\"Cargador\"), AA = E.getChild(\"ArmaActual\"); c.add(n); if (L.esKit(d.e)) e.getChild(\"BalasKit\").add(n);",
+                "      if (enExp && AA.getChild(\"Uid\").getAsString() === r.e.uid) AA.getChild(\"Cargador\").setNumber(c.getAsNumber()); // si no, contaria como disparos",
+                "      suena((game.lsArmas ? game.lsArmas.cfg(L.armaId(r.e)) : leer(\"Config.FeedbackArma\")).SonidoRecargaFin);",
+                "      d.e.Cantidad -= n; if (d.e.Cantidad > 0) devolver(d); return true;",
+                "    } };",
+                "  };",
                 "  // Donde se equipa: tus huecos y, si es un accesorio, las armas que llevas puestas; los libres, primero",
                 "  const huecos = function (e) {",
                 "    const def = L.def(e.ItemId), l = paneles.filter(function (s) { return s.slot && !s.cuerpo && s.rapido === undefined; });",
@@ -161344,6 +161368,7 @@
                 "  const destino = function (d) {",
                 "    if (!panelBajo) return null;",
                 "    const r = primera(\"destino\", d, panelBajo); if (r !== undefined) return r;",
+                "    const b = itemBajo && enCargador(panelBajo, itemBajo, d); if (b) return b;",
                 "    return destinoPanel(d, (itemBajo && !d.tienda && enArma(panelBajo, itemBajo, L.def(d.e.ItemId))) || panelBajo);",
                 "  };",
                 "  const destinoPanel = function (d, p) {",
@@ -161451,7 +161476,7 @@
                 "    if (dest) suena(\"MenuMover\"); // se oye al soltar una pieza en su sitio",
                 "    if (primera(\"soltar\", d)) { /* se lo queda una parte */ }",
                 "    else if (!dest) { if (!(enExp && tirarAlSuelo(d.e))) devolver(d); }",
-                "    else if (!(dest.ok && dest.hacer())) { const av = dest.aviso ? tc(dest.aviso) : dest.cajaMal ? tx(\"CajaNo\") : dest.secMal ? tx(\"VaEn\").replace(\"{cat}\", tx(\"Cat\" + L.seccion(d.e.ItemId))) : \"\"; if (av) L.aviso(runtimeScene, av, 2); devolver(d); }",
+                "    else if (!(dest.ok && dest.hacer())) { const av = dest.aviso ? tc(dest.aviso) : dest.lleno ? tx(\"ArmaLlena\") : dest.cajaMal ? tx(\"CajaNo\") : dest.secMal ? tx(\"VaEn\").replace(\"{cat}\", tx(\"Cat\" + L.seccion(d.e.ItemId))) : \"\"; if (av) L.aviso(runtimeScene, av, 2); devolver(d); }",
                 "    // Sin mover: elegir; dos seguidos: mover rapido",
                 "    if (U.toque && Math.hypot(mx - U.toque.x, my - U.toque.y) < 8) {",
                 "      const ahora = performance.now(), uid = U.toque.uid;",
@@ -161543,7 +161568,7 @@
                 "    const e = r.e, def = L.def(e.ItemId), creados = [];",
                 "    if (def.Icono) creados.push(icono(def.Icono, r.x + r.w / 2, r.y + r.h / 2, r.w - 8, r.h - 8));",
                 "    else creados.push(r.w < 1.5 * C ? texto((def.Corto || def.Nombre).replace(/^(\\S{4})\\S{2,}.*/, '$1.'), r.x + 2, r.y + 2, 10, r.w - 2, r.h - 14) : texto(def.Corto || def.Nombre, r.x + 3, r.y + 2, 11, r.w - 6, r.h - 16));",
-                "    const pp = primera(\"pie\", e), pie = pp ? pp.t : L.armaId(e) ? String(e.Estado.Cargador) : L.maxPila(def) > 1 ? \"x\" + e.Cantidad : \"\";",
+                "    const pp = primera(\"pie\", e), pie = pp ? pp.t : L.armaId(e) ? e.Estado.Cargador + \"/\" + L.statsArma(e, modsArma).CapacidadCargador : L.maxPila(def) > 1 ? \"x\" + e.Cantidad : \"\";",
                 "    if (pie) { const t = texto(pie, 0, 0, 12); if (pp && pp.c) t.setColor(pp.c); t.setPosition(r.x + r.w - t.getWidth() - 3, r.y + r.h - t.getHeight() - 1); t.setZOrder(1003); creados.push(t); if (!r.lleva) U.placas.push([t.getX() - 2, t.getY(), t.getWidth() + 4, t.getHeight()]); }",
                 "    if (L.marcado(e) && !e.Tienda) { const m = texto(\"●\", r.x + 3, r.y + r.h - 15, 9); m.setColor(L.esKit(e) ? \"150;150;150\" : \"240;170;60\"); creados.push(m); } // no se puede vender: gris = kit, naranja = comprado",
                 "    return creados;",
@@ -162431,11 +162456,11 @@
                 "//      vaCon (un arma con sus balas y sus accesorios), statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 41) return;",
+                "  if (game.lsInv && game.lsInv.version === 42) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 41,",
+                "    version: 42,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -162699,6 +162724,11 @@
                 "      if (!(n > 0) || !id) return n; // shortcut: las balas compradas pierden su marca en el cargador de un arma encontrada; se venden por menos de lo que cuestan",
                 "      const kit = Math.min(n, inst.Estado.BalasKit || 0), de = function (c, k) { const m = L.nueva(id, c); if (k) m.Estado.Kit = 1; else if (L.comprado(inst)) m.Estado.Comprado = 1; return c > 0 ? L.meter(arrVar, m, tipo) : 0; };",
                 "      const quedan = de(kit, true); inst.Estado.BalasKit = quedan; return quedan + de(n - kit, false);",
+                "    },",
+                "    // Cuantas balas de la pila b entran en el arma inst (0 = esta llena, -1 = no son suyas). mods: lsRobot.modulos(raiz).arma",
+                "    cabenBalas: function (inst, b, mods) {",
+                "      const a = game.lsDatos.leer(\"Armas\")[L.armaId(inst)], d = L.def(b.ItemId); if (!a || !d || d.Tipo !== \"municion\" || d.Calibre !== a.Calibre) return -1;",
+                "      return Math.max(0, Math.min(b.Cantidad, L.statsArma(inst, mods).CapacidadCargador - ((inst.Estado && inst.Estado.Cargador) || 0)));",
                 "    },",
                 "    // true si uno es un arma y el otro sus balas o un accesorio que le entra (fase 169: lo que se enciende al elegir)",
                 "    vaCon: function (a, b) {",
