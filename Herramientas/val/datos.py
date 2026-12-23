@@ -431,6 +431,21 @@ for l in p["layouts"]:
 for k, j in D.get("Jefes", {}).items():
     if j.get("Objeto") not in EN: err(f"Jefes.{k}: Objeto '{j.get('Objeto')}' no esta en Enemigos")
     tabla(f"Jefes.{k}", j.get("TablaLoot"))
+    if bool(j.get("Patrones")) != (j.get("Perfil") == "jefe"): err(f"Jefes.{k}: Patrones y Perfil 'jefe' van juntos")
+    for d in [d for l in [j] + (j.get("Fases") or []) for d in l.get("Patrones") or []]:  # P4.4, ADR-101
+        t = d.get("Tipo"); quien = f"Jefes.{k}: patron {t}"; ch = d.get("Choque") or {}
+        pide = {"Embestida": ("Largo", "Velocidad", "Ancho", "Dano", "Choque"), "Area": ("Explosion",), "Refuerzos": ("Encuentro",)}.get(t)
+        if pide is None: err(f"{quien}: tipo desconocido"); continue
+        falta = [c for c in ("Aviso", "Fija", "Min", "Max", "Cada", "Cansado", "Sonido") + pide if c not in d]
+        if falta: err(f"{quien}: falta {falta}"); continue
+        if d["Aviso"] < 0.8 or (d.get("Repite") and (d.get("AvisoRepite") or 0) < 0.5) or not 0 <= d["Fija"] < min(d["Aviso"], d.get("AvisoRepite") or 9): err(f"{quien}: aviso demasiado corto (0.8 s; 0.5 s la repetida) o Fija mayor que el")
+        if d["Cansado"] <= 0 and not ch.get("Aturde"): err(f"{quien}: sin hueco para responder")
+        for e in (d.get("Explosion"), ch.get("Explosion")):
+            if e and (e not in D["Explosiones"] or D["Explosiones"][e].get("Jugador")): err(f"{quien}: Explosion '{e}' no existe o es del jugador")
+        if t == "Area" and (D["Explosiones"].get(d["Explosion"]) or {}).get("Radio", 999) > 140 * (d["Aviso"] - 0.25): err(f"{quien}: andando no da tiempo a salir del circulo")
+        if t == "Refuerzos" and d["Encuentro"] not in D["Encuentros"]: err(f"{quien}: Encuentro '{d['Encuentro']}' no existe")
+        for q in (d["Sonido"], ch.get("Sonido") or d["Sonido"]):
+            if q not in D["Sonidos"]: err(f"{quien}: Sonido '{q}' no existe")
 for k, m in D["Mapas"].items():
     if m.get("Escena") not in escenas: err(f"Mapas.{k}: Escena '{m.get('Escena')}' no existe")
     aj = m.get("Ajustes") or {}  # P2.4: mas duro sin enemigos esponja

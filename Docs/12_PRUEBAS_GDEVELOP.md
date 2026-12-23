@@ -38,6 +38,22 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 185: el Capataz
+
+Para que salga: `ConfigGame.Debug.Evento` = `Jefe_Capataz` (vaciarlo después). Con su vida de hoy (`Jefes.SkornCapataz.Vida` = 3) cae en pocos tiros; para ver las tres fases, ponla en 12 mientras pruebas.
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Acercarte hasta que te vea. | Arriba en el centro sale su nombre y su vida, con dos marcas. Lejos o si te pierde, se quita. |
+| 2 | Quedarte a media distancia. | Pinta en el suelo un carril que se llena; al ponerse de otro color ya no te sigue, y embiste por ahí. |
+| 3 | Apartarte de lado, o rodar. | No te da. |
+| 4 | Ponerte delante de un muro y apartarte en el último momento. | Choca, se queda aturdido con un aro verde, su barra se pone verde y le entra más daño. |
+| 5 | Aturdirlo mientras avisa. | El ataque se corta. |
+| 6 | Bajarlo del 60 %. | Se para un momento sin atacar, con sonido. Desde ahí, si te pegas a él, pinta un círculo y golpea alrededor; andando te da tiempo a salir. Sus choques contra un muro también golpean alrededor. |
+| 7 | Bajarlo del 30 %. | Llama a dos Skorn una sola vez (aros amarillos). Si falla la embestida hace otra seguida, corregida hacia ti. |
+| 8 | Irte por un portal y volver. | No vuelve a llamar a nadie. |
+| 9 | Oírlo. | Embestida, golpe, choque y cambio de fase suenan distintos y se oyen por encima de los disparos. |
+
 ## Fase 184: un papel para cada enemigo
 
 | # | Qué hacer | Qué debe pasar |

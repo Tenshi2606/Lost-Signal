@@ -29,7 +29,7 @@ class Obj {
     if (s) { const [w, h] = tam(s.image), m = s.hasCustomCollisionMask ? s.customCollisionMask[0] : [{ x: 0, y: 0 }, { x: w, y: h }];
       this.g = { w, h, ox: s.originPoint.x, oy: s.originPoint.y, cx: s.centerPoint.automatic ? w / 2 : s.centerPoint.x, cy: s.centerPoint.automatic ? h / 2 : s.centerPoint.y, m: [Math.min(...m.map(q => q.x)), Math.min(...m.map(q => q.y)), Math.max(...m.map(q => q.x)), Math.max(...m.map(q => q.y))] }; } }
   getAnimationName() { return this.an; } getAnimationFrameCount() { return this.nf; } setAnimationFrame(k) { this.fr = k; } getAnimationFrame() { return this.fr; } pauseAnimation() {}
-  getVariables() { return this.v; } getName() { return this.name; } getX() { return this.x; } getY() { return this.y; } setX(x) { this.x = x; } setY(y) { this.y = y; } setPosition(x, y) { this.x = x; this.y = y; }
+  getVariables() { return this.v; } getRuntimeScene() { return this.sc; } getName() { return this.name; } getX() { return this.x; } getY() { return this.y; } setX(x) { this.x = x; } setY(y) { this.y = y; } setPosition(x, y) { this.x = x; this.y = y; }
   getBehavior(n) { return n === "Pathfinding" ? this.pf || null : n === "PathfindingObstacle" ? this.obs || null : null; }
   setScale(s) { this.s = s; } isFlippedX() { return this.fl; } flipX(b) { this.fl = !!b; } getWidth() { return this.g.w * this.s; } getHeight() { return this.g.h * this.s; }
   getDrawableX() { const g = this.g; return this.fl ? this.x + (-g.ox - g.w + 2 * g.cx) * this.s : this.x - g.ox * this.s; } getDrawableY() { return this.y - this.g.oy * this.s; }
@@ -42,7 +42,7 @@ class Obj {
   getLayer() { return ""; } getZOrder() { return 0; }
   deleteFromScene() { const a = this.sc.objs[this.name], i = a.indexOf(this); if (i >= 0) a.splice(i, 1); }
 }
-for (const m of ["setLayer", "setZOrder", "setCharacterSize", "setColor", "setAnimationName", "hide", "setFillColor", "setFillOpacity", "setOutlineSize", "drawCircle", "drawLineV2"]) Obj.prototype[m] = () => {};
+for (const m of ["setLayer", "setZOrder", "setCharacterSize", "setColor", "setAnimationName", "hide", "setFillColor", "setFillOpacity", "setOutlineSize", "setOutlineColor", "setOutlineOpacity", "beginFillPath", "drawPathLineTo", "endFillPath", "drawCircle", "drawLineV2"]) Obj.prototype[m] = () => {};
 Obj.prototype.setText = function (t) { this.text = t; };
 const caja4 = c => { c.vertices = [c.min, [c.max[0], c.min[1]], c.max, [c.min[0], c.max[1]]]; return c; };
 class Muros extends Obj { // Simple tilemap: solo devuelve los tiles que toca la zona
@@ -194,6 +194,28 @@ for (const r of puertas) { const E = globales.r.DatosGame.Enemigos[r.tipo].IA.Pu
   assert.equal(anda(5), 0, "lejos de ti no empiezan"); pl.setPosition(560, 500); const t = anda(8); console.log("Bandos: disparan " + t.toFixed(1) + " s de 8"); assert(t > 4, "se disparan"); assert(es.every(rival), "cada uno a su rival");
   pl.setPosition(a[0].x - 40, a[0].y); anda(0.5); assert.equal(a[0].lsIA.objetivo, pl, "el mas cercano eres tu"); { const d = o => Math.hypot(o.getCenterXInScene() - b[1].getCenterXInScene(), o.getCenterYInScene() - b[1].getCenterYInScene()); assert.equal(rival(b[1]), Math.min(...a.map(d)) < d(pl), "cada uno, al mas cercano"); }
   pl.setPosition(560, 500); for (const e of b) e.v.get("Stats").getChild("VidaActual").setNumber(0); anda(0.5); assert(a.every(e => e.lsIA.objetivo === pl), "sin rivales vivos, como cualquier enemigo"); }
+
+// ---------- Jefe por patrones (P4.4, ADR-101): cada ataque avisa, tiene al menos dos respuestas y deja hueco ----------
+{ const EX = bloque("// Explosivos (Sis_Armas"), J = globales.r.DatosGame.Jefes.SkornCapataz, F = globales.r.DatosGame.Config.Jefes, r = {}, fx = juego.lsFx, mapa = juego.lsMapa; juego.lsFx = { crear() {}, rastro() {} };
+  const sala = (vida, x, y, px, py) => { sc.objs = {}; for (const k of Object.keys(sc)) if (k.startsWith("ls")) delete sc[k]; svars.r.MapaJefe = {}; juego.lsMapa = { estado: () => new Var(svars.r, "MapaJefe"), seguir: (s, e, id) => { e.v.get("Identificacion").getChild("IdMapa").setString(id); }, log() {} }; EX(sc);
+    sc.getObjects("Colisiones").push(new Muros(sc, { x: 0, y: 0, stringProperties: [{ name: "tilemap", value: JSON.stringify({ dimX: 40, dimY: 30, layers: [{ tiles: Array.from({ length: 30 }, (_, j) => Array.from({ length: 40 }, (_, i) => !i || !j || i === 39 || j === 29 ? 8 : -1)) }] }) }] }));
+    const pl = sc.createObject("Player"), e = sc.createObject("Skorn"); pl.setPosition(px, py); e.setPosition(x, y); juego.lsEnemigos.preparar(sc, e, "Skorn", false); const v = e.v; v.get("Identificacion").getChild("Jefe").setString("SkornCapataz"); v.get("Identificacion").getChild("IdMapa").setString("Jefe_X"); v.get("Estado").getChild("Inicializado").setNumber(1);
+    v.get("Stats").getChild("VidaMaxima").setNumber(75); v.get("Stats").getChild("VidaActual").setNumber(75 * vida); v.get("IA").getChild("VidaVista").setNumber(75 * vida); v.get("IA").getChild("Estado").setString("persigue"); e.setScale(J.Escala); return { pl, e, c: () => e.lsIA }; };
+  const anda = (S, seg, cada) => { let dano = 0, golpes = 0; const D = S.pl.v.get("Dano").getChild("Pendiente"); D.setNumber(0); for (let f = 0; f < seg * FPS; f++) { reloj += DT * 1000; const todos = nombres.flatMap(k => sc.getObjects(k)); for (const e of todos) e.pf.paso(); ENE(sc); NAV(sc); IA(sc); for (const e of todos) empuja(e, sc.getObjects("Colisiones")[0]); assert(!muroToca(S.e.cuerpo()), "el jefe dentro de un muro");
+      if (D.getAsNumber() > 0) { dano += D.getAsNumber(); golpes++; D.setNumber(0); } if (cada && cada(f, S.c()) === false) break; } return { dano, golpes }; };
+  const tipo = c => c.P ? c.P.d.Tipo + ":" + c.P.paso : "", lado = (S, v) => () => { S.pl.setPosition(S.pl.x, S.pl.y + v * DT); };
+  const una = (S, mueve) => { let ha = false; return anda(S, 6, (f, c) => { if (tipo(c).startsWith("Embestida")) ha = true; mueve && mueve(f, c); return !(ha && !c.P); }); };
+  { const S = sala(1, 700, 450, 500, 450), q = una(S); assert.equal(q.golpes, 1, "quieto en su camino: un golpe por embestida"); r.quieto = q.dano; }
+  { const S = sala(1, 700, 450, 500, 450), q = una(S, lado(S, 130)); assert.equal(q.golpes, 0, "andando de lado se esquiva"); }
+  { const S = sala(1, 420, 450, 180, 450), q = una(S, (f, c) => { if (c.P && c.P.t > c.P.aviso - c.P.d.Fija && c.P.paso === "aviso" || c.P && c.P.paso === "va") S.pl.setPosition(S.pl.x, S.pl.y + 200 * DT); }), e = S.e, C = J.Patrones[0].Choque; assert.equal(q.golpes, 0, "apartarse al fijarse tambien vale"); assert(juego.lsEnemigos.aturdido(e), "contra el muro se queda aturdido"); r.aturde = +e.lsAturde.t.toFixed(2); assert(Math.abs(r.aturde - C.Aturde) < 0.1, "entero, aunque sea jefe");
+    const P = e.v.get("Dano").getChild("Pendiente"); P.setNumber(0); juego.lsEnemigos.danar(e, 10); assert(Math.abs(P.getAsNumber() - 10 * C.Debil) < 1e-9, "aturdido recibe mas"); P.setNumber(0); let quieto = 0; anda(S, C.Aturde + 0.5, (f, c) => { if (!c.P && juego.lsEnemigos.aturdido(e)) quieto += DT; }); r.hueco = +quieto.toFixed(1); juego.lsEnemigos.danar(e, 10); assert.equal(P.getAsNumber(), 10, "y despues, normal"); }
+  { const S = sala(1, 700, 450, 500, 450); let corta = false; const q = anda(S, 3, (f, c) => { if (!corta && tipo(c) === "Embestida:aviso" && c.P.t > 0.4) { corta = juego.lsEnemigos.aturdir(S.e, 1.5); } }); assert(corta && !q.golpes, "aturdirlo mientras avisa lo corta"); }
+  { const S = sala(0.5, 540, 450, 500, 450); let fase = -1; anda(S, 3, (f, c) => { fase = c.fase; return !tipo(c).startsWith("Area"); }); assert.equal(fase, 1); assert.equal(tipo(S.c()), "Area:aviso", "de cerca, golpe de area"); const q = anda(S, 1.5); assert.equal(q.golpes, 1, "si te quedas, te da"); r.area = q.dano; }
+  { const S = sala(0.5, 540, 450, 500, 450); anda(S, 3, (f, c) => !tipo(c).startsWith("Area")); const q = anda(S, 1.5, () => { S.pl.setPosition(S.pl.x - 130 * DT, S.pl.y); }); assert.equal(q.golpes, 0, "andando da tiempo a salir del circulo"); }
+  { const S = sala(1, 700, 450, 500, 450); anda(S, 0.05); S.e.v.get("Stats").getChild("VidaActual").setNumber(20); const vistos = new Set(); let calma = 0, dobles = 0, antes = 0, max = 0;
+    const q = anda(S, F.Cambio - 0.1, (f, c) => { vistos.add(tipo(c).split(":")[0]); }); assert.equal(q.golpes, 0); assert.deepEqual([...vistos].filter(Boolean), ["Cambio"], "al cambiar de fase no ataca");
+    anda(S, 30, (f, c) => { const g = f * DT * 130 / 200; S.pl.setPosition(500 + 200 * Math.cos(g), 450 + 200 * Math.sin(g)); const n = c.P ? c.P.van : 0; if (n > 0) dobles = 1; if (tipo(c) === "Refuerzos:va") antes++; max = Math.max(max, sc.getObjects("Skorn").length); S.e.v.get("Stats").getChild("VidaActual").setNumber(20); }); r.skorns = max; assert.equal(max, 3, "llama a dos, una sola vez"); assert(dobles, "encadena una segunda embestida"); assert.equal(svars.r.MapaJefe.Llamadas.Jefe_X, 1); }
+  console.log("Jefe: " + JSON.stringify(r)); juego.lsFx = fx; juego.lsMapa = mapa; delete juego.lsExplosivos; delete svars.r.MapaJefe; }
 
 // ---------- Busqueda en grupo (P4.2): varios te pierden a la vez en una sala con columnas; se reparten los rincones ----------
 for (const [tipos, cuantos] of [[["Skorn", "SkornAcechador"], 4], [["RobotGuardia", "RobotAsalto"], 2], [["Skorn"], 1]]) { sc.objs = {}; for (const k of Object.keys(sc)) if (k.startsWith("ls")) delete sc[k];

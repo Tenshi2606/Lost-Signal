@@ -431,7 +431,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     const firma=t=>{ const Z=Vz[EN[t].Config.Voz]; return Z.Pasos+Z.Tono; }; assert.equal(new Set(['Skorn','SkornAcechador','SkornBruto','RobotGuardia','Explorador','UnidadPesada','Vastago'].map(firma)).size,7,'cada familia se distingue por sus pasos'); pasa(1); }
   gdjs.evtTools.sound.playSound=ps; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
-{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===25 && EL.nombres().includes('Vastago'));
+{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===26 && EL.nombres().includes('Vastago'));
   { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Enemigos_DanoRecibido
     assert(EL.danar(d,10,'Fuego') && EL.danar(d,5)); assert.deepEqual([P().Pendiente,P().Tipo],[15,'Normal'],'suma y el ultimo tipo manda');
     assert(!EL.danar(d,0) && !EL.danar(null,5),'nada que danar'); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); assert(!EL.danar(d,5),'muriendo no recibe'); d.deleteFromScene(); }
@@ -464,7 +464,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const anda=seg=>{ for(let i=0;i<seg/0.016;i++){ vivos.forEach(e=>{ const p=e.pf; if(!p||!p.dest) return; const dx=p.dest[0]-e.x, dy=p.dest[1]-e.y, d=Math.hypot(dx,dy), a=p.v*0.016; if(d<=a){ e.setPosition(...p.dest); p.dest=null; p.sp=0; } else { e.setPosition(e.x+dx/d*a,e.y+dy/d*a); p.sp=p.v; } }); piensa(); } };
   const sk=nace('Skorn',1000,1000,{Mirada:180}); const A=()=>ver(sk), enc=()=>sk.getVariables().get('Estado').getChild('Encombate').getAsNumber();
   assert.deepEqual([A().CasaX,A().CasaY,A().MiradaBase,A().Estado],[1000,1000,180,'guardia'],'puesto y mirada del editor');
-  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===18 && map.getGame().lsNav.version===6 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA; delete DEF.IA.Zigzag; // aqui se prueba ir recto; el zigzag, rodear y esquivar, en navegacion.js (con movimiento)
+  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===19 && map.getGame().lsNav.version===6 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA; delete DEF.IA.Zigzag; // aqui se prueba ir recto; el zigzag, rodear y esquivar, en navegacion.js (con movimiento)
   // alerta: duda Reaccion s antes de perseguir
   pl.setPosition(1000+D.Vision-20,1000); piensa(); sk.lsIA.espera=1e9; assert.equal(A().Estado,'guardia','a su espalda no te ve');
   pl.setPosition(1000-D.Vision+20,1000); piensa(); assert.equal(A().Estado,'alerta','te ve: duda'); assert.equal(enc(),0,'aun no es combate');
@@ -1028,6 +1028,9 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   assert.equal(jf.getVariables().get('Identificacion').getChild('IdMapa').getAsString(),'Jefe_Nivel0_0');
   const v0=S.getChild('VelocidadActual').getAsNumber(); S.getChild('VidaActual').setNumber(20); run(JEF,map);
   assert.equal(map.lsJefes[0].fase,2,'dos fases'); assert(Math.abs(S.getChild('VelocidadActual').getAsNumber()-v0*1.2*1.25)<1e-9); assert(/Capataz Skorn se enfurece/.test(map.lsAviso.texto));
+  // Barra del jefe (P4.4): solo despierto y cerca; con su nombre
+  { const ia=jf.getVariables().get('IA').getChild('Estado'), pl=map.getObjects('Player')[0], px=pl.getX(), py=pl.getY(); pl.setPosition(jf.getX()+100,jf.getY()); ia.setString('guardia'); map.lsBarraJefe=null; run(JEF,map); assert(!map.lsBarraJefe.dib,'dormido no ensena su vida');
+    ia.setString('persigue'); run(JEF,map); assert.equal(map.lsBarraJefe.txt.text,'Capataz Skorn'); assert(!map.lsBarraJefe.txt.isHidden()); pl.setPosition(jf.getX()+2000,jf.getY()); run(JEF,map); assert(map.lsBarraJefe.txt.isHidden(),'lejos se quita'); map.lsBarraJefe.dib.deleteFromScene(); map.lsBarraJefe.txt.deleteFromScene(); pl.setPosition(px,py); }
   jf.getVariables().get('Estado').getChild('Muriendo').setNumber(1); run(LOOT,map); frame(map,EXP);
   const cu=map.getObjects('Cuerpo').slice(-1)[0]; assert.equal(cu.getVariables().get('TablaLoot').getAsString(),'Jefe_Capataz'); assert(/Restos de Capataz Skorn/.test(cu.getVariables().get('Nombre').getAsString()));
   assert.equal(M().Muertos.Jefe_Nivel0_0,1,'muerte del jefe registrada');
