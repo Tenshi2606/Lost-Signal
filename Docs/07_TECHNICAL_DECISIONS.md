@@ -155,7 +155,7 @@ Decisiones del usuario: estado del mapa solo durante la expedición (nueva run =
 ## ADR-022 — Partir `Sis_Inventario` (25 KB, un bloque)
 - **Propuesta:** no tocar ahora. Hacerlo solo cuando haya (1) medición, (2) pruebas de UI en `sim.js` y (3) una razón de producto (rotar objetos, dividir pilas) que lo exija. Entonces, partir en bloques por responsabilidad dentro del mismo externo.
 - **Riesgo:** alto.
-- **Estado:** aceptada (14-dic-2026): no se parte `Sis_Inventario` por tamaño; solo con justificación técnica medida y pruebas de UI en `sim.js`.
+- **Estado:** sustituida por ADR-105 (23-dic-2026). Antes, aceptada (14-dic-2026): no se parte por tamaño.
 
 ## ADR-023 — Alcance de misiones, progresión permanente y fabricación para la alfa
 - **Contexto:** los tres sistemas no existen (MISSING). Son decisiones de diseño, no técnicas.
@@ -605,7 +605,8 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Reacción:** al menos 1,5 s entre el aviso de una amenaza y su primer golpe; los refuerzos llegan desde fuera de cámara y por un lado que se oye; se puede soltar el enlace y volver.
 - **Decisiones:** qué salida, cuándo llamar, aguantar o romper para defenderse, y qué gastar.
 - **Diferencias:** cada tipo hace una pregunta distinta. Libre: ¿limpio antes o defiendo? Corriente: ¿qué camino entre interruptor y salida? Pago y contrabando: ¿vale mi botín lo que cuesta salir en silencio? Tardía: ¿aguanto cargado hasta que abra? Ruidosa: ¿tengo munición para un asedio a cambio de una salida que siempre está en su sitio? Un tipo que gana o pierde en todo frente a otro se corrige.
-- **Estado:** aceptada, sin implementar (P1.1 y P1.2). Los números son puntos de partida.
+- **Hecho (23-dic, P1.1 y P1.2):** `lsExtraccion` v3 (`enlazar`, `golpe`, `total`, `color`); números en `Config.Salidas.Enlace` y ruido en `Extracciones.<Tipo>.Enlace.Ruido`. El cierre es una cinemática por datos (`Cinematicas.Extraccion`, 1,5 s). Una prueba compara los tipos: si uno gana o empata en todo a otro, falla.
+- **Estado:** aceptada e implementada, sin probar en el motor. Los números son puntos de partida.
 
 ## ADR-101 — Jefes por patrones y un solo sorteo (plan aprobado por el usuario, 22-dic-2026; criterios del 23-dic)
 - **Problema:** un jefe es un enemigo con más vida; el Capataz tiene 75 y cae en cuatro disparos de pistola. Puede salir por lista del mapa, evento y misión a la vez.
@@ -658,3 +659,11 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Descartado:** pintar el mapa desde los tiles sin Ids (no distingue salas ni sobrevive a un cambio), usar la rejilla de `lsNav` (pensada para rutas) y una textura de niebla por nivel (pesa y no dice qué es cada sala).
 - **Riesgos:** que se note que el nivel se repite; que las celdas de 8 × 8 no encajen con un mapa futuro dibujado a mano; el coste real del dibujo, sin medir.
 - **Estado:** aceptada, sin implementar (C1 a C6). Al morir se conserva lo descubierto; moverse, rodar, disparar o recibir daño cierra el panel.
+
+## ADR-105 — El inventario se divide en partes (el usuario lo pidió el 23-dic-2026)
+- **Problema:** `Sis_Inventario` era un bloque de 700 líneas. Añadir un panel o una acción de objeto obligaba a tocar tres o cuatro sitios separados, y copiaba datos de diseño cada fotograma. Vienen más paneles (mapa, señales).
+- **Decisión:** seis partes con su propio bloque (`Robot`, `Tienda`, `Almacen`, `Lista`, `Menu`, `Ficha`) y un núcleo con lo común: abrir y cerrar, huecos, mochila, arrastrar y dibujar casillas. Una parte se apunta en `game.lsInvPartes.<Nombre>` con los pasos que necesite; el núcleo las llama en el orden de los bloques. El contrato está en la cabecera del núcleo.
+- **Descartado:** repartirlo en eventos externos distintos (más enlaces en cada escena y ninguna ventaja) y una librería de interfaz genérica (nadie la pide).
+- **Comprobado:** 8 partidas al azar, antes y después, comparadas fotograma a fotograma (dibujo, textos, perfil y expedición): idénticas.
+- **Sustituye** a ADR-022, que pedía una razón de producto y pruebas de interfaz: ahora hay las dos.
+- **Estado:** aceptada e implementada, sin probar en el motor.
