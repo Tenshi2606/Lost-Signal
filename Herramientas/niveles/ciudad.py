@@ -12,7 +12,7 @@ globals().update(genera(dict(
     RUTAS={"Robots_A": (6, 3, 1), "Robots_B": (6, 3, 1), "Skorn_A": (5, 3, 0)},
     PATRULLAS={"Inicio": 3, "Max": 5, "Cada": 50, "Distancia": 800, "Grupos": [{"Encuentro": "Ronda_Robots", "Peso": 5, "Rutas": ["Robots_A", "Robots_B"]}, {"Encuentro": "Ronda_Skorn", "Peso": 2, "Rutas": ["Skorn_A"]}]},
     GUARDIAS=["RobotGuardia", "RobotAsalto", "Skorn", "RobotEscopeta", "SkornAcechador", "RobotGuardia"], EMBOSCADAS=[(1, 3, 3, 7, 2, 1, ["RobotGuardia", "", "RobotGuardia"])], JEFES=[],
-    REPARTO={"Sectores": [5, 3], "Salidas": {"Separacion": 1000, "Entrada": 600, "Rutas": 2, "Tile": 19, "Interruptor": {"Min": 500, "Max": 1300}},
+    REPARTO={"Sectores": [5, 3], "Salidas": {"Separacion": 1000, "Entrada": 600, "Rutas": 2, "Tile": 19, "Interruptor": {"Min": 500, "Max": 1300}}, "Terminales": {"Cantidad": 4, "Separacion": 1100, "Entrada": 600},
         "Interes": {"Presupuesto": 6, "Separacion": 640, "Entrada": 300, "Lista": [{"Id": "Puesto", "Peso": 4}, {"Id": "Banco", "Peso": 3}, {"Id": "Municion", "Peso": 3}, {"Id": "Botiquin", "Peso": 2}]},
         "Cajas": {"Separacion": 320},
         "Enemigos": {"Separacion": 380, "Entrada": 560, "Relleno": .55, "Encuentros": [{"Encuentro": "Par_Robots", "Peso": 5}, {"Encuentro": "Solo_Guardia", "Peso": 3}, {"Encuentro": "Par_Skorn", "Peso": 2, "Lejos": .3}]}})))

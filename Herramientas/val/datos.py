@@ -296,12 +296,15 @@ for k, x in D.get("PuntosInteres", {}).items():
 for _i in D["PuntosInteres"]:
     if _i not in D["Textos"]["Mapa"]["Interes"]: err(f"PuntosInteres.{_i}: sin nombre en Textos.Mapa.Interes (sale en el mapa)")
 if set(LEY) & set("ES123456789"): err("Config.Salas.Leyenda: E, S y 1-9 son de los Planos de PuntosInteres")
+_TE = D["Config"]["Mapa"]["Terminal"]
+if not (_TE["Senal"] > 0 and _TE["Ruido"] >= 0 and _TE["Sonido"] in D["Sonidos"] and _TE["Luz"]["Radio"] > 0): err("Config.Mapa.Terminal: Senal > 0 (s), Ruido >= 0 (px), Sonido de DatosGame.Sonidos y Luz {Radio, Color}")
 for k, m in D["Mapas"].items():
     r = m.get("Reparto")
     if not r: continue
     w = f"Mapas.{k}.Reparto"; q = lambda a, *c: all(isinstance((r.get(a) or {}).get(x), (int, float)) and r[a][x] >= 0 for x in c)
-    if set(r) - {"Sectores", "Salidas", "Interes", "Cajas", "Enemigos"} or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Interes, Cajas y Enemigos"); continue
+    if set(r) - {"Sectores", "Salidas", "Terminales", "Interes", "Cajas", "Enemigos"} or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Terminales, Interes, Cajas y Enemigos"); continue
     if "Salidas" in r and (not q("Salidas", "Separacion", "Entrada") or r["Salidas"].get("Rutas") not in (1, 2) or not 0 <= (r["Salidas"].get("Interruptor") or {}).get("Min", -1) < r["Salidas"]["Interruptor"].get("Max", 0)): err(f"{w}.Salidas: Separacion, Entrada, Rutas 1-2 e Interruptor (Min < Max)")
+    if "Terminales" in r and (not q("Terminales", "Cantidad", "Separacion", "Entrada") or k not in D["Cartografia"]): err(f"{w}.Terminales: Cantidad, Separacion y Entrada, y el mapa con plano (Herramientas/cartografia.py)")
     if "Cajas" in r and not q("Cajas", "Separacion"): err(f"{w}.Cajas: Separacion")
     if "Interes" in r and (not q("Interes", "Presupuesto", "Separacion", "Entrada") or any(z.get("Id") not in D.get("PuntosInteres", {}) or not z.get("Peso", 0) > 0 for z in r["Interes"].get("Lista") or [{}])): err(f"{w}.Interes: Presupuesto, Separacion, Entrada y Lista de PuntosInteres con Peso > 0")
     if "Enemigos" in r and (not q("Enemigos", "Separacion", "Entrada", "Relleno") or r["Enemigos"]["Relleno"] > 1 or any(z.get("Encuentro") not in D["Encuentros"] or not z.get("Peso", 0) > 0 or not 0 <= z.get("Lejos", 0) <= 1 for z in r["Enemigos"].get("Encuentros") or [{}])): err(f"{w}.Enemigos: Separacion, Entrada, Relleno 0-1 y Encuentros que existan, con Peso > 0 y Lejos 0-1")
@@ -722,6 +725,7 @@ for k, d in D["Items"].items():
     if q and d["Tipo"] not in ("pieza", "complemento", "mochila"): err(f"Items.{k}: {q} solo vale en algo que se lleva puesto")
     if "Sensor" in d:
         z = d["Sensor"]
+        if z.get("Senal", 0) < 0 or z.get("Senal") and z["Busca"] != ["Salidas"]: err(f"Items.{k}.Sensor.Senal: segundos, y solo para un aparato que busque nada mas que Salidas (el mapa nunca ensena cajas ni enemigos)")
         if not (z.get("Cada", 0) > 0 and 0 < z.get("Muestra", 0) <= z["Cada"]): err(f"Items.{k}.Sensor: Cada > 0 y Muestra entre 0 y Cada")
         for b in z["Busca"]:
             if b not in _SE["Tipos"]: err(f"Items.{k}.Sensor.Busca: '{b}' no esta en Config.Sensores.Tipos")
