@@ -38,6 +38,26 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 171: recarga, curación y vida baja
+
+| # | Qué hacer | Qué debes ver u oír |
+|---|---|---|
+| 1 | Recargar pistola, rifle, escopeta y un arma de energía sin mirar la barra. | Un sonido al empezar y otro distinto al terminar; cada familia suena a lo suyo. |
+| 2 | Empezar a recargar y rodar o cambiar de arma. | No suena el final. |
+| 3 | Curarse hasta el final; otra vez, y cortarlo disparando. | Al terminar, un aro verde se abre alrededor; cortado, nada. |
+| 4 | Bajar del 30 % de integridad. | El borde late en rojo, más fuerte cuanto menos queda, sin tapar el HUD. Se va al curarte. |
+
+## Fase 170: rodada y golpe enemigo
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | Rodar en el Santuario y seguir andando; rodar y soltar todo. | Enlaza con el paso sin clavarse; si sueltas, frena enseguida. |
+| 2 | Pulsar rodar justo antes de poder volver a rodar. | Rueda en cuanto puede. |
+| 3 | Dejar que un Skorn te ataque. | Gruñido corto y un cuadro rojo delante que se llena; al ponerse claro ya no gira y golpea ahí. |
+| 4 | Rodar de lado cuando se pone claro; luego, solo andar de lado. | Rodando fallas el golpe; andando te da. |
+| 5 | Lo mismo con el Bruto, el Acechador y el Vástago. | El Bruto avisa más tiempo; el Acechador, menos. ¿Se notan justos? |
+| 6 | Tres Skorn a la vez, en una sala oscura. | Los avisos se distinguen y no tapan al jugador. |
+
 ## Fase 169: clics y opciones del inventario
 
 | # | Qué hacer | Qué debes ver |

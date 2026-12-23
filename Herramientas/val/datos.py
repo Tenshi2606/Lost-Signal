@@ -597,6 +597,9 @@ _FM = D["Config"]["Familias"]
 for k, a in A.items():
     if a.get("Familia") not in _FM: err(f"Armas.{k}: Familia '{a.get('Familia')}' no esta en Config.Familias {sorted(_FM)}"); continue
     for c in set(a.get("Feedback") or {}) - set(_FM[a["Familia"]]) - set(D["Config"]["FeedbackArma"]): err(f"Armas.{k}.Feedback.{c}: no lo lee nadie")
+for f, d in [("FeedbackArma", D["Config"]["FeedbackArma"])] + list(_FM.items()):
+    for c in ("SonidoRecarga", "SonidoRecargaFin"):
+        if c in d and d[c] not in D["Sonidos"] or f == "FeedbackArma" and c not in d: err(f"Config.{f}.{c}: '{d.get(c)}' no esta en DatosGame.Sonidos")
 _cal = [d.get("Calibre") for d in I.values() if d.get("Tipo") == "municion"]
 for c in set(_cal):
     if _cal.count(c) > 1: err(f"Items: {_cal.count(c)} municiones de calibre {c} (una por calibre: el cargador no recuerda cual era)")

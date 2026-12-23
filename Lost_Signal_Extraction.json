@@ -232,20 +232,6 @@
         }
       },
       {
-        "file": "assets/sonidos/MetalV2_Run_03.wav",
-        "kind": "audio",
-        "metadata": "",
-        "name": "MetalV2_Run_03.wav",
-        "preloadAsMusic": false,
-        "preloadAsSound": false,
-        "preloadInCache": false,
-        "userAdded": false,
-        "origin": {
-          "identifier": "https://asset-resources.gdevelop.io/public-resources/SoundEffects/Nox Footsteps/Metal/Run/c70ae908358b9bc328b39d70d0d5a378027c8fd917b0fa80224dd611268ec67f_MetalV2_Run_03.wav",
-          "name": "gdevelop-asset-store"
-        }
-      },
-      {
         "file": "assets/sonidos/MetalV1_Jump_Land_03.wav",
         "kind": "audio",
         "metadata": "",
@@ -4301,6 +4287,76 @@
         "kind": "audio",
         "metadata": "",
         "name": "refuerzo.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/recarga_fin.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "recarga_fin.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/recarga_automatica.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "recarga_automatica.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/recarga_fin_automatica.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "recarga_fin_automatica.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/recarga_pesada.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "recarga_pesada.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/recarga_fin_pesada.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "recarga_fin_pesada.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/recarga_energia.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "recarga_energia.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/recarga_fin_energia.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "recarga_fin_energia.wav",
         "preloadAsMusic": false,
         "preloadAsSound": false,
         "preloadInCache": false,
@@ -40816,6 +40872,18 @@
                   "type": "number",
                   "value": 0.15,
                   "persistentUuid": "04e66754-6579-41ad-ae3a-ea6be5f3ac9e"
+                },
+                {
+                  "name": "SonidoRecarga",
+                  "type": "string",
+                  "value": "Recarga",
+                  "persistentUuid": "8d741587-270e-451b-bf29-025dcb02051d"
+                },
+                {
+                  "name": "SonidoRecargaFin",
+                  "type": "string",
+                  "value": "RecargaFin",
+                  "persistentUuid": "cddda1ad-92c5-4d29-ac4e-65b367c4ed25"
                 }
               ]
             },
@@ -42115,6 +42183,18 @@
                       "type": "number",
                       "value": 1,
                       "persistentUuid": "cd6ec2c6-2843-44ae-ae9a-50a6a6869edf"
+                    },
+                    {
+                      "name": "Salida",
+                      "type": "number",
+                      "value": 0.35,
+                      "persistentUuid": "3067edfa-d3c1-4c85-bf2b-aabbef6567ea"
+                    },
+                    {
+                      "name": "Anticipa",
+                      "type": "number",
+                      "value": 0.15,
+                      "persistentUuid": "76bc198d-594a-454e-a127-2c778df6ee81"
                     }
                   ]
                 }
@@ -46832,6 +46912,82 @@
                     }
                   ],
                   "persistentUuid": "b31b891b-5d42-43d9-814c-cccb0051a9eb"
+                },
+                {
+                  "name": "Cura",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 20,
+                      "persistentUuid": "c88e4251-d034-4e7a-b5b6-e20c5766daa5"
+                    },
+                    {
+                      "name": "Crece",
+                      "type": "number",
+                      "value": 26,
+                      "persistentUuid": "5d49100f-9d52-4599-9359-8bc23cae1b17"
+                    },
+                    {
+                      "name": "Grosor",
+                      "type": "number",
+                      "value": 3,
+                      "persistentUuid": "94269add-44bd-4926-8776-50892b8b6ea9"
+                    },
+                    {
+                      "name": "Dura",
+                      "type": "number",
+                      "value": 0.5,
+                      "persistentUuid": "a4f2d49f-5b6b-49c8-a552-b177b38858f9"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "110;240;140",
+                      "persistentUuid": "e69a7b9a-cba1-4d01-b00a-d368eed5b174"
+                    }
+                  ],
+                  "persistentUuid": "f4c76e0c-99dd-4b70-9170-7e529f0398be"
+                },
+                {
+                  "name": "VidaBaja",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Desde",
+                      "type": "number",
+                      "value": 0.3,
+                      "persistentUuid": "bd5added-0c0b-49e5-b6c9-67a36cad4324"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 60,
+                      "persistentUuid": "e77fdd38-d617-47d3-82e8-f3311bb23ac3"
+                    },
+                    {
+                      "name": "Ritmo",
+                      "type": "number",
+                      "value": 0.9,
+                      "persistentUuid": "de4d5201-bb76-48de-b520-118f040cbe6f"
+                    },
+                    {
+                      "name": "Opacidad",
+                      "type": "number",
+                      "value": 120,
+                      "persistentUuid": "38788abd-f33b-43e7-a1c5-f2bd2ed63413"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "200;20;20",
+                      "persistentUuid": "31bd882f-cb5a-437c-a185-d73fd9d2f65f"
+                    }
+                  ],
+                  "persistentUuid": "b7a804a4-1861-4902-bf2b-db799ee86765"
                 }
               ],
               "persistentUuid": "773da51b-277a-4610-a602-e1f8c0de9297"
@@ -48507,6 +48663,18 @@
                       "type": "string",
                       "value": "Casquillo",
                       "persistentUuid": "139a2d29-9657-4003-b84b-2e4ec9f4a122"
+                    },
+                    {
+                      "name": "SonidoRecarga",
+                      "type": "string",
+                      "value": "Recarga_Automatica",
+                      "persistentUuid": "b85c6bd4-d33e-4ae1-82bf-89af3517d8da"
+                    },
+                    {
+                      "name": "SonidoRecargaFin",
+                      "type": "string",
+                      "value": "RecargaFin_Automatica",
+                      "persistentUuid": "5c28f403-be61-4cf0-be66-7a0f0b2a3ef4"
                     }
                   ],
                   "persistentUuid": "3e73bb6d-a9ca-4bc2-93a8-3dd00985aea2"
@@ -48551,6 +48719,18 @@
                       "type": "string",
                       "value": "Casquillo",
                       "persistentUuid": "e73cc608-2495-46f5-b2cf-c0f325d327c7"
+                    },
+                    {
+                      "name": "SonidoRecarga",
+                      "type": "string",
+                      "value": "Recarga_Pesada",
+                      "persistentUuid": "e8a2bac3-7560-4669-95f2-fb12bcfcf450"
+                    },
+                    {
+                      "name": "SonidoRecargaFin",
+                      "type": "string",
+                      "value": "RecargaFin_Pesada",
+                      "persistentUuid": "fc90d3f5-bc26-4f40-bab3-334a70edad32"
                     }
                   ],
                   "persistentUuid": "3c934966-f002-4b8e-a790-9e80466f52a2"
@@ -48595,12 +48775,56 @@
                       "type": "string",
                       "value": "",
                       "persistentUuid": "c6c4846a-83fa-4298-b949-cbdde655c168"
+                    },
+                    {
+                      "name": "SonidoRecarga",
+                      "type": "string",
+                      "value": "Recarga_Energia",
+                      "persistentUuid": "bcd6eac8-29d6-4f4e-a973-163c6155e8b1"
+                    },
+                    {
+                      "name": "SonidoRecargaFin",
+                      "type": "string",
+                      "value": "RecargaFin_Energia",
+                      "persistentUuid": "ed568ab1-099b-4554-bad0-7a0a1a01a81e"
                     }
                   ],
                   "persistentUuid": "6610ba95-8bc3-4068-88b1-dd6e7549db2d"
                 }
               ],
               "persistentUuid": "364bc8f5-a7d9-4bf5-b897-69367ae8e498"
+            },
+            {
+              "name": "Golpe",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "255;80;60",
+                  "persistentUuid": "c159d143-417f-4002-9ebe-4870d6ef62da"
+                },
+                {
+                  "name": "Fijo",
+                  "type": "string",
+                  "value": "255;225;150",
+                  "persistentUuid": "f4afdf83-d94c-44a2-bb11-b5b034f1df50"
+                },
+                {
+                  "name": "Lado",
+                  "type": "number",
+                  "value": 40,
+                  "persistentUuid": "d90ce788-7c5e-426f-8f4a-80ddc8b06d28"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "GolpeAviso",
+                  "persistentUuid": "0b9db399-7dde-4468-86ff-43ef58c894ce"
+                }
+              ],
+              "persistentUuid": "a06b0955-8642-4cc4-afc4-3f4e1e532a97"
             }
           ]
         },
@@ -52586,7 +52810,13 @@
                           "name": "Preparacion",
                           "persistentUuid": "9b4e9ead-ee91-480e-a15c-d61c78f96aa8",
                           "type": "number",
-                          "value": 0.3
+                          "value": 0.4
+                        },
+                        {
+                          "name": "Fija",
+                          "type": "number",
+                          "value": 0.2,
+                          "persistentUuid": "49f6ab77-9953-48a5-aa7e-66de09b96b73"
                         }
                       ]
                     },
@@ -52996,7 +53226,13 @@
                           "name": "Preparacion",
                           "persistentUuid": "08f76d33-e041-42ba-8c76-3094a3781332",
                           "type": "number",
-                          "value": 0.3
+                          "value": 0.35
+                        },
+                        {
+                          "name": "Fija",
+                          "type": "number",
+                          "value": 0.2,
+                          "persistentUuid": "2ba1c866-e20f-4f9a-a983-6a4479245e81"
                         }
                       ]
                     },
@@ -53393,7 +53629,13 @@
                           "name": "Preparacion",
                           "persistentUuid": "d324a5ab-3f11-4332-a0e3-4f81b4c9d9e4",
                           "type": "number",
-                          "value": 0.3
+                          "value": 0.6
+                        },
+                        {
+                          "name": "Fija",
+                          "type": "number",
+                          "value": 0.2,
+                          "persistentUuid": "49a26e85-7d43-4c2c-b4bc-62fb7df1d2cf"
                         }
                       ]
                     },
@@ -54396,7 +54638,13 @@
                           "name": "Preparacion",
                           "persistentUuid": "8cd69136-da2b-46ee-9686-50d0fca90b8b",
                           "type": "number",
-                          "value": 0.3
+                          "value": 0.45
+                        },
+                        {
+                          "name": "Fija",
+                          "type": "number",
+                          "value": 0.2,
+                          "persistentUuid": "7790b828-ae4b-4790-a75b-5bebb397472d"
                         }
                       ]
                     },
@@ -93172,56 +93420,6 @@
             },
             {
               "folded": true,
-              "name": "RecargaFin",
-              "persistentUuid": "70b26fbf-601b-442f-87a8-528c04a902d0",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Bucle",
-                  "persistentUuid": "6b58396d-9da8-4470-849e-a23acd44daa0",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Grupo",
-                  "persistentUuid": "bc26cdc4-f29b-4c2d-927b-87232ae0c5f2",
-                  "type": "string",
-                  "value": "Juego"
-                },
-                {
-                  "name": "Recurso",
-                  "persistentUuid": "ff636cd5-55c1-49f4-9c07-f06c3ac877a8",
-                  "type": "string",
-                  "value": "MetalV2_Run_03.wav"
-                },
-                {
-                  "name": "TonoMax",
-                  "persistentUuid": "e117eeed-da04-4dda-a84e-e951bf4b1478",
-                  "type": "number",
-                  "value": 1.1
-                },
-                {
-                  "name": "TonoMin",
-                  "persistentUuid": "cf461b70-808e-41c3-9e83-83134cd105aa",
-                  "type": "number",
-                  "value": 0.95
-                },
-                {
-                  "name": "Unico",
-                  "persistentUuid": "546a064a-da6e-41c8-9797-888595e22f58",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Volumen",
-                  "persistentUuid": "39e2a866-e81d-43d0-b1bf-0e2c561b879a",
-                  "type": "number",
-                  "value": 0.7
-                }
-              ]
-            },
-            {
-              "folded": true,
               "name": "Recoger",
               "persistentUuid": "0a00251d-0937-48ac-84c8-80edbed74dc8",
               "type": "structure",
@@ -96419,6 +96617,406 @@
                 }
               ],
               "persistentUuid": "df023ef3-874d-4ec7-96f7-a8f7e188eefa"
+            },
+            {
+              "name": "GolpeAviso",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "295ae02e-eb92-45e9-9380-289a3336429a"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "97c382f0-b5e6-41cf-87de-bf55c12ec096"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "refuerzo.wav",
+                  "persistentUuid": "16bbe09a-2157-4758-993a-039efe88dd98"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 2.1,
+                  "persistentUuid": "2f0a9ef5-7cfb-4c87-b244-4c7fb8cff5f0"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 1.8,
+                  "persistentUuid": "527a0304-d0e0-4c32-8598-ab958ee78c2b"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "23eb4772-9b36-4193-849e-7bd0d4fab841"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.35,
+                  "persistentUuid": "4ed08f21-6369-4318-bd78-5fabe3e0446e"
+                }
+              ],
+              "persistentUuid": "66d65312-ccc2-4226-ac9f-9b0e7a914a73"
+            },
+            {
+              "name": "RecargaFin",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "08eda803-875b-4dea-a43e-47ec6285e867"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "b45ff0d9-1e89-419d-80d2-cc66d948e46c"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "recarga_fin.wav",
+                  "persistentUuid": "1280bf7d-d19c-4bd3-ab1d-ed159441f866"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "c9c3ee3f-279b-4556-bf9b-14dc9b8f7432"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "cf5481e0-c2de-4a17-8510-e505df85bf36"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "fc7349f3-6c03-4ea3-bd37-f8a55e200612"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.6,
+                  "persistentUuid": "d03d5450-ad9d-4329-8564-b9c6839542fd"
+                }
+              ],
+              "persistentUuid": "8d8eefc4-691a-43f7-8641-adf63edc9f3f"
+            },
+            {
+              "name": "Recarga_Automatica",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "0b068711-2a07-4fdb-a5d9-3fa29d849022"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "ce2e987f-d348-43cc-ba35-fe633d5067a0"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "recarga_automatica.wav",
+                  "persistentUuid": "b6092962-1d40-4b5c-8ab3-45401a67b3bd"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "cfc97469-5d91-41b5-9fab-6ac3eceed6ef"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "0cdcce45-683e-4e3a-95d3-7551980b86a9"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "995eaa5c-2312-4cb7-946b-af69f0937ef7"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.6,
+                  "persistentUuid": "468e5eaf-81c5-45fb-909d-d704da261bb9"
+                }
+              ],
+              "persistentUuid": "e64fba7c-5256-4632-9d00-5874f4f2886e"
+            },
+            {
+              "name": "RecargaFin_Automatica",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "3f1506bc-e73c-4198-ade2-f09ff2b01994"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "50454be7-5c9a-4053-9a7c-9bde8ad3bf29"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "recarga_fin_automatica.wav",
+                  "persistentUuid": "db561228-7f38-4f9e-975c-6788446670c3"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "27d67af3-3608-4b16-bebb-83d51d7bdc44"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "7c3d849f-02ab-41df-9635-4f317e7247e0"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "810b8338-62b9-4318-9f87-ae4b457e847a"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.7,
+                  "persistentUuid": "0264fff8-b35d-4437-86ba-ba28c24294d6"
+                }
+              ],
+              "persistentUuid": "fd98e99c-237d-4284-8a03-31402c2494a0"
+            },
+            {
+              "name": "Recarga_Pesada",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "87ec63f9-b647-45ce-8b2b-1c23a333cb08"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "da4de12e-d20d-418b-a177-1e3baf120298"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "recarga_pesada.wav",
+                  "persistentUuid": "d4623404-1eb1-402e-a50f-668d0a49c6f7"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "35dd926d-57e4-4e51-bbf9-7f1a16dc2e01"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "47a29287-1a20-4aae-9a95-db7f7d60be17"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "7a9f9b26-d02f-41f7-860d-347682addaba"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.75,
+                  "persistentUuid": "b21fd20a-26c1-4de1-a16e-6683511f1804"
+                }
+              ],
+              "persistentUuid": "f649a5e2-7de0-4367-b7ee-5aea27969a09"
+            },
+            {
+              "name": "RecargaFin_Pesada",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "3acabeed-1d39-494c-a0bf-94e70e8718db"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "eb819310-c599-48b7-b279-5ea48cecc221"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "recarga_fin_pesada.wav",
+                  "persistentUuid": "4bdda9a7-d610-4f18-ad92-e24a744723a5"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "f52ddc99-b4f9-4537-af8c-ff58300e7348"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "9b0815e3-be48-4ffa-ace3-c7782eb44d20"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "70971937-55bc-4768-af6f-e58902742a90"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.85,
+                  "persistentUuid": "13c5eb82-ba27-4cc4-9e1f-fea8c896ae94"
+                }
+              ],
+              "persistentUuid": "5abffe19-edc6-46e0-be7b-339cfd816687"
+            },
+            {
+              "name": "Recarga_Energia",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "6ed69186-d826-4eb1-9146-ee77883475de"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "b11109b2-4b2d-49bb-9a9d-368ee8079a15"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "recarga_energia.wav",
+                  "persistentUuid": "fd39b969-12c3-4c51-932a-9e710de51e17"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "b5f1a306-d57a-4ca4-b6ea-003e27b098eb"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "95a795c7-9839-47e7-9205-ea59e6ceb533"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "5edca016-167d-49e3-935a-ef7f54b563a1"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.45,
+                  "persistentUuid": "5514b297-3e5d-4fd4-b56d-ffebe883e42f"
+                }
+              ],
+              "persistentUuid": "d8396eec-564f-4ef5-9e45-1903a92607e7"
+            },
+            {
+              "name": "RecargaFin_Energia",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "0d9fb332-ed94-43fe-a1e0-972af315fc0c"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "633d6142-4ca8-4ce4-a0c8-b01c18aa9862"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "recarga_fin_energia.wav",
+                  "persistentUuid": "7cc24b2b-3e43-4979-80d1-165492c63c2c"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "d7b2d51b-30a6-4d1c-9ffc-bdf3500f1a7d"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "caec7d72-f1a4-4028-922c-715bafbc7f1b"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "95f75099-b61b-477d-bb1a-ff6441d55e99"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "2935be96-49c7-4187-b56d-56787c0e84aa"
+                }
+              ],
+              "persistentUuid": "97f03b0f-d4f2-4b52-afd2-6e02f16edea8"
             }
           ]
         },
@@ -145965,17 +146563,19 @@
                 "// Marcas de combate (Sis_UI_HUD, fase 138, ADR-076): libreria game.lsMarcas. Lo que te dice como va la pelea sin mirar las barras. Todo en px de pantalla, encima del juego.",
                 "//   DatosGame.Config.Marcas.Dano {Radio (del jugador al arco), Arco (grados), Grosor, Punta px, Dura s, Junta (grados: dos golpes casi del mismo lado son un solo arco), Color}",
                 "//   DatosGame.Config.Marcas.Acierto y .Muerte {Tam, Hueco, Grosor px, Dura s, Crece (x el tamano al salir), Aro 1/0, Color, Sonido (DatosGame.Sonidos, \"\" = sin sonido)}. Dura 0 = esa marca no sale (tampoco suena).",
+                "//   DatosGame.Config.Marcas.Cura {Radio, Crece, Grosor px, Dura s, Color} y .VidaBaja {Desde (parte de la integridad), Ancho px, Ritmo (latidos por s), Opacidad, Color}",
+                "//   cura(scene)              aro que se abre alrededor del jugador al terminar un tratamiento. El borde de la pantalla late solo con poca integridad, mas fuerte cuanto menos queda (P1.6).",
                 "//   dano(scene, pl)          arco rojo alrededor del jugador, hacia quien le ha dado. Lo llama supervivencia.js solo con los golpes que entran.",
                 "//                            De donde viene: pl.lsGolpeDe = [x, y] (lo ponen lsArmas con cada bala y lsExplosivos con cada explosion); sin el (cuerpo a cuerpo), el enemigo mas cercano que se llame como Dano.Fuente.",
                 "//   acierto(scene, \"Acierto\")  marca en el punto de mira. Lo llama lsEnemigos.danar. La de \"Muerte\" sale sola cuando sube Expedicion.Stats.Kills, y tapa a la otra.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsMarcas || game.lsMarcas.version !== 1) {",
+                "  if (!game.lsMarcas || game.lsMarcas.version !== 2) {",
                 "    const RAD = Math.PI / 180;",
-                "    const S = function (scene) { return scene.lsMarcasE || (scene.lsMarcasE = { dib: null, golpes: [], tiro: null, muertes: null }); };",
+                "    const S = function (scene) { return scene.lsMarcasE || (scene.lsMarcasE = { dib: null, golpes: [], tiro: null, muertes: null, cura: 0, borde: null, fase: 0 }); };",
                 "    const cfg = function (cual) { return game.lsDatos.leer(\"Config.Marcas.\" + cual); };",
                 "    const L = game.lsMarcas = {",
-                "      version: 1,",
+                "      version: 2,",
                 "      dano: function (scene, pl) {",
                 "        const c = cfg(\"Dano\"), G = S(scene).golpes, x = pl.getCenterXInScene(), y = pl.getCenterYInScene(); let de = pl.lsGolpeDe;",
                 "        if (!de) {",
@@ -145991,10 +146591,21 @@
                 "        if (game.getVariables().get(\"ConfigGame\").getChild(\"Juego\").getChild(\"MarcasCombate\").getAsNumber() === 1) M.tiro = { cual: cual, t: c.Dura }; // Opciones: sin marca, el sonido sigue",
                 "        if (game.lsSonido) game.lsSonido.tocar(scene, c.Sonido);",
                 "      },",
+                "      cura: function (scene) { S(scene).cura = cfg(\"Cura\").Dura; },",
+                "      // Borde de la pantalla: tiras que se apagan hacia dentro, debajo del HUD",
+                "      vidaBaja: function (scene, pl, M, dt) {",
+                "        const c = cfg(\"VidaBaja\"), V = pl.getVariables().get(\"Vida\"), f = V.getChild(\"Actual\").getAsNumber() / Math.max(1, V.getChild(\"Maxima\").getAsNumber()); if (f <= 0 || f >= c.Desde || !scene.lsExpedicion) { M.fase = 0; return; }",
+                "        if (!M.borde) { M.borde = scene.createObject(\"UI_Inv_Dibujo\"); M.borde.setLayer(\"Interfaz\"); M.borde.setZOrder(-20); }",
+                "        M.fase += dt * c.Ritmo * Math.PI * 2; const D = M.borde, W = game.getGameResolutionWidth(), H = game.getGameResolutionHeight(), N = 6, a = c.Ancho / N, k = c.Opacidad * (0.4 + 0.6 * (1 - f / c.Desde)) * (0.65 + 0.35 * Math.sin(M.fase));",
+                "        D.setOutlineSize(0); D.setFillColor(c.Color);",
+                "        for (let i = 0; i < N; i++) { const p = i * a, q = p + a; D.setFillOpacity(k * (1 - i / N)); D.drawRectangle(p, p, W - p, q); D.drawRectangle(p, H - q, W - p, H - p); D.drawRectangle(p, q, q, H - q); D.drawRectangle(W - q, q, W - p, H - q); }",
+                "      },",
                 "      paso: function (scene) {",
                 "        const M = S(scene), g = game.getVariables(), E = scene.getVariables().get(\"EstadosGame\"), pl = scene.getObjects(\"Player\")[0], dt = scene.getTimeManager().getElapsedTime() / 1000;",
                 "        const n = g.get(\"Expedicion\").getChild(\"Stats\").getChild(\"Kills\").getAsNumber(); if (M.muertes !== null && n > M.muertes) L.acierto(scene, \"Muerte\"); M.muertes = n;",
-                "        if (E.getChild(\"Pausa\").getAsNumber() === 1 || !pl || (!M.golpes.length && !M.tiro)) return;",
+                "        if (E.getChild(\"Pausa\").getAsNumber() === 1 || !pl) return;",
+                "        L.vidaBaja(scene, pl, M, dt);",
+                "        if (!M.golpes.length && !M.tiro && !(M.cura > 0)) return;",
                 "        if (!M.dib) { M.dib = scene.createObject(\"UI_Inv_Dibujo\"); M.dib.setLayer(\"Interfaz\"); M.dib.setZOrder(9001); }",
                 "        const D = M.dib, I = g.get(\"Input\"), lay = scene.getLayer(\"\"), z = lay.getCameraZoom(), W = game.getGameResolutionWidth() / 2, H = game.getGameResolutionHeight() / 2;",
                 "        const px = (pl.getCenterXInScene() - lay.getCameraX()) * z + W, py = (pl.getCenterYInScene() - lay.getCameraY()) * z + H, c = cfg(\"Dano\");",
@@ -146007,6 +146618,7 @@
                 "          for (let i = N - 1; i > 0; i--) { const s = 1 - Math.abs(i / N * 2 - 1), p = en(q.a - c.Arco / 2 + c.Arco * i / N, c.Radio + c.Grosor * Math.min(1, s * 3) + (i === N / 2 ? c.Punta : 0)); D.drawPathLineTo(p[0], p[1]); }",
                 "          D.endFillPath();",
                 "        });",
+                "        if (M.cura > 0) { const q = cfg(\"Cura\"), k = Math.max(0, (M.cura -= dt) / q.Dura); D.setFillOpacity(0); D.setOutlineColor(q.Color); D.setOutlineOpacity(230 * k); D.setOutlineSize(q.Grosor); D.drawCircle(px, py, q.Radio + q.Crece * (1 - k)); D.setOutlineSize(0); }",
                 "        const t = M.tiro; if (!t) return;",
                 "        if ((t.t -= dt) <= 0) { M.tiro = null; return; }",
                 "        const m = cfg(t.cual), k = t.t / m.Dura, f = 1 + (m.Crece - 1) * (1 - k), dedo = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"Tactil\").getAsNumber() === 1; // con el dedo no hay raton: donde apunta",
@@ -146364,7 +146976,7 @@
                 {
                   "type": "BuiltinCommonInstructions::JsCode",
                   "inlineCode": [
-                    "// Movimiento (Sis_Jugador_Control, ADR-035) y acciones del jugador: game.lsMovimiento. Rodar = Config.Jugador.Rodar {Velocidad (<= 600: a 20 FPS el paso es < 32 px), Duracion s, Coste (energia, siempre que estes en partida; fase 131), CosteFuera (Santuario), Recuperacion s, Inmune 0/1}.",
+                    "// Movimiento (Sis_Jugador_Control, ADR-035) y acciones del jugador: game.lsMovimiento. Rodar = Config.Jugador.Rodar {Velocidad (<= 600: a 20 FPS el paso es < 32 px), Duracion s, Coste (energia, siempre que estes en partida; fase 131), CosteFuera (Santuario), Recuperacion s, Inmune 0/1, Salida (parte de la velocidad con la que se acaba: no frena en seco), Anticipa s (una pulsacion un poco antes de tiempo vale)}.",
                     "// Estado en Player.Rodar {Activo, Tiempo, Recuperacion, DirX, DirY}. entrada() (al final de Sis_Input, tras teclas, tactil y transicion) gestiona el rodar y las reglas de accion; mientras rueda apaga armas,",
                     "// interactuar, uso rapido, correr y sigilo (BLOQUEA). velocidad() (aqui, tras el suavizado y antes del SetX/SetY) fija la velocidad: las colisiones son las de siempre.",
                     "// Reglas de accion (fase 92, Docs/historico/18 J1): DatosGame.Config.Jugador.Acciones.<Id> {Entradas[Input.*], ImpedidaPor[ids], Cancela[ids]}. Las acciones con estado salen de las variables",
@@ -146377,7 +146989,7 @@
                     "(function (runtimeScene) {",
                     "  const game = runtimeScene.getGame();",
                     "  const player = runtimeScene.getObjects(\"Player\")[0];",
-                    "  if (!game.lsMovimiento || game.lsMovimiento.version !== 7) {",
+                    "  if (!game.lsMovimiento || game.lsMovimiento.version !== 8) {",
                     "    const g = function () { return game.getVariables(); };",
                     "    const BLOQUEA = [\"Arma1\", \"Arma2\", \"Interactuar\", \"InteractuarMantener\", \"Rapido\", \"Correr\", \"Sigilo\"]; // Disparo, Recargar y Curar: por Acciones",
                     "    const ACTIVA = {",
@@ -146391,7 +147003,7 @@
                     "      Recargar: function (pv) { pv.get(\"Armas\").getChild(\"Recarga\").getChild(\"Recargando\").setNumber(0); }",
                     "    };",
                     "    game.lsMovimiento = {",
-                    "      version: 7,",
+                    "      version: 8,",
                     "      conflictos: 0, // veces que se vio un conflicto (diagnostico)",
                     "      cfg: function () { return game.lsDatos.leer(\"Config.Jugador.Rodar\"); },",
                     "      reglas: function () { return game.lsDatos.leer(\"Config.Jugador.Acciones\"); },",
@@ -146427,14 +147039,16 @@
                     "      entrada: function (scene) {",
                     "        const pl = scene.getObjects(\"Player\")[0]; if (!pl) return;",
                     "        const pv = pl.getVariables(), R = pv.get(\"Rodar\"), I = g().get(\"Input\"), est = scene.getVariables().get(\"EstadosGame\");",
-                    "        if (est.getChild(\"Pausa\").getAsNumber() === 1) return;",
+                    "        if (est.getChild(\"Pausa\").getAsNumber() === 1) { scene.lsPideRodar = 0; return; }",
                     "        const dt = scene.getTimeManager().getElapsedTime() / 1000, c = this.cfg(), self = this, reglas = this.reglas();",
+                    "        scene.lsPideRodar = I.getChild(\"Rodar\").getAsNumber() === 1 ? c.Anticipa : (scene.lsPideRodar || 0) - dt;",
                     "        const rec = R.getChild(\"Recuperacion\"); if (rec.getAsNumber() > 0) rec.setNumber(Math.max(0, rec.getAsNumber() - dt));",
                     "        if (R.getChild(\"Activo\").getAsNumber() === 1) {",
                     "          const t = R.getChild(\"Tiempo\").getAsNumber() - dt;",
-                    "          if (t <= 0 || est.getChild(\"Muerte\").getAsNumber() !== 0) { R.getChild(\"Activo\").setNumber(0); R.getChild(\"Tiempo\").setNumber(0); rec.setNumber(c.Recuperacion); const M = pv.get(\"Movimiento\"); M.getChild(\"VelocidadX\").setNumber(0); M.getChild(\"VelocidadY\").setNumber(0); }",
+                    "          if (t <= 0 || est.getChild(\"Muerte\").getAsNumber() !== 0) { R.getChild(\"Activo\").setNumber(0); R.getChild(\"Tiempo\").setNumber(0); rec.setNumber(c.Recuperacion); const M = pv.get(\"Movimiento\"); [\"X\", \"Y\"].forEach(function (k) { M.getChild(\"Velocidad\" + k).setNumber(R.getChild(\"Dir\" + k).getAsNumber() * c.Velocidad * c.Salida); }); }",
                     "          else R.getChild(\"Tiempo\").setNumber(t);",
-                    "        } else if (I.getChild(\"Rodar\").getAsNumber() === 1 && rec.getAsNumber() <= 0) {",
+                    "        } else if (scene.lsPideRodar > 0 && rec.getAsNumber() <= 0) {",
+                    "          scene.lsPideRodar = 0; // un solo intento",
                     "          const SP = pv.get(\"Sprint\").getChild(\"StaminaActual\"), coste = this.coste(scene, c);",
                     "          if (pv.get(\"Estado\").getChild(\"Actual\").getAsNumber() === 0 && this.puede(scene, \"Rodar\") && SP.getAsNumber() >= coste) {",
                     "            let dx = I.getChild(\"Derecha\").getAsNumber() - I.getChild(\"Izquierda\").getAsNumber(), dy = I.getChild(\"Abajo\").getAsNumber() - I.getChild(\"Arriba\").getAsNumber();",
@@ -154114,7 +154728,7 @@
                 "  if (d.Repara > 0) A.setNumber(Math.min(R.maxima(E, ES.getAsNumber()), A.getAsNumber() + d.Repara));",
                 "  (d.Quita || []).forEach(function (id) { if (EV.hasChild(id)) EV.removeChild(id); });",
                 "  if (d.Energia === 1) { const s = pv.get(\"Sprint\"); s.getChild(\"StaminaActual\").setNumber(s.getChild(\"StaminaMaxima\").getAsNumber()); }",
-                "  sonido(\"Curar\");",
+                "  sonido(\"Curar\"); if (game.lsMarcas) game.lsMarcas.cura(runtimeScene);",
                 "  parar();",
                 "})(runtimeScene);"
               ],
@@ -154634,14 +155248,14 @@
                 "// Despues de la libreria: el arma del jugador en este fotograma.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsArmas || game.lsArmas.version !== 14) {",
+                "  if (!game.lsArmas || game.lsArmas.version !== 15) {",
                 "    const RAD = Math.PI / 180, LADO = 32, ESCALA_BALA = 0.5, GROSOR = 2, cache = {};",
                 "    const D = function () { return game.getVariables().get(\"DatosGame\"); };",
                 "    const mano = function (arma) { return arma.lsMano || (arma.lsMano = { ang: null, retro: 0, max: 0, vuelve: 0.08 }); };",
                 "    const atras = function (arma, S) { const a = arma.getAngle() * RAD; arma.setPosition(arma.getX() - Math.cos(a) * S.retro, arma.getY() - Math.sin(a) * S.retro); };",
                 "    const efecto = function (scene, cual, x, y, ang) { if (game.lsFx) game.lsFx.crear(scene, D().getChild(\"Config\").getChild(\"VFX\").getChild(cual).getAsString(), x, y, ang); };",
                 "    const A = game.lsArmas = {",
-                "      version: 14,",
+                "      version: 15,",
                 "      // shortcut: cacheado por arma (DatosGame no cambia en juego)",
                 "      cfg: function (id) {",
                 "        if (cache[id]) return cache[id];",
@@ -154728,11 +155342,13 @@
                 "        });",
                 "      },",
                 "      // ---------- Jugador ----------",
-                "      // Barra de la recarga sobre la cabeza: se llena, marca los dos golpes y destella al terminar (si se corta, desaparece sin mas)",
+                "      // Barra de la recarga sobre la cabeza: se llena, marca los dos golpes y destella al terminar (si se corta, desaparece sin mas). Suena al empezar y al terminar: SonidoRecarga y SonidoRecargaFin de la familia (P1.6)",
                 "      barraRecarga: function (scene, pl, q) {",
-                "        const B = scene.lsBarraRecarga || (scene.lsBarraRecarga = { dib: null, q: -1, fin: 0 }), c = A.cfg(\"\").Recarga, ahora = performance.now();",
-                "        if (q < 0 && B.q > 0.9) B.fin = ahora + c.Destello * 1000; // Recargando se apaga al completarla",
-                "        B.q = q; const k = q < 0 ? (B.fin - ahora) / (c.Destello * 1000) : 1; if (k <= 0) return;",
+                "        const B = scene.lsBarraRecarga || (scene.lsBarraRecarga = { dib: null, q: -1, fin: 0, id: \"\", balas: 0 }), c = A.cfg(\"\").Recarga, ahora = performance.now(), AA = game.getVariables().get(\"Expedicion\").getChild(\"ArmaActual\"), balas = AA.getChild(\"Cargador\").getAsNumber();",
+                "        const id = pl.getVariables().get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString(), suena = function (n) { if (game.lsSonido) game.lsSonido.tocar(scene, n); };",
+                "        if (q >= 0 && B.q < 0) suena(A.cfg(id).SonidoRecarga);",
+                "        if (q < 0 && B.q >= 0 && id === B.id && balas > B.balas) { B.fin = ahora + c.Destello * 1000; suena(A.cfg(id).SonidoRecargaFin); } // completada: es la misma arma y tiene mas balas",
+                "        B.q = q; B.id = id; B.balas = balas; const k = q < 0 ? (B.fin - ahora) / (c.Destello * 1000) : 1; if (k <= 0) return;",
                 "        if (!B.dib) { B.dib = scene.createObject(\"UI_Inv_Dibujo\"); B.dib.setLayer(\"Avisos\"); B.dib.setZOrder(55); }",
                 "        const d = B.dib, crece = q < 0 ? (1 - k) * 4 : 0, x = pl.getCenterXInScene() - c.Ancho / 2 - crece, y = pl.getDrawableY() - c.Sube - crece / 2, w = c.Ancho + crece * 2, h = c.Alto + crece;",
                 "        d.setOutlineSize(0); d.setFillColor(c.Fondo); d.setFillOpacity(210 * k); d.drawRectangle(x - 1, y - 1, x + w + 1, y + h + 1);",
@@ -155244,15 +155860,6 @@
                 },
                 {
                   "type": {
-                    "value": "PushString"
-                  },
-                  "parameters": [
-                    "Temporal.Sonido.Tocar",
-                    "\"Recarga\""
-                  ]
-                },
-                {
-                  "type": {
                     "value": "SetStringObjectVariable"
                   },
                   "parameters": [
@@ -155343,15 +155950,6 @@
                     "Armas.Recarga.Recargando",
                     "=",
                     "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "PushString"
-                  },
-                  "parameters": [
-                    "Temporal.Sonido.Tocar",
-                    "\"RecargaFin\""
                   ]
                 }
               ]
@@ -157265,7 +157863,7 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav;",
                 "  if (!N) return;",
-                "  if (!game.lsIA || game.lsIA.version !== 13) {",
+                "  if (!game.lsIA || game.lsIA.version !== 14) {",
                 "    const RAD = Math.PI / 180;",
                 "    const K = {}; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
                 "    const difAng = function (a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); };",
@@ -157274,7 +157872,7 @@
                 "    const aqui = function (scene, c, q) { return game.lsBucle ? game.lsBucle.cerca(scene, q.x, q.y, c.e.getX(), c.e.getY()) : [q.x, q.y]; };",
                 "    const casa = function (c) { c.vCasaX.setNumber(c.e.getX()); c.vCasaY.setNumber(c.e.getY()); };",
                 "    const L = game.lsIA = {",
-                "      version: 13,",
+                "      version: 14,",
                 "      medidas: { ms: 0, max: 0, frames: 0, activos: 0, t: 0 },",
                 "",
                 "      // Definiciones convertidas una vez por escena (DatosGame no cambia en juego)",
@@ -157603,7 +158201,8 @@
                 "        if (Al && c.ve && c.estado === \"persigue\" && c.tAlarma <= 0) { c.tAlarma = Al.Cada; L.ruido(scene, c.ex, c.ey, 0, Al.Alcance, K.px, K.py); if (game.lsFx) game.lsFx.crear(scene, Al.VFX, c.ex, c.ey); }",
                 "        const atacando = c.vAtaque.getAsNumber() !== 0, pf = c.nav.pf, v = pf && !c.fijo && !pf.destinationReached() ? pf.getSpeed() : 0;",
                 "        let m;",
-                "        if (c.ve || c.herido || atacando) m = c.ang;",
+                "        if (atacando) m = c.vMirada.getAsNumber(); // la lleva L.golpe",
+                "        else if (c.ve || c.herido) m = c.ang;",
                 "        else if (v > 5) { m = pf.getMovementAngle(); c.vBase.setNumber(m); }",
                 "        else m = c.vBase.getAsNumber() + Math.sin(K.t * K.cfg.GiroVelocidad + c.id) * K.cfg.GiroAmplitud;",
                 "        if ((c.ve || c.herido) && c.estado !== \"guardia\") c.vBase.setNumber(c.ang);",
@@ -157644,6 +158243,7 @@
                 "            if (c.vInicializado.getAsNumber() !== 1 || c.vMuriendo.getAsNumber() === 1 || c.vSpawn.getAsNumber() === 1) continue;",
                 "            const va = os[j].lsEmpuje && L.empujado(scene, c, os[j], dt);",
                 "            if (os[j].lsAturde && L.aturdido(scene, c, os[j], dt)) continue;",
+                "            if (c.vAtaque.getAsNumber() !== 0) L.golpe(scene, c, os[j], dt); else c.tGolpe = 0;",
                 "            c.t -= dt; c.dt += dt;",
                 "            if (va) { c.t = 0; continue; } // piensa en cuanto se para",
                 "            if (c.t > 0 && !(balas && c.ve && c.def.IA.Esquiva && c.tSalto <= c.dt)) continue; // con balas tuyas en el aire, quien sabe esquivar esta atento cada fotograma",
@@ -157663,6 +158263,20 @@
                 "        if (medir || dbg.getChild(\"ConosEnemigos\").getAsNumber() === 1) L.dibujar(scene, medir, dbg.getChild(\"ConosEnemigos\").getAsNumber() === 1);",
                 "      },",
                 "",
+                "      // Golpe cuerpo a cuerpo (P1.5): mientras lo prepara (Ataque.Fase 1) te sigue con la mirada hasta que faltan Combate.Golpe.Fija s; desde ahi la direccion ya no cambia y se puede esquivar.",
+                "      // Pinta en el suelo donde va a caer (Config.Golpe {Color, Fijo, Lado = tamano y distancia de HitboxEnemys}): se llena al prepararse y cambia de color al fijarse. Los eventos crean la hitbox segun IA.Mirada",
+                "      golpe: function (scene, c, e, dt) {",
+                "        const G = c.def.Combate.Golpe, F = game.lsDatos.leer(\"Config.Golpe\"), f = c.vAtaque.getAsNumber(); if (!G || f === 3) return;",
+                "        if (!c.tGolpe && game.lsSonido) game.lsSonido.tocar(scene, F.Sonido, e.getCenterXInScene(), e.getCenterYInScene());",
+                "        c.tGolpe = (c.tGolpe || 0) + dt;",
+                "        const fijo = f === 2 || c.tGolpe >= G.Preparacion - G.Fija, o = c.objetivo, x = e.getCenterXInScene(), y = e.getCenterYInScene();",
+                "        if (!fijo && o) { c.vMirada.setNumber(Math.atan2(o.getCenterYInScene() - y, o.getCenterXInScene() - x) / RAD); e.flipX(o.getCenterXInScene() > x !== (c.def.Config.MiraDerecha === 1)); }",
+                "        const d = scene.lsDibGolpe || (scene.lsDibGolpe = scene.createObject(\"UI_Inv_Dibujo\")), a = c.vMirada.getAsNumber() * RAD, ca = Math.cos(a), sa = Math.sin(a), h = F.Lado / 2; d.setLayer(\"Avisos\"); d.setZOrder(4);",
+                "        d.setOutlineSize(1); d.setOutlineColor(fijo ? F.Fijo : F.Color); d.setFillColor(fijo ? F.Fijo : F.Color); d.setFillOpacity(f === 2 ? 170 : 30 + 90 * Math.min(1, c.tGolpe / G.Preparacion));",
+                "        d.beginFillPath(x + ca * h + sa * h, y + sa * h - ca * h);",
+                "        [[3, -1], [3, 1], [1, 1]].forEach(function (q) { d.drawPathLineTo(x + ca * h * q[0] - sa * h * q[1], y + sa * h * q[0] + ca * h * q[1]); });",
+                "        d.endFillPath();",
+                "      },",
                 "      // Empujado (lsEnemigos.empujar): sale rapido y frena, igual a cualquier FPS; un muro lo para. true = aun se mueve. Despues, Config.Empuje.Cada s sin otro empuje",
                 "      empujado: function (scene, c, e, dt) {",
                 "        const P = e.lsEmpuje; if (P.quieto) { if ((P.t += dt) >= game.lsDatos.leer(\"Config.Empuje\").Cada) e.lsEmpuje = null; return false; }",
@@ -157828,7 +158442,7 @@
                 "    const px = o.getCenterXInScene(), py = o.getCenterYInScene(), vivo = game.lsJugador.vivo(scene, o);",
                 "    if (M.arma) {",
                 "      const saca = function (i) { M.i = i; M.raf = M.a.Rafaga; M.cd = 0.5; suena(\"CambioArma\", x, y); };",
-                "      M.armas.forEach(function (w, i) { if (w.rec > 0 && (w.rec -= dt) <= 0) { w.inst.Estado.Cargador = w.st.CapacidadCargador; if (i === M.i) suena(\"RecargaFin\", x, y); } });",
+                "      M.armas.forEach(function (w, i) { if (w.rec > 0 && (w.rec -= dt) <= 0) { w.inst.Estado.Cargador = w.st.CapacidadCargador; if (i === M.i) suena(W.cfg(w.id).SonidoRecargaFin, x, y); } });",
                 "      if (M.i && M.armas[0].rec <= 0 && M.raf === M.a.Rafaga) saca(0); // la principal ya esta lista",
                 "      let w = M.armas[M.i];",
                 "      const ve = vivo && !E0.aturdido(e) && ia.getChild(\"SinVer\").getAsNumber() === 0 && (estado === \"persigue\" || estado === \"alerta\"), ang = ve ? Math.atan2(py - y, px - x) / RAD : ia.getChild(\"Mirada\").getAsNumber();",
@@ -157842,7 +158456,7 @@
                 "        if (w.inst.Estado.Cargador <= 0) {",
                 "          w.rec = w.st.TiempoRecarga * M.a.Recarga; M.raf = M.a.Rafaga;",
                 "          const otra = M.armas.findIndex(function (q) { return q.rec <= 0 && q.st.DistanciaMax >= Math.hypot(px - x, py - y); });",
-                "          if (otra >= 0) { saca(otra); w = M.armas[otra]; } else suena(\"Recarga\", x, y);",
+                "          if (otra >= 0) { saca(otra); w = M.armas[otra]; } else suena(W.cfg(w.id).SonidoRecarga, x, y);",
                 "        }",
                 "      }",
                 "      M.recarga = w.rec > 0;",
