@@ -38,6 +38,14 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 183: búsqueda en grupo
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Dejar que te persigan tres o más y esconderte detrás de un muro. | Uno va al último sitio donde te vieron; los demás se abren antes de llegar y cada uno mira un rincón distinto. |
+| 2 | Lo mismo con uno solo. | Como siempre: va al sitio y mira alrededor. |
+| 3 | Quedarte escondido cerca de donde te perdieron tres o más. | Cubren más zona que uno solo, así que pueden encontrarte. ¿Da tiempo a irse o es demasiado? |
+
 ## Fase 182: saber por qué te han visto
 
 | # | Qué hacer | Qué debe pasar |

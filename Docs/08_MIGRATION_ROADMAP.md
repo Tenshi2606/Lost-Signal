@@ -60,7 +60,7 @@ Un solo mapa completo, bajo demanda, para todos los niveles. Sin minimapa perman
 
 ## P4 — IA y jefe de referencia
 - ◐ **P4.1 Detección legible** (fase 182, simulado; falta el motor). Icono y sonido al sospechar y detectar; el aviso a otros tarda y se puede evitar. *Dep:* P3.2. *Acepta:* sabes por qué te han visto. **V S M**
-- ☐ **P4.2 Búsqueda en grupo.** Reparto de puntos cerca del último visto. *Dep:* P4.1. *Acepta:* dos del mismo grupo no miran el mismo rincón. **S M**
+- ◐ **P4.2 Búsqueda en grupo** (fase 183, simulado; falta el motor). Reparto de puntos cerca del último visto. *Dep:* P4.1. *Acepta:* dos del mismo grupo no miran el mismo rincón. **S M**
 - ☐ **P4.3 Papeles por unidad.** Perfiles de `lsIA` por tipo. *Dep:* P4.2. *Acepta:* cada tipo se reconoce por lo que hace. **S M**
 - ☐ **P4.4 Motor de patrones** (ADR-101). `lsIA.PERFILES.jefe`: embestida, golpe de área y refuerzos; aviso, debilidad y barra. *Dep:* P1.3, P1.5. *Acepta:* el Capataz se define solo con datos; cada patrón tiene aviso propio y al menos dos respuestas válidas; ninguna exige un arma concreta. **V S M**
 - ☐ **P4.5 Aparición.** Un sorteo por mapa con contexto; las tres vías actuales pasan por él. *Dep:* P4.4. *Acepta:* nunca dos jefes en un mapa y la semilla lo repite. **V S**

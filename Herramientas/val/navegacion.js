@@ -190,6 +190,21 @@ for (const r of puertas) { const E = globales.r.DatosGame.Enemigos[r.tipo].IA.Pu
   pl.setPosition(a[0].x - 40, a[0].y); anda(0.5); assert.equal(a[0].lsIA.objetivo, pl, "el mas cercano eres tu"); { const d = o => Math.hypot(o.getCenterXInScene() - b[1].getCenterXInScene(), o.getCenterYInScene() - b[1].getCenterYInScene()); assert.equal(rival(b[1]), Math.min(...a.map(d)) < d(pl), "cada uno, al mas cercano"); }
   pl.setPosition(560, 500); for (const e of b) e.v.get("Stats").getChild("VidaActual").setNumber(0); anda(0.5); assert(a.every(e => e.lsIA.objetivo === pl), "sin rivales vivos, como cualquier enemigo"); }
 
+// ---------- Busqueda en grupo (P4.2): varios te pierden a la vez en una sala con columnas; se reparten los rincones ----------
+for (const [tipos, cuantos] of [[["Skorn", "SkornAcechador"], 4], [["RobotGuardia", "RobotAsalto"], 2], [["Skorn"], 1]]) { sc.objs = {}; for (const k of Object.keys(sc)) if (k.startsWith("ls")) delete sc[k];
+  const col = (i, j) => i % 7 === 3 && j % 6 === 3, F = Array.from({ length: 30 }, (_, j) => Array.from({ length: 40 }, (_, i) => !i || !j || i === 39 || j === 29 || col(i, j) ? 8 : -1));
+  sc.getObjects("Colisiones").push(new Muros(sc, { x: 0, y: 0, stringProperties: [{ name: "tilemap", value: JSON.stringify({ dimX: 40, dimY: 30, layers: [{ tiles: F }] }) }] }));
+  const pl = sc.createObject("Player"), es = []; sc.lsSeguidos = []; pl.setPosition(60, 60);
+  for (let i = 0; i < cuantos; i++) { const t = tipos[i % tipos.length], e = sc.createObject(t); e.setPosition(280 + 30 * (i % 2), 430 + 40 * i); juego.lsEnemigos.preparar(sc, e, t, false); e.v.get("Estado").getChild("Inicializado").setNumber(1); e.lsArmado = { recarga: false }; es.push(e); }
+  const cfg = globales.r.DatosGame.Config.IA, S = [640, 480], mira = es.map(() => []), llegan = new Set(); let f = 0;
+  const paso = () => { reloj += DT * 1000; for (const e of es) e.pf.paso(); ENE(sc); NAV(sc); IA(sc); for (const e of es) empuja(e, sc.getObjects("Colisiones")[0]); };
+  for (; f < 2; f++) paso(); juego.lsIA.ruido(sc, S[0], S[1], 0, 2000); let fin = false; // todos oyen lo mismo
+  for (f = 0; f < 25 * FPS && !fin; f++) { paso(); es.forEach((e, i) => { const c = e.lsIA; if (c.pat && c.estado === "investiga" && !mira[i].includes(c.pat)) mira[i].push(c.pat); if (Math.hypot(e.x - S[0], e.y - S[1]) < 30) llegan.add(i); }); fin = es.every(e => e.lsIA.estado === "vuelve" || e.lsIA.estado === "guardia") && f > 60; }
+  const pares = []; mira.forEach((a, i) => mira.slice(i + 1).forEach(b => a.forEach(p => b.forEach(q => pares.push(Math.hypot(p[0] - q[0], p[1] - q[1])))))); const lejosDe = Math.max(...mira.flat().map(p => Math.hypot(p[0] - S[0], p[1] - S[1])));
+  console.log("Busqueda de " + cuantos + ": rincones " + mira.map(m => m.length).join("+") + ", los mas juntos a " + Math.round(Math.min(...pares)) + " px, hasta " + Math.round(lejosDe) + " px del sitio");
+  assert(fin, "acaban y vuelven"); assert(mira.every(m => m.length), "todos miran algun rincon"); assert(pares.every(d => d >= cfg.Rincon - 0.01), "dos no miran el mismo rincon"); assert(llegan.size >= 1, "alguien mira donde sono");
+  assert(lejosDe <= 140 * Math.sqrt(cuantos) + 40, "sin irse lejos"); }
+
 // ---------- Patrullas (lsPatrullas) en los mapas de verdad, sin fin (lsBucle): con sus muros, cajas, puertas y rutas ----------
 // quieto: el jugador escondido en la entrada mas apartada de las rutas, los grupos hacen sus rondas. viaje: el jugador cruza el mapa en diagonal sin parar (atraviesa muros) y da varias vueltas enteras.
 const PAT = bloque("// Patrullas (Sis_Enemigos"), rondas = [], SEG = +(process.argv.find(a => a.startsWith("--ronda=")) || "--ronda=240").slice(8);

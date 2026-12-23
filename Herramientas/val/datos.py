@@ -186,6 +186,7 @@ for c in ("Combate", "Extraccion"):
     if CS["Tension"].get(c) in SON and not SON[CS["Tension"][c]].get("Bucle"): err(f"Config.Sonido.Tension.{c}: necesita Bucle = 1")
 VOC = D["Config"]["Voces"]
 _ME = D["Config"]["Marcas"]["Enemigo"]
+if not D["Config"]["IA"].get("Rincon", 0) > 0: err("Config.IA.Rincon > 0 (px entre lo que miran dos que te buscan)")
 if not (D["Config"]["IA"].get("AvisoTarda", -1) >= 0 and _ME["Radio"] > 0 and _ME["Dura"] >= 0 and _ME["Cada"] > 0): err("Config.IA.AvisoTarda >= 0 y Config.Marcas.Enemigo {Radio > 0, Dura >= 0 (0 = sin marca), Cada > 0}")
 for k, v in VOC.items():
     if k == "Calla": continue
