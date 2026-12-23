@@ -667,3 +667,9 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Comprobado:** 8 partidas al azar, antes y después, comparadas fotograma a fotograma (dibujo, textos, perfil y expedición): idénticas.
 - **Sustituye** a ADR-022, que pedía una razón de producto y pruebas de interfaz: ahora hay las dos.
 - **Estado:** aceptada e implementada, sin probar en el motor.
+
+## ADR-106 — Clics del inventario: izquierdo elige, derecho abre opciones (el usuario lo pidió el 23-dic-2026)
+- **Decisión:** el izquierdo elige y enciende en verde lo que va con lo elegido (`lsInv.vaCon`); el derecho abre las opciones; mover rápido queda en el doble clic, en correr + clic y en las propias opciones. En táctil, tocar elige y mantener abre las opciones; con ratón, mantener ya no hace nada.
+- **Consecuencia:** el clic derecho deja de mover rápido. En las casillas de uso rápido sigue vaciando.
+- **Fallo corregido:** un accesorio puesto en un arma que estaba en la mochila, el almacén o una caja podía perderse, porque se escribía en una variable que la lista ya había rehecho.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.

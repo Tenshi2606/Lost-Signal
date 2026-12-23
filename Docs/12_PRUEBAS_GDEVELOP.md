@@ -38,6 +38,19 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 169: clics y opciones del inventario
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | Clic izquierdo en un arma (Tab en el Santuario). | Borde blanco; laten en verde sus balas y los accesorios que le entran, en la mochila, el almacén y la tienda. La pestaña del almacén que tiene algo suyo sale con letra verde. |
+| 2 | Clic en unas balas o en un accesorio; clic en vacío. | Se encienden las armas que lo usan; en vacío se apaga todo. Cambiar de pestaña no lo apaga. |
+| 3 | Clic derecho en un arma, unas balas, una reparación, un plano y algo de la tienda. | Cada uno con sus opciones. Mantener el izquierdo no abre nada. |
+| 4 | Doble clic, y clic con la tecla de correr. | Mueve rápido, también en cajas y en la tienda. |
+| 5 | Arrastrar un accesorio encima de un arma guardada en la mochila; repetir con otro del mismo hueco. | Se le pone; el segundo cambia el sitio con el primero. No desaparece ninguno. |
+| 6 | Equipar con los dos huecos de arma ocupados; Dividir pila; Quitar accesorios. | Se cambia por el arma 1; dos pilas que suman lo mismo; los accesorios vuelven a la mochila. |
+| 7 | Arrastrar cualquier pieza. | Se marcan en verde los huecos donde vale. |
+| 8 | En una expedición, clic derecho en un objeto de una caja abierta. | Salen las opciones y el arma no apunta ni dispara. |
+
 ## Fase 168: familias de armas y casquillos
 
 | # | Qué hacer | Qué debes ver |
@@ -62,7 +75,7 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 | # | Qué hacer | Qué debes ver |
 |---|---|---|
-| 1 | Santuario: Tab, mover y ordenar objetos, tocar uno y usar su menú, comparar una pieza. | Todo igual que antes. |
+| 1 | Santuario: Tab, mover y ordenar objetos, clic derecho en uno y usar sus opciones, comparar una pieza. | Todo igual que antes. |
 | 2 | Comprar y vender, cambiar de pestaña, abrir módulos, misiones y mesa de trabajo. | Todo igual que antes. |
 | 3 | En una expedición, saquear una caja con «Tomar todo» y soltar una reparación sobre la barra del robot. | Igual que antes; al cerrar, se cura. |
 | 4 | Ir a la salida libre y quedarte dentro. | Luz verde, anillo que se llena y pitido que sube y se acelera. |
@@ -287,7 +300,7 @@ Sin probar en el motor. Consola abierta.
 | # | Haz esto | Esperado | Mira |
 |---|---|---|---|
 | 1 | Santuario: acércate al cuarto vendedor (Ingeniero, a la izquierda del Chatarrero) y pulsa F. | Se abre su tienda con 5 mejoras (Alijo II aún no). | Consola sin errores. |
-| 2 | Compra Alijo I (clic derecho o arrastrando). | Pagas 120 cr; sale del stock y aparece Alijo II; aviso "Mejora instalada". No entra en la mochila. | Créditos. |
+| 2 | Compra Alijo I (doble clic o arrastrando). | Pagas 120 cr; sale del stock y aparece Alijo II; aviso "Mejora instalada". No entra en la mochila. | Créditos. |
 | 3 | Cierra, abre el alijo (Tab). | Alijo con 14 filas y cabe en pantalla; con Alijo II, 15. Mueve un objeto a la última fila. | Que no se salga de la pantalla. |
 | 4 | Guarda y sal; abre el juego (Continuar). | Mejoras conservadas, objetos de las filas extra en su sitio (nada en `Perfil.Excedente`). | |
 | 5 | Compra Contrato de proveedores; mira el Armero. | Precios −10 % (80 → 72). Las mejoras del Ingeniero no cambian de precio. | |
@@ -320,7 +333,7 @@ Sin probar en el motor. Consola abierta.
 | # | Pasos | Esperado | Si falla |
 |---|---|---|---|
 | 1 | En el Santuario ve al Banco de trabajo (x448, junto al Encargado) y pulsa F. | Se abre su tienda con 6 recetas; el precio es materiales (+ créditos en 2). | Posición: instancia `Vendedor` con Id `Fabricador`. |
-| 2 | Con 2 chatarra en el alijo, clic derecho en Cinta. | Salen 2 cintas a la mochila y se gasta la chatarra. | |
+| 2 | Con 2 chatarra en el alijo, doble clic en Cinta. | Salen 2 cintas a la mochila y se gasta la chatarra. | |
 | 3 | Intenta el Chaleco ligero sin materiales. | "Te falta dinero o material"; no se gasta nada. | |
 
 ## Fase 37: parpadeo de tiles
@@ -347,7 +360,7 @@ Sin probar en el motor. Consola abierta.
 | 2 | Pulsa Fabricar en una receta con material y en una sin material. | La primera aparece en la mochila y gasta material; la segunda está gris y no hace nada. | |
 | 3 | Encargado → F. | Lista de encargos con botones Aceptar / En curso / Entregar / Bloqueada. | |
 | 4 | Tienda de un vendedor. | Número de precio bajo cada objeto. | |
-| 5 | Con el ratón (o en móvil con el dedo), doble clic rápido sobre un objeto de la mochila. | Se mueve al alijo como con clic derecho. | Si no responde en móvil: comprobar que el juego simula ratón con toques (Propiedades del juego). |
+| 5 | Con el ratón (o en móvil con el dedo), doble clic rápido sobre un objeto de la mochila. | Se mueve al alijo (mover rápido). | Si no responde en móvil: comprobar que el juego simula ratón con toques (Propiedades del juego). |
 
 ## Fase 42: idiomas
 | # | Pasos | Esperado | Si falla |
@@ -588,7 +601,7 @@ Probar en expedición (Gasolinera) con una caja de varios objetos. «Esperado» 
 | 4 | Esperar a que se descubra una | Aparece el objeto y empieza sola la siguiente |
 | 5 | Cerrar (Tab, Esc o F) a medias y reabrir | Mismo contenido, sin duplicados; sigue por la misma casilla |
 | 6 | Cerrar, esperar y reabrir | No avanzó mientras estaba cerrado; el progreso de lo ya descubierto se conserva |
-| 7 | Clic derecho / doble toque en un objeto descubierto | Pasa a la mochila y sale de la caja; con mochila llena se queda en la caja |
+| 7 | Doble clic en un objeto descubierto | Pasa a la mochila y sale de la caja; con mochila llena se queda en la caja |
 | 8 | Arrastrar, clic derecho o pasar el ratón por una casilla «?» | No se mueve, no se arrastra, sin ficha |
 | 9 | Recibir un golpe con el panel abierto | Se cierra; el contenido y el progreso siguen igual |
 | 10 | Pulsar WASD o rodar con el panel abierto | Se cierra al momento; un empujón o una animación no lo cierran |
@@ -628,7 +641,7 @@ Nada de esto se ha visto aún en el motor.
 | 1 | Tab con poco peso / cerca del máximo / por encima | El texto «Carga x / y kg» y la barra salen verdes / amarillos / rojos (barra visible todo el rato) |
 | 2 | Tocar un objeto de la mochila (clic y soltar sin mover) | Junto a él salen «Inspeccionar» y «Soltar»; el objeto no se mueve |
 | 3 | Mantener pulsado un objeto ~0,5 s sin mover | Se cancela el arrastre, el objeto vuelve a su sitio y sale el menú; al soltar el botón el menú sigue |
-| 4 | Arrastrar un objeto, clic derecho y doble toque | Funcionan como antes (mover rápido); el doble toque no deja el menú abierto |
+| 4 | Arrastrar un objeto, doble clic | Funcionan como antes (mover rápido); el doble toque no deja el menú abierto |
 | 5 | Menú de un arma → Inspeccionar | Se abre su panel de armado (accesorios); ya no se abre solo al pulsar el arma |
 | 6 | Menú de otro objeto → Inspeccionar | Ficha fija junto al ratón hasta el siguiente clic |
 | 7 | Soltar en expedición (mochila, equipo, caja abierta) | La pila entera cae junto al jugador y se puede volver a recoger; un arma suelta también sus accesorios; el peso baja |
@@ -737,7 +750,7 @@ Nada de esto se ha visto aún en el motor.
 | # | Prueba | Esperado |
 |---|---|---|
 | 1 | Abrir un vendedor (F) | Bajo su panel salen las casillas Comprar y Vender, el total y el botón Hacer trato; sin solapar el panel del robot |
-| 2 | Clic derecho en un objeto de la tienda | Aparece en Comprar; los créditos no cambian |
+| 2 | Doble clic en un objeto de la tienda | Aparece en Comprar; los créditos no cambian |
 | 3 | Hacer trato | Paga créditos y material, el objeto entra en la mochila, la casilla queda vacía |
 | 4 | Arrastrar un objeto de la mochila al panel del vendedor | Sale de la mochila y queda en Vender; no se puede tirar ni usar; los créditos no cambian hasta el trato |
 | 5 | Cerrar (Tab/Esc) con objetos en Vender | Vuelven a la mochila |
@@ -766,9 +779,9 @@ Nada de esto se ha visto aún en el motor.
 | 1 | Abrir el Mecánico y el Armero | Pestañas de categoría sobre el panel del vendedor (Mecánico: Equipo, Reparación; Armero: Armas, Munición, Accesorios); abre en la primera; sin solapar el título |
 | 2 | Cambiar de pestaña | El panel muestra solo esa categoría, colocada desde la esquina |
 | 3 | Dos casillas, Vender (izq.) y Comprar (der.), bajo el vendedor, con totales y botón (fase 87: 5x3 cada una) | Caben en pantalla (Mecánico: botón sobre el texto de ayuda) |
-| 4 | Clic derecho en un objeto de la tienda y en uno tuyo | Cada uno va a su casilla (Comprar / Vender); el de la tienda muestra **-precio** rojo, el tuyo **+valor** verde al instante |
+| 4 | Doble clic en un objeto de la tienda y en uno tuyo | Cada uno va a su casilla (Comprar / Vender); el de la tienda muestra **-precio** rojo, el tuyo **+valor** verde al instante |
 | 5 | Compra y venta a la vez, «Hacer trato» | Se aplican juntas; el total coincide con lo que se cobra/paga |
-| 6 | Quitar de la casilla (clic derecho) | La compra se descarta, la venta vuelve a la mochila |
+| 6 | Quitar de la casilla (doble clic) | La compra se descarta, la venta vuelve a la mochila |
 | 7 | Cerrar con ventas en la casilla | Vuelven a la mochila |
 | 8 | Hablar con el Armero, Chatarrero o Mecánico | Una sola opción «Comerciar» (ya no «Comprar» y «Vender»); abre la tienda con las dos casillas |
 

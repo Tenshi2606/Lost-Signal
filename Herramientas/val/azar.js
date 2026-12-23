@@ -19,7 +19,7 @@ const CASO={ santuario:function(){
  for(let k=0;k<8;k++){ const id=ids[R(ids.length)]; Lib.meter(PF.getChild('Mochila'),it(id,1),'Mochila'); }
  Lib.meter(PF.getChild('Mochila'),Object.assign(it('Arma_Pistola',1)),'Mochila');
  const mesas=Object.keys(G('DatosGame').getChild('Mesas').toJSObject()); Object.keys(DLG0).forEach(k=>G('DatosGame').getChild('Vendedores').getChild(k).getChild('Dialogo').fromJSObject(DLG0[k])); const vend=Object.keys(G('DatosGame').getChild('Vendedores').toJSObject()), D=G('DatosGame');
- const listas=()=>{ const p=PF.toJSObject(), l=[]; ['Mochila','Alijo','CajaFuerte'].forEach(k=>(p[k]||[]).forEach(e=>l.push([k,e]))); Object.keys(p.Equipo).forEach(k=>p.Equipo[k].ItemId&&l.push(['Eq.'+k,p.Equipo[k]])); const U=hub.lsInvUI; if(U&&U.drag&&!U.drag.tienda) l.push(['drag',U.drag.e]); return l; };
+ const listas=()=>{ const p=PF.toJSObject(), l=[]; ['Mochila','Alijo','CajaFuerte'].forEach(k=>(p[k]||[]).forEach(e=>l.push([k,e]))); Object.keys(p.Equipo).forEach(k=>p.Equipo[k].ItemId&&l.push(['Eq.'+k,p.Equipo[k]])); const U=hub.lsInvUI; if(U&&U.drag&&!U.drag.tienda) l.push(['drag',U.drag.e]); l.slice().forEach(([k,e])=>{ const z=(e.Estado||{}).Piezas||{}; Object.keys(z).forEach(r=>z[r]&&z[r].ItemId&&l.push([k+'.'+r,z[r]])); }); return l; };
  const comprueba=(t,q)=>{ const l=listas(), v={}; l.forEach(([k,e])=>{ const d=Lib.def(e.ItemId); assert(d,t+' item sin def '+e.ItemId); assert(e.uid,t+' sin uid '+k); assert(!v[e.uid],t+' '+q+' uid repetido '+e.ItemId+' en '+k+' y '+v[e.uid]); v[e.uid]=k; assert(e.Cantidad>0,t+' '+q+' cantidad '+e.Cantidad+' '+e.ItemId+' '+k); });
   ['Mochila','CajaFuerte'].forEach(k=>{ const gr=Lib.grid(k); const oc={}; if(!gr) return; (PF.getChild(k).toJSObject()||[]).forEach(e=>{ const tt=Lib.tam?Lib.tam(e):null; if(!tt) return; for(let a=0;a<tt.w;a++)for(let b=0;b<tt.h;b++){ const c=(e.X+a)+','+(e.Y+b); assert(!oc[c],t+' '+q+' solape '+k+' '+c+' '+e.ItemId+'/'+oc[c]); oc[c]=e.ItemId; assert(e.X+a<gr.w&&e.Y+b<gr.h,t+' '+q+' fuera de '+k+' '+e.ItemId); } }); });
   const cr=PF.getChild('Creditos').getAsNumber(); assert(cr>=0&&Number.isFinite(cr),t+' creditos '+cr); };
@@ -33,7 +33,7 @@ const CASO={ santuario:function(){
     if(b&&b.x!==undefined&&!R(3)){ im.cx=b.x+3+rnd()*((b.w||30)-4); im.cy=b.y+3+rnd()*((b.h||20)-4); } else { im.cx=R(1280); im.cy=R(720); } }
   if((U.botones||[]).length&&R(4)===0){ const b=U.botones[R(U.botones.length)]; im.cx=b.x+3; im.cy=b.y+3; }
   if(U.tienda&&R(3)===0){ im.cx=500+R(760); im.cy=60+R(620); }
-  const c=R(10); if(c<5) im.down=!im.down; if(c===4||(U.tienda&&R(3)===0)) im.right=!im.right; else im.right=false; if(R(40)===0) inp('Atras',1);
+  const c=R(10); if(c<5) im.down=!im.down; if(c===4||(U.tienda&&R(3)===0)) im.right=!im.right; else im.right=false; if(R(40)===0) inp('Atras',1); inp('Correr',R(6)===0?1:0);
   inp('MenuArriba',R(9)===0?1:0); inp('MenuAbajo',R(9)===0?1:0); inp('MenuAceptar',R(9)===0?1:0);
  
   try{ frame(hub,COM,UI); }catch(e){ console.error('t='+t+' '+q+' menu='+JSON.stringify(U.menu||null).slice(0,200)); throw e; }
