@@ -47227,6 +47227,50 @@
                       "value": 0.35
                     }
                   ]
+                },
+                {
+                  "name": "Editor",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "TamMin",
+                      "type": "number",
+                      "value": 60,
+                      "persistentUuid": "2644dc30-171a-4d75-ae45-2d696aa8abe2"
+                    },
+                    {
+                      "name": "TamMax",
+                      "type": "number",
+                      "value": 180,
+                      "persistentUuid": "61a295f5-a86a-4993-b0ea-053f3db99ad2"
+                    },
+                    {
+                      "name": "OpacidadMin",
+                      "type": "number",
+                      "value": 20,
+                      "persistentUuid": "99858fa7-e875-4562-a76a-861b008b11a4"
+                    },
+                    {
+                      "name": "OpacidadMax",
+                      "type": "number",
+                      "value": 100,
+                      "persistentUuid": "1a64e643-3de6-4205-aad5-e8dbf09918ee"
+                    },
+                    {
+                      "name": "Paso",
+                      "type": "number",
+                      "value": 5,
+                      "persistentUuid": "f8c26e6b-1cc5-411e-bd22-51c44ade1b14"
+                    },
+                    {
+                      "name": "Rejilla",
+                      "type": "number",
+                      "value": 4,
+                      "persistentUuid": "ca6ae339-80f8-4e64-8b4d-d665d6bb6d7a"
+                    }
+                  ],
+                  "persistentUuid": "75e5fa43-b46a-40e9-802f-a5a6e06530b5"
                 }
               ]
             },
@@ -63022,6 +63066,12 @@
                               "type": "string",
                               "value": "Map",
                               "persistentUuid": "004a4132-1419-42af-ac61-720c5cf94f61"
+                            },
+                            {
+                              "name": "EditarTactil",
+                              "type": "string",
+                              "value": "Arrange touch buttons",
+                              "persistentUuid": "1d202a51-c013-41ac-bf42-26f62bf5e421"
                             }
                           ]
                         },
@@ -64964,6 +65014,42 @@
                               "persistentUuid": "ff1b38a1-8cb1-4f77-91ee-cefd68676fde",
                               "type": "string",
                               "value": "Back to the menu?"
+                            },
+                            {
+                              "name": "Tactil",
+                              "type": "string",
+                              "value": "Touch controls",
+                              "persistentUuid": "d7b48e36-624e-434a-971f-3ff9eadb4e26"
+                            },
+                            {
+                              "name": "TactilAyuda",
+                              "type": "string",
+                              "value": "Drag each circle where you want it. Tap one to change only that one.\nAdjusting: {boton}",
+                              "persistentUuid": "c5514521-137a-4f3e-b09c-bfc93e296123"
+                            },
+                            {
+                              "name": "TactilTam",
+                              "type": "string",
+                              "value": "Size",
+                              "persistentUuid": "6ca2c80c-49af-4a61-aee2-5408e24d50ef"
+                            },
+                            {
+                              "name": "TactilOpacidad",
+                              "type": "string",
+                              "value": "Opacity",
+                              "persistentUuid": "68f86796-e8b9-4d39-97c2-ea5c29f51717"
+                            },
+                            {
+                              "name": "TactilTodos",
+                              "type": "string",
+                              "value": "All",
+                              "persistentUuid": "bb908803-8cd6-4bf4-b0d0-7e272a94a660"
+                            },
+                            {
+                              "name": "TactilJoystick",
+                              "type": "string",
+                              "value": "Move",
+                              "persistentUuid": "e9c71811-fd43-4b71-aa38-0845933228c7"
                             }
                           ]
                         },
@@ -119459,6 +119545,12 @@
                   "type": "string",
                   "value": "Mapa",
                   "persistentUuid": "42313bf7-81c6-4f2e-9ecd-04c91f38ba46"
+                },
+                {
+                  "name": "EditarTactil",
+                  "type": "string",
+                  "value": "Colocar botones táctiles",
+                  "persistentUuid": "4cccc95a-63a9-4d57-8e26-8ed67d3f7687"
                 }
               ]
             },
@@ -121407,6 +121499,42 @@
                   "persistentUuid": "879d86b4-46fa-4a2a-9329-bd6b6f1a2fee",
                   "type": "string",
                   "value": "¿Volver al menú?"
+                },
+                {
+                  "name": "Tactil",
+                  "type": "string",
+                  "value": "Controles táctiles",
+                  "persistentUuid": "d4c3a938-3068-4c71-a0fe-198e0b588e5a"
+                },
+                {
+                  "name": "TactilAyuda",
+                  "type": "string",
+                  "value": "Arrastra cada círculo a su sitio. Toca uno para cambiar solo ese.\nAjustando: {boton}",
+                  "persistentUuid": "102ac5ea-5fad-4290-a601-338c9706e08f"
+                },
+                {
+                  "name": "TactilTam",
+                  "type": "string",
+                  "value": "Tamaño",
+                  "persistentUuid": "1a77d6ca-ff61-4f4b-a2ba-12bdd7544c7a"
+                },
+                {
+                  "name": "TactilOpacidad",
+                  "type": "string",
+                  "value": "Opacidad",
+                  "persistentUuid": "b6265f60-c800-4e75-91b6-c7fc83502976"
+                },
+                {
+                  "name": "TactilTodos",
+                  "type": "string",
+                  "value": "Todos",
+                  "persistentUuid": "3cf6b056-769f-4680-b9e7-8718fc9e15ba"
+                },
+                {
+                  "name": "TactilJoystick",
+                  "type": "string",
+                  "value": "Mover",
+                  "persistentUuid": "8eb1b2c6-6f63-4fcf-a772-650910bb6582"
                 }
               ]
             },
@@ -133514,8 +133642,85 @@
                           "persistentUuid": "a74af03f-3aa0-4ee1-8c9d-348c280456d2",
                           "type": "string",
                           "value": "MenuPausa"
+                        },
+                        {
+                          "name": "Botones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Texto",
+                                  "type": "string",
+                                  "value": "EditarTactil",
+                                  "persistentUuid": "69531d47-3d56-4401-a528-cac1115cbdc0"
+                                },
+                                {
+                                  "name": "Menu",
+                                  "type": "string",
+                                  "value": "Tactil",
+                                  "persistentUuid": "08022c90-bb0f-42cf-8408-31d231f8f293"
+                                },
+                                {
+                                  "name": "Cat",
+                                  "type": "string",
+                                  "value": "Controles",
+                                  "persistentUuid": "33ff255d-4d75-4938-aaa6-0a0da5d4057b"
+                                }
+                              ],
+                              "persistentUuid": "d1a84c20-411f-41a8-ab9e-cd7e61ea58fb"
+                            }
+                          ],
+                          "persistentUuid": "313546d7-f016-42d4-9b87-f5738be9cb2c"
                         }
                       ]
+                    },
+                    {
+                      "name": "Tactil",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Panel",
+                          "type": "string",
+                          "value": "libre",
+                          "persistentUuid": "8947dbfa-9d7f-4091-af51-8bbbbb67e2c8"
+                        },
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsTactil",
+                          "persistentUuid": "579ee5dd-0431-4032-ad4d-12bb1958d3b9"
+                        },
+                        {
+                          "name": "Titulo",
+                          "type": "string",
+                          "value": "Tactil",
+                          "persistentUuid": "d6e463fe-3c39-4c4d-8672-94fb7c486edb"
+                        },
+                        {
+                          "name": "Volver",
+                          "type": "string",
+                          "value": "Opciones",
+                          "persistentUuid": "0e360a0f-1d18-4a8e-b698-a5796424c7a8"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 640,
+                          "persistentUuid": "181253a9-5f88-41e2-a169-e83729c7ac37"
+                        },
+                        {
+                          "name": "Velo",
+                          "type": "number",
+                          "value": 200,
+                          "persistentUuid": "c397e0e2-5662-492c-aca5-3dab3da0bb4e"
+                        }
+                      ],
+                      "persistentUuid": "3cc404fb-4b01-41e3-a93f-502e98fa9e54"
                     }
                   ]
                 },
@@ -133753,6 +133958,39 @@
                           "persistentUuid": "47505f69-e418-4cd1-b486-850651d08354",
                           "type": "string",
                           "value": "MenuPrincipal"
+                        },
+                        {
+                          "name": "Botones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Texto",
+                                  "type": "string",
+                                  "value": "EditarTactil",
+                                  "persistentUuid": "57eecf3c-9c77-41aa-80ae-163957d1666f"
+                                },
+                                {
+                                  "name": "Menu",
+                                  "type": "string",
+                                  "value": "Tactil",
+                                  "persistentUuid": "bbfa6ca0-040c-472e-b11b-47b6878bfd4b"
+                                },
+                                {
+                                  "name": "Cat",
+                                  "type": "string",
+                                  "value": "Controles",
+                                  "persistentUuid": "13862146-2149-4d6e-8e62-f5b47d541746"
+                                }
+                              ],
+                              "persistentUuid": "10d73c66-8422-422e-90d2-04ebcd6591ce"
+                            }
+                          ],
+                          "persistentUuid": "80eba088-7a59-4d0c-8691-75536518e085"
                         }
                       ]
                     },
@@ -133781,6 +134019,50 @@
                           "value": "MenuPrincipal"
                         }
                       ]
+                    },
+                    {
+                      "name": "Tactil",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Panel",
+                          "type": "string",
+                          "value": "libre",
+                          "persistentUuid": "161094c5-1985-444a-a6e6-387f4dcd2d7a"
+                        },
+                        {
+                          "name": "Lib",
+                          "type": "string",
+                          "value": "lsTactil",
+                          "persistentUuid": "63a32902-d9c9-4db3-8313-e212b86fd9a1"
+                        },
+                        {
+                          "name": "Titulo",
+                          "type": "string",
+                          "value": "Tactil",
+                          "persistentUuid": "e61ad398-34fc-4d14-9300-f620565a8ed9"
+                        },
+                        {
+                          "name": "Volver",
+                          "type": "string",
+                          "value": "Opciones",
+                          "persistentUuid": "3ad25c48-d93a-4cc2-b10d-be11884ee395"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 640,
+                          "persistentUuid": "bf6a4797-7d43-4dde-8fe5-7ae0824a7a04"
+                        },
+                        {
+                          "name": "Velo",
+                          "type": "number",
+                          "value": 200,
+                          "persistentUuid": "ca751613-9025-4bea-990e-030501789b19"
+                        }
+                      ],
+                      "persistentUuid": "a0245160-8551-42e2-9201-0a408a22996d"
                     }
                   ]
                 },
@@ -153993,13 +154275,15 @@
                 "// Menus (Sis_Menu_Comun, fase 119, ADR-054): libreria game.lsMenu, la misma para el menu principal y el de pausa. Raton, teclado y tactil.",
                 "//   Menus.Data.<Contexto> = { Inicio, Capa, X (centro del panel), Velo 0-255 (oscurece la escena), Titulo (clave de Textos.Menu), Menus.<Menu> }",
                 "//     <Menu> = { Titulo, Panel, Volver (menu anterior; sin el, Atras reanuda en pausa), Botones [...] }   Titulo y Texto = claves de Textos.Menu y Textos.Botones",
-                "//       Panel \"\" = lista de Botones | \"partidas\" (Menus.Config.Partidas huecos) | \"opciones\" (lsOpciones) | \"texto\" (Contenido = \"Rama.Clave\" de Textos)",
+                "//       Panel \"\" = lista de Botones | \"partidas\" (Menus.Config.Partidas huecos) | \"opciones\" (lsOpciones) | \"texto\" (Contenido = \"Rama.Clave\" de Textos) | \"libre\" (lo monta game[Lib].panel(scene, S, P, { caja, item, atras, TX, E }))",
+                "//       Con Panel \"opciones\", Botones [{ Texto, Menu, Cat }] = botones de esa pestana, entre Atras y Restablecer. X y Velo de un menu mandan sobre los de su contexto.",
+                "//       item(id, x, y, w, h, texto, accion, { barra {x, w, f, pon(f)}, mover(dir), circulo {R, k, Opacidad}, toma() / lleva(x, y) / suelta() = se arrastra })",
                 "//       Boton = { Texto, Menu (abre otro menu) o Accion (de ACCIONES), Destino, Escena (solo si el nombre de la escena empieza asi), Si (condicion de COND), Confirma (clave de Textos.Menu: pregunta antes), Peligro 1 }",
                 "//   Aspecto: Menus.Config.Estilo. Entrada: Input.Menu* y Input.TeclaNueva (Sis_Input); aqui no se lee ninguna tecla.",
                 "//   API: paso(scene, contexto, activo) cada fotograma; partida(n) -> {n, existe, info}; crear/borrar/entrar(scene, n).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsMenu && game.lsMenu.version === 4) return;",
+                "  if (game.lsMenu && game.lsMenu.version === 5) return;",
                 "  const g = game.getVariables(), M = g.get(\"Menus\"), CFG = M.getChild(\"Config\").toJSObject(), DATA = M.getChild(\"Data\").toJSObject(), E = CFG.Estilo;",
                 "  const TX = function (rama, k) { const v = g.get(\"DatosGame\").getChild(\"Textos\").getChild(rama); return k && v.hasChild(k) ? v.getChild(k).getAsString() : \"\"; };",
                 "  const I = function (k) { return g.get(\"Input\").getChild(k).getAsNumber(); };",
@@ -154049,7 +154333,7 @@
                 "  // ---------- Contenido: devuelve { caja, titulo, items, textos, rects } en pixeles de pantalla ----------",
                 "  const construye = function (scene, S) {",
                 "    const C = DATA[S.ctx], W = game.getGameResolutionWidth(), H = game.getGameResolutionHeight(), P = { items: [], textos: [], rects: [] };",
-                "    const caja = function (w, h) { P.caja = { x: Math.max(20, Math.min(W - 20 - w, C.X - w / 2)), y: Math.max(20, (H - h) / 2), w: w, h: h }; return P.caja; };",
+                "    const caja = function (w, h) { P.caja = { x: Math.max(20, Math.min(W - 20 - w, (C.Menus[S.menu].X || C.X) - w / 2)), y: Math.max(20, (H - h) / 2), w: w, h: h }; return P.caja; };",
                 "    const item = function (id, x, y, w, h, t, act, mas) { P.items.push(Object.assign({ id: id, x: x, y: y, w: w, h: h, t: t, act: act }, mas)); };",
                 "    if (S.popup) {",
                 "      const b = caja(460, 190), w = 190; P.textos.push({ s: S.popup.texto, x: b.x + 24, y: b.y + 32, tam: 18, ancho: b.w - 48, c: E.TextoSel, al: \"center\" });",
@@ -154080,9 +154364,11 @@
                 "        item(id, x, y, w, 34, TX(\"Opciones\", id), barra ? null : tecla ? function () { S.espera = id; S.v++; } : function () { O.mover(scene, id, 1); S.v++; },",
                 "          { opcion: id, barra: barra, der: S.espera === id ? TX(\"Menu\", \"PulsaTecla\") : O.texto(id), flechas: !barra && !tecla, ayuda: TX(\"OpcionesAyuda\", id), mover: tecla ? null : function (dir) { if (O.mover(scene, id, dir)) S.v++; } });",
                 "      });",
+                "      (D.Botones || []).filter(function (q) { return q.Cat === S.cat; }).forEach(function (q) { item(q.Texto, b.x + 206, b.y + b.h - 24 - E.Alto, b.w - 442, E.Alto, TX(\"Botones\", q.Texto), function () { abre(S, q.Menu); }, { al: \"center\" }); });",
                 "      item(\"restablecer\", b.x + b.w - 24 - 200, b.y + b.h - 24 - E.Alto, 200, E.Alto, TX(\"Botones\", \"Restablecer\"), function () { O.restablecer(scene, S.cat); S.v++; }, { al: \"center\" });",
                 "      P.ayudaY = b.y + b.h - 24 - E.Alto - 34; atras(b);",
-                "    } else if (D.Panel === \"texto\") {",
+                "    } else if (D.Panel === \"libre\") game[D.Lib].panel(scene, S, P, { caja: caja, item: item, atras: atras, TX: TX, E: E });",
+                "    else if (D.Panel === \"texto\") {",
                 "      const b = caja(560, 440), k = D.Contenido.split(\".\"); P.textos.push({ s: TX(k[0], k[1]), x: b.x + 24, y: b.y + 84, tam: 18, ancho: b.w - 48, c: E.Texto, al: \"center\" }); atras(b);",
                 "    } else {",
                 "      const bs = D.Botones.filter(function (q) { return (!q.Escena || scene.getName().indexOf(q.Escena) === 0) && (!q.Si || COND[q.Si]()); }), alto = P.grande ? 116 : 76;",
@@ -154109,6 +154395,9 @@
                 "    return mejor;",
                 "  };",
                 "  const pulsa = function (scene, S, it) { if (!it || !it.act) return; suena(scene, \"MenuAceptar\"); it.act(); };",
+                "  const lleva = function (scene, S, it, x, y) { // lo que se arrastra: una barra o un item con lleva()",
+                "    if (it.lleva) { it.lleva(x - S.agarre[0], y - S.agarre[1]); S.v++; } else if (it.barra.pon) { it.barra.pon(Math.max(0, Math.min(1, (x - it.barra.x) / it.barra.w))); S.v++; } else barra(scene, S, it, x);",
+                "  };",
                 "  const barra = function (scene, S, it, x) { const l = op().limites(op().def(it.opcion)); if (op().poner(scene, it.opcion, l[0] + (l[1] - l[0]) * Math.max(0, Math.min(1, (x - it.barra.x) / it.barra.w)))) S.v++; };",
                 "  const entrada = function (scene, S, P) {",
                 "    const x = I(\"MenuX\"), y = I(\"MenuY\"), pulsado = I(\"MenuPulsado\") === 1, clic = I(\"MenuClick\") === 1, buscar = function (id) { return P.items.find(function (q) { return q.id === id; }); };",
@@ -154118,12 +154407,12 @@
                 "      if (clic || t.length > 0 && t !== \"0\") { if (!clic) op().poner(scene, S.espera, t); S.espera = \"\"; S.v++; suena(scene, \"MenuAceptar\"); }",
                 "      return;",
                 "    }",
-                "    if (S.arrastra) { const it = buscar(S.arrastra); if (pulsado && it) barra(scene, S, it, x); else S.arrastra = \"\"; return; }",
+                "    if (S.arrastra) { const it = buscar(S.arrastra); if (pulsado && it) { if (x !== S.mx || y !== S.my) { S.mx = x; S.my = y; lleva(scene, S, it, x, y); } } else { S.arrastra = \"\"; if (it && it.suelta) it.suelta(); } return; }",
                 "    if (x !== S.mx || y !== S.my || clic) {",
                 "      S.mx = x; S.my = y;",
                 "      const it = P.items.find(function (q) { return x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h; });",
                 "      if (it && it.id !== S.sel) { S.sel = it.id; suena(scene, \"MenuMover\"); }",
-                "      if (it && clic) { if (it.barra) { S.arrastra = it.id; barra(scene, S, it, x); } else pulsa(scene, S, it); return; }",
+                "      if (it && clic) { if (it.barra || it.lleva) { S.arrastra = it.id; S.agarre = [x - it.x, y - it.y]; if (it.toma) { it.toma(); S.v++; } if (it.barra) lleva(scene, S, it, x, y); } else pulsa(scene, S, it); return; }",
                 "    }",
                 "    if (I(\"Atras\") === 1) {",
                 "      const D = DATA[S.ctx].Menus[S.menu];",
@@ -154147,12 +154436,13 @@
                 "      t.setLayer(C.Capa); t.setZOrder(8001); t.hide(false); t.setCharacterSize(tam); t.setColor(c); t.setOpacity(255 * k); t.setWrapping(!!ancho && al !== \"right\"); if (ancho) t.setWrappingWidth(ancho); t.setTextAlignment(al === \"center\" ? \"center\" : \"left\"); t.setText(s);",
                 "      t.setPosition(x + (al === \"center\" ? (ancho - t.getWidth()) / 2 : al === \"right\" ? ancho - t.getWidth() : 0), y);",
                 "    };",
-                "    if (C.Velo > 0) rect(0, 0, W, H, \"0;0;0\", C.Velo, null);",
+                "    const velo = C.Menus[S.menu].Velo || C.Velo; if (velo > 0) rect(0, 0, W, H, \"0;0;0\", velo, null);",
                 "    rect(b.x, b.y, b.w, b.h, E.Fondo, E.Opacidad, E.Borde); rect(b.x, b.y, b.w, 4, E.Acento, 255, null);",
                 "    if (P.titulo) { texto(P.titulo, b.x + 24, b.y + (P.grande ? 34 : 26), P.grande ? 44 : 24, P.grande ? E.Acento : E.TextoSel, b.w - 48, \"center\"); if (!P.grande) rect(b.x + 24, b.y + 60, b.w - 48, 1, E.Borde, 255, null); }",
                 "    P.textos.forEach(function (t) { texto(t.s, t.x, t.y, t.tam, t.c, t.ancho, t.al); });",
                 "    P.items.forEach(function (q) {",
                 "      const s = q.id === S.sel, a = s ? S.brillo : 0, ac = q.peligro ? E.Peligro : E.Acento, c = s ? E.TextoSel : q.apagado ? E.Apagado : E.Texto, d = q.al === \"center\" ? 0 : 8 * a;",
+                "      if (q.circulo) { const o = q.circulo, t = Math.round(14 * o.k); L.setFillColor(E.BotonActivo); L.setFillOpacity(200 * o.Opacidad * k); L.setOutlineSize(q.activo ? 4 : 2); L.setOutlineColor(q.activo ? E.Acento : E.Texto); L.setOutlineOpacity(255 * k); L.drawCircle(o.X, o.Y, o.R); texto(q.t, q.x, o.Y - t * 0.65, t, c, q.w, \"center\"); return; }",
                 "      rect(q.x, q.y, q.w, q.h, q.activo ? E.BotonActivo : E.Boton, 235, s ? ac : E.Borde);",
                 "      if (s) { rect(q.x, q.y, q.w, q.h, ac, 60 * a, null); rect(q.x, q.y, 5, q.h, ac, 255, null); } else if (q.activo) rect(q.x, q.y + q.h - 3, q.w, 3, E.Acento, 255, null);",
                 "      const tam = q.opcion || q.activo !== undefined ? 15 : 18;",
@@ -154167,7 +154457,7 @@
                 "    if (cambia) for (let i = n; i < S.txt.length; i++) S.txt[i].hide(true);",
                 "  };",
                 "  game.lsMenu = {",
-                "    version: 4, partida: partida, ultima: ultima, entrar: entrar, borrar: borrar,",
+                "    version: 5, partida: partida, ultima: ultima, entrar: entrar, borrar: borrar,",
                 "    paso: function (scene, ctx, activo) {",
                 "      const S = scene.lsMenuUI || (scene.lsMenuUI = { txt: [], v: 0, firma: \"\" }), ahora = performance.now(), dt = Math.min(0.1, (ahora - (S.t || ahora)) / 1000); S.t = ahora; // reloj real: en pausa el tiempo del juego esta parado",
                 "      if (!activo) {",
@@ -158335,15 +158625,136 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
+                "// Controles en pantalla (Sis_Input, fase 191, ADR-106): libreria game.lsTactil. Botones y joystick por datos que el jugador coloca a su gusto. No sabe nada del juego: solo de dedos, circulos y nombres de accion.",
+                "//   Datos: DatosGame.Config.Tactil",
+                "//     Botones.<Nombre> { X, Y, R (px de pantalla), Texto, Accion, Mantener (1 = mientras pulsas, 0 = solo al tocar), AccionMantener (opcional: otra accion mientras pulsas), Alterna (1 = se queda puesto hasta volver a tocarlo),",
+                "//       Arrastra (1 = deslizar el dedo mas de Arrastre px apunta a mano hacia alli; el dedo puede salirse del boton) } (EnPausa y Expedicion los mira el juego, no la libreria)",
+                "//     Joystick { X, Y (marca en reposo: aparece donde tocas), Radio, Correr (px desde el centro), Zona (parte de la pantalla, del lado en que esta la marca), ZonaMuerta }",
+                "//     Editor { TamMin, TamMax, OpacidadMin, OpacidadMax, Paso (%), Rejilla (px) }",
+                "//   Lo que cambia el jugador: { <Nombre>: { X, Y, Tam %, Opacidad % } }, solo lo que ha tocado, en el archivo ConfigGlobal (es del aparato, no de la partida). Un boton nuevo o uno que ya no existe no lo rompe.",
+                "//   Uso: sitios() -> donde va cada uno | leer(scene, { visibles [nombres], joystick true/false, reservado(toque) }) -> estado de este fotograma | acciones(estado, visibles, avisa(accion)) | pinta(scene, capa, visibles, joystick) | quita(scene)",
+                "//     estado = { toques, nuevos (fuera de botones), ahora {boton: true}, stick, sx, sy (-1 a 1), dir, corre, dejaCorrer, mano ([dx, dy] apuntando a mano, o null) }",
+                "//   Otro juego: copia este bloque, Config.Tactil y, si quieres el editor, el panel \"libre\" de lsMenu; lo unico propio es lo que hagas en avisa().",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame();",
+                "  if (game.lsTactil && game.lsTactil.version === 1) return;",
+                "  const ARCHIVO = \"ConfigGlobal\", CLAVE = \"Controles/TactilAjuste\", TODOS = \"*\", JOY = \"Joystick\";",
+                "  const def = function () { return game.lsDatos.leer(\"Config.Tactil\"); }, ST = function () { return gdjs.evtTools.storage; };",
+                "  const entre = function (v, a, b) { return Math.max(a, Math.min(b, v)); };",
+                "  let ajuste = null, hecho = null, de = null; // ajuste = lo del jugador; hecho = sitios() ya calculado con los datos `de`",
+                "  const cargar = function () {",
+                "    ajuste = {}; if (!ST().elementExistsInJSONFile(ARCHIVO, CLAVE)) return;",
+                "    const v = game.getVariables().get(\"Temporal\").getChild(\"GuardarPartida\").getChild(\"TempCargaTexto\"); v.setString(\"\"); ST().readStringFromJSONFile(ARCHIVO, CLAVE, null, v);",
+                "    let l = null; try { l = JSON.parse(v.getAsString()); } catch (e) { return; } // archivo tocado a mano: los de siempre",
+                "    Object.keys(l || {}).forEach(function (n) { const a = {}; [\"X\", \"Y\", \"Tam\", \"Opacidad\"].forEach(function (k) { if (l[n] && typeof l[n][k] === \"number\" && isFinite(l[n][k])) a[k] = l[n][k]; }); ajuste[n] = a; });",
+                "  };",
+                "  const L = game.lsTactil = {",
+                "    version: 1,",
+                "    nombres: function () { return Object.keys(def().Botones); },",
+                "    // { <Nombre>: { X, Y, R, k (tamano, 1 = normal), Opacidad 0-1, Correr (solo el joystick) } }, siempre enteros dentro de la pantalla",
+                "    sitios: function () {",
+                "      const c = def(); if (hecho && de === c) return hecho; if (!ajuste) cargar(); de = c; hecho = {};",
+                "      const W = game.getGameResolutionWidth(), H = game.getGameResolutionHeight(), E = c.Editor;",
+                "      L.nombres().concat(JOY).forEach(function (n) {",
+                "        const b = n === JOY ? c.Joystick : c.Botones[n], a = ajuste[n] || {}, k = entre(a.Tam || 100, E.TamMin, E.TamMax) / 100, R = (n === JOY ? b.Radio : b.R) * k;",
+                "        hecho[n] = { X: entre(a.X === undefined ? b.X : a.X, R, W - R), Y: entre(a.Y === undefined ? b.Y : a.Y, R, H - R), R: R, k: k, Opacidad: entre(a.Opacidad || 100, E.OpacidadMin, E.OpacidadMax) / 100, Correr: (b.Correr || 0) * k };",
+                "      });",
+                "      return hecho;",
+                "    },",
+                "    // ---------- Ajustes del jugador (n = nombre o \"*\" = todos) ----------",
+                "    poner: function (n, cambios) { if (!ajuste) cargar(); (n === TODOS ? L.nombres().concat(JOY) : [n]).forEach(function (q) { ajuste[q] = Object.assign({}, ajuste[q], cambios); }); hecho = null; },",
+                "    restablecer: function (n) { if (n === TODOS) ajuste = {}; else { if (!ajuste) cargar(); delete ajuste[n]; } hecho = null; L.guardar(); },",
+                "    guardar: function () { ST().writeStringInJSONFile(ARCHIVO, CLAVE, JSON.stringify(ajuste)); },",
+                "    // ---------- Lectura de los dedos ----------",
+                "    estado: function (scene) { return scene.lsTactil || (scene.lsTactil = { antes: {}, ahora: {}, alterna: {}, vistos: {}, stick: null, dir: [1, 0], dib: null, textos: {} }); },",
+                "    leer: function (scene, op) {",
+                "      const im = game.getInputManager(), c = def(), P = L.sitios(), T = L.estado(scene), J = P[JOY], W = game.getGameResolutionWidth();",
+                "      if (T.suelto) T.arr = T.mano = null; // la direccion a mano vale tambien el fotograma en que levantas el dedo: ahi disparan las semiautomaticas",
+                "      T.toques = im.getAllTouchIdentifiers().filter(function (id) { return id !== 1 && !im.hasTouchEnded(id); }).map(function (id) { return { id: id, x: im.getTouchX(id), y: im.getTouchY(id) }; }); // el 1 es el raton",
+                "      const enBoton = function (t) { return op.visibles.find(function (n) { return Math.hypot(t.x - P[n].X, t.y - P[n].Y) <= P[n].R; }); }, dedo = function (id) { return T.toques.find(function (t) { return t.id === id; }); };",
+                "      T.nuevos = T.toques.filter(function (t) { return !T.vistos[t.id] && !enBoton(t); });",
+                "      T.vistos = {}; T.toques.forEach(function (t) { T.vistos[t.id] = true; });",
+                "      const lado = function (t) { return J.X < W / 2 ? t.x < W * c.Joystick.Zona : t.x > W * (1 - c.Joystick.Zona); }; // marca a la derecha = joystick para zurdos",
+                "      if (T.stick && !dedo(T.stick.id) || !op.joystick) T.stick = null;",
+                "      if (!T.stick && op.joystick) { const t = T.toques.find(function (t) { return lado(t) && !enBoton(t) && !op.reservado(t); }); if (t) T.stick = { id: t.id, ox: t.x, oy: t.y }; }",
+                "      const corria = T.corre; T.sx = T.sy = 0; T.corre = false;",
+                "      if (T.stick) {",
+                "        const t = dedo(T.stick.id), dx = t.x - T.stick.ox, dy = t.y - T.stick.oy, l = Math.hypot(dx, dy), k = Math.min(1, l / J.R) / (l || 1);",
+                "        T.sx = dx * k; T.sy = dy * k; if (l > 4) T.dir = [dx / l, dy / l];",
+                "        T.corre = l > J.Correr - (corria ? 15 : 0); // para dejar de correr hay que volver un poco: en el borde no va y viene",
+                "      }",
+                "      T.dejaCorrer = !!corria && !T.corre;",
+                "      T.antes = T.ahora; T.ahora = {};",
+                "      T.toques.forEach(function (t) { const n = T.stick && t.id === T.stick.id ? \"\" : enBoton(t); if (!n) return; T.ahora[n] = true; if (c.Botones[n].Arrastra === 1 && !T.arr) T.arr = { id: t.id, n: n, x: t.x, y: t.y }; });",
+                "      const a = T.arr && op.joystick ? dedo(T.arr.id) : null; T.suelto = !a;",
+                "      if (a) { T.ahora[T.arr.n] = true; const dx = a.x - T.arr.x, dy = a.y - T.arr.y, l = Math.hypot(dx, dy); if (l > c.Arrastre) T.mano = [dx / l, dy / l]; }",
+                "      T.arrastra = !!a && !!T.mano;",
+                "      return T;",
+                "    },",
+                "    acciones: function (T, visibles, avisa) {",
+                "      visibles.forEach(function (n) {",
+                "        const b = def().Botones[n], pulsado = !!T.ahora[n], antes = !!T.antes[n];",
+                "        if (b.Alterna === 1) { if (pulsado && !antes) T.alterna[n] = !T.alterna[n]; if (T.alterna[n]) avisa(b.Accion); }",
+                "        else if (b.Mantener === 1 ? pulsado : pulsado && !antes) avisa(b.Accion);",
+                "        if (b.AccionMantener && pulsado) avisa(b.AccionMantener);",
+                "        if (!pulsado && antes) avisa(b.Accion + \"Soltar\");",
+                "      });",
+                "    },",
+                "    // ---------- Dibujo ----------",
+                "    quita: function (scene) { const T = L.estado(scene); if (T.dib) { T.dib.deleteFromScene(); T.dib = null; } Object.keys(T.textos).forEach(function (n) { T.textos[n].deleteFromScene(); }); T.textos = {}; },",
+                "    pinta: function (scene, capa, visibles, joystick) { // devuelve el lienzo y su esquina, por si el juego quiere dibujar algo mas",
+                "      const T = L.estado(scene), P = L.sitios(), J = P[JOY], ui = scene.getLayer(capa), ox = ui.getCameraX() - game.getGameResolutionWidth() / 2, oy = ui.getCameraY() - game.getGameResolutionHeight() / 2, firma = visibles.join();",
+                "      if (T.firma !== firma || T.sitios !== P) { L.quita(scene); T.firma = firma; T.sitios = P; } // otros botones o recolocados: textos nuevos",
+                "      if (!T.dib) { T.dib = scene.createObject(\"UI_Inv_Dibujo\"); T.dib.setLayer(capa); T.dib.setZOrder(900); }",
+                "      const D = T.dib, circulo = function (x, y, r, color, op) { D.setFillColor(color); D.setFillOpacity(op); D.drawCircle(ox + x, oy + y, r); };",
+                "      D.setOutlineColor(\"255;255;255\"); D.setOutlineSize(2);",
+                "      visibles.forEach(function (n) {",
+                "        const q = P[n], luce = T.ahora[n] || T.alterna[n]; let t = T.textos[n]; D.setOutlineOpacity(255 * q.Opacidad); circulo(q.X, q.Y, q.R, luce ? \"120;200;255\" : \"30;30;40\", (luce ? 170 : 110) * q.Opacidad);",
+                "        if (!t) { t = T.textos[n] = scene.createObject(\"UI_Inv_Texto\"); t.setLayer(capa); t.setZOrder(901); t.setCharacterSize(Math.round(14 * q.k)); t.setOpacity(255 * q.Opacidad); t.setText(def().Botones[n].Texto); }",
+                "        t.setPosition(ox + q.X - t.getWidth() / 2, oy + q.Y - t.getHeight() / 2);",
+                "      });",
+                "      D.setOutlineOpacity(255 * J.Opacidad);",
+                "      if (T.stick) {",
+                "        circulo(T.stick.ox, T.stick.oy, J.Correr, \"30;30;40\", 30 * J.Opacidad); circulo(T.stick.ox, T.stick.oy, J.R, \"30;30;40\", 90 * J.Opacidad); // hasta el aro grande se anda; mas alla, se corre",
+                "        circulo(T.stick.ox + T.sx * J.R, T.stick.oy + T.sy * J.R, J.R * 0.4, T.corre ? \"120;200;255\" : \"200;200;220\", 160 * J.Opacidad);",
+                "      } else if (joystick) circulo(J.X, J.Y, J.R, \"30;30;40\", 50 * J.Opacidad);",
+                "      return { D: D, ox: ox, oy: oy };",
+                "    },",
+                "    // ---------- Editor: panel \"libre\" de lsMenu (Menus.Data.<Contexto>.Menus.<Menu> { Panel: \"libre\", Lib: \"lsTactil\" }) ----------",
+                "    // S.tactil = lo que se ajusta; las barras cambian eso y arrastrar un circulo lo mueve",
+                "    panel: function (scene, S, P, u) {",
+                "      const c = def(), E = c.Editor, SI = L.sitios(), todos = L.nombres().filter(function (n) { return c.Botones[n].EnPausa !== 1; }), b = u.caja(520, 300), n = S.tactil && SI[S.tactil] ? S.tactil : TODOS, ver = SI[n === TODOS ? todos[0] : n]; // EnPausa: van en el sitio del panel que cierran",
+                "      const nombre = function (q) { return q === TODOS ? u.TX(\"Menu\", \"TactilTodos\") : q === JOY ? u.TX(\"Menu\", \"TactilJoystick\") : c.Botones[q].Texto; };",
+                "      P.textos.push({ s: u.TX(\"Menu\", \"TactilAyuda\").replace(\"{boton}\", nombre(n)), x: b.x + 24, y: b.y + 68, tam: 14, ancho: b.w - 48, c: u.E.Texto, al: \"center\" });",
+                "      [[\"Tam\", ver.k], [\"Opacidad\", ver.Opacidad]].forEach(function (q, i) {",
+                "        const min = E[q[0] + \"Min\"], max = E[q[0] + \"Max\"], v = Math.round(q[1] * 100), pon = function (x) { const o = {}; o[q[0]] = entre(Math.round(x / E.Paso) * E.Paso, min, max); L.poner(n, o); };",
+                "        u.item(\"tactil\" + q[0], b.x + 24, b.y + 116 + i * 40, b.w - 48, 34, u.TX(\"Menu\", \"Tactil\" + q[0]), null, { activo: false, der: v + \"%\", barra: { x: b.x + 24 + (b.w - 48) * 0.36, w: (b.w - 48) * 0.64 - 76, f: (v - min) / (max - min), pon: function (f) { pon(min + (max - min) * f); } }, mover: function (dir) { pon(v + dir * E.Paso); L.guardar(); S.v++; }, suelta: L.guardar });",
+                "      });",
+                "      const w = (b.w - 60) / 2, y = b.y + 200; u.item(\"tactilTodos\", b.x + 24, y, w, 34, nombre(TODOS), function () { S.tactil = TODOS; S.v++; }, { al: \"center\", activo: n === TODOS });",
+                "      u.item(\"restablecer\", b.x + 36 + w, y, w, 34, u.TX(\"Botones\", \"Restablecer\"), function () { L.restablecer(n); S.v++; }, { al: \"center\", activo: false });",
+                "      u.atras(b);",
+                "      todos.concat(JOY).forEach(function (q) {",
+                "        const s = SI[q]; u.item(\"tactil_\" + q, s.X - s.R, s.Y - s.R, s.R * 2, s.R * 2, nombre(q), null, { circulo: s, activo: q === n || n === TODOS,",
+                "          toma: function () { S.tactil = q; }, lleva: function (x, y) { const g = E.Rejilla; L.poner(q, { X: Math.round((x + s.R) / g) * g, Y: Math.round((y + s.R) / g) * g }); }, suelta: L.guardar });",
+                "      });",
+                "    }",
+                "  };",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
                 "// Apuntado + controles tactiles (Sis_Input, despues de leer teclado y raton).",
                 "// Input.ApuntarX/ApuntarY = punto al que apunta el jugador en la escena (lo usan arma y flip): cursor con raton;",
                 "// con tactil, hacia donde arrastras el boton de fuego; si no lo arrastras, el enemigo fijado, el mas cercano que se ve en pantalla (DatosGame.Config.Tactil.AutoApuntado px) o hacia donde te mueves.",
                 "// Fijar: un toque corto sobre un enemigo a la vista lo fija (aro); en otro, cambia; en el mismo, lo suelta. Config.Tactil.Fijar { Toque s (mas largo no cuenta), Margen (px de pantalla alrededor del enemigo),",
                 "// Pierde s sin verlo (mientras tanto apunta al mas cercano), Aguanta (px que otro tiene que estar mas cerca para que el apuntado solo cambie), Color }.",
-                "// Tactil (ConfigGame.Input.Tactil = 1, interruptor en Opciones): joystick que aparece donde tocas en la parte izquierda (Joystick.X/Y: solo la marca en reposo); llevando el dedo a mas de Joystick.Correr px, corre",
-                "// y botones de DatosGame.Config.Tactil.Botones { X, Y, R (px en pantalla 1280x720), Texto, Accion (= Input.<Accion>),",
-                "// Mantener (1 = mientras pulsas, 0 = solo al tocar), EnPausa (1 = solo con el inventario o el mapa abiertos), Expedicion (1 = solo en una expedicion), AccionMantener (opcional, Input.<x> mientras pulsas),",
-                "// Alterna (1 = se queda puesto hasta volver a tocarlo), Arrastra (1 = al deslizar el dedo mas de Config.Tactil.Arrastre px apunta a mano hacia alli, con precision; el dedo puede salirse del boton) }. Escribe en Input.* igual que el teclado: el resto del juego no lo distingue.",
+                "// Tactil (ConfigGame.Input.Tactil = 1, interruptor en Opciones): los botones y el joystick son de game.lsTactil (bloque anterior); aqui solo se decide cuales se ven y que hace cada accion: Input.<Accion> = 1, igual que el teclado.",
+                "//   Un boton de Config.Tactil.Botones lleva ademas EnPausa (1 = solo con el inventario o el mapa abiertos) y Expedicion (1 = solo en una expedicion).",
                 "// Las casillas de uso rapido del HUD tambien se tocan: eligen ranura.",
                 "// Input.Tocar = 1 el fotograma en que se pulsa el boton de apuntar (clic derecho) o empieza un toque (fuera del joystick y los botones); Input.TocarX/Y = ese punto en la escena. Es «usa lo que señalo» (Sis_Contenedores, fase 147).",
                 "// El izquierdo solo dispara: señalar un objeto del suelo ya no impide disparar.",
@@ -158359,16 +158770,11 @@
                 "  }",
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  if (!player) return;",
-                "  const T = runtimeScene.lsTactil || (runtimeScene.lsTactil = { antes: {}, stick: null, dir: [1, 0], dib: null, textos: {} });",
+                "  const TC = game.lsTactil, T = TC.estado(runtimeScene);",
                 "  const activo = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"Tactil\").getAsNumber() === 1;",
                 "  const est = runtimeScene.getVariables().get(\"EstadosGame\");",
                 "  const jugando = est.getChild(\"Pausa\").getAsNumber() === 0 && est.getChild(\"Muerte\").getAsNumber() === 0;",
                 "  const inv = !!(runtimeScene.lsInvUI && runtimeScene.lsInvUI.abierto) || !!(runtimeScene.lsMapaUI && runtimeScene.lsMapaUI.abierto); // un panel abierto: sin joystick ni disparo",
-                "  const ocultar = function () {",
-                "    if (T.dib) { T.dib.deleteFromScene(); T.dib = null; }",
-                "    Object.keys(T.textos).forEach(function (k) { T.textos[k].deleteFromScene(); });",
-                "    T.textos = {};",
-                "  };",
                 "  const apuntar = function (x, y) { inp.getChild(\"ApuntarX\").setNumber(x); inp.getChild(\"ApuntarY\").setNumber(y); };",
                 "  const tocar = function (sx, sy) { const p = runtimeScene.getLayer(\"\").convertCoords(sx, sy, 0, [0, 0]); inp.getChild(\"Tocar\").setNumber(1); inp.getChild(\"TocarX\").setNumber(p[0]); inp.getChild(\"TocarY\").setNumber(p[1]); };",
                 "  inp.getChild(\"Tocar\").setNumber(0);",
@@ -158376,64 +158782,28 @@
                 "  if (!activo && raton && !T.raton && jugando) tocar(im.getCursorX(), im.getCursorY());",
                 "  T.raton = raton;",
                 "  if (!activo || !(jugando || inv)) {",
-                "    ocultar(); T.stick = null;",
+                "    TC.quita(runtimeScene); T.stick = null;",
                 "    if (!activo) { const m = runtimeScene.getLayer(\"\").convertCoords(im.getCursorX(), im.getCursorY(), 0, [0, 0]); apuntar(m[0], m[1]); }",
                 "    return;",
                 "  }",
-                "  const cfg = T.cfg || (T.cfg = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Tactil\").toJSObject()); // DatosGame es de solo lectura: una copia por escena, no por fotograma",
+                "  const cfg = game.lsDatos.leer(\"Config.Tactil\");",
                 "  const W = game.getGameResolutionWidth();",
-                "  // Toques activos (el 1 es el raton, se ignora)",
-                "  const toques = im.getAllTouchIdentifiers().filter(function (id) { return id !== 1 && !im.hasTouchEnded(id); })",
-                "    .map(function (id) { return { id: id, x: im.getTouchX(id), y: im.getTouchY(id) }; });",
                 "  const nombres = Object.keys(cfg.Botones).filter(function (n) { const b = cfg.Botones[n]; return (b.EnPausa === 1) === inv && (b.Expedicion !== 1 || !!runtimeScene.lsExpedicion); });",
-                "  const enBoton = function (t) { return nombres.find(function (n) { const b = cfg.Botones[n]; return Math.hypot(t.x - b.X, t.y - b.Y) <= b.R; }); };",
                 "  const L = game.lsInv, R = L ? (runtimeScene.lsExpedicion && !inv ? L.rapidoCfg() : null) : null, rs = R ? game.lsDatos.sitio(R) : null;",
                 "  const enRanura = function (t) { if (!R || t.y < rs.Y - R.Separacion) return -1; const i = Math.floor((t.x - rs.X + R.Separacion / 2) / (R.Lado + R.Separacion)); return i >= 0 && i < R.Huecos ? i : -1; };",
-                "  const nuevos = toques.filter(function (t) { return !(T.vistos || {})[t.id] && !enBoton(t); }), ranura = nuevos.map(enRanura).find(function (i) { return i >= 0; });",
+                "  TC.leer(runtimeScene, { visibles: nombres, joystick: !inv, reservado: function (t) { return enRanura(t) >= 0; } });",
+                "  const toques = T.toques, ranura = T.nuevos.map(enRanura).find(function (i) { return i >= 0; }), nuevo = T.nuevos.find(function (t) { return enRanura(t) < 0; });",
                 "  if (ranura !== undefined) L.rapidoElegir(ranura);",
-                "  const nuevo = nuevos.find(function (t) { return enRanura(t) < 0; });",
-                "  T.vistos = {}; toques.forEach(function (t) { T.vistos[t.id] = true; });",
                 "  if (nuevo && !inv) tocar(nuevo.x, nuevo.y);",
-                "  // Joystick",
-                "  if (T.stick && !toques.some(function (t) { return t.id === T.stick.id; })) T.stick = null;",
-                "  if (inv) T.stick = null;",
-                "  else if (!T.stick) { const t = toques.find(function (t) { return t.x < W * cfg.Joystick.Zona && !enBoton(t) && enRanura(t) < 0; }); if (t) T.stick = { id: t.id, ox: t.x, oy: t.y }; }",
-                "  let sx = 0, sy = 0, corre = false;",
-                "  if (T.stick) {",
-                "    const t = toques.find(function (t) { return t.id === T.stick.id; });",
-                "    const dx = t.x - T.stick.ox, dy = t.y - T.stick.oy, l = Math.hypot(dx, dy);",
-                "    const k = Math.min(1, l / cfg.Joystick.Radio) / (l || 1);",
-                "    sx = dx * k; sy = dy * k;",
-                "    corre = l > cfg.Joystick.Correr - (T.corre ? 15 : 0); // para dejar de correr hay que volver un poco: en el borde no va y viene",
-                "    if (l > 4) T.dir = [dx / l, dy / l];",
-                "  }",
-                "  const z = cfg.Joystick.ZonaMuerta;",
-                "  if (sy < -z) inp.getChild(\"Arriba\").setNumber(1);",
-                "  if (sy > z) inp.getChild(\"Abajo\").setNumber(1);",
-                "  if (sx < -z) inp.getChild(\"Izquierda\").setNumber(1);",
-                "  if (sx > z) inp.getChild(\"Derecha\").setNumber(1);",
-                "  if (corre) inp.getChild(\"Correr\").setNumber(1); else if (T.corre) inp.getChild(\"CorrerSoltar\").setNumber(1);",
-                "  T.corre = corre;",
-                "  // Botones (el disparo tactil sustituye al clic que simula el toque)",
-                "  if (!inv) { inp.getChild(\"Disparo\").setNumber(0); inp.getChild(\"DisparoSoltar\").setNumber(0); }",
-                "  const ahora = {};",
-                "  toques.forEach(function (t) { if (!T.stick || t.id !== T.stick.id) { const n = enBoton(t); if (n) ahora[n] = true; if (n && cfg.Botones[n].Arrastra === 1 && !T.arr) T.arr = { id: t.id, n: n, x: t.x, y: t.y }; } });",
-                "  const dedo = T.arr ? toques.find(function (t) { return t.id === T.arr.id; }) : null;",
-                "  if (dedo && !inv) {",
-                "    ahora[T.arr.n] = true; const dx = dedo.x - T.arr.x, dy = dedo.y - T.arr.y, l = Math.hypot(dx, dy); if (l > cfg.Arrastre) T.mano = [dx / l, dy / l];",
-                "    if (T.mano) inp.getChild(\"Apuntar\").setNumber(1);",
-                "  }",
-                "  nombres.forEach(function (n) {",
-                "    const b = cfg.Botones[n], pulsado = !!ahora[n], antes = !!T.antes[n];",
-                "    if (b.Accion === \"CambiarArma\") {",
-                "      if (pulsado && !antes) inp.getChild(player.getVariables().get(\"Armas\").getChild(\"Slots\").getChild(\"ArmaActual\").getAsNumber() === 1 ? \"Arma2\" : \"Arma1\").setNumber(1);",
-                "    } else if (b.Alterna === 1) {",
-                "      const A = T.alterna || (T.alterna = {}); if (pulsado && !antes) A[n] = !A[n]; if (A[n]) { inp.getChild(b.Accion).setNumber(1); }",
-                "    } else if (b.Mantener === 1 ? pulsado : pulsado && !antes) inp.getChild(b.Accion).setNumber(1);",
-                "    if (b.AccionMantener && pulsado) inp.getChild(b.AccionMantener).setNumber(1);",
-                "    if (!pulsado && antes && inp.hasChild(b.Accion + \"Soltar\")) inp.getChild(b.Accion + \"Soltar\").setNumber(1);",
+                "  const pon = function (k) { inp.getChild(k).setNumber(1); }, z = cfg.Joystick.ZonaMuerta;",
+                "  if (T.sy < -z) pon(\"Arriba\"); if (T.sy > z) pon(\"Abajo\"); if (T.sx < -z) pon(\"Izquierda\"); if (T.sx > z) pon(\"Derecha\");",
+                "  if (T.corre) pon(\"Correr\"); else if (T.dejaCorrer) pon(\"CorrerSoltar\");",
+                "  if (!inv) { inp.getChild(\"Disparo\").setNumber(0); inp.getChild(\"DisparoSoltar\").setNumber(0); } // el disparo tactil sustituye al clic que simula el toque",
+                "  if (T.arrastra) pon(\"Apuntar\");",
+                "  TC.acciones(T, nombres, function (a) {",
+                "    if (a === \"CambiarArma\") pon(player.getVariables().get(\"Armas\").getChild(\"Slots\").getChild(\"ArmaActual\").getAsNumber() === 1 ? \"Arma2\" : \"Arma1\");",
+                "    else if (inp.hasChild(a)) pon(a);",
                 "  });",
-                "  T.antes = ahora;",
                 "  // Apuntado: el enemigo fijado, el mas cercano a la vista o hacia donde te mueves",
                 "  const px = player.getCenterXInScene(), py = player.getCenterYInScene();",
                 "  const E = game.lsEnemigos, F = cfg.Fijar, lay = runtimeScene.getLayer(\"\"), zoom = lay.getCameraZoom(), hoy = performance.now(), vivos = [];",
@@ -158468,36 +158838,10 @@
                 "  T.auto = mejor;",
                 "  if (T.mano) apuntar(px + T.mano[0] * 160, py + T.mano[1] * 160); // tambien el fotograma en que suelta: ahi disparan las semiautomaticas",
                 "  else if (mejor) apuntar(mejor.getCenterXInScene(), mejor.getCenterYInScene()); else apuntar(px + T.dir[0] * 100, py + T.dir[1] * 100);",
-                "  if (!dedo) T.arr = T.mano = null;",
-                "  // al cambiar de modo (inventario) se rehacen los textos",
-                "  if (T.inv !== inv) { ocultar(); T.inv = inv; }",
-                "  // Dibujo (capa Controles, ya existia vacia; coordenadas de pantalla -> capa)",
-                "  const ui = runtimeScene.getLayer(\"Controles\");",
-                "  const ox = ui.getCameraX() - W / 2, oy = ui.getCameraY() - game.getGameResolutionHeight() / 2;",
-                "  if (!T.dib) { T.dib = runtimeScene.createObject(\"UI_Inv_Dibujo\"); T.dib.setLayer(\"Controles\"); T.dib.setZOrder(900); T.dib.setOutlineSize(2); }",
-                "  const D = T.dib;",
+                "  const P = TC.pinta(runtimeScene, \"Controles\", nombres, !inv);",
                 "  if (fijoAhora && !inv) {",
-                "    D.setOutlineSize(3); D.setOutlineColor(F.Color); D.setFillOpacity(0);",
-                "    D.drawCircle(ox + W / 2 + (T.fijo.getCenterXInScene() - lay.getCameraX()) * zoom, oy + game.getGameResolutionHeight() / 2 + (T.fijo.getCenterYInScene() - lay.getCameraY()) * zoom, F.Radio);",
-                "    D.setOutlineSize(2);",
-                "  }",
-                "  D.setOutlineColor(\"255;255;255\");",
-                "  nombres.forEach(function (n) {",
-                "    const b = cfg.Botones[n], luce = ahora[n] || (T.alterna && T.alterna[n]);",
-                "    D.setFillColor(luce ? \"120;200;255\" : \"30;30;40\"); D.setFillOpacity(luce ? 170 : 110);",
-                "    D.drawCircle(ox + b.X, oy + b.Y, b.R);",
-                "    if (!T.textos[n]) {",
-                "      const t = runtimeScene.createObject(\"UI_Inv_Texto\");",
-                "      t.setLayer(\"Controles\"); t.setZOrder(901); t.setCharacterSize(14); t.setText(b.Texto);",
-                "      T.textos[n] = t;",
-                "    }",
-                "    T.textos[n].setPosition(ox + b.X - T.textos[n].getWidth() / 2, oy + b.Y - T.textos[n].getHeight() / 2);",
-                "  });",
-                "  if (!T.stick && !inv) { D.setFillColor(\"30;30;40\"); D.setFillOpacity(50); D.drawCircle(ox + cfg.Joystick.X, oy + cfg.Joystick.Y, cfg.Joystick.Radio); }",
-                "  if (T.stick) {",
-                "    D.setFillColor(\"30;30;40\"); D.setFillOpacity(30); D.drawCircle(ox + T.stick.ox, oy + T.stick.oy, cfg.Joystick.Correr); // hasta aqui se anda; mas alla, se corre",
-                "    D.setFillOpacity(90); D.drawCircle(ox + T.stick.ox, oy + T.stick.oy, cfg.Joystick.Radio);",
-                "    D.setFillColor(corre ? \"120;200;255\" : \"200;200;220\"); D.setFillOpacity(160); D.drawCircle(ox + T.stick.ox + sx * cfg.Joystick.Radio, oy + T.stick.oy + sy * cfg.Joystick.Radio, cfg.Joystick.Radio * 0.4);",
+                "    P.D.setOutlineSize(3); P.D.setOutlineColor(F.Color); P.D.setOutlineOpacity(255); P.D.setFillOpacity(0);",
+                "    P.D.drawCircle(P.ox + W / 2 + (T.fijo.getCenterXInScene() - lay.getCameraX()) * zoom, P.oy + game.getGameResolutionHeight() / 2 + (T.fijo.getCenterYInScene() - lay.getCameraY()) * zoom, F.Radio);",
                 "  }",
                 "})(runtimeScene);"
               ],

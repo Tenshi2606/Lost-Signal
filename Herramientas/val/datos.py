@@ -83,6 +83,10 @@ CBT = D.get("Config", {}).get("Combate", {})
 for k in ("TiempoSalida", "DistMax", "CosteCorrer", "CosteCorrerFuera"):
     if not isinstance(CBT.get(k), (int, float)) or CBT[k] < 0: err(f"Config.Combate.{k}: falta o es negativo")
 if not D.get("Config", {}).get("Tactil", {}).get("Botones", {}).get("Rodar"): err("Config.Tactil.Botones.Rodar falta")
+_te = D["Config"]["Tactil"].get("Editor") or {}
+if not (0 < _te.get("TamMin", 0) <= 100 <= _te.get("TamMax", 0) and 0 < _te.get("OpacidadMin", 0) <= 100 <= _te.get("OpacidadMax", 0) and _te.get("Paso", 0) > 0 and _te.get("Rejilla", 0) > 0): err("Config.Tactil.Editor {TamMin, TamMax, OpacidadMin, OpacidadMax, Paso, Rejilla}: el 100 % tiene que caber entre minimo y maximo")
+for _n, _b in D["Config"]["Tactil"].get("Botones", {}).items():
+    if _n in ("Joystick", "*"): err(f"Config.Tactil.Botones.{_n}: nombre reservado")
 for k, d in I.items():
     t = d.get("Tipo")
     if t not in TIPOS: err(f"Items.{k}: Tipo desconocido '{t}'")
@@ -866,7 +870,7 @@ _js = next("\n".join(e["inlineCode"]) for x in p["externalEvents"] if x["name"] 
 _jo = next("\n".join(e["inlineCode"]) for x in p["externalEvents"] if x["name"] == "Sis_Config_AudioVideo" for g_ in x["events"] for q in g_.get("events", []) for e in q.get("events", []) if e.get("inlineCode"))
 def _txt(rama, k, q):
     if not (D["Textos"].get(rama) or {}).get(k): err(f"{q}: falta Textos.{rama}.{k}")
-_escenas = {l["name"] for l in p["layouts"]}
+_escenas = {l["name"] for l in p["layouts"]}; _todo_js = json.dumps([x["events"] for x in p["externalEvents"]], ensure_ascii=False)
 for _c, _m in _ME["Data"].items():
     if _m["Inicio"] not in _m["Menus"]: err(f"Menus.Data.{_c}.Inicio: '{_m['Inicio']}' no existe")
     if _m.get("Titulo"): _txt("Menu", _m["Titulo"], f"Menus.Data.{_c}")
@@ -874,7 +878,9 @@ for _c, _m in _ME["Data"].items():
         q = f"Menus.Data.{_c}.{_k}"
         if _d.get("Titulo"): _txt("Menu", _d["Titulo"], q)
         if _d.get("Volver") and _d["Volver"] not in _m["Menus"]: err(f"{q}: Volver '{_d['Volver']}' no existe")
-        if _d.get("Panel", "") not in ("", "partidas", "opciones", "texto"): err(f"{q}: Panel '{_d['Panel']}' no existe")
+        if _d.get("Panel", "") not in ("", "partidas", "opciones", "texto", "libre"): err(f"{q}: Panel '{_d['Panel']}' no existe")
+        if _d.get("Panel") == "libre" and f"game.{_d.get('Lib')} = {{" not in _todo_js: err(f"{q}: ninguna libreria {_d.get('Lib')}")
+        if _d.get("Panel") == "opciones" and any(b.get("Cat") not in D["Config"]["Opciones"]["Categorias"] for b in _d.get("Botones") or []): err(f"{q}: un boton sin Cat valida")
         if not _d.get("Panel") and not _d.get("Botones"): err(f"{q}: sin Botones ni Panel")
         for _b in _d.get("Botones") or []:
             _txt("Botones", _b["Texto"], q)
