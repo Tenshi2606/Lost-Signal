@@ -621,13 +621,16 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Capataz:** fase 1, embestida que se castiga llevándolo contra un muro; fase 2, el choque acaba en golpe de área y ya no conviene pegarse a él; fase 3, llama a dos Skorn una vez y encadena dos embestidas, la segunda corregida.
 - **Sin fijar:** su vida y su duración. Salen de probar tres vidas con tres equipos (P4.6). 30 a 60 s es una hipótesis.
 - **Hecho (fase 185):** `Patrones` y `Fases[].Patrones` del Capataz, en `lsIA` (perfil `jefe`). Un patrón es aviso, acción y descanso; aturdirlo durante el aviso lo corta. Los refuerzos se apuntan en `Expedicion.Mapas.<Id>.Llamadas` para que no se repitan al volver.
-- **Estado:** aceptada; falta `Aparicion` (P4.5) y la vida (P4.6).
+- **Un solo sorteo (fase 186):** `lsMisiones.jefe(mapa)` decide al pisar el mapa quién ocupa el hueco (`Expedicion.Mapas.<Id>.Jefe`): evento forzado, misión activa, lista del mapa y, si sigue libre, el primer evento con jefe. `Aparicion` no hace falta como dato nuevo: bastan `Mapas.<Id>.Jefes`, `Eventos` y `Misiones`.
+- **Estado:** aceptada; falta la vida (P4.6).
 
 ## ADR-102 — La ciudad son regiones del generador actual (plan aprobado por el usuario, 22-dic-2026; revisada el 23-dic)
 - **Decisión:** cada región es una escena sin borde hecha con `backrooms.py` y su `ESTILO`, unida a las demás por portales. Se empieza solo con el Centro.
 - **Primero, una región de prueba** de unos 80 × 64 tiles, en gris. Más pequeña no sirve: el ruido más fuerte alcanza 900 px y, dando la vuelta al mapa, llegaría a todas partes. No se hace contenido hasta que transiciones, persistencia, IA, interiores, rendimiento y cartografía pasen en el motor (P5.3). El tamaño máximo sale de esa medida; 150 × 150 es el techo previsto.
 - **Descartado:** un generador aparte y una sola escena gigante.
-- **Estado:** aceptada, sin implementar (P5).
+- **Ficha del Centro aprobada (usuario, 23-dic):** se entra desde el Nivel 1 por portal, tope dorado sin excepciones, sin jefe al principio y sin armas, enemigos ni sistemas nuevos. En la calle mandan los robots; dentro, los Skorn. Edificios: farmacia, oficinas, taller y comisaría (con llave). Salidas: Metro (libre), Aparcamiento (corriente), Azotea (ruidosa) y Puente (tardía).
+- **Hecho (fase 187):** la región de prueba, `Mapa_Centro` (`niveles/centro.py`), 80 × 64. `backrooms.py` gana `AVENIDAS` y `LLAVES`; los niveles de antes salen idénticos.
+- **Estado:** aceptada; falta validarla en GDevelop (P5.3) antes de construir más.
 
 ## ADR-103 — Copia buena de cada partida (P0.5, 22-dic-2026)
 - **Problema:** un guardado ilegible empezaba la partida de cero, y el siguiente guardado lo pisaba.
