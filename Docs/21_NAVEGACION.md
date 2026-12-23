@@ -45,7 +45,8 @@ Descartado: redibujar los fotogramas (arte por cada enemigo) y un A\* propio (du
 | Obstáculos | `lsNav.huella/choca/celda/destino/corta` | Sólido = todo objeto con «Obstáculo de pathfinding». Dónde cabe este cuerpo |
 | Navegación | `lsNav.ir/falla/parar/olvidar` | Pedir, reutilizar, renovar y cancelar rutas. Único sitio con `moveTo` |
 | Movimiento | el comportamiento Pathfinding; `lsNav.avanza` lo vigila | Atascos (3 seguidos = imposible) y rutas cortadas por algo que aparece |
-| Separación | `lsNav.ocupada/freno` | Nadie elige un sitio ya reservado; el de detrás afloja (`Config.IA.FrenoCola`). No empuja nunca; de frente se cruzan, así que no hay bloqueo mutuo |
+| Separación | `lsNav.ocupada/freno` | Nadie elige un sitio ya reservado; el de detrás afloja (`Config.IA.FrenoCola`). Entre ellos no se empujan; de frente se cruzan, así que no hay bloqueo mutuo |
+| Empuje (fase 167) | `lsNav.desplaza` | El golpe de un arma lo mueve fuera de su ruta a pasos de 6 px, hasta lo primero sólido, y cancela la ruta vieja; al parar pide otra |
 | Percepción | `lsIA.percibir/oir/ruido` | Ver, oír, avisos |
 | Comportamiento | `lsIA.ESTADOS/PERFILES` | A dónde ir |
 

@@ -218,4 +218,19 @@ for (const [mid, md] of Object.entries(globales.r.DatosGame.Mapas)) for (const v
   for (let f = 0; f < n; f++) { reloj += DT * 1000; e.pf.paso(); BUC(sc); ENE(sc); NAV(sc); IA(sc); for (const m of sc.getObjects("Colisiones")) empuja(e, m); if (f > 3 * FPS) { if (pl.x < 600 + 1.1 * A) pl.x += 55 * DT; else pl.y += 55 * DT; lejos = Math.max(lejos, Math.hypot(e.x - pl.x, e.y - pl.y)); if (e.v.r.IA.Estado !== "persigue") suelta++; } }
   console.log("Persecucion sin fin: " + ((pl.x - 600) / A).toFixed(1) + " vueltas a lo ancho y " + ((pl.y - 600) / A).toFixed(1) + " a lo alto, a " + Math.round(lejos) + " px como mucho"); assert(pl.x - 600 > A && pl.y - 600 > A && lejos < 160 && suelta < 2 * FPS, "te persigue al cruzar los bordes"); }
 console.table(rondas); for (const r of rondas) if (r.grupo > 1 && r.grupo <= 3) assert(r.puntos >= 3, r.mapa + " grupo " + r.grupo + " no recorre su ruta"), assert(r.juntos < 160, r.mapa + " grupo " + r.grupo + " no va junto");
+// ---------- Empuje (P1.3): empujado contra muros y cajas desde cerca, recto y en diagonal; nadie acaba dentro de algo solido y luego sigue andando. Al final: no cambia el azar de las pruebas de antes ----------
+for (const tipo of nombres) {
+  sc.objs = {}; for (const k of Object.keys(sc)) if (k.startsWith("ls")) delete sc[k];
+  sc.getObjects("Colisiones").push(new Muros(sc, { x: 0, y: 0, stringProperties: [{ name: "tilemap", value: JSON.stringify({ dimX: W, dimY: H, layers: [{ tiles: Array.from({ length: H }, (_, j) => Array.from({ length: W }, (_, i) => borde(i, j) || (i === 13 && j > 4 && j < 9) ? 8 : -1)) }] }) }] }));
+  const caja = sc.createObject("Contenedor"), pl = sc.createObject("Player"), e = sc.createObject(tipo), E = juego.lsEnemigos; caja.setPosition(560, 420); pl.setPosition(250, 320); e.setPosition(500, 320); E.preparar(sc, e, tipo, false); e.lsPeso = 1; e.lsArmado = { recarga: false };
+  e.v.get("Estado").getChild("Inicializado").setNumber(1); e.v.get("IA").getChild("Estado").setString("persigue"); const paso = () => { reloj += DT * 1000; e.pf.paso(); NAV(sc); IA(sc); }; paso();
+  const cu = e.cuerpo(), mx = (cu.max[0] - cu.min[0]) / 2, my = (cu.max[1] - cu.min[1]) / 2, ox = e.x - cu.min[0] - mx, oy = e.y - cu.min[1] - my, K = caja.cuerpo(), kx = (K.min[0] + K.max[0]) / 2, ky = (K.min[1] + K.max[1]) / 2; // en centros del cuerpo
+  for (const [x, y, dx, dy] of [[W * 32 - 44 - mx, 320, 1, 0], [600, 44 + my, 0, -1], [600, H * 32 - 44 - my, 0, 1], [44 + mx, 44 + my, -1, -1], [W * 32 - 44 - mx, H * 32 - 44 - my, 1, 1], [404 - mx, 224, 1, 0], [K.min[0] - 12 - mx, ky, 1, 0], [kx, K.min[1] - 12 - my, 0, 1]]) {
+    e.setPosition(x + ox, y + oy); juego.lsNav.mover(sc, e.lsIA.nav, 0, 0); e.lsEmpuje = null; assert(E.empujar(e, 46, dx, dy)); let lejos = 0;
+    for (let f = 0; f < 0.25 * FPS; f++) { paso(); const c = e.cuerpo(), q = Math.hypot(e.x - x - ox, e.y - y - oy); lejos = Math.max(lejos, q);
+      assert(!muroToca(c), tipo + " empujado dentro de un muro desde " + [x, y]); assert(c.max[0] <= K.min[0] + 1 || c.min[0] >= K.max[0] - 1 || c.max[1] <= K.min[1] + 1 || c.min[1] >= K.max[1] - 1, tipo + " empujado dentro de una caja"); }
+    assert(lejos > 4 && lejos < 30, tipo + ": retrocede hasta el muro y no mas: " + lejos.toFixed(1));
+  }
+  e.setPosition(500, 320); juego.lsNav.mover(sc, e.lsIA.nav, 0, 0); e.lsEmpuje = null; E.empujar(e, 46, 1, 0); for (let f = 0; f < 0.2 * FPS; f++) paso(); const x0 = e.x; assert(x0 > 535, tipo + ": en campo abierto retrocede entero"); let anda = 0; for (let f = 0; f < 3 * FPS; f++) { paso(); anda = Math.max(anda, Math.abs(e.x - x0)); } assert(anda > 10 || globales.r.DatosGame.Enemigos[tipo].Combate.Tipo !== "melee", tipo + ": despues sigue andando");
+}
 console.log("LABORATORIO OK (modelo, no motor)");

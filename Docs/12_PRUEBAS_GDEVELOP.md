@@ -38,6 +38,17 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 167: reacción al impacto
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | Disparar a un Skorn con la pistola y luego con la escopeta, de cerca. | Con la pistola aguanta en el sitio; la escopeta lo echa atrás algo más de una casilla y vuelve a por ti. |
+| 2 | Lo mismo con un Skorn bruto y una Unidad pesada. | El bruto retrocede la mitad; la pesada, un tercio. |
+| 3 | Disparar con la escopeta a un enemigo pegado a un muro, a una caja y a una puerta cerrada. | Se queda contra ello; no entra ni tiembla. |
+| 4 | Lanzar una granada entre dos enemigos. | Salen hacia fuera, más cuanto más cerca. |
+| 5 | Vaciar un cargador del Zumbador o la Víbora en un enemigo. | El juego ya no va a tirones ni a cámara lenta. |
+| 6 | Escopeta automática sobre el mismo enemigo. | Lo frena, pero no lo deja clavado: ¿te parece demasiado fuerte? |
+
 ## Fase 166: inventario por partes y extracción como enlace
 
 | # | Qué hacer | Qué debes ver |
