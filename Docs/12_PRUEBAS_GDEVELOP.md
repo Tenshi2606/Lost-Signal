@@ -38,7 +38,7 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
-## Fases 175 y 176: el mapa
+## Fases 175 a 177: el mapa
 
 | # | Qué hacer | Qué debes ver |
 |---|---|---|
@@ -50,7 +50,11 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 | 6 | Andar siempre hacia un lado hasta dar la vuelta al nivel. | El mapa sigue bien y no se repite. |
 | 7 | Extraer y volver al mismo nivel; otra vez, muriendo. | Lo explorado sigue ahí. |
 | 8 | Con controles táctiles: botón MAPA. | No tapa nada; se arrastra con el dedo y se cierra con la X. |
-| 9 | Con mucho nivel explorado y el mapa abierto, mirar los FPS. | Sin tirones. |
+| 9 | Ver una salida, alejarte varias salas y volver con el mapa. | La salida sale con su nombre: verde abierta, ámbar hay que llamarla, rojo cerrada. ¿Llegas sin dar vueltas? |
+| 10 | Clic derecho en el mapa en dos sitios; otra vez sobre uno. En táctil, Marcar y un toque. | Sale tu marca rosa donde has pulsado; pulsar encima la quita. No recoge objetos del suelo. |
+| 11 | Terminar la expedición y volver al nivel. | Siguen tus marcas, el portal y la salida fija. Las demás salidas y los lugares (Nido, Munición...) hay que volver a encontrarlos. |
+| 12 | Con una misión que señale algo. | Su rombo sale también en el mapa. |
+| 13 | Con mucho nivel explorado y el mapa abierto, mirar los FPS. | Sin tirones. |
 
 ## Fase 173: dificultad por nivel
 

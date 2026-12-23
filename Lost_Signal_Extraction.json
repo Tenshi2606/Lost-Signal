@@ -49089,9 +49089,33 @@
                       "type": "string",
                       "value": "128;146;148",
                       "persistentUuid": "e816be10-5678-4df6-a606-b1c179774988"
+                    },
+                    {
+                      "name": "Portal",
+                      "type": "string",
+                      "value": "170;140;255",
+                      "persistentUuid": "17c21aea-7731-4562-b0d1-27035c827678"
+                    },
+                    {
+                      "name": "Interes",
+                      "type": "string",
+                      "value": "150;205;120",
+                      "persistentUuid": "b6778a9f-4afc-40ca-a131-503f7098e42f"
+                    },
+                    {
+                      "name": "Marca",
+                      "type": "string",
+                      "value": "255;120;200",
+                      "persistentUuid": "1593bd48-1376-4163-b0b9-fc60eb9e6721"
                     }
                   ],
                   "persistentUuid": "4ba31aa7-8911-424e-85a7-43e45c3bb3cf"
+                },
+                {
+                  "name": "Marcas",
+                  "type": "number",
+                  "value": 12,
+                  "persistentUuid": "2e0ddbc9-9cf8-4283-8267-84be124d9ef9"
                 }
               ],
               "persistentUuid": "b432bb4a-ee91-42ea-8926-f893c844f3aa"
@@ -62594,12 +62618,6 @@
                               "persistentUuid": "7a9fc859-6eef-44b3-8c05-a87dbf253304"
                             },
                             {
-                              "name": "Explorado",
-                              "type": "string",
-                              "value": "Explored",
-                              "persistentUuid": "8d15385c-0f98-4e20-b58e-cc2aa43053bc"
-                            },
-                            {
                               "name": "SinExplorar",
                               "type": "string",
                               "value": "Unexplored",
@@ -62630,16 +62648,96 @@
                               "persistentUuid": "e69547fb-1e81-45ed-9c3d-3a505e60b218"
                             },
                             {
+                              "name": "Marcar",
+                              "type": "string",
+                              "value": "Mark",
+                              "persistentUuid": "c5cb05b9-da03-4720-bfc0-a6e257e63f25"
+                            },
+                            {
+                              "name": "Salida",
+                              "type": "string",
+                              "value": "Exit",
+                              "persistentUuid": "0e4a23d5-1b5e-4617-9839-93d7c8d16bf3"
+                            },
+                            {
+                              "name": "Portal",
+                              "type": "string",
+                              "value": "Portal",
+                              "persistentUuid": "11c1d2a3-1989-42f3-a3bc-c486d1c87f19"
+                            },
+                            {
+                              "name": "Lugar",
+                              "type": "string",
+                              "value": "Place",
+                              "persistentUuid": "32c66e6a-f0ad-48c8-9961-77799d215404"
+                            },
+                            {
+                              "name": "Objetivo",
+                              "type": "string",
+                              "value": "Objective",
+                              "persistentUuid": "1af4d88d-2182-4d0d-88ec-2a7b654f79a7"
+                            },
+                            {
+                              "name": "Marca",
+                              "type": "string",
+                              "value": "Your mark",
+                              "persistentUuid": "8acb98dd-4021-413c-aee4-846f12633b32"
+                            },
+                            {
+                              "name": "Interes",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Botiquin",
+                                  "type": "string",
+                                  "value": "First aid",
+                                  "persistentUuid": "3edcb0a4-5881-42cc-afe0-68dabaea306c"
+                                },
+                                {
+                                  "name": "Banco",
+                                  "type": "string",
+                                  "value": "Workbench",
+                                  "persistentUuid": "257b2df4-17c5-491f-9af0-5aa88f793081"
+                                },
+                                {
+                                  "name": "Alijo",
+                                  "type": "string",
+                                  "value": "Stash",
+                                  "persistentUuid": "58cf61d3-3cce-40f2-af0d-19dd5a1616bd"
+                                },
+                                {
+                                  "name": "Municion",
+                                  "type": "string",
+                                  "value": "Ammunition",
+                                  "persistentUuid": "2bb8c652-0f41-4a37-afae-f7119fe70cc5"
+                                },
+                                {
+                                  "name": "Nido",
+                                  "type": "string",
+                                  "value": "Nest",
+                                  "persistentUuid": "440386fc-bd85-459e-b3ac-06227356cef0"
+                                },
+                                {
+                                  "name": "Puesto",
+                                  "type": "string",
+                                  "value": "Guard post",
+                                  "persistentUuid": "34a1e3e4-32ae-4e27-a40a-6f31bcc80354"
+                                }
+                              ],
+                              "persistentUuid": "b0f8e851-e742-4433-92d7-28a647ddbf28"
+                            },
+                            {
                               "name": "Ayuda",
                               "type": "string",
-                              "value": "Wheel: zoom   Drag: move   {tecla}, Esc or click outside: close   The game goes on: moving or taking damage closes it",
-                              "persistentUuid": "0a87f5b9-f95a-4b1d-ba63-c136a1e75607"
+                              "value": "Wheel: zoom   Drag: move   Right click: mark   {tecla} or click outside: close   The game goes on: moving or a hit closes it",
+                              "persistentUuid": "76ba600c-d0c3-4423-827e-16191d9dee7f"
                             },
                             {
                               "name": "AyudaTactil",
                               "type": "string",
-                              "value": "Drag to move. The game goes on: taking damage closes it",
-                              "persistentUuid": "de876d82-37b7-4609-aeba-e629ad1b8e6b"
+                              "value": "Drag to move. Mark and a tap: adds or removes a mark. The game goes on: a hit closes it",
+                              "persistentUuid": "1126646f-5b04-4fb4-8c6b-02ac676db952"
                             }
                           ]
                         },
@@ -115449,12 +115547,6 @@
                   "persistentUuid": "ffa5f4ed-90bf-4714-832b-6266d10da90c"
                 },
                 {
-                  "name": "Explorado",
-                  "type": "string",
-                  "value": "Explorado",
-                  "persistentUuid": "bd1ae0c8-8ce1-438c-9ed9-1dd76a256d2f"
-                },
-                {
                   "name": "SinExplorar",
                   "type": "string",
                   "value": "Por explorar",
@@ -115485,16 +115577,96 @@
                   "persistentUuid": "97375cb8-a3b5-475a-b3f4-77c54e02b628"
                 },
                 {
+                  "name": "Marcar",
+                  "type": "string",
+                  "value": "Marcar",
+                  "persistentUuid": "88300cfd-cd62-4f93-98f1-1a9e716b7167"
+                },
+                {
+                  "name": "Salida",
+                  "type": "string",
+                  "value": "Salida",
+                  "persistentUuid": "ca087ae8-ad50-4e0c-ba94-c7a205b1d6f7"
+                },
+                {
+                  "name": "Portal",
+                  "type": "string",
+                  "value": "Portal",
+                  "persistentUuid": "6f176188-330f-4a07-abc3-a767437efaa8"
+                },
+                {
+                  "name": "Lugar",
+                  "type": "string",
+                  "value": "Lugar",
+                  "persistentUuid": "6aad7495-3366-4a39-8f17-69e67229c897"
+                },
+                {
+                  "name": "Objetivo",
+                  "type": "string",
+                  "value": "Objetivo",
+                  "persistentUuid": "6350d4ee-a447-4ce5-8622-b14445a094b0"
+                },
+                {
+                  "name": "Marca",
+                  "type": "string",
+                  "value": "Tu marca",
+                  "persistentUuid": "5b3ea1a9-fbd1-42e2-afc8-2b168c67f26a"
+                },
+                {
+                  "name": "Interes",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Botiquin",
+                      "type": "string",
+                      "value": "Botiquín",
+                      "persistentUuid": "9996f38b-6428-4384-b251-ba9f5b8192a9"
+                    },
+                    {
+                      "name": "Banco",
+                      "type": "string",
+                      "value": "Banco de trabajo",
+                      "persistentUuid": "f0f11f53-c15b-4196-97f1-73b2a7d2148a"
+                    },
+                    {
+                      "name": "Alijo",
+                      "type": "string",
+                      "value": "Alijo",
+                      "persistentUuid": "4ad2a0aa-054f-44d7-a870-1898dda1a975"
+                    },
+                    {
+                      "name": "Municion",
+                      "type": "string",
+                      "value": "Munición",
+                      "persistentUuid": "238117b6-f580-4865-91f7-1fd396691454"
+                    },
+                    {
+                      "name": "Nido",
+                      "type": "string",
+                      "value": "Nido",
+                      "persistentUuid": "d05a2442-5c2c-4e4e-8316-1b9c38df1fad"
+                    },
+                    {
+                      "name": "Puesto",
+                      "type": "string",
+                      "value": "Puesto de guardia",
+                      "persistentUuid": "a5854b6c-a7e7-4a5f-91f5-0a8873055663"
+                    }
+                  ],
+                  "persistentUuid": "d3f58705-94f9-4c6e-a2eb-1f4e91024962"
+                },
+                {
                   "name": "Ayuda",
                   "type": "string",
-                  "value": "Rueda: zoom   Arrastrar: mover   {tecla}, Esc o clic fuera: cerrar   El juego sigue: moverte o recibir daño lo cierra",
-                  "persistentUuid": "11a1c3f4-5211-43fd-82fe-c2736e61e17c"
+                  "value": "Rueda: zoom   Arrastrar: mover   Clic derecho: marcar   {tecla} o clic fuera: cerrar   El juego sigue: moverte o un golpe lo cierra",
+                  "persistentUuid": "d287eea7-31e1-4d36-914b-873d45b84e2c"
                 },
                 {
                   "name": "AyudaTactil",
                   "type": "string",
-                  "value": "Arrastra para mover. El juego sigue: recibir daño lo cierra",
-                  "persistentUuid": "d360e6f0-2540-4a94-8657-16f4804cb06c"
+                  "value": "Arrastra para mover. Marcar y un toque: pone o quita una marca. El juego sigue: un golpe lo cierra",
+                  "persistentUuid": "0f52503b-7f6b-46cc-9095-b758cf289f45"
                 }
               ]
             },
@@ -127077,6 +127249,13 @@
           "folded": true,
           "children": [],
           "persistentUuid": "e71b5558-a5da-4ef1-ad7a-b1a907683e66"
+        },
+        {
+          "name": "Marcadores",
+          "type": "structure",
+          "folded": true,
+          "children": [],
+          "persistentUuid": "71ba9680-84bf-4c73-a483-facfeda01830"
         }
       ]
     },
@@ -145751,6 +145930,7 @@
                         "    { const o = {}, pl = c.Planos; if (pl && typeof pl === \"object\") Object.keys(pl).forEach(function (k) { if (pl[k] === 1 && (L.def(k) || {}).Tipo === \"plano\") o[k] = 1; }); perfil.getChild(\"Planos\").fromJSObject(o); }",
                         "    // Lo explorado de cada nivel (fase 175): solo niveles que siguen en los datos; lo que haya dentro lo filtra lsCarto. Partidas viejas: nada.",
                         "    { const o = {}, ca = c.Cartografia; if (ca && typeof ca === \"object\") Object.keys(ca).forEach(function (k) { if (typeof ca[k] === \"string\" && g.get(\"DatosGame\").getChild(\"Mapas\").hasChild(k)) o[k] = ca[k]; }); perfil.getChild(\"Cartografia\").fromJSObject(o); }",
+                        "    { const o = {}, ma = c.Marcadores, max = game.lsDatos.leer(\"Config.Mapa\").Marcas; if (ma && typeof ma === \"object\") Object.keys(ma).forEach(function (k) { if (Array.isArray(ma[k]) && g.get(\"DatosGame\").getChild(\"Mapas\").hasChild(k)) o[k] = ma[k].filter(function (q) { return q && q.X >= 0 && q.Y >= 0; }).slice(0, max).map(function (q) { return { X: num(q.X, 0), Y: num(q.Y, 0) }; }); }); perfil.getChild(\"Marcadores\").fromJSObject(o); }",
                         "    // Modulos del Santuario (S4): solo ids que siguen en los datos, nivel entero dentro del maximo. Partidas viejas: sin modulos.",
                         "    { const sm = c.Santuario && c.Santuario.Modulos, o = {}, LM = game.lsModulos; if (LM && sm && typeof sm === \"object\") Object.keys(sm).forEach(function (k) { const n = Math.floor(Number(sm[k] && sm[k].Nivel) || 0); if (LM.max(k) > 0 && n > 0) o[k] = { Nivel: Math.min(n, LM.max(k)) }; }); perfil.getChild(\"Santuario\").getChild(\"Modulos\").fromJSObject(o); }",
                         "    // Misiones (B6): activas con su progreso (solo misiones que siguen en los datos) y hechas. Partidas viejas: sin misiones.",
@@ -152930,7 +153110,7 @@
                 "//   usos(o) lo que se hace con F junto a ella (fuente del selector, Sis_Contenedores)",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsExtraccion || game.lsExtraccion.version !== 3) {",
+                "  if (!game.lsExtraccion || game.lsExtraccion.version !== 4) {",
                 "    const G = function () { return game.getVariables(); }, E = function () { return G().get(\"Expedicion\"); };",
                 "    const T = function (k) { const v = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Salidas\"); return v.hasChild(k) ? v.getChild(k).getAsString() : \"\"; };",
                 "    const TR = function (i) { return G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Salidas\").getChild(\"Rumbos\").getChild(\"R\" + i).getAsString(); };",
@@ -152941,7 +153121,7 @@
                 "    const rumbo = function (dx, dy) { return TR(Math.round((Math.atan2(dy, dx) / Math.PI * 180 + 360) / 45) % 8); };",
                 "    const EX = function () { return E().getChild(\"Extraccion\"); }, clave = function (o) { return E().getChild(\"MapaActual\").getAsString() + \"/\" + nombre(o); }, CE = function () { return game.lsDatos.leer(\"Config.Salidas.Enlace\"); };",
                 "    const X = game.lsExtraccion = {",
-                "      version: 3,",
+                "      version: 4,",
                 "      def: function (o) { const t = o.getVariables().get(\"Tipo\").getAsString() || \"Libre\", d = game.lsDatos.leer(\"Extracciones\")[t]; if (!d) console.warn(\"[Salidas] sin DatosGame.Extracciones.\" + t); return d || {}; },",
                 "      estado: function (o) {",
                 "        const d = X.def(o), m = memoria(nombre(o)), t = E().getChild(\"Tiempo\").getAsNumber();",
@@ -152952,6 +153132,7 @@
                 "        const q = m.getChild(\"Llamada\").getAsNumber() + (d.Espera || 0) - t;",
                 "        return q > 0 ? { fase: \"espera\", falta: q } : { fase: \"abierta\", falta: 0 };",
                 "      },",
+                "      vista: function (o) { const m = memoria(nombre(o)); return m.hasChild(\"Vista\") && m.getChild(\"Vista\").getAsNumber() === 1; }, // la has visto en esta expedicion",
                 "      // Lo que cuesta llamarla: [{texto, ok}]",
                 "      coste: function (d) {",
                 "        const c = d.Coste || {}, L = game.lsInv, l = (c.Items || []).map(function (it) { const n = L.llevas(it.ItemId); return { texto: L.nombre(it.ItemId) + \" \" + Math.min(n, it.Cantidad) + \"/\" + it.Cantidad, ok: n >= it.Cantidad }; });",
@@ -152995,7 +153176,7 @@
                 "        return scene.getObjects(\"PuntoExtraccion\").map(function (o) {",
                 "          const n = nombre(o), m = memoria(n), d = X.def(o), t = o.getVariables().get(\"Tipo\").getAsString() || \"Libre\", e = X.estado(o), c = e.fase === \"llamar\" ? X.coste(d).map(function (q) { return q.texto; }).join(\", \") : \"\";",
                 "          const gen = e.fase === \"corriente\" ? scene.getObjects(\"Interruptor\").find(function (i) { return i.getVariables().get(\"Salida\").getAsString() === n; }) : null;",
-                "          const l = [m.getChild(\"Vista\").getAsNumber() === 1 ? donde(o) : T(\"SinEncontrar\")]; if (gen) l.push(m.getChild(\"GenVisto\").getAsNumber() === 1 ? T(\"Generador2\").replace(\"{donde}\", donde(gen)) : T(\"SinEncontrarGen\"));",
+                "          const l = [X.vista(o) ? donde(o) : T(\"SinEncontrar\")]; if (gen) l.push(m.getChild(\"GenVisto\").getAsNumber() === 1 ? T(\"Generador2\").replace(\"{donde}\", donde(gen)) : T(\"SinEncontrarGen\"));",
                 "          return { id: n, titulo: n + \": \" + X.texto(o), lineas: [l.join(\"; \"), c || G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Salidas\").getChild(\"Tipos\").getChild(t).getAsString()], ok: false, color: e.fase === \"abierta\" ? C.ColorAbierta : e.fase === \"espera\" ? C.ColorEspera : null };",
                 "        });",
                 "      },",
@@ -153709,11 +153890,11 @@
                 "//      vaCon (un arma con sus balas y sus accesorios), statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 40) return;",
+                "  if (game.lsInv && game.lsInv.version === 41) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 40,",
+                "    version: 41,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -154094,7 +154275,7 @@
                 "    perfilDefecto: function () {",
                 "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], CajaFuerte: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioNuevo: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1 }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
-                "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Cartografia: {}, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
+                "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Cartografia: {}, Marcadores: {}, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
                 "    },",
                 "    // Si el jugador no tiene ningun arma (equipo, mochila ni alijo) recibe el kit basico. Devuelve true si lo dio.",
                 "    kitBasico: function (equipoVar, mochilaVar, alijoVar) {",
@@ -154267,7 +154448,7 @@
                 "// El progreso de la expedicion vive en Expedicion.Misiones{Id:{indice:n}} y se consolida SOLO al extraer (consolidar); morir o abandonar lo descarta.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsMisiones && game.lsMisiones.version === 10) return;",
+                "  if (game.lsMisiones && game.lsMisiones.version === 11) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const D = function () { return G().get(\"DatosGame\"); };",
                 "  const T = function (k) { return D().getChild(\"Textos\").getChild(\"Misiones\").getChild(k).getAsString(); };",
@@ -154322,7 +154503,7 @@
                 "    cola: [], // avisos por decir (canal Mision): los sucesos llegan de sitios sin escena",
                 "    decir: function (s) { if (s) M.cola.push(s); },",
                 "    descubre: function (mapas) { const X = game.lsExpediciones, l = X ? X.descubrir(mapas, 2) : []; if (l.length) M.decir(T(\"MapaNuevo\").replace(\"{x}\", l.map(X.nombre).join(\", \"))); return l; },",
-                "    version: 10,",
+                "    version: 11,",
                 "    def: function (id) { const m = D().getChild(\"Misiones\"); return m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
                 "    perfil: function () { return G().get(\"Perfil\").getChild(\"Misiones\"); },",
                 "    enCurso: function () { const E = G().get(\"Expedicion\"); return E.getChild(\"Estado\").getAsString() === \"EnCurso\" ? E.getChild(\"Misiones\") : null; },",
@@ -154419,19 +154600,22 @@
                 "        return { nombre: v.Nombre, accion: D().getChild(\"Textos\").getChild(\"Comercio\").getChild(\"Hablar\").getAsString(), usar: function () { game.lsInv.aviso(scene, v.Nombre + \": \" + (h.e.Texto || (v.Dialogo || {}).Saludo || \"...\"), 6); M.evento(\"Hablar\", { Npc: h.e.Npc, Mapa: mapa }); } };",
                 "      } };",
                 "    },",
+                "    // Lo que hay que senalar ahora: [{o, color}] (aqui y en el mapa, lsMapaPanel)",
+                "    senaladas: function (scene) {",
+                "      const S = scene.lsMisionE, pl = game.lsJugador.local(scene), c = game.lsDatos.leer(\"Config.Misiones\").Marca; if (!S || !pl) return [];",
+                "      return Object.keys(S.hechos).map(function (k) { const h = S.hechos[k], o = h.e.Marca === 1 && S.vivos[k] ? M.meta(scene, h, pl.getCenterXInScene(), pl.getCenterYInScene()) : null; return o && { o: o, color: h.id ? c.Color : c.ColorEvento }; }).filter(Boolean);",
+                "    },",
                 "    // Senalar lo que lleva Marca (rombo encima; fuera de la pantalla, flecha en el borde)",
                 "    mostrar: function (scene, mapa) {",
                 "      const S = scene.lsMisionE, pl = scene.getObjects(\"Player\")[0], E = scene.getVariables().get(\"EstadosGame\"); if (E.getChild(\"Pausa\").getAsNumber() === 1 || E.getChild(\"UIAbierta\").getAsNumber() === 1) return;",
-                "      const px = pl.getCenterXInScene(), py = pl.getCenterYInScene(), c = game.lsDatos.leer(\"Config.Misiones\").Marca, lay = scene.getLayer(\"\"), z = lay.getCameraZoom(), W = game.getGameResolutionWidth() / 2, H = game.getGameResolutionHeight() / 2;",
-                "      Object.keys(S.hechos).forEach(function (k) {",
-                "        const h = S.hechos[k], o = h.e.Marca === 1 && S.vivos[k] ? M.meta(scene, h, px, py) : null; if (!o) return;",
-                "        const ox = o.getCenterXInScene(), oy = o.getCenterYInScene(), d = Math.hypot(ox - px, oy - py);",
-                "        if (h.e.Marca !== 1 || !S.vivos[k] || !scene.hasLayer(\"Interfaz\")) return;",
+                "      const c = game.lsDatos.leer(\"Config.Misiones\").Marca, lay = scene.getLayer(\"\"), z = lay.getCameraZoom(), W = game.getGameResolutionWidth() / 2, H = game.getGameResolutionHeight() / 2;",
+                "      if (scene.hasLayer(\"Interfaz\")) M.senaladas(scene).forEach(function (q) {",
+                "        const ox = q.o.getCenterXInScene(), oy = q.o.getCenterYInScene();",
                 "        if (!S.dib) { S.dib = scene.createObject(\"UI_Inv_Dibujo\"); S.dib.setLayer(\"Interfaz\"); S.dib.setZOrder(51); }",
-                "        const L = S.dib, dx = (ox - lay.getCameraX()) * z, dy = (oy - lay.getCameraY()) * z - o.getHeight() * z / 2 - c.Tam * 2, f = Math.max(Math.abs(dx) / (W - c.Margen), Math.abs(dy) / (H - c.Margen)), a = f > 1 ? Math.atan2(dy, dx) : Math.PI / 2, x = W + (f > 1 ? dx / f : dx), y = H + (f > 1 ? dy / f : dy);",
-                "        L.setFillColor(h.id ? c.Color : c.ColorEvento); L.setFillOpacity(230); L.setOutlineColor(\"10;10;14\"); L.setOutlineSize(1); L.setOutlineOpacity(200);",
+                "        const L = S.dib, dx = (ox - lay.getCameraX()) * z, dy = (oy - lay.getCameraY()) * z - q.o.getHeight() * z / 2 - c.Tam * 2, f = Math.max(Math.abs(dx) / (W - c.Margen), Math.abs(dy) / (H - c.Margen)), a = f > 1 ? Math.atan2(dy, dx) : Math.PI / 2, x = W + (f > 1 ? dx / f : dx), y = H + (f > 1 ? dy / f : dy);",
+                "        L.setFillColor(q.color); L.setFillOpacity(230); L.setOutlineColor(\"10;10;14\"); L.setOutlineSize(1); L.setOutlineOpacity(200);",
                 "        const en = function (g2, r) { return [x + Math.cos(a + g2) * r, y + Math.sin(a + g2) * r]; }, pt = f > 1 ? [en(0, c.Tam * 1.5), en(2.4, c.Tam), en(-2.4, c.Tam)] : [en(0, c.Tam), en(Math.PI / 2, c.Tam * 0.7), en(Math.PI, c.Tam), en(-Math.PI / 2, c.Tam * 0.7)];",
-                "        L.beginFillPath(pt[0][0], pt[0][1]); pt.slice(1).forEach(function (q) { L.drawPathLineTo(q[0], q[1]); }); L.drawPathLineTo(pt[0][0], pt[0][1]); L.endFillPath();",
+                "        L.beginFillPath(pt[0][0], pt[0][1]); pt.slice(1).forEach(function (r) { L.drawPathLineTo(r[0], r[1]); }); L.drawPathLineTo(pt[0][0], pt[0][1]); L.endFillPath();",
                 "      });",
                 "    },",
                 "    // Explorar: el jugador dentro de una ZonaTrigger pedida (solo mira zonas que algun objetivo pendiente necesita)",
@@ -161523,20 +161707,21 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Cartografia (Sis_Nivel, fase 175, ADR-104): libreria game.lsCarto. Que se ha explorado de cada nivel. Aun sin pantalla (C3) y sin salidas ni lugares (C4).",
+                "// Cartografia (Sis_Nivel, fase 175, ADR-104): libreria game.lsCarto. Que se ha explorado de cada nivel. La pantalla es lsMapaPanel.",
                 "//   Se explora celda a celda (8 x 8 tiles) y solo lo pisado. Las conexiones no se guardan: se ven las que tocan una celda explorada. Nunca pregunta por cajas ni enemigos.",
                 "//   Definicion     DatosGame.Cartografia.<Mapa> {Firma, Plano} (la escribe Herramientas/cartografia.py)",
                 "//   Expedicion     Expedicion.Mapas.<Mapa>.Carto {Celdas (texto), Vale}: lo pisado en esta salida",
                 "//   Permanente     Perfil.Cartografia.<Mapa> (texto): consolidar(mapas) le suma lo de la expedicion al acabar, sea como sea (tambien al morir)",
+                "//   Marcas         Perfil.Marcadores.<Mapa> [{X, Y}] (tiles del plano): las pone el jugador en el mapa. Como Perfil.Rapido, es una preferencia: se escribe tambien durante la expedicion",
                 "//   Texto          \"1a 2c.3f\": cada habitacion, el numero de su Id en base 36; si solo se conoce una parte, un punto y una cifra hexadecimal por cada 4 celdas, en el orden de Celdas. Un Id que ya no existe se ignora.",
                 "//   Vale = 0       las paredes del nivel no son las de Firma (plano viejo): se usa un plano suelto, una habitacion por celda, que ni lee ni escribe lo permanente.",
                 "//   abrir(scene, S)   lo llama lsNivel.montar; S.firma ya esta sacada de los tiles del editor (sortear salas y los puntos de interes los cambian). Deja scene.lsCartoE {mapa, plano, vale, vistas (Set de \"x,y\"), pisadas (solo de esta salida), ahora}",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsCarto || game.lsCarto.version !== 1) {",
+                "  if (!game.lsCarto || game.lsCarto.version !== 2) {",
                 "    const P = 8, T = 32, planos = {}, V = function (n) { return game.getVariables().get(n); };",
                 "    const C = game.lsCarto = {",
-                "      version: 1,",
+                "      version: 2,",
                 "      prepara: function (p) { p.salas = {}; p.de = {}; p.Habitaciones.forEach(function (h) { p.salas[h.Id] = h; h.Celdas.forEach(function (c) { p.de[c] = h; }); }); return p; },",
                 "      // El plano de un nivel (o null), leido una sola vez",
                 "      plano: function (mapa) {",
@@ -161586,6 +161771,12 @@
                 "        S.pisadas.add(c); S.vistas.add(c);",
                 "        V(\"Expedicion\").getChild(\"Mapas\").getChild(S.mapa).getChild(\"Carto\").fromJSObject({ Celdas: C.escribir(S.plano, S.pisadas), Vale: S.vale ? 1 : 0 });",
                 "      },",
+                "      marcas: function (mapa) { const v = V(\"Perfil\").getChild(\"Marcadores\"); return v.hasChild(mapa) ? v.getChild(mapa).toJSObject() || [] : []; },",
+                "      // Quita las que haya a `cerca` tiles; si no hay ninguna, pone una. false = ya estan todas",
+                "      marcar: function (mapa, x, y, cerca, maximo) {",
+                "        const l = C.marcas(mapa), q = l.filter(function (m) { return Math.hypot(m.X - x, m.Y - y) > cerca; }); if (q.length === l.length) { if (l.length >= maximo) return false; q.push({ X: x, Y: y }); }",
+                "        V(\"Perfil\").getChild(\"Marcadores\").getChild(mapa).fromJSObject(q); return true;",
+                "      },",
                 "      // mapas = Expedicion.Mapas ya convertido. Solo lo llama el cierre de la expedicion",
                 "      consolidar: function (mapas) {",
                 "        Object.keys(mapas).forEach(function (m) {",
@@ -161631,20 +161822,22 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Mapa en pantalla (Sis_Nivel, fase 176, C3, ADR-104): libreria game.lsMapaPanel. Dibuja lo que lsCarto dice que se ha explorado; nunca pregunta por cajas, enemigos ni objetos.",
+                "// Mapa en pantalla (Sis_Nivel, fase 176, C3, ADR-104): libreria game.lsMapaPanel. Dibuja lo que lsCarto dice que se ha explorado; nunca pregunta por cajas, enemigos ni objetos del suelo.",
                 "//   Se abre con Input.Mapa (tecla en Opciones, boton tactil) o con pedir(scene) (menu de pausa e inventario). NO pausa: UIAbierta = 1 y el mundo sigue, como el panel de saqueo (ADR-037).",
                 "//   Se cierra solo al moverte, rodar, recibir dano, morir o con la pausa; y con la misma tecla, Atras, Interactuar, Inventario, la X o un clic fuera. Con el abierto no se dispara: el izquierdo arrastra el mapa.",
                 "//   Los muros y los huecos salen de los tiles reales (S.tiles de lsNivel): valen tambien para salas sorteadas y para un nivel sin plano. Las puertas, del plano; su estado, de lsPuertas.",
                 "//   En un mapa sin fin se dibuja una sola copia, con cada celda en su sitio mas cercano al jugador.",
-                "//   DatosGame.Config.Mapa {Panel {X, Y, Ancho, Alto}, Zoom {Inicial, Max (px por celda), Paso, Nombres (desde que zoom salen los nombres de sala)}, Colores}. Textos: Textos.Mapa y Textos.Zonas.",
-                "//   Estado: scene.lsMapaUI {abierto, s (px por celda), dx, dy (celdas que se ha movido la vista), geo, txt}",
+                "//   Encima (fase 177, C4): salidas ya vistas (Vista de lsExtraccion, o Fija y su celda explorada) con el color de su estado; portales de celdas exploradas; puntos de interes que has pisado en esta expedicion (cambian en cada una);",
+                "//   lo que la mision ya senala en pantalla (lsMisiones.senaladas) y tus marcas: clic derecho, o el boton Marcar y un toque, pone una o quita la que haya (lsCarto.marcar, se guardan en Perfil.Marcadores).",
+                "//   DatosGame.Config.Mapa {Panel {X, Y, Ancho, Alto}, Zoom {Inicial, Max (px por celda), Paso, Nombres (desde que zoom salen los nombres)}, Opacidad, Marcas (maximo por nivel), Colores}. Textos: Textos.Mapa y Textos.Zonas.",
+                "//   Estado: scene.lsMapaUI {abierto, s (px por celda), dx, dy (celdas que se ha movido la vista), marcando, geo, txt}",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsMapaPanel || game.lsMapaPanel.version !== 1) {",
+                "  if (!game.lsMapaPanel || game.lsMapaPanel.version !== 2) {",
                 "    const P = 8, T = 32, CAB = 52, PIE = 54, g = game.getVariables(), V = function (k) { return g.get(\"Input\").getChild(k); }, I = function (k) { return V(k).getAsNumber(); };",
-                "    const CORTA = [\"Disparo\", \"DisparoSoltar\", \"Recargar\", \"Arma1\", \"Arma2\", \"Interactuar\", \"InteractuarMantener\", \"Inventario\", \"Atras\", \"Mapa\", \"Rueda\"];",
+                "    const CORTA = [\"Disparo\", \"DisparoSoltar\", \"Recargar\", \"Arma1\", \"Arma2\", \"Interactuar\", \"InteractuarMantener\", \"Inventario\", \"Atras\", \"Mapa\", \"Rueda\", \"Tocar\"];",
                 "    const M = game.lsMapaPanel = {",
-                "      version: 1,",
+                "      version: 2,",
                 "      pedir: function (scene) { (scene.lsMapaUI || (scene.lsMapaUI = { txt: [] })).pide = 90; }, // fotogramas que espera a que se cierre lo que haya abierto",
                 "      puede: function (scene) {",
                 "        const E = scene.getVariables().get(\"EstadosGame\"), n = function (k) { return E.getChild(k).getAsNumber(); };",
@@ -161675,9 +161868,21 @@
                 "          const i = c.Desde / P, n = (c.Hasta - c.Desde + 1) / P, lado = a ? 1 : 0, v = vivas[c.Puerta]; return [x, y].concat(D ? [lado, i, 1 / P, n] : [i, lado, n, 1 / P], [!!c.Llave && (!v || !!L.llave(v))]);",
                 "        }).filter(Boolean);",
                 "      },",
+                "      // Lo que se senala: [{x, y en tiles del plano, tipo, nombre, color}]",
+                "      lugares: function (scene) {",
+                "        const C = scene.lsCartoE, X = game.lsExtraccion, LM = game.lsMisiones, R = scene.lsRepartoE, c = game.lsDatos.leer(\"Config.Mapa\").Colores, IN = game.lsDatos.leer(\"Textos.Mapa.Interes\"), l = [], mod = function (a, n) { return ((a % n) + n) % n; };",
+                "        const pon = function (o, tipo, nombre, color) { l.push({ x: mod((o.getCenterXInScene() - C.x) / T, C.w), y: mod((o.getCenterYInScene() - C.y) / T, C.h), tipo: tipo, nombre: nombre, color: color }); };",
+                "        const celda = function (o) { return game.lsCarto.celda(scene, o.getCenterXInScene(), o.getCenterYInScene()); }, v = function (o, k) { return o.getVariables().get(k); };",
+                "        if (R) R.hechos.forEach(function (h) { const x = h.i % C.w + 0.5, y = Math.floor(h.i / C.w) + 0.5; if (C.pisadas.has(Math.floor(x / P) + \",\" + Math.floor(y / P))) l.push({ x: x, y: y, tipo: \"Interes\", nombre: IN[h.Id] || h.Id, color: c.Interes }); });",
+                "        scene.getObjects(\"Portal\").forEach(function (o) { if (C.vistas.has(celda(o))) pon(o, \"Portal\", v(o, \"Nombre\").getAsString(), c.Portal); });",
+                "        if (X) scene.getObjects(\"PuntoExtraccion\").forEach(function (o) { if (X.vista(o) || C.pisadas.has(celda(o)) || (v(o, \"Fija\").getAsNumber() === 1 && C.vistas.has(celda(o)))) pon(o, \"Salida\", v(o, \"Nombre\").getAsString(), X.color(X.estado(o).fase)); });",
+                "        if (LM && LM.senaladas) LM.senaladas(scene).forEach(function (q) { pon(q.o, \"Objetivo\", \"\", q.color); });",
+                "        if (C.vale) game.lsCarto.marcas(C.mapa).forEach(function (q) { l.push({ x: q.X + 0.5, y: q.Y + 0.5, tipo: \"Marca\", nombre: \"\", color: c.Marca }); });",
+                "        return l;",
+                "      },",
                 "      abrir: function (scene) {",
                 "        const U = scene.lsMapaUI, z = game.lsDatos.leer(\"Config.Mapa\").Zoom;",
-                "        Object.assign(U, { abierto: true, pide: 0, quieto: true, s: z.Inicial, dx: 0, dy: 0, vida: null, arrastra: null });",
+                "        Object.assign(U, { abierto: true, pide: 0, quieto: true, marcando: false, s: z.Inicial, dx: 0, dy: 0, vida: null, arrastra: null });",
                 "        scene.getVariables().get(\"EstadosGame\").getChild(\"UIAbierta\").setNumber(1); if (game.lsSonido) game.lsSonido.tocar(scene, \"InventarioAbrir\");",
                 "      },",
                 "      cerrar: function (scene) {",
@@ -161707,16 +161912,26 @@
                 "      entrada: function (scene, U) {",
                 "        const K = game.lsDatos.leer(\"Config.Mapa\"), p = K.Panel, C = scene.lsCartoE.plano, x = I(\"MenuX\"), y = I(\"MenuY\"), pulsado = I(\"MenuPulsado\") === 1, clic = I(\"MenuClick\") === 1;",
                 "        const min = Math.min(K.Zoom.Inicial, (p.Ancho - 20) / C.Columnas, (p.Alto - CAB - PIE) / C.Filas), zoom = function (n) { U.s = Math.max(min, Math.min(K.Zoom.Max, U.s * Math.pow(K.Zoom.Paso, n))); };",
-                "        const ac = { menos: function () { zoom(-1); }, mas: function () { zoom(1); }, centrar: function () { U.dx = U.dy = 0; }, cerrar: function () { U.fin = true; } };",
-                "        const bs = [[\"menos\", \"-\", 44], [\"mas\", \"+\", 44], [\"centrar\", game.lsDatos.leer(\"Textos.Mapa\").Centrar, 110], [\"cerrar\", \"X\", 44]]; let bx = p.X + p.Ancho - 8;",
+                "        const ac = { menos: function () { zoom(-1); }, mas: function () { zoom(1); }, centrar: function () { U.dx = U.dy = 0; }, cerrar: function () { U.fin = true; }, marcar: function () { U.marcando = !U.marcando; } }, TX = game.lsDatos.leer(\"Textos.Mapa\");",
+                "        const bs = [[\"menos\", \"-\", 44], [\"mas\", \"+\", 44], [\"centrar\", TX.Centrar, 100], [\"marcar\", TX.Marcar, 100], [\"cerrar\", \"X\", 44]]; if (!scene.lsCartoE.vale) bs.splice(3, 1); // sin plano no hay donde guardar una marca",
+                "        let bx = p.X + p.Ancho - 8;",
                 "        for (let i = bs.length - 1; i >= 0; i--) { bx -= bs[i][2]; bs[i] = { k: bs[i][0], t: bs[i][1], x: bx, y: p.Y + 8, w: bs[i][2], h: 36 }; bx -= 6; }",
                 "        if (U.quieto) { U.quieto = pulsado; return bs; } // el toque que lo abrio",
-                "        const b = bs.find(function (q) { return x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h; }); if (b) b.encima = true;",
-                "        if (clic) { if (b) ac[b.k](); else if (x < p.X || x > p.X + p.Ancho || y < p.Y || y > p.Y + p.Alto) U.fin = true; else U.arrastra = [x, y]; }",
+                "        const b = bs.find(function (q) { return x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h; }); if (b) b.encima = true; bs.forEach(function (q) { if (q.k === \"marcar\" && U.marcando) q.encima = true; });",
+                "        const dentro = !b && x > p.X && x < p.X + p.Ancho && y > p.Y + CAB && y < p.Y + p.Alto - PIE;",
+                "        if (dentro && ((clic && U.marcando) || I(\"Tocar\") === 1) && scene.lsCartoE.vale) { U.marcando = false; M.marcar(scene, U, x, y); }",
+                "        else if (clic) { if (b) ac[b.k](); else if (x < p.X || x > p.X + p.Ancho || y < p.Y || y > p.Y + p.Alto) U.fin = true; else U.arrastra = [x, y]; }",
                 "        if (U.arrastra) { if (!pulsado) U.arrastra = null; else { U.dx -= (x - U.arrastra[0]) / U.s; U.dy -= (y - U.arrastra[1]) / U.s; U.arrastra = [x, y]; } }",
                 "        if (I(\"Rueda\")) zoom(I(\"Rueda\"));",
                 "        U.dx = Math.max(-C.Columnas / 2, Math.min(C.Columnas / 2, U.dx)); U.dy = Math.max(-C.Filas / 2, Math.min(C.Filas / 2, U.dy));",
                 "        return bs;",
+                "      },",
+                "      // Una marca en ese punto de la pantalla, o quitar la que haya",
+                "      marcar: function (scene, U, x, y) {",
+                "        const K = game.lsDatos.leer(\"Config.Mapa\"), p = K.Panel, C = scene.lsCartoE, pl = game.lsJugador.local(scene), k = P / U.s;",
+                "        const X = (pl.getCenterXInScene() - C.x) / T + (U.dx * U.s + x - (p.X + p.Ancho / 2)) * k, Y = (pl.getCenterYInScene() - C.y) / T + (U.dy * U.s + y - (p.Y + CAB + (p.Alto - CAB - PIE) / 2)) * k;",
+                "        if (g.get(\"Mapa\").getChild(\"Bucle\").getAsNumber() !== 1 && (X < 0 || Y < 0 || X >= C.w || Y >= C.h)) return; // fuera del nivel",
+                "        const ok = game.lsCarto.marcar(C.mapa, ((Math.floor(X) % C.w) + C.w) % C.w, ((Math.floor(Y) % C.h) + C.h) % C.h, 14 * k, K.Marcas); if (game.lsSonido) game.lsSonido.tocar(scene, ok ? \"MenuAceptar\" : \"Denegado\");",
                 "      },",
                 "      dibujar: function (scene, U, pl, bs) {",
                 "        if (U.fin) { U.fin = false; M.cerrar(scene); return; }",
@@ -161737,13 +161952,21 @@
                 "        const pinta = function (q, col, op) { const x = sx(q[0]) + q[2] * s, y = sy(q[1]) + q[3] * s, a = Math.max(x, x0), b = Math.max(y, y0), w = Math.min(x + q[4] * s, x1) - a, h = Math.min(y + q[5] * s, y1) - b; if (w > 0 && h > 0) rect(a, b, w, h, col, op); };",
                 "        U.geo.suelo.forEach(function (q) { pinta(q, c[q[6]], 255); }); U.geo.hueco.forEach(function (q) { pinta(q, c.Hueco, 110); }); U.geo.muro.forEach(function (q) { pinta(q, c.Muro, 255); });",
                 "        M.puertas(scene).forEach(function (q) { pinta(q, q[6] ? c.Llave : c.Puerta, 255); });",
-                "        const jx = mx - U.dx * s, jy = my - U.dy * s; if (jx > x0 + 8 && jx < x1 - 8 && jy > y0 + 8 && jy < y1 - 8) { D.setFillColor(c.Jugador); D.setFillOpacity(255); D.setOutlineSize(3); D.setOutlineColor(c.Fondo); D.drawCircle(jx, jy, 7); D.setOutlineSize(0); }",
+                "        const vale = function (x, y) { return x > x0 + 8 && x < x1 - 8 && y > y0 + 8 && y < y1 - 8; }, forma = function (x, y, pt, col) { // figura cerrada con borde",
+                "          D.setFillColor(col); D.setFillOpacity(255); D.setOutlineSize(2); D.setOutlineColor(c.Fondo); D.beginFillPath(x + pt[0][0], y + pt[0][1]); pt.slice(1).concat([pt[0]]).forEach(function (q) { D.drawPathLineTo(x + q[0], y + q[1]); }); D.endFillPath(); D.setOutlineSize(0); };",
+                "        M.lugares(scene).forEach(function (q) {",
+                "          const x = sx(Math.floor(q.x / P)) + (q.x % P) / P * s, y = sy(Math.floor(q.y / P)) + (q.y % P) / P * s; if (!vale(x, y)) return;",
+                "          if (q.tipo === \"Salida\") { D.setFillColor(q.color); D.setFillOpacity(255); D.setOutlineSize(3); D.setOutlineColor(c.Texto); D.drawCircle(x, y, 9); D.setOutlineSize(0); }",
+                "          else if (q.tipo === \"Interes\") forma(x, y, [[-6, -6], [6, -6], [6, 6], [-6, 6]], q.color); else if (q.tipo === \"Marca\") forma(x, y, [[0, 4], [-8, -12], [8, -12]], q.color); else forma(x, y, [[0, -10], [8, 0], [0, 10], [-8, 0]], q.color);",
+                "          if (q.nombre && s >= K.Zoom.Nombres) texto(q.nombre, x - 60, y + 19, 12, c.Texto, 120, true);",
+                "        });",
+                "        const jx = mx - U.dx * s, jy = my - U.dy * s; if (vale(jx, jy)) { D.setFillColor(c.Jugador); D.setFillOpacity(255); D.setOutlineSize(3); D.setOutlineColor(c.Fondo); D.drawCircle(jx, jy, 7); D.setOutlineSize(0); }",
                 "        // Cabecera y pie",
                 "        bs.forEach(function (b) { rect(b.x, b.y, b.w, b.h, b.encima ? c.Hueco : c.Boton, 255); });",
                 "        const E = g.get(\"Expedicion\"), id = E.getChild(\"MapaActual\").getAsString(), X = game.lsExpediciones, total = Object.keys(N.de).length;",
                 "        texto((X ? X.nombre(id) : id) + \"   \" + TX.Progreso.replace(\"{n}\", Math.floor(C.vistas.size / total * 100)), p.X + 16, p.Y + 26, 18, c.Texto, 0);",
                 "        bs.forEach(function (b) { texto(b.t, b.x, b.y + b.h / 2, 15, c.Texto, b.w); });",
-                "        let lx = p.X + 16; const ly = p.Y + p.Alto - 38; [[\"Suelo\", \"Explorado\"], [\"Hueco\", \"SinExplorar\"], [\"Puerta\", \"Puerta\"], [\"Llave\", \"ConLlave\"], [\"Jugador\", \"Tu\"]].forEach(function (q) { rect(lx, ly - 6, 14, 12, c[q[0]], q[0] === \"Hueco\" ? 110 : 255); lx += 20 + texto(TX[q[1]], lx + 20, ly, 13, c.Texto, 0) + 22; });",
+                "        let lx = p.X + 16; const ly = p.Y + p.Alto - 38; [[\"Hueco\", \"SinExplorar\"], [\"Puerta\", \"Puerta\"], [\"Llave\", \"ConLlave\"], [\"Jugador\", \"Tu\"], [\"Salida\", \"Salida\"], [\"Portal\", \"Portal\"], [\"Interes\", \"Lugar\"], [\"Objetivo\", \"Objetivo\"], [\"Marca\", \"Marca\"]].forEach(function (q) { rect(lx, ly - 6, 12, 12, q[0] === \"Salida\" ? game.lsDatos.leer(\"Config.Salidas\").ColorAbierta : q[0] === \"Objetivo\" ? game.lsDatos.leer(\"Config.Misiones\").Marca.Color : c[q[0]], q[0] === \"Hueco\" ? 110 : 255); lx += 17 + texto(TX[q[1]], lx + 17, ly, 12, c.Texto, 0) + 16; });",
                 "        const ci = g.get(\"ConfigGame\").getChild(\"Input\"); texto(ci.getChild(\"Tactil\").getAsNumber() === 1 ? TX.AyudaTactil : TX.Ayuda.replace(\"{tecla}\", ci.getChild(\"EtiquetaMapa\").getAsString()), p.X + 16, p.Y + p.Alto - 15, 12, c.Apagado, 0);",
                 "        if (s >= K.Zoom.Nombres) N.Habitaciones.forEach(function (h) { const q = h.Nombre && h.Celdas.find(function (z) { return C.vistas.has(z); }); if (q) { const xy = q.split(\",\"); texto(Z[h.Nombre] || h.Nombre, sx(+xy[0]) + s * 0.15, sy(+xy[1]) + s * 0.56, 12, c.Texto, s * 0.82, true); } });",
                 "        for (let i = n; i < U.txt.length; i++) U.txt[i].hide(true);",
