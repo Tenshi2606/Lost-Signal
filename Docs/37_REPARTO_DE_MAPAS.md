@@ -76,7 +76,7 @@ La distancia de 317 y 385 px a una entrada que da la herramienta es de las dos s
 ## 7. Otros entornos
 `backrooms.py` separa el plano (celdas y pasos) de cómo se pinta (`ESTILO`): grosor y tiles del muro, ruido del borde, muros sueltos. Sin `ESTILO` el resultado es idéntico al de antes. Hay dos plantillas que **no están en el juego**: `niveles/bosque.py` y `niveles/ciudad.py`. Las dos pasan `val/mapa.py` y `val/reparto.js`. Para usarlas falta su tema (`nuevo_tema.py`) y un portal.
 
-En la ciudad las calles son de 5 tiles, así que los puntos de interés (7 x 7) solo caben en las plazas.
+En la ciudad las calles son de 5 tiles, así que los puntos de interés (7 x 7) solo caben en las plazas o en una avenida (`AVENIDAS`, fase 187: dos filas de celdas sin muro entre ellas, 13 tiles). `LLAVES` cierra una zona de botín con una sola puerta y llave, y nada queda detrás. Ejemplo: `niveles/centro.py`.
 
 ## 8. Comprobar
 `node Herramientas/val/reparto.js Lost_Signal_Extraction.json [semillas] [mapa] [primera semilla]`. Falla si algo queda en un muro o sin acceso, si las salidas se juntan, si la misma semilla da otro mapa, si algo cambia al volver por un portal o si un mapa sin `Reparto` se mueve.

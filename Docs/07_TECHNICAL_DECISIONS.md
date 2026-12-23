@@ -628,7 +628,9 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión:** cada región es una escena sin borde hecha con `backrooms.py` y su `ESTILO`, unida a las demás por portales. Se empieza solo con el Centro.
 - **Primero, una región de prueba** de unos 80 × 64 tiles, en gris. Más pequeña no sirve: el ruido más fuerte alcanza 900 px y, dando la vuelta al mapa, llegaría a todas partes. No se hace contenido hasta que transiciones, persistencia, IA, interiores, rendimiento y cartografía pasen en el motor (P5.3). El tamaño máximo sale de esa medida; 150 × 150 es el techo previsto.
 - **Descartado:** un generador aparte y una sola escena gigante.
-- **Estado:** aceptada, sin implementar (P5).
+- **Ficha del Centro aprobada (usuario, 23-dic):** se entra desde el Nivel 1 por portal, tope dorado sin excepciones, sin jefe al principio y sin armas, enemigos ni sistemas nuevos. En la calle mandan los robots; dentro, los Skorn. Edificios: farmacia, oficinas, taller y comisaría (con llave). Salidas: Metro (libre), Aparcamiento (corriente), Azotea (ruidosa) y Puente (tardía).
+- **Hecho (fase 187):** la región de prueba, `Mapa_Centro` (`niveles/centro.py`), 80 × 64. `backrooms.py` gana `AVENIDAS` y `LLAVES`; los niveles de antes salen idénticos.
+- **Estado:** aceptada; falta validarla en GDevelop (P5.3) antes de construir más.
 
 ## ADR-103 — Copia buena de cada partida (P0.5, 22-dic-2026)
 - **Problema:** un guardado ilegible empezaba la partida de cero, y el siguiente guardado lo pisaba.

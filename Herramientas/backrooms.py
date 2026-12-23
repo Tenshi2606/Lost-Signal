@@ -5,6 +5,8 @@ El plano se cierra sobre si mismo (BUCLE 1, lsBucle): la ultima columna es vecin
 Datos: ID, ESCENA, NOMBRE, TEMA (DatosGame.Temas), SEMILLA, CELDAS (columnas, filas), HUECOS 0-1 (pasos de mas: 0 = laberinto, 1 = casi diafano), LUZ 0-1 (celdas con lampara), OSCURAS (cuantas zonas de 3 x 3 celdas se quedan sin ninguna),
   SALAS (cuantas salas grandes de 2 x 2 o 3 x 2 celdas, con columnas), PUERTAS {tipo de DatosGame.Puertas: peso, "": peso de dejar el hueco sin puerta}, PUERTA_BOTIN (tipo de las puertas de las zonas de botin),
   BOTIN [(id de ZonasBotin, celda x, celda y, ancho, alto, suelo 4 o 6, [tipos de caja])], CAJAS [tipos repartidos por el resto],
+  LLAVES {id de zona de BOTIN: (tipo de puerta, ItemId)} (opcional): esa zona tiene una sola puerta, con llave, y nadie necesita cruzarla para llegar a otro sitio,
+  AVENIDAS [fila] (opcional): esa fila de celdas y la de abajo son una sola calle, sin muros entre ellas, que da la vuelta al mapa (con Grosor 3, 13 tiles de ancho),
   PORTALES [(Id, Destino, Llegada, Nombre, celda x, celda y)], EXTRACCION [(Nombre, segundos, celda x, celda y, tipo de DatosGame.Extracciones; sin el, Libre)], ENTRADAS (numero de puntos de aparicion),
   RUTAS {nombre: (puntos, celdas entre punto y punto, 1 = puede pasar por puertas / 0 = solo por pasos sin puerta)}: rondas de patrulla que vuelven a su principio,
   PATRULLAS (DatosGame.Mapas.<Id>.Patrullas: que grupos las recorren; Docs/28), INTERIOR (Id de DatosGame.Interiores para las zonas de botin; "" = no se tratan como interior),
@@ -24,27 +26,30 @@ def genera(d):
     suelo, col, deco = grid(), grid(), grid()
     celdas = [(x, y) for y in range(NY) for x in range(NX)]
     zona = {(x, y): i for i, (_, zx, zy, w, h, _, _) in enumerate(d["BOTIN"]) for x in range(zx, zx + w) for y in range(zy, zy + h)}
+    llaves = d.get("LLAVES", {}); cerrada = lambda c: c in zona and d["BOTIN"][zona[c]][0] in llaves
+    avenida = {(x, (f + k) % NY): f for f in d.get("AVENIDAS", []) for k in (0, 1) for x in range(NX)}; assert not set(avenida) & set(zona), "una zona de botin pisa la avenida"
     centro = lambda c: (c[0] * P + M, c[1] * P + M)
     usadas = {(p[4], p[5]) for p in d["PORTALES"]} | {(e[2], e[3]) for e in d["EXTRACCION"]} | {(j[2], j[3]) for j in d["JEFES"]}
     salas, sala = [], {}
     for x, y in rnd.sample(celdas, len(celdas)):
         w, h = rnd.choice([(2, 2), (3, 2), (2, 3)]); q = [(a, b) for a in range(x, x + w) for b in range(y, y + h)]
-        if len(salas) < d["SALAS"] and all(a < NX and b < NY and (a, b) not in zona and (a, b) not in sala for a, b in q): sala.update({k: len(salas) for k in q}); salas.append((x, y, w, h))
+        if len(salas) < d["SALAS"] and all(a < NX and b < NY and (a, b) not in zona and (a, b) not in sala and (a, b) not in avenida for a, b in q): sala.update({k: len(salas) for k in q}); salas.append((x, y, w, h))
     # pasos entre celdas vecinas (b = la de la derecha o la de abajo de a): (celda, celda) -> "" muro | "puerta" (hueco de 2) | "paso" (de 3) | "nada"
     assert NX > 3 and NY > 3, "un nivel sin fin necesita al menos 4 x 4 celdas"
     junto = lambda c, dx, dy: ((c[0] + dx) % NX, (c[1] + dy) % NY)
     bordes = [(c, junto(c, *v)) for c in celdas for v in ((1, 0), (0, 1))]
     hueco = lambda a, b: (b[0] * P, a[1] * P + M - 1) if a[1] == b[1] else (a[0] * P + M - 1, b[1] * P)  # donde va la puerta de ese borde
     paso = {}
-    region = {c: ("z", zona[c]) if c in zona else ("s", sala[c]) if c in sala else c for c in celdas}  # una zona de botin o una sala grande es un solo espacio
+    region = {c: ("z", zona[c]) if c in zona else ("s", sala[c]) if c in sala else ("a", avenida[c]) if c in avenida else c for c in celdas}  # una zona de botin o una sala grande es un solo espacio
     def raiz(r):
         while padre[r] != r: r = padre[r]
         return r
     padre = {r: r for r in region.values()}
-    for a, b in rnd.sample(bordes, len(bordes)):
+    for a, b in sorted(rnd.sample(bordes, len(bordes)), key=lambda q: cerrada(q[0]) or cerrada(q[1])):  # lo que lleva llave, al final: una sola puerta y nada detras
         ra, rb = raiz(region[a]), raiz(region[b]); borde_zona = a in zona or b in zona
         if region[a] == region[b]: paso[a, b] = "nada"
         elif ra != rb: padre[ra] = rb; paso[a, b] = "puerta" if borde_zona else rnd.choice(["puerta", "puerta", "puerta", "paso", "nada"])
+        elif cerrada(a) or cerrada(b): paso[a, b] = ""
         else: paso[a, b] = "" if rnd.random() > (.12 if borde_zona else d["HUECOS"]) else "puerta" if borde_zona else rnd.choice(["puerta", "puerta", "paso", "nada"])
     abierto = lambda a, b: paso.get((a, b), paso.get((b, a), ""))
     for y in range(H):
@@ -59,7 +64,8 @@ def genera(d):
         vertical = a[1] == b[1]
         if t == "puerta":
             q = d["PUERTA_BOTIN"] if a in zona or b in zona else rnd.choices(list(d["PUERTAS"]), list(d["PUERTAS"].values()))[0]
-            if q: puertas.append((q + ("_V" if vertical else "_H"), *hueco(a, b)))
+            k = next((llaves[d["BOTIN"][zona[c]][0]] for c in (a, b) if cerrada(c)), None); q = k[0] if k else q
+            if q: puertas.append((q + ("_V" if vertical else "_H"), *hueco(a, b), *((k[1],) if k else ())))
         fino = a in zona or b in zona  # un edificio
         for i in range(0, P + 1):
             if (t == "puerta" and M - 1 <= i <= M) or (t == "paso" and M - 1 <= i <= M + 1): continue
@@ -71,7 +77,7 @@ def genera(d):
     for x in range(NX):          # esquinas sin muros alrededor: columna
         for y in range(NY):
             c, r = x * P, y * P
-            if col[r][c] == -1 and (rnd.random() < .7 or (x, y) in sala): col[r][c] = E["Columna"]
+            if col[r][c] == -1 and not ((x, y) in avenida and (x, (y - 1) % NY) in avenida) and (rnd.random() < .7 or (x, y) in sala): col[r][c] = E["Columna"]
     for x, y, w, h in salas:     # y en las salas grandes, columnas tambien entre celda y celda
         for a in range(x, x + w):
             for b in range(y + 1, y + h):
@@ -94,7 +100,7 @@ def genera(d):
     libres = [c for c in libres if c not in entradas]
     # rondas: de punto en punto por celdas unidas para quien la hace (los que no abren puertas, sin ellas), y vuelta al primero
     def red(abre):
-        r = {c: [] for c in celdas if c not in zona and c not in entradas}; ph = {q[1:] for q in puertas}
+        r = {c: [] for c in celdas if c not in zona and c not in entradas}; ph = {q[1:3] for q in puertas}
         for (a, b), t in paso.items():
             if t and a in r and b in r and (abre or hueco(a, b) not in ph): r[a].append(b); r[b].append(a)
         return r

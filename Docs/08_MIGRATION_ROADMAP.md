@@ -68,9 +68,9 @@ Un solo mapa completo, bajo demanda, para todos los niveles. Sin minimapa perman
 
 ## P5 — Ciudad (ADR-102)
 Nada de contenido extenso hasta que P5.3 pase entera en el motor.
-- ☐ **P5.1 Ficha del Centro**, una página. *Dep:* P2, P4.6. *Acepta:* aprobada por el usuario.
-- ☐ **P5.2 Región de prueba.** Pequeña y en gris, unos 80 × 64 tiles: una avenida, una calle, dos interiores (uno con llave), una salida, una patrulla y portal de ida y vuelta. `backrooms.py`: avenidas. *Dep:* P5.1, P0.3, C4. *Acepta:* pasa los validadores y se recorre entera. **V S M**
-- ☐ **P5.3 Validar la base (puerta).** *Dep:* P5.2. *Acepta* las seis, en GDevelop: **V S M**
+- ☑ **P5.1 Ficha del Centro**, una página (aprobada el 23-dic; resumen en ADR-102). *Dep:* P2, P4.6. *Acepta:* aprobada por el usuario.
+- ◐ **P5.2 Región de prueba** (fase 187, simulado; falta el motor). Pequeña y en gris, unos 80 × 64 tiles: una avenida, una calle, dos interiores (uno con llave), una salida, una patrulla y portal de ida y vuelta. `backrooms.py`: avenidas. *Dep:* P5.1, P0.3, C4. *Acepta:* pasa los validadores y se recorre entera. **V S M**
+- ☐ **P5.3 Validar la base (puerta)** (pasos en `Docs/12`, «Fase 187»). *Dep:* P5.2. *Acepta* las seis, en GDevelop: **V S M**
   - Transiciones: diez idas y vueltas sin perder el control, el arma ni la vida; se aparece en suelo libre y sin enemigos encima.
   - Persistencia: al volver siguen igual cajas, puertas, cuerpos, muertos, objetos del suelo, eventos y mapa.
   - IA: persigue por la avenida, entra y sale de interiores y no se atasca en el borde; un disparo no despierta a toda la región.

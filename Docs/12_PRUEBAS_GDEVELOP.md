@@ -38,6 +38,22 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 187: región de prueba de la ciudad (P5.3)
+
+Está en gris a propósito. Se llega por un portal del Nivel 1, una sala a la derecha y dos hacia abajo del portal que sube al Nivel 0. Hasta que esto pase no se construye el resto de la ciudad.
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Cruzar el portal diez veces, ida y vuelta. | Nunca pierdes el control, el arma ni la vida, y apareces en suelo libre sin enemigos encima. |
+| 2 | Abrir una caja, romper o abrir una puerta, matar a alguien y dejar algo en el suelo; irte y volver. | Todo sigue igual, también el evento y lo explorado en el mapa (M). |
+| 3 | Dejar que te persigan por la avenida, entrar en un edificio y salir por otra puerta. | Te siguen, no se atascan y pasan el borde del mapa contigo. |
+| 4 | Disparar en una punta de la avenida. | No viene toda la región. |
+| 5 | Entrar en la enfermería (puertas metálicas a la avenida). | Techo, luz, cámara y botín funcionan. Dentro hay Skorn. |
+| 6 | Abrir la sala de seguridad con una Tarjeta (la sueltan los robots). | Se abre y se gasta. Sin ella no hay otra entrada. |
+| 7 | Pelear en la avenida con el evento de los bandos y mirar los FPS. | Cerca de 60. Entrar en la región no tarda más que entrar en el Nivel 1. |
+| 8 | Salir por el Metro. | Enlace y resultados normales. |
+| 9 | Mirar la tele del Santuario. | Pestaña nueva «Ciudad»; el Centro sale como conocido, pero solo se llega por el portal. |
+
 ## Fase 186: un solo jefe por mapa
 
 | # | Qué hacer | Qué debe pasar |
