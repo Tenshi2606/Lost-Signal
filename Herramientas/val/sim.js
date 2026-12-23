@@ -421,7 +421,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   for(let i=0;i<30;i++){ pl.setX(pl.x+3); run(VX,map); run(PO,map); } assert.equal(nP().length,1,'un emisor'); assert.equal(Math.abs(nP()[0].ang),180,'sale por detras'); assert.equal(nP()[0].x,pl.x); assert(nP()[0].emite);
   mv.setNumber(0); for(let i=0;i<3;i++){ run(VX,map); run(PO,map); } assert(!nP()[0].emite,'parado no levanta polvo'); pasa(0.7); assert.equal(nP().length,0); pl.setPosition(x0,pl.y); gdjs.evtTools.sound.playSound=ps; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
-{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===23 && EL.nombres().includes('Vastago'));
+{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===24 && EL.nombres().includes('Vastago'));
   { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Enemigos_DanoRecibido
     assert(EL.danar(d,10,'Fuego') && EL.danar(d,5)); assert.deepEqual([P().Pendiente,P().Tipo],[15,'Normal'],'suma y el ultimo tipo manda');
     assert(!EL.danar(d,0) && !EL.danar(null,5),'nada que danar'); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); assert(!EL.danar(d,5),'muriendo no recibe'); d.deleteFromScene(); }
@@ -551,6 +551,11 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     mv.getChild('EstaMoviendose').setNumber(0); mv.getChild('Sigilo').setNumber(0); for(let i=0;i<50;i++) run(RU,map); assert.equal(Niv.getAsNumber(),0,'quieto = silencio');
     assert(map.lsRuidoDib && map.lsRuidoTxt.text==='RUIDO','medidor'); }
   pl.setPosition(500,400); }
+// dificultad por nivel (fase 173, P2.4)
+{ const sc=mkScene('Mapa_Nivel1'), E=G('Expedicion'), a0=[E.getChild('Estado').getAsString(),E.getChild('MapaActual').getAsString()], Mp=G('DatosGame').getChild('Mapas').getChild('Nivel1'), S=G('DatosGame').getChild('Enemigos').getChild('Skorn').toJSObject(), aj=toJS(proj.variables.find(v=>v.name==='DatosGame')).Mapas.Nivel1.Ajustes; run(codeMarked('// Sis_Enemigos: libreria'),sc); sc.game.lsInv=Lib;
+  const limpia=()=>{ sc.game.lsDatos.limpiar(); hub.getGame().lsDatos.limpiar(); }; Mp.getChild('Ajustes').fromJSObject(aj); limpia(); const mide=(est,m)=>{ E.getChild('Estado').setString(est); E.getChild('MapaActual').setString(m); const e=sc.createObject('Skorn'); sc.game.lsEnemigos.preparar(sc,e,'Skorn'); return [e.vars.get('Stats').getChild('VidaActual').getAsNumber(),e.vars.get('Stats').getChild('VidaMaxima').getAsNumber(),e.vars.get('Ataque').getChild('Dano').getAsNumber()]; };
+  assert.deepEqual(mide('EnCurso','Nivel0'),[S.Stats.Vida,S.Stats.Vida,S.Combate.Dano]); const v=Math.round(S.Stats.Vida*aj.Vida); assert(v>S.Stats.Vida); assert.deepEqual(mide('EnCurso','Nivel1'),[v,v,S.Combate.Dano*aj.Dano],'mas duro en el Nivel 1'); assert.deepEqual(mide('Terminada','Nivel1'),[S.Stats.Vida,S.Stats.Vida,S.Combate.Dano],'fuera de una expedicion, nada');
+  E.getChild('Estado').setString(a0[0]); E.getChild('MapaActual').setString(a0[1]); Mp.removeChild('Ajustes'); limpia(); }
 // final de curacion y vida baja (fase 171, P1.6)
 { const sc=mkScene('Mapa_Nivel1'), MA=codeMarked('// Marcas de combate'), pl=sc.getObjects('Player')[0], V=pl.getVariables().get('Vida'), C=G('DatosGame').getChild('Config').getChild('Marcas').toJSObject(), P=sc.getVariables().get('EstadosGame').getChild('Pausa');
   sc.lsExpedicion=sc.lsExpedicion||{}; run(MA,sc); const M=sc.lsMarcasE, vida=f=>{ V.getChild('Maxima').setNumber(100); V.getChild('Actual').setNumber(100*f); }, op=[], tira=()=>{ op.length=0; run(MA,sc); return op.length?Math.max(...op):0; };

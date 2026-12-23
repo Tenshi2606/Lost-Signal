@@ -410,6 +410,8 @@ for k, j in D.get("Jefes", {}).items():
     tabla(f"Jefes.{k}", j.get("TablaLoot"))
 for k, m in D["Mapas"].items():
     if m.get("Escena") not in escenas: err(f"Mapas.{k}: Escena '{m.get('Escena')}' no existe")
+    aj = m.get("Ajustes") or {}  # P2.4: mas duro sin enemigos esponja
+    if set(aj) - {"RarezaMax", "Vida", "Dano", "Excepciones"} or not 1 <= aj.get("Vida", 1) <= 1.25 or not 1 <= aj.get("Dano", 1) <= 1.5: err(f"Mapas.{k}.Ajustes: Vida 1-1.25, Dano 1-1.5, RarezaMax y Excepciones; tiene {sorted(aj)}")
     if not isinstance(m.get("Peligro"), (int, float)) or not 1 <= m["Peligro"] <= 3: err(f"Mapas.{k}: Peligro debe ser 1-3")
     if not isinstance(m.get("Imagen", ""), str): err(f"Mapas.{k}: Imagen debe ser texto (animacion de UI_Inv_Icono o vacio)")
     for c in ("Nombre", "Descripcion"):

@@ -38,6 +38,12 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 173: dificultad por nivel
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | Pelear con un Skorn y un robot guardia en el Nivel 0 y luego en el Nivel 1, con la misma arma. | En el Nivel 1 hacen algo más de daño y aguantan como mucho un disparo más. ¿Demasiado, poco? |
+
 ## Fase 172: tope de rareza por nivel
 
 | # | Qué hacer | Qué debes ver |
