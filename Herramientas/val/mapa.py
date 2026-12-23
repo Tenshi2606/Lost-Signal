@@ -223,6 +223,24 @@ for m in escenas:
         sp = importlib.util.spec_from_file_location("indice_mapas", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "indice_mapas.py")); im = importlib.util.module_from_spec(sp); sp.loader.exec_module(im)
         if im.ficha(p, D, mid) != D["Mapas"][mid]["Ficha"]: mal("la ficha de", mid, "esta desactualizada: python3 Herramientas/indice_mapas.py proyecto.json (con GDevelop cerrado)")
     elif mid: mal("Mapas." + mid, "sin Ficha: python3 Herramientas/indice_mapas.py proyecto.json")
+    if mid:  # C1 (ADR-104): el plano del mapa sale de la escena
+        import cartografia as ca, copy
+        d, firma, avisos = ca.definicion(p, D, mid, (ca.escrita(D, mid) or [None])[0]); hs = {h["Id"]: h for h in d["Habitaciones"]}; cs = d["Conexiones"]
+        for a in avisos: mal("cartografia:", a)
+        if ca.escrita(D, mid) != (d, firma): mal("la cartografia de", mid, "esta desactualizada: python3 Herramientas/indice_mapas.py proyecto.json (con GDevelop cerrado)")
+        if len(hs) != len(d["Habitaciones"]) or len({c["Id"] for c in cs}) != len(cs) or sum(len(h["Celdas"]) for h in hs.values()) != d["Columnas"] * d["Filas"]: mal("cartografia: Ids repetidos o celdas sin habitacion")
+        if any(c["A"] == c["B"] or c["A"] not in hs or c["B"] not in hs for c in cs): mal("cartografia: una conexion no une dos habitaciones")
+        if sorted(c["Puerta"] for c in cs if c["Puerta"]) != sorted(var(i, "Id", "") for i in m["instances"] if i["name"] == "Puerta"): mal("cartografia: puertas sin su conexion")
+        if sorted(q for h in hs.values() for q in h["Portales"]) != sorted(var(i, "Id", "") for i in m["instances"] if i["name"] == "Portal"): mal("cartografia: portales sin su habitacion")
+        vis, pila = set(), [next(iter(hs))]
+        while pila:
+            k = pila.pop()
+            if k not in vis: vis.add(k); pila += [c["B"] if c["A"] == k else c["A"] for c in cs if k in (c["A"], c["B"])]
+        if vis != set(hs): mal("cartografia: habitaciones sin conexion con el resto:", sorted(set(hs) - vis))
+        p2 = {"layouts": [copy.deepcopy(m)]}; t2 = next(s for i in p2["layouts"][0]["instances"] if i["name"] == "Colisiones" for s in i["stringProperties"] if s["name"] == "tilemap"); g = json.loads(t2["value"]); x, y = map(int, d["Habitaciones"][-1]["Celdas"][0].split(","))
+        fila = g["layers"][0]["tiles"][y * ca.P + 1]; fila[x * ca.P + 1] = 8 if fila[x * ca.P + 1] == -1 else -1; t2["value"] = json.dumps(g)  # retocar una sala solo cambia el Id de esa sala
+        d2, firma2, _ = ca.definicion(p2, D, mid, d); cambian = [a["Id"] for a, b in zip(d["Habitaciones"], d2["Habitaciones"]) if a["Id"] != b["Id"]]
+        if cambian != [d["Habitaciones"][-1]["Id"]] or firma2 != firma or [c["Id"] for c in d2["Conexiones"]] != [c["Id"] for c in cs]: mal("cartografia: retocar una sala cambia mas que su Id:", cambian)
     print("  ", cuenta, "zonas", sorted(zonas))
 for k, md in D["Mapas"].items():
     if md.get("Escena") not in {l["name"] for l in p["layouts"]}: mal("DatosGame.Mapas.%s.Escena no es una escena: %s" % (k, md.get("Escena")))

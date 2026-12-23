@@ -28,4 +28,6 @@ if __name__ == "__main__":
     ruta = sys.argv[1]; p = cargar(ruta); D = to_py(gvar(p, "DatosGame")); M = child(gvar(p, "DatosGame"), "Mapas")
     for m in M["children"]:
         setchild(m, "Ficha", ficha(p, D, m["name"])); print(m["name"], "ficha escrita")
+    from cartografia import escribe  # el plano del mapa sale de la misma escena
+    if any([escribe(p, m["name"])[1] for m in M["children"]]): sys.exit("No se guarda: corrige los errores de arriba.")
     guardar_validado(p, ruta)

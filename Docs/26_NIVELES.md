@@ -51,7 +51,7 @@ Nivel nuevo:
 1. Copiar `Herramientas/niveles/nivel0.py` y cambiar los datos: semilla, tamaño, salas grandes, huecos, luz, puertas, zonas, enemigos, portales, salidas. (también rutas y patrullas, `Docs/28` §4). Cada uno se explica al principio de `backrooms.py`.
 2. `python3 Herramientas/nuevo_mapa.py Lost_Signal_Extraction.json Lost_Signal_Extraction.json Herramientas/niveles/mi_nivel.py` (GDevelop cerrado). Deja hecho el mapa, los textos, el sonido y la ficha.
 3. `python3 -I Herramientas/val/mapa.py Lost_Signal_Extraction.json`.
-4. Retocarlo a mano en GDevelop y, si se mueve algo, repetir `indice_mapas.py`. También se puede dibujar un nivel entero a mano: las sombras salen de los tiles.
+4. Retocarlo a mano en GDevelop y, si se mueve algo, repetir `indice_mapas.py` (rehace también el plano del mapa, y conserva los Ids de lo que no ha cambiado). También se puede dibujar un nivel entero a mano: las sombras salen de los tiles.
 
 El portal del nivel anterior se añade a mano o con `ENLACES`. Tema nuevo: `Herramientas/nuevo_tema.py`.
 

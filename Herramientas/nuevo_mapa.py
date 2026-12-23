@@ -116,6 +116,8 @@ sal = child(child(cfg, "Expediciones"), "Salidas")
 if getattr(M, "DESDE_SANTUARIO", 0) and M.ID not in to_py(sal): sal["children"].append(V(None, M.ID))
 from indice_mapas import ficha
 setchild(dm, "Ficha", ficha(p, to_py(dg), M.ID))
+from cartografia import escribe
+escribe(p, M.ID)
 guardar(p, dst)
 print("Mapa %s (%s) %dx%d: %d cajas, %d guardias, %d extracciones, %d zonas, %d spawners, %d jefes, %d enlaces" % (
     M.ID, M.ESCENA, M.W, M.H, len(M.CAJAS), len(M.GUARDIAS), len(M.EXTRACCION), len(M.ZONAS), len(M.SPAWNERS), len(M.JEFES), len(M.ENLACES)))

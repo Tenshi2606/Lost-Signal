@@ -279,6 +279,8 @@ for k, x in D.get("PuntosInteres", {}).items():
     for c in x.get("Cajas") or []:
         if c.get("Tipo") not in D["Contenedores"]: err(f"{w}: contenedor '{c.get('Tipo')}' inexistente")
     if [1 for a, q in enumerate(f) for b, c in enumerate(q) if c in ".ES" + n and (a, b) not in _llega(f)]: err(f"{w}: hay casillas del Plano a las que no se llega")
+for _i in D["PuntosInteres"]:
+    if _i not in D["Textos"]["Mapa"]["Interes"]: err(f"PuntosInteres.{_i}: sin nombre en Textos.Mapa.Interes (sale en el mapa)")
 if set(LEY) & set("ES123456789"): err("Config.Salas.Leyenda: E, S y 1-9 son de los Planos de PuntosInteres")
 for k, m in D["Mapas"].items():
     r = m.get("Reparto")

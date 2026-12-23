@@ -44408,6 +44408,50 @@
                         }
                       ],
                       "persistentUuid": "f12f4ba5-4d7d-4910-b2e3-1653a2cb2962"
+                    },
+                    {
+                      "name": "Mapa",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cat",
+                          "type": "string",
+                          "value": "Controles",
+                          "persistentUuid": "1e79ddaa-69ad-413a-9cc0-2a17e91f7466"
+                        },
+                        {
+                          "name": "Etiqueta",
+                          "type": "string",
+                          "value": "EtiquetaMapa",
+                          "persistentUuid": "ef22266c-fa32-47b2-b5d9-6fbfc77c8c40"
+                        },
+                        {
+                          "name": "Guarda",
+                          "type": "string",
+                          "value": "Controles/Mapa",
+                          "persistentUuid": "ae27436f-0c9f-4eec-b516-fe1432272a77"
+                        },
+                        {
+                          "name": "Orden",
+                          "type": "number",
+                          "value": 16,
+                          "persistentUuid": "f1626451-052c-464b-8711-ddeace9a8fbc"
+                        },
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "tecla",
+                          "persistentUuid": "aeb0b8cc-8a39-432c-91c0-db22e1a277df"
+                        },
+                        {
+                          "name": "Var",
+                          "type": "string",
+                          "value": "Input.Mapa",
+                          "persistentUuid": "89b3d094-34a5-43f4-ba49-912739947443"
+                        }
+                      ],
+                      "persistentUuid": "2e7e17f9-2658-4f6b-b635-144d9b5eef8b"
                     }
                   ]
                 }
@@ -45529,6 +45573,68 @@
                           "value": 664
                         }
                       ]
+                    },
+                    {
+                      "name": "Mapa",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "Mapa",
+                          "persistentUuid": "3d09c923-71e7-43a9-9cda-b5e4e68df658"
+                        },
+                        {
+                          "name": "AccionMantener",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "93207f77-0c21-416d-adbd-c62220874666"
+                        },
+                        {
+                          "name": "EnPausa",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "c857f7c7-b906-46c3-937f-5028d735376d"
+                        },
+                        {
+                          "name": "Expedicion",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "61920aa3-c2e3-4e23-97fe-fdf708bb66be"
+                        },
+                        {
+                          "name": "Mantener",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "3c7f858c-6b39-4ab1-9a7a-1c23e356c0c6"
+                        },
+                        {
+                          "name": "R",
+                          "type": "number",
+                          "value": 38,
+                          "persistentUuid": "28c718f5-c084-4ad9-92c2-a70840e703c1"
+                        },
+                        {
+                          "name": "Texto",
+                          "type": "string",
+                          "value": "MAPA",
+                          "persistentUuid": "a24decc1-e409-4c1a-9f86-7857e4293b94"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 140,
+                          "persistentUuid": "e5eb1f95-4ba3-49fa-9aee-8e94149fa456"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 664,
+                          "persistentUuid": "f1ad0b3b-9d44-46a7-9c97-27137152189f"
+                        }
+                      ],
+                      "persistentUuid": "2771db02-799c-4b26-83c3-4ce25994ca6a"
                     },
                     {
                       "folded": true,
@@ -48825,6 +48931,194 @@
                 }
               ],
               "persistentUuid": "a06b0955-8642-4cc4-afc4-3f4e1e532a97"
+            },
+            {
+              "name": "Mapa",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Panel",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "X",
+                      "type": "number",
+                      "value": 140,
+                      "persistentUuid": "dc22bccc-13ef-4b26-abe9-0f715e6f43b4"
+                    },
+                    {
+                      "name": "Y",
+                      "type": "number",
+                      "value": 32,
+                      "persistentUuid": "011ce215-580e-4195-b9df-af5e7df5cbcc"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 1000,
+                      "persistentUuid": "37001a31-5d99-475b-a5ac-1aaf39e17229"
+                    },
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 570,
+                      "persistentUuid": "35c1937b-7c63-41f9-8ac0-916256adedb9"
+                    }
+                  ],
+                  "persistentUuid": "84f0f793-4252-48b5-9cff-58131faee186"
+                },
+                {
+                  "name": "Zoom",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Inicial",
+                      "type": "number",
+                      "value": 84,
+                      "persistentUuid": "8fa56833-6b8f-4039-baf6-73d94b83ed8d"
+                    },
+                    {
+                      "name": "Max",
+                      "type": "number",
+                      "value": 150,
+                      "persistentUuid": "893d0b92-3f04-4e5a-8094-28a6b629bde7"
+                    },
+                    {
+                      "name": "Paso",
+                      "type": "number",
+                      "value": 1.2,
+                      "persistentUuid": "45dc3d39-8ff7-4fce-951d-a0c08787f6af"
+                    },
+                    {
+                      "name": "Nombres",
+                      "type": "number",
+                      "value": 60,
+                      "persistentUuid": "f29458b8-0355-497a-86bf-d7e68842a997"
+                    }
+                  ],
+                  "persistentUuid": "bd276db6-2147-41d1-8b28-d1d937e1ae0b"
+                },
+                {
+                  "name": "Opacidad",
+                  "type": "number",
+                  "value": 235,
+                  "persistentUuid": "675d77a2-d103-4588-9703-97b444f11e0d"
+                },
+                {
+                  "name": "Colores",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Fondo",
+                      "type": "string",
+                      "value": "12;13;17",
+                      "persistentUuid": "19f8cc44-cf73-45cd-8270-dd56be0f5255"
+                    },
+                    {
+                      "name": "Borde",
+                      "type": "string",
+                      "value": "90;205;225",
+                      "persistentUuid": "15a828a9-940d-4975-a51b-8e47edb0fca2"
+                    },
+                    {
+                      "name": "Suelo",
+                      "type": "string",
+                      "value": "44;58;70",
+                      "persistentUuid": "9b89349b-8f40-473f-9e4b-9a5626bca9b5"
+                    },
+                    {
+                      "name": "Interior",
+                      "type": "string",
+                      "value": "62;56;84",
+                      "persistentUuid": "30ac77b3-3512-4bcd-aed0-1e610e1306ad"
+                    },
+                    {
+                      "name": "Zona",
+                      "type": "string",
+                      "value": "52;82;78",
+                      "persistentUuid": "8dd61e89-71d0-40a7-8483-f028eb1398c6"
+                    },
+                    {
+                      "name": "Muro",
+                      "type": "string",
+                      "value": "150;172;186",
+                      "persistentUuid": "1d375afe-74b9-4b14-b0a9-fbc0f17d59fa"
+                    },
+                    {
+                      "name": "Hueco",
+                      "type": "string",
+                      "value": "90;205;225",
+                      "persistentUuid": "f68bbd2b-f170-4b24-aa5c-8926c671fdfa"
+                    },
+                    {
+                      "name": "Puerta",
+                      "type": "string",
+                      "value": "222;176;92",
+                      "persistentUuid": "2247ca62-1f03-4a25-80d5-fbdf8f80cc04"
+                    },
+                    {
+                      "name": "Llave",
+                      "type": "string",
+                      "value": "235;80;70",
+                      "persistentUuid": "07db6db6-b26a-4be7-b313-21a1a4609bb7"
+                    },
+                    {
+                      "name": "Jugador",
+                      "type": "string",
+                      "value": "255;255;255",
+                      "persistentUuid": "ab5d5029-003b-46de-aa2b-87ce9eef6448"
+                    },
+                    {
+                      "name": "Boton",
+                      "type": "string",
+                      "value": "34;40;48",
+                      "persistentUuid": "826df529-dfad-4acb-b273-89a874c5e8ab"
+                    },
+                    {
+                      "name": "Texto",
+                      "type": "string",
+                      "value": "205;210;218",
+                      "persistentUuid": "5907ff98-3789-423a-b18d-b4f814f79940"
+                    },
+                    {
+                      "name": "Apagado",
+                      "type": "string",
+                      "value": "128;146;148",
+                      "persistentUuid": "e816be10-5678-4df6-a606-b1c179774988"
+                    },
+                    {
+                      "name": "Portal",
+                      "type": "string",
+                      "value": "170;140;255",
+                      "persistentUuid": "17c21aea-7731-4562-b0d1-27035c827678"
+                    },
+                    {
+                      "name": "Interes",
+                      "type": "string",
+                      "value": "150;205;120",
+                      "persistentUuid": "b6778a9f-4afc-40ca-a131-503f7098e42f"
+                    },
+                    {
+                      "name": "Marca",
+                      "type": "string",
+                      "value": "255;120;200",
+                      "persistentUuid": "1593bd48-1376-4163-b0b9-fc60eb9e6721"
+                    }
+                  ],
+                  "persistentUuid": "4ba31aa7-8911-424e-85a7-43e45c3bb3cf"
+                },
+                {
+                  "name": "Marcas",
+                  "type": "number",
+                  "value": 12,
+                  "persistentUuid": "2e0ddbc9-9cf8-4283-8267-84be124d9ef9"
+                }
+              ],
+              "persistentUuid": "b432bb4a-ee91-42ea-8926-f893c844f3aa"
             }
           ]
         },
@@ -60760,6 +61054,12 @@
                               "persistentUuid": "42f0f7e0-63f1-46ae-b4a2-7c0464cd3c77",
                               "type": "string",
                               "value": "Back to menu"
+                            },
+                            {
+                              "name": "Mapa",
+                              "type": "string",
+                              "value": "Map",
+                              "persistentUuid": "004a4132-1419-42af-ac61-720c5cf94f61"
                             }
                           ]
                         },
@@ -62036,6 +62336,12 @@
                               "type": "string",
                               "value": "Uses: {nombre} (you carry {n})",
                               "persistentUuid": "502f952a-f095-473c-a9c4-0cfc082db2fa"
+                            },
+                            {
+                              "name": "Mapa",
+                              "type": "string",
+                              "value": "Map",
+                              "persistentUuid": "b7dc6001-8c3c-484a-a3aa-a57e87626fcb"
                             }
                           ]
                         },
@@ -62304,6 +62610,134 @@
                               "persistentUuid": "6fc2bfdb-1e11-4e8a-b4c3-e6278c72c396",
                               "type": "string",
                               "value": "Available"
+                            },
+                            {
+                              "name": "Progreso",
+                              "type": "string",
+                              "value": "{n}% explored",
+                              "persistentUuid": "7a9fc859-6eef-44b3-8c05-a87dbf253304"
+                            },
+                            {
+                              "name": "SinExplorar",
+                              "type": "string",
+                              "value": "Unexplored",
+                              "persistentUuid": "225d5356-bf8c-4c3f-a9d1-d8682a09d440"
+                            },
+                            {
+                              "name": "Puerta",
+                              "type": "string",
+                              "value": "Door",
+                              "persistentUuid": "e4cd67d4-646d-432f-becd-8e1f90bdeb19"
+                            },
+                            {
+                              "name": "ConLlave",
+                              "type": "string",
+                              "value": "Needs a key",
+                              "persistentUuid": "fd1518fc-a464-4391-bf96-16d7f0d4158d"
+                            },
+                            {
+                              "name": "Tu",
+                              "type": "string",
+                              "value": "You",
+                              "persistentUuid": "d9a8c9a6-8362-4927-b07c-41abd8f91c28"
+                            },
+                            {
+                              "name": "Centrar",
+                              "type": "string",
+                              "value": "Center",
+                              "persistentUuid": "e69547fb-1e81-45ed-9c3d-3a505e60b218"
+                            },
+                            {
+                              "name": "Marcar",
+                              "type": "string",
+                              "value": "Mark",
+                              "persistentUuid": "c5cb05b9-da03-4720-bfc0-a6e257e63f25"
+                            },
+                            {
+                              "name": "Salida",
+                              "type": "string",
+                              "value": "Exit",
+                              "persistentUuid": "0e4a23d5-1b5e-4617-9839-93d7c8d16bf3"
+                            },
+                            {
+                              "name": "Portal",
+                              "type": "string",
+                              "value": "Portal",
+                              "persistentUuid": "11c1d2a3-1989-42f3-a3bc-c486d1c87f19"
+                            },
+                            {
+                              "name": "Lugar",
+                              "type": "string",
+                              "value": "Place",
+                              "persistentUuid": "32c66e6a-f0ad-48c8-9961-77799d215404"
+                            },
+                            {
+                              "name": "Objetivo",
+                              "type": "string",
+                              "value": "Objective",
+                              "persistentUuid": "1af4d88d-2182-4d0d-88ec-2a7b654f79a7"
+                            },
+                            {
+                              "name": "Marca",
+                              "type": "string",
+                              "value": "Your mark",
+                              "persistentUuid": "8acb98dd-4021-413c-aee4-846f12633b32"
+                            },
+                            {
+                              "name": "Interes",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Botiquin",
+                                  "type": "string",
+                                  "value": "First aid",
+                                  "persistentUuid": "3edcb0a4-5881-42cc-afe0-68dabaea306c"
+                                },
+                                {
+                                  "name": "Banco",
+                                  "type": "string",
+                                  "value": "Workbench",
+                                  "persistentUuid": "257b2df4-17c5-491f-9af0-5aa88f793081"
+                                },
+                                {
+                                  "name": "Alijo",
+                                  "type": "string",
+                                  "value": "Stash",
+                                  "persistentUuid": "58cf61d3-3cce-40f2-af0d-19dd5a1616bd"
+                                },
+                                {
+                                  "name": "Municion",
+                                  "type": "string",
+                                  "value": "Ammunition",
+                                  "persistentUuid": "2bb8c652-0f41-4a37-afae-f7119fe70cc5"
+                                },
+                                {
+                                  "name": "Nido",
+                                  "type": "string",
+                                  "value": "Nest",
+                                  "persistentUuid": "440386fc-bd85-459e-b3ac-06227356cef0"
+                                },
+                                {
+                                  "name": "Puesto",
+                                  "type": "string",
+                                  "value": "Guard post",
+                                  "persistentUuid": "34a1e3e4-32ae-4e27-a40a-6f31bcc80354"
+                                }
+                              ],
+                              "persistentUuid": "b0f8e851-e742-4433-92d7-28a647ddbf28"
+                            },
+                            {
+                              "name": "Ayuda",
+                              "type": "string",
+                              "value": "Wheel: zoom   Drag: move   Right click: mark   {tecla} or click outside: close   The game goes on: moving or a hit closes it",
+                              "persistentUuid": "76ba600c-d0c3-4423-827e-16191d9dee7f"
+                            },
+                            {
+                              "name": "AyudaTactil",
+                              "type": "string",
+                              "value": "Drag to move. Mark and a tap: adds or removes a mark. The game goes on: a hit closes it",
+                              "persistentUuid": "1126646f-5b04-4fb4-8c6b-02ac676db952"
                             }
                           ]
                         },
@@ -63272,6 +63706,12 @@
                               "type": "string",
                               "value": "Sight colour",
                               "persistentUuid": "8ea7909b-3f23-45c4-b317-1182cdbbea36"
+                            },
+                            {
+                              "name": "Mapa",
+                              "type": "string",
+                              "value": "Map",
+                              "persistentUuid": "71807af0-949b-4afb-8311-44538c9e57c5"
                             }
                           ]
                         },
@@ -113543,6 +113983,12 @@
                   "persistentUuid": "d47cb9ad-3033-4409-b346-732d17e55d09",
                   "type": "string",
                   "value": "Volver al menú"
+                },
+                {
+                  "name": "Mapa",
+                  "type": "string",
+                  "value": "Mapa",
+                  "persistentUuid": "42313bf7-81c6-4f2e-9ecd-04c91f38ba46"
                 }
               ]
             },
@@ -114819,6 +115265,12 @@
                   "type": "string",
                   "value": "Usa: {nombre} (llevas {n})",
                   "persistentUuid": "c90f532e-660d-4012-a080-d77ecd7f9c72"
+                },
+                {
+                  "name": "Mapa",
+                  "type": "string",
+                  "value": "Mapa",
+                  "persistentUuid": "d8ef1eb8-5bca-4338-9884-bd5d8431b3ab"
                 }
               ]
             },
@@ -115087,6 +115539,134 @@
                   "persistentUuid": "5398cfb6-012a-47d3-b090-81130a7db6fa",
                   "type": "string",
                   "value": "Disponible"
+                },
+                {
+                  "name": "Progreso",
+                  "type": "string",
+                  "value": "{n} % explorado",
+                  "persistentUuid": "ffa5f4ed-90bf-4714-832b-6266d10da90c"
+                },
+                {
+                  "name": "SinExplorar",
+                  "type": "string",
+                  "value": "Por explorar",
+                  "persistentUuid": "5dd8c238-310f-4a1b-b814-d799aedd536e"
+                },
+                {
+                  "name": "Puerta",
+                  "type": "string",
+                  "value": "Puerta",
+                  "persistentUuid": "ac5e592c-2dd7-4589-b4f6-233633895751"
+                },
+                {
+                  "name": "ConLlave",
+                  "type": "string",
+                  "value": "Con llave",
+                  "persistentUuid": "f9849a87-927e-4900-a309-39691ba1fdf5"
+                },
+                {
+                  "name": "Tu",
+                  "type": "string",
+                  "value": "Tú",
+                  "persistentUuid": "529a91a4-14d0-490b-88db-6b309b5b8ca2"
+                },
+                {
+                  "name": "Centrar",
+                  "type": "string",
+                  "value": "Centrar",
+                  "persistentUuid": "97375cb8-a3b5-475a-b3f4-77c54e02b628"
+                },
+                {
+                  "name": "Marcar",
+                  "type": "string",
+                  "value": "Marcar",
+                  "persistentUuid": "88300cfd-cd62-4f93-98f1-1a9e716b7167"
+                },
+                {
+                  "name": "Salida",
+                  "type": "string",
+                  "value": "Salida",
+                  "persistentUuid": "ca087ae8-ad50-4e0c-ba94-c7a205b1d6f7"
+                },
+                {
+                  "name": "Portal",
+                  "type": "string",
+                  "value": "Portal",
+                  "persistentUuid": "6f176188-330f-4a07-abc3-a767437efaa8"
+                },
+                {
+                  "name": "Lugar",
+                  "type": "string",
+                  "value": "Lugar",
+                  "persistentUuid": "6aad7495-3366-4a39-8f17-69e67229c897"
+                },
+                {
+                  "name": "Objetivo",
+                  "type": "string",
+                  "value": "Objetivo",
+                  "persistentUuid": "6350d4ee-a447-4ce5-8622-b14445a094b0"
+                },
+                {
+                  "name": "Marca",
+                  "type": "string",
+                  "value": "Tu marca",
+                  "persistentUuid": "5b3ea1a9-fbd1-42e2-afc8-2b168c67f26a"
+                },
+                {
+                  "name": "Interes",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Botiquin",
+                      "type": "string",
+                      "value": "Botiquín",
+                      "persistentUuid": "9996f38b-6428-4384-b251-ba9f5b8192a9"
+                    },
+                    {
+                      "name": "Banco",
+                      "type": "string",
+                      "value": "Banco de trabajo",
+                      "persistentUuid": "f0f11f53-c15b-4196-97f1-73b2a7d2148a"
+                    },
+                    {
+                      "name": "Alijo",
+                      "type": "string",
+                      "value": "Alijo",
+                      "persistentUuid": "4ad2a0aa-054f-44d7-a870-1898dda1a975"
+                    },
+                    {
+                      "name": "Municion",
+                      "type": "string",
+                      "value": "Munición",
+                      "persistentUuid": "238117b6-f580-4865-91f7-1fd396691454"
+                    },
+                    {
+                      "name": "Nido",
+                      "type": "string",
+                      "value": "Nido",
+                      "persistentUuid": "d05a2442-5c2c-4e4e-8316-1b9c38df1fad"
+                    },
+                    {
+                      "name": "Puesto",
+                      "type": "string",
+                      "value": "Puesto de guardia",
+                      "persistentUuid": "a5854b6c-a7e7-4a5f-91f5-0a8873055663"
+                    }
+                  ],
+                  "persistentUuid": "d3f58705-94f9-4c6e-a2eb-1f4e91024962"
+                },
+                {
+                  "name": "Ayuda",
+                  "type": "string",
+                  "value": "Rueda: zoom   Arrastrar: mover   Clic derecho: marcar   {tecla} o clic fuera: cerrar   El juego sigue: moverte o un golpe lo cierra",
+                  "persistentUuid": "d287eea7-31e1-4d36-914b-873d45b84e2c"
+                },
+                {
+                  "name": "AyudaTactil",
+                  "type": "string",
+                  "value": "Arrastra para mover. Marcar y un toque: pone o quita una marca. El juego sigue: un golpe lo cierra",
+                  "persistentUuid": "0f52503b-7f6b-46cc-9095-b758cf289f45"
                 }
               ]
             },
@@ -116067,6 +116647,12 @@
                   "type": "string",
                   "value": "Color de la mira",
                   "persistentUuid": "41a31ab1-fc10-4667-92dd-d898f1f650c0"
+                },
+                {
+                  "name": "Mapa",
+                  "type": "string",
+                  "value": "Mapa",
+                  "persistentUuid": "26a5793f-e1ff-48bd-a2f1-26693a6537d2"
                 }
               ]
             },
@@ -125661,6 +126247,54 @@
             }
           ],
           "persistentUuid": "ef9240ad-35cf-4b27-935c-9676b0a74c6e"
+        },
+        {
+          "name": "Cartografia",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Nivel0",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Firma",
+                  "type": "string",
+                  "value": "32de523b",
+                  "persistentUuid": "0136e328-9dea-46cd-939e-e3a55c6e050d"
+                },
+                {
+                  "name": "Plano",
+                  "type": "string",
+                  "value": "{\"Columnas\":14,\"Filas\":9,\"Sectores\":[{\"Id\":\"S1\",\"X\":0,\"Y\":0,\"Ancho\":4,\"Alto\":3},{\"Id\":\"S2\",\"X\":4,\"Y\":0,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S3\",\"X\":7,\"Y\":0,\"Ancho\":4,\"Alto\":3},{\"Id\":\"S4\",\"X\":11,\"Y\":0,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S5\",\"X\":0,\"Y\":3,\"Ancho\":4,\"Alto\":3},{\"Id\":\"S6\",\"X\":4,\"Y\":3,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S7\",\"X\":7,\"Y\":3,\"Ancho\":4,\"Alto\":3},{\"Id\":\"S8\",\"X\":11,\"Y\":3,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S9\",\"X\":0,\"Y\":6,\"Ancho\":4,\"Alto\":3},{\"Id\":\"S10\",\"X\":4,\"Y\":6,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S11\",\"X\":7,\"Y\":6,\"Ancho\":4,\"Alto\":3},{\"Id\":\"S12\",\"X\":11,\"Y\":6,\"Ancho\":3,\"Alto\":3}],\"Habitaciones\":[{\"Id\":\"H1\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S1\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"0,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H2\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"e2f4e5098b\",\"Celdas\":[\"1,0\",\"2,0\",\"2,7\",\"1,8\",\"2,8\"],\"Portales\":[],\"Tabiques\":[\"1,8,B,3,4\"]},{\"Id\":\"H3\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S1\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"3,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H4\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S2\",\"Forma\":\"3d6a27f43a\",\"Celdas\":[\"4,0\",\"4,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H5\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S2\",\"Forma\":\"62d41b8557\",\"Celdas\":[\"5,0\",\"6,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H6\",\"Tipo\":\"Interior\",\"Nombre\":\"Archivo\",\"Sector\":\"S3\",\"Forma\":\"c0cd7b3d9f\",\"Celdas\":[\"7,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H7\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S3\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"8,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H8\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S3\",\"Forma\":\"26eb897847\",\"Celdas\":[\"9,0\",\"10,0\",\"9,1\",\"10,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H9\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S4\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"11,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H10\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S4\",\"Forma\":\"1ea64b3d91\",\"Celdas\":[\"12,0\",\"13,0\",\"0,1\",\"12,1\",\"13,1\",\"12,2\",\"13,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H11\",\"Tipo\":\"Interior\",\"Nombre\":\"Enfermeria\",\"Sector\":\"S1\",\"Forma\":\"9ec9235156\",\"Celdas\":[\"1,1\",\"2,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H12\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S1\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"3,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H13\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S2\",\"Forma\":\"55516d2d02\",\"Celdas\":[\"5,1\",\"6,1\",\"7,1\",\"8,1\",\"3,2\",\"4,2\",\"5,2\",\"6,2\",\"7,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H14\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S4\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"11,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H15\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S1\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"0,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H16\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S1\",\"Forma\":\"84ea84e589\",\"Celdas\":[\"1,2\",\"2,2\",\"1,3\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H17\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S3\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"8,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H18\",\"Tipo\":\"Interior\",\"Nombre\":\"Seguridad\",\"Sector\":\"S3\",\"Forma\":\"b0d7988cee\",\"Celdas\":[\"9,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H19\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S3\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"10,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H20\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S4\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"11,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H21\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"01b544a991\",\"Celdas\":[\"0,3\",\"0,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H22\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"9ec9235156\",\"Celdas\":[\"2,3\",\"2,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H23\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"3,3\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H24\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S6\",\"Forma\":\"2f5373bb86\",\"Celdas\":[\"4,3\",\"5,3\",\"6,3\",\"3,4\",\"4,4\",\"5,4\",\"6,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H25\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S7\",\"Forma\":\"6de70831e5\",\"Celdas\":[\"7,3\",\"8,3\",\"9,3\",\"10,3\",\"11,3\",\"7,4\",\"8,4\",\"9,4\",\"10,4\",\"11,4\"],\"Portales\":[],\"Tabiques\":[\"10,4,D,3,4\"]},{\"Id\":\"H26\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"12,3\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H27\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"13,3\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H28\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"1,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H29\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"12,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H30\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"13,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H31\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"0,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H32\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"9ec9235156\",\"Celdas\":[\"1,5\",\"2,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H33\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"9ec9235156\",\"Celdas\":[\"3,5\",\"4,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H34\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S6\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"5,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H35\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S6\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"6,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H36\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S7\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"7,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H37\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S7\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"8,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H38\",\"Tipo\":\"Interior\",\"Nombre\":\"Oficinas\",\"Sector\":\"S11\",\"Forma\":\"2ee1037be6\",\"Celdas\":[\"9,5\",\"10,5\",\"9,6\",\"10,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H39\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"11,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H40\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"5d61d8dc23\",\"Celdas\":[\"12,5\",\"13,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H41\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"0,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H42\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"1,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H43\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"2,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H44\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"3,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H45\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S10\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"4,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H46\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S10\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"5,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H47\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S10\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"6,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H48\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S11\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"7,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H49\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S11\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"8,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H50\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S12\",\"Forma\":\"9ec9235156\",\"Celdas\":[\"11,6\",\"11,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H51\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S12\",\"Forma\":\"cc8956a389\",\"Celdas\":[\"12,6\",\"12,7\",\"13,7\",\"13,8\"],\"Portales\":[\"Nivel0_Bajada\"],\"Tabiques\":[]},{\"Id\":\"H52\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S12\",\"Forma\":\"511325da26\",\"Celdas\":[\"13,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H53\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"0,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H54\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"1,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H55\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"9ec9235156\",\"Celdas\":[\"3,7\",\"3,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H56\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S10\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"4,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H57\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S10\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"5,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H58\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S10\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"6,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H59\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S11\",\"Forma\":\"a20484ee87\",\"Celdas\":[\"7,7\",\"8,7\",\"9,7\",\"7,8\",\"8,8\",\"9,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H60\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S11\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"10,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H61\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"0,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H62\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S10\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"4,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H63\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S10\",\"Forma\":\"39697b7840\",\"Celdas\":[\"5,8\",\"6,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H64\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S11\",\"Forma\":\"5d61d8dc23\",\"Celdas\":[\"10,8\",\"11,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H65\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S12\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"12,8\"],\"Portales\":[],\"Tabiques\":[]}],\"Conexiones\":[{\"Id\":\"C1\",\"A\":\"H1\",\"B\":\"H2\",\"Celda\":\"0,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C2\",\"A\":\"H1\",\"B\":\"H10\",\"Celda\":\"0,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta36\",\"Llave\":\"\"},{\"Id\":\"C3\",\"A\":\"H2\",\"B\":\"H3\",\"Celda\":\"2,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta35\",\"Llave\":\"\"},{\"Id\":\"C4\",\"A\":\"H2\",\"B\":\"H11\",\"Celda\":\"2,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta26\",\"Llave\":\"\"},{\"Id\":\"C5\",\"A\":\"H3\",\"B\":\"H4\",\"Celda\":\"3,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta41\",\"Llave\":\"\"},{\"Id\":\"C6\",\"A\":\"H3\",\"B\":\"H12\",\"Celda\":\"3,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta13\",\"Llave\":\"\"},{\"Id\":\"C7\",\"A\":\"H4\",\"B\":\"H5\",\"Celda\":\"4,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C8\",\"A\":\"H5\",\"B\":\"H13\",\"Celda\":\"5,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C9\",\"A\":\"H6\",\"B\":\"H13\",\"Celda\":\"7,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta33\",\"Llave\":\"LlaveArchivo\"},{\"Id\":\"C10\",\"A\":\"H7\",\"B\":\"H8\",\"Celda\":\"8,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C11\",\"A\":\"H7\",\"B\":\"H13\",\"Celda\":\"8,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C12\",\"A\":\"H8\",\"B\":\"H9\",\"Celda\":\"10,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C13\",\"A\":\"H9\",\"B\":\"H10\",\"Celda\":\"11,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C14\",\"A\":\"H9\",\"B\":\"H14\",\"Celda\":\"11,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C15\",\"A\":\"H10\",\"B\":\"H1\",\"Celda\":\"13,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C16\",\"A\":\"H10\",\"B\":\"H15\",\"Celda\":\"0,1\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C17\",\"A\":\"H11\",\"B\":\"H12\",\"Celda\":\"2,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta21\",\"Llave\":\"\"},{\"Id\":\"C18\",\"A\":\"H11\",\"B\":\"H16\",\"Celda\":\"2,1\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta25\",\"Llave\":\"\"},{\"Id\":\"C19\",\"A\":\"H12\",\"B\":\"H13\",\"Celda\":\"3,1\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta28\",\"Llave\":\"\"},{\"Id\":\"C20\",\"A\":\"H4\",\"B\":\"H13\",\"Celda\":\"4,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C21\",\"A\":\"H4\",\"B\":\"H13\",\"Celda\":\"4,1\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta23\",\"Llave\":\"\"},{\"Id\":\"C22\",\"A\":\"H13\",\"B\":\"H8\",\"Celda\":\"8,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta44\",\"Llave\":\"\"},{\"Id\":\"C23\",\"A\":\"H13\",\"B\":\"H17\",\"Celda\":\"8,1\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta20\",\"Llave\":\"\"},{\"Id\":\"C24\",\"A\":\"H8\",\"B\":\"H19\",\"Celda\":\"10,1\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C25\",\"A\":\"H14\",\"B\":\"H10\",\"Celda\":\"11,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C26\",\"A\":\"H14\",\"B\":\"H20\",\"Celda\":\"11,1\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C27\",\"A\":\"H15\",\"B\":\"H16\",\"Celda\":\"0,2\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C28\",\"A\":\"H15\",\"B\":\"H21\",\"Celda\":\"0,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta2\",\"Llave\":\"\"},{\"Id\":\"C29\",\"A\":\"H16\",\"B\":\"H13\",\"Celda\":\"2,2\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta37\",\"Llave\":\"\"},{\"Id\":\"C30\",\"A\":\"H16\",\"B\":\"H22\",\"Celda\":\"2,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C31\",\"A\":\"H13\",\"B\":\"H25\",\"Celda\":\"7,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C32\",\"A\":\"H17\",\"B\":\"H25\",\"Celda\":\"8,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C33\",\"A\":\"H18\",\"B\":\"H19\",\"Celda\":\"9,2\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta30\",\"Llave\":\"Tarjeta\"},{\"Id\":\"C34\",\"A\":\"H19\",\"B\":\"H20\",\"Celda\":\"10,2\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C35\",\"A\":\"H20\",\"B\":\"H25\",\"Celda\":\"11,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C36\",\"A\":\"H10\",\"B\":\"H15\",\"Celda\":\"13,2\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C37\",\"A\":\"H10\",\"B\":\"H27\",\"Celda\":\"13,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C38\",\"A\":\"H21\",\"B\":\"H16\",\"Celda\":\"0,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C39\",\"A\":\"H16\",\"B\":\"H22\",\"Celda\":\"1,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta17\",\"Llave\":\"\"},{\"Id\":\"C40\",\"A\":\"H22\",\"B\":\"H23\",\"Celda\":\"2,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C41\",\"A\":\"H23\",\"B\":\"H24\",\"Celda\":\"3,3\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C42\",\"A\":\"H25\",\"B\":\"H26\",\"Celda\":\"11,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C43\",\"A\":\"H26\",\"B\":\"H29\",\"Celda\":\"12,3\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta38\",\"Llave\":\"\"},{\"Id\":\"C44\",\"A\":\"H27\",\"B\":\"H21\",\"Celda\":\"13,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta46\",\"Llave\":\"\"},{\"Id\":\"C45\",\"A\":\"H27\",\"B\":\"H30\",\"Celda\":\"13,3\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C46\",\"A\":\"H21\",\"B\":\"H28\",\"Celda\":\"0,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C47\",\"A\":\"H28\",\"B\":\"H22\",\"Celda\":\"1,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C48\",\"A\":\"H22\",\"B\":\"H32\",\"Celda\":\"2,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta34\",\"Llave\":\"\"},{\"Id\":\"C49\",\"A\":\"H24\",\"B\":\"H33\",\"Celda\":\"3,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta22\",\"Llave\":\"\"},{\"Id\":\"C50\",\"A\":\"H24\",\"B\":\"H33\",\"Celda\":\"4,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C51\",\"A\":\"H24\",\"B\":\"H34\",\"Celda\":\"5,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C52\",\"A\":\"H25\",\"B\":\"H37\",\"Celda\":\"8,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C53\",\"A\":\"H25\",\"B\":\"H29\",\"Celda\":\"11,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta27\",\"Llave\":\"\"},{\"Id\":\"C54\",\"A\":\"H29\",\"B\":\"H30\",\"Celda\":\"12,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C55\",\"A\":\"H30\",\"B\":\"H21\",\"Celda\":\"13,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C56\",\"A\":\"H31\",\"B\":\"H32\",\"Celda\":\"0,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C57\",\"A\":\"H32\",\"B\":\"H42\",\"Celda\":\"1,5\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C58\",\"A\":\"H33\",\"B\":\"H44\",\"Celda\":\"3,5\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C59\",\"A\":\"H33\",\"B\":\"H45\",\"Celda\":\"4,5\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta40\",\"Llave\":\"\"},{\"Id\":\"C60\",\"A\":\"H34\",\"B\":\"H35\",\"Celda\":\"5,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C61\",\"A\":\"H34\",\"B\":\"H46\",\"Celda\":\"5,5\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C62\",\"A\":\"H35\",\"B\":\"H36\",\"Celda\":\"6,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta24\",\"Llave\":\"\"},{\"Id\":\"C63\",\"A\":\"H36\",\"B\":\"H37\",\"Celda\":\"7,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C64\",\"A\":\"H37\",\"B\":\"H38\",\"Celda\":\"8,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta6\",\"Llave\":\"\"},{\"Id\":\"C65\",\"A\":\"H39\",\"B\":\"H40\",\"Celda\":\"11,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta4\",\"Llave\":\"\"},{\"Id\":\"C66\",\"A\":\"H40\",\"B\":\"H51\",\"Celda\":\"12,5\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta39\",\"Llave\":\"\"},{\"Id\":\"C67\",\"A\":\"H40\",\"B\":\"H31\",\"Celda\":\"13,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C68\",\"A\":\"H40\",\"B\":\"H52\",\"Celda\":\"13,5\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C69\",\"A\":\"H41\",\"B\":\"H42\",\"Celda\":\"0,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta45\",\"Llave\":\"\"},{\"Id\":\"C70\",\"A\":\"H41\",\"B\":\"H53\",\"Celda\":\"0,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta19\",\"Llave\":\"\"},{\"Id\":\"C71\",\"A\":\"H42\",\"B\":\"H43\",\"Celda\":\"1,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C72\",\"A\":\"H42\",\"B\":\"H54\",\"Celda\":\"1,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C73\",\"A\":\"H43\",\"B\":\"H2\",\"Celda\":\"2,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta29\",\"Llave\":\"\"},{\"Id\":\"C74\",\"A\":\"H44\",\"B\":\"H45\",\"Celda\":\"3,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C75\",\"A\":\"H45\",\"B\":\"H56\",\"Celda\":\"4,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C76\",\"A\":\"H47\",\"B\":\"H58\",\"Celda\":\"6,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C77\",\"A\":\"H48\",\"B\":\"H49\",\"Celda\":\"7,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C78\",\"A\":\"H48\",\"B\":\"H59\",\"Celda\":\"7,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C79\",\"A\":\"H49\",\"B\":\"H59\",\"Celda\":\"8,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta15\",\"Llave\":\"\"},{\"Id\":\"C80\",\"A\":\"H38\",\"B\":\"H59\",\"Celda\":\"9,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta12\",\"Llave\":\"\"},{\"Id\":\"C81\",\"A\":\"H38\",\"B\":\"H50\",\"Celda\":\"10,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta43\",\"Llave\":\"\"},{\"Id\":\"C82\",\"A\":\"H38\",\"B\":\"H60\",\"Celda\":\"10,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta10\",\"Llave\":\"\"},{\"Id\":\"C83\",\"A\":\"H51\",\"B\":\"H52\",\"Celda\":\"12,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C84\",\"A\":\"H52\",\"B\":\"H41\",\"Celda\":\"13,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta7\",\"Llave\":\"\"},{\"Id\":\"C85\",\"A\":\"H53\",\"B\":\"H54\",\"Celda\":\"0,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C86\",\"A\":\"H53\",\"B\":\"H61\",\"Celda\":\"0,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta1\",\"Llave\":\"\"},{\"Id\":\"C87\",\"A\":\"H54\",\"B\":\"H2\",\"Celda\":\"1,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C88\",\"A\":\"H54\",\"B\":\"H2\",\"Celda\":\"1,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta3\",\"Llave\":\"\"},{\"Id\":\"C89\",\"A\":\"H2\",\"B\":\"H55\",\"Celda\":\"2,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C90\",\"A\":\"H55\",\"B\":\"H56\",\"Celda\":\"3,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C91\",\"A\":\"H56\",\"B\":\"H57\",\"Celda\":\"4,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C92\",\"A\":\"H56\",\"B\":\"H62\",\"Celda\":\"4,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta11\",\"Llave\":\"\"},{\"Id\":\"C93\",\"A\":\"H57\",\"B\":\"H58\",\"Celda\":\"5,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C94\",\"A\":\"H57\",\"B\":\"H63\",\"Celda\":\"5,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C95\",\"A\":\"H58\",\"B\":\"H59\",\"Celda\":\"6,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C96\",\"A\":\"H58\",\"B\":\"H63\",\"Celda\":\"6,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta9\",\"Llave\":\"\"},{\"Id\":\"C97\",\"A\":\"H60\",\"B\":\"H50\",\"Celda\":\"10,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C98\",\"A\":\"H60\",\"B\":\"H64\",\"Celda\":\"10,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C99\",\"A\":\"H50\",\"B\":\"H51\",\"Celda\":\"11,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta8\",\"Llave\":\"\"},{\"Id\":\"C100\",\"A\":\"H50\",\"B\":\"H64\",\"Celda\":\"11,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta16\",\"Llave\":\"\"},{\"Id\":\"C101\",\"A\":\"H51\",\"B\":\"H65\",\"Celda\":\"12,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C102\",\"A\":\"H51\",\"B\":\"H53\",\"Celda\":\"13,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C103\",\"A\":\"H61\",\"B\":\"H1\",\"Celda\":\"0,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta42\",\"Llave\":\"\"},{\"Id\":\"C104\",\"A\":\"H2\",\"B\":\"H55\",\"Celda\":\"2,8\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C105\",\"A\":\"H62\",\"B\":\"H63\",\"Celda\":\"4,8\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C106\",\"A\":\"H63\",\"B\":\"H5\",\"Celda\":\"5,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta14\",\"Llave\":\"\"},{\"Id\":\"C107\",\"A\":\"H63\",\"B\":\"H59\",\"Celda\":\"6,8\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C108\",\"A\":\"H63\",\"B\":\"H5\",\"Celda\":\"6,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta32\",\"Llave\":\"\"},{\"Id\":\"C109\",\"A\":\"H59\",\"B\":\"H7\",\"Celda\":\"8,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta18\",\"Llave\":\"\"},{\"Id\":\"C110\",\"A\":\"H59\",\"B\":\"H64\",\"Celda\":\"9,8\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C111\",\"A\":\"H59\",\"B\":\"H8\",\"Celda\":\"9,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C112\",\"A\":\"H64\",\"B\":\"H8\",\"Celda\":\"10,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta31\",\"Llave\":\"\"},{\"Id\":\"C113\",\"A\":\"H65\",\"B\":\"H10\",\"Celda\":\"12,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel0_Puerta5\",\"Llave\":\"\"},{\"Id\":\"C114\",\"A\":\"H51\",\"B\":\"H10\",\"Celda\":\"13,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"}],\"Siguiente\":{\"H\":66,\"C\":115}}",
+                  "persistentUuid": "8683c135-fd08-4e7a-b1ef-f11159a9addb"
+                }
+              ],
+              "persistentUuid": "102da600-b220-4166-8528-58de05825758"
+            },
+            {
+              "name": "Nivel1",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Firma",
+                  "type": "string",
+                  "value": "9c6152e5",
+                  "persistentUuid": "52d4b09d-c12a-4b81-9f05-780835efabeb"
+                },
+                {
+                  "name": "Plano",
+                  "type": "string",
+                  "value": "{\"Columnas\":15,\"Filas\":10,\"Sectores\":[{\"Id\":\"S1\",\"X\":0,\"Y\":0,\"Ancho\":3,\"Alto\":4},{\"Id\":\"S2\",\"X\":3,\"Y\":0,\"Ancho\":3,\"Alto\":4},{\"Id\":\"S3\",\"X\":6,\"Y\":0,\"Ancho\":3,\"Alto\":4},{\"Id\":\"S4\",\"X\":9,\"Y\":0,\"Ancho\":3,\"Alto\":4},{\"Id\":\"S5\",\"X\":12,\"Y\":0,\"Ancho\":3,\"Alto\":4},{\"Id\":\"S6\",\"X\":0,\"Y\":4,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S7\",\"X\":3,\"Y\":4,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S8\",\"X\":6,\"Y\":4,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S9\",\"X\":9,\"Y\":4,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S10\",\"X\":12,\"Y\":4,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S11\",\"X\":0,\"Y\":7,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S12\",\"X\":3,\"Y\":7,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S13\",\"X\":6,\"Y\":7,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S14\",\"X\":9,\"Y\":7,\"Ancho\":3,\"Alto\":3},{\"Id\":\"S15\",\"X\":12,\"Y\":7,\"Ancho\":3,\"Alto\":3}],\"Habitaciones\":[{\"Id\":\"H1\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S1\",\"Forma\":\"d9f5d4b57e\",\"Celdas\":[\"0,0\",\"1,0\",\"0,1\",\"1,1\",\"2,1\",\"0,2\",\"1,2\"],\"Portales\":[\"Nivel1_Subida\"],\"Tabiques\":[]},{\"Id\":\"H2\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S1\",\"Forma\":\"3f75c77287\",\"Celdas\":[\"2,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H3\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S2\",\"Forma\":\"7ea15efafe\",\"Celdas\":[\"3,0\",\"4,0\",\"3,1\",\"4,1\",\"3,2\",\"4,2\",\"4,3\",\"3,9\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H4\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S2\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"5,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H5\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S3\",\"Forma\":\"5d61d8dc23\",\"Celdas\":[\"6,0\",\"6,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H6\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S3\",\"Forma\":\"9ec9235156\",\"Celdas\":[\"7,0\",\"7,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H7\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S3\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"8,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H8\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S14\",\"Forma\":\"a5434ce402\",\"Celdas\":[\"9,0\",\"8,8\",\"9,8\",\"10,8\",\"8,9\",\"9,9\",\"10,9\"],\"Portales\":[],\"Tabiques\":[\"8,8,D,3,5\"]},{\"Id\":\"H9\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S4\",\"Forma\":\"d2ffc02d9f\",\"Celdas\":[\"10,0\",\"9,1\",\"10,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H10\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S14\",\"Forma\":\"150e1878bd\",\"Celdas\":[\"11,0\",\"11,9\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H11\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"12,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H12\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"5b4aca402b\",\"Celdas\":[\"13,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H13\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"14,0\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H14\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S2\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"5,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H15\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S3\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"8,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H16\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S4\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"11,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H17\",\"Tipo\":\"Interior\",\"Nombre\":\"Armeria\",\"Sector\":\"S5\",\"Forma\":\"2ee1037be6\",\"Celdas\":[\"12,1\",\"13,1\",\"12,2\",\"13,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H18\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"14,1\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H19\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S1\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"2,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H20\",\"Tipo\":\"Interior\",\"Nombre\":\"Boveda\",\"Sector\":\"S2\",\"Forma\":\"c0cd7b3d9f\",\"Celdas\":[\"5,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H21\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S3\",\"Forma\":\"b9092a2de1\",\"Celdas\":[\"6,2\",\"7,2\",\"8,2\",\"6,3\",\"7,3\",\"8,3\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H22\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S4\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"9,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H23\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S4\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"10,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H24\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S4\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"11,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H25\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"14,2\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H26\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S1\",\"Forma\":\"a60039d932\",\"Celdas\":[\"0,3\",\"1,3\",\"2,3\",\"3,3\",\"1,4\",\"2,4\",\"3,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H27\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"24e9daed26\",\"Celdas\":[\"5,3\",\"5,4\",\"6,4\",\"6,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H28\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S4\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"9,3\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H29\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"f53332ee3f\",\"Celdas\":[\"10,3\",\"11,3\",\"12,3\",\"10,4\",\"11,4\",\"10,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H30\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S5\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"13,3\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H31\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S10\",\"Forma\":\"9ec9235156\",\"Celdas\":[\"14,3\",\"14,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H32\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S6\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"0,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H33\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S7\",\"Forma\":\"9ec9235156\",\"Celdas\":[\"4,4\",\"4,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H34\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"511325da26\",\"Celdas\":[\"7,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H35\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"8,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H36\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"9,4\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H37\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S10\",\"Forma\":\"52dac6cc43\",\"Celdas\":[\"12,4\",\"13,4\",\"12,5\",\"13,5\",\"12,6\",\"13,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H38\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S6\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"0,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H39\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S6\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"1,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H40\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S6\",\"Forma\":\"d8c550a77f\",\"Celdas\":[\"2,5\",\"3,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H41\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S7\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"5,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H42\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"7,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H43\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"ee532a33cc\",\"Celdas\":[\"8,5\",\"7,6\",\"8,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H44\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"9,5\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H45\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"9ec9235156\",\"Celdas\":[\"11,5\",\"11,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H46\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S10\",\"Forma\":\"84ea84e589\",\"Celdas\":[\"14,5\",\"0,6\",\"14,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H47\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S6\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"1,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H48\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S6\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"2,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H49\",\"Tipo\":\"Interior\",\"Nombre\":\"Taller\",\"Sector\":\"S7\",\"Forma\":\"84ea84e589\",\"Celdas\":[\"3,6\",\"4,6\",\"5,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H50\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S8\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"6,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H51\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"9,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H52\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S9\",\"Forma\":\"3f75c77287\",\"Celdas\":[\"10,6\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H53\",\"Tipo\":\"Interior\",\"Nombre\":\"Deposito\",\"Sector\":\"S11\",\"Forma\":\"c0cd7b3d9f\",\"Celdas\":[\"0,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H54\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S11\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"1,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H55\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S12\",\"Forma\":\"5e5b3b888c\",\"Celdas\":[\"2,7\",\"3,7\",\"4,7\",\"5,7\",\"6,7\",\"2,8\",\"3,8\",\"4,8\",\"5,8\",\"6,8\"],\"Portales\":[],\"Tabiques\":[\"3,7,D,3,5\"]},{\"Id\":\"H56\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S13\",\"Forma\":\"5b4aca402b\",\"Celdas\":[\"7,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H57\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S13\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"8,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H58\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S14\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"9,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H59\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S14\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"10,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H60\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S14\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"11,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H61\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S15\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"12,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H62\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S15\",\"Forma\":\"5de911d59b\",\"Celdas\":[\"13,7\",\"13,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H63\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S15\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"14,7\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H64\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S11\",\"Forma\":\"5b4aca402b\",\"Celdas\":[\"0,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H65\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S11\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"1,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H66\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S13\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"7,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H67\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S14\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"11,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H68\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S15\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"12,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H69\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S15\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"14,8\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H70\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S11\",\"Forma\":\"fec8fee304\",\"Celdas\":[\"0,9\",\"1,9\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H71\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S11\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"2,9\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H72\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S12\",\"Forma\":\"fec8fee304\",\"Celdas\":[\"4,9\",\"5,9\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H73\",\"Tipo\":\"Abierta\",\"Nombre\":\"\",\"Sector\":\"S13\",\"Forma\":\"9ec9235156\",\"Celdas\":[\"6,9\",\"7,9\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H74\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S15\",\"Forma\":\"d584a5e32d\",\"Celdas\":[\"12,9\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H75\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S15\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"13,9\"],\"Portales\":[],\"Tabiques\":[]},{\"Id\":\"H76\",\"Tipo\":\"Sala\",\"Nombre\":\"\",\"Sector\":\"S15\",\"Forma\":\"3aed9ed4b0\",\"Celdas\":[\"14,9\"],\"Portales\":[],\"Tabiques\":[]}],\"Conexiones\":[{\"Id\":\"C1\",\"A\":\"H2\",\"B\":\"H3\",\"Celda\":\"2,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C2\",\"A\":\"H2\",\"B\":\"H1\",\"Celda\":\"2,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C3\",\"A\":\"H3\",\"B\":\"H4\",\"Celda\":\"4,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C4\",\"A\":\"H4\",\"B\":\"H5\",\"Celda\":\"5,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta31\",\"Llave\":\"\"},{\"Id\":\"C5\",\"A\":\"H5\",\"B\":\"H6\",\"Celda\":\"6,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C6\",\"A\":\"H6\",\"B\":\"H7\",\"Celda\":\"7,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C7\",\"A\":\"H7\",\"B\":\"H15\",\"Celda\":\"8,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C8\",\"A\":\"H8\",\"B\":\"H9\",\"Celda\":\"9,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta6\",\"Llave\":\"\"},{\"Id\":\"C9\",\"A\":\"H9\",\"B\":\"H10\",\"Celda\":\"10,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta15\",\"Llave\":\"\"},{\"Id\":\"C10\",\"A\":\"H11\",\"B\":\"H12\",\"Celda\":\"12,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C11\",\"A\":\"H12\",\"B\":\"H17\",\"Celda\":\"13,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta21\",\"Llave\":\"\"},{\"Id\":\"C12\",\"A\":\"H13\",\"B\":\"H1\",\"Celda\":\"14,0\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta53\",\"Llave\":\"\"},{\"Id\":\"C13\",\"A\":\"H13\",\"B\":\"H18\",\"Celda\":\"14,0\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C14\",\"A\":\"H1\",\"B\":\"H3\",\"Celda\":\"2,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C15\",\"A\":\"H1\",\"B\":\"H19\",\"Celda\":\"2,1\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C16\",\"A\":\"H3\",\"B\":\"H14\",\"Celda\":\"4,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta47\",\"Llave\":\"\"},{\"Id\":\"C17\",\"A\":\"H14\",\"B\":\"H5\",\"Celda\":\"5,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C18\",\"A\":\"H5\",\"B\":\"H6\",\"Celda\":\"6,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta22\",\"Llave\":\"\"},{\"Id\":\"C19\",\"A\":\"H5\",\"B\":\"H21\",\"Celda\":\"6,1\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C20\",\"A\":\"H6\",\"B\":\"H15\",\"Celda\":\"7,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C21\",\"A\":\"H15\",\"B\":\"H9\",\"Celda\":\"8,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C22\",\"A\":\"H15\",\"B\":\"H21\",\"Celda\":\"8,1\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta49\",\"Llave\":\"\"},{\"Id\":\"C23\",\"A\":\"H9\",\"B\":\"H16\",\"Celda\":\"10,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C24\",\"A\":\"H9\",\"B\":\"H23\",\"Celda\":\"10,1\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C25\",\"A\":\"H16\",\"B\":\"H17\",\"Celda\":\"11,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta23\",\"Llave\":\"\"},{\"Id\":\"C26\",\"A\":\"H18\",\"B\":\"H1\",\"Celda\":\"14,1\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta64\",\"Llave\":\"\"},{\"Id\":\"C27\",\"A\":\"H1\",\"B\":\"H26\",\"Celda\":\"0,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C28\",\"A\":\"H1\",\"B\":\"H19\",\"Celda\":\"1,2\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta42\",\"Llave\":\"\"},{\"Id\":\"C29\",\"A\":\"H19\",\"B\":\"H3\",\"Celda\":\"2,2\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta54\",\"Llave\":\"\"},{\"Id\":\"C30\",\"A\":\"H19\",\"B\":\"H26\",\"Celda\":\"2,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C31\",\"A\":\"H3\",\"B\":\"H26\",\"Celda\":\"3,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C32\",\"A\":\"H20\",\"B\":\"H27\",\"Celda\":\"5,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta27\",\"Llave\":\"TarjetaRoja\"},{\"Id\":\"C33\",\"A\":\"H22\",\"B\":\"H28\",\"Celda\":\"9,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta34\",\"Llave\":\"\"},{\"Id\":\"C34\",\"A\":\"H23\",\"B\":\"H29\",\"Celda\":\"10,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C35\",\"A\":\"H24\",\"B\":\"H17\",\"Celda\":\"11,2\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta11\",\"Llave\":\"\"},{\"Id\":\"C36\",\"A\":\"H24\",\"B\":\"H29\",\"Celda\":\"11,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C37\",\"A\":\"H17\",\"B\":\"H29\",\"Celda\":\"12,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta24\",\"Llave\":\"\"},{\"Id\":\"C38\",\"A\":\"H17\",\"B\":\"H30\",\"Celda\":\"13,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta51\",\"Llave\":\"\"},{\"Id\":\"C39\",\"A\":\"H25\",\"B\":\"H1\",\"Celda\":\"14,2\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C40\",\"A\":\"H25\",\"B\":\"H31\",\"Celda\":\"14,2\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta14\",\"Llave\":\"\"},{\"Id\":\"C41\",\"A\":\"H26\",\"B\":\"H3\",\"Celda\":\"3,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta18\",\"Llave\":\"\"},{\"Id\":\"C42\",\"A\":\"H3\",\"B\":\"H33\",\"Celda\":\"4,3\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta59\",\"Llave\":\"\"},{\"Id\":\"C43\",\"A\":\"H27\",\"B\":\"H21\",\"Celda\":\"5,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C44\",\"A\":\"H21\",\"B\":\"H27\",\"Celda\":\"6,3\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C45\",\"A\":\"H21\",\"B\":\"H28\",\"Celda\":\"8,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta40\",\"Llave\":\"\"},{\"Id\":\"C46\",\"A\":\"H28\",\"B\":\"H29\",\"Celda\":\"9,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta60\",\"Llave\":\"\"},{\"Id\":\"C47\",\"A\":\"H29\",\"B\":\"H30\",\"Celda\":\"12,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta66\",\"Llave\":\"\"},{\"Id\":\"C48\",\"A\":\"H29\",\"B\":\"H37\",\"Celda\":\"12,3\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C49\",\"A\":\"H30\",\"B\":\"H31\",\"Celda\":\"13,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta5\",\"Llave\":\"\"},{\"Id\":\"C50\",\"A\":\"H30\",\"B\":\"H37\",\"Celda\":\"13,3\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta28\",\"Llave\":\"\"},{\"Id\":\"C51\",\"A\":\"H31\",\"B\":\"H26\",\"Celda\":\"14,3\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta20\",\"Llave\":\"\"},{\"Id\":\"C52\",\"A\":\"H32\",\"B\":\"H26\",\"Celda\":\"0,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C53\",\"A\":\"H32\",\"B\":\"H38\",\"Celda\":\"0,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C54\",\"A\":\"H26\",\"B\":\"H39\",\"Celda\":\"1,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta52\",\"Llave\":\"\"},{\"Id\":\"C55\",\"A\":\"H26\",\"B\":\"H40\",\"Celda\":\"2,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C56\",\"A\":\"H26\",\"B\":\"H33\",\"Celda\":\"3,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C57\",\"A\":\"H27\",\"B\":\"H41\",\"Celda\":\"5,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C58\",\"A\":\"H27\",\"B\":\"H34\",\"Celda\":\"6,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C59\",\"A\":\"H34\",\"B\":\"H35\",\"Celda\":\"7,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C60\",\"A\":\"H34\",\"B\":\"H42\",\"Celda\":\"7,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta39\",\"Llave\":\"\"},{\"Id\":\"C61\",\"A\":\"H35\",\"B\":\"H36\",\"Celda\":\"8,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C62\",\"A\":\"H36\",\"B\":\"H44\",\"Celda\":\"9,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta33\",\"Llave\":\"\"},{\"Id\":\"C63\",\"A\":\"H37\",\"B\":\"H31\",\"Celda\":\"13,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta38\",\"Llave\":\"\"},{\"Id\":\"C64\",\"A\":\"H31\",\"B\":\"H32\",\"Celda\":\"14,4\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta25\",\"Llave\":\"\"},{\"Id\":\"C65\",\"A\":\"H31\",\"B\":\"H46\",\"Celda\":\"14,4\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta43\",\"Llave\":\"\"},{\"Id\":\"C66\",\"A\":\"H38\",\"B\":\"H46\",\"Celda\":\"0,5\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta55\",\"Llave\":\"\"},{\"Id\":\"C67\",\"A\":\"H39\",\"B\":\"H40\",\"Celda\":\"1,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C68\",\"A\":\"H39\",\"B\":\"H47\",\"Celda\":\"1,5\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C69\",\"A\":\"H40\",\"B\":\"H48\",\"Celda\":\"2,5\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C70\",\"A\":\"H40\",\"B\":\"H33\",\"Celda\":\"3,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta10\",\"Llave\":\"\"},{\"Id\":\"C71\",\"A\":\"H33\",\"B\":\"H41\",\"Celda\":\"4,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta16\",\"Llave\":\"\"},{\"Id\":\"C72\",\"A\":\"H33\",\"B\":\"H49\",\"Celda\":\"4,5\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta12\",\"Llave\":\"\"},{\"Id\":\"C73\",\"A\":\"H41\",\"B\":\"H27\",\"Celda\":\"5,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C74\",\"A\":\"H27\",\"B\":\"H42\",\"Celda\":\"6,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C75\",\"A\":\"H42\",\"B\":\"H43\",\"Celda\":\"7,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C76\",\"A\":\"H44\",\"B\":\"H29\",\"Celda\":\"9,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C77\",\"A\":\"H29\",\"B\":\"H45\",\"Celda\":\"10,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta29\",\"Llave\":\"\"},{\"Id\":\"C78\",\"A\":\"H45\",\"B\":\"H37\",\"Celda\":\"11,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta58\",\"Llave\":\"\"},{\"Id\":\"C79\",\"A\":\"H37\",\"B\":\"H46\",\"Celda\":\"13,5\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C80\",\"A\":\"H46\",\"B\":\"H47\",\"Celda\":\"0,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C81\",\"A\":\"H47\",\"B\":\"H48\",\"Celda\":\"1,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta56\",\"Llave\":\"\"},{\"Id\":\"C82\",\"A\":\"H47\",\"B\":\"H54\",\"Celda\":\"1,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C83\",\"A\":\"H48\",\"B\":\"H55\",\"Celda\":\"2,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C84\",\"A\":\"H49\",\"B\":\"H55\",\"Celda\":\"4,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta61\",\"Llave\":\"\"},{\"Id\":\"C85\",\"A\":\"H49\",\"B\":\"H50\",\"Celda\":\"5,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta9\",\"Llave\":\"\"},{\"Id\":\"C86\",\"A\":\"H50\",\"B\":\"H43\",\"Celda\":\"6,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta44\",\"Llave\":\"\"},{\"Id\":\"C87\",\"A\":\"H43\",\"B\":\"H56\",\"Celda\":\"7,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C88\",\"A\":\"H43\",\"B\":\"H57\",\"Celda\":\"8,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta4\",\"Llave\":\"\"},{\"Id\":\"C89\",\"A\":\"H51\",\"B\":\"H52\",\"Celda\":\"9,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta63\",\"Llave\":\"\"},{\"Id\":\"C90\",\"A\":\"H51\",\"B\":\"H58\",\"Celda\":\"9,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C91\",\"A\":\"H52\",\"B\":\"H45\",\"Celda\":\"10,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta13\",\"Llave\":\"\"},{\"Id\":\"C92\",\"A\":\"H45\",\"B\":\"H37\",\"Celda\":\"11,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C93\",\"A\":\"H37\",\"B\":\"H61\",\"Celda\":\"12,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C94\",\"A\":\"H37\",\"B\":\"H46\",\"Celda\":\"13,6\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C95\",\"A\":\"H37\",\"B\":\"H62\",\"Celda\":\"13,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C96\",\"A\":\"H46\",\"B\":\"H63\",\"Celda\":\"14,6\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C97\",\"A\":\"H53\",\"B\":\"H64\",\"Celda\":\"0,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta46\",\"Llave\":\"LlaveDeposito\"},{\"Id\":\"C98\",\"A\":\"H54\",\"B\":\"H55\",\"Celda\":\"1,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C99\",\"A\":\"H55\",\"B\":\"H56\",\"Celda\":\"6,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta2\",\"Llave\":\"\"},{\"Id\":\"C100\",\"A\":\"H56\",\"B\":\"H57\",\"Celda\":\"7,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta36\",\"Llave\":\"\"},{\"Id\":\"C101\",\"A\":\"H57\",\"B\":\"H58\",\"Celda\":\"8,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C102\",\"A\":\"H58\",\"B\":\"H59\",\"Celda\":\"9,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta50\",\"Llave\":\"\"},{\"Id\":\"C103\",\"A\":\"H58\",\"B\":\"H8\",\"Celda\":\"9,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C104\",\"A\":\"H59\",\"B\":\"H60\",\"Celda\":\"10,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C105\",\"A\":\"H59\",\"B\":\"H8\",\"Celda\":\"10,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta45\",\"Llave\":\"\"},{\"Id\":\"C106\",\"A\":\"H60\",\"B\":\"H61\",\"Celda\":\"11,7\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C107\",\"A\":\"H60\",\"B\":\"H67\",\"Celda\":\"11,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta3\",\"Llave\":\"\"},{\"Id\":\"C108\",\"A\":\"H61\",\"B\":\"H68\",\"Celda\":\"12,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C109\",\"A\":\"H63\",\"B\":\"H69\",\"Celda\":\"14,7\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C110\",\"A\":\"H64\",\"B\":\"H70\",\"Celda\":\"0,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta17\",\"Llave\":\"\"},{\"Id\":\"C111\",\"A\":\"H65\",\"B\":\"H55\",\"Celda\":\"1,8\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C112\",\"A\":\"H65\",\"B\":\"H70\",\"Celda\":\"1,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta37\",\"Llave\":\"\"},{\"Id\":\"C113\",\"A\":\"H55\",\"B\":\"H71\",\"Celda\":\"2,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta7\",\"Llave\":\"\"},{\"Id\":\"C114\",\"A\":\"H55\",\"B\":\"H3\",\"Celda\":\"3,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta57\",\"Llave\":\"\"},{\"Id\":\"C115\",\"A\":\"H55\",\"B\":\"H72\",\"Celda\":\"4,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C116\",\"A\":\"H55\",\"B\":\"H72\",\"Celda\":\"5,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta8\",\"Llave\":\"\"},{\"Id\":\"C117\",\"A\":\"H55\",\"B\":\"H73\",\"Celda\":\"6,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta65\",\"Llave\":\"\"},{\"Id\":\"C118\",\"A\":\"H66\",\"B\":\"H8\",\"Celda\":\"7,8\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta26\",\"Llave\":\"\"},{\"Id\":\"C119\",\"A\":\"H66\",\"B\":\"H73\",\"Celda\":\"7,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C120\",\"A\":\"H8\",\"B\":\"H67\",\"Celda\":\"10,8\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta41\",\"Llave\":\"\"},{\"Id\":\"C121\",\"A\":\"H67\",\"B\":\"H68\",\"Celda\":\"11,8\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta1\",\"Llave\":\"\"},{\"Id\":\"C122\",\"A\":\"H68\",\"B\":\"H62\",\"Celda\":\"12,8\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C123\",\"A\":\"H62\",\"B\":\"H69\",\"Celda\":\"13,8\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta62\",\"Llave\":\"\"},{\"Id\":\"C124\",\"A\":\"H62\",\"B\":\"H75\",\"Celda\":\"13,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C125\",\"A\":\"H69\",\"B\":\"H76\",\"Celda\":\"14,8\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta48\",\"Llave\":\"\"},{\"Id\":\"C126\",\"A\":\"H70\",\"B\":\"H71\",\"Celda\":\"1,9\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C127\",\"A\":\"H70\",\"B\":\"H1\",\"Celda\":\"1,9\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta19\",\"Llave\":\"\"},{\"Id\":\"C128\",\"A\":\"H71\",\"B\":\"H2\",\"Celda\":\"2,9\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C129\",\"A\":\"H3\",\"B\":\"H72\",\"Celda\":\"3,9\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C130\",\"A\":\"H72\",\"B\":\"H3\",\"Celda\":\"4,9\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta35\",\"Llave\":\"\"},{\"Id\":\"C131\",\"A\":\"H72\",\"B\":\"H73\",\"Celda\":\"5,9\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C132\",\"A\":\"H73\",\"B\":\"H5\",\"Celda\":\"6,9\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C133\",\"A\":\"H73\",\"B\":\"H8\",\"Celda\":\"7,9\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C134\",\"A\":\"H73\",\"B\":\"H6\",\"Celda\":\"7,9\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta30\",\"Llave\":\"\"},{\"Id\":\"C135\",\"A\":\"H8\",\"B\":\"H7\",\"Celda\":\"8,9\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C136\",\"A\":\"H10\",\"B\":\"H74\",\"Celda\":\"11,9\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C137\",\"A\":\"H74\",\"B\":\"H75\",\"Celda\":\"12,9\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Puerta\",\"Puerta\":\"Nivel1_Puerta32\",\"Llave\":\"\"},{\"Id\":\"C138\",\"A\":\"H75\",\"B\":\"H12\",\"Celda\":\"13,9\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C139\",\"A\":\"H76\",\"B\":\"H70\",\"Celda\":\"14,9\",\"Lado\":\"D\",\"Desde\":3,\"Hasta\":4,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"},{\"Id\":\"C140\",\"A\":\"H76\",\"B\":\"H13\",\"Celda\":\"14,9\",\"Lado\":\"B\",\"Desde\":3,\"Hasta\":5,\"Tipo\":\"Paso\",\"Puerta\":\"\",\"Llave\":\"\"}],\"Siguiente\":{\"H\":77,\"C\":141}}",
+                  "persistentUuid": "6a899caf-8362-42fd-bc08-854114f7abbe"
+                }
+              ],
+              "persistentUuid": "a1e4e5c6-5806-4ca5-a42e-811c73f22384"
+            }
+          ],
+          "persistentUuid": "dc39e44f-b2f0-4c13-a4df-c84c7632c45b"
         }
       ]
     },
@@ -126028,6 +126662,12 @@
               "value": "F"
             },
             {
+              "name": "EtiquetaMapa",
+              "type": "string",
+              "value": "M",
+              "persistentUuid": "ede48945-95f0-4b1d-8745-f39672e660ff"
+            },
+            {
               "name": "EtiquetaRapido",
               "persistentUuid": "d42e82ad-e7d1-4833-a411-731a916836ad",
               "type": "string",
@@ -126050,6 +126690,12 @@
               "persistentUuid": "e0573d09-c604-4c22-b352-4a84dde05257",
               "type": "string",
               "value": "a"
+            },
+            {
+              "name": "Mapa",
+              "type": "string",
+              "value": "m",
+              "persistentUuid": "bf6c18c7-625e-4710-aa87-283fa6176aaf"
             },
             {
               "name": "Rapido",
@@ -126596,6 +127242,20 @@
           "folded": true,
           "children": [],
           "persistentUuid": "e48892b3-fe7a-485f-ade3-62105baf4fce"
+        },
+        {
+          "name": "Cartografia",
+          "type": "structure",
+          "folded": true,
+          "children": [],
+          "persistentUuid": "e71b5558-a5da-4ef1-ad7a-b1a907683e66"
+        },
+        {
+          "name": "Marcadores",
+          "type": "structure",
+          "folded": true,
+          "children": [],
+          "persistentUuid": "71ba9680-84bf-4c73-a483-facfeda01830"
         }
       ]
     },
@@ -126718,6 +127378,12 @@
           "persistentUuid": "84c8ef42-b585-4000-9421-6d89aaa4a757",
           "type": "number",
           "value": 0
+        },
+        {
+          "name": "Mapa",
+          "type": "number",
+          "value": 0,
+          "persistentUuid": "81929dee-4b32-439d-9982-e00582bdc9eb"
         },
         {
           "name": "MenuAceptar",
@@ -127021,6 +127687,31 @@
                                   "value": "Reanudar"
                                 }
                               ]
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Accion",
+                                  "type": "string",
+                                  "value": "Mapa",
+                                  "persistentUuid": "d3b7ce28-13d5-4905-a480-b3df36e8c8ee"
+                                },
+                                {
+                                  "name": "Escena",
+                                  "type": "string",
+                                  "value": "Mapa_",
+                                  "persistentUuid": "499a27f4-dd42-44f4-a2c4-37d8ff6759f8"
+                                },
+                                {
+                                  "name": "Texto",
+                                  "type": "string",
+                                  "value": "Mapa",
+                                  "persistentUuid": "a8008831-b99f-4771-89a1-eee50ee086df"
+                                }
+                              ],
+                              "persistentUuid": "42b6818f-299b-4769-8902-e38ba7273eb5"
                             },
                             {
                               "folded": true,
@@ -145237,6 +145928,9 @@
                         "    { const m = {}, pm = c.Progreso && c.Progreso.Mejoras; if (pm && typeof pm === \"object\") Object.keys(pm).forEach(function (k) { if (pm[k] === 1) m[RENOMBRADOS[k] || k] = 1; }); perfil.getChild(\"Progreso\").getChild(\"Mejoras\").fromJSObject(m); }",
                         "    // Planos aprendidos (fase 150): solo los que siguen en los datos. Partidas viejas: ninguno.",
                         "    { const o = {}, pl = c.Planos; if (pl && typeof pl === \"object\") Object.keys(pl).forEach(function (k) { if (pl[k] === 1 && (L.def(k) || {}).Tipo === \"plano\") o[k] = 1; }); perfil.getChild(\"Planos\").fromJSObject(o); }",
+                        "    // Lo explorado de cada nivel (fase 175): solo niveles que siguen en los datos; lo que haya dentro lo filtra lsCarto. Partidas viejas: nada.",
+                        "    { const o = {}, ca = c.Cartografia; if (ca && typeof ca === \"object\") Object.keys(ca).forEach(function (k) { if (typeof ca[k] === \"string\" && g.get(\"DatosGame\").getChild(\"Mapas\").hasChild(k)) o[k] = ca[k]; }); perfil.getChild(\"Cartografia\").fromJSObject(o); }",
+                        "    { const o = {}, ma = c.Marcadores, max = game.lsDatos.leer(\"Config.Mapa\").Marcas; if (ma && typeof ma === \"object\") Object.keys(ma).forEach(function (k) { if (Array.isArray(ma[k]) && g.get(\"DatosGame\").getChild(\"Mapas\").hasChild(k)) o[k] = ma[k].filter(function (q) { return q && q.X >= 0 && q.Y >= 0; }).slice(0, max).map(function (q) { return { X: num(q.X, 0), Y: num(q.Y, 0) }; }); }); perfil.getChild(\"Marcadores\").fromJSObject(o); }",
                         "    // Modulos del Santuario (S4): solo ids que siguen en los datos, nivel entero dentro del maximo. Partidas viejas: sin modulos.",
                         "    { const sm = c.Santuario && c.Santuario.Modulos, o = {}, LM = game.lsModulos; if (LM && sm && typeof sm === \"object\") Object.keys(sm).forEach(function (k) { const n = Math.floor(Number(sm[k] && sm[k].Nivel) || 0); if (LM.max(k) > 0 && n > 0) o[k] = { Nivel: Math.min(n, LM.max(k)) }; }); perfil.getChild(\"Santuario\").getChild(\"Modulos\").fromJSObject(o); }",
                         "    // Misiones (B6): activas con su progreso (solo misiones que siguen en los datos) y hechas. Partidas viejas: sin misiones.",
@@ -145978,7 +146672,7 @@
                 "//   API: paso(scene, contexto, activo) cada fotograma; partida(n) -> {n, existe, info}; crear/borrar/entrar(scene, n).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsMenu && game.lsMenu.version === 3) return;",
+                "  if (game.lsMenu && game.lsMenu.version === 4) return;",
                 "  const g = game.getVariables(), M = g.get(\"Menus\"), CFG = M.getChild(\"Config\").toJSObject(), DATA = M.getChild(\"Data\").toJSObject(), E = CFG.Estilo;",
                 "  const TX = function (rama, k) { const v = g.get(\"DatosGame\").getChild(\"Textos\").getChild(rama); return k && v.hasChild(k) ? v.getChild(k).getAsString() : \"\"; };",
                 "  const I = function (k) { return g.get(\"Input\").getChild(k).getAsNumber(); };",
@@ -146017,6 +146711,7 @@
                 "  // ---------- Acciones y condiciones de los botones ----------",
                 "  const ACCIONES = {",
                 "    Reanudar: function (scene) { scene.getVariables().get(\"EstadosGame\").getChild(\"Flujo\").getChild(\"Solicitud\").setString(\"Continuar\"); },",
+                "    Mapa: function (scene) { const MP = game.lsMapaPanel; ACCIONES.Reanudar(scene); if (MP) MP.pedir(scene); },",
                 "    Continuar: function (scene) { entrar(scene, ultima()); },",
                 "    Viajar: function (scene, b) { viajar(scene, b.Destino === \"@Base\" ? base() : b.Destino); } // \"Salir\" cierra el juego",
                 "  };",
@@ -146145,7 +146840,7 @@
                 "    if (cambia) for (let i = n; i < S.txt.length; i++) S.txt[i].hide(true);",
                 "  };",
                 "  game.lsMenu = {",
-                "    version: 3, partida: partida, ultima: ultima, entrar: entrar, borrar: borrar,",
+                "    version: 4, partida: partida, ultima: ultima, entrar: entrar, borrar: borrar,",
                 "    paso: function (scene, ctx, activo) {",
                 "      const S = scene.lsMenuUI || (scene.lsMenuUI = { txt: [], v: 0, firma: \"\" }), ahora = performance.now(), dt = Math.min(0.1, (ahora - (S.t || ahora)) / 1000); S.t = ahora; // reloj real: en pausa el tiempo del juego esta parado",
                 "      if (!activo) {",
@@ -149687,6 +150382,16 @@
                     "value": "SetNumberVariable"
                   },
                   "parameters": [
+                    "Input.Mapa",
+                    "=",
+                    "0"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
                     "Input.Disparo",
                     "=",
                     "0"
@@ -150127,6 +150832,32 @@
                   },
                   "parameters": [
                     "",
+                    "GlobalVariableString(ConfigGame.Input.Mapa)"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Input.Mapa",
+                    "=",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "KeyFromTextJustPressed"
+                  },
+                  "parameters": [
+                    "",
                     "GlobalVariableString(ConfigGame.Input.Curar)"
                   ]
                 }
@@ -150351,7 +151082,7 @@
                 "// Pierde s sin verlo (mientras tanto apunta al mas cercano), Aguanta (px que otro tiene que estar mas cerca para que el apuntado solo cambie), Color }.",
                 "// Tactil (ConfigGame.Input.Tactil = 1, interruptor en Opciones): joystick que aparece donde tocas en la parte izquierda (Joystick.X/Y: solo la marca en reposo); llevando el dedo a mas de Joystick.Correr px, corre",
                 "// y botones de DatosGame.Config.Tactil.Botones { X, Y, R (px en pantalla 1280x720), Texto, Accion (= Input.<Accion>),",
-                "// Mantener (1 = mientras pulsas, 0 = solo al tocar), EnPausa (1 = solo con el inventario abierto), Expedicion (1 = solo en una expedicion), AccionMantener (opcional, Input.<x> mientras pulsas),",
+                "// Mantener (1 = mientras pulsas, 0 = solo al tocar), EnPausa (1 = solo con el inventario o el mapa abiertos), Expedicion (1 = solo en una expedicion), AccionMantener (opcional, Input.<x> mientras pulsas),",
                 "// Alterna (1 = se queda puesto hasta volver a tocarlo), Arrastra (1 = al deslizar el dedo mas de Config.Tactil.Arrastre px apunta a mano hacia alli, con precision; el dedo puede salirse del boton) }. Escribe en Input.* igual que el teclado: el resto del juego no lo distingue.",
                 "// Las casillas de uso rapido del HUD tambien se tocan: eligen ranura.",
                 "// Input.Tocar = 1 el fotograma en que se pulsa el boton de apuntar (clic derecho) o empieza un toque (fuera del joystick y los botones); Input.TocarX/Y = ese punto en la escena. Es «usa lo que señalo» (Sis_Contenedores, fase 147).",
@@ -150372,7 +151103,7 @@
                 "  const activo = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"Tactil\").getAsNumber() === 1;",
                 "  const est = runtimeScene.getVariables().get(\"EstadosGame\");",
                 "  const jugando = est.getChild(\"Pausa\").getAsNumber() === 0 && est.getChild(\"Muerte\").getAsNumber() === 0;",
-                "  const inv = !!(runtimeScene.lsInvUI && runtimeScene.lsInvUI.abierto); ",
+                "  const inv = !!(runtimeScene.lsInvUI && runtimeScene.lsInvUI.abierto) || !!(runtimeScene.lsMapaUI && runtimeScene.lsMapaUI.abierto); // un panel abierto: sin joystick ni disparo",
                 "  const ocultar = function () {",
                 "    if (T.dib) { T.dib.deleteFromScene(); T.dib = null; }",
                 "    Object.keys(T.textos).forEach(function (k) { T.textos[k].deleteFromScene(); });",
@@ -151564,7 +152295,7 @@
                 "// Inventario, parte Almacen (contrato: bloque Nucleo): pestañas del almacen y botones Ordenar, Guardar todo y Tomar todo (fase 89).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
-                "  if (PT.Almacen && PT.Almacen.version === 2) return;",
+                "  if (PT.Almacen && PT.Almacen.version === 3) return;",
                 "  // Lo que hace cada boton (la clave es su texto en Textos.Inventario). b = { k, p: su panel, x, y, w, h }",
                 "  const ACCION = {",
                 "    Ordenar: function (K, b, pAl) { // mochila; en el almacen, todas las secciones a la vez",
@@ -151577,6 +152308,7 @@
                 "      b.p.v.fromJSObject(quedan);",
                 "      if (quedan.length) L.aviso(K.scene, K.tx(\"NoCabeAlmacen\"), 2);",
                 "    },",
+                "    Mapa: function (K) { K.U.cerrar = true; game.lsMapaPanel.pedir(K.scene); },",
                 "    TomarTodo: function (K, b) { // cajas y cuerpos: como el doble clic, objeto a objeto; lo que no se ve (sin descubrir) se queda",
                 "      const visibles = function () { return b.p.v.toJSObject().filter(function (e) { return !K.L.oculto(e); }); };",
                 "      const puestos = function () { return K.paneles.filter(function (q) { return q.cuerpo && q.v.toJSObject().ItemId; }); };",
@@ -151586,7 +152318,7 @@
                 "    }",
                 "  };",
                 "  PT.Almacen = {",
-                "    version: 2,",
+                "    version: 3,",
                 "    clic: function (K) { // el clic actua antes de dibujar",
                 "      const U = K.U, L = K.L, C = K.C, m = K.mochilaP, o = K.otroP;",
                 "      const p = K.paneles.find(function (q) { return q.tipo === \"Alijo\" && !q.tienda && !q.slot; });",
@@ -151599,6 +152331,7 @@
                 "        else if (t && !t.ok) L.aviso(K.scene, K.tx(\"Bloqueada\").replace(\"{mod}\", game.lsModulos ? game.lsModulos.nombreReq(L.almacenCfg().Desbloqueo[t.cat]) : t.cat), 2);",
                 "      }",
                 "      U.botInv = [{ k: \"Ordenar\", p: m, x: m.x + m.w * C + 10, y: m.y, w: 78, h: 22 }];",
+                "      if (K.scene.lsCartoE && !U.saqueo) U.botInv.push({ k: \"Mapa\", p: m, x: K.xPartes + 3 * (2 * C + 14) - 92, y: K.oy + 28, w: 78, h: 26 });",
                 "      if (p) U.botInv.push({ k: \"Ordenar\", p: p, x: p.x + p.w * C - 78, y: p.y - 52, w: 78, h: 22 });",
                 "      if (p && !U.menu) U.botInv.push({ k: \"GuardarTodo\", p: m, x: p.x + p.w * C - 196, y: p.y - 52, w: 110, h: 22 });",
                 "      if (o && !o.tienda && o.tipo !== \"Alijo\") U.botInv.push({ k: \"TomarTodo\", p: o, x: o.x + o.w * C - 110, y: o.y + o.h * C + 10, w: 110, h: 26 });",
@@ -152377,7 +153110,7 @@
                 "//   usos(o) lo que se hace con F junto a ella (fuente del selector, Sis_Contenedores)",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsExtraccion || game.lsExtraccion.version !== 3) {",
+                "  if (!game.lsExtraccion || game.lsExtraccion.version !== 4) {",
                 "    const G = function () { return game.getVariables(); }, E = function () { return G().get(\"Expedicion\"); };",
                 "    const T = function (k) { const v = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Salidas\"); return v.hasChild(k) ? v.getChild(k).getAsString() : \"\"; };",
                 "    const TR = function (i) { return G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Salidas\").getChild(\"Rumbos\").getChild(\"R\" + i).getAsString(); };",
@@ -152388,7 +153121,7 @@
                 "    const rumbo = function (dx, dy) { return TR(Math.round((Math.atan2(dy, dx) / Math.PI * 180 + 360) / 45) % 8); };",
                 "    const EX = function () { return E().getChild(\"Extraccion\"); }, clave = function (o) { return E().getChild(\"MapaActual\").getAsString() + \"/\" + nombre(o); }, CE = function () { return game.lsDatos.leer(\"Config.Salidas.Enlace\"); };",
                 "    const X = game.lsExtraccion = {",
-                "      version: 3,",
+                "      version: 4,",
                 "      def: function (o) { const t = o.getVariables().get(\"Tipo\").getAsString() || \"Libre\", d = game.lsDatos.leer(\"Extracciones\")[t]; if (!d) console.warn(\"[Salidas] sin DatosGame.Extracciones.\" + t); return d || {}; },",
                 "      estado: function (o) {",
                 "        const d = X.def(o), m = memoria(nombre(o)), t = E().getChild(\"Tiempo\").getAsNumber();",
@@ -152399,6 +153132,7 @@
                 "        const q = m.getChild(\"Llamada\").getAsNumber() + (d.Espera || 0) - t;",
                 "        return q > 0 ? { fase: \"espera\", falta: q } : { fase: \"abierta\", falta: 0 };",
                 "      },",
+                "      vista: function (o) { const m = memoria(nombre(o)); return m.hasChild(\"Vista\") && m.getChild(\"Vista\").getAsNumber() === 1; }, // la has visto en esta expedicion",
                 "      // Lo que cuesta llamarla: [{texto, ok}]",
                 "      coste: function (d) {",
                 "        const c = d.Coste || {}, L = game.lsInv, l = (c.Items || []).map(function (it) { const n = L.llevas(it.ItemId); return { texto: L.nombre(it.ItemId) + \" \" + Math.min(n, it.Cantidad) + \"/\" + it.Cantidad, ok: n >= it.Cantidad }; });",
@@ -152442,7 +153176,7 @@
                 "        return scene.getObjects(\"PuntoExtraccion\").map(function (o) {",
                 "          const n = nombre(o), m = memoria(n), d = X.def(o), t = o.getVariables().get(\"Tipo\").getAsString() || \"Libre\", e = X.estado(o), c = e.fase === \"llamar\" ? X.coste(d).map(function (q) { return q.texto; }).join(\", \") : \"\";",
                 "          const gen = e.fase === \"corriente\" ? scene.getObjects(\"Interruptor\").find(function (i) { return i.getVariables().get(\"Salida\").getAsString() === n; }) : null;",
-                "          const l = [m.getChild(\"Vista\").getAsNumber() === 1 ? donde(o) : T(\"SinEncontrar\")]; if (gen) l.push(m.getChild(\"GenVisto\").getAsNumber() === 1 ? T(\"Generador2\").replace(\"{donde}\", donde(gen)) : T(\"SinEncontrarGen\"));",
+                "          const l = [X.vista(o) ? donde(o) : T(\"SinEncontrar\")]; if (gen) l.push(m.getChild(\"GenVisto\").getAsNumber() === 1 ? T(\"Generador2\").replace(\"{donde}\", donde(gen)) : T(\"SinEncontrarGen\"));",
                 "          return { id: n, titulo: n + \": \" + X.texto(o), lineas: [l.join(\"; \"), c || G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Salidas\").getChild(\"Tipos\").getChild(t).getAsString()], ok: false, color: e.fase === \"abierta\" ? C.ColorAbierta : e.fase === \"espera\" ? C.ColorEspera : null };",
                 "        });",
                 "      },",
@@ -152704,6 +153438,7 @@
                 "    est.getChild(\"Expediciones\").add(1);",
                 "    const fin = cuenta(), ini = E.getChild(\"Inicio\").toJSObject() || {}, Mp = E.getChild(\"Mapas\").toJSObject() || {}, LM = game.lsMisiones;",
                 "    const mis = LM && LM.enCurso() ? LM.enCurso().toJSObject() || {} : {}, conProg = Object.keys(mis).filter(function (id) { return Object.keys(mis[id] || {}).some(function (i) { return mis[id][i] > 0; }); });",
+                "    if (game.lsCarto) game.lsCarto.consolidar(Mp); // lo explorado se conserva siempre, tambien al morir (ADR-104)",
                 "    let jefes = 0, cajas = 0; Object.keys(Mp).forEach(function (m) { jefes += Object.keys(Mp[m].Muertos || {}).filter(function (k) { return k.indexOf(\"Jefe_\") === 0; }).length;",
                 "      cajas += Object.keys(Mp[m].Cajas || {}).filter(function (k) { return Mp[m].Cajas[k].Buscado === 1; }).length; });",
                 "    if (tipo === \"Extraido\") {",
@@ -152790,7 +153525,7 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// Estado de cada mapa durante la expedicion (Sis_Expedicion, despues de expedicion.js). Libreria game.lsMapa.",
-                "// Expedicion.Mapas.<MapaId> = { Visitado, Cajas{Id:{Tipo,Contenido,Buscado,Progreso}}, Muertos{Id:1}, Vivos{Id:{X,Y,Vida,Tipo,Ruta,Arma,Conjunto,Jefe}}, Zonas{IDZona:1}, Suelo[], Cuerpos[], Puertas{Id:{Abierta,Vida,Llave 1 = ya abierta con su llave}}, Patrullas{N,T}, Eventos{Mision_n o Evento<n>_<k>:{X,Y}}, Sorteo[{Evento,T}] (lsMisiones), Salidas{Nombre:{Corriente, Llamada, Avisada, Oleada}} (lsExtraccion), Suelto 1 (lsNivel: ya se repartio el botin suelto) }.",
+                "// Expedicion.Mapas.<MapaId> = { Visitado, Carto{Celdas, Vale} (lsCarto), Cajas{Id:{Tipo,Contenido,Buscado,Progreso}}, Muertos{Id:1}, Vivos{Id:{X,Y,Vida,Tipo,Ruta,Arma,Conjunto,Jefe}}, Zonas{IDZona:1}, Suelo[], Cuerpos[], Puertas{Id:{Abierta,Vida,Llave 1 = ya abierta con su llave}}, Patrullas{N,T}, Eventos{Mision_n o Evento<n>_<k>:{X,Y}}, Sorteo[{Evento,T}] (lsMisiones), Salidas{Nombre:{Corriente, Llamada, Avisada, Oleada}} (lsExtraccion), Suelto 1 (lsNivel: ya se repartio el botin suelto) }.",
                 "// Vive solo en la expedicion: una expedicion nueva empieza con Mapas vacio (cajas, enemigos y botin nuevos).",
                 "// - Cajas: Sis_Contenedores guarda su contenido aqui directamente (no en la instancia).",
                 "// - Enemigos colocados en el editor: Id = variable de instancia Colocacion.Id o <Objeto>_<x>_<y>. Si murio, no vuelve a aparecer.",
@@ -153155,11 +153890,11 @@
                 "//      vaCon (un arma con sus balas y sus accesorios), statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 39) return;",
+                "  if (game.lsInv && game.lsInv.version === 41) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 39,",
+                "    version: 41,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -153540,7 +154275,7 @@
                 "    perfilDefecto: function () {",
                 "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], CajaFuerte: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioNuevo: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1 }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
-                "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
+                "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Cartografia: {}, Marcadores: {}, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
                 "    },",
                 "    // Si el jugador no tiene ningun arma (equipo, mochila ni alijo) recibe el kit basico. Devuelve true si lo dio.",
                 "    kitBasico: function (equipoVar, mochilaVar, alijoVar) {",
@@ -153713,7 +154448,7 @@
                 "// El progreso de la expedicion vive en Expedicion.Misiones{Id:{indice:n}} y se consolida SOLO al extraer (consolidar); morir o abandonar lo descarta.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsMisiones && game.lsMisiones.version === 10) return;",
+                "  if (game.lsMisiones && game.lsMisiones.version === 11) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const D = function () { return G().get(\"DatosGame\"); };",
                 "  const T = function (k) { return D().getChild(\"Textos\").getChild(\"Misiones\").getChild(k).getAsString(); };",
@@ -153768,7 +154503,7 @@
                 "    cola: [], // avisos por decir (canal Mision): los sucesos llegan de sitios sin escena",
                 "    decir: function (s) { if (s) M.cola.push(s); },",
                 "    descubre: function (mapas) { const X = game.lsExpediciones, l = X ? X.descubrir(mapas, 2) : []; if (l.length) M.decir(T(\"MapaNuevo\").replace(\"{x}\", l.map(X.nombre).join(\", \"))); return l; },",
-                "    version: 10,",
+                "    version: 11,",
                 "    def: function (id) { const m = D().getChild(\"Misiones\"); return m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
                 "    perfil: function () { return G().get(\"Perfil\").getChild(\"Misiones\"); },",
                 "    enCurso: function () { const E = G().get(\"Expedicion\"); return E.getChild(\"Estado\").getAsString() === \"EnCurso\" ? E.getChild(\"Misiones\") : null; },",
@@ -153865,19 +154600,22 @@
                 "        return { nombre: v.Nombre, accion: D().getChild(\"Textos\").getChild(\"Comercio\").getChild(\"Hablar\").getAsString(), usar: function () { game.lsInv.aviso(scene, v.Nombre + \": \" + (h.e.Texto || (v.Dialogo || {}).Saludo || \"...\"), 6); M.evento(\"Hablar\", { Npc: h.e.Npc, Mapa: mapa }); } };",
                 "      } };",
                 "    },",
+                "    // Lo que hay que senalar ahora: [{o, color}] (aqui y en el mapa, lsMapaPanel)",
+                "    senaladas: function (scene) {",
+                "      const S = scene.lsMisionE, pl = game.lsJugador.local(scene), c = game.lsDatos.leer(\"Config.Misiones\").Marca; if (!S || !pl) return [];",
+                "      return Object.keys(S.hechos).map(function (k) { const h = S.hechos[k], o = h.e.Marca === 1 && S.vivos[k] ? M.meta(scene, h, pl.getCenterXInScene(), pl.getCenterYInScene()) : null; return o && { o: o, color: h.id ? c.Color : c.ColorEvento }; }).filter(Boolean);",
+                "    },",
                 "    // Senalar lo que lleva Marca (rombo encima; fuera de la pantalla, flecha en el borde)",
                 "    mostrar: function (scene, mapa) {",
                 "      const S = scene.lsMisionE, pl = scene.getObjects(\"Player\")[0], E = scene.getVariables().get(\"EstadosGame\"); if (E.getChild(\"Pausa\").getAsNumber() === 1 || E.getChild(\"UIAbierta\").getAsNumber() === 1) return;",
-                "      const px = pl.getCenterXInScene(), py = pl.getCenterYInScene(), c = game.lsDatos.leer(\"Config.Misiones\").Marca, lay = scene.getLayer(\"\"), z = lay.getCameraZoom(), W = game.getGameResolutionWidth() / 2, H = game.getGameResolutionHeight() / 2;",
-                "      Object.keys(S.hechos).forEach(function (k) {",
-                "        const h = S.hechos[k], o = h.e.Marca === 1 && S.vivos[k] ? M.meta(scene, h, px, py) : null; if (!o) return;",
-                "        const ox = o.getCenterXInScene(), oy = o.getCenterYInScene(), d = Math.hypot(ox - px, oy - py);",
-                "        if (h.e.Marca !== 1 || !S.vivos[k] || !scene.hasLayer(\"Interfaz\")) return;",
+                "      const c = game.lsDatos.leer(\"Config.Misiones\").Marca, lay = scene.getLayer(\"\"), z = lay.getCameraZoom(), W = game.getGameResolutionWidth() / 2, H = game.getGameResolutionHeight() / 2;",
+                "      if (scene.hasLayer(\"Interfaz\")) M.senaladas(scene).forEach(function (q) {",
+                "        const ox = q.o.getCenterXInScene(), oy = q.o.getCenterYInScene();",
                 "        if (!S.dib) { S.dib = scene.createObject(\"UI_Inv_Dibujo\"); S.dib.setLayer(\"Interfaz\"); S.dib.setZOrder(51); }",
-                "        const L = S.dib, dx = (ox - lay.getCameraX()) * z, dy = (oy - lay.getCameraY()) * z - o.getHeight() * z / 2 - c.Tam * 2, f = Math.max(Math.abs(dx) / (W - c.Margen), Math.abs(dy) / (H - c.Margen)), a = f > 1 ? Math.atan2(dy, dx) : Math.PI / 2, x = W + (f > 1 ? dx / f : dx), y = H + (f > 1 ? dy / f : dy);",
-                "        L.setFillColor(h.id ? c.Color : c.ColorEvento); L.setFillOpacity(230); L.setOutlineColor(\"10;10;14\"); L.setOutlineSize(1); L.setOutlineOpacity(200);",
+                "        const L = S.dib, dx = (ox - lay.getCameraX()) * z, dy = (oy - lay.getCameraY()) * z - q.o.getHeight() * z / 2 - c.Tam * 2, f = Math.max(Math.abs(dx) / (W - c.Margen), Math.abs(dy) / (H - c.Margen)), a = f > 1 ? Math.atan2(dy, dx) : Math.PI / 2, x = W + (f > 1 ? dx / f : dx), y = H + (f > 1 ? dy / f : dy);",
+                "        L.setFillColor(q.color); L.setFillOpacity(230); L.setOutlineColor(\"10;10;14\"); L.setOutlineSize(1); L.setOutlineOpacity(200);",
                 "        const en = function (g2, r) { return [x + Math.cos(a + g2) * r, y + Math.sin(a + g2) * r]; }, pt = f > 1 ? [en(0, c.Tam * 1.5), en(2.4, c.Tam), en(-2.4, c.Tam)] : [en(0, c.Tam), en(Math.PI / 2, c.Tam * 0.7), en(Math.PI, c.Tam), en(-Math.PI / 2, c.Tam * 0.7)];",
-                "        L.beginFillPath(pt[0][0], pt[0][1]); pt.slice(1).forEach(function (q) { L.drawPathLineTo(q[0], q[1]); }); L.drawPathLineTo(pt[0][0], pt[0][1]); L.endFillPath();",
+                "        L.beginFillPath(pt[0][0], pt[0][1]); pt.slice(1).forEach(function (r) { L.drawPathLineTo(r[0], r[1]); }); L.drawPathLineTo(pt[0][0], pt[0][1]); L.endFillPath();",
                 "      });",
                 "    },",
                 "    // Explorar: el jugador dentro de una ZonaTrigger pedida (solo mira zonas que algun objetivo pendiente necesita)",
@@ -160950,6 +161688,307 @@
           "colorR": 60,
           "creationTime": 0,
           "folded": true,
+          "name": "Sis_Nivel_Cartografia",
+          "source": "",
+          "type": "BuiltinCommonInstructions::Group",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Que se ha explorado de cada nivel (ADR-104). La definicion la escribe Herramientas/cartografia.py."
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Cartografia (Sis_Nivel, fase 175, ADR-104): libreria game.lsCarto. Que se ha explorado de cada nivel. La pantalla es lsMapaPanel.",
+                "//   Se explora celda a celda (8 x 8 tiles) y solo lo pisado. Las conexiones no se guardan: se ven las que tocan una celda explorada. Nunca pregunta por cajas ni enemigos.",
+                "//   Definicion     DatosGame.Cartografia.<Mapa> {Firma, Plano} (la escribe Herramientas/cartografia.py)",
+                "//   Expedicion     Expedicion.Mapas.<Mapa>.Carto {Celdas (texto), Vale}: lo pisado en esta salida",
+                "//   Permanente     Perfil.Cartografia.<Mapa> (texto): consolidar(mapas) le suma lo de la expedicion al acabar, sea como sea (tambien al morir)",
+                "//   Marcas         Perfil.Marcadores.<Mapa> [{X, Y}] (tiles del plano): las pone el jugador en el mapa. Como Perfil.Rapido, es una preferencia: se escribe tambien durante la expedicion",
+                "//   Texto          \"1a 2c.3f\": cada habitacion, el numero de su Id en base 36; si solo se conoce una parte, un punto y una cifra hexadecimal por cada 4 celdas, en el orden de Celdas. Un Id que ya no existe se ignora.",
+                "//   Vale = 0       las paredes del nivel no son las de Firma (plano viejo): se usa un plano suelto, una habitacion por celda, que ni lee ni escribe lo permanente.",
+                "//   abrir(scene, S)   lo llama lsNivel.montar; S.firma ya esta sacada de los tiles del editor (sortear salas y los puntos de interes los cambian). Deja scene.lsCartoE {mapa, plano, vale, vistas (Set de \"x,y\"), pisadas (solo de esta salida), ahora}",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame();",
+                "  if (!game.lsCarto || game.lsCarto.version !== 2) {",
+                "    const P = 8, T = 32, planos = {}, V = function (n) { return game.getVariables().get(n); };",
+                "    const C = game.lsCarto = {",
+                "      version: 2,",
+                "      prepara: function (p) { p.salas = {}; p.de = {}; p.Habitaciones.forEach(function (h) { p.salas[h.Id] = h; h.Celdas.forEach(function (c) { p.de[c] = h; }); }); return p; },",
+                "      // El plano de un nivel (o null), leido una sola vez",
+                "      plano: function (mapa) {",
+                "        const d = (game.lsDatos.leer(\"Cartografia\") || {})[mapa]; if (!d) return null;",
+                "        if (!planos[mapa] || planos[mapa].texto !== d.Plano) planos[mapa] = { texto: d.Plano, p: C.prepara(JSON.parse(d.Plano)) };",
+                "        return planos[mapa].p;",
+                "      },",
+                "      suelto: function (columnas, filas) {",
+                "        const l = []; for (let y = 0; y < filas; y++) for (let x = 0; x < columnas; x++) l.push({ Id: \"H\" + (l.length + 1), Tipo: \"Sala\", Nombre: \"\", Celdas: [x + \",\" + y], Portales: [], Tabiques: [] });",
+                "        return C.prepara({ Columnas: columnas, Filas: filas, Sectores: [], Habitaciones: l, Conexiones: [] });",
+                "      },",
+                "      // La misma cuenta que cartografia.py: FNV-1a de los bordes de las celdas",
+                "      firma: function (tiles) {",
+                "        let h = 2166136261; tiles.forEach(function (f, y) { f.forEach(function (t, x) { if (x % P === 0 || y % P === 0) h = Math.imul(h ^ (t === -1 ? 46 : 35), 16777619); }); });",
+                "        return (\"0000000\" + (h >>> 0).toString(16)).slice(-8);",
+                "      },",
+                "      leer: function (plano, texto) {",
+                "        const s = new Set(); texto.split(\" \").forEach(function (q) {",
+                "          const m = /^([0-9a-z]+)(?:\\.([0-9a-f]+))?$/.exec(q), h = m && plano.salas[\"H\" + parseInt(m[1], 36)]; if (!h) return;",
+                "          h.Celdas.forEach(function (c, i) { if (!m[2] || parseInt(m[2][i >> 2] || \"0\", 16) >> (i & 3) & 1) s.add(c); });",
+                "        }); return s;",
+                "      },",
+                "      escribir: function (plano, celdas) {",
+                "        const l = []; plano.Habitaciones.forEach(function (h) {",
+                "          const k = []; let n = 0; h.Celdas.forEach(function (c, i) { k[i >> 2] = k[i >> 2] || 0; if (celdas.has(c)) { k[i >> 2] |= 1 << (i & 3); n++; } }); if (!n) return;",
+                "          l.push(parseInt(h.Id.slice(1), 10).toString(36) + (n === h.Celdas.length ? \"\" : \".\" + k.map(function (q) { return q.toString(16); }).join(\"\")));",
+                "        }); return l.join(\" \");",
+                "      },",
+                "      // Lo que ya se sabia de un nivel antes de esta expedicion (Set de celdas)",
+                "      permanente: function (mapa) { const p = C.plano(mapa), v = V(\"Perfil\").getChild(\"Cartografia\"); return p && v.hasChild(mapa) ? C.leer(p, v.getChild(mapa).getAsString()) : new Set(); },",
+                "      abrir: function (scene, S) {",
+                "        if (scene.lsCartoE) return;",
+                "        const E = V(\"Expedicion\"), mapa = E.getChild(\"MapaActual\").getAsString(), M = E.getChild(\"Mapas\").getChild(mapa), d = (game.lsDatos.leer(\"Cartografia\") || {})[mapa], vale = !!d && d.Firma === S.firma;",
+                "        if (!vale) console.warn(\"[Carto] \" + mapa + \": \" + (d ? \"el plano no es el de este nivel\" : \"sin plano\") + \"; pasa Herramientas/cartografia.py. Solo se apunta lo pisado en esta salida\");",
+                "        const ny = Math.ceil(S.tiles.length / P), nx = Math.ceil(S.tiles[0].length / P), plano = vale ? C.plano(mapa) : C.suelto(nx, ny);",
+                "        const v = M.hasChild(\"Carto\") ? M.getChild(\"Carto\") : null, pisadas = v && v.getChild(\"Vale\").getAsNumber() === (vale ? 1 : 0) ? C.leer(plano, v.getChild(\"Celdas\").getAsString()) : new Set(), vistas = vale ? C.permanente(mapa) : new Set();",
+                "        pisadas.forEach(function (c) { vistas.add(c); });",
+                "        scene.lsCartoE = { mapa: mapa, plano: plano, vale: vale, vistas: vistas, pisadas: pisadas, ahora: \"\", x: S.x, y: S.y, w: S.tiles[0].length, h: S.tiles.length };",
+                "      },",
+                "      celda: function (scene, x, y) { // en un mapa sin fin, la de la copia original",
+                "        const S = scene.lsCartoE, i = Math.floor((x - S.x) / T), j = Math.floor((y - S.y) / T); return Math.floor(((i % S.w) + S.w) % S.w / P) + \",\" + Math.floor(((j % S.h) + S.h) % S.h / P);",
+                "      },",
+                "      paso: function (scene) {",
+                "        const S = scene.lsCartoE, pl = S && game.lsJugador.local(scene); if (!pl) return;",
+                "        const c = C.celda(scene, pl.getCenterXInScene(), pl.getCenterYInScene()); if (c === S.ahora) return;",
+                "        S.ahora = c; if (S.pisadas.has(c)) return;",
+                "        S.pisadas.add(c); S.vistas.add(c);",
+                "        V(\"Expedicion\").getChild(\"Mapas\").getChild(S.mapa).getChild(\"Carto\").fromJSObject({ Celdas: C.escribir(S.plano, S.pisadas), Vale: S.vale ? 1 : 0 });",
+                "      },",
+                "      marcas: function (mapa) { const v = V(\"Perfil\").getChild(\"Marcadores\"); return v.hasChild(mapa) ? v.getChild(mapa).toJSObject() || [] : []; },",
+                "      // Quita las que haya a `cerca` tiles; si no hay ninguna, pone una. false = ya estan todas",
+                "      marcar: function (mapa, x, y, cerca, maximo) {",
+                "        const l = C.marcas(mapa), q = l.filter(function (m) { return Math.hypot(m.X - x, m.Y - y) > cerca; }); if (q.length === l.length) { if (l.length >= maximo) return false; q.push({ X: x, Y: y }); }",
+                "        V(\"Perfil\").getChild(\"Marcadores\").getChild(mapa).fromJSObject(q); return true;",
+                "      },",
+                "      // mapas = Expedicion.Mapas ya convertido. Solo lo llama el cierre de la expedicion",
+                "      consolidar: function (mapas) {",
+                "        Object.keys(mapas).forEach(function (m) {",
+                "          const c = mapas[m].Carto, p = c && c.Vale === 1 && C.plano(m); if (!p) return;",
+                "          const s = C.permanente(m); C.leer(p, c.Celdas).forEach(function (q) { s.add(q); });",
+                "          V(\"Perfil\").getChild(\"Cartografia\").getChild(m).setString(C.escribir(p, s));",
+                "        });",
+                "      }",
+                "    };",
+                "  }",
+                "  game.lsCarto.paso(runtimeScene);",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "colorB": 70,
+          "colorG": 228,
+          "colorR": 60,
+          "creationTime": 0,
+          "folded": true,
+          "name": "Sis_Nivel_Mapa",
+          "source": "",
+          "type": "BuiltinCommonInstructions::Group",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Mapa en pantalla (ADR-104). Va aqui, antes de Expedicion, Contenedores, Inventario y Armas: con el abierto les quita el clic y las teclas de accion."
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Mapa en pantalla (Sis_Nivel, fase 176, C3, ADR-104): libreria game.lsMapaPanel. Dibuja lo que lsCarto dice que se ha explorado; nunca pregunta por cajas, enemigos ni objetos del suelo.",
+                "//   Se abre con Input.Mapa (tecla en Opciones, boton tactil) o con pedir(scene) (menu de pausa e inventario). NO pausa: UIAbierta = 1 y el mundo sigue, como el panel de saqueo (ADR-037).",
+                "//   Se cierra solo al moverte, rodar, recibir dano, morir o con la pausa; y con la misma tecla, Atras, Interactuar, Inventario, la X o un clic fuera. Con el abierto no se dispara: el izquierdo arrastra el mapa.",
+                "//   Los muros y los huecos salen de los tiles reales (S.tiles de lsNivel): valen tambien para salas sorteadas y para un nivel sin plano. Las puertas, del plano; su estado, de lsPuertas.",
+                "//   En un mapa sin fin se dibuja una sola copia, con cada celda en su sitio mas cercano al jugador.",
+                "//   Encima (fase 177, C4): salidas ya vistas (Vista de lsExtraccion, o Fija y su celda explorada) con el color de su estado; portales de celdas exploradas; puntos de interes que has pisado en esta expedicion (cambian en cada una);",
+                "//   lo que la mision ya senala en pantalla (lsMisiones.senaladas) y tus marcas: clic derecho, o el boton Marcar y un toque, pone una o quita la que haya (lsCarto.marcar, se guardan en Perfil.Marcadores).",
+                "//   DatosGame.Config.Mapa {Panel {X, Y, Ancho, Alto}, Zoom {Inicial, Max (px por celda), Paso, Nombres (desde que zoom salen los nombres)}, Opacidad, Marcas (maximo por nivel), Colores}. Textos: Textos.Mapa y Textos.Zonas.",
+                "//   Estado: scene.lsMapaUI {abierto, s (px por celda), dx, dy (celdas que se ha movido la vista), marcando, geo, txt}",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame();",
+                "  if (!game.lsMapaPanel || game.lsMapaPanel.version !== 2) {",
+                "    const P = 8, T = 32, CAB = 52, PIE = 54, g = game.getVariables(), V = function (k) { return g.get(\"Input\").getChild(k); }, I = function (k) { return V(k).getAsNumber(); };",
+                "    const CORTA = [\"Disparo\", \"DisparoSoltar\", \"Recargar\", \"Arma1\", \"Arma2\", \"Interactuar\", \"InteractuarMantener\", \"Inventario\", \"Atras\", \"Mapa\", \"Rueda\", \"Tocar\"];",
+                "    const M = game.lsMapaPanel = {",
+                "      version: 2,",
+                "      pedir: function (scene) { (scene.lsMapaUI || (scene.lsMapaUI = { txt: [] })).pide = 90; }, // fotogramas que espera a que se cierre lo que haya abierto",
+                "      puede: function (scene) {",
+                "        const E = scene.getVariables().get(\"EstadosGame\"), n = function (k) { return E.getChild(k).getAsNumber(); };",
+                "        return !!scene.lsCartoE && !scene.lsTransicion && !scene.lsCineE && n(\"Pausa\") === 0 && n(\"Muerte\") === 0 && g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\";",
+                "      },",
+                "      // Suelo, muros y huecos hacia lo desconocido de cada celda explorada: [celda x, y, y el rectangulo dentro de ella, en celdas]. Solo cambia al explorar",
+                "      geometria: function (scene) {",
+                "        const C = scene.lsCartoE, A = scene.lsNivelEstado.tiles, H = A.length, W = A[0].length, nx = C.plano.Columnas, ny = C.plano.Filas, bucle = g.get(\"Mapa\").getChild(\"Bucle\").getAsNumber() === 1, r = { suelo: [], muro: [], hueco: [] };",
+                "        const libre = function (x, y) { return bucle || (x >= 0 && y >= 0 && x < W && y < H) ? A[(y + H) % H][(x + W) % W] === -1 : false; };",
+                "        C.vistas.forEach(function (c) {",
+                "          const q = c.split(\",\"), cx = +q[0], cy = +q[1], h = C.plano.de[c]; r.suelo.push([cx, cy, 0, 0, 1 + 1 / P, 1 + 1 / P, h.Nombre ? \"Zona\" : h.Tipo === \"Interior\" ? \"Interior\" : \"Suelo\"]);",
+                "          [[0, -1, 0], [0, 1, 0], [1, 0, -1], [1, 0, 1]].forEach(function (l) { // [en horizontal?, vecina dx, dy]",
+                "            const vx = cx + l[1], vy = cy + l[2], sale = !bucle && (vx < 0 || vy < 0 || vx >= nx || vy >= ny), nueva = !sale && !C.vistas.has((vx + nx) % nx + \",\" + (vy + ny) % ny), lado = Math.max(0, l[1] + l[2]);",
+                "            for (let k = 0, j; k <= P; k = j) {",
+                "              const de = function (i) { return l[0] ? libre(cx * P + i, (cy + lado) * P) : libre((cx + lado) * P, cy * P + i); }, abierto = de(k); j = k + 1; while (j <= P && de(j) === abierto) j++;",
+                "              if (!abierto) r.muro.push(l[0] ? [cx, cy, k / P, lado, (j - k) / P, 1 / P] : [cx, cy, lado, k / P, 1 / P, (j - k) / P]);",
+                "              else if (nueva) { const a = lado ? 1 + 1 / P : -0.2; r.hueco.push(l[0] ? [cx, cy, k / P, a, (j - k) / P, 0.2] : [cx, cy, a, k / P, 0.2, (j - k) / P]); } // un trazo que se corta: por ahi se sigue",
+                "            }",
+                "          });",
+                "        });",
+                "        return r;",
+                "      },",
+                "      // Puertas que tocan algo explorado: [celda x, y, rectangulo, con llave?]",
+                "      puertas: function (scene) {",
+                "        const C = scene.lsCartoE, L = game.lsPuertas, vivas = {}, nx = C.plano.Columnas, ny = C.plano.Filas; if (L) L.lista(scene).forEach(function (q) { vivas[q.o.getVariables().get(\"Id\").getAsString()] = q; });",
+                "        return C.plano.Conexiones.filter(function (c) { return !!c.Puerta; }).map(function (c) {",
+                "          const q = c.Celda.split(\",\"), D = c.Lado === \"D\", a = C.vistas.has(c.Celda), x = a ? +q[0] : (+q[0] + (D ? 1 : 0)) % nx, y = a ? +q[1] : (+q[1] + (D ? 0 : 1)) % ny; if (!a && !C.vistas.has(x + \",\" + y)) return null;",
+                "          const i = c.Desde / P, n = (c.Hasta - c.Desde + 1) / P, lado = a ? 1 : 0, v = vivas[c.Puerta]; return [x, y].concat(D ? [lado, i, 1 / P, n] : [i, lado, n, 1 / P], [!!c.Llave && (!v || !!L.llave(v))]);",
+                "        }).filter(Boolean);",
+                "      },",
+                "      // Lo que se senala: [{x, y en tiles del plano, tipo, nombre, color}]",
+                "      lugares: function (scene) {",
+                "        const C = scene.lsCartoE, X = game.lsExtraccion, LM = game.lsMisiones, R = scene.lsRepartoE, c = game.lsDatos.leer(\"Config.Mapa\").Colores, IN = game.lsDatos.leer(\"Textos.Mapa.Interes\"), l = [], mod = function (a, n) { return ((a % n) + n) % n; };",
+                "        const pon = function (o, tipo, nombre, color) { l.push({ x: mod((o.getCenterXInScene() - C.x) / T, C.w), y: mod((o.getCenterYInScene() - C.y) / T, C.h), tipo: tipo, nombre: nombre, color: color }); };",
+                "        const celda = function (o) { return game.lsCarto.celda(scene, o.getCenterXInScene(), o.getCenterYInScene()); }, v = function (o, k) { return o.getVariables().get(k); };",
+                "        if (R) R.hechos.forEach(function (h) { const x = h.i % C.w + 0.5, y = Math.floor(h.i / C.w) + 0.5; if (C.pisadas.has(Math.floor(x / P) + \",\" + Math.floor(y / P))) l.push({ x: x, y: y, tipo: \"Interes\", nombre: IN[h.Id] || h.Id, color: c.Interes }); });",
+                "        scene.getObjects(\"Portal\").forEach(function (o) { if (C.vistas.has(celda(o))) pon(o, \"Portal\", v(o, \"Nombre\").getAsString(), c.Portal); });",
+                "        if (X) scene.getObjects(\"PuntoExtraccion\").forEach(function (o) { if (X.vista(o) || C.pisadas.has(celda(o)) || (v(o, \"Fija\").getAsNumber() === 1 && C.vistas.has(celda(o)))) pon(o, \"Salida\", v(o, \"Nombre\").getAsString(), X.color(X.estado(o).fase)); });",
+                "        if (LM && LM.senaladas) LM.senaladas(scene).forEach(function (q) { pon(q.o, \"Objetivo\", \"\", q.color); });",
+                "        if (C.vale) game.lsCarto.marcas(C.mapa).forEach(function (q) { l.push({ x: q.X + 0.5, y: q.Y + 0.5, tipo: \"Marca\", nombre: \"\", color: c.Marca }); });",
+                "        return l;",
+                "      },",
+                "      abrir: function (scene) {",
+                "        const U = scene.lsMapaUI, z = game.lsDatos.leer(\"Config.Mapa\").Zoom;",
+                "        Object.assign(U, { abierto: true, pide: 0, quieto: true, marcando: false, s: z.Inicial, dx: 0, dy: 0, vida: null, arrastra: null });",
+                "        scene.getVariables().get(\"EstadosGame\").getChild(\"UIAbierta\").setNumber(1); if (game.lsSonido) game.lsSonido.tocar(scene, \"InventarioAbrir\");",
+                "      },",
+                "      cerrar: function (scene) {",
+                "        const U = scene.lsMapaUI; U.txt.forEach(function (t) { t.deleteFromScene(); }); U.txt = []; if (U.dib) { U.dib.deleteFromScene(); U.dib = null; }",
+                "        U.abierto = false; U.suelta = true; if (game.lsSonido) game.lsSonido.tocar(scene, \"InventarioCerrar\");",
+                "      },",
+                "      motivo: function (scene, U, pl) { // por que se cierra, o \"\"",
+                "        const v = pl.getVariables(), a = v.get(\"Vida\").getChild(\"Actual\").getAsNumber(), m = v.get(\"Vida\").getChild(\"Maxima\").getAsNumber(), antes = U.vida; U.vida = [a, m];",
+                "        if (!M.puede(scene)) return \"estado\";",
+                "        if ([\"Derecha\", \"Izquierda\", \"Arriba\", \"Abajo\", \"Rodar\"].some(function (k) { return I(k) === 1; }) || v.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1) return \"movimiento\";",
+                "        if (v.get(\"Dano\").getChild(\"Pendiente\").getAsNumber() > 0 || (antes && m === antes[1] && a < antes[0] - 0.001)) return \"dano\"; // al cambiar de pieza cambia la maxima: no cuenta",
+                "        return [\"Mapa\", \"Atras\", \"Interactuar\", \"Inventario\"].find(function (k) { return I(k) === 1; }) || \"\";",
+                "      },",
+                "      paso: function (scene) {",
+                "        const U = scene.lsMapaUI || (scene.lsMapaUI = { txt: [] }), E = scene.getVariables().get(\"EstadosGame\").getChild(\"UIAbierta\"), pl = game.lsJugador.local(scene);",
+                "        if (U.suelta) { U.suelta = false; E.setNumber(0); U.boton = true; } // un fotograma despues, para que Atras no abra tambien la pausa",
+                "        if (U.boton) { if (I(\"MenuPulsado\") === 1) { V(\"Disparo\").setNumber(0); V(\"DisparoSoltar\").setNumber(0); } else U.boton = false; } // el clic que lo cerro no dispara",
+                "        if (!pl) return;",
+                "        if (!U.abierto) {",
+                "          if (U.pide > 0) U.pide--;",
+                "          if ((I(\"Mapa\") === 1 || U.pide > 0) && E.getAsNumber() === 0 && M.puede(scene)) M.abrir(scene); else return;",
+                "        } else { const q = M.motivo(scene, U, pl); if (q) { M.cerrar(scene); if (q !== \"movimiento\") CORTA.forEach(function (k) { V(k).setNumber(0); }); return; } }",
+                "        M.dibujar(scene, U, pl, M.entrada(scene, U));",
+                "        CORTA.forEach(function (k) { V(k).setNumber(0); });",
+                "      },",
+                "      // Raton o dedo. Devuelve los botones con su sitio",
+                "      entrada: function (scene, U) {",
+                "        const K = game.lsDatos.leer(\"Config.Mapa\"), p = K.Panel, C = scene.lsCartoE.plano, x = I(\"MenuX\"), y = I(\"MenuY\"), pulsado = I(\"MenuPulsado\") === 1, clic = I(\"MenuClick\") === 1;",
+                "        const min = Math.min(K.Zoom.Inicial, (p.Ancho - 20) / C.Columnas, (p.Alto - CAB - PIE) / C.Filas), zoom = function (n) { U.s = Math.max(min, Math.min(K.Zoom.Max, U.s * Math.pow(K.Zoom.Paso, n))); };",
+                "        const ac = { menos: function () { zoom(-1); }, mas: function () { zoom(1); }, centrar: function () { U.dx = U.dy = 0; }, cerrar: function () { U.fin = true; }, marcar: function () { U.marcando = !U.marcando; } }, TX = game.lsDatos.leer(\"Textos.Mapa\");",
+                "        const bs = [[\"menos\", \"-\", 44], [\"mas\", \"+\", 44], [\"centrar\", TX.Centrar, 100], [\"marcar\", TX.Marcar, 100], [\"cerrar\", \"X\", 44]]; if (!scene.lsCartoE.vale) bs.splice(3, 1); // sin plano no hay donde guardar una marca",
+                "        let bx = p.X + p.Ancho - 8;",
+                "        for (let i = bs.length - 1; i >= 0; i--) { bx -= bs[i][2]; bs[i] = { k: bs[i][0], t: bs[i][1], x: bx, y: p.Y + 8, w: bs[i][2], h: 36 }; bx -= 6; }",
+                "        if (U.quieto) { U.quieto = pulsado; return bs; } // el toque que lo abrio",
+                "        const b = bs.find(function (q) { return x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h; }); if (b) b.encima = true; bs.forEach(function (q) { if (q.k === \"marcar\" && U.marcando) q.encima = true; });",
+                "        const dentro = !b && x > p.X && x < p.X + p.Ancho && y > p.Y + CAB && y < p.Y + p.Alto - PIE;",
+                "        if (dentro && ((clic && U.marcando) || I(\"Tocar\") === 1) && scene.lsCartoE.vale) { U.marcando = false; M.marcar(scene, U, x, y); }",
+                "        else if (clic) { if (b) ac[b.k](); else if (x < p.X || x > p.X + p.Ancho || y < p.Y || y > p.Y + p.Alto) U.fin = true; else U.arrastra = [x, y]; }",
+                "        if (U.arrastra) { if (!pulsado) U.arrastra = null; else { U.dx -= (x - U.arrastra[0]) / U.s; U.dy -= (y - U.arrastra[1]) / U.s; U.arrastra = [x, y]; } }",
+                "        if (I(\"Rueda\")) zoom(I(\"Rueda\"));",
+                "        U.dx = Math.max(-C.Columnas / 2, Math.min(C.Columnas / 2, U.dx)); U.dy = Math.max(-C.Filas / 2, Math.min(C.Filas / 2, U.dy));",
+                "        return bs;",
+                "      },",
+                "      // Una marca en ese punto de la pantalla, o quitar la que haya",
+                "      marcar: function (scene, U, x, y) {",
+                "        const K = game.lsDatos.leer(\"Config.Mapa\"), p = K.Panel, C = scene.lsCartoE, pl = game.lsJugador.local(scene), k = P / U.s;",
+                "        const X = (pl.getCenterXInScene() - C.x) / T + (U.dx * U.s + x - (p.X + p.Ancho / 2)) * k, Y = (pl.getCenterYInScene() - C.y) / T + (U.dy * U.s + y - (p.Y + CAB + (p.Alto - CAB - PIE) / 2)) * k;",
+                "        if (g.get(\"Mapa\").getChild(\"Bucle\").getAsNumber() !== 1 && (X < 0 || Y < 0 || X >= C.w || Y >= C.h)) return; // fuera del nivel",
+                "        const ok = game.lsCarto.marcar(C.mapa, ((Math.floor(X) % C.w) + C.w) % C.w, ((Math.floor(Y) % C.h) + C.h) % C.h, 14 * k, K.Marcas); if (game.lsSonido) game.lsSonido.tocar(scene, ok ? \"MenuAceptar\" : \"Denegado\");",
+                "      },",
+                "      dibujar: function (scene, U, pl, bs) {",
+                "        if (U.fin) { U.fin = false; M.cerrar(scene); return; }",
+                "        const K = game.lsDatos.leer(\"Config.Mapa\"), TX = game.lsDatos.leer(\"Textos.Mapa\"), Z = game.lsDatos.leer(\"Textos.Zonas\"), c = K.Colores, p = K.Panel, C = scene.lsCartoE, N = C.plano, s = U.s, bucle = g.get(\"Mapa\").getChild(\"Bucle\").getAsNumber() === 1;",
+                "        if (!U.geo || U.geoN !== C.vistas.size || U.geoC !== C) { U.geo = M.geometria(scene); U.geoN = C.vistas.size; U.geoC = C; }",
+                "        if (!U.dib) { U.dib = scene.createObject(\"UI_Inv_Dibujo\"); U.dib.setLayer(\"Interfaz\"); U.dib.setZOrder(8000); }",
+                "        const D = U.dib, x0 = p.X + 10, y0 = p.Y + CAB, x1 = p.X + p.Ancho - 10, y1 = p.Y + p.Alto - PIE, mx = (x0 + x1) / 2, my = (y0 + y1) / 2; let n = 0;",
+                "        const rect = function (x, y, w, h, col, op) { D.setFillColor(col); D.setFillOpacity(op); D.drawRectangle(x, y, x + w, y + h); };",
+                "        const texto = function (t, x, y, tam, col, ancho, dentro) { // ancho = centrado en el; dentro = solo si cabe entero en la zona del mapa",
+                "          let o = U.txt[n]; if (!o) { o = U.txt[n] = scene.createObject(\"UI_Inv_Texto\"); o.setLayer(\"Interfaz\"); o.setZOrder(8001); } n++;",
+                "          const f = [t, tam, col, Math.round(ancho)].join(\"|\"); if (o.lsF !== f) { o.lsF = f; o.setCharacterSize(tam); o.setColor(col); o.setWrapping(!!dentro); if (dentro) o.setWrappingWidth(ancho); o.setTextAlignment(dentro ? \"center\" : \"left\"); o.setText(t); }",
+                "          const w = o.getWidth(), h = o.getHeight(), px = ancho ? x + (ancho - w) / 2 : x, py = y - h / 2; o.setPosition(px, py); o.hide(!!dentro && (px < x0 || py < y0 || px + w > x1 || py + h > y1)); return w;",
+                "        };",
+                "        D.setOutlineSize(2); D.setOutlineColor(c.Borde); D.setOutlineOpacity(255); rect(p.X, p.Y, p.Ancho, p.Alto, c.Fondo, K.Opacidad); D.setOutlineSize(0);",
+                "        // El jugador, en celdas; y lo que hay de el a cada celda, por el camino corto si el mapa da la vuelta",
+                "        const pu = (pl.getCenterXInScene() - C.x) / (P * T), pv = (pl.getCenterYInScene() - C.y) / (P * T), corto = function (d, largo) { return bucle ? d - Math.round((d + 0.5) / largo) * largo : d; };",
+                "        const sx = function (cx) { return mx + (corto(cx - pu, N.Columnas) - U.dx) * s; }, sy = function (cy) { return my + (corto(cy - pv, N.Filas) - U.dy) * s; };",
+                "        const pinta = function (q, col, op) { const x = sx(q[0]) + q[2] * s, y = sy(q[1]) + q[3] * s, a = Math.max(x, x0), b = Math.max(y, y0), w = Math.min(x + q[4] * s, x1) - a, h = Math.min(y + q[5] * s, y1) - b; if (w > 0 && h > 0) rect(a, b, w, h, col, op); };",
+                "        U.geo.suelo.forEach(function (q) { pinta(q, c[q[6]], 255); }); U.geo.hueco.forEach(function (q) { pinta(q, c.Hueco, 110); }); U.geo.muro.forEach(function (q) { pinta(q, c.Muro, 255); });",
+                "        M.puertas(scene).forEach(function (q) { pinta(q, q[6] ? c.Llave : c.Puerta, 255); });",
+                "        const vale = function (x, y) { return x > x0 + 8 && x < x1 - 8 && y > y0 + 8 && y < y1 - 8; }, forma = function (x, y, pt, col) { // figura cerrada con borde",
+                "          D.setFillColor(col); D.setFillOpacity(255); D.setOutlineSize(2); D.setOutlineColor(c.Fondo); D.beginFillPath(x + pt[0][0], y + pt[0][1]); pt.slice(1).concat([pt[0]]).forEach(function (q) { D.drawPathLineTo(x + q[0], y + q[1]); }); D.endFillPath(); D.setOutlineSize(0); };",
+                "        M.lugares(scene).forEach(function (q) {",
+                "          const x = sx(Math.floor(q.x / P)) + (q.x % P) / P * s, y = sy(Math.floor(q.y / P)) + (q.y % P) / P * s; if (!vale(x, y)) return;",
+                "          if (q.tipo === \"Salida\") { D.setFillColor(q.color); D.setFillOpacity(255); D.setOutlineSize(3); D.setOutlineColor(c.Texto); D.drawCircle(x, y, 9); D.setOutlineSize(0); }",
+                "          else if (q.tipo === \"Interes\") forma(x, y, [[-6, -6], [6, -6], [6, 6], [-6, 6]], q.color); else if (q.tipo === \"Marca\") forma(x, y, [[0, 4], [-8, -12], [8, -12]], q.color); else forma(x, y, [[0, -10], [8, 0], [0, 10], [-8, 0]], q.color);",
+                "          if (q.nombre && s >= K.Zoom.Nombres) texto(q.nombre, x - 60, y + 19, 12, c.Texto, 120, true);",
+                "        });",
+                "        const jx = mx - U.dx * s, jy = my - U.dy * s; if (vale(jx, jy)) { D.setFillColor(c.Jugador); D.setFillOpacity(255); D.setOutlineSize(3); D.setOutlineColor(c.Fondo); D.drawCircle(jx, jy, 7); D.setOutlineSize(0); }",
+                "        // Cabecera y pie",
+                "        bs.forEach(function (b) { rect(b.x, b.y, b.w, b.h, b.encima ? c.Hueco : c.Boton, 255); });",
+                "        const E = g.get(\"Expedicion\"), id = E.getChild(\"MapaActual\").getAsString(), X = game.lsExpediciones, total = Object.keys(N.de).length;",
+                "        texto((X ? X.nombre(id) : id) + \"   \" + TX.Progreso.replace(\"{n}\", Math.floor(C.vistas.size / total * 100)), p.X + 16, p.Y + 26, 18, c.Texto, 0);",
+                "        bs.forEach(function (b) { texto(b.t, b.x, b.y + b.h / 2, 15, c.Texto, b.w); });",
+                "        let lx = p.X + 16; const ly = p.Y + p.Alto - 38; [[\"Hueco\", \"SinExplorar\"], [\"Puerta\", \"Puerta\"], [\"Llave\", \"ConLlave\"], [\"Jugador\", \"Tu\"], [\"Salida\", \"Salida\"], [\"Portal\", \"Portal\"], [\"Interes\", \"Lugar\"], [\"Objetivo\", \"Objetivo\"], [\"Marca\", \"Marca\"]].forEach(function (q) { rect(lx, ly - 6, 12, 12, q[0] === \"Salida\" ? game.lsDatos.leer(\"Config.Salidas\").ColorAbierta : q[0] === \"Objetivo\" ? game.lsDatos.leer(\"Config.Misiones\").Marca.Color : c[q[0]], q[0] === \"Hueco\" ? 110 : 255); lx += 17 + texto(TX[q[1]], lx + 17, ly, 12, c.Texto, 0) + 16; });",
+                "        const ci = g.get(\"ConfigGame\").getChild(\"Input\"); texto(ci.getChild(\"Tactil\").getAsNumber() === 1 ? TX.AyudaTactil : TX.Ayuda.replace(\"{tecla}\", ci.getChild(\"EtiquetaMapa\").getAsString()), p.X + 16, p.Y + p.Alto - 15, 12, c.Apagado, 0);",
+                "        if (s >= K.Zoom.Nombres) N.Habitaciones.forEach(function (h) { const q = h.Nombre && h.Celdas.find(function (z) { return C.vistas.has(z); }); if (q) { const xy = q.split(\",\"); texto(Z[h.Nombre] || h.Nombre, sx(+xy[0]) + s * 0.15, sy(+xy[1]) + s * 0.56, 12, c.Texto, s * 0.82, true); } });",
+                "        for (let i = n; i < U.txt.length; i++) U.txt[i].hide(true);",
+                "      }",
+                "    };",
+                "  }",
+                "  game.lsMapaPanel.paso(runtimeScene);",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "colorB": 70,
+          "colorG": 228,
+          "colorR": 60,
+          "creationTime": 0,
+          "folded": true,
           "name": "Sis_Nivel_Luz",
           "source": "",
           "type": "BuiltinCommonInstructions::Group",
@@ -160992,7 +162031,7 @@
                 "//   paso(scene)             una vez por fotograma: pone la luz al empezar, mueve las del jugador y dice el nombre de la zona en la que entra",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), DG = game.getVariables().get(\"DatosGame\");",
-                "  if (!game.lsNivel || game.lsNivel.version !== 9) {",
+                "  if (!game.lsNivel || game.lsNivel.version !== 10) {",
                 "    // Fallo del motor (GDevelop 5.7.290): su dibujante de tilemaps no pone el modo de mezcla y hereda el de lo ultimo pintado. Detras de una luz, que suma colores, el suelo salia blanquecino y parpadeaba.",
                 "    const pinta = game.getRenderer && game.getRenderer().getPIXIRenderer && game.getRenderer().getPIXIRenderer(), tm = pinta && pinta.plugins && pinta.plugins.tilemap;",
                 "    if (tm) tm.start = function () { this.renderer.state.set(); };",
@@ -161002,7 +162041,7 @@
                 "    const pon = function (o, radio, color) { if (radio > 0) o.setRadius(radio); if (color) o.setColor(color); };",
                 "    const luz = function (scene, x, y, d, objeto) { const o = scene.createObject(objeto || \"LuzNivel\"); o.setLayer(\"Lighting\"); pon(o, d.Radio, d.Color); o.setPosition(x, y); return o; };",
                 "    game.lsNivel = {",
-                "      version: 9,",
+                "      version: 10,",
                 "      sombras: function (tiles, sin, bucle) {",
                 "        const l = [], F = tiles.length, C = tiles[0].length, tapa = function (c, r) { if (bucle) { c = (c + C) % C; r = (r + F) % F; } const t = tiles[r] ? limpio(tiles[r][c]) : -1; return t >= 0 && sin.indexOf(t) < 0; };",
                 "        const H = function (c, r) { return tapa(c, r) && (!tapa(c, r - 1) || !tapa(c, r + 1)); }, V = function (c, r) { return tapa(c, r) && (!tapa(c - 1, r) || !tapa(c + 1, r)); }; // solo los bordes: dentro de un muro grueso no llega luz",
@@ -161038,9 +162077,13 @@
                 "      // false = los tilemaps aun no han cargado: se vuelve a intentar en el fotograma siguiente",
                 "      montar: function (scene, S) {",
                 "        const M = S.tema, col = scene.getObjects(\"Colisiones\")[0], deco = scene.getObjects(\"Decoraciones\")[0], yo = this; let a = tiles(col), b = tiles(deco);",
-                "        if (!a || !b || (!S.puestas && !(S.puestas = this.salas(scene, col, deco, M.Luces.map(function (q) { return q.Tile; }))))) return false;",
+                "        if (!a || !b) return false;",
+                "        if (S.mapa && !S.firma && game.lsCarto) S.firma = game.lsCarto.firma(a); // antes de sortear salas: algunas versiones tapan parte del borde de una celda",
+                "        if (!S.puestas && !(S.puestas = this.salas(scene, col, deco, M.Luces.map(function (q) { return q.Tile; })))) return false;",
                 "        S.tiles = tiles(col); S.x = col.getX(); S.y = col.getY(); // S.tiles lo lee tambien lsVision",
-                "        if (S.mapa && (!scene.lsExpedicion || !game.lsReparto || !game.lsReparto.hacer(scene, S, deco))) return false;",
+                "        if (S.mapa && (!scene.lsExpedicion || !game.lsReparto)) return false;",
+                "        if (S.firma) game.lsCarto.abrir(scene, S);",
+                "        if (S.mapa && !game.lsReparto.hacer(scene, S, deco)) return false;",
                 "        a = S.tiles = tiles(col); b = tiles(deco);",
                 "        const capa = scene.getLayer(\"Lighting\"); capa.show(!!M.Ambiente); if (!M.Ambiente) return true;",
                 "        const n = M.Ambiente.split(\";\").map(Number), X = col.getX(), Y = col.getY(); capa.setClearColor(n[0], n[1], n[2]);",

@@ -73,7 +73,7 @@ const CASO={ santuario:function(){
  const K=['Arriba','Abajo','Izquierda','Derecha'];
  if(process.env.PRUEBA) require(process.env.PRUEBA)({nueva,lay:()=>lay,paso:(q)=>{ sc=q; paso(); },G,assert,avisos,MAPA,Lib,I,proj}); // val/reparto.js y val/botin.js usan este mismo montaje
  for(t=0;t<N;t++){ 
-  if(t%20===0) K.forEach(k=>inp(k,R(3)===0?1:0)); inp('Correr',R(2)); ['Interactuar','Rodar','Recargar','Inventario','Atras','Rapido','Curar','CambiarArma','Granada'].forEach(k=>{ if(G('Input').hasChild(k)) inp(k,R(k==='Inventario'?200:k==='Atras'?150:25)===0?1:0); });
+  if(t%20===0) K.forEach(k=>inp(k,R(3)===0?1:0)); inp('Correr',R(2)); ['Interactuar','Rodar','Recargar','Inventario','Atras','Rapido','Curar','CambiarArma','Granada','Mapa'].forEach(k=>{ if(G('Input').hasChild(k)) inp(k,R(k==='Inventario'||k==='Mapa'?200:k==='Atras'?150:25)===0?1:0); });
   if(R(20)===0) inp('Disparo',R(2)); if(R(60)===0) inp('Apuntar',R(2)); inp('ApuntarX',sc.getObjects('Player')[0]?sc.getObjects('Player')[0].x+R(600)-300:0); inp('ApuntarY',R(600));
   if(R(3)===0){ im().cx=R(1280); im().cy=R(720); } if(R(6)===0) im().down=!im().down; im().right=R(12)===0;
   const pl=sc.getObjects('Player')[0]; if(pl&&t%60===0){ const q=['Contenedor','ItemRecolectable','Cuerpo','PuntoExtraccion','Interruptor','Puerta','Portal','ZonaTrigger','Vastago','RobotGuardia'][R(10)], l=sc.getObjects(q); if(l.length){ const o=l[R(l.length)]; pl.setPosition(o.x+20,o.y+20); } }

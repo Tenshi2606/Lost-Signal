@@ -38,6 +38,24 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 175 a 177: el mapa
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | En una expedición, andar por cuatro o cinco salas y pulsar M. | Sale el mapa con esas salas, sus paredes y puertas, y un punto blanco donde estás. Lo que no has pisado está en negro; los huecos azules son caminos por explorar. |
+| 2 | Rueda, arrastrar, `+`, `-` y Centrar. | Acerca, mueve y vuelve a ti. ¿Se lee bien? |
+| 3 | Dejar el mapa abierto con un enemigo cerca. | El juego no se para. Al recibir el golpe se cierra; al andar o rodar, también. |
+| 4 | Clic fuera del mapa, Esc, F y Tab. | Lo cierran, y ese clic no dispara ni Esc abre la pausa. |
+| 5 | Botón Mapa del inventario y de la pausa. | Se cierra lo que había y sale el mapa. |
+| 6 | Andar siempre hacia un lado hasta dar la vuelta al nivel. | El mapa sigue bien y no se repite. |
+| 7 | Extraer y volver al mismo nivel; otra vez, muriendo. | Lo explorado sigue ahí. |
+| 8 | Con controles táctiles: botón MAPA. | No tapa nada; se arrastra con el dedo y se cierra con la X. |
+| 9 | Ver una salida, alejarte varias salas y volver con el mapa. | La salida sale con su nombre: verde abierta, ámbar hay que llamarla, rojo cerrada. ¿Llegas sin dar vueltas? |
+| 10 | Clic derecho en el mapa en dos sitios; otra vez sobre uno. En táctil, Marcar y un toque. | Sale tu marca rosa donde has pulsado; pulsar encima la quita. No recoge objetos del suelo. |
+| 11 | Terminar la expedición y volver al nivel. | Siguen tus marcas, el portal y la salida fija. Las demás salidas y los lugares (Nido, Munición...) hay que volver a encontrarlos. |
+| 12 | Con una misión que señale algo. | Su rombo sale también en el mapa. |
+| 13 | Con mucho nivel explorado y el mapa abierto, mirar los FPS. | Sin tirones. |
+
 ## Fase 173: dificultad por nivel
 
 | # | Qué hacer | Qué debes ver |
