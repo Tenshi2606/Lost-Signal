@@ -171517,7 +171517,7 @@
                 "      const quieto = scene.getVariables().get(\"EstadosGame\").getChild(\"Pausa\").getAsNumber() === 1, dt = quieto ? 0 : Math.min(0.1, scene.getTimeManager().getElapsedTime() / 1000);",
                 "      const dentro = !!(scene.lsInteriorE && scene.lsInteriorE.z), son = (dentro && d.SonidoDentro) || d.Sonido || \"\";",
                 "      if (son !== S.son) { // se apunta en el fondo de la escena: al salir de ella se funde solo",
-                "        const F = game.lsSonido; if (S.son) { F.parar(scene, S.son, 0.6); F.fondo.splice(F.fondo.indexOf(S.son), 1); }",
+                "        const F = game.lsSonido; if (F && S.son) { F.parar(scene, S.son, 0.6); F.fondo.splice(F.fondo.indexOf(S.son), 1); }",
                 "        if (son) { F.tocar(scene, son); F.fondo.push(son); } S.son = son;",
                 "      }",
                 "      S.k = Math.max(0, Math.min(1, S.k + (dentro ? -1 : 1) * dt / 0.4));",

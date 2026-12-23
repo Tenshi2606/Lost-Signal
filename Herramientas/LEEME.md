@@ -8,6 +8,8 @@ Trabajan sobre el JSON con GDevelop CERRADO (o recarga el proyecto despues). Esc
 | Mapa nuevo | copia `niveles/nivel0.py` y cambia los datos, luego `python nuevo_mapa.py ../Lost_Signal_Extraction.json salida.json mi_mapa.py`. Un mapa que ya existe NO se rehace (ADR-021): se edita en GDevelop. `--rehacer` lo fuerza y pierde los retoques a mano |
 | Nivel backrooms nuevo, sin fin (`Docs/26` y `29`) | copia `niveles/nivel0.py`, cambia sus datos y `python nuevo_mapa.py ../Lost_Signal_Extraction.json salida.json niveles/mi_nivel.py` |
 | Mapa de bosque o de ciudad (`Docs/37` §7) | copia `niveles/bosque.py` o `niveles/ciudad.py` y lo mismo |
+| Saber qué copiar para usar un sistema en otro juego | `python3 piezas.py` (todas) o `python3 piezas.py lsSonido` (ficha) |
+| Comprobar que guardar y cargar no pierde nada | `node val/guardado.js salida.json [semillas]` |
 | Medir el botín de cada nivel por todas sus fuentes | `node val/botin.js salida.json [expediciones] [mapa]` |
 | Comprobar que lo explorado es lo pisado y se guarda | `node val/carto.js salida.json [semillas] [mapa]` |
 | Comprobar el reparto con muchas semillas | `node val/reparto.js salida.json [semillas] [mapa] [primera]` |

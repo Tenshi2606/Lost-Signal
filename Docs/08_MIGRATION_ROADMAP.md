@@ -39,6 +39,10 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - **Solución:** los 25 pasos de `Docs/12`; cada fallo entra aquí como tarea propia.
 - **Acepta:** cada paso con su resultado. **Pruebas:** M (usuario).
 
+### ◐ EST-23 El guardado aceptaba datos estropeados y no notaba si fallaba · límite de diseño (fase 198)
+- **Evidencia:** leído en el código: con dos objetos con el mismo identificador, pilas por encima del máximo o accesorios que ya no encajan, la carga los daba por buenos. Y si el almacenamiento del aparato está lleno o cerrado, el motor solo lo escribe en la consola: el jugador creía haber guardado.
+- **Solución:** la carga arregla esos casos sin borrar nada (lo que no cabe va al almacén), avisa si la partida es de una versión más nueva o ilegible, y tras guardar se relee lo escrito y se avisa si no está. **Riesgo:** medio: toca la carga. **Pruebas:** S (`val/guardado.js`: 60 partidas al azar vuelven iguales enteras y 720 estropeadas no cortan) · M (`Docs/12` «Fases 198-201»).
+
 ## P1 — Sistemas principales
 
 ### ⏸ EST-05 Región de prueba de la ciudad (P5.3) · validación
@@ -82,6 +86,15 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 ### ⏸ EST-11 Repaso de interfaz y de lo que se sienta mal (P3.4) · mejora
 - **Solución:** solo lo que el usuario vea o sienta mal; cada cosa, su tarea. **Dep:** EST-04. **Pruebas:** M.
 
+### ◐ EST-24 Cargar un arma arrastrando munición · mejora (fase 199)
+- **Solución:** soltar balas sobre un arma (en las manos, mochila, almacén o caja) la carga hasta llenarla y lo que sobra vuelve. **Límite:** entra al momento; abriendo una caja en la expedición el juego no se para, así que ahí es más rápido que recargar con R. Si se nota como ventaja, que tarde lo mismo. **Pruebas:** S · M.
+
+### ◐ EST-25 Aspecto común del inventario · mejora (fase 200)
+- **Solución:** cabeceras, paneles, botones y casillas salen de `Config.UI.Marco`, `Boton` y `Casilla`. Mismos sitios y mismas funciones. **Pruebas:** S (solapes, es/en) · M (verlo con el filtro de tele).
+
+### ☐ EST-26 El resto de pantallas con el mismo aspecto · mejora
+- **Evidencia:** HUD, menús, resultados, mapa y editor táctil llevan sus colores aparte. **Solución:** que lean `Config.UI.Marco` y `Boton`. **Dep:** que el usuario dé por bueno EST-25 en el motor.
+
 ## P3 — Rendimiento
 
 ### ⏸ EST-12 Medir en GDevelop (P0.3) · rendimiento
@@ -100,6 +113,12 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 ### ◐ EST-22 Los ataques de jefe, aparte de la IA · deuda (fase 197)
 - **Evidencia:** `lsIA` era el bloque mayor (607 líneas) y cada jefe nuevo lo haría crecer. **Solución:** `lsPatrones`, en el bloque siguiente; el código es el mismo. **Riesgo:** bajo. **Pruebas:** S (`navegacion.js`, jefe entero) · M (pelear con el Capataz).
 - **Revisado y sin tocar:** `lsInv`, `lsMisiones`, `lsComercio`, `lsArmas`, `lsReparto` y `Sis_Contenedores` son grandes, pero crecen por datos. Se parten solo si un tipo nuevo obliga a escribir código en ellos (por ejemplo, un tipo de punto de interés en `lsReparto`).
+
+### ☑ EST-27 Saber qué se puede llevar a otro juego · organización (fase 201)
+- **Solución:** `Herramientas/piezas.py` lo calcula del proyecto (bloque, librerías obligatorias y opcionales, datos, variables y objetos). `val/librerias.py` falla si dos librerías se necesitan a la vez. **Resultado:** ninguna lo hace; 10 no necesitan nada y 21 más, solo una (casi siempre `lsDatos`). **Límite:** mira el texto, no lo ejecuta fuera del juego. **Pruebas:** V.
+
+### ☐ EST-28 Separar en `Expedicion` lo del mundo y lo del jugador · deuda, antes de la red
+- **Evidencia:** `Docs/29` §3 punto 2. Hoy no molesta a un jugador; con red obliga a tocar guardado, resultados y todo lo que lee la run. **Solución:** solo si se decide hacer multijugador, y como primer paso. **Riesgo:** alto.
 
 ### ☑ EST-13 Probar las herramientas de contenido con un comando · deuda (fase 190)
 - **Evidencia:** el 23-dic `nuevo_item`, `nuevo_arma`, `nuevo_enemigo` (Skorn y robot), `nueva_puerta`, `nuevo_tema` y `nuevo_mapa` pasaron en una copia los cuatro validadores. Se comprobó a mano: nada avisa si un cambio de datos rompe una de ellas.

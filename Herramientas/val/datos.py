@@ -72,6 +72,9 @@ for k in ("Ancho", "Alto", "Separacion", "Opacidad"):
     if not isinstance(UIc.get("Lista", {}).get(k), (int, float)) or UIc["Lista"][k] <= 0: err(f"Config.UI.Lista.{k}: falta o no es > 0")
 for k in ("Fondo", "Borde", "FondoFila", "BordeFila"):
     if len(str(UIc.get("Lista", {}).get(k, "")).split(";")) != 3: err(f"Config.UI.Lista.{k}: debe ser 'r;g;b'")
+for b_, ks_ in {"Casilla": ("Fondo", "Linea", "Encaja", "Objeto", "Nombre"), "Marco": ("Fondo", "Borde", "Cabecera", "Titulo"), "Boton": ("Fondo", "Borde", "Activo", "Bloqueado", "Marca")}.items():  # aspecto comun (fase 200)
+    for k in ks_:
+        if not re.fullmatch(r"\d+;\d+;\d+", str(UIc.get(b_, {}).get(k, ""))): err(f"Config.UI.{b_}.{k}: debe ser 'r;g;b'")
 for k, pn in (UIc.get("Paneles") or {}).items():
     ps_ = pn.get("Pestanas") or [pn]
     for x in ps_:
