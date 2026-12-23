@@ -22,6 +22,8 @@ Mantener el **clic derecho** apunta: la dispersión baja a una décima parte en 
 
 **Móvil.** Dos formas: **arrastrar el botón FUEGO** apunta hacia donde arrastras y con precisión (las armas de tiro suelto disparan al soltar), o el botón **MIRA**, que se queda puesto, para ir con más precisión con la puntería automática. Tocar FUEGO sin arrastrar dispara como antes. La puntería automática ya no apunta a través de los muros.
 
+**Fijar con el dedo (fase 165, solo táctil).** Un toque corto sobre un enemigo a la vista lo fija (aro amarillo) y se apunta a él; tocar otro cambia, tocar el mismo lo suelta. Se decide al levantar el dedo, para que empezar a andar encima de un enemigo no lo fije. Si queda tapado se apunta al más cercano, y a los 2 s se suelta. El apuntado solo ya no elige enemigos de fuera de la pantalla ni salta entre dos que están a la misma distancia. Llevar el joystick más allá del aro es correr (no hay botón). Datos: `Config.Tactil`.
+
 ## 3. Velocidad del jugador
 Andar 160 → **130** px/s y correr 256 → **unos 200**. Los enemigos no se han tocado (`Enemigos.<X>.Stats.Velocidad`: Skorn 65, Acechador 100): andando ya les sacas distancia, así que si se siguen dejando atrás fácil, lo siguiente es subirles la suya. `DatosGame.Config.Jugador.Base` {VelocidadAndar, FactorCorrer}.
 
