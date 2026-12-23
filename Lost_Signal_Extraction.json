@@ -5309,6 +5309,38 @@
         "preloadAsSound": false,
         "preloadInCache": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/armas/Lanzable_Granada_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Lanzable_Granada_1.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/armas/Lanzable_Granada_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Lanzable_Granada_2.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/armas/Lanzable_GranadaPulso_1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Lanzable_GranadaPulso_1.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/armas/Lanzable_GranadaPulso_2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Lanzable_GranadaPulso_2.png",
+        "smoothed": false,
+        "userAdded": true
       }
     ]
   },
@@ -27437,13 +27469,77 @@
           "useMultipleDirections": false,
           "directions": [
             {
-              "looping": false,
-              "metadata": "{\"pskl\":{}}",
-              "timeBetweenFrames": 0.08,
+              "looping": true,
+              "metadata": "",
+              "timeBetweenFrames": 0.12,
               "sprites": [
                 {
                   "hasCustomCollisionMask": false,
-                  "image": "projectil.png",
+                  "image": "Lanzable_Granada_1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                },
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Lanzable_Granada_2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GranadaPulso",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "metadata": "",
+              "timeBetweenFrames": 0.12,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Lanzable_GranadaPulso_1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                },
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "Lanzable_GranadaPulso_2.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -70928,12 +71024,6 @@
                       "value": 260
                     },
                     {
-                      "name": "Animacion",
-                      "persistentUuid": "c1b96a76-e909-4aef-9896-4c0771c1e5c6",
-                      "type": "string",
-                      "value": "Granada"
-                    },
-                    {
                       "name": "Giro",
                       "persistentUuid": "afde8314-1b1d-4c1a-a02d-7fff4a1969b8",
                       "type": "number",
@@ -70956,6 +71046,12 @@
                       "persistentUuid": "0b308c60-6222-4858-8416-37694d0f408a",
                       "type": "number",
                       "value": 420
+                    },
+                    {
+                      "name": "Animacion",
+                      "type": "string",
+                      "value": "Granada",
+                      "persistentUuid": "37dbaab0-b7f3-40ff-872c-500c88e42bae"
                     }
                   ]
                 },
@@ -76965,12 +77061,6 @@
                       "persistentUuid": "8e861b1f-585d-4ca3-8fa9-ab68f72048ba"
                     },
                     {
-                      "name": "Animacion",
-                      "type": "string",
-                      "value": "Granada",
-                      "persistentUuid": "01e4066d-5adc-4338-85e1-fdf61ba40e82"
-                    },
-                    {
                       "name": "Giro",
                       "type": "number",
                       "value": 540,
@@ -76993,6 +77083,12 @@
                       "type": "number",
                       "value": 420,
                       "persistentUuid": "86f21218-858e-4b3c-8b6d-5c447b2b8157"
+                    },
+                    {
+                      "name": "Animacion",
+                      "type": "string",
+                      "value": "GranadaPulso",
+                      "persistentUuid": "62af7d0e-be7b-435f-966a-f08e29b3f041"
                     }
                   ],
                   "persistentUuid": "a9725eb0-6a95-4c01-857f-19bcfefd01e8"
