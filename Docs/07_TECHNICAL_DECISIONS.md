@@ -587,24 +587,39 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Límites:** el contenido de las cajas, el botín suelto y las patrullas no dependen de la semilla. Un claro de 7 x 7 es obligatorio para un punto de interés.
 - **Detalle:** `Docs/37`. **Estado:** implementada (fase 164). Sin probar en GDevelop.
 
-## ADR-099 — Tope de rareza y ajustes por mapa (plan aprobado por el usuario, 22-dic-2026)
+## ADR-099 — Tope de rareza y ajustes por mapa (plan aprobado por el usuario, 22-dic-2026; revisada el 23-dic)
 - **Problema:** abriendo todas las cajas del Nivel 0 hay un 93 % de sacar un legendario (calculado); `Peligro` es solo texto.
-- **Decisión:** `Mapas.<Id>.Ajustes {RarezaMax, Vida, Dano}`; sin él, el mapa sigue como hoy. El tope se aplica en `lsInv.tirar` y en el arma al azar de los robots. Una fuente con `Riesgo` = 1 sube un color.
-- **Límite:** filtrar no basta, porque deja una sala con llave peor que una caja reforzada: también se revisan sus tablas. Lo que ya hay en el almacén no se toca.
-- **Estado:** aceptada, sin implementar (P2.2).
+- **Decisión:** `Mapas.<Id>.Ajustes {RarezaMax, Vida, Dano, Excepciones}`; sin él, el mapa sigue como hoy. Manda el mapa donde está la fuente, no de dónde viene el jugador.
+- **Botín normal:** toda tirada al azar respeta `RarezaMax`. Las entradas son dos: `lsInv.tirar` (cajas, suelto, puntos de interés, cuerpos, salas con llave, eventos, jefes) y el sorteo de arma y conjunto de los robots en `lsEnemigos`. Lo que supera el tope sale del sorteo antes de tirar, así que no quedan cajas vacías.
+- **Recompensa excepcional:** una segunda tirada, aparte, de un solo objeto. Solo existe si la fuente está en `Excepciones [{Fuente, Rareza, Chance, Motivo}]`, con `Rareza` un color por encima del tope como mucho. `Motivo` dice el riesgo: gasta llave, combate por encima del nivel, tiempo límite o ruido. Sustituye al `Riesgo` = 1 de la primera versión, que subía un color a toda la tabla. Máximo una por expedición.
+- **Propuesta inicial (por aprobar):** sala con llave 10 %, jefe 15 %, evento con guardia 5 %. El resto de fuentes, ninguna.
+- **No son sorteo:** premios de misión y tiendas. El validador los enseña con su nivel; superar el tope también exige estar en la lista. Lo que el jugador trae, el kit y lo que ya hay en el almacén no se tocan.
+- **Armas de firma:** `UnidadPesada` solo tiene armas doradas y rojas. Por aprobar: combate con ella y al caer queda inservible (el cuerpo da materiales dentro del tope).
+- **Límite:** filtrar no basta, porque deja una sala con llave peor que una caja reforzada: también se revisan sus tablas (P2.3).
+- **Estado:** aceptada, sin implementar (P2.2); excepciones y armas de firma, por aprobar.
 
-## ADR-100 — Extraer es sostener un enlace (plan aprobado por el usuario, 22-dic-2026)
+## ADR-100 — Extraer es sostener un enlace (plan aprobado por el usuario, 22-dic-2026; criterios del 23-dic)
 - **Problema:** hoy basta con quedarse en un círculo; salir un instante pone el progreso a cero y solo la salida ruidosa atrae enemigos.
 - **Decisión:** sobre `lsExtraccion`, por datos de `Extracciones`: llamada, progreso que baja poco a poco, congelado breve al recibir daño y ruido por tipo con `lsIA.ruido`. Sin librería nueva.
-- **Estado:** aceptada, sin implementar (P1.1).
+- **Tensión:** tres momentos que se notan sin texto (llamada, resistencia, cierre) y en cada uno cambia algo.
+- **Reacción:** al menos 1,5 s entre el aviso de una amenaza y su primer golpe; los refuerzos llegan desde fuera de cámara y por un lado que se oye; se puede soltar el enlace y volver.
+- **Decisiones:** qué salida, cuándo llamar, aguantar o romper para defenderse, y qué gastar.
+- **Diferencias:** cada tipo hace una pregunta distinta. Libre: ¿limpio antes o defiendo? Corriente: ¿qué camino entre interruptor y salida? Pago y contrabando: ¿vale mi botín lo que cuesta salir en silencio? Tardía: ¿aguanto cargado hasta que abra? Ruidosa: ¿tengo munición para un asedio a cambio de una salida que siempre está en su sitio? Un tipo que gana o pierde en todo frente a otro se corrige.
+- **Estado:** aceptada, sin implementar (P1.1 y P1.2). Los números son puntos de partida.
 
-## ADR-101 — Jefes por patrones y un solo sorteo (plan aprobado por el usuario, 22-dic-2026)
+## ADR-101 — Jefes por patrones y un solo sorteo (plan aprobado por el usuario, 22-dic-2026; criterios del 23-dic)
 - **Problema:** un jefe es un enemigo con más vida; el Capataz tiene 75 y cae en cuatro disparos de pistola. Puede salir por lista del mapa, evento y misión a la vez.
 - **Decisión:** `Jefes.<Id>.Patrones`, `Fases[].Patrones` y `Aparicion`, ejecutados por un perfil de `lsIA.PERFILES`. Un jefe por mapa como mucho; el de misión ocupa el hueco. Un jefe sin estos datos sigue como hoy.
-- **Estado:** aceptada, sin implementar (P4.4 y P4.5).
+- **Identidad:** una frase que lo resume, silueta y sonido propios, y una regla que no tenga ningún otro enemigo.
+- **Contrajuego:** todo patrón avisa, tiene al menos dos respuestas (rodar, cubrirse, colocarse, interrumpir) y deja un hueco para castigar. Nada inevitable, nada que encadene aturdimientos, y siempre se puede huir.
+- **Evolución:** cada fase cambia una decisión del jugador, no solo números. Los patrones conocidos vuelven con una variación legible, y el cambio de fase tiene su propio momento, sin daño.
+- **Capataz:** fase 1, embestida que se castiga llevándolo contra un muro; fase 2, el choque acaba en golpe de área y ya no conviene pegarse a él; fase 3, llama a dos Skorn una vez y encadena dos embestidas, la segunda corregida.
+- **Sin fijar:** su vida y su duración. Salen de probar tres vidas con tres equipos (P4.6). 30 a 60 s es una hipótesis.
+- **Estado:** aceptada, sin implementar (P4.4 a P4.6).
 
-## ADR-102 — La ciudad son regiones del generador actual (plan aprobado por el usuario, 22-dic-2026)
-- **Decisión:** cada región es una escena sin borde hecha con `backrooms.py` y su `ESTILO`, unida a las demás por portales. Se empieza solo con el Centro. Máximo 150 x 150 tiles hasta medirlo en el motor.
+## ADR-102 — La ciudad son regiones del generador actual (plan aprobado por el usuario, 22-dic-2026; revisada el 23-dic)
+- **Decisión:** cada región es una escena sin borde hecha con `backrooms.py` y su `ESTILO`, unida a las demás por portales. Se empieza solo con el Centro.
+- **Primero, una región de prueba** de unos 80 × 64 tiles, en gris. Más pequeña no sirve: el ruido más fuerte alcanza 900 px y, dando la vuelta al mapa, llegaría a todas partes. No se hace contenido hasta que transiciones, persistencia, IA, interiores, rendimiento y cartografía pasen en el motor (P5.3). El tamaño máximo sale de esa medida; 150 × 150 es el techo previsto.
 - **Descartado:** un generador aparte y una sola escena gigante.
 - **Estado:** aceptada, sin implementar (P5).
 
@@ -614,3 +629,32 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Por qué al cargar y no al guardar:** es el único momento en que se sabe que el texto se lee. Se pierde como mucho lo hecho desde la última carga.
 - **Por qué otro archivo:** si el archivo entero no se puede leer, GDevelop lo sustituye por uno vacío en cuanto lo consulta (`storagetools.ts`, leído en su repositorio).
 - **Compatibilidad:** `Perfil.Version` no cambia. **Estado:** implementada. Sin probar en GDevelop.
+
+## ADR-104 — Cartografía: un mapa bajo demanda para todos los niveles (propuesta, 23-dic-2026)
+- **Pedido:** mapa completo con M y un botón, que se descubre al explorar; sin minimapa permanente; una base para todos los niveles, incluida la ciudad.
+- **Lo que hay (leído):** el plano de cada nivel es fijo; por expedición cambian salidas, interruptores, puntos de interés, cajas sueltas, guardias y el interior de 26 y 30 salas, sin tocar paredes ni pasos. `backrooms.py` conoce celdas, regiones y pasos, pero no los exporta. Tienen Id propio las puertas, los portales y las salidas (por nombre); no lo tienen habitaciones, pasos ni sectores.
+
+**Tres capas separadas**
+
+| Capa | Dónde | Qué guarda |
+|---|---|---|
+| Definición | `DatosGame.Cartografia.<Mapa>` (la escribe una herramienta) | `Sectores`, `Habitaciones {Id, Tipo, Nombre, Sector, Celdas}`, `Conexiones {Id, A, B, Tipo, Puerta o Portal}`, `Firma` |
+| Permanente | `Perfil.Cartografia.<Mapa>` | Habitaciones y conexiones exploradas o conocidas, salidas fijas vistas, marcadores propios |
+| De la expedición | `Expedicion.Mapas.<Mapa>.Carto` | Lo nuevo de esta salida, salidas y puntos de interés vistos, señales con caducidad |
+
+- **Regla para saber qué es permanente:** lo que no cambia entre expediciones se conserva; lo que se sortea se borra al acabar.
+- **Ids fijos:** la herramienta los da una vez y no los reutiliza. Al repetirla, una habitación con la misma forma conserva el suyo; si cambia de forma, recibe uno nuevo. Así un descubrimiento guardado nunca enseña una sala que ya no es así.
+- **Se deduce de la escena, no del generador:** el Nivel 0 está retocado a mano. Se parte en celdas de 8 × 8 tiles; donde no hay pared entre celdas, es la misma habitación. En una zona abierta, la habitación grande se descubre celda a celda.
+- **Si el plano no coincide:** al montar el nivel, `lsCarto` compara las paredes con `Firma`. Si difieren, avisa en consola y dibuja solo lo pisado en esa expedición, con los tiles reales. Un nivel futuro con varios planos dirá cuál toca en `Expedicion`.
+- **Tres estados y un bloqueo:** desconocida (no se dibuja), conocida por información (contorno), explorada (rellena). Una conexión vista hacia una sala desconocida es un trazo que se corta. Bloqueada = puerta con llave sin abrir.
+- **`lsCarto`, una librería:** `tick` (solo trabaja al cambiar de celda), `revelar(origen, ids)`, `senal(tipo, sitio, segundos)`, `marcador`, `consolidar`, `dibujar`. Ningún mapa lleva lógica propia. Nunca pregunta por cajas ni enemigos.
+- **Panel sin pausa**, como el de saqueo (ADR-037): `UIAbierta` = 1 sin `Pausa`. Los enemigos, los eventos y la extracción siguen. Rueda y arrastre para zoom y desplazamiento. En el Santuario no hay simulación que parar.
+- **Entrada:** `ConfigGame.Input.Mapa` = `m` (libre), se cambia en Opciones. Botón en el HUD táctil. En PC el cursor no existe mientras se juega, así que el botón va en el inventario y en la pausa.
+- **Mapa sin fin:** se guarda la celda canónica y se dibuja una sola copia, centrada en el jugador.
+- **Interiores y ciudad:** un interior de la misma escena es una habitación de tipo `Interior`. Una escena aparte es otro mapa con su definición, unido por un portal.
+- **Santuario:** un módulo de datos. Propuesta: 1, consultar los niveles conocidos; 2, los terminales dan el sector entero; 3, los aparatos llegan más lejos.
+- **Dependencias:** `lsNivel` (tiles reales), `lsBucle` (vuelta), `lsPuertas` y `Expedicion.Mapas.<Id>.Puertas` (bloqueos), `lsMapa` (estado de la expedición), `lsReparto` (salidas y puntos de interés ya colocados), `lsExtraccion` (estado de la salida), `lsSensores` (señales), `runtimeScene.lsFuentes` (terminales), `lsMisiones` (objetivos con `Marca`), `lsProgreso` (módulo), `Sis_Input`, `lsOpciones` e idiomas. `val/mapa.py` avisa si la definición está vieja.
+- **Compatibilidad:** rama nueva en `Perfil`, sin subir `Version`. `Perfil.Mapas` no cambia: sigue diciendo qué niveles conoces.
+- **Descartado:** pintar el mapa desde los tiles sin Ids (no distingue salas ni sobrevive a un cambio), usar la rejilla de `lsNav` (pensada para rutas) y una textura de niebla por nivel (pesa y no dice qué es cada sala).
+- **Riesgos:** que se note que el nivel se repite; que las celdas de 8 × 8 no encajen con un mapa futuro dibujado a mano; el coste real del dibujo, sin medir.
+- **Estado:** propuesta. Decisiones abiertas en `Docs/08`, «Por aprobar».
