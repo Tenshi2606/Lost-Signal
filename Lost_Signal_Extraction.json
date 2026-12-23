@@ -4361,6 +4361,846 @@
         "preloadAsSound": false,
         "preloadInCache": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/skorn_paso.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "skorn_paso.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/skorn_alerta.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "skorn_alerta.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/skorn_prepara.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "skorn_prepara.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/skorn_muerte.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "skorn_muerte.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/robot_paso.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "robot_paso.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/robot_alerta.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "robot_alerta.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/robot_muerte.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "robot_muerte.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/pesada_paso.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "pesada_paso.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/pesada_alerta.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "pesada_alerta.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/pesada_muerte.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "pesada_muerte.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/ambiente_hormigon.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "ambiente_hormigon.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/tension_combate.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "tension_combate.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/tension_extraccion.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "tension_extraccion.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/run_03_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "run_03_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/run_03_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "run_03_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/impacto_carne_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "impacto_carne_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/impacto_carne_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "impacto_carne_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/impacto_metal_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "impacto_metal_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/impacto_metal_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "impacto_metal_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/impacto_muro_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "impacto_muro_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/impacto_muro_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "impacto_muro_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/dano_jugador_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "dano_jugador_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/dano_jugador_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "dano_jugador_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/explosion_10_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "explosion_10_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/explosion_10_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "explosion_10_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/skorn_paso_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "skorn_paso_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/skorn_paso_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "skorn_paso_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/skorn_alerta_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "skorn_alerta_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/skorn_alerta_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "skorn_alerta_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/robot_paso_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "robot_paso_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/robot_paso_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "robot_paso_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/pesada_paso_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "pesada_paso_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/pesada_paso_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "pesada_paso_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_pistola_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_pistola_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_pistola_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_pistola_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_rifle_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_rifle_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_rifle_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_rifle_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_sb24_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_sb24_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_sb24_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_sb24_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_sk9_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_sk9_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_sk9_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_sk9_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_carabina_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_carabina_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_carabina_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_carabina_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_rata_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_rata_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_rata_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_rata_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_zumbador_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_zumbador_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_zumbador_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_zumbador_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_avispa_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_avispa_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_avispa_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_avispa_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_vk47_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_vk47_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_vk47_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_vk47_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_clarin_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_clarin_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_clarin_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_clarin_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_lince_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_lince_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_lince_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_lince_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_vibora_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_vibora_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_vibora_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_vibora_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_colmena_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_colmena_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_colmena_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_colmena_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_pulso_p1_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_pulso_p1_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_pulso_p1_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_pulso_p1_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_cicatriz_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_cicatriz_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_cicatriz_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_cicatriz_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_martillo_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_martillo_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_martillo_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_martillo_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_prisma_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_prisma_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_prisma_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_prisma_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_arco_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_arco_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_arco_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_arco_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_nova_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_nova_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_nova_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_nova_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_mando_cero_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_mando_cero_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_mando_cero_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_mando_cero_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_desgarrador_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_desgarrador_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_desgarrador_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_desgarrador_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_escopeta_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_escopeta_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_lanzamisiles_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_lanzamisiles_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_skd9_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_skd9_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_revolver_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_revolver_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_escopeta_auto_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_escopeta_auto_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_recortada_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_recortada_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_aguila_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_aguila_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_halcon_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_halcon_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/disparo_behemot_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "disparo_behemot_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
       }
     ]
   },
@@ -42197,6 +43037,74 @@
                       "persistentUuid": "76bc198d-594a-454e-a127-2c778df6ee81"
                     }
                   ]
+                },
+                {
+                  "name": "Pasos",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Sigilo",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 34,
+                          "persistentUuid": "7d015d43-9a1f-470f-ab03-8355a465cb59"
+                        },
+                        {
+                          "name": "Volumen",
+                          "type": "number",
+                          "value": 0.25,
+                          "persistentUuid": "6b57050c-fee1-4119-9977-161cf7b8d643"
+                        }
+                      ],
+                      "persistentUuid": "d555320c-0e3e-451a-9265-e53f1db1f91d"
+                    },
+                    {
+                      "name": "Andar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 46,
+                          "persistentUuid": "1249c483-2440-48f5-8d53-48a534963b09"
+                        },
+                        {
+                          "name": "Volumen",
+                          "type": "number",
+                          "value": 0.75,
+                          "persistentUuid": "3aa57ef3-f075-49a8-97a4-a659466b50e8"
+                        }
+                      ],
+                      "persistentUuid": "285cf4f6-9d70-49b8-8e70-487c06ac99ab"
+                    },
+                    {
+                      "name": "Correr",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 58,
+                          "persistentUuid": "b3d6d9d2-a23c-4247-9d3d-fde18eefd5bb"
+                        },
+                        {
+                          "name": "Volumen",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "078a70cb-7a70-4e49-8c88-c8c4323d289f"
+                        }
+                      ],
+                      "persistentUuid": "128c5f0e-b99a-49de-be0c-dc49dd66038b"
+                    }
+                  ],
+                  "persistentUuid": "3506d04a-1a1b-434f-9dbe-aecd03629a63"
                 }
               ]
             },
@@ -45144,16 +46052,16 @@
                       "type": "structure",
                       "children": [
                         {
-                          "name": "Ambiente",
-                          "persistentUuid": "9862bd60-d7a0-443b-a804-631d98c31ad9",
-                          "type": "string",
-                          "value": "AmbienteNivel"
-                        },
-                        {
                           "name": "Musica",
                           "persistentUuid": "4ad2f585-2d3e-4931-8abf-3713f0b71aa7",
                           "type": "string",
                           "value": ""
+                        },
+                        {
+                          "name": "Ambiente",
+                          "type": "string",
+                          "value": "AmbienteHormigon",
+                          "persistentUuid": "de007cd4-649f-4052-a643-2e39b4b89fef"
                         }
                       ]
                     },
@@ -45242,6 +46150,58 @@
                   "persistentUuid": "8ad5736b-a426-486f-b666-94b47a2f59a4",
                   "type": "number",
                   "value": 0.2
+                },
+                {
+                  "name": "Juntos",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ventana",
+                      "type": "number",
+                      "value": 0.1,
+                      "persistentUuid": "ecf7bb1f-e40e-400d-b3df-42b3100585bd"
+                    },
+                    {
+                      "name": "Maximo",
+                      "type": "number",
+                      "value": 8,
+                      "persistentUuid": "df5324c0-bc26-45ca-8915-d2a3a7d54ddf"
+                    }
+                  ],
+                  "persistentUuid": "03ce0f6b-fb43-40df-ada7-9d7f007047c9"
+                },
+                {
+                  "name": "Tension",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Combate",
+                      "type": "string",
+                      "value": "TensionCombate",
+                      "persistentUuid": "0307db96-d7c6-4be5-a83e-3d815488e44c"
+                    },
+                    {
+                      "name": "Extraccion",
+                      "type": "string",
+                      "value": "TensionExtraccion",
+                      "persistentUuid": "5f874273-5b0d-4f49-8115-be2a497b2f28"
+                    },
+                    {
+                      "name": "Entra",
+                      "type": "number",
+                      "value": 1.2,
+                      "persistentUuid": "13ef9ec9-97d3-42bf-8d27-e8661bf96b71"
+                    },
+                    {
+                      "name": "Sale",
+                      "type": "number",
+                      "value": 4,
+                      "persistentUuid": "0efc841c-b40e-4099-b880-1303f4f6703e"
+                    }
+                  ],
+                  "persistentUuid": "398c156e-33de-4cd4-80f1-55c9af5760f7"
                 }
               ]
             },
@@ -49119,6 +50079,328 @@
                 }
               ],
               "persistentUuid": "b432bb4a-ee91-42ea-8926-f893c844f3aa"
+            },
+            {
+              "name": "Voces",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Calla",
+                  "type": "number",
+                  "value": 5,
+                  "persistentUuid": "e9c17fe3-813a-4c21-9cb1-67208ecf68c7"
+                },
+                {
+                  "name": "Skorn",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Pasos",
+                      "type": "string",
+                      "value": "Skorn_Paso",
+                      "persistentUuid": "67073271-be37-4b87-b244-e2f451758754"
+                    },
+                    {
+                      "name": "Paso",
+                      "type": "number",
+                      "value": 34,
+                      "persistentUuid": "450d57dc-16f7-4f7c-bf7f-a6f0393b9d5e"
+                    },
+                    {
+                      "name": "Alerta",
+                      "type": "string",
+                      "value": "Skorn_Alerta",
+                      "persistentUuid": "94498ae3-8dd6-4bad-b06b-e0caba8e0f35"
+                    },
+                    {
+                      "name": "Prepara",
+                      "type": "string",
+                      "value": "Skorn_Prepara",
+                      "persistentUuid": "5ff92360-e787-4da7-8a02-c8faa3666f3e"
+                    },
+                    {
+                      "name": "Muerte",
+                      "type": "string",
+                      "value": "Skorn_Muerte",
+                      "persistentUuid": "52fffc30-545b-4726-afc4-ae7caebe7f15"
+                    },
+                    {
+                      "name": "Tono",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "fe311385-9e7b-416d-888b-d7a7c25a3459"
+                    }
+                  ],
+                  "persistentUuid": "143c214b-c556-469c-9cb4-926b42556e01"
+                },
+                {
+                  "name": "Acechador",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Pasos",
+                      "type": "string",
+                      "value": "Skorn_Paso",
+                      "persistentUuid": "a1782e09-06ee-441a-be9e-c52f00a8f2ff"
+                    },
+                    {
+                      "name": "Paso",
+                      "type": "number",
+                      "value": 26,
+                      "persistentUuid": "1cd13e29-8fdf-42c7-9d76-89324b0f0a8d"
+                    },
+                    {
+                      "name": "Alerta",
+                      "type": "string",
+                      "value": "Skorn_Alerta",
+                      "persistentUuid": "05101a11-fea5-4dac-be14-60f10f01b8b7"
+                    },
+                    {
+                      "name": "Prepara",
+                      "type": "string",
+                      "value": "Skorn_Prepara",
+                      "persistentUuid": "8684faff-5165-4950-9162-26b7d9ee4be6"
+                    },
+                    {
+                      "name": "Muerte",
+                      "type": "string",
+                      "value": "Skorn_Muerte",
+                      "persistentUuid": "21e77051-5cab-4657-83b2-3083cb7a5811"
+                    },
+                    {
+                      "name": "Tono",
+                      "type": "number",
+                      "value": 1.45,
+                      "persistentUuid": "9c7cac6a-a255-49a4-a4c8-f0328d9e476e"
+                    }
+                  ],
+                  "persistentUuid": "891e1024-00d8-4696-8b66-493ced7df17e"
+                },
+                {
+                  "name": "Bruto",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Pasos",
+                      "type": "string",
+                      "value": "Pesada_Paso",
+                      "persistentUuid": "e6a4bc10-9c75-47c8-af3d-ede9b8a007e6"
+                    },
+                    {
+                      "name": "Paso",
+                      "type": "number",
+                      "value": 44,
+                      "persistentUuid": "b72546e6-92a1-4286-b0a2-1f262d022689"
+                    },
+                    {
+                      "name": "Alerta",
+                      "type": "string",
+                      "value": "Skorn_Alerta",
+                      "persistentUuid": "f633589e-281a-4152-b3bc-e2b8f20423b6"
+                    },
+                    {
+                      "name": "Prepara",
+                      "type": "string",
+                      "value": "Skorn_Prepara",
+                      "persistentUuid": "aa847ce3-cae4-4f0b-8dfc-509f9971b307"
+                    },
+                    {
+                      "name": "Muerte",
+                      "type": "string",
+                      "value": "Skorn_Muerte",
+                      "persistentUuid": "ae8d1901-e813-4491-a93d-f53cbfbcae52"
+                    },
+                    {
+                      "name": "Tono",
+                      "type": "number",
+                      "value": 0.62,
+                      "persistentUuid": "1d865923-54bd-4955-8f69-19b10bf33849"
+                    }
+                  ],
+                  "persistentUuid": "348f7dff-b220-4b69-98ad-3d94cad0903e"
+                },
+                {
+                  "name": "Vastago",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Pasos",
+                      "type": "string",
+                      "value": "Skorn_Paso",
+                      "persistentUuid": "89013c3d-5086-4f4d-8416-5731e645b954"
+                    },
+                    {
+                      "name": "Paso",
+                      "type": "number",
+                      "value": 16,
+                      "persistentUuid": "c7db267b-e0c7-4162-94a0-fbaf79b973fb"
+                    },
+                    {
+                      "name": "Alerta",
+                      "type": "string",
+                      "value": "Skorn_Alerta",
+                      "persistentUuid": "f5e68b59-b16f-4edd-9bfb-6899109f389f"
+                    },
+                    {
+                      "name": "Prepara",
+                      "type": "string",
+                      "value": "Skorn_Prepara",
+                      "persistentUuid": "68cf2efb-c698-4f4a-86e5-85a3f3d9e2ef"
+                    },
+                    {
+                      "name": "Muerte",
+                      "type": "string",
+                      "value": "Skorn_Muerte",
+                      "persistentUuid": "67a4deb8-d281-408e-b504-93e93a4339b6"
+                    },
+                    {
+                      "name": "Tono",
+                      "type": "number",
+                      "value": 0.45,
+                      "persistentUuid": "173fb971-4ee7-4b57-b63b-04894a108bb4"
+                    }
+                  ],
+                  "persistentUuid": "b6db5602-1384-4acf-b84f-7da746f0a836"
+                },
+                {
+                  "name": "Robot",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Pasos",
+                      "type": "string",
+                      "value": "Robot_Paso",
+                      "persistentUuid": "6512c9e6-0e2d-4bfe-86b2-9bc594e84f16"
+                    },
+                    {
+                      "name": "Paso",
+                      "type": "number",
+                      "value": 36,
+                      "persistentUuid": "4a2b1730-e6c8-492f-96b4-b586250f392b"
+                    },
+                    {
+                      "name": "Alerta",
+                      "type": "string",
+                      "value": "Robot_Alerta",
+                      "persistentUuid": "d0db170c-88b6-4488-ba9e-17da852a560e"
+                    },
+                    {
+                      "name": "Prepara",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "40c923b7-ecd0-455d-ba3a-00884adabbad"
+                    },
+                    {
+                      "name": "Muerte",
+                      "type": "string",
+                      "value": "Robot_Muerte",
+                      "persistentUuid": "6b4d1249-0d2f-45a5-a524-a01c5c5a69c9"
+                    },
+                    {
+                      "name": "Tono",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "851ce039-3bb1-4d3a-b224-6323ac45272a"
+                    }
+                  ],
+                  "persistentUuid": "fec99e29-89ea-4f79-b68c-922440d89984"
+                },
+                {
+                  "name": "Explorador",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Pasos",
+                      "type": "string",
+                      "value": "Robot_Paso",
+                      "persistentUuid": "1085954a-071b-48e9-889b-5900f45a8ad3"
+                    },
+                    {
+                      "name": "Paso",
+                      "type": "number",
+                      "value": 22,
+                      "persistentUuid": "caacc90f-4ed7-4065-ab35-6b980eaf06c8"
+                    },
+                    {
+                      "name": "Alerta",
+                      "type": "string",
+                      "value": "Robot_Alerta",
+                      "persistentUuid": "f530a401-3e83-4a5f-8074-6cbc3ad89317"
+                    },
+                    {
+                      "name": "Prepara",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "f05b6a48-2ef9-4b05-934f-a3fc8ab9344d"
+                    },
+                    {
+                      "name": "Muerte",
+                      "type": "string",
+                      "value": "Robot_Muerte",
+                      "persistentUuid": "a6baff0a-ce92-46af-a02e-8e9f60581f1a"
+                    },
+                    {
+                      "name": "Tono",
+                      "type": "number",
+                      "value": 1.6,
+                      "persistentUuid": "e72ff73a-13f0-4bee-be45-7be4947d2c7b"
+                    }
+                  ],
+                  "persistentUuid": "da2dff20-172a-43c5-9081-0f4e67888bf0"
+                },
+                {
+                  "name": "Pesada",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Pasos",
+                      "type": "string",
+                      "value": "Pesada_Paso",
+                      "persistentUuid": "81563aa8-d269-4f44-b54f-5f9e52c49727"
+                    },
+                    {
+                      "name": "Paso",
+                      "type": "number",
+                      "value": 40,
+                      "persistentUuid": "393f5895-6df6-4a74-bb2e-2b1884039ac9"
+                    },
+                    {
+                      "name": "Alerta",
+                      "type": "string",
+                      "value": "Pesada_Alerta",
+                      "persistentUuid": "f90e68dd-5b51-4858-b5df-9263153ee06a"
+                    },
+                    {
+                      "name": "Prepara",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "95a83e35-b77a-41de-9dd8-c9439922ba1d"
+                    },
+                    {
+                      "name": "Muerte",
+                      "type": "string",
+                      "value": "Pesada_Muerte",
+                      "persistentUuid": "d7d42de6-a0d7-48b3-83a7-e8da5d813260"
+                    },
+                    {
+                      "name": "Tono",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "82074174-ac0f-4353-aa83-04a3e65ee891"
+                    }
+                  ],
+                  "persistentUuid": "f6a8a2b5-b6a1-4287-9d1e-76a9cfffca33"
+                }
+              ],
+              "persistentUuid": "69a6a692-a507-45b2-875a-14201ce97871"
             }
           ]
         },
@@ -50214,6 +51496,12 @@
                       "persistentUuid": "f39318af-948f-49b8-8633-781789b33848",
                       "type": "string",
                       "value": "Explorador"
+                    },
+                    {
+                      "name": "Voz",
+                      "type": "string",
+                      "value": "Explorador",
+                      "persistentUuid": "1d3783a8-2d0c-4486-b314-9c372bb11b41"
                     }
                   ]
                 },
@@ -50898,6 +52186,12 @@
                       "type": "string",
                       "value": "Robot de asalto",
                       "persistentUuid": "6b212811-172d-4dc1-aaec-e90b56e75e17"
+                    },
+                    {
+                      "name": "Voz",
+                      "type": "string",
+                      "value": "Robot",
+                      "persistentUuid": "d7875399-6641-467b-a162-c0a611a8bc65"
                     }
                   ]
                 },
@@ -51689,6 +52983,12 @@
                       "type": "string",
                       "value": "Robot escopeta",
                       "persistentUuid": "6b5f36b0-4797-42c7-b090-0592814e9950"
+                    },
+                    {
+                      "name": "Voz",
+                      "type": "string",
+                      "value": "Robot",
+                      "persistentUuid": "a308d971-4bac-466b-bfd1-3f9fbba2e76e"
                     }
                   ]
                 },
@@ -52518,6 +53818,12 @@
                       "type": "string",
                       "value": "Robot guardia",
                       "persistentUuid": "1e6785b8-9695-4652-9dcb-ea859def6e81"
+                    },
+                    {
+                      "name": "Voz",
+                      "type": "string",
+                      "value": "Robot",
+                      "persistentUuid": "f86d7070-b285-408d-a365-2328257751fb"
                     }
                   ]
                 },
@@ -53163,6 +54469,12 @@
                       "persistentUuid": "d49ecd93-eca0-4948-b651-6340c7660eec",
                       "type": "string",
                       "value": "Skorn"
+                    },
+                    {
+                      "name": "Voz",
+                      "type": "string",
+                      "value": "Skorn",
+                      "persistentUuid": "07e4dd6b-4d83-45af-9506-d153fdfbaa47"
                     }
                   ]
                 },
@@ -53579,6 +54891,12 @@
                       "persistentUuid": "fb3dd3bc-f8ff-49f3-991d-3aa1a065d204",
                       "type": "string",
                       "value": "Skorn acechador"
+                    },
+                    {
+                      "name": "Voz",
+                      "type": "string",
+                      "value": "Acechador",
+                      "persistentUuid": "a1681b45-1211-43b7-a7c8-6a0dd0335e91"
                     }
                   ]
                 },
@@ -53982,6 +55300,12 @@
                       "persistentUuid": "847d0d98-79eb-44be-a3f4-41cbb028b8ae",
                       "type": "string",
                       "value": "Skorn bruto"
+                    },
+                    {
+                      "name": "Voz",
+                      "type": "string",
+                      "value": "Bruto",
+                      "persistentUuid": "5ac12fc5-3baf-41e4-8023-539bef1abe39"
                     }
                   ]
                 },
@@ -54429,6 +55753,12 @@
                       "persistentUuid": "d9217b97-649e-4e85-8db9-584066fd0b8a",
                       "type": "string",
                       "value": "Unidad pesada"
+                    },
+                    {
+                      "name": "Voz",
+                      "type": "string",
+                      "value": "Pesada",
+                      "persistentUuid": "c951b6ca-ee07-41ef-833d-ed50e5ef800b"
                     }
                   ]
                 },
@@ -55116,6 +56446,12 @@
                       "persistentUuid": "aa605c24-c0f5-434b-82cb-be4fef11f8fc",
                       "type": "string",
                       "value": "Vastago"
+                    },
+                    {
+                      "name": "Voz",
+                      "type": "string",
+                      "value": "Vastago",
+                      "persistentUuid": "339b3db6-934c-4b5a-a495-e88ab190f63a"
                     }
                   ]
                 },
@@ -93308,6 +94644,12 @@
                   "persistentUuid": "966b6ccb-7bcb-4981-875f-86946191fe4e",
                   "type": "number",
                   "value": 0.7
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "f052e494-3530-49d9-a8ad-9bc3a5bc92e5"
                 }
               ]
             },
@@ -93608,6 +94950,24 @@
                   "persistentUuid": "d5f80498-e60f-4ae2-b1b6-9061d3b71738",
                   "type": "number",
                   "value": 0.9
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "explosion_10_v2.wav",
+                      "persistentUuid": "3d16e1ae-1e0e-4d93-b1a1-b1ab2db144aa"
+                    },
+                    {
+                      "type": "string",
+                      "value": "explosion_10_v3.wav",
+                      "persistentUuid": "d5a15ae6-c872-4bcc-ac1f-52532491ab59"
+                    }
+                  ],
+                  "persistentUuid": "2d32661b-e27f-412d-8074-3f6ccbb640e3"
                 }
               ]
             },
@@ -93708,6 +95068,12 @@
                   "persistentUuid": "2781ce7c-9b61-4901-b8d7-e49b39f41dc4",
                   "type": "number",
                   "value": 0.45
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "4251160d-e396-4ba5-a3ba-ab69a666e6e7"
                 }
               ]
             },
@@ -94058,6 +95424,12 @@
                   "persistentUuid": "8a1e4b28-66ce-4771-bc33-2ae66997281e",
                   "type": "number",
                   "value": 1
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "64857365-8dc4-4387-9cd4-6cb440f1116e"
                 }
               ]
             },
@@ -94148,16 +95520,34 @@
                   "value": 0.9
                 },
                 {
-                  "name": "Unico",
-                  "persistentUuid": "28cf2b37-471d-44e6-962c-4249e2a0a6e3",
-                  "type": "number",
-                  "value": 1
-                },
-                {
                   "name": "Volumen",
                   "persistentUuid": "a3a4f1ba-ccf1-4144-8562-ecd589b50c20",
                   "type": "number",
                   "value": 1
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "run_03_v2.wav",
+                      "persistentUuid": "e99693ef-847c-4920-aaa0-0c116aa25665"
+                    },
+                    {
+                      "type": "string",
+                      "value": "run_03_v3.wav",
+                      "persistentUuid": "e95e08b1-a9f9-49a3-b02c-b57ce0353c1b"
+                    }
+                  ],
+                  "persistentUuid": "39b32451-b0a0-4c95-9741-746ea0849d13"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "a9e13782-a1a6-4688-bebe-c638f5d13fc6"
                 }
               ]
             },
@@ -94807,6 +96197,12 @@
                   "type": "number",
                   "value": 0.6,
                   "persistentUuid": "d9c1fffd-8530-4b64-96b8-e5e3e87e0fd3"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "a798a5ec-71e7-45a3-b64a-33be4ea2661b"
                 }
               ],
               "persistentUuid": "2792cbdd-fc59-419d-a019-beb97775660e"
@@ -94857,6 +96253,24 @@
                   "type": "number",
                   "value": 0.75,
                   "persistentUuid": "32d3a8d8-0956-43ac-ab21-747079f5a2c6"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_pistola_v2.wav",
+                      "persistentUuid": "9eece6a4-297b-4b91-814c-56c6b9b57425"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_pistola_v3.wav",
+                      "persistentUuid": "8ace1ccb-5189-40b2-a758-638332c953c6"
+                    }
+                  ],
+                  "persistentUuid": "cc82fd8d-5183-4485-8853-02e31a5e0126"
                 }
               ],
               "persistentUuid": "18f660f6-84c8-4ae1-8100-94819f76cfe6"
@@ -94907,6 +96321,19 @@
                   "type": "number",
                   "value": 0.9,
                   "persistentUuid": "e49e8e86-9612-4b60-a6c2-839865a16a25"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_revolver_v2.wav",
+                      "persistentUuid": "7e78c325-53d0-47f2-a6c6-de6eb3cb863d"
+                    }
+                  ],
+                  "persistentUuid": "22efb81f-2da2-4fc4-adcf-e94ad116ffbd"
                 }
               ],
               "persistentUuid": "75e17a81-591e-472f-8597-e1fa30ec9a3b"
@@ -94957,6 +96384,24 @@
                   "type": "number",
                   "value": 0.6,
                   "persistentUuid": "87c48407-28fe-43c6-8295-7e9c124aaeaa"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_sb24_v2.wav",
+                      "persistentUuid": "5aca1462-3a07-4fbc-8d58-19bd4eacd5fa"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_sb24_v3.wav",
+                      "persistentUuid": "f8021030-694e-4800-8bce-3ef691d699aa"
+                    }
+                  ],
+                  "persistentUuid": "aa69ff08-fa52-4d09-a1af-766787c5aba4"
                 }
               ],
               "persistentUuid": "439fcea2-78f0-4fde-9901-a827fe139f72"
@@ -95007,6 +96452,24 @@
                   "type": "number",
                   "value": 0.7,
                   "persistentUuid": "7ef88835-90b8-42ba-8cff-3d651ea15b4a"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_sk9_v2.wav",
+                      "persistentUuid": "5f10a80f-bc5e-4683-b7b3-d3aaad4b3f96"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_sk9_v3.wav",
+                      "persistentUuid": "51e8d912-dec2-4ba9-a478-aa11207b24c6"
+                    }
+                  ],
+                  "persistentUuid": "f1b3b31d-53e3-484a-9804-615183398ecc"
                 }
               ],
               "persistentUuid": "5d196e47-90f4-4975-8bb9-f051ab096929"
@@ -95057,6 +96520,19 @@
                   "type": "number",
                   "value": 1,
                   "persistentUuid": "84973101-725b-4150-a7b9-4a8ade165e23"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_skd9_v2.wav",
+                      "persistentUuid": "889e69c0-a29b-44a9-a271-b511e6da23b1"
+                    }
+                  ],
+                  "persistentUuid": "18ca7ee0-f20f-49c0-8520-e0134c1aa2fa"
                 }
               ],
               "persistentUuid": "14b76f5d-7a98-458f-85a7-5779164057f7"
@@ -95107,6 +96583,24 @@
                   "type": "number",
                   "value": 0.75,
                   "persistentUuid": "ea288e16-973e-4cae-9cf7-447bfb94ae03"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_rifle_v2.wav",
+                      "persistentUuid": "cd8eaf34-038d-4fe1-882a-052d327f7198"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_rifle_v3.wav",
+                      "persistentUuid": "26b60b5b-23b0-41e1-8750-0e87a94b1a7a"
+                    }
+                  ],
+                  "persistentUuid": "a969a104-3e42-40ad-afe0-7322bb8ee1f8"
                 }
               ],
               "persistentUuid": "d98c7f30-5a13-4c99-a15f-a9f3b05f0a12"
@@ -95157,6 +96651,24 @@
                   "type": "number",
                   "value": 0.8,
                   "persistentUuid": "d6978b1f-8e47-48c0-a6d3-0cfbbbf161e5"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_carabina_v2.wav",
+                      "persistentUuid": "e908f2af-8b8e-4379-b3db-31839f60880d"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_carabina_v3.wav",
+                      "persistentUuid": "10c0dfca-4ba8-4808-998b-a487f9bf9f41"
+                    }
+                  ],
+                  "persistentUuid": "ac19f558-e4df-4cc9-8e29-3edfda423fe6"
                 }
               ],
               "persistentUuid": "b77a3c3d-98e5-49d0-99a1-d8a9f84e6360"
@@ -95207,6 +96719,19 @@
                   "type": "number",
                   "value": 1,
                   "persistentUuid": "a3b337f2-6c9b-43e8-879d-b881261c6b0a"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_escopeta_v2.wav",
+                      "persistentUuid": "618f18c3-97b0-487d-9dc8-be1334c1e3c1"
+                    }
+                  ],
+                  "persistentUuid": "1d0f7282-394d-4082-af72-0df68bb43cd8"
                 }
               ],
               "persistentUuid": "860229f6-cc5f-4380-8802-1342a2219351"
@@ -95257,6 +96782,19 @@
                   "type": "number",
                   "value": 0.9,
                   "persistentUuid": "4ceffba3-661a-497a-a0b7-511747c95013"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_escopeta_auto_v2.wav",
+                      "persistentUuid": "675e2ec4-f1da-4837-8de2-1002215f2adf"
+                    }
+                  ],
+                  "persistentUuid": "0f276957-e641-4f1f-b344-6660ca0fdada"
                 }
               ],
               "persistentUuid": "6b4594b7-aa8f-4c5a-811f-255136b00695"
@@ -95307,6 +96845,19 @@
                   "type": "number",
                   "value": 0.95,
                   "persistentUuid": "7c383739-30ae-438d-8c42-a4fd2908d11e"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_lanzamisiles_v2.wav",
+                      "persistentUuid": "019f51cf-9138-495c-9931-7362195ae823"
+                    }
+                  ],
+                  "persistentUuid": "88063272-446c-4633-a7be-279d2bd41703"
                 }
               ],
               "persistentUuid": "930daedc-71da-4a13-8ea9-7cf49b6f6bf6"
@@ -95357,6 +96908,30 @@
                   "type": "number",
                   "value": 0.85,
                   "persistentUuid": "30121ee1-5096-4dfc-9e77-db6f9760a315"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "dano_jugador_v2.wav",
+                      "persistentUuid": "aff76064-06b5-4786-87fc-11ab5be22b25"
+                    },
+                    {
+                      "type": "string",
+                      "value": "dano_jugador_v3.wav",
+                      "persistentUuid": "288858e6-101a-4bb0-9a03-dde5fc630785"
+                    }
+                  ],
+                  "persistentUuid": "70abe100-cdbb-4010-981d-a61585ce1e79"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "15305f67-8954-45b4-a352-002d8ce0110a"
                 }
               ],
               "persistentUuid": "915cc75c-f591-4301-a40b-475ab0048f27"
@@ -95407,6 +96982,24 @@
                   "type": "number",
                   "value": 0.7,
                   "persistentUuid": "bd5ed468-764b-4bad-9a17-b0bf23761003"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "impacto_carne_v2.wav",
+                      "persistentUuid": "0f33ca4e-6c17-4313-a642-2c838dd6895a"
+                    },
+                    {
+                      "type": "string",
+                      "value": "impacto_carne_v3.wav",
+                      "persistentUuid": "43e7ca97-af7e-472c-8f56-1bf53a9164f5"
+                    }
+                  ],
+                  "persistentUuid": "df1aa275-d3ec-460b-bc34-cb82dd6ec945"
                 }
               ],
               "persistentUuid": "c7b796d7-5823-4e42-ad63-ebc8c34b97fe"
@@ -95457,6 +97050,24 @@
                   "type": "number",
                   "value": 0.6,
                   "persistentUuid": "caac909d-7813-4d8e-9077-c7dda1b96b27"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "impacto_metal_v2.wav",
+                      "persistentUuid": "14f1285a-fcc8-4109-9a10-b79e204cad87"
+                    },
+                    {
+                      "type": "string",
+                      "value": "impacto_metal_v3.wav",
+                      "persistentUuid": "93dc4b75-ed36-4783-aa9b-2a8166a6761b"
+                    }
+                  ],
+                  "persistentUuid": "ff34ab73-4d01-481a-9946-577177139d2e"
                 }
               ],
               "persistentUuid": "b8b0cdae-94d4-44c7-b0f9-9bebcc5bb2f0"
@@ -95507,6 +97118,30 @@
                   "type": "number",
                   "value": 0.42,
                   "persistentUuid": "8b5c6723-5303-4c70-bfd0-e9f9008986da"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "impacto_muro_v2.wav",
+                      "persistentUuid": "25b0e636-1861-4ed9-a3cd-eeffdc7f0bfe"
+                    },
+                    {
+                      "type": "string",
+                      "value": "impacto_muro_v3.wav",
+                      "persistentUuid": "11897287-50ec-4cbb-8c42-7ad1a85377c8"
+                    }
+                  ],
+                  "persistentUuid": "f074b345-9547-49bd-a9d2-2fe50defff2b"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "a6738918-f35b-4a79-a4e1-7309dbb08265"
                 }
               ],
               "persistentUuid": "7aa5a55a-2c6a-42ab-9819-8f0dbf899d50"
@@ -96057,6 +97692,12 @@
                   "type": "number",
                   "value": 0.6,
                   "persistentUuid": "acf360c7-6fa6-4d33-b339-f9262007565a"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "4513d568-dd0d-4399-a81a-4b86527a59ec"
                 }
               ],
               "persistentUuid": "fa18990b-f3df-45b0-841e-c8f5e9e5938b"
@@ -96457,6 +98098,24 @@
                   "type": "number",
                   "value": 0.7,
                   "persistentUuid": "d479d38c-01b1-42be-87a6-12c7cec0325e"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_rata_v2.wav",
+                      "persistentUuid": "98a46287-ef6c-46ed-8246-915fd41e1e0f"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_rata_v3.wav",
+                      "persistentUuid": "0fb24d64-1680-4afc-b202-c00c3a855e1f"
+                    }
+                  ],
+                  "persistentUuid": "fecacff0-bf6a-4aaa-8c69-dbb193edd382"
                 }
               ],
               "persistentUuid": "2fe82fba-b40a-4992-87a0-4de448e4b407"
@@ -96507,6 +98166,24 @@
                   "type": "number",
                   "value": 0.6,
                   "persistentUuid": "ef3714ac-364f-44ef-abe0-1442230b51f6"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_zumbador_v2.wav",
+                      "persistentUuid": "b7134c8a-3dad-4eca-8b86-f28255fb4c0e"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_zumbador_v3.wav",
+                      "persistentUuid": "cef4c834-edd1-416c-b4ae-284db1f1c6bc"
+                    }
+                  ],
+                  "persistentUuid": "c84a49c3-fff9-4013-bf51-b191dfa06377"
                 }
               ],
               "persistentUuid": "f8e6f216-f943-4f7b-aa02-aac276bebc61"
@@ -96557,6 +98234,19 @@
                   "type": "number",
                   "value": 1,
                   "persistentUuid": "de8efd15-6c7f-47f3-8410-e4057002ff87"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_recortada_v2.wav",
+                      "persistentUuid": "cffb54a5-18a5-480f-838d-574299866e29"
+                    }
+                  ],
+                  "persistentUuid": "96551da1-6c56-44e7-b60e-9a4ec631b412"
                 }
               ],
               "persistentUuid": "cc9356e7-2faf-4501-b045-35250d3a1866"
@@ -96607,6 +98297,19 @@
                   "type": "number",
                   "value": 0.95,
                   "persistentUuid": "75689985-8c63-4807-beb8-64d9d99d691d"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_aguila_v2.wav",
+                      "persistentUuid": "611b29bf-422d-47c4-87fd-41250317ee6e"
+                    }
+                  ],
+                  "persistentUuid": "cb9a7689-6c7d-4abe-a087-f67a17978936"
                 }
               ],
               "persistentUuid": "b014e753-989d-4fa7-8728-521d6dd609ab"
@@ -96657,6 +98360,24 @@
                   "type": "number",
                   "value": 0.6,
                   "persistentUuid": "21b2c3df-e5ae-44b6-80f0-1452414da86a"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_avispa_v2.wav",
+                      "persistentUuid": "c9c70e78-bf80-45bb-b25a-20b2dca44552"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_avispa_v3.wav",
+                      "persistentUuid": "1eece54f-ea0f-444c-8340-beacfe3f3330"
+                    }
+                  ],
+                  "persistentUuid": "9a6ce8d7-bd5b-4f93-8745-18607d0020c3"
                 }
               ],
               "persistentUuid": "960ad8c8-1742-43d4-ab3d-12db2a024022"
@@ -96707,6 +98428,24 @@
                   "type": "number",
                   "value": 0.55,
                   "persistentUuid": "d9d962a5-35f4-4f32-9709-477aab13eaa6"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_vibora_v2.wav",
+                      "persistentUuid": "9140b1c5-dee1-4108-b68d-b46dfea07c0b"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_vibora_v3.wav",
+                      "persistentUuid": "55faf698-f1a4-47d6-976e-ac3784fe58d2"
+                    }
+                  ],
+                  "persistentUuid": "e13be3f0-bfe4-42de-89ce-07091d0bd6e0"
                 }
               ],
               "persistentUuid": "91d58bcb-e087-4cd5-a1f1-4f43f1584833"
@@ -96757,6 +98496,24 @@
                   "type": "number",
                   "value": 0.58,
                   "persistentUuid": "535db98e-3aa3-4497-8489-20f04036ccfd"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_colmena_v2.wav",
+                      "persistentUuid": "6cdad336-37d6-4d2b-a2bc-fb54b1e9267a"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_colmena_v3.wav",
+                      "persistentUuid": "8641edf0-9223-4705-8035-e56d6c71a167"
+                    }
+                  ],
+                  "persistentUuid": "97eb2de4-ece8-4c7e-8b18-9be21c18acb5"
                 }
               ],
               "persistentUuid": "fda4f511-7007-493f-b6d8-4999208d33f0"
@@ -96807,6 +98564,24 @@
                   "type": "number",
                   "value": 0.85,
                   "persistentUuid": "cbbf0838-6248-4c27-8002-0564fa148105"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_vk47_v2.wav",
+                      "persistentUuid": "9ccc17e2-5e54-4f8d-b46e-7093cf7453b1"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_vk47_v3.wav",
+                      "persistentUuid": "9ab90864-ff00-4ca9-b910-9a4762c45603"
+                    }
+                  ],
+                  "persistentUuid": "d4b2745f-dbda-4bd7-83f1-56a8a82c23b2"
                 }
               ],
               "persistentUuid": "182a13a6-e043-4802-b44f-16cd68ca43db"
@@ -96857,6 +98632,24 @@
                   "type": "number",
                   "value": 0.72,
                   "persistentUuid": "36fcc32a-010e-4929-a2ef-4c93c40d89a7"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_clarin_v2.wav",
+                      "persistentUuid": "2bd8393c-0a6a-45cd-a238-2be41e8d21b5"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_clarin_v3.wav",
+                      "persistentUuid": "00d3c55b-74dc-4f5d-89e7-faf6e1b88f14"
+                    }
+                  ],
+                  "persistentUuid": "f38b287c-2e0f-4447-9ebe-60541e772ff1"
                 }
               ],
               "persistentUuid": "75af4926-6bc3-4450-bddb-63278c10e3f8"
@@ -96907,6 +98700,24 @@
                   "type": "number",
                   "value": 0.74,
                   "persistentUuid": "edd1f871-a428-44a7-bd54-60b80811a4fb"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_lince_v2.wav",
+                      "persistentUuid": "ecce0209-56fd-453c-b52c-9985692525b8"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_lince_v3.wav",
+                      "persistentUuid": "b364a3ba-0a49-4a59-bc8d-d5763562a6a2"
+                    }
+                  ],
+                  "persistentUuid": "c4aff545-00d1-48a7-bb1f-1740cd84ddd0"
                 }
               ],
               "persistentUuid": "7f7a99d6-55b3-46ff-87cc-64b00f8a0b2d"
@@ -96957,6 +98768,24 @@
                   "type": "number",
                   "value": 0.88,
                   "persistentUuid": "424df713-076f-4714-8f5a-4c0ed8b2007c"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_cicatriz_v2.wav",
+                      "persistentUuid": "993bef2e-531d-4e45-884c-b81bc9de7a83"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_cicatriz_v3.wav",
+                      "persistentUuid": "f4aef690-7435-4523-909d-703e7f011da4"
+                    }
+                  ],
+                  "persistentUuid": "1e22465f-304f-44d4-a1ef-d0344cfcaaca"
                 }
               ],
               "persistentUuid": "1113f5de-59b9-4a02-9d8e-510382875225"
@@ -97007,6 +98836,24 @@
                   "type": "number",
                   "value": 0.85,
                   "persistentUuid": "be095aaf-e8d8-4aef-95ff-4e54c681eeb1"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_martillo_v2.wav",
+                      "persistentUuid": "afd0c56e-2bbc-4e0f-b119-064cf2e18ffa"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_martillo_v3.wav",
+                      "persistentUuid": "427c596b-f993-4bc0-9b2c-0e81ccb1a4ad"
+                    }
+                  ],
+                  "persistentUuid": "b128e3dd-b9eb-4f48-8c55-fd798413c0a4"
                 }
               ],
               "persistentUuid": "909f52ab-345e-4a4e-8d5d-5588b7a952af"
@@ -97057,6 +98904,19 @@
                   "type": "number",
                   "value": 1,
                   "persistentUuid": "18be26f3-f703-44eb-9001-1df11d307610"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_halcon_v2.wav",
+                      "persistentUuid": "22a89ad3-cae2-4648-86bf-2310ae5b0349"
+                    }
+                  ],
+                  "persistentUuid": "453af615-1ede-4871-a2c9-f1ad9434b3c0"
                 }
               ],
               "persistentUuid": "1e8f138e-49ac-43e7-9efd-79eadfeffe30"
@@ -97107,6 +98967,19 @@
                   "type": "number",
                   "value": 1,
                   "persistentUuid": "19b61451-c0c9-45f7-8b43-a400e19533af"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_behemot_v2.wav",
+                      "persistentUuid": "d4c1e49f-f985-4155-bc37-90064b4b33f7"
+                    }
+                  ],
+                  "persistentUuid": "c9a63e11-7e1c-47a1-9964-76ec4eb8821f"
                 }
               ],
               "persistentUuid": "390fd3eb-8dc7-40f6-b790-8d627faeb93b"
@@ -97157,6 +99030,24 @@
                   "type": "number",
                   "value": 0.55,
                   "persistentUuid": "7187679e-c0c2-4515-bb05-afe1d18e877e"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_pulso_p1_v2.wav",
+                      "persistentUuid": "53686735-05f7-442b-826f-803e977c68a7"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_pulso_p1_v3.wav",
+                      "persistentUuid": "bd7d5413-f039-4df4-8948-0344d3b51ebb"
+                    }
+                  ],
+                  "persistentUuid": "44c64b98-25f9-47bb-adb2-62a8fc3f8640"
                 }
               ],
               "persistentUuid": "9ba8232c-fe0c-4405-9d99-bdaef24e9c66"
@@ -97207,6 +99098,24 @@
                   "type": "number",
                   "value": 0.45,
                   "persistentUuid": "8023ddf6-67ef-402f-97eb-65310ab79154"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_prisma_v2.wav",
+                      "persistentUuid": "b6c57077-729b-419c-b817-b667127713fd"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_prisma_v3.wav",
+                      "persistentUuid": "480a25ed-b455-458c-a281-781396fb39bc"
+                    }
+                  ],
+                  "persistentUuid": "d5c8ec61-fa67-4b63-81e3-dde1567a7a6d"
                 }
               ],
               "persistentUuid": "eada958f-e580-4184-8467-03ab646459e3"
@@ -97257,6 +99166,24 @@
                   "type": "number",
                   "value": 0.75,
                   "persistentUuid": "5494c029-cfcd-4da1-962e-e5ec3e13ce77"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_arco_v2.wav",
+                      "persistentUuid": "5a840ae3-f8ff-463d-803a-dc387f34eeda"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_arco_v3.wav",
+                      "persistentUuid": "850211d1-c665-4599-bbe4-6d965da6f332"
+                    }
+                  ],
+                  "persistentUuid": "a78ab63f-02e9-4320-be34-9b2b33c83d0c"
                 }
               ],
               "persistentUuid": "d7144278-f050-4685-86c9-44b89a17f610"
@@ -97307,6 +99234,24 @@
                   "type": "number",
                   "value": 0.8,
                   "persistentUuid": "6c62d426-37f1-4c50-add0-a64d29ddfd5a"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_nova_v2.wav",
+                      "persistentUuid": "a7092c0b-c1b1-44de-8a7c-e8be033ae548"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_nova_v3.wav",
+                      "persistentUuid": "e1bb3355-a0a6-474e-8b85-a1cdfa3c141c"
+                    }
+                  ],
+                  "persistentUuid": "89beec57-abe6-42b4-9a5a-d0859eed0cd8"
                 }
               ],
               "persistentUuid": "507bd187-8b44-41c8-bb1f-ba8757868eab"
@@ -97357,6 +99302,24 @@
                   "type": "number",
                   "value": 0.5,
                   "persistentUuid": "c4bf761b-e854-4025-a856-45bb56fd895c"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_mando_cero_v2.wav",
+                      "persistentUuid": "6516ced1-24f3-473b-b104-44ed7175b1a1"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_mando_cero_v3.wav",
+                      "persistentUuid": "045cc02d-5b70-46f1-93bd-ad133494aa8f"
+                    }
+                  ],
+                  "persistentUuid": "e711033f-647a-40f7-a9f1-f4d3690c3cb7"
                 }
               ],
               "persistentUuid": "75926401-0ef8-4868-9654-a52d8e77b675"
@@ -97407,6 +99370,24 @@
                   "type": "number",
                   "value": 0.8,
                   "persistentUuid": "4bf4df2d-bd25-4761-903a-1618344f2bf5"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "disparo_desgarrador_v2.wav",
+                      "persistentUuid": "d9ab8ee9-a545-4521-9913-684e6f8938fc"
+                    },
+                    {
+                      "type": "string",
+                      "value": "disparo_desgarrador_v3.wav",
+                      "persistentUuid": "3e078d29-78d1-4a2b-9f30-003102a38a2c"
+                    }
+                  ],
+                  "persistentUuid": "ca8fdcf1-534c-452b-84f0-273367dc084c"
                 }
               ],
               "persistentUuid": "6ba21ac8-cd8a-46fd-af44-1304c2e7fa73"
@@ -97507,6 +99488,12 @@
                   "type": "number",
                   "value": 0.4,
                   "persistentUuid": "9bba23f6-2f44-450a-8cfd-c360802e4f34"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "8b7bff07-46b0-40a3-82b0-d18afe56ae0c"
                 }
               ],
               "persistentUuid": "3eafc47a-c77e-4a67-85b5-d3ee7a7f5104"
@@ -97557,6 +99544,12 @@
                   "type": "number",
                   "value": 0.55,
                   "persistentUuid": "f2a95427-2079-40e7-b03a-002e63720eec"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "8f3677c0-da63-40b7-9fc0-34c92ee86b5b"
                 }
               ],
               "persistentUuid": "818b4c0a-b063-42ec-83b1-e1ad45273406"
@@ -97607,6 +99600,12 @@
                   "type": "number",
                   "value": 1,
                   "persistentUuid": "7194b6aa-5be2-4717-ac30-97473eb72c11"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "b23817e7-cf26-4eb4-b3bf-f5405f12429a"
                 }
               ],
               "persistentUuid": "df023ef3-874d-4ec7-96f7-a8f7e188eefa"
@@ -97657,6 +99656,12 @@
                   "type": "number",
                   "value": 0.35,
                   "persistentUuid": "4ed08f21-6369-4318-bd78-5fabe3e0446e"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "a40b2409-9188-47ea-a49f-aab9d6350067"
                 }
               ],
               "persistentUuid": "66d65312-ccc2-4226-ac9f-9b0e7a914a73"
@@ -98010,6 +100015,788 @@
                 }
               ],
               "persistentUuid": "97f03b0f-d4f2-4b52-afd2-6e02f16edea8"
+            },
+            {
+              "name": "Skorn_Alerta",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "1468c094-cd96-405e-ba29-8a4a23ad4ee7"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "75a1b530-d626-4690-abbe-7f07c0eb7547"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "skorn_alerta.wav",
+                  "persistentUuid": "cd091c7c-18cc-4508-bb26-8f376551c226"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.06,
+                  "persistentUuid": "961b25f2-f830-406e-aeaa-3cc908840c73"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.94,
+                  "persistentUuid": "c34cb744-f327-48b4-8a43-148a9bebed1e"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "27c1cda1-13d0-4ded-b6ac-f07c5f77526d"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.6,
+                  "persistentUuid": "9dd4e4c0-4fec-4adc-8f67-c606bcb8edeb"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "998a307e-a504-479c-896d-cc06c786da61"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "skorn_alerta_v2.wav",
+                      "persistentUuid": "13959ece-fc6c-424c-b57c-cf78d877c476"
+                    },
+                    {
+                      "type": "string",
+                      "value": "skorn_alerta_v3.wav",
+                      "persistentUuid": "32f5316d-0a4d-4927-b0ec-024a541f25c9"
+                    }
+                  ],
+                  "persistentUuid": "4f481a36-d73f-4bb0-bdb9-b8aa83397d42"
+                }
+              ],
+              "persistentUuid": "b10d3d92-32ef-4747-84d0-ecf1670828ea"
+            },
+            {
+              "name": "Skorn_Prepara",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "8fed7e91-8302-4e14-a27f-3a08508ca354"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "f69d555f-1bc5-421f-b05b-fb42781d3852"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "skorn_prepara.wav",
+                  "persistentUuid": "f91d4a14-bdcd-4983-addc-cddb0a51e405"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.05,
+                  "persistentUuid": "2412f9ec-f34b-450f-9924-1fd72b99e8b2"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.95,
+                  "persistentUuid": "84bfe030-e1d0-4992-aefe-70319632115f"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "a21a80b7-0046-4bb4-b321-cf368e85f503"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.55,
+                  "persistentUuid": "5f07e7f3-2d77-443c-9966-a1adadb804ae"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "ddaff87a-0eff-44e0-b924-d7a42a5c458d"
+                }
+              ],
+              "persistentUuid": "f55faf4f-ad24-40f8-b9f4-a414ad9d9561"
+            },
+            {
+              "name": "Skorn_Muerte",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "535d3e20-1b39-440e-b8d1-8a7785374b3a"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "be789850-46ef-435f-8801-f71a3bacf239"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "skorn_muerte.wav",
+                  "persistentUuid": "c692a0f1-2a6d-437c-b3df-5aa3e3e0d502"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.05,
+                  "persistentUuid": "f130a55d-c44e-4936-bc47-2c8ea858f484"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.94,
+                  "persistentUuid": "84d58f63-aa7c-4d8d-9f35-1864005bff80"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ab6cb5d9-1ce7-4efa-ab46-793758abbe42"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.6,
+                  "persistentUuid": "add207c6-de30-4d33-8fd1-038625752014"
+                }
+              ],
+              "persistentUuid": "1e20335d-2c44-41b3-ae88-5c88a644c660"
+            },
+            {
+              "name": "Robot_Alerta",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "f72573ee-3556-4e81-8a23-47534e58c78b"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "5df41dd3-b1b2-4c14-9899-f0b58ca390a8"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "robot_alerta.wav",
+                  "persistentUuid": "f9e3be6c-775f-4dec-807a-37791fa2a4e4"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.02,
+                  "persistentUuid": "11dc360d-c2cb-4312-8a3e-dc3a19d05295"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.98,
+                  "persistentUuid": "d4f96a1e-86d1-4cdd-b03d-624909f27034"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "c25dcf48-cda5-4f08-aef9-8b384a098bf5"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.45,
+                  "persistentUuid": "05a036a1-bdf0-4450-a689-92e2a48f13a2"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "219e82a5-ca9f-430e-9da4-10785d268370"
+                }
+              ],
+              "persistentUuid": "658bf96c-b6a4-4948-8d75-6f607e001849"
+            },
+            {
+              "name": "Robot_Muerte",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "6e33bf85-43ab-4dfd-87fe-e7ce79e88b6a"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "80e757ba-3011-4d53-b147-753bf058e3b5"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "robot_muerte.wav",
+                  "persistentUuid": "ba010eec-380c-47fa-b132-a101632e401b"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.05,
+                  "persistentUuid": "8f614091-33e7-4346-b4cb-d3255315f13c"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.95,
+                  "persistentUuid": "b44f918b-58ae-4738-a737-7744497f531d"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ce1f991b-daad-4d91-9b47-f62339f173f3"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "8fed3d1f-e7b3-442f-a066-bbd6c4329516"
+                }
+              ],
+              "persistentUuid": "049273af-1059-4b76-a0ba-7f9477c64180"
+            },
+            {
+              "name": "Pesada_Alerta",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "6b42fd22-236d-46f7-a728-5470fa632230"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "e1e107f7-ce55-4aef-9322-e30aa1c05332"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "pesada_alerta.wav",
+                  "persistentUuid": "b9ff0f3d-21fc-4270-b434-97472ec79dee"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.02,
+                  "persistentUuid": "194bd3fc-3319-4a35-8763-58395c18a474"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.98,
+                  "persistentUuid": "0cb4a714-424f-4524-a203-0dd9688394b6"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "3b36be90-abce-44e6-891b-09efed491172"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.75,
+                  "persistentUuid": "053c9fec-d9b3-4068-a06b-9eaf8854e38e"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "619e8eb2-bbb0-4867-b741-aa66de1dcc74"
+                }
+              ],
+              "persistentUuid": "795cdc24-6fab-48d8-a8ab-98b8fc1230a2"
+            },
+            {
+              "name": "Pesada_Muerte",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "cb900e25-4081-4a07-b810-6b48525968b9"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "819bd739-2761-4903-a4cf-ec2a4677a83c"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "pesada_muerte.wav",
+                  "persistentUuid": "8d93d026-c560-4205-9586-a213fa8d505c"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "4cea6168-45e1-4100-899f-307478978b1f"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "451f513f-334e-49ef-b050-aa182aa95462"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "2e8306fc-1688-4bba-be49-37d33458a44c"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.8,
+                  "persistentUuid": "2cfa1da8-5c9a-44ad-9be5-8fa0d10516ed"
+                }
+              ],
+              "persistentUuid": "6dbca752-afe7-4ef0-a0b5-7107b4c81faa"
+            },
+            {
+              "name": "Skorn_Paso",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "0681addc-64b5-44cb-bf31-c5d208ecc4a9"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "8b90176b-1f52-43c3-b9d3-890f45c23426"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "skorn_paso.wav",
+                  "persistentUuid": "6a6d3695-f772-4b63-baef-7665c17a6d3c"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.08,
+                  "persistentUuid": "b1553168-1272-4b09-aaf9-f3c286e9680b"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.92,
+                  "persistentUuid": "ec5f67e9-5ac9-4719-ad10-56fcbc85e759"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "97dd8b92-8eed-4d2c-ad33-4cce5967212d"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.25,
+                  "persistentUuid": "7bceaea6-845f-4710-b6df-ec1be5fecc47"
+                },
+                {
+                  "name": "Alcance",
+                  "type": "number",
+                  "value": 520,
+                  "persistentUuid": "c08a5ba0-7718-4c63-ae18-a866ac269e16"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9e45a07c-af37-4649-bdaf-4850bed0c8b1"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "skorn_paso_v2.wav",
+                      "persistentUuid": "d68033e2-ae4f-4932-b943-bd48952ff0c5"
+                    },
+                    {
+                      "type": "string",
+                      "value": "skorn_paso_v3.wav",
+                      "persistentUuid": "84ed8880-61d4-41cd-bfdf-5777bf059c43"
+                    }
+                  ],
+                  "persistentUuid": "b6c70122-90a8-4e5c-b2e9-525823c3e65c"
+                }
+              ],
+              "persistentUuid": "ca9bd3d8-a227-417e-aebc-dc603b9a7de9"
+            },
+            {
+              "name": "Robot_Paso",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "e24b01fc-7239-4c76-bb60-e22573eac9ae"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "54feaddb-69e3-44a8-9d47-20f4e8c2616b"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "robot_paso.wav",
+                  "persistentUuid": "e5514fa5-206f-40dc-a87f-faa6af918909"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.05,
+                  "persistentUuid": "b64b9015-85b4-4fc1-b551-22883f575167"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.95,
+                  "persistentUuid": "7451f439-6326-4a1f-beab-1b022da9ec56"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "406c18e5-3b42-4da0-8146-21bc733d149c"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.25,
+                  "persistentUuid": "d955e2d3-4e4e-4f62-8ed2-4db59b8a2880"
+                },
+                {
+                  "name": "Alcance",
+                  "type": "number",
+                  "value": 520,
+                  "persistentUuid": "0d8f502c-d349-4965-ba81-9d5ac5df849c"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "61b50d3b-eb8e-473a-89dc-165f7ef90e70"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "robot_paso_v2.wav",
+                      "persistentUuid": "926c74ea-ae80-4285-ba2d-793d3de9b019"
+                    },
+                    {
+                      "type": "string",
+                      "value": "robot_paso_v3.wav",
+                      "persistentUuid": "41e8789a-bbe9-4adc-872c-79b01d1c67e2"
+                    }
+                  ],
+                  "persistentUuid": "616f621c-50a6-4642-b851-fad67f316282"
+                }
+              ],
+              "persistentUuid": "974b7515-3ab9-48de-a27d-3b4f2060b11f"
+            },
+            {
+              "name": "Pesada_Paso",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "f13f7179-c046-4a2c-a56b-003260887318"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "9962df4c-5a98-4430-aee8-01e1908ddfda"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "pesada_paso.wav",
+                  "persistentUuid": "bd51c47e-bf5a-4524-bc0e-43679efa39ba"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "09392f90-c83e-41dc-afbc-76cd1878674f"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.96,
+                  "persistentUuid": "22b2cd41-08cd-4854-a625-5daace5320c4"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "641d8e1e-3a19-4979-a3b8-af68a9fad99f"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "99e7d65b-932a-442c-9424-aacf770cd305"
+                },
+                {
+                  "name": "Alcance",
+                  "type": "number",
+                  "value": 750,
+                  "persistentUuid": "d89ee6cc-a467-44cb-b577-5441e9c461c3"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "f8749bcb-8c75-49ef-8d83-9b177c2c609f"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "pesada_paso_v2.wav",
+                      "persistentUuid": "0174dc4c-d481-4f4d-81a8-b1ce374a90fa"
+                    },
+                    {
+                      "type": "string",
+                      "value": "pesada_paso_v3.wav",
+                      "persistentUuid": "d7e89fc7-85a5-401b-9633-a4178bed5586"
+                    }
+                  ],
+                  "persistentUuid": "556591a3-19dc-4f75-b938-4276d9b66afd"
+                }
+              ],
+              "persistentUuid": "1517c0cd-02b6-457d-b284-97c6997647c4"
+            },
+            {
+              "name": "AmbienteHormigon",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "72ee7beb-3b7a-4780-b89e-7fac90a1c50f"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Ambiente",
+                  "persistentUuid": "838a6f87-37eb-49af-a85e-b2f2918ff6ee"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "ambiente_hormigon.wav",
+                  "persistentUuid": "c3a19db8-8e66-43f1-ac1e-b5ff58027475"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "488b4928-f3bb-4daa-9fa7-ddce7dbd4ebd"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "e393aa8a-98f9-4bec-a2f8-41053bbcd626"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "a49d3f62-6077-45d3-bf37-16d93b48a404"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.32,
+                  "persistentUuid": "c60e2802-3ead-4b40-8a0b-82413e072e59"
+                }
+              ],
+              "persistentUuid": "2d60669e-c100-4184-8c3f-a42cbc455111"
+            },
+            {
+              "name": "TensionCombate",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "d1312293-81ce-483e-a93b-025c0b4534a5"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Ambiente",
+                  "persistentUuid": "ce0e8e65-2465-4b9e-aae8-62cc5c797e02"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "tension_combate.wav",
+                  "persistentUuid": "061c220f-c68e-4198-aa6b-ade19e42d6b2"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "27ce8618-458e-4067-9b5b-726c256673f0"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "759998c5-c4be-48f9-91a7-ccd5847499ff"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "21bfd268-1871-4c53-8f36-56cf1a64ab28"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "b0ec6e90-640a-49cf-9a16-7657bab4198b"
+                }
+              ],
+              "persistentUuid": "bc7780b3-0c8f-4406-a978-786ca2837edf"
+            },
+            {
+              "name": "TensionExtraccion",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "972f2802-04f8-465f-be2e-66a1321161b4"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Ambiente",
+                  "persistentUuid": "cf4a32ac-76f8-4341-a59b-f9a7be542ab3"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "tension_extraccion.wav",
+                  "persistentUuid": "88df798d-ae69-47df-b527-63551e928ef1"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "8718d488-92f3-47d3-a291-13154573d4f8"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "693f46e5-1ef8-44dd-89cb-882694fee8e9"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "eda80e02-0d34-40b7-a417-32061c4c0aba"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "b818fdaa-f8eb-4911-93c7-4529fd7fb9b1"
+                }
+              ],
+              "persistentUuid": "ed90d853-54f1-4a47-9402-5ea627462901"
             }
           ]
         },
@@ -148400,12 +151187,15 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Polvo del jugador (Sis_Jugador, fase 109)",
+                "// Polvo del jugador y pasos (Sis_Jugador, fases 109 y 179): un paso cada tantos px andados, segun vaya en sigilo, andando o corriendo. Datos: Config.Jugador.Pasos.<Modo> {Cada px, Volumen}; el equipo que calla los pasos (stat Pasos) tambien baja el sonido.",
                 "(function (runtimeScene) {",
-                "  const F = runtimeScene.getGame().lsFx, pl = runtimeScene.getObjects(\"Player\")[0], est = runtimeScene.getVariables().get(\"EstadosGame\"); if (!F || !pl) return;",
+                "  const game = runtimeScene.getGame(), F = game.lsFx, pl = runtimeScene.getObjects(\"Player\")[0], est = runtimeScene.getVariables().get(\"EstadosGame\"); if (!F || !pl) return;",
                 "  const v = pl.getVariables(), rueda = v.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1;",
-                "  if (est.getChild(\"Muerte\").getAsNumber() !== 0 || est.getChild(\"Pausa\").getAsNumber() !== 0 || (!rueda && v.get(\"Movimiento\").getChild(\"EstaMoviendose\").getAsNumber() !== 1)) return;",
-                "  F.rastro(runtimeScene, pl, F.de(runtimeScene, \"\").Pasos, rueda || v.get(\"Sprint\").getChild(\"Activo\").getAsNumber() === 1 ? 3 : 1);",
+                "  if (est.getChild(\"Muerte\").getAsNumber() !== 0 || est.getChild(\"Pausa\").getAsNumber() !== 0 || (!rueda && v.get(\"Movimiento\").getChild(\"EstaMoviendose\").getAsNumber() !== 1)) { pl.lsPaso = null; return; }",
+                "  const corre = v.get(\"Sprint\").getChild(\"Activo\").getAsNumber() === 1; F.rastro(runtimeScene, pl, F.de(runtimeScene, \"\").Pasos, rueda || corre ? 3 : 1);",
+                "  const q = game.lsDatos.leer(\"Config.Jugador.Pasos\")[corre ? \"Correr\" : v.get(\"Movimiento\").getChild(\"Sigilo\").getAsNumber() === 1 ? \"Sigilo\" : \"Andar\"], x = pl.getX(), y = pl.getY(), P = pl.lsPaso || (pl.lsPaso = { x: x, y: y, d: q.Cada / 2 }), d = Math.hypot(x - P.x, y - P.y);",
+                "  P.x = x; P.y = y; if (rueda || d > 60) return; // rodando no pisa; un salto grande es el mapa sin fin",
+                "  if ((P.d += d) >= q.Cada) { P.d = 0; const st = game.lsStats && game.lsStats.actual.Pasos; if (game.lsSonido) game.lsSonido.tocar(runtimeScene, \"Pasos\", undefined, undefined, { Volumen: Math.min(1, q.Volumen * (st > 0 ? st : 1)) }); }",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",
@@ -148533,105 +151323,6 @@
                     "Animation",
                     "=",
                     "Player.VariableString(Estado.AnimacionDeseada)"
-                  ]
-                }
-              ],
-              "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "StringObjectVariable"
-                      },
-                      "parameters": [
-                        "Player",
-                        "Estado.AnimacionDeseada",
-                        "!=",
-                        "\"idle\""
-                      ]
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "ResetTimer"
-                      },
-                      "parameters": [
-                        "",
-                        "\"Pasos\""
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Sonido Pasos"
-            },
-            {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "NumberObjectVariable"
-                  },
-                  "parameters": [
-                    "Player",
-                    "Movimiento.EstaMoviendose",
-                    "=",
-                    "1"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "NumberObjectVariable"
-                  },
-                  "parameters": [
-                    "Player",
-                    "Estado.Actual",
-                    "=",
-                    "0"
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "CompareTimer"
-                  },
-                  "parameters": [
-                    "Player",
-                    "\"Pasos\"",
-                    ">",
-                    "0.35"
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "PushString"
-                  },
-                  "parameters": [
-                    "Temporal.Sonido.Tocar",
-                    "\"Pasos\""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "ResetTimer"
-                  },
-                  "parameters": [
-                    "",
-                    "\"Pasos\""
                   ]
                 }
               ]
@@ -151649,15 +154340,6 @@
                       },
                       "parameters": [
                         "",
-                        "\"Pasos\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "PauseTimer"
-                      },
-                      "parameters": [
-                        "",
                         "\"RegenStamina\""
                       ]
                     }
@@ -151814,15 +154496,6 @@
                       "parameters": [
                         "",
                         "\"TimerJuego\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "UnPauseTimer"
-                      },
-                      "parameters": [
-                        "",
-                        "\"Pasos\""
                       ]
                     },
                     {
@@ -157595,16 +160268,23 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Efectos de enemigos (Sis_Enemigos, fases 102 y 109): cuando toca cada uno. Que se ve y suena = lsFx con Config.VFX.Enemigo, Enemigos.<X>.VFX y Jefes.<Id>.VFX {Pasos, Impacto, Muerte}. Va antes de aplicar el dano del fotograma.",
+                "// Efectos y voces de enemigos (Sis_Enemigos, fases 102, 109 y 179): cuando toca cada uno. Voz = Enemigos.<X>.Config.Voz, una de Config.Voces.<Voz> {Pasos, Paso px entre pasos, Alerta (te ha notado), Prepara (el golpe, lo toca lsIA.golpe), Muerte: nombres de Sonidos o \"\"; Tono multiplica el de esos sonidos}, y Config.Voces.Calla = s sin repetir la alerta.",
+                "// Efectos: Que se ve y suena = lsFx con Config.VFX.Enemigo, Enemigos.<X>.VFX y Jefes.<Id>.VFX {Pasos, Impacto, Muerte}. Va antes de aplicar el dano del fotograma.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), F = game.lsFx, quieto = runtimeScene.getVariables().get(\"EstadosGame\").getChild(\"Pausa\").getAsNumber() === 1; if (!F) return;",
+                "  const Vo = game.lsDatos.leer(\"Config.Voces\"), dt = runtimeScene.getTimeManager().getElapsedTime() / 1000;",
+                "  const di = function (n, Z, e) { if (n && game.lsSonido) game.lsSonido.tocar(runtimeScene, n, e.getCenterXInScene(), e.getCenterYInScene(), { Tono: Z.Tono }); };",
                 "  Object.keys(game.getVariables().get(\"DatosGame\").getChild(\"Enemigos\").getAllChildren()).forEach(function (nombre) {",
+                "    const Z = Vo[game.lsDatos.leer(\"Enemigos.\" + nombre + \".Config.Voz\")] || {};",
                 "    runtimeScene.getObjects(nombre).forEach(function (e) {",
                 "      const v = e.getVariables(), muriendo = v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1, x = e.getCenterXInScene(), y = e.getCenterYInScene(), pf = e.getBehavior(\"Pathfinding\");",
                 "      const f = F.de(runtimeScene, nombre, v.get(\"Identificacion\").getChild(\"Jefe\").getAsString());",
-                "      if (muriendo) { if (!e.lsMuerto) { e.lsMuerto = true; F.crear(runtimeScene, f.Muerte, x, y); } return; }",
+                "      if (muriendo) { if (!e.lsMuerto) { e.lsMuerto = true; F.crear(runtimeScene, f.Muerte, x, y); di(Z.Muerte, Z, e); } return; }",
                 "      if (v.get(\"Dano\").getChild(\"Pendiente\").getAsNumber() > 0) F.crear(runtimeScene, f.Impacto, x, y);",
-                "      if (f.Pasos && !quieto && pf && !pf.destinationReached() && pf.getSpeed() > 5) F.rastro(runtimeScene, e, f.Pasos, pf.getSpeed() / 100);",
+                "      const anda = !quieto && pf && !pf.destinationReached() && pf.getSpeed() > 5; if (anda && f.Pasos) F.rastro(runtimeScene, e, f.Pasos, pf.getSpeed() / 100);",
+                "      const vz = e.lsVoz || (e.lsVoz = { d: Math.random() * (Z.Paso || 0), alerta: false, t: 0 }), est = v.get(\"IA\").getChild(\"Estado\").getAsString(), ve = est === \"alerta\" || est === \"persigue\"; vz.t -= quieto ? 0 : dt;",
+                "      if (anda && Z.Pasos && (vz.d += pf.getSpeed() * dt) >= Z.Paso) { vz.d = 0; di(Z.Pasos, Z, e); }",
+                "      if (ve !== vz.alerta) { vz.alerta = ve; if (ve && vz.t <= 0) { vz.t = Vo.Calla; di(Z.Alerta, Z, e); } } // no lo repite cada vez que te pierde y te vuelve a ver",
                 "    });",
                 "  });",
                 "})(runtimeScene);"
@@ -159174,7 +161854,7 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav;",
                 "  if (!N) return;",
-                "  if (!game.lsIA || game.lsIA.version !== 14) {",
+                "  if (!game.lsIA || game.lsIA.version !== 15) {",
                 "    const RAD = Math.PI / 180;",
                 "    const K = {}; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
                 "    const difAng = function (a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); };",
@@ -159183,7 +161863,7 @@
                 "    const aqui = function (scene, c, q) { return game.lsBucle ? game.lsBucle.cerca(scene, q.x, q.y, c.e.getX(), c.e.getY()) : [q.x, q.y]; };",
                 "    const casa = function (c) { c.vCasaX.setNumber(c.e.getX()); c.vCasaY.setNumber(c.e.getY()); };",
                 "    const L = game.lsIA = {",
-                "      version: 14,",
+                "      version: 15,",
                 "      medidas: { ms: 0, max: 0, frames: 0, activos: 0, t: 0 },",
                 "",
                 "      // Definiciones convertidas una vez por escena (DatosGame no cambia en juego)",
@@ -159578,7 +162258,7 @@
                 "      // Pinta en el suelo donde va a caer (Config.Golpe {Color, Fijo, Lado = tamano y distancia de HitboxEnemys}): se llena al prepararse y cambia de color al fijarse. Los eventos crean la hitbox segun IA.Mirada",
                 "      golpe: function (scene, c, e, dt) {",
                 "        const G = c.def.Combate.Golpe, F = game.lsDatos.leer(\"Config.Golpe\"), f = c.vAtaque.getAsNumber(); if (!G || f === 3) return;",
-                "        if (!c.tGolpe && game.lsSonido) game.lsSonido.tocar(scene, F.Sonido, e.getCenterXInScene(), e.getCenterYInScene());",
+                "        if (!c.tGolpe && game.lsSonido) { const Z = game.lsDatos.leer(\"Config.Voces\")[c.def.Config.Voz] || {}; game.lsSonido.tocar(scene, Z.Prepara || F.Sonido, e.getCenterXInScene(), e.getCenterYInScene(), { Tono: Z.Tono }); }",
                 "        c.tGolpe = (c.tGolpe || 0) + dt;",
                 "        const fijo = f === 2 || c.tGolpe >= G.Preparacion - G.Fija, o = c.objetivo, x = e.getCenterXInScene(), y = e.getCenterYInScene();",
                 "        if (!fijo && o) { c.vMirada.setNumber(Math.atan2(o.getCenterYInScene() - y, o.getCenterXInScene() - x) / RAD); e.flipX(o.getCenterXInScene() > x !== (c.def.Config.MiraDerecha === 1)); }",
@@ -159947,9 +162627,9 @@
                 "// preparar() la aplica a una instancia. La usan los enemigos colocados a mano y el spawn por zona.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsEnemigos && game.lsEnemigos.version === 24) return;",
+                "  if (game.lsEnemigos && game.lsEnemigos.version === 25) return;",
                 "  game.lsEnemigos = {",
-                "    version: 24,",
+                "    version: 25,",
                 "    // Linea de (x0,y0) a (x1,y1) sin muros (tilemap Colisiones) ni puertas cerradas, probando un punto cada `paso` px. La usan la vista de la IA y las explosiones (fase 94).",
                 "    despejado: function (scene, x0, y0, x1, y1, paso) {",
                 "      if (game.lsPuertas && game.lsPuertas.corta(scene, x0, y0, x1, y1)) return false;",
@@ -160069,7 +162749,7 @@
                 "      ia.getChild(\"Mirada\").setNumber(ia.getChild(\"MiradaBase\").getAsNumber());",
                 "      ia.getChild(\"VidaVista\").setNumber(vida);",
                 "      [\"SinVer\", \"UltX\", \"UltY\", \"Ataca\"].forEach(function (k) { ia.getChild(k).setNumber(0); });",
-                "      e.lsIA = e.lsArmado = e.lsPatrulla = null; e.lsMuerto = false; e.lsAnimActual = e.lsAnimVida = e.lsHerido = undefined; // el motor recicla instancias borradas: fuera la memoria del enemigo anterior",
+                "      e.lsIA = e.lsArmado = e.lsPatrulla = e.lsVoz = null; e.lsMuerto = false; e.lsAnimActual = e.lsAnimVida = e.lsHerido = undefined; // el motor recicla instancias borradas: fuera la memoria del enemigo anterior",
                 "      return true;",
                 "    }",
                 "  };",
@@ -161591,20 +164271,23 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// Gestor de sonido (Sis_Sonido, fase 121, ADR-055): libreria game.lsSonido, la unica que hace sonar algo en menus y juego. Todo por datos: cambiar o anadir un sonido no toca eventos ni codigo.",
-                "//   DatosGame.Sonidos.<Nombre> {Recurso, Volumen 0-1, TonoMin, TonoMax, Grupo, Bucle 1/0, Unico 1/0}",
+                "//   DatosGame.Sonidos.<Nombre> {Recurso, Volumen 0-1, TonoMin, TonoMax, Grupo, Bucle 1/0, Unico 1/0, y si hacen falta Variantes, Prioridad, Alcance}",
                 "//     Grupo = entrada de Config.Sonido.Grupos {<Grupo>: variable de ConfigGame.Audio con su volumen}: asi cada opcion de volumen manda sobre los suyos, tambien sobre lo que ya suena.",
                 "//     Unico = uno a la vez (el nuevo corta al anterior) y se puede parar. Bucle = se repite hasta pararlo (tambien es unico). La musica se lee en streaming (Grupo Musica).",
+                "//     Variantes [recursos] (fase 178) = otras versiones: suena una al azar, nunca la misma dos veces seguidas (Herramientas/sonidos.py --variantes). Alcance px = hasta donde se oye (sin el, Audio.Alcance).",
+                "//     Prioridad 0 detalle (pasos), 1 normal (sin dato), 2 aviso. En Config.Sonido.Juntos.Ventana s empiezan como mucho Maximo sonidos (la mitad para los detalles); los avisos suenan siempre.",
+                "//   Config.Sonido.Tension {Combate, Extraccion, Entra, Sale} (fase 178): bucle que se suma al fondo en la expedicion, en combate (Expedicion.Combate) o mientras sostienes el enlace de una salida (gana). \"\" = sin el.",
                 "//   Config.Sonido.Escenas.<Escena> {Musica, Ambiente}: lo que suena de fondo en cada escena (\"\" o sin entrada = nada). Al cambiar de escena se funden (Config.Sonido.Fundido s); si las dos usan el mismo, sigue sin cortarse.",
                 "//   Desde eventos: anadir el nombre a la lista Temporal.Sonido.Tocar o Temporal.Sonido.Parar (se funde en Config.Sonido.Parar s). Temporal.Sonido.Callado = 1: el fondo de la escena espera (logo del estudio).",
-                "//   Desde JS: tocar(scene, nombre, x, y, cambios): con x, y suena segun la distancia al jugador (nada a Audio.Alcance px). cambios {Volumen, TonoMin, TonoMax} pisan los datos (armas).",
+                "//   Desde JS: tocar(scene, nombre, x, y, cambios): con x, y suena segun la distancia al jugador (nada a Audio.Alcance px). cambios {Volumen, TonoMin, TonoMax} pisan los datos (armas); cambios.Tono los multiplica (voces).",
                 "//             pide(nombre): lo mismo que la lista Tocar, para librerias que no tienen la escena (fabricar, construir...).",
                 "//             parar(scene, nombre, seg): se funde en seg y se corta (0 = ya). suena(nombre): sigue sonando un Unico o Bucle?",
                 "//   Audio.Repetir s: el mismo recurso no suena otra vez encima (varios impactos a la vez = uno), salvo que sea mas fuerte.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsSonido || game.lsSonido.version !== 4) {",
+                "  if (!game.lsSonido || game.lsSonido.version !== 5) {",
                 "    const g = game.getVariables(), DG = function () { return g.get(\"DatosGame\"); }, A = function () { return g.get(\"ConfigGame\").getChild(\"Audio\"); };",
-                "    const CANAL = 100, canales = [], voces = {}, sonados = {}; let antes = 0; // voces = lo que se puede parar o fundir. Vive en game: sigue al cambiar de escena",
+                "    const CANAL = 100, canales = [], voces = {}, sonados = {}, ultimo = {}; let antes = 0, juntos = []; // voces = lo que se puede parar o fundir. Vive en game: sigue al cambiar de escena",
                 "    const cfg = DG().getChild(\"Config\").getChild(\"Sonido\").toJSObject(), fallo = {};",
                 "    const def = function (n) {",
                 "      const S = DG().getChild(\"Sonidos\"); if (S.hasChild(n)) return S.getChild(n).toJSObject();",
@@ -161613,30 +164296,38 @@
                 "    };",
                 "    const opcion = function (s) { return A().getChild(cfg.Grupos[s.Grupo] || \"VolumenSFX\").getAsNumber(); };",
                 "    const tono = function (s) { const a = s.TonoMin || 1, b = s.TonoMax || a; return a + Math.random() * (b - a); };",
+                "    const elige = function (n, s) { // recurso que toca ahora: al azar, sin repetir el ultimo",
+                "      if (!s.Variantes || !s.Variantes.length) return s.Recurso;",
+                "      const L = [s.Recurso].concat(s.Variantes), u = L.indexOf(ultimo[n]); let i = Math.floor(Math.random() * (u < 0 ? L.length : L.length - 1)); if (u >= 0 && i >= u) i++;",
+                "      return ultimo[n] = L[i];",
+                "    };",
                 "    const T = function () { return gdjs.evtTools.sound; };",
                 "    const pon = function (scene, v) { const n = opcion(v.s) * v.vol * v.k; if (n === v.puesto) return; v.puesto = n; if (v.musica) T().setMusicOnChannelVolume(scene, v.canal, n); else T().setSoundOnChannelVolume(scene, v.canal, n); };",
                 "    const corta = function (scene, n) { // a cero antes de parar: si aun se estaba cargando, el motor lo tocaria al terminar",
                 "      const v = voces[n]; delete voces[n]; v.k = 0; pon(scene, v);",
                 "      if (v.musica) T().stopMusicOnChannel(scene, v.canal); else T().stopSoundOnChannel(scene, v.canal);",
                 "    };",
+                "    const entra = function (scene, n, seg) { const nuevo = !voces[n]; F.tocar(scene, n); const v = voces[n]; if (nuevo && v) { v.k = 0; v.vel = 1 / Math.max(0.05, seg); pon(scene, v); } }; // un bucle que empieza poco a poco",
                 "    const F = game.lsSonido = {",
-                "      version: 4,",
+                "      version: 5,",
                 "      tocar: function (scene, nombre, x, y, cambios) {",
                 "        const d = nombre ? def(nombre) : null; if (!d || !d.Recurso) return;",
-                "        const s = d; if (cambios) [\"Volumen\", \"TonoMin\", \"TonoMax\"].forEach(function (k) { if (cambios[k] !== undefined) s[k] = cambios[k]; });",
+                "        const s = d; if (cambios) [\"Volumen\", \"TonoMin\", \"TonoMax\"].forEach(function (k) { if (cambios[k] !== undefined) s[k] = cambios[k]; }); if (cambios && cambios.Tono > 0) { s.TonoMin = (s.TonoMin || 1) * cambios.Tono; s.TonoMax = (s.TonoMax || 1) * cambios.Tono; }",
                 "        const pl = x === undefined ? null : scene.getObjects(\"Player\")[0];",
-                "        const vol = (s.Volumen === undefined ? 1 : s.Volumen) * (pl ? 1 - Math.hypot(pl.getCenterXInScene() - x, pl.getCenterYInScene() - y) / A().getChild(\"Alcance\").getAsNumber() : 1); if (!(vol > 0)) return;",
+                "        const vol = (s.Volumen === undefined ? 1 : s.Volumen) * (pl ? 1 - Math.hypot(pl.getCenterXInScene() - x, pl.getCenterYInScene() - y) / (s.Alcance || A().getChild(\"Alcance\").getAsNumber()) : 1); if (!(vol > 0)) return;",
                 "        if (s.Bucle || s.Unico) {",
                 "          const v = voces[nombre]; if (v && s.Bucle) { v.meta = 1; v.vel = 1 / Math.max(0.05, cfg.Fundido); return; } // ya suena: si se estaba apagando, vuelve",
                 "          if (canales.indexOf(nombre) < 0) canales.push(nombre);",
                 "          const n = voces[nombre] = { s: s, canal: CANAL + canales.indexOf(nombre), musica: s.Grupo === \"Musica\", vol: vol, k: 1, meta: 1, vel: 0 }; n.puesto = opcion(s) * vol;",
-                "          if (n.musica) T().playMusicOnChannel(scene, s.Recurso, n.canal, !!s.Bucle, n.puesto, tono(s)); else T().playSoundOnChannel(scene, s.Recurso, n.canal, !!s.Bucle, n.puesto, tono(s));",
+                "          if (n.musica) T().playMusicOnChannel(scene, elige(nombre, s), n.canal, !!s.Bucle, n.puesto, tono(s)); else T().playSoundOnChannel(scene, elige(nombre, s), n.canal, !!s.Bucle, n.puesto, tono(s));",
                 "          return;",
                 "        }",
                 "        const ahora = performance.now() / 1000, u = sonados[s.Recurso];",
                 "        if (u && ahora - u.t < A().getChild(\"Repetir\").getAsNumber() && u.vol >= vol) return;",
-                "        sonados[s.Recurso] = { t: ahora, vol: vol };",
-                "        T().playSound(scene, s.Recurso, false, opcion(s) * vol, tono(s));",
+                "        const P = s.Prioridad === undefined ? 1 : s.Prioridad, J = cfg.Juntos;",
+                "        juntos = juntos.filter(function (t) { return ahora - t < J.Ventana; }); if (P < 2 && juntos.length >= J.Maximo * (P < 1 ? 0.5 : 1)) return;",
+                "        juntos.push(ahora); sonados[s.Recurso] = { t: ahora, vol: vol };",
+                "        T().playSound(scene, elige(nombre, s), false, opcion(s) * vol, tono(s));",
                 "      },",
                 "      pide: function (nombre) { g.get(\"Temporal\").getChild(\"Sonido\").getChild(\"Tocar\").pushVariableCopy(new gdjs.Variable({ type: \"string\", value: nombre })); },",
                 "      parar: function (scene, nombre, seg) { const v = voces[nombre]; if (!v) return; if (seg > 0) { v.meta = 0; v.vel = v.k / seg; } else corta(scene, nombre); },",
@@ -161646,10 +164337,13 @@
                 "        if (!scene.lsFondo && scene.lsFondo !== undefined && Q.getChild(\"Callado\").getAsNumber() !== 1) { // fondo de la escena",
                 "          const E = cfg.Escenas[scene.getName()] || {}, fondo = scene.lsFondo = [E.Musica, E.Ambiente].filter(function (n) { return n; });",
                 "          (F.fondo || []).forEach(function (n) { if (fondo.indexOf(n) < 0) F.parar(scene, n, cfg.Fundido); });",
-                "          fondo.forEach(function (n) { const nuevo = !voces[n]; F.tocar(scene, n); const v = voces[n]; if (nuevo && v) { v.k = 0; v.vel = 1 / Math.max(0.05, cfg.Fundido); pon(scene, v); } });",
+                "          fondo.forEach(function (n) { entra(scene, n, cfg.Fundido); });",
                 "          F.fondo = fondo;",
                 "        }",
                 "        if (!scene.lsFondo) scene.lsFondo = null; // el fondo empieza en el segundo fotograma: en el primero la escena aun puede pedir silencio",
+                "        const E = g.get(\"Expedicion\"), Te = cfg.Tension, viva = scene.lsExpedicion && E.getChild(\"Estado\").getAsString() === \"EnCurso\" && scene.getVariables().get(\"EstadosGame\").getChild(\"Muerte\").getAsNumber() === 0;",
+                "        const ten = !viva ? \"\" : E.getChild(\"Extraccion\").getChild(\"Progreso\").getAsNumber() > 0 ? Te.Extraccion : E.getChild(\"Combate\").getChild(\"Activo\").getAsNumber() === 1 ? Te.Combate : \"\";",
+                "        if (ten !== F.tension) { if (F.tension) F.parar(scene, F.tension, Te.Sale); if (ten) entra(scene, ten, Te.Entra); F.tension = ten; }",
                 "        [\"Tocar\", \"Parar\"].forEach(function (k) { // pedidos de los eventos",
                 "          const L = Q.getChild(k); if (!L.getChildrenCount()) return;",
                 "          L.toJSObject().forEach(function (n) { if (k === \"Tocar\") F.tocar(scene, n); else F.parar(scene, n, cfg.Parar); }); L.fromJSObject([]);",
@@ -161664,7 +164358,7 @@
                 "      }",
                 "    };",
                 "    // Se cargan ya: un recurso que solo se nombra en los datos se cargaria la primera vez que suena (con retraso)",
-                "    const S = DG().getChild(\"Sonidos\").toJSObject(); Object.keys(S).forEach(function (n) { if (S[n].Grupo !== \"Musica\" && S[n].Recurso) T().preloadSound(runtimeScene, S[n].Recurso); });",
+                "    const S = DG().getChild(\"Sonidos\").toJSObject(); Object.keys(S).forEach(function (n) { if (S[n].Grupo !== \"Musica\" && S[n].Recurso) [S[n].Recurso].concat(S[n].Variantes || []).forEach(function (r) { T().preloadSound(runtimeScene, r); }); });",
                 "  }",
                 "  game.lsSonido.paso(runtimeScene);",
                 "})(runtimeScene);"

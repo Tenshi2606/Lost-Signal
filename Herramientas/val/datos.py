@@ -177,6 +177,20 @@ for k, e in CS.get("Escenas", {}).items():
     for c in ("Musica", "Ambiente"):
         suena(f"Config.Sonido.Escenas.{k}.{c}", e.get(c))
         if e.get(c) in SON and not SON[e[c]].get("Bucle"): err(f"Config.Sonido.Escenas.{k}.{c}: '{e[c]}' necesita Bucle = 1")
+for k, s in SON.items():
+    for v in s.get("Variantes", []):
+        if v not in recursos: err(f"Sonidos.{k}.Variantes: '{v}' no es un recurso del proyecto (Herramientas/sonidos.py --variantes)")
+    if s.get("Prioridad", 1) not in (0, 1, 2): err(f"Sonidos.{k}: Prioridad 0, 1 o 2")
+for c in ("Combate", "Extraccion"):
+    suena(f"Config.Sonido.Tension.{c}", CS["Tension"].get(c))
+    if CS["Tension"].get(c) in SON and not SON[CS["Tension"][c]].get("Bucle"): err(f"Config.Sonido.Tension.{c}: necesita Bucle = 1")
+VOC = D["Config"]["Voces"]
+for k, v in VOC.items():
+    if k == "Calla": continue
+    for c in ("Pasos", "Alerta", "Prepara", "Muerte"): suena(f"Config.Voces.{k}.{c}", v.get(c))
+    if v.get("Pasos") and not v.get("Paso", 0) > 0 or not v.get("Tono", 0) > 0: err(f"Config.Voces.{k}: Paso y Tono mayores que 0")
+for k, e in D["Enemigos"].items():
+    if e["Config"].get("Voz") not in VOC: err(f"Enemigos.{k}.Config.Voz: '{e['Config'].get('Voz')}' no esta en Config.Voces")
 suena("Config.FeedbackArma.Sonido", D["Config"]["FeedbackArma"].get("Sonido"))
 for k, x in D["Armas"].items(): suena(f"Armas.{k}.Feedback.Sonido", x.get("Feedback", {}).get("Sonido"))
 for k, x in D["Items"].items(): suena(f"Items.{k}.Sonido", x.get("Sonido"))
