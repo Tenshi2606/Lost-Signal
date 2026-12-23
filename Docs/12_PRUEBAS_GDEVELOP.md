@@ -38,6 +38,13 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 189: vender un arma equipada
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Vende al Armero un arma sacada de una expedición, con un accesorio y balas. | Cobras lo que marcaba y el accesorio y las balas aparecen en tu mochila. |
+| 2 | Lo mismo con la mochila llena. | Aparecen en el almacén. |
+
 ## Fase 188: pausa y barras de vida
 
 | # | Qué hacer | Qué debe pasar |

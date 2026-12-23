@@ -10,7 +10,7 @@
 - Se cierra cuando funciona, se integra, guarda bien, no va más lento, se ve y se oye, y no rompe lo que había.
 
 ## Orden recomendado
-EST-02 y EST-03 (bugs con causa conocida), lo que salga de EST-04, EST-05, y después EST-13. Lo marcado ⏸ depende de que el usuario juegue.
+EST-10 (bug pequeño con causa conocida), EST-13, y lo que salga de EST-04 y EST-05. Lo marcado ⏸ depende de que el usuario juegue.
 
 ## P0 — Bugs y estabilidad
 
@@ -21,17 +21,17 @@ EST-02 y EST-03 (bugs con causa conocida), lo que salga de EST-04, EST-05, y des
 - **Toca:** `Sis_EstadosGame`, `lsIA` v20, `val/datos.py`. **Riesgo:** bajo; lo que vive en `Avisos` (barras, lupas, números) también se para. **Dep:** ninguna.
 - **Acepta:** en pausa nada del mundo se mueve y al volver sigue desde el mismo sitio. **Pruebas:** V (falla si la pausa olvida una capa) · M (`Docs/12` «Fase 188»).
 
-### ☐ EST-02 Vender un arma pierde sus accesorios y sus balas · bug confirmado (leído en el código)
+### ◐ EST-02 Vender un arma pierde sus accesorios y sus balas · bug confirmado (fase 189)
 - **Problema:** el vendedor paga solo el arma; lo montado y lo cargado desaparece sin avisar.
 - **Evidencia y causa:** `lsComercio.precioVenta` cuenta `Items.<Id>.Valor` y `trato` no mira `Estado.Piezas` ni `Estado.Cargador`. Desarmar sí los devuelve (`lsComercio.desarmar`).
-- **Solución:** que el trato los devuelva a la mochila o al almacén con la misma cuenta que `desarmar`; si no caben, no hay trato.
-- **Toca:** `lsComercio`. **Riesgo:** medio, mueve objetos del jugador: todo o nada, como hoy. **Dep:** ninguna.
-- **Acepta:** tras vender, accesorios y balas están en tu inventario, sin duplicarse. **Pruebas:** S (caso nuevo y `azar.js`) · M.
+- **Solución:** el trato los devuelve a la mochila o, si no caben, al almacén, con el mismo código que `desarmar` (`lsComercio.vaciar`). Si no caben en ninguno, no hay trato.
+- **Toca:** `lsComercio` v21. **Riesgo:** medio, mueve objetos del jugador: todo o nada, como hoy. **Dep:** ninguna.
+- **Acepta:** tras vender, accesorios y balas están en tu inventario, sin duplicarse. **Pruebas:** S (caso nuevo, que falla con el proyecto anterior, y `azar.js`) · M (`Docs/12` «Fase 189»).
 
-### ☐ EST-03 `nuevo_mapa.py` puede quedarse con el nivel de otra escena · bug confirmado (reproducido)
+### ☑ EST-03 `nuevo_mapa.py` podía quedarse con el nivel de otra escena · bug confirmado (fase 189)
 - **Problema:** con una escena nueva y un `ID` que ya existe, reescribe `DatosGame.Mapas.<ID>` y su cartografía: la escena vieja se queda sin datos. Solo se nota al pasar los validadores.
 - **Evidencia y causa:** copia de `nivel0.py` cambiando solo `ESCENA`. La herramienta comprueba que la escena no exista, no que el `ID` sea de otra.
-- **Solución:** negarse si `Mapas.<ID>.Escena` es de otra escena. **Toca:** `Herramientas/nuevo_mapa.py`. **Riesgo:** nulo para el juego. **Dep:** ninguna.
+- **Solución:** se niega si `Mapas.<ID>.Escena` es de otra escena. No depende del motor: comprobado repitiendo el caso, con un `ID` nuevo y con `--rehacer`. **Toca:** `Herramientas/nuevo_mapa.py`. **Riesgo:** nulo para el juego. **Dep:** ninguna.
 - **Acepta:** se niega con un mensaje claro y no escribe nada. **Pruebas:** repetir el caso.
 
 ### ⏸ EST-04 Recorrido corto en GDevelop (P0.2, P0.4) · riesgo
