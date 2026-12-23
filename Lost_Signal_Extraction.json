@@ -65221,6 +65221,24 @@
                               "type": "string",
                               "value": "Move",
                               "persistentUuid": "e9c71811-fd43-4b71-aa38-0845933228c7"
+                            },
+                            {
+                              "name": "GuardadoFallo",
+                              "type": "string",
+                              "value": "Could not save: storage is full or blocked.",
+                              "persistentUuid": "29b48931-835e-4328-be9e-d0d54bdf0c07"
+                            },
+                            {
+                              "name": "PartidaFutura",
+                              "type": "string",
+                              "value": "This save is from a newer version of the game. Nothing will be saved.",
+                              "persistentUuid": "bf07acbe-560d-49c8-8381-7483effa79e5"
+                            },
+                            {
+                              "name": "PartidaIlegible",
+                              "type": "string",
+                              "value": "The save could not be read and starts over. The damaged file is kept.",
+                              "persistentUuid": "ae7be60a-0fb4-413f-a41b-4058f9583c09"
                             }
                           ]
                         },
@@ -121896,6 +121914,24 @@
                   "type": "string",
                   "value": "Mover",
                   "persistentUuid": "8eb1b2c6-6f63-4fcf-a772-650910bb6582"
+                },
+                {
+                  "name": "GuardadoFallo",
+                  "type": "string",
+                  "value": "No se ha podido guardar: el almacenamiento está lleno o bloqueado.",
+                  "persistentUuid": "cdecec6a-b613-4be5-9836-1bd2581c66d2"
+                },
+                {
+                  "name": "PartidaFutura",
+                  "type": "string",
+                  "value": "Esta partida es de una versión más nueva del juego. No se guardará nada.",
+                  "persistentUuid": "899c21ec-1b73-4cef-950c-c9525b38cd09"
+                },
+                {
+                  "name": "PartidaIlegible",
+                  "type": "string",
+                  "value": "La partida no se pudo leer y empieza de cero. El archivo dañado se conserva.",
+                  "persistentUuid": "b0a450ab-6291-44e0-84c0-8285708ddaae"
                 }
               ]
             },
@@ -154365,10 +154401,13 @@
                         "  // Objetos renombrados (fase 7: el jugador es un robot): las partidas guardadas con el nombre viejo los conservan.",
                         "  const RENOMBRADOS = { Venda: \"Cinta\", Botiquin: \"KitReparacion\", Mejora_AccesoMina: \"Mejora_AccesoNivel1\" }; // la ultima, fase 129: el mapa Mina ya no existe",
                         "  const renombra = function (e) { if (e && RENOMBRADOS[e.ItemId]) e.ItemId = RENOMBRADOS[e.ItemId]; return e; };",
-                        "  const valida = function (e) { return e && typeof e.ItemId === \"string\" && L.def(e.ItemId) && num(e.Cantidad, 0) > 0; };",
+                        "  const valida = function (e) { return e && typeof e.ItemId === \"string\" && L.def(e.ItemId) && num(e.Cantidad, 0) >= 1; };",
+                        "  const uids = {}, sueltas = []; // sueltas: accesorios sin sitio en su arma, van al alijo",
                         "  const limpia = function (e) {",
-                        "    return { uid: typeof e.uid === \"string\" && e.uid ? e.uid : L.uid(), ItemId: e.ItemId, Cantidad: e.Cantidad,",
-                        "      X: num(e.X, 0) | 0, Y: num(e.Y, 0) | 0, Estado: Object.assign({ Cargador: num(e.Estado && e.Estado.Cargador, 0) }, e.Estado && e.Estado.Piezas ? { Piezas: e.Estado.Piezas } : {}, e.Estado && typeof e.Estado.Durabilidad === \"number\" ? { Durabilidad: e.Estado.Durabilidad } : {}, e.Estado && e.Estado.Kit === 1 ? { Kit: 1 } : {}, e.Estado && e.Estado.Comprado === 1 ? { Comprado: 1 } : {}, e.Estado && e.Estado.BalasKit > 0 ? { BalasKit: num(e.Estado.BalasKit, 0) } : {}) };",
+                        "    const s = e.Estado || {}, uid = typeof e.uid === \"string\" && e.uid && !uids[e.uid] ? e.uid : L.uid(), pz = {}; uids[uid] = 1; // un uid repetido confundiria dos objetos: se le da otro",
+                        "    Object.keys(s.Piezas || {}).forEach(function (r) { const a = renombra(s.Piezas[r]); if (!valida(a)) { if (a && a.ItemId === \"\") pz[r] = L.vacio(); return; } if (L.encajaPieza(L.def(a.ItemId), L.armaId(e), r)) pz[r] = limpia(Object.assign({}, a, { Cantidad: 1 })); else sueltas.push(limpia(a)); }); // el accesorio que ya no le entra se suelta",
+                        "    return { uid: uid, ItemId: e.ItemId, Cantidad: L.armaId(e) ? 1 : Math.floor(e.Cantidad),",
+                        "      X: num(e.X, 0) | 0, Y: num(e.Y, 0) | 0, Estado: Object.assign({ Cargador: Math.floor(num(s.Cargador, 0)) }, s.Piezas ? { Piezas: pz } : {}, typeof s.Durabilidad === \"number\" ? { Durabilidad: num(s.Durabilidad, 0) } : {}, s.Kit === 1 ? { Kit: 1 } : {}, s.Comprado === 1 ? { Comprado: 1 } : {}, s.BalasKit > 0 ? { BalasKit: num(s.BalasKit, 0) } : {}) };",
                         "  };",
                         "  // Conserva la posicion guardada si sigue siendo valida; si no (o es v2), busca hueco. Lo que no cabe se pierde.",
                         "  const cargarCuadricula = function (destVar, origen, tipo, conPosicion) {",
@@ -154379,11 +154418,11 @@
                         "      const e = limpia(o); if (tipo === \"Alijo\") e.Seccion = typeof o.Seccion === \"string\" && SEC[o.Seccion] ? o.Seccion : \"General\"; return e; // Seccion: solo las que siguen en los datos; sin ella = General",
                         "    }).forEach(function (e) {",
                         "      const t = L.tam(e.ItemId), S = e.Seccion, g = S ? L.gridAlijo(S) : grid;",
-                        "      if (conPosicion && L.libre(S ? colocados.filter(function (c) { return L.sec(c) === S; }) : colocados, t.w, t.h, e.X, e.Y, g)) colocados.push(e); else sinSitio.push(e);",
+                        "      if (conPosicion && e.Cantidad <= L.maxPila(L.def(e.ItemId)) && L.libre(S ? colocados.filter(function (c) { return L.sec(c) === S; }) : colocados, t.w, t.h, e.X, e.Y, g)) colocados.push(e); else sinSitio.push(e);",
                         "    });",
                         "    destVar.fromJSObject(colocados);",
                         "    const sobra = [];",
-                        "    sinSitio.forEach(function (e) { const r = L.meter(destVar, e, tipo, true); if (r > 0) sobra.push(Object.assign({}, e, { Cantidad: r })); });",
+                        "    sinSitio.forEach(function (e) { const r = L.meter(destVar, e, tipo, true); if (r > 0) sobra.push(Object.assign({}, e, { Cantidad: r, uid: L.uid() })); });",
                         "    return sobra;",
                         "  };",
                         "  let migrado = false;",
@@ -154425,14 +154464,14 @@
                         "      if (valida(eqIn.Armadura)) { const a = renombra(eqIn.Armadura); if (!valida(eqIn.Torso)) eqIn.Torso = a; else sobra.push(limpia(a)); }",
                         "      Object.keys(L.huecos()).forEach(function (s) {",
                         "        const e = eqIn[s];",
-                        "        if (valida(e) && L.encaja(L.def(e.ItemId), s)) perfil.getChild(\"Equipo\").getChild(s).fromJSObject(limpia(e));",
+                        "        if (valida(e) && L.encaja(L.def(e.ItemId), s)) { const x = limpia(e); if (x.Cantidad > 1) sobra.push(limpia(Object.assign({}, x, { Cantidad: x.Cantidad - 1, Estado: {} }))); x.Cantidad = 1; perfil.getChild(\"Equipo\").getChild(s).fromJSObject(x); }",
                         "        else if (valida(e)) sobra.push(limpia(e)); // no encaja (hueco o objeto cambiado): no se pierde",
                         "      });",
                         "      if (version >= 3) sobra = sobra.concat(cargarCuadricula(perfil.getChild(\"Mochila\"), c.Mochila, \"Mochila\", true), cargarCuadricula(perfil.getChild(\"CajaFuerte\"), c.CajaFuerte, \"CajaFuerte\", true));",
                         "      // Politica de seguridad: nada se borra. Lo que no cabe en la mochila (p. ej. mochila mas pequena) pasa al alijo; si el alijo tampoco puede, queda en Perfil.Excedente (se guarda y se reintenta al cargar).",
                         "      const previo = (Array.isArray(c.Excedente) ? c.Excedente : []).map(renombra).filter(valida).map(limpia);",
                         "      const resto = [];",
-                        "      sobra.concat(previo).forEach(function (e) { const r = L.meter(perfil.getChild(\"Alijo\"), e, \"Alijo\"); if (r > 0) resto.push(Object.assign({}, e, { Cantidad: r })); });",
+                        "      sobra.concat(previo, sueltas).forEach(function (e) { const r = L.meter(perfil.getChild(\"Alijo\"), e, \"Alijo\"); if (r > 0) resto.push(Object.assign({}, e, { Cantidad: r, uid: L.uid() })); });",
                         "      perfil.getChild(\"Excedente\").fromJSObject(resto);",
                         "      if (resto.length) L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Excedente\").getAsString(), 6);",
                         "      // Contenedores del Santuario: se descartan los de un tipo que ya no existe en DatosGame.Contenedores",
@@ -154505,6 +154544,8 @@
                         "    L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expedicion\").getChild(\"AvisoAbandono\").getAsString(), 5);",
                         "    guardar = true;",
                         "  }",
+                        "  const mal = { Downgrade: \"PartidaFutura\", Danado: \"PartidaIlegible\" }[sis.getChild(\"Resultado\").getAsString()];",
+                        "  if (mal) L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Menu\").getChild(mal).getAsString(), 10);",
                         "  if (guardar) runtimeScene.getVariables().get(\"Guardado\").getChild(\"Pedir\").setNumber(1);",
                         "})(runtimeScene);"
                       ],
@@ -158557,6 +158598,23 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::JsCode",
+                  "inlineCode": [
+                    "// Comprueba lo guardado (fase 198): el motor no dice si el almacenamiento falla (lleno, modo privado), asi que se lee de vuelta. Avisa una vez hasta que vuelva a ir bien.",
+                    "(function (runtimeScene) {",
+                    "  const game = runtimeScene.getGame(), P = game.getVariables().get(\"Partida\"), S = P.getChild(\"Sistema\"), T = game.getVariables().get(\"Temporal\").getChild(\"GuardarPartida\").getChild(\"TempCargaTexto\"), archivo = P.getChild(\"Actual\").getChild(\"Archivo\").getAsString();",
+                    "  T.setString(\"\"); gdjs.evtTools.storage.readStringFromJSONFile(archivo, \"Perfil\", null, T);",
+                    "  const mal = T.getAsString() !== S.getChild(\"JSONTexto\").getAsString(); T.setString(\"\");",
+                    "  if (mal && !game.lsGuardadoMal && game.lsInv) game.lsInv.aviso(runtimeScene, game.getVariables().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Menu\").getChild(\"GuardadoFallo\").getAsString(), 8);",
+                    "  if (mal && !game.lsGuardadoMal) console.warn(\"[Guardado] no se ha podido escribir \" + archivo);",
+                    "  game.lsGuardadoMal = mal;",
+                    "})(runtimeScene);"
+                  ],
+                  "parameterObjects": "",
+                  "useStrict": true,
+                  "eventsSheetExpanded": false
                 }
               ]
             }
