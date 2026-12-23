@@ -33,7 +33,7 @@ Además de su «Acepta», una tarea solo se cierra si cumple estos seis puntos. 
 - ◐ **P1.3 Reacción al impacto** (fase 167, simulado; falta sentirlo). `lsEnemigos.empujar`: empuje por arma y peso sin atravesar muros; tope a la pausa de impacto. *Dep:* P0.4. *Acepta:* se distingue pistola de escopeta; nadie acaba en un muro. **V S M**
 - ◐ **P1.4 Familias de armas** (fase 168, simulado). Ligera, automática, pesada y energía en `Config.Familias`, con excepciones por arma; casquillos con `lsFx`. *Dep:* P1.3. *Acepta:* se distingue la familia sin mirar el HUD. **V M**
 - ◐ **P1.5 Rodada y golpe enemigo** (fase 170, simulado; falta sentirlo). `lsMovimiento`: salida con velocidad y pulsación anticipada; aviso pintado en el suelo y dirección fijada en el cuerpo a cuerpo (`lsIA.golpe`). *Dep:* P0.4. *Acepta:* un golpe avisado se esquiva rodando. **S M**
-- ☐ **P1.6 Recarga, curación y vida baja.** Recarga en dos sonidos por familia, final de curación, pulso de borde. *Dep:* P1.4. *Acepta:* se sabe si la recarga acabó sin mirar la barra. **S M**
+- ◐ **P1.6 Recarga, curación y vida baja** (fase 171, simulado; falta oírlo). Recarga en dos sonidos por familia (el final solo si se completó), aro al terminar de curarse, borde de la pantalla que late con poca integridad. *Dep:* P1.4. *Acepta:* se sabe si la recarga acabó sin mirar la barra. **S M**
 
 ## P2 — Botín y dificultad por nivel
 - ☐ **P2.1 Validador de botín.** En `val/`: probabilidad de cada color y valor, por nivel y por **toda** fuente: cajas, suelto, puntos de interés, cuerpos, armas y conjuntos de robots, salas con llave, eventos, jefes, misiones y tiendas. *Acepta:* reproduce las cifras del informe (§5) y falla si aparece una fuente que no conoce. **V**
