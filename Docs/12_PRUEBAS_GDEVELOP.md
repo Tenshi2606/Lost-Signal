@@ -38,6 +38,12 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 190: duración de los resultados
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Expedición corta: juega un minuto, deja el menú de pausa abierto otro minuto y extrae. | La pantalla de resultados marca cerca de un minuto, no dos. |
+
 ## Fase 189: vender un arma equipada
 
 | # | Qué hacer | Qué debe pasar |

@@ -10,7 +10,7 @@
 - Se cierra cuando funciona, se integra, guarda bien, no va más lento, se ve y se oye, y no rompe lo que había.
 
 ## Orden recomendado
-EST-10 (bug pequeño con causa conocida), EST-13, y lo que salga de EST-04 y EST-05. Lo marcado ⏸ depende de que el usuario juegue.
+lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ depende de que el usuario juegue.
 
 ## P0 — Bugs y estabilidad
 
@@ -65,9 +65,9 @@ EST-10 (bug pequeño con causa conocida), EST-13, y lo que salga de EST-04 y EST
 - **Toca:** `Sis_Enemigos` (enemigos equipados), `lsVision` v2, `Config.BarraEnemigo`. **Riesgo:** bajo.
 - **Acepta:** se lee de un vistazo y no estorba ni delata a quien está tras un muro. **Pruebas:** S · M («Fase 188»).
 
-### ☐ EST-10 La duración de los resultados cuenta la pausa · bug confirmado, leve (leído en el código)
-- **Evidencia y causa:** `Sis_Expedicion` calcula `Duracion` con `Date.now()`. `Expedicion.Tiempo` ya cuenta solo lo jugado.
-- **Solución:** usar `Expedicion.Tiempo`. **Riesgo:** bajo; comprobar antes que nada más dependa del reloj real. **Acepta:** pausar no suma. **Pruebas:** S.
+### ◐ EST-10 La duración de los resultados cuenta la pausa · bug confirmado, leve (fase 190)
+- **Evidencia y causa:** `Sis_Expedicion` calculaba `Duracion` con `Date.now()`. `Expedicion.Tiempo` ya cuenta solo lo jugado.
+- **Solución:** usa `Expedicion.Tiempo`; nada más dependía del reloj real y `Inicio.T` se ha quitado. **Riesgo:** bajo. **Acepta:** ni el menú de pausa ni el inventario suman. **Pruebas:** S · M (`Docs/12` «Fase 190»).
 
 ### ⏸ EST-11 Repaso de interfaz y de lo que se sienta mal (P3.4) · mejora
 - **Solución:** solo lo que el usuario vea o sienta mal; cada cosa, su tarea. **Dep:** EST-04. **Pruebas:** M.
@@ -80,9 +80,9 @@ EST-10 (bug pequeño con causa conocida), EST-13, y lo que salga de EST-04 y EST
 
 ## P4 — Organización y herramientas
 
-### ☐ EST-13 Probar las herramientas de contenido con un comando · deuda
+### ☑ EST-13 Probar las herramientas de contenido con un comando · deuda (fase 190)
 - **Evidencia:** el 23-dic `nuevo_item`, `nuevo_arma`, `nuevo_enemigo` (Skorn y robot), `nueva_puerta`, `nuevo_tema` y `nuevo_mapa` pasaron en una copia los cuatro validadores. Se comprobó a mano: nada avisa si un cambio de datos rompe una de ellas.
-- **Solución:** un validador que haga eso mismo en una carpeta temporal. **Dep:** EST-03. **Riesgo:** nulo para el juego. **Acepta:** una orden, menos de un minuto. **Pruebas:** romper una a propósito.
+- **Solución:** `val/herramientas.py` crea uno de cada en una carpeta temporal, pasa los cuatro validadores y comprueba que repetir la orden se niega. Tarda unos 10 s. **Riesgo:** nulo para el juego. **Pruebas:** con dos herramientas rotas a propósito, falla y las nombra.
 
 ### ☐ EST-14 Limpieza de ramas en GitHub · organización, necesita permiso
 - **Evidencia:** 62 ramas ya están enteras en `main`. Otras 13 tienen un commit que no está tal cual: 11 parecen fases que entraron por otra vía (sin comprobar una a una) y dos guardan commits propios del usuario (`j0-correcciones`, `project-thread-ebctr1`), que no se tocan. **Riesgo:** borrar no se deshace fácil: solo con su permiso.

@@ -1894,8 +1894,8 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const nueva=()=>{ const sc=mkScene('Mapa_Nivel1'); sc.game.lsInv=Lib; sc.game.lsMisiones=LM; sc.lsInteraccion={rango:()=>200,proponer:()=>{}}; EG.getChild('Estado').setString(''); run(EXP,sc); return sc; };
   CH.setNumber(1); PFv.getChild('Equipo').fromJSObject(Lib.equipoDe({})); PFv.getChild('Mochila').fromJSObject([]); Lib.meter(PFv.getChild('Mochila'),Lib.nueva('Municion_9mm',30),'Mochila'); Lib.meter(PFv.getChild('Mochila'),Lib.nueva('ChalecoLigero',1),'Mochila');
   PFv.getChild('Misiones').getChild('Activas').fromJSObject({}); assert(LM.aceptar('Mis_Limpieza') && LM.aceptar('Mis_Chatarra'));
-  let sc=nueva(); const I=EG.getChild('Inicio').toJSObject(); assert.deepEqual([I.Objetos,I.Valor],[31,30*Lib.def('Municion_9mm').Valor+Lib.def('ChalecoLigero').Valor],'al salir: unidades y valor de lo que llevas'); assert(I.T>0);
-  EG.getChild('Inicio').getChild('T').setNumber(I.T-125000); // 2:05 de expedicion
+  let sc=nueva(); const I=EG.getChild('Inicio').toJSObject(); assert.deepEqual([I.Objetos,I.Valor],[31,30*Lib.def('Municion_9mm').Valor+Lib.def('ChalecoLigero').Valor],'al salir: unidades y valor de lo que llevas');
+  assert.equal(EG.getChild('Tiempo').getAsNumber(),0,'cada expedicion empieza de cero'); EG.getChild('Tiempo').setNumber(125.2); // 2:05 jugados (sin pausas: lo suma lsExtraccion.paso)
   { const ch=Lib.nueva('Chatarra',5); ch.Estado.Comprado=1; Lib.meter(EG.getChild('Mochila'),ch,'Mochila'); } EG.getChild('Stats').getChild('Kills').setNumber(4);
   EG.getChild('Mapas').fromJSObject({Nivel1:{Visitado:1,Jefe:'Mision_Evento0_0_0',Muertos:{Mision_Evento0_0_0:1,Skorn_3:1},Cajas:{A:{Buscado:1},B:{Buscado:0}}},Nivel0:{Visitado:0}});
   EG.getChild('Misiones').fromJSObject({Mis_Limpieza:{0:3},Mis_Chatarra:{0:0}});
@@ -1903,7 +1903,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const pe=sc.createObject('PuntoExtraccion'), pl=sc.getObjects('Player')[0]; pe.setPosition(pl.x,pl.y); pe.getVariables().get('Tiempo').setNumber(0.001); run(EXP,sc); run(EXP,sc);
   assert(PFv.getChild('Mochila').toJSObject().some(e=>e.ItemId==='Chatarra')&&!PFv.getChild('Mochila').toJSObject().some(Lib.comprado),'extraer quita la marca de comprado');
   let R=EG.getChild('Resultado').toJSObject(); assert.equal(R.Tipo,'Extraido');
-  assert.deepEqual([R.Inicio,R.Botin,R.Unidades,R.Kills,R.Jefes,R.Cajas,R.Misiones,R.Listas,R.Visto],[31,5,36,4,1,1,1,1,0],'resumen: '+JSON.stringify(R)); assert.deepEqual(R.Mapas,['Nivel1'],'solo mapas visitados'); assert(R.Duracion>=125&&R.Duracion<130,'tiempo real');
+  assert.deepEqual([R.Inicio,R.Botin,R.Unidades,R.Kills,R.Jefes,R.Cajas,R.Misiones,R.Listas,R.Visto],[31,5,36,4,1,1,1,1,0],'resumen: '+JSON.stringify(R)); assert.deepEqual(R.Mapas,['Nivel1'],'solo mapas visitados'); assert.equal(R.Duracion,125,'lo jugado, sin contar pausas (EST-10)');
   // final de partida (fase 155): se abre una vez, en el mapa; la primera pulsacion termina la cuenta y la segunda vuelve al Santuario
   let T0=1000; const perfOld=globalThis.performance; Object.defineProperty(globalThis,'performance',{value:{now:()=>T0},configurable:true,writable:true});
   const REs=codeMarked('// Final de partida (Sis_Resumen'), son=[], ab=s=>s.lsFinal, txt=s=>ab(s).objs.map(q=>q.o.text), pasa=(s,seg)=>{ T0+=seg*1000; run(REs,s); };
