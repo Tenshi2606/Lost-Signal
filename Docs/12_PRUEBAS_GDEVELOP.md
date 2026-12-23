@@ -38,6 +38,16 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 184: un papel para cada enemigo
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Apuntar a un Acechador que viene a por ti y seguirlo con el cursor. | A unos 130 px deja de acercarse y da vueltas a tu alrededor; a los 3,5 s se lanza. |
+| 2 | Apartar el cursor o darle la espalda. | Se lanza al momento, por donde no miras. |
+| 3 | Dispararle mientras da vueltas. | Se lanza a por ti. |
+| 4 | Pelear contra un Guardia, un Asalto y un Escopeta, uno a uno. | El Guardia se queda en su sitio y se cubre; el Asalto te busca el lado y tira granadas; el Escopeta viene de frente. ¿Los distingues sin mirar el color? |
+| 5 | Pelear contra una Unidad pesada. | Avanza despacio y dispara sin esconderse hasta que le queda poca vida. |
+
 ## Fase 183: búsqueda en grupo
 
 | # | Qué hacer | Qué debe pasar |

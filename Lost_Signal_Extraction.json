@@ -53574,8 +53574,8 @@
                     {
                       "name": "Flanquea",
                       "type": "number",
-                      "value": 1,
-                      "persistentUuid": "c861abcf-d4d4-47ec-820e-192895da41da"
+                      "value": 0,
+                      "persistentUuid": "553cb4a2-daff-4ff1-b57c-d6019e132c55"
                     }
                   ]
                 },
@@ -54343,32 +54343,6 @@
                       ]
                     },
                     {
-                      "name": "Zigzag",
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Paso",
-                          "type": "number",
-                          "value": 64,
-                          "persistentUuid": "156d470c-6bb4-467d-9a42-5ffa581f3b87"
-                        },
-                        {
-                          "name": "Ancho",
-                          "type": "number",
-                          "value": 24,
-                          "persistentUuid": "a650965a-bb7f-41dd-93fe-6ed6a195e6d8"
-                        },
-                        {
-                          "name": "Velocidad",
-                          "type": "number",
-                          "value": 1.25,
-                          "persistentUuid": "2b265b18-6bbc-436b-accb-4938052f13c6"
-                        }
-                      ],
-                      "persistentUuid": "c7cbd77e-7861-427a-b1b6-658d603b1b43"
-                    },
-                    {
                       "name": "Esquiva",
                       "type": "structure",
                       "folded": true,
@@ -54415,8 +54389,8 @@
                     {
                       "name": "Flanquea",
                       "type": "number",
-                      "value": 1,
-                      "persistentUuid": "17fe7c57-b548-439f-961c-08355df95211"
+                      "value": 0,
+                      "persistentUuid": "d745db56-5604-4d85-8f1c-504220b24aca"
                     }
                   ]
                 },
@@ -55358,6 +55332,32 @@
                       "type": "number",
                       "value": 1,
                       "persistentUuid": "5203a80f-047c-49f8-a1d8-8bd66d13680f"
+                    },
+                    {
+                      "name": "Acecha",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Distancia",
+                          "type": "number",
+                          "value": 130,
+                          "persistentUuid": "d5daa37b-4826-4272-badf-44febaac63a3"
+                        },
+                        {
+                          "name": "Angulo",
+                          "type": "number",
+                          "value": 70,
+                          "persistentUuid": "148503a5-95e8-4a55-a269-3b2076ae818e"
+                        },
+                        {
+                          "name": "Paciencia",
+                          "type": "number",
+                          "value": 3.5,
+                          "persistentUuid": "821d6113-8917-48ec-ba90-660f2299eb10"
+                        }
+                      ],
+                      "persistentUuid": "a574d57e-1d53-435d-83ac-f3f8046c4b95"
                     }
                   ]
                 },
@@ -56258,28 +56258,28 @@
                       "type": "structure",
                       "children": [
                         {
-                          "name": "Agresividad",
-                          "persistentUuid": "1c20ab00-d901-4835-8901-365aec6dfc4b",
-                          "type": "number",
-                          "value": 0.6
-                        },
-                        {
-                          "name": "BuscaCobertura",
-                          "persistentUuid": "665399c3-e2a8-4a29-af53-913b71d801ae",
-                          "type": "number",
-                          "value": 0
-                        },
-                        {
-                          "name": "Exposicion",
-                          "persistentUuid": "bc826382-ec49-4b06-97b5-e663681cc305",
-                          "type": "number",
-                          "value": 6
-                        },
-                        {
                           "name": "Recuperacion",
                           "persistentUuid": "6991ad40-3730-48f9-be1e-6d8e4d37694b",
                           "type": "number",
                           "value": 1.5
+                        },
+                        {
+                          "name": "Agresividad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "3d47aa5c-2eb7-494f-8a1b-83873692e310"
+                        },
+                        {
+                          "name": "Exposicion",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "e2089d9e-f5e2-4b00-badc-75fa644b3098"
+                        },
+                        {
+                          "name": "BuscaCobertura",
+                          "type": "number",
+                          "value": 20,
+                          "persistentUuid": "51ef7a0b-ed4a-4505-bb8b-c783ec171389"
                         }
                       ]
                     }
@@ -148259,6 +148259,7 @@
                 "//   local(scene)            el de esta pantalla, o undefined",
                 "//   todos(scene)            el local y los remotos que haya",
                 "//   vivo(scene, o)          sigue en pie?",
+                "//   mira(scene, o)          grados hacia donde apunta el de esta pantalla; null = no se sabe (un remoto, un enemigo)",
                 "//   cercano(scene, x, y)    el vivo mas cercano (el que ve y ataca un enemigo); si no queda ninguno, el local",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
@@ -148281,14 +148282,15 @@
                 "    };",
                 "  }",
                 "  if (game.lsDatos.escena !== runtimeScene) { game.lsDatos.escena = runtimeScene; game.lsDatos.limpiar(); }",
-                "  if (!game.lsJugador || game.lsJugador.version !== 2) {",
+                "  if (!game.lsJugador || game.lsJugador.version !== 3) {",
                 "    const REMOTOS = [\"JugadorRemoto\"]; // aun no existe ese objeto: el dia que haya red, se crea y ya cuenta para los enemigos",
                 "    const J = game.lsJugador = {",
-                "      version: 2,",
+                "      version: 3,",
                 "      local: function (scene) { return scene.getObjects(\"Player\")[0]; },",
                 "      todos: function (scene) { let l = scene.getObjects(\"Player\"); REMOTOS.forEach(function (n) { const r = scene.getObjects(n); if (r && r.length) l = l.concat(r); }); return l; },",
                 "      // Tambien vale para un enemigo (el rival de una pelea entre bandos)",
                 "      vivo: function (scene, o) { const v = o.getVariables(); if (o.lsBando) return v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() !== 1 && v.get(\"Stats\").getChild(\"VidaActual\").getAsNumber() > 0; return o.getName() === \"Player\" ? scene.getVariables().get(\"EstadosGame\").getChild(\"Muerte\").getAsNumber() === 0 : o.getVariables().get(\"Vida\").getChild(\"Actual\").getAsNumber() > 0; },",
+                "      mira: function (scene, o) { if (o !== J.local(scene)) return null; const I = game.getVariables().get(\"Input\"); return Math.atan2(I.getChild(\"ApuntarY\").getAsNumber() - o.getCenterYInScene(), I.getChild(\"ApuntarX\").getAsNumber() - o.getCenterXInScene()) * 180 / Math.PI; },",
                 "      cercano: function (scene, x, y) {",
                 "        const l = J.todos(scene); if (l.length < 2) return l[0];",
                 "        let q = null, m = Infinity; l.forEach(function (o) { const d = J.vivo(scene, o) ? Math.hypot(o.getCenterXInScene() - x, o.getCenterYInScene() - y) : Infinity; if (d < m) { m = d; q = o; } });",
@@ -162598,6 +162600,7 @@
                 "//   Zigzag (opcional) {Paso px, Ancho px, Velocidad x}: al correr hacia ti va dando bandazos de Ancho px a cada lado cada Paso px (Velocidad compensa el rodeo). De cerca, o si no te ve, va recto.",
                 "//   Esquiva (opcional) {Chance 0-1, Distancia px, Paso px, Velocidad x, Impulso px/s2, Cada s}: si te ve y una bala tuya le viene encima a menos de Distancia, da un salto de Paso px a un lado (Impulso = lo rapido que arranca). Decide como mucho una vez cada Cada s.",
                 "//   Flanquea 1: en grupo se reparten: el mas cercano te aguanta de frente y los demas te entran por los lados (Config.IA.Flanco: grados que se separa cada uno; L.repartir).",
+                "//   Acecha (opcional, cuerpo a cuerpo) {Distancia px, Angulo grados, Paciencia s}: mientras le apuntas (a menos de Angulo / 2) no entra: da vueltas a Distancia para salirse de tu mirada. Si dejas de mirarlo, le das o se le acaba la Paciencia, ataca.",
                 "//   Huida (perfil vigia) {Distancia px, Aliados px, Velocidad x}: en cuanto te ve da la alarma y corre lejos de ti, hacia el companero libre mas cercano (a menos de Aliados px), hasta estar a Distancia.",
                 "//   Decisiones en combate (tirador): malherido (menos de Config.IA.Grave de su vida) o recargando = se cubre; tu recargando = sale y se acerca; tras cubrirse asoma por el sitio con tiro pegado a la cobertura.",
                 "//   Alarma (opcional): {Alcance px, Cada s, VFX}: mientras te ve persiguiendo, cada tanto da la alarma: suena y se ve (su VFX) y llama a todos los que esten a menos de Alcance.",
@@ -162611,7 +162614,7 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav;",
                 "  if (!N) return;",
-                "  if (!game.lsIA || game.lsIA.version !== 17) {",
+                "  if (!game.lsIA || game.lsIA.version !== 18) {",
                 "    const RAD = Math.PI / 180;",
                 "    const K = {}; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
                 "    const difAng = function (a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); };",
@@ -162620,7 +162623,7 @@
                 "    const aqui = function (scene, c, q) { return game.lsBucle ? game.lsBucle.cerca(scene, q.x, q.y, c.e.getX(), c.e.getY()) : [q.x, q.y]; };",
                 "    const casa = function (c) { c.vCasaX.setNumber(c.e.getX()); c.vCasaY.setNumber(c.e.getY()); };",
                 "    const L = game.lsIA = {",
-                "      version: 17,",
+                "      version: 18,",
                 "      medidas: { ms: 0, max: 0, frames: 0, activos: 0, t: 0 },",
                 "",
                 "      // Definiciones convertidas una vez por escena (DatosGame no cambia en juego)",
@@ -162661,7 +162664,7 @@
                 "          vigila: ia.getChild(\"MiradaBase\").getAsNumber(), // hacia donde mira en su puesto",
                 "          t: (id % 6) / 6 * K.cfg.Tick, dt: 0, tE: 0, antes: \"\", oyo: 0, ve: false, // reparto: no piensan todos en el mismo fotograma",
                 "          espera: Math.random() * 2, pat: null, iR: -1, enPunto: -1, llego: false, centro: false, rincones: [], tL: 0, tAlarma: 0, tAviso: 0, motivo: \"\", // patrulla, busqueda, alarma, llamada pendiente y por que esta despierto",
-                "          paso: null, lado: id % 2 ? 1 : -1, salto: null, tSalto: 0, flanco: null, turno: 0, vMax: S.getChild(\"VidaMaxima\") // zigzag o huida, esquivar y reparto del grupo",
+                "          paso: null, lado: id % 2 ? 1 : -1, salto: null, tSalto: 0, flanco: null, turno: 0, tAcecho: 0, vMax: S.getChild(\"VidaMaxima\") // zigzag o huida, esquivar y reparto del grupo",
                 "        };",
                 "      },",
                 "",
@@ -162761,7 +162764,7 @@
                 "        alerta: function (scene, c) { L.parar(scene, c); },",
                 "        persigue: function (scene, c) {",
                 "          if (c.def.IA.Movimiento === \"rango\") L.tirador(scene, c);",
-                "          else if (!L.rodea(scene, c)) {",
+                "          else if (!L.acecha(scene, c) && !L.rodea(scene, c)) {",
                 "            const a = (c.id % 12) * 30 * RAD, r = c.vRango.getAsNumber() * 0.8, x = K.px + Math.cos(a) * r, y = K.py + Math.sin(a) * r;",
                 "            if (c.dist < K.cfg.Rodear && !c.fijo && c.nav.pf && N.celda(scene, c.nav, x, y) && game.lsEnemigos.despejado(scene, K.px, K.py, x, y, 8)) { c.paso = null; L.ir(scene, c, x, y, 1); } // cada uno a su hueco alrededor del jugador (de este lado del muro)",
                 "            else L.acercar(scene, c);",
@@ -162861,6 +162864,19 @@
                 "            const k = Math.floor(c.turno / 2) * K.cfg.Flanco; c.flanco = k > 150 ? null : a0 + (c.turno % 2 ? -k : k); // 2 y 3 a los lados, 4 y 5 mas atras; los que sobran, de frente",
                 "          });",
                 "        });",
+                "      },",
+                "      // Acecha: true = da vueltas fuera de tu alcance porque lo estas mirando. c.tAcecho sube mientras espera; al llegar a Paciencia (o si le das) pasa a -Paciencia y ataca hasta volver a 0",
+                "      acecha: function (scene, c) {",
+                "        const A = c.def.IA.Acecha; if (!A || c.fijo || !c.nav.pf) return false;",
+                "        const mira = game.lsJugador.mira(scene, c.objetivo), giro = mira === null ? 180 : ((c.ang + 180 - mira) % 360 + 540) % 360 - 180; // cuanto se sale de tu mirada, con signo",
+                "        if (c.herido) c.tAcecho = -A.Paciencia;",
+                "        const espera = c.ve && c.tAcecho >= 0 && Math.abs(giro) < A.Angulo / 2 && c.dist > A.Distancia / 2 && c.dist < A.Distancia * 1.3;",
+                "        if (!espera) { if (c.tAcecho < 0) c.tAcecho = Math.min(0, c.tAcecho + c.dt); if (c.paso && c.paso.acecha) { c.paso = null; N.olvidar(c.nav); } return false; }",
+                "        if ((c.tAcecho += c.dt) >= A.Paciencia) { c.tAcecho = -A.Paciencia; return false; }",
+                "        if (c.paso && c.paso.acecha && L.sigue(scene, c, 1)) return true;",
+                "        const s = giro < 0 ? -1 : 1, q = [s, -s].reduce(function (r, s) { if (r) return r; const a = (c.ang + 180 + 35 * s) * RAD; return L.cercano(scene, c, K.px + Math.cos(a) * A.Distancia - c.ex, K.py + Math.sin(a) * A.Distancia - c.ey); }, null);",
+                "        if (q) { q.acecha = true; c.paso = q; N.olvidar(c.nav); L.ir(scene, c, q.x, q.y, 1); } else L.parar(scene, c);",
+                "        return true;",
                 "      },",
                 "      // Cuerpo a cuerpo: da la vuelta hasta su flanco, cada vez mas cerca. true = va de camino",
                 "      rodea: function (scene, c) {",
@@ -162989,7 +163005,7 @@
                 "        if (c.antes && c.estado === \"guardia\") c.espera = c.def.IA.Patrulla.Espera; // al aparecer conserva su espera al azar: no salen todos a la vez",
                 "        if (c.tac) { c.tac.fase = \"\"; c.tac.p = c.tac.asomo = null; }",
                 "        if (!(c.antes === \"persigue\" && c.estado === \"busca\" && c.def.IA.Huida)) c.paso = null; // quien huye no se para al perderte de vista",
-                "        if (c.salto) L.saltar(c, null);",
+                "        if (c.salto) L.saltar(c, null); c.tAcecho = 0;",
                 "        c.antes = c.estado; c.tE = 0; c.nav.quieto = 0; c.nav.repath = 0; c.pat = null; c.iR = c.enPunto = -1; c.llego = false; if (c.estado !== \"vuelve\") c.rincones = [];",
                 "        if (c.nav.fallos) N.olvidar(c.nav); // si no, conserva la ruta: si el destino nuevo es casi el mismo no se recalcula",
                 "      },",
