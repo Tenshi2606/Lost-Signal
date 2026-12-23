@@ -67,6 +67,7 @@ const congela=o=>{ if(o&&typeof o==='object'&&!Object.isFrozen(o)){ Object.freez
 function baseComun(sc){ new Function('runtimeScene',codeOf('Sis_Base',0))(sc); const D=sc.game.lsDatos, leer=D.leer; let n=V.cambios; D.leer=r=>{ if(V.cambios!==n){ n=V.cambios; D.limpiar(); } return congela(leer(r)); }; }
 function codeOf(sheet, idx){ const e=proj.externalEvents.find(x=>x.name===sheet); const js=[]; (function w(evs){for(const x of evs){if(x.inlineCode)js.push(x.inlineCode.join('\n'));w(x.events||[])}})(e.events); return js[idx]; }
 function codeIncl(t){ let r=null; (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode.join('\n').includes(t))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...proj.externalEvents.map(e=>e.events))); assert(r,t); return r; }
+function codeAll(n){ let r=[]; (function w(evs){for(const x of evs){if(x.inlineCode)r.push(x.inlineCode.join('\n'));w(x.events||[])}})(proj.externalEvents.find(e=>e.name===n).events); return r.join(';\n'); } // todos los bloques de un externo, en orden
 function codeMarked(marca){ let r=null; const all=[...proj.layouts.map(l=>l.events),...proj.externalEvents.map(e=>e.events)];
   (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode[0].includes(marca))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...all)); assert(r,marca); return r; }
 // Integridad del robot + Estadisticas del jugador (lsStats): el segundo bloque calcula la velocidad que antes salia del primero
@@ -76,7 +77,7 @@ function codeHas(t){ let r=null; const all=[...proj.layouts.map(l=>l.events),...
   (function w(evs){for(const x of evs){if(x.inlineCode&&x.inlineCode.join('\n').includes(t))r=x.inlineCode.join('\n');w(x.events||[])}})([].concat(...all)); assert(r,t); return r; }
 const mkMapa=n=>{ const sc=mkScene(n); run(codeHas('[MAPA-INICIO]'),sc); return sc; };
 const CAM=[0,1,2].map(i=>codeOf('Sis_Camara',i)).join(';\n'), CINE=[0,1].map(i=>codeOf('Sis_Cinematicas',i)).join(';\n');
-const LIB=codeOf('Sis_Objetos',0), UI=codeOf('Sis_Inventario',0)+';\n'+CAM, EXP=[0,1,2,3].map(i=>codeOf('Sis_Expedicion',i)).join('\n'), CONT=codeOf('Sis_Contenedores',1);
+const LIB=codeOf('Sis_Objetos',0), UI=codeAll('Sis_Inventario')+';\n'+CAM, EXP=[0,1,2,3].map(i=>codeOf('Sis_Expedicion',i)).join('\n'), CONT=codeOf('Sis_Contenedores',1);
 const G=n=>globals.get(n);
 const BASE=G('DatosGame').getChild('Config').getChild('Jugador').getChild('Base').toJSObject(), VA=BASE.VelocidadAndar; // numeros del diseno: las pruebas comparan proporciones
 const inp=(k,v)=>G('Input').getChild(k).setNumber(v);
