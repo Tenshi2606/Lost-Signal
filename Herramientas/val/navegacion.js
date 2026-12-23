@@ -187,7 +187,7 @@ for (const r of puertas) { const E = globales.r.DatosGame.Enemigos[r.tipo].IA.Pu
   const anda = seg => { let ataca = 0; for (let f = 0; f < seg * FPS; f++) { reloj += DT * 1000; for (const e of es) e.pf.paso(); ENE(sc); NAV(sc); IA(sc); for (const e of es) empuja(e, sc.getObjects("Colisiones")[0]); if (es.some(e => e.v.get("IA").getChild("Ataca").getAsNumber() === 1)) ataca += DT; } return ataca; }, rival = e => !!e.lsIA.objetivo.lsBando && e.lsIA.objetivo.lsBando !== e.lsBando;
   pl.setPosition(60, 60); const a = [pon("RobotGuardia", 980, 300, "A"), pon("RobotAsalto", 1010, 330, "A")], b = [pon("RobotGuardia", 1180, 300, "B"), pon("RobotEscopeta", 1200, 330, "B")];
   assert.equal(anda(5), 0, "lejos de ti no empiezan"); pl.setPosition(560, 500); const t = anda(8); console.log("Bandos: disparan " + t.toFixed(1) + " s de 8"); assert(t > 4, "se disparan"); assert(es.every(rival), "cada uno a su rival");
-  pl.setPosition(a[0].x - 40, a[0].y); anda(0.5); assert.equal(a[0].lsIA.objetivo, pl, "el mas cercano eres tu"); assert(rival(b[1]));
+  pl.setPosition(a[0].x - 40, a[0].y); anda(0.5); assert.equal(a[0].lsIA.objetivo, pl, "el mas cercano eres tu"); { const d = o => Math.hypot(o.getCenterXInScene() - b[1].getCenterXInScene(), o.getCenterYInScene() - b[1].getCenterYInScene()); assert.equal(rival(b[1]), Math.min(...a.map(d)) < d(pl), "cada uno, al mas cercano"); }
   pl.setPosition(560, 500); for (const e of b) e.v.get("Stats").getChild("VidaActual").setNumber(0); anda(0.5); assert(a.every(e => e.lsIA.objetivo === pl), "sin rivales vivos, como cualquier enemigo"); }
 
 // ---------- Patrullas (lsPatrullas) en los mapas de verdad, sin fin (lsBucle): con sus muros, cajas, puertas y rutas ----------

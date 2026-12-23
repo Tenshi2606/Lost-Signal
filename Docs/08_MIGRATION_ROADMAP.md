@@ -53,13 +53,13 @@ Un solo mapa completo, bajo demanda, para todos los niveles. Sin minimapa perman
 
 ## P3 — Audio, efectos e interfaz
 - ◐ **P3.1 Variantes de sonido** (fase 178, simulado; falta oírlo). `lsSonido`: lista de archivos sin repetir el último, y prioridades. *Dep:* P0.4. *Acepta:* pasos, disparos e impactos no suenan calcados. **S M**
-- ◐ **P3.2 Pasos y enemigos** (fase 179, simulado; falta oírlo. Los robots armados no avisan antes de disparar: va con P4.1). Pasos por velocidad; alerta, preparación y muerte por familia. *Dep:* P3.1. *Acepta:* se reconoce al enemigo antes de verlo. **S M**
+- ◐ **P3.2 Pasos y enemigos** (fase 179, simulado; falta oírlo.). Pasos por velocidad; alerta, preparación y muerte por familia. *Dep:* P3.1. *Acepta:* se reconoce al enemigo antes de verlo. **S M**
 - ◐ **P3.3 Ambiente por nivel** (fase 180, simulado; falta oírlo) y capa de tensión en combate y extracción. *Dep:* P3.1. *Acepta:* los niveles se distinguen de oído. **S M**
 - ☐ **P3.4 Repaso de interfaz.** Solo lo que se viera mal en P0.2. *Acepta:* sin cortes ni solapes a 1280 × 720. **S M**
 - ◐ **P3.5 Controles táctiles (fase 165, pedido del usuario).** Reparto nuevo, correr con el joystick y fijar enemigo con el dedo. Falta probarlo en un móvil (`Docs/12`).
 
 ## P4 — IA y jefe de referencia
-- ☐ **P4.1 Detección legible.** Icono y sonido al sospechar y detectar; el aviso a otros tarda y se puede evitar. *Dep:* P3.2. *Acepta:* sabes por qué te han visto. **V S M**
+- ◐ **P4.1 Detección legible** (fase 182, simulado; falta el motor). Icono y sonido al sospechar y detectar; el aviso a otros tarda y se puede evitar. *Dep:* P3.2. *Acepta:* sabes por qué te han visto. **V S M**
 - ☐ **P4.2 Búsqueda en grupo.** Reparto de puntos cerca del último visto. *Dep:* P4.1. *Acepta:* dos del mismo grupo no miran el mismo rincón. **S M**
 - ☐ **P4.3 Papeles por unidad.** Perfiles de `lsIA` por tipo. *Dep:* P4.2. *Acepta:* cada tipo se reconoce por lo que hace. **S M**
 - ☐ **P4.4 Motor de patrones** (ADR-101). `lsIA.PERFILES.jefe`: embestida, golpe de área y refuerzos; aviso, debilidad y barra. *Dep:* P1.3, P1.5. *Acepta:* el Capataz se define solo con datos; cada patrón tiene aviso propio y al menos dos respuestas válidas; ninguna exige un arma concreta. **V S M**

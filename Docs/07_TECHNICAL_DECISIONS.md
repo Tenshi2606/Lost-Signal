@@ -468,6 +468,7 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Descartado:** marcar en cada arma (se olvida en la siguiente).
 - **Límite:** en un cuerpo a cuerpo con varios enemigos iguales encima, señala al más cercano.
 - **Estado:** implementada (fase 138). Sin probar en GDevelop.
+- **Ampliada (23-dic, fase 182, P4.1):** `lsMarcas` pinta encima de cada enemigo que ves por qué te busca (`c.motivo` de `lsIA`). Solo si lo tienes a la vista: detrás de un muro se le oye, no se le ve. La llamada a otros deja de ser instantánea (`Config.IA.AvisoTarda`) para que matarlo o aturdirlo a tiempo sirva de algo; y los robots apuntan antes de cada ráfaga dentro de su pausa, así que solo se retrasa el primer tiro.
 
 ## ADR-077 — Los niveles se descubren y se fijan por datos (pedida por el usuario, 22-dic-2026)
 - **Decisión:** `Perfil.Mapas` guarda solo cómo se conoce cada mapa; que quede abierto lo dicen los datos (`Fija`, `Salidas`, `Desbloquea`), así que cambiar un dato vale también para partidas ya empezadas. Descubrir se guarda al llegar, no al extraer. Cambio aditivo: `Perfil.Version` sigue en 3.

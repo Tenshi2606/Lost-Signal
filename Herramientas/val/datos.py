@@ -185,9 +185,11 @@ for c in ("Combate", "Extraccion"):
     suena(f"Config.Sonido.Tension.{c}", CS["Tension"].get(c))
     if CS["Tension"].get(c) in SON and not SON[CS["Tension"][c]].get("Bucle"): err(f"Config.Sonido.Tension.{c}: necesita Bucle = 1")
 VOC = D["Config"]["Voces"]
+_ME = D["Config"]["Marcas"]["Enemigo"]
+if not (D["Config"]["IA"].get("AvisoTarda", -1) >= 0 and _ME["Radio"] > 0 and _ME["Dura"] >= 0 and _ME["Cada"] > 0): err("Config.IA.AvisoTarda >= 0 y Config.Marcas.Enemigo {Radio > 0, Dura >= 0 (0 = sin marca), Cada > 0}")
 for k, v in VOC.items():
     if k == "Calla": continue
-    for c in ("Pasos", "Alerta", "Prepara", "Muerte"): suena(f"Config.Voces.{k}.{c}", v.get(c))
+    for c in ("Pasos", "Duda", "Alerta", "Prepara", "Muerte"): suena(f"Config.Voces.{k}.{c}", v.get(c))
     if v.get("Pasos") and not v.get("Paso", 0) > 0 or not v.get("Tono", 0) > 0: err(f"Config.Voces.{k}: Paso y Tono mayores que 0")
 for k, e in D["Enemigos"].items():
     if e["Config"].get("Voz") not in VOC: err(f"Enemigos.{k}.Config.Voz: '{e['Config'].get('Voz')}' no esta en Config.Voces")
@@ -406,6 +408,7 @@ for k, e in EN.items():
         w = A.get((I.get(z.get("ItemId")) or {}).get("ArmaId"))
         if not w or not z.get("Peso", 0) > 0: err(f"Enemigos.{k}: Combate.Arma.Azar '{z.get('ItemId')}' no es un arma o no tiene Peso > 0")
         elif K["Distancia"]["Ataque"] > w["DistanciaMax"]: err(f"Enemigos.{k}: Combate.Distancia.Ataque mayor que el alcance de {z['ItemId']}")
+    if not 0 <= AR.get("Aviso", 0) < K["Cadencia"]: err(f"Enemigos.{k}: Combate.Arma.Aviso entre 0 y Combate.Cadencia (apunta dentro de la pausa entre rafagas)")
     if AR.get("Proyectil") and AR["Proyectil"] not in D["Proyectiles"]: err(f"Enemigos.{k}: Combate.Arma.Proyectil '{AR['Proyectil']}' no esta en Proyectiles")
     if AL and not (AL.get("Alcance", 0) > 0 and AL.get("Cada", 0) > 0 and AL.get("VFX") in VF): err(f"Enemigos.{k}: IA.Alarma necesita Alcance y Cada > 0 y un VFX que exista")
     tabla(f"Enemigos.{k}", lo.get("Tabla"))
