@@ -466,6 +466,7 @@ for k, m in D["Mapas"].items():
         if not D.get("Textos", {}).get("Expediciones", {}).get("Mapas", {}).get(k, {}).get(c): err(f"Textos.Expediciones.Mapas.{k}.{c} vacio")
     if m.get("Fija") not in (0, 1): err(f"Mapas.{k}: Fija debe ser 0 o 1 (1 = al descubrirlo se queda en el selector)")
     for _i, _t in (("es", D["Textos"]), ("en", D["Idiomas"]["Traducciones"]["en"]["Textos"])):
+        if m.get("Categoria") not in D["Config"]["Expediciones"].get("Categorias", []): err(f"Mapas.{k}: Categoria '{m.get('Categoria')}' no esta en Config.Expediciones.Categorias (el orden de las pestañas)")
         if not m.get("Categoria") or not _t["Expediciones"].get("Categorias", {}).get(m["Categoria"]): err(f"Mapas.{k}: Categoria '{m.get('Categoria')}' sin nombre en Textos.Expediciones.Categorias ({_i})")
     if m.get("Transicion") and m["Transicion"] not in D.get("Transiciones", {}): err(f"Mapas.{k}: Transicion '{m['Transicion']}' no existe")
     for r in m.get("Requiere") or []:

@@ -41759,6 +41759,24 @@
                       "value": "Nivel0"
                     }
                   ]
+                },
+                {
+                  "name": "Categorias",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Estratos",
+                      "persistentUuid": "808d529e-7709-4d56-905c-f859bc317fe9"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Ciudad",
+                      "persistentUuid": "0fb8c6ee-6646-4fdc-a91d-fcbf8190ce96"
+                    }
+                  ],
+                  "persistentUuid": "4c50e377-b512-458f-a512-ba5c8e57f292"
                 }
               ]
             },
@@ -47456,6 +47474,12 @@
                       "persistentUuid": "f1f10677-5cf9-4759-b32f-78e624a37926",
                       "type": "number",
                       "value": 6
+                    },
+                    {
+                      "name": "Pestana",
+                      "type": "number",
+                      "value": 110,
+                      "persistentUuid": "3ab2ea6c-c419-4298-a475-e3694253e745"
                     }
                   ]
                 },
@@ -47584,6 +47608,26 @@
                           "type": "string",
                           "value": "Inventario.AyudaExpediciones",
                           "persistentUuid": "8477d456-e710-47a0-9438-0091b8564249"
+                        },
+                        {
+                          "name": "Fila",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Alto",
+                              "type": "number",
+                              "value": 40,
+                              "persistentUuid": "4ecb6252-4534-4edb-bdfb-f640151c28d2"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 5,
+                              "persistentUuid": "6e43ce39-197a-4279-9f90-554ca3504566"
+                            }
+                          ],
+                          "persistentUuid": "86508784-8da2-4572-95b1-63e838ae4af4"
                         }
                       ]
                     },
@@ -159964,40 +160008,44 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// Inventario, parte Lista (contrato: bloque Nucleo): panel de filas con boton (mesas, misiones, modulos, expediciones, NPC...), con pestañas, paginas y ficha.",
-                "// Dirigido por datos: Config.UI.Paneles.<U.menu.tipo> {Lib, Filas, Vacio, Ayuda, Ficha?, Pestanas? [{Lib, Filas, Texto, Ayuda?}]}. Una lista nueva no toca este bloque.",
+                "// Dirigido por datos: Config.UI.Paneles.<U.menu.tipo> {Lib, Filas, Vacio, Ayuda, Ficha?, Pestanas? [{Lib, Filas, Texto, Ayuda?}], Fila? {Alto, Max}}. Una lista nueva no toca este bloque.",
+                "// Muchas filas: Fila.Alto baja (sin sitio para las lineas, que ya estan en la ficha) y Fila.Max = filas por pagina; la rueda pasa pagina con el raton encima y las pestañas que no caben (Config.UI.Lista.Pestana px) bajan a otra linea.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
-                "  if (PT.Lista && PT.Lista.version === 1) return;",
+                "  if (PT.Lista && PT.Lista.version === 2) return;",
                 "  const dato = function (ruta) { return ruta.split(\".\").reduce(function (v, k) { return v.getChild(k); }, game.getVariables().get(\"DatosGame\").getChild(\"Textos\")).getAsString(); };",
                 "  const filaY = function (LP, i) { return LP.y + i * (LP.h + LP.gap); };",
                 "  // K.lista = { PNL, filas, cats, enCat(), lista, FI (ficha), visibles, LP (sitio), TL (tema) } o null si no hay lista",
                 "  PT.Lista = {",
-                "    version: 1,",
+                "    version: 2,",
                 "    armar: function (K) {",
                 "      const U = K.U, UI = game.lsDatos.leer(\"Config.UI\"), PNL = U.menu ? UI.Paneles[U.menu.tipo] : null; K.lista = null; if (!PNL) return;",
                 "      const MN = game[PNL.Lib];",
                 "      const filas = PNL.Pestanas ? PNL.Pestanas.reduce(function (r, q) { return r.concat((game[q.Lib] ? game[q.Lib][q.Filas](U.menu.id) : []).map(function (f) { f.cat = q.Lib; f.catNombre = dato(q.Texto); return f; })); }, []) : MN && typeof MN[PNL.Filas] === \"function\" ? MN[PNL.Filas](U.menu.id) : null;",
                 "      if (!filas) { K.lista = { PNL: PNL }; return; }",
-                "      const TL = UI.Lista, LP = { w: TL.Ancho, h: TL.Alto, gap: TL.Separacion }, H = K.H;",
-                "      LP.x = K.ox + K.W - 40 - LP.w; LP.y = LP.y0 = K.oy + 70; LP.n = Math.max(1, Math.floor((H - 70 - 150) / (LP.h + LP.gap)));",
+                "      const TL = UI.Lista, PF = PNL.Fila || {}, LP = { w: TL.Ancho, h: PF.Alto || TL.Alto, gap: TL.Separacion, max: PF.Max || 99 }, H = K.H, caben = function (y) { return Math.min(LP.max, Math.max(1, Math.floor((H - y - 150) / (LP.h + LP.gap)))); };",
+                "      LP.x = K.ox + K.W - 40 - LP.w; LP.y = LP.y0 = K.oy + 70; LP.n = caben(70);",
                 "      const cats = []; filas.forEach(function (f) { if (f.cat && cats.indexOf(f.cat) < 0) cats.push(f.cat); }); // una pestana por `cat`, en el orden de las filas; la elegida va en U.menu.cat",
-                "      if (cats.length) { if (cats.indexOf(U.menu.cat) < 0) U.menu.cat = cats[0]; LP.y += 34; LP.n = Math.max(1, Math.floor((H - 104 - 150) / (LP.h + LP.gap))); }",
+                "      if (cats.length) { if (cats.indexOf(U.menu.cat) < 0) U.menu.cat = cats[0]; LP.tab = Math.min(cats.length, Math.floor((LP.w + 4) / TL.Pestana)); const alto = 34 * Math.ceil(cats.length / LP.tab); LP.y += alto; LP.n = caben(70 + alto); }",
                 "      const enCat = function () { return cats.length ? filas.filter(function (f) { return f.cat === U.menu.cat; }) : filas; }, lista = enCat();",
                 "      // Ficha: la fila elegida (U.menu.sel) se describe debajo de la lista, que se encoge a sus filas",
                 "      const FI = PNL.Ficha && typeof MN[PNL.Ficha] === \"function\" ? function (id) { return MN[PNL.Ficha](id); } : null;",
                 "      if (FI) { LP.n = Math.min(LP.n, Math.max(1, lista.length)); if (!lista.some(function (f) { return f.id === U.menu.sel; })) U.menu.sel = lista.length ? lista[0].id : \"\"; }",
                 "      if (FI && U.menu.va !== U.menu.sel) { if (U.menu.va === undefined) U.pag = Math.floor(lista.findIndex(function (f) { return f.id === U.menu.sel; }) / LP.n); U.menu.va = U.menu.sel; } // se abre en la pagina de la fila pedida",
-                "      U.pag = Math.max(0, Math.min(U.pag || 0, Math.ceil(lista.length / LP.n) - 1));",
+                "      LP.pags = Math.max(1, Math.ceil(lista.length / LP.n));",
+                "      U.pag = Math.max(0, Math.min(U.pag || 0, LP.pags - 1));",
                 "      K.lista = { PNL: PNL, filas: filas, cats: cats, enCat: enCat, lista: lista, FI: FI, visibles: lista.slice(U.pag * LP.n, U.pag * LP.n + LP.n), LP: LP, TL: TL };",
                 "    },",
                 "    firma: function (K) { const Z = K.lista; return Z && Z.filas ? K.U.pag + JSON.stringify(Z.visibles.map(function (f) { return [f.titulo, f.lineas, f.boton, f.ok]; })) : \"\"; },",
                 "    clic: function (K) { // pestanas (el clic cambia la lista ya, antes de dibujar), botones de cada fila y paginas",
                 "      const U = K.U, Z = K.lista; U.pestL = []; U.botones = []; if (!Z || !Z.filas) return undefined;",
                 "      const LP = Z.LP;",
-                "      U.pestL = Z.cats.map(function (c, i) { const w = (LP.w + 4) / Z.cats.length, f = Z.filas.find(function (x) { return x.cat === c; }); return { x: LP.x + i * w, y: LP.y0, w: w - 4, h: 28, cat: c, nombre: f.catNombre || c, ok: !f.catBloq }; });",
+                "      U.pestL = Z.cats.map(function (c, i) { const w = (LP.w + 4) / LP.tab, f = Z.filas.find(function (x) { return x.cat === c; }); return { x: LP.x + (i % LP.tab) * w, y: LP.y0 + 34 * Math.floor(i / LP.tab), w: w - 4, h: 28, cat: c, nombre: f.catNombre || c, ok: !f.catBloq }; });",
                 "      const t = K.pulsado(U.pestL);",
-                "      if (t && t.cat !== U.menu.cat) { U.menu.cat = t.cat; U.pag = 0; Z.lista = Z.enCat(); Z.visibles = Z.lista.slice(0, LP.n); U.sucio = true; }",
-                "      Z.visibles.forEach(function (f, i) { if (f.boton) U.botones.push({ x: LP.x + LP.w - 140, y: filaY(LP, i) + LP.h / 2 - 20, w: 128, h: 40, ok: f.ok, fila: f }); });",
+                "      if (t && t.cat !== U.menu.cat) { U.menu.cat = t.cat; U.pag = 0; Z.lista = Z.enCat(); LP.pags = Math.max(1, Math.ceil(Z.lista.length / LP.n)); Z.visibles = Z.lista.slice(0, LP.n); U.sucio = true; }",
+                "      const ru = game.getVariables().get(\"Input\").getChild(\"Rueda\").getAsNumber(), pg = Math.max(0, Math.min(U.pag - ru, LP.pags - 1));",
+                "      if (ru && pg !== U.pag && K.dentro({ x: LP.x, y: LP.y }, LP.w, LP.n * (LP.h + LP.gap))) { U.pag = pg; Z.visibles = Z.lista.slice(pg * LP.n, pg * LP.n + LP.n); U.sucio = true; }",
+                "      Z.visibles.forEach(function (f, i) { if (f.boton) U.botones.push({ x: LP.x + LP.w - 140, y: filaY(LP, i) + LP.h / 2 - Math.min(20, LP.h / 2 - 4), w: 128, h: Math.min(40, LP.h - 8), ok: f.ok, fila: f }); });",
                 "      if (U.pag > 0) U.botones.push({ x: LP.x + LP.w - 110, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: -1 });",
                 "      if ((U.pag + 1) * LP.n < Z.lista.length) U.botones.push({ x: LP.x + LP.w - 54, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: 1 });",
                 "      const b = K.pulsado(U.botones);",
@@ -160019,13 +160067,14 @@
                 "      const U = K.U, Z = K.lista, texto = K.texto; if (!Z || !Z.filas) return;",
                 "      const LP = Z.LP;",
                 "      texto(U.otroTitulo || \"\", LP.x, LP.y0 - 34, 16);",
+                "      if (LP.pags > 1) texto((U.pag + 1) + \"/\" + LP.pags, LP.x + LP.w - 160, LP.y0 - 32, 14);",
                 "      U.pestL.forEach(function (k) { K.textoEn(k.nombre, k, 13); });",
                 "      if (!Z.lista.length) texto(dato(Z.PNL.Vacio), LP.x + 10, LP.y + 10, 14, LP.w - 20);",
                 "      Z.visibles.forEach(function (f, i) {",
                 "        const y = filaY(LP, i), xi = LP.x + (f.icono ? 66 : 10), an = LP.x + LP.w - xi - (f.boton ? 154 : 10); // deja sitio al icono y al boton",
                 "        if (f.icono) K.icono(f.icono, LP.x + 34, y + LP.h / 2, 48, 48);",
-                "        texto(f.titulo, xi, y + 6, 15, an, 20);",
-                "        K.apila(f.lineas, xi, y + 28, 12, an, y + LP.h - 2);",
+                "        texto(f.titulo, xi, y + Math.min(6, LP.h / 2 - 10), 15, an, 20);",
+                "        if (LP.h >= 44) K.apila(f.lineas, xi, y + 28, 12, an, y + LP.h - 2);",
                 "      });",
                 "      const fi = Z.FI && U.menu && U.menu.sel ? Z.FI(U.menu.sel) : null;",
                 "      if (fi) {",
@@ -162498,24 +162547,25 @@
                 "// v2 (fase 60): solo se parte a Config.Expediciones.Salidas; los demas mapas se alcanzan por Ficha.Portales (rutas()) y salen sin boton. ficha(id) = tarjeta del mapa elegido.",
                 "// v6 (fase 139, ADR-077): los mapas se descubren. Perfil.Mapas {<Id>: 1 = has llegado, 2 = te han dado su ubicacion}. Mapas.<Id> {Categoria (pestana; su nombre en Textos.Expediciones.Categorias), Fija 1/0}.",
                 "//   Se sale directo a un mapa si esta en Salidas, si te dieron su ubicacion (Misiones.<Id>.Desbloquea) o si has llegado y es Fija; uno sin Fija solo se alcanza por portal aunque lo conozcas.",
+                "// v9 (fase 192): orden de la lista: pestañas como en Config.Expediciones.Categorias; dentro, a los que puedes ir, bloqueados, solo por portal y sin descubrir, y en cada grupo de menos a mas Peligro.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsExpediciones && game.lsExpediciones.version === 8) return;",
+                "  if (game.lsExpediciones && game.lsExpediciones.version === 9) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const X = game.lsExpediciones = {",
-                "    version: 8,",
+                "    version: 9,",
                 "    partirA: \"\",",
                 "    // { IdMapa: { desde: \"\" (sale el Santuario) | IdMapa del portal } } en orden de recorrido (salidas primero)",
                 "    rutas: function () {",
-                "      const DGv = G().get(\"DatosGame\"), Mp = DGv.getChild(\"Mapas\").toJSObject(), r = {}, cola = [];",
-                "      (DGv.getChild(\"Config\").getChild(\"Expediciones\").getChild(\"Salidas\").toJSObject() || []).forEach(function (id) { if (Mp[id] && !r[id]) { r[id] = { desde: \"\" }; cola.push(id); } });",
+                "      const Mp = game.lsDatos.leer(\"Mapas\"), r = {}, cola = [];",
+                "      game.lsDatos.leer(\"Config.Expediciones.Salidas\").forEach(function (id) { if (Mp[id] && !r[id]) { r[id] = { desde: \"\" }; cola.push(id); } });",
                 "      while (cola.length) { const a = cola.shift(); ((Mp[a].Ficha || {}).Portales || []).forEach(function (pt) { if (Mp[pt.Destino] && !r[pt.Destino]) { r[pt.Destino] = { desde: a }; cola.push(pt.Destino); } }); }",
                 "      return r;",
                 "    },",
                 "    // \"abierto\" (sale desde el Santuario) | \"visto\" (conocido, solo por portal) | \"\" (sin descubrir)",
                 "    estado: function (id) {",
                 "      const DGv = G().get(\"DatosGame\"), P = G().get(\"Perfil\").getChild(\"Mapas\"), n = P.hasChild(id) ? P.getChild(id).getAsNumber() : 0;",
-                "      if (n === 2 || DGv.getChild(\"Config\").getChild(\"Expediciones\").getChild(\"Salidas\").toJSObject().indexOf(id) >= 0) return \"abierto\";",
+                "      if (n === 2 || game.lsDatos.leer(\"Config.Expediciones.Salidas\").indexOf(id) >= 0) return \"abierto\";",
                 "      return !n ? \"\" : DGv.getChild(\"Mapas\").getChild(id).getChild(\"Fija\").getAsNumber() === 1 ? \"abierto\" : \"visto\";",
                 "    },",
                 "    // Marca mapas como descubiertos (n = 1 al llegar, 2 al recibir su ubicacion; nunca baja). Devuelve los que cambian de estado",
@@ -162530,12 +162580,14 @@
                 "    nombre: function (id) { const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expediciones\").getChild(\"Mapas\"); return T.hasChild(id) && T.getChild(id).hasChild(\"Nombre\") ? T.getChild(id).getChild(\"Nombre\").getAsString() : id; },",
                 "    filas: function () {",
                 "      const DGv = G().get(\"DatosGame\"), T = DGv.getChild(\"Textos\").getChild(\"Expediciones\"), t = function (k) { return T.getChild(k).getAsString(); };",
-                "      const Mp = DGv.getChild(\"Mapas\").toJSObject(), Tm = T.getChild(\"Mapas\").toJSObject(), Tc = T.getChild(\"Categorias\").toJSObject(), R = X.rutas();",
+                "      const Mp = game.lsDatos.leer(\"Mapas\"), CA = game.lsDatos.leer(\"Config.Expediciones.Categorias\"), Tm = T.getChild(\"Mapas\").toJSObject(), Tc = T.getChild(\"Categorias\").toJSObject(), R = X.rutas();",
                 "      const suma = function (o) { return Object.keys(o || {}).reduce(function (s, k) { return s + o[k]; }, 0); };",
                 "      Object.keys(Mp).forEach(function (id) { if (!R[id]) R[id] = { desde: \"\" }; }); // sin portal: solo por mision",
                 "      const E = {}; Object.keys(R).forEach(function (id) { E[id] = X.estado(id); });",
                 "      const cuenta = function (c) { const l = Object.keys(Mp).filter(function (id) { return Mp[id].Categoria === c; }); return (Tc[c] || c) + \"  \" + l.filter(function (id) { return E[id]; }).length + \"/\" + l.length; };",
-                "      return Object.keys(R).filter(function (id) { return E[id] || E[R[id].desde]; }).map(function (id) { // lo que no conoces solo asoma si un portal que conoces lleva alli",
+                "      const grupo = function (id) { return !E[id] ? 3 : E[id] === \"visto\" ? 2 : game.lsProgreso && !game.lsProgreso.cumple(Mp[id].Requiere) ? 1 : 0; };",
+                "      const orden = function (id) { return CA.indexOf(Mp[id].Categoria) * 1000 + grupo(id) * 100 + (Mp[id].Peligro || 1); };",
+                "      return Object.keys(R).filter(function (id) { return E[id] || E[R[id].desde]; }).sort(function (a, b) { return orden(a) - orden(b); }).map(function (id) { // lo que no conoces solo asoma si un portal que conoces lleva alli",
                 "        const m = Mp[id], f = m.Ficha || {}, x = Tm[id] || {}, cat = { cat: m.Categoria, catNombre: cuenta(m.Categoria) };",
                 "        if (!E[id]) return Object.assign(cat, { id: id, titulo: t(\"Oculto\"), lineas: [t(\"SinDescubrir\"), t(\"Pista\").replace(\"{mapa}\", X.nombre(R[id].desde))], boton: \"\", ok: false, hacer: null });",
                 "        const jefe = (m.Jefes || []).reduce(function (s, j) { return Math.max(s, j.Chance); }, 0);",
@@ -162551,7 +162603,7 @@
                 "    tope: function () { const Mp = game.lsDatos.leer(\"Mapas\"), PG = game.lsProgreso; return Object.keys(Mp).filter(function (k) { return X.estado(k) === \"abierto\" && (!PG || PG.cumple(Mp[k].Requiere)); }).reduce(function (t, k) { const a = Mp[k].Ajustes; return Math.max(t, a && a.RarezaMax !== undefined ? a.RarezaMax : 5); }, 0); },",
                 "    // Ficha del mapa: todo sale de datos (Ficha generada, Jefes, TablasLoot de sus cajas, Requiere). Botin = objetos con mas peso en las tablas de sus cajas.",
                 "    ficha: function (id) {",
-                "      const DGv = G().get(\"DatosGame\"), Mp = DGv.getChild(\"Mapas\").toJSObject(), m = Mp[id], est = m && X.estado(id); if (!m) return null;",
+                "      const DGv = G().get(\"DatosGame\"), Mp = game.lsDatos.leer(\"Mapas\"), m = Mp[id], est = m && X.estado(id); if (!m) return null;",
                 "      const T = DGv.getChild(\"Textos\").getChild(\"Expediciones\"), t = function (k) { return T.getChild(k).getAsString(); }, L = game.lsInv, f = m.Ficha || {}, r = X.rutas()[id] || { desde: \"\" }, pide = (m.Requiere || []).length ? [t(\"Requiere\") + \": \" + m.Requiere.map(game.lsProgreso ? game.lsProgreso.nombre : L.nombre).join(\", \") + (!game.lsProgreso || game.lsProgreso.cumple(m.Requiere) ? \" \" + t(\"Cumplido\") : \"\")] : [];",
                 "      if (!est) return { titulo: t(\"Oculto\"), lineas: [t(\"SinDescubrir\"), t(\"Pista\").replace(\"{mapa}\", X.nombre(r.desde))].concat(pide), imagen: \"\", sinImagen: t(\"SinImagen\") };",
                 "      const EN = DGv.getChild(\"Enemigos\").toJSObject(), JE = DGv.getChild(\"Jefes\").toJSObject(), CT = DGv.getChild(\"Contenedores\").toJSObject(), TL = DGv.getChild(\"TablasLoot\").toJSObject();",

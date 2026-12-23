@@ -111,6 +111,8 @@ if getattr(M, "DESCRIPCION", ""):
     for t, v in ((child(dg, "Textos"), {"Nombre": M.NOMBRE, "Descripcion": M.DESCRIPCION}), (en, getattr(M, "EN", {}))): setchild(child(child(t, "Expediciones"), "Mapas"), M.ID, v)
 setchild(dm, "Bucle", getattr(M, "BUCLE", 0))
 setchild(dm, "Fija", getattr(M, "FIJA", 0)); setchild(dm, "Categoria", getattr(M, "CATEGORIA", "Estratos"))
+_exp = child(cfg, "Expediciones"); _cats = to_py(child(_exp, "Categorias"))
+if getattr(M, "CATEGORIA", "Estratos") not in _cats: setchild(_exp, "Categorias", _cats + [M.CATEGORIA])  # pestaña nueva, la ultima
 if getattr(M, "PELIGRO", 0): setchild(dm, "Peligro", M.PELIGRO)
 if getattr(M, "GRUPOS", None): setchild(dm, "Patrullas", M.GRUPOS)
 if getattr(M, "REPARTO", None): setchild(dm, "Reparto", M.REPARTO)
