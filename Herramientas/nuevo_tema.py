@@ -1,5 +1,7 @@
 """Tema nuevo para los niveles (ADR-062, Docs/26): dibuja su imagen provisional y crea DatosGame.Temas.<Nombre>.
 Uso:  python3 nuevo_tema.py proyecto.json salida.json Nombre '{"Suelo":[r,g,b],"Muro":[r,g,b],"Zona1":[r,g,b],"Zona2":[r,g,b],"Papel":1}'
+Opciones de los datos, ademas de los cuatro colores: "Papel" 1 = paredes empapeladas, "Ladrillo" 1 = de ladrillo (sin ninguna, hormigon); "Agua" 1 = el suelo de zona 2 (6-7) es agua;
+  "Exterior" 1 = suelo con hierba, el 12 es una roca y el 15 un tronco sin maceta; "Cambios" {...} = lo que cambie de DatosGame.Temas.<Nombre> (por ejemplo {"Ambiente": "110;118;130"} para verse sin lamparas).
 Imagen: assets/mundo/Nivel_<Nombre>_Tiles.png = 8 x 4 tiles de 32 px, el mismo orden en todos los temas. Para el arte definitivo se pinta encima con el mismo tamano. No pisa una imagen que ya exista.
   0-3 suelo normal | 4-5 suelo de zona 1 | 6-7 suelo de zona 2
   8 muro visto desde arriba | 9 cara del muro (el que tiene suelo debajo) | 10-11 cara con detalle | 12 columna | 13 mesa | 14 estanteria | 15 maceta con tronco (colision). Las mesas y estanterias son donde sale el botin (Temas.<T>.Sitios)
@@ -28,13 +30,25 @@ def suelo(c, i, rnd):
         d.rectangle([0, 0, T - 1, T - 1], outline=(*k(c, .72), 255)); d.line([1, 1, T - 2, 1], fill=(*k(c, 1.14), 255))
         if i % 2: d.line([4, T - 6, T - 6, 4], fill=(*k(c, .84), 255), width=2)
     return im
+def fuera(c, i, rnd):  # 0-3 tierra con matas de hierba, sin juntas: no se nota la cuadricula
+    im = grano(lisa(c), rnd, 9); d = ImageDraw.Draw(im)
+    for _ in range((5, 11, 17, 8)[i]):
+        x, y, f = rnd.randint(1, 29), rnd.randint(4, 30), rnd.uniform(.78, 1.3); d.line([x, y, x + rnd.choice([-1, 0, 1]), y - rnd.randint(2, 4)], fill=(*k(c, f), 255))
+    if i == 3: [d.ellipse([x, y, x + 3, y + 2], fill=(*k((128, 124, 116), rnd.uniform(.8, 1.1)), 255)) for x, y in ((6, 9), (21, 18), (13, 25))]
+    return im
+def agua(c, i, rnd):
+    im = grano(lisa(c), rnd, 4); d = ImageDraw.Draw(im)
+    for y in ((6, 15, 25) if i == 6 else (3, 12, 21, 28)): x = rnd.randint(0, 18); d.line([x, y, x + rnd.randint(6, 13), y], fill=(*k(c, 1.35), 255)); d.line([x + 2, y + 1, x + 9, y + 1], fill=(*k(c, .8), 255))
+    return im
 def techo(c, rnd): return grano(lisa(k(c, .3)), rnd, 3)
-def cara(c, papel, rnd, i=0):  # borde de arriba, pared y zocalo; i 1-2 = con detalle
+def cara(c, pared, rnd, i=0):  # borde de arriba, pared y zocalo; i 1-2 = con detalle
     im = lisa(c); d = ImageDraw.Draw(im); a = lambda f: (*k(c, f), 255)
-    if papel:  # empapelado a rayas con espigas
+    if pared == "Papel":  # empapelado a rayas con espigas
         for x in range(0, T, 8):
             d.rectangle([x, 0, x + 3, T], fill=a(.94))
             for y in range(9, T - 7, 7): d.line([x + 5, y + 3, x + 6, y, x + 7, y + 3], fill=a(.84))
+    elif pared == "Ladrillo":
+        for y in range(8, T - 6, 5): d.line([0, y, T, y], fill=a(.72)); [d.line([x, y, x, y + 4], fill=a(.72)) for x in range((y // 5 % 2) * 5, T, 10)]
     else:      # hormigon: juntas y agujeros de encofrado
         d.line([0, 7, 0, T], fill=a(.82))
         for x, y in ((8, 13), (24, 13), (8, 21), (24, 21)): d.rectangle([x - 1, y - 1, x, y], fill=a(.66))
@@ -64,6 +78,14 @@ def bulto(c, i, rnd):  # 12 columna, 13-14 muebles, 15 maceta: el suelo se ve al
     l, t, r, b, h = ((5, 1, 26, 30, 11), 0, 0, (2, 8, 29, 30, 13))[i]
     d.rectangle([l, t, r, b], fill=a(.9 if i == 0 else .7)); d.rectangle([l, t, r, t + h], fill=a(.36 if i == 0 else .9)); d.line([l, t + h + 1, r, t + h + 1], fill=a(1.1)); d.rectangle([l, b - 2, r, b], fill=a(.4))
     if i == 3: d.rectangle([l + 3, t + 3, r - 3, t + h - 3], fill=(58, 40, 26, 255)); d.rectangle([12, 0, 19, t + h - 5], fill=(84, 58, 36, 255)); d.line([13, 0, 13, t + h - 6], fill=(112, 80, 50, 255)); d.line([18, 0, 18, t + h - 6], fill=(58, 38, 24, 255))
+    m = im.getchannel("A"); im = grano(im, rnd, 4); im.putalpha(m); return im
+def natural(i, rnd):  # exterior: 12 roca, 15 tronco con raices (su copa es Alto "Arbol")
+    im = Image.new("RGBA", (T, T), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if i == 12:
+        g = lambda f: (*k((122, 120, 114), f), 255)
+        d.polygon([(2, 22), (5, 10), (13, 4), (23, 6), (30, 16), (29, 27), (20, 30), (7, 29)], fill=g(.6)); d.polygon([(4, 18), (7, 10), (14, 5), (22, 7), (27, 15), (18, 19)], fill=g(1.05)); d.line([7, 10, 14, 5, 22, 7], fill=g(1.35)); d.line([18, 19, 20, 28], fill=g(.45))
+    else:
+        d.ellipse([3, 19, 28, 31], fill=(20, 24, 14, 90)); d.polygon([(11, 0), (20, 0), (21, 20), (28, 28), (19, 26), (16, 31), (12, 26), (4, 28), (10, 20)], fill=(84, 58, 36, 255)); d.line([13, 0, 13, 24], fill=(112, 80, 50, 255)); d.line([18, 0, 19, 24], fill=(58, 38, 24, 255))
     m = im.getchannel("A"); im = grano(im, rnd, 4); im.putalpha(m); return im
 def columna(atlas):  # lo que sobresale de la columna: la tapa del tile 12, subida, y su cara repetida hasta casar con el
     t = atlas.crop((4 * T, T, 5 * T, 2 * T)); im = Image.new("RGBA", (T, 41), (0, 0, 0, 0)); im.paste(t.crop((0, 1, T, 14)), (0, 0)); [im.paste(t.crop((0, 14, T, 28)), (0, y)) for y in (13, 27)]
@@ -101,32 +123,34 @@ def crear(carpeta, nombre, col):
     rnd = random.Random(nombre); at = Image.new("RGBA", (COLS * T, FILAS * T), (0, 0, 0, 0))
     for i in range(32):
         c = col["Suelo"] if i < 4 else col["Zona1"] if i < 6 else col["Zona2"]; m = col["Muro"]
-        im = suelo(c, i, rnd) if i < 8 else techo(m, rnd) if i == 8 else cara(m, col.get("Papel"), rnd, i - 9) if i < 12 else bulto(m, i - 12, rnd) if i < 16 else deco(i - 16, rnd)
+        ext = col.get("Exterior"); im = agua(c, i, rnd) if i in (6, 7) and col.get("Agua") else fuera(c, i, rnd) if i < 4 and ext else natural(i, rnd) if i in (12, 15) and ext else suelo(c, i, rnd) if i < 8 else techo(m, rnd) if i == 8 else cara(m, next((q for q in ("Papel", "Ladrillo") if col.get(q)), ""), rnd, i - 9) if i < 12 else bulto(m, i - 12, rnd) if i < 16 else deco(i - 16, rnd)
         at.paste(im, (i % COLS * T, i // COLS * T))
     n = "Nivel_%s_Tiles.png" % nombre; f = os.path.join(carpeta, "assets", "mundo", n)
     c = os.path.join(carpeta, "assets", "mundo", "altos", "Columna_%s.png" % nombre); os.makedirs(os.path.dirname(c), exist_ok=True)
     if not os.path.exists(f): at.save(f)
-    if not os.path.exists(c): columna(Image.open(f).convert("RGBA")).save(c)
+    if not col.get("Exterior") and not os.path.exists(c): columna(Image.open(f).convert("RGBA")).save(c)
     return n
 def recurso(p, archivo):
     n = os.path.basename(archivo); rs = p["resources"]["resources"]
     if not any(x["name"] == n for x in rs): rs.append({"file": archivo, "kind": "image", "metadata": "", "name": n, "smoothed": False, "userAdded": True})
     return n
-def altos(p, nombre):
+def altos(p, nombre, exterior=0):
     """Temas.<nombre>.Altos y la animacion de su columna en el objeto Alto."""
+    arbol = {"Tile": 15, "Animacion": "Arbol", "Base": 24, "Opacidad": 80}
+    if exterior: return [arbol]
     o = next(x for x in p["objects"] if x["name"] == "Alto"); n = "Columna_" + nombre; img = recurso(p, "assets/mundo/altos/%s.png" % n)
     if not any(a["name"] == n for a in o["animations"]): a = copy.deepcopy(o["animations"][0]); a["name"] = n; a["directions"][0]["sprites"][0]["image"] = img; o["animations"].append(a)
-    return [{"Tile": 12, "Animacion": n, "Base": 18, "Opacidad": 70}, {"Tile": 15, "Animacion": "Arbol", "Base": 24, "Opacidad": 80}]
+    return [{"Tile": 12, "Animacion": n, "Base": 18, "Opacidad": 70}, arbol]
 def tema(p, nombre, col, img, cambios=None):
     """Da de alta los recursos y DatosGame.Temas.<nombre>."""
     recurso(p, "assets/mundo/" + img)
     luz = [round(178 * v / max(col["Suelo"])) for v in col["Suelo"]]; tubo = ";".join(map(str, luz))
     # Ambiente + lampara no pasan de 255: si se pasan, el color se quema
-    d = {"Tiles": img, "Ambiente": ";".join(str(v * 3 // 7) for v in luz), "LuzJugador": {"Radio": 150, "Color": "50;54;60"}, "Cono": {"Radio": 330, "Color": "124;122;112"}, "SinSombra": [13, 14, 15], "Sitios": {"Mesa": [13], "Estanteria": [14]}, "Altos": altos(p, nombre),
+    d = {"Tiles": img, "Ambiente": ";".join(str(v * 3 // 7) for v in luz), "LuzJugador": {"Radio": 150, "Color": "50;54;60"}, "Cono": {"Radio": 330, "Color": "124;122;112"}, "SinSombra": [13, 14, 15], "Sitios": {"Mesa": [13], "Estanteria": [14]}, "Altos": altos(p, nombre, col.get("Exterior")),
          "Luces": [{"Tile": 16, "Radio": 240, "Color": tubo}, {"Tile": 17, "Radio": 240, "Color": tubo}, {"Tile": 18, "Radio": 130, "Color": "170;40;30"}, {"Tile": 19, "Radio": 130, "Color": "40;170;90"}]}
     dg = gvar(p, "DatosGame")
     if not child(dg, "Temas"): setchild(dg, "Temas", {})
-    setchild(child(dg, "Temas"), nombre, mezclar(d, cambios or {}))
+    setchild(child(dg, "Temas"), nombre, mezclar(d, cambios or col.get("Cambios") or {}))
 if __name__ == "__main__":
     src, dst, nombre, datos = sys.argv[1:5]; p = cargar(src); datos = json.loads(datos)
     if child(gvar(p, "DatosGame"), "Temas") and child(child(gvar(p, "DatosGame"), "Temas"), nombre): sys.exit("El tema %s ya existe" % nombre)

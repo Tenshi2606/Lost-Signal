@@ -12,7 +12,7 @@ Opcional: PATRULLAS [(Ruta, Orden, tile x, tile y)]; un guardia la sigue si su t
 Opcional: GRUPOS = DatosGame.Mapas.<ID>.Patrullas {Inicio, Max, Cada, Distancia, Grupos [{Encuentro, Peso, Rutas}]}: los grupos que recorren esas rutas y se reponen (Docs/28).
 Opcional: PUERTAS [(animacion de Puerta = <Tipo>_H o <Tipo>_V, tile x, tile y, ItemId que la abre)] (Docs/27; sin el ultimo, sin llave).
 Opcional: AJUSTES, EVENTOS y SUELTO = DatosGame.Mapas.<ID>.Ajustes, Eventos y Suelto; sin ellos, un mapa nuevo hereda los de la escena base.
-Opcional: TEMA = Id de DatosGame.Temas (atlas de 8 x 4 y luz); ZONAS_BOTIN [(Id de ZonasBotin, tile x, tile y, ancho, alto)]; INTERIOR = Id de DatosGame.Interiores para esas zonas;
+Opcional: TEMA = Id de DatosGame.Temas (atlas de 8 x 4 y luz); PALETA = datos de nuevo_tema.py: si el TEMA no existe, se crea con ellos; ZONAS_BOTIN [(Id de ZonasBotin, tile x, tile y, ancho, alto)]; INTERIOR = Id de DatosGame.Interiores para esas zonas;
 SALAS_CAMBIAN [(Grupo de VersionesSala, tile x, tile y, ancho, alto)] = salas que eligen version en cada expedicion (Docs/29);
 REPARTO = DatosGame.Mapas.<ID>.Reparto: reglas de lsReparto para ese mapa (Docs/37; sin el, un mapa nuevo hereda las de la escena base); TIPOS_SALIDA {Nombre: tipo de DatosGame.Extracciones};
 BUCLE 1 = mapa sin fin: sus bordes casan (lsBucle, Docs/29); DESCRIPCION, PELIGRO 1-3, EN {Nombre, Descripcion}, DESDE_SANTUARIO 1 (abierto en la tele desde el principio), FIJA 1 (al descubrirlo se queda en la tele; sin ella solo se llega por portal), CATEGORIA (pestaña de la tele, por defecto Estratos), TRANSICION y SONIDO (ambiente): con ellos el mapa queda dado de alta entero, con su ficha.
@@ -95,7 +95,11 @@ for sid, z, tipo, c, r in M.SPAWNERS:
 sc["instances"] = ins
 tema = getattr(M, "TEMA", "")
 if tema:
-    setchild(dm, "Tema", tema); atlas = to_py(child(child(dg, "Temas"), tema))["Tiles"]
+    setchild(dm, "Tema", tema)
+    if not child(child(dg, "Temas"), tema):
+        import nuevo_tema; assert hasattr(M, "PALETA"), "el tema %s no existe y el generador no trae PALETA" % tema
+        nuevo_tema.tema(p, tema, M.PALETA, nuevo_tema.crear(os.path.dirname(os.path.abspath(dst)), tema, M.PALETA)); print("Tema nuevo", tema)
+    atlas = to_py(child(child(dg, "Temas"), tema))["Tiles"]
     for o in sc["objects"]:
         if o["type"] == "TileMap::SimpleTileMap": o["content"].update(atlasImage=atlas, rowCount=4, columnCount=8, tileSize=32, tilesWithHitBox="")
 for o in sc["objects"]:
@@ -108,11 +112,13 @@ for esc, pid, lleg, c, r in M.ENLACES:
 cfg = child(dg, "Config")
 if getattr(M, "DESCRIPCION", ""):
     en = child(child(child(child(dg, "Idiomas"), "Traducciones"), "en"), "Textos")
-    for t, v in ((child(dg, "Textos"), {"Nombre": M.NOMBRE, "Descripcion": M.DESCRIPCION}), (en, getattr(M, "EN", {}))): setchild(child(child(t, "Expediciones"), "Mapas"), M.ID, v)
+    for t, v in ((child(dg, "Textos"), {"Nombre": M.NOMBRE, "Descripcion": M.DESCRIPCION}), (en, {k: v for k, v in getattr(M, "EN", {}).items() if k != "Categoria"})): setchild(child(child(t, "Expediciones"), "Mapas"), M.ID, v)
 setchild(dm, "Bucle", getattr(M, "BUCLE", 0))
 setchild(dm, "Fija", getattr(M, "FIJA", 0)); setchild(dm, "Categoria", getattr(M, "CATEGORIA", "Estratos"))
 _exp = child(cfg, "Expediciones"); _cats = to_py(child(_exp, "Categorias"))
-if getattr(M, "CATEGORIA", "Estratos") not in _cats: setchild(_exp, "Categorias", _cats + [M.CATEGORIA])  # pestaña nueva, la ultima
+if getattr(M, "CATEGORIA", "Estratos") not in _cats:   # pestaña nueva, la ultima
+    setchild(_exp, "Categorias", _cats + [M.CATEGORIA])
+    for t, v in ((dg, M.CATEGORIA), (child(child(child(dg, "Idiomas"), "Traducciones"), "en"), getattr(M, "EN", {}).get("Categoria", M.CATEGORIA))): setchild(child(child(child(t, "Textos"), "Expediciones"), "Categorias"), M.CATEGORIA, v)
 if getattr(M, "PELIGRO", 0): setchild(dm, "Peligro", M.PELIGRO)
 if getattr(M, "GRUPOS", None): setchild(dm, "Patrullas", M.GRUPOS)
 if getattr(M, "REPARTO", None): setchild(dm, "Reparto", M.REPARTO)

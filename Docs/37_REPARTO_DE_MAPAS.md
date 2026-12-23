@@ -35,7 +35,7 @@ Si algo no cabe, afloja la separación al 80, 60 y 40 %. Si ni así, se queda do
 - Las puertas con llave cuentan como cerradas: ninguna salida ni caja suelta queda detrás de una.
 
 ## 4. Puntos de interés
-`DatosGame.PuntosInteres.<Id>` {Categoria, Importancia 1-3, Plano, Cajas, Suelto, Encuentro}. El `Plano` es de 5 x 5 como mucho, con las letras de `Config.Salas.Leyenda` y además `1`-`9` = caja, `E` = encuentro, `S` = un objeto suelto. Necesita un claro de 7 x 7.
+`DatosGame.PuntosInteres.<Id>` {Categoria, Importancia 1-3, Plano, Cajas, Suelto, Encuentro}. El `Plano` es de 5 x 5 como mucho, con las letras de `Config.Salas.Leyenda` y además `1`-`9` = caja, `E` = encuentro, `S` = un objeto suelto. Necesita un claro de 7 x 7 y sale centrado en él, girado o en espejo al azar (fase 205): no cuentes con qué lado mira a dónde.
 
 | Id | Categoría | Importancia | Qué hay |
 |---|---|---|---|
@@ -74,7 +74,19 @@ Medido con `val/reparto.js` (modelo, no motor):
 La distancia de 317 y 385 px a una entrada que da la herramienta es de las dos salidas fijas. Hay más enemigos que antes: si es demasiado, baja `Relleno`.
 
 ## 7. Otros entornos
-`backrooms.py` separa el plano (celdas y pasos) de cómo se pinta (`ESTILO`): grosor y tiles del muro, ruido del borde, muros sueltos. Sin `ESTILO` el resultado es idéntico al de antes. Hay dos plantillas que **no están en el juego**: `niveles/bosque.py` y `niveles/ciudad.py`. Las dos pasan `val/mapa.py` y `val/reparto.js`. Para usarlas falta su tema (`nuevo_tema.py`) y un portal.
+`backrooms.py` separa el plano (celdas y pasos) de cómo se pinta (`ESTILO`): grosor y tiles del muro, ruido del borde, muros sueltos. Sin `ESTILO` el resultado es idéntico al de antes.
+
+| Quiero | Datos | Ejemplo |
+|---|---|---|
+| Bosque | `ESTILO` Grosor 3, Muro [15], Ruido, Suelto, Abierto 0,25 | `niveles/bosque.py` |
+| Campo abierto con casas cada X | `ESTILO` Abierto 1; `CASAS` {Separacion (celdas de 8 tiles), Cantidad, Tipos} | `niveles/campo.py` |
+| Alcantarillas | `ESTILO` Grosor 3, Muro [8], Canal 6 (agua); paleta con `Ladrillo` y `Agua` | `niveles/alcantarillas.py` |
+| Ciudad | `ESTILO` Grosor 3, Muro [8]; `AVENIDAS` | `niveles/centro.py`, `ciudad.py` (plantilla) |
+| Oficinas o almacenes | sin `ESTILO` | `niveles/nivel0.py`, `nivel1.py` |
+
+`PALETA` en el mismo archivo crea el tema si no existe: cuatro colores y `Exterior`, `Ladrillo`, `Agua`, `Papel` (`nuevo_tema.py`). Las casas nunca pisan salidas, portales, emboscadas ni avenidas, y su separación cuenta también al dar la vuelta al mapa.
+
+**Lo que no hace:** ríos, caminos, relieve ni varias zonas distintas en un mismo mapa; el plano se decide al crear el nivel y cada expedición solo reparte lo de dentro. El agua es dibujo: ni frena ni suena. Todo va sobre celdas de 8 tiles, así que en un bosque los árboles hacen manchas algo regulares.
 
 En la ciudad las calles son de 5 tiles, así que los puntos de interés (7 x 7) solo caben en las plazas o en una avenida (`AVENIDAS`, fase 187: dos filas de celdas sin muro entre ellas, 13 tiles). `LLAVES` cierra una zona de botín con una sola puerta y llave, y nada queda detrás. Ejemplo: `niveles/centro.py`.
 

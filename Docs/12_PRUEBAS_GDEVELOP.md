@@ -38,13 +38,24 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 202-206: carga con tiempo, aspecto y niveles nuevos
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Arrastra munición a un arma y espera. Repite y, a media barra, cierra el inventario. | Tarda como una recarga, con barra y sonido. Al cerrar no se pierde ni se carga nada. | |
+| 2 | Mira los huecos vacíos del robot y pasa el ratón por encima. | Silueta clara; el nombre sale al pasar. | |
+| 3 | Menú principal, pausa, opciones, mapa (M), HUD y resultados, con y sin filtro de tele. | Mismos grises y ámbar que el inventario; todo se lee. | |
+| 4 | HUD de uso rápido con cinta, granada y un hueco vacío. | Dibujo de cada objeto; apagado si no quedan. | |
+| 5 | Expediciones > Pruebas: Bosque, Campo y Alcantarillas, cinco minutos en cada uno. | Se anda bien, los enemigos no se atascan en árboles ni rocas, se entra en las casas y se puede extraer. | |
+| 6 | En el Bosque, el perfilador durante un minuto corriendo. | Apunta los FPS. | |
+
 ## Fases 198-201: guardado, munición e inventario
 
 | # | Qué hacer | Qué debe pasar | Resultado |
 |---|---|---|---|
 | 1 | Carga tu partida de siempre (con copia hecha) y mira almacén, equipo, créditos, módulos y encargos. | Todo igual que antes. Ningún aviso. | |
 | 2 | Cambia cosas en el Santuario, cierra el inventario, cierra el juego y continúa. | Está como lo dejaste. | |
-| 3 | Arrastra munición a un arma: en las manos, en la mochila y en el almacén. | Se carga, suena y lo que sobra vuelve a su sitio. | |
+| 3 | Arrastra munición a un arma: en las manos, en la mochila y en el almacén. | Tarda como una recarga, suena y lo que sobra vuelve a su sitio. | |
 | 4 | Lo mismo con un arma llena y con otro calibre. | Llena: lo dice y no gasta. Otro calibre: vuelve a su sitio. | |
 | 5 | En una expedición, carga así el arma que llevas y dispara. | El contador del HUD coincide y no resta balas de más. | |
 | 6 | Mira el inventario, una tienda, una caja, el taller y el selector, con y sin filtro de tele, en español e inglés. | Todo se lee y nada se pisa. | |
