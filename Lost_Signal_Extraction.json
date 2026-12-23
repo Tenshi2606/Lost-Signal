@@ -5209,6 +5209,56 @@
         "name": "Sector_Terminal.png",
         "smoothed": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/skorn_duda.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "skorn_duda.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/robot_duda.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "robot_duda.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/pesada_duda.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "pesada_duda.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/robot_prepara.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "robot_prepara.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/pesada_prepara.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "pesada_prepara.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
       }
     ]
   },
@@ -42522,6 +42572,44 @@
                   "type": "number",
                   "value": 0.35,
                   "persistentUuid": "255a7ac8-9e29-42a1-b96b-71a252bdf39b"
+                },
+                {
+                  "name": "AvisoTarda",
+                  "type": "number",
+                  "value": 1.5,
+                  "persistentUuid": "d7e66ae8-3d3f-4a0f-b834-5e94efcd2ab4"
+                },
+                {
+                  "name": "Apunta",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "255;70;60",
+                      "persistentUuid": "66e9044a-ff7f-4688-8714-101322181c6e"
+                    },
+                    {
+                      "name": "Opacidad",
+                      "type": "number",
+                      "value": 190,
+                      "persistentUuid": "cb128e2d-f3b0-432c-b910-c11a2ccd7bc1"
+                    },
+                    {
+                      "name": "Grosor",
+                      "type": "number",
+                      "value": 1.2,
+                      "persistentUuid": "54c2ea1c-c28d-4d4b-bd53-158baa00db5f"
+                    }
+                  ],
+                  "persistentUuid": "e535c6aa-bdbe-4a47-9033-171817c7a6a6"
+                },
+                {
+                  "name": "Rincon",
+                  "type": "number",
+                  "value": 72,
+                  "persistentUuid": "dda92c5a-02bf-4b98-8962-d5cae04e8a12"
                 }
               ]
             },
@@ -48107,6 +48195,56 @@
                     }
                   ],
                   "persistentUuid": "b7a804a4-1861-4902-bf2b-db799ee86765"
+                },
+                {
+                  "name": "Enemigo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 6,
+                      "persistentUuid": "3adec952-3b24-48f6-94a7-d0486d24ea7f"
+                    },
+                    {
+                      "name": "Sube",
+                      "type": "number",
+                      "value": 14,
+                      "persistentUuid": "b8cef031-d724-48c8-9305-7777c678bd56"
+                    },
+                    {
+                      "name": "Dura",
+                      "type": "number",
+                      "value": 1.4,
+                      "persistentUuid": "af6dbb8d-9fee-4284-b429-e3e77196bb1e"
+                    },
+                    {
+                      "name": "Cada",
+                      "type": "number",
+                      "value": 0.2,
+                      "persistentUuid": "83fb45b4-91e7-44c2-8e6f-c6e7ab2110d1"
+                    },
+                    {
+                      "name": "Fondo",
+                      "type": "string",
+                      "value": "14;14;18",
+                      "persistentUuid": "7014ad83-36ac-4138-9d52-93855c5cda74"
+                    },
+                    {
+                      "name": "Sospecha",
+                      "type": "string",
+                      "value": "255;210;70",
+                      "persistentUuid": "0cbfbabb-ed17-40b4-acf2-c11b98017433"
+                    },
+                    {
+                      "name": "Visto",
+                      "type": "string",
+                      "value": "255;70;55",
+                      "persistentUuid": "d50dd678-d8f2-4d7d-8383-c35cf82f0aa4"
+                    }
+                  ],
+                  "persistentUuid": "872376eb-f20a-4c35-9462-68c4614f8aea"
                 }
               ],
               "persistentUuid": "773da51b-277a-4610-a602-e1f8c0de9297"
@@ -50242,6 +50380,12 @@
                       "type": "number",
                       "value": 1,
                       "persistentUuid": "fe311385-9e7b-416d-888b-d7a7c25a3459"
+                    },
+                    {
+                      "name": "Duda",
+                      "type": "string",
+                      "value": "Skorn_Duda",
+                      "persistentUuid": "29182666-1c9d-43cb-9613-51365686c7d8"
                     }
                   ],
                   "persistentUuid": "143c214b-c556-469c-9cb4-926b42556e01"
@@ -50286,6 +50430,12 @@
                       "type": "number",
                       "value": 1.45,
                       "persistentUuid": "9c7cac6a-a255-49a4-a4c8-f0328d9e476e"
+                    },
+                    {
+                      "name": "Duda",
+                      "type": "string",
+                      "value": "Skorn_Duda",
+                      "persistentUuid": "147e6113-58ef-4a65-9b28-45a75898f259"
                     }
                   ],
                   "persistentUuid": "891e1024-00d8-4696-8b66-493ced7df17e"
@@ -50330,6 +50480,12 @@
                       "type": "number",
                       "value": 0.62,
                       "persistentUuid": "1d865923-54bd-4955-8f69-19b10bf33849"
+                    },
+                    {
+                      "name": "Duda",
+                      "type": "string",
+                      "value": "Skorn_Duda",
+                      "persistentUuid": "4ae6469e-0c6f-4c2e-8681-5b09c31322b0"
                     }
                   ],
                   "persistentUuid": "348f7dff-b220-4b69-98ad-3d94cad0903e"
@@ -50374,6 +50530,12 @@
                       "type": "number",
                       "value": 0.45,
                       "persistentUuid": "173fb971-4ee7-4b57-b63b-04894a108bb4"
+                    },
+                    {
+                      "name": "Duda",
+                      "type": "string",
+                      "value": "Skorn_Duda",
+                      "persistentUuid": "61c20ae8-ec09-46e7-ad3a-2b35e373d6b5"
                     }
                   ],
                   "persistentUuid": "b6db5602-1384-4acf-b84f-7da746f0a836"
@@ -50402,12 +50564,6 @@
                       "persistentUuid": "d0db170c-88b6-4488-ba9e-17da852a560e"
                     },
                     {
-                      "name": "Prepara",
-                      "type": "string",
-                      "value": "",
-                      "persistentUuid": "40c923b7-ecd0-455d-ba3a-00884adabbad"
-                    },
-                    {
                       "name": "Muerte",
                       "type": "string",
                       "value": "Robot_Muerte",
@@ -50418,6 +50574,18 @@
                       "type": "number",
                       "value": 1,
                       "persistentUuid": "851ce039-3bb1-4d3a-b224-6323ac45272a"
+                    },
+                    {
+                      "name": "Duda",
+                      "type": "string",
+                      "value": "Robot_Duda",
+                      "persistentUuid": "e4e1ccbd-76ba-4689-b10f-9ad9f1a8b844"
+                    },
+                    {
+                      "name": "Prepara",
+                      "type": "string",
+                      "value": "Robot_Prepara",
+                      "persistentUuid": "eb6316d2-bf17-462c-8248-8ab9d0759dbf"
                     }
                   ],
                   "persistentUuid": "fec99e29-89ea-4f79-b68c-922440d89984"
@@ -50462,6 +50630,12 @@
                       "type": "number",
                       "value": 1.6,
                       "persistentUuid": "e72ff73a-13f0-4bee-be45-7be4947d2c7b"
+                    },
+                    {
+                      "name": "Duda",
+                      "type": "string",
+                      "value": "Robot_Duda",
+                      "persistentUuid": "92a1c386-7419-44f6-94e4-a38a7a630a0e"
                     }
                   ],
                   "persistentUuid": "da2dff20-172a-43c5-9081-0f4e67888bf0"
@@ -50490,12 +50664,6 @@
                       "persistentUuid": "f90e68dd-5b51-4858-b5df-9263153ee06a"
                     },
                     {
-                      "name": "Prepara",
-                      "type": "string",
-                      "value": "",
-                      "persistentUuid": "95a83e35-b77a-41de-9dd8-c9439922ba1d"
-                    },
-                    {
                       "name": "Muerte",
                       "type": "string",
                       "value": "Pesada_Muerte",
@@ -50506,6 +50674,18 @@
                       "type": "number",
                       "value": 1,
                       "persistentUuid": "82074174-ac0f-4353-aa83-04a3e65ee891"
+                    },
+                    {
+                      "name": "Duda",
+                      "type": "string",
+                      "value": "Pesada_Duda",
+                      "persistentUuid": "ebb4bd59-c969-4eea-ba5e-c931e7a6287b"
+                    },
+                    {
+                      "name": "Prepara",
+                      "type": "string",
+                      "value": "Pesada_Prepara",
+                      "persistentUuid": "06dddcde-3d8e-409e-8825-a43560a25ca0"
                     }
                   ],
                   "persistentUuid": "f6a8a2b5-b6a1-4287-9d1e-76a9cfffca33"
@@ -52096,6 +52276,12 @@
                             }
                           ],
                           "persistentUuid": "bcb5b722-ae9a-4787-927e-d2ef4ecae434"
+                        },
+                        {
+                          "name": "Aviso",
+                          "type": "number",
+                          "value": 0.4,
+                          "persistentUuid": "908e7868-f61a-44f0-886f-0c117fdad962"
                         }
                       ]
                     },
@@ -52893,6 +53079,12 @@
                             }
                           ],
                           "persistentUuid": "f80c0233-ff7c-4f6e-8c41-e718c158e241"
+                        },
+                        {
+                          "name": "Aviso",
+                          "type": "number",
+                          "value": 0.5,
+                          "persistentUuid": "0e19b289-c626-4161-ac7a-dc971f43656c"
                         }
                       ]
                     },
@@ -53728,6 +53920,12 @@
                             }
                           ],
                           "persistentUuid": "771d5b8a-51d0-42dc-abac-6e64ed03a80a"
+                        },
+                        {
+                          "name": "Aviso",
+                          "type": "number",
+                          "value": 0.45,
+                          "persistentUuid": "84271975-0dca-4154-9132-042cb46ed667"
                         }
                       ]
                     },
@@ -55707,6 +55905,12 @@
                           "persistentUuid": "d13aea7a-a60d-41d8-8902-4d6f450be3ca",
                           "type": "number",
                           "value": 0.5
+                        },
+                        {
+                          "name": "Aviso",
+                          "type": "number",
+                          "value": 0.8,
+                          "persistentUuid": "93a6b4e9-8921-47b1-93d4-9d3750a0097d"
                         }
                       ]
                     },
@@ -101002,6 +101206,286 @@
                 }
               ],
               "persistentUuid": "ed90d853-54f1-4a47-9402-5ea627462901"
+            },
+            {
+              "name": "Skorn_Duda",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "cc8748dc-403c-4d47-a3e0-928ef0506d23"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "b27e5cd4-b91e-4c11-90a9-d8a8bc339de5"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "skorn_duda.wav",
+                  "persistentUuid": "0a5fb81e-c722-4058-9edb-6a41b4bb421d"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.06,
+                  "persistentUuid": "fb064d96-09db-4979-b264-60c22b69b375"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.94,
+                  "persistentUuid": "effb6151-9790-46ee-870f-7bdc695dc2c9"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "42f0b9c5-aaaf-4bae-b089-49533d43e1b7"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "710d985a-3de4-44c1-9d7f-772e421601a1"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "88bebd9f-293a-4d2e-a45e-6ac5d8be8691"
+                }
+              ],
+              "persistentUuid": "2589c923-93ea-4a90-af25-c40d38000ec5"
+            },
+            {
+              "name": "Robot_Duda",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "7dd41c4b-b22d-444a-8abf-0c179fc76e4a"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "6336076b-98e6-4774-b8b3-63eb663257ec"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "robot_duda.wav",
+                  "persistentUuid": "4f9b8a62-9ea5-4e6d-ab01-8936fb1fa3ca"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.02,
+                  "persistentUuid": "50cd1dc4-74a2-44c8-936d-35d67d031eb6"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.98,
+                  "persistentUuid": "401d807d-e18b-4dfe-adc3-a79ca89d6a9a"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "23790ae7-44c4-47b1-a731-b857848dec66"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.32,
+                  "persistentUuid": "6eb87098-2d67-45dd-8a02-4b730fd61013"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "30ba3039-866a-412c-bba3-50871f1a693a"
+                }
+              ],
+              "persistentUuid": "5ee5fc02-af52-4133-980c-4ba7b83ad81e"
+            },
+            {
+              "name": "Pesada_Duda",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "96769fbe-771c-4e70-a32c-6c6e346b0158"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "a6b22999-957a-47d7-a1c1-df8f1b780cd0"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "pesada_duda.wav",
+                  "persistentUuid": "cc4651a0-96dc-4f61-bd45-72952d4b0299"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.02,
+                  "persistentUuid": "cdec5b15-1c4a-4084-b3a8-9b4ff04cda72"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.98,
+                  "persistentUuid": "6931fcf0-c3dd-4c3f-a42b-094c9edf26fb"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "f2a1d028-ad33-4323-b14a-a39e9d4b471a"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.55,
+                  "persistentUuid": "0d13484c-6eb0-42d2-9bbb-6de1cfdfaad0"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "8b1ee644-8500-4ac8-a171-7051c969119b"
+                }
+              ],
+              "persistentUuid": "b2a56d0f-ae74-438b-bb66-411f85cb5a62"
+            },
+            {
+              "name": "Robot_Prepara",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "fdccbb07-95c2-4131-9b0c-8470d4902c3e"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "df110772-c68b-4766-9e3d-5aa00505b5a5"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "robot_prepara.wav",
+                  "persistentUuid": "26652998-6e55-4261-be82-cf22cb04023d"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "e14ddb37-1d5d-44e3-ad74-f1f0bf8ba639"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "ef74d8c8-3bdf-4249-9f02-adcdf601b7d3"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "5f27ac94-d4dd-4a25-9fc9-7f0719aaf22f"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "1e65c86d-d997-4a44-b8f1-aa39550505c9"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "b69d098a-3045-4a10-9fb1-4d82cec2ff18"
+                }
+              ],
+              "persistentUuid": "c5258fe5-7020-407f-a83c-57710d7f8486"
+            },
+            {
+              "name": "Pesada_Prepara",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "bde0bf74-3394-459f-91c8-099f2afd056f"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "2075071f-9e99-4f5e-ac95-7a56ea569605"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "pesada_prepara.wav",
+                  "persistentUuid": "0bdd0268-45ef-478d-94f9-03527df92800"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.02,
+                  "persistentUuid": "54a0220c-2e7d-47b5-a647-1935d8e916f8"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.98,
+                  "persistentUuid": "8c7418f2-b42b-4b7e-bac0-6fb73d968904"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "f8f5ff10-ad2c-4274-ba17-d9bc615f8f48"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.6,
+                  "persistentUuid": "eb4fe82f-35b6-493c-a796-6edab9bc9e64"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "e40da9f0-c343-4e27-b7af-305ddd404848"
+                }
+              ],
+              "persistentUuid": "15e822a3-9bb2-43fd-9b37-51d340bada86"
             }
           ]
         },
@@ -150846,18 +151330,20 @@
                 "//   DatosGame.Config.Marcas.Dano {Radio (del jugador al arco), Arco (grados), Grosor, Punta px, Dura s, Junta (grados: dos golpes casi del mismo lado son un solo arco), Color}",
                 "//   DatosGame.Config.Marcas.Acierto y .Muerte {Tam, Hueco, Grosor px, Dura s, Crece (x el tamano al salir), Aro 1/0, Color, Sonido (DatosGame.Sonidos, \"\" = sin sonido)}. Dura 0 = esa marca no sale (tampoco suena).",
                 "//   DatosGame.Config.Marcas.Cura {Radio, Crece, Grosor px, Dura s, Color} y .VidaBaja {Desde (parte de la integridad), Ancho px, Ritmo (latidos por s), Opacidad, Color}",
+                "//   DatosGame.Config.Marcas.Enemigo {Radio, Sube px del mundo, Dura s, Fondo, Sospecha, Visto (colores), Cada s (entre dos miradas a si lo ves)}: encima de cada enemigo que ves, por que te busca (P4.1).",
+                "//                            Dibujo = lsIA c.motivo: ojo (te ha visto), ondas (te ha oido), antena (se lo ha dicho otro; en rojo, es el quien llama), exclamacion (le has dado). Amarillo = sospecha o te busca; el aro dice cuanto le falta. Rojo = te ha visto; llamando, el aro se llena hasta que lo consigue.",
                 "//   cura(scene)              aro que se abre alrededor del jugador al terminar un tratamiento. El borde de la pantalla late solo con poca integridad, mas fuerte cuanto menos queda (P1.6).",
                 "//   dano(scene, pl)          arco rojo alrededor del jugador, hacia quien le ha dado. Lo llama supervivencia.js solo con los golpes que entran.",
                 "//                            De donde viene: pl.lsGolpeDe = [x, y] (lo ponen lsArmas con cada bala y lsExplosivos con cada explosion); sin el (cuerpo a cuerpo), el enemigo mas cercano que se llame como Dano.Fuente.",
                 "//   acierto(scene, \"Acierto\")  marca en el punto de mira. Lo llama lsEnemigos.danar. La de \"Muerte\" sale sola cuando sube Expedicion.Stats.Kills, y tapa a la otra.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsMarcas || game.lsMarcas.version !== 2) {",
+                "  if (!game.lsMarcas || game.lsMarcas.version !== 3) {",
                 "    const RAD = Math.PI / 180;",
-                "    const S = function (scene) { return scene.lsMarcasE || (scene.lsMarcasE = { dib: null, golpes: [], tiro: null, muertes: null, cura: 0, borde: null, fase: 0 }); };",
+                "    const S = function (scene) { return scene.lsMarcasE || (scene.lsMarcasE = { dib: null, golpes: [], avisos: null, tiro: null, muertes: null, cura: 0, borde: null, fase: 0 }); };",
                 "    const cfg = function (cual) { return game.lsDatos.leer(\"Config.Marcas.\" + cual); };",
                 "    const L = game.lsMarcas = {",
-                "      version: 2,",
+                "      version: 3,",
                 "      dano: function (scene, pl) {",
                 "        const c = cfg(\"Dano\"), G = S(scene).golpes, x = pl.getCenterXInScene(), y = pl.getCenterYInScene(); let de = pl.lsGolpeDe;",
                 "        if (!de) {",
@@ -150882,11 +151368,36 @@
                 "        D.setOutlineSize(0); D.setFillColor(c.Color);",
                 "        for (let i = 0; i < N; i++) { const p = i * a, q = p + a; D.setFillOpacity(k * (1 - i / N)); D.drawRectangle(p, p, W - p, q); D.drawRectangle(p, H - q, W - p, H - p); D.drawRectangle(p, q, q, H - q); D.drawRectangle(W - q, q, W - p, H - q); }",
                 "      },",
+                "      enemigos: function (scene, pl, M, dt) {",
+                "        const c = cfg(\"Enemigo\"), E = game.lsEnemigos, IA = game.lsDatos.leer(\"Config.IA\"), lay = scene.getLayer(\"\"), w = lay.getCameraWidth() / 2, h = lay.getCameraHeight() / 2, x = pl.getCenterXInScene(), y = pl.getCenterYInScene(); if (!E || !(c.Dura > 0)) return;",
+                "        const D = M.avisos || (M.avisos = scene.createObject(\"UI_Inv_Dibujo\")); D.setLayer(\"Avisos\"); D.setZOrder(56);",
+                "        E.nombres().forEach(function (n) { scene.getObjects(n).forEach(function (e) {",
+                "          const q = e.lsIA, ex = e.getCenterXInScene(), ey = e.getCenterYInScene(); if (!q || q.objetivo !== pl || q.vMuriendo.getAsNumber() === 1) return;",
+                "          const est = q.vEstado.getAsString(), m = q.marca || (q.marca = { est: est, t: 0, tv: 0, ve: false }), rojo = est === \"persigue\", De = q.def.IA.Deteccion;",
+                "          if (m.est !== est) { if (rojo && m.est !== \"busca\") m.t = c.Dura; m.est = est; }",
+                "          if (m.t > 0) m.t -= dt;",
+                "          const llama = rojo && (q.tAviso > 0 ? q.tAviso : q.def.IA.Alarma && q.ve && q.tAlarma > 0 && q.tAlarma <= IA.AvisoTarda ? q.tAlarma : 0);",
+                "          if (rojo ? !(m.t > 0 || llama) : est !== \"alerta\" && est !== \"investiga\" && est !== \"busca\") return;",
+                "          if (Math.abs(ex - lay.getCameraX()) > w || Math.abs(ey - lay.getCameraY()) > h) return;",
+                "          if ((m.tv -= dt) <= 0) { m.tv = c.Cada; m.ve = E.despejado(scene, x, y, ex, ey, 16); } if (!m.ve) return; // a traves de un muro no se ve: se oye",
+                "          const lleno = rojo ? (llama ? 1 - llama / IA.AvisoTarda : 1) : est === \"alerta\" ? q.tE / (De.Reaccion || 1) : q.llego ? 1 - q.tL / De.Olvido : 1;",
+                "          L.motivo(D, c, llama ? \"aviso\" : q.motivo, ex, e.getDrawableY() - c.Sube, c.Radio * (rojo && m.t > 0 ? 1 + 0.5 * Math.max(0, m.t / c.Dura * 4 - 3) : 1), rojo ? c.Visto : c.Sospecha, Math.max(0, Math.min(1, lleno)), rojo && !llama ? Math.min(1, m.t * 3) : 1);",
+                "        }); });",
+                "      },",
+                "      motivo: function (D, c, cual, x, y, r, color, lleno, k) {",
+                "        const f = function (l) { D.beginFillPath(x + l[0][0] * r, y + l[0][1] * r); l.slice(1).concat([l[0]]).forEach(function (p) { D.drawPathLineTo(x + p[0] * r, y + p[1] * r); }); D.endFillPath(); };",
+                "        D.setOutlineSize(0); D.setFillColor(c.Fondo); D.setFillOpacity(200 * k); D.drawCircle(x, y, r * 1.35); D.setFillColor(color); D.setFillOpacity(70 * k); D.drawTorus(x, y, r * 1.1, r * 1.35, 0, 360); D.setFillOpacity(255 * k);",
+                "        if (lleno > 0) D.drawTorus(x, y, r * 1.1, r * 1.35, -90, -90 + 360 * lleno);",
+                "        if (cual === \"golpe\") { f([[-0.17, -0.7], [0.17, -0.7], [0.1, 0.25], [-0.1, 0.25]]); D.drawCircle(x, y + r * 0.55, r * 0.17); }",
+                "        else if (cual === \"ruido\") { D.drawCircle(x - r * 0.5, y, r * 0.2); [0.5, 0.95].forEach(function (a) { D.drawTorus(x - r * 0.5, y, r * a, r * (a + 0.2), -45, 45); }); }",
+                "        else if (cual === \"aviso\") { D.drawCircle(x, y - r * 0.15, r * 0.2); f([[-0.08, -0.1], [0.08, -0.1], [0.08, 0.75], [-0.08, 0.75]]); [-45, 135].forEach(function (g) { D.drawTorus(x, y - r * 0.15, r * 0.5, r * 0.7, g, g + 90); }); }",
+                "        else { f([[-0.8, 0], [-0.4, -0.38], [0, -0.5], [0.4, -0.38], [0.8, 0], [0.4, 0.38], [0, 0.5], [-0.4, 0.38]]); D.setFillColor(c.Fondo); D.drawCircle(x, y, r * 0.26); }",
+                "      },",
                 "      paso: function (scene) {",
                 "        const M = S(scene), g = game.getVariables(), E = scene.getVariables().get(\"EstadosGame\"), pl = scene.getObjects(\"Player\")[0], dt = scene.getTimeManager().getElapsedTime() / 1000;",
                 "        const n = g.get(\"Expedicion\").getChild(\"Stats\").getChild(\"Kills\").getAsNumber(); if (M.muertes !== null && n > M.muertes) L.acierto(scene, \"Muerte\"); M.muertes = n;",
                 "        if (E.getChild(\"Pausa\").getAsNumber() === 1 || !pl) return;",
-                "        L.vidaBaja(scene, pl, M, dt);",
+                "        L.vidaBaja(scene, pl, M, dt); if (scene.lsExpedicion && g.get(\"ConfigGame\").getChild(\"Juego\").getChild(\"MarcasCombate\").getAsNumber() === 1) L.enemigos(scene, pl, M, dt);",
                 "        if (!M.golpes.length && !M.tiro && !(M.cura > 0)) return;",
                 "        if (!M.dib) { M.dib = scene.createObject(\"UI_Inv_Dibujo\"); M.dib.setLayer(\"Interfaz\"); M.dib.setZOrder(9001); }",
                 "        const D = M.dib, I = g.get(\"Input\"), lay = scene.getLayer(\"\"), z = lay.getCameraZoom(), W = game.getGameResolutionWidth() / 2, H = game.getGameResolutionHeight() / 2;",
@@ -160511,7 +161022,7 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Efectos y voces de enemigos (Sis_Enemigos, fases 102, 109 y 179): cuando toca cada uno. Voz = Enemigos.<X>.Config.Voz, una de Config.Voces.<Voz> {Pasos, Paso px entre pasos, Alerta (te ha notado), Prepara (el golpe, lo toca lsIA.golpe), Muerte: nombres de Sonidos o \"\"; Tono multiplica el de esos sonidos}, y Config.Voces.Calla = s sin repetir la alerta.",
+                "// Efectos y voces de enemigos (Sis_Enemigos, fases 102, 109 y 179): cuando toca cada uno. Voz = Enemigos.<X>.Config.Voz, una de Config.Voces.<Voz> {Pasos, Paso px entre pasos, Duda (sospecha: va a mirar o esta a punto de verte), Alerta (te ha visto), Prepara (el golpe, lo toca lsIA.golpe; o apuntar, lo tocan los enemigos equipados), Muerte: nombres de Sonidos o \"\"; Tono multiplica el de esos sonidos}, y Config.Voces.Calla = s sin repetir cada una.",
                 "// Efectos: Que se ve y suena = lsFx con Config.VFX.Enemigo, Enemigos.<X>.VFX y Jefes.<Id>.VFX {Pasos, Impacto, Muerte}. Va antes de aplicar el dano del fotograma.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), F = game.lsFx, quieto = runtimeScene.getVariables().get(\"EstadosGame\").getChild(\"Pausa\").getAsNumber() === 1; if (!F) return;",
@@ -160525,9 +161036,9 @@
                 "      if (muriendo) { if (!e.lsMuerto) { e.lsMuerto = true; F.crear(runtimeScene, f.Muerte, x, y); di(Z.Muerte, Z, e); } return; }",
                 "      if (v.get(\"Dano\").getChild(\"Pendiente\").getAsNumber() > 0) F.crear(runtimeScene, f.Impacto, x, y);",
                 "      const anda = !quieto && pf && !pf.destinationReached() && pf.getSpeed() > 5; if (anda && f.Pasos) F.rastro(runtimeScene, e, f.Pasos, pf.getSpeed() / 100);",
-                "      const vz = e.lsVoz || (e.lsVoz = { d: Math.random() * (Z.Paso || 0), alerta: false, t: 0 }), est = v.get(\"IA\").getChild(\"Estado\").getAsString(), ve = est === \"alerta\" || est === \"persigue\"; vz.t -= quieto ? 0 : dt;",
+                "      const vz = e.lsVoz || (e.lsVoz = { d: Math.random() * (Z.Paso || 0), est: \"\", t: { Duda: 0, Alerta: 0 } }), est = v.get(\"IA\").getChild(\"Estado\").getAsString(), ve = est === \"persigue\" ? \"Alerta\" : est === \"alerta\" || est === \"investiga\" ? \"Duda\" : \"\"; if (!quieto) { vz.t.Duda -= dt; vz.t.Alerta -= dt; }",
                 "      if (anda && Z.Pasos && (vz.d += pf.getSpeed() * dt) >= Z.Paso) { vz.d = 0; di(Z.Pasos, Z, e); }",
-                "      if (ve !== vz.alerta) { vz.alerta = ve; if (ve && vz.t <= 0) { vz.t = Vo.Calla; di(Z.Alerta, Z, e); } } // no lo repite cada vez que te pierde y te vuelve a ver",
+                "      if (ve !== vz.est) { vz.est = ve; if (ve && vz.t[ve] <= 0) { vz.t[ve] = Vo.Calla; di(Z[ve], Z, e); } } // no lo repite cada vez que te pierde y te vuelve a ver",
                 "    });",
                 "  });",
                 "})(runtimeScene);"
@@ -162079,6 +162590,9 @@
                 "//   Deteccion: Vision px + Angulo (cono) | Cerca px (360 grados) | Oido px (a los que oye un ruido de nivel 100) | Perder px (mas lejos deja de verte) | Olvido s (busca antes de volver) | Correa px desde su puesto",
                 "//              Pasada la Correa solo abandona si ya no te ve Y estas a mas de Vision: mientras te tenga cerca, sigue. Config.IA.Reengancha px: quien ya esta despierto (todo menos guardia) te nota a esa distancia tambien por la espalda, y se da la vuelta.",
                 "//              Reaccion s (duda antes de perseguir) | Busqueda px (radio que rastrea al perderte; 0 = mira desde el sitio) | Avisa px (al verte llama a los cercanos; 0 = no).",
+                "//              La llamada (y la primera Alarma) sale Config.IA.AvisoTarda s despues de verte: matarlo, aturdirlo o que te pierda la corta (P4.1). Mientras, c.tAviso > 0.",
+                "//   Por que lo sabe: c.motivo = vista | ruido | aviso (se lo ha dicho otro) | golpe. Lo pinta lsMarcas encima de el.",
+                "//   Varios buscando lo mismo se reparten (P4.2): c.rincones = lo que ya ha mirado o va a mirar cada uno; nadie mira a menos de Config.IA.Rincon px de lo de otro, y cuantos mas son, mas zona cubren.",
                 "//   Patrulla: Radio px, Espera s, Velocidad factor. Variable de instancia Colocacion.Ruta = nombre de unos PuntoPatrulla (Ruta, Orden): patrulla por puntos, en bucle. En grupo (e.lsPatrulla, lsPatrullas) el siguiente punto lo decide el grupo.",
                 "//   Tactica (solo Movimiento rango): Agresividad 0-1 (0 = se cubre siempre que puede, 1 = nunca) | BuscaCobertura s (minimo entre dos busquedas de cobertura) | Exposicion s (tiempo a tiro antes de cambiar de sitio; 0 = no le importa) | Recuperacion s (minimo que pasa a cubierto).",
                 "//   Zigzag (opcional) {Paso px, Ancho px, Velocidad x}: al correr hacia ti va dando bandazos de Ancho px a cada lado cada Paso px (Velocidad compensa el rodeo). De cerca, o si no te ve, va recto.",
@@ -162097,7 +162611,7 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav;",
                 "  if (!N) return;",
-                "  if (!game.lsIA || game.lsIA.version !== 15) {",
+                "  if (!game.lsIA || game.lsIA.version !== 17) {",
                 "    const RAD = Math.PI / 180;",
                 "    const K = {}; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
                 "    const difAng = function (a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); };",
@@ -162106,7 +162620,7 @@
                 "    const aqui = function (scene, c, q) { return game.lsBucle ? game.lsBucle.cerca(scene, q.x, q.y, c.e.getX(), c.e.getY()) : [q.x, q.y]; };",
                 "    const casa = function (c) { c.vCasaX.setNumber(c.e.getX()); c.vCasaY.setNumber(c.e.getY()); };",
                 "    const L = game.lsIA = {",
-                "      version: 15,",
+                "      version: 17,",
                 "      medidas: { ms: 0, max: 0, frames: 0, activos: 0, t: 0 },",
                 "",
                 "      // Definiciones convertidas una vez por escena (DatosGame no cambia en juego)",
@@ -162122,10 +162636,10 @@
                 "        return scene.lsIADefs = { IA: D.getChild(\"Config\").getChild(\"IA\").toJSObject(), Enemigos: en, nombres: Object.keys(en), Jefes: D.getChild(\"Jefes\").toJSObject() || {}, rutas: rutas };",
                 "      },",
                 "",
-                "      // Ruido en (x, y): lo oye quien este a Oido * nivel / 100, o a menos de `alcance` px si se da. Van a (haciaX, haciaY) o al propio ruido.",
-                "      ruido: function (scene, x, y, nivel, alcance, haciaX, haciaY) {",
+                "      // Ruido en (x, y): lo oye quien este a Oido * nivel / 100, o a menos de `alcance` px si se da. Van a (haciaX, haciaY) o al propio ruido. aviso = no es un ruido tuyo: es otro enemigo que llama.",
+                "      ruido: function (scene, x, y, nivel, alcance, haciaX, haciaY, aviso) {",
                 "        const l = scene.lsRuidos || (scene.lsRuidos = []);",
-                "        l.push({ id: L.nRuido = (L.nRuido || 0) + 1, x: x, y: y, k: nivel / 100, alcance: alcance || 0, hx: haciaX === undefined ? x : haciaX, hy: haciaY === undefined ? y : haciaY, t: L.defs(scene).IA.TickLejos + 0.1 });",
+                "        l.push({ id: L.nRuido = (L.nRuido || 0) + 1, x: x, y: y, k: nivel / 100, alcance: alcance || 0, aviso: !!aviso, hx: haciaX === undefined ? x : haciaX, hy: haciaY === undefined ? y : haciaY, t: L.defs(scene).IA.TickLejos + 0.1 });",
                 "      },",
                 "",
                 "      // Memoria de un enemigo (vive en la instancia; lsEnemigos.preparar la borra porque el motor recicla objetos). Referencias a sus variables: no se buscan por nombre cada vez.",
@@ -162136,7 +162650,7 @@
                 "        // El mapa sin fin lo lleva al otro lado (lsBucle): sus posiciones guardadas van con el; la ruta, que era la de antes, se pide otra vez",
                 "        e.lsMover = function (dx, dy) {",
                 "          const c = e.lsIA; if (!c) return;",
-                "          c.vUltX.add(dx); c.vUltY.add(dy); c.vCasaX.add(dx); c.vCasaY.add(dy); c.pat = c.paso = null; if (c.salto) L.saltar(c, null); if (c.tac) { c.tac.fase = \"\"; c.tac.p = c.tac.asomo = null; }",
+                "          c.vUltX.add(dx); c.vUltY.add(dy); c.vCasaX.add(dx); c.vCasaY.add(dy); c.pat = c.paso = null; c.rincones.forEach(function (q) { q[0] += dx; q[1] += dy; }); if (c.salto) L.saltar(c, null); if (c.tac) { c.tac.fase = \"\"; c.tac.p = c.tac.asomo = null; }",
                 "          N.mover(scene, c.nav, dx, dy);",
                 "        };",
                 "        return e.lsIA = {",
@@ -162146,7 +162660,7 @@
                 "          vRango: At.getChild(\"Rango\"), vInicializado: Es.getChild(\"Inicializado\"), vMuriendo: Es.getChild(\"Muriendo\"), vSpawn: Es.getChild(\"SpawnAnimacion\"), vAtaque: At.getChild(\"Fase\"), vCombate: Es.getChild(\"Encombate\"),",
                 "          vigila: ia.getChild(\"MiradaBase\").getAsNumber(), // hacia donde mira en su puesto",
                 "          t: (id % 6) / 6 * K.cfg.Tick, dt: 0, tE: 0, antes: \"\", oyo: 0, ve: false, // reparto: no piensan todos en el mismo fotograma",
-                "          espera: Math.random() * 2, pat: null, iR: -1, enPunto: -1, llego: false, tL: 0, tAlarma: 0, // patrulla, busqueda y alarma",
+                "          espera: Math.random() * 2, pat: null, iR: -1, enPunto: -1, llego: false, centro: false, rincones: [], tL: 0, tAlarma: 0, tAviso: 0, motivo: \"\", // patrulla, busqueda, alarma, llamada pendiente y por que esta despierto",
                 "          paso: null, lado: id % 2 ? 1 : -1, salto: null, tSalto: 0, flanco: null, turno: 0, vMax: S.getChild(\"VidaMaxima\") // zigzag o huida, esquivar y reparto del grupo",
                 "        };",
                 "      },",
@@ -162163,10 +162677,11 @@
                 "        const enRango = alerta ? c.dist <= d.Perder : c.dist <= cerca || (c.dist <= d.Vision && difAng(c.ang, c.vMirada.getAsNumber()) <= d.Angulo / 2);",
                 "        c.ve = K.vivo && enRango && game.lsEnemigos.despejado(scene, c.ex, c.ey, K.px, K.py, K.cfg.PasoVista);",
                 "        if (c.ve || herido) {",
+                "          if (est !== \"persigue\") c.motivo = herido ? \"golpe\" : \"vista\";",
                 "          c.vUltX.setNumber(K.px); c.vUltY.setNumber(K.py); c.vSinVer.setNumber(0); c.llego = false;",
                 "          if (herido || est === \"persigue\" || est === \"busca\" || (est === \"alerta\" ? c.tE >= d.Reaccion : !(d.Reaccion > 0))) {",
                 "            const avisa = Math.max(d.Avisa, c.e.lsPatrulla ? K.cfg.AvisaGrupo : 0);",
-                "            if (est !== \"persigue\" && est !== \"busca\" && avisa > 0) L.ruido(scene, c.ex, c.ey, 0, avisa, K.px, K.py);",
+                "            if (est !== \"persigue\" && est !== \"busca\") { if (avisa > 0) c.tAviso = Math.max(K.cfg.AvisoTarda, 0.001); c.tAlarma = Math.max(c.tAlarma, K.cfg.AvisoTarda); }",
                 "            est = \"persigue\";",
                 "          } else est = \"alerta\";",
                 "        } else if (est !== \"persigue\" && L.oir(scene, c, d)) {",
@@ -162181,11 +162696,11 @@
                 "      },",
                 "      // Oye al jugador (Player.Ruido, ruido.js) o un ruido suelto (lsRuidos): apunta a donde ir",
                 "      oir: function (scene, c, d) {",
-                "        if (K.vivo && c.dist <= d.Oido * K.ruido) { c.vUltX.setNumber(K.px); c.vUltY.setNumber(K.py); return true; }",
+                "        if (K.vivo && c.dist <= d.Oido * K.ruido) { c.vUltX.setNumber(K.px); c.vUltY.setNumber(K.py); c.motivo = \"ruido\"; return true; }",
                 "        const l = scene.lsRuidos; if (!l) return false;",
                 "        for (let i = l.length - 1; i >= 0; i--) {",
                 "          const r = l[i]; if (r.id <= c.oyo) break;",
-                "          if (Math.hypot(r.x - c.ex, r.y - c.ey) <= (r.alcance || d.Oido * r.k)) { c.oyo = l[l.length - 1].id; c.vUltX.setNumber(r.hx); c.vUltY.setNumber(r.hy); return true; }",
+                "          if (Math.hypot(r.x - c.ex, r.y - c.ey) <= (r.alcance || d.Oido * r.k)) { c.oyo = l[l.length - 1].id; c.vUltX.setNumber(r.hx); c.vUltY.setNumber(r.hy); c.motivo = r.aviso ? \"aviso\" : \"ruido\"; return true; }",
                 "        }",
                 "        if (l.length) c.oyo = l[l.length - 1].id;",
                 "        return false;",
@@ -162204,12 +162719,28 @@
                 "        return fin;",
                 "      },",
                 "      parar: function (scene, c) { N.parar(scene, c.nav); },",
-                "      // Pasea por puntos al azar alrededor de (cx, cy): solo puntos donde cabe y con linea libre desde donde esta (ruta corta y barata)",
-                "      pasear: function (scene, c, cx, cy, radio, espera, factor) {",
+                "      // Pasea por puntos al azar alrededor de (cx, cy): solo puntos donde cabe y con linea libre desde donde esta (ruta corta y barata). otros (opcional): puntos a los que no se acerca",
+                "      pasear: function (scene, c, cx, cy, radio, espera, factor, otros) {",
                 "        if (c.pat) { if (L.ir(scene, c, c.pat[0], c.pat[1], factor)) { c.pat = null; c.espera = espera * (0.5 + Math.random()); } return; }",
                 "        c.espera -= c.dt; if (c.espera > 0 || c.fijo || !c.nav.pf) return;",
-                "        const a = Math.random() * 2 * Math.PI, r = radio * (0.3 + Math.random() * 0.7), d = N.celda(scene, c.nav, cx + Math.cos(a) * r, cy + Math.sin(a) * r);",
-                "        if (d && game.lsEnemigos.despejado(scene, c.e.getX(), c.e.getY(), d[0], d[1], 8)) { c.pat = [d[0], d[1]]; N.olvidar(c.nav); L.ir(scene, c, c.pat[0], c.pat[1], factor); } else c.espera = 0.3;",
+                "        for (let n = otros && otros.length ? 6 : 1; n > 0; n--) {",
+                "          const a = Math.random() * 2 * Math.PI, r = radio * (0.3 + Math.random() * 0.7), d = N.celda(scene, c.nav, cx + Math.cos(a) * r, cy + Math.sin(a) * r);",
+                "          if (!d || (otros && otros.some(function (q) { return Math.hypot(q[0] - d[0], q[1] - d[1]) < K.cfg.Rincon; })) || !game.lsEnemigos.despejado(scene, c.e.getX(), c.e.getY(), d[0], d[1], 8)) continue;",
+                "          c.pat = [d[0], d[1]]; if (otros) c.rincones.push([d[0], d[1]]); N.olvidar(c.nav); L.ir(scene, c, c.pat[0], c.pat[1], factor); return;",
+                "        }",
+                "        c.espera = 0.3;",
+                "      },",
+                "      // Los demas de su bando que buscan por (x, y): sus rincones, cuantos son y si alguno llega antes que el a ese sitio",
+                "      batida: function (c, x, y) {",
+                "        const r = { otros: [], n: 1, antes: false }, mio = lejos(c, x, y), cerca = 2 * c.def.IA.Deteccion.Busqueda;",
+                "        N.todos.forEach(function (v) {",
+                "          const o = v.e.lsIA; if (!o || o === c || o.fijo || o.e.lsBando !== c.e.lsBando || !/^(busca|investiga|vuelve)$/.test(o.vEstado.getAsString())) return;",
+                "          const ox = o.vUltX.getAsNumber(), oy = o.vUltY.getAsNumber(); if (Math.hypot(ox - x, oy - y) > cerca) return;",
+                "          o.rincones.forEach(function (q) { r.otros.push(q); }); if (o.vEstado.getAsString() === \"vuelve\") return; // ya se va: solo cuenta lo que miro",
+                "          r.n++; if (!o.llego) r.otros.push([ox, oy]);",
+                "          const d = lejos(o, x, y); if (o.llego ? o.centro : d < mio || (d === mio && o.id < c.id)) r.antes = true; // centro = fue el a ese sitio",
+                "        });",
+                "        return r;",
                 "      },",
                 "",
                 "      // ---------- Estados: cada uno decide a donde ir; si cambia c.estado, el nuevo actua en el mismo tick ----------",
@@ -162238,9 +162769,14 @@
                 "        },",
                 "        busca: function (scene, c) { // al ultimo sitio donde te noto; alli rastrea Olvido s",
                 "          const d = c.def.IA.Deteccion, x = c.vUltX.getAsNumber(), y = c.vUltY.getAsNumber();",
-                "          if (!c.llego) { if (!L.ir(scene, c, x, y, 1) && c.tE < K.cfg.ViajeMax) return; c.llego = true; c.tL = 0; c.pat = null; c.espera = 0.4; N.olvidar(c.nav); }",
+                "          const B = d.Busqueda > 0 && !c.fijo && (!c.llego || !c.pat) ? L.batida(c, x, y) : null, radio = B ? d.Busqueda * Math.sqrt(B.n) : 0; // la misma zona para cada uno",
+                "          if (!c.llego) {",
+                "            const sobra = B && B.antes && lejos(c, x, y) < radio; // otro mira ya ese sitio: el, a otro rincon",
+                "            if (!sobra && !L.ir(scene, c, x, y, 1) && c.tE < K.cfg.ViajeMax) return;",
+                "            c.llego = true; c.tL = 0; c.pat = null; c.espera = sobra ? 0 : 0.4; c.centro = !sobra; c.rincones = sobra ? [] : [[x, y]]; N.olvidar(c.nav);",
+                "          }",
                 "          c.tL += c.dt;",
-                "          if (c.tL > d.Olvido) c.estado = \"vuelve\"; else if (d.Busqueda > 0) L.pasear(scene, c, x, y, d.Busqueda, 0.5, 1);",
+                "          if (c.tL > d.Olvido) c.estado = \"vuelve\"; else if (d.Busqueda > 0) L.pasear(scene, c, x, y, radio, 0.5, 1, B ? B.otros : []);",
                 "        },",
                 "        investiga: function (scene, c) { L.ESTADOS.busca(scene, c); },",
                 "        vuelve: function (scene, c) {",
@@ -162432,7 +162968,11 @@
                 "          if (c.estado === c.antes) break;",
                 "        }",
                 "        const Al = c.def.IA.Alarma; c.tAlarma -= c.dt;",
-                "        if (Al && c.ve && c.estado === \"persigue\" && c.tAlarma <= 0) { c.tAlarma = Al.Cada; L.ruido(scene, c.ex, c.ey, 0, Al.Alcance, K.px, K.py); if (game.lsFx) game.lsFx.crear(scene, Al.VFX, c.ex, c.ey); }",
+                "        if (Al && c.ve && c.estado === \"persigue\" && c.tAlarma <= 0) { c.tAlarma = Al.Cada; L.ruido(scene, c.ex, c.ey, 0, Al.Alcance, K.px, K.py, true); if (game.lsFx) game.lsFx.crear(scene, Al.VFX, c.ex, c.ey); }",
+                "        if (c.tAviso > 0) { // llamando a los suyos: si te pierde del todo, no llega a decirlo",
+                "          if (c.estado !== \"persigue\" && c.estado !== \"busca\") c.tAviso = 0;",
+                "          else if ((c.tAviso -= c.dt) <= 0) L.ruido(scene, c.ex, c.ey, 0, Math.max(c.def.IA.Deteccion.Avisa, c.e.lsPatrulla ? K.cfg.AvisaGrupo : 0), c.vUltX.getAsNumber(), c.vUltY.getAsNumber(), true);",
+                "        }",
                 "        const atacando = c.vAtaque.getAsNumber() !== 0, pf = c.nav.pf, v = pf && !c.fijo && !pf.destinationReached() ? pf.getSpeed() : 0;",
                 "        let m;",
                 "        if (atacando) m = c.vMirada.getAsNumber(); // la lleva L.golpe",
@@ -162450,7 +162990,7 @@
                 "        if (c.tac) { c.tac.fase = \"\"; c.tac.p = c.tac.asomo = null; }",
                 "        if (!(c.antes === \"persigue\" && c.estado === \"busca\" && c.def.IA.Huida)) c.paso = null; // quien huye no se para al perderte de vista",
                 "        if (c.salto) L.saltar(c, null);",
-                "        c.antes = c.estado; c.tE = 0; c.nav.quieto = 0; c.nav.repath = 0; c.pat = null; c.iR = c.enPunto = -1; c.llego = false;",
+                "        c.antes = c.estado; c.tE = 0; c.nav.quieto = 0; c.nav.repath = 0; c.pat = null; c.iR = c.enPunto = -1; c.llego = false; if (c.estado !== \"vuelve\") c.rincones = [];",
                 "        if (c.nav.fallos) N.olvidar(c.nav); // si no, conserva la ruta: si el destino nuevo es casi el mismo no se recalcula",
                 "      },",
                 "",
@@ -162521,7 +163061,7 @@
                 "      // Aturdido (lsEnemigos.aturdir): quieto, sin atacar ni pensar, con unas chispas girando sobre la cabeza. true = este fotograma no hace nada",
                 "      aturdido: function (scene, c, e, dt) {",
                 "        const A = e.lsAturde; if (A.t <= 0) { if ((A.inmune -= dt) <= 0) e.lsAturde = null; return false; }",
-                "        A.t -= dt; N.parar(scene, c.nav); c.vAtaca.setNumber(0); c.dt = 0;",
+                "        A.t -= dt; N.parar(scene, c.nav); c.vAtaca.setNumber(0); c.dt = 0; c.tAviso = 0; c.tAlarma = Math.max(c.tAlarma, K.cfg.AvisoTarda); // y se le corta la llamada",
                 "        const At = e.getVariables().get(\"Ataque\"); if (At.getChild(\"Fase\").getAsNumber() > 0) { At.getChild(\"Fase\").setNumber(0); At.getChild(\"HitboxCreada\").setNumber(0); const pf = e.getBehavior(\"Pathfinding\"); if (pf) pf.setMaxSpeed(e.getVariables().get(\"Stats\").getChild(\"VelocidadActual\").getAsNumber()); }",
                 "        const d = scene.lsDibAturde || (scene.lsDibAturde = scene.createObject(\"UI_Inv_Dibujo\")), f = game.lsDatos.leer(\"Config.Aturdir\"); d.setLayer(\"Avisos\"); d.setZOrder(55); d.setOutlineSize(0); d.setFillColor(f.Color); d.setFillOpacity(255);",
                 "        for (let i = 0; i < 3; i++) { const a = K.t * 6 + i * 2.1; d.drawCircle(e.getCenterXInScene() + Math.cos(a) * f.Radio, e.getDrawableY() - 4 + Math.sin(a) * f.Radio * 0.35, 1.8); }",
@@ -162629,7 +163169,7 @@
               "inlineCode": [
                 "// Enemigos equipados (Sis_Enemigos, fases 103 y 108, ADR-040/041): los que tienen algo en DatosGame.Enemigos.<X>.Equipo llevan los mismos objetos que el jugador, con los mismos numeros.",
                 "//   Equipo {<Hueco de Jugador.Equipo>: ItemId}: Arma1 y Arma2; piezas y complementos dan integridad, proteccion y velocidad (lsRobot). La variable de instancia Arma (ItemId) cambia el Arma1 de uno concreto.",
-                "//   Combate.Arma {Rafaga (disparos seguidos), Cadencia (x la del arma), Recarga (x la del arma), Dispersion (grados de error), VelocidadBala (x), Giro (suavidad al apuntar), Azar [{ItemId, Peso}] (su arma, al azar), Proyectil (Id de Proyectiles que dispara con un arma de balas normales)}. Combate.Dano MULTIPLICA el dano del arma.",
+                "//   Combate.Arma {Rafaga (disparos seguidos), Cadencia (x la del arma), Recarga (x la del arma), Dispersion (grados de error), VelocidadBala (x), Giro (suavidad al apuntar), Aviso (s que apunta con la linea a la vista antes de cada rafaga; cuenta dentro de la pausa, asi que solo retrasa el primer tiro; 0 = no avisa), Azar [{ItemId, Peso}] (su arma, al azar), Proyectil (Id de Proyectiles que dispara con un arma de balas normales)}. Combate.Dano MULTIPLICA el dano del arma.",
                 "//   Combate.Granada (opcional) {ItemId (arrojadizo), Explosion (Id de Explosiones; \"\" = la del objeto), Cantidad, Cada s, Oculto s (lo que aguantas a cubierto antes de que la tire), Min px (mas cerca no)}: si te ha visto y estas donde sus balas no llegan (caja, muro, esquina),",
                 "//     busca un punto libre junto a tu ultima posicion conocida y la lanza. Entre todos, una cada Config.IA.GranadaGrupo s.",
                 "//   Combate.Cadencia = pausa entre rafagas. No gasta municion: el cargador solo marca cuando recarga. Con Arma2, al vaciar una saca la otra y la guardada se recarga sola.",
@@ -162650,9 +163190,9 @@
                 "    if (!D.Enemigos[n].Equipo) return;",
                 "    scene.getObjects(n).forEach(function (e) {",
                 "      if (e.lsArmado || !e.lsEquipo || e.getVariables().get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return;",
-                "      const def = D.Enemigos[n], mods = R.modulosDe(e.lsEquipo).arma, a = Object.assign({ Rafaga: 1, Cadencia: 1, Recarga: 1, Dispersion: 0, VelocidadBala: 1, Giro: 10 }, def.Combate.Arma);",
+                "      const def = D.Enemigos[n], mods = R.modulosDe(e.lsEquipo).arma, a = Object.assign({ Rafaga: 1, Cadencia: 1, Recarga: 1, Dispersion: 0, VelocidadBala: 1, Giro: 10, Aviso: 0 }, def.Combate.Arma);",
                 "      const armas = [\"Arma1\", \"Arma2\"].filter(function (h) { return e.lsEquipo[h]; }).map(function (h) { return { inst: e.lsEquipo[h], id: L.armaId(e.lsEquipo[h]), st: L.statsArma(e.lsEquipo[h], mods, a.Proyectil), rec: 0 }; });",
-                "      G.lista.push(e.lsArmado = { e: e, n: n, def: def, a: a, armas: armas, i: 0, arma: armas.length ? W.crear(scene, e) : null, gr: def.Combate.Granada ? { n: def.Combate.Granada.Cantidad, cd: 0, oculto: 0 } : null, cd: 0, raf: a.Rafaga, recarga: false });",
+                "      G.lista.push(e.lsArmado = { e: e, n: n, def: def, a: a, armas: armas, i: 0, arma: armas.length ? W.crear(scene, e) : null, gr: def.Combate.Granada ? { n: def.Combate.Granada.Cantidad, cd: 0, oculto: 0 } : null, cd: 0, raf: a.Rafaga, recarga: false, apunta: 0, frio: 9 });",
                 "    });",
                 "  });",
                 "  G.dib.clear();",
@@ -162682,11 +163222,20 @@
                 "      const ve = vivo && !E0.aturdido(e) && ia.getChild(\"SinVer\").getAsNumber() === 0 && (estado === \"persigue\" || estado === \"alerta\"), ang = ve ? Math.atan2(py - y, px - x) / RAD : ia.getChild(\"Mirada\").getAsNumber();",
                 "      const falta = W.sostener(scene, M.arma, { id: w.id, x: x, y: y, angulo: ang, izquierda: Math.cos(ang * RAD) < 0, quieto: !pf || pf.getSpeed() <= 1, giro: M.a.Giro, fase: e.id, recarga: w.rec > 0 ? 1 - w.rec / (w.st.TiempoRecarga * M.a.Recarga) : -1 });",
                 "      M.cd = Math.max(0, M.cd - dt);",
-                "      if (w.rec <= 0 && M.cd <= 0 && vivo && M.def.Combate.Tipo === \"arma\" && ia.getChild(\"Ataca\").getAsNumber() === 1 && Es.getChild(\"Inicializado\").getAsNumber() === 1 && Es.getChild(\"SpawnAnimacion\").getAsNumber() === 0 && falta <= D.IA.ErrorDisparo) {",
+                "      // Avisa: apunta antes de cada rafaga (Aviso s). Si deja de tenerte a tiro, empieza de nuevo",
+                "      const listo = w.rec <= 0 && vivo && M.def.Combate.Tipo === \"arma\" && ia.getChild(\"Ataca\").getAsNumber() === 1 && Es.getChild(\"SpawnAnimacion\").getAsNumber() === 0; M.frio += dt;",
+                "      if (!listo) M.apunta = 0;",
+                "      else if (M.a.Aviso > 0 && M.raf === M.a.Rafaga && M.cd <= M.a.Aviso) {",
+                "        if (!M.apunta && M.frio > 2) suena((game.lsDatos.leer(\"Config.Voces\")[M.def.Config.Voz] || {}).Prepara, x, y); // solo al empezar a dispararte, no en cada rafaga",
+                "        M.apunta += dt; M.frio = 0;",
+                "        const q = M.arma.getAngle() * RAD, u = Math.cos(q), t = Math.sin(q), a = D.IA.Apunta, d = Math.hypot(px - x, py - y), k = Math.min(1, M.apunta / M.a.Aviso), fin = Math.min(1, game.lsNav.recta(scene, x, y, x + u * d, y + t * d, 4)) * d;",
+                "        if (fin > 16) { G.dib.setOutlineColor(a.Color); G.dib.setOutlineOpacity(a.Opacidad * (0.3 + 0.7 * k)); G.dib.drawLineV2(x + u * 16, y + t * 16, x + u * fin, y + t * fin, a.Grosor * (0.4 + 0.6 * k)); }",
+                "      }",
+                "      if (w.rec <= 0 && M.cd <= 0 && (M.apunta >= M.a.Aviso || M.raf < M.a.Rafaga) && vivo && M.def.Combate.Tipo === \"arma\" && ia.getChild(\"Ataca\").getAsNumber() === 1 && Es.getChild(\"Inicializado\").getAsNumber() === 1 && Es.getChild(\"SpawnAnimacion\").getAsNumber() === 0 && falta <= D.IA.ErrorDisparo) {",
                 "        W.disparar(scene, M.arma, w.st, { id: w.id, dano: w.st.Dano * v.get(\"Ataque\").getChild(\"Dano\").getAsNumber(), penetracion: 0, error: M.a.Dispersion, velocidad: M.a.VelocidadBala, enemigo: M.n, bando: e.lsBando, desde: [x, y] });",
                 "        const cad = w.st.Cadencia * M.a.Cadencia;",
                 "        w.inst.Estado.Cargador--; M.raf--; M.cd = cad;",
-                "        if (M.raf <= 0) { M.raf = M.a.Rafaga; M.cd = Math.max(cad, v.get(\"Ataque\").getChild(\"Cadencia\").getAsNumber()); }",
+                "        M.frio = 0; if (M.raf <= 0) { M.raf = M.a.Rafaga; M.apunta = 0; M.cd = Math.max(cad, v.get(\"Ataque\").getChild(\"Cadencia\").getAsNumber()); }",
                 "        if (w.inst.Estado.Cargador <= 0) {",
                 "          w.rec = w.st.TiempoRecarga * M.a.Recarga; M.raf = M.a.Rafaga;",
                 "          const otra = M.armas.findIndex(function (q) { return q.rec <= 0 && q.st.DistanciaMax >= Math.hypot(px - x, py - y); });",

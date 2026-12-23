@@ -43,7 +43,7 @@ Todo provisional y hecho por código (`Herramientas/sonidos.py`). **Sin oír en 
 | Que un sonido no salga calcado | `python3 Herramientas/sonidos.py Lost_Signal_Extraction.json --variantes 2 <Nombre>`, o tus archivos en `Sonidos.<Nombre>.Variantes` |
 | Que algo se oiga siempre, o ceda | `Sonidos.<Nombre>.Prioridad` (2 aviso, 1 normal, 0 detalle). Tope: `Config.Sonido.Juntos` {Ventana s, Maximo} |
 | Que se oiga desde menos lejos | `Sonidos.<Nombre>.Alcance` px (sin él, `ConfigGame.Audio.Alcance`) |
-| Cómo suena un enemigo | `Enemigos.<X>.Config.Voz` = una de `Config.Voces` {Pasos, Paso px, Alerta, Prepara, Muerte, Tono}. `Tono` cambia la misma voz: Acechador es Skorn más agudo, Vástago mucho más grave |
+| Cómo suena un enemigo | `Enemigos.<X>.Config.Voz` = una de `Config.Voces` {Pasos, Paso px, Duda, Alerta, Prepara, Muerte, Tono}. `Tono` cambia la misma voz: Acechador es Skorn más agudo, Vástago mucho más grave |
 | Tus pasos | `Config.Jugador.Pasos.<Sigilo / Andar / Correr>` {Cada px, Volumen}; el equipo que calla los pasos también los baja |
 | Ambiente de un nivel | `Config.Sonido.Escenas.<Escena>.Ambiente`; receta en `BUCLES` de `sonidos.py` |
 | Tensión | `Config.Sonido.Tension` {Combate, Extraccion, Entra, Sale}; "" = sin ella |

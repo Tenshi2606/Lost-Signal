@@ -38,6 +38,26 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 183: búsqueda en grupo
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Dejar que te persigan tres o más y esconderte detrás de un muro. | Uno va al último sitio donde te vieron; los demás se abren antes de llegar y cada uno mira un rincón distinto. |
+| 2 | Lo mismo con uno solo. | Como siempre: va al sitio y mira alrededor. |
+| 3 | Quedarte escondido cerca de donde te perdieron tres o más. | Cubren más zona que uno solo, así que pueden encontrarte. ¿Da tiempo a irse o es demasiado? |
+
+## Fase 182: saber por qué te han visto
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Correr cerca de un enemigo que no te ve y mirarlo. | Ondas amarillas encima y un sonido corto de duda; va a mirar. |
+| 2 | Ponerte delante de otro. | Ojo amarillo un instante y ojo rojo con su voz de alerta. El rojo se va en algo más de un segundo. |
+| 3 | Esconderte después. | Ojo amarillo con un aro que se vacía: lo que le queda por buscarte. |
+| 4 | Dejar que te vea un Acechador, un Explorador o uno de una patrulla. | Antena roja que se llena en 1,5 s; entonces acuden los demás, con antena amarilla. |
+| 5 | Repetirlo y matarlo o aturdirlo antes de que se llene. | No acude nadie por su aviso (sí por el ruido de tus tiros, si es alto). |
+| 6 | Dejar que te apunte un robot. | Línea roja y zumbido antes del primer tiro; la línea vuelve antes de cada ráfaga. ¿Da tiempo a apartarse? |
+| 7 | Opciones, «Marcas de combate» apagadas. | Los iconos no salen; la línea de los robots, sí. |
+
 ## Fase 181: terminales y señales
 
 | # | Qué hacer | Qué debe pasar |
