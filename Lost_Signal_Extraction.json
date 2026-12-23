@@ -5259,6 +5259,56 @@
         "preloadAsSound": false,
         "preloadInCache": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/jefe_embestida.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "jefe_embestida.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/jefe_area.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "jefe_area.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/jefe_golpe.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "jefe_golpe.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/jefe_choque.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "jefe_choque.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/jefe_cambio.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "jefe_cambio.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
       }
     ]
   },
@@ -50692,6 +50742,138 @@
                 }
               ],
               "persistentUuid": "69a6a692-a507-45b2-875a-14201ce97871"
+            },
+            {
+              "name": "Jefes",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Pausa",
+                  "type": "number",
+                  "value": 1.8,
+                  "persistentUuid": "8747c423-3e85-4bdc-b7c4-31ad8bff4faf"
+                },
+                {
+                  "name": "Cambio",
+                  "type": "number",
+                  "value": 1.4,
+                  "persistentUuid": "913a94c5-d12e-472d-b9f6-072088d0413d"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "Jefe_Cambio",
+                  "persistentUuid": "bb115107-80be-44a1-9f8d-dd9fb922063f"
+                },
+                {
+                  "name": "Llama",
+                  "type": "string",
+                  "value": "255;205;90",
+                  "persistentUuid": "053bd676-3ed5-49d7-8af2-31cc58047c7c"
+                },
+                {
+                  "name": "Debil",
+                  "type": "string",
+                  "value": "120;255;160",
+                  "persistentUuid": "8869f9fb-5eb0-4cbf-abde-192a4bdc32bf"
+                },
+                {
+                  "name": "Barra",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "X",
+                      "type": "number",
+                      "value": 440,
+                      "persistentUuid": "750ca00c-5492-468f-b737-448fb358cbff"
+                    },
+                    {
+                      "name": "Y",
+                      "type": "number",
+                      "value": 46,
+                      "persistentUuid": "6719cf9b-9be1-4c34-8f16-7786d60f3c5c"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 400,
+                      "persistentUuid": "e0b90b2f-32d3-41d8-a8ac-5da2f7153b16"
+                    },
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 12,
+                      "persistentUuid": "e8246624-23ef-4f86-a7f7-552ab6634bfe"
+                    },
+                    {
+                      "name": "Tam",
+                      "type": "number",
+                      "value": 16,
+                      "persistentUuid": "6beb69ab-87f9-4c5a-b3fe-379022e869f6"
+                    },
+                    {
+                      "name": "Vista",
+                      "type": "number",
+                      "value": 700,
+                      "persistentUuid": "8a571fbb-0963-46ea-9d05-65c89f1a4447"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "225;70;55",
+                      "persistentUuid": "4741c358-f747-4324-904f-611586ef052f"
+                    },
+                    {
+                      "name": "ColorDebil",
+                      "type": "string",
+                      "value": "120;255;160",
+                      "persistentUuid": "43d07919-6b89-4a6a-b0fc-033741e7c6ec"
+                    },
+                    {
+                      "name": "Fondo",
+                      "type": "string",
+                      "value": "12;13;17",
+                      "persistentUuid": "9db757ac-ceda-4000-9018-628bdd82ca4a"
+                    },
+                    {
+                      "name": "Borde",
+                      "type": "string",
+                      "value": "205;210;218",
+                      "persistentUuid": "2ef170d5-285f-48ad-af88-c72165ab360c"
+                    },
+                    {
+                      "name": "Texto",
+                      "type": "string",
+                      "value": "240;242;245",
+                      "persistentUuid": "055cab4f-58e4-44cc-85f2-6bdb3b93e95a"
+                    },
+                    {
+                      "name": "Tactil",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 440,
+                          "persistentUuid": "107af0b7-5a9d-4c37-9a83-f78cc114e63f"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 130,
+                          "persistentUuid": "9235c5ff-128b-40a2-a3fb-8f1c3f42f35e"
+                        }
+                      ],
+                      "persistentUuid": "af605092-5b76-4f3f-894b-474f1cf33a5d"
+                    }
+                  ],
+                  "persistentUuid": "40373e56-b473-4ab2-a84d-a75ac18628f0"
+                }
+              ],
+              "persistentUuid": "eb918b1e-0097-4acc-a9b4-b887e5cbab63"
             }
           ]
         },
@@ -51679,6 +51861,47 @@
                 }
               ],
               "persistentUuid": "a86b1f82-0405-4bfa-8dcc-32754b9487dc"
+            },
+            {
+              "name": "Llamada_Capataz",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "ad126b53-c149-415e-a768-6a14ad0f4171"
+                },
+                {
+                  "name": "Tipos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "aaccc593-c1b9-43d3-9b2b-aefa13a65b46"
+                        },
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Skorn",
+                          "persistentUuid": "a2856e37-1aeb-4c1a-83c7-8013956abf84"
+                        }
+                      ],
+                      "persistentUuid": "5ccbe175-e283-40fb-a793-14d1abec50ce"
+                    }
+                  ],
+                  "persistentUuid": "32ec6c82-4524-4f8d-b89c-29946af70153"
+                }
+              ],
+              "persistentUuid": "26c5ea9d-0858-4df2-915d-6d361be7fb11"
             }
           ]
         },
@@ -57511,6 +57734,74 @@
                 }
               ],
               "persistentUuid": "fd86c137-ece1-4f57-bd7f-d9e51a05d303"
+            },
+            {
+              "name": "GolpeCapataz",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Dano",
+                  "type": "number",
+                  "value": 26,
+                  "persistentUuid": "740dabff-7a4d-4bbe-af92-334912dfe856"
+                },
+                {
+                  "name": "DanoMin",
+                  "type": "number",
+                  "value": 12,
+                  "persistentUuid": "4fc6c10e-403f-4a75-8f77-8ac829af24de"
+                },
+                {
+                  "name": "Efecto",
+                  "type": "string",
+                  "value": "Dano",
+                  "persistentUuid": "ca8fa273-3f1f-436d-95fb-f5efbc1e007b"
+                },
+                {
+                  "name": "Jugador",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "0e86c205-f0b8-426b-811c-a356dac51b02"
+                },
+                {
+                  "name": "Muros",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "ce75f3f7-6c4a-4221-b131-0a5fe97fc6be"
+                },
+                {
+                  "name": "Radio",
+                  "type": "number",
+                  "value": 85,
+                  "persistentUuid": "5d32fb3b-7df0-498f-8ec7-5cf538e16212"
+                },
+                {
+                  "name": "Ruido",
+                  "type": "number",
+                  "value": 60,
+                  "persistentUuid": "97da705c-ffc8-400e-9a50-00557897471a"
+                },
+                {
+                  "name": "TipoDano",
+                  "type": "string",
+                  "value": "Normal",
+                  "persistentUuid": "14434277-560c-4ded-97d2-cdfbce86738c"
+                },
+                {
+                  "name": "VFX",
+                  "type": "string",
+                  "value": "GolpeJefe",
+                  "persistentUuid": "0c46ed97-ad8e-4393-965c-274c7a24170e"
+                },
+                {
+                  "name": "Aturde",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "e63d08fc-4aac-40b8-b306-373c4bf67fde"
+                }
+              ],
+              "persistentUuid": "a5e4fd70-64de-467b-bad3-bc91ff7231cf"
             }
           ]
         },
@@ -84417,6 +84708,186 @@
                           "persistentUuid": "b2d42363-0102-4803-99a7-51ae7d3c1c0f",
                           "type": "number",
                           "value": 1.2
+                        },
+                        {
+                          "name": "Patrones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Tipo",
+                                  "type": "string",
+                                  "value": "Area",
+                                  "persistentUuid": "98ac2bef-c5a8-4f1d-8911-037cd2c6e762"
+                                },
+                                {
+                                  "name": "Aviso",
+                                  "type": "number",
+                                  "value": 1.1,
+                                  "persistentUuid": "ae2611d1-38f1-4d44-ba63-3c5993685cd0"
+                                },
+                                {
+                                  "name": "Fija",
+                                  "type": "number",
+                                  "value": 0,
+                                  "persistentUuid": "d7da89f5-6826-4848-b465-3bc2c0b3ef40"
+                                },
+                                {
+                                  "name": "Min",
+                                  "type": "number",
+                                  "value": 0,
+                                  "persistentUuid": "337e392b-0815-4a7c-a26e-171e5a61ed54"
+                                },
+                                {
+                                  "name": "Max",
+                                  "type": "number",
+                                  "value": 75,
+                                  "persistentUuid": "2cef4b29-1e6c-4a27-9994-beefa4f71e00"
+                                },
+                                {
+                                  "name": "Cada",
+                                  "type": "number",
+                                  "value": 6,
+                                  "persistentUuid": "3d596ae8-7971-4e96-8f5d-99506ad7c025"
+                                },
+                                {
+                                  "name": "Cansado",
+                                  "type": "number",
+                                  "value": 1,
+                                  "persistentUuid": "b8a9a143-5d53-4909-9c1e-40942129c9a9"
+                                },
+                                {
+                                  "name": "Sonido",
+                                  "type": "string",
+                                  "value": "Jefe_Area",
+                                  "persistentUuid": "a085e154-0e79-4370-ae10-fda75e77a311"
+                                },
+                                {
+                                  "name": "Explosion",
+                                  "type": "string",
+                                  "value": "GolpeCapataz",
+                                  "persistentUuid": "02390ba4-5f1a-443a-9236-855789942611"
+                                }
+                              ],
+                              "persistentUuid": "91149e26-1b00-4930-9279-f03c9721758a"
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Tipo",
+                                  "type": "string",
+                                  "value": "Embestida",
+                                  "persistentUuid": "ff4d9015-0ee8-4b9b-b994-7e50faaac810"
+                                },
+                                {
+                                  "name": "Aviso",
+                                  "type": "number",
+                                  "value": 0.95,
+                                  "persistentUuid": "16550c5f-d234-4815-94f5-99750109d10a"
+                                },
+                                {
+                                  "name": "Fija",
+                                  "type": "number",
+                                  "value": 0.3,
+                                  "persistentUuid": "7e80aa91-19ed-42f9-adda-8cc7f06a4a77"
+                                },
+                                {
+                                  "name": "Min",
+                                  "type": "number",
+                                  "value": 90,
+                                  "persistentUuid": "136a8297-d10c-487c-9fe3-03af0089f1e0"
+                                },
+                                {
+                                  "name": "Max",
+                                  "type": "number",
+                                  "value": 300,
+                                  "persistentUuid": "67417db2-5791-40a7-a724-938fb2a7b4ed"
+                                },
+                                {
+                                  "name": "Cada",
+                                  "type": "number",
+                                  "value": 4,
+                                  "persistentUuid": "8f1aa064-4be0-4c90-9052-f4b156d9a963"
+                                },
+                                {
+                                  "name": "Cansado",
+                                  "type": "number",
+                                  "value": 0.7,
+                                  "persistentUuid": "b0d37656-50f5-45b0-acd4-15200697dda6"
+                                },
+                                {
+                                  "name": "Sonido",
+                                  "type": "string",
+                                  "value": "Jefe_Embestida",
+                                  "persistentUuid": "a8378c80-cd14-41a7-9028-9144c77cb0ad"
+                                },
+                                {
+                                  "name": "Largo",
+                                  "type": "number",
+                                  "value": 400,
+                                  "persistentUuid": "cbf249b3-b4d2-4a7b-9d9a-4558bfdffa96"
+                                },
+                                {
+                                  "name": "Velocidad",
+                                  "type": "number",
+                                  "value": 430,
+                                  "persistentUuid": "3135278a-bb07-4674-b9d3-bfcd853c73f3"
+                                },
+                                {
+                                  "name": "Ancho",
+                                  "type": "number",
+                                  "value": 6,
+                                  "persistentUuid": "ec0eed07-953f-46ca-9861-fd5d8e4fce22"
+                                },
+                                {
+                                  "name": "Dano",
+                                  "type": "number",
+                                  "value": 1.5,
+                                  "persistentUuid": "6e332a6f-18ec-4fc4-9ee6-e0afab299c86"
+                                },
+                                {
+                                  "name": "Choque",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Aturde",
+                                      "type": "number",
+                                      "value": 2.4,
+                                      "persistentUuid": "57d356af-f45c-4aa4-bbda-38feb60273e7"
+                                    },
+                                    {
+                                      "name": "Debil",
+                                      "type": "number",
+                                      "value": 1.6,
+                                      "persistentUuid": "4b6282d6-a196-406f-8eca-5e6fe293b0bf"
+                                    },
+                                    {
+                                      "name": "Explosion",
+                                      "type": "string",
+                                      "value": "GolpeCapataz",
+                                      "persistentUuid": "0e256026-489c-4836-ab8b-6c78e173cadb"
+                                    },
+                                    {
+                                      "name": "Sonido",
+                                      "type": "string",
+                                      "value": "Jefe_Choque",
+                                      "persistentUuid": "6bb496dc-79c0-4229-9d84-e74e0d132b3d"
+                                    }
+                                  ],
+                                  "persistentUuid": "bfc63887-a0cc-4b1c-b05e-f19876118089"
+                                }
+                              ],
+                              "persistentUuid": "9504202f-0c3f-41db-90cf-094e6ae76185"
+                            }
+                          ],
+                          "persistentUuid": "2e34611e-4cce-4526-8edc-c2f958b7ab82"
                         }
                       ]
                     },
@@ -84448,6 +84919,265 @@
                           "persistentUuid": "c316102f-33ca-4079-990e-9602189a54de",
                           "type": "number",
                           "value": 1.25
+                        },
+                        {
+                          "name": "Patrones",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Tipo",
+                                  "type": "string",
+                                  "value": "Refuerzos",
+                                  "persistentUuid": "fd3031f7-7570-440e-b856-872705ac0352"
+                                },
+                                {
+                                  "name": "Aviso",
+                                  "type": "number",
+                                  "value": 1.4,
+                                  "persistentUuid": "6dd1e143-eaac-431e-bfaa-45de796dfc0b"
+                                },
+                                {
+                                  "name": "Fija",
+                                  "type": "number",
+                                  "value": 0,
+                                  "persistentUuid": "bdba27c4-d790-4a06-ab70-78aabb0f0db2"
+                                },
+                                {
+                                  "name": "Min",
+                                  "type": "number",
+                                  "value": 0,
+                                  "persistentUuid": "786ec4c1-0c2c-48f2-b7cc-69a16505bf6f"
+                                },
+                                {
+                                  "name": "Max",
+                                  "type": "number",
+                                  "value": 400,
+                                  "persistentUuid": "b218786f-f98f-420b-8f35-814f75d72ea6"
+                                },
+                                {
+                                  "name": "Cada",
+                                  "type": "number",
+                                  "value": 0,
+                                  "persistentUuid": "9bca9ed9-eb3b-415e-858e-94fe4d25902f"
+                                },
+                                {
+                                  "name": "Cansado",
+                                  "type": "number",
+                                  "value": 0.5,
+                                  "persistentUuid": "2eff26e9-208f-42ad-8c1e-ca09c30345ee"
+                                },
+                                {
+                                  "name": "Sonido",
+                                  "type": "string",
+                                  "value": "Refuerzo",
+                                  "persistentUuid": "5a2d1ad0-f6b2-49e8-afa9-afed48ca8a85"
+                                },
+                                {
+                                  "name": "Encuentro",
+                                  "type": "string",
+                                  "value": "Llamada_Capataz",
+                                  "persistentUuid": "78a9d3e5-f26a-4300-92a5-38d4a048aab0"
+                                },
+                                {
+                                  "name": "Veces",
+                                  "type": "number",
+                                  "value": 1,
+                                  "persistentUuid": "a28b0b42-f394-453a-a774-3843c4afaf75"
+                                }
+                              ],
+                              "persistentUuid": "8227deef-8187-4408-9870-c7408de63dd5"
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Tipo",
+                                  "type": "string",
+                                  "value": "Area",
+                                  "persistentUuid": "0e6d7fa9-6bf6-4e28-bb51-283303ccca90"
+                                },
+                                {
+                                  "name": "Aviso",
+                                  "type": "number",
+                                  "value": 1.1,
+                                  "persistentUuid": "ae5e895a-8d81-4de2-bf6f-b76395cc462a"
+                                },
+                                {
+                                  "name": "Fija",
+                                  "type": "number",
+                                  "value": 0,
+                                  "persistentUuid": "3932007e-d9bc-45a2-868d-f5135b90a493"
+                                },
+                                {
+                                  "name": "Min",
+                                  "type": "number",
+                                  "value": 0,
+                                  "persistentUuid": "ba3e108a-f81b-4e33-94f1-92f4ae14abc1"
+                                },
+                                {
+                                  "name": "Max",
+                                  "type": "number",
+                                  "value": 75,
+                                  "persistentUuid": "0402d6d7-a2ae-4321-9396-2b0da58168cb"
+                                },
+                                {
+                                  "name": "Cada",
+                                  "type": "number",
+                                  "value": 6,
+                                  "persistentUuid": "96b01662-e3ec-41ac-acc4-dc9d12b55961"
+                                },
+                                {
+                                  "name": "Cansado",
+                                  "type": "number",
+                                  "value": 1,
+                                  "persistentUuid": "25328226-efed-4542-8324-0e19b314800c"
+                                },
+                                {
+                                  "name": "Sonido",
+                                  "type": "string",
+                                  "value": "Jefe_Area",
+                                  "persistentUuid": "9fa8fc55-5a85-4475-a905-a96c34d66332"
+                                },
+                                {
+                                  "name": "Explosion",
+                                  "type": "string",
+                                  "value": "GolpeCapataz",
+                                  "persistentUuid": "baaa498a-d415-42c7-a19a-b18862277f8c"
+                                }
+                              ],
+                              "persistentUuid": "e2640fb2-0f43-4924-9894-6ef3864fbf92"
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Tipo",
+                                  "type": "string",
+                                  "value": "Embestida",
+                                  "persistentUuid": "d2a1f5ae-c56b-44df-8477-af61f268c00e"
+                                },
+                                {
+                                  "name": "Aviso",
+                                  "type": "number",
+                                  "value": 0.95,
+                                  "persistentUuid": "a284eaa4-025a-41ee-a795-e065693272de"
+                                },
+                                {
+                                  "name": "Fija",
+                                  "type": "number",
+                                  "value": 0.3,
+                                  "persistentUuid": "cd20459e-20a6-4706-80d2-b9e9bdc2ef7e"
+                                },
+                                {
+                                  "name": "Min",
+                                  "type": "number",
+                                  "value": 90,
+                                  "persistentUuid": "75157467-3b93-4348-b933-9a58e244bf8c"
+                                },
+                                {
+                                  "name": "Max",
+                                  "type": "number",
+                                  "value": 300,
+                                  "persistentUuid": "66c4e7aa-14a0-4d3f-ab89-43e3955b8e73"
+                                },
+                                {
+                                  "name": "Cada",
+                                  "type": "number",
+                                  "value": 4,
+                                  "persistentUuid": "56b22486-af97-41d6-8501-feebe4f147bd"
+                                },
+                                {
+                                  "name": "Cansado",
+                                  "type": "number",
+                                  "value": 0.7,
+                                  "persistentUuid": "af691dd2-7abf-412f-9fcf-6f53584c6b6d"
+                                },
+                                {
+                                  "name": "Sonido",
+                                  "type": "string",
+                                  "value": "Jefe_Embestida",
+                                  "persistentUuid": "858b2f28-6501-41db-862c-c6e9775c6b9e"
+                                },
+                                {
+                                  "name": "Largo",
+                                  "type": "number",
+                                  "value": 400,
+                                  "persistentUuid": "2b9a5518-1bd7-4b88-98f0-6501dcd3787f"
+                                },
+                                {
+                                  "name": "Velocidad",
+                                  "type": "number",
+                                  "value": 430,
+                                  "persistentUuid": "5a974efa-37dc-4f42-97d2-3518277244e3"
+                                },
+                                {
+                                  "name": "Ancho",
+                                  "type": "number",
+                                  "value": 6,
+                                  "persistentUuid": "d5910176-eab5-4156-90d0-b53f7aa94f04"
+                                },
+                                {
+                                  "name": "Dano",
+                                  "type": "number",
+                                  "value": 1.5,
+                                  "persistentUuid": "53333817-9577-4a20-80aa-f7ec6167a7b3"
+                                },
+                                {
+                                  "name": "Choque",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Aturde",
+                                      "type": "number",
+                                      "value": 2.4,
+                                      "persistentUuid": "3f205523-b7ee-4c06-bd05-a1c7c74e9844"
+                                    },
+                                    {
+                                      "name": "Debil",
+                                      "type": "number",
+                                      "value": 1.6,
+                                      "persistentUuid": "aee7d23e-8243-4602-99a8-7a862ae07d64"
+                                    },
+                                    {
+                                      "name": "Explosion",
+                                      "type": "string",
+                                      "value": "GolpeCapataz",
+                                      "persistentUuid": "83000dd1-f817-4279-84c1-42159f575ec3"
+                                    },
+                                    {
+                                      "name": "Sonido",
+                                      "type": "string",
+                                      "value": "Jefe_Choque",
+                                      "persistentUuid": "a300d4b0-4a21-4c8d-a73e-45384b4be1f9"
+                                    }
+                                  ],
+                                  "persistentUuid": "70a0b026-0ac7-4565-bc5f-26abd8714823"
+                                },
+                                {
+                                  "name": "Repite",
+                                  "type": "number",
+                                  "value": 1,
+                                  "persistentUuid": "bb05229a-cbe6-4659-9589-3dfe508e9cbc"
+                                },
+                                {
+                                  "name": "AvisoRepite",
+                                  "type": "number",
+                                  "value": 0.6,
+                                  "persistentUuid": "bc677fb0-1319-4253-ad1b-a2719f391b61"
+                                }
+                              ],
+                              "persistentUuid": "6faa967a-d89b-4692-be00-5c01bfc3ad66"
+                            }
+                          ],
+                          "persistentUuid": "121e70a8-8a94-4f2b-a593-b23d099b15c7"
                         }
                       ]
                     }
@@ -84502,6 +85232,131 @@
                   "type": "number",
                   "value": 2,
                   "persistentUuid": "8c2dfa18-d543-45eb-8df6-ebe69f6013fc"
+                },
+                {
+                  "name": "Perfil",
+                  "type": "string",
+                  "value": "jefe",
+                  "persistentUuid": "66fda43e-cc57-4938-a4b5-7f1e5ef53aa1"
+                },
+                {
+                  "name": "Patrones",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Embestida",
+                          "persistentUuid": "504ab2bb-a739-458e-a9aa-539284ed7b55"
+                        },
+                        {
+                          "name": "Aviso",
+                          "type": "number",
+                          "value": 0.95,
+                          "persistentUuid": "35efe4a6-0b3c-426c-9363-65b571e0f723"
+                        },
+                        {
+                          "name": "Fija",
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "c8c480e7-3054-4dc5-af34-4de0f1d1741b"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 90,
+                          "persistentUuid": "77ee5e52-17ed-4f7a-9433-b28c4faf0b0b"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 300,
+                          "persistentUuid": "ce37a73c-73e8-489c-ba90-4543cf4ccc89"
+                        },
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "857cf6ec-2070-4e68-8af3-bda6651b63a0"
+                        },
+                        {
+                          "name": "Cansado",
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "6fd1e2fd-f0d2-45de-9d5c-0aa53c5f63ac"
+                        },
+                        {
+                          "name": "Sonido",
+                          "type": "string",
+                          "value": "Jefe_Embestida",
+                          "persistentUuid": "ce9e2dc9-310e-4810-bb8a-d146e90ea80b"
+                        },
+                        {
+                          "name": "Largo",
+                          "type": "number",
+                          "value": 400,
+                          "persistentUuid": "4b34a54d-ef71-4f35-a33a-17abad862acd"
+                        },
+                        {
+                          "name": "Velocidad",
+                          "type": "number",
+                          "value": 430,
+                          "persistentUuid": "1ec33024-4a63-4c12-bff8-59c6928745ae"
+                        },
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "0141649e-49de-4bbe-a08b-fd144e980b04"
+                        },
+                        {
+                          "name": "Dano",
+                          "type": "number",
+                          "value": 1.5,
+                          "persistentUuid": "5c1ed3d6-885b-488d-a1a9-26e1dd8d785f"
+                        },
+                        {
+                          "name": "Choque",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Aturde",
+                              "type": "number",
+                              "value": 2.4,
+                              "persistentUuid": "5bdec1e9-4f3c-46c0-9f8a-db429a2c76e4"
+                            },
+                            {
+                              "name": "Debil",
+                              "type": "number",
+                              "value": 1.6,
+                              "persistentUuid": "767e54ad-9f17-4434-98a0-2143e5f78c59"
+                            },
+                            {
+                              "name": "Explosion",
+                              "type": "string",
+                              "value": "",
+                              "persistentUuid": "58376237-f0be-415a-83f5-45f2eb9fc735"
+                            },
+                            {
+                              "name": "Sonido",
+                              "type": "string",
+                              "value": "Jefe_Choque",
+                              "persistentUuid": "e6c0df72-d64a-4bca-ad0a-d2e3f9b6b782"
+                            }
+                          ],
+                          "persistentUuid": "b47cae7b-e135-42d2-b0d5-b9c525b78f2b"
+                        }
+                      ],
+                      "persistentUuid": "0994df57-2218-4f24-820f-6e852e7065d1"
+                    }
+                  ],
+                  "persistentUuid": "474fa968-fbdd-4f63-9acc-238c1aa3cadf"
                 }
               ]
             },
@@ -101486,6 +102341,286 @@
                 }
               ],
               "persistentUuid": "15e822a3-9bb2-43fd-9b37-51d340bada86"
+            },
+            {
+              "name": "Jefe_Embestida",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "112043c1-df96-4967-8836-3194c7bcc79c"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "b8170138-a6a0-4d1d-ad5e-6a8b83d0c5e9"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "jefe_embestida.wav",
+                  "persistentUuid": "fa94f3d0-c1de-40bd-bc95-03a6370c22b6"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "20bf46ca-ff63-42ff-bf40-7abb12c90747"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "21583605-8336-467c-b4c5-af7a8c6a8c4c"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ecbc5e16-a155-4ffd-8cd8-653111f9925a"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.8,
+                  "persistentUuid": "cda586cb-32a3-4583-9cdd-36c36b130aca"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "fd1949cb-e9a5-4c35-85f9-3dc96e9c4876"
+                }
+              ],
+              "persistentUuid": "9c244719-8a10-47d3-89b3-1be79043ada6"
+            },
+            {
+              "name": "Jefe_Area",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "b08b0e88-ee81-40b9-b82d-8a40647c5f8a"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "e68e9adb-f7b9-4a81-9032-708ea05249a2"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "jefe_area.wav",
+                  "persistentUuid": "0d6e5fcd-7c8f-43b4-920b-0b47cb1111a5"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.02,
+                  "persistentUuid": "0b9691c8-c5f0-4088-bedb-82e93e425652"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.98,
+                  "persistentUuid": "d44a47d1-708b-4491-8002-1747efde81d6"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "8c301a29-1349-4edb-af85-ca9608b90038"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.8,
+                  "persistentUuid": "96e42db6-57ef-4f7f-b956-7347694616d5"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "6992ff51-0410-4ae6-ad98-a0881aba3c12"
+                }
+              ],
+              "persistentUuid": "c796dedb-a70b-40ac-9340-190c96bdd040"
+            },
+            {
+              "name": "Jefe_Golpe",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "bcea92bc-3749-462b-a9ab-abec1865da73"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "7faefb23-2cc1-4cc5-8180-b54917df5915"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "jefe_golpe.wav",
+                  "persistentUuid": "a61a17eb-7650-4f56-8a4c-9b4f3224afc2"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.04,
+                  "persistentUuid": "5fce619c-7bfb-4374-84a3-9dcffbb4985d"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.96,
+                  "persistentUuid": "ba2b97f8-94e3-4f6e-b076-0181f71da8a3"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "1d61b0f9-63de-4a49-9ce0-01e1f660fa87"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.9,
+                  "persistentUuid": "6c7b6494-0b64-4faa-b30d-6e71b9d05c28"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "2898132b-2b87-417e-8a19-9199f2d9eba4"
+                }
+              ],
+              "persistentUuid": "d0de53c4-6d1c-4e75-accd-b64968b1ccf5"
+            },
+            {
+              "name": "Jefe_Choque",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "07e16bcb-d17b-4b93-a7ca-a4f7943cc445"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "6f5ae322-efeb-4f7f-859b-0e90282682ea"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "jefe_choque.wav",
+                  "persistentUuid": "5838d26e-ca41-4f58-8017-6662eddede34"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "c44112d6-a6a2-4147-b8b3-603545c409d0"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "93d3c08b-d206-42bb-8621-14ae366248dd"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9f45b60c-15fa-42cf-a038-4d4536f91012"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.85,
+                  "persistentUuid": "82c0b85b-13e6-4c3c-90b8-ebce0b6ed500"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "e40e3a12-5856-4f4f-b6a3-1a4b5110d4f1"
+                }
+              ],
+              "persistentUuid": "e1e8362c-6222-4e23-8344-95601439f409"
+            },
+            {
+              "name": "Jefe_Cambio",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "fa0a361a-7baa-42a1-adb0-169b4a7e233c"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "73418f28-eee2-4371-ac2d-8670307eca5f"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "jefe_cambio.wav",
+                  "persistentUuid": "cfa03c14-c354-41aa-9318-b90539822f52"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.02,
+                  "persistentUuid": "0c629e48-c101-4369-be2a-9055a9e5df9e"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.98,
+                  "persistentUuid": "e8a14b68-2b77-4488-a530-5fc410d4ebc3"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "b39baba8-e4eb-42c5-9504-df58aeb83f8d"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.9,
+                  "persistentUuid": "32d2ed50-79f4-4b16-9ab4-ff420e31c2af"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "961446f8-a374-4227-b1d8-2abb7fb13f2a"
+                }
+              ],
+              "persistentUuid": "ef5fcb50-3f71-4220-ab27-d178bd2b4add"
             }
           ]
         },
@@ -123160,6 +124295,86 @@
                 }
               ],
               "persistentUuid": "3e0296de-a440-41a8-ac24-0047d95a9cad"
+            },
+            {
+              "name": "GolpeJefe",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "855bd1b4-517f-4b55-ba6b-efc0a39d482d"
+                },
+                {
+                  "name": "Baja",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "733d83a0-6961-4ee6-9774-7343861e6ff6"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 40,
+                  "persistentUuid": "bb987863-7ca1-489f-900d-fd82de3d1112"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "190;170;140",
+                  "persistentUuid": "94e82071-e104-4fba-9edc-58c5a6a11483"
+                },
+                {
+                  "name": "ColorFin",
+                  "type": "string",
+                  "value": "110;95;80",
+                  "persistentUuid": "63d99a7d-f233-47a2-b3d6-c1088ebeb436"
+                },
+                {
+                  "name": "Duracion",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "f485d931-ae8b-4fc6-bb04-95bdcca61cc8"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "da1834eb-6332-4c9a-b638-a7a96eb13920"
+                },
+                {
+                  "name": "Flujo",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "4f349a77-f9c6-49dc-9cdd-04722f52931b"
+                },
+                {
+                  "name": "Objeto",
+                  "type": "string",
+                  "value": "SangreImpacto",
+                  "persistentUuid": "4088a249-9fd2-4615-a153-e6f1010ec241"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "Jefe_Golpe",
+                  "persistentUuid": "a4078edd-4367-4ae7-a3ee-6b03cfb4efab"
+                },
+                {
+                  "name": "Temblor",
+                  "type": "number",
+                  "value": 0.35,
+                  "persistentUuid": "cfb6fb01-b755-4857-bb33-d98b0fb15252"
+                },
+                {
+                  "name": "Z",
+                  "type": "number",
+                  "value": 6,
+                  "persistentUuid": "6184107c-89e1-491c-aa16-78897e34b4df"
+                }
+              ],
+              "persistentUuid": "da9ba813-4b65-4794-9d15-9bb4f57c6c27"
             }
           ]
         },
@@ -152025,7 +153240,7 @@
                 "        else if (n(\"Inicializado\") !== 1) return \"\";",
                 "        else if (v.get(\"Ataque\").getChild(\"Fase\").getAsNumber() >= 1) estado = \"Atacar\";",
                 "        else if (o.lsHerido > ahora && A.resolver(nombre, \"Herido\")) estado = \"Herido\";",
-                "        else { const pf = o.getBehavior(\"Pathfinding\"); estado = pf && pf.getSpeed() > 1 ? \"Caminar\" : \"Idle\"; }",
+                "        else { const pf = o.getBehavior(\"Pathfinding\"); estado = (pf && pf.getSpeed() > 1) || (o.lsIA && o.lsIA.P && o.lsIA.P.paso === \"va\") ? \"Caminar\" : \"Idle\"; } // un jefe que embiste no va por el Pathfinding",
                 "        A.aplicar(o, nombre, estado); Es.getChild(\"AnimAnterior\").setNumber(A.CODIGOS[estado]);",
                 "        return estado;",
                 "      },",
@@ -157205,6 +158420,7 @@
                 "// (multiplican los Stats y el Combate de su enemigo), Escala, Color, TablaLoot y Nombre propios, y Fases [{ Umbral (fraccion de vida), Velocidad, Dano, Cadencia }].",
                 "// Donde salen: DatosGame.Mapas.<Id>.Jefes = [{ Jefe, Chance (0-1), X, Y }]. Se tira UNA vez por expedicion, la primera vez que",
                 "// entras a ese mapa (Expedicion.Mapas.<Id>.Jefes.<n> = Id del jefe); al volver sigue ahi. Muerto = Muertos, como cualquier enemigo.",
+                "// Con Patrones (P4.4, ADR-101) lleva barra de vida arriba (Config.Jefes.Barra, con una marca por fase) y sus ataques los hace lsIA; sin ellos es su enemigo con otros numeros.",
                 "// scene.lsJefeNuevo(id, jefe, x, y): pone un jefe en el sitio que se le diga (eventos de mision). Con el mismo id vuelve donde estaba; si ya murio, no sale.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
@@ -157255,6 +158471,20 @@
                 "      L.aviso(runtimeScene, j.J.Nombre + \" \" + TE.getChild(\"JefeFase\").getAsString(), 2);",
                 "    }",
                 "  });",
+                "  // Barra: la del jefe despierto mas cercano, si el HUD esta a la vista",
+                "  const F = game.lsDatos.leer(\"Config.Jefes\").Barra, pl = game.lsJugador.local(runtimeScene), hud = runtimeScene.getObjects(\"Texto_Vida\")[0], B = runtimeScene.lsBarraJefe || (runtimeScene.lsBarraJefe = { dib: null, txt: null });",
+                "  let q = null, m = F.Vista; if (pl && !(hud && (hud.isHidden() || hud.getOpacity() <= 0))) runtimeScene.lsJefes.forEach(function (j) {",
+                "    const v = j.o.getVariables(), est = v.get(\"IA\").getChild(\"Estado\").getAsString(), d = Math.hypot(j.o.getCenterXInScene() - pl.getCenterXInScene(), j.o.getCenterYInScene() - pl.getCenterYInScene());",
+                "    if (j.J.Patrones && est !== \"guardia\" && est !== \"vuelve\" && v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() !== 1 && d < m) { m = d; q = j; }",
+                "  });",
+                "  if (B.txt) B.txt.hide(!q);",
+                "  if (!q) return;",
+                "  if (!B.dib) { B.dib = runtimeScene.createObject(\"UI_Inv_Dibujo\"); B.dib.setLayer(\"Interfaz\"); B.dib.setZOrder(50); B.txt = runtimeScene.createObject(\"UI_Inv_Texto\"); B.txt.setLayer(\"Interfaz\"); B.txt.setZOrder(51); B.txt.setCharacterSize(F.Tam); B.txt.setColor(F.Texto); B.de = \"\"; }",
+                "  const S = q.o.getVariables().get(\"Stats\"), k = Math.max(0, Math.min(1, S.getChild(\"VidaActual\").getAsNumber() / S.getChild(\"VidaMaxima\").getAsNumber())), D = B.dib, P = game.lsDatos.sitio(F), debil = EN.aturdido(q.o) && q.o.lsAturde.debil;",
+                "  if (B.de !== q.J.Nombre) { B.de = q.J.Nombre; B.txt.setText(q.J.Nombre); } B.txt.setPosition(P.X + (F.Ancho - B.txt.getWidth()) / 2, P.Y - F.Tam - 8);",
+                "  D.setOutlineSize(1); D.setOutlineColor(F.Borde); D.setOutlineOpacity(220); D.setFillColor(F.Fondo); D.setFillOpacity(210); D.drawRectangle(P.X, P.Y, P.X + F.Ancho, P.Y + F.Alto);",
+                "  D.setOutlineSize(0); D.setFillColor(debil ? F.ColorDebil : F.Color); D.setFillOpacity(255); if (k > 0) D.drawRectangle(P.X + 2, P.Y + 2, P.X + 2 + (F.Ancho - 4) * k, P.Y + F.Alto - 2);",
+                "  D.setFillColor(F.Borde); (q.J.Fases || []).forEach(function (f) { const x = P.X + 2 + (F.Ancho - 4) * f.Umbral; D.drawRectangle(x - 1, P.Y, x + 1, P.Y + F.Alto); });",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",
@@ -162606,6 +163836,11 @@
                 "//   Alarma (opcional): {Alcance px, Cada s, VFX}: mientras te ve persiguiendo, cada tanto da la alarma: suena y se ve (su VFX) y llama a todos los que esten a menos de Alcance.",
                 "//   Puertas: que hace ante una cerrada (lsPuertas): \"abre\" | \"rompe\" | \"\" (para el es un muro: pierde la ruta).",
                 "//   (opcional, en Enemigos.<X>.IA o Jefes.<Id>): Perfil: entrada de PERFILES que cambia algun estado (jefes y especiales).",
+                "// Jefes por patrones (P4.4, ADR-101): Jefes.<Id>.Perfil = \"jefe\" y Patrones [...] (y Fases[i].Patrones, que sustituyen a los de antes al bajar de su Umbral; al cambiar de fase, un momento sin atacar: Config.Jefes.Cambio s).",
+                "//   Un patron: aviso (dibujado, con su Sonido; se puede cortar aturdiendolo) -> accion -> Cansado s quieto. Entre dos, Config.Jefes.Pausa s peleando como su enemigo. El primero de la lista que se pueda usar manda.",
+                "//   Todos: {Tipo, Aviso s, Fija s (antes de actuar deja de seguirte), Min y Max px a los que lo usa, Cada s, Cansado s, Sonido, Veces (en toda la fase; opcional)}.",
+                "//   Embestida {Largo px, Velocidad px/s, Ancho px (de mas a cada lado), Dano (x su golpe), Repite y AvisoRepite (otra seguida, corregida), Choque {Aturde s, Debil (x dano que recibe), Explosion (Id; \"\" = ninguna), Sonido}}: contra un muro o caja se queda aturdido.",
+                "//   Area {Explosion: Id de Explosiones, que da su radio y su dano}. Refuerzos {Encuentro}: una vez por expedicion. Tipo nuevo = entrada en PATRONES.",
                 "// Cada enemigo piensa cada Config.IA.Tick s (los que estan lejos y en guardia, cada TickLejos): estimulos -> estado -> navegar -> mirar.",
                 "// Estados (IA.Estado): guardia, alerta, investiga (oyo algo), persigue, busca (te perdio), vuelve. Los muros tapan la vista, no el oido. Las cajas no tapan la vista pero si las balas: quien lleva arma mira tambien la linea de tiro (lsNav.recta).",
                 "// Lo leen otros: IA.Estado/SinVer/UltX/UltY, IA.Ataca = 1 (puede atacar ya: lo usan el golpe y los enemigos con arma), Estado.Encombate = 1 (persigue o busca).",
@@ -162614,7 +163849,7 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav;",
                 "  if (!N) return;",
-                "  if (!game.lsIA || game.lsIA.version !== 18) {",
+                "  if (!game.lsIA || game.lsIA.version !== 19) {",
                 "    const RAD = Math.PI / 180;",
                 "    const K = {}; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
                 "    const difAng = function (a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); };",
@@ -162623,7 +163858,7 @@
                 "    const aqui = function (scene, c, q) { return game.lsBucle ? game.lsBucle.cerca(scene, q.x, q.y, c.e.getX(), c.e.getY()) : [q.x, q.y]; };",
                 "    const casa = function (c) { c.vCasaX.setNumber(c.e.getX()); c.vCasaY.setNumber(c.e.getY()); };",
                 "    const L = game.lsIA = {",
-                "      version: 18,",
+                "      version: 19,",
                 "      medidas: { ms: 0, max: 0, frames: 0, activos: 0, t: 0 },",
                 "",
                 "      // Definiciones convertidas una vez por escena (DatosGame no cambia en juego)",
@@ -162657,6 +163892,7 @@
                 "          N.mover(scene, c.nav, dx, dy);",
                 "        };",
                 "        return e.lsIA = {",
+                "          jefe: J && J.Patrones ? J : null, fase: -1, P: null, tPat: 0, usados: {}, // patrones",
                 "          e: e, nav: N.crear(e), def: def, id: id, perfil: L.PERFILES[nom] || L.PERFILES.comun, fijo: def.IA.Movimiento === \"fijo\", ruta: K.D.rutas[v.get(\"Colocacion\").getChild(\"Ruta\").getAsString()] || null,",
                 "          vEstado: ia.getChild(\"Estado\"), vSinVer: ia.getChild(\"SinVer\"), vUltX: ia.getChild(\"UltX\"), vUltY: ia.getChild(\"UltY\"), vCasaX: ia.getChild(\"CasaX\"), vCasaY: ia.getChild(\"CasaY\"),",
                 "          vMirada: ia.getChild(\"Mirada\"), vBase: ia.getChild(\"MiradaBase\"), vVidaVista: ia.getChild(\"VidaVista\"), vAtaca: ia.getChild(\"Ataca\"), vVida: S.getChild(\"VidaActual\"), vVel: S.getChild(\"VelocidadActual\"),",
@@ -162960,6 +164196,7 @@
                 "      // Con `percibir` propio sustituye tambien los sentidos (lo usa val/laboratorio.js).",
                 "      PERFILES: {",
                 "        comun: {},",
+                "        jefe: { persigue: function (scene, c) { if (!L.elige(scene, c)) L.ESTADOS.persigue(scene, c); } },",
                 "        // Vigia (Explorador): no pelea. Te ve, da la alarma y huye hacia los suyos; a salvo, se queda mirando. Al perderte espera Olvido s y vuelve a su ronda.",
                 "        vigia: {",
                 "          persigue: function (scene, c) {",
@@ -162998,7 +164235,7 @@
                 "        if ((c.ve || c.herido) && c.estado !== \"guardia\") c.vBase.setNumber(c.ang);",
                 "        c.vMirada.setNumber(m); c.vEstado.setString(c.estado);",
                 "        c.vCombate.setNumber(c.estado === \"persigue\" || c.estado === \"busca\" ? 1 : 0);",
-                "        c.vAtaca.setNumber(c.tiro && c.estado === \"persigue\" && c.dist <= c.vRango.getAsNumber() ? 1 : 0);",
+                "        c.vAtaca.setNumber(c.tiro && !c.P && c.estado === \"persigue\" && c.dist <= c.vRango.getAsNumber() ? 1 : 0);",
                 "        c.e.flipX(Math.cos(m * RAD) > 0 !== (c.def.Config.MiraDerecha === 1));",
                 "      },",
                 "      entra: function (c) {",
@@ -163030,9 +164267,10 @@
                 "          const os = scene.getObjects(D.nombres[i]);",
                 "          for (let j = 0; j < os.length; j++) {",
                 "            const c = os[j].lsIA;",
-                "            if (c.vInicializado.getAsNumber() !== 1 || c.vMuriendo.getAsNumber() === 1 || c.vSpawn.getAsNumber() === 1) continue;",
+                "            if (!c || c.vInicializado.getAsNumber() !== 1 || c.vMuriendo.getAsNumber() === 1 || c.vSpawn.getAsNumber() === 1) continue;",
                 "            const va = os[j].lsEmpuje && L.empujado(scene, c, os[j], dt);",
                 "            if (os[j].lsAturde && L.aturdido(scene, c, os[j], dt)) continue;",
+                "            if (c.jefe && L.patron(scene, c, os[j], dt)) continue;",
                 "            if (c.vAtaque.getAsNumber() !== 0) L.golpe(scene, c, os[j], dt); else c.tGolpe = 0;",
                 "            c.t -= dt; c.dt += dt;",
                 "            if (va) { c.t = 0; continue; } // piensa en cuanto se para",
@@ -163067,6 +164305,79 @@
                 "        [[3, -1], [3, 1], [1, 1]].forEach(function (q) { d.drawPathLineTo(x + ca * h * q[0] - sa * h * q[1], y + sa * h * q[0] + ca * h * q[1]); });",
                 "        d.endFillPath();",
                 "      },",
+                "      // ---------- Patrones de jefe ----------",
+                "      patrones: function (c) { return (c.fase > 0 && c.jefe.Fases[c.fase - 1].Patrones) || c.jefe.Patrones; },",
+                "      empieza: function (scene, c, d, aviso) {",
+                "        c.P = { d: d, paso: \"aviso\", t: 0, aviso: aviso, a: c.ang, resto: 0, dado: false, van: c.P ? c.P.van + 1 : 0 }; c.paso = null; N.parar(scene, c.nav);",
+                "        if (d.Sonido && game.lsSonido) game.lsSonido.tocar(scene, d.Sonido, c.e.getCenterXInScene(), c.e.getCenterYInScene());",
+                "      },",
+                "      elige: function (scene, c) {",
+                "        c.tPat -= c.dt; if (!c.jefe || c.P || c.tPat > 0 || !c.ve || c.fijo || c.vAtaque.getAsNumber() !== 0) return false;",
+                "        const l = L.patrones(c), i = l.findIndex(function (d, i) {",
+                "          const u = c.usados[c.fase + \"|\" + i] || { n: 0, t: -Infinity }, T = L.PATRONES[d.Tipo];",
+                "          return T && c.dist >= d.Min && c.dist <= d.Max && K.t - u.t >= d.Cada && !(d.Veces > 0 && u.n >= d.Veces) && (!T.puede || T.puede(scene, c, d));",
+                "        });",
+                "        if (i < 0) return false;",
+                "        const k = c.fase + \"|\" + i; c.usados[k] = { n: (c.usados[k] ? c.usados[k].n : 0) + 1, t: K.t }; L.empieza(scene, c, l[i], l[i].Aviso); return true;",
+                "      },",
+                "      // Cada fotograma. true = lo lleva un patron: ni piensa ni anda por su cuenta",
+                "      patron: function (scene, c, e, dt) {",
+                "        const F = game.lsDatos.leer(\"Config.Jefes\"), k = c.vVida.getAsNumber() / c.vMax.getAsNumber(), fase = (c.jefe.Fases || []).filter(function (f) { return k <= f.Umbral; }).length;",
+                "        if (fase !== c.fase && (c.fase < 0 || c.vAtaque.getAsNumber() === 0)) { const nace = c.fase < 0; c.fase = fase; if (!nace) { c.P = null; L.empieza(scene, c, { Tipo: \"Cambio\", Sonido: F.Sonido, Cansado: 0 }, F.Cambio); } }",
+                "        const P = c.P; if (!P) return false;",
+                "        const d = P.d, T = L.PATRONES[d.Tipo], o = c.objetivo, x = e.getCenterXInScene(), y = e.getCenterYInScene(); P.t += dt; c.vAtaca.setNumber(0);",
+                "        if (!game.lsJugador.vivo(scene, o)) { c.P = null; return false; }",
+                "        if (P.paso === \"aviso\") {",
+                "          const fijo = P.t >= P.aviso - (d.Fija || 0); if (!fijo) P.a = Math.atan2(o.getCenterYInScene() - y, o.getCenterXInScene() - x) / RAD;",
+                "          c.vMirada.setNumber(P.a); e.flipX(Math.cos(P.a * RAD) > 0 !== (c.def.Config.MiraDerecha === 1));",
+                "          const D = scene.lsDibPatron || (scene.lsDibPatron = scene.createObject(\"UI_Inv_Dibujo\")), G = game.lsDatos.leer(\"Config.Golpe\"), color = T.color ? F[T.color] : fijo ? G.Fijo : G.Color;",
+                "          D.setLayer(\"Avisos\"); D.setZOrder(4); D.setOutlineSize(1); D.setOutlineColor(color); D.setOutlineOpacity(230); D.setFillColor(color); T.dibuja(scene, c, D, x, y, Math.min(1, P.t / P.aviso));",
+                "          if (P.t >= P.aviso) { P.paso = \"va\"; P.t = 0; P.resto = d.Largo || 0; }",
+                "        } else if (P.paso === \"va\") { if (T.va(scene, c, e, dt, x, y)) { if (c.P === P) { P.paso = \"cansado\"; P.t = 0; } c.tPat = F.Pausa; } }",
+                "        else if (P.t >= d.Cansado) { c.P = null; c.t = 0; return false; }",
+                "        return true;",
+                "      },",
+                "      // Cada tipo: dibuja(scene, c, D, x, y, k) su aviso (k 0-1), va(...) lo que hace (true = ha acabado) y, si hace falta, puede(scene, c, d)",
+                "      PATRONES: {",
+                "        Embestida: {",
+                "          puede: function (scene, c) { return N.recta(scene, c.ex, c.ey, K.px, K.py, c.nav.radio * 0.9) > 1; }, // con el camino hasta ti libre a lo ancho de su cuerpo",
+                "          dibuja: function (scene, c, D, x, y, k) {",
+                "            const d = c.P.d, a = c.P.a * RAD, ca = Math.cos(a), sa = Math.sin(a), h = c.nav.radio + d.Ancho, l = d.Largo * Math.min(1, N.recta(scene, x, y, x + ca * d.Largo, y + sa * d.Largo, c.nav.radio * 0.9));",
+                "            [[l, 30], [l * k, 80]].forEach(function (q) { D.setFillOpacity(q[1]); D.beginFillPath(x + sa * h, y - ca * h); [[q[0], -1], [q[0], 1], [0, 1]].forEach(function (p) { D.drawPathLineTo(x + ca * p[0] - sa * h * p[1], y + sa * p[0] + ca * h * p[1]); }); D.endFillPath(); });",
+                "          },",
+                "          va: function (scene, c, e, dt, x, y) {",
+                "            const P = c.P, d = P.d, a = P.a * RAD, s = Math.min(P.resto, d.Velocidad * dt), libre = N.desplaza(scene, c.nav, Math.cos(a) * s, Math.sin(a) * s), o = c.objetivo, nx = e.getCenterXInScene(), ny = e.getCenterYInScene(); P.resto -= s;",
+                "            if (game.lsFx) game.lsFx.rastro(scene, e, \"PolvoPasos\", 3);",
+                "            if (!P.dado && Math.hypot(o.getCenterXInScene() - nx, o.getCenterYInScene() - ny) < c.nav.radio + d.Ancho) { // una vez por embestida; rodar la atraviesa (supervivencia.js)",
+                "              P.dado = true; const Da = o.getVariables().get(\"Dano\"); Da.getChild(\"Pendiente\").add(c.e.getVariables().get(\"Ataque\").getChild(\"Dano\").getAsNumber() * d.Dano); Da.getChild(\"Fuente\").setString(e.getName()); o.lsGolpeDe = [x, y];",
+                "            }",
+                "            if (!libre) {",
+                "              const C = d.Choque; if (C.Sonido && game.lsSonido) game.lsSonido.tocar(scene, C.Sonido, nx, ny);",
+                "              if (C.Explosion && game.lsExplosivos) game.lsExplosivos.explotar(scene, nx, ny, C.Explosion, e.getName());",
+                "              c.P = null; game.lsEnemigos.aturdir(e, C.Aturde, C.Debil); return true;",
+                "            }",
+                "            if (P.resto > 0) return false;",
+                "            if (P.van < (d.Repite || 0)) { L.empieza(scene, c, d, d.AvisoRepite); return false; }",
+                "            return true;",
+                "          }",
+                "        },",
+                "        Area: {",
+                "          dibuja: function (scene, c, D, x, y, k) { const R = game.lsDatos.leer(\"Explosiones\")[c.P.d.Explosion].Radio; D.setFillOpacity(30); D.drawCircle(x, y, R); D.setFillOpacity(80); D.drawCircle(x, y, R * k); },",
+                "          va: function (scene, c, e, dt, x, y) { if (game.lsExplosivos) game.lsExplosivos.explotar(scene, x, y, c.P.d.Explosion, e.getName()); return true; }",
+                "        },",
+                "        Refuerzos: {",
+                "          color: \"Llama\", // no hace dano: otro color",
+                "          puede: function (scene, c) { return !game.lsMapa.estado().getChild(\"Llamadas\").hasChild(L.deMapa(c)); },",
+                "          dibuja: function (scene, c, D, x, y, k) { D.setFillOpacity(0); [0, 0.33, 0.66].forEach(function (q) { const r = (k * 3 + q) % 1; D.setOutlineOpacity(230 * (1 - r)); D.drawCircle(x, y, c.nav.radio + 60 * r); }); },",
+                "          va: function (scene, c, e, dt, x, y) {",
+                "            game.lsMapa.estado().getChild(\"Llamadas\").getChild(L.deMapa(c)).setNumber(1);",
+                "            game.lsEnemigos.grupo(scene, c.P.d.Encuentro, e.getX(), e.getY(), L.deMapa(c) + \"_Llamada\").forEach(function (n) { const ia = n.getVariables().get(\"IA\"); ia.getChild(\"Estado\").setString(\"busca\"); ia.getChild(\"UltX\").setNumber(c.objetivo.getCenterXInScene()); ia.getChild(\"UltY\").setNumber(c.objetivo.getCenterYInScene()); });",
+                "            return true;",
+                "          }",
+                "        },",
+                "        Cambio: { color: \"Llama\", dibuja: function (scene, c, D, x, y, k) { D.setFillOpacity(60 * (1 - k)); D.drawCircle(x, y, c.nav.radio * (1 + 1.5 * k)); }, va: function () { return true; } }",
+                "      },",
+                "      deMapa: function (c) { return c.e.getVariables().get(\"Identificacion\").getChild(\"IdMapa\").getAsString(); },",
                 "      // Empujado (lsEnemigos.empujar): sale rapido y frena, igual a cualquier FPS; un muro lo para. true = aun se mueve. Despues, Config.Empuje.Cada s sin otro empuje",
                 "      empujado: function (scene, c, e, dt) {",
                 "        const P = e.lsEmpuje; if (P.quieto) { if ((P.t += dt) >= game.lsDatos.leer(\"Config.Empuje\").Cada) e.lsEmpuje = null; return false; }",
@@ -163077,9 +164388,10 @@
                 "      // Aturdido (lsEnemigos.aturdir): quieto, sin atacar ni pensar, con unas chispas girando sobre la cabeza. true = este fotograma no hace nada",
                 "      aturdido: function (scene, c, e, dt) {",
                 "        const A = e.lsAturde; if (A.t <= 0) { if ((A.inmune -= dt) <= 0) e.lsAturde = null; return false; }",
-                "        A.t -= dt; N.parar(scene, c.nav); c.vAtaca.setNumber(0); c.dt = 0; c.tAviso = 0; c.tAlarma = Math.max(c.tAlarma, K.cfg.AvisoTarda); // y se le corta la llamada",
+                "        A.t -= dt; N.parar(scene, c.nav); c.vAtaca.setNumber(0); c.dt = 0; c.P = null; c.tAviso = 0; c.tAlarma = Math.max(c.tAlarma, K.cfg.AvisoTarda); // y se le corta la llamada",
                 "        const At = e.getVariables().get(\"Ataque\"); if (At.getChild(\"Fase\").getAsNumber() > 0) { At.getChild(\"Fase\").setNumber(0); At.getChild(\"HitboxCreada\").setNumber(0); const pf = e.getBehavior(\"Pathfinding\"); if (pf) pf.setMaxSpeed(e.getVariables().get(\"Stats\").getChild(\"VelocidadActual\").getAsNumber()); }",
                 "        const d = scene.lsDibAturde || (scene.lsDibAturde = scene.createObject(\"UI_Inv_Dibujo\")), f = game.lsDatos.leer(\"Config.Aturdir\"); d.setLayer(\"Avisos\"); d.setZOrder(55); d.setOutlineSize(0); d.setFillColor(f.Color); d.setFillOpacity(255);",
+                "        if (A.debil) { d.setOutlineSize(2); d.setOutlineColor(game.lsDatos.leer(\"Config.Jefes\").Debil); d.setFillOpacity(0); d.drawCircle(e.getCenterXInScene(), e.getCenterYInScene(), c.nav.radio * (1.5 + 0.2 * Math.sin(K.t * 10))); d.setOutlineSize(0); d.setFillOpacity(255); } // ahora le entra mas dano",
                 "        for (let i = 0; i < 3; i++) { const a = K.t * 6 + i * 2.1; d.drawCircle(e.getCenterXInScene() + Math.cos(a) * f.Radio, e.getDrawableY() - 4 + Math.sin(a) * f.Radio * 0.35, 1.8); }",
                 "        return true;",
                 "      },",
@@ -163435,9 +164747,9 @@
                 "// preparar() la aplica a una instancia. La usan los enemigos colocados a mano y el spawn por zona.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsEnemigos && game.lsEnemigos.version === 25) return;",
+                "  if (game.lsEnemigos && game.lsEnemigos.version === 26) return;",
                 "  game.lsEnemigos = {",
-                "    version: 25,",
+                "    version: 26,",
                 "    // Linea de (x0,y0) a (x1,y1) sin muros (tilemap Colisiones) ni puertas cerradas, probando un punto cada `paso` px. La usan la vista de la IA y las explosiones (fase 94).",
                 "    despejado: function (scene, x0, y0, x1, y1, paso) {",
                 "      if (game.lsPuertas && game.lsPuertas.corta(scene, x0, y0, x1, y1)) return false;",
@@ -163449,16 +164761,17 @@
                 "    // Dano centralizado: suma a Dano.Pendiente; lo aplica el grupo Sis_Enemigos_DanoRecibido (vida, numero, color, flash).",
                 "    danar: function (e, n, tipo) {",
                 "      const v = e && e.getVariables(); if (!v || !(n > 0) || v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return false;",
-                "      v.get(\"Dano\").getChild(\"Pendiente\").add(n); v.get(\"Dano\").getChild(\"Tipo\").setString(tipo || \"Normal\");",
+                "      v.get(\"Dano\").getChild(\"Pendiente\").add(n * (this.aturdido(e) && e.lsAturde.debil || 1)); v.get(\"Dano\").getChild(\"Tipo\").setString(tipo || \"Normal\");",
                 "      if (game.lsMarcas && tipo !== \"Rival\") game.lsMarcas.acierto(e.getRuntimeScene(), \"Acierto\");",
                 "      return true;",
                 "    },",
                 "    // Aturdir s segundos (fase 141): no piensa, no anda y no ataca; lsIA.paso lleva la cuenta. Al acabar es inmune Config.Aturdir.Inmune s (nadie se queda clavado para siempre).",
                 "    // Enemigos.<X>.Stats.Aturde y Jefes.<X>.Aturde multiplican la duracion (0 = inmune). Lo piden Explosiones.<Id>.Aturde y el stat Aturde de las armas y sus accesorios.",
-                "    aturdir: function (e, s) {",
-                "      const v = e.getVariables(), A = e.lsAturde, c = game.lsDatos.leer(\"Config.Aturdir\"), t = Math.min(c.Max, s * (e.lsAguante === undefined ? 1 : e.lsAguante));",
-                "      if (!(t > 0) || (A && (A.t > 0 || A.inmune > 0)) || v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return false;",
-                "      e.lsAturde = { t: t, inmune: c.Inmune };",
+                "    // debil (opcional) = se lo ha hecho el solo (un jefe que choca, P4.4): dura s enteros aunque aguante o sea inmune, y mientras recibe x debil de dano.",
+                "    aturdir: function (e, s, debil) {",
+                "      const v = e.getVariables(), A = e.lsAturde, c = game.lsDatos.leer(\"Config.Aturdir\"), t = debil ? s : Math.min(c.Max, s * (e.lsAguante === undefined ? 1 : e.lsAguante));",
+                "      if (!(t > 0) || (!debil && A && (A.t > 0 || A.inmune > 0)) || v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return false;",
+                "      e.lsAturde = { t: t, inmune: c.Inmune, debil: debil || 0 };",
                 "      if (game.lsFx) game.lsFx.crear(e.getRuntimeScene(), c.VFX, e.getCenterXInScene(), e.getDrawableY());",
                 "      return true;",
                 "    },",

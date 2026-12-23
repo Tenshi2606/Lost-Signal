@@ -26,7 +26,7 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 | Patrulla al azar | `Patrulla.Radio` (0 = quieto en su puesto) |
 | Que algo haga ruido | `Explosiones.<Id>.Ruido`, o en JS `lsIA.ruido(scene, x, y, nivel)` |
 | Que un objeto estorbe a los enemigos | darle el comportamiento «Obstáculo de pathfinding» en GDevelop. `lsIA` lo reconoce solo |
-| Jefe o enemigo especial | entrada en `lsIA.PERFILES` con **solo** los estados que cambian, y `Perfil` en `Jefes.<Id>` o `Enemigos.<X>`. Hoy solo existe `comun` |
+| Jefe o enemigo especial | entrada en `lsIA.PERFILES` con **solo** los estados que cambian, y `Perfil` en `Jefes.<Id>` o `Enemigos.<X>`. Hoy existen `comun` y `jefe` (patrones, fase 185) |
 | Coste | `Config.IA`: `Tick`, `TickLejos`, `DistActiva` (px), `Umbral` (px que se mueve el objetivo antes de pedir otra ruta), `MaxRutasFrame` |
 
 **Papel de cada tipo (fase 184).** Un enemigo nuevo tiene que caber en una fila distinta; todo son datos de `Enemigos.<X>`.
