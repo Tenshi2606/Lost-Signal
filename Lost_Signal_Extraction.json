@@ -159485,7 +159485,7 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Controles en pantalla (Sis_Input, fase 191, ADR-106): libreria game.lsTactil. Botones y joystick por datos que el jugador coloca a su gusto. No sabe nada del juego: solo de dedos, circulos y nombres de accion.",
+                "// Controles en pantalla (Sis_Input, fase 191, ADR-108): libreria game.lsTactil. Botones y joystick por datos que el jugador coloca a su gusto. No sabe nada del juego: solo de dedos, circulos y nombres de accion.",
                 "//   Datos: DatosGame.Config.Tactil",
                 "//     Botones.<Nombre> { X, Y, R (px de pantalla), Texto, Accion, Mantener (1 = mientras pulsas, 0 = solo al tocar), AccionMantener (opcional: otra accion mientras pulsas), Alterna (1 = se queda puesto hasta volver a tocarlo),",
                 "//       Arrastra (1 = deslizar el dedo mas de Arrastre px apunta a mano hacia alli; el dedo puede salirse del boton) } (EnPausa y Expedicion los mira el juego, no la libreria)",

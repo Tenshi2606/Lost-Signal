@@ -38,6 +38,23 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 191-197: táctil, selector, granadas, clima y mapas grandes
+
+Lo primero, en ordenador: 1, 5, 7 y 9. En móvil: 2, 3 y 4.
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Menú principal > Opciones > Controles > «Colocar botones táctiles». Arrastra FUEGO y cambia su tamaño y su opacidad. Vuelve y entra otra vez. | Se queda como lo dejaste. |
+| 2 | En el móvil, lo mismo desde la pausa en una expedición, y sigue jugando. | Los botones están donde los pusiste y responden justo ahí. |
+| 3 | Joystick: moverlo al otro lado de la pantalla. | Anda al tocar en ese lado. |
+| 4 | «Restablecer». | Vuelve el reparto de fábrica. |
+| 5 | Santuario > expediciones: cambia de pestaña, pasa de página con la rueda y elige un nivel. | Lo abierto sale primero; la ficha es la del nivel elegido. |
+| 6 | Lanza una granada normal y una de pulso. | Cada una con su dibujo, girando y con la luz parpadeando. |
+| 7 | `ConfigGame.Debug.Clima` = `Lluvia`, `Tormenta`, `Niebla` y `Ceniza`, una expedición con cada uno. Entra en un interior. Al acabar, déjalo vacío. | Se ve encima del mundo y debajo del HUD; dentro desaparece y la lluvia suena apagada. No tapa el combate. |
+| 8 | Opciones > Vídeo > «Lluvia y niebla», apagada. | Deja de verse; el sonido sigue. |
+| 9 | Nivel 0: corre dos minutos en línea recta mirando el borde de la pantalla. | Ninguna lámpara ni sombra aparece de golpe. |
+| 10 | Pelear con el Capataz entero. | Igual que antes: avisa, embiste, se aturde contra el muro y cambia de fase. |
+
 ## Fase 190: duración de los resultados
 
 | # | Qué hacer | Qué debe pasar |

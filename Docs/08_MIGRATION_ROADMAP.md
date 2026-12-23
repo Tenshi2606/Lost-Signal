@@ -58,7 +58,17 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - **Solución:** guardar `Piezas` en el suelo. **Toca:** `lsInv.soltar`, recogida, `lsMapa.volcar`. **Riesgo:** medio (persistencia del mapa). Solo si molesta al usuario.
 - **Acepta:** se recoge igual que se tiró, también tras cruzar un portal. **Pruebas:** S · M.
 
+### ◐ EST-17 El jugador coloca sus botones táctiles · mejora pedida (fase 191)
+- **Solución:** Opciones > Controles > «Colocar botones táctiles»: arrastrar, tamaño y opacidad por botón o de todos, y restablecer. Librería `lsTactil` (ADR-108). **Riesgo:** medio, toca la entrada táctil: el reparto de fábrica es el mismo.
+- **Acepta:** en un móvil se colocan, se guardan y responden donde se ven. **Pruebas:** S · M (`Docs/12` «Fases 191-197»).
+
+### ◐ EST-18 Selector de expediciones con muchos niveles · mejora pedida (fase 192)
+- **Solución:** pestañas por categoría en su orden (`Config.Expediciones.Categorias`), páginas de cinco con rueda, y orden fijo: abiertos, bloqueados, por portal y sin descubrir. **Riesgo:** bajo. **Pruebas:** S (40 mapas, 6 categorías) · M.
+
 ## P2 — Sensación y presentación
+
+### ◐ EST-19 Granadas y clima · mejora pedida (fases 193 y 194)
+- **Solución:** dibujo propio de cada granada en el aire, con luz que parpadea; lluvia, tormenta, niebla y ceniza por datos (ADR-107). Solo el Centro tiene clima. **Riesgo:** bajo. **Pruebas:** S · M.
 
 ### ◐ EST-09 Barra de vida pequeña en todos los enemigos · mejora pedida (fase 188)
 - **Problema:** solo la tenían los enemigos con equipo. **Solución:** la misma barra para todos, más pequeña (20 × 2 px), solo si está alerta o herido y nada lo tapa. Un jefe con barra propia arriba no la repite.
@@ -78,7 +88,18 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - **Problema:** no hay ninguna medida del motor. Candidatos, sin confirmar: los 13 `ForEach` de `Sis_Enemigos`, el filtro de tele y la luz.
 - **Solución:** pasos 23 a 25 del recorrido corto. Nada se optimiza antes. **Acepta:** FPS y los tres costes mayores de cada escena. **Pruebas:** M (usuario).
 
+### ◐ EST-20 Mapas grandes · rendimiento (fase 195)
+- **Evidencia:** simulado con un mapa nueve veces mayor; cifras en ADR-109. **Solución:** luces y sombras solo cerca de la cámara y reparto en una pasada. **Riesgo:** medio: si algo se ve aparecer en el borde, subir `LEJOS` en `lsNivel`.
+- **Acepta:** no se ve nacer ninguna luz ni sombra, y va igual o mejor. **Pruebas:** S (mismo mapa con la misma semilla) · M.
+
 ## P4 — Organización y herramientas
+
+### ☑ EST-21 Limpieza de lo que no se usa · deuda (fase 196)
+- **Solución:** fuera cuatro recursos con su archivo, una variable, un evento vacío y tres trozos de código muerto. `val/datos.py` avisa si un recurso deja de usarse. **Pruebas:** V · S.
+
+### ◐ EST-22 Los ataques de jefe, aparte de la IA · deuda (fase 197)
+- **Evidencia:** `lsIA` era el bloque mayor (607 líneas) y cada jefe nuevo lo haría crecer. **Solución:** `lsPatrones`, en el bloque siguiente; el código es el mismo. **Riesgo:** bajo. **Pruebas:** S (`navegacion.js`, jefe entero) · M (pelear con el Capataz).
+- **Revisado y sin tocar:** `lsInv`, `lsMisiones`, `lsComercio`, `lsArmas`, `lsReparto` y `Sis_Contenedores` son grandes, pero crecen por datos. Se parten solo si un tipo nuevo obliga a escribir código en ellos (por ejemplo, un tipo de punto de interés en `lsReparto`).
 
 ### ☑ EST-13 Probar las herramientas de contenido con un comando · deuda (fase 190)
 - **Evidencia:** el 23-dic `nuevo_item`, `nuevo_arma`, `nuevo_enemigo` (Skorn y robot), `nueva_puerta`, `nuevo_tema` y `nuevo_mapa` pasaron en una copia los cuatro validadores. Se comprobó a mano: nada avisa si un cambio de datos rompe una de ellas.

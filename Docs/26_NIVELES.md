@@ -85,6 +85,10 @@ Prueba: 7 mapas más creados con `nuevo_mapa.py` (9 en total, uno de 240×192). 
 2. **Lo común se copia en cada escena** (capas, variables, tilemaps y sus tiles sólidos). Añadir una capa obliga a tocar todas. No se puede evitar en GDevelop, pero `val/datos.py` ya avisa si un mapa se queda atrás, y también si le falta tema, sonido o entrada en `Mapas`.
 3. **Tiles por tema.** Atlas de 32 y los 8 sólidos (8-15) ya están usados: un mueble sólido nuevo pide ampliar el atlas, y ese rango está escrito en `nuevo_tema.py`, `nuevo_mapa.py`, `datos.py` y `tilesWithHitBox`.
 4. **Tamaño de un mapa sin fin.** Se guardan 9 copias de los muros: 112×72 son unos 72.000 tiles; 240×192, unos 415.000. Mejor no pasar de unos 150×150 hasta medirlo en el motor.
+   **Mapas grandes (fase 195, ADR-109):** luces y sombras solo existen cerca de la cámara, así que ya no pesan. Lo que queda son los tiles: para un mapa enorme usa `Bucle` = 0 (sin copias) y cierra el borde con muro, o reparte la zona en varias escenas unidas por portales. Menos piezas sueltas y más tiles: un mueble pintado en el tilemap no cuesta nada. Los enemigos lejanos ya piensan menos (`Config.IA.TickLejos`).
 5. **Un solo archivo de proyecto.** Cada mapa suma entre 0,2 y 0,7 MB: dos ramas que lo editen a la vez chocan.
 6. **`nuevo_mapa.py --rehacer` borra los retoques hechos a mano** en ese mapa.
 7. Un portal puede volver a un mapa distinto del que saliste y ningún validador lo dice (puede ser a propósito). Las salas interiores solo pueden ser rectángulos.
+
+## 10. Clima (fase 194, `lsClima`, ADR-107)
+`Mapas.<Id>.Climas` da la lista con pesos; con la misma semilla sale el mismo. Va por encima de los techos y debajo del HUD, y la luz del nivel lo oscurece. En un interior se desvanece. En Opciones > Vídeo se apaga lo que se ve, no lo que suena. En un generador: `CLIMAS = [{"Clima": "Lluvia", "Peso": 1}]`. Hoy solo lo usa `Mapa_Centro`.
