@@ -24,10 +24,11 @@ Además de su «Acepta», una tarea solo se cierra si cumple estos seis puntos. 
 - ☐ **P0.4 Corregir lo que salga.** Un PR por fallo. *Dep:* P0.2. *Acepta:* nada corta el juego ni pierde objetos. **V S M**
 - ◐ **P0.5 Recuperar un guardado dañado** (ADR-103). Copia buena en cada carga; si el guardado no se lee, se usa sola y avisa. **V S M**
 - ☑ **P0.6 Documentos al día.** Este archivo, `CLAUDE.md` y ADR 099 a 103. **V**
+- ◐ **P0.7 Inventario por partes** (ADR-105, lo pidió el usuario). Seis partes y un núcleo, sin cambiar cómo funciona. **V S M**
 
 ## P1 — Extracción y combate
-- ☐ **P1.1 Enlace de extracción** (ADR-100). `lsExtraccion`: llamar, progreso que baja poco a poco al salir, un golpe lo congela, ruido por tipo, oleadas que se reintentan. *Dep:* P0.4. *Acepta:* cada tipo obliga a jugar distinto y ninguno es siempre el mejor; entre ver u oír una amenaza y su primer golpe hay al menos 1,5 s; nada aparece dentro del radio ni en pantalla; se puede abandonar y volver. **V S M**
-- ☐ **P1.2 Señal, sonido y cierre.** Luz por estado, tono que sube, efecto de salida y «Botín asegurado» antes de los resultados. *Dep:* P1.1. *Acepta:* se distinguen sin texto llamada, resistencia y cierre; se sabe de oído cuánto falta; el cierre dura menos de 2 s; tras perder una extracción, el usuario sabe decir por qué. **S M**
+- ◐ **P1.1 Enlace de extracción** (ADR-100). `lsExtraccion`: llamar, progreso que baja poco a poco al salir, un golpe lo congela, ruido por tipo, oleadas que se reintentan. *Dep:* P0.4. *Acepta:* cada tipo obliga a jugar distinto y ninguno es siempre el mejor; entre ver u oír una amenaza y su primer golpe hay al menos 1,5 s; nada aparece dentro del radio ni en pantalla; se puede abandonar y volver. **V S M**
+- ◐ **P1.2 Señal, sonido y cierre.** Luz por estado, tono que sube, efecto de salida y «Botín asegurado» antes de los resultados. *Dep:* P1.1. *Acepta:* se distinguen sin texto llamada, resistencia y cierre; se sabe de oído cuánto falta; el cierre dura menos de 2 s; tras perder una extracción, el usuario sabe decir por qué. **S M**
 - ☐ **P1.3 Reacción al impacto.** `lsEnemigos.danar`: empuje por arma y peso sin atravesar muros; tope a la pausa de impacto. *Dep:* P0.4. *Acepta:* se distingue pistola de escopeta; nadie acaba en un muro. **V S M**
 - ☐ **P1.4 Familias de armas.** Ligera, automática, pesada y energía en `Config`, con excepciones por arma; casquillos con `lsFx`. *Dep:* P1.3. *Acepta:* se distingue la familia sin mirar el HUD. **V M**
 - ☐ **P1.5 Rodada y golpe enemigo.** `lsMovimiento`: salida con velocidad y pulsación anticipada; aviso y dirección fijada en el cuerpo a cuerpo. *Dep:* P0.4. *Acepta:* un golpe avisado se esquiva rodando. **S M**
@@ -89,4 +90,4 @@ Nada de contenido extenso hasta que P5.3 pase entera en el motor.
 7. Las tiendas venden hasta el tope del nivel más alto desbloqueado.
 
 ## Fuera del plan
-Minimapa permanente, aviso de sector en el HUD, más armas o jefes, otro generador de mapas, partir `Sis_Inventario` porque sí o cambiar la navegación.
+Minimapa permanente, aviso de sector en el HUD, más armas o jefes, otro generador de mapas o cambiar la navegación.

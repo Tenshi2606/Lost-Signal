@@ -14,6 +14,9 @@ Cada `PuntoExtraccion` tiene una variable `Tipo`. Un tipo son solo datos (`Datos
 | `Tardia` | que pasen 5 minutos de expedición | Nivel 1 Túnel |
 | `Ruidosa` | llamarla y aguantar 50 s: la sirena se oye a 900 px y salen 4 grupos fuera de la cámara que van hacia ella | Nivel 0 Ascensor viejo, Nivel 1 Muelle |
 
+- **Extraer es sostener un enlace (23-dic, ADR-100):** dentro del círculo el anillo se llena; al salir espera 0,8 s y luego baja a la mitad de velocidad; un golpe lo para 0,6 s. Todo en `Config.Salidas.Enlace`.
+- **Ruido mientras enlazas** (`Extracciones.<Tipo>.Enlace.Ruido`, px): Libre 520, Ruidosa 600, Corriente y Tardía 200, Pago y Contrabando 0. Encender el generador, esperar o pagar compra una salida más tranquila.
+- **Señales:** luz roja = cerrada, ámbar = llamarla o esperarla, verde = abierta; un pitido se acelera y sube hasta el final; los refuerzos se oyen y un aviso dice por dónde vienen. Al terminar, destello y «Botín asegurado» (1,5 s, se puede saltar) y después los resultados.
 - Los campos se combinan: una salida que pague y además haga ruido es `Coste` + `Oleadas` en un tipo nuevo.
 - Los grupos salen de `Encuentros`, aparecen en un `PuntoPatrulla` (nunca dentro de un muro ni a la vista) y su primera orden es ir a la salida.
 - Lo que hagas dura toda la expedición, también al cruzar un portal: `Expedicion.Mapas.<Mapa>.Salidas.<Nombre>`.
@@ -58,7 +61,7 @@ Ordenado en estas fases: «lo más cercano que se puede usar» (§2), sacar grup
 
 Lo que limita al crecer, por orden:
 1. **Dificultad y botín iguales en todos los niveles**: `Mapas.<Id>.Peligro` es solo texto. Hace falta `Mapas.<Id>.Ajustes {Vida, Dano, Rareza}`.
-2. **`Sis_Inventario`**: un bloque de casi 700 líneas con paneles, arrastre, tienda y dibujo. Partirlo antes de añadirle otro panel que no sea una lista.
+2. (Hecho el 23-dic) `Sis_Inventario` ya va por partes: ADR-105.
 3. **Un tema tiene 32 tiles** y los 8 sólidos están todos usados. Más muebles = ampliar el atlas en `nuevo_tema.py` y `lsNivel`.
 4. **Un solo JSON de 5,5 MB**: con unos 10 mapas conviene «guardar como carpeta» de GDevelop (`Docs/26` §9).
 5. **`Config.Sonido.Escenas`** pide una línea por mapa: podría salir de su tema.

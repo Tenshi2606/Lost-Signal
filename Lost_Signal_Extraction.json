@@ -4275,6 +4275,36 @@
         "name": "assets/iconos/Plano_PiernasCarrera.png",
         "smoothed": false,
         "userAdded": false
+      },
+      {
+        "file": "assets/sonidos/enlace_tono.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "enlace_tono.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/enlace_corte.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "enlace_corte.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/refuerzo.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "refuerzo.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
       }
     ]
   },
@@ -39700,6 +39730,164 @@
                   "value": 0
                 }
               ]
+            },
+            {
+              "name": "Extraccion",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Barras",
+                  "type": "number",
+                  "value": 60,
+                  "persistentUuid": "b6577a69-224c-45c2-b6db-ba8c6d73a9c5"
+                },
+                {
+                  "name": "Bloquea",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "91f4cd2b-5866-4a8f-b612-ab9ba88155e7"
+                },
+                {
+                  "name": "Oculta",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Interfaz",
+                      "persistentUuid": "6de39a3a-197c-40c1-9a5f-5ab2eae79206"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Controles",
+                      "persistentUuid": "595a4c70-701e-499d-9f63-a79161c87e66"
+                    }
+                  ],
+                  "persistentUuid": "ad4cf55c-e674-44f0-b73d-d116a95400a7"
+                },
+                {
+                  "name": "Pasos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Sonido",
+                          "persistentUuid": "e1a97b60-cc53-48d5-b3c9-37f877e4d2e0"
+                        },
+                        {
+                          "name": "Nombre",
+                          "type": "string",
+                          "value": "Extraido",
+                          "persistentUuid": "8009836a-4e68-428d-b437-7b426cc3b715"
+                        }
+                      ],
+                      "persistentUuid": "dcee7c6c-c3aa-4632-bf06-3d294ccddd16"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "VFX",
+                          "persistentUuid": "c8eace8f-4375-448d-863c-49444248666f"
+                        },
+                        {
+                          "name": "Id",
+                          "type": "string",
+                          "value": "Extraccion",
+                          "persistentUuid": "3a03f6ca-de4e-4e50-b2d9-f0c03eb238d0"
+                        }
+                      ],
+                      "persistentUuid": "8a6c614b-8cb3-4cae-a270-ee9a6e039316"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Camara",
+                          "persistentUuid": "c8bc10ee-b1dd-4083-a6ba-6da62274c0ce"
+                        },
+                        {
+                          "name": "ZoomX",
+                          "type": "number",
+                          "value": 1.35,
+                          "persistentUuid": "624ec960-4632-4c39-9dc6-fb06eef1efd2"
+                        },
+                        {
+                          "name": "Duracion",
+                          "type": "number",
+                          "value": 1.5,
+                          "persistentUuid": "373b5b0d-c2e3-481b-8d3f-4c830121e691"
+                        },
+                        {
+                          "name": "Junto",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "eb73f8d0-9c4b-479f-8b87-2a2bfe2498ba"
+                        }
+                      ],
+                      "persistentUuid": "e7c447f2-dd78-4700-99c3-b90c7a6e8c28"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Texto",
+                          "persistentUuid": "053fb382-8acd-4f9a-8165-1b1ccb13d6c0"
+                        },
+                        {
+                          "name": "Clave",
+                          "type": "string",
+                          "value": "Asegurado",
+                          "persistentUuid": "523a0405-18e6-4e21-88a5-1bc328b7042f"
+                        },
+                        {
+                          "name": "Pos",
+                          "type": "string",
+                          "value": "abajo",
+                          "persistentUuid": "e75b60fd-206d-4c94-928a-24385c7564fe"
+                        },
+                        {
+                          "name": "Duracion",
+                          "type": "number",
+                          "value": 1.5,
+                          "persistentUuid": "5b0356b0-2387-46d5-a565-273400349744"
+                        }
+                      ],
+                      "persistentUuid": "9000d3c6-1f4e-45c6-a5d6-5fbbac76eb94"
+                    }
+                  ],
+                  "persistentUuid": "7b712eb8-6b77-4e16-a82f-c8582ef0596a"
+                },
+                {
+                  "name": "Saltable",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "3196b464-a656-4521-b9d3-8eaac849a500"
+                },
+                {
+                  "name": "UnaVez",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9212d118-4999-4fc7-add7-f757a9f47637"
+                }
+              ],
+              "persistentUuid": "5a513ae9-c36a-440e-816b-84a752bfc25b"
             }
           ]
         },
@@ -47048,24 +47236,6 @@
                   "persistentUuid": "9180b99b-a139-4ad5-92c1-ceba42348436"
                 },
                 {
-                  "name": "ColorAbierta",
-                  "type": "string",
-                  "value": "120;255;160",
-                  "persistentUuid": "16f8c5df-708f-48d8-92d8-1777d07c9239"
-                },
-                {
-                  "name": "ColorEspera",
-                  "type": "string",
-                  "value": "255;205;90",
-                  "persistentUuid": "0be85a1f-578d-48f4-aa57-374773c3cb10"
-                },
-                {
-                  "name": "ColorCerrada",
-                  "type": "string",
-                  "value": "190;195;205",
-                  "persistentUuid": "9521d784-8322-4e38-8800-a93e1624f309"
-                },
-                {
                   "name": "Vista",
                   "type": "number",
                   "value": 420,
@@ -47076,6 +47246,108 @@
                   "type": "number",
                   "value": 32,
                   "persistentUuid": "bef2596b-bd8b-4491-ba47-39d6f6dd8330"
+                },
+                {
+                  "name": "ColorAbierta",
+                  "type": "string",
+                  "value": "120;255;160",
+                  "persistentUuid": "1a8a12d0-e475-41b5-9a67-720efb895df8"
+                },
+                {
+                  "name": "ColorEspera",
+                  "type": "string",
+                  "value": "255;205;90",
+                  "persistentUuid": "8997818a-16c6-4867-97f7-4da48e163b92"
+                },
+                {
+                  "name": "ColorCerrada",
+                  "type": "string",
+                  "value": "235;85;75",
+                  "persistentUuid": "464b5f95-b9e4-4696-9807-f42aebc08988"
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Abierta",
+                      "type": "number",
+                      "value": 110,
+                      "persistentUuid": "457e4a5c-7276-4e1c-87a3-4263d946f58a"
+                    },
+                    {
+                      "name": "Cerrada",
+                      "type": "number",
+                      "value": 70,
+                      "persistentUuid": "ebdd5f99-c041-4d13-98bb-43d352df8e6e"
+                    }
+                  ],
+                  "persistentUuid": "3687f25b-1041-4303-8742-a21ef291ee37"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Gracia",
+                      "type": "number",
+                      "value": 0.8,
+                      "persistentUuid": "23fb039b-38ea-4199-a912-68c750cc358a"
+                    },
+                    {
+                      "name": "Baja",
+                      "type": "number",
+                      "value": 0.5,
+                      "persistentUuid": "37290a6f-24fc-43ea-82b6-0759723bb4c0"
+                    },
+                    {
+                      "name": "Golpe",
+                      "type": "number",
+                      "value": 0.6,
+                      "persistentUuid": "959696ac-60a5-4db4-bf76-472ea3cbe2ca"
+                    },
+                    {
+                      "name": "Avisa",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "40cc664f-0ea4-4e27-9f22-b8782940d954"
+                    },
+                    {
+                      "name": "Tono",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "35a9a70f-24ec-4686-8ac1-859c6c4e3514"
+                        },
+                        {
+                          "name": "Rapido",
+                          "type": "number",
+                          "value": 0.22,
+                          "persistentUuid": "6bea1122-d14c-464a-9103-42eb89aba741"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 0.8,
+                          "persistentUuid": "fd9aef95-fe19-4191-b6c2-e98bc219d478"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1.6,
+                          "persistentUuid": "5b005d9f-6c9b-48a7-8762-51dd698b1c11"
+                        }
+                      ],
+                      "persistentUuid": "e8bbc53e-386f-4e46-9b3b-78eee2eced15"
+                    }
+                  ],
+                  "persistentUuid": "a28f2411-c5f4-4399-9cf6-30b27755a1a2"
                 }
               ],
               "persistentUuid": "269571fa-6943-4685-9350-f7b83d5bf153"
@@ -59868,6 +60140,12 @@
                               "persistentUuid": "a5188597-7757-4034-944d-e692eab216a7",
                               "type": "string",
                               "value": "{tecla}: skip"
+                            },
+                            {
+                              "name": "Asegurado",
+                              "type": "string",
+                              "value": "Loot secured",
+                              "persistentUuid": "eb1e055b-26cd-43a2-b1a8-4acaff707f7b"
                             }
                           ]
                         },
@@ -62646,40 +62924,40 @@
                               "folded": true,
                               "children": [
                                 {
-                                  "name": "Libre",
-                                  "type": "string",
-                                  "value": "free",
-                                  "persistentUuid": "d4956231-6b46-4aa0-abe2-54beca2fda3e"
-                                },
-                                {
-                                  "name": "Corriente",
-                                  "type": "string",
-                                  "value": "needs its generator on",
-                                  "persistentUuid": "ac9472bc-6300-4c17-a430-32bfcf96a379"
-                                },
-                                {
-                                  "name": "Pago",
-                                  "type": "string",
-                                  "value": "paid with materials",
-                                  "persistentUuid": "3a3c73a1-363c-466a-b2cc-6974fbb75c8f"
-                                },
-                                {
-                                  "name": "Contrabando",
-                                  "type": "string",
-                                  "value": "paid with credits",
-                                  "persistentUuid": "3eca8099-0d0c-4e7e-842e-14238a214d5f"
-                                },
-                                {
-                                  "name": "Tardia",
-                                  "type": "string",
-                                  "value": "opens after 5 minutes",
-                                  "persistentUuid": "64a6b638-74cc-4f89-bebf-3eab39f305a4"
-                                },
-                                {
                                   "name": "Ruidosa",
                                   "type": "string",
                                   "value": "must be called and is very loud",
                                   "persistentUuid": "30e2bc2d-468c-4727-b400-db1fb370396a"
+                                },
+                                {
+                                  "name": "Libre",
+                                  "type": "string",
+                                  "value": "free, but it can be heard",
+                                  "persistentUuid": "14fe1b25-55cf-40fd-afea-01782d9d5a44"
+                                },
+                                {
+                                  "name": "Corriente",
+                                  "type": "string",
+                                  "value": "needs its generator on; discreet",
+                                  "persistentUuid": "c53bb6f9-68e1-4c0c-af99-b17ee05a076e"
+                                },
+                                {
+                                  "name": "Pago",
+                                  "type": "string",
+                                  "value": "paid with materials; silent",
+                                  "persistentUuid": "710ec0e5-27b5-4635-a298-d82ceb9a4b9b"
+                                },
+                                {
+                                  "name": "Contrabando",
+                                  "type": "string",
+                                  "value": "paid with credits; silent",
+                                  "persistentUuid": "94f9fb57-cad4-4ec8-ad21-7d0fea128882"
+                                },
+                                {
+                                  "name": "Tardia",
+                                  "type": "string",
+                                  "value": "opens after 5 minutes; discreet",
+                                  "persistentUuid": "63047f68-eedc-4bf1-8931-40dd631c4716"
                                 }
                               ],
                               "persistentUuid": "08dda289-05ef-44dd-abde-28b41e300ab2"
@@ -62763,6 +63041,36 @@
                                 }
                               ],
                               "persistentUuid": "fb0e6048-df2f-449b-8250-1362d47a27ed"
+                            },
+                            {
+                              "name": "Enlace",
+                              "type": "string",
+                              "value": "Linking: {p}%",
+                              "persistentUuid": "13da751b-88b3-40cd-9969-9b8404abf90b"
+                            },
+                            {
+                              "name": "Corte",
+                              "type": "string",
+                              "value": "Link interrupted by the hit",
+                              "persistentUuid": "230679f3-62b6-418a-84ae-2b944fb1d757"
+                            },
+                            {
+                              "name": "Vuelve",
+                              "type": "string",
+                              "value": "Come back: {p}%",
+                              "persistentUuid": "172803ad-1d3a-4104-8272-bf5531498c1c"
+                            },
+                            {
+                              "name": "Perdido",
+                              "type": "string",
+                              "value": "Link lost: you left {salida}",
+                              "persistentUuid": "106a8dd0-9ffb-40b2-a27f-15f92952945a"
+                            },
+                            {
+                              "name": "Refuerzo",
+                              "type": "string",
+                              "value": "Reinforcements from the {rumbo}",
+                              "persistentUuid": "7a7aa352-fe0a-4fd7-a4ee-414341cb83ce"
                             }
                           ],
                           "persistentUuid": "70a81732-f833-494c-b982-de35338d1c72"
@@ -95610,6 +95918,156 @@
                 }
               ],
               "persistentUuid": "c69d1c49-7799-48e7-8798-1acd68f6817a"
+            },
+            {
+              "name": "EnlaceTono",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9aacefc8-36c6-4d32-a74d-9582980dda80"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "67613b21-5baf-4acc-972d-1d80725cd840"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "enlace_tono.wav",
+                  "persistentUuid": "35300396-b46e-4106-a06d-3066caf5d5b2"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "8550adb6-4a3b-450d-bd26-340b6d7688d5"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "fb71bdcd-867b-4ee8-889a-dff74ef40862"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9410c861-0935-4e66-9047-9e7694da3a36"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "9bba23f6-2f44-450a-8cfd-c360802e4f34"
+                }
+              ],
+              "persistentUuid": "3eafc47a-c77e-4a67-85b5-d3ee7a7f5104"
+            },
+            {
+              "name": "EnlaceCorte",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "a728554c-155a-481a-bdbd-9b6c190bfb81"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "23d942b1-a6f6-4f0f-a88d-22a6087ee028"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "enlace_corte.wav",
+                  "persistentUuid": "79255f7b-4f11-48eb-8bd8-facffab54d7f"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "19ca21c8-0927-47d9-a39f-83fca869189d"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "a8405ef6-7be4-4ffa-92fb-4d4d2a4706cc"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "db567634-8b61-4ee5-b9fe-e8af6b7c7c43"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.55,
+                  "persistentUuid": "f2a95427-2079-40e7-b03a-002e63720eec"
+                }
+              ],
+              "persistentUuid": "818b4c0a-b063-42ec-83b1-e1ad45273406"
+            },
+            {
+              "name": "Refuerzo",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "2b7931a1-459d-4e7d-91ce-b9e712ae2b87"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "92cdfaf6-0e11-48e6-bdf6-58f91f6dc197"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "refuerzo.wav",
+                  "persistentUuid": "f35ea66f-4462-4396-80c7-3f9890325d10"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "75d20ac4-16ae-46ad-bfe5-87c792e25182"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "79a9ae75-584e-4246-aea7-a2d647a2c71b"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "110014bf-80b1-4949-9504-1360bcc1aea4"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "7194b6aa-5be2-4717-ac30-97473eb72c11"
+                }
+              ],
+              "persistentUuid": "df023ef3-874d-4ec7-96f7-a8f7e188eefa"
             }
           ]
         },
@@ -111597,6 +112055,12 @@
                   "persistentUuid": "3548ca91-2e5d-4b3b-b25c-17f9068a4018",
                   "type": "string",
                   "value": "{tecla}: saltar"
+                },
+                {
+                  "name": "Asegurado",
+                  "type": "string",
+                  "value": "Botín asegurado",
+                  "persistentUuid": "cd029388-c8ea-4a73-8e85-523a4eeaf720"
                 }
               ]
             },
@@ -114393,40 +114857,40 @@
                   "folded": true,
                   "children": [
                     {
-                      "name": "Libre",
-                      "type": "string",
-                      "value": "libre",
-                      "persistentUuid": "8715c3dc-8538-49c0-8515-0081827c55b9"
-                    },
-                    {
-                      "name": "Corriente",
-                      "type": "string",
-                      "value": "necesita encender su generador",
-                      "persistentUuid": "7d472408-284a-4707-a418-822a59906f90"
-                    },
-                    {
-                      "name": "Pago",
-                      "type": "string",
-                      "value": "se paga con material",
-                      "persistentUuid": "1cac08cb-b9ba-4e5e-b8d9-abd38526c601"
-                    },
-                    {
-                      "name": "Contrabando",
-                      "type": "string",
-                      "value": "se paga con créditos",
-                      "persistentUuid": "c6fcf74b-415a-427f-a097-e80ac407cb76"
-                    },
-                    {
-                      "name": "Tardia",
-                      "type": "string",
-                      "value": "abre a los 5 minutos",
-                      "persistentUuid": "9662cda5-98bc-4026-9590-bb09f82dfd9e"
-                    },
-                    {
                       "name": "Ruidosa",
                       "type": "string",
                       "value": "hay que llamarla y hace mucho ruido",
                       "persistentUuid": "fa1b5228-f736-43e3-98f0-fb24bc66490e"
+                    },
+                    {
+                      "name": "Libre",
+                      "type": "string",
+                      "value": "libre, pero se oye",
+                      "persistentUuid": "d5865741-1615-4031-8688-144137440ef0"
+                    },
+                    {
+                      "name": "Corriente",
+                      "type": "string",
+                      "value": "necesita encender su generador; discreta",
+                      "persistentUuid": "91596e07-331e-4454-bf8f-8b0ddc0d2d3a"
+                    },
+                    {
+                      "name": "Pago",
+                      "type": "string",
+                      "value": "se paga con material; silenciosa",
+                      "persistentUuid": "bf42a74f-fb37-48a4-8127-1b4419810b06"
+                    },
+                    {
+                      "name": "Contrabando",
+                      "type": "string",
+                      "value": "se paga con créditos; silenciosa",
+                      "persistentUuid": "1f359cc6-d424-44b1-bdf7-d4aaa594292e"
+                    },
+                    {
+                      "name": "Tardia",
+                      "type": "string",
+                      "value": "abre a los 5 minutos; discreta",
+                      "persistentUuid": "d63dfddf-1466-465c-9b00-b30eee3d87ca"
                     }
                   ],
                   "persistentUuid": "0a37aa82-80a7-4ed5-96cd-8d3c7e9e2db7"
@@ -114510,6 +114974,36 @@
                     }
                   ],
                   "persistentUuid": "2adffb6e-d7bf-47e7-a74e-7022dcbe4876"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "string",
+                  "value": "Enlazando: {p} %",
+                  "persistentUuid": "a0475fef-6fb6-4c74-8759-38e40632cae0"
+                },
+                {
+                  "name": "Corte",
+                  "type": "string",
+                  "value": "Enlace cortado por el golpe",
+                  "persistentUuid": "38ff6c5a-fb0f-4559-ba09-7ecfa8a8a127"
+                },
+                {
+                  "name": "Vuelve",
+                  "type": "string",
+                  "value": "Vuelve: {p} %",
+                  "persistentUuid": "f85fb9fb-6bb7-4508-88c3-b56e22c969e6"
+                },
+                {
+                  "name": "Perdido",
+                  "type": "string",
+                  "value": "Enlace perdido: te alejaste de {salida}",
+                  "persistentUuid": "d29dafe1-e058-4e46-bc1b-e9f67c13f5c6"
+                },
+                {
+                  "name": "Refuerzo",
+                  "type": "string",
+                  "value": "Refuerzos por el {rumbo}",
+                  "persistentUuid": "2894f29a-4796-44fa-9a23-5cfd057c3872"
                 }
               ],
               "persistentUuid": "a25954ab-f37d-4eb0-bcd3-e4974ec650c7"
@@ -116496,6 +116990,86 @@
                 }
               ],
               "persistentUuid": "5f861ba4-d545-4e82-9c54-57e80acdc987"
+            },
+            {
+              "name": "Extraccion",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "ae1c9d7e-3255-404d-bcd3-849fdb05f786"
+                },
+                {
+                  "name": "Baja",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "943b89d9-0ae7-4354-84d3-68f6ab35d69c"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 46,
+                  "persistentUuid": "e2a4c5ec-c777-42f8-b276-7e734bfd2bf8"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "150;255;190",
+                  "persistentUuid": "86c97265-e5f7-41e2-9b3a-44b9ca1be180"
+                },
+                {
+                  "name": "ColorFin",
+                  "type": "string",
+                  "value": "235;255;245",
+                  "persistentUuid": "9b3f3cb9-40a2-40c7-bb2b-462012bea746"
+                },
+                {
+                  "name": "Duracion",
+                  "type": "number",
+                  "value": 0.9,
+                  "persistentUuid": "f0462db8-52c1-476d-9988-52f59f5521f6"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 1.4,
+                  "persistentUuid": "96db3225-5ecc-417d-9c86-1fadc3e3760b"
+                },
+                {
+                  "name": "Flujo",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "2fa97f7b-c28a-49e7-9f9c-30e94c15de89"
+                },
+                {
+                  "name": "Objeto",
+                  "type": "string",
+                  "value": "SangreImpacto",
+                  "persistentUuid": "936b12f0-aa8f-4ffb-a073-cedd0a1fb7a2"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "b4c5efb8-cf4d-43d0-8489-009e5961fa0d"
+                },
+                {
+                  "name": "Temblor",
+                  "type": "number",
+                  "value": 0.12,
+                  "persistentUuid": "d18afdb2-5233-42ab-8716-68a9c30cf533"
+                },
+                {
+                  "name": "Z",
+                  "type": "number",
+                  "value": 6,
+                  "persistentUuid": "45c86938-305f-47cc-96b9-bcab8883d4b7"
+                }
+              ],
+              "persistentUuid": "f6f1c7fb-3878-4a1d-b02f-81376aa86c32"
             }
           ]
         },
@@ -120915,6 +121489,20 @@
                   "type": "string",
                   "value": "120;255;160",
                   "persistentUuid": "3f2caa77-9a77-4b13-971e-8ec9b38ecdf5"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 520,
+                      "persistentUuid": "e476c76f-9128-4860-ae4e-39e81cf723ac"
+                    }
+                  ],
+                  "persistentUuid": "d38439d9-e174-4edd-921c-f58cef93cf67"
                 }
               ],
               "persistentUuid": "d3796610-ead7-4ba9-ada9-915b231b87ff"
@@ -120961,6 +121549,20 @@
                     }
                   ],
                   "persistentUuid": "5b1b044c-1e78-40fa-ad1b-b914bb443a6f"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 200,
+                      "persistentUuid": "65c9afbb-e2e8-4827-a030-8ff9db47d557"
+                    }
+                  ],
+                  "persistentUuid": "3a5d48c8-41bf-4476-a4a9-ea8e0ee099fb"
                 }
               ],
               "persistentUuid": "b867a59a-8a8f-4659-bd0b-ea9e49e8bb75"
@@ -121079,6 +121681,20 @@
                     }
                   ],
                   "persistentUuid": "8687d56a-49f4-4f9c-917c-84efc5e36fc6"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "822583c4-c278-480b-99a3-36f3d8989fad"
+                    }
+                  ],
+                  "persistentUuid": "e34eba16-d595-4454-90dc-4b924fc43193"
                 }
               ],
               "persistentUuid": "0da55f74-73b5-405f-91b2-873de0c682ab"
@@ -121158,6 +121774,20 @@
                     }
                   ],
                   "persistentUuid": "2e236590-de9e-4a1e-bb93-1c45af713c86"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "6f430862-5264-4ef4-a2a9-61420ef9cc62"
+                    }
+                  ],
+                  "persistentUuid": "00a122f5-940f-4631-8e4b-0243f97b3a4f"
                 }
               ],
               "persistentUuid": "00bed963-7942-4f47-973c-4bd28d4cca91"
@@ -121204,6 +121834,20 @@
                     }
                   ],
                   "persistentUuid": "0ca6c695-993d-4300-aff7-b19ef2ae4d9e"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 200,
+                      "persistentUuid": "fb0d9c12-c082-49d8-8fe7-e50e74d51347"
+                    }
+                  ],
+                  "persistentUuid": "fe8ea541-c251-4cde-81ea-448d093fedf4"
                 }
               ],
               "persistentUuid": "0c601d07-5be0-4ce0-9f03-2ddab766cff9"
@@ -121274,8 +121918,14 @@
                     {
                       "name": "Distancia",
                       "type": "number",
-                      "value": 380,
-                      "persistentUuid": "d5d3dabc-b73a-455e-a1f3-ac6a2b5aed67"
+                      "value": 460,
+                      "persistentUuid": "d0d234a0-69bb-4ae1-a1a1-5548891897e5"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Refuerzo",
+                      "persistentUuid": "d9a383b2-94af-4149-a2a2-d2f3a18936ef"
                     }
                   ],
                   "persistentUuid": "ab904ed5-435c-4159-84dd-8bc45c10d55c"
@@ -121311,6 +121961,20 @@
                     }
                   ],
                   "persistentUuid": "1b07cadf-6c66-4b26-a8fa-76e1291489c1"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 600,
+                      "persistentUuid": "153f6c39-9aef-4632-8daa-a98f3a47d88e"
+                    }
+                  ],
+                  "persistentUuid": "4e1580a1-73e9-4a5f-8b4d-b25c5be0aeb5"
                 }
               ],
               "persistentUuid": "dab7fe93-97a1-47bc-a171-aa04472e5091"
@@ -125239,6 +125903,12 @@
               "persistentUuid": "1f1d5f50-354a-448b-946b-f503039e6b3f",
               "type": "number",
               "value": 0
+            },
+            {
+              "name": "Punto",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "5d531dd7-8755-4a70-b555-e063baa9f572"
             }
           ]
         },
@@ -148722,6 +149392,436 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
+                "// Inventario, parte Robot (contrato: bloque Nucleo): integridad, estados y armadura bajo las piezas. Soltar encima una reparacion la usa (supervivencia.js la aplica al cerrar).",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
+                "  if (PT.Robot && PT.Robot.version === 1) return;",
+                "  const donde = function (K) { return !!K.robot && K.dentro(K.robot, K.robot.w, K.robot.h); };",
+                "  const reparar = function (K, d) {",
+                "    const L = K.L, def = L.def(d.e.ItemId), TJ = K.TJ;",
+                "    let aviso = \"\";",
+                "    if (!K.enExp) aviso = \"VidaLlena\";",
+                "    else if (d.tipo !== \"Mochila\") aviso = \"SoloMochila\";",
+                "    else if (!def || def.Tipo !== \"reparacion\") aviso = \"NoSirve\";",
+                "    else if (!K.RO.sirve(def, K.robot.r)) aviso = \"VidaLlena\";",
+                "    else if (game.lsMovimiento && !game.lsMovimiento.puede(K.scene, \"Tratar\")) aviso = \"Ocupado\"; // Config.Jugador.Acciones.Tratar.ImpedidaPor",
+                "    if (aviso) { L.aviso(K.scene, TJ.getChild(aviso).getAsString(), 2); return; }",
+                "    const Cu = K.player.getVariables().get(\"Curacion\");",
+                "    Cu.getChild(\"Usando\").setNumber(1); Cu.getChild(\"Progreso\").setNumber(0); Cu.getChild(\"Uid\").setString(d.e.uid);",
+                "  };",
+                "  PT.Robot = {",
+                "    version: 1,",
+                "    armar: function (K) {",
+                "      K.robot = K.RO ? { x: K.xPartes, y: K.fila(4) + 20, w: 3 * (2 * K.C + 14) - 14, h: K.C, r: K.RO.estado(K.raiz, K.player), a: K.RO.armadura(K.raiz) } : null;",
+                "    },",
+                "    firma: function (K) { const b = K.robot; return b ? JSON.stringify([b.r, b.a && Math.round(b.a.dur)]) : \"\"; },",
+                "    soltar: function (K, d) { if (!donde(K)) return undefined; reparar(K, d); K.devolver(d); return true; },",
+                "    pintar: function (K) {",
+                "      if (!K.robot) return;",
+                "      const b = K.robot, rect = K.rect, base = Math.max(1, K.RO.maxima(K.raiz, 0)), k = Math.max(0, b.r.Actual / base), km = Math.min(1, b.r.Maxima / base), f = b.r.Actual / Math.max(1, b.r.Maxima);",
+                "      rect(b.x - 6, b.y - 6, b.w + 12, b.h + 12, \"16;16;20\", 225, K.U.drag && donde(K) ? \"255;255;255\" : \"90;90;100\");",
+                "      rect(b.x, b.y, b.w, b.h, \"34;34;40\", 255, \"60;60;70\");",
+                "      if (km < 1) rect(b.x + b.w * km, b.y, b.w * (1 - km), b.h, \"70;70;70\", 230, null);",
+                "      if (k > 0) rect(b.x, b.y, b.w * k, b.h, f > 0.5 ? \"60;150;80\" : f > 0.25 ? \"190;150;50\" : \"190;60;60\", 220, null);",
+                "    },",
+                "    textos: function (K) {",
+                "      if (!K.robot) return;",
+                "      const b = K.robot, texto = K.texto, TJ = K.TJ, EST = game.lsDatos.leer(\"Estados\");",
+                "      texto(TJ.getChild(\"Estado\").getAsString(), K.xPartes, b.y - 44, 16);",
+                "      texto(TJ.getChild(\"Integridad\").getAsString() + \"   \" + Math.ceil(b.r.Actual) + \"/\" + Math.round(b.r.Maxima), b.x, b.y - 22, 14);",
+                "      const lineas = [];",
+                "      if (b.r.Estructural > 0) lineas.push(TJ.getChild(\"Estructural\").getAsString() + \" -\" + b.r.Estructural);",
+                "      const prot = Math.round(K.RO.modulos(K.raiz).prot * 100);",
+                "      if (b.a) lineas.push(b.a.def.Nombre + \"   \" + Math.ceil(b.a.dur) + \"/\" + b.a.max);",
+                "      if (prot) lineas.push(TJ.getChild(\"Blindaje\").getAsString() + \" +\" + prot + \"%\");",
+                "      Object.keys(b.r.Estados).forEach(function (id) { if (EST[id]) lineas.push(EST[id].Nombre + (b.r.Estados[id].Pilas > 1 ? \" x\" + b.r.Estados[id].Pilas : \"\")); });",
+                "      const Cu = K.enExp ? K.player.getVariables().get(\"Curacion\") : null;",
+                "      if (Cu && Cu.getChild(\"Usando\").getAsNumber() === 1) {",
+                "        const e = K.raiz.getChild(\"Mochila\").toJSObject().find(function (x) { return x.uid === Cu.getChild(\"Uid\").getAsString(); });",
+                "        if (e) lineas.push(TJ.getChild(\"Reparando\").getAsString() + \" (\" + K.L.nombre(e.ItemId) + \") \" + TJ.getChild(\"AlCerrar\").getAsString());",
+                "      }",
+                "      lineas.forEach(function (l, i) { texto(l, b.x, b.y + b.h + 10 + i * 18, 13); });",
+                "    }",
+                "  };",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Inventario, parte Tienda (contrato: bloque Nucleo): casillas de trato, pestañas de categoria y precios.",
+                "// Trato (fases 83 y 87): Comprar (clones del stock) y Vender (lista protegida: salen de la mochila hasta el trato) viven en U.trato {compra, venta}; no se paga ni se cobra al soltar. Las reglas son de lsComercio.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
+                "  if (PT.Tienda && PT.Tienda.version === 1) return;",
+                "  // Lo que sale de K.T: zC, zV (casillas), btn (Hacer trato), y ayudas para poner y quitar",
+                "  const refresca = function (K) { // tras un trato o al cambiar de pestaña: categorias y stock de la categoria elegida",
+                "    const U = K.U, CO = game.lsComercio;",
+                "    U.cats = CO.categorias(U.tienda); if (!U.cats.some(function (k) { return k.cat === U.catT; })) U.catT = U.cats.length ? U.cats[0].cat : \"\";",
+                "    U.otro.fromJSObject(CO.stock(U.tienda, U.catT));",
+                "  };",
+                "  const repetida = function (K, c) { const PG = game.lsProgreso; return !!PG && PG.esMejora(c.ItemId) && K.U.trato.compra.some(function (z) { return z.ItemId === c.ItemId && z.uid !== c.uid; }); }; // una mejora se compra una vez",
+                "  const hueco = function (K, zona, z, e) { const t = K.L.tam(e.ItemId); return K.L.hueco(K.U.trato[zona], t.w, t.h, z.tipo); };",
+                "  const avisoVenta = function (K, e) { return K.CO.precioVenta(K.U.tienda, e) <= 0 ? K.CO.noVende(e) : hueco(K, \"venta\", K.T.zV, e) ? \"\" : \"TratoLleno\"; };",
+                "  const aVenta = function (K, e) { const av = avisoVenta(K, e); if (av) return av; const q = hueco(K, \"venta\", K.T.zV, e); e.X = q.x; e.Y = q.y; delete e.Seccion; K.U.trato.venta.push(e); return \"\"; };",
+                "  const aCompra = function (K, c) { const q = hueco(K, \"compra\", K.T.zC, c); if (repetida(K, c)) return \"TratoMejora\"; if (!q) return \"TratoLleno\"; c.X = q.x; c.Y = q.y; K.U.trato.compra.push(c); return \"\"; };",
+                "  const mas = function (t) { return Object.keys(t.Coste || {}).length ? \"+\" : \"\"; }; // ademas pide materiales",
+                "  PT.Tienda = {",
+                "    version: 1,",
+                "    abrir: function (K) { const U = K.U; U.trato = U.tienda ? { compra: [], venta: [] } : null; U.cats = U.tienda ? game.lsComercio.categorias(U.tienda) : null; U.catT = U.cats && U.cats.length ? U.cats[0].cat : \"\"; },",
+                "    cerrar: function (K) { const U = K.U; if (U.trato) game.lsComercio.tratoDevolver(U.trato.venta); U.trato = null; U.cats = null; }, // lo puesto a vender vuelve a la mochila (fase 83)",
+                "    armar: function (K) {",
+                "      const U = K.U, C = K.C, o = K.otroP; K.CO = U.tienda ? game.lsComercio : null; K.T = null; if (!K.CO || !U.trato) return;",
+                "      const zy = K.oy + 70 + o.h * C + 60, zw = 6, zh = Math.max(3, Math.min(6, Math.floor((K.oy + K.H - zy - 110) / C))), // 6 columnas; filas segun el espacio hasta la ayuda",
+                "        ad = function (k) { return { toJSObject: function () { return U.trato[k]; }, fromJSObject: function (l) { U.trato[k] = l; } }; }; // v = adaptador de la lista",
+                "      const zC = { zona: \"compra\", x: K.ox + K.W - 40 - zw * C, y: zy, w: zw, h: zh, v: ad(\"compra\"), tipo: { w: zw, h: zh }, titulo: K.tc(\"ZonaCompra\") };",
+                "      const zV = { zona: \"venta\", x: zC.x - 8 - zw * C, y: zy, w: zw, h: zh, v: ad(\"venta\"), tipo: { w: zw, h: zh }, titulo: K.tc(\"ZonaVenta\") };",
+                "      K.paneles.push(zC, zV); K.T = { zC: zC, zV: zV, btn: { x: zC.x + zC.w * C - 150, y: zC.y + zC.h * C + 16, w: 150, h: 34 } };",
+                "      if (U.cats && U.cats.length > 1) o.tabs = true; // pestañas de categoria sobre el panel del vendedor",
+                "    },",
+                "    destino: function (K, d, p) {",
+                "      if (d.tienda || d.zonaC) { // lo de la tienda o de la casilla de compra solo se queda en la casilla de compra; soltarlo sobre la tienda lo quita",
+                "        if (p.zona === \"compra\") { const rc = K.destinoPanel(d, p); if (repetida(K, d.e)) { rc.ok = false; rc.aviso = \"TratoMejora\"; } return rc; }",
+                "        return p.tienda && d.zonaC ? { x: p.x, y: p.y, w: p.w * K.C, h: p.h * K.C, ok: true, hacer: function () { return true; } } : null;",
+                "      }",
+                "      if (p.zona === \"compra\") return null;",
+                "      if (!p.tienda && p.zona !== \"venta\") return undefined;",
+                "      // poner a vender: sale del inventario a la casilla de venta; no se cobra hasta el trato",
+                "      if (p.zona === \"venta\") { const rv = K.destinoPanel(d, p); if (K.CO.precioVenta(K.U.tienda, d.e) <= 0) { rv.ok = false; rv.aviso = K.CO.noVende(d.e); } return rv; }",
+                "      if (d.zonaV) return null; // lo puesto a vender, soltado sobre la tienda, vuelve a la casilla",
+                "      const av = avisoVenta(K, d.e);",
+                "      return { x: p.x, y: p.y, w: p.w * K.C, h: p.h * K.C, ok: !av, aviso: av, hacer: function () { return !aVenta(K, d.e); } };",
+                "    },",
+                "    rapido: function (K, p, e) { // clic derecho / doble toque con tienda abierta: poner en su casilla o quitar de ella",
+                "      if (!K.CO) return undefined;",
+                "      const U = K.U; let av = \"\";",
+                "      if (p.zona === \"compra\") U.trato.compra = U.trato.compra.filter(function (x) { return x.uid !== e.uid; }); // quitar de la casilla: la compra se descarta, la venta vuelve",
+                "      else if (p.zona === \"venta\") { U.trato.venta = U.trato.venta.filter(function (x) { return x.uid !== e.uid; }); K.CO.tratoDevolver([e]); }",
+                "      else if (p.tienda) av = aCompra(K, K.clon(e));",
+                "      else { av = aVenta(K, e); if (!av) K.quita(p, e.uid); }",
+                "      if (av) K.L.aviso(K.scene, K.tc(av), 2);",
+                "      U.sucio = true; return true;",
+                "    },",
+                "    clic: function (K) {",
+                "      const U = K.U, o = K.otroP, w = 84;",
+                "      U.pestT = o && o.tabs ? U.cats.map(function (k, i) { return { x: o.x + o.w * K.C - (U.cats.length - i) * w, y: o.y - 26, w: w - 2, h: 20, cat: k.cat }; }) : [];",
+                "      const t = K.pulsado(U.pestT); if (t && t.cat !== U.catT) { U.catT = t.cat; refresca(K); U.sucio = true; } // el clic cambia el stock ya, antes de dibujar",
+                "      if (!K.T || !K.pulsado([K.T.btn])) return; // Hacer trato (fase 83)",
+                "      const r = K.CO.trato(U.tienda, U.trato.compra, U.trato.venta);",
+                "      if (r.ok) { U.trato.compra = []; U.trato.venta = []; refresca(K); } else K.suena(\"Denegado\");",
+                "      K.L.aviso(K.scene, K.tc(r.ok ? \"TratoHecho\" : r.motivo), 2); U.sucio = true;",
+                "    },",
+                "    pintar: function (K) {",
+                "      K.U.pestT.forEach(function (k) { K.rect(k.x, k.y, k.w, k.h, k.cat === K.U.catT ? \"70;120;190\" : \"50;50;60\", 255, \"90;90;100\"); });",
+                "      if (K.T) { const b = K.T.btn, sobre = K.dentro(b, b.w, b.h); K.rect(b.x, b.y, b.w, b.h, sobre ? \"80;190;100\" : \"50;140;70\", 255, sobre ? \"255;255;255\" : \"20;20;20\"); }",
+                "    },",
+                "    textos: function (K) { // boton y totales del trato: se cuentan aqui, con lo que hay ahora en las casillas",
+                "      if (!K.T) return;",
+                "      const U = K.U, b = K.T.btn, x = K.T.zV.x, an = b.x - x - 8, c = K.CO.tratoCuenta(U.tienda, U.trato.compra, U.trato.venta);",
+                "      U.pestT.forEach(function (k) { K.textoEn(K.tc(\"Cat\" + k.cat), k, 11); });",
+                "      K.textoEn(K.tc(\"TratoBoton\"), b, 14);",
+                "      K.texto(K.tc(\"TratoCobras\").replace(\"{n}\", c.ingreso + \" \" + K.moneda), x, b.y - 2, 13, an, 18);",
+                "      K.texto(K.tc(\"TratoPagas\").replace(\"{n}\", K.CO.costeTexto({ Precio: c.precio, Coste: c.coste })), x, b.y + 16, 13, an, 34);",
+                "    },",
+                "    pie: function (K, e) { // en la casilla de trato se ve al momento lo que pagas (-) o cobras (+)",
+                "      const U = K.U; if (!U.trato) return undefined;",
+                "      if (U.trato.compra.concat(U.trato.venta).some(function (z) { return z.uid === e.uid; })) return e.Tienda ? { t: \"-\" + e.Tienda.Precio + mas(e.Tienda), c: \"235;110;100\" } : { t: \"+\" + K.CO.precioVenta(U.tienda, e), c: \"110;220;130\" };",
+                "      return e.Tienda ? { t: String(e.Tienda.Precio) + mas(e.Tienda) } : undefined;",
+                "    },",
+                "    nota: function (K, e) {",
+                "      if (!K.CO) return undefined;",
+                "      const v = e.Tienda ? 0 : K.CO.precioVenta(K.U.tienda, e);",
+                "      return e.Tienda ? K.tc(\"Precio\") + \" \" + K.CO.costeTexto(e.Tienda) : v > 0 ? K.tc(\"TePaga\") + \" \" + v + \" \" + K.moneda : K.tc(K.CO.noVende(e));",
+                "    },",
+                "    ayuda: function (K) { return K.U.tienda ? K.tc(\"Ayuda\") : undefined; }",
+                "  };",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Inventario, parte Almacen (contrato: bloque Nucleo): pestañas del almacen y botones Ordenar, Guardar todo y Tomar todo (fase 89).",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
+                "  if (PT.Almacen && PT.Almacen.version === 1) return;",
+                "  // Lo que hace cada boton (la clave es su texto en Textos.Inventario). b = { k, p: su panel, x, y, w, h }",
+                "  const ACCION = {",
+                "    Ordenar: function (K, b, pAl) { // mochila; en el almacen, todas las secciones a la vez",
+                "      const L = K.L, todo = b.p.v.toJSObject(), A = b.p === pAl ? L.ordenarAlijo(todo) : null, o = A ? A.lista : L.ordenar(todo, L.grid(b.p.tipo));",
+                "      if (o) b.p.v.fromJSObject(o);",
+                "      if (!o || A) L.aviso(K.scene, o ? K.tx(\"Ordenado\").replace(\"{n}\", A.movidos) : K.tx(\"NoOrdena\"), 2);",
+                "    },",
+                "    GuardarTodo: function (K, b, pAl) { // de la mochila al almacen; lo que no cabe se queda",
+                "      const L = K.L, quedan = b.p.v.toJSObject().filter(function (e) { const r = L.meter(pAl.v, e, \"Alijo\"); if (r > 0) e.Cantidad = r; return r > 0; });",
+                "      b.p.v.fromJSObject(quedan);",
+                "      if (quedan.length) L.aviso(K.scene, K.tx(\"NoCabeAlmacen\"), 2);",
+                "    },",
+                "    TomarTodo: function (K, b) { // cajas y cuerpos: como el clic derecho, objeto a objeto; lo que no se ve (sin descubrir) se queda",
+                "      const visibles = function () { return b.p.v.toJSObject().filter(function (e) { return !K.L.oculto(e); }); };",
+                "      const puestos = function () { return K.paneles.filter(function (q) { return q.cuerpo && q.v.toJSObject().ItemId; }); };",
+                "      puestos().forEach(function (q) { K.moverRapido(q, q.v.toJSObject()); }); // los huecos de los restos tambien",
+                "      visibles().forEach(function (e) { const x = visibles().find(function (z) { return z.uid === e.uid; }); if (x) K.moverRapido(b.p, x); });",
+                "      if (visibles().length || puestos().length) K.L.aviso(K.scene, K.tx(\"NoCabeTodo\"), 2);",
+                "    }",
+                "  };",
+                "  PT.Almacen = {",
+                "    version: 1,",
+                "    clic: function (K) { // el clic actua antes de dibujar",
+                "      const U = K.U, L = K.L, C = K.C, m = K.mochilaP, o = K.otroP;",
+                "      const p = K.paneles.find(function (q) { return q.tipo === \"Alijo\" && !q.tienda && !q.slot; });",
+                "      U.pest = [];",
+                "      if (p) { // Todo + categorias: tocar una la enseña; una cerrada pide su modulo",
+                "        const cats = L.almacenCfg().Orden, w = 74;",
+                "        U.pest = cats.map(function (c, i) { return { x: K.ox + K.W - 40 - (cats.length - i) * w, y: p.y - 26, w: w - 2, h: 20, cat: c, ok: L.catAbierta(c) }; });",
+                "        const t = K.pulsado(U.pest);",
+                "        if (t && t.ok && U.cat !== t.cat) { U.cat = t.cat; const go = L.gridAlijo(U.cat); p.sec = U.cat; p.w = go.w; p.h = go.h; p.x = K.ox + K.W - 40 - go.w * C; U.sucio = true; }",
+                "        else if (t && !t.ok) L.aviso(K.scene, K.tx(\"Bloqueada\").replace(\"{mod}\", game.lsModulos ? game.lsModulos.nombreReq(L.almacenCfg().Desbloqueo[t.cat]) : t.cat), 2);",
+                "      }",
+                "      U.botInv = [{ k: \"Ordenar\", p: m, x: m.x + m.w * C + 10, y: m.y, w: 78, h: 22 }];",
+                "      if (p) U.botInv.push({ k: \"Ordenar\", p: p, x: p.x + p.w * C - 78, y: p.y - 52, w: 78, h: 22 });",
+                "      if (p && !U.menu) U.botInv.push({ k: \"GuardarTodo\", p: m, x: p.x + p.w * C - 196, y: p.y - 52, w: 110, h: 22 });",
+                "      if (o && !o.tienda && o.tipo !== \"Alijo\") U.botInv.push({ k: \"TomarTodo\", p: o, x: o.x + o.w * C - 110, y: o.y + o.h * C + 10, w: 110, h: 26 });",
+                "      const b = K.pulsado(U.botInv);",
+                "      if (b) { ACCION[b.k](K, b, p); U.sucio = true; }",
+                "    },",
+                "    pintar: function (K) {",
+                "      K.U.botInv.forEach(function (b) { const s = K.dentro(b, b.w, b.h); K.rect(b.x, b.y, b.w, b.h, s ? \"70;120;190\" : \"50;50;60\", 255, s ? \"255;255;255\" : \"90;90;100\"); });",
+                "      K.U.pest.forEach(function (k) { K.rect(k.x, k.y, k.w, k.h, k.cat === K.U.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
+                "    },",
+                "    textos: function (K) {",
+                "      K.U.pest.forEach(function (k) { K.textoEn(K.tx(\"Cat\" + k.cat), k, 11); });",
+                "      K.U.botInv.forEach(function (b) { K.textoEn(K.tx(b.k), b, 12); });",
+                "    }",
+                "  };",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Inventario, parte Lista (contrato: bloque Nucleo): panel de filas con boton (mesas, misiones, modulos, expediciones, NPC...), con pestañas, paginas y ficha.",
+                "// Dirigido por datos: Config.UI.Paneles.<U.menu.tipo> {Lib, Filas, Vacio, Ayuda, Ficha?, Pestanas? [{Lib, Filas, Texto, Ayuda?}]}. Una lista nueva no toca este bloque.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
+                "  if (PT.Lista && PT.Lista.version === 1) return;",
+                "  const dato = function (ruta) { return ruta.split(\".\").reduce(function (v, k) { return v.getChild(k); }, game.getVariables().get(\"DatosGame\").getChild(\"Textos\")).getAsString(); };",
+                "  const filaY = function (LP, i) { return LP.y + i * (LP.h + LP.gap); };",
+                "  // K.lista = { PNL, filas, cats, enCat(), lista, FI (ficha), visibles, LP (sitio), TL (tema) } o null si no hay lista",
+                "  PT.Lista = {",
+                "    version: 1,",
+                "    armar: function (K) {",
+                "      const U = K.U, UI = game.lsDatos.leer(\"Config.UI\"), PNL = U.menu ? UI.Paneles[U.menu.tipo] : null; K.lista = null; if (!PNL) return;",
+                "      const MN = game[PNL.Lib];",
+                "      const filas = PNL.Pestanas ? PNL.Pestanas.reduce(function (r, q) { return r.concat((game[q.Lib] ? game[q.Lib][q.Filas](U.menu.id) : []).map(function (f) { f.cat = q.Lib; f.catNombre = dato(q.Texto); return f; })); }, []) : MN && typeof MN[PNL.Filas] === \"function\" ? MN[PNL.Filas](U.menu.id) : null;",
+                "      if (!filas) { K.lista = { PNL: PNL }; return; }",
+                "      const TL = UI.Lista, LP = { w: TL.Ancho, h: TL.Alto, gap: TL.Separacion }, H = K.H;",
+                "      LP.x = K.ox + K.W - 40 - LP.w; LP.y = LP.y0 = K.oy + 70; LP.n = Math.max(1, Math.floor((H - 70 - 150) / (LP.h + LP.gap)));",
+                "      const cats = []; filas.forEach(function (f) { if (f.cat && cats.indexOf(f.cat) < 0) cats.push(f.cat); }); // una pestana por `cat`, en el orden de las filas; la elegida va en U.menu.cat",
+                "      if (cats.length) { if (cats.indexOf(U.menu.cat) < 0) U.menu.cat = cats[0]; LP.y += 34; LP.n = Math.max(1, Math.floor((H - 104 - 150) / (LP.h + LP.gap))); }",
+                "      const enCat = function () { return cats.length ? filas.filter(function (f) { return f.cat === U.menu.cat; }) : filas; }, lista = enCat();",
+                "      // Ficha: la fila elegida (U.menu.sel) se describe debajo de la lista, que se encoge a sus filas",
+                "      const FI = PNL.Ficha && typeof MN[PNL.Ficha] === \"function\" ? function (id) { return MN[PNL.Ficha](id); } : null;",
+                "      if (FI) { LP.n = Math.min(LP.n, Math.max(1, lista.length)); if (!lista.some(function (f) { return f.id === U.menu.sel; })) U.menu.sel = lista.length ? lista[0].id : \"\"; }",
+                "      if (FI && U.menu.va !== U.menu.sel) { if (U.menu.va === undefined) U.pag = Math.floor(lista.findIndex(function (f) { return f.id === U.menu.sel; }) / LP.n); U.menu.va = U.menu.sel; } // se abre en la pagina de la fila pedida",
+                "      U.pag = Math.max(0, Math.min(U.pag || 0, Math.ceil(lista.length / LP.n) - 1));",
+                "      K.lista = { PNL: PNL, filas: filas, cats: cats, enCat: enCat, lista: lista, FI: FI, visibles: lista.slice(U.pag * LP.n, U.pag * LP.n + LP.n), LP: LP, TL: TL };",
+                "    },",
+                "    firma: function (K) { const Z = K.lista; return Z && Z.filas ? K.U.pag + JSON.stringify(Z.visibles.map(function (f) { return [f.titulo, f.lineas, f.boton, f.ok]; })) : \"\"; },",
+                "    clic: function (K) { // pestanas (el clic cambia la lista ya, antes de dibujar), botones de cada fila y paginas",
+                "      const U = K.U, Z = K.lista; U.pestL = []; U.botones = []; if (!Z || !Z.filas) return undefined;",
+                "      const LP = Z.LP;",
+                "      U.pestL = Z.cats.map(function (c, i) { const w = (LP.w + 4) / Z.cats.length, f = Z.filas.find(function (x) { return x.cat === c; }); return { x: LP.x + i * w, y: LP.y0, w: w - 4, h: 28, cat: c, nombre: f.catNombre || c, ok: !f.catBloq }; });",
+                "      const t = K.pulsado(U.pestL);",
+                "      if (t && t.cat !== U.menu.cat) { U.menu.cat = t.cat; U.pag = 0; Z.lista = Z.enCat(); Z.visibles = Z.lista.slice(0, LP.n); U.sucio = true; }",
+                "      Z.visibles.forEach(function (f, i) { if (f.boton) U.botones.push({ x: LP.x + LP.w - 140, y: filaY(LP, i) + LP.h / 2 - 20, w: 128, h: 40, ok: f.ok, fila: f }); });",
+                "      if (U.pag > 0) U.botones.push({ x: LP.x + LP.w - 110, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: -1 });",
+                "      if ((U.pag + 1) * LP.n < Z.lista.length) U.botones.push({ x: LP.x + LP.w - 54, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: 1 });",
+                "      const b = K.pulsado(U.botones);",
+                "      if (Z.FI && !(b && b.pagina)) { const q = K.pulsado(Z.visibles.map(function (f, k) { return { x: LP.x, y: filaY(LP, k), w: LP.w, h: LP.h, id: f.id }; })); if (q && q.id !== U.menu.sel) { U.menu.sel = q.id; U.sucio = true; } }",
+                "      if (b && b.pagina) { U.pag += b.pagina; U.sucio = true; }",
+                "      else if (b && b.ok && b.fila.hacer) { const msg = b.fila.hacer(); if (msg === \"@cerrar\") return \"cerrar\"; if (msg) K.L.aviso(K.scene, msg, 3); U.sucio = true; }",
+                "      return undefined;",
+                "    },",
+                "    pintar: function (K) {",
+                "      const U = K.U, Z = K.lista, rect = K.rect, menu = U.menu || {}; if (!Z || !Z.filas) return; // U.menu = null si una fila acaba de cerrar el panel",
+                "      const LP = Z.LP, TL = Z.TL;",
+                "      U.pestL.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === menu.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
+                "      rect(LP.x - 6, LP.y - 6, LP.w + 12, LP.n * (LP.h + LP.gap) + 4, TL.Fondo, TL.Opacidad, TL.Borde);",
+                "      Z.visibles.forEach(function (f, i) { rect(LP.x, filaY(LP, i), LP.w, LP.h, TL.FondoFila, 255, Z.FI && f.id === menu.sel ? \"255;255;255\" : f.color || TL.BordeFila); });",
+                "      if (Z.FI) { LP.fy = LP.y + LP.n * (LP.h + LP.gap) + 10; LP.fh = Math.max(140, K.oy + K.H - 60 - LP.fy); rect(LP.x - 6, LP.fy, LP.w + 12, LP.fh, TL.Fondo, TL.Opacidad, TL.Borde); rect(LP.x + 6, LP.fy + 10, 160, 90, \"34;34;40\", 255, TL.BordeFila); }",
+                "      U.botones.forEach(function (k) { const sobre = K.dentro(k, k.w, k.h); rect(k.x, k.y, k.w, k.h, k.ok ? (sobre ? \"80;190;100\" : \"50;140;70\") : \"60;60;66\", 255, sobre ? \"255;255;255\" : \"20;20;20\"); });",
+                "    },",
+                "    textos: function (K) {",
+                "      const U = K.U, Z = K.lista, texto = K.texto; if (!Z || !Z.filas) return;",
+                "      const LP = Z.LP;",
+                "      texto(U.otroTitulo || \"\", LP.x, LP.y0 - 34, 16);",
+                "      U.pestL.forEach(function (k) { K.textoEn(k.nombre, k, 13); });",
+                "      if (!Z.lista.length) texto(dato(Z.PNL.Vacio), LP.x + 10, LP.y + 10, 14, LP.w - 20);",
+                "      Z.visibles.forEach(function (f, i) {",
+                "        const y = filaY(LP, i), xi = LP.x + (f.icono ? 66 : 10), an = LP.x + LP.w - xi - (f.boton ? 154 : 10); // deja sitio al icono y al boton",
+                "        if (f.icono) K.icono(f.icono, LP.x + 34, y + LP.h / 2, 48, 48);",
+                "        texto(f.titulo, xi, y + 6, 15, an, 20);",
+                "        K.apila(f.lineas, xi, y + 28, 12, an, y + LP.h - 2);",
+                "      });",
+                "      const fi = Z.FI && U.menu && U.menu.sel ? Z.FI(U.menu.sel) : null;",
+                "      if (fi) {",
+                "        if (fi.imagen) K.icono(fi.imagen, LP.x + 86, LP.fy + 55, 152, 82);",
+                "        else K.textoEn(fi.sinImagen || \"\", { x: LP.x + 86, y: LP.fy + 55, w: 0, h: 0 }, 12);",
+                "        texto(fi.titulo, LP.x + 178, LP.fy + 12, 16, LP.w - 178, 20);",
+                "        K.apila(fi.lado, LP.x + 178, LP.fy + 38, 13, LP.w - 178, LP.fy + 106); // texto junto a la imagen (fase 64: saludo del NPC)",
+                "        K.apila(fi.lineas, LP.x + 6, LP.fy + 112, 13, LP.w - 12, LP.fy + LP.fh - 6);",
+                "      }",
+                "      U.botones.forEach(function (k) { K.textoEn(k.pagina ? (k.pagina < 0 ? \"<\" : \">\") : k.fila.boton, k, 14, k.w - 8, k.h - 4).setTextAlignment(\"center\"); });",
+                "    },",
+                "    ayuda: function (K) { const Z = K.lista; return Z ? dato(((Z.PNL.Pestanas || []).find(function (q) { return q.Lib === K.U.menu.cat; }) || {}).Ayuda || Z.PNL.Ayuda) : undefined; }",
+                "  };",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Inventario, parte Menu (contrato: bloque Nucleo): el menu que sale al tocar o mantener un objeto (fase 74). U.ctx = { uid, x, y, w, h, ops [{k, x, y, w, h}] }.",
+                "// Accion nueva: una entrada en `acciones` { k (su texto: Textos.Inventario.<k>), si(K, f) sale para ese objeto?, hacer(K, f, uid) }; f = K.localiza(uid) = { p: panel, r: { e: objeto, x, y, w, h } }.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
+                "  if (PT.Menu && PT.Menu.version === 1) return;",
+                "  const suyo = function (f) { return !f.p.tienda && !f.p.zona; };",
+                "  const acciones = [",
+                "    { k: \"Inspeccionar\", si: function () { return true; }, hacer: function (K, f, uid) {",
+                "      const U = K.U, L = K.L;",
+                "      if (suyo(f) && (L.def(f.r.e.ItemId) || {}).Tipo === \"plano\") { // un plano se gasta al leerlo y abre su receta (solo en el Santuario: hay que extraerlo)",
+                "        const hace = K.enExp ? \"\" : game.lsProgreso.aprender(f.r.e.ItemId);",
+                "        if (hace) K.quita(f.p, uid); else U.fijo = uid;",
+                "        L.aviso(K.scene, K.tx(K.enExp ? \"PlanoExpedicion\" : hace ? \"PlanoAprendido\" : \"PlanoSabido\").replace(\"{nombre}\", hace), 3);",
+                "      } else if (suyo(f) && L.armaId(f.r.e)) U.armaSel = uid;",
+                "      else U.fijo = uid;",
+                "    } },",
+                "    { k: \"Soltar\", si: function (K, f) { return suyo(f); }, hacer: function (K, f, uid) { // solo en expedicion: el suelo no se guarda",
+                "      if (!K.enExp) { K.L.aviso(K.scene, K.tx(\"SoloExpedicion\"), 2); return; }",
+                "      K.quita(f.p, uid);",
+                "      if (K.tirarAlSuelo(f.r.e)) { if (K.U.armaSel === uid) K.U.armaSel = null; } else K.devolver({ e: f.r.e, v: f.p.v, slot: !!f.p.slot });",
+                "    } },",
+                "    { k: \"SacarBalas\", si: function (K, f) { return suyo(f) && K.L.armaId(f.r.e) && f.r.e.Estado.Cargador > 0; }, hacer: function (K, f, uid) { // a la mochila; en el Santuario, lo que no quepa va al almacen",
+                "      const L = K.L; let queda = L.descargar(f.r.e, K.mochilaP.v, \"Mochila\");",
+                "      if (queda > 0 && !K.enExp) { f.r.e.Estado.Cargador = queda; queda = L.descargar(f.r.e, K.perfil.getChild(\"Alijo\"), \"Alijo\"); }",
+                "      const bk = f.r.e.Estado.BalasKit || 0;",
+                "      const l = f.p.slot ? null : f.p.v.toJSObject(), v = l ? f.p.v.getChild(l.findIndex(function (z) { return z.uid === uid; })) : f.p.v; // despues de meter: la lista se ha reescrito",
+                "      v.getChild(\"Estado\").getChild(\"Cargador\").setNumber(queda); v.getChild(\"Estado\").getChild(\"BalasKit\").setNumber(bk);",
+                "      const AA = K.E.getChild(\"ArmaActual\"); if (K.enExp && AA.getChild(\"Uid\").getAsString() === uid) { AA.getChild(\"Cargador\").setNumber(queda); K.scene.lsDescargada = uid; } // no son disparos ni se recarga sola",
+                "      if (queda > 0) L.aviso(K.scene, K.tx(\"SinSitioBalas\"), 2);",
+                "    } }",
+                "  ];",
+                "  PT.Menu = {",
+                "    version: 1, acciones: acciones,",
+                "    tocar: function (K, uid) {",
+                "      const f = K.localiza(uid), U = K.U; if (!f) return;",
+                "      U.armaSel = null; // tocar un objeto cierra el armado",
+                "      const ks = acciones.filter(function (a) { return a.si(K, f); }), w = 130, h = 26, x = Math.min(f.r.x + f.r.w + 6, K.ox + K.W - w - 8), y = Math.min(f.r.y, K.oy + K.H - ks.length * (h + 2) - 8);",
+                "      U.ctx = { uid: uid, x: x, y: y, w: w, h: h, ops: ks.map(function (a, i) { return { k: a.k, x: x, y: y + i * (h + 2), w: w, h: h }; }) }; U.sucio = true;",
+                "    },",
+                "    pulsar: function (K) { // con el menu abierto, el clic elige o lo cierra",
+                "      const U = K.U; if (!U.ctx) return undefined;",
+                "      const op = K.pulsado(U.ctx.ops), uid = U.ctx.uid, f = op ? K.localiza(uid) : null; U.ctx = null; U.sucio = true;",
+                "      if (f) acciones.find(function (a) { return a.k === op.k; }).hacer(K, f, uid);",
+                "      return op ? true : undefined;",
+                "    },",
+                "    textos: function (K) { if (K.U.ctx) K.U.ctx.ops.forEach(function (o) { K.texto(K.tx(o.k), o.x + 10, o.y + 5, 14).setZOrder(1011); }); },",
+                "    encima: function (K) { // fondo por fotograma por encima de los iconos",
+                "      const Q = K.lienzo(\"dibCtx\", 1008); if (K.U.ctx) K.U.ctx.ops.forEach(function (o) { Q.setFillColor(K.dentro(o, o.w, o.h) ? \"70;70;96\" : \"28;28;36\"); Q.setFillOpacity(245); Q.setOutlineSize(1); Q.setOutlineColor(\"255;221;0\"); Q.drawRectangle(o.x, o.y, o.x + o.w, o.y + o.h); });",
+                "    }",
+                "  };",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Inventario, parte Ficha (contrato: bloque Nucleo): datos del objeto bajo el raton (o del fijado con Inspeccionar) y tabla de comparar con lo equipado (fase 118).",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
+                "  if (PT.Ficha && PT.Ficha.version === 1) return;",
+                "  // Comparar: los dos objetos con su icono y una fila por stat (equipado, nuevo, diferencia en color). Los textos se crean al cambiar de objeto; por fotograma solo se mueven.",
+                "  const comparacion = function (K, CM, cm, e, x, y) {",
+                "    const V = K.U.cmp || (K.U.cmp = { clave: \"\", objs: [] }), clave = cm ? cm.con.uid + e.uid + JSON.stringify(cm.filas) : \"\";",
+                "    if (clave !== V.clave) {",
+                "      const viejos = V.objs.map(function (q) { return q.o; }); viejos.forEach(function (o) { o.deleteFromScene(); }); K.U.objs = K.U.objs.filter(function (o) { return viejos.indexOf(o) < 0; });",
+                "      V.clave = clave; V.objs = [];",
+                "      const pon = function (o, z) { o.setZOrder(z || 1010); V.objs.push({ o: o, x: o.getX(), y: o.getY() }); return o; };",
+                "      const der = function (s, xr, yy, c) { const t = K.texto(s, 0, yy, 13); t.setPosition(xr - t.getWidth(), yy); t.setColor(c); pon(t); };",
+                "      if (cm) {",
+                "        const m = CM.Ancho / 2, TM = K.TJ.getChild(\"Mod\").getChild(\"Equipado\").getAsString().toUpperCase();",
+                "        [[cm.con, TM], [e, K.tx(\"Nuevo\")]].forEach(function (q, i) {",
+                "          const x0 = 8 + i * m; pon(K.texto(q[1], x0, 4, 12)).setColor(CM.Igual);",
+                "          K.dibujarItem({ lleva: true, e: Object.assign({}, q[0], { Tienda: undefined, Cantidad: 1 }), x: x0, y: 22, w: m - 16, h: 56 }).forEach(function (o) { pon(o); });",
+                "          pon(K.texto(K.L.nombre(q[0].ItemId), x0, 82, 13, m - 16, 30));",
+                "        });",
+                "        cm.filas.forEach(function (f, i) {",
+                "          const yy = 115 + i * CM.Fila, c = f.s > 0 ? CM.Mejor : f.s < 0 ? CM.Peor : CM.Igual;",
+                "          pon(K.texto(f.t, 8, yy, 13, 140, CM.Fila)); der(f.a, 204, yy, CM.Igual); der(f.b, 264, yy, c); der(f.d, CM.Ancho - 8, yy, c);",
+                "        });",
+                "      }",
+                "    }",
+                "    V.objs.forEach(function (q) { q.o.setPosition(x + q.x, y + q.y); });",
+                "  };",
+                "  PT.Ficha = {",
+                "    version: 1,",
+                "    textos: function (K) {",
+                "      const U = K.U;",
+                "      U.tip = K.texto(\"\", 0, 0, 13, game.lsDatos.leer(\"Config.UI\").Texto.AnchoTip); U.tip.setZOrder(1010); // alto adaptable, ancho fijo",
+                "      U.tipN = K.texto(\"\", 0, 0, 13); U.tipN.setZOrder(1010); // nombre y calidad, con el color de su calidad",
+                "    },",
+                "    encima: function (K) {",
+                "      const U = K.U, L = K.L, RO = K.RO, tx = K.tx, CM = game.lsDatos.leer(\"Config.UI\").Comparar; if (!U.tip) return;",
+                "      const fj = U.fijo && !U.drag ? K.localiza(U.fijo) : null, e = !U.drag && !U.ctx && K.itemBajo ? K.itemBajo.e : (fj ? fj.r.e : null);",
+                "      U.tip.hide(!e); U.tipN.hide(!e); if (!e) { comparacion(K, CM, null); return; }",
+                "      const def = L.def(e.ItemId), nota = K.primera(\"nota\", e);",
+                "      const st = L.armaId(e) ? L.statsArma(e, RO ? RO.modulos(K.raiz).arma : null) : null;",
+                "      const cm = RO ? RO.comparar(e, K.raiz) : null, modTxt = RO && !cm ? RO.resumen(def).join(\"  \") : \"\"; // con comparacion, los stats van en su tabla",
+                "      const du = L.dur(e), durTxt = du ? \"\\n\" + tx(\"Durabilidad\").replace(\"{dur}\", Math.ceil(du.dur)).replace(\"{max}\", du.max).replace(\"{pct}\", Math.round(du.frac * 100)).replace(\"{estado}\", K.TX.getChild(\"EstadoDur\").getChild(du.estado).getAsString()) : \"\";",
+                "      const stTxt = st && !cm ? \"\\n\" + tx(\"StatsArma\").replace(/\\{(\\w+)\\}/g, function (_, k) { return typeof st[k] === \"number\" ? String(Math.round(st[k] * 100) / 100) : \"-\"; }) : \"\";",
+                "      const ra = L.rareza(e.ItemId); U.tipN.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + ra.Nombre); U.tipN.setColor(ra.Color);",
+                "      U.tip.setText(\"\\n\\n\" + (def.Descripcion || \"\") + (modTxt ? \"\\n\" + modTxt : \"\") + durTxt + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Peso\") + \" \" + (Math.round(L.pesoDe(e) * 100) / 100) + \" kg   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (L.esKit(e) ? \"\\n\" + tx(\"DelKit\") : L.comprado(e) && nota === undefined ? \"\\n\" + tx(\"Comprado\") : nota ? \"\\n\" + nota : \"\"));",
+                "      const cw = cm ? CM.Ancho : 0, ch = cm ? 122 + cm.filas.length * CM.Fila : 0, an = Math.max(U.tip.getWidth(), U.tipN.getWidth(), cw), al = U.tip.getHeight() + (cm ? 12 + ch : 0);",
+                "      U.tip.setPosition(Math.max(K.ox + 8, Math.min(K.mx + 18, K.ox + K.W - an - 12)), Math.max(K.oy + 8, Math.min(K.my + 18, K.oy + K.H - al - 12)));",
+                "      U.tipN.setPosition(U.tip.getX(), U.tip.getY());",
+                "      comparacion(K, CM, cm, e, U.tip.getX() - 6, U.tip.getY() + U.tip.getHeight() + 12);",
+                "      const T = K.lienzo(\"dibTip\", 1009); // por encima de los iconos, solo para el fondo de la ficha",
+                "      T.setFillColor(\"8;8;10\"); T.setFillOpacity(250); T.setOutlineSize(2); T.setOutlineColor(L.rareza(e.ItemId).Color);",
+                "      T.drawRectangle(U.tip.getX() - 6, U.tip.getY() - 4, U.tip.getX() - 6 + an + (cm ? 0 : 12), U.tip.getY() + U.tip.getHeight() + 4);",
+                "      if (cm) {",
+                "        const x = U.tip.getX() - 6, y = U.tip.getY() + U.tip.getHeight() + 12, caja = function (x0, y0, w, h, f, b) { T.setFillColor(f); T.setOutlineColor(b || f); T.setOutlineSize(b ? 1 : 0); T.drawRectangle(x0, y0, x0 + w, y0 + h); };",
+                "        caja(x, y, cw, ch, \"8;8;10\", CM.Igual);",
+                "        [cm.con, e].forEach(function (q, i) { L.casilla(T, x + 8 + i * cw / 2, y + 22, cw / 2 - 16, 56, q.ItemId); });",
+                "        cm.filas.forEach(function (f, i) { if (i % 2 === 0) caja(x + 4, y + 114 + i * CM.Fila, cw - 8, CM.Fila, \"30;30;36\", null); });",
+                "      }",
+                "    }",
+                "  };",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
                 "// Sis_Inventario (interfaz): inventario por cuadricula. Tab abre/cierra (Esc tambien cierra).",
                 "// Al abrir: pausa el juego (escala de tiempo 0 + EstadosGame.Pausa) y acerca la camara al jugador.",
                 "// Raton: arrastrar objetos entre Equipo (Arma1/Arma2), Mochila y el panel derecho (Alijo con Tab en el Santuario,",
@@ -148729,9 +149829,21 @@
                 "// Huecos de equipo desde datos (DatosGame.Jugador.Equipo): armas arriba; piezas internas (una fila por DatosGame.Jugador.Partes),",
                 "// mochila y armadura debajo. ESTADO (game.lsRobot, salud.js): integridad, dano estructural, armadura y estados. En expedicion,",
                 "// soltar un objeto de reparacion de la mochila sobre la barra lo deja en Player.Curacion y empieza al cerrar (supervivencia.js).",
-                "// Tienda (Sis_Comercio pide abrir con tienda: Id): su panel es el de la derecha. Trato (fase 83): dos casillas, Comprar y Vender, bajo el panel; no se paga ni se cobra al soltar.",
-                "// Lo puesto a vender sale de la mochila a la casilla U.trato.venta (protegido) y vuelve al cerrar; pestañas = categorias (Config.Comercio); «Hacer trato» llama a lsComercio.trato (atomico). Clic derecho/doble toque = poner o quitar.",
-                "// Panel de lista (U.menu = { tipo: fabricar|misiones|modulos, id }): filas con boton grande (mesas de trabajo, encargos). Las filas las dan lsComercio.filasMesa / lsMisiones.filas.",
+                "// Tienda, almacen, panel de lista, robot, menu de objeto y ficha son PARTES: bloques propios, antes de este (game.lsInvPartes.<Nombre>, ADR-105).",
+                "// Aqui queda lo comun: abrir y cerrar, huecos, mochila, caja, uso rapido, armado, arrastrar y soltar, casillas y textos.",
+                "// Contrato de una parte { version, y los pasos que necesite }. Se llaman en el orden de los bloques, con K = lo comun de este fotograma:",
+                "//   abrir(K), cerrar(K)       al abrir y al cerrar",
+                "//   armar(K)                  calcula lo suyo y anade paneles a K.paneles { x, y, w, h (casillas), v (lista o hueco), tipo, slot, titulo }",
+                "//   firma(K)                  texto que, si cambia, obliga a rehacer los textos",
+                "//   destino(K, d, p)          donde cae lo arrastrado d sobre el panel p: { ok, x, y, w, h, hacer(), aviso } o null (no se puede); undefined = no es suyo",
+                "//   soltar(K, d)              true si se queda con lo soltado fuera de un panel",
+                "//   rapido(K, p, e)           clic derecho o doble toque; undefined = lo normal",
+                "//   tocar(K, uid), pulsar(K)  toque sobre un objeto; clic antes de empezar a arrastrar (true = ya esta atendido)",
+                "//   clic(K)                   botones y pestanas; \"cerrar\" cierra el inventario",
+                "//   pintar(K)                 fondos, cada fotograma (K.rect)",
+                "//   textos(K)                 textos e iconos, solo cuando algo cambia (K.texto, K.textoEn, K.apila, K.icono)",
+                "//   encima(K)                 lo que va por delante de todo, cada fotograma (K.lienzo)",
+                "//   pie(K, e), nota(K, e), ayuda(K)   { t, c } sobre la casilla, linea en la ficha y texto de ayuda; undefined = lo normal",
                 "// Doble toque/clic sobre un objeto = mover rapido (lo mismo que clic derecho; pensado para movil). Tocar o mantener un objeto = menu Inspeccionar / Soltar (fase 74).",
                 "// Panel de saqueo (ADR-037, expedicion): abrir(..., saqueo) NO pausa (ni escala de tiempo, menu de pausa o zoom); Sis_Contenedores lo gobierna (U.saqueo, U.cerrar).",
                 "// Los objetos con Busqueda se dibujan como casilla gris con ? y no se arrastran, mueven ni apilan; su ficha no sale.",
@@ -148746,14 +149858,20 @@
                 "  const est = sv.get(\"EstadosGame\");",
                 "  const U = runtimeScene.lsInvUI || (runtimeScene.lsInvUI = {});",
                 "  if (!U.iniciado) Object.assign(U, { iniciado: true, abierto: false, otro: null, otroTipo: \"\", drag: null, sucio: true, soltarUIA: false, mAntes: false, objs: [], dib: null, tip: null });",
-                "  const cfg = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"Inventario\");",
-                "  const C = cfg.getChild(\"Celda\").getAsNumber();",
-                "  const TX = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\");",
+                "  const DG = g.get(\"DatosGame\"), leer = game.lsDatos.leer;",
+                "  const C = DG.getChild(\"Config\").getChild(\"Inventario\").getChild(\"Celda\").getAsNumber();",
+                "  const TX = DG.getChild(\"Textos\").getChild(\"Inventario\");",
                 "  const tx = function (k) { return TX.getChild(k).getAsString(); };",
                 "  const player = runtimeScene.getObjects(\"Player\")[0];",
                 "  const enExp = !!runtimeScene.lsExpedicion;",
                 "  const E = g.get(\"Expedicion\"), perfil = g.get(\"Perfil\");",
-                "  const P = runtimeScene.lsInteraccion;",
+                "  const TC = DG.getChild(\"Textos\").getChild(\"Comercio\"), TJ = DG.getChild(\"Textos\").getChild(\"Jugador\");",
+                "  const tc = function (k) { return TC.getChild(k).getAsString(); };",
+                "  const suena = function (n) { if (game.lsSonido) game.lsSonido.tocar(runtimeScene, n); };",
+                "  const K = { scene: runtimeScene, L: L, U: U, C: C, E: E, perfil: perfil, enExp: enExp, player: player, TX: TX, TJ: TJ, tx: tx, tc: tc, suena: suena };",
+                "  const PT = game.lsInvPartes || {}, partes = Object.keys(PT).map(function (k) { return PT[k]; });",
+                "  const cada = function (paso) { partes.forEach(function (p) { if (p[paso]) p[paso](K); }); };",
+                "  const primera = K.primera = function (paso, a, b) { for (const p of partes) { const r = p[paso] ? p[paso](K, a, b) : undefined; if (r !== undefined) return r; } return undefined; };",
                 "",
                 "  // Esc cierra el inventario: UIAbierta se libera un fotograma despues para que no abra tambien la pausa.",
                 "  if (U.soltarUIA) { U.soltarUIA = false; est.getChild(\"UIAbierta\").setNumber(0); }",
@@ -148768,11 +149886,10 @@
                 "    return !U.abierto && !!player && est.getChild(\"Pausa\").getAsNumber() === 0 && est.getChild(\"UIAbierta\").getAsNumber() === 0 &&",
                 "      est.getChild(\"Muerte\").getAsNumber() === 0 && (enExp ? E.getChild(\"Estado\").getAsString() === \"EnCurso\" : g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() === 1);",
                 "  };",
-                "  const suena = function (n) { if (game.lsSonido) game.lsSonido.tocar(runtimeScene, n); };",
                 "  const abrir = function (lista, tipo, titulo, tienda, menu, saqueo, equipo) {",
                 "    suena(\"InventarioAbrir\");",
-                "    Object.assign(U, { abierto: true, dAntes: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, menu: menu || null, equipo: equipo || null, pag: 0, cat: \"General\", botones: [], drag: null, sucio: true, mAntes: true, dAntes: true, saqueo: saqueo || null, cerrar: false, trato: tienda ? { compra: [], venta: [] } : null, cats: tienda ? game.lsComercio.categorias(tienda) : null, catT: \"\" });",
-                "    if (tienda && U.cats.length) U.catT = U.cats[0].cat;",
+                "    Object.assign(U, { abierto: true, dAntes: true, otro: lista, otroTipo: tipo, otroTitulo: titulo, tienda: tienda || null, menu: menu || null, equipo: equipo || null, pag: 0, cat: \"General\", botones: [], drag: null, sucio: true, mAntes: true, dAntes: true, saqueo: saqueo || null, cerrar: false });",
+                "    cada(\"abrir\");",
                 "    est.getChild(\"UIAbierta\").setNumber(1);",
                 "    if (saqueo) return; // panel de saqueo: el mundo sigue",
                 "    est.getChild(\"Pausa\").setNumber(1);",
@@ -148781,11 +149898,11 @@
                 "  const cerrar = function () {",
                 "    suena(\"InventarioCerrar\");",
                 "    if (U.drag) devolver(U.drag);",
-                "    if (U.trato) game.lsComercio.tratoDevolver(U.trato.venta); // lo puesto a vender vuelve a la mochila (fase 83)",
+                "    cada(\"cerrar\");",
                 "    limpiar();",
                 "    [U.dib, U.dibTip, U.dibCtx, U.dibNum].forEach(function (o) { if (o) o.deleteFromScene(); });",
                 "    U.dib = null; U.dibTip = null; U.dibCtx = null; U.dibNum = null;",
-                "    Object.assign(U, { abierto: false, otro: null, equipo: null, tienda: null, trato: null, cats: null, menu: null, drag: null, soltarUIA: true, ctx: null, fijo: null });",
+                "    Object.assign(U, { abierto: false, otro: null, equipo: null, tienda: null, menu: null, drag: null, soltarUIA: true, ctx: null, fijo: null });",
                 "    if (U.saqueo) { U.saqueo = null; U.cerrar = false; return; } // no habia pausa que deshacer",
                 "    est.getChild(\"Pausa\").setNumber(0);",
                 "    runtimeScene.getTimeManager().setTimeScale(1);",
@@ -148808,7 +149925,7 @@
                 "  const ui = runtimeScene.getLayer(\"Interfaz\");",
                 "  const ox = ui.getCameraX() - W / 2, oy = ui.getCameraY() - H / 2;",
                 "  const gm = L.grid(\"Mochila\");",
-                "  const J = g.get(\"DatosGame\").getChild(\"Jugador\").toJSObject();",
+                "  const J = leer(\"Jugador\");",
                 "  const nPartes = Object.keys(J.Partes);",
                 "  const xPartes = ox + 80 + 10 * C;",
                 "  const fila = function (i) { return oy + 70 + i * (2 * C + 26); };",
@@ -148826,10 +149943,10 @@
                 "  });",
                 "  const mochilaP = { x: ox + 40, y: oy + 120 + 2 * C, w: gm.w, h: gm.h, v: raiz.getChild(\"Mochila\"), tipo: \"Mochila\", titulo: tx(\"Mochila\") };",
                 "  paneles.push(mochilaP);",
-                "  const gc = L.grid(\"CajaFuerte\"), cajaP = gc.w ? { x: mochilaP.x + gm.w * C + 14, y: mochilaP.y + 58, w: gc.w, h: gc.h, v: perfil.getChild(\"CajaFuerte\"), tipo: \"CajaFuerte\", titulo: tx(\"CajaFuerte\"), tam: 12, borde: g.get(\"DatosGame\").getChild(\"Config\").getChild(\"CajaFuerte\").getChild(\"Color\").getAsString() } : null; // al lado de la mochila; en la expedicion es la misma del Santuario",
+                "  const gc = L.grid(\"CajaFuerte\"), cajaP = gc.w ? { x: mochilaP.x + gm.w * C + 14, y: mochilaP.y + 58, w: gc.w, h: gc.h, v: perfil.getChild(\"CajaFuerte\"), tipo: \"CajaFuerte\", titulo: tx(\"CajaFuerte\"), tam: 12, borde: leer(\"Config.CajaFuerte\").Color } : null; // al lado de la mochila; en la expedicion es la misma del Santuario",
                 "  if (cajaP) paneles.push(cajaP);",
                 "  // Uso rapido: panel por ranura. No guarda objetos (v es un adaptador de solo lectura sobre Perfil.Rapido): soltar un consumible lo enlaza y el objeto vuelve a su sitio.",
-                "  const TR = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\").getChild(\"Rapido\").toJSObject();",
+                "  const TR = leer(\"Textos.Jugador.Rapido\");",
                 "  L.rapidoSlots().forEach(function (id, i) {",
                 "    const v = { toJSObject: function () { const q = L.rapidoSlots()[i]; return q ? { uid: \"rapido\" + i, ItemId: q, Cantidad: L.rapidoCantidad(raiz.getChild(\"Mochila\"), q), X: 0, Y: 0, Estado: { Cargador: 0 } } : L.vacio(); }, fromJSObject: function () {} };",
                 "    paneles.push({ slot: true, rapido: i, hueco: \"Rapido\" + i, x: ox + 40 + i * (2 * C + 14), y: oy + H - 130, w: 2, h: 2, v: v, titulo: i === 0 ? TR.Titulo + \"   (\" + TR.Ayuda + \")\" : \"\", etiqueta: String(i + 1) });",
@@ -148862,8 +149979,8 @@
                 "  });",
                 "  const armaSel = armaV ? armaV.toJSObject() : null, armaSelId = L.armaId(armaSel);",
                 "  if (armaSelId) {",
-                "    const RA = g.get(\"DatosGame\").getChild(\"Ranuras\").toJSObject();",
-                "    const rs = g.get(\"DatosGame\").getChild(\"Armas\").getChild(armaSelId).getChild(\"Ranuras\").toJSObject();",
+                "    const RA = leer(\"Ranuras\");",
+                "    const rs = leer(\"Armas.\" + armaSelId + \".Ranuras\");",
                 "    const piezasV = armaV.getChild(\"Estado\").getChild(\"Piezas\");",
                 "    (Array.isArray(rs) ? rs : []).forEach(function (r, i) {",
                 "      paneles.push({ slot: true, pieza: r, armaId: armaSelId, x: ox + 40 + i * (1.6 * C + 10), y: mochilaP.y + gm.h * C + 66, w: 1.6, h: 1, v: piezasV.getChild(r),",
@@ -148879,55 +149996,14 @@
                 "    L.aviso(runtimeScene, tx(\"MochilaLlena\"), 2); return false;",
                 "  };",
                 "  const RO = player ? game.lsRobot : null;",
-                "  const TJ = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Jugador\");",
-                "  const robot = RO ? { x: xPartes, y: fila(4) + 20, w: 3 * (2 * C + 14) - 14, h: C, r: RO.estado(raiz, player), a: RO.armadura(raiz) } : null;",
-                "  const CO = U.tienda ? game.lsComercio : null;",
-                "  const TC = g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Comercio\");",
-                "  const tc = function (k) { return TC.getChild(k).getAsString(); };",
-                "  // Casillas de trato (fases 83 y 87): Comprar (clones del stock) y Vender (lista protegida: salen de la mochila hasta el trato). Viven en U.trato {compra, venta}; v = adaptador de la lista.",
-                "  let zC = null, zV = null;",
-                "  if (CO && U.trato) {",
-                "    const zy = oy + 70 + otroP.h * C + 60, zw = 6, zh = Math.max(3, Math.min(6, Math.floor((oy + H - zy - 110) / C))), // 6 columnas; filas segun el espacio hasta la ayuda",
-                "       ad = function (k) { return { toJSObject: function () { return U.trato[k]; }, fromJSObject: function (l) { U.trato[k] = l; } }; };",
-                "    zC = { zona: \"compra\", x: ox + W - 40 - zw * C, y: zy, w: zw, h: zh, v: ad(\"compra\"), tipo: { w: zw, h: zh }, titulo: tc(\"ZonaCompra\") };",
-                "    zV = { zona: \"venta\", x: zC.x - 8 - zw * C, y: zy, w: zw, h: zh, v: ad(\"venta\"), tipo: { w: zw, h: zh }, titulo: tc(\"ZonaVenta\") };",
-                "    paneles.push(zC, zV);",
-                "    if (otroP && U.cats && U.cats.length > 1) otroP.tabs = true; // pestañas de categoria sobre el panel del vendedor",
-                "  }",
-                "  const btnT = zC ? { x: zC.x + zC.w * C - 150, y: zC.y + zC.h * C + 16, w: 150, h: 34 } : null;",
-                "  const repetida = function (c) { const PG = game.lsProgreso; return !!PG && PG.esMejora(c.ItemId) && U.trato.compra.some(function (z) { return z.ItemId === c.ItemId && z.uid !== c.uid; }); }; // una mejora se compra una vez",
-                "  const avisoVenta = function (e) { const t = L.tam(e.ItemId); return CO.precioVenta(U.tienda, e) <= 0 ? CO.noVende(e) : L.hueco(U.trato.venta, t.w, t.h, zV.tipo) ? \"\" : \"TratoLleno\"; };",
-                "  const aVenta = function (e) { const av = avisoVenta(e); if (av) return av; const t = L.tam(e.ItemId), q = L.hueco(U.trato.venta, t.w, t.h, zV.tipo); e.X = q.x; e.Y = q.y; delete e.Seccion; U.trato.venta.push(e); return \"\"; };",
-                "  const aCompra = function (c) { const t = L.tam(c.ItemId), q = L.hueco(U.trato.compra, t.w, t.h, zC.tipo); if (repetida(c)) return \"TratoMejora\"; if (!q) return \"TratoLleno\"; c.X = q.x; c.Y = q.y; U.trato.compra.push(c); return \"\"; };",
-                "  const refrescaTienda = function () { // tras un trato o al cambiar de pestaña: categorias y stock de la categoria elegida",
-                "    U.cats = CO.categorias(U.tienda); if (!U.cats.some(function (k) { return k.cat === U.catT; })) U.catT = U.cats.length ? U.cats[0].cat : \"\";",
-                "    U.otro.fromJSObject(CO.stock(U.tienda, U.catT));",
-                "  };",
-                "  // Panel de lista dirigido por datos (Config.UI): quien da las filas de cada tipo sale de Config.UI.Paneles.<tipo> {Lib, Filas, Vacio}",
-                "  const UIc = g.get(\"DatosGame\").getChild(\"Config\").getChild(\"UI\"), PNL = U.menu && UIc.getChild(\"Paneles\").hasChild(U.menu.tipo) ? UIc.getChild(\"Paneles\").getChild(U.menu.tipo).toJSObject() : null;",
-                "  const MN = PNL ? game[PNL.Lib] : null, dato = function (ruta) { return ruta.split(\".\").reduce(function (v, k) { return v.getChild(k); }, g.get(\"DatosGame\").getChild(\"Textos\")).getAsString(); };",
-                "  // Un panel saca sus filas de una libreria (Lib.Filas) o de varias, una por pestana (Pestanas [{Lib, Filas, Texto, Ayuda opcional}])",
-                "  const filas = PNL && PNL.Pestanas ? PNL.Pestanas.reduce(function (r, q) { return r.concat((game[q.Lib] ? game[q.Lib][q.Filas](U.menu.id) : []).map(function (f) { f.cat = q.Lib; f.catNombre = dato(q.Texto); return f; })); }, []) : MN && typeof MN[PNL.Filas] === \"function\" ? MN[PNL.Filas](U.menu.id) : null;",
-                "  const TL = UIc.getChild(\"Lista\").toJSObject(), LP = { w: TL.Ancho, h: TL.Alto, gap: TL.Separacion }; // panel de lista: filas grandes (raton y dedo)",
-                "  LP.x = ox + W - 40 - LP.w; LP.y = oy + 70; LP.n = Math.max(1, Math.floor((H - 70 - 150) / (LP.h + LP.gap)));",
-                "  // Pestanas del panel de lista: si las filas traen `cat`, una por categoria (en el orden de las filas); la elegida va en U.menu.cat",
-                "  const catsL = []; (filas || []).forEach(function (f) { if (f.cat && catsL.indexOf(f.cat) < 0) catsL.push(f.cat); });",
-                "  LP.y0 = LP.y;",
-                "  if (catsL.length) { if (catsL.indexOf(U.menu.cat) < 0) U.menu.cat = catsL[0]; LP.y += 34; LP.n = Math.max(1, Math.floor((H - 104 - 150) / (LP.h + LP.gap))); }",
-                "  const enCat = function () { return catsL.length ? filas.filter(function (f) { return f.cat === U.menu.cat; }) : filas; };",
-                "  let lista = filas ? enCat() : null;",
-                "  // Ficha (Config.UI.Paneles.<tipo>.Ficha): la fila elegida (U.menu.sel) se describe debajo de la lista, que se encoge a sus filas",
-                "  const FI = lista && PNL.Ficha && typeof MN[PNL.Ficha] === \"function\" ? function (id) { return MN[PNL.Ficha](id); } : null;",
-                "  if (FI) { LP.n = Math.min(LP.n, Math.max(1, lista.length)); if (!lista.some(function (f) { return f.id === U.menu.sel; })) U.menu.sel = lista.length ? lista[0].id : \"\"; }",
-                "  if (FI && U.menu.va !== U.menu.sel) { if (U.menu.va === undefined) U.pag = Math.floor(lista.findIndex(function (f) { return f.id === U.menu.sel; }) / LP.n); U.menu.va = U.menu.sel; } // se abre en la pagina de la fila pedida",
-                "  if (lista) U.pag = Math.max(0, Math.min(U.pag || 0, Math.ceil(lista.length / LP.n) - 1));",
-                "  let visibles = lista ? lista.slice(U.pag * LP.n, U.pag * LP.n + LP.n) : [];",
-                "  const creditos = perfil.getChild(\"Creditos\").getAsNumber(), moneda = g.get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
+                "  const creditos = perfil.getChild(\"Creditos\").getAsNumber(), moneda = DG.getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
+                "  Object.assign(K, { W: W, H: H, ox: ox, oy: oy, raiz: raiz, RO: RO, moneda: moneda, paneles: paneles, mochilaP: mochilaP, otroP: otroP, xPartes: xPartes, fila: fila });",
+                "  cada(\"armar\");",
                 "  const lstS = U.saqueo && U.otro ? U.otro.toJSObject() : null, sigI = lstS ? L.siguiente(lstS) : -1, sigUid = sigI >= 0 ? lstS[sigI].uid : \"\"; // objeto que se busca ahora (panel de saqueo)",
                 "  const sigTxt = sigI >= 0 ? sigUid + Math.ceil(lstS[sigI].Busqueda.Resto) : \"\";",
-                "  const firma = (robot ? JSON.stringify([robot.r, robot.a && Math.round(robot.a.dur)]) : \"\") + \"|\" + creditos + \"|\" + (armaSel ? armaSel.uid + JSON.stringify((armaSel.Estado && armaSel.Estado.Piezas) || {}) : \"\") + \"|\" + (filas ? (U.pag || 0) + JSON.stringify(visibles.map(function (f) { return [f.titulo, f.lineas, f.boton, f.ok]; })) : \"\") + \"|\" + sigTxt; // se redibujan los textos si cambia el estado (p. ej. al poner una pieza o la cuenta atras de la busqueda)",
-                "  const BT = enExp ? g.get(\"Expedicion\").getChild(\"Botin\").toJSObject() : null; // botin de la run (fase 61)",
-                "  if (firma + JSON.stringify(BT) !== U.firma) { U.firma = firma + JSON.stringify(BT); U.sucio = true; }",
+                "  const BT = enExp ? E.getChild(\"Botin\").toJSObject() : null; // botin de la run (fase 61)",
+                "  const firma = JSON.stringify([partes.map(function (p) { return p.firma ? p.firma(K) : \"\"; }), creditos, armaSel && armaSel.uid, armaSel && armaSel.Estado && armaSel.Estado.Piezas, sigTxt, BT]); // se rehacen los textos si cambia (p. ej. al poner una pieza o la cuenta atras de la busqueda)",
+                "  if (firma !== U.firma) { U.firma = firma; U.sucio = true; }",
                 "  const items = function (p) {",
                 "    if (p.slot) { const e = p.v.toJSObject(); return e && e.ItemId ? [{ e: e, x: p.x, y: p.y, w: p.w * C, h: p.h * C }] : []; }",
                 "    const lista = p.v.toJSObject();",
@@ -148944,26 +150020,14 @@
                 "  const der = im.isMouseButtonPressed(1), pulsaDer = der && !U.dAntes && !down; // con el izquierdo pulsado no: moveria una copia de lo que se arrastra",
                 "  U.dAntes = der;",
                 "  const dentro = function (r, w, h) { return mx >= r.x && my >= r.y && mx < r.x + w && my < r.y + h; };",
-                "  const robotBajo = !!robot && dentro(robot, robot.w, robot.h);",
+                "  const pulsado = function (l) { return pulsa && !U.drag ? l.find(function (b) { return dentro(b, b.w, b.h); }) : undefined; }; // el boton de la lista que se acaba de pulsar",
                 "  const panelBajo = paneles.find(function (p) { return dentro(p, p.w * C, p.h * C); });",
                 "  const itemBajo = panelBajo ? items(panelBajo).find(function (r) { return !r.oculto && dentro(r, r.w, r.h); }) : null; // un objeto sin descubrir no se toca",
                 "",
                 "  // Destino de lo que se arrastra: { ok, x, y, w, h, hacer() }",
                 "  const destino = function (d) {",
-                "    const p = panelBajo;",
-                "    if (!p) return null;",
-                "    if (d.tienda || d.zonaC) { // lo de la tienda o de la casilla de compra solo se queda en la casilla de compra; soltarlo sobre la tienda lo quita",
-                "      if (p.zona === \"compra\") { const rc = destinoPanel(d, p); if (repetida(d.e)) { rc.ok = false; rc.aviso = \"TratoMejora\"; } return rc; }",
-                "      return p.tienda && d.zonaC ? { x: p.x, y: p.y, w: p.w * C, h: p.h * C, ok: true, hacer: function () { return true; } } : null;",
-                "    }",
-                "    if (p.zona === \"compra\") return null;",
-                "    if (p.tienda || p.zona === \"venta\") { // poner a vender: sale del inventario a la casilla de venta; no se cobra hasta el trato",
-                "      if (p.zona === \"venta\") { const rv = destinoPanel(d, p); if (CO.precioVenta(U.tienda, d.e) <= 0) { rv.ok = false; rv.aviso = CO.noVende(d.e); } return rv; }",
-                "      if (d.zonaV) return null; // lo puesto a vender, soltado sobre la tienda, vuelve a la casilla",
-                "      const av = avisoVenta(d.e);",
-                "      return { x: p.x, y: p.y, w: p.w * C, h: p.h * C, ok: !av, aviso: av, hacer: function () { return !aVenta(d.e); } };",
-                "    }",
-                "    return destinoPanel(d, p);",
+                "    if (!panelBajo) return null;",
+                "    const r = primera(\"destino\", d, panelBajo); return r === undefined ? destinoPanel(d, panelBajo) : r;",
                 "  };",
                 "  const destinoPanel = function (d, p) {",
                 "    const def = L.def(d.e.ItemId), t = L.tam(d.e.ItemId);",
@@ -149021,188 +150085,69 @@
                 "",
                 "  // Clic derecho: mochila <-> panel derecho; un arma va a un hueco de equipo libre si sale de un panel.",
                 "  const clon = function (e) { const c = JSON.parse(JSON.stringify(e)); c.uid = L.uid(); return c; };",
-                "  const rapidoTienda = function (p, e) { // clic derecho / doble toque con tienda abierta: poner en su casilla o quitar de ella",
-                "    let av = \"\";",
-                "    if (p.zona === \"compra\") U.trato.compra = U.trato.compra.filter(function (x) { return x.uid !== e.uid; }); // quitar de la casilla: la compra se descarta, la venta vuelve",
-                "    else if (p.zona === \"venta\") { U.trato.venta = U.trato.venta.filter(function (x) { return x.uid !== e.uid; }); CO.tratoDevolver([e]); }",
-                "    else if (p.tienda) av = aCompra(clon(e));",
-                "    else {",
-                "      av = aVenta(e);",
-                "      if (!av) { if (p.slot) p.v.fromJSObject(L.vacio()); else p.v.fromJSObject(p.v.toJSObject().filter(function (x) { return x.uid !== e.uid; })); }",
-                "    }",
-                "    if (av) L.aviso(runtimeScene, tc(av), 2);",
-                "    U.sucio = true;",
-                "  };",
-                "  if (CO && pulsaDer && !U.drag && itemBajo && puedeSacar(panelBajo)) rapidoTienda(panelBajo, itemBajo.e);",
+                "  const quita = function (p, uid) { if (p.slot) p.v.fromJSObject(L.vacio()); else p.v.fromJSObject(p.v.toJSObject().filter(function (x) { return x.uid !== uid; })); };",
                 "  const moverRapido = function (p, e) {",
                 "    const huecoLibre = p.slot && !p.cuerpo ? null : paneles.find(function (s) { return s.slot && !s.cuerpo && acepta(s, L.def(e.ItemId)) && !s.v.toJSObject().ItemId; });",
                 "    const hasta = huecoLibre || (p === mochilaP ? otroP || cajaP : mochilaP); // sin otro panel, de la mochila a la caja fuerte",
                 "    if (hasta && hasta === cajaP && !L.cajaAcepta(e.ItemId)) { L.aviso(runtimeScene, tx(\"CajaNo\"), 2); return; }",
                 "    if (hasta) {",
-                "      if (p.slot) p.v.fromJSObject(L.vacio());",
-                "      else p.v.fromJSObject(p.v.toJSObject().filter(function (x) { return x.uid !== e.uid; }));",
+                "      quita(p, e.uid);",
                 "      const resto = hasta.slot ? (delete e.Seccion, hasta.v.fromJSObject(e), 0) : L.meter(hasta.v, e, hasta.tipo, hasta.sec);",
                 "      if (resto > 0) { e.Cantidad = resto; if (hasta.tipo === \"Alijo\") L.aviso(runtimeScene, tx(\"AlmacenLleno\"), 2); devolver({ e: e, v: p.v, slot: !!p.slot }); }",
                 "      U.sucio = true;",
                 "    }",
                 "  };",
-                "  if (!CO && pulsaDer && !U.drag && itemBajo && puedeSacar(panelBajo)) moverRapido(panelBajo, itemBajo.e);",
-                "  // ---------- Menu de un objeto (fase 74): tocar o mantener = Inspeccionar / Soltar / Sacar balas ----------",
-                "  // U.ctx = { uid, x, y, w, h, ops[{k, x, y, w, h}] }. Arrastrar, clic derecho y doble toque siguen igual. Soltar vale para todos los objetos (solo en expedicion; el suelo no se guarda).",
                 "  const localiza = function (uid) { for (const q of paneles) { if (q.rapido !== undefined) continue; const r = items(q).find(function (z) { return !z.oculto && z.e.uid === uid; }); if (r) return { p: q, r: r }; } return null; };",
-                "  const abreCtx = function (uid) {",
-                "    const f = localiza(uid); if (!f) return;",
-                "    U.armaSel = null; // tocar un objeto cierra el armado",
-                "    const suyo = !f.p.tienda && !f.p.zona, ks = [\"Inspeccionar\"].concat(suyo ? [\"Soltar\"] : [], suyo && L.armaId(f.r.e) && f.r.e.Estado.Cargador > 0 ? [\"SacarBalas\"] : []);",
-                "    const w = 130, h = 26, x = Math.min(f.r.x + f.r.w + 6, ox + W - w - 8), y = Math.min(f.r.y, oy + H - ks.length * (h + 2) - 8);",
-                "    U.ctx = { uid: uid, x: x, y: y, w: w, h: h, ops: ks.map(function (k, i) { return { k: k, x: x, y: y + i * (h + 2), w: w, h: h }; }) }; U.sucio = true;",
-                "  };",
-                "  const cierraCtx = function () { if (U.ctx) { U.ctx = null; U.sucio = true; } };",
-                "  const accionCtx = function (k, uid) {",
-                "    const f = localiza(uid); if (!f) return;",
-                "    if (k === \"Inspeccionar\" && (L.def(f.r.e.ItemId) || {}).Tipo === \"plano\" && !f.p.tienda && !f.p.zona) { // un plano se gasta al leerlo y abre su receta (solo en el Santuario: hay que extraerlo)",
-                "      const hace = enExp ? \"\" : game.lsProgreso.aprender(f.r.e.ItemId);",
-                "      if (hace) f.p.v.fromJSObject(f.p.v.toJSObject().filter(function (z) { return z.uid !== uid; })); else U.fijo = uid;",
-                "      L.aviso(runtimeScene, tx(enExp ? \"PlanoExpedicion\" : hace ? \"PlanoAprendido\" : \"PlanoSabido\").replace(\"{nombre}\", hace), 3); U.sucio = true; return;",
-                "    }",
-                "    if (k === \"Inspeccionar\") { if (L.armaId(f.r.e) && !f.p.tienda && !f.p.zona) U.armaSel = uid; else U.fijo = uid; U.sucio = true; return; }",
-                "    if (k === \"SacarBalas\") { // a la mochila; en el Santuario, lo que no quepa va al almacen",
-                "      let queda = L.descargar(f.r.e, mochilaP.v, \"Mochila\");",
-                "      if (queda > 0 && !enExp) { f.r.e.Estado.Cargador = queda; queda = L.descargar(f.r.e, perfil.getChild(\"Alijo\"), \"Alijo\"); }",
-                "      const bk = f.r.e.Estado.BalasKit || 0;",
-                "      const l = f.p.slot ? null : f.p.v.toJSObject(), v = l ? f.p.v.getChild(l.findIndex(function (z) { return z.uid === uid; })) : f.p.v; // despues de meter: la lista se ha reescrito",
-                "      v.getChild(\"Estado\").getChild(\"Cargador\").setNumber(queda); v.getChild(\"Estado\").getChild(\"BalasKit\").setNumber(bk);",
-                "      const AA = E.getChild(\"ArmaActual\"); if (enExp && AA.getChild(\"Uid\").getAsString() === uid) { AA.getChild(\"Cargador\").setNumber(queda); runtimeScene.lsDescargada = uid; } // no son disparos ni se recarga sola",
-                "      if (queda > 0) L.aviso(runtimeScene, tx(\"SinSitioBalas\"), 2);",
-                "      U.sucio = true; return;",
-                "    }",
-                "    if (!enExp) { L.aviso(runtimeScene, tx(\"SoloExpedicion\"), 2); return; }",
-                "    if (f.p.slot) f.p.v.fromJSObject(L.vacio()); else f.p.v.fromJSObject(f.p.v.toJSObject().filter(function (z) { return z.uid !== uid; }));",
-                "    if (tirarAlSuelo(f.r.e)) { if (U.armaSel === uid) U.armaSel = null; } else devolver({ e: f.r.e, v: f.p.v, slot: !!f.p.slot });",
-                "    U.sucio = true;",
-                "  };",
-                "  let ctxPulsado = false;",
+                "  Object.assign(K, { mx: mx, my: my, dentro: dentro, pulsado: pulsado, itemBajo: itemBajo, destinoPanel: destinoPanel, devolver: devolver, tirarAlSuelo: tirarAlSuelo, clon: clon, quita: quita, moverRapido: moverRapido, localiza: localiza });",
+                "  const rapido = function (p, e) { if (primera(\"rapido\", p, e) === undefined) moverRapido(p, e); };",
+                "  if (pulsaDer && !U.drag && itemBajo && puedeSacar(panelBajo)) rapido(panelBajo, itemBajo.e);",
                 "  if (pulsa) U.fijo = null;",
                 "  if (pulsa && U.armaSel && !itemBajo && !(panelBajo && panelBajo.slot && panelBajo.armaId) && !(U.ctx && U.ctx.ops.some(function (o) { return dentro(o, o.w, o.h); }))) { U.armaSel = null; U.sucio = true; } // pulsar en vacio cierra el armado (tocar un objeto lo cierra al abrir su menu; arrastrar accesorios no)",
-                "  if (U.ctx && pulsa) {",
-                "    const op = U.ctx.ops.find(function (o) { return dentro(o, o.w, o.h); });",
-                "    if (op) { ctxPulsado = true; const uid = U.ctx.uid; cierraCtx(); accionCtx(op.k, uid); } else cierraCtx();",
-                "  }",
-                "  if (pulsa && !U.drag && !ctxPulsado && itemBajo && puedeSacar(panelBajo)) {",
+                "  if (pulsa && !primera(\"pulsar\") && !U.drag && itemBajo && puedeSacar(panelBajo)) {",
                 "    const p = panelBajo;",
                 "    U.toque = { uid: itemBajo.e.uid, x: mx, y: my, t0: performance.now() };",
                 "    U.drag = { e: p.tienda ? clon(itemBajo.e) : itemBajo.e, v: p.v, slot: !!p.slot, tipo: p.tipo, tienda: !!p.tienda, zonaC: p.zona === \"compra\", zonaV: p.zona === \"venta\", dx: mx - itemBajo.x, dy: my - itemBajo.y, w: itemBajo.w, h: itemBajo.h };",
-                "    if (p.tienda) { /* el stock no cambia */ }",
-                "    else if (p.slot) p.v.fromJSObject(L.vacio());",
-                "    else p.v.fromJSObject(p.v.toJSObject().filter(function (e) { return e.uid !== itemBajo.e.uid; }));",
+                "    if (!p.tienda) quita(p, itemBajo.e.uid); // el stock no cambia",
                 "    U.sucio = true;",
                 "  }",
                 "  if (pulsaDer && !U.drag && panelBajo && panelBajo.rapido !== undefined) { L.rapidoAsignar(panelBajo.rapido, \"\"); U.sucio = true; }",
-                "  const reparar = function (d) {",
-                "    const def = L.def(d.e.ItemId);",
-                "    let aviso = \"\";",
-                "    if (!enExp) aviso = \"VidaLlena\";",
-                "    else if (d.tipo !== \"Mochila\") aviso = \"SoloMochila\";",
-                "    else if (!def || def.Tipo !== \"reparacion\") aviso = \"NoSirve\";",
-                "    else if (!RO.sirve(def, robot.r)) aviso = \"VidaLlena\";",
-                "    else if (game.lsMovimiento && !game.lsMovimiento.puede(runtimeScene, \"Tratar\")) aviso = \"Ocupado\"; // Config.Jugador.Acciones.Tratar.ImpedidaPor",
-                "    if (aviso) { L.aviso(runtimeScene, TJ.getChild(aviso).getAsString(), 2); return; }",
-                "    const Cu = player.getVariables().get(\"Curacion\");",
-                "    Cu.getChild(\"Usando\").setNumber(1); Cu.getChild(\"Progreso\").setNumber(0); Cu.getChild(\"Uid\").setString(d.e.uid);",
-                "  };",
                 "  // Mantener pulsado ~0,45 s sin mover = abrir el menu del objeto (se cancela el arrastre y el objeto vuelve a su sitio)",
                 "  if (U.drag && down && U.toque && !U.ctx && Math.hypot(mx - U.toque.x, my - U.toque.y) < 8 && performance.now() - U.toque.t0 > 450) {",
-                "    const d = U.drag, uid = U.toque.uid; U.drag = null; U.toque = null; devolver(d); U.sucio = true; abreCtx(uid);",
+                "    const d = U.drag, uid = U.toque.uid; U.drag = null; U.toque = null; devolver(d); U.sucio = true; primera(\"tocar\", uid);",
                 "  }",
                 "  const dest = U.drag ? destino(U.drag) : null;",
                 "  if (suelta && U.drag) {",
                 "    const d = U.drag;",
                 "    U.drag = null; U.sucio = true;",
                 "    if (dest) suena(\"MenuMover\"); // se oye al soltar una pieza en su sitio",
-                "    if (robotBajo) { reparar(d); devolver(d); }",
+                "    if (primera(\"soltar\", d)) { /* se lo queda una parte */ }",
                 "    else if (!dest) { if (!(enExp && tirarAlSuelo(d.e))) devolver(d); }",
-                "    else if (d.tienda || d.zonaC) { if (!(dest.ok && dest.hacer())) { if (dest.aviso) L.aviso(runtimeScene, tc(dest.aviso), 2); devolver(d); } }",
-                "    else if (dest.aviso && !dest.ok) { L.aviso(runtimeScene, tc(dest.aviso), 2); devolver(d); }",
-                "    else if (!(dest.ok && dest.hacer())) { if (dest.cajaMal) L.aviso(runtimeScene, tx(\"CajaNo\"), 2); else if (dest.secMal) L.aviso(runtimeScene, tx(\"VaEn\").replace(\"{cat}\", tx(\"Cat\" + L.seccion(d.e.ItemId))), 2); devolver(d); }",
+                "    else if (!(dest.ok && dest.hacer())) { const av = dest.aviso ? tc(dest.aviso) : dest.cajaMal ? tx(\"CajaNo\") : dest.secMal ? tx(\"VaEn\").replace(\"{cat}\", tx(\"Cat\" + L.seccion(d.e.ItemId))) : \"\"; if (av) L.aviso(runtimeScene, av, 2); devolver(d); }",
                 "    // Doble toque (sin mover): mover rapido el objeto, como el clic derecho",
                 "    if (U.toque && Math.hypot(mx - U.toque.x, my - U.toque.y) < 8) {",
                 "      const ahora = performance.now(), uid = U.toque.uid;",
                 "      if (U.ultToque && U.ultToque.uid === uid && ahora - U.ultToque.t < 350) {",
-                "        U.ultToque = null; cierraCtx();",
+                "        U.ultToque = null; U.ctx = null;",
                 "        const pB = paneles.find(function (q) { return dentro(q, q.w * C, q.h * C); });",
                 "        const iB = pB ? items(pB).find(function (r) { return !r.oculto && dentro(r, r.w, r.h); }) : null;",
-                "        if (iB && puedeSacar(pB)) { if (CO) rapidoTienda(pB, iB.e); else moverRapido(pB, iB.e); }",
-                "      } else { U.ultToque = { uid: uid, t: ahora }; abreCtx(uid); }",
+                "        if (iB && puedeSacar(pB)) rapido(pB, iB.e);",
+                "      } else { U.ultToque = { uid: uid, t: ahora }; primera(\"tocar\", uid); }",
                 "    }",
                 "    U.toque = null;",
                 "  }",
-                "  // Pestañas de categoria de la tienda (fase 86): el clic cambia el stock ya, antes de dibujar",
-                "  U.pestT = otroP && otroP.tabs ? U.cats.map(function (k, i) { const w = 84; return { x: otroP.x + otroP.w * C - (U.cats.length - i) * w, y: otroP.y - 26, w: w - 2, h: 20, cat: k.cat }; }) : [];",
-                "  const tT = pulsa && !U.drag ? U.pestT.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
-                "  if (tT && tT.cat !== U.catT) { U.catT = tT.cat; refrescaTienda(); U.sucio = true; }",
-                "  // Pestanas del almacen (Todo + categorias): tocar una resalta esa categoria; una cerrada pide su modulo",
-                "  U.pest = [];",
-                "  const pAl = paneles.find(function (p) { return p.tipo === \"Alijo\" && !p.tienda && !p.slot; });",
-                "  if (pAl) {",
-                "    const cats = L.almacenCfg().Orden, w = 74;",
-                "    cats.forEach(function (c, i) { U.pest.push({ x: ox + W - 40 - (cats.length - i) * w, y: pAl.y - 26, w: w - 2, h: 20, cat: c, ok: L.catAbierta(c) }); });",
-                "    const t = pulsa && !U.drag ? U.pest.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
-                "    if (t && t.ok && U.cat !== t.cat) { U.cat = t.cat; const go = L.gridAlijo(U.cat); pAl.sec = U.cat; pAl.w = go.w; pAl.h = go.h; pAl.x = ox + W - 40 - go.w * C; U.sucio = true; }",
-                "    else if (t && !t.ok) L.aviso(runtimeScene, tx(\"Bloqueada\").replace(\"{mod}\", game.lsModulos ? game.lsModulos.nombreReq(L.almacenCfg().Desbloqueo[t.cat]) : t.cat), 2);",
-                "  }",
-                "  if (btnT && pulsa && !U.drag && dentro(btnT, btnT.w, btnT.h)) { // Hacer trato (fase 83)",
-                "    const r = CO.trato(U.tienda, U.trato.compra, U.trato.venta);",
-                "    if (r.ok) { U.trato.compra = []; U.trato.venta = []; refrescaTienda(); } else suena(\"Denegado\");",
-                "    L.aviso(runtimeScene, tc(r.ok ? \"TratoHecho\" : r.motivo), 2); U.sucio = true;",
-                "  }",
-                "  // Ordenar (mochila; en el almacen, todas las secciones a la vez) y Tomar todo (cajas y cuerpos), fase 89: el clic actua antes de dibujar",
-                "  U.botInv = [{ k: \"Ordenar\", p: mochilaP, x: mochilaP.x + mochilaP.w * C + 10, y: mochilaP.y, w: 78, h: 22 }];",
-                "  if (pAl) U.botInv.push({ k: \"Ordenar\", p: pAl, x: pAl.x + pAl.w * C - 78, y: pAl.y - 52, w: 78, h: 22 });",
-                "  if (pAl && !U.menu) U.botInv.push({ k: \"GuardarTodo\", p: mochilaP, x: pAl.x + pAl.w * C - 196, y: pAl.y - 52, w: 110, h: 22 });",
-                "  if (otroP && !otroP.tienda && otroP.tipo !== \"Alijo\") U.botInv.push({ k: \"TomarTodo\", p: otroP, x: otroP.x + otroP.w * C - 110, y: otroP.y + otroP.h * C + 10, w: 110, h: 26 });",
-                "  const bI = pulsa && !U.drag ? U.botInv.find(function (b) { return dentro(b, b.w, b.h); }) : null;",
-                "  if (bI && bI.k === \"Ordenar\") {",
-                "    const todo = bI.p.v.toJSObject(), A = bI.p === pAl ? L.ordenarAlijo(todo) : null, o = A ? A.lista : L.ordenar(todo, L.grid(bI.p.tipo));",
-                "    if (o) bI.p.v.fromJSObject(o);",
-                "    if (!o || A) L.aviso(runtimeScene, o ? tx(\"Ordenado\").replace(\"{n}\", A.movidos) : tx(\"NoOrdena\"), 2);",
-                "    U.sucio = true;",
-                "  } else if (bI && bI.k === \"GuardarTodo\") { // de la mochila al almacen; lo que no cabe se queda",
-                "    const quedan = mochilaP.v.toJSObject().filter(function (e) { const r = L.meter(pAl.v, e, \"Alijo\"); if (r > 0) e.Cantidad = r; return r > 0; });",
-                "    mochilaP.v.fromJSObject(quedan);",
-                "    if (quedan.length) L.aviso(runtimeScene, tx(\"NoCabeAlmacen\"), 2);",
-                "    U.sucio = true;",
-                "  } else if (bI) { // como el clic derecho, objeto a objeto; lo que no se ve (sin descubrir) se queda",
-                "    const visibles = function () { return bI.p.v.toJSObject().filter(function (e) { return !L.oculto(e); }); };",
-                "    const puestos = function () { return paneles.filter(function (q) { return q.cuerpo && q.v.toJSObject().ItemId; }); };",
-                "    puestos().forEach(function (q) { moverRapido(q, q.v.toJSObject()); }); // los huecos de los restos tambien",
-                "    visibles().forEach(function (e) { const x = visibles().find(function (z) { return z.uid === e.uid; }); if (x) moverRapido(bI.p, x); });",
-                "    if (visibles().length || puestos().length) L.aviso(runtimeScene, tx(\"NoCabeTodo\"), 2);",
-                "    U.sucio = true;",
-                "  }",
-                "  // Panel de lista: pestanas (el clic cambia la lista ya, antes de dibujar), botones de cada fila y paginas",
-                "  U.pestL = catsL.map(function (c, i) { const w = (LP.w + 4) / catsL.length, f = filas.find(function (x) { return x.cat === c; }); return { x: LP.x + i * w, y: LP.y0, w: w - 4, h: 28, cat: c, nombre: f.catNombre || c, ok: !f.catBloq }; });",
-                "  const tL = pulsa && !U.drag ? U.pestL.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
-                "  if (tL && tL.cat !== U.menu.cat) { U.menu.cat = tL.cat; U.pag = 0; lista = enCat(); visibles = lista.slice(0, LP.n); U.sucio = true; }",
-                "  U.botones = [];",
-                "  if (filas) {",
-                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); if (f.boton) U.botones.push({ x: LP.x + LP.w - 140, y: y + LP.h / 2 - 20, w: 128, h: 40, ok: f.ok, fila: f }); });",
-                "    if (U.pag > 0) U.botones.push({ x: LP.x + LP.w - 110, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: -1 });",
-                "    if ((U.pag + 1) * LP.n < lista.length) U.botones.push({ x: LP.x + LP.w - 54, y: LP.y0 - 40, w: 50, h: 32, ok: true, pagina: 1 });",
-                "    const b = pulsa && !U.drag ? U.botones.find(function (k) { return dentro(k, k.w, k.h); }) : null;",
-                "    if (FI && pulsa && !U.drag && !(b && b.pagina)) { const i = visibles.findIndex(function (f, k) { return dentro({ x: LP.x, y: LP.y + k * (LP.h + LP.gap) }, LP.w, LP.h); }); if (i >= 0 && visibles[i].id !== U.menu.sel) { U.menu.sel = visibles[i].id; U.sucio = true; } }",
-                "    if (b && b.pagina) { U.pag += b.pagina; U.sucio = true; }",
-                "    else if (b && b.ok && b.fila.hacer) { const msg = b.fila.hacer(); if (msg === \"@cerrar\") { cerrar(); return; } else { if (msg) L.aviso(runtimeScene, msg, 3); U.sucio = true; } }",
-                "  }",
+                "  if (primera(\"clic\") === \"cerrar\") { cerrar(); return; }",
                 "",
                 "  // ---------- Dibujo ----------",
-                "  if (!U.dib) { U.dib = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U.dib.setLayer(\"Interfaz\"); U.dib.setZOrder(1000); }",
-                "  const D = U.dib;",
+                "  // Lienzos del panel (Shape Painter): se crean al usarlos y se borran al cerrar",
+                "  const lienzo = function (k, z) { if (!U[k]) { U[k] = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U[k].setLayer(\"Interfaz\"); U[k].setZOrder(z); } return U[k]; };",
+                "  const D = lienzo(\"dib\", 1000);",
                 "  const rect = function (x, y, w, h, fill, alpha, borde) {",
                 "    D.setFillColor(fill); D.setFillOpacity(alpha);",
                 "    D.setOutlineSize(borde ? 1 : 0); D.setOutlineColor(borde || \"0;0;0\");",
                 "    D.drawRectangle(x, y, x + w, y + h);",
                 "  };",
-                "  const CA = UIc.getChild(\"Casilla\").toJSObject();",
+                "  Object.assign(K, { lienzo: lienzo, rect: rect });",
+                "  const CA = leer(\"Config.UI\").Casilla;",
                 "  const KC = game.lsStats && game.lsStats.carga ? game.lsStats.carga(raiz) : null; // carga (fase 73/74): verde < 75 %, amarillo cerca del limite, rojo por encima del maximo",
                 "  const colCarga = function (K) { return K.pct > 1 ? \"235;70;60\" : K.pct >= 0.75 ? \"240;200;60\" : \"90;200;110\"; };",
                 "  if (!U.saqueo) rect(ox, oy, W, H, \"0;0;0\", 90, null); // oscurece la escena: el foco queda en el jugador y los paneles (en el saqueo se ve el mundo)",
@@ -149226,24 +150171,7 @@
                 "      if (du) { rect(r.x + 3, r.y + r.h - 6, r.w - 6, 3, \"20;20;20\", 255, null); rect(r.x + 3, r.y + r.h - 6, (r.w - 6) * (roto ? 1 : du.frac), 3, du.color, 255, null); }",
                 "    });",
                 "  });",
-                "  U.pestT.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.catT ? \"70;120;190\" : \"50;50;60\", 255, \"90;90;100\"); });",
-                "  if (btnT) { const sobre = dentro(btnT, btnT.w, btnT.h); rect(btnT.x, btnT.y, btnT.w, btnT.h, sobre ? \"80;190;100\" : \"50;140;70\", 255, sobre ? \"255;255;255\" : \"20;20;20\"); }",
-                "  U.botInv.forEach(function (b) { const s = dentro(b, b.w, b.h); rect(b.x, b.y, b.w, b.h, s ? \"70;120;190\" : \"50;50;60\", 255, s ? \"255;255;255\" : \"90;90;100\"); });",
-                "  U.pest.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === U.cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
-                "  U.pestL.forEach(function (k) { rect(k.x, k.y, k.w, k.h, k.cat === (U.menu || {}).cat ? \"70;120;190\" : k.ok ? \"50;50;60\" : \"36;36;40\", 255, \"90;90;100\"); });",
-                "  if (filas) {",
-                "    rect(LP.x - 6, LP.y - 6, LP.w + 12, LP.n * (LP.h + LP.gap) + 4, TL.Fondo, TL.Opacidad, TL.Borde);",
-                "    visibles.forEach(function (f, i) { const y = LP.y + i * (LP.h + LP.gap); rect(LP.x, y, LP.w, LP.h, TL.FondoFila, 255, FI && f.id === (U.menu || {}).sel ? \"255;255;255\" : f.color || TL.BordeFila); });",
-                "    if (FI) { LP.fy = LP.y + LP.n * (LP.h + LP.gap) + 10; LP.fh = Math.max(140, oy + H - 60 - LP.fy); rect(LP.x - 6, LP.fy, LP.w + 12, LP.fh, TL.Fondo, TL.Opacidad, TL.Borde); rect(LP.x + 6, LP.fy + 10, 160, 90, \"34;34;40\", 255, TL.BordeFila); }",
-                "    U.botones.forEach(function (k) { const sobre = dentro(k, k.w, k.h); rect(k.x, k.y, k.w, k.h, k.ok ? (sobre ? \"80;190;100\" : \"50;140;70\") : \"60;60;66\", 255, sobre ? \"255;255;255\" : \"20;20;20\"); });",
-                "  }",
-                "  if (robot) {",
-                "    const b = robot, base = Math.max(1, RO.maxima(raiz, 0)), k = Math.max(0, b.r.Actual / base), km = Math.min(1, b.r.Maxima / base), f = b.r.Actual / Math.max(1, b.r.Maxima);",
-                "    rect(b.x - 6, b.y - 6, b.w + 12, b.h + 12, \"16;16;20\", 225, U.drag && robotBajo ? \"255;255;255\" : \"90;90;100\");",
-                "    rect(b.x, b.y, b.w, b.h, \"34;34;40\", 255, \"60;60;70\");",
-                "    if (km < 1) rect(b.x + b.w * km, b.y, b.w * (1 - km), b.h, \"70;70;70\", 230, null);",
-                "    if (k > 0) rect(b.x, b.y, b.w * k, b.h, f > 0.5 ? \"60;150;80\" : f > 0.25 ? \"190;150;50\" : \"190;60;60\", 220, null);",
-                "  }",
+                "  cada(\"pintar\");",
                 "  if (U.drag) {",
                 "    if (dest) rect(dest.x, dest.y, dest.w, dest.h, dest.ok ? \"60;170;80\" : \"180;60;60\", 110, null);",
                 "    L.casilla(D, mx - U.drag.dx, my - U.drag.dy, U.drag.w, U.drag.h, U.drag.e.ItemId, \"255;255;255\");",
@@ -149261,6 +150189,11 @@
                 "    U.objs.push(t);",
                 "    return t;",
                 "  };",
+                "  const textoEn = function (s, b, tam, ancho, alto) { const t = texto(s, 0, 0, tam, ancho, alto); t.setPosition(b.x + (b.w - t.getWidth()) / 2, b.y + (b.h - t.getHeight()) / 2); return t; }; // centrado en b",
+                "  const icono = function (n, cx, cy, w, h) { // centrado en (cx, cy) y lo mas grande que quepa en w x h",
+                "    const s = runtimeScene.createObject(\"UI_Inv_Icono\"); s.setLayer(\"Interfaz\"); s.setZOrder(1001); s.setAnimationName(n);",
+                "    s.setScale(Math.min(w / s.getWidth(), h / s.getHeight())); s.setPosition(cx - s.getWidth() / 2, cy - s.getHeight() / 2); U.objs.push(s); return s;",
+                "  };",
                 "  // Lineas una bajo otra segun su altura real, hasta yMax (la que no cabe se corta y se para); devuelve la y siguiente",
                 "  const apila = function (lineas, x, y, tam, ancho, yMax) {",
                 "    (lineas || []).some(function (l) { if (!l) return false; if (yMax - y < tam) return true; const t = texto(l, x, y, tam, ancho, yMax - y); y += t.getHeight() + 2; return false; });",
@@ -149273,85 +150206,30 @@
                 "      return sg ? [q, sg] : [q];",
                 "    }",
                 "    const e = r.e, def = L.def(e.ItemId), creados = [];",
-                "    if (def.Icono) {",
-                "      const s = runtimeScene.createObject(\"UI_Inv_Icono\");",
-                "      s.setLayer(\"Interfaz\"); s.setZOrder(1001); s.setAnimationName(def.Icono);",
-                "      const k = Math.min((r.w - 8) / s.getWidth(), (r.h - 8) / s.getHeight());",
-                "      s.setScale(k);",
-                "      s.setPosition(r.x + (r.w - s.getWidth()) / 2, r.y + (r.h - s.getHeight()) / 2);",
-                "      U.objs.push(s); creados.push(s);",
-                "    } else creados.push(r.w < 1.5 * C ? texto((def.Corto || def.Nombre).replace(/^(\\S{4})\\S{2,}.*/, '$1.'), r.x + 2, r.y + 2, 10, r.w - 2, r.h - 14) : texto(def.Corto || def.Nombre, r.x + 3, r.y + 2, 11, r.w - 6, r.h - 16));",
-                "    const enT = !!U.trato && U.trato.compra.concat(U.trato.venta).some(function (z) { return z.uid === e.uid; }); // en la casilla de trato se ve al momento lo que pagas (-) o cobras (+)",
-                "    const pie = enT ? (e.Tienda ? \"-\" + e.Tienda.Precio + (Object.keys(e.Tienda.Coste || {}).length ? \"+\" : \"\") : \"+\" + CO.precioVenta(U.tienda, e)) : e.Tienda ? String(e.Tienda.Precio) + (Object.keys(e.Tienda.Coste || {}).length ? \"+\" : \"\") : L.armaId(e) ? String(e.Estado.Cargador) : (L.maxPila(def) > 1 ? \"x\" + e.Cantidad : \"\");",
-                "    if (pie) { const t = texto(pie, 0, 0, 12); if (enT) t.setColor(e.Tienda ? \"235;110;100\" : \"110;220;130\"); t.setPosition(r.x + r.w - t.getWidth() - 3, r.y + r.h - t.getHeight() - 1); t.setZOrder(1003); creados.push(t); if (!r.lleva) U.placas.push([t.getX() - 2, t.getY(), t.getWidth() + 4, t.getHeight()]); }",
+                "    if (def.Icono) creados.push(icono(def.Icono, r.x + r.w / 2, r.y + r.h / 2, r.w - 8, r.h - 8));",
+                "    else creados.push(r.w < 1.5 * C ? texto((def.Corto || def.Nombre).replace(/^(\\S{4})\\S{2,}.*/, '$1.'), r.x + 2, r.y + 2, 10, r.w - 2, r.h - 14) : texto(def.Corto || def.Nombre, r.x + 3, r.y + 2, 11, r.w - 6, r.h - 16));",
+                "    const pp = primera(\"pie\", e), pie = pp ? pp.t : L.armaId(e) ? String(e.Estado.Cargador) : L.maxPila(def) > 1 ? \"x\" + e.Cantidad : \"\";",
+                "    if (pie) { const t = texto(pie, 0, 0, 12); if (pp && pp.c) t.setColor(pp.c); t.setPosition(r.x + r.w - t.getWidth() - 3, r.y + r.h - t.getHeight() - 1); t.setZOrder(1003); creados.push(t); if (!r.lleva) U.placas.push([t.getX() - 2, t.getY(), t.getWidth() + 4, t.getHeight()]); }",
                 "    if (L.marcado(e) && !e.Tienda) { const m = texto(\"●\", r.x + 3, r.y + r.h - 15, 9); m.setColor(L.esKit(e) ? \"150;150;150\" : \"240;170;60\"); creados.push(m); } // no se puede vender: gris = kit, naranja = comprado",
                 "    return creados;",
                 "  };",
+                "  Object.assign(K, { texto: texto, textoEn: textoEn, apila: apila, icono: icono, dibujarItem: dibujarItem });",
                 "  if (U.sucio) {",
                 "    U.sucio = false;",
                 "    limpiar();",
                 "    paneles.forEach(function (p) {",
                 "      const lista = items(p);",
-                "            if (p === mochilaP && KC) texto(tx(\"Carga\") + \" \" + (Math.round(KC.peso * 10) / 10) + \" / \" + Math.round(KC.max) + \" kg\", p.x, p.y + p.h * C + 14, 13).setColor(colCarga(KC));",
+                "      if (p === mochilaP && KC) texto(tx(\"Carga\") + \" \" + (Math.round(KC.peso * 10) / 10) + \" / \" + Math.round(KC.max) + \" kg\", p.x, p.y + p.h * C + 14, 13).setColor(colCarga(KC));",
                 "      if (p.titulo) texto(p.titulo + (p.slot ? \"\" : \"   \" + lista.reduce(function (s, r) { return s + (r.w / C) * (r.h / C); }, 0) + \"/\" + p.w * p.h), p.x, p.y - (p.sec || p.tabs ? 50 : p.tam ? 24 : 28), p.tam || 16);",
-                "      if (p.tipo === \"Alijo\" && !p.tienda) { const A = p.v.toJSObject(); U.pest.forEach(function (k) { const t = texto(tx(\"Cat\" + k.cat), 0, 0, 11); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); }); }",
                 "      if (p.slot && !lista.length) texto(p.etiqueta, p.x + 4, p.y + 2, p.w < 2 ? 11 : 12, p.w * C - 5, p.h * C - 4);",
                 "      if (p.roto && !lista.length) { const dr = L.def(p.roto) || {}; texto((dr.Corto || dr.Nombre || p.roto) + \" \" + tx(\"Destruido\"), p.x + 4, p.y + 20, 11, p.w * C - 8, p.h * C - 22).setColor(\"200;90;80\"); } // lo llevaba, pero no ha sobrevivido",
                 "      lista.forEach(dibujarItem);",
                 "    });",
-                "    U.botInv.forEach(function (b) { const t = texto(tx(b.k), 0, 0, 12); t.setPosition(b.x + (b.w - t.getWidth()) / 2, b.y + (b.h - t.getHeight()) / 2); });",
-                "    if (btnT) { // boton y totales del trato: se cuentan aqui, con lo que hay ahora en las casillas",
-                "      const cuenta = CO.tratoCuenta(U.tienda, U.trato.compra, U.trato.venta);",
-                "      U.pestT.forEach(function (k) { const t = texto(tc(\"Cat\" + k.cat), 0, 0, 11); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); });",
-                "      const tb = texto(tc(\"TratoBoton\"), 0, 0, 14); tb.setPosition(btnT.x + (btnT.w - tb.getWidth()) / 2, btnT.y + (btnT.h - tb.getHeight()) / 2);",
-                "      texto(tc(\"TratoCobras\").replace(\"{n}\", cuenta.ingreso + \" \" + moneda), zV.x, btnT.y - 2, 13, btnT.x - zV.x - 8, 18);",
-                "      texto(tc(\"TratoPagas\").replace(\"{n}\", CO.costeTexto({ Precio: cuenta.precio, Coste: cuenta.coste })), zV.x, btnT.y + 16, 13, btnT.x - zV.x - 8, 34);",
-                "    }",
-                "    if (robot) {",
-                "      const b = robot, EST = g.get(\"DatosGame\").getChild(\"Estados\").toJSObject();",
-                "      texto(TJ.getChild(\"Estado\").getAsString(), xPartes, b.y - 44, 16);",
-                "      texto(TJ.getChild(\"Integridad\").getAsString() + \"   \" + Math.ceil(b.r.Actual) + \"/\" + Math.round(b.r.Maxima), b.x, b.y - 22, 14);",
-                "      const lineas = [];",
-                "      if (b.r.Estructural > 0) lineas.push(TJ.getChild(\"Estructural\").getAsString() + \" -\" + b.r.Estructural);",
-                "      const prot = Math.round(RO.modulos(raiz).prot * 100);",
-                "      if (b.a) lineas.push(b.a.def.Nombre + \"   \" + Math.ceil(b.a.dur) + \"/\" + b.a.max);",
-                "      if (prot) lineas.push(TJ.getChild(\"Blindaje\").getAsString() + \" +\" + prot + \"%\");",
-                "      Object.keys(b.r.Estados).forEach(function (id) { if (EST[id]) lineas.push(EST[id].Nombre + (b.r.Estados[id].Pilas > 1 ? \" x\" + b.r.Estados[id].Pilas : \"\")); });",
-                "      const Cu = enExp ? player.getVariables().get(\"Curacion\") : null;",
-                "      if (Cu && Cu.getChild(\"Usando\").getAsNumber() === 1) {",
-                "        const e = raiz.getChild(\"Mochila\").toJSObject().find(function (x) { return x.uid === Cu.getChild(\"Uid\").getAsString(); });",
-                "        if (e) lineas.push(TJ.getChild(\"Reparando\").getAsString() + \" (\" + L.nombre(e.ItemId) + \") \" + TJ.getChild(\"AlCerrar\").getAsString());",
-                "      }",
-                "      lineas.forEach(function (l, i) { texto(l, b.x, b.y + b.h + 10 + i * 18, 13); });",
-                "    }",
-                "    if (filas) {",
-                "      texto(U.otroTitulo || \"\", LP.x, LP.y0 - 34, 16);",
-                "      U.pestL.forEach(function (k) { const t = texto(k.nombre, 0, 0, 13); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); });",
-                "      if (!lista.length) { texto(dato(PNL.Vacio), LP.x + 10, LP.y + 10, 14, LP.w - 20); }",
-                "      visibles.forEach(function (f, i) {",
-                "        const y = LP.y + i * (LP.h + LP.gap);",
-                "        const xi = LP.x + (f.icono ? 66 : 10), an = LP.x + LP.w - xi - (f.boton ? 154 : 10); // deja sitio al icono y al boton",
-                "        if (f.icono) { const s = runtimeScene.createObject(\"UI_Inv_Icono\"); s.setLayer(\"Interfaz\"); s.setZOrder(1001); s.setAnimationName(f.icono); s.setScale(Math.min(48 / s.getWidth(), 48 / s.getHeight())); s.setPosition(LP.x + 34 - s.getWidth() / 2, y + LP.h / 2 - s.getHeight() / 2); U.objs.push(s); }",
-                "        texto(f.titulo, xi, y + 6, 15, an, 20);",
-                "        apila(f.lineas, xi, y + 28, 12, an, y + LP.h - 2);",
-                "      });",
-                "      const fi = FI && U.menu && U.menu.sel ? FI(U.menu.sel) : null; // U.menu = null si una fila acaba de cerrar el panel",
-                "      if (fi) {",
-                "        if (fi.imagen) { const s = runtimeScene.createObject(\"UI_Inv_Icono\"); s.setLayer(\"Interfaz\"); s.setZOrder(1001); s.setAnimationName(fi.imagen); s.setScale(Math.min(152 / s.getWidth(), 82 / s.getHeight())); s.setPosition(LP.x + 86 - s.getWidth() / 2, LP.fy + 55 - s.getHeight() / 2); U.objs.push(s); }",
-                "        else { const t = texto(fi.sinImagen || \"\", 0, 0, 12); t.setPosition(LP.x + 86 - t.getWidth() / 2, LP.fy + 55 - t.getHeight() / 2); }",
-                "        texto(fi.titulo, LP.x + 178, LP.fy + 12, 16, LP.w - 178, 20);",
-                "        apila(fi.lado, LP.x + 178, LP.fy + 38, 13, LP.w - 178, LP.fy + 106); // texto junto a la imagen (fase 64: saludo del NPC)",
-                "        apila(fi.lineas, LP.x + 6, LP.fy + 112, 13, LP.w - 12, LP.fy + LP.fh - 6);",
-                "      }",
-                "      U.botones.forEach(function (k) { const t = texto(k.pagina ? (k.pagina < 0 ? \"<\" : \">\") : k.fila.boton, 0, 0, 14, k.w - 8, k.h - 4); t.setTextAlignment(\"center\"); t.setPosition(k.x + (k.w - t.getWidth()) / 2, k.y + (k.h - t.getHeight()) / 2); });",
-                "    }",
-                "    texto(U.saqueo ? tx(\"AyudaSaqueo\") : PNL ? dato(((PNL.Pestanas || []).find(function (q) { return q.Lib === U.menu.cat; }) || {}).Ayuda || PNL.Ayuda) : U.tienda ? tc(\"Ayuda\") : tx(\"Ayuda\"), ox + 40, oy + H - 44, 13, W - 80, 38);",
+                "    cada(\"textos\");",
+                "    texto(U.saqueo ? tx(\"AyudaSaqueo\") : primera(\"ayuda\") || tx(\"Ayuda\"), ox + 40, oy + H - 44, 13, W - 80, 38);",
                 "    if (!enExp) texto(tc(\"Creditos\") + \" \" + creditos + \" \" + moneda, ox + 40, oy + 20, 18);",
                 "    const rep = function (s, n, v) { return s.replace(\"{n}\", n).replace(\"{v}\", Math.round(v)).replace(\"{moneda}\", moneda); };",
                 "    if (enExp) texto(rep(tx(\"Botin\"), BT.Objetos, BT.Valor) + (BT.SinValor ? tx(\"BotinSinValor\").replace(\"{k}\", BT.SinValor) : \"\"), ox + 40, oy + 20, 16);",
-                "    if (U.ctx) U.ctx.ops.forEach(function (o) { texto(tx(o.k), o.x + 10, o.y + 5, 14).setZOrder(1011); });",
-                "    U.tip = texto(\"\", 0, 0, 13, UIc.getChild(\"Texto\").getChild(\"AnchoTip\").getAsNumber()); U.tip.setZOrder(1010); // alto adaptable, ancho fijo",
-                "    U.tipN = texto(\"\", 0, 0, 13); U.tipN.setZOrder(1010); // nombre y calidad, con el color de su calidad",
                 "    U.dragObjs = [];",
                 "    if (U.drag) {",
                 "      const base = { x: mx - U.drag.dx, y: my - U.drag.dy };",
@@ -149360,67 +150238,11 @@
                 "      });",
                 "    }",
                 "  }",
-                "  if (!U.dibNum) { U.dibNum = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U.dibNum.setLayer(\"Interfaz\"); U.dibNum.setZOrder(1002); } // fondo de las cantidades: se leen sobre cualquier icono",
-                "  U.dibNum.setOutlineSize(0); U.dibNum.setFillColor(\"12;12;16\"); U.dibNum.setFillOpacity(175);",
-                "  U.placas.forEach(function (q) { U.dibNum.drawRectangle(q[0], q[1], q[0] + q[2], q[1] + q[3]); });",
+                "  const N = lienzo(\"dibNum\", 1002); // fondo de las cantidades: se leen sobre cualquier icono",
+                "  N.setOutlineSize(0); N.setFillColor(\"12;12;16\"); N.setFillOpacity(175);",
+                "  U.placas.forEach(function (q) { N.drawRectangle(q[0], q[1], q[0] + q[2], q[1] + q[3]); });",
                 "  if (U.drag) U.dragObjs.forEach(function (d) { d.o.setPosition(mx - U.drag.dx + d.rx, my - U.drag.dy + d.ry); });",
-                "",
-                "  // Menu de objeto (fase 74): fondo por fotograma por encima de los iconos; los textos se crean al abrirlo (arriba)",
-                "  if (!U.dibCtx) { U.dibCtx = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U.dibCtx.setLayer(\"Interfaz\"); U.dibCtx.setZOrder(1008); }",
-                "  if (U.ctx) U.ctx.ops.forEach(function (o) { const Q = U.dibCtx; Q.setFillColor(dentro(o, o.w, o.h) ? \"70;70;96\" : \"28;28;36\"); Q.setFillOpacity(245); Q.setOutlineSize(1); Q.setOutlineColor(\"255;221;0\"); Q.drawRectangle(o.x, o.y, o.x + o.w, o.y + o.h); });",
-                "  // Comparar (fase 118): los dos objetos con su icono y una fila por stat (equipado, nuevo, diferencia en color). Los textos se crean al cambiar de objeto; por fotograma solo se mueven.",
-                "  const CM = UIc.getChild(\"Comparar\").toJSObject();",
-                "  const comparacion = function (cm, e, x, y) {",
-                "    const K = U.cmp || (U.cmp = { clave: \"\", objs: [] }), clave = cm ? cm.con.uid + e.uid + JSON.stringify(cm.filas) : \"\";",
-                "    if (clave !== K.clave) {",
-                "      const viejos = K.objs.map(function (q) { return q.o; }); viejos.forEach(function (o) { o.deleteFromScene(); }); U.objs = U.objs.filter(function (o) { return viejos.indexOf(o) < 0; });",
-                "      K.clave = clave; K.objs = [];",
-                "      const pon = function (o, z) { o.setZOrder(z || 1010); K.objs.push({ o: o, x: o.getX(), y: o.getY() }); return o; };",
-                "      const der = function (s, xr, yy, c) { const t = texto(s, 0, yy, 13); t.setPosition(xr - t.getWidth(), yy); t.setColor(c); pon(t); };",
-                "      if (cm) {",
-                "        const m = CM.Ancho / 2, TM = TJ.getChild(\"Mod\").getChild(\"Equipado\").getAsString().toUpperCase();",
-                "        [[cm.con, TM], [e, tx(\"Nuevo\")]].forEach(function (q, i) {",
-                "          const x0 = 8 + i * m; pon(texto(q[1], x0, 4, 12)).setColor(CM.Igual);",
-                "          dibujarItem({ lleva: true, e: Object.assign({}, q[0], { Tienda: undefined, Cantidad: 1 }), x: x0, y: 22, w: m - 16, h: 56 }).forEach(function (o) { pon(o); });",
-                "          pon(texto(L.nombre(q[0].ItemId), x0, 82, 13, m - 16, 30));",
-                "        });",
-                "        cm.filas.forEach(function (f, i) {",
-                "          const yy = 115 + i * CM.Fila, c = f.s > 0 ? CM.Mejor : f.s < 0 ? CM.Peor : CM.Igual;",
-                "          pon(texto(f.t, 8, yy, 13, 140, CM.Fila)); der(f.a, 204, yy, CM.Igual); der(f.b, 264, yy, c); der(f.d, CM.Ancho - 8, yy, c);",
-                "        });",
-                "      }",
-                "    }",
-                "    K.objs.forEach(function (q) { q.o.setPosition(x + q.x, y + q.y); });",
-                "  };",
-                "  // Ficha del objeto bajo el raton (o la fija por Inspeccionar)",
-                "  if (U.tip) {",
-                "    const fj = U.fijo && !U.drag ? localiza(U.fijo) : null, e = !U.drag && !U.ctx && itemBajo ? itemBajo.e : (fj ? fj.r.e : null);",
-                "    U.tip.hide(!e); U.tipN.hide(!e);",
-                "    if (e) {",
-                "      const def = L.def(e.ItemId);",
-                "      const pv = CO ? (e.Tienda ? tc(\"Precio\") + \" \" + CO.costeTexto(e.Tienda) : (CO.precioVenta(U.tienda, e) > 0 ? tc(\"TePaga\") + \" \" + CO.precioVenta(U.tienda, e) + \" \" + moneda : tc(CO.noVende(e)))) : \"\";",
-                "      const st = L.armaId(e) ? L.statsArma(e, RO ? RO.modulos(raiz).arma : null) : null;",
-                "    const cm = RO ? RO.comparar(e, raiz) : null, modTxt = RO && !cm ? RO.resumen(def).join(\"  \") : \"\"; // con comparacion, los stats van en su tabla",
-                "      const du = L.dur(e), durTxt = du ? \"\\n\" + tx(\"Durabilidad\").replace(\"{dur}\", Math.ceil(du.dur)).replace(\"{max}\", du.max).replace(\"{pct}\", Math.round(du.frac * 100)).replace(\"{estado}\", g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Inventario\").getChild(\"EstadoDur\").getChild(du.estado).getAsString()) : \"\";",
-                "      const stTxt = st && !cm ? \"\\n\" + tx(\"StatsArma\").replace(/\\{(\\w+)\\}/g, function (_, k) { return typeof st[k] === \"number\" ? String(Math.round(st[k] * 100) / 100) : \"-\"; }) : \"\";",
-                "      const ra = L.rareza(e.ItemId); U.tipN.setText(def.Nombre + (e.Cantidad > 1 ? \" x\" + e.Cantidad : \"\") + \"\\n\" + ra.Nombre); U.tipN.setColor(ra.Color);",
-                "      U.tip.setText(\"\\n\\n\" + (def.Descripcion || \"\") + (modTxt ? \"\\n\" + modTxt : \"\") + durTxt + stTxt + \"\\n\" + def.Ancho + \"x\" + def.Alto + \"   \" + tx(\"Peso\") + \" \" + (Math.round(L.pesoDe(e) * 100) / 100) + \" kg   \" + tx(\"Valor\") + \" \" + def.Valor * e.Cantidad + (L.esKit(e) ? \"\\n\" + tx(\"DelKit\") : L.comprado(e) && !CO ? \"\\n\" + tx(\"Comprado\") : pv ? \"\\n\" + pv : \"\"));",
-                "      const cw = cm ? CM.Ancho : 0, ch = cm ? 122 + cm.filas.length * CM.Fila : 0, an = Math.max(U.tip.getWidth(), U.tipN.getWidth(), cw), al = U.tip.getHeight() + (cm ? 12 + ch : 0);",
-                "      U.tip.setPosition(Math.max(ox + 8, Math.min(mx + 18, ox + W - an - 12)), Math.max(oy + 8, Math.min(my + 18, oy + H - al - 12)));",
-                "      U.tipN.setPosition(U.tip.getX(), U.tip.getY());",
-                "      comparacion(cm, e, U.tip.getX() - 6, U.tip.getY() + U.tip.getHeight() + 12);",
-                "      if (!U.dibTip) { U.dibTip = runtimeScene.createObject(\"UI_Inv_Dibujo\"); U.dibTip.setLayer(\"Interfaz\"); U.dibTip.setZOrder(1009); }",
-                "      const T = U.dibTip; // segundo lienzo por encima de los iconos, solo para el fondo de la ficha",
-                "      T.setFillColor(\"8;8;10\"); T.setFillOpacity(250); T.setOutlineSize(2); T.setOutlineColor(L.rareza(e.ItemId).Color);",
-                "      T.drawRectangle(U.tip.getX() - 6, U.tip.getY() - 4, U.tip.getX() - 6 + an + (cm ? 0 : 12), U.tip.getY() + U.tip.getHeight() + 4);",
-                "      if (cm) {",
-                "        const x = U.tip.getX() - 6, y = U.tip.getY() + U.tip.getHeight() + 12, caja = function (x0, y0, w, h, f, b) { T.setFillColor(f); T.setOutlineColor(b || f); T.setOutlineSize(b ? 1 : 0); T.drawRectangle(x0, y0, x0 + w, y0 + h); };",
-                "        caja(x, y, cw, ch, \"8;8;10\", CM.Igual);",
-                "        [cm.con, e].forEach(function (q, i) { L.casilla(T, x + 8 + i * cw / 2, y + 22, cw / 2 - 16, 56, q.ItemId); });",
-                "        cm.filas.forEach(function (f, i) { if (i % 2 === 0) caja(x + 4, y + 114 + i * CM.Fila, cw - 8, CM.Fila, \"30;30;36\", null); });",
-                "      }",
-                "    } else comparacion(null);",
-                "  }",
+                "  cada(\"encima\");",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",
@@ -149469,26 +150291,31 @@
                 "//     Coste {Creditos, Items [{ItemId, Cantidad}]}   se paga al llamarla, de la mochila (los creditos, del perfil)",
                 "//     Espera s             lo que tarda en llegar desde que se llama",
                 "//     Ruido px             mientras llega, los enemigos a esa distancia vienen a mirar",
-                "//     Oleadas {Encuentros [ids], Grupos, Cada s, Distancia px}   grupos que aparecen fuera de la camara y vienen a la salida",
+                "//     Oleadas {Encuentros [ids], Grupos, Cada s, Distancia px, Sonido}   grupos que aparecen fuera de la camara y vienen a la salida",
                 "//     Color \"r;g;b\", Sonidos {Llamar, Espera (se repite), Abierta}",
-                "//   Abierta = quedarse dentro PuntoExtraccion.Tiempo segundos. Nombre es unico en el mapa: con el se guarda en Expedicion.Mapas.<Mapa>.Salidas.<Nombre> {Corriente, Llamada (segundo), Avisada, Oleada}: sigue igual al volver por un portal.",
+                "//     Enlace {Ruido px}    con ella abierta: a que distancia se oye mientras enlazas (0 = nada)",
+                "//   Abierta = enlazar: quedarse dentro PuntoExtraccion.Tiempo segundos (fase 166, ADR-100). Config.Salidas.Enlace {Gracia s y Baja (segundos que pierde por segundo) al salir del circulo, Golpe s que lo para un golpe,",
+                "//     Avisa s antes de hacer ruido, Tono {Cada, Rapido s; Min, Max}: pitido que se acelera y sube}. Expedicion.Extraccion {Progreso s, Punto \"<Mapa>/<Nombre>\"}: soltarlo un momento no lo pierde. Nombre es unico en el mapa: con el se guarda en Expedicion.Mapas.<Mapa>.Salidas.<Nombre> {Corriente, Llamada (segundo), Avisada, Oleada}: sigue igual al volver por un portal.",
                 "//   Textos: Textos.Salidas.<Tipo> {Nombre, Pista} y los avisos comunes. Salida nueva = un tipo en datos + un punto en el mapa.",
                 "//   estado(o) -> {fase: \"corriente\" | \"tiempo\" | \"llamar\" | \"espera\" | \"abierta\", falta s}",
                 "//   abierta(scene, x, y) -> {o, d, total} de la salida abierta en la que estas, o null (la usa Sis_Expedicion para terminar)",
+                "//   enlazar(scene, x, y, dt) -> el progreso de este fotograma: {o, d, nombre, falta s, corte} o null (fuera)      golpe(scene) lo para un momento (supervivencia.js)",
                 "//   filas() -> pestana Salidas del inventario: como esta cada una y, si la has visto (Config.Salidas.Vista px, queda en su memoria), a cuantos pasos y hacia donde",
                 "//   usos(o) lo que se hace con F junto a ella (fuente del selector, Sis_Contenedores)",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsExtraccion || game.lsExtraccion.version !== 2) {",
+                "  if (!game.lsExtraccion || game.lsExtraccion.version !== 3) {",
                 "    const G = function () { return game.getVariables(); }, E = function () { return G().get(\"Expedicion\"); };",
                 "    const T = function (k) { const v = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Salidas\"); return v.hasChild(k) ? v.getChild(k).getAsString() : \"\"; };",
                 "    const TR = function (i) { return G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Salidas\").getChild(\"Rumbos\").getChild(\"R\" + i).getAsString(); };",
                 "    const nombre = function (o) { return o.getVariables().get(\"Nombre\").getAsString(); };",
                 "    const memoria = function (n) { return E().getChild(\"Mapas\").getChild(E().getChild(\"MapaActual\").getAsString()).getChild(\"Salidas\").getChild(n); };",
                 "    const reloj = function (s) { s = Math.ceil(s); return Math.floor(s / 60) + \":\" + (\"0\" + s % 60).slice(-2); };",
-                "    const suena = function (scene, s, o) { if (s && game.lsSonido) game.lsSonido.tocar(scene, s, o.getCenterXInScene(), o.getCenterYInScene()); };",
+                "    const suena = function (scene, s, o, tono) { if (s && game.lsSonido) game.lsSonido.tocar(scene, s, o.getCenterXInScene(), o.getCenterYInScene(), tono ? { TonoMin: tono, TonoMax: tono } : undefined); };",
+                "    const rumbo = function (dx, dy) { return TR(Math.round((Math.atan2(dy, dx) / Math.PI * 180 + 360) / 45) % 8); };",
+                "    const EX = function () { return E().getChild(\"Extraccion\"); }, clave = function (o) { return E().getChild(\"MapaActual\").getAsString() + \"/\" + nombre(o); }, CE = function () { return game.lsDatos.leer(\"Config.Salidas.Enlace\"); };",
                 "    const X = game.lsExtraccion = {",
-                "      version: 2,",
+                "      version: 3,",
                 "      def: function (o) { const t = o.getVariables().get(\"Tipo\").getAsString() || \"Libre\", d = game.lsDatos.leer(\"Extracciones\")[t]; if (!d) console.warn(\"[Salidas] sin DatosGame.Extracciones.\" + t); return d || {}; },",
                 "      estado: function (o) {",
                 "        const d = X.def(o), m = memoria(nombre(o)), t = E().getChild(\"Tiempo\").getAsNumber();",
@@ -149537,7 +150364,7 @@
                 "        const scene = X.escena, pl = scene && scene.getObjects(\"Player\")[0], C = game.lsDatos.leer(\"Config.Salidas\"); if (!pl) return [];",
                 "        const donde = function (o) {",
                 "          const px = pl.getCenterXInScene(), py = pl.getCenterYInScene(), q = game.lsBucle ? game.lsBucle.cerca(scene, o.getCenterXInScene(), o.getCenterYInScene(), px, py) : [o.getCenterXInScene(), o.getCenterYInScene()], dx = q[0] - px, dy = q[1] - py;",
-                "          return T(\"Donde\").replace(\"{n}\", Math.round(Math.hypot(dx, dy) / C.Paso)).replace(\"{rumbo}\", TR(Math.round((Math.atan2(dy, dx) / Math.PI * 180 + 360) / 45) % 8));",
+                "          return T(\"Donde\").replace(\"{n}\", Math.round(Math.hypot(dx, dy) / C.Paso)).replace(\"{rumbo}\", rumbo(dx, dy));",
                 "        };",
                 "        return scene.getObjects(\"PuntoExtraccion\").map(function (o) {",
                 "          const n = nombre(o), m = memoria(n), d = X.def(o), t = o.getVariables().get(\"Tipo\").getAsString() || \"Libre\", e = X.estado(o), c = e.fase === \"llamar\" ? X.coste(d).map(function (q) { return q.texto; }).join(\", \") : \"\";",
@@ -149549,26 +150376,44 @@
                 "      abierta: function (scene, x, y) {",
                 "        const P = scene.lsInteraccion; let r = null, m = P ? P.rango(\"Extraccion\") : 0;",
                 "        scene.getObjects(\"PuntoExtraccion\").forEach(function (o) { const d = Math.hypot(o.getCenterXInScene() - x, o.getCenterYInScene() - y); if (d < m && X.estado(o).fase === \"abierta\") { m = d; r = o; } });",
-                "        if (!r) return null; const t = r.getVariables().get(\"Tiempo\").getAsNumber(); // 0 = Mapa.Extraccion.Tiempo",
-                "        return { o: r, d: m, nombre: nombre(r), total: (t > 0 ? t : G().get(\"Mapa\").getChild(\"Extraccion\").getChild(\"Tiempo\").getAsNumber()) * (1 - (game.lsProgreso ? game.lsProgreso.extraccionRapida() : 0)) };",
+                "        return r ? { o: r, d: m, nombre: nombre(r), total: X.total(r) } : null;",
                 "      },",
+                "      total: function (o) {",
+                "        const t = o.getVariables().get(\"Tiempo\").getAsNumber(); // 0 = Mapa.Extraccion.Tiempo",
+                "        return (t > 0 ? t : G().get(\"Mapa\").getChild(\"Extraccion\").getChild(\"Tiempo\").getAsNumber()) * (1 - (game.lsProgreso ? game.lsProgreso.extraccionRapida() : 0));",
+                "      },",
+                "      enlazar: function (scene, x, y, dt) {",
+                "        const c = CE(), P = EX().getChild(\"Progreso\"), I = EX().getChild(\"Punto\"), q = X.abierta(scene, x, y), S = scene.lsSalidas || {}; let p = P.getAsNumber();",
+                "        if (q && I.getAsString() !== clave(q.o)) { I.setString(clave(q.o)); p = 0; } // otra salida empieza de cero",
+                "        S.enlace = q; S.corte = Math.max(0, (S.corte || 0) - dt); S.fuera = q ? 0 : (S.fuera || 0) + dt;",
+                "        if (q) { if (!S.corte) p += dt; }",
+                "        else if (p > 0 && S.fuera > c.Gracia) { p = Math.max(0, p - dt * c.Baja); if (!p) game.lsInv.aviso(scene, T(\"Perdido\").replace(\"{salida}\", I.getAsString().split(\"/\").pop()), 3); }",
+                "        P.setNumber(p);",
+                "        return q ? { o: q.o, d: q.d, nombre: q.nombre, falta: Math.max(0, q.total - p), corte: S.corte > 0 } : null;",
+                "      },",
+                "      golpe: function (scene) { const S = scene.lsSalidas; if (!S || !S.enlace) return; S.corte = CE().Golpe; suena(scene, \"EnlaceCorte\", S.enlace.o); },",
                 "      // Un grupo mas hacia la salida: en un punto de ronda (se llega andando) fuera de la camara, de los mas cercanos",
                 "      oleada: function (scene, o, w, n) {",
                 "        const J = game.lsJugador.todos(scene), ex = o.getCenterXInScene(), ey = o.getCenterYInScene(), cam = scene.getLayer(\"\"), mw = cam.getCameraWidth() / 2 + 60, mh = cam.getCameraHeight() / 2 + 60;",
                 "        const l = scene.getObjects(\"PuntoPatrulla\").map(function (p) { return game.lsBucle ? game.lsBucle.cerca(scene, p.getCenterXInScene(), p.getCenterYInScene(), ex, ey) : [p.getCenterXInScene(), p.getCenterYInScene()]; })",
                 "          .filter(function (p) { return Math.hypot(p[0] - ex, p[1] - ey) >= w.Distancia && (Math.abs(p[0] - cam.getCameraX()) > mw || Math.abs(p[1] - cam.getCameraY()) > mh) && J.every(function (j) { return Math.hypot(j.getCenterXInScene() - p[0], j.getCenterYInScene() - p[1]) >= w.Distancia; }); })",
-                "          .sort(function (a, b) { return Math.hypot(a[0] - ex, a[1] - ey) - Math.hypot(b[0] - ex, b[1] - ey); }).slice(0, 4), p = l[Math.floor(Math.random() * l.length)]; if (!p) return;",
+                "          .sort(function (a, b) { return Math.hypot(a[0] - ex, a[1] - ey) - Math.hypot(b[0] - ex, b[1] - ey); }).slice(0, 4), p = l[Math.floor(Math.random() * l.length)]; if (!p) return false; // sin sitio: se intenta otra vez dentro de un rato",
                 "        game.lsEnemigos.grupo(scene, w.Encuentros[n % w.Encuentros.length], p[0], p[1], \"Salida_\" + nombre(o) + \"_\" + n);",
                 "        if (game.lsIA) game.lsIA.ruido(scene, p[0], p[1], 0, 200, ex, ey);",
+                "        if (w.Sonido && game.lsSonido) game.lsSonido.tocar(scene, w.Sonido, p[0], p[1]);",
+                "        game.lsInv.aviso(scene, T(\"Refuerzo\").replace(\"{rumbo}\", rumbo(p[0] - ex, p[1] - ey)), 2.5); return true;",
                 "      },",
-                "      // Cartel y anillo sobre el punto. El anillo se llena al extraer y mientras llega",
-                "      pinta: function (scene, o, e, d, k) {",
+                "      // De un vistazo: rojo = cerrada (o cortada por un golpe), ambar = hay que llamarla o esta llegando, verde = abierta",
+                "      color: function (fase, mal) { const C = game.lsDatos.leer(\"Config.Salidas\"); return mal || fase === \"corriente\" || fase === \"tiempo\" ? C.ColorCerrada : fase === \"abierta\" ? C.ColorAbierta : C.ColorEspera; },",
+                "      // Cartel y anillo sobre el punto. El anillo se llena al enlazar y mientras llega",
+                "      pinta: function (scene, o, e, k) {",
                 "        const C = game.lsDatos.leer(\"Config.Salidas\"), x = o.getCenterXInScene(), y = o.getCenterYInScene(), pl = scene.getObjects(\"Player\")[0], S = scene.lsSalidas, cerca = pl && Math.hypot(pl.getCenterXInScene() - x, pl.getCenterYInScene() - y) < C.Cartel;",
                 "        if (!o.lsCartel) { o.lsCartel = scene.createObject(\"UI_Inv_Texto\"); o.lsCartel.setLayer(\"Avisos\"); o.lsCartel.setZOrder(58); o.lsCartel.setCharacterSize(C.Tam); o.lsCartel.setScale(C.Escala); o.lsCartel.setTextAlignment(\"center\"); }",
                 "        const t = o.lsCartel; t.hide(!cerca); if (!cerca) return;",
-                "        const s = nombre(o) + \"\\n\" + X.texto(o), listo = e.fase === \"abierta\", col = listo ? C.ColorAbierta : e.fase === \"espera\" ? C.ColorEspera : e.fase === \"llamar\" ? d.Color : C.ColorCerrada; if (t.lsS !== s + col) { t.lsS = s + col; t.setText(s); t.setColor(col); }",
+                "        const en = S.enlace && S.enlace.o === o, mal = en && S.corte > 0, col = X.color(e.fase, mal), lazo = e.fase === \"abierta\" && k > 0; // en = dentro del circulo",
+                "        const s = nombre(o) + \"\\n\" + (lazo ? T(mal ? \"Corte\" : en ? \"Enlace\" : \"Vuelve\").replace(\"{p}\", Math.floor(k * 20) * 5) : X.texto(o)); if (t.lsS !== s + col) { t.lsS = s + col; t.setText(s); t.setColor(col); }",
                 "        t.setPosition(x - t.getWidth() / 2, y - C.Alto - t.getHeight());",
-                "        const D = S.dib, R = C.Radio, late = 0.5 + 0.5 * Math.sin(S.t * (e.fase === \"espera\" ? 9 : 3)); D.setOutlineSize(0); D.setFillColor(col);",
+                "        const D = S.dib, R = C.Radio, late = 0.5 + 0.5 * Math.sin(S.t * (e.fase === \"espera\" || lazo ? 9 : 3)); D.setOutlineSize(0); D.setFillColor(col);",
                 "        D.setFillOpacity(40 + 50 * late); D.drawTorus(x, y, R - 3, R, 0, 360);",
                 "        if (k > 0) { D.setFillOpacity(235); D.drawTorus(x, y, R - 4, R + 1, -90, -90 + 360 * Math.min(1, k)); }",
                 "      },",
@@ -149586,18 +150431,25 @@
                 "        const jug = scene.getObjects(\"Player\")[0], VI = game.lsDatos.leer(\"Config.Salidas.Vista\"); if (jug) [[\"PuntoExtraccion\", \"Nombre\", \"Vista\"], [\"Interruptor\", \"Salida\", \"GenVisto\"]].forEach(function (q) { scene.getObjects(q[0]).forEach(function (o) {",
                 "          if (Math.hypot(o.getCenterXInScene() - jug.getCenterXInScene(), o.getCenterYInScene() - jug.getCenterYInScene()) < VI) { const v = memoria(o.getVariables().get(q[1]).getAsString()).getChild(q[2]); if (v.getAsNumber() !== 1) v.setNumber(1); }",
                 "        }); });",
-                "        const prog = E().getChild(\"Extraccion\").getChild(\"Progreso\").getAsNumber(), pl = scene.getObjects(\"Player\")[0], dentro = prog > 0 && pl ? X.abierta(scene, pl.getCenterXInScene(), pl.getCenterYInScene()) : null;",
+                "        const prog = EX().getChild(\"Progreso\").getAsNumber(), punto = prog > 0 ? EX().getChild(\"Punto\").getAsString() : \"\", t = E().getChild(\"Tiempo\").getAsNumber(), Lz = game.lsDatos.leer(\"Config.Salidas.Luz\");",
                 "        scene.getObjects(\"PuntoExtraccion\").forEach(function (o) {",
                 "          const d = X.def(o), e = X.estado(o), m = memoria(nombre(o)), w = d.Oleadas, So = d.Sonidos || {}, listo = e.fase === \"abierta\";",
                 "          const anim = listo ? \"Abierta\" : \"Cerrada\"; if (o.getAnimationName() !== anim) { o.setAnimationName(anim); if (d.Color) o.setColor(d.Color); }",
-                "          if (listo && !o.lsLuz && game.lsNivel) o.lsLuz = game.lsNivel.luz(scene, o.getCenterXInScene(), o.getCenterYInScene(), { Radio: 110, Color: d.Color }); // abierta, se ve de lejos",
+                "          const k = e.fase === \"espera\" ? 1 - e.falta / d.Espera : punto === clave(o) ? Math.min(1, prog / X.total(o)) : 0, lazo = listo && k > 0 && S.enlace && S.enlace.o === o, col = X.color(e.fase, lazo && S.corte > 0);",
+                "          if (!o.lsLuz && game.lsNivel) o.lsLuz = game.lsNivel.luz(scene, o.getCenterXInScene(), o.getCenterYInScene(), { Radio: Lz.Cerrada, Color: col });",
+                "          if (o.lsLuz && o.lsLuzC !== col) { o.lsLuzC = col; o.lsLuz.setColor(col); o.lsLuz.setRadius(listo ? Lz.Abierta : Lz.Cerrada); } // abierta, se ve de lejos",
+                "          if (lazo && !(S.corte > 0)) { // resistir: un pitido que se acelera y sube, y el ruido de esa salida",
+                "            const c = CE(), To = c.Tono, R = (d.Enlace || {}).Ruido;",
+                "            if ((S.pitido = (S.pitido || 0) - dt) <= 0) { S.pitido = To.Cada + (To.Rapido - To.Cada) * k; suena(scene, \"EnlaceTono\", o, To.Min + (To.Max - To.Min) * k); }",
+                "            if (toca && R > 0 && prog > c.Avisa && game.lsIA) game.lsIA.ruido(scene, o.getCenterXInScene(), o.getCenterYInScene(), 0, R);",
+                "          }",
                 "          if (e.fase === \"espera\") {",
-                "            if (toca) { suena(scene, So.Espera, o); if (d.Ruido > 0 && game.lsIA) game.lsIA.ruido(scene, o.getCenterXInScene(), o.getCenterYInScene(), 0, d.Ruido); }",
+                "            if (toca) { suena(scene, So.Espera, o, 0.85 + 0.4 * k); if (d.Ruido > 0 && game.lsIA) game.lsIA.ruido(scene, o.getCenterXInScene(), o.getCenterYInScene(), 0, d.Ruido); }",
                 "            const n = m.getChild(\"Oleada\").getAsNumber();",
-                "            if (w && n < w.Grupos && d.Espera - e.falta >= n * w.Cada && game.lsEnemigos) { m.getChild(\"Oleada\").setNumber(n + 1); X.oleada(scene, o, w, n); }",
+                "            if (w && n < w.Grupos && d.Espera - e.falta >= n * w.Cada && t >= (S.otra || 0) && game.lsEnemigos) { if (X.oleada(scene, o, w, n)) { m.getChild(\"Oleada\").setNumber(n + 1); S.otra = t + w.Cada / 2; } else S.otra = t + 1; }",
                 "          }",
                 "          if (listo && (d.Activar || d.Desde || d.Interruptor) && m.getChild(\"Avisada\").getAsNumber() !== 1) { m.getChild(\"Avisada\").setNumber(1); suena(scene, So.Abierta, o); game.lsInv.aviso(scene, T(\"Lista\").replace(\"{salida}\", nombre(o)), 4); }",
-                "          X.pinta(scene, o, e, d, e.fase === \"espera\" ? 1 - e.falta / d.Espera : dentro && dentro.o === o ? prog / dentro.total : 0);",
+                "          X.pinta(scene, o, e, k);",
                 "        });",
                 "      }",
                 "    };",
@@ -149684,7 +150536,7 @@
                 "      Stats: { Kills: 0 },",
                 "      Robot: Object.assign({ Actual: -1, Estructural: 0 }, perfil.getChild(\"Robot\").toJSObject(), { Estados: {} }), // sale con la integridad del perfil (fase 63)",
                 "      ArmaActual: { Uid: \"-\", Cargador: 0, Reserva: 0, Consumir: 0, Stats: {} },",
-                "      Extraccion: { Progreso: 0 },",
+                "      Extraccion: { Progreso: 0, Punto: \"\" },",
                 "      Causa: \"\", Resultado: { Tipo: \"\", Objetos: 0, Valor: 0, Botin: 0, BotinValor: 0, Fragmentos: 0 },",
                 "      Botin: { Objetos: 0, Valor: 0, SinValor: 0 }, BotinBase: { Pilas: {}, Unicos: {} }",
                 "    });",
@@ -149818,17 +150670,17 @@
                 "  const P = runtimeScene.lsInteraccion;",
                 "  if (!P) return;",
                 "  const px = player.getCenterXInScene(), py = player.getCenterYInScene();",
-                "  // Quedarse dentro de una salida abierta el tiempo del punto (lsExtraccion: cuando esta abierta cada una)",
-                "  const prog = E.getChild(\"Extraccion\").getChild(\"Progreso\"), ext = game.lsExtraccion ? game.lsExtraccion.abierta(runtimeScene, px, py) : null;",
-                "  if (!ext) { prog.setNumber(0); return; }",
-                "  const total = ext.total, nombre = ext.nombre;",
-                "  prog.setNumber(prog.getAsNumber() + dt);",
-                "  const falta = Math.max(0, total - prog.getAsNumber());",
-                "  P.proponer(\"Extraccion\", ext.d, \"[color=#00ff88]\" + g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expedicion\").getChild(\"Extrayendo\").getAsString() + (nombre ? \" (\" + nombre + \")\" : \"\") + \" \" + falta.toFixed(1) + \"s[/color]\");",
+                "  // Sostener el enlace de una salida abierta (lsExtraccion lleva el progreso)",
+                "  const ext = game.lsExtraccion ? game.lsExtraccion.enlazar(runtimeScene, px, py, dt) : null;",
+                "  if (!ext) return;",
+                "  const nombre = ext.nombre, falta = ext.falta;",
+                "  P.proponer(\"Extraccion\", ext.d, (ext.corte ? \"[color=#ff5a4d]\" : \"[color=#00ff88]\") + g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expedicion\").getChild(\"Extrayendo\").getAsString() + (nombre ? \" (\" + nombre + \")\" : \"\") + \" \" + falta.toFixed(1) + \"s[/color]\");",
                 "  if (falta <= 0) {",
                 "    E.getChild(\"Extraccion\").getChild(\"Salida\").setString(nombre);",
                 "    terminar(\"Extraido\");",
-                "    if (game.lsSonido) game.lsSonido.tocar(runtimeScene, \"Extraido\"); // los resultados y la vuelta al Santuario los lleva Sis_Resumen",
+                "    if (ext.o.lsCartel) ext.o.lsCartel.hide(true);",
+                "    runtimeScene.lsGracia = 3; // ya esta fuera: nada le hiere durante el cierre",
+                "    if (!(game.lsCine && game.lsCine.jugar(runtimeScene, \"Extraccion\")) && game.lsSonido) game.lsSonido.tocar(runtimeScene, \"Extraido\"); // efecto y «Botin asegurado»; despues, los resultados (Sis_Resumen)",
                 "  }",
                 "})(runtimeScene);"
               ],
@@ -152291,6 +153143,7 @@
                 "    if (typeof gdjs !== \"undefined\" && gdjs.evtTools.runtimeScene) gdjs.evtTools.runtimeScene.resetTimer(runtimeScene, \"RegenStamina\"); // un golpe reinicia la espera de energia (como correr y rodar)",
                 "    const gr = DG.getChild(\"Config\").getChild(\"Jugador\").getChild(\"Gracia\").getAsNumber(); if (gr > 0) runtimeScene.lsGracia = gr;",
                 "    if (game.lsMarcas) game.lsMarcas.dano(runtimeScene, player); // de que lado viene",
+                "    if (game.lsExtraccion) game.lsExtraccion.golpe(runtimeScene); // un golpe para el enlace de la salida",
                 "    DP.setNumber(0); // Fuente se queda: la borra el evento «Aviso de dano recibido»",
                 "  }",
                 "  player.lsGolpeDe = null; // tambien el de un golpe que no ha entrado (gracia, rodar)",
@@ -158921,6 +159774,7 @@
                 "        const est = scene.getVariables().get(\"EstadosGame\"), n = function (k) { return est.getChild(k).getAsNumber(); }, r = RES(), tipo = r.getChild(\"Tipo\").getAsString(), mapa = !!scene.lsExpedicion; let S = scene.lsFinal;",
                 "        if (!S) {",
                 "          if (!tipo || r.getChild(\"Visto\").getAsNumber() === 1 || scene.lsTransicion || g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\") return;",
+                "          if (mapa && game.lsCine && game.lsCine.activa(scene)) return; // el cierre de la extraccion, antes",
                 "          if (mapa ? tipo === \"Abandonado\" || (tipo === \"Muerto\" && n(\"Muerte\") !== 3) : g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() !== 1 || n(\"UIAbierta\") !== 0) return;",
                 "          F.abrir(scene); S = scene.lsFinal;",
                 "        }",

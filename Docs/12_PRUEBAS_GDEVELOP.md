@@ -22,7 +22,7 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 | 12 | Esconderte tras perderlo de vista. | Te busca y luego vuelve a su sitio. | |
 | 13 | Curarte (Q elige, E usa) y lanzar una granada. | Gasta uno; la explosión no atraviesa muros. | |
 | 14 | Pausar, entrar en Opciones, cambiar volumen y filtro de tele, volver. | Todo se para y se reanuda; el cambio se nota al momento. | |
-| 15 | Extraer por la salida libre. | Una sola pantalla de resultados con lo que llevabas; vuelve al Santuario con ello. | |
+| 15 | Extraer por la salida libre; sal del círculo un momento y vuelve. | El anillo baja despacio y se retoma. «Botín asegurado» y una sola pantalla de resultados con lo que llevabas; vuelve al Santuario con ello. | |
 | 16 | Otra expedición: usar la salida ruidosa y aguantar. | Llegan enemigos desde fuera de la pantalla; al final se abre. | |
 | 17 | Otra: encender el interruptor del Montacargas y extraer. | La salida queda abierta y con luz. | |
 | 18 | Otra: morir con botín. | Pantalla en rojo con lo perdido; el almacén sigue intacto. | |
@@ -37,6 +37,22 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 **Después**, anota tres cosas que se sientan mal al moverte, disparar o extraer: mandan sobre el orden de P1.
 
 # Detalle por fases
+
+## Fase 166: inventario por partes y extracción como enlace
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | Santuario: Tab, mover y ordenar objetos, tocar uno y usar su menú, comparar una pieza. | Todo igual que antes. |
+| 2 | Comprar y vender, cambiar de pestaña, abrir módulos, misiones y mesa de trabajo. | Todo igual que antes. |
+| 3 | En una expedición, saquear una caja con «Tomar todo» y soltar una reparación sobre la barra del robot. | Igual que antes; al cerrar, se cura. |
+| 4 | Ir a la salida libre y quedarte dentro. | Luz verde, anillo que se llena y pitido que sube y se acelera. |
+| 5 | Salir del círculo a la mitad y volver antes de dos segundos. | El cartel dice «Vuelve» y sigue casi donde estaba. |
+| 6 | Dejar que te golpeen mientras enlazas. | Anillo en rojo y chasquido; se para un momento y sigue. |
+| 7 | Terminar. | Destello, «Botín asegurado» menos de 2 s y los resultados. |
+| 8 | Ver una salida cerrada (Montacargas sin corriente) y llamar a la Compuerta. | Luz roja la cerrada; ámbar mientras llega; verde al abrir. |
+| 9 | Salida ruidosa: llamarla y aguantar. | Aviso «Refuerzos por el…» y rugido antes de verlos. ¿Te da tiempo a girarte? |
+| 10 | Comparar la libre con la de pago. | En la libre vienen enemigos a mirar; en la de pago, no. |
+
 
 ## Fase 165: controles táctiles
 
