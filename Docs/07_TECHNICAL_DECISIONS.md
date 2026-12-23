@@ -660,7 +660,8 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Compatibilidad:** rama nueva en `Perfil`, sin subir `Version`. `Perfil.Mapas` no cambia: sigue diciendo qué niveles conoces.
 - **Descartado:** pintar el mapa desde los tiles sin Ids (no distingue salas ni sobrevive a un cambio), usar la rejilla de `lsNav` (pensada para rutas) y una textura de niebla por nivel (pesa y no dice qué es cada sala).
 - **Riesgos:** que se note que el nivel se repite; que las celdas de 8 × 8 no encajen con un mapa futuro dibujado a mano; el coste real del dibujo, sin medir.
-- **Estado:** aceptada, sin implementar (C1 a C6). Al morir se conserva lo descubierto; moverse, rodar, disparar o recibir daño cierra el panel.
+- **C1 hecha (23-dic, fase 174):** `cartografia.py`. La definición se guarda como texto JSON (`Cartografia.<Mapa>.Plano`): en variables de GDevelop, dos niveles sumaban 35 000 líneas; así, 66 KB. Un borde con 5 o más de sus 7 tiles libres cuenta como abierto (hay columnas en medio). `Firma` sale solo de los bordes de las celdas, que no cambian al sortear salas; los puntos de interés pueden poner muros encima, así que hay que compararla antes de `lsReparto`.
+- **Estado:** aceptada; C1 hecha, C2 a C6 sin implementar. Al morir se conserva lo descubierto; moverse, rodar, disparar o recibir daño cierra el panel.
 
 ## ADR-105 — El inventario se divide en partes (el usuario lo pidió el 23-dic-2026)
 - **Problema:** `Sis_Inventario` era un bloque de 700 líneas. Añadir un panel o una acción de objeto obligaba a tocar tres o cuatro sitios separados, y copiaba datos de diseño cada fotograma. Vienen más paneles (mapa, señales).
