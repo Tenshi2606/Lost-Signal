@@ -116,7 +116,7 @@ if getattr(M, "CATEGORIA", "Estratos") not in _cats: setchild(_exp, "Categorias"
 if getattr(M, "PELIGRO", 0): setchild(dm, "Peligro", M.PELIGRO)
 if getattr(M, "GRUPOS", None): setchild(dm, "Patrullas", M.GRUPOS)
 if getattr(M, "REPARTO", None): setchild(dm, "Reparto", M.REPARTO)
-for k in ("Ajustes", "Eventos", "Suelto"):
+for k in ("Ajustes", "Eventos", "Suelto", "Climas"):
     if hasattr(M, k.upper()): setchild(dm, k, getattr(M, k.upper()))
 if getattr(M, "TRANSICION", ""): setchild(dm, "Transicion", M.TRANSICION)
 if getattr(M, "SONIDO", ""): setchild(child(child(cfg, "Sonido"), "Escenas"), M.ESCENA, {"Musica": "", "Ambiente": M.SONIDO})

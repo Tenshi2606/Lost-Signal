@@ -386,6 +386,19 @@ for l in p["layouts"]:
             if v["name"] == "Interior" and v.get("value") and v["value"] not in D.get("Interiores", {}): err(f"{l['name']}: ZonaTrigger con Interior '{v['value']}' que no esta en Interiores")
             if v["name"] == "Sala" and v.get("value") and v["value"] not in D.get("VersionesSala", {}): err(f"{l['name']}: ZonaTrigger con Sala '{v['value']}' que no esta en VersionesSala")
             if v["name"] == "Nombre" and v.get("value") and v["value"] not in D["Textos"]["Zonas"]: err(f"{l['name']}: ZonaTrigger con Nombre '{v['value']}' que no esta en Textos.Zonas")
+# Clima (fase 194)
+for k, x in D.get("Climas", {}).items():
+    g = x.get("Gotas")
+    if not g and not x.get("Niebla"): err(f"Climas.{k}: sin Gotas ni Niebla")
+    if g and not (0 < g.get("Cantidad", 0) <= 400 and g.get("Cae", 0) > 0 and g.get("Altura", 0) > 0 and "Lado" in g and g.get("Largo", 0) > 0 and g.get("Grosor", 0) > 0 and 0 <= g.get("Opacidad", -1) <= 255 and g.get("Salpica", -1) >= 0): err(f"Climas.{k}.Gotas: Cantidad 1-400, Cae, Altura, Largo y Grosor > 0, Lado, Opacidad 0-255 y Salpica >= 0")
+    for q in ([g] if g else []) + (x.get("Niebla") or []):
+        if not re.fullmatch(r"\d+;\d+;\d+", q.get("Color", "")): err(f"Climas.{k}: Color 'r;g;b'")
+    if any(not (0 <= q.get("Opacidad", -1) <= 255 and "X" in q and "Y" in q) for q in x.get("Niebla") or []): err(f"Climas.{k}.Niebla: Opacidad 0-255, X e Y")
+    for s in ("Sonido", "SonidoDentro"):
+        if x.get(s) and not (D["Sonidos"].get(x[s]) or {}).get("Bucle"): err(f"Climas.{k}.{s}: '{x[s]}' no es un bucle de Sonidos")
+for k, m in D["Mapas"].items():
+    for q in m.get("Climas") or []:
+        if (q.get("Clima") and q["Clima"] not in D["Climas"]) or not q.get("Peso", 0) > 0: err(f"Mapas.{k}.Climas: '{q.get('Clima')}' no existe o sin Peso")
 # Interiores (ADR-065) y mensajes (ADR-064)
 for k, x in D.get("Interiores", {}).items():
     if not re.fullmatch(r"(\d+;\d+;\d+)?", x.get("Techo", "falta")): err(f"Interiores.{k}: Techo = \"r;g;b\" o \"\" (sin techo)")

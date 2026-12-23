@@ -5341,6 +5341,34 @@
         "name": "Lanzable_GranadaPulso_2.png",
         "smoothed": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/lluvia.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "lluvia.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/lluvia_dentro.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "lluvia_dentro.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/efectos/Niebla.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Niebla.png",
+        "smoothed": true,
+        "userAdded": true
       }
     ]
   },
@@ -35623,6 +35651,18 @@
       "variables": [],
       "effects": [],
       "behaviors": []
+    },
+    {
+      "assetStoreId": "",
+      "height": 512,
+      "name": "Niebla",
+      "persistentUuid": "42f91695-4dbc-4aa2-bae7-27fa78931412",
+      "texture": "Niebla.png",
+      "type": "TiledSpriteObject::TiledSprite",
+      "width": 512,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
     }
   ],
   "objectsFolderStructure": {
@@ -35833,6 +35873,9 @@
                   },
                   {
                     "objectName": "Techo"
+                  },
+                  {
+                    "objectName": "Niebla"
                   }
                 ]
               }
@@ -45665,6 +45708,38 @@
                         }
                       ],
                       "persistentUuid": "2e7e17f9-2658-4f6b-b635-144d9b5eef8b"
+                    },
+                    {
+                      "name": "Clima",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cat",
+                          "type": "string",
+                          "value": "Video",
+                          "persistentUuid": "28e53219-a95e-4494-82cb-6781bc7381a8"
+                        },
+                        {
+                          "name": "Orden",
+                          "type": "number",
+                          "value": 2.5,
+                          "persistentUuid": "7d367928-7ff1-4b17-95f9-c9c2af761c4b"
+                        },
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "interruptor",
+                          "persistentUuid": "3bc45786-26cc-411e-b04b-a5cb8ffe4d24"
+                        },
+                        {
+                          "name": "Var",
+                          "type": "string",
+                          "value": "Video.Clima",
+                          "persistentUuid": "3d26cf9a-59e0-45a7-ba1a-d4c7b2083a22"
+                        }
+                      ],
+                      "persistentUuid": "da130448-e824-45fc-93f0-1fc22835771b"
                     }
                   ]
                 }
@@ -65962,6 +66037,12 @@
                               "type": "string",
                               "value": "Map",
                               "persistentUuid": "71807af0-949b-4afb-8311-44538c9e57c5"
+                            },
+                            {
+                              "name": "Clima",
+                              "type": "string",
+                              "value": "Rain and fog",
+                              "persistentUuid": "9e16dd65-acb6-4bab-b81f-089abdad98d2"
                             }
                           ]
                         },
@@ -90052,6 +90133,90 @@
                     }
                   ],
                   "persistentUuid": "dc6e99ec-1165-426c-8208-bc160cfa9af2"
+                },
+                {
+                  "name": "Climas",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Clima",
+                          "type": "string",
+                          "value": "Lluvia",
+                          "persistentUuid": "c73f3ef3-6ae2-44b7-8f37-46b80ede499a"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "4b176f7b-420e-4a58-a67e-252beb1ce4cf"
+                        }
+                      ],
+                      "persistentUuid": "40404926-753a-4bb0-bfec-9821f8e62131"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Clima",
+                          "type": "string",
+                          "value": "Niebla",
+                          "persistentUuid": "0c353a91-0784-4495-9458-6977f45c8546"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "7e5488e1-3022-4790-bad4-40c80c01c474"
+                        }
+                      ],
+                      "persistentUuid": "c3411caa-08fc-448b-b6b0-6e8dbe9b6a90"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Clima",
+                          "type": "string",
+                          "value": "Tormenta",
+                          "persistentUuid": "f7c23a0a-54b3-4202-b944-e7f16f88ff73"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "99376cd4-149d-407f-a5ca-d2b440fc8718"
+                        }
+                      ],
+                      "persistentUuid": "cf210e49-5d74-4e9c-866a-22f5d0e8a0a2"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Clima",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "4edeb898-b716-4c0d-b627-5db700ca16ed"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "85ca0086-b892-452c-9841-31df92de48df"
+                        }
+                      ],
+                      "persistentUuid": "c0cf9598-ff77-4c18-ad55-0eaa4fa4f4e6"
+                    }
+                  ],
+                  "persistentUuid": "bfa10462-6e64-4b1f-8403-56d8072bb2d6"
                 }
               ]
             }
@@ -103706,6 +103871,106 @@
                 }
               ],
               "persistentUuid": "ef5fcb50-3f71-4220-ab27-d178bd2b4add"
+            },
+            {
+              "name": "Lluvia",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "d6d1cc67-a042-45e2-9d10-4265bcf9d821"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Ambiente",
+                  "persistentUuid": "98b6c401-7e61-4f17-a6e2-63295fc6ab8e"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "lluvia.wav",
+                  "persistentUuid": "05661727-b14a-4314-b7ad-dce76bc71c14"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "907af784-3706-468f-b0ef-897bd0d7e0c1"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "07ca8f4e-9c94-4e2b-84e7-09387a66dedc"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "1f81101f-8588-4344-aef5-32cb2a22c617"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.34,
+                  "persistentUuid": "9aa916be-2b6b-40e8-b0b5-c12f5c52eba4"
+                }
+              ],
+              "persistentUuid": "7cd39152-b3e8-4d0f-949c-96f447a783b1"
+            },
+            {
+              "name": "LluviaDentro",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "8944194f-89c3-4f45-8f81-6759ffdbd40a"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Ambiente",
+                  "persistentUuid": "62ac5560-bf14-4b75-8655-4d0e405c928d"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "lluvia_dentro.wav",
+                  "persistentUuid": "3300b1b4-1112-49e7-b3c8-a1af72a9486f"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "5426b159-05aa-4168-ad98-327901ba6993"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "b6a0f9a7-9b8b-4fe3-a9f1-0812c0434c01"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9156af9b-bbbd-4aff-810e-e96157600496"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.26,
+                  "persistentUuid": "49cf45d7-8b21-4d4e-bb88-4cf3af334454"
+                }
+              ],
+              "persistentUuid": "74687078-e421-4d66-9b19-a7c7199660fb"
             }
           ]
         },
@@ -122453,6 +122718,12 @@
                   "type": "string",
                   "value": "Mapa",
                   "persistentUuid": "26a5793f-e1ff-48bd-a2f1-26693a6537d2"
+                },
+                {
+                  "name": "Clima",
+                  "type": "string",
+                  "value": "Lluvia y niebla",
+                  "persistentUuid": "251c5148-c173-4265-86e4-98298301ca5c"
                 }
               ]
             },
@@ -132195,6 +132466,498 @@
             }
           ],
           "persistentUuid": "dc39e44f-b2f0-4c13-a4df-c84c7632c45b"
+        },
+        {
+          "name": "Climas",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Lluvia",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Gotas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Cantidad",
+                      "type": "number",
+                      "value": 220,
+                      "persistentUuid": "a99aabd2-c232-4bae-8741-631b87d8a2f2"
+                    },
+                    {
+                      "name": "Cae",
+                      "type": "number",
+                      "value": 0.28,
+                      "persistentUuid": "d611af4d-9901-4749-b0aa-d0799806544d"
+                    },
+                    {
+                      "name": "Altura",
+                      "type": "number",
+                      "value": 230,
+                      "persistentUuid": "293aff3d-c3ad-4621-94fe-74bcd357e053"
+                    },
+                    {
+                      "name": "Lado",
+                      "type": "number",
+                      "value": 50,
+                      "persistentUuid": "37a358d4-ac46-4b3b-8605-b9f8ae7b4ece"
+                    },
+                    {
+                      "name": "Largo",
+                      "type": "number",
+                      "value": 26,
+                      "persistentUuid": "349fe0e7-8651-4854-a5f5-661a947a1ab0"
+                    },
+                    {
+                      "name": "Grosor",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "b08d6355-1e6d-483a-8256-e38ef768453a"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "170;195;220",
+                      "persistentUuid": "c2c7ffdb-714c-412a-935c-c94402b7ff53"
+                    },
+                    {
+                      "name": "Opacidad",
+                      "type": "number",
+                      "value": 165,
+                      "persistentUuid": "6d9fe10d-7ab9-4ccf-a98b-edc8d8a760d9"
+                    },
+                    {
+                      "name": "Salpica",
+                      "type": "number",
+                      "value": 4,
+                      "persistentUuid": "80c2b5f8-9120-48f0-83eb-636442b90c0f"
+                    }
+                  ],
+                  "persistentUuid": "2f5b2239-67b1-497d-9050-5b10533edf52"
+                },
+                {
+                  "name": "Niebla",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Opacidad",
+                          "type": "number",
+                          "value": 40,
+                          "persistentUuid": "963189a2-cd60-4bc7-9c40-9e25b00bfdfb"
+                        },
+                        {
+                          "name": "Color",
+                          "type": "string",
+                          "value": "150;165;185",
+                          "persistentUuid": "e47f0824-a449-4b6c-9905-4f2d2a8c165f"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 14,
+                          "persistentUuid": "1339ea85-ddc6-475e-8bc8-c5800cdf6f21"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "141ef2d1-cec3-468a-baee-ef4eb71bd24e"
+                        }
+                      ],
+                      "persistentUuid": "7045be5d-2a35-4750-bf43-0c1d697edf8a"
+                    }
+                  ],
+                  "persistentUuid": "44ab016b-912e-423b-8c3d-30d5eaf53be1"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "Lluvia",
+                  "persistentUuid": "8db9d41b-b93a-4784-adc8-f235dd3b2aae"
+                },
+                {
+                  "name": "SonidoDentro",
+                  "type": "string",
+                  "value": "LluviaDentro",
+                  "persistentUuid": "b0e79023-2b6e-4503-a0ad-5439f0e24e6a"
+                }
+              ],
+              "persistentUuid": "faf6c1d3-60bd-4cf7-904d-78c78fe0ed63"
+            },
+            {
+              "name": "Tormenta",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Gotas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Cantidad",
+                      "type": "number",
+                      "value": 340,
+                      "persistentUuid": "80465412-9a56-450f-b48b-c0c528dfdaa1"
+                    },
+                    {
+                      "name": "Cae",
+                      "type": "number",
+                      "value": 0.22,
+                      "persistentUuid": "290a8b89-7502-4e3a-bd64-acc41f6d3c1d"
+                    },
+                    {
+                      "name": "Altura",
+                      "type": "number",
+                      "value": 230,
+                      "persistentUuid": "4bf1300b-edeb-444e-a96e-1c660f18e69f"
+                    },
+                    {
+                      "name": "Lado",
+                      "type": "number",
+                      "value": 130,
+                      "persistentUuid": "805ee048-09f8-4168-be1a-8c5355e44195"
+                    },
+                    {
+                      "name": "Largo",
+                      "type": "number",
+                      "value": 34,
+                      "persistentUuid": "bafb9740-e2d0-4c2b-951a-87cac2e1f368"
+                    },
+                    {
+                      "name": "Grosor",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "4d1c7a53-41ac-4a76-a8f0-8d03975bacc2"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "170;195;220",
+                      "persistentUuid": "780c50e1-43c5-4c90-b6c4-49589841e00c"
+                    },
+                    {
+                      "name": "Opacidad",
+                      "type": "number",
+                      "value": 185,
+                      "persistentUuid": "805c9ba4-4832-45f4-ab1e-51e3f006dd29"
+                    },
+                    {
+                      "name": "Salpica",
+                      "type": "number",
+                      "value": 4,
+                      "persistentUuid": "43e28623-ec5c-40a5-977f-17c7164108a7"
+                    }
+                  ],
+                  "persistentUuid": "79a40548-1f63-4c34-9cbb-e627b567108c"
+                },
+                {
+                  "name": "Niebla",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Opacidad",
+                          "type": "number",
+                          "value": 80,
+                          "persistentUuid": "c484b658-07d7-4d3b-a336-ed5b5340ed6f"
+                        },
+                        {
+                          "name": "Color",
+                          "type": "string",
+                          "value": "120;135;155",
+                          "persistentUuid": "5e054c5b-ec2b-4c75-8bf7-4e3de161aee4"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 60,
+                          "persistentUuid": "aa99463d-8787-4239-b4a3-ab73c7271ecc"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 14,
+                          "persistentUuid": "dd01f7e2-72b7-447d-8993-841d9cc0a19f"
+                        }
+                      ],
+                      "persistentUuid": "3bf8b2da-6965-49eb-968b-6de4f4adabf1"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Opacidad",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "8c0376ba-e26c-4b28-b11d-3cd62432763f"
+                        },
+                        {
+                          "name": "Color",
+                          "type": "string",
+                          "value": "150;165;185",
+                          "persistentUuid": "14ce3e25-b220-4cd3-af0a-19e5227ee5f0"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 95,
+                          "persistentUuid": "a9f44fd9-463d-4c9b-8343-a61849e718af"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 26,
+                          "persistentUuid": "75de34db-7f1f-4007-a126-e5cc28f6dffb"
+                        }
+                      ],
+                      "persistentUuid": "0644ec5c-a189-45f2-bab9-d0ac4e6596cf"
+                    }
+                  ],
+                  "persistentUuid": "b2df3023-f5e6-4488-92a8-ab7a4de92b80"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "Lluvia",
+                  "persistentUuid": "3fe3a373-118f-4a77-b849-79febf9bf9ac"
+                },
+                {
+                  "name": "SonidoDentro",
+                  "type": "string",
+                  "value": "LluviaDentro",
+                  "persistentUuid": "ba8299a2-f479-41bf-97e9-ec962a6d35ff"
+                }
+              ],
+              "persistentUuid": "78c6938f-9626-44b4-b492-e5efbe6964fb"
+            },
+            {
+              "name": "Niebla",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Niebla",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Opacidad",
+                          "type": "number",
+                          "value": 100,
+                          "persistentUuid": "b6f650d3-62ae-431e-b0a9-d78e14838f0f"
+                        },
+                        {
+                          "name": "Color",
+                          "type": "string",
+                          "value": "190;198;205",
+                          "persistentUuid": "3804ea4b-329a-49b4-9e39-0f11c3420e6f"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 10,
+                          "persistentUuid": "f02ba72a-9180-4f9b-bda6-473c4a2dacc4"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "f499debf-8883-42e9-997d-1375ff97ea3c"
+                        }
+                      ],
+                      "persistentUuid": "53a97550-92f4-4786-9c54-f73c0aa40982"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Opacidad",
+                          "type": "number",
+                          "value": 70,
+                          "persistentUuid": "bdd37144-546b-4951-819a-044ece153c1d"
+                        },
+                        {
+                          "name": "Color",
+                          "type": "string",
+                          "value": "170;178;188",
+                          "persistentUuid": "2a0948a5-a095-4aab-abe9-45fe84a7edee"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": -7,
+                          "persistentUuid": "ab38a49c-593f-4545-a248-4adfc586b009"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "7db899a6-4039-4665-97b4-27688c7064f6"
+                        }
+                      ],
+                      "persistentUuid": "42e8fe7e-889b-4384-ada3-01013fe2aad7"
+                    }
+                  ],
+                  "persistentUuid": "10f004a4-176b-4bdf-8dc0-0c8a1612cb97"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "83c08e20-7b8d-4974-b872-7a54a847934f"
+                },
+                {
+                  "name": "SonidoDentro",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "c005ddbc-e7d7-4998-a3f8-50ea61ac3e07"
+                }
+              ],
+              "persistentUuid": "b3773dac-03ec-4424-b609-9a85b5d79ee9"
+            },
+            {
+              "name": "Ceniza",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Gotas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Cantidad",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "9772f4d9-4da3-4ae5-aa29-c8e4c21915e6"
+                    },
+                    {
+                      "name": "Cae",
+                      "type": "number",
+                      "value": 5,
+                      "persistentUuid": "0165d21c-08e9-4387-befe-b1a665184797"
+                    },
+                    {
+                      "name": "Altura",
+                      "type": "number",
+                      "value": 300,
+                      "persistentUuid": "be6e985a-1031-4855-b10e-b598385ecd8e"
+                    },
+                    {
+                      "name": "Lado",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "2650a75d-d2e2-4435-9e89-29f3c408d098"
+                    },
+                    {
+                      "name": "Largo",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "f157a6c4-f49f-4981-92dc-e50242a82dba"
+                    },
+                    {
+                      "name": "Grosor",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "3ecc2583-badf-4bd8-8518-ef30a586233c"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "150;146;140",
+                      "persistentUuid": "3addd20e-866d-4bf2-a9ec-2be3b3e7ccdf"
+                    },
+                    {
+                      "name": "Opacidad",
+                      "type": "number",
+                      "value": 170,
+                      "persistentUuid": "e5dcfaf5-5aa8-44ee-a032-df61fc36f90a"
+                    },
+                    {
+                      "name": "Salpica",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "1e714eff-db07-4677-87fe-1f65495b6b5e"
+                    }
+                  ],
+                  "persistentUuid": "828c833a-7bab-4b33-97aa-48cb56d55c98"
+                },
+                {
+                  "name": "Niebla",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Opacidad",
+                          "type": "number",
+                          "value": 60,
+                          "persistentUuid": "5a83f93a-bb57-4d0d-a3fd-7a05259e5ce5"
+                        },
+                        {
+                          "name": "Color",
+                          "type": "string",
+                          "value": "120;110;100",
+                          "persistentUuid": "6f0ef4b2-0bb0-437e-953c-2c6e3496f266"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 18,
+                          "persistentUuid": "54078a7b-758b-441c-8c1a-67739de07183"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 8,
+                          "persistentUuid": "979599bc-6a23-4d26-ac2d-19482b43ec85"
+                        }
+                      ],
+                      "persistentUuid": "0a1d7315-e1af-4379-82aa-7f3878281496"
+                    }
+                  ],
+                  "persistentUuid": "3ed7f1c6-5605-46ed-9d9f-885cb02b4956"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "13fbdedd-e6bd-4302-b896-64413e8de840"
+                },
+                {
+                  "name": "SonidoDentro",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "7cb9266f-eb2c-4657-a945-1e430e624e4e"
+                }
+              ],
+              "persistentUuid": "30d6240d-e0a5-4c78-8089-5a010f79ac69"
+            }
+          ],
+          "persistentUuid": "ac4f8323-978a-4e9e-9bfb-0a3425554ace"
         }
       ]
     },
@@ -132474,6 +133237,12 @@
               "type": "number",
               "value": 0,
               "persistentUuid": "0494b962-cf75-4b3b-a263-abbb07dcb832"
+            },
+            {
+              "name": "Clima",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "e62beb7f-9f20-4e12-81d5-a2e964b59de1"
             }
           ]
         },
@@ -132748,6 +133517,12 @@
               "type": "number",
               "value": 0,
               "persistentUuid": "a1e3b284-8c55-4268-9499-7dea2b416832"
+            },
+            {
+              "name": "Clima",
+              "type": "number",
+              "value": 1,
+              "persistentUuid": "d71c2af8-7158-4905-89e8-f3980b06c9e1"
             }
           ]
         }
@@ -170499,6 +171274,96 @@
                 "    };",
                 "  }",
                 "  game.lsBucle.paso(runtimeScene);",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "colorB": 70,
+          "colorG": 228,
+          "colorR": 60,
+          "creationTime": 0,
+          "folded": true,
+          "name": "Sis_Nivel_Clima",
+          "source": "",
+          "type": "BuiltinCommonInstructions::Group",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Clima: lluvia, niebla, ceniza... Que se ve: DatosGame.Climas; en que mapas: DatosGame.Mapas.<Id>.Climas (Docs/26)."
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Clima (Sis_Nivel, fase 194, ADR-107, Docs/26): libreria game.lsClima. Lluvia, niebla y lo que se les parezca (ceniza, nieve, polvo), por datos.",
+                "//   DatosGame.Climas.<Id> {",
+                "//     Gotas (opcional) {Cantidad (en pantalla), Cae s, Altura px (de donde viene), Lado px (lo que la empuja el viento), Largo px, Grosor px, Color, Opacidad 0-255, Salpica px (0 = no salpica)}",
+                "//       Lluvia = Cae corto y Largo grande; nieve o ceniza = Cae largo y Largo pequeño.",
+                "//     Niebla (opcional) [{Opacidad 0-255, Color, X, Y (px/s que la mueve el viento)}]: una capa por entrada; dos con distinta velocidad dan fondo",
+                "//     Sonido, SonidoDentro: bucles de DatosGame.Sonidos (\"\" = ninguno) }",
+                "//   DatosGame.Mapas.<Id>.Climas [{Clima (\"\" = despejado), Peso}]: uno por mapa y expedicion, siempre el mismo con la misma semilla. Sin lista = despejado. Probar uno: ConfigGame.Debug.Clima = <Id>.",
+                "//   Va en la capa base por encima de los techos, asi la luz del nivel tambien lo oscurece. Solo existe lo que se ve: cuesta lo mismo en un mapa pequeño que en uno enorme.",
+                "//   Dentro de un interior (lsInterior) se desvanece y suena SonidoDentro. Se apaga en Opciones (ConfigGame.Video.Clima = 0; el sonido sigue).",
+                "//   elegir(mapa)   Id del clima que toca, o \"\"",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame();",
+                "  if (!game.lsClima || game.lsClima.version !== 1) game.lsClima = {",
+                "    version: 1,",
+                "    elegir: function (mapa) {",
+                "      const f = game.getVariables().get(\"ConfigGame\").getChild(\"Debug\").getChild(\"Clima\").getAsString(); if (f) return f;",
+                "      const l = (game.lsDatos.leer(\"Mapas\")[mapa] || {}).Climas || [], total = l.reduce(function (s, q) { return s + q.Peso; }, 0); if (!total) return \"\";",
+                "      let n = game.lsDatos.azar(\"Clima|\" + mapa) * total; return (l.find(function (q) { return (n -= q.Peso) < 0; }) || l[0]).Clima;",
+                "    },",
+                "    paso: function (scene) {",
+                "      let S = scene.lsClimaE;",
+                "      if (!S) { // la semilla llega con la expedicion y el fondo de la escena, un fotograma despues",
+                "        if (!scene.lsExpedicion || !scene.lsFondo) return;",
+                "        const id = this.elegir(game.getVariables().get(\"Expedicion\").getChild(\"MapaActual\").getAsString()), d = id ? game.lsDatos.leer(\"Climas\")[id] : null;",
+                "        if (id && !d) console.warn(\"[Clima] sin DatosGame.Climas.\" + id);",
+                "        S = scene.lsClimaE = { d: d, k: 1, gotas: [], niebla: [], son: \"\" };",
+                "      }",
+                "      const d = S.d; if (!d) return;",
+                "      const quieto = scene.getVariables().get(\"EstadosGame\").getChild(\"Pausa\").getAsNumber() === 1, dt = quieto ? 0 : Math.min(0.1, scene.getTimeManager().getElapsedTime() / 1000);",
+                "      const dentro = !!(scene.lsInteriorE && scene.lsInteriorE.z), son = (dentro && d.SonidoDentro) || d.Sonido || \"\";",
+                "      if (son !== S.son) { // se apunta en el fondo de la escena: al salir de ella se funde solo",
+                "        const F = game.lsSonido; if (S.son) { F.parar(scene, S.son, 0.6); F.fondo.splice(F.fondo.indexOf(S.son), 1); }",
+                "        if (son) { F.tocar(scene, son); F.fondo.push(son); } S.son = son;",
+                "      }",
+                "      S.k = Math.max(0, Math.min(1, S.k + (dentro ? -1 : 1) * dt / 0.4));",
+                "      const k = game.getVariables().get(\"ConfigGame\").getChild(\"Video\").getChild(\"Clima\").getAsNumber() === 1 ? S.k : 0;",
+                "      const lay = scene.getLayer(\"\"), M = 48, w = lay.getCameraWidth() + 2 * M, h = lay.getCameraHeight() + 2 * M, x0 = lay.getCameraX() - w / 2, y0 = lay.getCameraY() - h / 2;",
+                "      (d.Niebla || []).forEach(function (n, i) {",
+                "        let q = S.niebla[i]; if (!q) { q = S.niebla[i] = { o: scene.createObject(\"Niebla\"), x: i * 190, y: i * 130 }; q.o.setZOrder(9); q.o.setColor(n.Color); }",
+                "        q.x -= n.X * dt; q.y -= n.Y * dt; q.o.setPosition(x0, y0); q.o.setWidth(w); q.o.setHeight(h); q.o.setXOffset(x0 + q.x); q.o.setYOffset(y0 + q.y); q.o.setOpacity(n.Opacidad * k); // el dibujo se queda pegado al suelo aunque se mueva la camara",
+                "      });",
+                "      const G = d.Gotas; if (!G || k <= 0) return;",
+                "      if (!S.dib) { S.dib = scene.createObject(\"UI_Inv_Dibujo\"); S.dib.setZOrder(9); }",
+                "      const D = S.dib, SALPICA = G.Salpica > 0 ? 0.18 : 0, ciclo = G.Cae + SALPICA; D.setOutlineColor(G.Color); D.setFillOpacity(0);",
+                "      const nueva = function (t) { return { x: x0 + Math.random() * (w + Math.abs(G.Lado)) - Math.max(0, -G.Lado), y: y0 + Math.random() * (h + G.Altura), t: t }; }; // el punto del suelo donde cae",
+                "      while (S.gotas.length < G.Cantidad) S.gotas.push(nueva(Math.random() * ciclo));",
+                "      const lx = G.Lado / G.Altura * G.Largo;",
+                "      for (let i = 0; i < S.gotas.length; i++) {",
+                "        let g = S.gotas[i]; g.t += dt; if (g.t >= ciclo) g = S.gotas[i] = nueva(0);",
+                "        const q = g.t / G.Cae;",
+                "        if (q < 1) { const x = g.x - (1 - q) * G.Lado, y = g.y - (1 - q) * G.Altura; if (x < x0 || x > x0 + w || y < y0 || y > y0 + h) continue; D.setOutlineOpacity(G.Opacidad * k); D.drawLineV2(x - lx, y - G.Largo, x, y, G.Grosor); }",
+                "        else { const s = (g.t - G.Cae) / SALPICA; D.setOutlineSize(1); D.setOutlineOpacity(G.Opacidad * k * (1 - s)); D.drawEllipse(g.x, g.y, 2 + 2 * G.Salpica * s, 1 + G.Salpica * s); }",
+                "      }",
+                "    }",
+                "  };",
+                "  game.lsClima.paso(runtimeScene);",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",

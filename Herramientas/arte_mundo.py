@@ -105,7 +105,15 @@ def pon(p, ruta, objeto, nombre, carpeta, pinta, rehacer):
     if not any(x["name"] == rec for x in p["resources"]["resources"]): p["resources"]["resources"].append({"file": f, "kind": "image", "metadata": "", "name": rec, "smoothed": False, "userAdded": True})
     if any(a["name"] == an for a in o["animations"]): return
     o["animations"].append({"name": an, "useMultipleDirections": False, "directions": [{"looping": False, "timeBetweenFrames": 0.08, "sprites": [{"hasCustomCollisionMask": False, "image": rec, "points": [], "originPoint": {"name": "origine", "x": 0, "y": 0}, "centerPoint": {"automatic": True, "name": "centre", "x": 0, "y": 0}, "customCollisionMask": []}]}]})
+def niebla(real, n=512):  # nubes que se repiten sin costura: ruido hecho con ondas que caben enteras en el dibujo
+    import numpy as np
+    r = np.random.default_rng(7); f = np.hypot(*np.meshgrid(np.fft.fftfreq(n) * n, np.fft.fftfreq(n) * n)); f[0, 0] = 1; e = f ** -1.7 * (f <= 40); e[0, 0] = 0
+    x = np.fft.ifft2(np.fft.fft2(r.standard_normal((n, n))) * e).real; x = np.clip((x - np.percentile(x, 15)) / (np.percentile(x, 98) - np.percentile(x, 15)), 0, 1)
+    a = np.full((n, n, 4), 255, "u1"); a[..., 3] = (x * 63).astype("u1") * 4; os.makedirs(os.path.dirname(real), exist_ok=True); Image.fromarray(a).save(real, optimize=True)
 def todo(p, ruta, rehacer=False):
+    f = os.path.join(os.path.dirname(os.path.abspath(ruta)), "assets/efectos/Niebla.png")
+    if rehacer or not os.path.exists(f): niebla(f)
+    if not any(x["name"] == "Niebla.png" for x in p["resources"]["resources"]): p["resources"]["resources"].append({"file": "assets/efectos/Niebla.png", "kind": "image", "metadata": "", "name": "Niebla.png", "smoothed": True, "userAdded": True})
     for n, a in (("Cerrada", 0), ("Abierta", 1)): pon(p, ruta, "PuntoExtraccion", "Salida_" + n, "salidas", lambda l, a=a: salida(l, a), rehacer)
     for n, a in (("Apagado", 0), ("Encendido", 1)): pon(p, ruta, "Interruptor", "Generador_" + n, "salidas", lambda l, a=a: generador(l, a), rehacer)
     pon(p, ruta, "Terminal", "Sector_Terminal", "salidas", terminal, rehacer)
