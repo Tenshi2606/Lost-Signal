@@ -38,6 +38,19 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 188: pausa y barras de vida
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Con un enemigo persiguiéndote, ponte tras un muro hasta verlo en amarillo y pulsa Esc. Espera diez segundos. | No se mueve nadie, tampoco el de la silueta. |
+| 2 | Reanudar. | Todos siguen desde donde estaban, sin saltos. |
+| 3 | Lo mismo con un robot recargando y una bala en el aire. | Se paran y siguen. |
+| 4 | Acercarte a un Skorn, un Vástago y un Explorador. | Barra pequeña sobre la cabeza cuando sospechan o los hieres; ninguna si están tranquilos y sanos. |
+| 5 | Ponerte con un muro en medio. | La barra desaparece y queda solo la silueta. |
+| 6 | Pelear con el Capataz. | Solo la barra grande de arriba. |
+
+Tamaño y altura: `Config.BarraEnemigo` {Ancho, Alto, Sube}.
+
 ## Fase 187: región de prueba de la ciudad (P5.3)
 
 Está en gris a propósito. Se llega por un portal del Nivel 1, una sala a la derecha y dos hacia abajo del portal que sube al Nivel 0. Hasta que esto pase no se construye el resto de la ciudad.

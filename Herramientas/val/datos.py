@@ -331,6 +331,12 @@ for l in p["layouts"]:
     for i in l["instances"]:
         if i["name"] in ORDENZ and i["zOrder"] != ORDENZ[i["name"]]: err(f"{l['name']}: {i['name']} ({i['x']:.0f}, {i['y']:.0f}) con orden Z {i['zOrder']}; debe ser {ORDENZ[i['name']]}")
         if i["name"] == "LuzNivel" and i["layer"] != "Lighting": err(f"{l['name']}: LuzNivel fuera de la capa Lighting")
+# Menu de pausa: para y reanuda las dos capas con mundo. Un enemigo con silueta esta en Avisos: si esa capa sigue, anda en pausa (fase 188)
+def _esc(evs):
+    for e in evs:
+        yield [q["parameters"][1:] for q in e.get("actions", []) if q["type"]["value"] == "ChangeLayerTimeScale"]; yield from _esc(e.get("events", []))
+_pau = sorted(q for l in _esc(next(x["events"] for x in p["externalEvents"] if x["name"] == "Sis_EstadosGame")) for q in l)
+if _pau != sorted([c, v] for c in ("", '"Avisos"') for v in ("0", "1")): err("Sis_EstadosGame: la pausa debe parar (0) y reanudar (1) la capa base y Avisos")
 # Puertas (ADR-063, lsPuertas): datos, animaciones y que hace cada enemigo
 PU = D.get("Puertas", {}); _ap = {a["name"]: a for o in p["objects"] if o["name"] == "Puerta" for a in o["animations"]}
 for k, d in PU.items():

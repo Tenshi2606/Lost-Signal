@@ -41226,7 +41226,7 @@
                   "name": "Alto",
                   "persistentUuid": "1fb41573-f549-4a47-ba8f-95c2c498a0c7",
                   "type": "number",
-                  "value": 3
+                  "value": 2
                 },
                 {
                   "name": "AltoArmadura",
@@ -41238,7 +41238,7 @@
                   "name": "Ancho",
                   "persistentUuid": "a3b800da-05ec-48bd-9526-091f3fa0e495",
                   "type": "number",
-                  "value": 30
+                  "value": 20
                 },
                 {
                   "name": "Borde",
@@ -41250,7 +41250,7 @@
                   "name": "Sube",
                   "persistentUuid": "8c3ddec4-d964-463e-95da-8f7d63a74880",
                   "type": "number",
-                  "value": 8
+                  "value": 7
                 }
               ]
             },
@@ -158733,7 +158733,7 @@
                 "textG": 0,
                 "textR": 0
               },
-              "comment": "Entrar en Pausa (gancho de entrada)"
+              "comment": "Entrar en Pausa (gancho de entrada). Se paran las dos capas donde hay mundo: la base y Avisos (ahi viven los enemigos con silueta y las barras; fase 188)"
             },
             {
               "type": "BuiltinCommonInstructions::Standard",
@@ -158836,6 +158836,16 @@
                   "parameters": [
                     "",
                     "",
+                    "0"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "ChangeLayerTimeScale"
+                  },
+                  "parameters": [
+                    "",
+                    "\"Avisos\"",
                     "0"
                   ]
                 }
@@ -159018,6 +159028,16 @@
                   "parameters": [
                     "",
                     "",
+                    "1"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "ChangeLayerTimeScale"
+                  },
+                  "parameters": [
+                    "",
+                    "\"Avisos\"",
                     "1"
                   ]
                 },
@@ -166459,16 +166479,16 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav;",
                 "  if (!N) return;",
-                "  if (!game.lsIA || game.lsIA.version !== 19) {",
+                "  if (!game.lsIA || game.lsIA.version !== 20) {",
                 "    const RAD = Math.PI / 180;",
-                "    const K = {}; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
+                "    const K = { t: 0 }; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
                 "    const difAng = function (a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); };",
                 "    const lejos = function (c, x, y) { return Math.hypot(x - c.e.getX(), y - c.e.getY()); };",
                 "    // Punto fijo del mapa (de una ruta), en su copia mas cercana a este enemigo: en un mapa sin fin es el mismo sitio cada vuelta (lsBucle)",
                 "    const aqui = function (scene, c, q) { return game.lsBucle ? game.lsBucle.cerca(scene, q.x, q.y, c.e.getX(), c.e.getY()) : [q.x, q.y]; };",
                 "    const casa = function (c) { c.vCasaX.setNumber(c.e.getX()); c.vCasaY.setNumber(c.e.getY()); };",
                 "    const L = game.lsIA = {",
-                "      version: 19,",
+                "      version: 20,",
                 "      medidas: { ms: 0, max: 0, frames: 0, activos: 0, t: 0 },",
                 "",
                 "      // Definiciones convertidas una vez por escena (DatosGame no cambia en juego)",
@@ -166859,10 +166879,10 @@
                 "",
                 "      // Un fotograma de todos los enemigos",
                 "      paso: function (scene) {",
-                "        const E = game.lsEnemigos, J = game.lsJugador, g = game.getVariables(), est = scene.getVariables().get(\"EstadosGame\"), tm = scene.getTimeManager(), dt = tm.getElapsedTime() / 1000;",
+                "        const E = game.lsEnemigos, J = game.lsJugador, g = game.getVariables(), est = scene.getVariables().get(\"EstadosGame\"), dt = scene.getTimeManager().getElapsedTime() / 1000;",
                 "        if (!E || !J.local(scene) || dt <= 0 || est.getChild(\"Pausa\").getAsNumber() === 1) return;",
                 "        const D = K.D = L.defs(scene), cfg = K.cfg = D.IA;",
-                "        K.t = tm.getTimeFromStart() / 1000;",
+                "        K.t += dt; // reloj propio: el de la escena sigue en el menu de pausa y recargaba los ataques del jefe",
                 "        N.fotograma(cfg); K.buscan = 1; // una busqueda de sitio o cobertura por fotograma entre todos",
                 "        const l = scene.lsRuidos; if (l) while (l.length && (l[0].t -= dt) <= 0) l.shift(); // caducan en orden",
                 "        const dbg = g.get(\"ConfigGame\").getChild(\"Debug\"), medir = dbg.getChild(\"IA\").getAsNumber() === 1, t0 = medir ? performance.now() : 0;",
@@ -167112,7 +167132,8 @@
                 "//     busca un punto libre junto a tu ultima posicion conocida y la lanza. Entre todos, una cada Config.IA.GranadaGrupo s.",
                 "//   Combate.Cadencia = pausa entre rafagas. No gasta municion: el cargador solo marca cuando recarga. Con Arma2, al vaciar una saca la otra y la guardada se recarga sola.",
                 "// lsEnemigos.preparar lo viste (e.lsEquipo). Dispara cuando la IA lo decide (IA.Ataca = 1). e.lsArmado.recarga = el arma en la mano se esta recargando (la IA aprovecha para cubrirse).",
-                "// Encima solo lleva la barra de integridad y chaleco (Config.BarraEnemigo y los colores de Config.HUDVida): sin nombre ni textos.",
+                "// Barra de vida (fase 188): de TODOS los enemigos, equipados o no, y debajo la del chaleco si lleva. Config.BarraEnemigo {Ancho, Alto, AltoArmadura, Borde, Sube px sobre la cabeza} y los colores de Config.HUDVida: sin nombre ni textos.",
+                "//   Solo sale si esta alerta o herido y no lo tapa nada (e.lsTapado, lsVision). Un jefe con Patrones no la lleva: tiene la suya arriba (Sis_Expedicion).",
                 "(function (runtimeScene) {",
                 "  const scene = runtimeScene, game = scene.getGame(), W = game.lsArmas, L = game.lsInv, R = game.lsRobot, I = game.lsIA, S0 = game.lsSonido, E0 = game.lsEnemigos;",
                 "  const est = scene.getVariables().get(\"EstadosGame\"), dt = scene.getTimeManager().getElapsedTime() / 1000;",
@@ -167149,7 +167170,7 @@
                 "    if (e.lsArmado !== M || scene.getObjects(M.n).indexOf(e) < 0 || Es.getChild(\"Muriendo\").getAsNumber() === 1) { // murio, lo borraron o el motor lo reciclo",
                 "      if (M.arma) M.arma.deleteFromScene(); if (e.lsArmado === M) e.lsArmado = null; return false;",
                 "    }",
-                "    const ia = v.get(\"IA\"), S = v.get(\"Stats\"), x = e.getPointX(\"Center\"), y = e.getPointY(\"Center\"), pf = e.getBehavior(\"Pathfinding\"), estado = ia.getChild(\"Estado\").getAsString();",
+                "    const ia = v.get(\"IA\"), x = e.getPointX(\"Center\"), y = e.getPointY(\"Center\"), pf = e.getBehavior(\"Pathfinding\"), estado = ia.getChild(\"Estado\").getAsString();",
                 "    const o = (e.lsIA && e.lsIA.objetivo) || game.lsJugador.local(scene); if (!o) return true; // su objetivo lo elige lsIA",
                 "    const px = o.getCenterXInScene(), py = o.getCenterYInScene(), vivo = game.lsJugador.vivo(scene, o);",
                 "    if (M.arma) {",
@@ -167192,14 +167213,15 @@
                 "        if (q && game.lsExplosivos.lanzar(scene, C.ItemId, x, y, q[0], q[1], { de: M.n, Explosion: ex })) { Q.n--; Q.cd = C.Cada; Q.oculto = 0; G.granada = D.IA.GranadaGrupo; suena(\"GranadaAviso\", x, y); }",
                 "      }",
                 "    }",
-                "    // Barra: solo si esta alerta o herido",
-                "    const vida = S.getChild(\"VidaActual\").getAsNumber(), max = S.getChild(\"VidaMaxima\").getAsNumber();",
-                "    if (estado !== \"guardia\" || vida < max) {",
-                "      const A = R.armaduraDe(e.lsEquipo);",
-                "      R.barra(G.dib, x - G.cfg.Ancho / 2, e.getDrawableY() - G.cfg.Sube, { Actual: vida, Maxima: max, Base: max, Armadura: A ? A.dur / A.max : 0 }, G.cfg, 1, false);",
-                "    }",
                 "    return true;",
                 "  });",
+                "  D.nombres.forEach(function (n) { scene.getObjects(n).forEach(function (e) {",
+                "    const v = e.getVariables(), Es = v.get(\"Estado\"), S = v.get(\"Stats\"), vida = S.getChild(\"VidaActual\").getAsNumber(), max = S.getChild(\"VidaMaxima\").getAsNumber();",
+                "    if (Es.getChild(\"Inicializado\").getAsNumber() !== 1 || Es.getChild(\"Muriendo\").getAsNumber() === 1 || (e.lsTapado && e.lsTapado.si) || (e.lsIA && e.lsIA.jefe)) return;",
+                "    if (vida >= max && v.get(\"IA\").getChild(\"Estado\").getAsString() === \"guardia\") return;",
+                "    const A = e.lsEquipo && R.armaduraDe(e.lsEquipo), c = game.lsNav.cuerpo(e);",
+                "    R.barra(G.dib, (c.min[0] + c.max[0] - G.cfg.Ancho) / 2, c.min[1] - G.cfg.Sube, { Actual: vida, Maxima: max, Base: max, Armadura: A ? A.dur / A.max : 0 }, G.cfg, 1, false);",
+                "  }); });",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",
@@ -170191,16 +170213,17 @@
                 "//     A mano: un objeto Alto suelto en la escena hace lo mismo (sin choque: la base la pone un tile o nada).",
                 "//   Techos: objeto Techo (se estira y repite su dibujo). Tapa lo de dentro hasta que el jugador entra o llega a la puerta. Uno por interior si DatosGame.Interiores.<Id>.Techo tiene color (\"\" = sin techo); tambien vale puesto a mano.",
                 "//   Silueta: enemigo en combate (Estado.Encombate) a menos de Alcance px que el jugador no puede ver (muro, puerta, techo o algo alto) -> pasa a la capa Avisos con su efecto «Silueta» (amarillo plano; se cambia en los efectos del objeto).",
+                "//   e.lsTapado.si = algo tapa a ese enemigo (combata o no); mas lejos de Alcance, null. Lo usa tambien su barra de vida (Sis_Enemigos).",
                 "//   DatosGame.Config.Vision {Rapidez (transparencia, por segundo), Opacidad (Alto puesto a mano), CercaTecho px, Silueta {Alcance px (0 = sin siluetas), Cada s}}",
                 "// shortcut: un Alto con alguien delante y alguien detras a la vez se pinta debajo de los dos: hace falta orden por Y si algun dia molesta.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsVision || game.lsVision.version !== 1) {",
+                "  if (!game.lsVision || game.lsVision.version !== 2) {",
                 "    const T = 32, DELANTE = 7, DETRAS = 4, TECHO = 8; // jugador 5, enemigos 6",
                 "    const caja = function (o) { return [o.getX(), o.getY(), o.getX() + o.getWidth(), o.getY() + o.getHeight()]; };",
                 "    const dentro = function (b, x, y, m) { return x >= b[0] - m && x <= b[2] + m && y >= b[1] - m && y <= b[3] + m; };",
                 "    const V = game.lsVision = {",
-                "      version: 1,",
+                "      version: 2,",
                 "      // Pone lo alto de los tiles que se ven y recoge lo de los que ya no",
                 "      altos: function (scene, S, N) {",
                 "        const lay = scene.getLayer(\"\"), w = lay.getCameraWidth() / 2 + T, h = lay.getCameraHeight() / 2 + 2 * T, c0 = Math.floor((lay.getCameraX() - w - N.x) / T), r0 = Math.floor((lay.getCameraY() - h - N.y) / T);",
@@ -170244,10 +170267,10 @@
                 "        techos.forEach(function (o) { const b = caja(o), m = o.lsAlto || (o.lsAlto = { nuevo: true }); o.setZOrder(TECHO); V.funde(o, m, dentro(b, x, y, cfg.CercaTecho) ? 0 : 255, dt, cfg); cosas.push({ b: b, pie: Infinity, o: o }); });",
                 "        enemigos.forEach(function (e, i) {",
                 "          const v = e.getVariables().get(\"Estado\"), ex = e.getCenterXInScene(), ey = e.getCenterYInScene();",
-                "          if (v.getChild(\"Encombate\").getAsNumber() !== 1 || v.getChild(\"Muriendo\").getAsNumber() === 1 || v.getChild(\"Inicializado\").getAsNumber() !== 1 || Math.hypot(ex - x, ey - y) > cfg.Silueta.Alcance) { e.lsTapado = null; V.silueta(e, false); return; }",
+                "          if (v.getChild(\"Muriendo\").getAsNumber() === 1 || v.getChild(\"Inicializado\").getAsNumber() !== 1 || Math.hypot(ex - x, ey - y) > cfg.Silueta.Alcance) { e.lsTapado = null; V.silueta(e, false); return; }",
                 "          const q = e.lsTapado || (e.lsTapado = { t: (i % 4) / 4 * cfg.Silueta.Cada, si: false }); q.t -= dt;",
                 "          if (q.t <= 0) { q.t = cfg.Silueta.Cada; q.si = !E.despejado(scene, x, y, ex, ey, 16) || cosas.some(function (c) { return c.o.getOpacity() > 150 && c.o.getZOrder() > DETRAS && ey < c.pie && dentro(c.b, ex, ey, -4); }); }",
-                "          V.silueta(e, q.si);",
+                "          V.silueta(e, q.si && v.getChild(\"Encombate\").getAsNumber() === 1);",
                 "        });",
                 "      }",
                 "    };",
