@@ -54385,11 +54385,136 @@
                       ]
                     },
                     {
-                      "folded": true,
                       "name": "Objetos",
-                      "persistentUuid": "3b294488-3714-48bf-ac01-f5c7b4fef014",
                       "type": "array",
-                      "children": []
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Componentes",
+                              "persistentUuid": "d64de90a-3c82-43de-a30b-4286b41a8242"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "e507d4c8-14d9-4654-807b-55464abcf3d0"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 5,
+                              "persistentUuid": "be32c11f-2a13-4fff-bae5-fe3336967ed6"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 8,
+                              "persistentUuid": "cdd80dec-8031-4da0-b4d5-9ebc24e49c24"
+                            }
+                          ],
+                          "persistentUuid": "67877446-dcd5-452f-8081-51a5ce7708c1"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "DiscoDatos",
+                              "persistentUuid": "1c3663b0-8a27-41d2-aa4e-ebe871a17a6b"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.4,
+                              "persistentUuid": "2c2f9045-df58-4104-baa1-cdef2fa31f85"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "85150258-50f0-4e6e-bf6e-1a435ca974c9"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "ad5c7825-c619-4202-9854-a8efcb8f5cca"
+                            }
+                          ],
+                          "persistentUuid": "9a703a14-db2b-4166-8ecb-d4f0e9325a51"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "PlacaCircuito",
+                              "persistentUuid": "70bdb035-f9e6-472d-8538-666c192af780"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.6,
+                              "persistentUuid": "b34443ba-3688-4103-b34e-d50073558aac"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "41b2e17c-9b2c-4511-b3eb-a26defaa49e1"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "81a391f4-f8b5-47cc-8f1f-a55e7a808d95"
+                            }
+                          ],
+                          "persistentUuid": "d1f2c0e1-a184-4595-8a7c-316db54f2020"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "AleacionLigera",
+                              "persistentUuid": "2ca535c0-18da-4878-9dbd-e80cf46d0639"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.5,
+                              "persistentUuid": "551e9e93-e865-4ecb-8fd7-6414e63a09cb"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "9f301c6d-93b9-4079-9758-1b97d3999bc7"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "53c54832-8494-4122-be54-c94c665053a1"
+                            }
+                          ],
+                          "persistentUuid": "f3817d94-9d77-42f3-a67b-130331764390"
+                        }
+                      ],
+                      "persistentUuid": "e5f33e09-b0b1-4be4-bbd3-7aef95214ff8"
                     },
                     {
                       "name": "Piezas",
@@ -54399,9 +54524,9 @@
                     },
                     {
                       "name": "Tabla",
-                      "persistentUuid": "54e73ba3-143f-4530-b0a9-bd30d3701af3",
                       "type": "string",
-                      "value": "Robot_Comun"
+                      "value": "Robot_Fuerte",
+                      "persistentUuid": "e7ab4578-f47a-45e8-b267-7e1f33684b07"
                     }
                   ]
                 },
@@ -60668,7 +60793,7 @@
                               "name": "Ayuda",
                               "persistentUuid": "d23e4d21-e163-4329-b55c-739f8852d6c9",
                               "type": "string",
-                              "value": "Drag to the Buy (from their panel) and Sell (from your inventory) slots, or double click / right click   Each item shows what you pay (-) or get (+)   What you put up for sale is kept aside until you close   Make deal pays and charges at once   Esc: close"
+                              "value": "Drag to the Buy (from their panel) and Sell (from your inventory) slots, or double click (right click: options)   Each item shows what you pay (-) or get (+)   What you put up for sale is kept aside until you close   Make deal pays and charges at once   Esc: close"
                             },
                             {
                               "name": "CatAccesorios",
@@ -84096,6 +84221,214 @@
                     }
                   ],
                   "persistentUuid": "eaa7df3d-550f-4e7d-a843-95254d7b9aaf"
+                },
+                {
+                  "name": "Ajustes",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "RarezaMax",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "7edaed84-d574-4135-8bb9-168b0abdea42"
+                    },
+                    {
+                      "name": "Excepciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Sala_Archivo",
+                              "persistentUuid": "83110a09-db74-42cb-8301-da71d4f3985a"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "a517cc21-3884-4c60-8d00-e6d816261b8c"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.1,
+                              "persistentUuid": "64964a42-28e6-41a0-8aa6-9201f74cc4a6"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Gasta una llave",
+                              "persistentUuid": "d5e921f8-efbf-437a-953d-404c8c19f8cc"
+                            }
+                          ],
+                          "persistentUuid": "2e3ce9cd-61e9-40bf-8025-b49ee87892db"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Sala_Seguridad",
+                              "persistentUuid": "6a0012ca-d842-4126-b842-e6e13401e848"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "6d0589db-0b61-465c-bf47-229076f79862"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.1,
+                              "persistentUuid": "7db312d9-4d77-4042-8fbb-cfad7a856e6c"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Gasta una llave",
+                              "persistentUuid": "fb9d5c26-2928-416d-895f-e29a29e88259"
+                            }
+                          ],
+                          "persistentUuid": "dc53502b-d910-477c-9017-ea094863d9e1"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Jefe_SkornCapataz",
+                              "persistentUuid": "e863fd3c-6024-4f14-9607-6f540b6b70ec"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "a77e889d-ce32-4a1d-9c07-248c10359cae"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.15,
+                              "persistentUuid": "48f8568a-aaf5-45d3-ad99-50115435b5c6"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Jefe",
+                              "persistentUuid": "c1e7de1b-b3b2-4719-9f9c-cf66b7da8e90"
+                            }
+                          ],
+                          "persistentUuid": "6ce19721-86e7-4cfb-8154-85a258209b40"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Evento_Nido",
+                              "persistentUuid": "0053c9c1-4d6f-41aa-9757-be780dbccfd8"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "5cac5c06-a9eb-4da2-a927-b8ce3aba5121"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.05,
+                              "persistentUuid": "f6831560-bafc-4f0a-9ade-5c9b1eba612f"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Vigilado por cinco Skorn",
+                              "persistentUuid": "3618d380-069b-4fc9-af27-0e37c9f1358f"
+                            }
+                          ],
+                          "persistentUuid": "ee7d78cd-3edd-4796-aa82-7782c74fbc14"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Mision_Mis_Archivista",
+                              "persistentUuid": "0d24c2e4-bae5-4f45-9510-6f9fa69a797a"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "ab3c8360-0123-4dcb-946a-3cdc9d0857e0"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "a7ac30a7-3b23-4a1c-9d0f-c74bd623e792"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Encargo largo con una ronda de robots",
+                              "persistentUuid": "0f0834d3-8ea3-4fa2-a248-c9525deff074"
+                            }
+                          ],
+                          "persistentUuid": "94878c31-f395-48de-bf90-0a7b4572b5cd"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Mision_Mis_Capataz",
+                              "persistentUuid": "ecc1c385-3a69-4d2f-83a0-a71b88294285"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "593f1a4c-a64b-4141-88e4-7aa95f9e9152"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "04371ae1-98b7-4197-bdd1-a68e06f1d9cd"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Encargo que acaba en un jefe",
+                              "persistentUuid": "c13679fb-4a92-42bf-9bea-e2faa667dd57"
+                            }
+                          ],
+                          "persistentUuid": "fab27915-237d-4bb1-bc79-fa3a24335655"
+                        }
+                      ],
+                      "persistentUuid": "fd3fcf51-2c38-4df0-80be-ed4552d53bfa"
+                    }
+                  ],
+                  "persistentUuid": "26c57e36-bf27-4bfe-9029-f3c0443cb515"
                 }
               ]
             },
@@ -85374,6 +85707,226 @@
                     }
                   ],
                   "persistentUuid": "37b35c19-d022-4ef8-bf2e-a6d1d0bb7f0e"
+                },
+                {
+                  "name": "Ajustes",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "RarezaMax",
+                      "type": "number",
+                      "value": 3,
+                      "persistentUuid": "9531f8fe-a5f7-48de-a4f4-84bbb7ec81c0"
+                    },
+                    {
+                      "name": "Vida",
+                      "type": "number",
+                      "value": 1.15,
+                      "persistentUuid": "2b6fc97c-784a-48ea-821a-96011ce145cc"
+                    },
+                    {
+                      "name": "Dano",
+                      "type": "number",
+                      "value": 1.2,
+                      "persistentUuid": "6ebc8f58-6f7c-45c2-b3de-97c55cb20b94"
+                    },
+                    {
+                      "name": "Excepciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Sala_Deposito",
+                              "persistentUuid": "fb8d1e6a-126b-437f-b8aa-d4389f3191cd"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "dd59edaa-bbc2-424b-a467-5651cec0e8e5"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.1,
+                              "persistentUuid": "4bdf9e40-e52b-4777-9600-bba7fd40692c"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Gasta una llave",
+                              "persistentUuid": "644ed33e-1a49-4242-ad95-1a41ba2c8246"
+                            }
+                          ],
+                          "persistentUuid": "6e97b14b-4099-4726-8355-6a1c90b54ef0"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Sala_Boveda",
+                              "persistentUuid": "ccc8f946-74bd-4072-9e1c-680d34164f36"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "ad798f9d-ed2c-4e3f-b3b5-40d78df7f7f8"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.1,
+                              "persistentUuid": "cbd90302-edd3-4941-968f-5e4e2eeb6f3c"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Gasta una llave",
+                              "persistentUuid": "199d7ff9-fe6f-4877-8892-275364ecbd33"
+                            }
+                          ],
+                          "persistentUuid": "d533ebc0-bd79-41cf-96b0-511c681b05e2"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Jefe_SkornCapataz",
+                              "persistentUuid": "5b9c842d-552e-41b2-b08e-d2765c7890c8"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "be390c3c-82b8-4120-bfa2-85d643829467"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.15,
+                              "persistentUuid": "a41e5245-cc41-40ac-9005-8ecb42ad5cf3"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Jefe",
+                              "persistentUuid": "a1fa9346-5a3d-4368-852b-c3207a56727e"
+                            }
+                          ],
+                          "persistentUuid": "3f1bac95-3c27-4f4b-944a-4b3826364c57"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Jefe_VastagoAlfa",
+                              "persistentUuid": "4c5f4cfa-59d4-4f3e-99c4-809578035fc8"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "81a2d747-8651-418b-8d82-86f6a3cbcd0f"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.15,
+                              "persistentUuid": "9ad9d3be-8716-4185-901b-7129400adbc0"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Jefe",
+                              "persistentUuid": "27d75a11-7a5c-4817-8ad8-3e90d925fcc3"
+                            }
+                          ],
+                          "persistentUuid": "efd3c8e2-e349-41b8-a0e1-9f04b4747fb1"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Evento_Nido",
+                              "persistentUuid": "00e56191-835d-489b-9044-9ebc8e83ba80"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "f5e6e39e-88b8-4258-b5df-60a1b9724827"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.05,
+                              "persistentUuid": "dea68418-51e3-4031-9848-f388e77e7ebd"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Vigilado por cinco Skorn",
+                              "persistentUuid": "2111eaea-7f11-4578-b3de-7cc0b34c40cc"
+                            }
+                          ],
+                          "persistentUuid": "84b9a0ce-8aae-4cbd-a105-ce0e90ab169c"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Fuente",
+                              "type": "string",
+                              "value": "Evento_Convoy",
+                              "persistentUuid": "f734cf1b-ca55-4b23-a177-0a48be679b75"
+                            },
+                            {
+                              "name": "Rareza",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "39309657-5132-49c1-9b9d-29fd80baa8b2"
+                            },
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.05,
+                              "persistentUuid": "959851a9-5cd0-4191-9569-f5d650132a52"
+                            },
+                            {
+                              "name": "Motivo",
+                              "type": "string",
+                              "value": "Vigilado por dos Unidades pesadas",
+                              "persistentUuid": "68a3cf51-ef9d-4487-a449-f4c2e8c3bd60"
+                            }
+                          ],
+                          "persistentUuid": "863b351d-3b88-4b05-a742-222f75097512"
+                        }
+                      ],
+                      "persistentUuid": "c3cef8cb-6bd8-4ec5-a41d-95adc27b3e42"
+                    }
+                  ],
+                  "persistentUuid": "f58912b5-ee50-4d08-ae7a-eb44822ee727"
                 }
               ]
             }
@@ -102516,9 +103069,9 @@
                 },
                 {
                   "name": "Tiradas",
-                  "persistentUuid": "530b4247-c75b-4877-9cc2-7d079736eba0",
                   "type": "number",
-                  "value": 4
+                  "value": 6,
+                  "persistentUuid": "1c5a3301-0206-469b-a16e-6157aed61dce"
                 }
               ]
             },
@@ -102714,9 +103267,9 @@
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "7ce2b156-a56b-4918-863c-98f2439d1e72",
                           "type": "number",
-                          "value": 20
+                          "value": 10,
+                          "persistentUuid": "5033f822-eb87-4212-990c-bec3cf513fe1"
                         }
                       ]
                     },
@@ -102745,9 +103298,9 @@
                         },
                         {
                           "name": "Peso",
-                          "persistentUuid": "1156ccc2-dc75-4439-b931-667beadc68ff",
                           "type": "number",
-                          "value": 20
+                          "value": 10,
+                          "persistentUuid": "88afdb3b-14ee-49c2-8a60-9058c309b1a8"
                         }
                       ]
                     },
@@ -102763,22 +103316,22 @@
                           "value": "FragmentoOrbe"
                         },
                         {
-                          "name": "Max",
-                          "persistentUuid": "619c3c66-d93d-47d7-8f64-fbca1b491ee6",
-                          "type": "number",
-                          "value": 14
-                        },
-                        {
-                          "name": "Min",
-                          "persistentUuid": "f28507e3-6cbe-411c-91bc-9a27ca78b440",
-                          "type": "number",
-                          "value": 4
-                        },
-                        {
                           "name": "Peso",
                           "persistentUuid": "e81fb1d1-af97-4a6c-96b1-486adb146476",
                           "type": "number",
                           "value": 15
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "a1174206-1a69-4c9a-8a3c-56dfe818dbf8"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 40,
+                          "persistentUuid": "e45ae226-ca8b-4b1e-a9ac-d8110bd2262b"
                         }
                       ]
                     },
@@ -103065,9 +103618,9 @@
                 },
                 {
                   "name": "Tiradas",
-                  "persistentUuid": "d0fe4473-e1fc-4b27-9109-7285ac4c506a",
                   "type": "number",
-                  "value": 3
+                  "value": 5,
+                  "persistentUuid": "5bde7377-1b2b-4486-b8be-ed46963a8b6b"
                 }
               ]
             },
@@ -109573,8 +110126,8 @@
                 {
                   "name": "Tiradas",
                   "type": "number",
-                  "value": 3,
-                  "persistentUuid": "c0d94267-37a4-430f-8a7c-22e253813fdd"
+                  "value": 5,
+                  "persistentUuid": "6331c3f1-3e96-4796-8a2e-e817fac4d249"
                 }
               ],
               "persistentUuid": "0fd7c258-2069-4a66-aeb8-bbb1543a1b18"
@@ -111074,8 +111627,8 @@
                 {
                   "name": "Tiradas",
                   "type": "number",
-                  "value": 3,
-                  "persistentUuid": "0ae9eac6-946d-4632-b0be-e24a8a5fd6c4"
+                  "value": 6,
+                  "persistentUuid": "d1aa210c-affa-45d1-92e3-1c880ae47a54"
                 }
               ],
               "persistentUuid": "1fddb8be-e4fb-4683-8f7d-ee9778bdf3ba"
@@ -113023,7 +113576,7 @@
                   "name": "Ayuda",
                   "persistentUuid": "22185b80-e150-4828-99ae-9173b9c3c488",
                   "type": "string",
-                  "value": "Arrastra a las casillas Comprar (desde su panel) y Vender (desde tu inventario), o doble clic / clic derecho   Cada objeto muestra lo que pagas (-) o cobras (+)   Lo puesto a vender queda guardado hasta cerrar   Hacer trato paga y cobra de una vez   Esc: cerrar"
+                  "value": "Arrastra a las casillas Comprar (desde su panel) y Vender (desde tu inventario), o doble clic (clic derecho: opciones)   Cada objeto muestra lo que pagas (-) o cobras (+)   Lo puesto a vender queda guardado hasta cerrar   Hacer trato paga y cobra de una vez   Esc: cerrar"
                 },
                 {
                   "name": "CatAccesorios",
@@ -124212,22 +124765,22 @@
                           "persistentUuid": "a5086500-02f4-4492-b946-bb5323a3990f"
                         },
                         {
-                          "name": "Tabla",
-                          "type": "string",
-                          "value": "Sala_Deposito",
-                          "persistentUuid": "4c76bca5-3285-4e75-b2ba-a84957cab628"
-                        },
-                        {
-                          "name": "Veces",
-                          "type": "number",
-                          "value": 2,
-                          "persistentUuid": "0510c861-3e6c-4d4f-859d-2835d09642ad"
-                        },
-                        {
                           "name": "Marca",
                           "type": "number",
                           "value": 1,
                           "persistentUuid": "f5dd4c1b-5c21-40ee-8d7e-e1f076616d94"
+                        },
+                        {
+                          "name": "Tabla",
+                          "type": "string",
+                          "value": "Contenedor_Rico",
+                          "persistentUuid": "cb5afe8d-9569-4d81-a235-d85d8ce413a8"
+                        },
+                        {
+                          "name": "Veces",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "0990f7c5-d91b-40e7-8d92-bd16f286e0c3"
                         }
                       ],
                       "persistentUuid": "ab6ae94f-7f28-47d9-86ed-e7259ed44203"
@@ -127578,6 +128131,12 @@
           "type": "string",
           "value": "",
           "persistentUuid": "688fbb9f-06e6-4ffe-80c8-417779210575"
+        },
+        {
+          "name": "Excepcional",
+          "type": "number",
+          "value": 0,
+          "persistentUuid": "79640954-7752-4333-8cbe-2f0aaf154486"
         }
       ]
     }
@@ -152045,7 +152604,7 @@
                 "    } else {",
                 "    const eq = perfil.getChild(\"Equipo\").toJSObject();",
                 "    E.fromJSObject({",
-                "      Id: L.uid(), MapaId: mapaId, MapaActual: mapaId, Estado: \"EnCurso\", Tiempo: 0, Transito: 0, Llegada: \"\", Semilla: g.get(\"ConfigGame\").getChild(\"Debug\").getChild(\"Semilla\").getAsNumber() || 1 + Math.floor(Math.random() * 999999), Mapas: {}, Misiones: {}, Rapido: { Sel: 0 },",
+                "      Id: L.uid(), MapaId: mapaId, MapaActual: mapaId, Estado: \"EnCurso\", Tiempo: 0, Transito: 0, Llegada: \"\", Semilla: g.get(\"ConfigGame\").getChild(\"Debug\").getChild(\"Semilla\").getAsNumber() || 1 + Math.floor(Math.random() * 999999), Mapas: {}, Misiones: {}, Excepcional: 0, Rapido: { Sel: 0 },",
                 "      Mochila: [], Equipo: L.equipoDe(eq),",
                 "      Stats: { Kills: 0 },",
                 "      Robot: Object.assign({ Actual: -1, Estructural: 0 }, perfil.getChild(\"Robot\").toJSObject(), { Estados: {} }), // sale con la integridad del perfil (fase 63)",
@@ -152596,11 +153155,11 @@
                 "//      vaCon (un arma con sus balas y sus accesorios), statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 38) return;",
+                "  if (game.lsInv && game.lsInv.version === 39) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 38,",
+                "    version: 39,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -152789,11 +153348,22 @@
                 "    nombreArma: function (id) { const I = game.lsDatos.leer(\"Items\"), k = Object.keys(I).find(function (k) { return I[k].Tipo === \"arma\" && I[k].ArmaId === id; }); return k ? L.nombre(k) : id; },",
                 "    esItem: function (itemId) { return function (e) { return e.ItemId === itemId; }; },",
                 "    // Tabla de loot -> lista de instancias nuevas. ItemId vacio = tirada sin premio.",
-                "    tirar: function (tablaId) {",
+                "    // Tope de rareza del mapa (ADR-099): DatosGame.Mapas.<Id>.Ajustes {RarezaMax, Excepciones [{Fuente, Rareza, Chance, Motivo}]}. Fuera de una expedicion no hay ninguno",
+                "    ajustes: function () { const E = G().get(\"Expedicion\"); return (E.getChild(\"Estado\").getAsString() === \"EnCurso\" && (game.lsDatos.leer(\"Mapas\")[E.getChild(\"MapaActual\").getAsString()] || {}).Ajustes) || {}; },",
+                "    dentroTope: function (itemId) { const t = L.ajustes().RarezaMax; return t === undefined || ((L.def(itemId) || {}).Rareza || 0) <= t; },",
+                "    // Recompensa excepcional: un solo objeto por encima del tope, de la misma tabla, solo si la fuente (Sala_<zona>, Jefe_<Id>, Evento_<Id>) esta en la lista. Una por expedicion; la suerte de cada fuente la fija la semilla",
+                "    excepcional: function (entradas, fuente) {",
+                "      const a = L.ajustes(), x = (a.Excepciones || []).find(function (q) { return q.Fuente === fuente; }), v = G().get(\"Expedicion\").getChild(\"Excepcional\");",
+                "      if (!x || !game.lsEnemigos || v.getAsNumber() === 1 || game.lsDatos.azar(\"Excepcional|\" + fuente) >= x.Chance) return null;",
+                "      const l = entradas.filter(function (e) { return e.ItemId && !L.dentroTope(e.ItemId) && L.def(e.ItemId).Rareza <= x.Rareza; }); if (!l.length) return null;",
+                "      v.setNumber(1); return L.nueva(game.lsEnemigos.sortea(l).ItemId, 1);",
+                "    },",
+                "    // fuente = de donde sale, para la recompensa excepcional (\"\" o nada = botin normal)",
+                "    tirar: function (tablaId, fuente) {",
                 "      const tablas = G().get(\"DatosGame\").getChild(\"TablasLoot\");",
                 "      if (!tablaId || !tablas.hasChild(tablaId)) return [];",
                 "      const t = tablas.getChild(tablaId).toJSObject();",
-                "      const entradas = Array.isArray(t.Entradas) ? t.Entradas : [];",
+                "      const todas = Array.isArray(t.Entradas) ? t.Entradas : [], entradas = todas.filter(function (e) { return !e.ItemId || L.dentroTope(e.ItemId); }); // lo que supera el tope sale del sorteo: no quedan huecos",
                 "      const total = entradas.reduce(function (s, e) { return s + (e.Peso > 0 ? e.Peso : 0); }, 0);",
                 "      const out = [];",
                 "      for (let i = 0; i < (t.Tiradas | 0) && total > 0; i++) {",
@@ -152809,6 +153379,7 @@
                 "          break;",
                 "        }",
                 "      }",
+                "      const x = fuente ? L.excepcional(todas, fuente) : null; if (x) out.push(x);",
                 "      return out;",
                 "    },",
                 "    valor: function (lista) {",
@@ -153142,7 +153713,7 @@
                 "// El progreso de la expedicion vive en Expedicion.Misiones{Id:{indice:n}} y se consolida SOLO al extraer (consolidar); morir o abandonar lo descarta.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsMisiones && game.lsMisiones.version === 9) return;",
+                "  if (game.lsMisiones && game.lsMisiones.version === 10) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const D = function () { return G().get(\"DatosGame\"); };",
                 "  const T = function (k) { return D().getChild(\"Textos\").getChild(\"Misiones\").getChild(k).getAsString(); };",
@@ -153183,9 +153754,9 @@
                 "      });",
                 "      return null;",
                 "    },",
-                "    Botin: function (scene, e, s, vuelve) {",
+                "    Botin: function (scene, e, s, vuelve, clave, evento) {",
                 "      if (vuelve) return null; let n = 0, r = null;",
-                "      for (let i = 0; i < (e.Veces || 1); i++) game.lsInv.tirar(e.Tabla).forEach(function (x) { const a = n * 2.4, d = n++ ? 12 + n * 3 : 0, q = [s[0] + Math.cos(a) * d, s[1] + Math.sin(a) * d], o = game.lsNivel.dejar(scene, x, game.lsEnemigos.despejado(scene, s[0], s[1], q[0], q[1], 4) ? q : s); r = r || o; });",
+                "      for (let i = 0; i < (e.Veces || 1); i++) game.lsInv.tirar(e.Tabla, evento ? \"Evento_\" + evento : \"\").forEach(function (x) { const a = n * 2.4, d = n++ ? 12 + n * 3 : 0, q = [s[0] + Math.cos(a) * d, s[1] + Math.sin(a) * d], o = game.lsNivel.dejar(scene, x, game.lsEnemigos.despejado(scene, s[0], s[1], q[0], q[1], 4) ? q : s); r = r || o; });",
                 "      return r;",
                 "    },",
                 "    Item: function (scene, e, s, vuelve) { return vuelve ? null : game.lsNivel.dejar(scene, game.lsInv.nueva(e.ItemId, e.Cantidad || 1), s); }, // al volver, el suelo ya lo trae",
@@ -153197,7 +153768,7 @@
                 "    cola: [], // avisos por decir (canal Mision): los sucesos llegan de sitios sin escena",
                 "    decir: function (s) { if (s) M.cola.push(s); },",
                 "    descubre: function (mapas) { const X = game.lsExpediciones, l = X ? X.descubrir(mapas, 2) : []; if (l.length) M.decir(T(\"MapaNuevo\").replace(\"{x}\", l.map(X.nombre).join(\", \"))); return l; },",
-                "    version: 9,",
+                "    version: 10,",
                 "    def: function (id) { const m = D().getChild(\"Misiones\"); return m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
                 "    perfil: function () { return G().get(\"Perfil\").getChild(\"Misiones\"); },",
                 "    enCurso: function () { const E = G().get(\"Expedicion\"); return E.getChild(\"Estado\").getAsString() === \"EnCurso\" ? E.getChild(\"Misiones\") : null; },",
@@ -153259,18 +153830,18 @@
                 "    eventos: function (scene, mapa) {",
                 "      const S = scene.lsMisionE; if (!game.lsMapa || !game.lsEnemigos || !scene.lsMapaEstado || (scene.lsNivelEstado && !scene.lsNivelEstado.listo)) return;",
                 "      const est = game.lsMapa.estado().getChild(\"Eventos\"); S.vivos = {};",
-                "      const poner = function (clave, id, e, junto) { // junto = [x, y] del que manda en su evento",
+                "      const poner = function (clave, id, e, junto, evento) { // evento = Id del evento de mapa; junto = [x, y] del que manda en su evento",
                 "        S.vivos[clave] = 1; if (S.hechos[clave]) return true;",
                 "        const vuelve = est.hasChild(clave), q = vuelve ? est.getChild(clave).toJSObject() : null, pl = scene.getObjects(\"Player\")[0], s = q ? (game.lsBucle ? game.lsBucle.cerca(scene, q.X, q.Y, pl.getCenterXInScene(), pl.getCenterYInScene()) : [q.X, q.Y]) : (!e.Donde && junto) || M.sitio(scene, e);",
                 "        if (!s) return false; // sin sitio ahora: se intenta en el paso siguiente",
                 "        est.getChild(clave).fromJSObject({ X: s[0], Y: s[1] });",
-                "        S.hechos[clave] = { id: id, e: e, clave: clave, s: s, o: ACCIONES[e.Accion](scene, e, s, vuelve, clave) }; return true;",
+                "        S.hechos[clave] = { id: id, e: e, clave: clave, s: s, o: ACCIONES[e.Accion](scene, e, s, vuelve, clave, evento) }; return true;",
                 "      };",
                 "      const T = G().get(\"Expedicion\").getChild(\"Tiempo\").getAsNumber(), Ev = game.lsDatos.leer(\"Eventos\");",
                 "      M.sorteo(mapa, T).forEach(function (q, n) {",
                 "        const d = Ev[q.Evento]; if (!d || T < q.T) return;",
                 "        const clave = \"Evento\" + n + \"_\", nuevo = !est.hasChild(clave + 0);",
-                "        d.Acciones.forEach(function (e, k) { const jefe = S.hechos[clave + 0]; if (!k || jefe) poner(clave + k, \"\", e, jefe && jefe.s); });",
+                "        d.Acciones.forEach(function (e, k) { const jefe = S.hechos[clave + 0]; if (!k || jefe) poner(clave + k, \"\", e, jefe && jefe.s, q.Evento); });",
                 "        if (nuevo && S.hechos[clave + 0]) M.decir(d.Texto);",
                 "      });",
                 "      M.activas().forEach(function (id) {",
@@ -153558,10 +154129,10 @@
                 "//   Se sale directo a un mapa si esta en Salidas, si te dieron su ubicacion (Misiones.<Id>.Desbloquea) o si has llegado y es Fija; uno sin Fija solo se alcanza por portal aunque lo conozcas.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsExpediciones && game.lsExpediciones.version === 7) return;",
+                "  if (game.lsExpediciones && game.lsExpediciones.version === 8) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const X = game.lsExpediciones = {",
-                "    version: 7,",
+                "    version: 8,",
                 "    partirA: \"\",",
                 "    // { IdMapa: { desde: \"\" (sale el Santuario) | IdMapa del portal } } en orden de recorrido (salidas primero)",
                 "    rutas: function () {",
@@ -153605,6 +154176,8 @@
                 "        return fila;",
                 "      });",
                 "    },",
+                "    // Calidad mas alta que venden las tiendas: el tope del mejor nivel al que ya puedes ir (ADR-099)",
+                "    tope: function () { const Mp = game.lsDatos.leer(\"Mapas\"), PG = game.lsProgreso; return Object.keys(Mp).filter(function (k) { return X.estado(k) === \"abierto\" && (!PG || PG.cumple(Mp[k].Requiere)); }).reduce(function (t, k) { const a = Mp[k].Ajustes; return Math.max(t, a && a.RarezaMax !== undefined ? a.RarezaMax : 5); }, 0); },",
                 "    // Ficha del mapa: todo sale de datos (Ficha generada, Jefes, TablasLoot de sus cajas, Requiere). Botin = objetos con mas peso en las tablas de sus cajas.",
                 "    ficha: function (id) {",
                 "      const DGv = G().get(\"DatosGame\"), Mp = DGv.getChild(\"Mapas\").toJSObject(), m = Mp[id], est = m && X.estado(id); if (!m) return null;",
@@ -153612,7 +154185,7 @@
                 "      if (!est) return { titulo: t(\"Oculto\"), lineas: [t(\"SinDescubrir\"), t(\"Pista\").replace(\"{mapa}\", X.nombre(r.desde))].concat(pide), imagen: \"\", sinImagen: t(\"SinImagen\") };",
                 "      const EN = DGv.getChild(\"Enemigos\").toJSObject(), JE = DGv.getChild(\"Jefes\").toJSObject(), CT = DGv.getChild(\"Contenedores\").toJSObject(), TL = DGv.getChild(\"TablasLoot\").toJSObject();",
                 "      const lista = function (o, fn) { return Object.keys(o || {}).map(function (k) { return fn(k, o[k]); }).join(\", \"); };",
-                "      const peso = {}; Object.keys(f.Cajas || {}).forEach(function (c) { const tb = TL[(CT[c] || {}).TablaLoot] || {}; (tb.Entradas || []).forEach(function (e) { if (e.ItemId) peso[e.ItemId] = (peso[e.ItemId] || 0) + (e.Peso || 1) * f.Cajas[c]; }); });",
+                "      const peso = {}; Object.keys(f.Cajas || {}).forEach(function (c) { const tb = TL[(CT[c] || {}).TablaLoot] || {}; (tb.Entradas || []).forEach(function (e) { if (e.ItemId && (!m.Ajustes || (L.def(e.ItemId).Rareza || 0) <= m.Ajustes.RarezaMax)) peso[e.ItemId] = (peso[e.ItemId] || 0) + (e.Peso || 1) * f.Cajas[c]; }); });",
                 "      const botin = Object.keys(peso).sort(function (a, b) { return peso[b] - peso[a]; }).slice(0, 4).map(L.nombre).join(\", \");",
                 "      const zonas = (f.Zonas || []).reduce(function (s, z) { return s + z.Cantidad; }, 0);",
                 "      const l = [est === \"visto\" ? t(\"Desde\").replace(\"{mapa}\", X.nombre(r.desde)) : t(\"DesdeSantuario\")].concat(pide);",
@@ -153956,7 +154529,7 @@
                 "    if (enExp) r.getChild(\"Buscado\").setNumber(1); // abierta: la cuenta el resumen de la expedicion (Sis_Expedicion)",
                 "    if (nuevo) { // botin tirado una sola vez (el de un cuerpo ya se tiro al morir: Sis_Enemigos)",
                 "      lista.fromJSObject([]);",
-                "      L.tirar(game.lsNivel ? game.lsNivel.tabla(runtimeScene, o, b.tipo, b.def.TablaLoot) : b.def.TablaLoot).forEach(function (e) { L.meter(lista, e, b.def); });",
+                "      L.tirar(game.lsNivel ? game.lsNivel.tabla(runtimeScene, o, b.tipo, b.def.TablaLoot) : b.def.TablaLoot, game.lsNivel ? game.lsNivel.fuente(runtimeScene, o) : \"\").forEach(function (e) { L.meter(lista, e, b.def); });",
                 "      dibuja(o);",
                 "      if (enExp) L.preparaBusqueda(lista); // cada objeto con su propio tiempo, sin descubrir",
                 "    }",
@@ -157560,7 +158133,7 @@
                 "      lista.fromJSObject((Array.isArray(arr) ? arr : []).concat([c]));",
                 "      const cu = LM.crearCuerpo(runtimeScene, c), caja = LM.estado().getChild(\"Cajas\").getChild(c.Id), dentro = caja.getChild(\"Contenido\"), tam = L.contenedor(\"Cuerpo\");",
                 "      caja.getChild(\"Tipo\").setString(\"Cuerpo\"); dentro.fromJSObject([]);",
-                "      (c.Lleva || []).concat(L.tirar(game.lsNivel && cu ? game.lsNivel.tabla(runtimeScene, cu, \"Cuerpo\", c.TablaLoot) : c.TablaLoot)).forEach(function (e) { L.meter(dentro, e, tam); });",
+                "      (c.Lleva || []).concat(L.tirar(game.lsNivel && cu ? game.lsNivel.tabla(runtimeScene, cu, \"Cuerpo\", c.TablaLoot) : c.TablaLoot, b === def || !jid ? \"\" : \"Jefe_\" + jid)).forEach(function (e) { L.meter(dentro, e, tam); });",
                 "      if (c.Equipo && Object.keys(c.Equipo).length) caja.getChild(\"Equipo\").fromJSObject(c.Equipo); // lo puesto: sus huecos, a la vista desde el principio (fase 112)",
                 "      L.preparaBusqueda(dentro); // cada objeto con su propio tiempo, sin descubrir",
                 "    }",
@@ -158636,9 +159209,9 @@
                 "// preparar() la aplica a una instancia. La usan los enemigos colocados a mano y el spawn por zona.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsEnemigos && game.lsEnemigos.version === 22) return;",
+                "  if (game.lsEnemigos && game.lsEnemigos.version === 24) return;",
                 "  game.lsEnemigos = {",
-                "    version: 22,",
+                "    version: 24,",
                 "    // Linea de (x0,y0) a (x1,y1) sin muros (tilemap Colisiones) ni puertas cerradas, probando un punto cada `paso` px. La usan la vista de la IA y las explosiones (fase 94).",
                 "    despejado: function (scene, x0, y0, x1, y1, paso) {",
                 "      if (game.lsPuertas && game.lsPuertas.corta(scene, x0, y0, x1, y1)) return false;",
@@ -158682,12 +159255,12 @@
                 "    },",
                 "    aturdido: function (e) { return !!e.lsAturde && e.lsAturde.t > 0; },",
                 "    // Lo que deja al morir ademas de su Tabla: { Equipo {un hueco por clave de Enemigos.<X>.Equipo: el objeto, vacio, o vacio con Destruido = ItemId}, Lleva [municion y objetos] }.",
-                "    // Loot {Arma y Piezas 0-1 (que cada cosa puesta sobreviva, con su desgaste; el arma sale descargada), Municion {Chance, Min, Max} (del calibre de cada arma que lleva), Objetos [{ItemId, Chance, Min, Max}]}",
+                "    // Loot {Arma y Piezas 0-1 (que cada cosa puesta sobreviva, con su desgaste; el arma sale descargada; lo que supera el tope del mapa queda siempre inservible, ADR-099), Municion {Chance, Min, Max} (del calibre de cada arma que lleva), Objetos [{ItemId, Chance, Min, Max}]}",
                 "    botin: function (e, nombre) {",
                 "      const L = game.lsInv, DGm = game.getVariables().get(\"DatosGame\"), def = DGm.getChild(\"Enemigos\").getChild(nombre).toJSObject(), l = def.Loot || {}, eq = e.lsEquipo || {}, out = [], puesto = {};",
-                "      const pon = function (id, r) { const a = r.Min || 1, i = Math.random() < r.Chance ? L.nueva(id, a + Math.floor(Math.random() * (Math.max(a, r.Max || a) - a + 1))) : null; if (i) out.push(i); };",
+                "      const pon = function (id, r) { const a = r.Min || 1, i = L.dentroTope(id) && Math.random() < r.Chance ? L.nueva(id, a + Math.floor(Math.random() * (Math.max(a, r.Max || a) - a + 1))) : null; if (i) out.push(i); };",
                 "      Object.keys(Object.assign({}, def.Equipo, eq)).forEach(function (h) {",
-                "        const i = eq[h], arma = i ? L.armaId(i) : \"\", vive = i && Math.random() < ((arma ? l.Arma : l.Piezas) || 0);",
+                "        const i = eq[h], arma = i ? L.armaId(i) : \"\", vive = i && L.dentroTope(i.ItemId) && Math.random() < ((arma ? l.Arma : l.Piezas) || 0);",
                 "        if (vive && arma) i.Estado.Cargador = 0;",
                 "        puesto[h] = vive ? i : Object.assign(L.vacio(), { Destruido: i ? i.ItemId : \"\" });",
                 "        if (!arma || !l.Municion) return;",
@@ -158722,19 +159295,20 @@
                 "      if (!datos.hasChild(nombre)) { console.warn(\"[Enemigos] sin datos en DatosGame.Enemigos: \" + nombre); return false; }",
                 "      const def = datos.getChild(nombre).toJSObject(), C = def.Config, K = def.Combate, golpe = K.Golpe || {}, dist = K.Distancia, v = e.getVariables(), Co = v.get(\"Colocacion\");",
                 "      e.lsAturde = null; e.lsAguante = def.Stats.Aturde === undefined ? 1 : def.Stats.Aturde; e.lsEmpuje = null; e.lsPeso = def.Stats.Peso === undefined ? 1 : def.Stats.Peso;",
-                "      let vida = def.Stats.Vida, vel = def.Stats.Velocidad;",
+                "      const aj = game.lsInv ? game.lsInv.ajustes() : {}; // Mapas.<Id>.Ajustes {Vida, Dano}: lo mismo, un poco mas duro en ese nivel (P2.4). La vida, sin contar su equipo",
+                "      let vida = Math.round(def.Stats.Vida * (aj.Vida || 1)), vel = def.Stats.Velocidad;",
                 "      // Equipo (fase 103): los mismos objetos que el jugador; dan integridad, proteccion y velocidad. Lo usan los bloques de enemigos equipados y su cuerpo",
                 "      const R = game.lsRobot, viste = def.Equipo && R;",
                 "      // Combate.Arma.Azar [{ItemId, Peso}]: su arma sale al azar (Colocacion.Arma manda). Queda en Colocacion.Arma: si se guarda con el mapa, vuelve con la misma",
-                "      const az = (K.Arma && K.Arma.Azar) || []; if (az.length && !Co.getChild(\"Arma\").getAsString()) { Co.getChild(\"Arma\").setString(this.sortea(az).ItemId); }",
+                "      const cabe = function (id) { return !id || !game.lsInv || game.lsInv.dentroTope(id); }, az = (K.Arma && K.Arma.Azar) || [], azT = az.filter(function (x) { return cabe(x.ItemId); }); if (az.length && !Co.getChild(\"Arma\").getAsString()) Co.getChild(\"Arma\").setString(this.sortea(azT.length ? azT : az).ItemId); // dentro del tope del mapa; si todas lo superan es su arma de firma",
                 "      // Conjuntos (fase 163, ADR-097): uno al azar de DatosGame.Conjuntos.<Id> {<Hueco>: ItemId} encima de Equipo (\"\" = solo Equipo). Queda en Identificacion.Conjunto: si se guarda con el mapa, vuelve con el mismo",
-                "      const cj = v.get(\"Identificacion\").getChild(\"Conjunto\"), cs = def.Conjuntos || []; if (cs.length && !cj.getAsString()) cj.setString(this.sortea(cs).Conjunto || \"-\");",
+                "      const cj = v.get(\"Identificacion\").getChild(\"Conjunto\"), CJ = game.lsDatos.leer(\"Conjuntos\"), cs = (def.Conjuntos || []).filter(function (c) { const q = CJ[c.Conjunto] || {}; return Object.keys(q).every(function (h) { return cabe(q[h]); }); }); if (cs.length && !cj.getAsString()) cj.setString(this.sortea(cs).Conjunto || \"-\");",
                 "      e.lsEquipo = viste ? R.vestir(Object.assign({}, def.Equipo, game.lsDatos.leer(\"Conjuntos\")[cj.getAsString()]), Co.getChild(\"Arma\").getAsString()) : null;",
                 "      if (viste) { const m = R.modulosDe(e.lsEquipo), A = R.armaduraDe(e.lsEquipo); vida += m.bonus; vel *= m.vel * (A && A.def.Velocidad > 0 ? A.def.Velocidad : 1); }",
                 "      const S = v.get(\"Stats\"), Es = v.get(\"Estado\"), Id = v.get(\"Identificacion\"), At = v.get(\"Ataque\"), Da = v.get(\"Dano\");",
                 "      S.getChild(\"VidaActual\").setNumber(vida); S.getChild(\"VidaMaxima\").setNumber(vida);",
                 "      S.getChild(\"VelocidadActual\").setNumber(vel);",
-                "      const ataque = { Dano: K.Dano, Rango: dist.Ataque, Cadencia: K.Cadencia, Preparacion: golpe.Preparacion || 0, Duracion: golpe.Duracion || 0, Fase: 0, HitboxCreada: 0 };",
+                "      const ataque = { Dano: K.Dano * (aj.Dano || 1), Rango: dist.Ataque, Cadencia: K.Cadencia, Preparacion: golpe.Preparacion || 0, Duracion: golpe.Duracion || 0, Fase: 0, HitboxCreada: 0 };",
                 "      Object.keys(ataque).forEach(function (k) { At.getChild(k).setNumber(ataque[k]); }); At.getChild(\"Tipo\").setString(K.Tipo);",
                 "      [\"Ultimo\", \"Mostrar\"].forEach(function (k) { Da.getChild(k).setNumber(0); });",
                 "      [\"Inicializado\", \"Encombate\", \"Muriendo\"].forEach(function (k) { Es.getChild(k).setNumber(0); });",
@@ -159163,9 +159737,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 19) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 20) {",
                 "    const C = game.lsComercio = {",
-                "      version: 19,",
+                "      version: 20,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -159189,6 +159763,7 @@
                 "        const area = function (o) { const t = L.tam(o.ItemId); return t.w * t.h; };",
                 "        (v.Vende || []).slice().sort(function (a, b) { return area(b) - area(a); }).forEach(function (o) { // lo grande primero: asi cabe todo",
                 "          const mejora = PG && PG.esMejora(o.ItemId);",
+                "          if (game.lsExpediciones && ((L.def(o.ItemId) || {}).Rareza || 0) > game.lsExpediciones.tope()) return; // las tiendas tampoco pasan del tope (ADR-099)",
                 "          if (PG && (!PG.cumple(o.Requiere) || (mejora && PG.tiene(o.ItemId)))) return; // desbloqueo de venta / mejora ya instalada",
                 "          const e = L.nueva(o.ItemId, o.Cantidad || 1);",
                 "          if (!e || (cat && C.catDe(e.ItemId) !== cat)) return;",
@@ -160417,7 +160992,7 @@
                 "//   paso(scene)             una vez por fotograma: pone la luz al empezar, mueve las del jugador y dice el nombre de la zona en la que entra",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), DG = game.getVariables().get(\"DatosGame\");",
-                "  if (!game.lsNivel || game.lsNivel.version !== 8) {",
+                "  if (!game.lsNivel || game.lsNivel.version !== 9) {",
                 "    // Fallo del motor (GDevelop 5.7.290): su dibujante de tilemaps no pone el modo de mezcla y hereda el de lo ultimo pintado. Detras de una luz, que suma colores, el suelo salia blanquecino y parpadeaba.",
                 "    const pinta = game.getRenderer && game.getRenderer().getPIXIRenderer && game.getRenderer().getPIXIRenderer(), tm = pinta && pinta.plugins && pinta.plugins.tilemap;",
                 "    if (tm) tm.start = function () { this.renderer.state.set(); };",
@@ -160427,7 +161002,7 @@
                 "    const pon = function (o, radio, color) { if (radio > 0) o.setRadius(radio); if (color) o.setColor(color); };",
                 "    const luz = function (scene, x, y, d, objeto) { const o = scene.createObject(objeto || \"LuzNivel\"); o.setLayer(\"Lighting\"); pon(o, d.Radio, d.Color); o.setPosition(x, y); return o; };",
                 "    game.lsNivel = {",
-                "      version: 8,",
+                "      version: 9,",
                 "      sombras: function (tiles, sin, bucle) {",
                 "        const l = [], F = tiles.length, C = tiles[0].length, tapa = function (c, r) { if (bucle) { c = (c + C) % C; r = (r + F) % F; } const t = tiles[r] ? limpio(tiles[r][c]) : -1; return t >= 0 && sin.indexOf(t) < 0; };",
                 "        const H = function (c, r) { return tapa(c, r) && (!tapa(c, r - 1) || !tapa(c, r + 1)); }, V = function (c, r) { return tapa(c, r) && (!tapa(c - 1, r) || !tapa(c + 1, r)); }; // solo los bordes: dentro de un muro grueso no llega luz",
@@ -160487,6 +161062,8 @@
                 "        if (obj.lsTabla) return obj.lsTabla; const id = this.zona(scene, obj.getCenterXInScene(), obj.getCenterYInScene()), Z = DG.getChild(\"ZonasBotin\");",
                 "        return id && Z.hasChild(id) && Z.getChild(id).getChild(\"Tablas\").hasChild(tipo) ? Z.getChild(id).getChild(\"Tablas\").getChild(tipo).getAsString() : normal;",
                 "      },",
+                "      // De donde sale el botin de una caja, para Ajustes.Excepciones: Sala_<zona de botin> (\"\" si no esta en ninguna o es de un punto de interes)",
+                "      fuente: function (scene, obj) { const id = obj.lsTabla ? \"\" : this.zona(scene, obj.getCenterXInScene(), obj.getCenterYInScene()); return id ? \"Sala_\" + id : \"\"; },",
                 "      sitios: function (scene, z) {",
                 "        const S = scene.lsNivelEstado, A = S && S.tiles, r = { Suelo: [], Libre: [] }; if (!A) return r;",
                 "        const C = A[0].length, F = A.length, bucle = game.getVariables().get(\"Mapa\").getChild(\"Bucle\").getAsNumber() === 1, M = S.tema.Sitios || {}, K = Object.keys(M); K.forEach(function (k) { r[k] = []; });",

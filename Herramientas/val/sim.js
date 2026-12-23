@@ -93,7 +93,7 @@ const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getCh
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(typeof hub.getGame().lsProgreso.version,'number'); assert.equal(typeof hub.getGame().lsModulos.version,'number');
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===38);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===39);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 const DLG0={}; ['Armero','Chatarrero','Encargado','Ingeniero','Mecanico'].forEach(k=>{ const v=G('DatosGame').getChild('Vendedores').getChild(k); DLG0[k]=v.getChild('Dialogo').toJSObject(); v.removeChild('Dialogo'); });
@@ -206,7 +206,9 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   const enZ=f=>{ const e=L().find(f), z=e.Tienda?ZC:ZV; return [z[0]+e.X*C+5,z[1]+e.Y*C+5]; }, textos=()=>hub.getObjects('UI_Inv_Texto').map(t=>t.text);
   const tab=cat=>{ const k=U.pestT.find(k=>k.cat===cat); click(k.x+5,k.y+5); }, tipos=()=>stock().map(e=>Lib.def(e.ItemId).Tipo);
   assert(U.trato && L().length===0,'casilla vacia'); assert.deepEqual(U.cats.map(k=>k.cat),['Equipo','Reparacion'],'categorias del Mecanico en orden'); assert.equal(U.catT,'Equipo','abre en la primera');
-  assert(stock().length>0 && tipos().every(t=>['pieza','complemento','mochila'].includes(t)),'solo equipo'); assert.deepEqual(hub.getGame().lsComercio.categorias('Armero').map(k=>k.cat),['Armas','Municion','Accesorios']); assert.equal(hub.getGame().lsComercio.stock('Mecanico').length,VD.Vende.length,'sin categoria = todo');
+  assert(stock().length>0 && tipos().every(t=>['pieza','complemento','mochila'].includes(t)),'solo equipo'); assert.deepEqual(hub.getGame().lsComercio.categorias('Armero').map(k=>k.cat),['Armas','Municion','Accesorios']); { const X=hub.getGame().lsExpediciones, n=t=>VD.Vende.filter(o=>Lib.def(o.ItemId).Rareza<=t).length; assert.equal(X.tope(),2,'con el Nivel 0 las tiendas llegan al azul (ADR-099)'); assert(n(2)<VD.Vende.length); assert.equal(hub.getGame().lsComercio.stock('Mecanico').length,n(2),'sin categoria = todo lo que cabe en el tope');
+    const PF=G('Perfil'); PF.getChild('Mapas').getChild('Nivel1').setNumber(2); PF.getChild('Progreso').getChild('Mejoras').getChild('Mejora_AccesoNivel1').setNumber(1); assert.equal(X.tope(),3,'con el Nivel 1 abierto, morado'); assert.equal(hub.getGame().lsComercio.stock('Mecanico').length,VD.Vende.length);
+    PF.getChild('Progreso').getChild('Mejoras').removeChild('Mejora_AccesoNivel1'); PF.getChild('Mapas').removeChild('Nivel1'); G('DatosGame').getChild('Mapas').getChild('Nivel0').getChild('Ajustes').getChild('RarezaMax').setNumber(5); hub.getGame().lsDatos.limpiar(); } // el resto de la prueba, con todo a la venta
   tab('Reparacion'); assert.equal(U.catT,'Reparacion'); assert(stock().length>0 && tipos().every(t=>t==='reparacion'),'solo reparacion'); assert(stock().some(e=>e.ItemId==='KitReparacion'));
   der(...at('KitReparacion')); assert.equal(LC().length,1,'kit en la casilla Comprar'); assert.equal(LV().length,0); assert(L()[0].Tienda,'es una compra'); assert(textos().some(t=>/^-40/.test(t)),'se ve lo que pagas al momento: '+textos().join('|')); assert.equal(cr(),100,'sin pagar todavia'); assert.equal(Lib.contar(G('Perfil').getChild('Alijo'),e=>e.ItemId==='Chatarra'),3,'material intacto'); assert(!P().Mochila.some(e=>e.ItemId==='KitReparacion'));
   hacerTrato(); assert.equal(cr(),60,'paga 40'); assert.equal(Lib.contar(G('Perfil').getChild('Alijo'),e=>e.ItemId==='Chatarra'),0,'gasta 3 chatarra');
@@ -419,7 +421,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   for(let i=0;i<30;i++){ pl.setX(pl.x+3); run(VX,map); run(PO,map); } assert.equal(nP().length,1,'un emisor'); assert.equal(Math.abs(nP()[0].ang),180,'sale por detras'); assert.equal(nP()[0].x,pl.x); assert(nP()[0].emite);
   mv.setNumber(0); for(let i=0;i<3;i++){ run(VX,map); run(PO,map); } assert(!nP()[0].emite,'parado no levanta polvo'); pasa(0.7); assert.equal(nP().length,0); pl.setPosition(x0,pl.y); gdjs.evtTools.sound.playSound=ps; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
-{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===22 && EL.nombres().includes('Vastago'));
+{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===24 && EL.nombres().includes('Vastago'));
   { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Enemigos_DanoRecibido
     assert(EL.danar(d,10,'Fuego') && EL.danar(d,5)); assert.deepEqual([P().Pendiente,P().Tipo],[15,'Normal'],'suma y el ultimo tipo manda');
     assert(!EL.danar(d,0) && !EL.danar(null,5),'nada que danar'); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); assert(!EL.danar(d,5),'muriendo no recibe'); d.deleteFromScene(); }
@@ -549,6 +551,11 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     mv.getChild('EstaMoviendose').setNumber(0); mv.getChild('Sigilo').setNumber(0); for(let i=0;i<50;i++) run(RU,map); assert.equal(Niv.getAsNumber(),0,'quieto = silencio');
     assert(map.lsRuidoDib && map.lsRuidoTxt.text==='RUIDO','medidor'); }
   pl.setPosition(500,400); }
+// dificultad por nivel (fase 173, P2.4)
+{ const sc=mkScene('Mapa_Nivel1'), E=G('Expedicion'), a0=[E.getChild('Estado').getAsString(),E.getChild('MapaActual').getAsString()], Mp=G('DatosGame').getChild('Mapas').getChild('Nivel1'), S=G('DatosGame').getChild('Enemigos').getChild('Skorn').toJSObject(), aj=toJS(proj.variables.find(v=>v.name==='DatosGame')).Mapas.Nivel1.Ajustes; run(codeMarked('// Sis_Enemigos: libreria'),sc); sc.game.lsInv=Lib;
+  const limpia=()=>{ sc.game.lsDatos.limpiar(); hub.getGame().lsDatos.limpiar(); }; Mp.getChild('Ajustes').fromJSObject(aj); limpia(); const mide=(est,m)=>{ E.getChild('Estado').setString(est); E.getChild('MapaActual').setString(m); const e=sc.createObject('Skorn'); sc.game.lsEnemigos.preparar(sc,e,'Skorn'); return [e.vars.get('Stats').getChild('VidaActual').getAsNumber(),e.vars.get('Stats').getChild('VidaMaxima').getAsNumber(),e.vars.get('Ataque').getChild('Dano').getAsNumber()]; };
+  assert.deepEqual(mide('EnCurso','Nivel0'),[S.Stats.Vida,S.Stats.Vida,S.Combate.Dano]); const v=Math.round(S.Stats.Vida*aj.Vida); assert(v>S.Stats.Vida); assert.deepEqual(mide('EnCurso','Nivel1'),[v,v,S.Combate.Dano*aj.Dano],'mas duro en el Nivel 1'); assert.deepEqual(mide('Terminada','Nivel1'),[S.Stats.Vida,S.Stats.Vida,S.Combate.Dano],'fuera de una expedicion, nada');
+  E.getChild('Estado').setString(a0[0]); E.getChild('MapaActual').setString(a0[1]); Mp.removeChild('Ajustes'); limpia(); }
 // final de curacion y vida baja (fase 171, P1.6)
 { const sc=mkScene('Mapa_Nivel1'), MA=codeMarked('// Marcas de combate'), pl=sc.getObjects('Player')[0], V=pl.getVariables().get('Vida'), C=G('DatosGame').getChild('Config').getChild('Marcas').toJSObject(), P=sc.getVariables().get('EstadosGame').getChild('Pausa');
   sc.lsExpedicion=sc.lsExpedicion||{}; run(MA,sc); const M=sc.lsMarcasE, vida=f=>{ V.getChild('Maxima').setNumber(100); V.getChild('Actual').setNumber(100*f); }, op=[], tira=()=>{ op.length=0; run(MA,sc); return op.length?Math.max(...op):0; };

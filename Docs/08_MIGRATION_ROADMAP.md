@@ -36,10 +36,10 @@ Además de su «Acepta», una tarea solo se cierra si cumple estos seis puntos. 
 - ◐ **P1.6 Recarga, curación y vida baja** (fase 171, simulado; falta oírlo). Recarga en dos sonidos por familia (el final solo si se completó), aro al terminar de curarse, borde de la pantalla que late con poca integridad. *Dep:* P1.4. *Acepta:* se sabe si la recarga acabó sin mirar la barra. **S M**
 
 ## P2 — Botín y dificultad por nivel
-- ☐ **P2.1 Validador de botín.** En `val/`: probabilidad de cada color y valor, por nivel y por **toda** fuente: cajas, suelto, puntos de interés, cuerpos, armas y conjuntos de robots, salas con llave, eventos, jefes, misiones y tiendas. *Acepta:* reproduce las cifras del informe (§5) y falla si aparece una fuente que no conoce. **V**
-- ☐ **P2.2 Tope de rareza** (ADR-099). Botín normal: Nivel 0 azul, Nivel 1 morado, venga de donde venga. Recompensa excepcional: tirada aparte, un solo objeto, solo si está en la lista `Excepciones` del nivel con su riesgo escrito. *Dep:* P2.1. *Acepta:* en mil expediciones simuladas, nada supera el tope sin estar en la lista y sale como mucho un excepcional por expedición. **V S**
-- ☐ **P2.3 Revisar tablas.** Toda fuente de riesgo, por encima de una caja reforzada de su nivel. *Dep:* P2.2. *Acepta:* lo comprueba el validador. **V S M**
-- ☐ **P2.4 Dificultad por nivel.** `Ajustes.Vida` y `Dano`, y composición por mapa. *Dep:* P2.2. *Acepta:* el Nivel 1 es más duro sin enemigos esponja. **S M**
+- ☑ **P2.1 Validador de botín** (fase 172, `val/botin.js`). En `val/`: probabilidad de cada color y valor, por nivel y por **toda** fuente: cajas, suelto, puntos de interés, cuerpos, armas y conjuntos de robots, salas con llave, eventos, jefes, misiones y tiendas. *Acepta:* reproduce las cifras del informe (§5) y falla si aparece una fuente que no conoce. **V**
+- ◐ **P2.2 Tope de rareza** (fase 172, ADR-099, simulado). Botín normal: Nivel 0 azul, Nivel 1 morado, venga de donde venga. Recompensa excepcional: tirada aparte, un solo objeto, solo si está en la lista `Excepciones` del nivel con su riesgo escrito. *Dep:* P2.1. *Acepta:* en mil expediciones simuladas, nada supera el tope sin estar en la lista y sale como mucho un excepcional por expedición. **V S**
+- ◐ **P2.3 Revisar tablas** (fase 172, simulado). Toda fuente de riesgo, por encima de una caja reforzada de su nivel. *Dep:* P2.2. *Acepta:* lo comprueba el validador. **V S M**
+- ◐ **P2.4 Dificultad por nivel** (fase 173, simulado; falta sentirlo). `Ajustes.Vida` y `Dano`; la composición por mapa ya era distinta y no se toca. *Dep:* P2.2. *Acepta:* el Nivel 1 es más duro sin enemigos esponja. **S M**
 - ☐ **P2.5 Economía.** Precios de módulos y acceso al Nivel 1. *Dep:* P2.3 y cinco expediciones reales. *Acepta:* llegar al Nivel 1 pide varias expediciones buenas. **S M**
 
 ## C — Mapa y cartografía (ADR-104)

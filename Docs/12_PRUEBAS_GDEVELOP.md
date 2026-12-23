@@ -38,6 +38,23 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 173: dificultad por nivel
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | Pelear con un Skorn y un robot guardia en el Nivel 0 y luego en el Nivel 1, con la misma arma. | En el Nivel 1 hacen algo más de daño y aguantan como mucho un disparo más. ¿Demasiado, poco? |
+
+## Fase 172: tope de rareza por nivel
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | Abrir cajas y matar robots en el Nivel 0. | Nada pasa de azul. |
+| 2 | Lo mismo en el Nivel 1. | Nada pasa de morado. |
+| 3 | Abrir varias salas con llave. | Pagan más que una caja reforzada; alguna vez, un solo objeto un color por encima. |
+| 4 | Matar una Unidad pesada y registrar su cuerpo. | Su arma sale inservible y hay materiales de sobra. |
+| 5 | Mirar las tiendas sin el acceso al Nivel 1, y con él. | Lo morado (Silenciador, Placa de titanio, Pantalla de repuesto) aparece solo con el Nivel 1 abierto. |
+| 6 | Jugar tres expediciones. | ¿Compensa la llave? ¿Se echa de menos algo que antes salía? |
+
 ## Fase 171: recarga, curación y vida baja
 
 | # | Qué hacer | Qué debes ver u oír |
