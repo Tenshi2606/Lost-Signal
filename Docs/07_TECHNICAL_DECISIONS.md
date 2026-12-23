@@ -596,7 +596,9 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **No son sorteo:** premios de misión y tiendas. El validador los enseña con su nivel; superar el tope también exige estar en la lista. Lo que el jugador trae, el kit y lo que ya hay en el almacén no se tocan.
 - **Armas de firma:** `UnidadPesada` solo tiene armas doradas y rojas: combate con ella y al caer queda inservible (el cuerpo da materiales dentro del tope).
 - **Límite:** filtrar no basta, porque deja una sala con llave peor que una caja reforzada: también se revisan sus tablas (P2.3).
-- **Estado:** aceptada, sin implementar (P2.2).
+- **Hecho (23-dic, fase 172):** `lsInv.tirar(tabla, fuente)` filtra y `lsInv.excepcional` hace la tirada aparte (objeto de la misma tabla, por encima del tope); la suerte de cada fuente la fija la semilla. Lo que un robot lleve por encima del tope queda inservible al caer. Tablas: Archivo 5 tiradas, Depósito 6, Capataz 5, Alfa 6; el cuerpo de la Unidad pesada paga más que el de cualquier otro robot; la caja de Suministros, sin vigilar, vale una reforzada.
+- **Consecuencias:** con dos niveles, lo rojo no sale de ningún sitio (tampoco `FragmentoAnomalo`, así que Nova y Desgarrador no se pueden fabricar) y lo dorado solo como excepción o en el Taller. Se reserva para niveles futuros. `Mis_Archivista` premia un morado en el Nivel 0: está en la lista.
+- **Estado:** aceptada e implementada, sin probar en el motor. Falta `Vida` y `Dano` (P2.4).
 
 ## ADR-100 — Extraer es sostener un enlace (plan aprobado por el usuario, 22-dic-2026; criterios del 23-dic)
 - **Problema:** hoy basta con quedarse en un círculo; salir un instante pone el progreso a cero y solo la salida ruidosa atrae enemigos.

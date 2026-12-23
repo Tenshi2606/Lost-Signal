@@ -87,6 +87,7 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Que pase algo en un mapa durante una misión (NPC, emboscada, jefe, objeto, mensaje, abrir mapa, cinemática) | una línea en `Misiones.<Id>.Eventos` {Mapa, Objetivo, Accion, Donde, Marca} | `lsMisiones` |
 | Botín suelto (fase 144, `Docs/32` §5) | `ZonasBotin.<Id>.Suelto` o `Mapas.<Id>.Suelto` {Tabla, Min, Max} + su tabla en `TablasLoot` (lo valioso = poco `Peso`) | `lsNivel.esparcir` |
 | Dónde aparece un objeto (mesa, estantería, suelo; fase 149, `Docs/33` §5) | `Config.Sitios.<Tipo>` [sitios] o `Items.<Id>.Sitio` [sitios]; qué tiles son cada mueble: `Temas.<T>.Sitios` {Mesa, Estanteria, …} | `lsNivel.lugar` |
+| Tope de rareza de un nivel (fase 172, ADR-099) | `Mapas.<Id>.Ajustes` {RarezaMax 0-5, Excepciones [{Fuente, Rareza (un color más), Chance, Motivo}]}. Fuente = `Sala_<zona de botín>`, `Jefe_<Id>`, `Evento_<Id>` o `Mision_<Id>` (premio de encargo). Comprobar con `val/botin.js` | `lsInv.tirar`, `lsEnemigos`, `lsExpediciones.tope` |
 | Plano (fase 150, `Docs/33` §6) | `Items.Plano_<X>` {Tipo "plano", …} + `Recetas.<Id>.Requiere: ["Plano_<X>"]` + una entrada en `TablasLoot`; icono con `Herramientas/iconos.py` | `lsProgreso.aprender` |
 | Rayo del botín (fase 148, `Docs/33` §4) | `Config.Rayo` {Distancia, Rareza.<n> {Alto, Ancho, Luz}} | Sis_Contenedores |
 | Icono provisional de un objeto (fase 145) | `python3 Herramientas/iconos.py Lost_Signal_Extraction.json` (figura y color en `DIBUJO`); el definitivo se pinta encima de `assets/iconos/<Id>.png` | inventario, suelo |
