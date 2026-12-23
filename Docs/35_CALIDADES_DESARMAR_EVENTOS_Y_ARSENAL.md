@@ -26,7 +26,7 @@ Cada objeto dice la suya en `Items.<Id>.Rareza`. Se repartieron todas de nuevo e
 
 ## 3. Eventos de mapa (ADR-095)
 - `DatosGame.Eventos.<Id>` {Texto, Desde {Min, Max} segundos, Acciones [...]}. Las acciones son las mismas que las de las misiones (`Docs/32` §4), más `Pelea` y `Botin`. Sin `Donde`, todas van al sitio de la primera.
-- `Mapas.<Id>.Eventos` {Min, Max, Lista [{Evento, Peso}]}: cada mapa tiene su lista. Se sortean una vez por expedición al pisarlo y siguen igual al volver por un portal (`Expedicion.Mapas.<Mapa>.Sorteo`).
+- `Mapas.<Id>.Eventos` {Min, Max, Lista [{Evento, Peso}]}: cada mapa tiene su lista. Si el mapa ya tiene jefe, los eventos que traen otro no entran en el sorteo (fase 186). Se sortean una vez por expedición al pisarlo y siguen igual al volver por un portal (`Expedicion.Mapas.<Mapa>.Sorteo`).
 - `Marca: 1` lo señala con una flecha naranja (las misiones, en amarillo).
 
 | Evento | Qué pasa | Nivel 0 | Nivel 1 |

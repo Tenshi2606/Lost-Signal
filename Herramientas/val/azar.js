@@ -90,6 +90,7 @@ const CASO={ santuario:function(){
   paso(); if(sc.lsFinal) FINAL++;
   const x=E(), v={}; if(x.Estado==='EnCurso'){ const l=[]; (x.Mochila||[]).forEach(e=>l.push(['Mochila',e])); Object.keys(x.Equipo||{}).forEach(k=>x.Equipo[k].ItemId&&l.push(['Eq.'+k,x.Equipo[k]])); const U=sc.lsInvUI; if(U&&U.drag) l.push(['drag',U.drag.e]); const mp=(x.Mapas||{})[x.MapaActual]||{}; Object.keys(mp.Cajas||{}).forEach(c=>((mp.Cajas[c]||{}).Contenido||[]).forEach(e=>l.push(['Caja '+c,e])));
    l.forEach(([k,e])=>{ if(!e.uid) return; assert(!v[e.uid],'t='+t+' uid repetido '+e.ItemId+' en '+k+' y '+v[e.uid]); v[e.uid]=k; assert(e.Cantidad>0,'t='+t+' cantidad '+e.ItemId+' '+k); }); }
+  assert((sc.lsJefes||[]).length<=1,'t='+t+' dos jefes en el mapa');
   if(x.Estado==='Terminada'&&!FIN) FIN=t;
  }
  assert.deepEqual(avisos,{},'avisos del juego'); assert(!FIN||FINAL>0,'la partida acaba sin pantalla de resultados');

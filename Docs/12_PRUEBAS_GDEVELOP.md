@@ -38,6 +38,14 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 186: un solo jefe por mapa
+
+| # | Qué hacer | Qué debe pasar |
+|---|---|---|
+| 1 | Aceptar «Cazar al Capataz» y entrar en el Nivel 0. | Sale el de la misión, con su marca, y ningún otro jefe. |
+| 2 | Entrar varias veces en el Nivel 1 sin esa misión. | A veces hay un jefe y a veces ninguno; nunca dos. |
+| 3 | Matar a un jefe que venga de un evento o de la misión y acabar la expedición. | La pantalla de resultados lo cuenta (antes solo contaba los de la lista del mapa). |
+
 ## Fase 185: el Capataz
 
 Para que salga: `ConfigGame.Debug.Evento` = `Jefe_Capataz` (vaciarlo después). Con su vida de hoy (`Jefes.SkornCapataz.Vida` = 3) cae en pocos tiros; para ver las tres fases, ponla en 12 mientras pruebas.

@@ -63,7 +63,7 @@ Un solo mapa completo, bajo demanda, para todos los niveles. Sin minimapa perman
 - ◐ **P4.2 Búsqueda en grupo** (fase 183, simulado; falta el motor). Reparto de puntos cerca del último visto. *Dep:* P4.1. *Acepta:* dos del mismo grupo no miran el mismo rincón. **S M**
 - ◐ **P4.3 Papeles por unidad** (fase 184, simulado; falta el motor). Perfiles de `lsIA` por tipo. *Dep:* P4.2. *Acepta:* cada tipo se reconoce por lo que hace. **S M**
 - ◐ **P4.4 Motor de patrones** (ADR-101; fase 185, simulado; falta el motor). `lsIA.PERFILES.jefe`: embestida, golpe de área y refuerzos; aviso, debilidad y barra. *Dep:* P1.3, P1.5. *Acepta:* el Capataz se define solo con datos; cada patrón tiene aviso propio y al menos dos respuestas válidas; ninguna exige un arma concreta. **V S M**
-- ☐ **P4.5 Aparición.** Un sorteo por mapa con contexto; las tres vías actuales pasan por él. *Dep:* P4.4. *Acepta:* nunca dos jefes en un mapa y la semilla lo repite. **V S**
+- ◐ **P4.5 Aparición** (fase 186, simulado; falta el motor). Un sorteo por mapa con contexto; las tres vías actuales pasan por él. *Dep:* P4.4. *Acepta:* nunca dos jefes en un mapa y la semilla lo repite. **V S**
 - ☐ **P4.6 Ajustar el Capataz.** Probar tres vidas distintas con tres equipos (inicial, azul y morado) y apuntar duración, munición, daño recibido y causa de muerte. *Dep:* P4.4, P2.3. *Acepta:* la vida la elige el usuario con esas medidas; cada fase obliga a cambiar algo y se reconoce al jefe por silueta y sonido. La duración de 30 a 60 s es solo una hipótesis. **S M**
 
 ## P5 — Ciudad (ADR-102)

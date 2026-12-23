@@ -1021,8 +1021,8 @@ assert(!big.dead,'no cabe: sigue en el suelo');
 // ---------- Jefes: tirada por % al entrar al mapa, fases por vida, botin propio, no reaparece muerto ----------
 { const JEF=codeHas('// Jefes (Sis_Expedicion)'), LOOT=codeHas('// Cuerpos: cada enemigo'); const M=()=>E().Mapas.Nivel0;
   G('DatosGame').getChild('Mapas').getChild('Nivel0').getChild('Jefes').fromJSObject([{Jefe:'SkornCapataz',Chance:0.3,X:1440,Y:576}]);
-  const LD=map.getGame().lsDatos, r0=LD.azar; LD.azar=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); LD.azar=r0;
-  assert.deepEqual(M().Jefes,{0:'SkornCapataz'},'tirada guardada');
+  const LD=map.getGame().lsDatos, r0=LD.azar; LD.limpiar(); G('Expedicion').getChild('Mapas').getChild('Nivel0').removeChild('Jefe'); if(!map.getGame().lsMisiones) run(codeMarked('// Misiones (Sis_Objetos)'),map); LD.azar=()=>0; map.lsJefes=null; map.lsAviso=null; run(JEF,map); LD.azar=r0;
+  assert.equal(M().Jefe,'Jefe_Nivel0_0','el hueco es suyo');
   const jf=map.getObjects('Skorn').find(o=>o.getVariables().get('Identificacion').getChild('Jefe').getAsString()==='SkornCapataz'); assert(jf,'jefe creado');
   const S=jf.getVariables().get('Stats'); assert.equal(S.getChild('VidaMaxima').getAsNumber(),75); assert.equal(jf.s,1.3); assert.equal(jf.color,'255;210;120'); assert(/grande/.test(map.lsAviso.texto));
   assert.equal(jf.getVariables().get('Identificacion').getChild('IdMapa').getAsString(),'Jefe_Nivel0_0');
@@ -1036,6 +1036,16 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   assert.equal(M().Muertos.Jefe_Nivel0_0,1,'muerte del jefe registrada');
   jf.deleteFromScene(); map.lsJefes=null; LD.azar=()=>0; run(JEF,map); LD.azar=r0; assert(!map.getObjects('Skorn').some(o=>o.getVariables().get('Identificacion').getChild('Jefe').getAsString()),'muerto no reaparece');
   cu.deleteFromScene(); G('Expedicion').getChild('Mapas').getChild('Nivel0').getChild('Cuerpos').fromJSObject(M().Cuerpos.slice(0,-1)); map.lsAviso=null; }
+// ---------- Un jefe por mapa (P4.5): mision, lista del mapa y eventos comparten un solo hueco, igual con la misma semilla ----------
+{ const MI=map.getGame().lsMisiones, LM=map.getGame().lsMapa, LD=map.getGame().lsDatos, est0=LM.estado, X=G('Expedicion'), sem=X.getChild('Semilla'), s0=sem.getAsNumber(), PM=G('Perfil').getChild('Misiones'), pm0=PM.toJSObject(), DB=G('ConfigGame').getChild('Debug').getChild('Evento'), db0=DB.getAsString(); let ev=null; LM.estado=()=>ev;
+  LD.limpiar(); const Ev=LD.leer('Eventos'), jefes=l=>l.filter(q=>Ev[q.Evento].Acciones.some(a=>a.Jefe)).length, nuevo=()=>{ X.removeChild('_Prueba'); ev=X.getChild('_Prueba'); };
+  const tira=(mapa,semilla)=>{ sem.setNumber(semilla); nuevo(); const l=MI.sorteo(mapa,0), j=MI.jefe(mapa); return {l,j,n:jefes(l)}; };
+  PM.fromJSObject({Activas:{},Hechas:{}}); DB.setString(''); const quien={lista:0,evento:0,nadie:0};
+  for(let k=1;k<=400;k++){ const a=tira('Nivel1',k), b=tira('Nivel1',k); assert.deepEqual(a,b,'la semilla lo repite'); assert(a.n+(/^Jefe_/.test(a.j)?1:0)<=1,'nunca dos jefes'); assert.equal(a.n===1,/^Mision_Evento/.test(a.j)); if(a.n){ const i=a.l.findIndex(q=>Ev[q.Evento].Acciones.some(x=>x.Jefe)); assert.equal(a.j,'Mision_Evento'+i+'_0_0'); } quien[a.n?'evento':a.j?'lista':'nadie']++; }
+  assert(quien.lista>120&&quien.lista<200&&quien.evento>20&&quien.nadie>100,JSON.stringify(quien));
+  PM.fromJSObject({Activas:{Mis_Capataz:{Progreso:{}}},Hechas:{}}); for(let k=1;k<=60;k++){ const a=tira('Nivel0',k); assert.equal(a.j,'Mision_Mis_Capataz_0_0','el de la mision ocupa el hueco'); assert.equal(a.n,0); } assert(!/^Mision_Mis/.test(tira('Nivel1',3).j),'solo en su mapa');
+  PM.fromJSObject({Activas:{Mis_Capataz:{Progreso:{0:1}}},Hechas:{}}); assert(!/^Mision_Mis/.test(tira('Nivel0',3).j),'ya cazado: hueco libre'); DB.setString('Jefe_Alfa'); { const a=tira('Nivel1',3); assert.deepEqual([a.l.map(q=>q.Evento),a.j],[['Jefe_Alfa'],'Mision_Evento0_0_0'],'el forzado manda'); }
+  LM.estado=est0; X.removeChild('_Prueba'); sem.setNumber(s0); PM.fromJSObject(pm0); DB.setString(db0); LD.limpiar(); }
 // ---------- Portales: ir a el Nivel 1 y volver sin perder la expedicion ni el estado del mapa ----------
 { const pl=map.getObjects('Player')[0]; const moch0=JSON.stringify(E().Mochila); const runId=E().Id;
   const cajaId=Object.keys(E().Mapas.Nivel0.Cajas)[0], cajaAntes=JSON.stringify(E().Mapas.Nivel0.Cajas[cajaId]);
@@ -1882,7 +1892,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   let sc=nueva(); const I=EG.getChild('Inicio').toJSObject(); assert.deepEqual([I.Objetos,I.Valor],[31,30*Lib.def('Municion_9mm').Valor+Lib.def('ChalecoLigero').Valor],'al salir: unidades y valor de lo que llevas'); assert(I.T>0);
   EG.getChild('Inicio').getChild('T').setNumber(I.T-125000); // 2:05 de expedicion
   { const ch=Lib.nueva('Chatarra',5); ch.Estado.Comprado=1; Lib.meter(EG.getChild('Mochila'),ch,'Mochila'); } EG.getChild('Stats').getChild('Kills').setNumber(4);
-  EG.getChild('Mapas').fromJSObject({Nivel1:{Visitado:1,Muertos:{Jefe_Nivel1_0:1,Skorn_3:1},Cajas:{A:{Buscado:1},B:{Buscado:0}}},Nivel0:{Visitado:0}});
+  EG.getChild('Mapas').fromJSObject({Nivel1:{Visitado:1,Jefe:'Mision_Evento0_0_0',Muertos:{Mision_Evento0_0_0:1,Skorn_3:1},Cajas:{A:{Buscado:1},B:{Buscado:0}}},Nivel0:{Visitado:0}});
   EG.getChild('Misiones').fromJSObject({Mis_Limpieza:{0:3},Mis_Chatarra:{0:0}});
   PFv.getChild('Estadisticas').getChild('MejorBotin').setNumber(0);
   const pe=sc.createObject('PuntoExtraccion'), pl=sc.getObjects('Player')[0]; pe.setPosition(pl.x,pl.y); pe.getVariables().get('Tiempo').setNumber(0.001); run(EXP,sc); run(EXP,sc);
