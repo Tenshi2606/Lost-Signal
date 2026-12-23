@@ -386,6 +386,10 @@ for l in p["layouts"]:
             if v["name"] == "Interior" and v.get("value") and v["value"] not in D.get("Interiores", {}): err(f"{l['name']}: ZonaTrigger con Interior '{v['value']}' que no esta en Interiores")
             if v["name"] == "Sala" and v.get("value") and v["value"] not in D.get("VersionesSala", {}): err(f"{l['name']}: ZonaTrigger con Sala '{v['value']}' que no esta en VersionesSala")
             if v["name"] == "Nombre" and v.get("value") and v["value"] not in D["Textos"]["Zonas"]: err(f"{l['name']}: ZonaTrigger con Nombre '{v['value']}' que no esta en Textos.Zonas")
+# Recursos que nadie usa (fase 196)
+_sin = json.dumps({k: v for k, v in p.items() if k != "resources"}, ensure_ascii=False)
+for r in p["resources"]["resources"]:
+    if json.dumps(r["name"], ensure_ascii=False)[1:-1] not in _sin: avisos.append(f"recurso sin uso: {r['name']}")
 # Clima (fase 194)
 for k, x in D.get("Climas", {}).items():
     g = x.get("Gotas")

@@ -260,20 +260,6 @@
         }
       },
       {
-        "file": "assets/sonidos/Sound 7.aac",
-        "kind": "audio",
-        "metadata": "",
-        "name": "Sound 7.aac",
-        "preloadAsMusic": false,
-        "preloadAsSound": false,
-        "preloadInCache": false,
-        "userAdded": false,
-        "origin": {
-          "identifier": "https://asset-resources.gdevelop.io/public-resources/Space Shooter by Pixel boy/Sound/3816335cb845d8f0e43630964d049ace2507f39e08aec0bb89068eeaece2e7da_Sound 7.aac",
-          "name": "gdevelop-asset-store"
-        }
-      },
-      {
         "file": "assets/sonidos/Woosh 3.aac",
         "kind": "audio",
         "metadata": "",
@@ -296,14 +282,6 @@
         "userAdded": false
       },
       {
-        "file": "assets/interfaz/Muerte fondo.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "Muerte fondo.png",
-        "smoothed": false,
-        "userAdded": false
-      },
-      {
         "file": "assets/fuentes/VCR_OSD_MONO_1.001.ttf",
         "kind": "font",
         "metadata": "",
@@ -321,20 +299,6 @@
         "userAdded": false,
         "origin": {
           "identifier": "https://asset-resources.gdevelop.io/public-resources/GDevelop examples/Platformer/Audio/a0504f03501150f453bf2d3b3877abbcb96efd6296e366cc1cbf00c75220eb3b_door.aac",
-          "name": "gdevelop-asset-store"
-        }
-      },
-      {
-        "file": "assets/sonidos/Quick Metal Riff 1.aac",
-        "kind": "audio",
-        "metadata": "",
-        "name": "Quick Metal Riff 1.aac",
-        "preloadAsMusic": false,
-        "preloadAsSound": false,
-        "preloadInCache": false,
-        "userAdded": false,
-        "origin": {
-          "identifier": "https://asset-resources.gdevelop.io/public-resources/Music/Rock/cc94310476cdc147a80a0bbd9e4f3b46130acb555d83eed609e3a6f971d5b32e_Quick Metal Riff 1.aac",
           "name": "gdevelop-asset-store"
         }
       },
@@ -871,14 +835,6 @@
         "name": "95.png",
         "smoothed": false,
         "userAdded": false
-      },
-      {
-        "file": "assets/armas/projectil.png",
-        "kind": "image",
-        "metadata": "{\"extension\":\".png\"}",
-        "name": "projectil.png",
-        "smoothed": false,
-        "userAdded": true
       },
       {
         "file": "assets/intro/LogoEstudio_01.png",
@@ -133728,12 +133684,6 @@
               "persistentUuid": "54429b32-0d65-4ecc-84dd-9455c7745788",
               "type": "number",
               "value": 0
-            },
-            {
-              "name": "UltimaExpedicion",
-              "persistentUuid": "b23cc81d-ea5e-4eb5-a5f3-23f9f1df15fb",
-              "type": "number",
-              "value": -1
             }
           ]
         },
@@ -154646,11 +154596,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [],
-                  "actions": []
                 }
               ]
             }
@@ -162422,7 +162367,7 @@
                 "// Base de datos: DatosGame.Items (objetos), DatosGame.TablasLoot (botin), DatosGame.Contenedores (tipos de contenedor).",
                 "// Cuadriculas: \"Mochila\"/\"Alijo\" (DatosGame.Config.Inventario) o un {w, h} (contenedores).",
                 "// \"Mochila\" = la mochila equipada (hueco Equipo.Mochila, objeto Tipo \"mochila\" con CapAncho/CapAlto) o, sin mochila, Config.Inventario.Mochila.",
-                "// API: def, nombre, tam, grid, nueva, libre, hueco, meter, contar, quitar, esMunicion, esItem, tirar, valor, armaId, vacio,",
+                "// API: def, nombre, tam, grid, nueva, libre, hueco, meter, contar, quitar, esMunicion, tirar, valor, armaId, vacio,",
                 "//      raiz (Perfil en el Santuario / Expedicion en un mapa), contenedor, perfilDefecto, kitBasico, aviso,",
                 "//      huecos/encaja/equipoDe (huecos de equipo = DatosGame.Jugador.Equipo: armas y piezas internas por parte),",
                 "//      vaCon (un arma con sus balas y sus accesorios), statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
@@ -162619,7 +162564,6 @@
                 "    idCaja: function (o) { const v = o.getVariables(); return v.get(\"Id\").getAsString() || v.get(\"Tipo\").getAsString() + \"_\" + Math.round(o.getX()) + \"_\" + Math.round(o.getY()); },",
                 "    // Nombre visible de un arma por su Id de DatosGame.Armas (el de su objeto, traducido)",
                 "    nombreArma: function (id) { const I = game.lsDatos.leer(\"Items\"), k = Object.keys(I).find(function (k) { return I[k].Tipo === \"arma\" && I[k].ArmaId === id; }); return k ? L.nombre(k) : id; },",
-                "    esItem: function (itemId) { return function (e) { return e.ItemId === itemId; }; },",
                 "    // Tabla de loot -> lista de instancias nuevas. ItemId vacio = tirada sin premio.",
                 "    // Tope de rareza del mapa (ADR-099): DatosGame.Mapas.<Id>.Ajustes {RarezaMax, Excepciones [{Fuente, Rareza, Chance, Motivo}]}. Fuera de una expedicion no hay ninguno",
                 "    ajustes: function () { const E = G().get(\"Expedicion\"); return (E.getChild(\"Estado\").getAsString() === \"EnCurso\" && (game.lsDatos.leer(\"Mapas\")[E.getChild(\"MapaActual\").getAsString()] || {}).Ajustes) || {}; },",
@@ -163010,7 +162954,7 @@
                 "      o.getVariables().get(\"Id\").setString(e.Npc); o.setZOrder(5); if (v.Color) o.setColor(v.Color); o.setPosition(s[0] - o.getWidth() / 2, s[1] - o.getHeight() / 2); return o;",
                 "    },",
                 "    Encuentro: function (scene, e, s, vuelve, clave) {",
-                "      const En = game.lsEnemigos, LM = game.lsMapa;",
+                "      const En = game.lsEnemigos;",
                 "      if (e.Jefe) { scene.lsJefeNuevo(\"Mision_\" + clave + \"_0\", e.Jefe, s[0], s[1]); return null; }",
                 "      if (vuelve) return null; // los vivos los recrea lsMapa",
                 "      En.grupo(scene, e.Encuentro, s[0], s[1], \"Mision_\" + clave);",
@@ -163782,16 +163726,6 @@
                 "  // Solo actua el proveedor que gano el prompt (Interaccion.Tipo, lo fija el motor de Sis_UI_HUD)",
                 "  const usar = function (tipo) { return g.get(\"Input\").getChild(\"Interactuar\").getAsNumber() === 1 && g.get(\"Interaccion\").getChild(\"Tipo\").getAsString() === tipo; };",
                 "  const px = player.getCenterXInScene(), py = player.getCenterYInScene();",
-                "  const masCercano = function (nombre, rango, filtro) {",
-                "    let mejor = null, dmin = rango;",
-                "    for (const o of runtimeScene.getObjects(nombre)) {",
-                "      if (filtro && !filtro(o)) continue;",
-                "      const d = Math.hypot(o.getCenterXInScene() - px, o.getCenterYInScene() - py);",
-                "      if (d < dmin) { dmin = d; mejor = o; }",
-                "    }",
-                "    return mejor ? { o: mejor, d: dmin } : null;",
-                "  };",
-                "",
                 "  // ---------- Buscables: Contenedor (variable Tipo) y Cuerpo (restos de enemigo: Id, TablaLoot, Nombre) ----------",
                 "  // F abre el panel al momento. En un mapa (ADR-037) cada objeto sale sin descubrir y se busca dentro del panel (arriba); en el Santuario sale todo descubierto.",
                 "  const enExp = !!runtimeScene.lsExpedicion;",
