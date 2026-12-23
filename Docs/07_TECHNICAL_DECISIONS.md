@@ -592,11 +592,11 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión:** `Mapas.<Id>.Ajustes {RarezaMax, Vida, Dano, Excepciones}`; sin él, el mapa sigue como hoy. Manda el mapa donde está la fuente, no de dónde viene el jugador.
 - **Botín normal:** toda tirada al azar respeta `RarezaMax`. Las entradas son dos: `lsInv.tirar` (cajas, suelto, puntos de interés, cuerpos, salas con llave, eventos, jefes) y el sorteo de arma y conjunto de los robots en `lsEnemigos`. Lo que supera el tope sale del sorteo antes de tirar, así que no quedan cajas vacías.
 - **Recompensa excepcional:** una segunda tirada, aparte, de un solo objeto. Solo existe si la fuente está en `Excepciones [{Fuente, Rareza, Chance, Motivo}]`, con `Rareza` un color por encima del tope como mucho. `Motivo` dice el riesgo: gasta llave, combate por encima del nivel, tiempo límite o ruido. Sustituye al `Riesgo` = 1 de la primera versión, que subía un color a toda la tabla. Máximo una por expedición.
-- **Propuesta inicial (por aprobar):** sala con llave 10 %, jefe 15 %, evento con guardia 5 %. El resto de fuentes, ninguna.
+- **Probabilidades de partida:** sala con llave 10 %, jefe 15 %, evento con guardia 5 %. El resto de fuentes, ninguna. Se añade el premio dorado de `Mis_Capataz`.
 - **No son sorteo:** premios de misión y tiendas. El validador los enseña con su nivel; superar el tope también exige estar en la lista. Lo que el jugador trae, el kit y lo que ya hay en el almacén no se tocan.
-- **Armas de firma:** `UnidadPesada` solo tiene armas doradas y rojas. Por aprobar: combate con ella y al caer queda inservible (el cuerpo da materiales dentro del tope).
+- **Armas de firma:** `UnidadPesada` solo tiene armas doradas y rojas: combate con ella y al caer queda inservible (el cuerpo da materiales dentro del tope).
 - **Límite:** filtrar no basta, porque deja una sala con llave peor que una caja reforzada: también se revisan sus tablas (P2.3).
-- **Estado:** aceptada, sin implementar (P2.2); excepciones y armas de firma, por aprobar.
+- **Estado:** aceptada, sin implementar (P2.2).
 
 ## ADR-100 — Extraer es sostener un enlace (plan aprobado por el usuario, 22-dic-2026; criterios del 23-dic)
 - **Problema:** hoy basta con quedarse en un círculo; salir un instante pone el progreso a cero y solo la salida ruidosa atrae enemigos.
@@ -630,7 +630,7 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Por qué otro archivo:** si el archivo entero no se puede leer, GDevelop lo sustituye por uno vacío en cuanto lo consulta (`storagetools.ts`, leído en su repositorio).
 - **Compatibilidad:** `Perfil.Version` no cambia. **Estado:** implementada. Sin probar en GDevelop.
 
-## ADR-104 — Cartografía: un mapa bajo demanda para todos los niveles (propuesta, 23-dic-2026)
+## ADR-104 — Cartografía: un mapa bajo demanda para todos los niveles (aprobada por el usuario, 23-dic-2026)
 - **Pedido:** mapa completo con M y un botón, que se descubre al explorar; sin minimapa permanente; una base para todos los niveles, incluida la ciudad.
 - **Lo que hay (leído):** el plano de cada nivel es fijo; por expedición cambian salidas, interruptores, puntos de interés, cajas sueltas, guardias y el interior de 26 y 30 salas, sin tocar paredes ni pasos. `backrooms.py` conoce celdas, regiones y pasos, pero no los exporta. Tienen Id propio las puertas, los portales y las salidas (por nombre); no lo tienen habitaciones, pasos ni sectores.
 
@@ -657,4 +657,4 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Compatibilidad:** rama nueva en `Perfil`, sin subir `Version`. `Perfil.Mapas` no cambia: sigue diciendo qué niveles conoces.
 - **Descartado:** pintar el mapa desde los tiles sin Ids (no distingue salas ni sobrevive a un cambio), usar la rejilla de `lsNav` (pensada para rutas) y una textura de niebla por nivel (pesa y no dice qué es cada sala).
 - **Riesgos:** que se note que el nivel se repite; que las celdas de 8 × 8 no encajen con un mapa futuro dibujado a mano; el coste real del dibujo, sin medir.
-- **Estado:** propuesta. Decisiones abiertas en `Docs/08`, «Por aprobar».
+- **Estado:** aceptada, sin implementar (C1 a C6). Al morir se conserva lo descubierto; moverse, rodar, disparar o recibir daño cierra el panel.

@@ -1,6 +1,6 @@
 # 08 — Roadmap de pulido
 
-Único plan vigente (aprobado por el usuario el 22-dic-2026; revisado el 23-dic, con lo nuevo a la espera de su aprobación: ver «Por aprobar»). El porqué de cada tarea, con cifras: informe «Lost Signal: auditoría integral y plan de pulido» (https://claude.ai/artifact/41g4m8w88h6CPehyRstKnq). El plan anterior y el registro de las fases 0-164: `historico/08_ROADMAP_FASES_0_164.md`.
+Único plan vigente (aprobado por el usuario el 22-dic-2026; revisión aprobada el 23-dic). El porqué de cada tarea, con cifras: informe «Lost Signal: auditoría integral y plan de pulido» (https://claude.ai/artifact/41g4m8w88h6CPehyRstKnq). El plan anterior y el registro de las fases 0-164: `historico/08_ROADMAP_FASES_0_164.md`.
 
 - Un PR por tarea. No mezclar refactor, funcionalidad y balance (`CLAUDE.md` §3.6).
 - Pruebas: **V** validadores, **S** caso nuevo en simulación, **M** en GDevelop. Con M, no se da por terminada hasta verla en el motor.
@@ -40,9 +40,9 @@ Además de su «Acepta», una tarea solo se cierra si cumple estos seis puntos. 
 - ☐ **P2.4 Dificultad por nivel.** `Ajustes.Vida` y `Dano`, y composición por mapa. *Dep:* P2.2. *Acepta:* el Nivel 1 es más duro sin enemigos esponja. **S M**
 - ☐ **P2.5 Economía.** Precios de módulos y acceso al Nivel 1. *Dep:* P2.3 y cinco expediciones reales. *Acepta:* llegar al Nivel 1 pide varias expediciones buenas. **S M**
 
-## C — Mapa y cartografía (ADR-104, propuesta)
+## C — Mapa y cartografía (ADR-104)
 Un solo mapa completo, bajo demanda, para todos los niveles. Sin minimapa permanente. C1-C4 van tras P2; C5 y C6, tras P3.
-- ☐ **C1 Definición por nivel.** `Herramientas/cartografia.py` lee la escena (tiles, puertas, zonas, portales) y escribe `DatosGame.Cartografia.<Mapa>`: sectores, habitaciones y conexiones con Id fijo. *Dep:* aprobar ADR-104. *Acepta:* todo tile libre pertenece a una habitación, toda conexión une dos y toda puerta y portal tiene la suya; ejecutarla dos veces da lo mismo; retocar una sala solo cambia el Id de esa sala. **V**
+- ☐ **C1 Definición por nivel.** `Herramientas/cartografia.py` lee la escena (tiles, puertas, zonas, portales) y escribe `DatosGame.Cartografia.<Mapa>`: sectores, habitaciones y conexiones con Id fijo. *Dep:* P2. *Acepta:* todo tile libre pertenece a una habitación, toda conexión une dos y toda puerta y portal tiene la suya; ejecutarla dos veces da lo mismo; retocar una sala solo cambia el Id de esa sala. **V**
 - ☐ **C2 Descubrir y guardar.** `lsCarto` v1, sin pantalla: qué se ha explorado, qué es permanente y qué es de esta expedición. *Dep:* C1. *Acepta:* con diez semillas, lo descubierto es exactamente lo pisado, también al cruzar el borde del mapa sin fin; extraer, morir y abandonar guardan lo que toca; un guardado sin este dato carga; un plano cambiado a propósito no enseña nada falso; con 30 niveles de 400 salas el guardado crece menos de 100 KB. **V S**
 - ☐ **C3 Panel.** Tecla M y botón, sin pausa, con zoom, arrastre y centrar; explorado, desconocido y bloqueado se distinguen. *Dep:* C2. *Acepta:* dos partidas simuladas con la misma semilla, una abriendo el mapa y otra no, acaban igual; nunca se dibuja una caja, un enemigo ni una sala sin descubrir; se lee a 1280 × 720 y en móvil. **V S M**
 - ☐ **C4 Salidas, lugares y marcadores.** Salidas, portales y puntos de interés al verlos; objetivos que ya señala la misión; marcadores propios. *Dep:* C3, P1.1. *Acepta:* con el mapa, el usuario vuelve a una salida ya vista sin dar vueltas; los marcadores se ponen, se quitan y siguen ahí en la expedición siguiente. **V S M**
@@ -79,15 +79,14 @@ Nada de contenido extenso hasta que P5.3 pase entera en el motor.
 - ☐ **P5.5 Aspecto y sonido.** Tema Ciudad y su ambiente. *Dep:* P5.4. *Acepta:* una captura se reconoce como ciudad. **V M**
 - ☐ **P5.6 Cierre.** Rendimiento y tres expediciones completas. *Dep:* P5.5. *Acepta:* sin fallos graves. **V M**
 
-## Por aprobar (usuario)
-1. **Diseño y sitio de la cartografía** (ADR-104 y orden de arriba).
-2. **Al morir se conserva lo cartografiado.** Recomendado: sí; se pierde el botín, no lo aprendido.
-3. **Mapa abierto y movimiento.** Recomendado: como el panel de saqueo; moverse, rodar, disparar o recibir daño lo cierra.
-4. **Mapa sin fin:** el plano mostrará que el nivel se repite. Recomendado: una sola copia, centrada en el jugador, con el borde difuminado.
-5. **Excepciones de rareza** y su probabilidad (tabla de ADR-099). Entre ellas, la recompensa dorada de `Mis_Capataz`.
-6. **Armas de firma:** la Unidad pesada solo lleva armas doradas o rojas, puede llevar un chaleco dorado y patrulla el Nivel 0. Recomendado: combate con ella, pero al caer queda inservible.
-7. **Tiendas:** el catálogo tiene tres objetos morados (silenciador, pantalla de repuesto y placa de titanio) sin relación con el nivel. Recomendado: hasta el tope del nivel más alto desbloqueado.
-8. **Opcional, fuera del plan:** aviso breve con el nombre del sector al entrar en él, como única ayuda en el HUD.
+## Decisiones aprobadas (usuario, 23-dic-2026)
+1. Diseño de la cartografía (ADR-104) y su sitio en el orden.
+2. Al morir se conserva lo cartografiado: se pierde el botín, no lo aprendido.
+3. El mapa abierto se cierra al moverse, rodar, disparar o recibir daño, como el panel de saqueo.
+4. En un mapa sin fin se dibuja una sola copia del plano, centrada en el jugador, con el borde difuminado.
+5. Excepciones de rareza de ADR-099, incluida la recompensa dorada de `Mis_Capataz`.
+6. La Unidad pesada combate con su arma dorada o roja, pero al caer queda inservible.
+7. Las tiendas venden hasta el tope del nivel más alto desbloqueado.
 
 ## Fuera del plan
-Minimapa permanente, más armas o jefes, otro generador de mapas, partir `Sis_Inventario` porque sí o cambiar la navegación.
+Minimapa permanente, aviso de sector en el HUD, más armas o jefes, otro generador de mapas, partir `Sis_Inventario` porque sí o cambiar la navegación.
