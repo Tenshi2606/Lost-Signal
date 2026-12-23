@@ -4,7 +4,7 @@ Se parte en celdas de 8 x 8 tiles (la columna y la fila 0 de cada una son su bor
   Columnas, Filas (celdas) · Sectores [{Id, X, Y, Ancho, Alto}] (los de Reparto.Sectores) · Siguiente {H, C}
   Habitaciones [{Id "H<n>", Tipo Interior | Abierta | Sala, Nombre (zona de botin o ""), Sector, Forma, Celdas ["x,y"], Portales [Id], Tabiques ["x,y,D|B,desde,hasta": hueco parcial dentro de la propia habitacion]}]
   Conexiones [{Id "C<n>", A, B (habitaciones), Celda "x,y", Lado D|B (borde derecho o de abajo), Desde, Hasta (tiles 1-7 del hueco), Tipo Paso | Puerta, Puerta (Id), Llave}]
-Firma sale de los bordes de las celdas: si los del juego no coinciden, el plano guardado no vale.
+Firma sale de los bordes de las celdas, tal como estan en el editor (sortear salas y los puntos de interes pueden tapar alguno): si los del juego no coinciden, el plano guardado no vale.
 Los Ids no se reutilizan: una habitacion conserva el suyo mientras no cambien sus celdas ni sus muros de dentro; una conexion, mientras siga en su sitio y con su puerta.
 Uso (con GDevelop cerrado): la llaman indice_mapas.py y nuevo_mapa.py; sola, python3 Herramientas/cartografia.py Lost_Signal_Extraction.json. Repetirla sin cambios deja el archivo igual; val/mapa.py avisa si esta vieja."""
 import sys, os, json, hashlib
