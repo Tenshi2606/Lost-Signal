@@ -27,9 +27,10 @@ Cada maniobra es una función de `lsIA` que solo actúa si el enemigo tiene su d
 
 | Dato | Qué hace | Quién lo tiene |
 |---|---|---|
-| `Zigzag {Paso, Ancho, Velocidad}` | corre hacia ti a bandazos; de cerca va recto | Skorn, Acechador, Guardia, Asalto, Escopeta |
+| `Zigzag {Paso, Ancho, Velocidad}` | corre hacia ti a bandazos; de cerca va recto | Skorn, Acechador, Asalto, Escopeta |
 | `Esquiva {Chance, Distancia, Paso, Velocidad, Impulso, Cada}` | salta a un lado si una bala tuya le viene encima y te está viendo | Guardia, Asalto, Escopeta |
-| `Flanquea = 1` | el grupo se reparte: el más cercano de frente, los demás por los lados (`Config.IA.Flanco` grados) | los cinco de arriba |
+| `Flanquea = 1` | el grupo se reparte: el más cercano de frente, los demás por los lados (`Config.IA.Flanco` grados) | Skorn, Acechador, Asalto (el Guardia y el Escopeta ya no, fase 184) |
+| `Acecha {Distancia, Angulo, Paciencia}` | mientras le apuntas da vueltas a esa distancia; ataca si dejas de mirarlo, si le das o al acabarse la paciencia (fase 184) | Acechador |
 | `Perfil = "vigia"` + `Huida {Distancia, Aliados, Velocidad}` | te ve, da la alarma y huye hacia los suyos | Explorador |
 
 Los robots con arma, además (`tirador`):

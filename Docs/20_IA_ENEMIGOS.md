@@ -29,6 +29,20 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 | Jefe o enemigo especial | entrada en `lsIA.PERFILES` con **solo** los estados que cambian, y `Perfil` en `Jefes.<Id>` o `Enemigos.<X>`. Hoy solo existe `comun` |
 | Coste | `Config.IA`: `Tick`, `TickLejos`, `DistActiva` (px), `Umbral` (px que se mueve el objetivo antes de pedir otra ruta), `MaxRutasFrame` |
 
+**Papel de cada tipo (fase 184).** Un enemigo nuevo tiene que caber en una fila distinta; todo son datos de `Enemigos.<X>`.
+
+| Tipo | Se le reconoce porque | Cómo se responde |
+|---|---|---|
+| Skorn | va en grupo y te rodea (`Flanquea`) | un pasillo, o matar primero al de frente |
+| Acechador | no entra mientras le apuntas y ataca donde no miras (`Acecha`); llama a otros | mirarlo y matarlo antes de que se lance |
+| Bruto | va recto, rompe puertas y golpea fuerte con mucho aviso | rodar en el golpe; la puerta no te salva |
+| Vástago | casi no ve, oye bien, es lento y pega más que nadie | sigilo, o distancia |
+| Guardia | aguanta su sitio, tiro a tiro, y se cubre pronto | rodearlo o acercarse mientras recarga |
+| Asalto | ráfagas, te busca el lado, granadas si te escondes; llama a otros | no quedarse quieto |
+| Escopeta | viene de frente en zigzag y casi no se cubre | mantenerlo lejos |
+| Unidad pesada | lenta, explosivos, no se cubre hasta estar grave | cobertura y paciencia |
+| Explorador | no ataca: avisa y huye | derribarlo antes del aviso |
+
 **Navegación (causas de §2.2, corregidas):**
 - `Contenedor` es obstáculo y la separación es solo contra `Colisiones`: la ruta ya no cruza cajas y nada pelea con ella.
 - `smoothingMaxCellGap` 1 → **0**. El Pathfinding solo pisa celdas donde cabe el fotograma entero; en diagonal invade como mucho 8 px y la máscara deja 9-10 px a los lados, así que no llega a tocar el muro (cálculo, no medido en el motor). A cambio la ruta va en 8 direcciones; si se ve rígida, probar 0,5.
