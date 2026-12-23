@@ -352,7 +352,7 @@ Bucle (idea de ZERO Sievert): salir del Santuario → expedición → extraer co
 
 ## Fase 66 (bloque E): resumen de expedición
 
-- Al salir: `Expedicion.Inicio {T, Objetos, Valor}` (unidades y valor de mochila + equipo; reloj real).
+- Al salir: `Expedicion.Inicio {Objetos, Valor}` (unidades y valor de mochila + equipo; la duración es `Expedicion.Tiempo`, sin pausas, desde la fase 190).
 - Al terminar (`terminar()` de Sis_Expedicion): `Resultado` suma `Unidades` (lo que vuelve o se pierde), `Inicio/InicioValor`, `Duracion`, `Mapas` (visitados), `Kills` (`Stats.Kills`), `Jefes` (`Muertos` con Id `Jefe_*`), `Cajas` (`Buscado`), `Misiones` (con progreso en la run, foto antes de consolidar) y `Listas` (completas tras extraer). `Botin` (fase 61) = lo nuevo.
 - Panel de lista `resumen` (`lsExpediciones.filasResumen`): Sis_Comercio lo pide al volver si `Config.Expediciones.Resumen = 1` y `Resultado.Visto` != 1. Continuar = `@cerrar`.
 - No se muestran: recompensas (no se cobran al extraer), cuerpos saqueados (no se registra por separado), créditos (no cambian en la run).

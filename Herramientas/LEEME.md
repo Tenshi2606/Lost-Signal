@@ -11,6 +11,7 @@ Trabajan sobre el JSON con GDevelop CERRADO (o recarga el proyecto despues). Esc
 | Medir el botín de cada nivel por todas sus fuentes | `node val/botin.js salida.json [expediciones] [mapa]` |
 | Comprobar que lo explorado es lo pisado y se guarda | `node val/carto.js salida.json [semillas] [mapa]` |
 | Comprobar el reparto con muchas semillas | `node val/reparto.js salida.json [semillas] [mapa] [primera]` |
+| Comprobar que las herramientas de crear funcionan y no pisan nada | `python3 -I val/herramientas.py ../Lost_Signal_Extraction.json` (necesita Pillow; trabaja en una carpeta temporal) |
 | Tema nuevo (tiles y luz) | `python nuevo_tema.py ../Lost_Signal_Extraction.json ../salida.json Nombre '{"Suelo":[120,60,50],"Muro":[160,80,70],"Zona1":[60,60,90],"Zona2":[90,90,60]}'` (necesita Pillow; las imagenes van a `assets/mundo/` junto a la salida) |
 | Tipo de puerta nuevo (`Docs/27`) | `python nueva_puerta.py ../Lost_Signal_Extraction.json ../salida.json Cristal '{"Nombre":"Puerta de cristal","Vida":20}' '[120,190,200]'` (necesita Pillow; las imágenes van a `assets/mundo/puertas/` junto a la salida) |
 | Robot enemigo nuevo | `python nuevo_enemigo.py ../Lost_Signal_Extraction.json salida.json Nombre RobotGuardia '{"Equipo":{"Arma1":"Arma_Rifle"},"IA":{"Tactica":{"Agresividad":0.8}}}'` |
