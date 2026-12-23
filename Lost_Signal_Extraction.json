@@ -4275,6 +4275,36 @@
         "name": "assets/iconos/Plano_PiernasCarrera.png",
         "smoothed": false,
         "userAdded": false
+      },
+      {
+        "file": "assets/sonidos/enlace_tono.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "enlace_tono.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/enlace_corte.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "enlace_corte.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/refuerzo.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "refuerzo.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
       }
     ]
   },
@@ -39700,6 +39730,164 @@
                   "value": 0
                 }
               ]
+            },
+            {
+              "name": "Extraccion",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Barras",
+                  "type": "number",
+                  "value": 60,
+                  "persistentUuid": "b6577a69-224c-45c2-b6db-ba8c6d73a9c5"
+                },
+                {
+                  "name": "Bloquea",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "91f4cd2b-5866-4a8f-b612-ab9ba88155e7"
+                },
+                {
+                  "name": "Oculta",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Interfaz",
+                      "persistentUuid": "6de39a3a-197c-40c1-9a5f-5ab2eae79206"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Controles",
+                      "persistentUuid": "595a4c70-701e-499d-9f63-a79161c87e66"
+                    }
+                  ],
+                  "persistentUuid": "ad4cf55c-e674-44f0-b73d-d116a95400a7"
+                },
+                {
+                  "name": "Pasos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Sonido",
+                          "persistentUuid": "e1a97b60-cc53-48d5-b3c9-37f877e4d2e0"
+                        },
+                        {
+                          "name": "Nombre",
+                          "type": "string",
+                          "value": "Extraido",
+                          "persistentUuid": "8009836a-4e68-428d-b437-7b426cc3b715"
+                        }
+                      ],
+                      "persistentUuid": "dcee7c6c-c3aa-4632-bf06-3d294ccddd16"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "VFX",
+                          "persistentUuid": "c8eace8f-4375-448d-863c-49444248666f"
+                        },
+                        {
+                          "name": "Id",
+                          "type": "string",
+                          "value": "Extraccion",
+                          "persistentUuid": "3a03f6ca-de4e-4e50-b2d9-f0c03eb238d0"
+                        }
+                      ],
+                      "persistentUuid": "8a6c614b-8cb3-4cae-a270-ee9a6e039316"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Camara",
+                          "persistentUuid": "c8bc10ee-b1dd-4083-a6ba-6da62274c0ce"
+                        },
+                        {
+                          "name": "ZoomX",
+                          "type": "number",
+                          "value": 1.35,
+                          "persistentUuid": "624ec960-4632-4c39-9dc6-fb06eef1efd2"
+                        },
+                        {
+                          "name": "Duracion",
+                          "type": "number",
+                          "value": 1.5,
+                          "persistentUuid": "373b5b0d-c2e3-481b-8d3f-4c830121e691"
+                        },
+                        {
+                          "name": "Junto",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "eb73f8d0-9c4b-479f-8b87-2a2bfe2498ba"
+                        }
+                      ],
+                      "persistentUuid": "e7c447f2-dd78-4700-99c3-b90c7a6e8c28"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "Texto",
+                          "persistentUuid": "053fb382-8acd-4f9a-8165-1b1ccb13d6c0"
+                        },
+                        {
+                          "name": "Clave",
+                          "type": "string",
+                          "value": "Asegurado",
+                          "persistentUuid": "523a0405-18e6-4e21-88a5-1bc328b7042f"
+                        },
+                        {
+                          "name": "Pos",
+                          "type": "string",
+                          "value": "abajo",
+                          "persistentUuid": "e75b60fd-206d-4c94-928a-24385c7564fe"
+                        },
+                        {
+                          "name": "Duracion",
+                          "type": "number",
+                          "value": 1.5,
+                          "persistentUuid": "5b0356b0-2387-46d5-a565-273400349744"
+                        }
+                      ],
+                      "persistentUuid": "9000d3c6-1f4e-45c6-a5d6-5fbbac76eb94"
+                    }
+                  ],
+                  "persistentUuid": "7b712eb8-6b77-4e16-a82f-c8582ef0596a"
+                },
+                {
+                  "name": "Saltable",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "3196b464-a656-4521-b9d3-8eaac849a500"
+                },
+                {
+                  "name": "UnaVez",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9212d118-4999-4fc7-add7-f757a9f47637"
+                }
+              ],
+              "persistentUuid": "5a513ae9-c36a-440e-816b-84a752bfc25b"
             }
           ]
         },
@@ -47048,24 +47236,6 @@
                   "persistentUuid": "9180b99b-a139-4ad5-92c1-ceba42348436"
                 },
                 {
-                  "name": "ColorAbierta",
-                  "type": "string",
-                  "value": "120;255;160",
-                  "persistentUuid": "16f8c5df-708f-48d8-92d8-1777d07c9239"
-                },
-                {
-                  "name": "ColorEspera",
-                  "type": "string",
-                  "value": "255;205;90",
-                  "persistentUuid": "0be85a1f-578d-48f4-aa57-374773c3cb10"
-                },
-                {
-                  "name": "ColorCerrada",
-                  "type": "string",
-                  "value": "190;195;205",
-                  "persistentUuid": "9521d784-8322-4e38-8800-a93e1624f309"
-                },
-                {
                   "name": "Vista",
                   "type": "number",
                   "value": 420,
@@ -47076,6 +47246,108 @@
                   "type": "number",
                   "value": 32,
                   "persistentUuid": "bef2596b-bd8b-4491-ba47-39d6f6dd8330"
+                },
+                {
+                  "name": "ColorAbierta",
+                  "type": "string",
+                  "value": "120;255;160",
+                  "persistentUuid": "1a8a12d0-e475-41b5-9a67-720efb895df8"
+                },
+                {
+                  "name": "ColorEspera",
+                  "type": "string",
+                  "value": "255;205;90",
+                  "persistentUuid": "8997818a-16c6-4867-97f7-4da48e163b92"
+                },
+                {
+                  "name": "ColorCerrada",
+                  "type": "string",
+                  "value": "235;85;75",
+                  "persistentUuid": "464b5f95-b9e4-4696-9807-f42aebc08988"
+                },
+                {
+                  "name": "Luz",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Abierta",
+                      "type": "number",
+                      "value": 110,
+                      "persistentUuid": "457e4a5c-7276-4e1c-87a3-4263d946f58a"
+                    },
+                    {
+                      "name": "Cerrada",
+                      "type": "number",
+                      "value": 70,
+                      "persistentUuid": "ebdd5f99-c041-4d13-98bb-43d352df8e6e"
+                    }
+                  ],
+                  "persistentUuid": "3687f25b-1041-4303-8742-a21ef291ee37"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Gracia",
+                      "type": "number",
+                      "value": 0.8,
+                      "persistentUuid": "23fb039b-38ea-4199-a912-68c750cc358a"
+                    },
+                    {
+                      "name": "Baja",
+                      "type": "number",
+                      "value": 0.5,
+                      "persistentUuid": "37290a6f-24fc-43ea-82b6-0759723bb4c0"
+                    },
+                    {
+                      "name": "Golpe",
+                      "type": "number",
+                      "value": 0.6,
+                      "persistentUuid": "959696ac-60a5-4db4-bf76-472ea3cbe2ca"
+                    },
+                    {
+                      "name": "Avisa",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "40cc664f-0ea4-4e27-9f22-b8782940d954"
+                    },
+                    {
+                      "name": "Tono",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "35a9a70f-24ec-4686-8ac1-859c6c4e3514"
+                        },
+                        {
+                          "name": "Rapido",
+                          "type": "number",
+                          "value": 0.22,
+                          "persistentUuid": "6bea1122-d14c-464a-9103-42eb89aba741"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 0.8,
+                          "persistentUuid": "fd9aef95-fe19-4191-b6c2-e98bc219d478"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1.6,
+                          "persistentUuid": "5b005d9f-6c9b-48a7-8762-51dd698b1c11"
+                        }
+                      ],
+                      "persistentUuid": "e8bbc53e-386f-4e46-9b3b-78eee2eced15"
+                    }
+                  ],
+                  "persistentUuid": "a28f2411-c5f4-4399-9cf6-30b27755a1a2"
                 }
               ],
               "persistentUuid": "269571fa-6943-4685-9350-f7b83d5bf153"
@@ -59868,6 +60140,12 @@
                               "persistentUuid": "a5188597-7757-4034-944d-e692eab216a7",
                               "type": "string",
                               "value": "{tecla}: skip"
+                            },
+                            {
+                              "name": "Asegurado",
+                              "type": "string",
+                              "value": "Loot secured",
+                              "persistentUuid": "eb1e055b-26cd-43a2-b1a8-4acaff707f7b"
                             }
                           ]
                         },
@@ -62646,40 +62924,40 @@
                               "folded": true,
                               "children": [
                                 {
-                                  "name": "Libre",
-                                  "type": "string",
-                                  "value": "free",
-                                  "persistentUuid": "d4956231-6b46-4aa0-abe2-54beca2fda3e"
-                                },
-                                {
-                                  "name": "Corriente",
-                                  "type": "string",
-                                  "value": "needs its generator on",
-                                  "persistentUuid": "ac9472bc-6300-4c17-a430-32bfcf96a379"
-                                },
-                                {
-                                  "name": "Pago",
-                                  "type": "string",
-                                  "value": "paid with materials",
-                                  "persistentUuid": "3a3c73a1-363c-466a-b2cc-6974fbb75c8f"
-                                },
-                                {
-                                  "name": "Contrabando",
-                                  "type": "string",
-                                  "value": "paid with credits",
-                                  "persistentUuid": "3eca8099-0d0c-4e7e-842e-14238a214d5f"
-                                },
-                                {
-                                  "name": "Tardia",
-                                  "type": "string",
-                                  "value": "opens after 5 minutes",
-                                  "persistentUuid": "64a6b638-74cc-4f89-bebf-3eab39f305a4"
-                                },
-                                {
                                   "name": "Ruidosa",
                                   "type": "string",
                                   "value": "must be called and is very loud",
                                   "persistentUuid": "30e2bc2d-468c-4727-b400-db1fb370396a"
+                                },
+                                {
+                                  "name": "Libre",
+                                  "type": "string",
+                                  "value": "free, but it can be heard",
+                                  "persistentUuid": "14fe1b25-55cf-40fd-afea-01782d9d5a44"
+                                },
+                                {
+                                  "name": "Corriente",
+                                  "type": "string",
+                                  "value": "needs its generator on; discreet",
+                                  "persistentUuid": "c53bb6f9-68e1-4c0c-af99-b17ee05a076e"
+                                },
+                                {
+                                  "name": "Pago",
+                                  "type": "string",
+                                  "value": "paid with materials; silent",
+                                  "persistentUuid": "710ec0e5-27b5-4635-a298-d82ceb9a4b9b"
+                                },
+                                {
+                                  "name": "Contrabando",
+                                  "type": "string",
+                                  "value": "paid with credits; silent",
+                                  "persistentUuid": "94f9fb57-cad4-4ec8-ad21-7d0fea128882"
+                                },
+                                {
+                                  "name": "Tardia",
+                                  "type": "string",
+                                  "value": "opens after 5 minutes; discreet",
+                                  "persistentUuid": "63047f68-eedc-4bf1-8931-40dd631c4716"
                                 }
                               ],
                               "persistentUuid": "08dda289-05ef-44dd-abde-28b41e300ab2"
@@ -62763,6 +63041,36 @@
                                 }
                               ],
                               "persistentUuid": "fb0e6048-df2f-449b-8250-1362d47a27ed"
+                            },
+                            {
+                              "name": "Enlace",
+                              "type": "string",
+                              "value": "Linking: {p}%",
+                              "persistentUuid": "13da751b-88b3-40cd-9969-9b8404abf90b"
+                            },
+                            {
+                              "name": "Corte",
+                              "type": "string",
+                              "value": "Link interrupted by the hit",
+                              "persistentUuid": "230679f3-62b6-418a-84ae-2b944fb1d757"
+                            },
+                            {
+                              "name": "Vuelve",
+                              "type": "string",
+                              "value": "Come back: {p}%",
+                              "persistentUuid": "172803ad-1d3a-4104-8272-bf5531498c1c"
+                            },
+                            {
+                              "name": "Perdido",
+                              "type": "string",
+                              "value": "Link lost: you left {salida}",
+                              "persistentUuid": "106a8dd0-9ffb-40b2-a27f-15f92952945a"
+                            },
+                            {
+                              "name": "Refuerzo",
+                              "type": "string",
+                              "value": "Reinforcements from the {rumbo}",
+                              "persistentUuid": "7a7aa352-fe0a-4fd7-a4ee-414341cb83ce"
                             }
                           ],
                           "persistentUuid": "70a81732-f833-494c-b982-de35338d1c72"
@@ -95610,6 +95918,156 @@
                 }
               ],
               "persistentUuid": "c69d1c49-7799-48e7-8798-1acd68f6817a"
+            },
+            {
+              "name": "EnlaceTono",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9aacefc8-36c6-4d32-a74d-9582980dda80"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "67613b21-5baf-4acc-972d-1d80725cd840"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "enlace_tono.wav",
+                  "persistentUuid": "35300396-b46e-4106-a06d-3066caf5d5b2"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "8550adb6-4a3b-450d-bd26-340b6d7688d5"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "fb71bdcd-867b-4ee8-889a-dff74ef40862"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9410c861-0935-4e66-9047-9e7694da3a36"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "9bba23f6-2f44-450a-8cfd-c360802e4f34"
+                }
+              ],
+              "persistentUuid": "3eafc47a-c77e-4a67-85b5-d3ee7a7f5104"
+            },
+            {
+              "name": "EnlaceCorte",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "a728554c-155a-481a-bdbd-9b6c190bfb81"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "23d942b1-a6f6-4f0f-a88d-22a6087ee028"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "enlace_corte.wav",
+                  "persistentUuid": "79255f7b-4f11-48eb-8bd8-facffab54d7f"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "19ca21c8-0927-47d9-a39f-83fca869189d"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "a8405ef6-7be4-4ffa-92fb-4d4d2a4706cc"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "db567634-8b61-4ee5-b9fe-e8af6b7c7c43"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.55,
+                  "persistentUuid": "f2a95427-2079-40e7-b03a-002e63720eec"
+                }
+              ],
+              "persistentUuid": "818b4c0a-b063-42ec-83b1-e1ad45273406"
+            },
+            {
+              "name": "Refuerzo",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "2b7931a1-459d-4e7d-91ce-b9e712ae2b87"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "92cdfaf6-0e11-48e6-bdf6-58f91f6dc197"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "refuerzo.wav",
+                  "persistentUuid": "f35ea66f-4462-4396-80c7-3f9890325d10"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "75d20ac4-16ae-46ad-bfe5-87c792e25182"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "79a9ae75-584e-4246-aea7-a2d647a2c71b"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "110014bf-80b1-4949-9504-1360bcc1aea4"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "7194b6aa-5be2-4717-ac30-97473eb72c11"
+                }
+              ],
+              "persistentUuid": "df023ef3-874d-4ec7-96f7-a8f7e188eefa"
             }
           ]
         },
@@ -111597,6 +112055,12 @@
                   "persistentUuid": "3548ca91-2e5d-4b3b-b25c-17f9068a4018",
                   "type": "string",
                   "value": "{tecla}: saltar"
+                },
+                {
+                  "name": "Asegurado",
+                  "type": "string",
+                  "value": "Botín asegurado",
+                  "persistentUuid": "cd029388-c8ea-4a73-8e85-523a4eeaf720"
                 }
               ]
             },
@@ -114393,40 +114857,40 @@
                   "folded": true,
                   "children": [
                     {
-                      "name": "Libre",
-                      "type": "string",
-                      "value": "libre",
-                      "persistentUuid": "8715c3dc-8538-49c0-8515-0081827c55b9"
-                    },
-                    {
-                      "name": "Corriente",
-                      "type": "string",
-                      "value": "necesita encender su generador",
-                      "persistentUuid": "7d472408-284a-4707-a418-822a59906f90"
-                    },
-                    {
-                      "name": "Pago",
-                      "type": "string",
-                      "value": "se paga con material",
-                      "persistentUuid": "1cac08cb-b9ba-4e5e-b8d9-abd38526c601"
-                    },
-                    {
-                      "name": "Contrabando",
-                      "type": "string",
-                      "value": "se paga con créditos",
-                      "persistentUuid": "c6fcf74b-415a-427f-a097-e80ac407cb76"
-                    },
-                    {
-                      "name": "Tardia",
-                      "type": "string",
-                      "value": "abre a los 5 minutos",
-                      "persistentUuid": "9662cda5-98bc-4026-9590-bb09f82dfd9e"
-                    },
-                    {
                       "name": "Ruidosa",
                       "type": "string",
                       "value": "hay que llamarla y hace mucho ruido",
                       "persistentUuid": "fa1b5228-f736-43e3-98f0-fb24bc66490e"
+                    },
+                    {
+                      "name": "Libre",
+                      "type": "string",
+                      "value": "libre, pero se oye",
+                      "persistentUuid": "d5865741-1615-4031-8688-144137440ef0"
+                    },
+                    {
+                      "name": "Corriente",
+                      "type": "string",
+                      "value": "necesita encender su generador; discreta",
+                      "persistentUuid": "91596e07-331e-4454-bf8f-8b0ddc0d2d3a"
+                    },
+                    {
+                      "name": "Pago",
+                      "type": "string",
+                      "value": "se paga con material; silenciosa",
+                      "persistentUuid": "bf42a74f-fb37-48a4-8127-1b4419810b06"
+                    },
+                    {
+                      "name": "Contrabando",
+                      "type": "string",
+                      "value": "se paga con créditos; silenciosa",
+                      "persistentUuid": "1f359cc6-d424-44b1-bdf7-d4aaa594292e"
+                    },
+                    {
+                      "name": "Tardia",
+                      "type": "string",
+                      "value": "abre a los 5 minutos; discreta",
+                      "persistentUuid": "d63dfddf-1466-465c-9b00-b30eee3d87ca"
                     }
                   ],
                   "persistentUuid": "0a37aa82-80a7-4ed5-96cd-8d3c7e9e2db7"
@@ -114510,6 +114974,36 @@
                     }
                   ],
                   "persistentUuid": "2adffb6e-d7bf-47e7-a74e-7022dcbe4876"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "string",
+                  "value": "Enlazando: {p} %",
+                  "persistentUuid": "a0475fef-6fb6-4c74-8759-38e40632cae0"
+                },
+                {
+                  "name": "Corte",
+                  "type": "string",
+                  "value": "Enlace cortado por el golpe",
+                  "persistentUuid": "38ff6c5a-fb0f-4559-ba09-7ecfa8a8a127"
+                },
+                {
+                  "name": "Vuelve",
+                  "type": "string",
+                  "value": "Vuelve: {p} %",
+                  "persistentUuid": "f85fb9fb-6bb7-4508-88c3-b56e22c969e6"
+                },
+                {
+                  "name": "Perdido",
+                  "type": "string",
+                  "value": "Enlace perdido: te alejaste de {salida}",
+                  "persistentUuid": "d29dafe1-e058-4e46-bc1b-e9f67c13f5c6"
+                },
+                {
+                  "name": "Refuerzo",
+                  "type": "string",
+                  "value": "Refuerzos por el {rumbo}",
+                  "persistentUuid": "2894f29a-4796-44fa-9a23-5cfd057c3872"
                 }
               ],
               "persistentUuid": "a25954ab-f37d-4eb0-bcd3-e4974ec650c7"
@@ -116496,6 +116990,86 @@
                 }
               ],
               "persistentUuid": "5f861ba4-d545-4e82-9c54-57e80acdc987"
+            },
+            {
+              "name": "Extraccion",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "ae1c9d7e-3255-404d-bcd3-849fdb05f786"
+                },
+                {
+                  "name": "Baja",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "943b89d9-0ae7-4354-84d3-68f6ab35d69c"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 46,
+                  "persistentUuid": "e2a4c5ec-c777-42f8-b276-7e734bfd2bf8"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "150;255;190",
+                  "persistentUuid": "86c97265-e5f7-41e2-9b3a-44b9ca1be180"
+                },
+                {
+                  "name": "ColorFin",
+                  "type": "string",
+                  "value": "235;255;245",
+                  "persistentUuid": "9b3f3cb9-40a2-40c7-bb2b-462012bea746"
+                },
+                {
+                  "name": "Duracion",
+                  "type": "number",
+                  "value": 0.9,
+                  "persistentUuid": "f0462db8-52c1-476d-9988-52f59f5521f6"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 1.4,
+                  "persistentUuid": "96db3225-5ecc-417d-9c86-1fadc3e3760b"
+                },
+                {
+                  "name": "Flujo",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "2fa97f7b-c28a-49e7-9f9c-30e94c15de89"
+                },
+                {
+                  "name": "Objeto",
+                  "type": "string",
+                  "value": "SangreImpacto",
+                  "persistentUuid": "936b12f0-aa8f-4ffb-a073-cedd0a1fb7a2"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "b4c5efb8-cf4d-43d0-8489-009e5961fa0d"
+                },
+                {
+                  "name": "Temblor",
+                  "type": "number",
+                  "value": 0.12,
+                  "persistentUuid": "d18afdb2-5233-42ab-8716-68a9c30cf533"
+                },
+                {
+                  "name": "Z",
+                  "type": "number",
+                  "value": 6,
+                  "persistentUuid": "45c86938-305f-47cc-96b9-bcab8883d4b7"
+                }
+              ],
+              "persistentUuid": "f6f1c7fb-3878-4a1d-b02f-81376aa86c32"
             }
           ]
         },
@@ -120915,6 +121489,20 @@
                   "type": "string",
                   "value": "120;255;160",
                   "persistentUuid": "3f2caa77-9a77-4b13-971e-8ec9b38ecdf5"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 520,
+                      "persistentUuid": "e476c76f-9128-4860-ae4e-39e81cf723ac"
+                    }
+                  ],
+                  "persistentUuid": "d38439d9-e174-4edd-921c-f58cef93cf67"
                 }
               ],
               "persistentUuid": "d3796610-ead7-4ba9-ada9-915b231b87ff"
@@ -120961,6 +121549,20 @@
                     }
                   ],
                   "persistentUuid": "5b1b044c-1e78-40fa-ad1b-b914bb443a6f"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 200,
+                      "persistentUuid": "65c9afbb-e2e8-4827-a030-8ff9db47d557"
+                    }
+                  ],
+                  "persistentUuid": "3a5d48c8-41bf-4476-a4a9-ea8e0ee099fb"
                 }
               ],
               "persistentUuid": "b867a59a-8a8f-4659-bd0b-ea9e49e8bb75"
@@ -121079,6 +121681,20 @@
                     }
                   ],
                   "persistentUuid": "8687d56a-49f4-4f9c-917c-84efc5e36fc6"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "822583c4-c278-480b-99a3-36f3d8989fad"
+                    }
+                  ],
+                  "persistentUuid": "e34eba16-d595-4454-90dc-4b924fc43193"
                 }
               ],
               "persistentUuid": "0da55f74-73b5-405f-91b2-873de0c682ab"
@@ -121158,6 +121774,20 @@
                     }
                   ],
                   "persistentUuid": "2e236590-de9e-4a1e-bb93-1c45af713c86"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "6f430862-5264-4ef4-a2a9-61420ef9cc62"
+                    }
+                  ],
+                  "persistentUuid": "00a122f5-940f-4631-8e4b-0243f97b3a4f"
                 }
               ],
               "persistentUuid": "00bed963-7942-4f47-973c-4bd28d4cca91"
@@ -121204,6 +121834,20 @@
                     }
                   ],
                   "persistentUuid": "0ca6c695-993d-4300-aff7-b19ef2ae4d9e"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 200,
+                      "persistentUuid": "fb0d9c12-c082-49d8-8fe7-e50e74d51347"
+                    }
+                  ],
+                  "persistentUuid": "fe8ea541-c251-4cde-81ea-448d093fedf4"
                 }
               ],
               "persistentUuid": "0c601d07-5be0-4ce0-9f03-2ddab766cff9"
@@ -121274,8 +121918,14 @@
                     {
                       "name": "Distancia",
                       "type": "number",
-                      "value": 380,
-                      "persistentUuid": "d5d3dabc-b73a-455e-a1f3-ac6a2b5aed67"
+                      "value": 460,
+                      "persistentUuid": "d0d234a0-69bb-4ae1-a1a1-5548891897e5"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Refuerzo",
+                      "persistentUuid": "d9a383b2-94af-4149-a2a2-d2f3a18936ef"
                     }
                   ],
                   "persistentUuid": "ab904ed5-435c-4159-84dd-8bc45c10d55c"
@@ -121311,6 +121961,20 @@
                     }
                   ],
                   "persistentUuid": "1b07cadf-6c66-4b26-a8fa-76e1291489c1"
+                },
+                {
+                  "name": "Enlace",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Ruido",
+                      "type": "number",
+                      "value": 600,
+                      "persistentUuid": "153f6c39-9aef-4632-8daa-a98f3a47d88e"
+                    }
+                  ],
+                  "persistentUuid": "4e1580a1-73e9-4a5f-8b4d-b25c5be0aeb5"
                 }
               ],
               "persistentUuid": "dab7fe93-97a1-47bc-a171-aa04472e5091"
@@ -125239,6 +125903,12 @@
               "persistentUuid": "1f1d5f50-354a-448b-946b-f503039e6b3f",
               "type": "number",
               "value": 0
+            },
+            {
+              "name": "Punto",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "5d531dd7-8755-4a70-b555-e063baa9f572"
             }
           ]
         },
@@ -149621,26 +150291,31 @@
                 "//     Coste {Creditos, Items [{ItemId, Cantidad}]}   se paga al llamarla, de la mochila (los creditos, del perfil)",
                 "//     Espera s             lo que tarda en llegar desde que se llama",
                 "//     Ruido px             mientras llega, los enemigos a esa distancia vienen a mirar",
-                "//     Oleadas {Encuentros [ids], Grupos, Cada s, Distancia px}   grupos que aparecen fuera de la camara y vienen a la salida",
+                "//     Oleadas {Encuentros [ids], Grupos, Cada s, Distancia px, Sonido}   grupos que aparecen fuera de la camara y vienen a la salida",
                 "//     Color \"r;g;b\", Sonidos {Llamar, Espera (se repite), Abierta}",
-                "//   Abierta = quedarse dentro PuntoExtraccion.Tiempo segundos. Nombre es unico en el mapa: con el se guarda en Expedicion.Mapas.<Mapa>.Salidas.<Nombre> {Corriente, Llamada (segundo), Avisada, Oleada}: sigue igual al volver por un portal.",
+                "//     Enlace {Ruido px}    con ella abierta: a que distancia se oye mientras enlazas (0 = nada)",
+                "//   Abierta = enlazar: quedarse dentro PuntoExtraccion.Tiempo segundos (fase 166, ADR-100). Config.Salidas.Enlace {Gracia s y Baja (segundos que pierde por segundo) al salir del circulo, Golpe s que lo para un golpe,",
+                "//     Avisa s antes de hacer ruido, Tono {Cada, Rapido s; Min, Max}: pitido que se acelera y sube}. Expedicion.Extraccion {Progreso s, Punto \"<Mapa>/<Nombre>\"}: soltarlo un momento no lo pierde. Nombre es unico en el mapa: con el se guarda en Expedicion.Mapas.<Mapa>.Salidas.<Nombre> {Corriente, Llamada (segundo), Avisada, Oleada}: sigue igual al volver por un portal.",
                 "//   Textos: Textos.Salidas.<Tipo> {Nombre, Pista} y los avisos comunes. Salida nueva = un tipo en datos + un punto en el mapa.",
                 "//   estado(o) -> {fase: \"corriente\" | \"tiempo\" | \"llamar\" | \"espera\" | \"abierta\", falta s}",
                 "//   abierta(scene, x, y) -> {o, d, total} de la salida abierta en la que estas, o null (la usa Sis_Expedicion para terminar)",
+                "//   enlazar(scene, x, y, dt) -> el progreso de este fotograma: {o, d, nombre, falta s, corte} o null (fuera)      golpe(scene) lo para un momento (supervivencia.js)",
                 "//   filas() -> pestana Salidas del inventario: como esta cada una y, si la has visto (Config.Salidas.Vista px, queda en su memoria), a cuantos pasos y hacia donde",
                 "//   usos(o) lo que se hace con F junto a ella (fuente del selector, Sis_Contenedores)",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsExtraccion || game.lsExtraccion.version !== 2) {",
+                "  if (!game.lsExtraccion || game.lsExtraccion.version !== 3) {",
                 "    const G = function () { return game.getVariables(); }, E = function () { return G().get(\"Expedicion\"); };",
                 "    const T = function (k) { const v = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Salidas\"); return v.hasChild(k) ? v.getChild(k).getAsString() : \"\"; };",
                 "    const TR = function (i) { return G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Salidas\").getChild(\"Rumbos\").getChild(\"R\" + i).getAsString(); };",
                 "    const nombre = function (o) { return o.getVariables().get(\"Nombre\").getAsString(); };",
                 "    const memoria = function (n) { return E().getChild(\"Mapas\").getChild(E().getChild(\"MapaActual\").getAsString()).getChild(\"Salidas\").getChild(n); };",
                 "    const reloj = function (s) { s = Math.ceil(s); return Math.floor(s / 60) + \":\" + (\"0\" + s % 60).slice(-2); };",
-                "    const suena = function (scene, s, o) { if (s && game.lsSonido) game.lsSonido.tocar(scene, s, o.getCenterXInScene(), o.getCenterYInScene()); };",
+                "    const suena = function (scene, s, o, tono) { if (s && game.lsSonido) game.lsSonido.tocar(scene, s, o.getCenterXInScene(), o.getCenterYInScene(), tono ? { TonoMin: tono, TonoMax: tono } : undefined); };",
+                "    const rumbo = function (dx, dy) { return TR(Math.round((Math.atan2(dy, dx) / Math.PI * 180 + 360) / 45) % 8); };",
+                "    const EX = function () { return E().getChild(\"Extraccion\"); }, clave = function (o) { return E().getChild(\"MapaActual\").getAsString() + \"/\" + nombre(o); }, CE = function () { return game.lsDatos.leer(\"Config.Salidas.Enlace\"); };",
                 "    const X = game.lsExtraccion = {",
-                "      version: 2,",
+                "      version: 3,",
                 "      def: function (o) { const t = o.getVariables().get(\"Tipo\").getAsString() || \"Libre\", d = game.lsDatos.leer(\"Extracciones\")[t]; if (!d) console.warn(\"[Salidas] sin DatosGame.Extracciones.\" + t); return d || {}; },",
                 "      estado: function (o) {",
                 "        const d = X.def(o), m = memoria(nombre(o)), t = E().getChild(\"Tiempo\").getAsNumber();",
@@ -149689,7 +150364,7 @@
                 "        const scene = X.escena, pl = scene && scene.getObjects(\"Player\")[0], C = game.lsDatos.leer(\"Config.Salidas\"); if (!pl) return [];",
                 "        const donde = function (o) {",
                 "          const px = pl.getCenterXInScene(), py = pl.getCenterYInScene(), q = game.lsBucle ? game.lsBucle.cerca(scene, o.getCenterXInScene(), o.getCenterYInScene(), px, py) : [o.getCenterXInScene(), o.getCenterYInScene()], dx = q[0] - px, dy = q[1] - py;",
-                "          return T(\"Donde\").replace(\"{n}\", Math.round(Math.hypot(dx, dy) / C.Paso)).replace(\"{rumbo}\", TR(Math.round((Math.atan2(dy, dx) / Math.PI * 180 + 360) / 45) % 8));",
+                "          return T(\"Donde\").replace(\"{n}\", Math.round(Math.hypot(dx, dy) / C.Paso)).replace(\"{rumbo}\", rumbo(dx, dy));",
                 "        };",
                 "        return scene.getObjects(\"PuntoExtraccion\").map(function (o) {",
                 "          const n = nombre(o), m = memoria(n), d = X.def(o), t = o.getVariables().get(\"Tipo\").getAsString() || \"Libre\", e = X.estado(o), c = e.fase === \"llamar\" ? X.coste(d).map(function (q) { return q.texto; }).join(\", \") : \"\";",
@@ -149701,26 +150376,44 @@
                 "      abierta: function (scene, x, y) {",
                 "        const P = scene.lsInteraccion; let r = null, m = P ? P.rango(\"Extraccion\") : 0;",
                 "        scene.getObjects(\"PuntoExtraccion\").forEach(function (o) { const d = Math.hypot(o.getCenterXInScene() - x, o.getCenterYInScene() - y); if (d < m && X.estado(o).fase === \"abierta\") { m = d; r = o; } });",
-                "        if (!r) return null; const t = r.getVariables().get(\"Tiempo\").getAsNumber(); // 0 = Mapa.Extraccion.Tiempo",
-                "        return { o: r, d: m, nombre: nombre(r), total: (t > 0 ? t : G().get(\"Mapa\").getChild(\"Extraccion\").getChild(\"Tiempo\").getAsNumber()) * (1 - (game.lsProgreso ? game.lsProgreso.extraccionRapida() : 0)) };",
+                "        return r ? { o: r, d: m, nombre: nombre(r), total: X.total(r) } : null;",
                 "      },",
+                "      total: function (o) {",
+                "        const t = o.getVariables().get(\"Tiempo\").getAsNumber(); // 0 = Mapa.Extraccion.Tiempo",
+                "        return (t > 0 ? t : G().get(\"Mapa\").getChild(\"Extraccion\").getChild(\"Tiempo\").getAsNumber()) * (1 - (game.lsProgreso ? game.lsProgreso.extraccionRapida() : 0));",
+                "      },",
+                "      enlazar: function (scene, x, y, dt) {",
+                "        const c = CE(), P = EX().getChild(\"Progreso\"), I = EX().getChild(\"Punto\"), q = X.abierta(scene, x, y), S = scene.lsSalidas || {}; let p = P.getAsNumber();",
+                "        if (q && I.getAsString() !== clave(q.o)) { I.setString(clave(q.o)); p = 0; } // otra salida empieza de cero",
+                "        S.enlace = q; S.corte = Math.max(0, (S.corte || 0) - dt); S.fuera = q ? 0 : (S.fuera || 0) + dt;",
+                "        if (q) { if (!S.corte) p += dt; }",
+                "        else if (p > 0 && S.fuera > c.Gracia) { p = Math.max(0, p - dt * c.Baja); if (!p) game.lsInv.aviso(scene, T(\"Perdido\").replace(\"{salida}\", I.getAsString().split(\"/\").pop()), 3); }",
+                "        P.setNumber(p);",
+                "        return q ? { o: q.o, d: q.d, nombre: q.nombre, falta: Math.max(0, q.total - p), corte: S.corte > 0 } : null;",
+                "      },",
+                "      golpe: function (scene) { const S = scene.lsSalidas; if (!S || !S.enlace) return; S.corte = CE().Golpe; suena(scene, \"EnlaceCorte\", S.enlace.o); },",
                 "      // Un grupo mas hacia la salida: en un punto de ronda (se llega andando) fuera de la camara, de los mas cercanos",
                 "      oleada: function (scene, o, w, n) {",
                 "        const J = game.lsJugador.todos(scene), ex = o.getCenterXInScene(), ey = o.getCenterYInScene(), cam = scene.getLayer(\"\"), mw = cam.getCameraWidth() / 2 + 60, mh = cam.getCameraHeight() / 2 + 60;",
                 "        const l = scene.getObjects(\"PuntoPatrulla\").map(function (p) { return game.lsBucle ? game.lsBucle.cerca(scene, p.getCenterXInScene(), p.getCenterYInScene(), ex, ey) : [p.getCenterXInScene(), p.getCenterYInScene()]; })",
                 "          .filter(function (p) { return Math.hypot(p[0] - ex, p[1] - ey) >= w.Distancia && (Math.abs(p[0] - cam.getCameraX()) > mw || Math.abs(p[1] - cam.getCameraY()) > mh) && J.every(function (j) { return Math.hypot(j.getCenterXInScene() - p[0], j.getCenterYInScene() - p[1]) >= w.Distancia; }); })",
-                "          .sort(function (a, b) { return Math.hypot(a[0] - ex, a[1] - ey) - Math.hypot(b[0] - ex, b[1] - ey); }).slice(0, 4), p = l[Math.floor(Math.random() * l.length)]; if (!p) return;",
+                "          .sort(function (a, b) { return Math.hypot(a[0] - ex, a[1] - ey) - Math.hypot(b[0] - ex, b[1] - ey); }).slice(0, 4), p = l[Math.floor(Math.random() * l.length)]; if (!p) return false; // sin sitio: se intenta otra vez dentro de un rato",
                 "        game.lsEnemigos.grupo(scene, w.Encuentros[n % w.Encuentros.length], p[0], p[1], \"Salida_\" + nombre(o) + \"_\" + n);",
                 "        if (game.lsIA) game.lsIA.ruido(scene, p[0], p[1], 0, 200, ex, ey);",
+                "        if (w.Sonido && game.lsSonido) game.lsSonido.tocar(scene, w.Sonido, p[0], p[1]);",
+                "        game.lsInv.aviso(scene, T(\"Refuerzo\").replace(\"{rumbo}\", rumbo(p[0] - ex, p[1] - ey)), 2.5); return true;",
                 "      },",
-                "      // Cartel y anillo sobre el punto. El anillo se llena al extraer y mientras llega",
-                "      pinta: function (scene, o, e, d, k) {",
+                "      // De un vistazo: rojo = cerrada (o cortada por un golpe), ambar = hay que llamarla o esta llegando, verde = abierta",
+                "      color: function (fase, mal) { const C = game.lsDatos.leer(\"Config.Salidas\"); return mal || fase === \"corriente\" || fase === \"tiempo\" ? C.ColorCerrada : fase === \"abierta\" ? C.ColorAbierta : C.ColorEspera; },",
+                "      // Cartel y anillo sobre el punto. El anillo se llena al enlazar y mientras llega",
+                "      pinta: function (scene, o, e, k) {",
                 "        const C = game.lsDatos.leer(\"Config.Salidas\"), x = o.getCenterXInScene(), y = o.getCenterYInScene(), pl = scene.getObjects(\"Player\")[0], S = scene.lsSalidas, cerca = pl && Math.hypot(pl.getCenterXInScene() - x, pl.getCenterYInScene() - y) < C.Cartel;",
                 "        if (!o.lsCartel) { o.lsCartel = scene.createObject(\"UI_Inv_Texto\"); o.lsCartel.setLayer(\"Avisos\"); o.lsCartel.setZOrder(58); o.lsCartel.setCharacterSize(C.Tam); o.lsCartel.setScale(C.Escala); o.lsCartel.setTextAlignment(\"center\"); }",
                 "        const t = o.lsCartel; t.hide(!cerca); if (!cerca) return;",
-                "        const s = nombre(o) + \"\\n\" + X.texto(o), listo = e.fase === \"abierta\", col = listo ? C.ColorAbierta : e.fase === \"espera\" ? C.ColorEspera : e.fase === \"llamar\" ? d.Color : C.ColorCerrada; if (t.lsS !== s + col) { t.lsS = s + col; t.setText(s); t.setColor(col); }",
+                "        const en = S.enlace && S.enlace.o === o, mal = en && S.corte > 0, col = X.color(e.fase, mal), lazo = e.fase === \"abierta\" && k > 0; // en = dentro del circulo",
+                "        const s = nombre(o) + \"\\n\" + (lazo ? T(mal ? \"Corte\" : en ? \"Enlace\" : \"Vuelve\").replace(\"{p}\", Math.floor(k * 20) * 5) : X.texto(o)); if (t.lsS !== s + col) { t.lsS = s + col; t.setText(s); t.setColor(col); }",
                 "        t.setPosition(x - t.getWidth() / 2, y - C.Alto - t.getHeight());",
-                "        const D = S.dib, R = C.Radio, late = 0.5 + 0.5 * Math.sin(S.t * (e.fase === \"espera\" ? 9 : 3)); D.setOutlineSize(0); D.setFillColor(col);",
+                "        const D = S.dib, R = C.Radio, late = 0.5 + 0.5 * Math.sin(S.t * (e.fase === \"espera\" || lazo ? 9 : 3)); D.setOutlineSize(0); D.setFillColor(col);",
                 "        D.setFillOpacity(40 + 50 * late); D.drawTorus(x, y, R - 3, R, 0, 360);",
                 "        if (k > 0) { D.setFillOpacity(235); D.drawTorus(x, y, R - 4, R + 1, -90, -90 + 360 * Math.min(1, k)); }",
                 "      },",
@@ -149738,18 +150431,25 @@
                 "        const jug = scene.getObjects(\"Player\")[0], VI = game.lsDatos.leer(\"Config.Salidas.Vista\"); if (jug) [[\"PuntoExtraccion\", \"Nombre\", \"Vista\"], [\"Interruptor\", \"Salida\", \"GenVisto\"]].forEach(function (q) { scene.getObjects(q[0]).forEach(function (o) {",
                 "          if (Math.hypot(o.getCenterXInScene() - jug.getCenterXInScene(), o.getCenterYInScene() - jug.getCenterYInScene()) < VI) { const v = memoria(o.getVariables().get(q[1]).getAsString()).getChild(q[2]); if (v.getAsNumber() !== 1) v.setNumber(1); }",
                 "        }); });",
-                "        const prog = E().getChild(\"Extraccion\").getChild(\"Progreso\").getAsNumber(), pl = scene.getObjects(\"Player\")[0], dentro = prog > 0 && pl ? X.abierta(scene, pl.getCenterXInScene(), pl.getCenterYInScene()) : null;",
+                "        const prog = EX().getChild(\"Progreso\").getAsNumber(), punto = prog > 0 ? EX().getChild(\"Punto\").getAsString() : \"\", t = E().getChild(\"Tiempo\").getAsNumber(), Lz = game.lsDatos.leer(\"Config.Salidas.Luz\");",
                 "        scene.getObjects(\"PuntoExtraccion\").forEach(function (o) {",
                 "          const d = X.def(o), e = X.estado(o), m = memoria(nombre(o)), w = d.Oleadas, So = d.Sonidos || {}, listo = e.fase === \"abierta\";",
                 "          const anim = listo ? \"Abierta\" : \"Cerrada\"; if (o.getAnimationName() !== anim) { o.setAnimationName(anim); if (d.Color) o.setColor(d.Color); }",
-                "          if (listo && !o.lsLuz && game.lsNivel) o.lsLuz = game.lsNivel.luz(scene, o.getCenterXInScene(), o.getCenterYInScene(), { Radio: 110, Color: d.Color }); // abierta, se ve de lejos",
+                "          const k = e.fase === \"espera\" ? 1 - e.falta / d.Espera : punto === clave(o) ? Math.min(1, prog / X.total(o)) : 0, lazo = listo && k > 0 && S.enlace && S.enlace.o === o, col = X.color(e.fase, lazo && S.corte > 0);",
+                "          if (!o.lsLuz && game.lsNivel) o.lsLuz = game.lsNivel.luz(scene, o.getCenterXInScene(), o.getCenterYInScene(), { Radio: Lz.Cerrada, Color: col });",
+                "          if (o.lsLuz && o.lsLuzC !== col) { o.lsLuzC = col; o.lsLuz.setColor(col); o.lsLuz.setRadius(listo ? Lz.Abierta : Lz.Cerrada); } // abierta, se ve de lejos",
+                "          if (lazo && !(S.corte > 0)) { // resistir: un pitido que se acelera y sube, y el ruido de esa salida",
+                "            const c = CE(), To = c.Tono, R = (d.Enlace || {}).Ruido;",
+                "            if ((S.pitido = (S.pitido || 0) - dt) <= 0) { S.pitido = To.Cada + (To.Rapido - To.Cada) * k; suena(scene, \"EnlaceTono\", o, To.Min + (To.Max - To.Min) * k); }",
+                "            if (toca && R > 0 && prog > c.Avisa && game.lsIA) game.lsIA.ruido(scene, o.getCenterXInScene(), o.getCenterYInScene(), 0, R);",
+                "          }",
                 "          if (e.fase === \"espera\") {",
-                "            if (toca) { suena(scene, So.Espera, o); if (d.Ruido > 0 && game.lsIA) game.lsIA.ruido(scene, o.getCenterXInScene(), o.getCenterYInScene(), 0, d.Ruido); }",
+                "            if (toca) { suena(scene, So.Espera, o, 0.85 + 0.4 * k); if (d.Ruido > 0 && game.lsIA) game.lsIA.ruido(scene, o.getCenterXInScene(), o.getCenterYInScene(), 0, d.Ruido); }",
                 "            const n = m.getChild(\"Oleada\").getAsNumber();",
-                "            if (w && n < w.Grupos && d.Espera - e.falta >= n * w.Cada && game.lsEnemigos) { m.getChild(\"Oleada\").setNumber(n + 1); X.oleada(scene, o, w, n); }",
+                "            if (w && n < w.Grupos && d.Espera - e.falta >= n * w.Cada && t >= (S.otra || 0) && game.lsEnemigos) { if (X.oleada(scene, o, w, n)) { m.getChild(\"Oleada\").setNumber(n + 1); S.otra = t + w.Cada / 2; } else S.otra = t + 1; }",
                 "          }",
                 "          if (listo && (d.Activar || d.Desde || d.Interruptor) && m.getChild(\"Avisada\").getAsNumber() !== 1) { m.getChild(\"Avisada\").setNumber(1); suena(scene, So.Abierta, o); game.lsInv.aviso(scene, T(\"Lista\").replace(\"{salida}\", nombre(o)), 4); }",
-                "          X.pinta(scene, o, e, d, e.fase === \"espera\" ? 1 - e.falta / d.Espera : dentro && dentro.o === o ? prog / dentro.total : 0);",
+                "          X.pinta(scene, o, e, k);",
                 "        });",
                 "      }",
                 "    };",
@@ -149836,7 +150536,7 @@
                 "      Stats: { Kills: 0 },",
                 "      Robot: Object.assign({ Actual: -1, Estructural: 0 }, perfil.getChild(\"Robot\").toJSObject(), { Estados: {} }), // sale con la integridad del perfil (fase 63)",
                 "      ArmaActual: { Uid: \"-\", Cargador: 0, Reserva: 0, Consumir: 0, Stats: {} },",
-                "      Extraccion: { Progreso: 0 },",
+                "      Extraccion: { Progreso: 0, Punto: \"\" },",
                 "      Causa: \"\", Resultado: { Tipo: \"\", Objetos: 0, Valor: 0, Botin: 0, BotinValor: 0, Fragmentos: 0 },",
                 "      Botin: { Objetos: 0, Valor: 0, SinValor: 0 }, BotinBase: { Pilas: {}, Unicos: {} }",
                 "    });",
@@ -149970,17 +150670,17 @@
                 "  const P = runtimeScene.lsInteraccion;",
                 "  if (!P) return;",
                 "  const px = player.getCenterXInScene(), py = player.getCenterYInScene();",
-                "  // Quedarse dentro de una salida abierta el tiempo del punto (lsExtraccion: cuando esta abierta cada una)",
-                "  const prog = E.getChild(\"Extraccion\").getChild(\"Progreso\"), ext = game.lsExtraccion ? game.lsExtraccion.abierta(runtimeScene, px, py) : null;",
-                "  if (!ext) { prog.setNumber(0); return; }",
-                "  const total = ext.total, nombre = ext.nombre;",
-                "  prog.setNumber(prog.getAsNumber() + dt);",
-                "  const falta = Math.max(0, total - prog.getAsNumber());",
-                "  P.proponer(\"Extraccion\", ext.d, \"[color=#00ff88]\" + g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expedicion\").getChild(\"Extrayendo\").getAsString() + (nombre ? \" (\" + nombre + \")\" : \"\") + \" \" + falta.toFixed(1) + \"s[/color]\");",
+                "  // Sostener el enlace de una salida abierta (lsExtraccion lleva el progreso)",
+                "  const ext = game.lsExtraccion ? game.lsExtraccion.enlazar(runtimeScene, px, py, dt) : null;",
+                "  if (!ext) return;",
+                "  const nombre = ext.nombre, falta = ext.falta;",
+                "  P.proponer(\"Extraccion\", ext.d, (ext.corte ? \"[color=#ff5a4d]\" : \"[color=#00ff88]\") + g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expedicion\").getChild(\"Extrayendo\").getAsString() + (nombre ? \" (\" + nombre + \")\" : \"\") + \" \" + falta.toFixed(1) + \"s[/color]\");",
                 "  if (falta <= 0) {",
                 "    E.getChild(\"Extraccion\").getChild(\"Salida\").setString(nombre);",
                 "    terminar(\"Extraido\");",
-                "    if (game.lsSonido) game.lsSonido.tocar(runtimeScene, \"Extraido\"); // los resultados y la vuelta al Santuario los lleva Sis_Resumen",
+                "    if (ext.o.lsCartel) ext.o.lsCartel.hide(true);",
+                "    runtimeScene.lsGracia = 3; // ya esta fuera: nada le hiere durante el cierre",
+                "    if (!(game.lsCine && game.lsCine.jugar(runtimeScene, \"Extraccion\")) && game.lsSonido) game.lsSonido.tocar(runtimeScene, \"Extraido\"); // efecto y «Botin asegurado»; despues, los resultados (Sis_Resumen)",
                 "  }",
                 "})(runtimeScene);"
               ],
@@ -152443,6 +153143,7 @@
                 "    if (typeof gdjs !== \"undefined\" && gdjs.evtTools.runtimeScene) gdjs.evtTools.runtimeScene.resetTimer(runtimeScene, \"RegenStamina\"); // un golpe reinicia la espera de energia (como correr y rodar)",
                 "    const gr = DG.getChild(\"Config\").getChild(\"Jugador\").getChild(\"Gracia\").getAsNumber(); if (gr > 0) runtimeScene.lsGracia = gr;",
                 "    if (game.lsMarcas) game.lsMarcas.dano(runtimeScene, player); // de que lado viene",
+                "    if (game.lsExtraccion) game.lsExtraccion.golpe(runtimeScene); // un golpe para el enlace de la salida",
                 "    DP.setNumber(0); // Fuente se queda: la borra el evento «Aviso de dano recibido»",
                 "  }",
                 "  player.lsGolpeDe = null; // tambien el de un golpe que no ha entrado (gracia, rodar)",
@@ -159073,6 +159774,7 @@
                 "        const est = scene.getVariables().get(\"EstadosGame\"), n = function (k) { return est.getChild(k).getAsNumber(); }, r = RES(), tipo = r.getChild(\"Tipo\").getAsString(), mapa = !!scene.lsExpedicion; let S = scene.lsFinal;",
                 "        if (!S) {",
                 "          if (!tipo || r.getChild(\"Visto\").getAsNumber() === 1 || scene.lsTransicion || g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\") return;",
+                "          if (mapa && game.lsCine && game.lsCine.activa(scene)) return; // el cierre de la extraccion, antes",
                 "          if (mapa ? tipo === \"Abandonado\" || (tipo === \"Muerto\" && n(\"Muerte\") !== 3) : g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() !== 1 || n(\"UIAbierta\") !== 0) return;",
                 "          F.abrir(scene); S = scene.lsFinal;",
                 "        }",
