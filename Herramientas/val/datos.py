@@ -209,7 +209,7 @@ for k, x in VF.items():
     if x.get("Objeto") and (anims(x["Objeto"]) is None or (x.get("Animacion") and x["Animacion"] not in anims(x["Objeto"]))): err(f"VFX.{k}: {x['Objeto']}/{x.get('Animacion')} no existe")
     if x.get("Sonido") and x["Sonido"] not in D.get("Sonidos", {}): err(f"VFX.{k}: Sonido '{x['Sonido']}' no esta en Sonidos")
 _cv = D["Config"]["VFX"]
-_usan = [("Config.VFX." + c, _cv[c]) for c in ("Disparo", "Muro")] + [(f"Config.VFX.{b}.{c}", v) for b in ("Jugador", "Enemigo") for c, v in _cv[b].items()]
+_usan = [("Config.VFX.Muro", _cv["Muro"])] + [(f"{q}.{c}", x[c]) for q, x in [(f"Config.Familias.{k}", x) for k, x in D["Config"]["Familias"].items()] + [(f"Armas.{k}.Feedback", x.get("Feedback") or {}) for k, x in D["Armas"].items()] for c in ("Fogonazo", "Casquillo") if c in x] + [(f"Config.VFX.{b}.{c}", v) for b in ("Jugador", "Enemigo") for c, v in _cv[b].items()]
 _usan += [(f"{r}.{k}.VFX.{c}", v) for r in ("Enemigos", "Jefes") for k, x in D[r].items() for c, v in (x.get("VFX") or {}).items()]
 _usan += [(f"Explosiones.{k}.VFX", x.get("VFX")) for k, x in D.get("Explosiones", {}).items()] + [(f"Mapas.{k}.Ambiente", a.get("VFX")) for k, x in D["Mapas"].items() for a in x.get("Ambiente") or []]
 for q, v in _usan:
@@ -592,6 +592,11 @@ for k, d in I.items():
 for n, v in [(f"Armas.{k}.Empuje", a.get("Empuje")) for k, a in A.items()] + [(f"Explosiones.{k}.Empuje", x.get("Empuje")) for k, x in D["Explosiones"].items()] + [(f"Enemigos.{k}.Stats.Peso", e["Stats"].get("Peso")) for k, e in D["Enemigos"].items()] + [(f"Jefes.{k}.Peso", j.get("Peso")) for k, j in D["Jefes"].items()]:
     if v is not None and not (isinstance(v, (int, float)) and v >= 0): err(f"{n}: tiene que ser un numero >= 0")
 if not all((D["Config"]["Empuje"].get(k) or 0) > 0 for k in ("Max", "Freno", "Cada")) or not 0 < (D["Config"]["FeedbackArma"].get("PausaTope") or 0) <= 1: err("Config.Empuje necesita Max, Freno y Cada > 0; Config.FeedbackArma.PausaTope, entre 0 y 1")
+# Familias (P1.4): cada arma en una; su Feedback solo cambia campos que la familia tiene (lo demas es una errata)
+_FM = D["Config"]["Familias"]
+for k, a in A.items():
+    if a.get("Familia") not in _FM: err(f"Armas.{k}: Familia '{a.get('Familia')}' no esta en Config.Familias {sorted(_FM)}"); continue
+    for c in set(a.get("Feedback") or {}) - set(_FM[a["Familia"]]) - set(D["Config"]["FeedbackArma"]): err(f"Armas.{k}.Feedback.{c}: no lo lee nadie")
 _cal = [d.get("Calibre") for d in I.values() if d.get("Tipo") == "municion"]
 for c in set(_cal):
     if _cal.count(c) > 1: err(f"Items: {_cal.count(c)} municiones de calibre {c} (una por calibre: el cargador no recuerda cual era)")

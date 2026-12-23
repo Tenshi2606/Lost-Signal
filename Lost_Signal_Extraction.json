@@ -34433,6 +34433,54 @@
           ]
         }
       ]
+    },
+    {
+      "additive": false,
+      "assetStoreId": "",
+      "destroyWhenNoParticles": false,
+      "emitterAngleA": 0,
+      "emitterAngleB": 40,
+      "emitterForceMax": 110,
+      "emitterForceMin": 70,
+      "flow": -1,
+      "jumpForwardInTimeOnCreation": 0,
+      "maxParticleNb": 1,
+      "name": "Casquillo",
+      "particleAlpha1": 255,
+      "particleAlpha2": 0,
+      "particleAlphaRandomness1": 0,
+      "particleAlphaRandomness2": 0,
+      "particleAngle1": 0,
+      "particleAngle2": 540,
+      "particleAngleRandomness1": 0,
+      "particleAngleRandomness2": 0,
+      "particleBlue1": 80,
+      "particleBlue2": 45,
+      "particleColor1": "235;190;80",
+      "particleColor2": "150;110;45",
+      "particleGravityX": 0,
+      "particleGravityY": 420,
+      "particleGreen1": 190,
+      "particleGreen2": 110,
+      "particleLifeTimeMax": 0.45,
+      "particleLifeTimeMin": 0.4,
+      "particleRed1": 235,
+      "particleRed2": 150,
+      "particleSize1": 100,
+      "particleSize2": 100,
+      "particleSizeRandomness1": 0,
+      "particleSizeRandomness2": 0,
+      "persistentUuid": "12225206-0ed2-4ca4-95ba-193aea858d9f",
+      "rendererParam1": 5,
+      "rendererParam2": 2,
+      "rendererType": "Line",
+      "tank": 1,
+      "textureParticleName": "",
+      "type": "ParticleSystem::ParticleEmitter",
+      "zoneRadius": 0,
+      "variables": [],
+      "effects": [],
+      "behaviors": []
     }
   ],
   "objectsFolderStructure": {
@@ -34487,6 +34535,9 @@
                       },
                       {
                         "objectName": "Explosion"
+                      },
+                      {
+                        "objectName": "Casquillo"
                       }
                     ]
                   },
@@ -35294,38 +35345,6 @@
                   "value": 400
                 },
                 {
-                  "folded": true,
-                  "name": "Feedback",
-                  "persistentUuid": "1e32f434-4c33-4e36-8b10-a0c92e940ac9",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "persistentUuid": "bb29e204-1008-45d3-ae32-d1ed3a26e2bc",
-                      "type": "number",
-                      "value": 0.07
-                    },
-                    {
-                      "name": "Retroceso",
-                      "persistentUuid": "836a558d-c820-4fe6-a369-62b6b58d372a",
-                      "type": "number",
-                      "value": 10
-                    },
-                    {
-                      "name": "Temblor",
-                      "persistentUuid": "9ef862c8-b181-49fd-af29-f73c05c6a2e0",
-                      "type": "number",
-                      "value": 0.14
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Escopeta",
-                      "persistentUuid": "4e34306e-1fa1-4ff6-85af-e2d99508f4fc"
-                    }
-                  ]
-                },
-                {
                   "name": "Penetracion",
                   "persistentUuid": "f187a6d1-03ac-48cd-8cc9-16ac8eebd652",
                   "type": "number",
@@ -35395,6 +35414,32 @@
                   "type": "number",
                   "value": 13,
                   "persistentUuid": "46173d20-71ce-47e8-942c-cd5b316d757c"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Casquillo",
+                      "type": "string",
+                      "value": "Cartucho",
+                      "persistentUuid": "99d7fe5d-7cab-4141-bac8-b50130145828"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Escopeta",
+                      "persistentUuid": "bb19cf96-8842-4e44-9093-ff1f5b687b71"
+                    }
+                  ],
+                  "persistentUuid": "90403303-21f6-4e44-b505-4dd701edc1c0"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Pesada",
+                  "persistentUuid": "938a3807-7269-45a9-adda-2b558ac17625"
                 }
               ]
             },
@@ -35433,38 +35478,6 @@
                   "persistentUuid": "854bf0b4-3799-4491-9a75-11a88ee6de67",
                   "type": "number",
                   "value": 700
-                },
-                {
-                  "folded": true,
-                  "name": "Feedback",
-                  "persistentUuid": "1df5b64d-01fc-4053-b9f7-2c05d8c1cf53",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "persistentUuid": "11b29955-2ed5-4f2d-b79d-6e5d4d443f34",
-                      "type": "number",
-                      "value": 0.05
-                    },
-                    {
-                      "name": "Retroceso",
-                      "persistentUuid": "e4d4b0bd-c672-46a2-8b1f-4dc2aaf8b4f1",
-                      "type": "number",
-                      "value": 12
-                    },
-                    {
-                      "name": "Temblor",
-                      "persistentUuid": "2416b487-12d1-4383-a7a9-46b9dcddb9ba",
-                      "type": "number",
-                      "value": 0.2
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Lanzamisiles",
-                      "persistentUuid": "d8fc3d57-1a1f-424d-be08-c415e51445aa"
-                    }
-                  ]
                 },
                 {
                   "name": "Penetracion",
@@ -35514,6 +35527,38 @@
                   "persistentUuid": "5f539925-784b-47f1-9fa9-4c7df6b1c0c5",
                   "type": "string",
                   "value": "Misil"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.2,
+                      "persistentUuid": "49c4ceb3-43d3-4790-a1e7-8c0d3169511a"
+                    },
+                    {
+                      "name": "Casquillo",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "b6be75aa-c216-4ac7-9739-363b40fbcae8"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Lanzamisiles",
+                      "persistentUuid": "a59ffc23-4e28-4277-ad4c-517317e8fea6"
+                    }
+                  ],
+                  "persistentUuid": "5f5628fa-6b8c-4acc-b035-2446f817857b"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Pesada",
+                  "persistentUuid": "6ac117dc-f7b6-4569-a750-48d9d3d1f3c5"
                 }
               ]
             },
@@ -35552,32 +35597,6 @@
                   "persistentUuid": "015eb5ca-5285-43ae-8e2e-4487190cce70",
                   "type": "number",
                   "value": 350
-                },
-                {
-                  "folded": true,
-                  "name": "Feedback",
-                  "persistentUuid": "80d3e746-fa51-4e82-86e5-11396a3c34c0",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "Retroceso",
-                      "persistentUuid": "02c5be7e-bce0-4a67-a40a-046e762697b9",
-                      "type": "number",
-                      "value": 3
-                    },
-                    {
-                      "name": "Temblor",
-                      "persistentUuid": "19dfcf76-a7ca-46c3-ac5c-3dc96e3102ff",
-                      "type": "number",
-                      "value": 0.04
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Pistola",
-                      "persistentUuid": "5f00683f-f61c-4322-bff5-eb613380c29b"
-                    }
-                  ]
                 },
                 {
                   "name": "Penetracion",
@@ -35648,6 +35667,26 @@
                   "persistentUuid": "ee167f8d-8bbe-4b38-9601-85f8edf62508",
                   "type": "string",
                   "value": "Bala"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Pistola",
+                      "persistentUuid": "99ba2874-b307-4952-bad8-f329b38ca87e"
+                    }
+                  ],
+                  "persistentUuid": "52b76022-96ee-4e66-bcbd-bb32fc0c53f9"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Ligera",
+                  "persistentUuid": "9ee42cae-fc00-478a-8728-1e5496f636e6"
                 }
               ]
             },
@@ -35680,38 +35719,6 @@
                   "persistentUuid": "7307e3c4-8b7a-4380-8a7b-a933fded323b",
                   "type": "number",
                   "value": 600
-                },
-                {
-                  "folded": true,
-                  "name": "Feedback",
-                  "persistentUuid": "28b0fea6-86ba-41f7-bd8e-dd4bf6dc6fd7",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "persistentUuid": "b8e8185c-2108-438b-9b7f-a5a5ecf92b21",
-                      "type": "number",
-                      "value": 0.02
-                    },
-                    {
-                      "name": "Retroceso",
-                      "persistentUuid": "ab2aca9a-cdbe-4a9d-a480-3f5382bcf3db",
-                      "type": "number",
-                      "value": 3
-                    },
-                    {
-                      "name": "Temblor",
-                      "persistentUuid": "78637ec9-444f-4c3f-a8ca-be0b373a3c38",
-                      "type": "number",
-                      "value": 0.05
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Rifle",
-                      "persistentUuid": "9a40ab27-a352-4e90-aa53-300ace62a96a"
-                    }
-                  ]
                 },
                 {
                   "name": "Penetracion",
@@ -35793,6 +35800,26 @@
                   "type": "number",
                   "value": 20,
                   "persistentUuid": "6d8773ab-5726-45e9-8bb3-ae882f592215"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Rifle",
+                      "persistentUuid": "07a06bcf-ba90-4d22-b4b1-a2be03d1d557"
+                    }
+                  ],
+                  "persistentUuid": "93d43493-9d50-411b-8e40-dde4939ee689"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Automatica",
+                  "persistentUuid": "4ac4ef67-b85c-4992-af20-a8175fa5a0fe"
                 }
               ]
             },
@@ -35825,38 +35852,6 @@
                   "persistentUuid": "e24b6143-aea3-4e9b-ac29-7db9d4fa94a4",
                   "type": "number",
                   "value": 400
-                },
-                {
-                  "folded": true,
-                  "name": "Feedback",
-                  "persistentUuid": "6e2db8a7-085f-46b7-a5c3-e811350c7abb",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "persistentUuid": "cfa31c0c-02d7-408b-85cf-b6dcbcbe2b65",
-                      "type": "number",
-                      "value": 0.015
-                    },
-                    {
-                      "name": "Retroceso",
-                      "persistentUuid": "0dd10a6e-c2c3-4a9f-ab2a-e942928a1aec",
-                      "type": "number",
-                      "value": 2
-                    },
-                    {
-                      "name": "Temblor",
-                      "persistentUuid": "fb8772e1-5d39-429e-87f5-8c63f0659fcb",
-                      "type": "number",
-                      "value": 0.03
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_SB24",
-                      "persistentUuid": "13a44504-e28c-4ff5-a56d-13f34ba26fcb"
-                    }
-                  ]
                 },
                 {
                   "name": "Penetracion",
@@ -35938,6 +35933,38 @@
                   "type": "number",
                   "value": 10,
                   "persistentUuid": "23065954-a6ea-422b-a90e-084742e32326"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "32cb3fbb-08f2-4236-97c0-b43ba7f60ac6"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.03,
+                      "persistentUuid": "a4ff6147-81a4-4265-8d4d-f96540e461ba"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_SB24",
+                      "persistentUuid": "8d4e7b00-3f2f-4213-b68a-1f11cf4d6f76"
+                    }
+                  ],
+                  "persistentUuid": "91b60883-a80b-4879-9d24-e79c2b2b9f91"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Automatica",
+                  "persistentUuid": "750c3968-ade8-44f7-b5a7-9adbae4e15c6"
                 }
               ]
             },
@@ -35976,32 +36003,6 @@
                   "persistentUuid": "c39659bc-c34b-4afd-9551-6b6a3b6c00d1",
                   "type": "number",
                   "value": 750
-                },
-                {
-                  "folded": true,
-                  "name": "Feedback",
-                  "persistentUuid": "e0ac71a9-a2fd-434d-b13a-f09f7d189278",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "Retroceso",
-                      "persistentUuid": "7fc515e8-9276-4909-8181-dc10a66cf9de",
-                      "type": "number",
-                      "value": 4
-                    },
-                    {
-                      "name": "Temblor",
-                      "persistentUuid": "efbe8220-06e5-46ff-b802-451cfd22edd1",
-                      "type": "number",
-                      "value": 0.06
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_SK9",
-                      "persistentUuid": "41d9574d-598e-4a54-ba0c-20072fa205b1"
-                    }
-                  ]
                 },
                 {
                   "name": "Penetracion",
@@ -36077,6 +36078,26 @@
                   "persistentUuid": "649f4910-f2f0-43e3-aab3-7d1d72def220",
                   "type": "string",
                   "value": "Bala"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_SK9",
+                      "persistentUuid": "09026b41-7d09-486e-949a-369a12b25162"
+                    }
+                  ],
+                  "persistentUuid": "b56fb0b7-d2e9-4c4e-817f-2dc0ad1883d0"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Ligera",
+                  "persistentUuid": "0c682006-9220-4eb5-a151-de0d7f2d075a"
                 }
               ]
             },
@@ -36115,38 +36136,6 @@
                   "persistentUuid": "a89454ed-8203-4391-ac0a-ad60dbd5bf1f",
                   "type": "number",
                   "value": 1000
-                },
-                {
-                  "folded": true,
-                  "name": "Feedback",
-                  "persistentUuid": "94ee8d19-1f6f-46db-88dd-3e3f7855e084",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "persistentUuid": "8bfca983-89ed-4ff9-83be-0a3d1ee684fe",
-                      "type": "number",
-                      "value": 0.06
-                    },
-                    {
-                      "name": "Retroceso",
-                      "persistentUuid": "37bcf7cd-00d2-461b-ac47-1ce9ebf3be63",
-                      "type": "number",
-                      "value": 7
-                    },
-                    {
-                      "name": "Temblor",
-                      "persistentUuid": "4e414de6-1b57-458d-962a-d7c55f186ab1",
-                      "type": "number",
-                      "value": 0.1
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_SKD9",
-                      "persistentUuid": "67c77a88-10bd-44f1-8277-31e4b6d3e2cf"
-                    }
-                  ]
                 },
                 {
                   "name": "Penetracion",
@@ -36266,6 +36255,38 @@
                   "type": "number",
                   "value": 18,
                   "persistentUuid": "00dc2035-6aa9-44ae-9d10-61d18b95d0fb"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 7,
+                      "persistentUuid": "0de19b0a-5022-4bba-82a4-3edd38b11182"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.1,
+                      "persistentUuid": "6b06b667-dc78-4743-a901-79f6ccb3a49c"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_SKD9",
+                      "persistentUuid": "bf5a949d-e4a4-449b-a446-8b9fd2d81f28"
+                    }
+                  ],
+                  "persistentUuid": "0ff8ba60-93d5-4d63-ae58-55a00c4eaf0b"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Pesada",
+                  "persistentUuid": "0ed41d4c-ba2d-46b7-9c1e-135c785b2605"
                 }
               ]
             },
@@ -36303,32 +36324,6 @@
                   "type": "number",
                   "value": 420,
                   "persistentUuid": "2cb92b7d-87f5-4dd2-a4ae-897a03d7edc2"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 3,
-                      "persistentUuid": "48fbe907-81ce-4ac0-8421-1a2e9c33d432"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.04,
-                      "persistentUuid": "57b175b9-7e8b-4fac-b27a-5f0b31338419"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Revolver",
-                      "persistentUuid": "5fb2d00e-ffe2-4490-ae4a-7a90d8bc3b49"
-                    }
-                  ],
-                  "persistentUuid": "9a9d2007-2087-46a7-965d-d7290012c3bc"
                 },
                 {
                   "name": "Penetracion",
@@ -36411,6 +36406,44 @@
                   "type": "number",
                   "value": 12,
                   "persistentUuid": "926472b0-98f1-4490-abb4-1003043fdbcd"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 7,
+                      "persistentUuid": "60751f4a-dd11-441b-a77a-ae7e1c199b65"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.09,
+                      "persistentUuid": "26719f09-6143-4946-a4d5-8014be0a1d0f"
+                    },
+                    {
+                      "name": "Casquillo",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "3326207a-90d5-4b65-8b34-225218c90cc6"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Revolver",
+                      "persistentUuid": "369cab82-1a64-4dfc-aea4-0b8880c62ee3"
+                    }
+                  ],
+                  "persistentUuid": "a710f702-368c-4121-a4b6-87cfc0c15823"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Pesada",
+                  "persistentUuid": "63f12ce4-aa06-465f-87a8-1cd232af87e2"
                 }
               ],
               "persistentUuid": "eb6ed957-6421-411a-bbac-3adb62ed0844"
@@ -36443,38 +36476,6 @@
                   "type": "number",
                   "value": 680,
                   "persistentUuid": "474fa80d-a6de-4148-94c3-e11fc788d841"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.02,
-                      "persistentUuid": "216335e6-0974-4e7d-835f-a34adf92d003"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 3,
-                      "persistentUuid": "e4073a5e-5fc1-4803-ab64-0d66dab17454"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.05,
-                      "persistentUuid": "d50fdd56-332e-421d-8cb8-401790253e9c"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Carabina",
-                      "persistentUuid": "7c653dc0-3072-4263-a2e0-4251f9696254"
-                    }
-                  ],
-                  "persistentUuid": "d809e31a-f696-4bca-9dd9-fc43d6781a75"
                 },
                 {
                   "name": "Penetracion",
@@ -36562,6 +36563,26 @@
                   "type": "string",
                   "value": "Carabina",
                   "persistentUuid": "31f67b5c-877c-4c85-98e5-493c79691331"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Carabina",
+                      "persistentUuid": "af0dc0d6-a83a-4da6-91c5-756352577aca"
+                    }
+                  ],
+                  "persistentUuid": "f7e746b9-8375-45a8-88e6-f3979be43c35"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Ligera",
+                  "persistentUuid": "d72a8ac2-b5c3-4743-a1ba-7394a008deac"
                 }
               ],
               "persistentUuid": "02bc8983-03ae-4a94-9dfa-cae673e57909"
@@ -36600,38 +36621,6 @@
                   "type": "number",
                   "value": 400,
                   "persistentUuid": "f365ab72-11ab-415d-b70d-c28a9496cf96"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.07,
-                      "persistentUuid": "38070abe-2e51-4119-98e5-944823c7b60c"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 10,
-                      "persistentUuid": "b5bb6cbf-d4ce-4493-a2c4-b5e6c144a0b8"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.14,
-                      "persistentUuid": "5d94c59b-c550-4dab-9081-a6228c60651e"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_EscopetaAuto",
-                      "persistentUuid": "0f0a8e5c-4141-4dd9-babf-ffde39db7a55"
-                    }
-                  ],
-                  "persistentUuid": "67a1928a-6aed-4d79-8130-235ad4351a4a"
                 },
                 {
                   "name": "Penetracion",
@@ -36709,6 +36698,32 @@
                   "type": "number",
                   "value": 9,
                   "persistentUuid": "232291d1-e0d8-4151-a5f4-bb57f352fe01"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Casquillo",
+                      "type": "string",
+                      "value": "Cartucho",
+                      "persistentUuid": "1af3c7da-8421-4aab-8f52-715b87a9f88a"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_EscopetaAuto",
+                      "persistentUuid": "9b3d16c4-77d7-4242-90d6-a931eaaaa0f7"
+                    }
+                  ],
+                  "persistentUuid": "31d81884-6c1f-4143-b1fa-b4fe178f6fad"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Pesada",
+                  "persistentUuid": "ff9347ff-41d9-4cc1-8373-9ea0f3359bc6"
                 }
               ],
               "persistentUuid": "351b1a82-ff4e-4c52-8b2b-6f2d3597826a"
@@ -36747,38 +36762,6 @@
                   "type": "number",
                   "value": 340,
                   "persistentUuid": "39c5401d-7003-4131-ba15-c23bf2d3e017"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.012,
-                      "persistentUuid": "541ee3ea-5c82-4f0b-b1f0-df88406de482"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 3,
-                      "persistentUuid": "33b0d730-584c-4c8f-8e18-8d028a7deec2"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.03,
-                      "persistentUuid": "f9a1f1cf-f4c1-4ff8-b9a3-975b2d808cd6"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Rata",
-                      "persistentUuid": "0d242b0a-c59f-43d9-8679-584cbb23d02d"
-                    }
-                  ],
-                  "persistentUuid": "89b1e764-03f0-41b3-bc7e-e67f45f7bf69"
                 },
                 {
                   "name": "Penetracion",
@@ -36849,6 +36832,26 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "39119366-a51c-4629-a9f1-11cb0b39e06b"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Rata",
+                      "persistentUuid": "fbdef45e-fdbe-40b0-9d8f-49210a403085"
+                    }
+                  ],
+                  "persistentUuid": "008c75ba-cd84-45e5-b13f-699a1741e365"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Ligera",
+                  "persistentUuid": "688436c0-d2cf-4ac4-8b19-f81471ea9ca0"
                 }
               ],
               "persistentUuid": "15c5a8e0-aa79-42a2-8c5a-2a6b00ba7a3f"
@@ -36887,38 +36890,6 @@
                   "type": "number",
                   "value": 280,
                   "persistentUuid": "200b02e3-9c8e-48b4-b898-b496ddd8dfd8"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.005,
-                      "persistentUuid": "09e32ac2-4a56-4609-a4d3-7287218a71d2"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 2,
-                      "persistentUuid": "6d7e9367-5103-4634-8e3c-ad137d705da6"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.03,
-                      "persistentUuid": "c1fe098c-ced6-4e0f-aadf-8bedca3e2c7e"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Zumbador",
-                      "persistentUuid": "cb0f337b-451c-4a33-83b7-a9491f1dfe8c"
-                    }
-                  ],
-                  "persistentUuid": "b0470837-7f99-4cfb-90d6-7468a5094350"
                 },
                 {
                   "name": "Penetracion",
@@ -36989,6 +36960,38 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "214b0fd7-c23b-4b5d-abe2-1967701e53fe"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "7efd4a22-8f5a-4b21-9f07-406754f45cf9"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.03,
+                      "persistentUuid": "be36c1d6-049f-41e8-a00c-acf2592562af"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Zumbador",
+                      "persistentUuid": "d24c28b4-001d-407b-8ae5-496210f227e4"
+                    }
+                  ],
+                  "persistentUuid": "717034a4-421f-48dd-917b-5f15d84a36ae"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Automatica",
+                  "persistentUuid": "94fed58d-97be-43bf-b05e-2c61d75b3841"
                 }
               ],
               "persistentUuid": "c275ecf3-9e55-46f3-be3e-1a8aba81553f"
@@ -37027,38 +37030,6 @@
                   "type": "number",
                   "value": 260,
                   "persistentUuid": "ee4793c6-b0a8-4e76-9a80-84b34034f5b3"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.073,
-                      "persistentUuid": "64a75bf7-1c9b-4c81-abfc-d69e944e8b9c"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 11,
-                      "persistentUuid": "3e644036-078d-4e34-8a39-2d5eb7358326"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.15,
-                      "persistentUuid": "883e3fb6-dd6f-4385-a57a-1101b0200712"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Recortada",
-                      "persistentUuid": "3508806d-c60e-4b70-843a-7ff4d356ad75"
-                    }
-                  ],
-                  "persistentUuid": "fc7d271b-153a-4dc8-9721-feb30356836b"
                 },
                 {
                   "name": "Penetracion",
@@ -37120,6 +37091,38 @@
                   "type": "number",
                   "value": 10,
                   "persistentUuid": "7d8d489a-1ddc-4bf2-adfa-54e7d35a3b2c"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Casquillo",
+                      "type": "string",
+                      "value": "Cartucho",
+                      "persistentUuid": "3d966522-2ea1-4ed3-8609-fc3fb680b3de"
+                    },
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 12,
+                      "persistentUuid": "d2ba3151-a412-487f-82f6-c7ec033902ee"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Recortada",
+                      "persistentUuid": "632cce3d-20d1-4174-be78-26107412be69"
+                    }
+                  ],
+                  "persistentUuid": "18627d21-2435-4d0f-87da-d7f716cc16f0"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Pesada",
+                  "persistentUuid": "add05122-6cf8-41d2-b1ad-e2b23ec7c0b9"
                 }
               ],
               "persistentUuid": "1c5c1c19-a768-409d-962f-9ffdf8e5c9e9"
@@ -37158,38 +37161,6 @@
                   "type": "number",
                   "value": 460,
                   "persistentUuid": "e0ae88dc-7dd0-452e-a6d2-9e4bd3fd8e8d"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.039,
-                      "persistentUuid": "dc32fa27-a416-478f-a3f0-fb825a5484fa"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 7,
-                      "persistentUuid": "d374f539-6c6d-405b-a82e-4fdcc4a562df"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.09,
-                      "persistentUuid": "ee74905e-6f13-44d7-b924-8ae67b69ab09"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Aguila",
-                      "persistentUuid": "c3a3dda1-445e-499c-a21c-28b282061c15"
-                    }
-                  ],
-                  "persistentUuid": "39a79c2c-2548-43ba-a6e2-0b1ed05bf0ba"
                 },
                 {
                   "name": "Penetracion",
@@ -37266,6 +37237,38 @@
                   "type": "number",
                   "value": 16,
                   "persistentUuid": "25cb5654-d873-48bf-843a-d60be57bf58d"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 7,
+                      "persistentUuid": "f7cfa34d-9855-4a27-8f6a-0250ef0e47f6"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.09,
+                      "persistentUuid": "4fa577dd-274b-4948-a500-b82728598cc3"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Aguila",
+                      "persistentUuid": "c8efc02e-75fe-45aa-b284-df8be33691ee"
+                    }
+                  ],
+                  "persistentUuid": "f788f446-4a5b-45af-bbb0-5cc5ff4f5aad"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Pesada",
+                  "persistentUuid": "3e7e2272-12f5-4518-9415-b3a965f51e5b"
                 }
               ],
               "persistentUuid": "a735683e-ae2d-4397-81c3-c16c8aeafe95"
@@ -37304,38 +37307,6 @@
                   "type": "number",
                   "value": 430,
                   "persistentUuid": "89020831-bb1b-4441-aae2-1f5af44481b9"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.008,
-                      "persistentUuid": "6ee91197-dfaf-42ba-ac49-9f8800327f0f"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 2,
-                      "persistentUuid": "29a36284-2b6c-4751-b6c8-b264238e4b3a"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.03,
-                      "persistentUuid": "053052cd-127d-441b-a295-5a3bc92290fe"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Avispa",
-                      "persistentUuid": "1d03b759-c06b-45c9-ae7e-ea7e466dc5ee"
-                    }
-                  ],
-                  "persistentUuid": "551ce33c-9a78-4d45-8111-fbfbfe67a1bc"
                 },
                 {
                   "name": "Penetracion",
@@ -37411,6 +37382,38 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "71a1466f-6cb4-4085-af17-a4ddb0ff8b0b"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "23fc0474-5e29-4eaa-bc95-d7d9dd7785c7"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.03,
+                      "persistentUuid": "d63c7bf9-b676-4564-b821-788e23e97e0e"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Avispa",
+                      "persistentUuid": "acdcf581-7dff-48ac-9cf8-64f01d9a907e"
+                    }
+                  ],
+                  "persistentUuid": "ab9d19e5-f7dd-4da3-a17d-6497b809044d"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Automatica",
+                  "persistentUuid": "c05d820a-5494-4a80-92e1-bad77d9e23ab"
                 }
               ],
               "persistentUuid": "914a3f2c-4d36-4c8b-94a6-3b7db77f4e39"
@@ -37449,38 +37452,6 @@
                   "type": "number",
                   "value": 620,
                   "persistentUuid": "d49cda58-5175-41d7-9d91-3fcf2bc1fed8"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.017,
-                      "persistentUuid": "ec29d72b-4ffe-49cb-8d75-319bb9982c99"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 5,
-                      "persistentUuid": "4ea56c04-4239-4c67-9864-a2263b5c8899"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.07,
-                      "persistentUuid": "300b8225-5525-4ab3-bf0e-d1a8868a7989"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_VK47",
-                      "persistentUuid": "3b59e7b4-a972-41d7-a585-f5afbbce8336"
-                    }
-                  ],
-                  "persistentUuid": "11cce045-c28b-455b-8488-c536d844f98e"
                 },
                 {
                   "name": "Penetracion",
@@ -37556,6 +37527,38 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "6dc29e44-d4c6-442d-9afc-434d8f0446c0"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 5,
+                      "persistentUuid": "135436db-53ad-4097-a840-0e8a8ade1acd"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.07,
+                      "persistentUuid": "e8b96bae-e851-4950-bb51-d767cdce2033"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_VK47",
+                      "persistentUuid": "99bda22d-6484-4c77-b0dd-d0b0f4d4b0d9"
+                    }
+                  ],
+                  "persistentUuid": "c26d2741-22fa-4bdb-be45-acb39a6a48ba"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Automatica",
+                  "persistentUuid": "fe420fee-9f5f-42e3-be6c-b9e7d3f34f66"
                 }
               ],
               "persistentUuid": "07a2b8d9-f8fc-4f3e-8779-54daee567dca"
@@ -37594,38 +37597,6 @@
                   "type": "number",
                   "value": 560,
                   "persistentUuid": "c37af73f-53d2-4d03-afc2-4fb967bdfe5d"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.011,
-                      "persistentUuid": "7ab82eb2-e854-48d9-9f38-32430a2cc0e9"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 3,
-                      "persistentUuid": "8bbf2bcf-f9f9-4aa7-945b-3e116375b55c"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.05,
-                      "persistentUuid": "c7f6d3b0-da06-4eff-b167-65462b0b1040"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Clarin",
-                      "persistentUuid": "d4502ac9-71ff-4f4b-804d-0cb8522fc9e8"
-                    }
-                  ],
-                  "persistentUuid": "a4218b92-8c34-428b-ae2f-ba08762df424"
                 },
                 {
                   "name": "Penetracion",
@@ -37701,6 +37672,26 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "9f377e7b-25b4-4f53-beb0-c5f60d7effc6"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Clarin",
+                      "persistentUuid": "8f8a7d01-11aa-4f8b-8b24-ffd58f970af8"
+                    }
+                  ],
+                  "persistentUuid": "de85c209-6b0c-43fb-a60b-8e92fcc997a3"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Automatica",
+                  "persistentUuid": "96f200ae-ebd5-471c-b00f-05305f90ceb8"
                 }
               ],
               "persistentUuid": "48c56704-fcb0-497a-8e86-91a30028a11b"
@@ -37739,38 +37730,6 @@
                   "type": "number",
                   "value": 680,
                   "persistentUuid": "311f8587-fc7f-49c1-8a47-12effe234b52"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.015,
-                      "persistentUuid": "f0485150-5a9a-4607-abf3-e95ab8898d94"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 3,
-                      "persistentUuid": "727865c1-e1d9-4120-8f2f-edd0e8de5e7f"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.04,
-                      "persistentUuid": "67fbfd7e-6011-482e-aafb-d99ea71526a5"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Lince",
-                      "persistentUuid": "f0cd456e-1be7-4126-bd53-525deda4d8ca"
-                    }
-                  ],
-                  "persistentUuid": "9d3e9e78-b098-499e-9e2c-6ba0b9825185"
                 },
                 {
                   "name": "Penetracion",
@@ -37846,6 +37805,26 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "423b07d8-7275-4824-8c97-155dbe6a5553"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Lince",
+                      "persistentUuid": "95943e8d-ba20-431e-b68a-0c668dba1498"
+                    }
+                  ],
+                  "persistentUuid": "f2886da1-787f-4286-9a94-bdd6bc68d36d"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Automatica",
+                  "persistentUuid": "370e1934-020a-4b5e-9df7-92cf210ecdca"
                 }
               ],
               "persistentUuid": "85fac2cb-f677-4f43-820b-627e718bfd56"
@@ -37884,38 +37863,6 @@
                   "type": "number",
                   "value": 380,
                   "persistentUuid": "02ffd177-820b-4484-a579-f14411ab2b10"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.006,
-                      "persistentUuid": "d512a8a3-5dfb-42a3-afd6-5ff1929d1bdf"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 1.5,
-                      "persistentUuid": "ba6fbe2f-842d-425b-8998-9de1733e79d4"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.025,
-                      "persistentUuid": "15279a94-33ab-4f88-9fa5-9c31acf39e4e"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Vibora",
-                      "persistentUuid": "647de1c3-775c-4cf5-b581-67221f92dcb2"
-                    }
-                  ],
-                  "persistentUuid": "5490a66c-6ad1-4c1c-99c5-048562ae2f74"
                 },
                 {
                   "name": "Penetracion",
@@ -37991,6 +37938,38 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "3d8670df-581e-45ac-b4ea-5eb8c1645691"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 1.5,
+                      "persistentUuid": "73991914-5742-4384-8240-34bc1aebc727"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.025,
+                      "persistentUuid": "6617b9d5-be43-4297-b2a4-89633ad09cc3"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Vibora",
+                      "persistentUuid": "8da7f899-8ca1-4647-8d2b-a5fef60b1fb4"
+                    }
+                  ],
+                  "persistentUuid": "88c470e3-1d34-417f-b2ce-28e3955c3614"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Automatica",
+                  "persistentUuid": "39564efd-e976-43a8-8d6e-2d11b874f181"
                 }
               ],
               "persistentUuid": "858a48c1-9959-4231-a8d5-6d923707b416"
@@ -38029,38 +38008,6 @@
                   "type": "number",
                   "value": 460,
                   "persistentUuid": "1a01463d-0540-4cb9-a8b1-862a9c09446f"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.007,
-                      "persistentUuid": "9b5514e6-f729-44c0-b165-edd48d54d3d8"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 1.5,
-                      "persistentUuid": "993382a8-0f1a-4553-a14e-74b5c5dde90f"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.025,
-                      "persistentUuid": "0f490bb1-8487-4cbd-89cb-2b62090fe8a8"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Colmena",
-                      "persistentUuid": "3e300599-ceba-42c3-85f0-052133c883c6"
-                    }
-                  ],
-                  "persistentUuid": "64735a1d-959e-40b6-98cc-120bb94a2085"
                 },
                 {
                   "name": "Penetracion",
@@ -38126,6 +38073,38 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "9800aa6b-6dca-481a-9f8c-81a26a0ddd2c"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 1.5,
+                      "persistentUuid": "ba68db51-b12d-4251-9b56-b23941336444"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.025,
+                      "persistentUuid": "d7450895-cdd5-450a-be8d-77a8faf51e0a"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Colmena",
+                      "persistentUuid": "d2e6b9d5-0d4d-417a-a744-c48662a5f68a"
+                    }
+                  ],
+                  "persistentUuid": "764b1218-c754-457e-bb8e-a7c36e1855e9"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Automatica",
+                  "persistentUuid": "d1c71a11-3bec-44da-a007-c35bdd2564bf"
                 }
               ],
               "persistentUuid": "549fa20d-8e26-4fcc-8840-208b25fc7fb7"
@@ -38164,38 +38143,6 @@
                   "type": "number",
                   "value": 1100,
                   "persistentUuid": "652183e1-d6a6-4533-92bd-1f4a2c586dfc"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.08,
-                      "persistentUuid": "5fb2d30e-b9af-44e5-8f06-82ab86e329e2"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 9,
-                      "persistentUuid": "fefc4059-2285-41d1-b7c9-71d4db4a7cfd"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.12,
-                      "persistentUuid": "4d6ab537-2a65-4382-ac55-56bbfcd4a551"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Halcon",
-                      "persistentUuid": "90fa90f5-6f2b-429f-a211-e33557da9d48"
-                    }
-                  ],
-                  "persistentUuid": "60dfc402-7086-40df-8eba-828d5f7eaf86"
                 },
                 {
                   "name": "Penetracion",
@@ -38315,6 +38262,26 @@
                   "type": "number",
                   "value": 32,
                   "persistentUuid": "f87ba14f-e8e0-434b-9e03-8a9feebb3943"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Halcon",
+                      "persistentUuid": "7d89177f-8f60-4102-aae0-a08e2c3b65f0"
+                    }
+                  ],
+                  "persistentUuid": "48dc9add-7e75-487f-a2cb-37c626c54daa"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Pesada",
+                  "persistentUuid": "d1717011-8ff0-4d08-8221-8d5f5beb17e8"
                 }
               ],
               "persistentUuid": "cb76d361-86e8-442e-84c3-758bf0c7d6c7"
@@ -38353,38 +38320,6 @@
                   "type": "number",
                   "value": 420,
                   "persistentUuid": "4323d7f6-ba43-4ab3-baec-66bbbfcb034f"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.017,
-                      "persistentUuid": "cd8e5336-0a72-4a4a-86d9-6a646d827c8e"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 2,
-                      "persistentUuid": "de049b97-87c6-41e1-b243-fa69042f248b"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.03,
-                      "persistentUuid": "ca5556c1-51d9-4053-a157-18e72d2dd350"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_PulsoP1",
-                      "persistentUuid": "8dcc5c6c-1bbd-4f85-beab-616257d010fe"
-                    }
-                  ],
-                  "persistentUuid": "6b7d4dd7-4e9e-4a33-ae65-1589ce410d42"
                 },
                 {
                   "name": "Penetracion",
@@ -38456,6 +38391,26 @@
                   "type": "number",
                   "value": 0.25,
                   "persistentUuid": "eb4e28a7-fbf9-4a77-bd74-dd89aa4ea322"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_PulsoP1",
+                      "persistentUuid": "c5d3ea0b-1e55-454e-9243-ccdd743a866c"
+                    }
+                  ],
+                  "persistentUuid": "104f581d-cb8a-4a15-91e1-0676bcf7169b"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Energia",
+                  "persistentUuid": "54b1a0e5-c458-4097-adf4-55ecf890c60b"
                 }
               ],
               "persistentUuid": "1bb59bf4-2b18-41c2-8ca9-3e4b32949ce7"
@@ -38494,38 +38449,6 @@
                   "type": "number",
                   "value": 760,
                   "persistentUuid": "c11e2855-4615-42e6-b113-aa5603876b4e"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.021,
-                      "persistentUuid": "453820a3-093f-416a-8d59-98b10f47287e"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 4,
-                      "persistentUuid": "4d69c655-0099-4334-ad43-bcac384e0ef9"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.06,
-                      "persistentUuid": "b2e759cd-699d-4018-aa31-b8300307112b"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Cicatriz",
-                      "persistentUuid": "9031540f-b828-418b-a438-e5b55ec46d39"
-                    }
-                  ],
-                  "persistentUuid": "d2e24123-c3d4-4610-a4b7-8810b44abc29"
                 },
                 {
                   "name": "Penetracion",
@@ -38601,6 +38524,32 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "ba2e56a9-1062-4aea-96c7-cdcf510d2db6"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 4,
+                      "persistentUuid": "5a08c9f5-c38a-4202-8aad-cac618006f10"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Cicatriz",
+                      "persistentUuid": "b42a74de-8db9-4952-a1a8-50e81437e4ab"
+                    }
+                  ],
+                  "persistentUuid": "31b1fad9-76a2-4cd0-8e56-834c3550c4e5"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Automatica",
+                  "persistentUuid": "7cb83884-8d85-442a-860f-d364af9877a3"
                 }
               ],
               "persistentUuid": "3b249f38-bad0-4d62-ad81-4833b4fb9639"
@@ -38639,38 +38588,6 @@
                   "type": "number",
                   "value": 700,
                   "persistentUuid": "b4cb4f9b-05d8-49c2-af68-9baff77cb75e"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.017,
-                      "persistentUuid": "de5e58a5-e767-4b48-801b-cba6f0b195e5"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 4,
-                      "persistentUuid": "6f30bb04-30fa-4720-b309-2cc1b9f9017b"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.07,
-                      "persistentUuid": "85d29fb1-49dd-4722-8686-48686185320b"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Martillo",
-                      "persistentUuid": "a11bfef4-8239-4817-92cb-ae64a950d230"
-                    }
-                  ],
-                  "persistentUuid": "4bfc6f88-1819-4e06-bf5a-dab8fac9a5da"
                 },
                 {
                   "name": "Penetracion",
@@ -38741,6 +38658,38 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "b016a733-a758-4347-89f9-ab1fe14b8c55"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 4,
+                      "persistentUuid": "2aa13c36-3bfe-4a2b-98e8-5d50accfe0c3"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.07,
+                      "persistentUuid": "7bdfcb95-974a-48c3-a606-616f080144bc"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Martillo",
+                      "persistentUuid": "c255f6c4-bd8f-4c7b-8137-498eb810a438"
+                    }
+                  ],
+                  "persistentUuid": "959df6a4-788a-4dd4-89ae-5c9503970079"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Automatica",
+                  "persistentUuid": "da6c6c7e-2b67-48e6-88f2-0c59c2697dcc"
                 }
               ],
               "persistentUuid": "876503b8-eb5e-460b-b9ea-352b0c0244de"
@@ -38779,38 +38728,6 @@
                   "type": "number",
                   "value": 650,
                   "persistentUuid": "bfec49d4-9639-406c-a661-9cd25e009e10"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.012,
-                      "persistentUuid": "5c797a85-e894-4886-88ce-96c046784893"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 0.5,
-                      "persistentUuid": "fa959fc9-b8c8-4911-8280-477cf5eb192b"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.015,
-                      "persistentUuid": "6bc66a97-ca1f-4562-b06f-b577d019bd36"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Prisma",
-                      "persistentUuid": "ebb545e6-02c1-4bd2-92f9-09f8f03489a4"
-                    }
-                  ],
-                  "persistentUuid": "5c2b2a5c-378a-4628-afd3-98dc304b2e53"
                 },
                 {
                   "name": "Penetracion",
@@ -38876,6 +38793,38 @@
                   "type": "string",
                   "value": "Laser",
                   "persistentUuid": "3487fea0-b8fd-42c3-ae46-f8c10aaf6973"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 0.5,
+                      "persistentUuid": "8a0da4c8-a9ae-494e-8703-2da3812c2a8e"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.015,
+                      "persistentUuid": "be8775ad-fd91-4c05-ae49-ac89ef48eb0d"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Prisma",
+                      "persistentUuid": "12afbb79-a62a-40ef-8a5a-7ccee62278fe"
+                    }
+                  ],
+                  "persistentUuid": "50032ccb-3628-482a-b384-69fcc90d966f"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Energia",
+                  "persistentUuid": "5e2a9934-1729-44c9-a7ba-39de834b98bc"
                 }
               ],
               "persistentUuid": "8587bbdf-e6dc-469d-a0fc-022db42225c0"
@@ -38914,38 +38863,6 @@
                   "type": "number",
                   "value": 300,
                   "persistentUuid": "77f83d10-a403-4477-a42e-f1094faa4288"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.045,
-                      "persistentUuid": "891d6615-c3ba-4cf7-802b-440b12e99428"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 6,
-                      "persistentUuid": "834d2739-5079-4940-a940-f925794ff359"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.1,
-                      "persistentUuid": "02c0be63-5f93-4d56-8408-47dbbc72e6d8"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Arco",
-                      "persistentUuid": "57832646-93cc-4f69-af58-5df2dbd11cd4"
-                    }
-                  ],
-                  "persistentUuid": "b778cb56-3fee-45b0-8e43-bbe12da9ed57"
                 },
                 {
                   "name": "Penetracion",
@@ -39018,6 +38935,44 @@
                   "type": "number",
                   "value": 4,
                   "persistentUuid": "1d004a41-e044-41ba-97cc-196dd650c008"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 6,
+                      "persistentUuid": "4787bbe1-2abe-43d6-9bf9-83047d5988a1"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.1,
+                      "persistentUuid": "21676047-cfbe-47c9-9c75-92811d022d38"
+                    },
+                    {
+                      "name": "PausaImpacto",
+                      "type": "number",
+                      "value": 0.045,
+                      "persistentUuid": "049bd932-bbf0-46eb-b3eb-8b2b9d1e4b65"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Arco",
+                      "persistentUuid": "694b3b25-49a6-4d36-997e-0d862d1a5788"
+                    }
+                  ],
+                  "persistentUuid": "c32b844e-6651-4aef-82ce-487968ad9f0f"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Energia",
+                  "persistentUuid": "cb08a22d-e99b-46b6-a37f-a3213425ef14"
                 }
               ],
               "persistentUuid": "05dde95f-9588-486d-8e71-a57f7fb4a3a6"
@@ -39056,38 +39011,6 @@
                   "type": "number",
                   "value": 1200,
                   "persistentUuid": "89d6fd8c-eb6e-4de4-9df6-bfdb834a6f1e"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.08,
-                      "persistentUuid": "42a18c0d-6a28-41d8-94a3-277462c597fe"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 14,
-                      "persistentUuid": "bce8d0b3-55f6-42f2-8a99-6fc9e2e68834"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.2,
-                      "persistentUuid": "df1df0b1-bbb2-4b45-9a00-ed0eb825718e"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Behemot",
-                      "persistentUuid": "5a8a5950-fdb7-40fb-be12-c2472738570b"
-                    }
-                  ],
-                  "persistentUuid": "becbe926-e72f-4dc5-9a01-cdcff00237b2"
                 },
                 {
                   "name": "Penetracion",
@@ -39207,6 +39130,38 @@
                   "type": "number",
                   "value": 46,
                   "persistentUuid": "07c33f81-a832-4010-a412-0c660b2e72e5"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 14,
+                      "persistentUuid": "a092697d-278c-4e94-8eb8-6696366b9120"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.2,
+                      "persistentUuid": "cac06214-5f1a-44da-94a0-fcca3281dcd1"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Behemot",
+                      "persistentUuid": "8ebcc62e-f71e-4f04-b440-d5995cedfa58"
+                    }
+                  ],
+                  "persistentUuid": "1b1cc8ff-3c86-4fbb-82e2-ef9f91afe53f"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Pesada",
+                  "persistentUuid": "654396c6-a5eb-484a-aa59-e29ecf022ebe"
                 }
               ],
               "persistentUuid": "88d7a400-e8e8-4286-a120-deac8d785635"
@@ -39245,38 +39200,6 @@
                   "type": "number",
                   "value": 650,
                   "persistentUuid": "ae196e3a-147c-4b85-9871-782e719e0f17"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.023,
-                      "persistentUuid": "e1baaf4b-6767-4dd8-9322-51b7cd8f5058"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 9,
-                      "persistentUuid": "99ea0a88-12ef-40f2-8104-5978f93082e7"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.12,
-                      "persistentUuid": "6dbbf4fe-5eda-4416-b9d5-f894c619e043"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Nova",
-                      "persistentUuid": "d3b1f77b-6fc6-4b6c-ae25-9f6c1e9b641c"
-                    }
-                  ],
-                  "persistentUuid": "c0e89619-7476-4df7-893e-cd09a31a5789"
                 },
                 {
                   "name": "Penetracion",
@@ -39342,6 +39265,38 @@
                   "type": "string",
                   "value": "Plasma",
                   "persistentUuid": "2cb007e1-cbed-4022-b076-a9ddac902fc9"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 9,
+                      "persistentUuid": "55d63b88-564c-4e0d-96d6-03b78fe4d01d"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.12,
+                      "persistentUuid": "4cbc2336-28a3-4d75-b829-2c5252628256"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Nova",
+                      "persistentUuid": "f055e76c-15b5-44bd-9c4c-cae04a796dc2"
+                    }
+                  ],
+                  "persistentUuid": "45bcc5e6-1339-4d06-b320-6c75ff073922"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Energia",
+                  "persistentUuid": "ff16a5d3-bced-496a-8c50-2d3990168ead"
                 }
               ],
               "persistentUuid": "a919c574-eb8a-47ca-b54c-42a3112698d1"
@@ -39380,38 +39335,6 @@
                   "type": "number",
                   "value": 380,
                   "persistentUuid": "db6a7535-ae7a-46d8-b371-e56198d64040"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.009,
-                      "persistentUuid": "950b28d0-7533-4ab5-aab1-876536175ec8"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 1,
-                      "persistentUuid": "e6a0f710-ec1e-4d87-8d21-870a8c748e40"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.02,
-                      "persistentUuid": "8a9bee2e-a002-4b2f-9193-efdd2f84c085"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_MandoCero",
-                      "persistentUuid": "d0477679-3d3c-4062-b85b-0b1f7af0a1c8"
-                    }
-                  ],
-                  "persistentUuid": "179c2dab-1a18-4a8d-8010-c2a7e378f0a5"
                 },
                 {
                   "name": "Penetracion",
@@ -39473,6 +39396,26 @@
                   "type": "number",
                   "value": 1.8,
                   "persistentUuid": "2f184dda-35de-4982-befb-9b706786f6d2"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_MandoCero",
+                      "persistentUuid": "8152147e-bc74-4b36-9aa2-0f51e854cb54"
+                    }
+                  ],
+                  "persistentUuid": "033d59d2-a8c2-4f83-ae66-595430d13aef"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Energia",
+                  "persistentUuid": "aef0f0d9-7610-4fbf-8dca-f4c0241add29"
                 }
               ],
               "persistentUuid": "936fdb42-0182-4d00-950e-8995717f352f"
@@ -39511,38 +39454,6 @@
                   "type": "number",
                   "value": 560,
                   "persistentUuid": "e76ce247-a9eb-49c5-b961-1b47a590aec0"
-                },
-                {
-                  "name": "Feedback",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "PausaImpacto",
-                      "type": "number",
-                      "value": 0.04,
-                      "persistentUuid": "ed5e69d3-c83b-439c-a1a9-af7340e6d501"
-                    },
-                    {
-                      "name": "Retroceso",
-                      "type": "number",
-                      "value": 5,
-                      "persistentUuid": "44160e8f-7317-4a6a-b0ef-5c7ffcee2a64"
-                    },
-                    {
-                      "name": "Temblor",
-                      "type": "number",
-                      "value": 0.08,
-                      "persistentUuid": "7ad3027f-e4d1-42ae-aa1b-0d0bb6ee72ff"
-                    },
-                    {
-                      "name": "Sonido",
-                      "type": "string",
-                      "value": "Disparo_Desgarrador",
-                      "persistentUuid": "9fff84c8-fa37-45f3-8686-795ffb92a91b"
-                    }
-                  ],
-                  "persistentUuid": "857ee083-7b29-4ae5-9df4-3b005a4f7ac0"
                 },
                 {
                   "name": "Penetracion",
@@ -39609,6 +39520,44 @@
                   "type": "number",
                   "value": 5,
                   "persistentUuid": "1b4c24c2-95cf-40c4-a2ca-041bae0e8113"
+                },
+                {
+                  "name": "Feedback",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 5,
+                      "persistentUuid": "9895ed5e-96ac-401b-9280-09789717fde9"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.08,
+                      "persistentUuid": "ca7db64a-18ba-4030-9082-fba8d43aaefa"
+                    },
+                    {
+                      "name": "PausaImpacto",
+                      "type": "number",
+                      "value": 0.04,
+                      "persistentUuid": "480fe7a1-4037-4a2e-8058-b62347b02686"
+                    },
+                    {
+                      "name": "Sonido",
+                      "type": "string",
+                      "value": "Disparo_Desgarrador",
+                      "persistentUuid": "83858b00-cf7d-4c2e-b8c5-d3b2ccf76185"
+                    }
+                  ],
+                  "persistentUuid": "74dd61ad-8d3f-421a-86ca-274becd8f71b"
+                },
+                {
+                  "name": "Familia",
+                  "type": "string",
+                  "value": "Energia",
+                  "persistentUuid": "086c5254-4626-4e6a-8539-5e99c26b7028"
                 }
               ],
               "persistentUuid": "86132ca9-9a5e-4394-8c42-8fe1569114fb"
@@ -40789,12 +40738,6 @@
                   "value": 2.5
                 },
                 {
-                  "name": "PausaImpacto",
-                  "persistentUuid": "663a8a22-ee48-4189-9cf6-6ab197f359d3",
-                  "type": "number",
-                  "value": 0.03
-                },
-                {
                   "folded": true,
                   "name": "Recarga",
                   "persistentUuid": "99731c1d-c01d-4de8-a217-9c23a4676ed0",
@@ -40863,28 +40806,10 @@
                   ]
                 },
                 {
-                  "name": "Retroceso",
-                  "persistentUuid": "6057437e-6b2b-412c-8623-125d5414faf1",
-                  "type": "number",
-                  "value": 4
-                },
-                {
-                  "name": "RetrocesoVuelve",
-                  "persistentUuid": "4e97696b-2250-4bf1-af16-87ba4670bd44",
-                  "type": "number",
-                  "value": 0.08
-                },
-                {
                   "name": "Sonido",
                   "persistentUuid": "83b73838-72a5-4506-a69d-b7e134d2cfd9",
                   "type": "string",
                   "value": "Disparo"
-                },
-                {
-                  "name": "Temblor",
-                  "persistentUuid": "795c49da-a0ab-4ce4-b95d-9c6f21f190cb",
-                  "type": "number",
-                  "value": 0.05
                 },
                 {
                   "name": "PausaTope",
@@ -46618,12 +46543,6 @@
               "type": "structure",
               "children": [
                 {
-                  "name": "Disparo",
-                  "persistentUuid": "1aa80a4d-499a-4093-b286-65875c519ed0",
-                  "type": "string",
-                  "value": "Fogonazo"
-                },
-                {
                   "name": "Distancia",
                   "persistentUuid": "26d1ee00-85d6-4e2e-aac1-a160dd1c9bb9",
                   "type": "number",
@@ -48492,6 +48411,190 @@
                 }
               ],
               "persistentUuid": "45a2374c-bfc4-47c2-bc3a-dd1f64e9bd46"
+            },
+            {
+              "name": "Familias",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Ligera",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 4,
+                      "persistentUuid": "b1f64741-94fd-4a3c-981b-6d4f21e97d02"
+                    },
+                    {
+                      "name": "RetrocesoVuelve",
+                      "type": "number",
+                      "value": 0.08,
+                      "persistentUuid": "ec69de6b-1e08-4150-9968-789418a99fbb"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.04,
+                      "persistentUuid": "0ec9ea92-dacb-4265-b252-2b669b9e9724"
+                    },
+                    {
+                      "name": "PausaImpacto",
+                      "type": "number",
+                      "value": 0.02,
+                      "persistentUuid": "09f034a8-69ce-4161-a54e-49ea104fe3e3"
+                    },
+                    {
+                      "name": "Fogonazo",
+                      "type": "string",
+                      "value": "Fogonazo",
+                      "persistentUuid": "1fb2933f-1c66-4ba7-bdfd-1c0baff06bce"
+                    },
+                    {
+                      "name": "Casquillo",
+                      "type": "string",
+                      "value": "Casquillo",
+                      "persistentUuid": "1a122687-c6aa-4d2b-88d4-0a29d8e0817d"
+                    }
+                  ],
+                  "persistentUuid": "411606b4-2662-40a1-af28-4978cb9cf2fe"
+                },
+                {
+                  "name": "Automatica",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 3,
+                      "persistentUuid": "c5dd64cc-3ebf-4688-bc90-fb5ad7192df3"
+                    },
+                    {
+                      "name": "RetrocesoVuelve",
+                      "type": "number",
+                      "value": 0.05,
+                      "persistentUuid": "698c00cc-94e7-4122-a1d9-36e482ae6c85"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.05,
+                      "persistentUuid": "cd015320-195c-4e12-b188-44d806e5d44f"
+                    },
+                    {
+                      "name": "PausaImpacto",
+                      "type": "number",
+                      "value": 0.012,
+                      "persistentUuid": "5e39608a-8771-4266-9758-c33d24ee116c"
+                    },
+                    {
+                      "name": "Fogonazo",
+                      "type": "string",
+                      "value": "FogonazoCorto",
+                      "persistentUuid": "75c5624d-593c-45c2-b980-179f77a5fda1"
+                    },
+                    {
+                      "name": "Casquillo",
+                      "type": "string",
+                      "value": "Casquillo",
+                      "persistentUuid": "139a2d29-9657-4003-b84b-2e4ec9f4a122"
+                    }
+                  ],
+                  "persistentUuid": "3e73bb6d-a9ca-4bc2-93a8-3dd00985aea2"
+                },
+                {
+                  "name": "Pesada",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 10,
+                      "persistentUuid": "46ef7eb3-cb1c-453a-8fa6-4d88ce62b9b8"
+                    },
+                    {
+                      "name": "RetrocesoVuelve",
+                      "type": "number",
+                      "value": 0.17,
+                      "persistentUuid": "921eebfe-dbfe-4d89-8e91-750f92198d6b"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.14,
+                      "persistentUuid": "4c51037f-142a-42b6-af88-d90ce3f45661"
+                    },
+                    {
+                      "name": "PausaImpacto",
+                      "type": "number",
+                      "value": 0.07,
+                      "persistentUuid": "1d9bb02e-c21b-4aae-8820-c0cb70ee5984"
+                    },
+                    {
+                      "name": "Fogonazo",
+                      "type": "string",
+                      "value": "FogonazoGrande",
+                      "persistentUuid": "0bed59a1-75a6-4efe-8997-3ed929bce9a4"
+                    },
+                    {
+                      "name": "Casquillo",
+                      "type": "string",
+                      "value": "Casquillo",
+                      "persistentUuid": "e73cc608-2495-46f5-b2cf-c0f325d327c7"
+                    }
+                  ],
+                  "persistentUuid": "3c934966-f002-4b8e-a790-9e80466f52a2"
+                },
+                {
+                  "name": "Energia",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Retroceso",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "a898548c-fe11-4da1-9246-a0e8b4c29b6f"
+                    },
+                    {
+                      "name": "RetrocesoVuelve",
+                      "type": "number",
+                      "value": 0.12,
+                      "persistentUuid": "a111c036-47c7-4205-8ebf-ca6474a8cf99"
+                    },
+                    {
+                      "name": "Temblor",
+                      "type": "number",
+                      "value": 0.025,
+                      "persistentUuid": "e91e4cca-0c5a-4bcb-b779-4d6f272c29d5"
+                    },
+                    {
+                      "name": "PausaImpacto",
+                      "type": "number",
+                      "value": 0.017,
+                      "persistentUuid": "b34690a6-f624-4aad-b2bb-d26466d16edb"
+                    },
+                    {
+                      "name": "Fogonazo",
+                      "type": "string",
+                      "value": "DestelloEnergia",
+                      "persistentUuid": "df7d11cc-8249-430b-a08f-1c1d86e2942b"
+                    },
+                    {
+                      "name": "Casquillo",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "c6c4846a-83fa-4298-b949-cbdde655c168"
+                    }
+                  ],
+                  "persistentUuid": "6610ba95-8bc3-4068-88b1-dd6e7549db2d"
+                }
+              ],
+              "persistentUuid": "364bc8f5-a7d9-4bf5-b897-69367ae8e498"
             }
           ]
         },
@@ -117234,6 +117337,418 @@
                 }
               ],
               "persistentUuid": "f6f1c7fb-3878-4a1d-b02f-81376aa86c32"
+            },
+            {
+              "name": "FogonazoCorto",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "1d1fb827-08fe-433f-9de0-5b58d367d60a"
+                },
+                {
+                  "name": "Baja",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "d39a08f8-6f05-4065-a397-80b0ce571812"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "c221c3f4-f4f0-4cd9-99b3-f9c56713de93"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "403ac8e5-b85d-4825-b6c9-f71ad8289eea"
+                },
+                {
+                  "name": "ColorFin",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "2b5747cd-028b-4b8b-982f-86a6be5b0e2a"
+                },
+                {
+                  "name": "Duracion",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "dd9ab73d-8439-40f6-be4d-fe7d3d8c36ab"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 0.38,
+                  "persistentUuid": "89b64711-73e7-4ef8-8288-f579678550f9"
+                },
+                {
+                  "name": "Flujo",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "4b112581-9036-4e38-8ca0-a348c90f5c92"
+                },
+                {
+                  "name": "Objeto",
+                  "type": "string",
+                  "value": "Effect_Arma",
+                  "persistentUuid": "a22c9b12-cb15-4f47-949e-dee1971e1f39"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "fb15a8ec-3e15-4b9c-9e57-2c58bd4c117a"
+                },
+                {
+                  "name": "Temblor",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9dc592a1-d89e-4a86-998b-34975b835b41"
+                },
+                {
+                  "name": "Z",
+                  "type": "number",
+                  "value": 6,
+                  "persistentUuid": "024c82dd-de46-43a0-aca3-c82b3a425fd3"
+                }
+              ],
+              "persistentUuid": "299ef2c6-fc7e-4d7d-ab55-baa909f3c009"
+            },
+            {
+              "name": "FogonazoGrande",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "b94de937-e25e-4ff9-a1d9-123a22e3f460"
+                },
+                {
+                  "name": "Baja",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "3756d784-98a3-4a3a-a477-bfc491fb2852"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "b92a816d-40b6-4027-a89e-25ff5cad54b9"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "0cdaeeed-2520-4806-836a-7b090cb2c4a2"
+                },
+                {
+                  "name": "ColorFin",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "0f88011e-d5a8-478d-a264-695f2db65d61"
+                },
+                {
+                  "name": "Duracion",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ba13f2bf-268d-4a93-9753-8ca99b3dfd07"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 0.95,
+                  "persistentUuid": "62c35efd-5e6d-4938-b71f-94181de535ea"
+                },
+                {
+                  "name": "Flujo",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ce89a35f-41e4-4c7b-bfec-994240c0992b"
+                },
+                {
+                  "name": "Objeto",
+                  "type": "string",
+                  "value": "Effect_Arma",
+                  "persistentUuid": "e5d69d89-eacc-45c3-a7a2-5775711e945b"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "492d7147-abd0-4868-9f39-32a02839a972"
+                },
+                {
+                  "name": "Temblor",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "728f6cca-ff31-4032-9654-005b76d9216e"
+                },
+                {
+                  "name": "Z",
+                  "type": "number",
+                  "value": 6,
+                  "persistentUuid": "d62485d5-2208-48aa-8edb-bae2f8892c8c"
+                }
+              ],
+              "persistentUuid": "95fd9aee-f44b-4b20-82bb-b974c94988b9"
+            },
+            {
+              "name": "DestelloEnergia",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "493aba56-4212-4f98-88f6-2134ec305d35"
+                },
+                {
+                  "name": "Baja",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "69f2e625-0515-43d2-97b1-1090e62979d5"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 5,
+                  "persistentUuid": "e341ce0c-e378-4bf1-b4e2-0de187903712"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "120;225;255",
+                  "persistentUuid": "71911514-4396-456f-892e-680d234b8783"
+                },
+                {
+                  "name": "ColorFin",
+                  "type": "string",
+                  "value": "70;90;255",
+                  "persistentUuid": "4c90e6f2-6f1a-47b2-b3d6-d86d54ca9bb4"
+                },
+                {
+                  "name": "Duracion",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "fbec82ac-d549-48a8-88c6-920a7838cee8"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "4b74a0b5-dd89-443e-a1d6-e10aa14fb75d"
+                },
+                {
+                  "name": "Flujo",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "3731cac5-d80a-4543-8c17-6a469ff4087d"
+                },
+                {
+                  "name": "Objeto",
+                  "type": "string",
+                  "value": "SangreImpacto",
+                  "persistentUuid": "48025ec6-ab4e-4b92-b078-d6b1ba8efc90"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "e009bec2-98b1-413e-ba74-5a6c308e4dca"
+                },
+                {
+                  "name": "Temblor",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "4dbd666d-7a2a-4503-be09-cfa97438b1cd"
+                },
+                {
+                  "name": "Z",
+                  "type": "number",
+                  "value": 6,
+                  "persistentUuid": "44098b26-324a-4f8d-8977-4429bb060499"
+                }
+              ],
+              "persistentUuid": "4e0ba350-e7a6-4b03-95db-ec9f55553680"
+            },
+            {
+              "name": "Casquillo",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "b6e0c8fa-62ee-42a4-ae2d-0c65b94dc967"
+                },
+                {
+                  "name": "Baja",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9e4b329d-4936-497b-a7d6-fb70d5e0a88a"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "307bbb72-bcbb-4270-828f-674b7c2f73fc"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "235;190;80",
+                  "persistentUuid": "924c0b40-d0fd-4982-a350-d217ae6797ce"
+                },
+                {
+                  "name": "ColorFin",
+                  "type": "string",
+                  "value": "150;110;45",
+                  "persistentUuid": "a29f26d3-761b-4fdc-a54b-ccf50c4cb1c4"
+                },
+                {
+                  "name": "Duracion",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "83fc905f-d328-459a-9c9f-9334868aead5"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "6aff52f8-0854-4edc-97de-4ba673f655a6"
+                },
+                {
+                  "name": "Flujo",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "91e872ae-845a-4e8b-b5a2-72a0221c8f33"
+                },
+                {
+                  "name": "Objeto",
+                  "type": "string",
+                  "value": "Casquillo",
+                  "persistentUuid": "d751270a-7fe2-4be1-ac27-bdfa797c0c6d"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "340caf8f-952e-41d1-815e-d7135ffa1efd"
+                },
+                {
+                  "name": "Temblor",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "87f3303c-fca4-41d0-b8a1-500d5a515ae7"
+                },
+                {
+                  "name": "Z",
+                  "type": "number",
+                  "value": 4,
+                  "persistentUuid": "fe230ca7-d42d-4dbb-bb4e-b084d9db7c7b"
+                },
+                {
+                  "name": "Adorno",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "3e19fdf9-f815-4dd6-90e8-3d487b17aa68"
+                }
+              ],
+              "persistentUuid": "5bf7e43e-18be-4fd9-87db-a5d6786dbdc2"
+            },
+            {
+              "name": "Cartucho",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Animacion",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "5cc20202-22e0-43be-bcee-7f14a9eadf13"
+                },
+                {
+                  "name": "Baja",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "6a28c183-0960-435c-bda9-f8784bd08456"
+                },
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "f20fe7d7-3377-4f17-b222-4643579b0b02"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "215;55;45",
+                  "persistentUuid": "a147bc2a-6720-4fbb-99fb-3d43d81daf4e"
+                },
+                {
+                  "name": "ColorFin",
+                  "type": "string",
+                  "value": "130;35;30",
+                  "persistentUuid": "bf2afc60-83d3-4bbd-91e5-797e6dc795f9"
+                },
+                {
+                  "name": "Duracion",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "25c631a7-af3c-46ca-aa9f-7aceb7dec6e6"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "39213637-3299-4577-be89-42799b45ad1b"
+                },
+                {
+                  "name": "Flujo",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "6a501542-9f11-4be2-a97c-cc65101becf4"
+                },
+                {
+                  "name": "Objeto",
+                  "type": "string",
+                  "value": "Casquillo",
+                  "persistentUuid": "fdec6de2-4a36-4e82-a2ef-b1c4a30245b7"
+                },
+                {
+                  "name": "Sonido",
+                  "type": "string",
+                  "value": "",
+                  "persistentUuid": "ff8346dc-8588-4df4-b5eb-6d8488ce6a7e"
+                },
+                {
+                  "name": "Temblor",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "ad758518-abb6-4624-af6c-4935fcbde674"
+                },
+                {
+                  "name": "Z",
+                  "type": "number",
+                  "value": 4,
+                  "persistentUuid": "31adc784-940f-4db9-bcc6-de2a74d04124"
+                },
+                {
+                  "name": "Adorno",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "8a2a5eee-0774-4790-a0c9-efaec62be295"
+                }
+              ],
+              "persistentUuid": "3e0296de-a440-41a8-ac24-0047d95a9cad"
             }
           ]
         },
@@ -152308,8 +152823,8 @@
               "inlineCode": [
                 "// Efectos visuales (Sis_Objetos, fase 109, ADR-043): libreria game.lsFx, unica puerta para crear particulas y sprites de efecto. Vale para jugador, enemigos, robots, jefes, armas, explosiones y ambiente.",
                 "//   DatosGame.VFX.<Id> {Objeto (\"\" = solo sonido y temblor), Animacion, Escala, Color y ColorFin (\"r;g;b\", \"\" = los del objeto), Cantidad (particulas; 0 = las del objeto), Flujo (rastros: por segundo),",
-                "//     Baja (rastros: px bajo el centro), Duracion s (0 = lo que dure su animacion), Z, Sonido (DatosGame.Sonidos), Temblor s}",
-                "//   Quien usa cual: Config.VFX {Max (vivos a la vez), Distancia px (mas lejos del jugador no se dibuja), Disparo, Muro, Jugador {Pasos, Impacto, Muerte}, Enemigo {Pasos, Impacto, Muerte}};",
+                "//     Baja (rastros: px bajo el centro), Duracion s (0 = lo que dure su animacion), Z, Sonido (DatosGame.Sonidos), Temblor s, Adorno 1 (casquillos: solo si queda libre la mitad de Max, para no quitar sitio a lo que avisa)}",
+                "//   Quien usa cual: Config.VFX {Max (vivos a la vez), Distancia px (mas lejos del jugador no se dibuja), Muro, Jugador {Pasos, Impacto, Muerte}, Enemigo {Pasos, Impacto, Muerte}};",
                 "//     un tipo cambia lo suyo en Enemigos.<X>.VFX, un jefe en Jefes.<Id>.VFX (\"\" = sin ese efecto) y una explosion en Explosiones.<Id>.VFX.",
                 "//   crear(scene, id, x, y, angulo)  un efecto suelto centrado ahi; suena y tiembla. Devuelve el objeto o null.",
                 "//   rastro(scene, o, id, k)         polvo que deja `o` mientras se llame cada fotograma (k = x Flujo). Sale por detras de su marcha; al dejar de llamar se apaga solo.",
@@ -152317,7 +152832,7 @@
                 "//   paso(scene)                     una vez por fotograma (aqui abajo): caducidad, rastros sin dueno y Mapas.<Id>.Ambiente [{VFX, X, Y, Cada s}].",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsFx || game.lsFx.version !== 1) {",
+                "  if (!game.lsFx || game.lsFx.version !== 2) {",
                 "    const D = function () { return game.getVariables().get(\"DatosGame\"); };",
                 "    const estado = function (scene) { // por escena: al cambiar de mapa el motor borra los objetos",
                 "      return scene.lsVfx || (scene.lsVfx = { cfg: D().getChild(\"Config\").getChild(\"VFX\").toJSObject(), defs: D().getChild(\"VFX\").toJSObject(), quien: {}, vivos: [], rastros: [], ambiente: null });",
@@ -152329,7 +152844,7 @@
                 "      else { if (d.Animacion) o.setAnimationName(d.Animacion); if (d.Color) o.setColor(d.Color); o.setScale(d.Escala || 1); }",
                 "    };",
                 "    const F = game.lsFx = {",
-                "      version: 1,",
+                "      version: 2,",
                 "      de: function (scene, enemigo, jefe) {",
                 "        const G = estado(scene), k = enemigo + \"|\" + (jefe || \"\"); if (G.quien[k]) return G.quien[k];",
                 "        const suyo = function (rama, id) { const R = D().getChild(rama); return id && R.hasChild(id) && R.getChild(id).hasChild(\"VFX\") ? R.getChild(id).getChild(\"VFX\").toJSObject() : {}; };",
@@ -152342,7 +152857,7 @@
                 "        if (!cerca(scene, G, x, y)) return null;",
                 "        const pl = d.Temblor > 0 && scene.getObjects(\"Player\")[0];",
                 "        if (pl) { const T = pl.getVariables().get(\"Armas\").getChild(\"Temblor\"); T.setNumber(Math.max(T.getAsNumber(), d.Temblor)); } // lo hace el evento de temblor (Sis_Armas)",
-                "        const o = d.Objeto && G.vivos.length < G.cfg.Max ? scene.createObject(d.Objeto) : null; if (!o) return null;",
+                "        const o = d.Objeto && G.vivos.length < G.cfg.Max * (d.Adorno ? 0.5 : 1) ? scene.createObject(d.Objeto) : null; if (!o) return null;",
                 "        viste(o, d); o.setAngle(angulo || 0); o.setPosition(x, y);",
                 "        if (!o.setFlow) o.setPosition(2 * x - o.getCenterXInScene(), 2 * y - o.getCenterYInScene()); // un sprite se centra en el punto",
                 "        G.vivos.push({ o: o, t: d.Duracion > 0 ? d.Duracion : Infinity });",
@@ -153886,7 +154401,7 @@
                 "//   balas(scene)                   todas las balas, una vez por fotograma (Sis_Enemigos_Balas): mira el tramo recorrido desde el fotograma anterior, asi una bala rapida no se salta",
                 "//                                  a nadie ni una esquina. Gana lo primero que toca: muro o caja (lsNav.recta), enemigo o jugador; cada cuerpo una vez por bala.",
                 "//                                  El primer tramo sale del centro del que dispara: con la boca del arma metida en un muro, la bala se queda en el muro.",
-                "//   cfg(id)                        sensacion del arma: Config.FeedbackArma + Armas.<Id>.Feedback (Sonido = nombre de DatosGame.Sonidos, Volumen, TonoMin/Max, Recarga {Giro grados, Baja px, Sacudida grados: como se mueve el arma; el resto, la barra sobre el jugador}, Retroceso px, RetrocesoVuelve s, FlotaPx, FlotaRitmo, Temblor s, PausaImpacto s, PausaTope (parte del tiempo real que se puede ir en pausas: con un arma rapida el juego no va a tirones), ColorEnemigo).",
+                "//   cfg(id)                        sensacion del arma: Config.FeedbackArma + Config.Familias.<Armas.<Id>.Familia> (Ligera, Automatica, Pesada, Energia; P1.4) + Armas.<Id>.Feedback, solo lo que se sale de su familia (Fogonazo y Casquillo = DatosGame.VFX, \"\" = sin el; Sonido = nombre de DatosGame.Sonidos, Volumen, TonoMin/Max, Recarga {Giro grados, Baja px, Sacudida grados: como se mueve el arma; el resto, la barra sobre el jugador}, Retroceso px, RetrocesoVuelve s, FlotaPx, FlotaRitmo, Temblor s, PausaImpacto s, PausaTope (parte del tiempo real que se puede ir en pausas: con un arma rapida el juego no va a tirones), ColorEnemigo).",
                 "//   punteria(scene)                precision del jugador (fase 134, Config.Punteria): mantener Input.Apuntar la afina poco a poco; sin apuntar, las balas se abren. Se ve en la mira (el hueco de las cuatro rayas = hasta donde se puede ir la bala).",
                 "//                                  Error de cadera en grados = Stats.Spread del arma (lo bajan los accesorios); en un arma de varios perdigones Spread es el angulo entre ellos y su error es Config.Punteria.Perdigones.",
                 "//                                  Config.Punteria {Apuntado (x el error, apuntando), Agrupa (x Spread de los perdigones, apuntando), Tiempo y Soltar s, Moverse (x el error al moverse), Calor (grados por disparo), CalorMax, CalorBaja (grados/s), Velocidad (x al andar, apuntando), Perdigones, ColorFino (al apuntar del todo; sin apuntar, el de Opciones)}.",
@@ -153894,19 +154409,19 @@
                 "// Despues de la libreria: el arma del jugador en este fotograma.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsArmas || game.lsArmas.version !== 13) {",
+                "  if (!game.lsArmas || game.lsArmas.version !== 14) {",
                 "    const RAD = Math.PI / 180, LADO = 32, ESCALA_BALA = 0.5, GROSOR = 2, cache = {};",
                 "    const D = function () { return game.getVariables().get(\"DatosGame\"); };",
                 "    const mano = function (arma) { return arma.lsMano || (arma.lsMano = { ang: null, retro: 0, max: 0, vuelve: 0.08 }); };",
                 "    const atras = function (arma, S) { const a = arma.getAngle() * RAD; arma.setPosition(arma.getX() - Math.cos(a) * S.retro, arma.getY() - Math.sin(a) * S.retro); };",
                 "    const efecto = function (scene, cual, x, y, ang) { if (game.lsFx) game.lsFx.crear(scene, D().getChild(\"Config\").getChild(\"VFX\").getChild(cual).getAsString(), x, y, ang); };",
                 "    const A = game.lsArmas = {",
-                "      version: 13,",
+                "      version: 14,",
                 "      // shortcut: cacheado por arma (DatosGame no cambia en juego)",
                 "      cfg: function (id) {",
                 "        if (cache[id]) return cache[id];",
-                "        const base = D().getChild(\"Config\").getChild(\"FeedbackArma\").toJSObject(), armas = D().getChild(\"Armas\");",
-                "        return (cache[id] = Object.assign(base, id && armas.hasChild(id) && armas.getChild(id).hasChild(\"Feedback\") ? armas.getChild(id).getChild(\"Feedback\").toJSObject() : {}));",
+                "        const L = game.lsDatos.leer, a = L(\"Armas\")[id] || {};",
+                "        return (cache[id] = Object.assign({}, L(\"Config.FeedbackArma\"), L(\"Config.Familias\")[a.Familia], a.Feedback));",
                 "      },",
                 "      dibujo: function (id) { const a = game.lsDatos.leer(\"Armas\")[id]; return (a && a.Dibujo) || id; },",
                 "      gatillo: function (scene) {",
@@ -153952,7 +154467,10 @@
                 "          v.get(\"Enemigo\").setString(o.enemigo || \"\"); v.get(\"VelocidadMax\").setNumber(st.VelocidadProyectil * (o.velocidad || 1)); v.get(\"DistanciaMax\").setNumber(st.DistanciaMax); v.get(\"Nueva\").setNumber(1);",
                 "          b.lsTramo = { x: o.desde ? o.desde[0] : x, y: o.desde ? o.desde[1] : y, dados: [], aturde: st.Aturde || 0, empuje: st.Empuje || 0, bando: o.bando || \"\" };",
                 "        }",
-                "        efecto(scene, \"Disparo\", x, y, arma.getAngle());",
+                "        if (game.lsFx) {",
+                "          game.lsFx.crear(scene, f.Fogonazo, x, y, arma.getAngle());",
+                "          game.lsFx.crear(scene, f.Casquillo, arma.getX() + (x - arma.getX()) * 0.4, arma.getY() + (y - arma.getY()) * 0.4, Math.cos(arma.getAngle() * RAD) < 0 ? -65 : -115); // salta hacia arriba y atras",
+                "        }",
                 "        if (game.lsSonido) game.lsSonido.tocar(scene, f.Sonido, x, y, f);",
                 "        const S = mano(arma); S.retro = S.max = f.Retroceso || 0; S.vuelve = f.RetrocesoVuelve; atras(arma, S);",
                 "        return true;",

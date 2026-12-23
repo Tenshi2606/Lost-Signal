@@ -63,7 +63,7 @@ Las cajas no tapan la vista pero sí las balas: detrás de una, el robot te ve, 
 
 ## 5. Efectos y sonido (ADR-043)
 `DatosGame.VFX.<Id> {Objeto, Animacion, Escala, Color, ColorFin, Cantidad, Flujo, Baja, Duracion s (0 = lo que dure su animación), Z, Sonido, Temblor}` y la librería `lsFx`: `crear` (uno suelto), `rastro` (polvo de quien anda), `de` (qué efectos tiene cada uno) y `paso` (limpieza, topes, ambiente).
-Orden de quién manda: `Config.VFX.Jugador/Enemigo` < `Enemigos.<X>.VFX` < `Jefes.<Id>.VFX`. Las armas usan `Config.VFX.Disparo/Muro`; las explosiones, `Explosiones.<Id>.VFX`; un mapa, `Mapas.<Id>.Ambiente` (hoy, chispas de cable en Gasolinera y Mina).
+Orden de quién manda: `Config.VFX.Jugador/Enemigo` < `Enemigos.<X>.VFX` < `Jefes.<Id>.VFX`. Las armas usan el `Fogonazo` y el `Casquillo` de su familia (`Config.Familias`) y `Config.VFX.Muro`; las explosiones, `Explosiones.<Id>.VFX`; un mapa, `Mapas.<Id>.Ambiente` (hoy, chispas de cable en Gasolinera y Mina).
 Sustituye a: los 12 eventos del polvo y su instancia en cada escena, `Config.EfectosEnemigo`, el evento del fogonazo y el visual propio de las explosiones.
 `lsSonido` v2: posición opcional (volumen por distancia, `ConfigGame.Audio.Alcance`) y no repite el mismo sonido dentro de `ConfigGame.Audio.Repetir` s. Los disparos también pasan por ella. Recarga: `Sonidos.Recarga`, `RecargaFin` y `CambioArma` suenan con el temporizador real del arma.
 

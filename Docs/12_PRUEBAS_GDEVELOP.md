@@ -38,6 +38,15 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 168: familias de armas y casquillos
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | Disparar Pistola, Rifle, Escopeta y Pulso P1, sin mirar el HUD. | Destello medio, corto, grande y chispas azules. La escopeta recula mucho y tarda en volver. ¿Las distingues? |
+| 2 | Fijarte en los casquillos. | Saltan hacia arriba y atrás, giran y caen; rojos en las escopetas. El revólver, el lanzamisiles y las de energía no sueltan. |
+| 3 | Vaciar una Víbora mientras te dispara un robot. | Los casquillos no tapan nada y siguen saliendo las chispas y la sangre. |
+| 4 | Lo mismo mirando los FPS. | Sin bajada. |
+
 ## Fase 167: reacción al impacto
 
 | # | Qué hacer | Qué debes ver |
