@@ -93,7 +93,7 @@ const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getCh
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(typeof hub.getGame().lsProgreso.version,'number'); assert.equal(typeof hub.getGame().lsModulos.version,'number');
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===41);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===42);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 const DLG0={}; ['Armero','Chatarrero','Encargado','Ingeniero','Mecanico'].forEach(k=>{ const v=G('DatosGame').getChild('Vendedores').getChild(k); DLG0[k]=v.getChild('Dialogo').toJSObject(); v.removeChild('Dialogo'); });
@@ -665,7 +665,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   RBv.fromJSObject({Actual:40,Estructural:0,Estados:{}}); run(SAL,map);
   inp('Inventario',1); frame(map,EXP,CONT,UI); assert(map.lsInvUI.abierto);
   const EQ=G('DatosGame').getChild('Jugador').getChild('Equipo').toJSObject();
-  const xP=80+10*C, fila=i=>70+i*(2*C+26), rob=[xP+20,fila(4)+20+20], sl=k=>[xP+EQ[k].Pos.Col*(2*C+14)+10,fila(EQ[k].Pos.Fila)+10];
+  const xP=80+10*C, fila=i=>70+i*(2*C+26), rob=[xP+20,fila(4)+20+9], sl=k=>[xP+EQ[k].Pos.Col*(2*C+14)+10,fila(EQ[k].Pos.Fila)+10];
   const pos=id=>{ const e=moch.toJSObject().find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5,e.uid]; };
   const arrastra=(a,b)=>{ mouse(map,a[0],a[1],true); frame(map,EXP,CONT,UI); mouse(map,b[0],b[1],true); frame(map,EXP,CONT,UI); mouse(map,b[0],b[1],false); frame(map,EXP,CONT,UI); };
   let [cx,cy]=pos('ChasisReforzado'); arrastra([cx,cy],sl('Cabeza')); assert.equal(E().Equipo.Cabeza.ItemId,'','el chasis no va en la cabeza');
@@ -1972,6 +1972,22 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const bT=U().botInv.find(b=>b.k==='TomarTodo'); assert(bT,'boton Tomar todo'); clic(bT.x+5,bT.y+5);
   assert(n(PM.toJSObject(),'Cinta').length && n(PM.toJSObject(),'Chatarra')[0].Cantidad===3,'tomado'); assert.deepEqual(caja.map(e=>e.ItemId),['Componentes'],'lo oculto se queda');
   inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); frame(hub,COM,UI); G('Perfil').fromJSObject(snapP); hub.lsAviso=null; }
+// fase 199: arrastrar balas a un arma la carga (en las manos o guardada); lo que sobra, no va o no cabe vuelve a su sitio
+{ const COM=HUB(), PF=G('Perfil'), PM=PF.getChild('Mochila'), PE=PF.getChild('Equipo'), snapP=PF.toJSObject(), tx=G('DatosGame').getChild('Textos').getChild('Inventario'), gr=Lib.grid('Mochila');
+  const it=(id,c,x,y,est)=>{ const e=Object.assign(Lib.nueva(id,c),{X:x,Y:y}); Object.assign(e.Estado,est); return e; }, bala=(Lib.def('Arma_Rifle'),G('DatosGame').getChild('Armas').getChild('Rifle').getChild('Calibre').getAsString());
+  const cap=Lib.statsArma(it('Arma_Rifle',1,0,0),null).CapacidadCargador, otra=Object.keys(G('DatosGame').getChild('Items').toJSObject()).find(k=>k.startsWith('Municion_')&&Lib.cabenBalas(it('Arma_Rifle',1,0,0,{Cargador:0}),it(k,1,0,0),null)<0);
+  const buena=Object.keys(G('DatosGame').getChild('Items').toJSObject()).find(k=>Lib.cabenBalas(it('Arma_Rifle',1,0,0,{Cargador:0}),it(k,1,0,0),null)===1); assert(bala&&buena&&otra,'calibres del ejemplo');
+  const raton=(x,y,d)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.down=d; frame(hub,COM,UI); }, tab=()=>{ inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); frame(hub,COM,UI); };
+  const px=40, py=120+2*C, suelta=(x,y,a,b)=>{ hub.lsAviso=null; raton(x,y,false); raton(x,y,true); raton(a,b,true); raton(a,b,false); };
+  const mun=k=>PM.toJSObject().filter(e=>e.ItemId===k).reduce((n,e)=>n+e.Cantidad,0), carga=()=>PE.getChild('Arma1').toJSObject().Estado.Cargador;
+  const monta=(c1,c2)=>{ PE.fromJSObject(Lib.equipoDe({})); PE.getChild('Arma1').fromJSObject(it('Arma_Rifle',1,0,0,{Cargador:c1})); PM.fromJSObject([it(buena,10,0,0),it(otra,5,1,0),it('Arma_Rifle',1,0,1,{Cargador:c2})]); tab(); assert(hub.lsInvUI.abierto,'inventario'); };
+  monta(cap-4,0); assert(gr.h>=3);
+  suelta(px+5,py+5,60,90); assert.deepEqual([carga(),mun(buena)],[cap,6],'arma en las manos: entran 4 y vuelven 6');
+  suelta(px+5,py+5,60,90); assert.deepEqual([carga(),mun(buena)],[cap,6],'llena: no gasta'); assert(hub.getObjects('UI_Inv_Texto').some(t=>t.text===tx.getChild('ArmaLlena').getAsString())||JSON.stringify(hub.lsAviso||'').includes(tx.getChild('ArmaLlena').getAsString()),'lo dice');
+  suelta(px+C+5,py+5,px+5,py+C+5); const enM=()=>PM.toJSObject().find(e=>e.ItemId==='Arma_Rifle').Estado; assert.deepEqual([enM().Cargador,mun(otra)],[0,5],'otro calibre: no entra ni se pierde');
+  suelta(px+5,py+5,px+5,py+C+5); assert.deepEqual([enM().Cargador,mun(buena)],[Math.min(6,cap),Math.max(0,6-cap)],'arma guardada en la misma mochila'); tab();
+  monta(0,0); PM.getChild(0).getChild('Estado').getChild('Kit').setNumber(1); hub.lsInvUI.sucio=true; suelta(px+5,py+5,60,90); assert.equal(PE.getChild('Arma1').toJSObject().Estado.BalasKit,Math.min(10,cap),'las balas del kit siguen marcadas'); tab();
+  PF.fromJSObject(snapP); hub.lsAviso=null; }
 // fase 92 (J1): reglas de accion (Config.Jugador.Acciones, lsMovimiento v4)
 { const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'); run(MOV,map); const LM=map.getGame().lsMovimiento; assert.equal(typeof LM.version,'number');
   assert(codeMarked('// Reglas de accion y rodar'),'entrada() al final de Sis_Input');
@@ -2108,6 +2124,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
     assert.equal(carga('{roto'),'{roto','sin copia no inventa nada'); assert.equal(pide.getAsNumber(),0); assert.equal(carga(bueno),bueno); assert.equal(disco.Partida3_Copia.Perfil.str,bueno); assert(!h2.lsAviso);
     carga(JSON.stringify({Version:99})); assert.equal(disco.Partida3_Copia.Perfil.str,bueno,'un guardado de una version futura no pisa la copia');
     for(const t of ['{roto','{}','null',null]){ assert.equal(carga(t),bueno,'recupera: '+t); assert.equal(pide.getAsNumber(),1); assert(/copia buena/.test(h2.lsAviso.texto)); assert.equal(disco.Partida3_Copia.Perfil.str,bueno); if(t) assert.equal(disco.Partida3.Perfil_Backup_Danado_v0.str,t); }
+    { const ESC=codeMarked('// Comprueba lo guardado'), pon=(t,d)=>{ SI.getChild('JSONTexto').setString(t); disco.Partida3.Perfil={str:d}; h2.lsAviso=null; run(ESC,h2); return h2.lsAviso; }; assert(!pon(bueno,bueno),'guardado bien: callado'); assert(/No se ha podido guardar/.test(pon(bueno,'viejo').texto),'almacenamiento lleno: avisa'); assert(!pon(bueno,'viejo'),'una vez'); assert(!pon(bueno,bueno)); assert(pon(bueno,'viejo'),'si vuelve a fallar, otra vez'); disco.Partida3.Perfil={str:bueno}; }
     assert.equal(gm.lsMenu.partida(3).info.Creditos,777,'el menu ensena la copia'); disco.Partida3={}; assert(gm.lsMenu.partida(3).existe,'archivo perdido entero: la partida sigue en el menu'); gm.lsMenu.borrar(me,3); assert(!gm.lsMenu.partida(3).existe,'borrar quita tambien la copia'); }
   paso('Escape'); assert.equal(ids()[0],'Jugar','sin su ultima partida no hay Continuar');
   // opciones: barra con el raton, tecla nueva y Esc

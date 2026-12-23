@@ -54,6 +54,9 @@ for e in EXT.values():
         for lib, n in re.findall(r"game\.(ls[A-Z]\w*)\.version\s*(?:===|!==)\s*(\d+)", c):
             vs = set(re.findall(r"^\s*version:\s*(\d+),", c, re.M))
             if vs and n not in vs: errores.append(f"{e['name']}: {lib} comprueba la version {n} pero el objeto es {sorted(vs)}")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import piezas  # fase 201: dos librerias que se necesitan a la vez ya no se pueden llevar por separado
+for k in piezas.ciclos(piezas.analiza(p)): errores.append(f"{k}: se necesita a si misma a traves de otra libreria (python3 Herramientas/piezas.py {k}); ponle guarda a una de las dos")
 print("Creadores:", {k: sorted(v) for k, v in sorted(tabla.items()) if k in GAME})
 print("\n".join(errores) if errores else "SIN ERRORES")
 sys.exit(1 if errores else 0)

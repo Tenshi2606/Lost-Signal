@@ -38,6 +38,17 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 198-201: guardado, munición e inventario
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Carga tu partida de siempre (con copia hecha) y mira almacén, equipo, créditos, módulos y encargos. | Todo igual que antes. Ningún aviso. | |
+| 2 | Cambia cosas en el Santuario, cierra el inventario, cierra el juego y continúa. | Está como lo dejaste. | |
+| 3 | Arrastra munición a un arma: en las manos, en la mochila y en el almacén. | Se carga, suena y lo que sobra vuelve a su sitio. | |
+| 4 | Lo mismo con un arma llena y con otro calibre. | Llena: lo dice y no gasta. Otro calibre: vuelve a su sitio. | |
+| 5 | En una expedición, carga así el arma que llevas y dispara. | El contador del HUD coincide y no resta balas de más. | |
+| 6 | Mira el inventario, una tienda, una caja, el taller y el selector, con y sin filtro de tele, en español e inglés. | Todo se lee y nada se pisa. | |
+
 ## Fases 191-197: táctil, selector, granadas, clima y mapas grandes
 
 Lo primero, en ordenador: 1, 5, 7 y 9. En móvil: 2, 3 y 4.
