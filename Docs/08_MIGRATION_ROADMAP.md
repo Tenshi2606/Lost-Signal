@@ -35,6 +35,7 @@
 - ☐ **P3.2 Pasos y enemigos.** Pasos por velocidad; alerta, preparación y muerte por familia. *Dep:* P3.1. *Acepta:* se reconoce al enemigo antes de verlo. **S M**
 - ☐ **P3.3 Ambiente por nivel** y capa de tensión en combate y extracción. *Dep:* P3.1. *Acepta:* los niveles se distinguen de oído. **S M**
 - ☐ **P3.4 Repaso de interfaz.** Solo lo que se viera mal en P0.2. *Acepta:* sin cortes ni solapes a 1280 × 720. **S M**
+- ☑ **P3.5 Controles táctiles (fase 165, pedido del usuario).** Reparto nuevo, correr con el joystick y fijar enemigo con el dedo. Falta probarlo en un móvil (`Docs/12`).
 
 ## P4 — IA y jefe de referencia
 - ☐ **P4.1 Detección legible.** Icono y sonido al sospechar y detectar; el aviso a otros tarda y se puede evitar. *Dep:* P3.2. *Acepta:* sabes por qué te han visto. **V S M**

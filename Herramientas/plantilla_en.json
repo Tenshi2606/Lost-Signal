@@ -8,9 +8,6 @@
         "Arma": {
           "Texto": "GUN"
         },
-        "Correr": {
-          "Texto": "RUN"
-        },
         "Disparo": {
           "Texto": "FIRE"
         },
@@ -1083,7 +1080,7 @@
       "EfectoTele": "Old TV curvature and lines in the main menu and the pause menu.",
       "NumerosDano": "Shows the damage you deal over each enemy.",
       "SigueRaton": "The camera moves slightly towards where you aim.",
-      "Tactil": "On-screen joystick and buttons to play with your fingers.",
+      "Tactil": "Joystick and buttons. Push the joystick past the ring to run; tap an enemy to aim at it.",
       "Temblor": "Shake when shooting, on explosions and when hit. 0 % = no shake."
     },
     "Reparar": {

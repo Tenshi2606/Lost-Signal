@@ -90,7 +90,7 @@ const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getCh
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(typeof hub.getGame().lsProgreso.version,'number'); assert.equal(typeof hub.getGame().lsModulos.version,'number');
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===36);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===37);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 const DLG0={}; ['Armero','Chatarrero','Encargado','Ingeniero','Mecanico'].forEach(k=>{ const v=G('DatosGame').getChild('Vendedores').getChild(k); DLG0[k]=v.getChild('Dialogo').toJSObject(); v.removeChild('Dialogo'); });
@@ -666,7 +666,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const TAC=codeMarked('// Apuntado + controles tactiles'); map.inputM.right=false; run(TAC,map); map.inputM.right=true; map.inputM.cx=700; map.inputM.cy=300; run(TAC,map);
   assert.deepEqual([G('Input').getChild('Tocar').getAsNumber(),G('Input').getChild('TocarX').getAsNumber()],[1,700],'pulsar el derecho = Tocar'); run(TAC,map); assert.equal(G('Input').getChild('Tocar').getAsNumber(),0,'solo el primer fotograma'); map.inputM.right=false; run(TAC,map); }
 // apuntado con raton y controles tactiles
-{ const TAC=codeMarked('// Apuntado + controles tactiles'); const pl=map.getObjects('Player')[0]; const I=()=>G('Input').toJSObject();
+{ const TAC=codeMarked('// Apuntado + controles tactiles'); const pl=map.getObjects('Player')[0], exp0=map.lsExpedicion; map.lsExpedicion=true; const I=()=>G('Input').toJSObject();
   const limpia=()=>['Arriba','Abajo','Izquierda','Derecha','Disparo','DisparoSoltar','Correr','CorrerSoltar','Inventario','Interactuar','InteractuarMantener','Arma1','Arma2','Atras','Curar','Recargar'].forEach(k=>inp(k,0));
   map.inputM.cx=900; map.inputM.cy=100; run(TAC,map); assert.deepEqual([I().ApuntarX,I().ApuntarY],[900,100],'raton apunta');
   { // fase 90: en movil (agente de usuario) el tactil se enciende solo, una vez por arranque; en escritorio no
@@ -691,10 +691,28 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     da({}); da({7:[F.X,F.Y]}); assert.deepEqual([I().Disparo,I().Apuntar],[1,0],'tocar sin arrastrar: de cadera'); da({7:[F.X,F.Y-F.R-D-40]}); assert.deepEqual([I().Disparo,I().Apuntar],[1,1],'fuera del boton sigue disparando y apunta'); assert.deepEqual(hacia(),[0,-160],'hacia donde arrastra');
     da({}); assert.equal(I().DisparoSoltar,1); assert.deepEqual(hacia(),[0,-160],'al soltar dispara a ese sitio'); da({}); assert.notDeepEqual(hacia(),[0,-160],'y vuelve al apuntado solo');
     da({8:[B.Apuntar.X,B.Apuntar.Y]}); assert.equal(I().Apuntar,1); da({}); assert.equal(I().Apuntar,1,'MIRA se queda'); da({8:[B.Apuntar.X,B.Apuntar.Y]}); da({}); assert.equal(I().Apuntar,0,'otra vez: fuera');
-    const L=Object.values(B); L.forEach((a,i)=>L.slice(i+1).forEach(b=>assert(Math.hypot(a.X-b.X,a.Y-b.Y)>=a.R+b.R,'los botones no se pisan: '+a.Texto+' '+b.Texto)));
+    const L=Object.values(B); L.forEach((a,i)=>L.slice(i+1).forEach(b=>assert(a.EnPausa!==b.EnPausa||Math.hypot(a.X-b.X,a.Y-b.Y)>=a.R+b.R,'los botones no se pisan: '+a.Texto+' '+b.Texto)));
     const k2=map.createObject('Skorn'), mu=map.createObject('Colisiones'); k2.setPosition(pl.x+150,pl.y); mu.muro=[pl.x+60,pl.x+90]; da({}); assert.notDeepEqual(hacia(),[150,0],'tras un muro no'); mu.deleteFromScene(); da({}); assert.deepEqual(hacia(),[150,0]); k2.deleteFromScene(); }
-  map.lsInvUI.abierto=true; limpia(); map.inputM.toques={6:[B.Inventario.X,B.Inventario.Y]}; run(TAC,map); assert.equal(I().Inventario,1,'INV con el inventario abierto'); assert(!map.getObjects('UI_Inv_Texto').some(t=>t.text==='FUEGO'),'solo botones EnPausa');
-  map.lsInvUI.abierto=false; G('ConfigGame').getChild('Input').getChild('Tactil').setNumber(0); map.inputM.toques={}; limpia(); run(TAC,map); assert(!map.getObjects('UI_Inv_Texto').some(t=>['FUEGO','INV'].includes(t.text)),'apagado: sin botones'); }
+  // fase 165: correr con el joystick, fijar enemigo con un toque, casillas de uso rapido y sitio de los botones
+  { const J=G('DatosGame').getChild('Config').getChild('Tactil').getChild('Joystick').toJSObject(), da=t=>{ limpia(); map.inputM.toques=t; run(TAC,map); }, a=()=>[I().ApuntarX,I().ApuntarY];
+    da({}); da({2:[200,400]}); da({2:[200+J.Radio,400]}); assert.equal(I().Correr,0,'hasta el borde anda'); da({2:[200+J.Correr+5,400]}); assert.deepEqual([I().Correr,I().Derecha],[1,1],'mas alla corre'); da({2:[200+J.Correr-5,400]}); assert.equal(I().Correr,1,'en el borde no va y viene'); da({}); assert.deepEqual([I().Correr,I().CorrerSoltar],[0,1],'al soltar deja de correr'); da({}); assert.equal(I().CorrerSoltar,0);
+    const cam0=[map.cam.x,map.cam.y,map.cam.z]; Object.assign(map.cam,{x:pl.x,y:pl.y,z:2.5});
+    const e1=map.createObject('Skorn'), e2=map.createObject('Skorn'), P1=[pl.x+60,pl.y], P2=[pl.x+200,pl.y]; e1.setPosition(...P1); e2.setPosition(...P2); const toca=p=>{ da({9:p}); da({}); };
+    da({}); assert.deepEqual(a(),P1,'solo: el mas cercano'); da({9:P2}); assert.deepEqual(a(),P1,'se fija al levantar el dedo'); da({}); assert.deepEqual(a(),P2,'tocado: fijado'); toca(P1); assert.deepEqual(a(),P1); toca(P2); assert.deepEqual(a(),P2,'cambia de uno a otro');
+    toca([pl.x+130,pl.y+90]); assert.deepEqual(a(),P2,'tocar el suelo no lo suelta'); toca(P2); assert.deepEqual(a(),P1,'tocar el mismo lo suelta');
+    da({9:P2}); da({9:[P2[0]+60,P2[1]]}); da({}); assert.deepEqual(a(),P1,'arrastrar no fija'); da({9:P2}); map.lsTactil.toque.t-=1000; da({}); assert.deepEqual(a(),P1,'dejar el dedo puesto tampoco');
+    toca(P2); const mu=map.createObject('Colisiones'); mu.muro=[pl.x+100,pl.x+120]; da({}); assert.deepEqual(a(),P1,'tapado: el que se ve'); mu.deleteFromScene(); da({}); assert.deepEqual(a(),P2,'vuelve al fijado'); map.objs.Colisiones.push(mu); map.lsTactil.fijoVisto-=5000; da({}); mu.dead=false; mu.deleteFromScene(); da({}); assert.deepEqual(a(),P1,'mucho sin verlo: suelto');
+    toca(P2); e2.getVariables().get('Estado').getChild('Muriendo').setNumber(1); da({}); assert.deepEqual(a(),P1,'muerto: el siguiente'); e2.getVariables().get('Estado').getChild('Muriendo').setNumber(0);
+    e1.setPosition(pl.x+60,pl.y); da({}); e2.setPosition(pl.x+45,pl.y); da({}); assert.deepEqual(a(),P1,'por poco no cambia solo'); e2.setPosition(pl.x+10,pl.y); da({}); assert.deepEqual(a(),[pl.x+10,pl.y]);
+    e1.setPosition(pl.x,pl.y-300); e2.setPosition(pl.x,pl.y-310); da({}); assert.notDeepEqual(a(),[e1.x,e1.y],'fuera de la pantalla no apunta'); e1.deleteFromScene(); e2.deleteFromScene(); Object.assign(map.cam,{x:cam0[0],y:cam0[1],z:cam0[2]});
+    const L=map.getGame().lsInv, U=G('DatosGame').getChild('Config').getChild('UsoRapido').toJSObject(), S0=G('Expedicion').getChild('Rapido').toJSObject(); da({9:[U.Tactil.X+2*(U.Lado+U.Separacion)+20,U.Tactil.Y+20]}); assert.equal(L.rapidoElegida(),2,'tocar una casilla la elige'); assert.equal(I().Tocar,0); da({}); G('Expedicion').getChild('Rapido').fromJSObject(S0);
+    // nada se pisa: botones, casillas, bloques del HUD y sensor; y todo dentro de la pantalla
+    const C=G('DatosGame').getChild('Config').toJSObject(), R=[...C.HUD.Paneles.map(p=>[p.Tactil.X,p.Tactil.Y,p.Ancho,p.Alto]),[C.HUD.Arma.Tactil.X,C.HUD.Arma.Tactil.Y,C.HUD.Arma.Ancho,C.HUD.Arma.Alto],[U.Tactil.X,U.Tactil.Y,U.Huecos*(U.Lado+U.Separacion)-U.Separacion,U.Lado],[C.Sensores.X-C.Sensores.Radio,C.Sensores.Y-C.Sensores.Radio,2*C.Sensores.Radio,2*C.Sensores.Radio+22]];
+    Object.values(B).forEach(b=>{ assert(b.X-b.R>=0&&b.X+b.R<=1280&&b.Y-b.R>=0&&b.Y+b.R<=720,b.Texto+' en pantalla'); if(b.EnPausa!==1) R.forEach(q=>assert(Math.hypot(b.X-Math.max(q[0],Math.min(b.X,q[0]+q[2])),b.Y-Math.max(q[1],Math.min(b.Y,q[1]+q[3])))>=b.R,b.Texto+' tapa el HUD '+q)); });
+    R.forEach((p,i)=>R.slice(i+1).forEach(q=>assert(p[0]+p[2]<=q[0]||q[0]+q[2]<=p[0]||p[1]+p[3]<=q[1]||q[1]+q[3]<=p[1],'bloques del HUD: '+p+' / '+q)));
+    map.lsExpedicion=false; da({}); da({3:[B.Disparo.X,B.Disparo.Y]}); assert.equal(I().Disparo,0,'en el Santuario no hay FUEGO'); da({}); map.lsExpedicion=true; }
+  map.lsInvUI.abierto=true; limpia(); map.inputM.toques={6:[B.Cerrar.X,B.Cerrar.Y]}; run(TAC,map); assert.equal(I().Inventario,1,'X cierra el inventario'); assert(!map.getObjects('UI_Inv_Texto').some(t=>t.text==='FUEGO'),'solo botones EnPausa');
+  map.lsInvUI.abierto=false; G('ConfigGame').getChild('Input').getChild('Tactil').setNumber(0); map.inputM.toques={}; limpia(); run(TAC,map); assert(!map.getObjects('UI_Inv_Texto').some(t=>['FUEGO','INV'].includes(t.text)),'apagado: sin botones'); map.lsExpedicion=exp0; }
 // ---------- Cuerpos: el enemigo muerto deja un Cuerpo que se busca y conserva su botin ----------
 { const LOOT=codeHas('// Cuerpos: cada enemigo'); const pl=map.getObjects('Player')[0];
   const vg=map.createObject('Vastago'); vg.setPosition(pl.x+10,pl.y); vg.flip=true; vg.getVariables().get('Estado').getChild('Muriendo').setNumber(1);

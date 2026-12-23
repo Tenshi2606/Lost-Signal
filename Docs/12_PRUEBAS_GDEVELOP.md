@@ -38,6 +38,21 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 165: controles táctiles
+
+Hazlo en un móvil de verdad; con el ratón no hay dedos. Opciones → Controles → Controles táctiles.
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | Entrar en un mapa con el táctil encendido. | INV abajo a la izquierda, vida y casillas abajo en el centro, FUEGO rodeado de sus botones. Nada se pisa. |
+| 2 | Mover el joystick; pasar del aro exterior; volver. | Anda; pasado el aro corre y la palanca se pone azul; al volver anda. |
+| 3 | Con dos enemigos a la vista, tocar el más lejano. | Aro amarillo y el arma lo apunta. Tocar el otro cambia; tocar el mismo lo suelta. |
+| 4 | Mantener FUEGO mientras te mueves y tocas a otro enemigo. | Sigues disparando y el objetivo cambia. |
+| 5 | Esconderte de un enemigo fijado más de 2 s. | El aro se va y se apunta al más cercano. |
+| 6 | Tocar las tres casillas; ITEM. | El marco pasa a la tocada; ITEM usa esa. |
+| 7 | Abrir INV y cerrarlo con la X (abajo a la derecha), en el mapa y en el Santuario. | Se cierra; la X no tapa botones. |
+| 8 | Apagar el táctil. | El HUD vuelve a su sitio de siempre. |
+
 ## Fases 26 a 30
 
 `Debug.Mapa` = 1 y `Debug.Cajas` = 1 en `ConfigGame` escriben más en la consola.
@@ -55,7 +70,7 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 | 9 | Persistencia: Gasolinera → mata 2 enemigos colocados y deja uno herido; entra en la zona de spawn, deja uno vivo y mata otro; cruza a la Mina y vuelve (repite 2 veces). | Los muertos no reaparecen y su cuerpo sigue; los vivos están donde los dejaste y con su vida (el de zona reaparece donde estaba); la zona no vuelve a sacar enemigos; cajas abiertas y suelo igual. | Consola `[Mapa] … visitado=1 {…}` y líneas `[Persist] <mapa> …` (seguir nuevo/restaurado, omitido (en Muertos), muerto registrado, zona: spawn/recreado/no se recrea, volcar: vivos=… muertos=…); `Expedicion.Mapas.Gasolinera.Muertos/Vivos` (ids `Zona<N>_<i>` para los de zona). |
 | 10 | Nueva expedición (extrae o muere y vuelve a entrar). | Mapas y botín nuevos; enemigos otra vez. | `Expedicion.Mapas` solo con el mapa actual. |
 | 11 | Mira la consola 5 min en la Gasolinera. | Pocos o ningún `No path was found`. | Si salen muchos: anota posición del enemigo y destino. |
-| 12 | Táctil (Opciones → Controles táctiles). | Botones "Q" (ciclar) e "ITEM" (usar) visibles y funcionan. | `Config.Tactil.Botones.Rapido/Reparar`. |
+| 12 | Táctil (Opciones → Controles táctiles). | Tocar una casilla la elige e "ITEM" la usa. | `Config.UsoRapido.Tactil`, `Config.Tactil.Botones.Reparar`. |
 
 
 ## Fases 141-145: armas, misiones, botín suelto y objetos (`Docs/32`)
