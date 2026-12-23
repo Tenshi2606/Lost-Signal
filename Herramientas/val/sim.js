@@ -416,7 +416,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   for(let i=0;i<30;i++){ pl.setX(pl.x+3); run(VX,map); run(PO,map); } assert.equal(nP().length,1,'un emisor'); assert.equal(Math.abs(nP()[0].ang),180,'sale por detras'); assert.equal(nP()[0].x,pl.x); assert(nP()[0].emite);
   mv.setNumber(0); for(let i=0;i<3;i++){ run(VX,map); run(PO,map); } assert(!nP()[0].emite,'parado no levanta polvo'); pasa(0.7); assert.equal(nP().length,0); pl.setPosition(x0,pl.y); gdjs.evtTools.sound.playSound=ps; Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
 // enemigos: colocados a mano (config de su tipo) y spawn por zona (una vez, Cantidad enemigos)
-{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===21 && EL.nombres().includes('Vastago'));
+{ run(codeMarked('// Sis_Enemigos'),map); const EL=map.getGame().lsEnemigos; assert(EL && EL.version===22 && EL.nombres().includes('Vastago'));
   { const d=map.createObject('Skorn'); const P=()=>d.getVariables().get('Dano').toJSObject(); // dano centralizado: se acumula, lo aplica Sis_Enemigos_DanoRecibido
     assert(EL.danar(d,10,'Fuego') && EL.danar(d,5)); assert.deepEqual([P().Pendiente,P().Tipo],[15,'Normal'],'suma y el ultimo tipo manda');
     assert(!EL.danar(d,0) && !EL.danar(null,5),'nada que danar'); d.getVariables().get('Estado').getChild('Muriendo').setNumber(1); assert(!EL.danar(d,5),'muriendo no recibe'); d.deleteFromScene(); }
@@ -449,7 +449,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const anda=seg=>{ for(let i=0;i<seg/0.016;i++){ vivos.forEach(e=>{ const p=e.pf; if(!p||!p.dest) return; const dx=p.dest[0]-e.x, dy=p.dest[1]-e.y, d=Math.hypot(dx,dy), a=p.v*0.016; if(d<=a){ e.setPosition(...p.dest); p.dest=null; p.sp=0; } else { e.setPosition(e.x+dx/d*a,e.y+dy/d*a); p.sp=p.v; } }); piensa(); } };
   const sk=nace('Skorn',1000,1000,{Mirada:180}); const A=()=>ver(sk), enc=()=>sk.getVariables().get('Estado').getChild('Encombate').getAsNumber();
   assert.deepEqual([A().CasaX,A().CasaY,A().MiradaBase,A().Estado],[1000,1000,180,'guardia'],'puesto y mirada del editor');
-  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===12 && map.getGame().lsNav.version===5 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA; delete DEF.IA.Zigzag; // aqui se prueba ir recto; el zigzag, rodear y esquivar, en navegacion.js (con movimiento)
+  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===13 && map.getGame().lsNav.version===6 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA; delete DEF.IA.Zigzag; // aqui se prueba ir recto; el zigzag, rodear y esquivar, en navegacion.js (con movimiento)
   // alerta: duda Reaccion s antes de perseguir
   pl.setPosition(1000+D.Vision-20,1000); piensa(); sk.lsIA.espera=1e9; assert.equal(A().Estado,'guardia','a su espalda no te ve');
   pl.setPosition(1000-D.Vision+20,1000); piensa(); assert.equal(A().Estado,'alerta','te ve: duda'); assert.equal(enc(),0,'aun no es combate');
@@ -1146,6 +1146,9 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
     IN.getChild('ApuntarX').setNumber(pl.x-100); run(AR,sc); assert(Math.abs(ar.ang-(180-F.Recarga.Giro))<1e-9,'mirando a la izquierda tambien baja hacia el suelo'); IN.getChild('ApuntarX').setNumber(pl.x+100); sc.temporizador.TiempoRecarga=tr*0.98; run(AR,sc); RC.setNumber(0); re.length=0; run(AR,sc); assert.equal(re.length,2,'destello al terminar'); assert.equal(ar.ang,0); T0+=F.Recarga.Destello*1000+20; re.length=0; run(AR,sc); assert.equal(re.length,0);
     RC.setNumber(1); sc.temporizador.TiempoRecarga=tr*0.3; run(AR,sc); RC.setNumber(0); re.length=0; run(AR,sc); assert.equal(re.length,0,'cortada: desaparece sin destello'); }
   PA.getChild('Impacto').setNumber(1); run(AR,sc); assert.equal(sc.tm.scale,0.05,'pausa de impacto'); T0+=F.PausaImpacto*1000+1; run(AR,sc); assert.equal(sc.tm.scale,1,'vuelve el tiempo');
+  { const tope=sc.game.lsArmas.cfg('').PausaTope; let par=0; const t0=T0, imp=()=>{ PA.getChild('Impacto').setNumber(1); run(AR,sc); }; imp(); assert.equal(sc.tm.scale,1,'dos golpes seguidos: una sola pausa'); PA.getChild('Impacto').setNumber(0);
+    for(const id of ['Vibora','Escopeta']){ n0.setString(id); sc.lsPausaImpacto=null; par=0; for(let i=0;i<600;i++){ T0+=16.7; if(i%3===0) imp(); else run(AR,sc); if(sc.tm.scale!==1) par++; } assert(par>0&&par/600<=tope+0.01,id+': en pausa '+(par/6).toFixed(1)+' %'); }
+    T0+=1000; run(AR,sc); assert.equal(sc.tm.scale,1); n0.setString('Escopeta'); }
   sc.svars.get('EstadosGame').getChild('Muerte').setNumber(1); run(AR,sc); assert(ar.op<255,'muerto: el arma se desvanece'); sc.svars.get('EstadosGame').getChild('Muerte').setNumber(0); ar.op=255;
   // ---------- puntería (fase 134): sin apuntar se abre, manteniendo se cierra; se ve en la mira ----------
   { const PC=G('DatosGame').getChild('Config').getChild('Punteria').toJSObject(), ap=v=>IN.getChild('Apuntar').setNumber(v), mv=pv.get('Movimiento').getChild('EstaMoviendose'), k=()=>PA.getChild('Apuntando').getAsNumber(), P=sc.lsPunteria, vueltas=s=>{ for(let i=0;i<Math.ceil(s/0.016);i++) run(AR,sc); };
@@ -2196,6 +2199,15 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const e=mk('Skorn',9000), b=mk('SkornBruto',9020), ia=e.vars.get('IA').getChild('Ataca'), IAJ=codeMarked('// IA de enemigos'), pasa=s=>{ for(let i=0;i<Math.ceil(s/0.016);i++){ sc.tm.t+=16; run(IAJ,sc); } }; pasa(0.05);
   assert(E.aturdir(e,1)); assert(!E.aturdir(e,1),'aturdido no se vuelve a aturdir'); e.vars.get('Ataque').getChild('Fase').setNumber(1); ia.setNumber(1); pasa(0.03); assert.equal(ia.getAsNumber(),0); assert.equal(e.vars.get('Ataque').getChild('Fase').getAsNumber(),0,'corta el golpe'); assert(E.aturdido(e)); pasa(1); assert(!E.aturdido(e)); assert(!E.aturdir(e,1),'inmune'); pasa(CA.Inmune+0.1); assert(E.aturdir(e,1));
   assert(E.aturdir(b,1)); assert(Math.abs(b.lsAturde.t-D0().Enemigos.SkornBruto.Stats.Aturde)<1e-9,'aguante por datos'); const c=mk('Skorn',9040); g.lsExplosivos.explotar(sc,9040,9000,'Fragmentacion'); assert(E.aturdido(c),'la explosion aturde'); const d=mk('Skorn',12000); DG.getChild('Explosiones').getChild('Fragmentacion').getChild('Dano').setNumber(0); DG.getChild('Explosiones').getChild('Fragmentacion').getChild('DanoMin').setNumber(0); assert.equal(g.lsExplosivos.explotar(sc,12000,9000,'Fragmentacion'),1,'aturdidora: sin dano'); assert(E.aturdido(d)); assert.equal(d.vars.get('Dano').getChild('Pendiente').getAsNumber(),0);
+  // empujar (P1.3): por arma y peso, los perdigones se suman con un tope, y una bala real empuja en su direccion
+  { const CE=D0().Config.Empuje, solo=(o,px)=>assert(E.empujar(o,px,1,0));
+    const cerca=(a,b,m)=>assert(Math.abs(a-b)<=1.5,m+': '+a+' y no '+b);
+    const s=mk('Skorn',20000), q=mk('SkornBruto',30000), u=mk('Skorn',40000); pasa(0.02); for(const o of [s,q,u]) o.lsIA.t=99; // no piensan: solo se mide el empuje
+    solo(s,20); solo(q,20); for(let i=0;i<9;i++) solo(u,13); const x=[s.x,q.x,u.x]; assert(!E.empujar(s,0,1,0)&&!E.empujar(s,5,0,0)); pasa(0.02); assert(s.x-x[0]>4,'sale rapido'); assert(E.empujar(s,0.001,1,0),'mientras va, suma'); pasa(0.28);
+    cerca(s.x-x[0],20,'peso 1'); cerca(q.x-x[1],20/D0().Enemigos.SkornBruto.Stats.Peso,'el pesado se mueve menos'); cerca(u.x-x[2],CE.Max,'tope');
+    assert(!E.empujar(s,20,1,0),'recien empujado: descansa'); pasa(CE.Cada); assert(E.empujar(s,20,1,0)); s.lsEmpuje=null; s.lsPeso=0; assert(!E.empujar(s,20,1,0),'peso 0: nada lo mueve'); s.lsPeso=1; s.vars.get('Estado').getChild('Muriendo').setNumber(1); assert(!E.empujar(s,20,1,0));
+    const A0=D0().Armas, por=k=>(A0[k].Empuje||0)*A0[k].Proyectiles; assert(por('Pistola')===0&&por('Escopeta')>=30,'se distingue pistola de escopeta');
+    const w=mk('Skorn',50000); pasa(0.02); g.lsExplosivos.explotar(sc,49980,9000,'Misil'); assert(w.lsEmpuje&&w.lsEmpuje.x>0&&Math.abs(w.lsEmpuje.y)<w.lsEmpuje.x,'una explosion aparta hacia fuera'); }
   snap.forEach(([n,v])=>G(n).fromJSObject(v)); }
 // fase 146: marca de comprado (vender, juntar, suelo, guardar, fabricar, extraer) y entregar desde la mochila
 { const snap=['Expedicion','Perfil'].map(n=>[n,G(n).toJSObject()]), PF=G('Perfil'), M=PF.getChild('Mochila'), A=PF.getChild('Alijo'); run(codeMarked('// Sis_Comercio'),hub); const CO=hub.getGame().lsComercio, MI=hub.getGame().lsMisiones, L=hub.getGame().lsInv;

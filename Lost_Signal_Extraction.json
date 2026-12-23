@@ -35389,6 +35389,12 @@
                   "persistentUuid": "c1484ca7-b46c-4aca-bdf7-47cced0505d4",
                   "type": "string",
                   "value": "Bala"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 13,
+                  "persistentUuid": "46173d20-71ce-47e8-942c-cd5b316d757c"
                 }
               ]
             },
@@ -36254,6 +36260,12 @@
                     }
                   ],
                   "persistentUuid": "8e1fe436-dc26-496b-85e7-1d1120e5b9f1"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 18,
+                  "persistentUuid": "00dc2035-6aa9-44ae-9d10-61d18b95d0fb"
                 }
               ]
             },
@@ -36393,6 +36405,12 @@
                   "type": "string",
                   "value": "Revolver",
                   "persistentUuid": "c39d6a0b-6e3d-46ec-8097-8996c0a88f97"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 12,
+                  "persistentUuid": "926472b0-98f1-4490-abb4-1003043fdbcd"
                 }
               ],
               "persistentUuid": "eb6ed957-6421-411a-bbac-3adb62ed0844"
@@ -36685,6 +36703,12 @@
                   "type": "string",
                   "value": "EscopetaAuto",
                   "persistentUuid": "68ea064b-29f9-4e6d-9b3d-1beb6b4ab692"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 9,
+                  "persistentUuid": "232291d1-e0d8-4151-a5f4-bb57f352fe01"
                 }
               ],
               "persistentUuid": "351b1a82-ff4e-4c52-8b2b-6f2d3597826a"
@@ -37090,6 +37114,12 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "d1be2c0b-1bc3-4d8d-9fcc-eeec37eeaeb0"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 10,
+                  "persistentUuid": "7d8d489a-1ddc-4bf2-adfa-54e7d35a3b2c"
                 }
               ],
               "persistentUuid": "1c5c1c19-a768-409d-962f-9ffdf8e5c9e9"
@@ -37230,6 +37260,12 @@
                   "type": "string",
                   "value": "Bala",
                   "persistentUuid": "6acf1987-3821-4570-9d22-4551e0235ea2"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 16,
+                  "persistentUuid": "25cb5654-d873-48bf-843a-d60be57bf58d"
                 }
               ],
               "persistentUuid": "a735683e-ae2d-4397-81c3-c16c8aeafe95"
@@ -38273,6 +38309,12 @@
                     }
                   ],
                   "persistentUuid": "721827b8-19c4-40dc-b4d0-7a1b494fb33c"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 32,
+                  "persistentUuid": "f87ba14f-e8e0-434b-9e03-8a9feebb3943"
                 }
               ],
               "persistentUuid": "cb76d361-86e8-442e-84c3-758bf0c7d6c7"
@@ -38970,6 +39012,12 @@
                   "type": "number",
                   "value": 0.5,
                   "persistentUuid": "4acfb33f-5732-469a-9c07-5306434de4d3"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 4,
+                  "persistentUuid": "1d004a41-e044-41ba-97cc-196dd650c008"
                 }
               ],
               "persistentUuid": "05dde95f-9588-486d-8e71-a57f7fb4a3a6"
@@ -39153,6 +39201,12 @@
                     }
                   ],
                   "persistentUuid": "ad11ea1d-3343-4186-acdb-8234dd5b02ef"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 46,
+                  "persistentUuid": "07c33f81-a832-4010-a412-0c660b2e72e5"
                 }
               ],
               "persistentUuid": "88d7a400-e8e8-4286-a120-deac8d785635"
@@ -39549,6 +39603,12 @@
                   "type": "string",
                   "value": "Esquirla",
                   "persistentUuid": "cfe21e97-7f50-41e9-9ce4-8dbeec19266d"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 5,
+                  "persistentUuid": "1b4c24c2-95cf-40c4-a2ca-041bae0e8113"
                 }
               ],
               "persistentUuid": "86132ca9-9a5e-4394-8c42-8fe1569114fb"
@@ -40825,6 +40885,12 @@
                   "persistentUuid": "795c49da-a0ab-4ce4-b95d-9c6f21f190cb",
                   "type": "number",
                   "value": 0.05
+                },
+                {
+                  "name": "PausaTope",
+                  "type": "number",
+                  "value": 0.15,
+                  "persistentUuid": "04e66754-6579-41ad-ae3a-ea6be5f3ac9e"
                 }
               ]
             },
@@ -46885,6 +46951,12 @@
                   "type": "number",
                   "value": 100,
                   "persistentUuid": "58d3135b-e2b5-4456-a48c-f4b830aaa564"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "0497bc76-fe90-4ccd-bb9c-6f0f50b8711e"
                 }
               ],
               "persistentUuid": "ddf52b50-eae5-4139-8cc6-6ffe5c1a7bdd"
@@ -48394,6 +48466,32 @@
                 }
               ],
               "persistentUuid": "f3cf3aa7-4251-4f2d-9710-2a092b10c129"
+            },
+            {
+              "name": "Empuje",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Max",
+                  "type": "number",
+                  "value": 46,
+                  "persistentUuid": "092c2463-39d5-4064-9093-56d8ab24cf12"
+                },
+                {
+                  "name": "Freno",
+                  "type": "number",
+                  "value": 0.045,
+                  "persistentUuid": "9f3c3995-f5d8-4412-a2d5-0974ad4f24d8"
+                },
+                {
+                  "name": "Cada",
+                  "type": "number",
+                  "value": 0.35,
+                  "persistentUuid": "d40544c2-5444-4ccf-bbde-d834acc36c09"
+                }
+              ],
+              "persistentUuid": "45a2374c-bfc4-47c2-bc3a-dd1f64e9bd46"
             }
           ]
         },
@@ -49766,6 +49864,12 @@
                       "persistentUuid": "4f39a077-79f7-48dc-b54f-c5f43bd8f788",
                       "type": "number",
                       "value": 20
+                    },
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 0.8,
+                      "persistentUuid": "d7977388-0b8e-46bc-8215-57092343d340"
                     }
                   ]
                 },
@@ -51353,6 +51457,12 @@
                       "persistentUuid": "73525562-d8c0-4d0d-a48d-243fbe09e672",
                       "type": "number",
                       "value": 60
+                    },
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 1.2,
+                      "persistentUuid": "615399c5-2c36-413f-9ad0-0eb3a6a1aac8"
                     }
                   ]
                 },
@@ -53023,6 +53133,12 @@
                       "persistentUuid": "3c373739-b8ae-4074-8b8c-fb0474845604",
                       "type": "number",
                       "value": 16
+                    },
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 0.8,
+                      "persistentUuid": "a4515ddd-7a74-4688-b40e-c05659febf5e"
                     }
                   ]
                 },
@@ -53388,6 +53504,12 @@
                       "type": "number",
                       "value": 0.6,
                       "persistentUuid": "69aea950-c7a1-424e-91e9-dfb8929bbd25"
+                    },
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "2cc4a7cc-7355-4f45-ad9a-53341d545999"
                     }
                   ]
                 },
@@ -53955,6 +54077,12 @@
                       "type": "number",
                       "value": 0.4,
                       "persistentUuid": "be5b3e6b-262c-40ac-928f-3cde8d7c03ba"
+                    },
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 3,
+                      "persistentUuid": "75d3762e-283f-474c-af53-399700ab280c"
                     }
                   ]
                 },
@@ -54590,6 +54718,12 @@
                   "type": "number",
                   "value": 0.4,
                   "persistentUuid": "570bbfa2-3794-485e-9125-5aa4b663dd84"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 18,
+                  "persistentUuid": "b1177e08-b1e6-4729-854b-ece2ed2e7c74"
                 }
               ]
             },
@@ -54658,6 +54792,12 @@
                   "type": "number",
                   "value": 1.4,
                   "persistentUuid": "0e16d75b-b769-4e28-b965-4b3edcd7ceeb"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 60,
+                  "persistentUuid": "d8c2056f-741d-4e8d-9bcf-d11a591d18a0"
                 }
               ]
             },
@@ -54794,6 +54934,12 @@
                   "type": "number",
                   "value": 1.6,
                   "persistentUuid": "b5f41223-aaa4-4e94-98e9-4f69fa68dac4"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 60,
+                  "persistentUuid": "fbf1da15-f51b-4d4f-8bc2-f75f05442b11"
                 }
               ]
             },
@@ -54929,6 +55075,12 @@
                   "type": "number",
                   "value": 0.8,
                   "persistentUuid": "8d399ef3-c8a1-4ee4-bc05-5f26e78fa621"
+                },
+                {
+                  "name": "Empuje",
+                  "type": "number",
+                  "value": 45,
+                  "persistentUuid": "e6225be7-7061-4494-acd5-bbef2155817a"
                 }
               ],
               "persistentUuid": "fd86c137-ece1-4f57-bd7f-d9e51a05d303"
@@ -81651,6 +81803,12 @@
                   "type": "number",
                   "value": 0.5,
                   "persistentUuid": "82e76926-2305-49dc-9f5c-b86e2d750fdb"
+                },
+                {
+                  "name": "Peso",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "8c2dfa18-d543-45eb-8df6-ebe69f6013fc"
                 }
               ]
             },
@@ -81760,6 +81918,12 @@
                   "type": "number",
                   "value": 0.5,
                   "persistentUuid": "0f883a45-2746-40b3-b2a3-b357a27474db"
+                },
+                {
+                  "name": "Peso",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "cd98f482-39c2-450a-9b46-2661688c2368"
                 }
               ]
             }
@@ -150989,7 +151153,7 @@
                 "      v.get(\"Identificacion\").getChild(\"Jefe\").setString(jid); LM.seguir(runtimeScene, o, id);",
                 "      const vida = S.getChild(\"VidaMaxima\").getAsNumber() * J.Vida;",
                 "      S.getChild(\"VidaMaxima\").setNumber(vida); S.getChild(\"VidaActual\").setNumber(vida); v.get(\"IA\").getChild(\"VidaVista\").setNumber(vida);",
-                "      dano.setNumber(dano.getAsNumber() * J.Dano); if (J.Aturde !== undefined) o.lsAguante *= J.Aturde;",
+                "      dano.setNumber(dano.getAsNumber() * J.Dano); if (J.Aturde !== undefined) o.lsAguante *= J.Aturde; if (J.Peso !== undefined) o.lsPeso *= J.Peso;",
                 "      o.setScale(J.Escala); o.setColor(J.Color);",
                 "      runtimeScene.lsJefes.push({ o: o, J: J, fase: 0 });",
                 "    };",
@@ -153722,7 +153886,7 @@
                 "//   balas(scene)                   todas las balas, una vez por fotograma (Sis_Enemigos_Balas): mira el tramo recorrido desde el fotograma anterior, asi una bala rapida no se salta",
                 "//                                  a nadie ni una esquina. Gana lo primero que toca: muro o caja (lsNav.recta), enemigo o jugador; cada cuerpo una vez por bala.",
                 "//                                  El primer tramo sale del centro del que dispara: con la boca del arma metida en un muro, la bala se queda en el muro.",
-                "//   cfg(id)                        sensacion del arma: Config.FeedbackArma + Armas.<Id>.Feedback (Sonido = nombre de DatosGame.Sonidos, Volumen, TonoMin/Max, Recarga {Giro grados, Baja px, Sacudida grados: como se mueve el arma; el resto, la barra sobre el jugador}, Retroceso px, RetrocesoVuelve s, FlotaPx, FlotaRitmo, Temblor s, PausaImpacto s, ColorEnemigo).",
+                "//   cfg(id)                        sensacion del arma: Config.FeedbackArma + Armas.<Id>.Feedback (Sonido = nombre de DatosGame.Sonidos, Volumen, TonoMin/Max, Recarga {Giro grados, Baja px, Sacudida grados: como se mueve el arma; el resto, la barra sobre el jugador}, Retroceso px, RetrocesoVuelve s, FlotaPx, FlotaRitmo, Temblor s, PausaImpacto s, PausaTope (parte del tiempo real que se puede ir en pausas: con un arma rapida el juego no va a tirones), ColorEnemigo).",
                 "//   punteria(scene)                precision del jugador (fase 134, Config.Punteria): mantener Input.Apuntar la afina poco a poco; sin apuntar, las balas se abren. Se ve en la mira (el hueco de las cuatro rayas = hasta donde se puede ir la bala).",
                 "//                                  Error de cadera en grados = Stats.Spread del arma (lo bajan los accesorios); en un arma de varios perdigones Spread es el angulo entre ellos y su error es Config.Punteria.Perdigones.",
                 "//                                  Config.Punteria {Apuntado (x el error, apuntando), Agrupa (x Spread de los perdigones, apuntando), Tiempo y Soltar s, Moverse (x el error al moverse), Calor (grados por disparo), CalorMax, CalorBaja (grados/s), Velocidad (x al andar, apuntando), Perdigones, ColorFino (al apuntar del todo; sin apuntar, el de Opciones)}.",
@@ -153730,14 +153894,14 @@
                 "// Despues de la libreria: el arma del jugador en este fotograma.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsArmas || game.lsArmas.version !== 12) {",
+                "  if (!game.lsArmas || game.lsArmas.version !== 13) {",
                 "    const RAD = Math.PI / 180, LADO = 32, ESCALA_BALA = 0.5, GROSOR = 2, cache = {};",
                 "    const D = function () { return game.getVariables().get(\"DatosGame\"); };",
                 "    const mano = function (arma) { return arma.lsMano || (arma.lsMano = { ang: null, retro: 0, max: 0, vuelve: 0.08 }); };",
                 "    const atras = function (arma, S) { const a = arma.getAngle() * RAD; arma.setPosition(arma.getX() - Math.cos(a) * S.retro, arma.getY() - Math.sin(a) * S.retro); };",
                 "    const efecto = function (scene, cual, x, y, ang) { if (game.lsFx) game.lsFx.crear(scene, D().getChild(\"Config\").getChild(\"VFX\").getChild(cual).getAsString(), x, y, ang); };",
                 "    const A = game.lsArmas = {",
-                "      version: 12,",
+                "      version: 13,",
                 "      // shortcut: cacheado por arma (DatosGame no cambia en juego)",
                 "      cfg: function (id) {",
                 "        if (cache[id]) return cache[id];",
@@ -153786,7 +153950,7 @@
                 "          v.get(\"DanoPropio\").setNumber(o.dano * (crit ? o.critico.Mult : 1)); v.get(\"EfectoPropio\").setString(crit ? \"Critico\" : \"\");",
                 "          v.get(\"ExplosionPropia\").setString(st.ExplosionProyectil || \"\"); v.get(\"PenetracionB\").setNumber(o.penetracion || 0); v.get(\"EnemigosAtravesados\").setNumber(0);",
                 "          v.get(\"Enemigo\").setString(o.enemigo || \"\"); v.get(\"VelocidadMax\").setNumber(st.VelocidadProyectil * (o.velocidad || 1)); v.get(\"DistanciaMax\").setNumber(st.DistanciaMax); v.get(\"Nueva\").setNumber(1);",
-                "          b.lsTramo = { x: o.desde ? o.desde[0] : x, y: o.desde ? o.desde[1] : y, dados: [], aturde: st.Aturde || 0, bando: o.bando || \"\" };",
+                "          b.lsTramo = { x: o.desde ? o.desde[0] : x, y: o.desde ? o.desde[1] : y, dados: [], aturde: st.Aturde || 0, empuje: st.Empuje || 0, bando: o.bando || \"\" };",
                 "        }",
                 "        efecto(scene, \"Disparo\", x, y, arma.getAngle());",
                 "        if (game.lsSonido) game.lsSonido.tocar(scene, f.Sonido, x, y, f);",
@@ -153809,7 +153973,7 @@
                 "            const tocados = cuerpos().filter(function (e) { return T.dados.indexOf(e) < 0; }).map(function (e) { return { e: e, q: corte(e) }; }).filter(function (t) { return t.q < muro && t.q <= 1; }).sort(function (a, c) { return a.q - c.q; });",
                 "            for (let i = 0; i < tocados.length && !dado; i++) {",
                 "              T.dados.push(tocados[i].e); v.get(\"EnemigosAtravesados\").add(1);",
-                "              E.danar(tocados[i].e, v.get(\"DanoPropio\").getAsNumber(), v.get(\"EfectoPropio\").getAsString() === \"Critico\" ? \"Critico\" : \"Normal\"); E.aturdir(tocados[i].e, T.aturde);",
+                "              E.danar(tocados[i].e, v.get(\"DanoPropio\").getAsNumber(), v.get(\"EfectoPropio\").getAsString() === \"Critico\" ? \"Critico\" : \"Normal\"); E.aturdir(tocados[i].e, T.aturde); E.empujar(tocados[i].e, T.empuje, x1 - x0, y1 - y0);",
                 "              if (pl) pl.getVariables().get(\"Armas\").getChild(\"Impacto\").setNumber(1);",
                 "              if (T.dados.length > v.get(\"PenetracionB\").getAsNumber()) { fin = tocados[i].q; dado = true; }",
                 "            }",
@@ -153862,9 +154026,9 @@
                 "      jugador: function (scene) {",
                 "        const pl = scene.getObjects(\"Player\")[0], arma = A.delJugador(scene); if (!pl || !arma) return;",
                 "        const pv = pl.getVariables(), est = scene.getVariables().get(\"EstadosGame\"), I = game.getVariables().get(\"Input\"), tm = scene.getTimeManager(), id = pv.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString();",
-                "        const P = scene.lsPausaImpacto || (scene.lsPausaImpacto = { hasta: 0 }), ahora = performance.now(), imp = pv.get(\"Armas\").getChild(\"Impacto\"); // reloj real: el del juego esta casi parado",
-                "        if (imp.getAsNumber() === 1) { imp.setNumber(0); const p = A.cfg(id).PausaImpacto; if (p > 0 && tm.getTimeScale() === 1 && !scene.lsTransicion) { tm.setTimeScale(0.05); P.hasta = ahora + p * 1000; } }",
-                "        if (P.hasta && ahora >= P.hasta) { if (tm.getTimeScale() === 0.05) tm.setTimeScale(1); P.hasta = 0; }",
+                "        const P = scene.lsPausaImpacto || (scene.lsPausaImpacto = { hasta: 0, desde: 0, libre: 0 }), ahora = performance.now(), imp = pv.get(\"Armas\").getChild(\"Impacto\"); // reloj real: el del juego esta casi parado",
+                "        if (imp.getAsNumber() === 1) { imp.setNumber(0); const p = A.cfg(id).PausaImpacto; if (p > 0 && ahora >= P.libre && tm.getTimeScale() === 1 && !scene.lsTransicion) { tm.setTimeScale(0.05); P.desde = ahora; P.hasta = ahora + p * 1000; } }",
+                "        if (P.hasta && ahora >= P.hasta) { if (tm.getTimeScale() === 0.05) tm.setTimeScale(1); P.hasta = 0; P.libre = ahora + (ahora - P.desde) * (1 / A.cfg(\"\").PausaTope - 1); } // lo que duro de verdad: a 60 FPS, minimo un fotograma",
                 "        arma.hide(!id);",
                 "        if (est.getChild(\"Pausa\").getAsNumber() !== 0) return;",
                 "        if (est.getChild(\"Muerte\").getAsNumber() !== 0) { arma.setOpacity(Math.max(0, arma.getOpacity() - 255 * tm.getElapsedTime() / 500)); return; }",
@@ -154626,7 +154790,7 @@
                 "// Explosivos (Sis_Armas, fase 95): game.lsExplosivos. Granadas y cualquier explosion, por datos:",
                 "//   DatosGame.Explosiones.<Id> {Efecto (que hace: \"Dano\"; humo, cegadora, incendiaria = otra entrada en EFECTOS), Radio px, Dano (centro), DanoMin (borde; caida lineal),",
                 "//   Ruido (0-100: lo que oyen los enemigos, como Config.Ruido),",
-                "//     Aturde (s que deja aturdido a cada enemigo alcanzado; con Dano 0 = granada aturdidora), TipoDano (color del numero), Muros 1/0 (un muro tapa), Jugador (x dano al jugador de sus propias explosiones; 0 = no le danan), VFX (DatosGame.VFX: lo que se ve, suena y tiembla)}",
+                "//     Aturde (s que deja aturdido a cada enemigo alcanzado; con Dano 0 = granada aturdidora), Empuje (px que aparta a un enemigo de Peso 1 en el centro; cae hasta 0 en el borde), TipoDano (color del numero), Muros 1/0 (un muro tapa), Jugador (x dano al jugador de sus propias explosiones; 0 = no le danan), VFX (DatosGame.VFX: lo que se ve, suena y tiembla)}",
                 "//   Items.<Id> Tipo \"arrojadizo\" {Explosion (Id de arriba), Lanzar {Alcance px, Velocidad px/s, Mecha s, Objeto, Animacion, Giro grados/s}}: se lanza con E desde el uso rapido (supervivencia.js).",
                 "//   Proyectiles.<Id>.Explosion = id de Explosiones: la bala explota donde choca (proyectil(), llamado desde Sis_Enemigos).",
                 "//   lanzar(scene, itemId, x0, y0, tx, ty, o)  o (enemigos) = {de: su nombre, Explosion: otra en lugar de la del objeto}: dana al jugador, no a los suyos, y se ve su radio en el suelo (Config.IA.AvisoGranada) para poder apartarse.",
@@ -154636,12 +154800,12 @@
                 "// El dano a enemigos entra solo por lsEnemigos.danar (ADR-028); al jugador por Player.Dano.Pendiente (supervivencia.js: armadura, gracia y aviso).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsExplosivos || game.lsExplosivos.version !== 9) {",
+                "  if (!game.lsExplosivos || game.lsExplosivos.version !== 10) {",
                 "    const g = function () { return game.getVariables(); };",
                 "    const DG = function () { return g().get(\"DatosGame\"); };",
                 "    const enMuro = function (scene, x, y) { return scene.getObjects(\"Colisiones\").some(function (m) { return m.isCollidingWithPoint(x, y); }) || (!!game.lsPuertas && game.lsPuertas.corta(scene, x, y, x, y)); }; // muro o puerta cerrada",
                 "    game.lsExplosivos = {",
-                "      version: 9,",
+                "      version: 10,",
                 "      def: function (id) { const X = DG().getChild(\"Explosiones\"); return id && X.hasChild(id) ? X.getChild(id).toJSObject() : null; },",
                 "      // Linea libre de muros (tilemap Colisiones), la misma prueba que la vista de los enemigos",
                 "      libre: function (scene, x0, y0, x1, y1) { const E = game.lsEnemigos; return !E || !E.despejado || E.despejado(scene, x0, y0, x1, y1, 8); },",
@@ -154656,7 +154820,7 @@
                 "              if (es.getChild(\"Inicializado\").getAsNumber() !== 1 || es.getChild(\"Muriendo\").getAsNumber() === 1) return;",
                 "              const ex = e.getCenterXInScene(), ey = e.getCenterYInScene(), dist = Math.hypot(ex - x, ey - y);",
                 "              if (dist > R || (d.Muros !== 0 && !X.libre(scene, x, y, ex, ey))) return;",
-                "              const dado = E.danar(e, n(dist), d.TipoDano || \"Normal\"), quieto = E.aturdir(e, d.Aturde || 0); if (dado || quieto) tocados++;",
+                "              const dado = E.danar(e, n(dist), d.TipoDano || \"Normal\"), quieto = E.aturdir(e, d.Aturde || 0); E.empujar(e, (d.Empuje || 0) * (1 - dist / R), ex - x, ey - y); if (dado || quieto) tocados++;",
                 "            });",
                 "          });",
                 "          const pl = scene.getObjects(\"Player\")[0];",
@@ -156098,17 +156262,18 @@
                 "//   Obstaculos: huella, choca, celda, destino, corta, recta -> que es solido y donde cabe este objeto. Solido = todo objeto con «Obstaculo de pathfinding» (hoy Colisiones, Contenedor y Puerta: una puerta abierta deja de serlo).",
                 "//   Navegacion: ir, parar, olvidar, mover -> pedir, reutilizar, renovar y cancelar rutas. ir() es lo unico que llama a moveTo.",
                 "//   Movimiento: avanza -> vigila que la ruta se recorre de verdad (atascos, algo solido que aparece en medio). El desplazamiento lo hace el Pathfinding.",
-                "//   Separacion: ocupada, freno -> dos objetos no eligen el mismo sitio y el de detras afloja. Nunca empuja: la posicion solo la cambia la ruta (y el muro, en eventos).",
+                "//   Separacion: ocupada, freno -> dos objetos no eligen el mismo sitio y el de detras afloja. Entre ellos nunca se empujan.",
+                "//   Empuje: desplaza -> lo unico que mueve un objeto fuera de su ruta (el golpe de un arma, lsIA.empujado): a pasos cortos, hasta lo primero solido.",
                 "// El tamano sale de la mascara de colision del sprite x su escala: un enemigo nuevo no necesita configurar nada (val/enemigos.py avisa si no encaja).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsNav && game.lsNav.version === 5) return;",
+                "  if (game.lsNav && game.lsNav.version === 6) return;",
                 "  const OBS = [], P = [0, 0], RAD = Math.PI / 180, ANILLOS = [];",
                 "  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) ANILLOS.push([i, j]);",
                 "  ANILLOS.sort(function (a, b) { return Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]); }); // celdas alrededor de un destino, de cerca a lejos",
                 "  const mod = function (a, b) { return ((a % b) + b) % b; };",
                 "  const N = game.lsNav = {",
-                "    version: 5,",
+                "    version: 6,",
                 "    cfg: null, cupo: 0, todos: [], // Config.IA, rutas que quedan este fotograma y objetos vivos (los pone quien la usa con fotograma())",
                 "    medidas: { rutas: 0, fallos: 0, atascos: 0, cortes: 0, ms: 0, max: 0 },",
                 "",
@@ -156290,6 +156455,13 @@
                 "      n.px = null; n.rx = n.e.getX(); n.ry = n.e.getY(); n.quieto = 0;",
                 "      if (n.pf && !n.pf.destinationReached()) n.pf.moveTo(scene, n.rx, n.ry);",
                 "    },",
+                "    // Lo mueve (dx, dy) fuera de su ruta, a pasos de 6 px, y se queda donde el cuerpo ya no cabe. false = ha topado con algo solido",
+                "    desplaza: function (scene, n, dx, dy) {",
+                "      N.huella(n);",
+                "      const e = n.e, k = Math.ceil(Math.hypot(dx, dy) / 6); let i = 0;",
+                "      for (; i < k; i++) { const x = e.getX() + dx / k, y = e.getY() + dy / k; if (N.choca(scene, n, x, y, n.cl, n.ct, n.cr, n.cb)) break; e.setPosition(x, y); }",
+                "      N.parar(scene, n); return i === k; // despues de moverlo: la ruta vieja lo devolveria a su sitio",
+                "    },",
                 "    mover: function (scene, n, dx, dy) { n.lx += dx; n.ly += dy; N.parar(scene, n); N.olvidar(n); }, // lo han llevado al otro lado del mapa (lsBucle): la ruta de antes no vale",
                 "    olvidar: function (n) { n.px = null; n.fallos = 0; n.atascos = 0; n.quieto = 0; n.repath = 0; } // la proxima llamada a ir() pide ruta nueva; mientras, sigue andando",
                 "  };",
@@ -156350,7 +156522,7 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav;",
                 "  if (!N) return;",
-                "  if (!game.lsIA || game.lsIA.version !== 12) {",
+                "  if (!game.lsIA || game.lsIA.version !== 13) {",
                 "    const RAD = Math.PI / 180;",
                 "    const K = {}; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
                 "    const difAng = function (a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); };",
@@ -156359,7 +156531,7 @@
                 "    const aqui = function (scene, c, q) { return game.lsBucle ? game.lsBucle.cerca(scene, q.x, q.y, c.e.getX(), c.e.getY()) : [q.x, q.y]; };",
                 "    const casa = function (c) { c.vCasaX.setNumber(c.e.getX()); c.vCasaY.setNumber(c.e.getY()); };",
                 "    const L = game.lsIA = {",
-                "      version: 12,",
+                "      version: 13,",
                 "      medidas: { ms: 0, max: 0, frames: 0, activos: 0, t: 0 },",
                 "",
                 "      // Definiciones convertidas una vez por escena (DatosGame no cambia en juego)",
@@ -156727,8 +156899,10 @@
                 "          for (let j = 0; j < os.length; j++) {",
                 "            const c = os[j].lsIA;",
                 "            if (c.vInicializado.getAsNumber() !== 1 || c.vMuriendo.getAsNumber() === 1 || c.vSpawn.getAsNumber() === 1) continue;",
+                "            const va = os[j].lsEmpuje && L.empujado(scene, c, os[j], dt);",
                 "            if (os[j].lsAturde && L.aturdido(scene, c, os[j], dt)) continue;",
                 "            c.t -= dt; c.dt += dt;",
+                "            if (va) { c.t = 0; continue; } // piensa en cuanto se para",
                 "            if (c.t > 0 && !(balas && c.ve && c.def.IA.Esquiva && c.tSalto <= c.dt)) continue; // con balas tuyas en el aire, quien sabe esquivar esta atento cada fotograma",
                 "            c.ex = c.e.getCenterXInScene(); c.ey = c.e.getCenterYInScene();",
                 "            const pl = J.cercano(scene, c.ex, c.ey), ri = E.rival(scene, c.e, c.ex, c.ey), d2 = function (q) { return Math.hypot(q.getCenterXInScene() - c.ex, q.getCenterYInScene() - c.ey); }, rival = !!ri && (!J.vivo(scene, pl) || d2(ri) < d2(pl)); // pelea entre bandos: el mas cercano de los dos",
@@ -156746,6 +156920,13 @@
                 "        if (medir || dbg.getChild(\"ConosEnemigos\").getAsNumber() === 1) L.dibujar(scene, medir, dbg.getChild(\"ConosEnemigos\").getAsNumber() === 1);",
                 "      },",
                 "",
+                "      // Empujado (lsEnemigos.empujar): sale rapido y frena, igual a cualquier FPS; un muro lo para. true = aun se mueve. Despues, Config.Empuje.Cada s sin otro empuje",
+                "      empujado: function (scene, c, e, dt) {",
+                "        const P = e.lsEmpuje; if (P.quieto) { if ((P.t += dt) >= game.lsDatos.leer(\"Config.Empuje\").Cada) e.lsEmpuje = null; return false; }",
+                "        const k = 1 - Math.exp(-dt / game.lsDatos.leer(\"Config.Empuje\").Freno), x = P.x * k, y = P.y * k; P.x -= x; P.y -= y; P.t += dt;",
+                "        if (!N.desplaza(scene, c.nav, x, y) || Math.hypot(P.x, P.y) < 1) P.quieto = true;",
+                "        return true;",
+                "      },",
                 "      // Aturdido (lsEnemigos.aturdir): quieto, sin atacar ni pensar, con unas chispas girando sobre la cabeza. true = este fotograma no hace nada",
                 "      aturdido: function (scene, c, e, dt) {",
                 "        const A = e.lsAturde; if (A.t <= 0) { if ((A.inmune -= dt) <= 0) e.lsAturde = null; return false; }",
@@ -157098,9 +157279,9 @@
                 "// preparar() la aplica a una instancia. La usan los enemigos colocados a mano y el spawn por zona.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsEnemigos && game.lsEnemigos.version === 21) return;",
+                "  if (game.lsEnemigos && game.lsEnemigos.version === 22) return;",
                 "  game.lsEnemigos = {",
-                "    version: 21,",
+                "    version: 22,",
                 "    // Linea de (x0,y0) a (x1,y1) sin muros (tilemap Colisiones) ni puertas cerradas, probando un punto cada `paso` px. La usan la vista de la IA y las explosiones (fase 94).",
                 "    despejado: function (scene, x0, y0, x1, y1, paso) {",
                 "      if (game.lsPuertas && game.lsPuertas.corta(scene, x0, y0, x1, y1)) return false;",
@@ -157123,6 +157304,16 @@
                 "      if (!(t > 0) || (A && (A.t > 0 || A.inmune > 0)) || v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return false;",
                 "      e.lsAturde = { t: t, inmune: c.Inmune };",
                 "      if (game.lsFx) game.lsFx.crear(e.getRuntimeScene(), c.VFX, e.getCenterXInScene(), e.getDrawableY());",
+                "      return true;",
+                "    },",
+                "    // Empujar (P1.3): px que retrocede un enemigo de Peso 1 en la direccion (dx, dy). Todo lo que le llega mientras retrocede (perdigones) se suma, hasta Config.Empuje.Max; luego Config.Empuje.Cada s sin otro.",
+                "    // Lo mueve lsIA.empujado. Enemigos.<X>.Stats.Peso y Jefes.<X>.Peso lo dividen (0 = no lo mueve nada). Lo piden el stat Empuje de las armas y Explosiones.<Id>.Empuje.",
+                "    empujar: function (e, px, dx, dy) {",
+                "      const h = Math.hypot(dx, dy); let P = e.lsEmpuje;",
+                "      if (!(px > 0) || !h || !(e.lsPeso > 0) || (P && P.quieto) || e.getVariables().get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return false;",
+                "      if (!P) P = e.lsEmpuje = { x: 0, y: 0, t: 0, quieto: false };",
+                "      const k = px / e.lsPeso / h; P.x += dx * k; P.y += dy * k;",
+                "      const m = Math.hypot(P.x, P.y), max = game.lsDatos.leer(\"Config.Empuje\").Max; if (m > max) { P.x *= max / m; P.y *= max / m; }",
                 "      return true;",
                 "    },",
                 "    // El rival vivo mas cercano de un enemigo con bando, o null. Solo pelean con un jugador a menos de Config.Bandos.Distancia: la pelea te espera",
@@ -157173,7 +157364,7 @@
                 "      const datos = g.get(\"DatosGame\").getChild(\"Enemigos\");",
                 "      if (!datos.hasChild(nombre)) { console.warn(\"[Enemigos] sin datos en DatosGame.Enemigos: \" + nombre); return false; }",
                 "      const def = datos.getChild(nombre).toJSObject(), C = def.Config, K = def.Combate, golpe = K.Golpe || {}, dist = K.Distancia, v = e.getVariables(), Co = v.get(\"Colocacion\");",
-                "      e.lsAturde = null; e.lsAguante = def.Stats.Aturde === undefined ? 1 : def.Stats.Aturde;",
+                "      e.lsAturde = null; e.lsAguante = def.Stats.Aturde === undefined ? 1 : def.Stats.Aturde; e.lsEmpuje = null; e.lsPeso = def.Stats.Peso === undefined ? 1 : def.Stats.Peso;",
                 "      let vida = def.Stats.Vida, vel = def.Stats.Velocidad;",
                 "      // Equipo (fase 103): los mismos objetos que el jugador; dan integridad, proteccion y velocidad. Lo usan los bloques de enemigos equipados y su cuerpo",
                 "      const R = game.lsRobot, viste = def.Equipo && R;",

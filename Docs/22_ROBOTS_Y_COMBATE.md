@@ -24,7 +24,7 @@ Siete categorías; el nombre de cada hueco de `Equipo` es el del jugador.
 ```
 Enemigos.<Objeto>
   Config   {Nombre, Etiqueta 1/0 (0 = no se escribe en el juego), Animaciones, Color, Escala, MiraDerecha}
-  Stats    {Vida, Velocidad}
+  Stats    {Vida, Velocidad, Aturde y Peso (opcionales, 1: cuánto aguanta que lo aturdan o empujen)}
   Equipo   {Arma1, Arma2, Cabeza, Torso, Brazos, Piernas, ...}          ItemId; "" = hueco vacío
   Combate  {Tipo melee|arma, Dano, Cadencia,
             Distancia {Ataque, Minima, Preferida},

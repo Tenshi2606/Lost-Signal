@@ -588,6 +588,10 @@ for k, d in I.items():
     for c, v in (d.get("Pon") or {}).items():
         if c in _TXT and v not in _TXT[c]: err(f"Items.{k}: Pon.{c} '{v}' desconocido {sorted(_TXT[c])}")
         elif c not in _TXT and c not in _NUM: err(f"Items.{k}: Pon.{c} no es un campo de las armas")
+# Empuje (P1.3): negativo atraeria al enemigo; Peso 0 = no lo mueve nada
+for n, v in [(f"Armas.{k}.Empuje", a.get("Empuje")) for k, a in A.items()] + [(f"Explosiones.{k}.Empuje", x.get("Empuje")) for k, x in D["Explosiones"].items()] + [(f"Enemigos.{k}.Stats.Peso", e["Stats"].get("Peso")) for k, e in D["Enemigos"].items()] + [(f"Jefes.{k}.Peso", j.get("Peso")) for k, j in D["Jefes"].items()]:
+    if v is not None and not (isinstance(v, (int, float)) and v >= 0): err(f"{n}: tiene que ser un numero >= 0")
+if not all((D["Config"]["Empuje"].get(k) or 0) > 0 for k in ("Max", "Freno", "Cada")) or not 0 < (D["Config"]["FeedbackArma"].get("PausaTope") or 0) <= 1: err("Config.Empuje necesita Max, Freno y Cada > 0; Config.FeedbackArma.PausaTope, entre 0 y 1")
 _cal = [d.get("Calibre") for d in I.values() if d.get("Tipo") == "municion"]
 for c in set(_cal):
     if _cal.count(c) > 1: err(f"Items: {_cal.count(c)} municiones de calibre {c} (una por calibre: el cargador no recuerda cual era)")
