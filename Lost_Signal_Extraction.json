@@ -42315,12 +42315,6 @@
                       ]
                     },
                     {
-                      "name": "Vacio",
-                      "persistentUuid": "912d901b-644c-486b-a3e3-0d5657dfab79",
-                      "type": "string",
-                      "value": "44;48;56"
-                    },
-                    {
                       "name": "X",
                       "persistentUuid": "8302a164-a020-4d32-b517-cdb8e01727e0",
                       "type": "number",
@@ -42331,14 +42325,14 @@
                       "persistentUuid": "5640d1e8-2565-4a19-9950-94cd69cb898a",
                       "type": "number",
                       "value": 626
+                    },
+                    {
+                      "name": "Vacio",
+                      "type": "string",
+                      "value": "34;36;43",
+                      "persistentUuid": "004f9c01-89fd-4894-b5a2-ff0104259bed"
                     }
                   ]
-                },
-                {
-                  "name": "Borde",
-                  "persistentUuid": "1ee53ea2-583e-4ff2-a4f2-d1af0944f671",
-                  "type": "string",
-                  "value": "90;205;225"
                 },
                 {
                   "folded": true,
@@ -42441,18 +42435,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "name": "Fondo",
-                  "persistentUuid": "d8c686b6-85b1-427b-ac97-9225fd5b0578",
-                  "type": "string",
-                  "value": "12;13;17"
-                },
-                {
-                  "name": "Opacidad",
-                  "persistentUuid": "d14066dc-94cf-4f44-a456-14625e61493b",
-                  "type": "number",
-                  "value": 190
                 },
                 {
                   "folded": true,
@@ -42569,10 +42551,28 @@
                   ]
                 },
                 {
-                  "name": "Texto",
-                  "persistentUuid": "c37cf77c-f619-4303-b985-d872937805d2",
+                  "name": "Fondo",
                   "type": "string",
-                  "value": "205;210;218"
+                  "value": "13;14;17",
+                  "persistentUuid": "32bc973a-6f40-48c9-b70d-46a0151fd7f2"
+                },
+                {
+                  "name": "Opacidad",
+                  "type": "number",
+                  "value": 215,
+                  "persistentUuid": "218505e9-e611-474e-91eb-b4560c0068aa"
+                },
+                {
+                  "name": "Borde",
+                  "type": "string",
+                  "value": "236;186;64",
+                  "persistentUuid": "9fc10737-e94b-4905-a8ed-2b8019c94b1a"
+                },
+                {
+                  "name": "Texto",
+                  "type": "string",
+                  "value": "226;228;234",
+                  "persistentUuid": "de54212e-490f-4613-9b40-c2628442ca5d"
                 }
               ]
             },
@@ -42617,12 +42617,6 @@
                   "persistentUuid": "06aec21b-3c58-4a80-9199-863ec7965d82",
                   "type": "string",
                   "value": "235;170;70"
-                },
-                {
-                  "name": "Fondo",
-                  "persistentUuid": "cabb93c3-f115-42fd-b4ae-20d8dd9f258a",
-                  "type": "string",
-                  "value": "12;12;16"
                 },
                 {
                   "name": "Gasto",
@@ -42677,12 +42671,6 @@
                   ]
                 },
                 {
-                  "name": "Vacio",
-                  "persistentUuid": "6849e00d-c9fb-455a-a4d0-10019dd35888",
-                  "type": "string",
-                  "value": "34;40;48"
-                },
-                {
                   "name": "X",
                   "persistentUuid": "780add33-777c-4416-a65c-1fdfcf060ea8",
                   "type": "number",
@@ -42693,6 +42681,18 @@
                   "persistentUuid": "0c560b82-7c3b-4354-92ce-23110dc2aa09",
                   "type": "number",
                   "value": 683
+                },
+                {
+                  "name": "Fondo",
+                  "type": "string",
+                  "value": "13;14;17",
+                  "persistentUuid": "9aa23394-ba13-4c12-b508-5ecdd1267c48"
+                },
+                {
+                  "name": "Vacio",
+                  "type": "string",
+                  "value": "34;36;43",
+                  "persistentUuid": "7c934b79-9d2c-482c-975c-6f0cb0cf218b"
                 }
               ]
             },
@@ -42804,12 +42804,6 @@
                   "value": 0.15
                 },
                 {
-                  "name": "Fondo",
-                  "persistentUuid": "5fc88838-089c-41e5-a0e7-2b97eb63f4c3",
-                  "type": "string",
-                  "value": "12;12;16"
-                },
-                {
                   "name": "Perdida",
                   "persistentUuid": "b5142d99-651b-40f3-839f-8789c492baf4",
                   "type": "string",
@@ -42842,6 +42836,12 @@
                   "persistentUuid": "850c54ae-31c9-4195-970b-b1c582eaedd9",
                   "type": "number",
                   "value": 648
+                },
+                {
+                  "name": "Fondo",
+                  "type": "string",
+                  "value": "13;14;17",
+                  "persistentUuid": "82c017d5-3658-42dc-b4fb-9374c597e8fb"
                 }
               ]
             },
@@ -48378,18 +48378,6 @@
                   "value": "150;50;50"
                 },
                 {
-                  "name": "Borde",
-                  "persistentUuid": "2fc426ae-9974-4583-ac28-dcb33b6a0ba7",
-                  "type": "string",
-                  "value": "90;90;100"
-                },
-                {
-                  "name": "Fondo",
-                  "persistentUuid": "2602488f-2178-4818-a11f-e9f91c4b0f65",
-                  "type": "string",
-                  "value": "14;14;18"
-                },
-                {
                   "name": "Huecos",
                   "persistentUuid": "1047ec54-42c5-4bd7-b17a-7154e2599f79",
                   "type": "number",
@@ -48400,12 +48388,6 @@
                   "persistentUuid": "fbe63433-4846-4485-a51d-947d875bab99",
                   "type": "number",
                   "value": 52
-                },
-                {
-                  "name": "Seleccion",
-                  "persistentUuid": "909c09a5-ce11-4caa-b01a-4fd6cd32db9c",
-                  "type": "string",
-                  "value": "255;220;80"
                 },
                 {
                   "name": "Separacion",
@@ -48464,6 +48446,24 @@
                   "persistentUuid": "67d9ddab-b02e-4dd5-bd18-14e7918c0ed5",
                   "type": "number",
                   "value": 634
+                },
+                {
+                  "name": "Fondo",
+                  "type": "string",
+                  "value": "20;21;25",
+                  "persistentUuid": "a36dd386-58a7-49f6-b7ee-34dcd8c6f3a8"
+                },
+                {
+                  "name": "Borde",
+                  "type": "string",
+                  "value": "58;61;72",
+                  "persistentUuid": "dbd3a4a0-4443-418e-9210-480bf6e12ec0"
+                },
+                {
+                  "name": "Seleccion",
+                  "type": "string",
+                  "value": "236;186;64",
+                  "persistentUuid": "b864640d-d898-40a7-9cbb-5cca4600551d"
                 }
               ]
             },
@@ -50249,18 +50249,6 @@
                   "persistentUuid": "9aa7c2ca-2dd6-46db-a6dc-7d6bf2cf30f4"
                 },
                 {
-                  "name": "Fondo",
-                  "type": "string",
-                  "value": "10;18;20",
-                  "persistentUuid": "35c26e83-f86d-4537-9528-c4d9c60d77b6"
-                },
-                {
-                  "name": "Borde",
-                  "type": "string",
-                  "value": "90;205;225",
-                  "persistentUuid": "d38194c8-adb4-4265-8a96-229ba7157c17"
-                },
-                {
                   "name": "Sonido",
                   "type": "string",
                   "value": "SensorPulso",
@@ -50439,6 +50427,18 @@
                     }
                   ],
                   "persistentUuid": "1960a7dd-008e-4089-8e86-a94296848810"
+                },
+                {
+                  "name": "Fondo",
+                  "type": "string",
+                  "value": "13;14;17",
+                  "persistentUuid": "d2112281-dbb7-4461-9fda-5e2864bda219"
+                },
+                {
+                  "name": "Borde",
+                  "type": "string",
+                  "value": "110;114;128",
+                  "persistentUuid": "95ddf7f8-4ebc-4dfb-9e37-ce15fb975df2"
                 }
               ],
               "persistentUuid": "f3cf3aa7-4251-4f2d-9710-2a092b10c129"
@@ -50802,18 +50802,6 @@
                   "folded": true,
                   "children": [
                     {
-                      "name": "Fondo",
-                      "type": "string",
-                      "value": "12;13;17",
-                      "persistentUuid": "19f8cc44-cf73-45cd-8270-dd56be0f5255"
-                    },
-                    {
-                      "name": "Borde",
-                      "type": "string",
-                      "value": "90;205;225",
-                      "persistentUuid": "15a828a9-940d-4975-a51b-8e47edb0fca2"
-                    },
-                    {
                       "name": "Suelo",
                       "type": "string",
                       "value": "44;58;70",
@@ -50862,18 +50850,6 @@
                       "persistentUuid": "ab5d5029-003b-46de-aa2b-87ce9eef6448"
                     },
                     {
-                      "name": "Boton",
-                      "type": "string",
-                      "value": "34;40;48",
-                      "persistentUuid": "826df529-dfad-4acb-b273-89a874c5e8ab"
-                    },
-                    {
-                      "name": "Texto",
-                      "type": "string",
-                      "value": "205;210;218",
-                      "persistentUuid": "5907ff98-3789-423a-b18d-b4f814f79940"
-                    },
-                    {
                       "name": "Apagado",
                       "type": "string",
                       "value": "128;146;148",
@@ -50908,6 +50884,30 @@
                       "type": "string",
                       "value": "255;150;70",
                       "persistentUuid": "3de5f5c5-97a5-47a1-9be7-786a5a5da7d2"
+                    },
+                    {
+                      "name": "Fondo",
+                      "type": "string",
+                      "value": "13;14;17",
+                      "persistentUuid": "f65afa74-afda-48dd-b017-90986dfb470b"
+                    },
+                    {
+                      "name": "Borde",
+                      "type": "string",
+                      "value": "58;61;72",
+                      "persistentUuid": "d6786045-39b0-4b2e-a0e5-e557ed73e471"
+                    },
+                    {
+                      "name": "Boton",
+                      "type": "string",
+                      "value": "38;40;48",
+                      "persistentUuid": "3609d7c3-f181-43f6-b93a-1606dab20186"
+                    },
+                    {
+                      "name": "Texto",
+                      "type": "string",
+                      "value": "226;228;234",
+                      "persistentUuid": "04249720-ef1d-4db8-9bb7-3c533ee93a0f"
                     }
                   ],
                   "persistentUuid": "4ba31aa7-8911-424e-85a7-43e45c3bb3cf"
@@ -51420,12 +51420,6 @@
                       "persistentUuid": "43d07919-6b89-4a6a-b0fc-033741e7c6ec"
                     },
                     {
-                      "name": "Fondo",
-                      "type": "string",
-                      "value": "12;13;17",
-                      "persistentUuid": "9db757ac-ceda-4000-9018-628bdd82ca4a"
-                    },
-                    {
                       "name": "Borde",
                       "type": "string",
                       "value": "205;210;218",
@@ -51456,6 +51450,12 @@
                         }
                       ],
                       "persistentUuid": "af605092-5b76-4f3f-894b-474f1cf33a5d"
+                    },
+                    {
+                      "name": "Fondo",
+                      "type": "string",
+                      "value": "13;14;17",
+                      "persistentUuid": "754ce22c-5c1c-44e3-aaf4-34192cb3af35"
                     }
                   ],
                   "persistentUuid": "40373e56-b473-4ab2-a84d-a75ac18628f0"
@@ -134600,12 +134600,6 @@
               "type": "structure",
               "children": [
                 {
-                  "name": "Acento",
-                  "persistentUuid": "aa74a5c1-25e8-4630-9e80-9f78969d1081",
-                  "type": "string",
-                  "value": "110;230;210"
-                },
-                {
                   "name": "Alto",
                   "persistentUuid": "03e21256-af18-42a1-85be-794c7bb510db",
                   "type": "number",
@@ -134616,36 +134610,6 @@
                   "persistentUuid": "92d57481-7b7e-4087-b60e-f4bfd1fdb1ff",
                   "type": "number",
                   "value": 380
-                },
-                {
-                  "name": "Apagado",
-                  "persistentUuid": "444787a3-cbce-426e-b1b9-c9593925a077",
-                  "type": "string",
-                  "value": "128;146;148"
-                },
-                {
-                  "name": "Borde",
-                  "persistentUuid": "ca393997-9c30-4063-904f-2eb241848594",
-                  "type": "string",
-                  "value": "52;78;82"
-                },
-                {
-                  "name": "Boton",
-                  "persistentUuid": "de3119e0-0a79-4adf-b737-a7b431976cd5",
-                  "type": "string",
-                  "value": "20;28;32"
-                },
-                {
-                  "name": "BotonActivo",
-                  "persistentUuid": "f41443df-7d06-492f-931d-bff0768781c1",
-                  "type": "string",
-                  "value": "26;64;64"
-                },
-                {
-                  "name": "Fondo",
-                  "persistentUuid": "081fe00c-043b-4d8c-9cc0-f9e1604021fb",
-                  "type": "string",
-                  "value": "8;12;14"
                 },
                 {
                   "name": "Opacidad",
@@ -134666,16 +134630,52 @@
                   "value": 8
                 },
                 {
-                  "name": "Texto",
-                  "persistentUuid": "dd7bc66b-1b2e-4ba9-a1e7-db7f9c70106d",
-                  "type": "string",
-                  "value": "196;214;214"
-                },
-                {
                   "name": "TextoSel",
                   "persistentUuid": "420c5629-1740-4549-a786-f4bd55acd050",
                   "type": "string",
                   "value": "255;255;255"
+                },
+                {
+                  "name": "Acento",
+                  "type": "string",
+                  "value": "236;186;64",
+                  "persistentUuid": "a5ee0025-86c1-4b2d-a930-329ff9cde1ee"
+                },
+                {
+                  "name": "Apagado",
+                  "type": "string",
+                  "value": "128;132;144",
+                  "persistentUuid": "a1036ee6-231c-48f2-a407-fbe4c6ee5a22"
+                },
+                {
+                  "name": "Borde",
+                  "type": "string",
+                  "value": "58;61;72",
+                  "persistentUuid": "f9c12328-6f25-4339-9c5b-ef2346e8c495"
+                },
+                {
+                  "name": "Boton",
+                  "type": "string",
+                  "value": "28;29;35",
+                  "persistentUuid": "fbaae27e-8aa7-4a43-96da-318054714a2f"
+                },
+                {
+                  "name": "BotonActivo",
+                  "type": "string",
+                  "value": "62;66;78",
+                  "persistentUuid": "f5ec35db-060a-4763-8bd2-1ce230d30710"
+                },
+                {
+                  "name": "Fondo",
+                  "type": "string",
+                  "value": "13;14;17",
+                  "persistentUuid": "98fa5acf-14b5-455f-96cb-342addb28c29"
+                },
+                {
+                  "name": "Texto",
+                  "type": "string",
+                  "value": "200;203;212",
+                  "persistentUuid": "36d3b4a9-b08b-4a17-ac1f-b6f7bb27ebe6"
                 }
               ]
             },
@@ -156573,14 +156573,18 @@
                 "// Teclas (ConfigGame.Input.EtiquetaRapido / EtiquetaCurar): Q cambia de ranura, E usa la elegida; con tactil se toca la casilla (Sis_Input). Solo dentro de una expedicion.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), g = game.getVariables(), L = game.lsInv;",
-                "  const H = runtimeScene.lsHudRapido || (runtimeScene.lsHudRapido = { dib: null, t: [], firma: \"\" });",
+                "  const H = runtimeScene.lsHudRapido || (runtimeScene.lsHudRapido = { dib: null, t: [], i: [], firma: \"\" });",
                 "  const mostrar = !!L && !!runtimeScene.lsExpedicion && runtimeScene.hasLayer(\"Interfaz\") && g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\";",
-                "  if (!mostrar) { if (H.dib) H.dib.clear(); H.t.forEach(function (o) { o.hide(true); }); return; }",
+                "  if (!mostrar) { if (H.dib) H.dib.clear(); H.t.concat(H.i).forEach(function (o) { o.hide(true); }); return; }",
                 "  if (!H.dib) { H.dib = runtimeScene.createObject(\"UI_Inv_Dibujo\"); H.dib.setLayer(\"Interfaz\"); H.dib.setZOrder(50); }",
                 "  const c = L.rapidoCfg(), p = game.lsDatos.sitio(c), slots = L.rapidoSlots(), sel = L.rapidoElegida(), mochila = g.get(\"Expedicion\").getChild(\"Mochila\");",
                 "  const ui = runtimeScene.getLayer(\"Interfaz\"), X = ui.getCameraX() - game.getGameResolutionWidth() / 2 + p.X, Y = ui.getCameraY() - game.getGameResolutionHeight() / 2 + p.Y;",
                 "  const D = H.dib; D.clear();",
                 "  const caja = function (x, y, w, h, fill, op, borde, grosor) { D.setFillColor(fill); D.setFillOpacity(op); D.setOutlineSize(grosor || 0); D.setOutlineColor(borde || \"0;0;0\"); D.drawRectangle(x, y, x + w, y + h); };",
+                "  const icono = function (k, n, x, y, lado, op) { // dibujo del objeto de una ranura",
+                "    let o = H.i[k]; if (!o) { o = H.i[k] = runtimeScene.createObject(\"UI_Inv_Icono\"); o.setLayer(\"Interfaz\"); o.setZOrder(51); }",
+                "    o.hide(!n); if (!n) return; o.setAnimationName(n); o.setScale(1); o.setScale(lado / Math.max(o.getWidth(), o.getHeight())); o.setOpacity(op); o.setPosition(x - o.getWidth() / 2, y - o.getHeight() / 2);",
+                "  };",
                 "  const texto = function (k, s, x, y, tam) {",
                 "    let o = H.t[k];",
                 "    if (!o) { o = H.t[k] = runtimeScene.createObject(\"UI_Inv_Texto\"); if (!o) return; o.setLayer(\"Interfaz\"); o.setZOrder(52); o.setCharacterSize(tam); }",
@@ -156594,7 +156598,8 @@
                 "    caja(x, Y, c.Lado, c.Lado, c.Fondo, 215, es ? c.Seleccion : c.Borde, es ? 3 : 1);",
                 "    if (id && q <= 0) caja(x + 1, Y + 1, c.Lado - 2, c.Lado - 2, c.Agotado, 110);",
                 "    texto(i * 3, String(i + 1), x + 4, Y + 2, 12);",
-                "    texto(i * 3 + 1, def ? (def.Corto || def.Nombre) : \"\", x + 4, Y + c.Lado / 2 - 6, 12);",
+                "    icono(i, def && def.Icono, x + c.Lado / 2, Y + c.Lado / 2, c.Lado - 16, q > 0 ? 255 : 90);",
+                "    texto(i * 3 + 1, def && !def.Icono ? def.Corto || def.Nombre : \"\", x + 4, Y + c.Lado / 2 - 6, 12);",
                 "    texto(i * 3 + 2, def ? \"x\" + q : \"\", x + c.Lado - 30, Y + c.Lado - 17, 13);",
                 "  });",
                 "  texto(slots.length * 3, p !== c ? \"\" : \"[\" + IN.getChild(\"EtiquetaRapido\").getAsString() + \"] \" + TR.Ciclar + \"   [\" + IN.getChild(\"EtiquetaCurar\").getAsString() + \"] \" + TR.Usar, X, Y + c.Lado + 4, 11);",
@@ -165231,7 +165236,7 @@
                 "  const ui = runtimeScene.getLayer(\"Interfaz\");",
                 "  const x = ui.getCameraX() - game.getGameResolutionWidth() / 2 + p.X, y = ui.getCameraY() - game.getGameResolutionHeight() / 2 + p.Y;",
                 "  dib.setLayer(\"Interfaz\"); dib.setZOrder(50);",
-                "  dib.setOutlineSize(1); dib.setOutlineColor(\"90;90;100\"); dib.setFillColor(\"16;16;20\"); dib.setFillOpacity(200);",
+                "  dib.setOutlineSize(1); dib.setOutlineColor(game.lsDatos.leer(\"Config.UI\").Marco.Borde); dib.setFillColor(game.lsDatos.leer(\"Config.UI\").Marco.Fondo); dib.setFillOpacity(200);",
                 "  dib.drawRectangle(x, y, x + M.Ancho, y + M.Alto);",
                 "  dib.setOutlineSize(0); dib.setFillOpacity(230);",
                 "  dib.setFillColor(n >= R.Alerta / 100 ? \"220;70;60\" : n >= R.Andar / 100 ? \"220;180;60\" : \"90;180;110\");",
@@ -172286,8 +172291,8 @@
                 "        const est = scene.getVariables().get(\"EstadosGame\"); est.getChild(\"UIAbierta\").setNumber(1); est.getChild(\"Pausa\").setNumber(1); scene.getTimeManager().setTimeScale(0);",
                 "      },",
                 "      dibuja: function (scene, S, t, mx, my) {",
-                "        const D = S.fondo, c = S.c, rect = function (Q, x, y, w, h, col, a, borde) { Q.setFillColor(col); Q.setFillOpacity(a); Q.setOutlineSize(borde ? 1 : 0); Q.setOutlineColor(borde || \"0;0;0\"); Q.drawRectangle(x, y, x + w, y + h); };",
-                "        const k = Math.min(1, t / Math.max(0.01, c.Entrada)), kk = 1 - (1 - k) * (1 - k), panel = function (x, y, w, h) { rect(D, x, y, w, h, \"22;22;28\", 235 * k, \"70;70;82\"); };",
+                "        const MA = game.lsDatos.leer(\"Config.UI\").Marco, D = S.fondo, c = S.c, rect = function (Q, x, y, w, h, col, a, borde) { Q.setFillColor(col); Q.setFillOpacity(a); Q.setOutlineSize(borde ? 1 : 0); Q.setOutlineColor(borde || \"0;0;0\"); Q.drawRectangle(x, y, x + w, y + h); };",
+                "        const k = Math.min(1, t / Math.max(0.01, c.Entrada)), kk = 1 - (1 - k) * (1 - k), panel = function (x, y, w, h) { rect(D, x, y, w, h, MA.Fondo, 235 * k, MA.Borde); };",
                 "        rect(D, S.ox, S.oy, S.W, S.H, \"8;8;11\", 242 * k, null); rect(D, S.ox, S.oy + 28, S.W * kk, 3, S.color, 255, null); rect(D, S.ox, S.oy + 36, 10, 44, S.color, 255 * k, null);",
                 "        panel(S.x, S.totalY, S.ancho, S.mejorY - S.totalY - 8); rect(D, S.x, S.totalY, 4, S.mejorY - S.totalY - 8, S.color, 255 * k, null);",
                 "        if (S.K.mejor) { panel(S.x, S.mejorY, S.ancho, 124); rect(D, S.x + 12, S.mejorY + 12, 100, 100, S.mejorC, 60 * k, S.mejorC); }",

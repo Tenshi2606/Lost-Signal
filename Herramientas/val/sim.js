@@ -1446,7 +1446,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const Ex=G('Expedicion'), snapE=Ex.toJSObject(); G('Perfil').getChild('Rapido').fromJSObject(['Cinta','KitReparacion','']); Ex.getChild('Rapido').fromJSObject({Sel:1}); Ex.getChild('Estado').setString('EnCurso'); const mo=Ex.getChild('Mochila'); mo.fromJSObject([]); Lib.meter(mo,Lib.nueva('Cinta',3),'Mochila');
   hub.hasLayer=map.hasLayer=()=>true; run(HUDR,hub); assert(!hub.lsHudRapido.dib,'fuera de una expedicion no se dibuja'); map.lsHudRapido=null; map.lsExpedicion=true; run(HUDR,map);
   const HT=map.lsHudRapido.t.map(o=>o.text), HV=map.lsHudRapido.t.filter(o=>!o.hidden);
-  assert(HT.includes('x3')&&HT.includes('x0')&&HT.some(t=>/Cinta|Sellador/.test(t)),'cantidades reales (3 cintas, 0 kits)'); assert(HT.some(t=>/\[Q\].*\[E\]/.test(t)),'teclas marcadas'); assert(map.lsHudRapido.dib.rects>=3,'casillas');
+  assert(HT.includes('x3')&&HT.includes('x0')&&map.lsHudRapido.i.filter(o=>!o.hidden).map(o=>o.anim).join()==='Cinta,KitReparacion','cantidades reales (3 cintas, 0 kits) y su icono'); assert(HT.some(t=>/\[Q\].*\[E\]/.test(t)),'teclas marcadas'); assert(map.lsHudRapido.dib.rects>=3,'casillas');
   Ex.fromJSObject(snapE); G('Perfil').fromJSObject(snapP); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); hub.lsInvUI.sucio=true; }
 // fase 29: migracion del hueco Armadura (partidas viejas): el chaleco pasa al Torso o, si esta ocupado, al alijo
 { const CAR=codeMarked('// Aplica Partida.Carga'), S=G('Partida').getChild('Sistema'), snap=G('Perfil').toJSObject(), P2=()=>G('Perfil').toJSObject();
