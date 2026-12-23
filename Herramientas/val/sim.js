@@ -23,7 +23,7 @@ class V{ constructor(p,k){this.p=p;this.k=k}
   removeChild(n){ if(this.x&&typeof this.x==='object') { delete this.x[n]; V.cambios++; } }
   getAllChildren(){const o={}; if(this.x&&typeof this.x==='object') for(const k of Object.keys(this.x)) o[k]=new V(this.x,k); return o} }
 const cont = obj => { const root={}; return { root, get:n=>new V(root,n) }; };
-function container(vars){ const c=cont(); for(const v of vars) c.root[v.name]=toJS(v); return c; }
+function container(vars){ const c=cont(); for(const v of vars) c.root[v.name]=toJS(v); c.has=n=>c.root[n]!==undefined; return c; }
 const globals = container(proj.variables);
 const objDefs = {}; for(const o of proj.objects) objDefs[o.name]=o;
 for(const L of proj.layouts) for(const o of L.objects) objDefs[o.name]=objDefs[o.name]||o;
@@ -118,7 +118,7 @@ G('Partida').getChild('Sistema').getChild('CargaHecha').setNumber(1);
 // abrir con Tab
 inp('Inventario',1); frame(hub,UI);
 const est=hub.svars.get('EstadosGame');
-assert.equal(est.getChild('Pausa').getAsNumber(),1); assert.equal(hub.tm.scale,0,'tiempo pausado');
+assert.equal(est.getChild('UIAbierta').getAsNumber(),1); assert.equal(est.getChild('Pausa').getAsNumber(),0,'el inventario no pausa (ADR-111)'); assert.equal(hub.tm.scale,1,'el tiempo sigue');
 frame(hub,UI); assert(hub.cam.z>2.5,'zoom acercandose');
 // mochilas: sin mochila 4x3; equipada da su tamano; no se quita si lo de dentro no cabe (luego base 8x6 para el resto)
 { const IM=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Mochila'), PM=G('Perfil').getChild('Mochila'), slot=[80+10*C+2*(2*C+14)+5,70+1*(2*C+26)+5]; /* Mochila: Pos {Col 2, Fila 1} */
@@ -160,7 +160,7 @@ inp('Atras',1); frame(hub,CONT,UI); frame(hub,CONT,UI);
 const cp=hub.createObject('Contenedor'); cp.getVariables().get('Tipo').setString('Prueba'); cp.setPosition(520,400);
 frame(hub,CONT,UI); assert(hub.lsInteraccion.props.some(x=>x.startsWith('Contenedor:')),'prompt caja');
 inp('Interactuar',1); frame(hub,CONT,UI);
-assert(hub.lsInvUI.abierto && hub.lsInvUI.otroTitulo==='Caja de prueba','abre la caja de prueba'); assert(!hub.lsInvUI.saqueo && hub.svars.get('EstadosGame').getChild('Pausa').getAsNumber()===1 && hub.tm.scale===0,'Santuario: panel normal, con pausa (ADR-037 solo cambia las expediciones)');
+assert(hub.lsInvUI.abierto && hub.lsInvUI.otroTitulo==='Caja de prueba','abre la caja de prueba'); assert(!hub.lsInvUI.saqueo && hub.svars.get('EstadosGame').getChild('Pausa').getAsNumber()===0 && hub.tm.scale===1,'Santuario: panel normal, tampoco pausa');
 const cajaV=G('Perfil').getChild('Contenedores').getChild('Prueba_520_400').getChild('Contenido'); assert.equal(G('Perfil').getChild('Contenedores').getChild('Prueba_520_400').getChild('Tipo').getAsString(),'Prueba','caja del Santuario en el perfil'); const n0=cajaV.toJSObject().length; assert(n0>0,'loot generado');
 assert(!G('Perfil').getChild('Contenedores').getChild('Prueba_520_400').getChild('Contenido').toJSObject().some(e=>e.Busqueda),'Santuario: todo descubierto, sin busqueda');
 // clic derecho sobre el primer objeto de la caja (panel derecho 8x8: x=1280-40-320=920) -> mochila
@@ -676,7 +676,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   frame(map,EXP,CONT,UI); const txts=()=>map.getObjects('UI_Inv_Texto').map(t=>t.text);
   assert(txts().some(t=>/INTEGRIDAD\s+40\/100/.test(t)),'integridad en el inventario'); assert(txts().some(t=>/Chaleco estandar\s+100\/100/.test(t)),'durabilidad');
   let [kx,ky,kuid]=pos('KitReparacion'); arrastra([kx,ky],rob); assert.deepEqual([Cu().Usando,Cu().Uid],[1,kuid],'tratamiento preparado'); assert(moch.toJSObject().some(e=>e.uid===kuid),'vuelve a la mochila');
-  assert(txts().some(t=>/al cerrar/.test(t)),'aviso al cerrar'); R(); assert.equal(Cu().Progreso,0,'en pausa no avanza');
+  assert(txts().some(t=>/Reparando|REPARANDO/i.test(t)),'se ve que repara'); R(); assert(Cu().Progreso>0,'sin pausa: empieza al momento');
   inp('Inventario',1); frame(map,EXP,CONT,UI); assert(!map.lsInvUI.abierto); frame(map,EXP,CONT,UI);
   for(let i=0;i<200;i++) R(); assert.equal(vida().Actual,80,'kit basico +40'); assert(!moch.toJSObject().some(e=>e.uid===kuid),'gastado');
   // armadura: absorbe y se desgasta (Proteccion * dur/max + piezas)
@@ -873,7 +873,8 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   abre(); assert(U1.abierto&&U1.saqueo); assert.equal(JSON.stringify(cj()),antes,'reabrir: sin duplicados y con el progreso'); frame(map,EXP,CONT,UI);
   { const r=cj().slice().sort(ord)[1].Busqueda.Resto; const r0=JSON.parse(antes).find(e=>e.uid===cj().slice().sort(ord)[1].uid).Busqueda.Resto; assert(r<r0&&r0-r<0.05,'sigue por el mismo objeto'); }
   // 5) sin combate con el panel abierto
-  ['Disparo','DisparoSoltar','Recargar','Arma1','Arma2'].forEach(k=>{ inp(k,1); frame(map,EXP,CONT,UI); assert.equal(G('Input').getChild(k).getAsNumber(),0,'apagado: '+k); }); assert(U1.abierto,'no se cierra por pulsar disparo');
+  const FOCO=codeMarked('// Una interfaz no dispara');
+  ['Disparo','DisparoSoltar','Recargar','Arma1','Arma2'].forEach(k=>{ inp(k,1); frame(map,FOCO,EXP,CONT,UI); assert.equal(G('Input').getChild(k).getAsNumber(),0,'apagado: '+k); }); assert(U1.abierto,'no se cierra por pulsar disparo');
   // 6) inventario lleno: lo descubierto se queda en la caja (nada se pierde ni duplica)
   const [gw,gh]=(g=>[g.w,g.h])(LI.grid('Mochila')), llena=[]; for(let y=0;y<gh;y++) for(let x=0;x<gw;x++) llena.push(Object.assign(LI.nueva('Compensador',1),{X:x,Y:y})); mochV.fromJSObject(llena);
   const n9=cj().find(e=>e.ItemId==='Municion_9mm'); map.inputM.cx=celda(n9)[0]; map.inputM.cy=celda(n9)[1]; rapidoCon(map,EXP,CONT,UI);
@@ -905,8 +906,18 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   assert(U1.abierto&&U1.saqueo&&U1.otroTitulo==='Caja'); map.lsBuscando=true; frame(map,EXP,CONT,UI); assert.equal(map.lsBuscando,false,'nada que buscar'); assert.equal(qs(),0); assert(!E().Mapas.Nivel0.Cajas.Vieja.Contenido[0].Busqueda); inp('Inventario',1); frame(map,EXP,CONT,UI); cv.deleteFromScene();
   // 11) tiempo 0 = descubierto al tirar
   IT.getChild('Chatarra').getChild('TiempoBusqueda').setNumber(0); { const v=G('Temporal').getChild('PruebaA'); v.fromJSObject([Object.assign(LI.nueva('Chatarra',1),{X:0,Y:0}),Object.assign(LI.nueva('Cinta',1),{X:1,Y:0})]); LI.preparaBusqueda(v); const l=v.toJSObject(); assert(!l[0].Busqueda&&l[1].Busqueda,'TiempoBusqueda 0: ya descubierto'); v.fromJSObject([]); } IT.getChild('Chatarra').removeChild('TiempoBusqueda');
-  // 12) Tab sigue siendo el inventario de siempre: pausa y vuelve
-  inp('Inventario',1); frame(map,EXP,CONT,UI); assert(U1.abierto&&!U1.saqueo,'Tab: inventario normal'); assert.equal(est.getChild('Pausa').getAsNumber(),1,'Tab pausa'); assert.equal(map.tm.scale,0); inp('Inventario',1); frame(map,EXP,CONT,UI); assert(!U1.abierto); assert.equal(est.getChild('Pausa').getAsNumber(),0); assert.equal(map.tm.scale,1);
+  // 12) Tab: el inventario de siempre, sin pausa
+  inp('Inventario',1); frame(map,EXP,CONT,UI); assert(U1.abierto&&!U1.saqueo,'Tab: inventario normal'); assert.equal(est.getChild('Pausa').getAsNumber(),0,'Tab no pausa'); assert.equal(map.tm.scale,1); inp('Inventario',1); frame(map,EXP,CONT,UI); assert(!U1.abierto); assert.equal(est.getChild('Pausa').getAsNumber(),0); assert.equal(map.tm.scale,1);
+  // fase 207 (ADR-110): lo que se pulsa con una interfaz por medio no dispara, ni al cerrarla, hasta soltar
+  { frame(map,EXP,CONT,UI); const I=k=>G('Input').getChild(k).getAsNumber(), pon=(o)=>{ for(const k of ['Disparo','DisparoSoltar','Click','Apuntar','MenuPulsado','Derecha','Interactuar','Recargar']) inp(k,o[k]||0); run(FOCO,map); }, UIAx=est.getChild('UIAbierta'), clic={Disparo:1,Click:1,MenuPulsado:1};
+    pon({}); pon({}); pon(clic); assert.equal(I('Disparo'),1,'jugando, dispara'); pon({DisparoSoltar:1}); assert.equal(I('DisparoSoltar'),1);
+    for(const abre2 of [()=>UIAx.setNumber(1),()=>est.getChild('Pausa').setNumber(1),()=>{ map.lsTransicion=true; }]){ abre2(); pon(clic); assert.deepEqual([I('Disparo'),I('Click')],[0,0]); UIAx.setNumber(0); est.getChild('Pausa').setNumber(0); map.lsTransicion=false;
+      pon(clic); assert.equal(I('Disparo'),0,'cerrada con el boton aun apretado'); pon({DisparoSoltar:1}); assert.equal(I('DisparoSoltar'),0,'soltarlo tampoco dispara'); pon(clic); assert.equal(I('Disparo'),1,'el siguiente clic ya es del mundo'); pon({}); }
+    UIAx.setNumber(1); pon({Derecha:1,Interactuar:1,Recargar:1}); assert.deepEqual([I('Derecha'),I('Interactuar'),I('Recargar')],[1,1,0],'un panel cualquiera se queda con sus teclas'); UIAx.setNumber(0); pon({});
+    inp('Inventario',1); frame(map,EXP,CONT,UI); assert(U1.abierto); pon({Derecha:1,Interactuar:1}); assert.deepEqual([I('Derecha'),I('Interactuar')],[0,0],'con el inventario abierto te quedas quieto');
+    // el mundo sigue (fase 208): lo que llevas con el raton no se pierde si algo cierra el inventario
+    mochV.fromJSObject([Object.assign(LI.nueva('Chatarra',1),{X:0,Y:0})]); U1.sucio=true; mouse(map,40+5,200+5,true); frame(map,EXP,CONT,UI); mouse(map,60,220,true); frame(map,EXP,CONT,UI); assert(U1.drag&&!mochV.toJSObject().length,'cogido'); map.lsCineE={}; frame(map,UI); map.lsCineE=null;
+    assert(!U1.abierto,'una cinematica lo cierra'); assert.equal(mochV.toJSObject().length,1,'y el objeto vuelve'); mouse(map,0,0,false); for(const k of ['Derecha','Interactuar']) inp(k,0); frame(map,EXP,CONT,UI); frame(map,EXP,CONT,UI); pon({}); }
   frame(map,EXP,CONT,UI); cb.deleteFromScene(); delete E; mochV.fromJSObject(mochila0); BQ.setNumber(bq0); pl.setPosition(plPos[0],plPos[1]); delete G('Expedicion').getChild('Mapas').getChild('Nivel0').getChild('Cajas').x; }
 // ---------- Bloque B (fase 73): peso y carga (el peso solo penaliza; nunca inmoviliza) ----------
 { const STA=SALSTA(), MOV=codeMarked('// Movimiento (Sis_Jugador_Control'), PM=G('Perfil').getChild('Mochila'), PE=G('Perfil').getChild('Equipo'), m0=PM.toJSObject(), e0=PE.toJSObject(), XM=G('Expedicion').getChild('Mochila'), XE=G('Expedicion').getChild('Equipo'), xm0=XM.toJSObject(), xe0=XE.toJSObject(), CB=G('DatosGame').getChild('Config').getChild('Combate');
@@ -1241,7 +1252,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
     rf.Estado.Piezas={Mira:Lib.nueva('MiraHolo',1)}; assert.equal(Lib.statsArma(rf).Spread,S0-2,'la mira baja la dispersion de cadera'); const esc2=Lib.nueva('Arma_Escopeta',1); esc2.Estado.Piezas={}; n0.setString('Escopeta'); stE.fromJSObject(Lib.statsArma(esc2)); ap(1); vueltas(1); P.grados=0; const n1=sc.getObjects('Bala').length; run(DIS,sc); assert(Math.abs(sc.getObjects('Bala')[n1].ang+ST.Spread*PC.Agrupa)<1e-9,'escopeta: apuntando agrupa');
     // apuntar frena y no deja correr; con un panel abierto o en el Santuario no apunta
     const STAT=codeMarked('// Estadisticas del jugador'), MO=codeMarked('// Movimiento (Sis_Jugador_Control'), LM=()=>sc.game.lsMovimiento, UIA=sc.svars.get('EstadosGame').getChild('UIAbierta'); run(codeMarked('// Integridad del robot'),sc); run(STAT,sc); const v1=pv.get('Movimiento').getChild('VelocidadActual').getAsNumber(); PA.getChild('Apuntando').setNumber(0); run(STAT,sc); assert(Math.abs(v1/pv.get('Movimiento').getChild('VelocidadActual').getAsNumber()-PC.Velocidad)<1e-9,'apuntando anda mas despacio');
-    run(MO,sc); ap(1); IN.getChild('Correr').setNumber(1); LM().entrada(sc); assert.deepEqual([IN.getChild('Apuntar').getAsNumber(),IN.getChild('Correr').getAsNumber()],[1,0],'apuntar gana a correr'); UIA.setNumber(1); LM().entrada(sc); assert.equal(IN.getChild('Apuntar').getAsNumber(),0,'panel abierto'); UIA.setNumber(0); ap(1); const ex=sc.lsExpedicion; sc.lsExpedicion=null; LM().entrada(sc); assert.equal(IN.getChild('Apuntar').getAsNumber(),0,'Santuario'); sc.lsExpedicion=ex;
+    run(MO,sc); ap(1); IN.getChild('Correr').setNumber(1); LM().entrada(sc); assert.deepEqual([IN.getChild('Apuntar').getAsNumber(),IN.getChild('Correr').getAsNumber()],[1,0],'apuntar gana a correr'); UIA.setNumber(1); run(codeMarked('// Una interfaz no dispara'),sc); assert.equal(IN.getChild('Apuntar').getAsNumber(),0,'panel abierto'); UIA.setNumber(0); run(codeMarked('// Una interfaz no dispara'),sc); ap(1); const ex=sc.lsExpedicion; sc.lsExpedicion=null; LM().entrada(sc); assert.equal(IN.getChild('Apuntar').getAsNumber(),0,'Santuario'); sc.lsExpedicion=ex;
     ap(1); PA.getChild('Recarga').getChild('Recargando').setNumber(1); LM().entrada(sc); assert.equal(IN.getChild('Apuntar').getAsNumber(),0,'recargando no apunta'); PA.getChild('Recarga').getChild('Recargando').setNumber(0); ap(0); mv.setNumber(1); IN.getChild('CorrerSoltar').setNumber(0); for(const b of sc.getObjects('Bala').slice()) b.deleteFromScene(); vueltas(1); }
   // ---------- mira telescopica y raton (fase 137, ADR-074) ----------
   { const T=G('DatosGame').getChild('Armas').getChild('SKD9').getChild('Telescopica').toJSObject(), PC=G('DatosGame').getChild('Config').getChild('Punteria').toJSObject(), ap=v=>IN.getChild('Apuntar').setNumber(v), P=sc.lsPunteria, D=P.dib, vueltas=s=>{ for(let i=0;i<Math.ceil(s/0.016);i++) run(AR,sc); };
