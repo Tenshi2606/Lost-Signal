@@ -686,3 +686,22 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Consecuencia:** el clic derecho deja de mover rápido. En las casillas de uso rápido sigue vaciando.
 - **Fallo corregido:** un accesorio puesto en un arma que estaba en la mochila, el almacén o una caja podía perderse, porque se escribía en una variable que la lista ya había rehecho.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-107 — Clima por datos, dibujado solo donde se ve (el usuario lo pidió el 23-dic-2026)
+- **Decisión:** `lsClima` pinta gotas con un dibujo por código y niebla con un `TiledSprite` por capa, siempre del tamaño de la pantalla. Un clima es un dato (`Climas.<Id>`) y cada mapa sortea el suyo con la semilla de la expedición (`Mapas.<Id>.Climas`).
+- **Descartado:** partículas de GDevelop por todo el mapa (cuestan según el tamaño) y un efecto de capa (no sabe de interiores ni se puede oscurecer con la luz).
+- **Límite:** es solo aspecto y sonido. No cambia la vista ni el oído de los enemigos.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-108 — Controles táctiles en una librería propia y ajustables (el usuario lo pidió el 23-dic-2026)
+- **Decisión:** `lsTactil` sabe de dedos, círculos y nombres de acción, y de nada del juego. Lo que el jugador mueve se guarda en `ConfigGlobal` (es del aparato, no de la partida) y solo lo que ha tocado: si cambia el reparto de fábrica, el resto lo sigue.
+- **Editor:** un panel «libre» de `lsMenu`, abierto desde Opciones. `lsMenu` no sabe qué hay dentro: otro editor es otro panel.
+- **Descartado:** una extensión de GDevelop (§3.5) y guardar el ajuste en `Perfil`.
+- **Estado:** aceptada e implementada, simulada; sin probar en un móvil.
+
+## ADR-109 — Luces y sombras solo cerca de la cámara (el usuario pidió optimizar mapas grandes, 23-dic-2026)
+- **Problema:** cada lámpara y cada tramo de muro creaba su objeto al empezar, en todo el mapa.
+- **Decisión:** `lsNivel` guarda la lista de sitios y crea o quita los objetos al moverse la cámara, a 700 px del borde. `lsReparto` elige en una pasada. Con la misma semilla sale el mismo mapa que antes.
+- **Medido en simulación, no en el motor:** en un mapa nueve veces mayor, montar baja de 8,2 a 2,2 s y los objetos de 4214 a 845.
+- **Queda:** un mapa sin fin guarda copias de sus tiles. Para uno enorme, `Bucle` = 0 (`Docs/26` §9).
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.

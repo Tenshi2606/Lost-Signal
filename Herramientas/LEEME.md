@@ -33,3 +33,5 @@ Un mapa nuevo necesita un portal para llegar: ponlo en `ENLACES` del generador (
 - `python3 Herramientas/arte_mundo.py Lost_Signal_Extraction.json`: salidas, generadores y máquinas de los módulos (necesita Pillow).
 - `python3 Herramientas/sonidos.py Lost_Signal_Extraction.json`: disparos, impactos, acciones, salidas y resultados (necesita numpy). El definitivo se guarda encima con el mismo nombre en `assets/sonidos/`.
 - `python3 Herramientas/arte_armas.py Lost_Signal_Extraction.json`: dibujo e icono provisionales de las armas y sus proyectiles (necesita Pillow). Cada arma es una lista de rectángulos en `ARMAS`.
+
+- `python3 Herramientas/arte_lanzables.py Lost_Signal_Extraction.json`: granadas en el aire (necesita Pillow). La textura de la niebla sale de `arte_mundo.py` y la lluvia, de `sonidos.py`.

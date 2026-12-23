@@ -89,7 +89,7 @@ for (const [x, y] of SALAS.Cajas) { const o = sc.createObject("Contenedor"); o.s
 sc.createObject("Player").setPosition(-5000, -5000);
 const bloque = marca => { let r; (function w(es) { for (const e of es) { const c = e.inlineCode && [].concat(e.inlineCode).join("\n"); if (c && c.startsWith(marca)) r = c; w(e.events || []); } })(proj.externalEvents.flatMap(x => x.events)); assert(r, "falta el bloque " + marca); return new Function("runtimeScene", r); };
 bloque("// Base comun (Sis_Base")(sc); const BUC = bloque("// Mapas sin fin (Sis_Nivel");
-const [ENE, NAV, IA] = ["// Sis_Enemigos: libreria", "// Navegacion de enemigos", "// IA de enemigos"].map(bloque), LAB = new Function("runtimeScene", fs.readFileSync(path.join(__dirname, "laboratorio.js"), "utf8")), nombres = Object.keys(globales.r.DatosGame.Enemigos);
+const [ENE, NAV, IA1, ATQ] = ["// Sis_Enemigos: libreria", "// Navegacion de enemigos", "// IA de enemigos", "// Ataques de jefe"].map(bloque), IA = s => { IA1(s); ATQ(s); }, LAB = new Function("runtimeScene", fs.readFileSync(path.join(__dirname, "laboratorio.js"), "utf8")), nombres = Object.keys(globales.r.DatosGame.Enemigos);
 const muros = sc.getObjects("Colisiones")[0], tabla = console.table; let filas; console.table = f => { filas = f; };
 function empuja(e, muros) { // Colision con tilemap: SeparateFromObjects (por el eje mas corto, tile a tile)
   const b = e.cuerpo(); let mx = 0, my = 0;

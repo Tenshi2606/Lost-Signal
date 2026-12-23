@@ -83,6 +83,10 @@ CBT = D.get("Config", {}).get("Combate", {})
 for k in ("TiempoSalida", "DistMax", "CosteCorrer", "CosteCorrerFuera"):
     if not isinstance(CBT.get(k), (int, float)) or CBT[k] < 0: err(f"Config.Combate.{k}: falta o es negativo")
 if not D.get("Config", {}).get("Tactil", {}).get("Botones", {}).get("Rodar"): err("Config.Tactil.Botones.Rodar falta")
+_te = D["Config"]["Tactil"].get("Editor") or {}
+if not (0 < _te.get("TamMin", 0) <= 100 <= _te.get("TamMax", 0) and 0 < _te.get("OpacidadMin", 0) <= 100 <= _te.get("OpacidadMax", 0) and _te.get("Paso", 0) > 0 and _te.get("Rejilla", 0) > 0): err("Config.Tactil.Editor {TamMin, TamMax, OpacidadMin, OpacidadMax, Paso, Rejilla}: el 100 % tiene que caber entre minimo y maximo")
+for _n, _b in D["Config"]["Tactil"].get("Botones", {}).items():
+    if _n in ("Joystick", "*"): err(f"Config.Tactil.Botones.{_n}: nombre reservado")
 for k, d in I.items():
     t = d.get("Tipo")
     if t not in TIPOS: err(f"Items.{k}: Tipo desconocido '{t}'")
@@ -382,6 +386,23 @@ for l in p["layouts"]:
             if v["name"] == "Interior" and v.get("value") and v["value"] not in D.get("Interiores", {}): err(f"{l['name']}: ZonaTrigger con Interior '{v['value']}' que no esta en Interiores")
             if v["name"] == "Sala" and v.get("value") and v["value"] not in D.get("VersionesSala", {}): err(f"{l['name']}: ZonaTrigger con Sala '{v['value']}' que no esta en VersionesSala")
             if v["name"] == "Nombre" and v.get("value") and v["value"] not in D["Textos"]["Zonas"]: err(f"{l['name']}: ZonaTrigger con Nombre '{v['value']}' que no esta en Textos.Zonas")
+# Recursos que nadie usa (fase 196)
+_sin = json.dumps({k: v for k, v in p.items() if k != "resources"}, ensure_ascii=False)
+for r in p["resources"]["resources"]:
+    if json.dumps(r["name"], ensure_ascii=False)[1:-1] not in _sin: avisos.append(f"recurso sin uso: {r['name']}")
+# Clima (fase 194)
+for k, x in D.get("Climas", {}).items():
+    g = x.get("Gotas")
+    if not g and not x.get("Niebla"): err(f"Climas.{k}: sin Gotas ni Niebla")
+    if g and not (0 < g.get("Cantidad", 0) <= 400 and g.get("Cae", 0) > 0 and g.get("Altura", 0) > 0 and "Lado" in g and g.get("Largo", 0) > 0 and g.get("Grosor", 0) > 0 and 0 <= g.get("Opacidad", -1) <= 255 and g.get("Salpica", -1) >= 0): err(f"Climas.{k}.Gotas: Cantidad 1-400, Cae, Altura, Largo y Grosor > 0, Lado, Opacidad 0-255 y Salpica >= 0")
+    for q in ([g] if g else []) + (x.get("Niebla") or []):
+        if not re.fullmatch(r"\d+;\d+;\d+", q.get("Color", "")): err(f"Climas.{k}: Color 'r;g;b'")
+    if any(not (0 <= q.get("Opacidad", -1) <= 255 and "X" in q and "Y" in q) for q in x.get("Niebla") or []): err(f"Climas.{k}.Niebla: Opacidad 0-255, X e Y")
+    for s in ("Sonido", "SonidoDentro"):
+        if x.get(s) and not (D["Sonidos"].get(x[s]) or {}).get("Bucle"): err(f"Climas.{k}.{s}: '{x[s]}' no es un bucle de Sonidos")
+for k, m in D["Mapas"].items():
+    for q in m.get("Climas") or []:
+        if (q.get("Clima") and q["Clima"] not in D["Climas"]) or not q.get("Peso", 0) > 0: err(f"Mapas.{k}.Climas: '{q.get('Clima')}' no existe o sin Peso")
 # Interiores (ADR-065) y mensajes (ADR-064)
 for k, x in D.get("Interiores", {}).items():
     if not re.fullmatch(r"(\d+;\d+;\d+)?", x.get("Techo", "falta")): err(f"Interiores.{k}: Techo = \"r;g;b\" o \"\" (sin techo)")
@@ -462,6 +483,7 @@ for k, m in D["Mapas"].items():
         if not D.get("Textos", {}).get("Expediciones", {}).get("Mapas", {}).get(k, {}).get(c): err(f"Textos.Expediciones.Mapas.{k}.{c} vacio")
     if m.get("Fija") not in (0, 1): err(f"Mapas.{k}: Fija debe ser 0 o 1 (1 = al descubrirlo se queda en el selector)")
     for _i, _t in (("es", D["Textos"]), ("en", D["Idiomas"]["Traducciones"]["en"]["Textos"])):
+        if m.get("Categoria") not in D["Config"]["Expediciones"].get("Categorias", []): err(f"Mapas.{k}: Categoria '{m.get('Categoria')}' no esta en Config.Expediciones.Categorias (el orden de las pestañas)")
         if not m.get("Categoria") or not _t["Expediciones"].get("Categorias", {}).get(m["Categoria"]): err(f"Mapas.{k}: Categoria '{m.get('Categoria')}' sin nombre en Textos.Expediciones.Categorias ({_i})")
     if m.get("Transicion") and m["Transicion"] not in D.get("Transiciones", {}): err(f"Mapas.{k}: Transicion '{m['Transicion']}' no existe")
     for r in m.get("Requiere") or []:
@@ -866,7 +888,7 @@ _js = next("\n".join(e["inlineCode"]) for x in p["externalEvents"] if x["name"] 
 _jo = next("\n".join(e["inlineCode"]) for x in p["externalEvents"] if x["name"] == "Sis_Config_AudioVideo" for g_ in x["events"] for q in g_.get("events", []) for e in q.get("events", []) if e.get("inlineCode"))
 def _txt(rama, k, q):
     if not (D["Textos"].get(rama) or {}).get(k): err(f"{q}: falta Textos.{rama}.{k}")
-_escenas = {l["name"] for l in p["layouts"]}
+_escenas = {l["name"] for l in p["layouts"]}; _todo_js = json.dumps([x["events"] for x in p["externalEvents"]], ensure_ascii=False)
 for _c, _m in _ME["Data"].items():
     if _m["Inicio"] not in _m["Menus"]: err(f"Menus.Data.{_c}.Inicio: '{_m['Inicio']}' no existe")
     if _m.get("Titulo"): _txt("Menu", _m["Titulo"], f"Menus.Data.{_c}")
@@ -874,7 +896,9 @@ for _c, _m in _ME["Data"].items():
         q = f"Menus.Data.{_c}.{_k}"
         if _d.get("Titulo"): _txt("Menu", _d["Titulo"], q)
         if _d.get("Volver") and _d["Volver"] not in _m["Menus"]: err(f"{q}: Volver '{_d['Volver']}' no existe")
-        if _d.get("Panel", "") not in ("", "partidas", "opciones", "texto"): err(f"{q}: Panel '{_d['Panel']}' no existe")
+        if _d.get("Panel", "") not in ("", "partidas", "opciones", "texto", "libre"): err(f"{q}: Panel '{_d['Panel']}' no existe")
+        if _d.get("Panel") == "libre" and f"game.{_d.get('Lib')} = {{" not in _todo_js: err(f"{q}: ninguna libreria {_d.get('Lib')}")
+        if _d.get("Panel") == "opciones" and any(b.get("Cat") not in D["Config"]["Opciones"]["Categorias"] for b in _d.get("Botones") or []): err(f"{q}: un boton sin Cat valida")
         if not _d.get("Panel") and not _d.get("Botones"): err(f"{q}: sin Botones ni Panel")
         for _b in _d.get("Botones") or []:
             _txt("Botones", _b["Texto"], q)
