@@ -44408,6 +44408,50 @@
                         }
                       ],
                       "persistentUuid": "f12f4ba5-4d7d-4910-b2e3-1653a2cb2962"
+                    },
+                    {
+                      "name": "Mapa",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cat",
+                          "type": "string",
+                          "value": "Controles",
+                          "persistentUuid": "1e79ddaa-69ad-413a-9cc0-2a17e91f7466"
+                        },
+                        {
+                          "name": "Etiqueta",
+                          "type": "string",
+                          "value": "EtiquetaMapa",
+                          "persistentUuid": "ef22266c-fa32-47b2-b5d9-6fbfc77c8c40"
+                        },
+                        {
+                          "name": "Guarda",
+                          "type": "string",
+                          "value": "Controles/Mapa",
+                          "persistentUuid": "ae27436f-0c9f-4eec-b516-fe1432272a77"
+                        },
+                        {
+                          "name": "Orden",
+                          "type": "number",
+                          "value": 16,
+                          "persistentUuid": "f1626451-052c-464b-8711-ddeace9a8fbc"
+                        },
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "tecla",
+                          "persistentUuid": "aeb0b8cc-8a39-432c-91c0-db22e1a277df"
+                        },
+                        {
+                          "name": "Var",
+                          "type": "string",
+                          "value": "Input.Mapa",
+                          "persistentUuid": "89b3d094-34a5-43f4-ba49-912739947443"
+                        }
+                      ],
+                      "persistentUuid": "2e7e17f9-2658-4f6b-b635-144d9b5eef8b"
                     }
                   ]
                 }
@@ -45529,6 +45573,68 @@
                           "value": 664
                         }
                       ]
+                    },
+                    {
+                      "name": "Mapa",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "Mapa",
+                          "persistentUuid": "3d09c923-71e7-43a9-9cda-b5e4e68df658"
+                        },
+                        {
+                          "name": "AccionMantener",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "93207f77-0c21-416d-adbd-c62220874666"
+                        },
+                        {
+                          "name": "EnPausa",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "c857f7c7-b906-46c3-937f-5028d735376d"
+                        },
+                        {
+                          "name": "Expedicion",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "61920aa3-c2e3-4e23-97fe-fdf708bb66be"
+                        },
+                        {
+                          "name": "Mantener",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "3c7f858c-6b39-4ab1-9a7a-1c23e356c0c6"
+                        },
+                        {
+                          "name": "R",
+                          "type": "number",
+                          "value": 38,
+                          "persistentUuid": "28c718f5-c084-4ad9-92c2-a70840e703c1"
+                        },
+                        {
+                          "name": "Texto",
+                          "type": "string",
+                          "value": "MAPA",
+                          "persistentUuid": "a24decc1-e409-4c1a-9f86-7857e4293b94"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 140,
+                          "persistentUuid": "e5eb1f95-4ba3-49fa-9aee-8e94149fa456"
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 664,
+                          "persistentUuid": "f1ad0b3b-9d44-46a7-9c97-27137152189f"
+                        }
+                      ],
+                      "persistentUuid": "2771db02-799c-4b26-83c3-4ce25994ca6a"
                     },
                     {
                       "folded": true,
@@ -48825,6 +48931,170 @@
                 }
               ],
               "persistentUuid": "a06b0955-8642-4cc4-afc4-3f4e1e532a97"
+            },
+            {
+              "name": "Mapa",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Panel",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "X",
+                      "type": "number",
+                      "value": 140,
+                      "persistentUuid": "dc22bccc-13ef-4b26-abe9-0f715e6f43b4"
+                    },
+                    {
+                      "name": "Y",
+                      "type": "number",
+                      "value": 32,
+                      "persistentUuid": "011ce215-580e-4195-b9df-af5e7df5cbcc"
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 1000,
+                      "persistentUuid": "37001a31-5d99-475b-a5ac-1aaf39e17229"
+                    },
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 570,
+                      "persistentUuid": "35c1937b-7c63-41f9-8ac0-916256adedb9"
+                    }
+                  ],
+                  "persistentUuid": "84f0f793-4252-48b5-9cff-58131faee186"
+                },
+                {
+                  "name": "Zoom",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Inicial",
+                      "type": "number",
+                      "value": 84,
+                      "persistentUuid": "8fa56833-6b8f-4039-baf6-73d94b83ed8d"
+                    },
+                    {
+                      "name": "Max",
+                      "type": "number",
+                      "value": 150,
+                      "persistentUuid": "893d0b92-3f04-4e5a-8094-28a6b629bde7"
+                    },
+                    {
+                      "name": "Paso",
+                      "type": "number",
+                      "value": 1.2,
+                      "persistentUuid": "45dc3d39-8ff7-4fce-951d-a0c08787f6af"
+                    },
+                    {
+                      "name": "Nombres",
+                      "type": "number",
+                      "value": 60,
+                      "persistentUuid": "f29458b8-0355-497a-86bf-d7e68842a997"
+                    }
+                  ],
+                  "persistentUuid": "bd276db6-2147-41d1-8b28-d1d937e1ae0b"
+                },
+                {
+                  "name": "Opacidad",
+                  "type": "number",
+                  "value": 235,
+                  "persistentUuid": "675d77a2-d103-4588-9703-97b444f11e0d"
+                },
+                {
+                  "name": "Colores",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Fondo",
+                      "type": "string",
+                      "value": "12;13;17",
+                      "persistentUuid": "19f8cc44-cf73-45cd-8270-dd56be0f5255"
+                    },
+                    {
+                      "name": "Borde",
+                      "type": "string",
+                      "value": "90;205;225",
+                      "persistentUuid": "15a828a9-940d-4975-a51b-8e47edb0fca2"
+                    },
+                    {
+                      "name": "Suelo",
+                      "type": "string",
+                      "value": "44;58;70",
+                      "persistentUuid": "9b89349b-8f40-473f-9e4b-9a5626bca9b5"
+                    },
+                    {
+                      "name": "Interior",
+                      "type": "string",
+                      "value": "62;56;84",
+                      "persistentUuid": "30ac77b3-3512-4bcd-aed0-1e610e1306ad"
+                    },
+                    {
+                      "name": "Zona",
+                      "type": "string",
+                      "value": "52;82;78",
+                      "persistentUuid": "8dd61e89-71d0-40a7-8483-f028eb1398c6"
+                    },
+                    {
+                      "name": "Muro",
+                      "type": "string",
+                      "value": "150;172;186",
+                      "persistentUuid": "1d375afe-74b9-4b14-b0a9-fbc0f17d59fa"
+                    },
+                    {
+                      "name": "Hueco",
+                      "type": "string",
+                      "value": "90;205;225",
+                      "persistentUuid": "f68bbd2b-f170-4b24-aa5c-8926c671fdfa"
+                    },
+                    {
+                      "name": "Puerta",
+                      "type": "string",
+                      "value": "222;176;92",
+                      "persistentUuid": "2247ca62-1f03-4a25-80d5-fbdf8f80cc04"
+                    },
+                    {
+                      "name": "Llave",
+                      "type": "string",
+                      "value": "235;80;70",
+                      "persistentUuid": "07db6db6-b26a-4be7-b313-21a1a4609bb7"
+                    },
+                    {
+                      "name": "Jugador",
+                      "type": "string",
+                      "value": "255;255;255",
+                      "persistentUuid": "ab5d5029-003b-46de-aa2b-87ce9eef6448"
+                    },
+                    {
+                      "name": "Boton",
+                      "type": "string",
+                      "value": "34;40;48",
+                      "persistentUuid": "826df529-dfad-4acb-b273-89a874c5e8ab"
+                    },
+                    {
+                      "name": "Texto",
+                      "type": "string",
+                      "value": "205;210;218",
+                      "persistentUuid": "5907ff98-3789-423a-b18d-b4f814f79940"
+                    },
+                    {
+                      "name": "Apagado",
+                      "type": "string",
+                      "value": "128;146;148",
+                      "persistentUuid": "e816be10-5678-4df6-a606-b1c179774988"
+                    }
+                  ],
+                  "persistentUuid": "4ba31aa7-8911-424e-85a7-43e45c3bb3cf"
+                }
+              ],
+              "persistentUuid": "b432bb4a-ee91-42ea-8926-f893c844f3aa"
             }
           ]
         },
@@ -60760,6 +61030,12 @@
                               "persistentUuid": "42f0f7e0-63f1-46ae-b4a2-7c0464cd3c77",
                               "type": "string",
                               "value": "Back to menu"
+                            },
+                            {
+                              "name": "Mapa",
+                              "type": "string",
+                              "value": "Map",
+                              "persistentUuid": "004a4132-1419-42af-ac61-720c5cf94f61"
                             }
                           ]
                         },
@@ -62036,6 +62312,12 @@
                               "type": "string",
                               "value": "Uses: {nombre} (you carry {n})",
                               "persistentUuid": "502f952a-f095-473c-a9c4-0cfc082db2fa"
+                            },
+                            {
+                              "name": "Mapa",
+                              "type": "string",
+                              "value": "Map",
+                              "persistentUuid": "b7dc6001-8c3c-484a-a3aa-a57e87626fcb"
                             }
                           ]
                         },
@@ -62304,6 +62586,60 @@
                               "persistentUuid": "6fc2bfdb-1e11-4e8a-b4c3-e6278c72c396",
                               "type": "string",
                               "value": "Available"
+                            },
+                            {
+                              "name": "Progreso",
+                              "type": "string",
+                              "value": "{n}% explored",
+                              "persistentUuid": "7a9fc859-6eef-44b3-8c05-a87dbf253304"
+                            },
+                            {
+                              "name": "Explorado",
+                              "type": "string",
+                              "value": "Explored",
+                              "persistentUuid": "8d15385c-0f98-4e20-b58e-cc2aa43053bc"
+                            },
+                            {
+                              "name": "SinExplorar",
+                              "type": "string",
+                              "value": "Unexplored",
+                              "persistentUuid": "225d5356-bf8c-4c3f-a9d1-d8682a09d440"
+                            },
+                            {
+                              "name": "Puerta",
+                              "type": "string",
+                              "value": "Door",
+                              "persistentUuid": "e4cd67d4-646d-432f-becd-8e1f90bdeb19"
+                            },
+                            {
+                              "name": "ConLlave",
+                              "type": "string",
+                              "value": "Needs a key",
+                              "persistentUuid": "fd1518fc-a464-4391-bf96-16d7f0d4158d"
+                            },
+                            {
+                              "name": "Tu",
+                              "type": "string",
+                              "value": "You",
+                              "persistentUuid": "d9a8c9a6-8362-4927-b07c-41abd8f91c28"
+                            },
+                            {
+                              "name": "Centrar",
+                              "type": "string",
+                              "value": "Center",
+                              "persistentUuid": "e69547fb-1e81-45ed-9c3d-3a505e60b218"
+                            },
+                            {
+                              "name": "Ayuda",
+                              "type": "string",
+                              "value": "Wheel: zoom   Drag: move   {tecla}, Esc or click outside: close   The game goes on: moving or taking damage closes it",
+                              "persistentUuid": "0a87f5b9-f95a-4b1d-ba63-c136a1e75607"
+                            },
+                            {
+                              "name": "AyudaTactil",
+                              "type": "string",
+                              "value": "Drag to move. The game goes on: taking damage closes it",
+                              "persistentUuid": "de876d82-37b7-4609-aeba-e629ad1b8e6b"
                             }
                           ]
                         },
@@ -63272,6 +63608,12 @@
                               "type": "string",
                               "value": "Sight colour",
                               "persistentUuid": "8ea7909b-3f23-45c4-b317-1182cdbbea36"
+                            },
+                            {
+                              "name": "Mapa",
+                              "type": "string",
+                              "value": "Map",
+                              "persistentUuid": "71807af0-949b-4afb-8311-44538c9e57c5"
                             }
                           ]
                         },
@@ -113543,6 +113885,12 @@
                   "persistentUuid": "d47cb9ad-3033-4409-b346-732d17e55d09",
                   "type": "string",
                   "value": "Volver al menú"
+                },
+                {
+                  "name": "Mapa",
+                  "type": "string",
+                  "value": "Mapa",
+                  "persistentUuid": "42313bf7-81c6-4f2e-9ecd-04c91f38ba46"
                 }
               ]
             },
@@ -114819,6 +115167,12 @@
                   "type": "string",
                   "value": "Usa: {nombre} (llevas {n})",
                   "persistentUuid": "c90f532e-660d-4012-a080-d77ecd7f9c72"
+                },
+                {
+                  "name": "Mapa",
+                  "type": "string",
+                  "value": "Mapa",
+                  "persistentUuid": "d8ef1eb8-5bca-4338-9884-bd5d8431b3ab"
                 }
               ]
             },
@@ -115087,6 +115441,60 @@
                   "persistentUuid": "5398cfb6-012a-47d3-b090-81130a7db6fa",
                   "type": "string",
                   "value": "Disponible"
+                },
+                {
+                  "name": "Progreso",
+                  "type": "string",
+                  "value": "{n} % explorado",
+                  "persistentUuid": "ffa5f4ed-90bf-4714-832b-6266d10da90c"
+                },
+                {
+                  "name": "Explorado",
+                  "type": "string",
+                  "value": "Explorado",
+                  "persistentUuid": "bd1ae0c8-8ce1-438c-9ed9-1dd76a256d2f"
+                },
+                {
+                  "name": "SinExplorar",
+                  "type": "string",
+                  "value": "Por explorar",
+                  "persistentUuid": "5dd8c238-310f-4a1b-b814-d799aedd536e"
+                },
+                {
+                  "name": "Puerta",
+                  "type": "string",
+                  "value": "Puerta",
+                  "persistentUuid": "ac5e592c-2dd7-4589-b4f6-233633895751"
+                },
+                {
+                  "name": "ConLlave",
+                  "type": "string",
+                  "value": "Con llave",
+                  "persistentUuid": "f9849a87-927e-4900-a309-39691ba1fdf5"
+                },
+                {
+                  "name": "Tu",
+                  "type": "string",
+                  "value": "Tú",
+                  "persistentUuid": "529a91a4-14d0-490b-88db-6b309b5b8ca2"
+                },
+                {
+                  "name": "Centrar",
+                  "type": "string",
+                  "value": "Centrar",
+                  "persistentUuid": "97375cb8-a3b5-475a-b3f4-77c54e02b628"
+                },
+                {
+                  "name": "Ayuda",
+                  "type": "string",
+                  "value": "Rueda: zoom   Arrastrar: mover   {tecla}, Esc o clic fuera: cerrar   El juego sigue: moverte o recibir daño lo cierra",
+                  "persistentUuid": "11a1c3f4-5211-43fd-82fe-c2736e61e17c"
+                },
+                {
+                  "name": "AyudaTactil",
+                  "type": "string",
+                  "value": "Arrastra para mover. El juego sigue: recibir daño lo cierra",
+                  "persistentUuid": "d360e6f0-2540-4a94-8657-16f4804cb06c"
                 }
               ]
             },
@@ -116067,6 +116475,12 @@
                   "type": "string",
                   "value": "Color de la mira",
                   "persistentUuid": "41a31ab1-fc10-4667-92dd-d898f1f650c0"
+                },
+                {
+                  "name": "Mapa",
+                  "type": "string",
+                  "value": "Mapa",
+                  "persistentUuid": "26a5793f-e1ff-48bd-a2f1-26693a6537d2"
                 }
               ]
             },
@@ -126076,6 +126490,12 @@
               "value": "F"
             },
             {
+              "name": "EtiquetaMapa",
+              "type": "string",
+              "value": "M",
+              "persistentUuid": "ede48945-95f0-4b1d-8745-f39672e660ff"
+            },
+            {
               "name": "EtiquetaRapido",
               "persistentUuid": "d42e82ad-e7d1-4833-a411-731a916836ad",
               "type": "string",
@@ -126098,6 +126518,12 @@
               "persistentUuid": "e0573d09-c604-4c22-b352-4a84dde05257",
               "type": "string",
               "value": "a"
+            },
+            {
+              "name": "Mapa",
+              "type": "string",
+              "value": "m",
+              "persistentUuid": "bf6c18c7-625e-4710-aa87-283fa6176aaf"
             },
             {
               "name": "Rapido",
@@ -126775,6 +127201,12 @@
           "value": 0
         },
         {
+          "name": "Mapa",
+          "type": "number",
+          "value": 0,
+          "persistentUuid": "81929dee-4b32-439d-9982-e00582bdc9eb"
+        },
+        {
           "name": "MenuAceptar",
           "persistentUuid": "365d7c07-2520-41b6-bb8f-610ce00aa901",
           "type": "number",
@@ -127076,6 +127508,31 @@
                                   "value": "Reanudar"
                                 }
                               ]
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Accion",
+                                  "type": "string",
+                                  "value": "Mapa",
+                                  "persistentUuid": "d3b7ce28-13d5-4905-a480-b3df36e8c8ee"
+                                },
+                                {
+                                  "name": "Escena",
+                                  "type": "string",
+                                  "value": "Mapa_",
+                                  "persistentUuid": "499a27f4-dd42-44f4-a2c4-37d8ff6759f8"
+                                },
+                                {
+                                  "name": "Texto",
+                                  "type": "string",
+                                  "value": "Mapa",
+                                  "persistentUuid": "a8008831-b99f-4771-89a1-eee50ee086df"
+                                }
+                              ],
+                              "persistentUuid": "42b6818f-299b-4769-8902-e38ba7273eb5"
                             },
                             {
                               "folded": true,
@@ -146035,7 +146492,7 @@
                 "//   API: paso(scene, contexto, activo) cada fotograma; partida(n) -> {n, existe, info}; crear/borrar/entrar(scene, n).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsMenu && game.lsMenu.version === 3) return;",
+                "  if (game.lsMenu && game.lsMenu.version === 4) return;",
                 "  const g = game.getVariables(), M = g.get(\"Menus\"), CFG = M.getChild(\"Config\").toJSObject(), DATA = M.getChild(\"Data\").toJSObject(), E = CFG.Estilo;",
                 "  const TX = function (rama, k) { const v = g.get(\"DatosGame\").getChild(\"Textos\").getChild(rama); return k && v.hasChild(k) ? v.getChild(k).getAsString() : \"\"; };",
                 "  const I = function (k) { return g.get(\"Input\").getChild(k).getAsNumber(); };",
@@ -146074,6 +146531,7 @@
                 "  // ---------- Acciones y condiciones de los botones ----------",
                 "  const ACCIONES = {",
                 "    Reanudar: function (scene) { scene.getVariables().get(\"EstadosGame\").getChild(\"Flujo\").getChild(\"Solicitud\").setString(\"Continuar\"); },",
+                "    Mapa: function (scene) { const MP = game.lsMapaPanel; ACCIONES.Reanudar(scene); if (MP) MP.pedir(scene); },",
                 "    Continuar: function (scene) { entrar(scene, ultima()); },",
                 "    Viajar: function (scene, b) { viajar(scene, b.Destino === \"@Base\" ? base() : b.Destino); } // \"Salir\" cierra el juego",
                 "  };",
@@ -146202,7 +146660,7 @@
                 "    if (cambia) for (let i = n; i < S.txt.length; i++) S.txt[i].hide(true);",
                 "  };",
                 "  game.lsMenu = {",
-                "    version: 3, partida: partida, ultima: ultima, entrar: entrar, borrar: borrar,",
+                "    version: 4, partida: partida, ultima: ultima, entrar: entrar, borrar: borrar,",
                 "    paso: function (scene, ctx, activo) {",
                 "      const S = scene.lsMenuUI || (scene.lsMenuUI = { txt: [], v: 0, firma: \"\" }), ahora = performance.now(), dt = Math.min(0.1, (ahora - (S.t || ahora)) / 1000); S.t = ahora; // reloj real: en pausa el tiempo del juego esta parado",
                 "      if (!activo) {",
@@ -149744,6 +150202,16 @@
                     "value": "SetNumberVariable"
                   },
                   "parameters": [
+                    "Input.Mapa",
+                    "=",
+                    "0"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
                     "Input.Disparo",
                     "=",
                     "0"
@@ -150184,6 +150652,32 @@
                   },
                   "parameters": [
                     "",
+                    "GlobalVariableString(ConfigGame.Input.Mapa)"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Input.Mapa",
+                    "=",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "KeyFromTextJustPressed"
+                  },
+                  "parameters": [
+                    "",
                     "GlobalVariableString(ConfigGame.Input.Curar)"
                   ]
                 }
@@ -150408,7 +150902,7 @@
                 "// Pierde s sin verlo (mientras tanto apunta al mas cercano), Aguanta (px que otro tiene que estar mas cerca para que el apuntado solo cambie), Color }.",
                 "// Tactil (ConfigGame.Input.Tactil = 1, interruptor en Opciones): joystick que aparece donde tocas en la parte izquierda (Joystick.X/Y: solo la marca en reposo); llevando el dedo a mas de Joystick.Correr px, corre",
                 "// y botones de DatosGame.Config.Tactil.Botones { X, Y, R (px en pantalla 1280x720), Texto, Accion (= Input.<Accion>),",
-                "// Mantener (1 = mientras pulsas, 0 = solo al tocar), EnPausa (1 = solo con el inventario abierto), Expedicion (1 = solo en una expedicion), AccionMantener (opcional, Input.<x> mientras pulsas),",
+                "// Mantener (1 = mientras pulsas, 0 = solo al tocar), EnPausa (1 = solo con el inventario o el mapa abiertos), Expedicion (1 = solo en una expedicion), AccionMantener (opcional, Input.<x> mientras pulsas),",
                 "// Alterna (1 = se queda puesto hasta volver a tocarlo), Arrastra (1 = al deslizar el dedo mas de Config.Tactil.Arrastre px apunta a mano hacia alli, con precision; el dedo puede salirse del boton) }. Escribe en Input.* igual que el teclado: el resto del juego no lo distingue.",
                 "// Las casillas de uso rapido del HUD tambien se tocan: eligen ranura.",
                 "// Input.Tocar = 1 el fotograma en que se pulsa el boton de apuntar (clic derecho) o empieza un toque (fuera del joystick y los botones); Input.TocarX/Y = ese punto en la escena. Es «usa lo que señalo» (Sis_Contenedores, fase 147).",
@@ -150429,7 +150923,7 @@
                 "  const activo = g.get(\"ConfigGame\").getChild(\"Input\").getChild(\"Tactil\").getAsNumber() === 1;",
                 "  const est = runtimeScene.getVariables().get(\"EstadosGame\");",
                 "  const jugando = est.getChild(\"Pausa\").getAsNumber() === 0 && est.getChild(\"Muerte\").getAsNumber() === 0;",
-                "  const inv = !!(runtimeScene.lsInvUI && runtimeScene.lsInvUI.abierto); ",
+                "  const inv = !!(runtimeScene.lsInvUI && runtimeScene.lsInvUI.abierto) || !!(runtimeScene.lsMapaUI && runtimeScene.lsMapaUI.abierto); // un panel abierto: sin joystick ni disparo",
                 "  const ocultar = function () {",
                 "    if (T.dib) { T.dib.deleteFromScene(); T.dib = null; }",
                 "    Object.keys(T.textos).forEach(function (k) { T.textos[k].deleteFromScene(); });",
@@ -151621,7 +152115,7 @@
                 "// Inventario, parte Almacen (contrato: bloque Nucleo): pestañas del almacen y botones Ordenar, Guardar todo y Tomar todo (fase 89).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
-                "  if (PT.Almacen && PT.Almacen.version === 2) return;",
+                "  if (PT.Almacen && PT.Almacen.version === 3) return;",
                 "  // Lo que hace cada boton (la clave es su texto en Textos.Inventario). b = { k, p: su panel, x, y, w, h }",
                 "  const ACCION = {",
                 "    Ordenar: function (K, b, pAl) { // mochila; en el almacen, todas las secciones a la vez",
@@ -151634,6 +152128,7 @@
                 "      b.p.v.fromJSObject(quedan);",
                 "      if (quedan.length) L.aviso(K.scene, K.tx(\"NoCabeAlmacen\"), 2);",
                 "    },",
+                "    Mapa: function (K) { K.U.cerrar = true; game.lsMapaPanel.pedir(K.scene); },",
                 "    TomarTodo: function (K, b) { // cajas y cuerpos: como el doble clic, objeto a objeto; lo que no se ve (sin descubrir) se queda",
                 "      const visibles = function () { return b.p.v.toJSObject().filter(function (e) { return !K.L.oculto(e); }); };",
                 "      const puestos = function () { return K.paneles.filter(function (q) { return q.cuerpo && q.v.toJSObject().ItemId; }); };",
@@ -151643,7 +152138,7 @@
                 "    }",
                 "  };",
                 "  PT.Almacen = {",
-                "    version: 2,",
+                "    version: 3,",
                 "    clic: function (K) { // el clic actua antes de dibujar",
                 "      const U = K.U, L = K.L, C = K.C, m = K.mochilaP, o = K.otroP;",
                 "      const p = K.paneles.find(function (q) { return q.tipo === \"Alijo\" && !q.tienda && !q.slot; });",
@@ -151656,6 +152151,7 @@
                 "        else if (t && !t.ok) L.aviso(K.scene, K.tx(\"Bloqueada\").replace(\"{mod}\", game.lsModulos ? game.lsModulos.nombreReq(L.almacenCfg().Desbloqueo[t.cat]) : t.cat), 2);",
                 "      }",
                 "      U.botInv = [{ k: \"Ordenar\", p: m, x: m.x + m.w * C + 10, y: m.y, w: 78, h: 22 }];",
+                "      if (K.scene.lsCartoE && !U.saqueo) U.botInv.push({ k: \"Mapa\", p: m, x: K.xPartes + 3 * (2 * C + 14) - 92, y: K.oy + 28, w: 78, h: 26 });",
                 "      if (p) U.botInv.push({ k: \"Ordenar\", p: p, x: p.x + p.w * C - 78, y: p.y - 52, w: 78, h: 22 });",
                 "      if (p && !U.menu) U.botInv.push({ k: \"GuardarTodo\", p: m, x: p.x + p.w * C - 196, y: p.y - 52, w: 110, h: 22 });",
                 "      if (o && !o.tienda && o.tipo !== \"Alijo\") U.botInv.push({ k: \"TomarTodo\", p: o, x: o.x + o.w * C - 110, y: o.y + o.h * C + 10, w: 110, h: 26 });",
@@ -161101,6 +161597,160 @@
                 "    };",
                 "  }",
                 "  game.lsCarto.paso(runtimeScene);",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "colorB": 70,
+          "colorG": 228,
+          "colorR": 60,
+          "creationTime": 0,
+          "folded": true,
+          "name": "Sis_Nivel_Mapa",
+          "source": "",
+          "type": "BuiltinCommonInstructions::Group",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Comment",
+              "color": {
+                "b": 109,
+                "g": 230,
+                "r": 255,
+                "textB": 0,
+                "textG": 0,
+                "textR": 0
+              },
+              "comment": "Mapa en pantalla (ADR-104). Va aqui, antes de Expedicion, Contenedores, Inventario y Armas: con el abierto les quita el clic y las teclas de accion."
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Mapa en pantalla (Sis_Nivel, fase 176, C3, ADR-104): libreria game.lsMapaPanel. Dibuja lo que lsCarto dice que se ha explorado; nunca pregunta por cajas, enemigos ni objetos.",
+                "//   Se abre con Input.Mapa (tecla en Opciones, boton tactil) o con pedir(scene) (menu de pausa e inventario). NO pausa: UIAbierta = 1 y el mundo sigue, como el panel de saqueo (ADR-037).",
+                "//   Se cierra solo al moverte, rodar, recibir dano, morir o con la pausa; y con la misma tecla, Atras, Interactuar, Inventario, la X o un clic fuera. Con el abierto no se dispara: el izquierdo arrastra el mapa.",
+                "//   Los muros y los huecos salen de los tiles reales (S.tiles de lsNivel): valen tambien para salas sorteadas y para un nivel sin plano. Las puertas, del plano; su estado, de lsPuertas.",
+                "//   En un mapa sin fin se dibuja una sola copia, con cada celda en su sitio mas cercano al jugador.",
+                "//   DatosGame.Config.Mapa {Panel {X, Y, Ancho, Alto}, Zoom {Inicial, Max (px por celda), Paso, Nombres (desde que zoom salen los nombres de sala)}, Colores}. Textos: Textos.Mapa y Textos.Zonas.",
+                "//   Estado: scene.lsMapaUI {abierto, s (px por celda), dx, dy (celdas que se ha movido la vista), geo, txt}",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame();",
+                "  if (!game.lsMapaPanel || game.lsMapaPanel.version !== 1) {",
+                "    const P = 8, T = 32, CAB = 52, PIE = 54, g = game.getVariables(), V = function (k) { return g.get(\"Input\").getChild(k); }, I = function (k) { return V(k).getAsNumber(); };",
+                "    const CORTA = [\"Disparo\", \"DisparoSoltar\", \"Recargar\", \"Arma1\", \"Arma2\", \"Interactuar\", \"InteractuarMantener\", \"Inventario\", \"Atras\", \"Mapa\", \"Rueda\"];",
+                "    const M = game.lsMapaPanel = {",
+                "      version: 1,",
+                "      pedir: function (scene) { (scene.lsMapaUI || (scene.lsMapaUI = { txt: [] })).pide = 90; }, // fotogramas que espera a que se cierre lo que haya abierto",
+                "      puede: function (scene) {",
+                "        const E = scene.getVariables().get(\"EstadosGame\"), n = function (k) { return E.getChild(k).getAsNumber(); };",
+                "        return !!scene.lsCartoE && !scene.lsTransicion && !scene.lsCineE && n(\"Pausa\") === 0 && n(\"Muerte\") === 0 && g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\";",
+                "      },",
+                "      // Suelo, muros y huecos hacia lo desconocido de cada celda explorada: [celda x, y, y el rectangulo dentro de ella, en celdas]. Solo cambia al explorar",
+                "      geometria: function (scene) {",
+                "        const C = scene.lsCartoE, A = scene.lsNivelEstado.tiles, H = A.length, W = A[0].length, nx = C.plano.Columnas, ny = C.plano.Filas, bucle = g.get(\"Mapa\").getChild(\"Bucle\").getAsNumber() === 1, r = { suelo: [], muro: [], hueco: [] };",
+                "        const libre = function (x, y) { return bucle || (x >= 0 && y >= 0 && x < W && y < H) ? A[(y + H) % H][(x + W) % W] === -1 : false; };",
+                "        C.vistas.forEach(function (c) {",
+                "          const q = c.split(\",\"), cx = +q[0], cy = +q[1], h = C.plano.de[c]; r.suelo.push([cx, cy, 0, 0, 1 + 1 / P, 1 + 1 / P, h.Nombre ? \"Zona\" : h.Tipo === \"Interior\" ? \"Interior\" : \"Suelo\"]);",
+                "          [[0, -1, 0], [0, 1, 0], [1, 0, -1], [1, 0, 1]].forEach(function (l) { // [en horizontal?, vecina dx, dy]",
+                "            const vx = cx + l[1], vy = cy + l[2], sale = !bucle && (vx < 0 || vy < 0 || vx >= nx || vy >= ny), nueva = !sale && !C.vistas.has((vx + nx) % nx + \",\" + (vy + ny) % ny), lado = Math.max(0, l[1] + l[2]);",
+                "            for (let k = 0, j; k <= P; k = j) {",
+                "              const de = function (i) { return l[0] ? libre(cx * P + i, (cy + lado) * P) : libre((cx + lado) * P, cy * P + i); }, abierto = de(k); j = k + 1; while (j <= P && de(j) === abierto) j++;",
+                "              if (!abierto) r.muro.push(l[0] ? [cx, cy, k / P, lado, (j - k) / P, 1 / P] : [cx, cy, lado, k / P, 1 / P, (j - k) / P]);",
+                "              else if (nueva) { const a = lado ? 1 + 1 / P : -0.2; r.hueco.push(l[0] ? [cx, cy, k / P, a, (j - k) / P, 0.2] : [cx, cy, a, k / P, 0.2, (j - k) / P]); } // un trazo que se corta: por ahi se sigue",
+                "            }",
+                "          });",
+                "        });",
+                "        return r;",
+                "      },",
+                "      // Puertas que tocan algo explorado: [celda x, y, rectangulo, con llave?]",
+                "      puertas: function (scene) {",
+                "        const C = scene.lsCartoE, L = game.lsPuertas, vivas = {}, nx = C.plano.Columnas, ny = C.plano.Filas; if (L) L.lista(scene).forEach(function (q) { vivas[q.o.getVariables().get(\"Id\").getAsString()] = q; });",
+                "        return C.plano.Conexiones.filter(function (c) { return !!c.Puerta; }).map(function (c) {",
+                "          const q = c.Celda.split(\",\"), D = c.Lado === \"D\", a = C.vistas.has(c.Celda), x = a ? +q[0] : (+q[0] + (D ? 1 : 0)) % nx, y = a ? +q[1] : (+q[1] + (D ? 0 : 1)) % ny; if (!a && !C.vistas.has(x + \",\" + y)) return null;",
+                "          const i = c.Desde / P, n = (c.Hasta - c.Desde + 1) / P, lado = a ? 1 : 0, v = vivas[c.Puerta]; return [x, y].concat(D ? [lado, i, 1 / P, n] : [i, lado, n, 1 / P], [!!c.Llave && (!v || !!L.llave(v))]);",
+                "        }).filter(Boolean);",
+                "      },",
+                "      abrir: function (scene) {",
+                "        const U = scene.lsMapaUI, z = game.lsDatos.leer(\"Config.Mapa\").Zoom;",
+                "        Object.assign(U, { abierto: true, pide: 0, quieto: true, s: z.Inicial, dx: 0, dy: 0, vida: null, arrastra: null });",
+                "        scene.getVariables().get(\"EstadosGame\").getChild(\"UIAbierta\").setNumber(1); if (game.lsSonido) game.lsSonido.tocar(scene, \"InventarioAbrir\");",
+                "      },",
+                "      cerrar: function (scene) {",
+                "        const U = scene.lsMapaUI; U.txt.forEach(function (t) { t.deleteFromScene(); }); U.txt = []; if (U.dib) { U.dib.deleteFromScene(); U.dib = null; }",
+                "        U.abierto = false; U.suelta = true; if (game.lsSonido) game.lsSonido.tocar(scene, \"InventarioCerrar\");",
+                "      },",
+                "      motivo: function (scene, U, pl) { // por que se cierra, o \"\"",
+                "        const v = pl.getVariables(), a = v.get(\"Vida\").getChild(\"Actual\").getAsNumber(), m = v.get(\"Vida\").getChild(\"Maxima\").getAsNumber(), antes = U.vida; U.vida = [a, m];",
+                "        if (!M.puede(scene)) return \"estado\";",
+                "        if ([\"Derecha\", \"Izquierda\", \"Arriba\", \"Abajo\", \"Rodar\"].some(function (k) { return I(k) === 1; }) || v.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1) return \"movimiento\";",
+                "        if (v.get(\"Dano\").getChild(\"Pendiente\").getAsNumber() > 0 || (antes && m === antes[1] && a < antes[0] - 0.001)) return \"dano\"; // al cambiar de pieza cambia la maxima: no cuenta",
+                "        return [\"Mapa\", \"Atras\", \"Interactuar\", \"Inventario\"].find(function (k) { return I(k) === 1; }) || \"\";",
+                "      },",
+                "      paso: function (scene) {",
+                "        const U = scene.lsMapaUI || (scene.lsMapaUI = { txt: [] }), E = scene.getVariables().get(\"EstadosGame\").getChild(\"UIAbierta\"), pl = game.lsJugador.local(scene);",
+                "        if (U.suelta) { U.suelta = false; E.setNumber(0); U.boton = true; } // un fotograma despues, para que Atras no abra tambien la pausa",
+                "        if (U.boton) { if (I(\"MenuPulsado\") === 1) { V(\"Disparo\").setNumber(0); V(\"DisparoSoltar\").setNumber(0); } else U.boton = false; } // el clic que lo cerro no dispara",
+                "        if (!pl) return;",
+                "        if (!U.abierto) {",
+                "          if (U.pide > 0) U.pide--;",
+                "          if ((I(\"Mapa\") === 1 || U.pide > 0) && E.getAsNumber() === 0 && M.puede(scene)) M.abrir(scene); else return;",
+                "        } else { const q = M.motivo(scene, U, pl); if (q) { M.cerrar(scene); if (q !== \"movimiento\") CORTA.forEach(function (k) { V(k).setNumber(0); }); return; } }",
+                "        M.dibujar(scene, U, pl, M.entrada(scene, U));",
+                "        CORTA.forEach(function (k) { V(k).setNumber(0); });",
+                "      },",
+                "      // Raton o dedo. Devuelve los botones con su sitio",
+                "      entrada: function (scene, U) {",
+                "        const K = game.lsDatos.leer(\"Config.Mapa\"), p = K.Panel, C = scene.lsCartoE.plano, x = I(\"MenuX\"), y = I(\"MenuY\"), pulsado = I(\"MenuPulsado\") === 1, clic = I(\"MenuClick\") === 1;",
+                "        const min = Math.min(K.Zoom.Inicial, (p.Ancho - 20) / C.Columnas, (p.Alto - CAB - PIE) / C.Filas), zoom = function (n) { U.s = Math.max(min, Math.min(K.Zoom.Max, U.s * Math.pow(K.Zoom.Paso, n))); };",
+                "        const ac = { menos: function () { zoom(-1); }, mas: function () { zoom(1); }, centrar: function () { U.dx = U.dy = 0; }, cerrar: function () { U.fin = true; } };",
+                "        const bs = [[\"menos\", \"-\", 44], [\"mas\", \"+\", 44], [\"centrar\", game.lsDatos.leer(\"Textos.Mapa\").Centrar, 110], [\"cerrar\", \"X\", 44]]; let bx = p.X + p.Ancho - 8;",
+                "        for (let i = bs.length - 1; i >= 0; i--) { bx -= bs[i][2]; bs[i] = { k: bs[i][0], t: bs[i][1], x: bx, y: p.Y + 8, w: bs[i][2], h: 36 }; bx -= 6; }",
+                "        if (U.quieto) { U.quieto = pulsado; return bs; } // el toque que lo abrio",
+                "        const b = bs.find(function (q) { return x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h; }); if (b) b.encima = true;",
+                "        if (clic) { if (b) ac[b.k](); else if (x < p.X || x > p.X + p.Ancho || y < p.Y || y > p.Y + p.Alto) U.fin = true; else U.arrastra = [x, y]; }",
+                "        if (U.arrastra) { if (!pulsado) U.arrastra = null; else { U.dx -= (x - U.arrastra[0]) / U.s; U.dy -= (y - U.arrastra[1]) / U.s; U.arrastra = [x, y]; } }",
+                "        if (I(\"Rueda\")) zoom(I(\"Rueda\"));",
+                "        U.dx = Math.max(-C.Columnas / 2, Math.min(C.Columnas / 2, U.dx)); U.dy = Math.max(-C.Filas / 2, Math.min(C.Filas / 2, U.dy));",
+                "        return bs;",
+                "      },",
+                "      dibujar: function (scene, U, pl, bs) {",
+                "        if (U.fin) { U.fin = false; M.cerrar(scene); return; }",
+                "        const K = game.lsDatos.leer(\"Config.Mapa\"), TX = game.lsDatos.leer(\"Textos.Mapa\"), Z = game.lsDatos.leer(\"Textos.Zonas\"), c = K.Colores, p = K.Panel, C = scene.lsCartoE, N = C.plano, s = U.s, bucle = g.get(\"Mapa\").getChild(\"Bucle\").getAsNumber() === 1;",
+                "        if (!U.geo || U.geoN !== C.vistas.size || U.geoC !== C) { U.geo = M.geometria(scene); U.geoN = C.vistas.size; U.geoC = C; }",
+                "        if (!U.dib) { U.dib = scene.createObject(\"UI_Inv_Dibujo\"); U.dib.setLayer(\"Interfaz\"); U.dib.setZOrder(8000); }",
+                "        const D = U.dib, x0 = p.X + 10, y0 = p.Y + CAB, x1 = p.X + p.Ancho - 10, y1 = p.Y + p.Alto - PIE, mx = (x0 + x1) / 2, my = (y0 + y1) / 2; let n = 0;",
+                "        const rect = function (x, y, w, h, col, op) { D.setFillColor(col); D.setFillOpacity(op); D.drawRectangle(x, y, x + w, y + h); };",
+                "        const texto = function (t, x, y, tam, col, ancho, dentro) { // ancho = centrado en el; dentro = solo si cabe entero en la zona del mapa",
+                "          let o = U.txt[n]; if (!o) { o = U.txt[n] = scene.createObject(\"UI_Inv_Texto\"); o.setLayer(\"Interfaz\"); o.setZOrder(8001); } n++;",
+                "          const f = [t, tam, col, Math.round(ancho)].join(\"|\"); if (o.lsF !== f) { o.lsF = f; o.setCharacterSize(tam); o.setColor(col); o.setWrapping(!!dentro); if (dentro) o.setWrappingWidth(ancho); o.setTextAlignment(dentro ? \"center\" : \"left\"); o.setText(t); }",
+                "          const w = o.getWidth(), h = o.getHeight(), px = ancho ? x + (ancho - w) / 2 : x, py = y - h / 2; o.setPosition(px, py); o.hide(!!dentro && (px < x0 || py < y0 || px + w > x1 || py + h > y1)); return w;",
+                "        };",
+                "        D.setOutlineSize(2); D.setOutlineColor(c.Borde); D.setOutlineOpacity(255); rect(p.X, p.Y, p.Ancho, p.Alto, c.Fondo, K.Opacidad); D.setOutlineSize(0);",
+                "        // El jugador, en celdas; y lo que hay de el a cada celda, por el camino corto si el mapa da la vuelta",
+                "        const pu = (pl.getCenterXInScene() - C.x) / (P * T), pv = (pl.getCenterYInScene() - C.y) / (P * T), corto = function (d, largo) { return bucle ? d - Math.round((d + 0.5) / largo) * largo : d; };",
+                "        const sx = function (cx) { return mx + (corto(cx - pu, N.Columnas) - U.dx) * s; }, sy = function (cy) { return my + (corto(cy - pv, N.Filas) - U.dy) * s; };",
+                "        const pinta = function (q, col, op) { const x = sx(q[0]) + q[2] * s, y = sy(q[1]) + q[3] * s, a = Math.max(x, x0), b = Math.max(y, y0), w = Math.min(x + q[4] * s, x1) - a, h = Math.min(y + q[5] * s, y1) - b; if (w > 0 && h > 0) rect(a, b, w, h, col, op); };",
+                "        U.geo.suelo.forEach(function (q) { pinta(q, c[q[6]], 255); }); U.geo.hueco.forEach(function (q) { pinta(q, c.Hueco, 110); }); U.geo.muro.forEach(function (q) { pinta(q, c.Muro, 255); });",
+                "        M.puertas(scene).forEach(function (q) { pinta(q, q[6] ? c.Llave : c.Puerta, 255); });",
+                "        const jx = mx - U.dx * s, jy = my - U.dy * s; if (jx > x0 + 8 && jx < x1 - 8 && jy > y0 + 8 && jy < y1 - 8) { D.setFillColor(c.Jugador); D.setFillOpacity(255); D.setOutlineSize(3); D.setOutlineColor(c.Fondo); D.drawCircle(jx, jy, 7); D.setOutlineSize(0); }",
+                "        // Cabecera y pie",
+                "        bs.forEach(function (b) { rect(b.x, b.y, b.w, b.h, b.encima ? c.Hueco : c.Boton, 255); });",
+                "        const E = g.get(\"Expedicion\"), id = E.getChild(\"MapaActual\").getAsString(), X = game.lsExpediciones, total = Object.keys(N.de).length;",
+                "        texto((X ? X.nombre(id) : id) + \"   \" + TX.Progreso.replace(\"{n}\", Math.floor(C.vistas.size / total * 100)), p.X + 16, p.Y + 26, 18, c.Texto, 0);",
+                "        bs.forEach(function (b) { texto(b.t, b.x, b.y + b.h / 2, 15, c.Texto, b.w); });",
+                "        let lx = p.X + 16; const ly = p.Y + p.Alto - 38; [[\"Suelo\", \"Explorado\"], [\"Hueco\", \"SinExplorar\"], [\"Puerta\", \"Puerta\"], [\"Llave\", \"ConLlave\"], [\"Jugador\", \"Tu\"]].forEach(function (q) { rect(lx, ly - 6, 14, 12, c[q[0]], q[0] === \"Hueco\" ? 110 : 255); lx += 20 + texto(TX[q[1]], lx + 20, ly, 13, c.Texto, 0) + 22; });",
+                "        const ci = g.get(\"ConfigGame\").getChild(\"Input\"); texto(ci.getChild(\"Tactil\").getAsNumber() === 1 ? TX.AyudaTactil : TX.Ayuda.replace(\"{tecla}\", ci.getChild(\"EtiquetaMapa\").getAsString()), p.X + 16, p.Y + p.Alto - 15, 12, c.Apagado, 0);",
+                "        if (s >= K.Zoom.Nombres) N.Habitaciones.forEach(function (h) { const q = h.Nombre && h.Celdas.find(function (z) { return C.vistas.has(z); }); if (q) { const xy = q.split(\",\"); texto(Z[h.Nombre] || h.Nombre, sx(+xy[0]) + s * 0.15, sy(+xy[1]) + s * 0.56, 12, c.Texto, s * 0.82, true); } });",
+                "        for (let i = n; i < U.txt.length; i++) U.txt[i].hide(true);",
+                "      }",
+                "    };",
+                "  }",
+                "  game.lsMapaPanel.paso(runtimeScene);",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",

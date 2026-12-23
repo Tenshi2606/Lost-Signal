@@ -38,6 +38,20 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 175 y 176: el mapa
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | En una expedición, andar por cuatro o cinco salas y pulsar M. | Sale el mapa con esas salas, sus paredes y puertas, y un punto blanco donde estás. Lo que no has pisado está en negro; los huecos azules son caminos por explorar. |
+| 2 | Rueda, arrastrar, `+`, `-` y Centrar. | Acerca, mueve y vuelve a ti. ¿Se lee bien? |
+| 3 | Dejar el mapa abierto con un enemigo cerca. | El juego no se para. Al recibir el golpe se cierra; al andar o rodar, también. |
+| 4 | Clic fuera del mapa, Esc, F y Tab. | Lo cierran, y ese clic no dispara ni Esc abre la pausa. |
+| 5 | Botón Mapa del inventario y de la pausa. | Se cierra lo que había y sale el mapa. |
+| 6 | Andar siempre hacia un lado hasta dar la vuelta al nivel. | El mapa sigue bien y no se repite. |
+| 7 | Extraer y volver al mismo nivel; otra vez, muriendo. | Lo explorado sigue ahí. |
+| 8 | Con controles táctiles: botón MAPA. | No tapa nada; se arrastra con el dedo y se cierra con la X. |
+| 9 | Con mucho nivel explorado y el mapa abierto, mirar los FPS. | Sin tirones. |
+
 ## Fase 173: dificultad por nivel
 
 | # | Qué hacer | Qué debes ver |
