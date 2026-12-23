@@ -25,6 +25,7 @@ Además de su «Acepta», una tarea solo se cierra si cumple estos seis puntos. 
 - ◐ **P0.5 Recuperar un guardado dañado** (ADR-103). Copia buena en cada carga; si el guardado no se lee, se usa sola y avisa. **V S M**
 - ☑ **P0.6 Documentos al día.** Este archivo, `CLAUDE.md` y ADR 099 a 103. **V**
 - ◐ **P0.7 Inventario por partes** (ADR-105, lo pidió el usuario). Seis partes y un núcleo, sin cambiar cómo funciona. **V S M**
+- ◐ **P0.8 Inventario cómodo** (fase 169, ADR-106, lo pidió el usuario; simulado). Izquierdo elige y enciende en verde lo que va con ello, derecho abre las opciones. *Acepta:* se ve qué balas usa un arma sin leer. **V S M**
 
 ## P1 — Extracción y combate
 - ◐ **P1.1 Enlace de extracción** (ADR-100). `lsExtraccion`: llamar, progreso que baja poco a poco al salir, un golpe lo congela, ruido por tipo, oleadas que se reintentan. *Dep:* P0.4. *Acepta:* cada tipo obliga a jugar distinto y ninguno es siempre el mejor; entre ver u oír una amenaza y su primer golpe hay al menos 1,5 s; nada aparece dentro del radio ni en pantalla; se puede abandonar y volver. **V S M**

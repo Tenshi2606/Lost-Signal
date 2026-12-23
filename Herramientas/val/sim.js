@@ -84,6 +84,8 @@ const inp=(k,v)=>G('Input').getChild(k).setNumber(v);
 const HUB=()=>codeMarked('// Sis_Comercio')+';\n'+CONT; // como en el Santuario: el comercio pone sus fuentes y el selector comun las usa
 function frame(sc, ...codes){ for(const c of codes) run(c,sc); const I=sc.lsInteraccion; G('Interaccion').getChild('Tipo').setString(I.best?I.best.t:''); I.best=null; inp('Inventario',0); inp('Atras',0); inp('Interactuar',0); }
 const mouse=(sc,x,y,down)=>{sc.inputM.cx=x;sc.inputM.cy=y;sc.inputM.down=down;};
+const rapidoCon=(sc,...b)=>{ inp('Correr',1); sc.inputM.down=true; frame(sc,...b); inp('Correr',0); sc.inputM.down=false; frame(sc,...b); }; // mover rapido: clic con la tecla de correr, donde este el raton
+const dcho=(sc,x,y,...b)=>{ mouse(sc,x,y,false); sc.inputM.right=true; frame(sc,...b); sc.inputM.right=false; frame(sc,...b); }; // clic derecho: opciones del objeto
 const AZAR={}; ['RobotGuardia','RobotAsalto','RobotEscopeta'].forEach(n=>{ const v=G('DatosGame').getChild('Enemigos').getChild(n).getChild('Combate').getChild('Arma').getChild('Azar'); AZAR[n]=v.toJSObject(); v.fromJSObject([]); }); const CONJ={}; ['RobotGuardia','RobotAsalto','RobotEscopeta','UnidadPesada'].forEach(n=>{ const v=G('DatosGame').getChild('Enemigos').getChild(n).getChild('Conjuntos'); CONJ[n]=v.toJSObject(); v.fromJSObject([]); }); // en las pruebas llevan siempre la de su Equipo; el azar se prueba aparte (UnidadPesada)
 const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Celda'), CELDA0=CELDA.getAsNumber(); CELDA.setNumber(C); // las coordenadas de las pruebas estan en casillas de 40; la medida real se prueba en la fase 118
 
@@ -91,7 +93,7 @@ const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getCh
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(typeof hub.getGame().lsProgreso.version,'number'); assert.equal(typeof hub.getGame().lsModulos.version,'number');
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===37);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===38);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 const DLG0={}; ['Armero','Chatarrero','Encargado','Ingeniero','Mecanico'].forEach(k=>{ const v=G('DatosGame').getChild('Vendedores').getChild(k); DLG0[k]=v.getChild('Dialogo').toJSObject(); v.removeChild('Dialogo'); });
@@ -163,7 +165,7 @@ const cajaV=G('Perfil').getChild('Contenedores').getChild('Prueba_520_400').getC
 assert(!G('Perfil').getChild('Contenedores').getChild('Prueba_520_400').getChild('Contenido').toJSObject().some(e=>e.Busqueda),'Santuario: todo descubierto, sin busqueda');
 // clic derecho sobre el primer objeto de la caja (panel derecho 8x8: x=1280-40-320=920) -> mochila
 const primero=cajaV.toJSObject()[0]; const mochilaAntes=Lib.contar(G('Perfil').getChild('Mochila'),()=>true);
-hub.inputM.cx=920+primero.X*C+5; hub.inputM.cy=70+primero.Y*C+5; hub.inputM.right=true; frame(hub,CONT,UI); hub.inputM.right=false; frame(hub,CONT,UI);
+hub.inputM.cx=920+primero.X*C+5; hub.inputM.cy=70+primero.Y*C+5; rapidoCon(hub,CONT,UI);
 assert(cajaV.toJSObject().length<n0 || Lib.armaId(primero),'sale de la caja'); 
 // Esc cierra; UIAbierta se libera al fotograma siguiente; se pide guardado
 inp('Atras',1); frame(hub,UI);
@@ -197,7 +199,7 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   const U=hub.lsInvUI; assert(U.abierto && U.tienda==='Mecanico' && U.otroTipo.w===VD.Ancho,'abre la tienda');
   const stock=()=>hub.svars.get('Tienda').getChild('Stock').toJSObject(); assert(stock().length>0 && stock().length<VD.Vende.length,'abre solo la primera categoria');
   const TX=1280-40-VD.Ancho*C, at=id=>{const e=stock().find(e=>e.ItemId===id); return [TX+e.X*C+5,70+e.Y*C+5];};
-  const der=(x,y)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.right=true; frame(hub,COM,UI); hub.inputM.right=false; frame(hub,COM,UI); };
+  const der=(x,y)=>{ hub.inputM.cx=x; hub.inputM.cy=y; rapidoCon(hub,COM,UI); };
   // Trato (fases 83 y 87): casillas Comprar y Vender; clic derecho pone en ellas; no se paga ni se cobra hasta «Hacer trato»; categorias = pestañas
   const ZY=70+VD.Alto*C+60, ZH=Math.max(3,Math.min(6,Math.floor((720-ZY-110)/C))), ZC=[1280-40-6*C,ZY], ZV=[ZC[0]-8-6*C,ZY], BTN=[ZC[0]+6*C-150+5,ZY+ZH*C+16+5], LC=()=>U.trato.compra, LV=()=>U.trato.venta, L=()=>LC().concat(LV());
   const aviso=()=>hub.lsAviso&&hub.lsAviso.texto; const click=(x,y)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); }; const hacerTrato=()=>click(...BTN);
@@ -353,9 +355,10 @@ assert.equal(E().ArmaActual.Reserva,1);
   ['Silenciador','CargadorAmpliado','CulataTactica'].forEach(i=>Lib.meter(moch,Lib.nueva(i,1),'Mochila'));
   assert(!Lib.encajaPieza(Lib.def('CulataTactica'),'Pistola','Culata'),'la pistola no tiene culata'); assert(Lib.encajaPieza(Lib.def('CulataTactica'),'SK9','Culata'));
   const pos=id=>{const e=moch.toJSObject().find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5];};
-  const clic=(x,y,der)=>{ mouse(map,x,y,!der); map.inputM.right=!!der; frame(map,EXP,CONT,UI); mouse(map,x,y,false); map.inputM.right=false; frame(map,EXP,CONT,UI); };
+  const clic=(x,y,der)=>{ mouse(map,x,y,false); if(der){ rapidoCon(map,EXP,CONT,UI); return; } mouse(map,x,y,true); frame(map,EXP,CONT,UI); mouse(map,x,y,false); frame(map,EXP,CONT,UI); };
   inp('Inventario',1); frame(map,EXP,CONT,UI); assert(map.lsInvUI.abierto);
-  clic(260,80); assert(map.lsInvUI.ctx && map.lsInvUI.ctx.ops.map(o=>o.k).join()==='Inspeccionar,Soltar,SacarBalas','tocar abre el menu del objeto'); assert(!map.lsInvUI.armaSel,'ya no se elige solo por pulsar'); { const o=map.lsInvUI.ctx.ops[0]; clic(o.x+5,o.y+5); } assert(!map.lsInvUI.ctx); assert.equal(map.lsInvUI.armaSel,E().Equipo.Arma2.uid,'Inspeccionar abre el armado de la pistola'); assert.equal(E().Equipo.Arma2.ItemId,'Arma_Pistola','vuelve a su hueco');
+  dcho(map,260,80,EXP,CONT,UI); assert.equal(map.lsInvUI.ctx.ops.map(o=>o.k+':'+o.t).join(),'Mover:Quitar,SacarBalas:SacarBalas,Inspeccionar:Inspeccionar,Soltar:Soltar','clic derecho abre las opciones'); clic(900,650); assert(!map.lsInvUI.ctx&&!map.lsInvUI.armaSel,'fuera: se cierra y se quita la eleccion');
+  clic(260,80); assert(!map.lsInvUI.ctx,'el izquierdo no abre opciones'); assert.equal(map.lsInvUI.armaSel,E().Equipo.Arma2.uid,'el izquierdo elige el arma y ensena sus ranuras'); assert.equal(E().Equipo.Arma2.ItemId,'Arma_Pistola','vuelve a su hueco');
   frame(map,EXP,CONT,UI); assert(map.getObjects('UI_Inv_Texto').some(t=>/ARMADO: Pistola/.test(t.text)),'panel de armado');
   clic(...pos('Silenciador'),true); assert.equal(E().Equipo.Arma2.Estado.Piezas.Bocacha.ItemId,'Silenciador','clic derecho = a su ranura');
   const [cx,cy]=pos('CargadorAmpliado'); mouse(map,cx,cy,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,516,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,516,false); frame(map,EXP,CONT,UI);
@@ -832,10 +835,10 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   ['Disparo','DisparoSoltar','Recargar','Arma1','Arma2'].forEach(k=>{ inp(k,1); frame(map,EXP,CONT,UI); assert.equal(G('Input').getChild(k).getAsNumber(),0,'apagado: '+k); }); assert(U1.abierto,'no se cierra por pulsar disparo');
   // 6) inventario lleno: lo descubierto se queda en la caja (nada se pierde ni duplica)
   const [gw,gh]=(g=>[g.w,g.h])(LI.grid('Mochila')), llena=[]; for(let y=0;y<gh;y++) for(let x=0;x<gw;x++) llena.push(Object.assign(LI.nueva('Compensador',1),{X:x,Y:y})); mochV.fromJSObject(llena);
-  const n9=cj().find(e=>e.ItemId==='Municion_9mm'); map.inputM.cx=celda(n9)[0]; map.inputM.cy=celda(n9)[1]; map.inputM.right=true; frame(map,EXP,CONT,UI); map.inputM.right=false; frame(map,EXP,CONT,UI);
+  const n9=cj().find(e=>e.ItemId==='Municion_9mm'); map.inputM.cx=celda(n9)[0]; map.inputM.cy=celda(n9)[1]; rapidoCon(map,EXP,CONT,UI);
   assert(cj().some(e=>e.uid===n9.uid&&e.Cantidad===10)&&mochV.toJSObject().length===gw*gh,'mochila llena: se queda en la caja');
   // 7) recoger lo descubierto: sale de la caja
-  mochV.fromJSObject([]); map.inputM.right=true; frame(map,EXP,CONT,UI); map.inputM.right=false; frame(map,EXP,CONT,UI);
+  mochV.fromJSObject([]); rapidoCon(map,EXP,CONT,UI);
   assert(!cj().some(e=>e.uid===n9.uid),'recogido: sale del contenido'); assert.equal(LI.contar(mochV,e=>e.ItemId==='Municion_9mm'),10,'y entra en la mochila'); assert.equal(cj().length,2); assert(cj().every(e=>e.Busqueda),'los demas siguen sin descubrir');
   // 8) cierre automatico por causa; sin falsos cierres
   const cierra=(nombre,prep,deshaz)=>{ if(!U1.abierto){ frame(map,EXP,CONT,UI); abre(); } frame(map,EXP,CONT,UI); const a=JSON.stringify(cj()); prep(); frame(map,EXP,CONT,UI); assert(!U1.abierto&&!U1.saqueo,'cierra: '+nombre); assert.equal(JSON.stringify(cj()),a,nombre+': conserva contenido y progreso'); assert.equal(est.getChild('Pausa').getAsNumber(),0); assert.equal(map.tm.scale,1); if(deshaz) deshaz(); frame(map,EXP,CONT,UI); assert.equal(est.getChild('UIAbierta').getAsNumber(),0,nombre+': recupera el control'); };
@@ -897,23 +900,45 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   { const mx=map.getGame().lsStats; const k0=mx.carga; [[0.5,'90;200;110'],[0.8,'240;200;60'],[1,'240;200;60'],[1.01,'235;70;60']].forEach(([c,col])=>{ mx.carga=()=>({peso:c*30,max:30,pct:c,mult:1}); cerrar(); inp('Inventario',1); frame(map,EXP,CONT,UI); frame(map,UI); assert.equal(textoCarga().color,col,'color de carga '+c); cerrar(); }); mx.carga=k0; }
   // tocar un objeto de la mochila: menu; Soltar lo tira al suelo (expedicion)
   XM.fromJSObject([Object.assign(Lib.nueva('Cinta',2),{X:0,Y:0}),Object.assign(Lib.nueva('Chatarra',3),{X:2,Y:0})]); inp('Inventario',1); frame(map,EXP,CONT,UI); frame(map,UI); const U2=map.lsInvUI;
-  clic(40+5,200+5); assert(U2.ctx&&U2.ctx.ops.map(o=>o.k).join()==='Inspeccionar,Soltar','cualquier objeto se inspecciona o se suelta (fase 141)'); frame(map,UI); assert(map.getObjects('UI_Inv_Texto').some(o=>o.text==='Soltar'&&o.zo>=1011||o.text==='Soltar'),'texto del menu');
+  const der=(x,y)=>dcho(map,x,y,EXP,CONT,UI); clic(40+5,200+5); assert(!U2.ctx&&U2.sel.ItemId==='Cinta','el izquierdo solo elige'); der(40+5,200+5); assert.equal(U2.ctx.ops.map(o=>o.k).join(),'Usar,Dividir,Inspeccionar,Soltar'); frame(map,UI); assert(map.getObjects('UI_Inv_Texto').some(o=>o.text==='Soltar'&&o.zo>=1011||o.text==='Soltar'),'texto del menu');
   clic(600,600); assert(!U2.ctx&&!U2.fijo,'clic fuera cierra el menu');
-  clic(40+5,200+5); { const o=U2.ctx.ops[1]; clic(o.x+5,o.y+5); } assert(!U2.ctx); assert.equal(tirar(),s0+1,'Soltar crea el objeto en el suelo'); { const s=map.getObjects('ItemRecolectable').slice(-1)[0].getVariables(); assert.equal(s.get('ItemId').getAsString(),'Cinta'); assert.equal(s.get('Cantidad').getAsNumber(),2,'toda la pila'); } assert(!XM.toJSObject().some(e=>e.ItemId==='Cinta')&&XM.toJSObject().some(e=>e.ItemId==='Chatarra'),'sale de la mochila y el resto sigue');
+  der(40+5,200+5); { const o=U2.ctx.ops.find(z=>z.k==='Soltar'); clic(o.x+5,o.y+5); } assert(!U2.ctx); assert.equal(tirar(),s0+1,'Soltar crea el objeto en el suelo'); { const s=map.getObjects('ItemRecolectable').slice(-1)[0].getVariables(); assert.equal(s.get('ItemId').getAsString(),'Cinta'); assert.equal(s.get('Cantidad').getAsNumber(),2,'toda la pila'); } assert(!XM.toJSObject().some(e=>e.ItemId==='Cinta')&&XM.toJSObject().some(e=>e.ItemId==='Chatarra'),'sale de la mochila y el resto sigue');
   // doble toque sigue moviendo rapido (no abre el menu a la segunda)
   // mantener pulsado ~0,45 s abre el menu sin arrastrar
-  { const perfOld=globalThis.performance; let T=1000; Object.defineProperty(globalThis,'performance',{value:{now:()=>T},configurable:true,writable:true});
+  { const perfOld=globalThis.performance, TA=G('ConfigGame').getChild('Input').getChild('Tactil'), ta0=TA.getAsNumber(); let T=1000; Object.defineProperty(globalThis,'performance',{value:{now:()=>T},configurable:true,writable:true}); TA.setNumber(1);
     const e=XM.toJSObject().find(z=>z.ItemId==='Chatarra'); mouse(map,40+e.X*C+5,200+e.Y*C+5,true); frame(map,EXP,CONT,UI); assert(U2.drag&&!U2.ctx,'al pulsar empieza el arrastre'); T+=300; frame(map,EXP,CONT,UI); assert(U2.drag&&!U2.ctx,'todavia no'); T+=300; frame(map,EXP,CONT,UI);
-    assert(!U2.drag&&U2.ctx&&U2.ctx.uid===e.uid,'mantener abre el menu'); assert(XM.toJSObject().some(z=>z.uid===e.uid),'el objeto vuelve a su sitio'); mouse(map,40+e.X*C+5,200+e.Y*C+5,false); frame(map,EXP,CONT,UI); assert(U2.ctx&&XM.toJSObject().filter(z=>z.uid===e.uid).length===1,'al soltar el boton no se duplica ni se cierra el menu');
+    assert(!U2.drag&&U2.ctx&&U2.ctx.uid===e.uid,'mantener abre el menu'); assert(XM.toJSObject().some(z=>z.uid===e.uid),'el objeto vuelve a su sitio'); mouse(map,40+e.X*C+5,200+e.Y*C+5,false); frame(map,EXP,CONT,UI); assert(U2.ctx&&XM.toJSObject().filter(z=>z.uid===e.uid).length===1,'al soltar el boton no se duplica ni se cierra el menu'); clic(900,650);
+    TA.setNumber(0); mouse(map,40+e.X*C+5,200+e.Y*C+5,true); frame(map,EXP,CONT,UI); T+=900; frame(map,EXP,CONT,UI); assert(U2.drag&&!U2.ctx,'con raton, mantener no abre nada'); mouse(map,40+e.X*C+5,200+e.Y*C+5,false); frame(map,EXP,CONT,UI); TA.setNumber(ta0);
     Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
   clic(900,650); assert(!U2.ctx,'clic fuera cierra el menu');
   // mantener sin soltar el menu de un arma: Inspeccionar abre el armado; Soltar tira el arma y sus accesorios
   cerrar(); XM.fromJSObject(xm0); Lib.peso=peso0; map.getObjects('ItemRecolectable').slice(s0).forEach(o=>o.setPosition(9999,9999));
-  // Santuario: Soltar avisa y no tira nada
-  { const PM=G('Perfil').getChild('Mochila'), pm0=PM.toJSObject(); PM.fromJSObject([Object.assign(Lib.nueva('Cinta',1),{X:0,Y:0})]); inp('Inventario',1); frame(hub,UI); frame(hub,UI); const UH=hub.lsInvUI; const n0=hub.getObjects('ItemRecolectable').length;
-    const cl=(x,y)=>{ mouse(hub,x,y,true); frame(hub,UI); mouse(hub,x,y,false); frame(hub,UI); }; cl(40+5,200+5); assert(UH.ctx,'menu tambien en el Santuario'); { const o=UH.ctx.ops[1]; cl(o.x+5,o.y+5); }
-    assert.equal(hub.getObjects('ItemRecolectable').length,n0,'no se tira en el Santuario'); assert(PM.toJSObject().some(e=>e.ItemId==='Cinta'),'sigue en la mochila'); assert(hub.lsAviso&&/expedicion/.test(hub.lsAviso.texto),'avisa'); inp('Inventario',1); frame(hub,UI); PM.fromJSObject(pm0); hub.lsAviso=null; }
+  // Santuario: no sale Soltar (el suelo no se guarda)
+  { const PM=G('Perfil').getChild('Mochila'), pm0=PM.toJSObject(); PM.fromJSObject([Object.assign(Lib.nueva('Cinta',1),{X:0,Y:0})]); inp('Inventario',1); frame(hub,UI); frame(hub,UI); const UH=hub.lsInvUI; dcho(hub,40+5,200+5,UI); assert(UH.ctx&&!UH.ctx.ops.some(o=>o.k==='Soltar')); inp('Inventario',1); frame(hub,UI); PM.fromJSObject(pm0); hub.lsAviso=null; }
 }
+// ---------- Fase 169: elegir, encender lo que va con ello, opciones y accesorios en un arma guardada ----------
+{ const XM=G('Expedicion').getChild('Mochila'), EQ=G('Expedicion').getChild('Equipo'), snap=[XM,EQ,G('Perfil').getChild('Rapido')].map(v=>[v,v.toJSObject()]), U=()=>map.lsInvUI, fr=()=>frame(map,EXP,CONT,UI), en=(id,x,y,n)=>Object.assign(Lib.nueva(id,n||1),{X:x,Y:y}), xy=(x,y)=>[40+x*C+5,200+y*C+5];
+  const clic=(x,y)=>{ U().ultToque=null; mouse(map,x,y,true); fr(); mouse(map,x,y,false); fr(); }, der=(x,y)=>dcho(map,x,y,EXP,CONT,UI), op=k=>{ const o=U().ctx.ops.find(z=>z.k===k); assert(o,'opcion '+k+' en '+U().ctx.ops.map(z=>z.k)); clic(o.x+5,o.y+5); };
+  const arrastra=(a,b)=>{ mouse(map,...a,true); fr(); mouse(map,...b,true); fr(); mouse(map,...b,false); fr(); }, m=()=>XM.toJSObject(), arma=()=>m().find(e=>e.ItemId==='Arma_Pistola'), ENC=G('DatosGame').getChild('Config').getChild('UI').getChild('Casilla').getChild('Encaja').getAsString();
+  const verdes=()=>{ const P=Obj.prototype, sc=P.setFillColor, dr=P.drawRectangle, l=[]; let c=''; P.setFillColor=function(x){ c=x; return sc.call(this,x); }; P.drawRectangle=function(a,b,x,y){ if(c===ENC) l.push([Math.floor((a-40)/C),Math.floor((b-200)/C)].join()); return dr.apply(this,arguments); }; try{ fr(); } finally { P.setFillColor=sc; P.drawRectangle=dr; } return l.sort().join(' '); };
+  assert(Lib.vaCon('Arma_Pistola','Municion_9mm')&&Lib.vaCon('Silenciador','Arma_Pistola')&&!Lib.vaCon('Arma_Pistola','Municion_762')&&!Lib.vaCon('Arma_Pistola','CulataTactica')&&!Lib.vaCon('Cinta','Municion_9mm')&&!Lib.vaCon('NoExiste','Cinta'));
+  EQ.getChild('Arma1').fromJSObject(Lib.vacio()); EQ.getChild('Arma2').fromJSObject(Lib.vacio());
+  XM.fromJSObject([en('Arma_Pistola',0,0),en('Municion_9mm',3,0,40),en('Municion_762',4,0,10),en('Silenciador',5,0)]); inp('Inventario',1); fr(); assert(U().abierto);
+  assert.equal(verdes(),''); clic(...xy(0,0)); assert.equal(U().sel.ItemId,'Arma_Pistola'); mouse(map,900,650,false); assert.equal(verdes(),'3,0 5,0','el arma enciende sus balas y su accesorio'); clic(...xy(3,0)); mouse(map,900,650,false); assert.equal(verdes(),'0,0','las balas encienden su arma'); assert(U().armaSel,'las ranuras siguen a la vista');
+  clic(...xy(4,0)); mouse(map,900,650,false); assert.equal(verdes(),''); assert(/Usa: Municion 9mm \(llevas 40\)/.test((mouse(map,...xy(0,0),false),fr(),U().tip.text)),U().tip.text);
+  // accesorio de la mochila a un arma de la mochila: con el armado abierto se perdia (la variable del arma ya era otra)
+  clic(...xy(0,0)); mouse(map,...xy(5,0),false); rapidoCon(map,EXP,CONT,UI); assert.equal(arma().Estado.Piezas.Bocacha.ItemId,'Silenciador','llega al arma'); assert.equal(m().length,3);
+  der(...xy(0,0)); op('QuitarAccesorios'); assert.equal(arma().Estado.Piezas.Bocacha.ItemId,''); assert.equal(m().filter(e=>e.ItemId==='Silenciador').length,1);
+  { const s1=m().find(e=>e.ItemId==='Silenciador'); arrastra(xy(s1.X,s1.Y),xy(0,0)); assert.equal(arma().Estado.Piezas.Bocacha.uid,s1.uid,'arrastrado encima del arma, sin armado'); assert.equal(m().length,3);
+    const s2=en('Silenciador',5,3); XM.fromJSObject(m().concat([s2])); fr(); arrastra(xy(5,3),xy(0,0)); assert.equal(arma().Estado.Piezas.Bocacha.uid,s2.uid,'se cambian'); assert.deepEqual(m().filter(e=>e.ItemId==='Silenciador').map(e=>e.uid),[s1.uid],'el de antes vuelve a la mochila'); }
+  // dividir: la suma no cambia y no se pisan; sin sitio, avisa
+  der(...xy(3,0)); op('Dividir'); { const b=m().filter(e=>e.ItemId==='Municion_9mm'); assert.deepEqual(b.map(e=>e.Cantidad),[20,20]); assert(b[0].uid!==b[1].uid&&(b[0].X!==b[1].X||b[0].Y!==b[1].Y)); }
+  { const m0=m(), g0=Lib.grid('Mochila'), l=[]; for(let y=0;y<g0.h;y++) for(let x=0;x<g0.w;x++) l.push(en('Municion_9mm',x,y,3)); XM.fromJSObject(l); fr(); der(...xy(0,0)); map.lsAviso=null; op('Dividir'); assert(/dividir/.test(map.lsAviso.texto)); assert.equal(m().length,l.length); XM.fromJSObject(m0); fr(); }
+  // equipar: al hueco libre; con los dos ocupados, se cambia por el primero
+  der(...xy(0,0)); op('Equipar'); assert.equal(EQ.toJSObject().Arma1.ItemId,'Arma_Pistola'); assert(!arma()); EQ.getChild('Arma2').fromJSObject(Lib.nueva('Arma_Pistola',1)); XM.fromJSObject([en('Arma_Rifle',0,0)]); fr(); der(...xy(0,0)); op('Equipar'); assert.equal(EQ.toJSObject().Arma1.ItemId,'Arma_Rifle'); assert.equal(m().map(e=>e.ItemId).join(),'Arma_Pistola','el de antes, a la mochila');
+  // uso rapido desde las opciones; al cerrar se olvida la eleccion
+  G('Perfil').getChild('Rapido').fromJSObject(['Cinta','','']); XM.fromJSObject([en('Granada',0,0)]); fr(); der(...xy(0,0)); op('UsoRapido'); assert.deepEqual(Lib.rapidoSlots(),['Cinta','Granada','']); der(...xy(0,0)); assert(!U().ctx.ops.some(o=>o.k==='UsoRapido')); clic(900,650); clic(...xy(0,0)); inp('Inventario',1); fr(); assert(!U().abierto&&!U().sel&&!U().armaSel);
+  snap.forEach(([v,x])=>v.fromJSObject(x)); fr(); fr(); }
 // ---------- Fase 77: objetos del suelo con su sprite ----------
 { const IR=objDefs.ItemRecolectable.animations.map(a=>a.name); assert(IR.includes('Idle')); objDefs.UI_Inv_Icono.animations.filter(a=>!a.name.startsWith('Maquina_')).forEach(a=>assert(IR.includes(a.name),'ItemRecolectable tiene '+a.name));
   const a=Lib.soltar(map,{ItemId:'Arma_Pistola',Cantidad:1,Cargador:7,Durabilidad:-1},100,120), b=Lib.soltar(map,{ItemId:'Cinta',Cantidad:3},50,60);
@@ -2262,7 +2287,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const pl=Object.keys(D.Items).filter(k=>D.Items[k].Tipo==='plano'), f=()=>CO.filasMesa('Taller').find(q=>q.id==='Rec_Silenciador'); assert(pl.length>=8); assert(!f().ok&&/Requiere: Plano de silenciador/.test(f().lineas[0]),f().lineas[0]); assert.equal(CO.fabricar('Rec_Silenciador'),'Bloqueada');
   const U=()=>hub.lsInvUI, C=48; if(U().abierto){ inp('Inventario',1); frame(hub,UI); frame(hub,UI); } hub.lsVendedores=true; hub.getObjects('Vendedor').slice().forEach(o=>o.deleteFromScene()); G('Expedicion').getChild('Estado').setString('');
   const usar=(id)=>{ M.fromJSObject([]); Lib.meter(M,Lib.nueva(id,1),'Mochila'); hub.lsAviso=null; if(!U().abierto){ inp('Inventario',1); frame(hub,UI); frame(hub,UI); } U().sucio=true; frame(hub,UI);
-    mouse(hub,45,205,true); frame(hub,UI); mouse(hub,45,205,false); frame(hub,UI); const o=U().ctx&&U().ctx.ops.find(q=>q.k==='Inspeccionar'); assert(o,'menu del objeto'); mouse(hub,o.x+3,o.y+3,true); frame(hub,UI); mouse(hub,o.x+3,o.y+3,false); frame(hub,UI); return (hub.lsAviso||{}).texto; };
+    dcho(hub,45,205,UI); const o=U().ctx&&U().ctx.ops.find(q=>q.k==='Aprender'); assert(o,'menu del objeto'); mouse(hub,o.x+3,o.y+3,true); frame(hub,UI); mouse(hub,o.x+3,o.y+3,false); frame(hub,UI); return (hub.lsAviso||{}).texto; };
   assert(/aprendido.*Silenciador/.test(usar('Plano_Silenciador'))); assert.equal(M.toJSObject().length,0,'se gasta'); assert.deepEqual(PF.getChild('Planos').toJSObject(),{Plano_Silenciador:1}); assert(!/Requiere/.test(f().lineas[0])); assert.notEqual(CO.fabricar('Rec_Silenciador'),'Bloqueada');
   assert(/Ya conoces/.test(usar('Plano_Silenciador'))); assert.equal(M.toJSObject().length,1,'repetido: no se gasta'); assert(CO.precioVenta('Chatarrero',M.toJSObject()[0])>0); assert.equal(PG.aprender('Chatarra'),''); inp('Inventario',1); frame(hub,UI);
   { const d=PF.toJSObject(), e=Lib.nueva('Chatarra',1); e.Estado.Comprado=1; d.Planos={Plano_Silenciador:1,NoExiste:1,Chatarra:1}; d.Mochila=[e]; const S=G('Partida').getChild('Sistema'); G('Partida').getChild('Carga').fromJSObject(d); S.getChild('Aplicable').setNumber(1); S.getChild('VersionLeida').setNumber(3); run(codeMarked('// Aplica Partida.Carga'),hub); assert.deepEqual(PF.getChild('Planos').toJSObject(),{Plano_Silenciador:1}); assert(Lib.comprado(M.toJSObject()[0]),'la marca de comprado se guarda'); }
