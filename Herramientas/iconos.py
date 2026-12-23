@@ -5,7 +5,7 @@ Uso:  python3 Herramientas/iconos.py proyecto.json [--rehacer]      (necesita Pi
 - Crea assets/iconos/<Id>.png, su recurso, su animacion en UI_Inv_Icono (inventario) e ItemRecolectable (suelo) y escribe Items.<Id>.Icono.
 - Dibujo definitivo: pinta encima del PNG con el mismo nombre (32 px por casilla) y no hace falta nada mas. No uses --rehacer despues: vuelve a pintar los de la lista.
 Una figura es una lista de trazos en una cuadricula de 16x16: (forma, coordenadas, tono). Formas: r rectangulo, e elipse, p poligono, l linea. Tonos: a color, b oscuro, c claro, w blanco, k negro."""
-import sys, os
+import sys, os, copy
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gd import *
 from PIL import Image, ImageDraw, ImageFilter
@@ -60,6 +60,8 @@ F = {
  "suela": [("p", (3, 3, 6, 1, 9, 3, 9, 7, 8, 10, 8, 14, 4, 14, 4, 9), "a"), ("l", (4, 5, 8, 5), "b"), ("l", (5, 12, 8, 12), "b"), ("p", (11, 4, 14, 3, 14, 13, 11, 13), "c")],
  "guante": [("r", (4, 7, 12, 14), "a"), ("r", (4, 2, 5, 8), "a"), ("r", (7, 1, 8, 8), "a"), ("r", (10, 2, 11, 8), "a"), ("l", (13, 7, 12, 10), "a", 2), ("r", (4, 13, 12, 15), "b")],
  "casco": [("e", (2, 2, 14, 14), "a"), ("r", (2, 9, 14, 14), "a"), ("r", (4, 6, 12, 10), "k"), ("r", (5, 7, 8, 8), "c")],
+ "piernas": [("r", (4, 1, 7, 8), "a"), ("r", (4, 9, 7, 12), "a"), ("r", (2, 12, 7, 15), "a"), ("r", (9, 1, 12, 8), "a"), ("r", (9, 9, 12, 12), "a"), ("r", (9, 12, 14, 15), "a")],
+ "fusil": [("r", (1, 6, 11, 9), "a"), ("r", (11, 6, 15, 7), "a"), ("p", (0, 6, 3, 6, 3, 10, 0, 12), "a"), ("p", (4, 9, 6, 9, 5, 13, 3, 13), "a"), ("p", (8, 9, 10, 9, 11, 13, 9, 13), "a"), ("r", (5, 4, 9, 6), "a")],
  "estrella": [("p", (8, 1, 10, 6, 15, 6, 11, 9, 13, 14, 8, 11, 3, 14, 5, 9, 1, 6, 6, 6), "a")],
 }
 TIPO = {"arma": ("tubo", "#8a9a80"), "municion": ("balas", "#d8b060"), "reparacion": ("cruz", "#4f9e62"), "arrojadizo": ("granada", "#8a7040"), "pieza": ("chapa", "#5f86ad"), "complemento": ("engranaje", "#b08a58"),
@@ -81,6 +83,8 @@ DIBUJO = {
  "GuanteSaqueo": ("guante", "#b08a50"), "Decodificador": ("radio", "#6070c8"), "VisorTactico": ("mira", "#4aa0b0"), "CascoSellado": ("casco", "#5f86ad"), "BrazosAsalto": ("brazo", "#c86a48"), "PiernasCarrera": ("pierna", "#50b0d8"), "PiernasBlindadas": ("pierna", "#7a8a9c"), "ChalecoCarga": ("chaleco", "#9a8050"),
  "Granada": ("granada", "#6f7f4a"), "GranadaPulso": ("granada", "#4a7fc8"), "MochilaPequena": ("mochila", "#9a8058"), "MochilaMediana": ("mochila", "#6f7f4a"), "MochilaGrande": ("mochila", "#54606c"),
 }
+# Silueta de cada hueco vacio del inventario (fase 203): Jugador.Equipo.<Hueco>.Icono = "Hueco_<figura>"; figura = (dibujo, ancho y alto en casillas)
+HUECOS = {"Fusil": ("fusil", 4, 2), "Cabeza": ("tele", 2, 2), "Torso": ("chaleco", 2, 2), "Brazos": ("guante", 2, 2), "Piernas": ("piernas", 2, 2), "Mochila": ("mochila", 2, 2), "Complemento": ("engranaje", 2, 2)}
 def rgb(h, k=1.0): return tuple(max(0, min(255, int(int(h[i:i + 2], 16) * k))) for i in (1, 3, 5)) + (255,)
 def pinta(fig, color, w, h):
     im = Image.new("RGBA", (32 * w, 32 * h)); d = ImageDraw.Draw(im); lado = 30 * min(w, h); k = lado / 16; ox, oy = (32 * w - lado) / 2, (32 * h - lado) / 2
@@ -94,6 +98,15 @@ def pinta(fig, color, w, h):
         else: d.ellipse(q, fill=c)
     borde = Image.new("RGBA", im.size, (12, 12, 16, 255)); borde.putalpha(im.getchannel("A").filter(ImageFilter.MaxFilter(3)))
     borde.alpha_composite(im); return borde
+def silueta(fig, w, h):
+    im = pinta(fig, "#8c92a2", w, h); im.putalpha(im.getchannel("A").point(lambda v: v // 2)); return im
+def alta(p, f, n, objetos):
+    """Recurso y animacion n con la imagen f en cada objeto."""
+    rec = p["resources"]["resources"]
+    if not any(r["name"] == f for r in rec): rec.append({"file": f, "kind": "image", "metadata": "", "name": f, "smoothed": False, "userAdded": False})
+    for o in objetos:
+        an = next(x for x in p["objects"] if x["name"] == o)["animations"]
+        if not any(a["name"] == n for a in an): a = copy.deepcopy(an[0]); a["name"] = n; a["directions"][0]["sprites"][0]["image"] = f; an.append(a)
 def plano(foto):
     """Hoja azul con cuadricula y la silueta en blanco de lo que se fabrica."""
     im = Image.new("RGBA", (32, 32)); d = ImageDraw.Draw(im); d.rectangle([2, 3, 29, 28], fill=(38, 78, 148, 255), outline=(150, 190, 240, 255)); [d.line([v, 4, v, 27], fill=(62, 104, 176, 255)) for v in range(7, 29, 5)]; [d.line([3, v, 28, v], fill=(62, 104, 176, 255)) for v in range(8, 28, 5)]
@@ -110,11 +123,11 @@ def main():
             im = plano(Image.open(os.path.join(raiz, next(r["file"] for r in rec if r["name"] == an["directions"][0]["sprites"][0]["image"]))).convert("RGBA"))
         else: im = pinta(*(DIBUJO.get(k) or TIPO[d["Tipo"]]), d["Ancho"], d["Alto"])
         im.save(os.path.join(raiz, f)); n += 1
-        if not any(r["name"] == f for r in rec): rec.append({"file": f, "kind": "image", "metadata": "", "name": f, "smoothed": False, "userAdded": False})
-        for o in ("UI_Inv_Icono", "ItemRecolectable"):
-            an = next(x for x in p["objects"] if x["name"] == o)["animations"]
-            if any(a["name"] == k for a in an): continue
-            an.append({"name": k, "useMultipleDirections": False, "directions": [{"looping": False, "timeBetweenFrames": 0.08, "sprites": [{"hasCustomCollisionMask": False, "image": f, "points": [], "originPoint": {"name": "origine", "x": 0, "y": 0}, "centerPoint": {"automatic": True, "name": "centre", "x": 0, "y": 0}, "customCollisionMask": []}]}]})
+        alta(p, f, k, ("UI_Inv_Icono", "ItemRecolectable"))
         setchild(it, "Icono", k)
+    for k, q in HUECOS.items():
+        f = "assets/iconos/Hueco_%s.png" % k
+        if not os.path.exists(os.path.join(raiz, f)): silueta(*q).save(os.path.join(raiz, f)); n += 1
+        alta(p, f, "Hueco_" + k, ("UI_Inv_Icono",))
     guardar(p, ruta); print("%d dibujos puestos" % n)
 if __name__ == "__main__": main()

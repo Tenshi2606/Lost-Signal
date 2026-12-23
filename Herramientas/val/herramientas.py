@@ -13,6 +13,7 @@ ORDENES = [
     ("nueva_puerta.py", "PruebaPuerta", '{"Nombre": "Puerta de prueba", "Vida": 20}', "[120,190,200]"),
     ("nuevo_tema.py", "PruebaTema", '{"Suelo":[120,60,50],"Muro":[160,80,70],"Zona1":[60,60,90],"Zona2":[90,90,60]}'),
     ("nuevo_mapa.py", "mapa_nuevo.py"),
+    ("nuevo_mapa.py", "mapa_campo.py"),  # con PALETA (tema nuevo), CASAS y pestaña nueva
     ("nuevo_mapa.py", "mapa_pisa.py"),  # escena nueva con el ID de otro mapa: siempre se niega (EST-03)
 ]
 def corre(guion, *args):
@@ -29,6 +30,9 @@ with tempfile.TemporaryDirectory() as tmp:
     for n, cambio in (("mapa_nuevo.py", 'ID="PruebaMapa", ESCENA="Mapa_Prueba"'), ("mapa_pisa.py", 'ID="Nivel0", ESCENA="Mapa_Pisa"')):
         nuevo = gen.replace('ID="Nivel0", ESCENA="Mapa_Nivel0"', cambio); assert nuevo != gen, "nivel0.py ha cambiado: no se encuentra su ID"
         with open(en(n), "w", encoding="utf-8") as f: f.write(nuevo)
+    with open(os.path.join(HER, "niveles", "campo.py"), encoding="utf-8") as f: gen = f.read()
+    nuevo = gen.replace('ID="Campo", ESCENA="Mapa_Campo"', 'ID="PruebaCampo", ESCENA="Mapa_PruebaCampo"').replace('TEMA="Campo"', 'TEMA="PruebaCampo"').replace('CATEGORIA="Pruebas"', 'CATEGORIA="PruebaPestana"'); assert nuevo.count("Prueba") >= 4, "campo.py ha cambiado"
+    with open(en("mapa_campo.py"), "w", encoding="utf-8") as f: f.write(nuevo)
     def lanza(o, dst): return corre(os.path.join(HER, o[0]), en("p.json"), en(dst), *(en(a) if a.startswith("mapa_") else a for a in o[1:]))
     for o in ORDENES[:-1]:
         rc, sale = lanza(o, "sale.json"); bien = rc == 0 and os.path.exists(en("sale.json"))

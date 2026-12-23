@@ -87,13 +87,19 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - **Solución:** solo lo que el usuario vea o sienta mal; cada cosa, su tarea. **Dep:** EST-04. **Pruebas:** M.
 
 ### ◐ EST-24 Cargar un arma arrastrando munición · mejora (fase 199)
-- **Solución:** soltar balas sobre un arma (en las manos, mochila, almacén o caja) la carga hasta llenarla y lo que sobra vuelve. **Límite:** entra al momento; abriendo una caja en la expedición el juego no se para, así que ahí es más rápido que recargar con R. Si se nota como ventaja, que tarde lo mismo. **Pruebas:** S · M.
+- **Solución:** soltar balas sobre un arma (en las manos, mochila, almacén o caja) la carga hasta llenarla y lo que sobra vuelve. Desde la fase 202 tarda lo que la recarga de esa arma, con barra y sonido; las balas no se gastan hasta el final y cerrar o coger el arma o las balas lo corta. **Pruebas:** S · M.
 
 ### ◐ EST-25 Aspecto común del inventario · mejora (fase 200)
 - **Solución:** cabeceras, paneles, botones y casillas salen de `Config.UI.Marco`, `Boton` y `Casilla`. Mismos sitios y mismas funciones. **Pruebas:** S (solapes, es/en) · M (verlo con el filtro de tele).
 
-### ☐ EST-26 El resto de pantallas con el mismo aspecto · mejora
-- **Evidencia:** HUD, menús, resultados, mapa y editor táctil llevan sus colores aparte. **Solución:** que lean `Config.UI.Marco` y `Boton`. **Dep:** que el usuario dé por bueno EST-25 en el motor.
+### ◐ EST-26 El resto de pantallas con el mismo aspecto · mejora pedida (fases 203 y 204)
+- **Solución:** los colores de HUD, menús, mapa, uso rápido y resultados pasan a la paleta de `Config.UI`; solo datos, salvo tres colores que estaban escritos en el código. El uso rápido enseña el dibujo del objeto y los huecos vacíos del robot, una silueta. **Pruebas:** S · M (verlo con el filtro de tele).
+
+### ◐ EST-29 Puntos de interés siempre iguales y descentrados · bug confirmado y mejora (fase 205)
+- **Causa:** `lsReparto` pintaba el `Plano` desde una esquina de su hueco, pegado a la pared por dos lados. **Solución:** centrado, y sale girado o en espejo (8 formas) con la semilla. **Acepta:** siempre queda paso alrededor (`val/reparto.js`). **Pruebas:** S · M.
+
+### ◐ EST-30 Bosques, campos y alcantarillas · mejora pedida (fase 206)
+- **Solución:** opciones nuevas de `backrooms.py` y `nuevo_tema.py`; tres niveles de prueba en la pestaña Pruebas (`Mapa_Bosque`, `Mapa_Campo`, `Mapa_Alcantarillas`). Los mapas de antes salen idénticos. **Límites:** `Docs/37` §7. **Dep:** antes de publicar, decidir si se quedan. **Pruebas:** V · S · M (sobre todo FPS del bosque: unos 1700 árboles en el plano, dibujados solo cerca).
 
 ## P3 — Rendimiento
 

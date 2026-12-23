@@ -981,7 +981,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   G('Perfil').getChild('Rapido').fromJSObject(['Cinta','','']); XM.fromJSObject([en('Granada',0,0)]); fr(); der(...xy(0,0)); op('UsoRapido'); assert.deepEqual(Lib.rapidoSlots(),['Cinta','Granada','']); der(...xy(0,0)); assert(!U().ctx.ops.some(o=>o.k==='UsoRapido')); clic(900,650); clic(...xy(0,0)); inp('Inventario',1); fr(); assert(!U().abierto&&!U().sel&&!U().armaSel);
   snap.forEach(([v,x])=>v.fromJSObject(x)); fr(); fr(); }
 // ---------- Fase 77: objetos del suelo con su sprite ----------
-{ const IR=objDefs.ItemRecolectable.animations.map(a=>a.name); assert(IR.includes('Idle')); objDefs.UI_Inv_Icono.animations.filter(a=>!a.name.startsWith('Maquina_')).forEach(a=>assert(IR.includes(a.name),'ItemRecolectable tiene '+a.name));
+{ const IR=objDefs.ItemRecolectable.animations.map(a=>a.name); assert(IR.includes('Idle')); objDefs.UI_Inv_Icono.animations.filter(a=>!/^(Maquina|Hueco)_/.test(a.name)).forEach(a=>assert(IR.includes(a.name),'ItemRecolectable tiene '+a.name));
   const a=Lib.soltar(map,{ItemId:'Arma_Pistola',Cantidad:1,Cargador:7,Durabilidad:-1},100,120), b=Lib.soltar(map,{ItemId:'Cinta',Cantidad:3},50,60);
   assert.equal(a.anim,'Pistola','arma: su icono'); assert.equal(b.anim,'Cinta','su propio icono'); assert.equal(a.getVariables().get('Cargador').getAsNumber(),7); assert.equal(b.getVariables().get('Cargador').getAsNumber(),-1); assert.equal(b.getVariables().get('Cantidad').getAsNumber(),3);
   assert(a.s<=28/64+1e-9,'icono grande se reduce a Config.Suelo.Tam'); assert.equal(a.x,100); a.deleteFromScene(); b.deleteFromScene(); }
@@ -1396,7 +1396,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   arrastra(pm('ChasisReforzado'),sl('Acc2')); assert.equal(P2().Equipo.Acc2.ItemId,''); arrastra(pm('ChasisReforzado'),sl('Torso')); assert.equal(P2().Equipo.Torso.ItemId,'ChasisReforzado');
   // la mochila queda junto al torso (columna siguiente, misma fila) y la barra del robot no se solapa con los huecos
   assert.equal(H.Mochila.Pos.Fila,H.Torso.Pos.Fila,'mochila junto al torso'); assert.equal(H.Mochila.Pos.Col,H.Torso.Pos.Col+1);
-  hub.lsInvUI.sucio=true; frame(hub,UI); const mal=hub.getObjects('UI_Inv_Texto').filter(t=>t.text==='Mochila'); assert(mal.length>=1,'etiqueta de mochila');
+  hub.lsInvUI.sucio=true; frame(hub,UI); assert(hub.getObjects('UI_Inv_Icono').some(o=>!o.dead&&o.anim==='Hueco_Mochila'),'silueta en el hueco vacio de la mochila');
   // cerrar, guardar y cargar: el equipo nuevo sobrevive; Partida.Carga con una mochila mas pequena no pierde nada
   inp('Atras',1); frame(hub,UI); inp('Atras',0); frame(hub,UI);
   const ant=G('Perfil').toJSObject(), S=G('Partida').getChild('Sistema'), cfgA=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Alijo');
@@ -1446,7 +1446,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const Ex=G('Expedicion'), snapE=Ex.toJSObject(); G('Perfil').getChild('Rapido').fromJSObject(['Cinta','KitReparacion','']); Ex.getChild('Rapido').fromJSObject({Sel:1}); Ex.getChild('Estado').setString('EnCurso'); const mo=Ex.getChild('Mochila'); mo.fromJSObject([]); Lib.meter(mo,Lib.nueva('Cinta',3),'Mochila');
   hub.hasLayer=map.hasLayer=()=>true; run(HUDR,hub); assert(!hub.lsHudRapido.dib,'fuera de una expedicion no se dibuja'); map.lsHudRapido=null; map.lsExpedicion=true; run(HUDR,map);
   const HT=map.lsHudRapido.t.map(o=>o.text), HV=map.lsHudRapido.t.filter(o=>!o.hidden);
-  assert(HT.includes('x3')&&HT.includes('x0')&&HT.some(t=>/Cinta|Sellador/.test(t)),'cantidades reales (3 cintas, 0 kits)'); assert(HT.some(t=>/\[Q\].*\[E\]/.test(t)),'teclas marcadas'); assert(map.lsHudRapido.dib.rects>=3,'casillas');
+  assert(HT.includes('x3')&&HT.includes('x0')&&map.lsHudRapido.i.filter(o=>!o.hidden).map(o=>o.anim).join()==='Cinta,KitReparacion','cantidades reales (3 cintas, 0 kits) y su icono'); assert(HT.some(t=>/\[Q\].*\[E\]/.test(t)),'teclas marcadas'); assert(map.lsHudRapido.dib.rects>=3,'casillas');
   Ex.fromJSObject(snapE); G('Perfil').fromJSObject(snapP); G('Partida').getChild('Carga').fromJSObject({}); S.getChild('Aplicable').setNumber(0); hub.lsInvUI.sucio=true; }
 // fase 29: migracion del hueco Armadura (partidas viejas): el chaleco pasa al Torso o, si esta ocupado, al alijo
 { const CAR=codeMarked('// Aplica Partida.Carga'), S=G('Partida').getChild('Sistema'), snap=G('Perfil').toJSObject(), P2=()=>G('Perfil').toJSObject();
@@ -1973,12 +1973,12 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   assert(n(PM.toJSObject(),'Cinta').length && n(PM.toJSObject(),'Chatarra')[0].Cantidad===3,'tomado'); assert.deepEqual(caja.map(e=>e.ItemId),['Componentes'],'lo oculto se queda');
   inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); frame(hub,COM,UI); G('Perfil').fromJSObject(snapP); hub.lsAviso=null; }
 // fase 199: arrastrar balas a un arma la carga (en las manos o guardada); lo que sobra, no va o no cabe vuelve a su sitio
-{ const COM=HUB(), PF=G('Perfil'), PM=PF.getChild('Mochila'), PE=PF.getChild('Equipo'), snapP=PF.toJSObject(), tx=G('DatosGame').getChild('Textos').getChild('Inventario'), gr=Lib.grid('Mochila');
+{ const ahora0=performance.now.bind(performance), U199=()=>hub.lsInvUI; let reloj=ahora0(); performance.now=()=>reloj; const COM=HUB(), PF=G('Perfil'), PM=PF.getChild('Mochila'), PE=PF.getChild('Equipo'), snapP=PF.toJSObject(), tx=G('DatosGame').getChild('Textos').getChild('Inventario'), gr=Lib.grid('Mochila');
   const it=(id,c,x,y,est)=>{ const e=Object.assign(Lib.nueva(id,c),{X:x,Y:y}); Object.assign(e.Estado,est); return e; }, bala=(Lib.def('Arma_Rifle'),G('DatosGame').getChild('Armas').getChild('Rifle').getChild('Calibre').getAsString());
   const cap=Lib.statsArma(it('Arma_Rifle',1,0,0),null).CapacidadCargador, otra=Object.keys(G('DatosGame').getChild('Items').toJSObject()).find(k=>k.startsWith('Municion_')&&Lib.cabenBalas(it('Arma_Rifle',1,0,0,{Cargador:0}),it(k,1,0,0),null)<0);
   const buena=Object.keys(G('DatosGame').getChild('Items').toJSObject()).find(k=>Lib.cabenBalas(it('Arma_Rifle',1,0,0,{Cargador:0}),it(k,1,0,0),null)===1); assert(bala&&buena&&otra,'calibres del ejemplo');
   const raton=(x,y,d)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.down=d; frame(hub,COM,UI); }, tab=()=>{ inp('Inventario',1); frame(hub,COM,UI); inp('Inventario',0); frame(hub,COM,UI); };
-  const px=40, py=120+2*C, suelta=(x,y,a,b)=>{ hub.lsAviso=null; raton(x,y,false); raton(x,y,true); raton(a,b,true); raton(a,b,false); };
+  const px=40, py=120+2*C, suelta=(x,y,a,b)=>{ hub.lsAviso=null; raton(x,y,false); raton(x,y,true); raton(a,b,true); raton(a,b,false); if(U199().carga){ const n0=JSON.stringify(PM.toJSObject()); reloj+=60; raton(a,b,false); assert(U199().carga&&JSON.stringify(PM.toJSObject())===n0,'cargar un arma tarda'); for(let i=0;i<80&&U199().carga;i++){ reloj+=100; frame(hub,COM,UI); } assert(!U199().carga,'termina'); } };
   const mun=k=>PM.toJSObject().filter(e=>e.ItemId===k).reduce((n,e)=>n+e.Cantidad,0), carga=()=>PE.getChild('Arma1').toJSObject().Estado.Cargador;
   const monta=(c1,c2)=>{ PE.fromJSObject(Lib.equipoDe({})); PE.getChild('Arma1').fromJSObject(it('Arma_Rifle',1,0,0,{Cargador:c1})); PM.fromJSObject([it(buena,10,0,0),it(otra,5,1,0),it('Arma_Rifle',1,0,1,{Cargador:c2})]); tab(); assert(hub.lsInvUI.abierto,'inventario'); };
   monta(cap-4,0); assert(gr.h>=3);
@@ -1987,7 +1987,9 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   suelta(px+C+5,py+5,px+5,py+C+5); const enM=()=>PM.toJSObject().find(e=>e.ItemId==='Arma_Rifle').Estado; assert.deepEqual([enM().Cargador,mun(otra)],[0,5],'otro calibre: no entra ni se pierde');
   suelta(px+5,py+5,px+5,py+C+5); assert.deepEqual([enM().Cargador,mun(buena)],[Math.min(6,cap),Math.max(0,6-cap)],'arma guardada en la misma mochila'); tab();
   monta(0,0); PM.getChild(0).getChild('Estado').getChild('Kit').setNumber(1); hub.lsInvUI.sucio=true; suelta(px+5,py+5,60,90); assert.equal(PE.getChild('Arma1').toJSObject().Estado.BalasKit,Math.min(10,cap),'las balas del kit siguen marcadas'); tab();
-  PF.fromJSObject(snapP); hub.lsAviso=null; }
+  monta(0,0); raton(px+5,py+5,false); raton(px+5,py+5,true); raton(60,90,true); raton(60,90,false); assert(U199().carga); reloj+=500; raton(px+5,py+5,true); raton(px+5,py+5,true); assert(!U199().carga,'coger las balas corta la carga'); raton(px+5,py+5,false); reloj+=1e4; frame(hub,COM,UI); assert.deepEqual([carga(),mun(buena)],[0,10],'y no se pierde nada'); tab();
+  monta(0,0); raton(px+5,py+5,false); raton(px+5,py+5,true); raton(60,90,true); raton(60,90,false); assert(U199().carga); tab(); assert(!U199().carga,'cerrar la corta'); assert.deepEqual([carga(),mun(buena)],[0,10]);
+  performance.now=ahora0; PF.fromJSObject(snapP); hub.lsAviso=null; }
 // fase 92 (J1): reglas de accion (Config.Jugador.Acciones, lsMovimiento v4)
 { const MOV=codeMarked('// Movimiento (Sis_Jugador_Control'); run(MOV,map); const LM=map.getGame().lsMovimiento; assert.equal(typeof LM.version,'number');
   assert(codeMarked('// Reglas de accion y rodar'),'entrada() al final de Sis_Input');
