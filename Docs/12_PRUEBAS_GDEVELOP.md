@@ -38,6 +38,21 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 178 a 180: sonido
+
+Con auriculares o altavoces normales. Los sonidos son provisionales: importa si se reconocen y si molestan, no si son bonitos.
+
+| # | Qué hacer | Qué debes oír |
+|---|---|---|
+| 1 | Vaciar un cargador de rifle y otro de subfusil contra un muro. | Los tiros y los impactos no suenan calcados, y siguen pareciendo la misma arma. |
+| 2 | Andar, correr y sigilo. | Los pasos van al ritmo: más juntos y fuertes al correr, casi nada en sigilo. |
+| 3 | Pararte detrás de una puerta con un Skorn, un robot y una Unidad pesada andando cerca. | Se distinguen antes de verlos: blando, metálico y golpe grave. |
+| 4 | Dejar que te vean. | Cada uno avisa una vez con su voz, y no lo repite en 5 segundos. |
+| 5 | Dejar que un Skorn prepare el golpe; matar a uno de cada. | Gruñido antes del golpe; al morir, cada uno lo suyo. |
+| 6 | Pasar del Nivel 0 al Nivel 1. | El ambiente cambia: el Nivel 1 es más hondo, con goteo. |
+| 7 | Empezar una pelea, acabarla y luego extraer. | Entra un latido grave, se apaga a los pocos segundos; al sostener el enlace hay otro más tenso. ¿Tapa los pasos? Si molesta, `Sonidos.TensionCombate.Volumen`. |
+| 8 | Pelea con muchos enemigos. | Los avisos se oyen por encima de los pasos. Sin cortes ni chasquidos. |
+
 ## Fases 175 a 177: el mapa
 
 | # | Qué hacer | Qué debes ver |

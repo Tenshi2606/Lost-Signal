@@ -2,12 +2,15 @@
 Uso:  python3 Herramientas/sonidos.py proyecto.json [--rehacer [Nombre...]]      (necesita numpy; cierra GDevelop antes)
 - Crea assets/sonidos/<nombre>.wav, su recurso y DatosGame.Sonidos.<Nombre>. Solo lo que falta; con --rehacer, tambien los que nombres (o todos).
 - Sonido definitivo: pon tu archivo con el mismo nombre encima, o cambia DatosGame.Sonidos.<Nombre>.Recurso, y no uses --rehacer despues.
+- Versiones de un sonido (fase 178):  python3 Herramientas/sonidos.py proyecto.json --variantes 2 Nombre...   Hace <archivo>_v2.wav, _v3.wav... a partir de su Recurso, sea cual sea
+  (otro color, tono y caida, misma fuerza), y las pone en DatosGame.Sonidos.<Nombre>.Variantes. Repitelo si cambias el sonido por el definitivo, o pon ahi tus archivos.
+- BUCLES: ambientes y tension; se repiten sin corte. dur entera y cada tono, latido o golpe cabe un numero entero de veces.
 Capas (tiempos en s, frecuencias en Hz):
   R(t, dur, vol, lp, lp2, hp)     ruido con filtro que va de lp a lp2: golpes, disparos, aire
   T(t, dur, vol, f, f2, onda)     tono que baja o sube de f a f2: "seno", "cuadrada", "sierra"
   M(t, dur, vol, f...)            metal: varios tonos secos a la vez
-receta = {"capas": [...], "eco": (dur, vol, lp), "fuerza": saturacion, "vol": Volumen, "tono": (min, max), "grupo": "Juego"}"""
-import sys, os, re, wave
+receta = {"capas": [...], "eco": (dur, vol, lp), "fuerza": saturacion, "vol": Volumen, "tono": (min, max), "grupo": "Juego", "mas": {otros campos de DatosGame.Sonidos}}"""
+import sys, os, re, wave, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gd import *
 import numpy as np
@@ -83,11 +86,51 @@ RECETAS = {
  "EnlaceCorte": {"capas": [R(0, .16, .7, 6500, 600), T(0, .22, .6, 420, 90, "sierra")], "eco": (.25, .2, 2000), "fuerza": 1.6, "vol": .55},
  "Refuerzo": {"capas": [T(0, .5, .7, 95, 60, "sierra"), R(.02, .45, .5, 900, 260), M(.12, .2, .4, 310, 470), T(.5, .45, .5, 70, 48, "sierra")], "eco": (.9, .45, 1300), "fuerza": 1.8, "vol": 1},
  "Extraido": {"capas": [R(0, .5, .4, 800, 5500), T(.0, .16, .4, 392), T(.12, .16, .4, 523), T(.24, .16, .4, 659), T(.36, .7, .5, 784), T(.36, .7, .3, 1046), T(.36, .5, .5, 98, 98)], "eco": (.8, .35, 4500), "vol": .75},
+ # ---------- Voces de los enemigos (Config.Voces.<Voz>): pasos, te ha notado, prepara el golpe, muere ----------
+ "Skorn_Paso": {"capas": [R(0, .05, 1, 900, 250), R(.02, .05, .4, 2600, 900, 500), T(0, .05, .35, 150, 70)], "fuerza": 1.4, "vol": .25, "tono": (.92, 1.08), "mas": {"Alcance": 520, "Prioridad": 0}},
+ "Skorn_Alerta": {"capas": [T(0, .4, .7, 170, 430, "sierra"), T(.01, .39, .6, 181, 458, "sierra"), R(0, .4, .5, 1500, 4200, 700), T(.3, .22, .5, 430, 210, "sierra")], "eco": (.3, .25, 2200), "fuerza": 2, "vol": .6, "tono": (.94, 1.06), "mas": {"Prioridad": 2}},
+ "Skorn_Prepara": {"capas": [T(0, .3, .8, 85, 165, "sierra"), T(0, .3, .5, 91, 172, "sierra"), R(0, .3, .5, 800, 2600, 400)], "fuerza": 1.8, "vol": .55, "tono": (.95, 1.05), "mas": {"Prioridad": 2}},
+ "Skorn_Muerte": {"capas": [T(0, .5, .8, 390, 70, "sierra"), T(0, .5, .5, 402, 64, "sierra"), R(.02, .45, .6, 3200, 350, 200), R(.42, .12, .6, 700, 200)], "eco": (.3, .25, 1800), "fuerza": 1.8, "vol": .6, "tono": (.94, 1.05)},
+ "Robot_Paso": {"capas": [M(0, .06, .6, 610, 970, 1540), T(0, .05, .7, 170, 80), R(0, .02, .5, 5000, 1200), T(.05, .06, .12, 900, 1250, "cuadrada")], "eco": (.1, .1, 2800), "fuerza": 1.3, "vol": .25, "tono": (.95, 1.05), "mas": {"Alcance": 520, "Prioridad": 0}},
+ "Robot_Alerta": {"capas": [T(0, .07, .5, 740, onda="cuadrada"), T(.09, .07, .5, 740, onda="cuadrada"), T(.18, .2, .6, 1110, 1130, "cuadrada"), R(0, .02, .3, 8000)], "eco": (.25, .2, 3500), "vol": .45, "tono": (.98, 1.02), "mas": {"Prioridad": 2}},
+ "Robot_Muerte": {"capas": [T(0, .7, .6, 760, 48, "cuadrada"), T(.1, .6, .4, 380, 40, "sierra"), R(.05, .05, .7, 11000, hp=2500), R(.22, .04, .6, 11000, hp=2500), M(.4, .25, .5, 330, 520, 840)], "eco": (.3, .25, 2500), "fuerza": 1.5, "vol": .5, "tono": (.95, 1.05)},
+ "Pesada_Paso": {"capas": [T(0, .22, 1.2, 74, 36), M(.01, .16, .5, 210, 335, 520), R(0, .07, .7, 1800, 300), T(.16, .14, .12, 320, 210, "sierra")], "eco": (.3, .3, 1200), "fuerza": 2, "vol": .5, "tono": (.96, 1.03), "mas": {"Alcance": 750, "Prioridad": 0}},
+ "Pesada_Alerta": {"capas": [T(0, .32, .8, 98, onda="sierra"), T(0, .32, .5, 147, onda="sierra"), T(.4, .5, .9, 98, 92, "sierra"), T(.4, .5, .5, 147, 138, "sierra"), M(0, .1, .3, 420, 650)], "eco": (.7, .4, 1500), "fuerza": 2, "vol": .75, "tono": (.98, 1.02), "mas": {"Prioridad": 2}},
+ "Pesada_Muerte": {"capas": [T(0, 1.1, .9, 210, 30, "sierra"), R(.05, .8, .5, 4000, 250), M(.5, .4, .7, 180, 290, 455), T(.75, .3, 1.1, 80, 30)], "eco": (.8, .4, 1400), "fuerza": 2, "vol": .8, "tono": (.97, 1.03)},
  # ---------- Final de partida ----------
  "CuentaPaso": {"capas": [T(0, .03, .6, 1200), R(0, .01, .4, 9000)], "vol": .25, "grupo": "Interfaz", "tono": (.95, 1.1)},
  "CuentaFin": {"capas": [T(0, .1, .4, 784), T(.07, .3, .45, 1175), M(.07, .3, .2, 2350, 3520)], "eco": (.35, .25, 5000), "vol": .5, "grupo": "Interfaz"},
  "Perdida": {"capas": [T(0, .5, .6, 180, 60, "sierra"), R(0, .4, .4, 2600, 300), T(.05, .7, .5, 92, 55)], "eco": (.7, .35, 1200), "fuerza": 1.4, "vol": .6},
 }
+# Bucles: (dur, capas, volumen, tono del ruido...). ("n", desde Hz, hasta Hz, vol, vaivenes por vuelta, profundidad) ruido; ("t", Hz, vol, vaivenes, profundidad, onda) tono; ("g", [tiempos], receta de capas, vol) golpes con su eco dando la vuelta
+def cada(paso, dur, salta=()): return [i * paso for i in range(int(round(dur / paso))) if i not in salta]
+BUCLES = {
+ "AmbienteHormigon": {"dur": 9, "vol": .32, "capas": [("n", 30, 110, .3, 1, .4), ("n", 160, 420, .28, 2, .6), ("n", 900, 2600, .07, 3, .7), ("t", 50, .06, 0, 0, "seno"), ("t", 150, .03, 1, .5, "seno"),
+   ("g", [1.35, 4.8, 5.15], [T(0, .05, .5, 1500, 980), T(.012, .09, .3, 2300, 1500)], .45), ("g", [7.1], [T(0, .9, 1, 62, 34), M(.02, .7, .25, 143, 226, 351)], .5)], "eco": (1.6, .7, 1600)},
+ "TensionCombate": {"dur": 4, "vol": .4, "capas": [("t", 110, .16, 8, .8, "sierra"), ("t", 116.5, .1, 4, .9, "sierra"), ("n", 200, 700, .16, 8, .8), ("g", cada(.5, 4), [T(0, .2, 1, 92, 42), R(0, .03, .3, 2400, 600)], .8), ("g", cada(1, 4) + [3.75], [M(0, .06, .5, 1240, 1870), R(0, .03, .5, 9000, hp=3000)], .3)], "eco": (.5, .25, 1800)},
+ "TensionExtraccion": {"dur": 4, "vol": .4, "capas": [("t", 147, .14, 8, .7, "sierra"), ("t", 220, .09, 16, 1, "cuadrada"), ("t", 233, .07, 8, 1, "cuadrada"), ("n", 1200, 3600, .09, 4, .9), ("g", cada(.25, 4), [T(0, .1, .8, 110, 55)], .5), ("g", cada(.5, 4), [T(0, .05, .5, 880, onda="cuadrada")], .1), ("g", [0, 2], [T(0, .5, 1, 70, 34), R(0, .3, .4, 900, 200)], .9)], "eco": (.6, .3, 2200)},
+}
+def bucle(nombre, r):
+    n = int(r["dur"] * F); q = np.arange(n) / F; rnd = np.random.default_rng(sum(map(ord, nombre))); s = np.zeros(n)
+    vai = lambda k, p, fase=0.0: 1 - p * (.5 + .5 * np.cos(2 * np.pi * k * q / r["dur"] + fase)) if k else 1
+    for c in r["capas"]:
+        if c[0] == "n":
+            fr = np.fft.rfftfreq(n, 1 / F); m = (fr >= c[1]) & (fr <= c[2]); x = np.fft.irfft(m * np.exp(2j * np.pi * rnd.random(len(fr))) / np.sqrt(np.maximum(fr, 20)), n); s += c[3] * x / np.sqrt((x ** 2).mean()) * .35 * vai(c[4], c[5], rnd.random() * 6)
+        elif c[0] == "t":
+            assert abs(c[1] * r["dur"] % 1) < 1e-9, (nombre, c[1]); ph = 2 * np.pi * c[1] * q
+            s += c[2] * vai(c[3], c[4]) * (np.sin(ph) if c[5] == "seno" else sum(np.sin(ph * h) / h for h in range(1, 8, 1 if c[5] == "sierra" else 2)) * .7)
+        else:
+            for t in c[1]:
+                for d in c[2]: a, x = capa(d, rnd); np.add.at(s, (int(t * F) + a + np.arange(len(x))) % n, x * c[3])
+    m = int(r["eco"][0] * F); ir = paso_bajo(rnd.standard_normal(m), r["eco"][2], r["eco"][2] * .4) * np.exp(-5 * np.arange(m) / m); ir /= np.sqrt((ir ** 2).sum()); vuelta = np.zeros(n); np.add.at(vuelta, np.arange(m) % n, ir)
+    s += r["eco"][1] * np.fft.irfft(np.fft.rfft(s) * np.fft.rfft(vuelta), n); s = np.tanh(s * 1.2); return (s * (.8 / np.abs(s).max()) * 32767).astype("<i2")  # el eco tambien da la vuelta: no hay corte
+def leer(real): # cualquier formato, en mono
+    w = subprocess.run(["ffmpeg", "-v", "error", "-i", real, "-ac", "1", "-ar", str(F), "-f", "s16le", "-"], capture_output=True, check=True).stdout; return np.frombuffer(w, "<i2") / 32768
+def variante(x, semilla):
+    """El mismo sonido, no calcado: otro color (unos dB por banda), hasta un 6 % de tono y otra caida. Conserva la fuerza media."""
+    rnd = np.random.default_rng(semilla); k = 1 + rnd.choice([-1, 1]) * rnd.uniform(.025, .06); y = np.interp(np.arange(0, len(x) - 1, k), np.arange(len(x)), x); n = len(y)
+    fr = np.fft.rfftfreq(n, 1 / F); g = np.interp(np.log2(np.maximum(fr, 40)), np.log2([60, 180, 500, 1300, 3200, 8000]), rnd.uniform(-5, 5, 6)); y = np.fft.irfft(np.fft.rfft(y) * 10 ** (g / 20), n)
+    y *= np.exp(-rnd.uniform(0, 1.2) * np.arange(n) / n); y *= np.sqrt((x ** 2).mean() / ((y ** 2).mean() + 1e-12)); y *= min(1, .95 / np.abs(y).max()); m = min(n, int(.008 * F)); y[-m:] *= np.linspace(1, 0, m); return (y * 32767).astype("<i2")
 def paso_bajo(x, a, b):  # un polo doble con corte que se mueve de a a b
     c = 1 - np.exp(-2 * np.pi * np.geomspace(a, b, len(x)) / F); y = np.empty_like(x)
     for _ in range(2):
@@ -115,14 +158,26 @@ def sonido(nombre, r):
     k = r.get("fuerza", 1.2); s = np.tanh(s * k); s *= .92 / np.abs(s).max(); f = int(.01 * F); s[-f:] *= np.linspace(1, 0, f)
     return (s * 32767).astype("<i2")
 def archivo(n): return re.sub(r"(?<=[a-z])(?=[A-Z])", "_", n).lower() + ".wav"
+def pon(p, ruta, a, datos):  # escribe assets/sonidos/<a> (datos = funcion que lo hace; None = ya esta) y su recurso
+    rs = p["resources"]["resources"]
+    if datos:
+        with wave.open(os.path.join(os.path.dirname(os.path.abspath(ruta)), "assets", "sonidos", a), "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(F); w.writeframes(datos().tobytes())
+    if not any(x["name"] == a for x in rs): rs.append({"file": "assets/sonidos/" + a, "kind": "audio", "metadata": "", "name": a, "preloadAsMusic": False, "preloadAsSound": False, "preloadInCache": False, "userAdded": True})
 def todo(p, ruta, rehacer=()):
-    dg = gvar(p, "DatosGame"); S = child(dg, "Sonidos"); rs = p["resources"]["resources"]
-    for n, r in RECETAS.items():
-        a = archivo(n); real = os.path.join(os.path.dirname(os.path.abspath(ruta)), "assets", "sonidos", a)
-        if n in rehacer or not os.path.exists(real):
-            with wave.open(real, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(F); w.writeframes(sonido(n, r).tobytes())
-        if not any(x["name"] == a for x in rs): rs.append({"file": "assets/sonidos/" + a, "kind": "audio", "metadata": "", "name": a, "preloadAsMusic": False, "preloadAsSound": False, "preloadInCache": False, "userAdded": True})
-        v = child(S, n); d = {"Bucle": 0, "Grupo": r.get("grupo", "Juego"), "Recurso": a, "TonoMax": r.get("tono", (.97, 1.03))[1], "TonoMin": r.get("tono", (.97, 1.03))[0], "Unico": 0, "Volumen": r["vol"]}
-        if v is None or n in rehacer: setchild(S, n, d)
+    S = child(gvar(p, "DatosGame"), "Sonidos")
+    for n, r in {**RECETAS, **BUCLES}.items():
+        a = archivo(n); hay = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(ruta)), "assets", "sonidos", a)); b = n in BUCLES
+        pon(p, ruta, a, None if hay and n not in rehacer else (lambda: bucle(n, r)) if b else (lambda: sonido(n, r)))
+        tono = (1, 1) if b else r.get("tono", (.97, 1.03)); d = {"Bucle": int(b), "Grupo": "Ambiente" if b else r.get("grupo", "Juego"), "Recurso": a, "TonoMax": tono[1], "TonoMin": tono[0], "Unico": 0, "Volumen": r["vol"], **r.get("mas", {})}
+        if child(S, n) is None or n in rehacer: setchild(S, n, d)
+def variantes(p, ruta, cuantas, nombres):
+    S = child(gvar(p, "DatosGame"), "Sonidos"); files = {x["name"]: x["file"] for x in p["resources"]["resources"]}; raiz = os.path.dirname(os.path.abspath(ruta))
+    for n in nombres:
+        v = child(S, n); rec = to_py(v)["Recurso"]; x = leer(os.path.join(raiz, files[rec])); base = re.sub(r"\W+", "_", os.path.splitext(rec)[0]).strip("_").lower(); L = []
+        for i in range(2, cuantas + 2): a = "%s_v%d.wav" % (base, i); pon(p, ruta, a, lambda: variante(x, sum(map(ord, rec)) * 31 + i)); L.append(a)
+        setchild(v, "Variantes", L)
 if __name__ == "__main__":
-    a = sys.argv[1:]; ruta = a[0]; p = cargar(ruta); otra = a[a.index("--rehacer") + 1:] or list(RECETAS) if "--rehacer" in a else (); todo(p, ruta, otra); guardar_validado(p, ruta); print(len(RECETAS), "sonidos puestos")
+    a = sys.argv[1:]; ruta = a[0]; p = cargar(ruta)
+    if "--variantes" in a: i = a.index("--variantes"); variantes(p, ruta, int(a[i + 1]), a[i + 2:])
+    else: todo(p, ruta, (a[a.index("--rehacer") + 1:] or [*RECETAS, *BUCLES]) if "--rehacer" in a else ())
+    guardar_validado(p, ruta); print(len(child(gvar(p, "DatosGame"), "Sonidos")["children"]), "sonidos")

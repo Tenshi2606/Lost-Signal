@@ -52,9 +52,9 @@ Un solo mapa completo, bajo demanda, para todos los niveles. Sin minimapa perman
 - ☐ **C6 Cartografía en el Santuario.** Un módulo más de `DatosGame.Modulos` y consulta de los niveles conocidos. *Dep:* C5, P2.5. *Acepta:* cada mejora cambia una decisión de la expedición y se define solo con datos. **S M**
 
 ## P3 — Audio, efectos e interfaz
-- ☐ **P3.1 Variantes de sonido.** `lsSonido`: lista de archivos sin repetir el último, y prioridades. *Dep:* P0.4. *Acepta:* pasos, disparos e impactos no suenan calcados. **S M**
-- ☐ **P3.2 Pasos y enemigos.** Pasos por velocidad; alerta, preparación y muerte por familia. *Dep:* P3.1. *Acepta:* se reconoce al enemigo antes de verlo. **S M**
-- ☐ **P3.3 Ambiente por nivel** y capa de tensión en combate y extracción. *Dep:* P3.1. *Acepta:* los niveles se distinguen de oído. **S M**
+- ◐ **P3.1 Variantes de sonido** (fase 178, simulado; falta oírlo). `lsSonido`: lista de archivos sin repetir el último, y prioridades. *Dep:* P0.4. *Acepta:* pasos, disparos e impactos no suenan calcados. **S M**
+- ◐ **P3.2 Pasos y enemigos** (fase 179, simulado; falta oírlo. Los robots armados no avisan antes de disparar: va con P4.1). Pasos por velocidad; alerta, preparación y muerte por familia. *Dep:* P3.1. *Acepta:* se reconoce al enemigo antes de verlo. **S M**
+- ◐ **P3.3 Ambiente por nivel** (fase 180, simulado; falta oírlo) y capa de tensión en combate y extracción. *Dep:* P3.1. *Acepta:* los niveles se distinguen de oído. **S M**
 - ☐ **P3.4 Repaso de interfaz.** Solo lo que se viera mal en P0.2. *Acepta:* sin cortes ni solapes a 1280 × 720. **S M**
 - ◐ **P3.5 Controles táctiles (fase 165, pedido del usuario).** Reparto nuevo, correr con el joystick y fijar enemigo con el dedo. Falta probarlo en un móvil (`Docs/12`).
 

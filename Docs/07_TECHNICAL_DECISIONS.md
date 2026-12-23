@@ -355,6 +355,7 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Contexto:** 12 eventos usaban `PlaySound` con el archivo escrito a mano y sin forma de pararlos: al saltar el logo su sonido seguía hasta el final.
 - **Decisión:** `Sis_Sonido` lleva todos los sonidos por nombre, con grupos (cada uno su volumen en Opciones), música y ambiente por escena, fundidos y parada. Los eventos solo piden nombres por `Temporal.Sonido.Tocar/Parar`. `stopSoundsOnStartup` se apaga en las escenas para poder fundir. `val/datos.py` falla si un evento usa `PlaySound`.
 - **Descartado:** usar canales de GDevelop desde eventos (otro sitio que mantener) y una extensión.
+- **Ampliada (23-dic, fases 178-180):** versiones que no se repiten seguidas, prioridad y tope de sonidos a la vez, voz por familia de enemigo (`Config.Voces`; una misma voz con otro `Tono` vale para varios) y un bucle de tensión en combate y al extraer. Las versiones son archivos hechos con `sonidos.py`, no filtros en marcha: GDevelop no los tiene.
 - **Estado:** implementada (fase 121). Sin probar en GDevelop.
 
 ## ADR-056 — El efecto de tele es una transición más (pedida por el usuario, 22-dic-2026)
