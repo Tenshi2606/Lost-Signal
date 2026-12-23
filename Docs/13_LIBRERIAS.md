@@ -97,3 +97,5 @@ Fase 167 (P1.3): `lsEnemigos` v22 `empujar(e, px, dx, dy)` apunta el golpe en `e
 Fase 168 (P1.4): `lsArmas` v14 `cfg` = `Config.FeedbackArma` < `Config.Familias.<Familia>` < `Armas.<X>.Feedback`; `lsFx` v2 `Adorno`.
 
 Fase 169: `lsInv` v38 `vaCon(idA, idB)` (arma con sus balas y accesorios); partes `Menu` (paso `opciones`), `Robot` (`reparar` público), `Almacen` y `Ficha` v2; el núcleo presta `K.elegir`, `K.va(e)`, `K.huecos(e)`, `K.pieza(uid, ranura)`, `K.otroLado(p)` y `K.puedeSacar(p)`.
+
+Fase 170 (P1.5): `lsMovimiento` v8 (salida con impulso y pulsación anticipada en `scene.lsPideRodar`); `lsIA` v14 `golpe` lleva `IA.Mirada` mientras `Ataque.Fase` ≠ 0 y pinta dónde cae.

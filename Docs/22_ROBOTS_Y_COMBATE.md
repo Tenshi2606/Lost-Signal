@@ -28,7 +28,7 @@ Enemigos.<Objeto>
   Equipo   {Arma1, Arma2, Cabeza, Torso, Brazos, Piernas, ...}          ItemId; "" = hueco vacío
   Combate  {Tipo melee|arma, Dano, Cadencia,
             Distancia {Ataque, Minima, Preferida},
-            Golpe {Preparacion, Duracion}                                cuerpo a cuerpo
+            Golpe {Preparacion, Fija, Duracion}                          cuerpo a cuerpo
             Arma {Rafaga, Cadencia x, Dispersion grados, VelocidadBala x, Giro, Recarga x}
             Efectos {DanoMin, Estados[], Estructural{}}}                 lo que causa su daño
   IA       {Movimiento melee|rango|fijo, Perfil, Deteccion{}, Patrulla{},

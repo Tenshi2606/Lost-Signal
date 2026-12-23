@@ -38,6 +38,17 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 170: rodada y golpe enemigo
+
+| # | Qué hacer | Qué debes ver |
+|---|---|---|
+| 1 | Rodar en el Santuario y seguir andando; rodar y soltar todo. | Enlaza con el paso sin clavarse; si sueltas, frena enseguida. |
+| 2 | Pulsar rodar justo antes de poder volver a rodar. | Rueda en cuanto puede. |
+| 3 | Dejar que un Skorn te ataque. | Gruñido corto y un cuadro rojo delante que se llena; al ponerse claro ya no gira y golpea ahí. |
+| 4 | Rodar de lado cuando se pone claro; luego, solo andar de lado. | Rodando fallas el golpe; andando te da. |
+| 5 | Lo mismo con el Bruto, el Acechador y el Vástago. | El Bruto avisa más tiempo; el Acechador, menos. ¿Se notan justos? |
+| 6 | Tres Skorn a la vez, en una sala oscura. | Los avisos se distinguen y no tapan al jugador. |
+
 ## Fase 169: clics y opciones del inventario
 
 | # | Qué hacer | Qué debes ver |

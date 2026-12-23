@@ -32,7 +32,7 @@ Además de su «Acepta», una tarea solo se cierra si cumple estos seis puntos. 
 - ◐ **P1.2 Señal, sonido y cierre.** Luz por estado, tono que sube, efecto de salida y «Botín asegurado» antes de los resultados. *Dep:* P1.1. *Acepta:* se distinguen sin texto llamada, resistencia y cierre; se sabe de oído cuánto falta; el cierre dura menos de 2 s; tras perder una extracción, el usuario sabe decir por qué. **S M**
 - ◐ **P1.3 Reacción al impacto** (fase 167, simulado; falta sentirlo). `lsEnemigos.empujar`: empuje por arma y peso sin atravesar muros; tope a la pausa de impacto. *Dep:* P0.4. *Acepta:* se distingue pistola de escopeta; nadie acaba en un muro. **V S M**
 - ◐ **P1.4 Familias de armas** (fase 168, simulado). Ligera, automática, pesada y energía en `Config.Familias`, con excepciones por arma; casquillos con `lsFx`. *Dep:* P1.3. *Acepta:* se distingue la familia sin mirar el HUD. **V M**
-- ☐ **P1.5 Rodada y golpe enemigo.** `lsMovimiento`: salida con velocidad y pulsación anticipada; aviso y dirección fijada en el cuerpo a cuerpo. *Dep:* P0.4. *Acepta:* un golpe avisado se esquiva rodando. **S M**
+- ◐ **P1.5 Rodada y golpe enemigo** (fase 170, simulado; falta sentirlo). `lsMovimiento`: salida con velocidad y pulsación anticipada; aviso pintado en el suelo y dirección fijada en el cuerpo a cuerpo (`lsIA.golpe`). *Dep:* P0.4. *Acepta:* un golpe avisado se esquiva rodando. **S M**
 - ☐ **P1.6 Recarga, curación y vida baja.** Recarga en dos sonidos por familia, final de curación, pulso de borde. *Dep:* P1.4. *Acepta:* se sabe si la recarga acabó sin mirar la barra. **S M**
 
 ## P2 — Botín y dificultad por nivel
