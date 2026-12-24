@@ -6041,30 +6041,6 @@
         "userAdded": true
       },
       {
-        "file": "assets/mundo/altos/Arbol_Flor.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "Arbol_Flor.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/mundo/santuario/Decorado_Arco.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "Decorado_Arco.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/mundo/santuario/Decorado_Altar.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "Decorado_Altar.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
         "file": "assets/mundo/santuario/Decorado_Tablon.png",
         "kind": "image",
         "metadata": "",
@@ -39081,35 +39057,6 @@
                 {
                   "hasCustomCollisionMask": false,
                   "image": "Columna_Comercio.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Arbol_Flor",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "Arbol_Flor.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -128615,46 +128562,46 @@
                   "name": "Bucle",
                   "type": "number",
                   "value": 1,
-                  "persistentUuid": "e3b2f552-2505-4207-94db-28d221be8b31"
+                  "persistentUuid": "c376be06-43e4-45b8-937d-97d232719231"
                 },
                 {
                   "name": "Grupo",
                   "type": "string",
                   "value": "Ambiente",
-                  "persistentUuid": "5608851f-2579-4f26-8e0c-ef8b5841d872"
+                  "persistentUuid": "7aa88cf4-d540-4df8-8391-6b2481874948"
                 },
                 {
                   "name": "Recurso",
                   "type": "string",
                   "value": "ambiente_santuario.wav",
-                  "persistentUuid": "d82dead4-fe4b-44bf-8ca1-256d5d88fb8d"
+                  "persistentUuid": "51e6b10c-c5c2-48d8-880f-d358d2e8e725"
                 },
                 {
                   "name": "TonoMax",
                   "type": "number",
                   "value": 1,
-                  "persistentUuid": "f782a545-6453-494b-9623-ac0a135b5c70"
+                  "persistentUuid": "6806f4a4-32b4-4a53-94c8-e51bcc549bc4"
                 },
                 {
                   "name": "TonoMin",
                   "type": "number",
                   "value": 1,
-                  "persistentUuid": "03d0bcde-ee4b-471f-9dbb-a555d448505a"
+                  "persistentUuid": "ba0607a8-cafc-4ea1-b751-54d5e7405054"
                 },
                 {
                   "name": "Unico",
                   "type": "number",
                   "value": 0,
-                  "persistentUuid": "db66b07d-0c57-4fad-8310-1ff209cbd5ff"
+                  "persistentUuid": "86af787a-fa74-442d-aaae-66015d37b4e7"
                 },
                 {
                   "name": "Volumen",
                   "type": "number",
                   "value": 0.3,
-                  "persistentUuid": "d8496572-62ef-44b1-9c26-19a85e276132"
+                  "persistentUuid": "9cebbd8b-cc1f-46ee-a5eb-091ac5a7126e"
                 }
               ],
-              "persistentUuid": "a47485cd-279b-4d70-8a8b-c85538eb3455"
+              "persistentUuid": "b127e26d-1535-48e0-bb4e-61426e1bcd2d"
             }
           ]
         },
@@ -149522,79 +149469,9 @@
               "folded": true,
               "children": [
                 {
-                  "name": "Altos",
-                  "type": "array",
-                  "folded": true,
-                  "children": [
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Animacion",
-                          "type": "string",
-                          "value": "Arbol_Flor",
-                          "persistentUuid": "4c8a16c3-a394-493d-a909-2e0049d6f1b2"
-                        },
-                        {
-                          "name": "Base",
-                          "type": "number",
-                          "value": 24,
-                          "persistentUuid": "85486750-8b34-4677-bb6c-91bbe195a345"
-                        },
-                        {
-                          "name": "Opacidad",
-                          "type": "number",
-                          "value": 80,
-                          "persistentUuid": "d927f940-47d8-4c86-b69a-674f88ead269"
-                        },
-                        {
-                          "name": "Tile",
-                          "type": "number",
-                          "value": 12,
-                          "persistentUuid": "14ba2b58-c59e-464d-952e-c545821b340a"
-                        }
-                      ],
-                      "persistentUuid": "2f73b05e-ce9f-43e4-b403-fa4fba3fa0f3"
-                    },
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Animacion",
-                          "type": "string",
-                          "value": "Arbol",
-                          "persistentUuid": "af403f1e-061c-47d0-a407-023aa7456a3d"
-                        },
-                        {
-                          "name": "Base",
-                          "type": "number",
-                          "value": 24,
-                          "persistentUuid": "6de2130e-023c-4529-ac16-0062397d4634"
-                        },
-                        {
-                          "name": "Opacidad",
-                          "type": "number",
-                          "value": 80,
-                          "persistentUuid": "827aba70-7d4c-4103-a1da-0df9b1196b7e"
-                        },
-                        {
-                          "name": "Tile",
-                          "type": "number",
-                          "value": 15,
-                          "persistentUuid": "846454cb-a1d5-4985-a617-527fa6998d41"
-                        }
-                      ],
-                      "persistentUuid": "4d7e3845-8d00-4194-90f1-b05086801ab0"
-                    }
-                  ],
-                  "persistentUuid": "21d24b17-9006-4275-999f-06dc30f06dd4"
-                },
-                {
                   "name": "Ambiente",
                   "type": "string",
-                  "value": "206;192;184",
+                  "value": "168;160;172",
                   "persistentUuid": "b53eefac-ac67-4b48-ae88-3816b4bba2e9"
                 },
                 {
@@ -149629,7 +149506,7 @@
                         {
                           "name": "Tile",
                           "type": "number",
-                          "value": 16,
+                          "value": 17,
                           "persistentUuid": "f61f8091-a542-41c6-a2d5-755708d31b54"
                         },
                         {
@@ -149646,31 +149523,6 @@
                         }
                       ],
                       "persistentUuid": "7a967861-95e6-4483-b055-5556a75e63b1"
-                    },
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Tile",
-                          "type": "number",
-                          "value": 17,
-                          "persistentUuid": "0a19feaa-2e32-4bcf-b87e-fec42b98a652"
-                        },
-                        {
-                          "name": "Radio",
-                          "type": "number",
-                          "value": 150,
-                          "persistentUuid": "d5d69222-01f8-4298-85b9-075628102591"
-                        },
-                        {
-                          "name": "Color",
-                          "type": "string",
-                          "value": "70;54;22",
-                          "persistentUuid": "35f06596-ac4a-4902-88a4-e729169a4bbc"
-                        }
-                      ],
-                      "persistentUuid": "9baa5c60-4609-42f4-ad00-53609cb15db1"
                     }
                   ],
                   "persistentUuid": "ef5b9ec5-ca70-4904-a6df-3d5cadf3bd49"
@@ -149742,191 +149594,18 @@
                   "children": [
                     {
                       "type": "number",
-                      "value": 13,
-                      "persistentUuid": "6008e5c6-12ed-4514-a91a-79bbd373319c"
+                      "value": 13
                     },
                     {
                       "type": "number",
-                      "value": 14,
-                      "persistentUuid": "74bba57d-8942-4fbd-9205-c7cc18d17313"
+                      "value": 14
                     },
                     {
                       "type": "number",
-                      "value": 15,
-                      "persistentUuid": "79fdcef9-f23a-4423-a442-3ab94c3254c9"
-                    },
-                    {
-                      "type": "number",
-                      "value": 12,
-                      "persistentUuid": "99c05c04-ad12-406b-aade-77cf78bbeee0"
-                    },
-                    {
-                      "type": "number",
-                      "value": 29,
-                      "persistentUuid": "2b5f550b-10c7-45cd-a707-f25fd16cc5e5"
+                      "value": 29
                     }
                   ],
                   "persistentUuid": "68844c56-743a-4aaa-b47a-65f4ebf25d75"
-                },
-                {
-                  "name": "Animados",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "Fps",
-                      "type": "number",
-                      "value": 8,
-                      "persistentUuid": "f629d37f-54c3-4f8e-ae09-f54ebfc0ccd9"
-                    },
-                    {
-                      "name": "Tiles",
-                      "type": "array",
-                      "folded": true,
-                      "children": [
-                        {
-                          "type": "number",
-                          "value": 32,
-                          "persistentUuid": "775e2a52-cfba-424c-9c28-fbcf005864b5"
-                        },
-                        {
-                          "type": "number",
-                          "value": 56,
-                          "persistentUuid": "ae8097d5-487f-4242-a1e9-fa367d91428d"
-                        }
-                      ],
-                      "persistentUuid": "58cc19fc-f779-4796-9cfe-5a78ecff5730"
-                    }
-                  ],
-                  "persistentUuid": "2f5dbdc2-cc6d-4094-a94a-31ea6136a9de"
-                },
-                {
-                  "name": "Pisos",
-                  "type": "array",
-                  "folded": true,
-                  "children": [
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Tiles",
-                          "type": "array",
-                          "folded": true,
-                          "children": [
-                            {
-                              "type": "number",
-                              "value": 32,
-                              "persistentUuid": "e21401d5-3b27-449e-be0f-481bbd891a02"
-                            }
-                          ],
-                          "persistentUuid": "8889fe38-01b5-4e0c-81f7-6e8b7d5c66b9"
-                        },
-                        {
-                          "name": "Paso",
-                          "type": "string",
-                          "value": "PasosAgua",
-                          "persistentUuid": "30ffc6d9-04d0-4d70-9e0b-1da03998a1a7"
-                        },
-                        {
-                          "name": "Efecto",
-                          "type": "string",
-                          "value": "Salpicadura",
-                          "persistentUuid": "806b2946-8c93-4722-b4f8-d1add61dcf92"
-                        },
-                        {
-                          "name": "Enemigos",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "f2f53c0d-7cff-419b-962f-637fd5298168"
-                        }
-                      ],
-                      "persistentUuid": "76ebf745-a891-46c6-8bfc-e513b8f79779"
-                    },
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Tiles",
-                          "type": "array",
-                          "folded": true,
-                          "children": [
-                            {
-                              "type": "number",
-                              "value": 0,
-                              "persistentUuid": "aa8799cf-ac01-452d-9590-a203aeea3065"
-                            },
-                            {
-                              "type": "number",
-                              "value": 1,
-                              "persistentUuid": "9cd107d9-a7e1-42c5-b73c-3bb6b2b27270"
-                            },
-                            {
-                              "type": "number",
-                              "value": 2,
-                              "persistentUuid": "ca3b7ceb-b907-4bd3-b503-63a00bfc1c31"
-                            },
-                            {
-                              "type": "number",
-                              "value": 3,
-                              "persistentUuid": "ee4a56f7-7397-45d0-8606-6ff132661f47"
-                            },
-                            {
-                              "type": "number",
-                              "value": 31,
-                              "persistentUuid": "22b8afaf-eb34-4de3-b246-d833aee626c9"
-                            },
-                            {
-                              "type": "number",
-                              "value": 56,
-                              "persistentUuid": "cdda0a65-630a-4d05-b4c0-acc32658b0a1"
-                            }
-                          ],
-                          "persistentUuid": "54e05247-343b-49e4-8550-089adaca18a9"
-                        },
-                        {
-                          "name": "Paso",
-                          "type": "string",
-                          "value": "PasosTierra",
-                          "persistentUuid": "0e4fe02f-cac3-48ba-8d48-a7f3196c0f82"
-                        }
-                      ],
-                      "persistentUuid": "2eb87523-f791-4509-a83f-30eca8fe2c38"
-                    },
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Tiles",
-                          "type": "array",
-                          "folded": true,
-                          "children": [
-                            {
-                              "type": "number",
-                              "value": 4,
-                              "persistentUuid": "d3d40808-6d50-49fa-9b84-ef4305cd3bf2"
-                            },
-                            {
-                              "type": "number",
-                              "value": 5,
-                              "persistentUuid": "a8e6cf80-7b43-439f-aeb1-82ba25c590e7"
-                            }
-                          ],
-                          "persistentUuid": "adb11e43-590c-4cf0-bfbe-bc8d48c2c946"
-                        },
-                        {
-                          "name": "Paso",
-                          "type": "string",
-                          "value": "PasosMadera",
-                          "persistentUuid": "894bdb4d-55a5-4f8b-9bc2-e66bbada8617"
-                        }
-                      ],
-                      "persistentUuid": "c189cc9a-dd22-4691-8fd0-891e754718ce"
-                    }
-                  ],
-                  "persistentUuid": "e9cdc8b5-165d-4921-b422-8658845f9de8"
                 }
               ],
               "persistentUuid": "7749c4bb-6357-484e-a6d8-5fae81f88759"
@@ -167340,7 +167019,7 @@
               "value": 0
             },
             {
-              "name": "SantuarioCampo",
+              "name": "SantuarioHabitacion",
               "persistentUuid": "95f337c8-16d5-400f-8540-f7bda4815fc8",
               "type": "number",
               "value": 0
@@ -170714,7 +170393,7 @@
           "stringProperties": [
             {
               "name": "tilemap",
-              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[0,0,0,0,0,0,3,2,2,0,1,0,0,0,0,3,2,2,2,0,0,1,1,2,2,0,1,1],[1,0,1,0,3,2,1,0,2,1,2,2,1,0,1,1,0,0,2,0,0,1,0,1,1,0,3,0],[0,0,0,1,1,0,0,1,0,1,1,3,3,0,2,3,2,0,0,3,0,0,0,0,1,0,0,0],[0,1,5,5,5,5,5,5,5,5,0,56,0,1,0,2,2,1,0,0,0,0,0,2,0,0,3,1],[3,0,4,4,4,4,4,4,4,4,2,56,0,1,56,1,2,1,1,1,0,3,3,0,3,3,1,0],[2,0,5,5,5,5,5,5,5,5,0,0,7,6,7,6,2,2,2,1,56,0,1,0,2,2,1,1],[0,0,4,4,4,4,4,4,4,4,0,2,6,7,6,7,2,0,31,31,31,31,31,31,31,1,1,2],[2,0,5,5,5,5,5,5,5,5,0,6,7,6,7,6,7,0,31,31,31,31,31,31,31,2,0,2],[3,1,4,4,4,4,4,4,4,4,6,7,6,7,6,7,6,7,31,31,31,31,31,31,31,0,1,0],[0,3,5,5,5,5,5,5,5,5,7,6,7,6,7,6,7,6,31,31,31,31,31,31,31,56,0,3],[0,1,4,4,4,4,4,4,4,4,6,7,6,7,6,7,6,7,1,1,0,31,31,56,0,3,3,3],[1,0,5,5,5,5,5,5,5,5,0,6,7,6,7,6,7,0,1,0,0,31,31,56,0,3,0,2],[1,1,4,4,4,4,4,4,4,4,1,0,6,7,6,7,2,0,0,1,2,31,31,31,31,2,0,3],[0,0,5,5,5,5,5,5,5,5,56,1,3,6,7,2,2,1,56,1,2,31,31,31,31,0,1,0],[2,1,4,4,4,4,4,4,4,4,1,1,1,1,3,0,0,1,1,56,1,0,0,0,2,2,1,0],[3,2,1,56,2,1,1,0,1,0,1,0,0,2,1,2,0,32,32,32,0,3,56,2,0,1,56,1],[1,0,0,2,3,0,2,0,1,2,0,1,0,1,0,56,32,32,32,32,32,56,0,0,0,3,1,2],[1,56,0,1,3,0,0,2,0,3,0,1,1,2,0,2,32,32,32,32,32,0,0,0,0,3,1,0],[3,0,0,3,3,1,3,0,2,1,1,2,0,0,0,1,1,1,0,1,2,2,0,0,0,0,1,0]]}]}"
+              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[0,4,4,4,4,4,4,4,4,0,1,0,0,0,0,3,2,2,2,7,6,7,6,7,6,7,6,1],[1,5,5,5,5,5,5,5,5,1,2,2,1,0,1,0,0,0,2,6,7,6,7,6,7,6,7,0],[0,4,4,4,4,4,4,4,4,0,0,0,1,1,0,0,0,0,0,7,6,7,6,7,6,7,6,2],[0,5,5,5,5,5,5,5,5,3,0,0,0,0,2,0,0,0,3,6,7,6,7,6,7,6,7,1],[0,4,4,4,4,4,4,4,4,0,0,0,0,2,2,1,0,0,0,7,6,7,6,7,6,7,6,0],[2,5,5,5,5,5,5,5,5,3,0,1,2,1,2,1,1,1,0,6,7,6,7,6,7,6,7,0],[3,4,4,4,4,4,4,4,4,0,2,0,2,0,2,2,2,1,2,7,6,7,6,7,6,7,6,0],[1,5,5,5,5,5,5,5,5,2,2,0,1,0,2,0,0,1,3,6,7,6,7,6,7,6,7,0],[2,4,4,4,4,4,4,4,4,4,1,0,1,2,1,0,0,1,6,7,6,7,6,7,6,7,6,1],[1,5,5,5,5,5,5,5,5,5,0,0,2,0,1,0,0,0,7,6,7,6,7,6,7,6,7,3],[0,4,4,4,4,4,4,4,4,4,3,0,1,1,1,3,1,3,6,7,6,7,6,7,6,7,6,1],[2,5,5,5,5,5,5,5,5,5,2,0,0,0,0,1,1,1,7,6,7,6,7,6,7,6,7,0],[0,4,4,4,4,4,4,4,4,3,0,2,1,1,3,0,1,0,0,7,6,7,6,7,6,7,6,1],[1,5,5,5,5,5,5,5,5,0,2,1,0,0,2,0,0,1,2,6,7,6,7,6,7,6,7,0],[2,4,4,4,4,4,4,4,4,1,2,3,0,2,2,1,0,1,2,7,6,7,6,7,6,7,6,1],[0,5,5,5,5,5,5,5,5,1,1,1,3,0,0,1,1,1,1,6,7,6,7,6,7,6,7,2],[1,4,4,4,4,4,4,4,4,0,0,2,1,2,0,0,1,0,0,7,6,7,6,7,6,7,6,0],[0,5,5,5,5,5,5,5,5,1,0,1,0,0,0,2,0,1,0,6,7,6,7,6,7,6,7,0],[0,4,4,4,4,4,4,4,4,1,1,2,0,2,0,1,0,1,0,7,6,7,6,7,6,7,6,0]]}]}"
             }
           ],
           "initialVariables": []
@@ -170738,7 +170417,7 @@
           "stringProperties": [
             {
               "name": "tilemap",
-              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,23,-1,-1,-1,-1,-1,27,-1,-1,22,-1,-1,19,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,22,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,47,40,40,44,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,20,-1],[-1,-1,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,43,-1,-1,41,-1,-1,47,40,40,40,40,40,44,-1,-1,-1],[-1,21,18,-1,-1,-1,-1,-1,-1,-1,-1,47,-1,-1,-1,-1,44,-1,43,-1,-1,-1,-1,-1,41,20,18,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,40,-1,-1,-1,-1,-1,-1,40,-1,-1,-1,-1,-1,-1,41,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,42,42,42,-1,-1,42,45,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,42,-1,-1,-1,-1,-1,-1,45,-1,-1,-1,43,41,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,46,-1,-1,-1,-1,45,-1,-1,-1,21,43,41,-1,-1,-1,-1,-1],[-1,-1,18,-1,-1,-1,-1,-1,-1,-1,17,16,46,-1,-1,45,16,-1,-1,21,-1,43,-1,40,44,19,-1,-1],[-1,18,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,20,46,45,20,-1,23,-1,16,20,46,42,42,45,-1,-1,-1],[-1,23,-1,-1,-1,-1,-1,-1,-1,-1,-1,20,-1,-1,-1,-1,-1,-1,-1,-1,27,-1,-1,-1,-1,-1,-1,-1],[-1,-1,24,-1,-1,-1,23,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,47,40,44,22,-1,-1,-1,-1,18,18,-1],[-1,-1,19,-1,21,20,22,-1,18,-1,-1,18,-1,-1,-1,-1,47,26,-1,26,44,-1,-1,-1,-1,19,-1,-1],[-1,-1,-1,-1,-1,27,24,18,23,20,18,18,-1,-1,-1,16,46,42,42,42,45,-1,-1,18,-1,21,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]]}]}"
+              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,17,-1,-1,-1,-1,-1,-1,17,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,19,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,19,-1,-1,17,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,17,-1,18,-1,-1,-1,-1,17,-1,17,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]]}]}"
             }
           ],
           "initialVariables": []
@@ -170761,53 +170440,9 @@
           "stringProperties": [
             {
               "name": "tilemap",
-              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],[8,10,9,9,11,9,11,9,9,9,11,10,9,11,9,10,9,9,9,9,9,11,9,11,9,9,10,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,14,14,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,14,14,-1,-1,14,14,14,14,14,14,14,14,15,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,14,14,14,14,14,14,14,14,-1,8],[8,12,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,12,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,15,8],[8,15,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,14,14,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,14,14,-1,8],[8,12,-1,-1,-1,-1,-1,-1,-1,-1,14,14,-1,-1,-1,-1,14,-1,-1,-1,-1,-1,-1,-1,-1,-1,15,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,12,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,13,-1,-1,13,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,15,-1,-1,-1,-1,-1,12,-1,-1,12,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,15,-1,-1,-1,-1,-1,-1,-1,15,-1,-1,14,-1,-1,-1,-1,-1,-1,12,-1,15,-1,15,8],[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]]}]}"
+              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],[8,9,11,11,10,11,9,11,10,8,10,9,9,9,9,9,9,9,8,10,10,9,9,9,9,9,9,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,14,-1,-1,-1,-1,-1,-1,14,8,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,14,14,8,14,14,14,14,14,14,14,14,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,14,14,14,14,14,14,14,14,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,9,-1,-1,-1,-1,-1,-1,-1,-1,9,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,14,14,14,14,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,14,14,14,14,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,14,-1,-1,-1,-1,-1,-1,14,8,14,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,13,13,-1,-1,13,13,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]]}]}"
             }
           ],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "depth": 1,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "",
-          "name": "Decorado",
-          "persistentUuid": "73ac1dc9-0ba7-4c7b-aaef-ca9569ed9375",
-          "width": 0,
-          "x": 448,
-          "y": 160,
-          "zOrder": 4,
-          "numberProperties": [
-            {
-              "name": "animation",
-              "value": 0
-            }
-          ],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "depth": 1,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "",
-          "name": "Decorado",
-          "persistentUuid": "e88fb727-3b85-4a9b-bf79-bb72e1d8910d",
-          "width": 0,
-          "x": 448,
-          "y": 496,
-          "zOrder": 4,
-          "numberProperties": [
-            {
-              "name": "animation",
-              "value": 1
-            }
-          ],
-          "stringProperties": [],
           "initialVariables": []
         },
         {
@@ -170820,7 +170455,29 @@
           "name": "Decorado",
           "persistentUuid": "e79fc98d-8f22-4331-8956-7f3f4967936d",
           "width": 0,
-          "x": 544,
+          "x": 808,
+          "y": 464,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 3
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "depth": 1,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Decorado",
+          "persistentUuid": "a0ec8fb8-6e64-41c0-a192-f40d6b457780",
+          "width": 0,
+          "x": 808,
           "y": 176,
           "zOrder": 4,
           "numberProperties": [
@@ -170840,37 +170497,15 @@
           "keepRatio": true,
           "layer": "",
           "name": "Decorado",
-          "persistentUuid": "a0ec8fb8-6e64-41c0-a192-f40d6b457780",
-          "width": 0,
-          "x": 640,
-          "y": 176,
-          "zOrder": 4,
-          "numberProperties": [
-            {
-              "name": "animation",
-              "value": 3
-            }
-          ],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "depth": 1,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "",
-          "name": "Decorado",
           "persistentUuid": "7a9c8b72-b80e-4d53-a592-ba5b93b25881",
           "width": 0,
-          "x": 764,
+          "x": 672,
           "y": 176,
           "zOrder": 4,
           "numberProperties": [
             {
               "name": "animation",
-              "value": 4
+              "value": 1
             }
           ],
           "stringProperties": [],
@@ -170886,15 +170521,10 @@
           "name": "Decorado",
           "persistentUuid": "d09b3169-6b4a-466a-af60-f2d9ee45df81",
           "width": 0,
-          "x": 764,
-          "y": 384,
+          "x": 544,
+          "y": 160,
           "zOrder": 4,
-          "numberProperties": [
-            {
-              "name": "animation",
-              "value": 5
-            }
-          ],
+          "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
         },
@@ -170908,8 +170538,8 @@
           "name": "TV_MapaSelector",
           "persistentUuid": "861d82c0-d097-4b33-8987-c5f48f9a0050",
           "width": 0,
-          "x": 380,
-          "y": 224,
+          "x": 448,
+          "y": 152,
           "zOrder": 4,
           "numberProperties": [],
           "stringProperties": [],
@@ -170926,7 +170556,7 @@
           "persistentUuid": "6bf5a8b7-394e-4c44-ba46-a8474b20709e",
           "width": 32,
           "x": 448,
-          "y": 304,
+          "y": 320,
           "zOrder": 2,
           "numberProperties": [],
           "stringProperties": [],
@@ -170941,8 +170571,8 @@
           "name": "Contenedor",
           "persistentUuid": "388db241-f8f2-4bde-bfbd-cdeed732b25a",
           "width": 0,
-          "x": 300,
-          "y": 208,
+          "x": 240,
+          "y": 228,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -170973,8 +170603,8 @@
           "name": "MesaTrabajo",
           "persistentUuid": "43ebdeef-5b08-4a19-90a0-dd4334d9f3fb",
           "width": 0,
-          "x": 216,
-          "y": 296,
+          "x": 168,
+          "y": 312,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171001,8 +170631,8 @@
           "name": "Vendedor",
           "persistentUuid": "49dac517-029c-4706-bfd8-fb77810e6b39",
           "width": 32,
-          "x": 544,
-          "y": 200,
+          "x": 528,
+          "y": 192,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171029,8 +170659,8 @@
           "name": "Vendedor",
           "persistentUuid": "0f120c2f-f28a-4c6f-b07c-01cdc5f6e6a8",
           "width": 32,
-          "x": 640,
-          "y": 200,
+          "x": 672,
+          "y": 208,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171057,8 +170687,8 @@
           "name": "Vendedor",
           "persistentUuid": "959751b6-e03d-4bec-8592-e456a7485a22",
           "width": 32,
-          "x": 764,
-          "y": 200,
+          "x": 808,
+          "y": 208,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171085,8 +170715,8 @@
           "name": "Vendedor",
           "persistentUuid": "484079ee-4a1a-4e0b-8767-31b959ab31bd",
           "width": 32,
-          "x": 764,
-          "y": 408,
+          "x": 808,
+          "y": 492,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171113,8 +170743,8 @@
           "name": "Vendedor",
           "persistentUuid": "1ffbd529-9b01-4d2c-9639-eddbe43ac1df",
           "width": 32,
-          "x": 344,
-          "y": 280,
+          "x": 352,
+          "y": 256,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171140,8 +170770,8 @@
           "name": "Instalacion",
           "persistentUuid": "1e1b1140-c32f-4a6f-ae4b-3eb8b6980a81",
           "width": 0,
-          "x": 64,
-          "y": 96,
+          "x": 40,
+          "y": 104,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171167,8 +170797,8 @@
           "name": "Instalacion",
           "persistentUuid": "fd7cad7c-a889-49f9-a3e2-ced7257ec2cd",
           "width": 0,
-          "x": 128,
-          "y": 96,
+          "x": 102,
+          "y": 104,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171194,8 +170824,8 @@
           "name": "Instalacion",
           "persistentUuid": "f7b3b649-438d-411f-8f3c-1a262fafade4",
           "width": 0,
-          "x": 192,
-          "y": 96,
+          "x": 164,
+          "y": 104,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171221,8 +170851,8 @@
           "name": "Instalacion",
           "persistentUuid": "9ff41224-bb30-447f-bb15-94aa51b77a7f",
           "width": 0,
-          "x": 256,
-          "y": 96,
+          "x": 226,
+          "y": 104,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171248,8 +170878,8 @@
           "name": "Instalacion",
           "persistentUuid": "e59b4cad-8db1-4084-b0ab-823404b5b193",
           "width": 0,
-          "x": 64,
-          "y": 200,
+          "x": 40,
+          "y": 208,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171275,8 +170905,8 @@
           "name": "Instalacion",
           "persistentUuid": "724471ae-d747-4d30-963f-7536702942cf",
           "width": 0,
-          "x": 64,
-          "y": 296,
+          "x": 40,
+          "y": 400,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171302,8 +170932,8 @@
           "name": "Instalacion",
           "persistentUuid": "933341b6-5837-4a9a-8b96-9d4fed987aa8",
           "width": 0,
-          "x": 64,
-          "y": 400,
+          "x": 40,
+          "y": 500,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171329,8 +170959,8 @@
           "name": "Instalacion",
           "persistentUuid": "c6d3aa99-af5c-4291-945d-2e65ac54106d",
           "width": 0,
-          "x": 128,
-          "y": 400,
+          "x": 102,
+          "y": 500,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171356,8 +170986,8 @@
           "name": "Instalacion",
           "persistentUuid": "6835800a-ea51-4871-a212-49013a125806",
           "width": 0,
-          "x": 192,
-          "y": 400,
+          "x": 164,
+          "y": 500,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171383,8 +171013,8 @@
           "name": "Instalacion",
           "persistentUuid": "a94f056b-61d3-47ac-a966-f64562f49dc3",
           "width": 0,
-          "x": 256,
-          "y": 400,
+          "x": 226,
+          "y": 500,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171410,8 +171040,8 @@
           "name": "Instalacion",
           "persistentUuid": "ba046d0e-697d-47d7-97d9-76340fad4de7",
           "width": 0,
-          "x": 600,
-          "y": 336,
+          "x": 628,
+          "y": 470,
           "zOrder": 4,
           "numberProperties": [],
           "stringProperties": [],
@@ -171433,7 +171063,7 @@
           "opacity": 0,
           "persistentUuid": "ecdc2d05-b2de-4e75-88dd-2c8c398e9d1b",
           "width": 192,
-          "x": 352,
+          "x": 320,
           "y": 96,
           "zOrder": -1,
           "numberProperties": [],
@@ -171499,7 +171129,7 @@
           "opacity": 0,
           "persistentUuid": "baaa15a2-c57a-4e8c-a234-15b7895cfd5f",
           "width": 288,
-          "x": 576,
+          "x": 608,
           "y": 96,
           "zOrder": -1,
           "numberProperties": [],
@@ -171533,7 +171163,7 @@
           "persistentUuid": "e4d84a7a-011e-46e7-8444-135a736defbd",
           "width": 224,
           "x": 320,
-          "y": 256,
+          "y": 224,
           "zOrder": -1,
           "numberProperties": [],
           "stringProperties": [],
@@ -171579,7 +171209,7 @@
             {
               "name": "Color",
               "type": "string",
-              "value": "70;56;20"
+              "value": "40;70;76"
             }
           ]
         },
@@ -171593,8 +171223,8 @@
           "name": "LuzNivel",
           "persistentUuid": "8a787c01-f662-4395-a1d7-90c55b717fc1",
           "width": 32,
-          "x": 380,
-          "y": 200,
+          "x": 160,
+          "y": 300,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -171602,12 +171232,12 @@
             {
               "name": "Radio",
               "type": "number",
-              "value": 80
+              "value": 200
             },
             {
               "name": "Color",
               "type": "string",
-              "value": "10;50;60"
+              "value": "60;44;20"
             }
           ]
         },
@@ -171621,8 +171251,8 @@
           "name": "LuzNivel",
           "persistentUuid": "8939ea6c-a35b-45fd-8b0b-9897c4f73d7b",
           "width": 32,
-          "x": 448,
-          "y": 440,
+          "x": 736,
+          "y": 300,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -171630,12 +171260,12 @@
             {
               "name": "Radio",
               "type": "number",
-              "value": 130
+              "value": 200
             },
             {
               "name": "Color",
               "type": "string",
-              "value": "60;44;16"
+              "value": "56;40;24"
             }
           ]
         },
@@ -171649,8 +171279,8 @@
           "name": "LuzNivel",
           "persistentUuid": "8e91e294-d50b-409f-880c-0c75c24a99d2",
           "width": 32,
-          "x": 640,
-          "y": 150,
+          "x": 448,
+          "y": 420,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -171658,12 +171288,12 @@
             {
               "name": "Radio",
               "type": "number",
-              "value": 100
+              "value": 170
             },
             {
               "name": "Color",
               "type": "string",
-              "value": "50;36;14"
+              "value": "40;36;44"
             }
           ]
         },
@@ -171677,8 +171307,8 @@
           "name": "LuzNivel",
           "persistentUuid": "17121f8a-6b89-43d4-bdd1-4bc53ac830a6",
           "width": 32,
-          "x": 764,
-          "y": 150,
+          "x": 160,
+          "y": 110,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -171686,12 +171316,12 @@
             {
               "name": "Radio",
               "type": "number",
-              "value": 100
+              "value": 120
             },
             {
               "name": "Color",
               "type": "string",
-              "value": "50;36;14"
+              "value": "40;30;14"
             }
           ]
         },
@@ -171705,36 +171335,8 @@
           "name": "LuzNivel",
           "persistentUuid": "3da8d7e9-53a5-4aa8-8dc9-da1686b397e7",
           "width": 32,
-          "x": 764,
-          "y": 360,
-          "zOrder": 0,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": [
-            {
-              "name": "Radio",
-              "type": "number",
-              "value": 100
-            },
-            {
-              "name": "Color",
-              "type": "string",
-              "value": "50;36;14"
-            }
-          ]
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "depth": 1,
-          "height": 32,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "LuzNivel",
-          "persistentUuid": "bb34b017-b420-4569-9f9b-dd2c03d72d3f",
-          "width": 32,
-          "x": 216,
-          "y": 270,
+          "x": 736,
+          "y": 120,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -171747,7 +171349,7 @@
             {
               "name": "Color",
               "type": "string",
-              "value": "46;36;18"
+              "value": "40;30;14"
             }
           ]
         }
@@ -172067,64 +171669,6 @@
           "effects": [],
           "behaviors": [],
           "animations": [
-            {
-              "name": "Arco",
-              "useMultipleDirections": false,
-              "directions": [
-                {
-                  "looping": false,
-                  "timeBetweenFrames": 0.1,
-                  "sprites": [
-                    {
-                      "hasCustomCollisionMask": false,
-                      "image": "Decorado_Arco.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 64.0,
-                        "y": 112
-                      },
-                      "centerPoint": {
-                        "automatic": false,
-                        "name": "centre",
-                        "x": 64.0,
-                        "y": 112
-                      },
-                      "customCollisionMask": []
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "Altar",
-              "useMultipleDirections": false,
-              "directions": [
-                {
-                  "looping": false,
-                  "timeBetweenFrames": 0.1,
-                  "sprites": [
-                    {
-                      "hasCustomCollisionMask": false,
-                      "image": "Decorado_Altar.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 48.0,
-                        "y": 88
-                      },
-                      "centerPoint": {
-                        "automatic": false,
-                        "name": "centre",
-                        "x": 48.0,
-                        "y": 88
-                      },
-                      "customCollisionMask": []
-                    }
-                  ]
-                }
-              ]
-            },
             {
               "name": "Tablon",
               "useMultipleDirections": false,
@@ -198904,11 +198448,11 @@
                         "  if (sis.getChild(\"Aplicable\").getAsNumber() === 1) {",
                         "    const c = g.get(\"Partida\").getChild(\"Carga\").toJSObject() || {};",
                         "    const version = sis.getChild(\"VersionLeida\").getAsNumber();",
-                        "    perfil.getChild(\"Migraciones\").getChild(\"SantuarioCampo\").setNumber(1);",
+                        "    perfil.getChild(\"Migraciones\").getChild(\"SantuarioHabitacion\").setNumber(1);",
                         "    if (c.Posicion) {",
                         "      perfil.getChild(\"Posicion\").getChild(\"X\").setNumber(num(c.Posicion.X, 400));",
                         "      perfil.getChild(\"Posicion\").getChild(\"Y\").setNumber(num(c.Posicion.Y, 400));",
-                        "      perfil.getChild(\"Posicion\").getChild(\"Guardada\").setNumber(num(c.Migraciones && c.Migraciones.SantuarioCampo === 1 ? c.Posicion.Guardada : 0, 0)); // partidas viejas: sin posicion (o la de otro plano del Santuario)",
+                        "      perfil.getChild(\"Posicion\").getChild(\"Guardada\").setNumber(num(c.Migraciones && c.Migraciones.SantuarioHabitacion === 1 ? c.Posicion.Guardada : 0, 0)); // partidas viejas: sin posicion (o la de otro plano del Santuario)",
                         "    }",
                         "    // Integridad del Santuario (fase 63). Partidas viejas: entero.",
                         "    { const rb = c.Robot || {}; perfil.getChild(\"Robot\").fromJSObject({ Actual: typeof rb.Actual === \"number\" && rb.Actual >= 0 ? rb.Actual : -1, Estructural: num(rb.Estructural, 0) }); }",
@@ -207854,7 +207398,7 @@
                 "  const { G, arr } = L.dentro;",
                 "  Object.assign(L, {",
                 "    perfilDefecto: function () {",
-                "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], CajaFuerte: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioCampo: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1, Id: \"\" }, Robot: { Actual: -1, Estructural: 0 },",
+                "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], CajaFuerte: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioHabitacion: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1, Id: \"\" }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
                 "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Cartografia: {}, Marcadores: {}, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
                 "    },",

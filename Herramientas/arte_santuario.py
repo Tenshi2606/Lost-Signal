@@ -1,8 +1,8 @@
-"""Dibujos provisionales del Santuario (fase 237, ADR-133): sus tiles, su decorado y los vendedores.
+"""Dibujos provisionales del Santuario (fases 237-238, ADR-133): sus tiles, su decorado y los vendedores.
 Uso:  python3 Herramientas/arte_santuario.py proyecto.json [--rehacer]      (necesita Pillow; cierra GDevelop antes)
 - Pinta solo los PNG que faltan y pone sus animaciones. Con --rehacer los vuelve a pintar todos. Dibujo definitivo: pinta encima del PNG con el mismo nombre y no uses --rehacer despues.
-- Tiles (Nivel_Santuario_Tiles.png, 8 x 8 de 32 px, los mismos sitios que los demas temas): 0-3 hierba | 4-5 tarima | 6-7 losas | 8 seto visto desde arriba | 9-11 cara del seto | 12 tronco de arbol en flor | 13 banco | 14 obstaculo invisible (va debajo de un Decorado)
-  15 tronco | 16 farol de piedra | 17 farol de poste | 18-19 petalos y hojas | 20-21 flores | 22 hierba alta | 23 helecho | 24 setas | 25 losa suelta | 26 nenufar | 27 piedras | 28 sombra | 29 murete (choca) | 30 escalera | 31 camino | 32 agua | 40-43 borde de hierba (arriba, derecha, abajo, izquierda) y 44-47 en esquina (NE, SE, SO, NO), en Decoraciones encima del camino, las losas o el agua | 56 flores que se mecen
+- Tiles (Nivel_Santuario_Tiles.png, 8 x 8 de 32 px): 0-3 suelo del recibidor | 4-5 tarima del taller | 6-7 losas del mercado | 8 muro visto desde arriba | 9-11 cara del muro | 13 banco | 14 obstaculo invisible (va debajo de un Decorado)
+  17 lampara | 18 cables | 19 rejilla
 - Decorado nuevo: una funcion mas en DECORADO (nombre: funcion, ancho, alto; el origen es el centro de abajo) y colocarlo en la escena con el tile 14 debajo si tiene que chocar.
 - Vendedor nuevo: una funcion mas en GENTE con el Id de DatosGame.Vendedores. Tres animaciones por persona: <Id>_Quieto, <Id>_Trabaja y <Id>_Saluda (las pone lsComercio). Sin dibujo propio sale el robot normal con el Color del vendedor."""
 import sys, os, random, math, copy
@@ -12,15 +12,16 @@ import nuevo_tema as nt
 from nuevo_tema import grano, lisa, k
 from arte_mundo import L, rgb
 from PIL import Image, ImageDraw, ImageChops
-T = 32; HIERBA = (96, 142, 70); TIERRA = (150, 122, 84); LOSA = (150, 150, 146); MADERA = (140, 98, 60); AGUA = (62, 122, 140); SETO = (52, 92, 50)
+T = 32; SUELO = (104, 106, 116); LOSA = (150, 148, 140); MADERA = (140, 98, 60); MURO = (112, 104, 116)
 def vacio(w=T, h=T): return Image.new("RGBA", (w, h), (0, 0, 0, 0))
 def granea(im, rnd, n): a = im.getchannel("A"); im = grano(im, rnd, n); im.putalpha(a); return im
 # ---------- Tiles ----------
-def hierba(rnd, matas=0):
-    im = grano(lisa(HIERBA), rnd, 5); d = ImageDraw.Draw(im)
-    for _ in range(4 + matas):
-        x, y, f = rnd.randint(2, 28), rnd.randint(5, 30), rnd.choice((.84, .9, 1.12, 1.2)); [d.line([x + i * 2, y, x + i * 2 + i - 1, y - 2 - (i == 1)], fill=(*k(HIERBA, f), 255)) for i in range(3)]
-    return im
+def suelo(rnd, i):  # plancha de hormigon del recibidor
+    im = grano(lisa(SUELO), rnd, 4); d = ImageDraw.Draw(im)
+    d.line([0, 0, 31, 0], fill=(*k(SUELO, 1.14), 255)); d.line([0, 0, 0, 31], fill=(*k(SUELO, 1.14), 255)); d.line([31, 0, 31, 31], fill=(*k(SUELO, .74), 255)); d.line([0, 31, 31, 31], fill=(*k(SUELO, .74), 255))
+    if i == 1: [d.ellipse([x, y, x + 2, y + 2], fill=(*k(SUELO, .7), 255)) for x, y in ((3, 3), (26, 3), (3, 26), (26, 26))]
+    if i == 2: d.line([5, 22, 12, 17, 15, 19], fill=(*k(SUELO, .78), 255))
+    return grano(im, rnd, 3)
 def tarima(rnd, i):
     im = grano(lisa(MADERA), rnd, 5); d = ImageDraw.Draw(im)
     for n, y in enumerate(range(0, 32, 8)):
@@ -31,112 +32,34 @@ def losas(rnd, i):
     im = grano(lisa(k(LOSA, .62)), rnd, 5); d = ImageDraw.Draw(im)
     for x, y, w, h in (((0, 0, 15, 11), (17, 0, 14, 15), (0, 13, 15, 18), (17, 17, 14, 14)), ((0, 0, 20, 14), (22, 0, 9, 14), (0, 16, 10, 15), (12, 16, 19, 15)))[i]:
         c = k(LOSA, rnd.uniform(.93, 1.08)); d.rounded_rectangle([x, y, x + w - 1, y + h - 1], 2, fill=(*c, 255)); d.line([x + 1, y, x + w - 2, y], fill=(*k(c, 1.16), 255)); d.line([x + 1, y + h - 1, x + w - 2, y + h - 1], fill=(*k(c, .8), 255))
-    for _ in range(3): x, y = rnd.choice(((16, rnd.randint(0, 31)), (rnd.randint(0, 31), 15))); d.ellipse([x - 1, y - 1, x + 2, y + 1], fill=(*k(HIERBA, .95), 255))
     return grano(im, rnd, 4)
-def seto(rnd, cara, flor=0):
-    im = lisa(k(SETO, .6)); d = ImageDraw.Draw(im)
-    for f, n in ((.75, 34), (.95, 30), (1.2, 22), (1.5, 9)):
-        for _ in range(n): x, y = rnd.randint(-1, 31), rnd.randint(-1, 31); r = rnd.randint(1, 3); [d.ellipse([x + a - r, y + b - r, x + a + r, y + b + r], fill=(*k(SETO, f), 255)) for a in (-32, 0, 32) for b in ((-32, 0, 32) if not cara else (0,))]
-    if cara:
-        q = im.load()
-        for y in range(T):
-            for x in range(T): q[x, y] = (*k(q[x, y][:3], 1.15 - y * .02), 255)
-        d.line([0, 31, 31, 31], fill=(24, 34, 22, 255)); d.line([0, 30, 31, 30], fill=(34, 48, 30, 255))
-        for _ in range(flor * 5): x, y = rnd.randint(2, 28), rnd.randint(4, 24); c = rnd.choice(((240, 170, 200), (250, 236, 240), (238, 196, 90))); d.ellipse([x, y, x + 2, y + 2], fill=(*c, 255)); d.point((x + 1, y + 1), fill=(250, 220, 120, 255))
-    return grano(im, rnd, 4)
-def flores(rnd, colores, n=6):
+def muro(rnd, cara, adorno=0):  # visto desde arriba (8) y su cara (9-11: lisa, con tuberia, con rejilla)
+    im = grano(lisa(MURO), rnd, 4); d = ImageDraw.Draw(im)
+    if not cara:
+        d.rectangle([0, 0, 31, 31], outline=(*k(MURO, .8), 255)); d.line([2, 2, 29, 2], fill=(*k(MURO, 1.2), 255)); return grano(im, rnd, 3)
+    for y in range(T): d.line([0, y, 31, y], fill=(*k(MURO, .86 - y * .008), 255))
+    d.line([0, 0, 31, 0], fill=(*k(MURO, 1.35), 255)); d.line([0, 1, 31, 1], fill=(*k(MURO, 1.1), 255)); d.line([15, 2, 15, 27], fill=(*k(MURO, .5), 255))
+    d.rectangle([0, 28, 31, 31], fill=(*k(MURO, .34), 255))
+    if adorno == 1: d.rectangle([0, 9, 31, 13], fill=(150, 98, 60, 255)); d.line([0, 9, 31, 9], fill=(202, 140, 88, 255)); d.rectangle([7, 8, 10, 14], fill=(96, 70, 52, 255))
+    if adorno == 2: d.rectangle([7, 8, 24, 20], fill=(30, 32, 38, 255)); [d.line([9, y, 22, y], fill=(*k(MURO, .9), 255)) for y in (11, 14, 17)]
+    return grano(im, rnd, 3)
+def suelto(i, rnd):  # 17-19, transparentes
     im = vacio(); d = ImageDraw.Draw(im)
-    for _ in range(n):
-        x, y, c = rnd.randint(4, 27), rnd.randint(6, 26), rnd.choice(colores); d.line([x, y, x, y + 3], fill=(*k(HIERBA, .7), 255))
-        for a, b in ((-1, 0), (1, 0), (0, -1), (0, 1)): d.point((x + a, y + b), fill=(*c, 255))
-        d.point((x, y), fill=(250, 214, 96, 255))
-    return im
-def bordes(rnd):  # la hierba entra por encima del camino, las losas o el agua: tapa el corte recto del tile. Arriba, derecha, abajo, izquierda y las esquinas NE, SE, SO, NO
-    def lado(d):
-        for t in range(T):
-            h = 3 + round(1.6 * math.sin(t * 2 * math.pi / 32) + 1.2 * math.sin(t * 6 * math.pi / 32)) + (t * 7 % 3 == 0)
-            for q in range(max(1, h)): d.point((t, q), fill=(*k(HIERBA, rnd.choice((.92, 1, 1.05)) if q < h - 1 else .74), 255))
-    a = vacio(); lado(ImageDraw.Draw(a)); a = granea(a, rnd, 4); e = vacio(); d = ImageDraw.Draw(e); [d.ellipse([31 - r, -r, 31 + r, r], fill=(*k(HIERBA, f), 255)) for r, f in ((9, .74), (8, 1))]; e = granea(e, rnd, 4)
-    e.alpha_composite(a); e.alpha_composite(a.rotate(-90)); im = vacio(8 * T)
-    for i in range(4): im.paste(a.rotate(-90 * i), (i * T, 0)); im.paste(e.rotate(-90 * i), ((i + 4) * T, 0))
-    return im
-def suelto(i, rnd):  # 16-31, transparentes
-    im = vacio(); d = ImageDraw.Draw(im); e = lambda *q, c, f=1: d.ellipse(q, fill=(*k(c, f), 255)); P = (152, 150, 142)
-    if i == 16:  # farol de piedra
-        d.ellipse([6, 24, 27, 31], fill=(10, 14, 8, 80)); d.rectangle([10, 25, 22, 29], fill=(*k(P, .7), 255)); d.rectangle([13, 17, 19, 25], fill=(*k(P, .9), 255)); d.rectangle([9, 9, 23, 17], fill=(*k(P, .8), 255)); d.rectangle([12, 10, 20, 16], fill=(255, 214, 120, 255)); d.rectangle([14, 11, 18, 15], fill=(255, 244, 200, 255))
-        d.polygon([(5, 9), (27, 9), (20, 3), (12, 3)], fill=(*k(P, 1.05), 255)); d.line([6, 9, 26, 9], fill=(*k(P, .55), 255)); d.rectangle([14, 0, 18, 3], fill=(*k(P, .9), 255))
-    elif i == 17:  # farol colgado de un poste
-        d.ellipse([9, 26, 25, 31], fill=(10, 14, 8, 80)); d.rectangle([15, 4, 18, 29], fill=(92, 62, 38, 255)); d.line([15, 4, 15, 29], fill=(130, 90, 56, 255)); d.line([9, 5, 24, 5], fill=(92, 62, 38, 255), width=2); d.rectangle([6, 8, 13, 17], fill=(70, 50, 34, 255)); d.rectangle([7, 10, 12, 15], fill=(255, 208, 104, 255)); d.rectangle([9, 11, 10, 14], fill=(255, 246, 206, 255))
-    elif i in (18, 19):
-        for _ in range(9): x, y = rnd.randint(1, 29), rnd.randint(1, 29); c = rnd.choice(((244, 178, 204), (250, 214, 226)) if i == 18 else ((206, 164, 74), (150, 170, 80))); d.line([x, y, x + 1, y + rnd.randint(0, 1)], fill=(*c, 255))
-    elif i == 20: im = flores(rnd, ((250, 248, 244), (244, 236, 250)))
-    elif i == 21: im = flores(rnd, ((238, 106, 96), (246, 196, 82), (176, 130, 226)), 7)
-    elif i in (22, 23):  # hierba alta y helecho
-        for _ in range(16 if i == 22 else 0): x, h = rnd.randint(6, 25), rnd.randint(7, 15); d.line([x, 27, x + rnd.randint(-3, 3), 27 - h], fill=(*k(HIERBA, rnd.choice((.7, .9, 1.15, 1.3))), 255))
-        for q in range(9 if i == 23 else 0): g = math.radians(195 + q * 19); [d.ellipse([16 + n * 2 * math.cos(g) - 1, 24 + n * 2 * math.sin(g) + n * n * .12 - 1, 16 + n * 2 * math.cos(g) + 1, 24 + n * 2 * math.sin(g) + n * n * .12 + 1], fill=(*k(SETO, 1 + n * .1), 255)) for n in range(1, 7)]
-    elif i == 24:
-        for x, y, r in ((10, 18, 4), (18, 22, 3), (15, 13, 2)): d.rectangle([x - 1, y, x + 1, y + r + 2], fill=(232, 222, 200, 255)); d.pieslice([x - r - 1, y - r, x + r + 1, y + r], 180, 360, fill=(190, 72, 60, 255)); d.point([(x - 1, y - 2), (x + 2, y - 1)], fill=(250, 240, 230, 255))
-    elif i == 25: e(4, 7, 27, 26, c=LOSA, f=.6); e(4, 5, 27, 23, c=LOSA); d.arc([5, 6, 26, 22], 190, 300, fill=(*k(LOSA, 1.2), 255)); d.line([11, 12, 16, 15, 21, 14], fill=(*k(LOSA, .75), 255))
-    elif i == 26:
-        for x, y, r in ((9, 12, 7), (22, 21, 6)): d.pieslice([x - r, y - r * .7, x + r, y + r * .7], 30, 340, fill=(86, 150, 78, 255), outline=(50, 98, 54, 255))
-        d.ellipse([8, 8, 13, 12], fill=(248, 196, 214, 255)); d.ellipse([9, 9, 11, 10], fill=(255, 240, 220, 255))
-    elif i == 27:
-        for x, y, r in ((10, 19, 6), (20, 22, 4), (18, 13, 3)): e(x - r, y - r * .6, x + r, y + r * .8, c=P, f=.6); e(x - r, y - r * .8, x + r, y + r * .5, c=P); d.arc([x - r + 1, y - r * .7, x + r - 1, y + r * .4], 190, 300, fill=(*k(P, 1.25), 255))
-        d.line([6, 17, 9, 15], fill=(*k(HIERBA, .9), 255), width=2)
-    elif i == 28: [d.line([0, y, T, y], fill=(0, 0, 0, 92 - y * 8)) for y in range(11)]
-    elif i == 29:  # murete de piedra con musgo
-        d.rectangle([0, 6, 31, 31], fill=(*k(P, .5), 255))
-        for y, xs in ((14, (0, 11, 22)), (22, (-5, 6, 17, 28))): [d.rounded_rectangle([x, y, x + 9, y + 7], 2, fill=(*k(P, rnd.uniform(.74, .88)), 255)) for x in xs]
-        [d.rounded_rectangle([x, 4, x + 14, 13], 3, fill=(*k(P, 1.05), 255), outline=(*k(P, .7), 255)) for x in (0, 16)]; d.line([3, 5, 9, 5, 12, 7], fill=(*k(HIERBA, 1), 255), width=2); d.line([22, 5, 27, 5], fill=(*k(HIERBA, .85), 255), width=2)
-    elif i == 30: [(d.rectangle([0, 24 - n * 8, 31, 31 - n * 8], fill=(*k(LOSA, .8 + n * .1), 255)), d.line([0, 31 - n * 8, 31, 31 - n * 8], fill=(*k(LOSA, .45), 255)), d.line([0, 24 - n * 8, 31, 24 - n * 8], fill=(*k(LOSA, 1.15), 255))) for n in range(4)]
+    if i == 17:  # lampara de pie
+        d.ellipse([9, 26, 25, 31], fill=(0, 0, 0, 90)); d.rectangle([15, 9, 17, 29], fill=(70, 72, 80, 255)); d.line([15, 9, 15, 29], fill=(120, 122, 130, 255)); d.rectangle([10, 27, 22, 29], fill=(58, 60, 68, 255))
+        d.polygon([(8, 11), (24, 11), (20, 3), (12, 3)], fill=(196, 132, 62, 255)); d.rectangle([11, 11, 21, 12], fill=(255, 240, 190, 255))
+    elif i == 18:  # cables por el suelo
+        for c, dy in (((40, 40, 46), 0), ((150, 70, 60), 5)): d.line([(0, 14 + dy), (9, 17 + dy), (19, 12 + dy), (31, 15 + dy)], fill=(*c, 255), width=2)
+    else:  # 19: rejilla
+        d.rectangle([5, 8, 26, 23], fill=(34, 36, 42, 255), outline=(130, 132, 140, 255)); [d.line([x, 10, x, 21], fill=(96, 98, 106, 255)) for x in range(9, 25, 4)]
     return granea(im, rnd, 3)
-def camino(rnd):
-    im = grano(lisa(TIERRA), rnd, 6); d = ImageDraw.Draw(im)
-    for _ in range(7): x, y = rnd.randint(1, 27), rnd.randint(1, 28); d.ellipse([x, y, x + 2, y + 1], fill=(*k(TIERRA, rnd.choice((.8, 1.18))), 255))
-    return im
-def mecen(rnd):  # 56: flores que se mecen, 8 cuadros
-    im = vacio(8 * T); base = hierba(rnd, 5); m = [(rnd.randint(3, 28), rnd.randint(12, 30), rnd.choice(((250, 246, 240), (246, 196, 82), (244, 150, 180)))) for _ in range(8)]
-    for f in range(8):
-        q = base.copy(); d = ImageDraw.Draw(q)
-        for x, y, c in m: z = round(1.5 * math.sin(2 * math.pi * f / 8 + x * .25)); d.line([x, y, x + z, y - 6], fill=(*k(HIERBA, .68), 255)); d.rectangle([x + z - 1, y - 8, x + z + 1, y - 7], fill=(*c, 255)); d.point((x + z, y - 8), fill=(240, 190, 80, 255))
-        im.paste(q, (f * T, 0))
-    return im
 def atlas():
-    rnd = random.Random("Santuario"); at = vacio(8 * T, 8 * T); arbol = nt.natural(15, rnd); flor = arbol.copy(); q = flor.load()
-    for y in range(T):
-        for x in range(T):
-            if q[x, y][3] == 255: q[x, y] = (*k((104, 84, 78), sum(q[x, y][:3]) / 190), 255)  # corteza gris
-    t = [hierba(rnd, i * 3) for i in range(4)] + [tarima(rnd, 0), tarima(rnd, 1), losas(rnd, 0), losas(rnd, 1), seto(rnd, 0), seto(rnd, 1), seto(rnd, 1, 1), seto(rnd, 1, 2), flor, nt.mueble(MADERA, 1, rnd), vacio(), arbol]
-    t += [suelto(i, rnd) if i < 31 else camino(rnd) for i in range(16, 32)]
+    rnd = random.Random("Santuario"); at = vacio(8 * T, 8 * T)
+    t = [suelo(rnd, i) for i in (0, 0, 1, 2)] + [tarima(rnd, 0), tarima(rnd, 1), losas(rnd, 0), losas(rnd, 1), muro(rnd, 0), muro(rnd, 1), muro(rnd, 1, 1), muro(rnd, 1, 2), vacio(), nt.mueble(MADERA, 1, rnd), vacio(), vacio(), vacio()]
+    t += [suelto(i, rnd) for i in (17, 18, 19)]
     for i, im in enumerate(t): at.paste(im, (i % 8 * T, i // 8 * T))
-    at.paste(nt.animados({"Suelo": HIERBA, "Zona2": AGUA, "Agua": 1, "Exterior": 1}, random.Random("agua")).crop((0, 0, 8 * T, T)), (0, 4 * T)); at.paste(bordes(rnd), (0, 5 * T)); at.paste(mecen(rnd), (0, 7 * T)); return at
-def copa_flor():
-    im = nt.copa(random.Random(3)); q = im.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            if q[x, y][3]: v = q[x, y][1] / 130; q[x, y] = (*k((236, 160, 190), .45 + v * .55), q[x, y][3])
-    return im
+    return at
 # ---------- Decorado: el origen es el centro de abajo ----------
-PIEDRA = "#9a988e"
-def arco(l):  # arco de piedra con musgo: al otro lado, los pasillos
-    d = l.d; l.sombra(4, 100, 124, 112)
-    for i in range(12):
-        m = i * 2.7; d.rectangle([28 + m, 34 + m * 1.1, 100 - m, 106 - m * .6], fill=rgb("#d9b860", 1.02 - i * .075))
-    for i in range(4): d.rectangle([52 + i, 44 + i * 6, 76 - i, 46 + i * 6], fill=rgb("#fff6cf"))
-    d.polygon([(28, 107), (100, 107), (110, 111), (18, 111)], fill=(255, 224, 130, 110))
-    for x in (8, 100):
-        for n, y in enumerate(range(34, 104, 14)): l.caja(x + (n % 2), y, x + 20 - (n + 1) % 2, y + 13, PIEDRA)
-        l.caja(x - 3, 100, x + 23, 110, "#86847a")
-    l.caja(2, 20, 126, 34, "#a8a69a"); l.caja(12, 9, 116, 20, PIEDRA); l.caja(52, 3, 76, 24, "#b5b3a6"); d.rectangle([57, 8, 71, 18], fill=rgb("#20303a"), outline=rgb("#14141a")); d.line([60, 13, 63, 10, 66, 15, 69, 12], fill=rgb("#64e8e0"))
-    for x, y, n in ((3, 21, 9), (20, 10, 7), (84, 9, 10), (110, 21, 8), (9, 46, 4), (101, 60, 4)):
-        for j in range(n): d.ellipse([x + j * 2 - 1, y - 1 + (j % 2), x + j * 2 + 2, y + 2 + (j * 5 % 4)], fill=rgb("#6f9a4c", .8 + j % 3 * .18))
-    for x, y0, y1 in ((16, 34, 52), (106, 34, 60), (112, 34, 45)): d.line([x, y0, x - 1, (y0 + y1) // 2, x + 1, y1], fill=rgb("#5c8a44")); [d.ellipse([x - 2, y, x, y + 2], fill=rgb("#7fae58")) for y in range(y0 + 4, y1, 5)]
-def altar(l):  # la tele de piedra del Santuario, con velas
-    d = l.d; l.sombra(4, 74, 92, 87); l.caja(8, 68, 88, 82, "#86847a"); l.caja(16, 58, 80, 70, PIEDRA); l.caja(28, 46, 68, 60, "#8f8d82")
-    d.rounded_rectangle([20, 10, 76, 50], 6, fill=rgb(PIEDRA), outline=rgb("#14141a")); d.rounded_rectangle([26, 15, 70, 45], 4, fill=rgb("#243a40"), outline=rgb("#14141a")); d.rectangle([37, 22, 42, 34], fill=rgb("#7ff0e6")); d.rectangle([54, 22, 59, 34], fill=rgb("#7ff0e6")); [d.line([28, y, 68, y], fill=(20, 40, 46, 90)) for y in range(17, 45, 3)]
-    d.line([38, 10, 28, 1], fill=rgb("#6e6c64"), width=2); d.line([58, 10, 68, 1], fill=rgb("#6e6c64"), width=2)
-    for x, y, n in ((20, 11, 6), (62, 48, 6), (17, 58, 8), (70, 68, 8), (9, 68, 5)): [d.ellipse([x + j * 2 - 1, y - 1 + j % 2, x + j * 2 + 2, y + 2 + j * 5 % 4], fill=rgb("#6f9a4c", .8 + j % 3 * .18)) for j in range(n)]
-    for x, y, h in ((12, 68, 7), (17, 68, 4), (80, 68, 8), (85, 68, 5), (24, 58, 5), (72, 58, 4)): d.rectangle([x - 1, y - h, x + 1, y], fill=rgb("#efe6cc")); l.luz(x, y - h - 2, "#ffc860"); d = l.d; d.line([x, y - h - 3, x, y - h - 1], fill=rgb("#fff4c8"))
 def puesto(l, tela, cosas):  # toldo a rayas, mostrador y genero
     d = l.d; l.sombra(2, 70, 110, 83); [l.caja(x, 18, x + 4, 76, "#6b4a34") for x in (6, 102)]; d.rectangle([11, 30, 101, 60], fill=rgb("#3a2a22"))
     d.line([12, 44, 100, 44], fill=rgb("#8a6246"), width=2); cosas(l); d = l.d
@@ -156,7 +79,7 @@ def g_chatarra(l):
 def tablon(l):  # tablon de encargos
     d = l.d; l.sombra(6, 58, 58, 67); [l.caja(x, 8, x + 4, 63, "#6b4a34") for x in (8, 52)]; l.caja(4, 12, 60, 46, "#8a6246"); d.polygon([(0, 13), (32, 1), (64, 13), (60, 16), (32, 6), (4, 16)], fill=rgb("#a8503c"), outline=rgb("#14141a"))
     for x, y, w, h, c in ((9, 19, 12, 14, "#efe6cc"), (24, 17, 14, 11, "#f4eedc"), (42, 20, 13, 16, "#e8d8a8"), (12, 35, 16, 8, "#e6e0cc"), (31, 31, 9, 12, "#efe6cc")): d.rectangle([x, y, x + w, y + h], fill=rgb(c)); [d.line([x + 2, q, x + w - 2, q], fill=rgb("#8a8478")) for q in range(y + 4, y + h - 1, 3)]; d.point((x + w // 2, y + 1), fill=rgb("#d84848"))
-DECORADO = {"Arco": (arco, 128, 112), "Altar": (altar, 96, 88), "Tablon": (tablon, 64, 68), "Puesto_Armas": (lambda l: puesto(l, "#b8483e", g_armas), 112, 84), "Puesto_Piezas": (lambda l: puesto(l, "#3f78a8", g_mecanico), 112, 84), "Puesto_Chatarra": (lambda l: puesto(l, "#b07a34", g_chatarra), 112, 84)}
+DECORADO = {"Tablon": (tablon, 64, 68), "Puesto_Armas": (lambda l: puesto(l, "#b8483e", g_armas), 112, 84), "Puesto_Piezas": (lambda l: puesto(l, "#3f78a8", g_mecanico), 112, 84), "Puesto_Chatarra": (lambda l: puesto(l, "#b07a34", g_chatarra), 112, 84)}
 # ---------- Vendedores: 32 x 32, miran a la derecha. a = "Quieto" | "Trabaja" | "Saluda"; f = cuadro; b = cuanto baja el cuerpo al respirar ----------
 def mano(d, x0, y0, x1, y1, c): d.line([x0, y0, x1, y1], fill=rgb(c), width=3); d.rectangle([x1 - 1, y1 - 1, x1 + 1, y1 + 1], fill=rgb(c, 1.35))
 def saluda(f): return ((26, 10), (28, 8), (28, 6), (28, 8))[f]
@@ -221,8 +144,6 @@ def anima(o, nombre, sprites, seg=.1):
 def todo(p, ruta, rehacer=False):
     recurso(p, ruta, "assets/mundo/Nivel_Santuario_Tiles.png", atlas, rehacer)
     obj = lambda n: next((o for o in p["objects"] + escena(p, "Santuario")["objects"] if o["name"] == n), None)
-    alto = obj("Alto"); r = recurso(p, ruta, "assets/mundo/altos/Arbol_Flor.png", copa_flor, rehacer)
-    if not any(a["name"] == "Arbol_Flor" for a in alto["animations"]): a = copy.deepcopy(alto["animations"][0]); a["name"] = "Arbol_Flor"; a["directions"][0]["sprites"][0]["image"] = r; alto["animations"].append(a)
     for n, (f, w, h) in DECORADO.items():
         def pinta(): l = L(w, h); f(l); return l.im
         anima(obj("Decorado"), n, [sprite(recurso(p, ruta, "assets/mundo/santuario/Decorado_%s.png" % n, pinta, rehacer), w / 2, h)])
