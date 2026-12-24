@@ -90,6 +90,9 @@ const AZAR={}; ['RobotGuardia','RobotAsalto','RobotEscopeta'].forEach(n=>{ const
 const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Celda'), CELDA0=CELDA.getAsNumber(); CELDA.setNumber(C); // las coordenadas de las pruebas estan en casillas de 40; la medida real se prueba en la fase 118
 
 // ---------- Santuario ----------
+// El Nivel 1 se sale directo y sin permiso (ADR-132); el candado de un nivel (Requiere) sigue existiendo y se prueba aqui poniendoselo
+{ const DG=G('DatosGame').toJSObject(); assert(!DG.Mapas.Nivel1.Requiere&&!DG.Misiones.Mis_Nivel1.Requiere&&DG.Config.Expediciones.Salidas.includes('Nivel1'));
+['Mapas','Misiones'].forEach(k=>G('DatosGame').getChild(k).getChild(k==='Mapas'?'Nivel1':'Mis_Nivel1').getChild('Requiere').fromJSObject(['Mejora_AccesoNivel1'])); G('DatosGame').getChild('Config').getChild('Expediciones').getChild('Salidas').fromJSObject(DG.Config.Expediciones.Salidas.filter(k=>k!=='Nivel1')); }
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(typeof hub.getGame().lsProgreso.version,'number'); assert.equal(typeof hub.getGame().lsModulos.version,'number');
@@ -207,7 +210,7 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   const aviso=()=>hub.lsAviso&&hub.lsAviso.texto; const click=(x,y)=>{ hub.inputM.cx=x; hub.inputM.cy=y; hub.inputM.down=true; frame(hub,COM,UI); hub.inputM.down=false; frame(hub,COM,UI); }; const hacerTrato=()=>click(...BTN);
   const enZ=f=>{ const e=L().find(f), z=e.Tienda?ZC:ZV; return [z[0]+e.X*C+5,z[1]+e.Y*C+5]; }, textos=()=>hub.getObjects('UI_Inv_Texto').map(t=>t.text);
   const tab=cat=>{ const k=U.pestT.find(k=>k.cat===cat); click(k.x+5,k.y+5); }, tipos=()=>stock().map(e=>Lib.def(e.ItemId).Tipo);
-  assert(U.trato && L().length===0,'casilla vacia'); assert.deepEqual(U.cats.map(k=>k.cat),['Equipo','Reparacion'],'categorias del Mecanico en orden'); assert.equal(U.catT,'Equipo','abre en la primera');
+  assert(U.trato && L().length===0,'casilla vacia'); assert.deepEqual(U.cats.map(k=>k.cat),['Equipo','Reparacion','Materiales'],'categorias del Mecanico en orden'); assert.equal(U.catT,'Equipo','abre en la primera');
   assert(stock().length>0 && tipos().every(t=>['pieza','complemento','mochila'].includes(t)),'solo equipo'); assert.deepEqual(hub.getGame().lsComercio.categorias('Armero').map(k=>k.cat),['Armas','Municion','Accesorios']); { const X=hub.getGame().lsExpediciones, n=t=>VD.Vende.filter(o=>Lib.def(o.ItemId).Rareza<=t).length; assert.equal(X.tope(),2,'con el Nivel 0 las tiendas llegan al azul (ADR-099)'); assert(n(2)<VD.Vende.length); assert.equal(hub.getGame().lsComercio.stock('Mecanico').length,n(2),'sin categoria = todo lo que cabe en el tope');
     const PF=G('Perfil'); PF.getChild('Mapas').getChild('Nivel1').setNumber(2); PF.getChild('Progreso').getChild('Mejoras').getChild('Mejora_AccesoNivel1').setNumber(1); assert.equal(X.tope(),3,'con el Nivel 1 abierto, morado'); assert.equal(hub.getGame().lsComercio.stock('Mecanico').length,VD.Vende.length);
     PF.getChild('Progreso').getChild('Mejoras').removeChild('Mejora_AccesoNivel1'); PF.getChild('Mapas').removeChild('Nivel1'); G('DatosGame').getChild('Mapas').getChild('Nivel0').getChild('Ajustes').getChild('RarezaMax').setNumber(5); hub.getGame().lsDatos.limpiar(); } // el resto de la prueba, con todo a la venta
@@ -288,7 +291,7 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   const IT=G('DatosGame').getChild('Items'), viejoValor=(k,tope)=>Math.min(tope,['Mejora_AccesoNivel1','Mejora_Alijo1','Mejora_Alijo2','Mejora_Descuento','Mejora_Extractor','Mejora_LicenciaArmero'].reduce((s,id)=>s+((IT.getChild(id).toJSObject().Efecto||{})[k]||0),0));
   G('Perfil').getChild('Santuario').getChild('Modulos').fromJSObject({}); G('Perfil').getChild('Alijo').fromJSObject([]); G('Perfil').getChild('Excedente').fromJSObject([]);
   ['Mejora_AccesoNivel1','Mejora_Alijo1','Mejora_Alijo2','Mejora_Descuento','Mejora_Extractor','Mejora_LicenciaArmero'].forEach(id=>G('Perfil').getChild('Progreso').getChild('Mejoras').getChild(id).setNumber(1));
-  assert.equal(PG.filasAlijo(),viejoValor('AlijoFilas',3)); assert.equal(PG.descuento(),viejoValor('Descuento',0.5)); assert.equal(PG.extraccionRapida(),viejoValor('ExtraccionRapida',0.5));
+  assert.equal(PG.filasAlijo(),viejoValor('AlijoFilas',3)); assert(Math.abs(PG.descuento()-viejoValor('Descuento',0.5)-0.05)<1e-9,'el permiso viejo del Nivel 1 da ahora 5 % de descuento (ADR-132)'); assert.equal(PG.extraccionRapida(),viejoValor('ExtraccionRapida',0.5));
   assert.deepEqual(['Almacen','Armeria','Comunicaciones'].map(i=>LM.nivel(i)),[2,1,3],'cada mejora cuenta una sola vez');
   ['Mejora_AccesoNivel1','Mejora_Alijo1','Mejora_Alijo2','Mejora_Descuento','Mejora_Extractor','Mejora_LicenciaArmero'].forEach(id=>assert(PG.tiene(id),id)); assert.deepEqual(PG.faltan('Nivel1'),[]);
   assert.deepEqual(LM.stats(),{Suma:{},Mult:{}},'las mejoras antiguas no tocan los stats'); assert.deepEqual(MO(),{},'no se escribe nada: idempotente');
@@ -1511,6 +1514,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
     assert(DLG0.Encargado.Opciones.includes('Kit'),'el Encargado ofrece el kit'); PF.fromJSObject(sv); }
   PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(100);
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo');
+  const ofertas=CO.ofertas; CO.ofertas=()=>({}); // primero, sin tiendas
   const mesa=hub.createObject('MesaTrabajo'); mesa.getVariables().get('Id').setString('Taller'); mesa.setPosition(530,400);
   hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); assert(hub.lsInteraccion.props.some(x=>x.includes('Usar')&&x.includes('Mesa de trabajo')),'prompt de la mesa');
   inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI);
@@ -1530,6 +1534,13 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   // mochila llena: el resultado va al alijo; si tampoco cabe, no se cobra
   PF().getChild('Mochila').fromJSObject([]); const gr=Lib.grid('Mochila'); for(let k=0;k<gr.w*gr.h;k++) Lib.meter(PF().getChild('Mochila'),Lib.nueva('KitReparacion',1),'Mochila');
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo'); assert.equal(CO.fabricar('Rec_Bateria'),'HechoAlijo'); assert.equal(cnt('Alijo','Bateria'),1,'al alijo');
+  { // ADR-132: lo que falta y se vende se compra al fabricar
+    CO.ofertas=ofertas; const cr=PF().getChild('Creditos'), M=PF().getChild('Mochila'), A=PF().getChild('Alijo'), f=id=>CO.filasMesa('Taller').find(x=>x.id===id), c0=cr.getAsNumber(), of=CO.ofertas(); ['Chatarra','Componentes','Aceite','Refrigerante','PlacaCircuito','LenteOptica'].forEach(k=>assert(of[k]>0,k+' se vende')); assert(!of.CristalEnergia&&!of.FragmentoAnomalo,'lo mas raro hay que encontrarlo');
+    M.fromJSObject([]); A.fromJSObject([]); Lib.meter(A,Lib.nueva('Componentes',1),'Alijo'); const p=15+Math.ceil(of.Componentes*2); cr.setNumber(p-1);
+    assert.deepEqual([f('Rec_FiltroSellante').ok,f('Rec_FiltroSellante').boton,CO.fabricar('Rec_FiltroSellante')],[false,'Falta dinero','Falta']); assert.equal(cnt('Alijo','Componentes'),1,'sin dinero no gasta nada');
+    cr.setNumber(p); const q=f('Rec_FiltroSellante'); assert(q.ok&&q.boton==='Comprar y fabricar'&&/Componentes 1\/3/.test(q.lineas[0])&&q.lineas[0].includes('/'+p)&&/2 Componentes/.test(q.lineas[1]),JSON.stringify(q)); assert(/Fabricado/.test(q.hacer()));
+    assert.deepEqual([cr.getAsNumber(),cnt('Alijo','Componentes'),cnt('Mochila','FiltroSellante')],[0,0,1]); assert(Lib.comprado(M.toJSObject()[0]),'lo hecho con material comprado no se vende hasta extraerlo');
+    CO.ofertas=()=>({Componentes:5}); cr.setNumber(500); assert.equal(CO.fabricar('Rec_KitReparacion'),'Falta','si solo se vende una parte, no compra nada'); assert.equal(cr.getAsNumber(),500); cr.setNumber(c0); CO.ofertas=ofertas; }
   // paginas: con pocas filas no hay botones de pagina
   assert(!U.botones.some(b=>b.pagina),'4 recetas caben en una pagina');
   inp('Atras',1); frame(hub,COM,UI); frame(hub,UI); assert(!U.abierto); mesa.deleteFromScene();

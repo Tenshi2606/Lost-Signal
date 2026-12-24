@@ -50179,39 +50179,6 @@
               "type": "structure",
               "children": [
                 {
-                  "folded": true,
-                  "name": "Salidas",
-                  "persistentUuid": "5712ee53-83db-4bc9-b5ee-0a218c66be4f",
-                  "type": "array",
-                  "children": [
-                    {
-                      "persistentUuid": "b40e3c05-ddc6-4077-9f39-e6096d0a01ca",
-                      "type": "string",
-                      "value": "Nivel0"
-                    },
-                    {
-                      "type": "string",
-                      "value": "Bosque",
-                      "persistentUuid": "33e6b85d-2915-4533-8fae-cdcd4af578f0"
-                    },
-                    {
-                      "type": "string",
-                      "value": "Campo",
-                      "persistentUuid": "a92bb6cf-90ef-459f-8377-a7ad8fbc9d8b"
-                    },
-                    {
-                      "type": "string",
-                      "value": "Alcantarillas",
-                      "persistentUuid": "ea7f01ea-10c9-45bc-8547-861db91951eb"
-                    },
-                    {
-                      "type": "string",
-                      "value": "Comercio",
-                      "persistentUuid": "1cba37d6-1630-4c56-a2ca-19bc1ad7d852"
-                    }
-                  ]
-                },
-                {
                   "name": "Categorias",
                   "type": "array",
                   "folded": true,
@@ -50233,6 +50200,44 @@
                     }
                   ],
                   "persistentUuid": "e1b0ae51-2e1e-4301-bdde-66ca8dadfd6e"
+                },
+                {
+                  "name": "Salidas",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Nivel0",
+                      "persistentUuid": "2d774ede-3585-4bd3-aa55-9bf8101ce04d"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Nivel1",
+                      "persistentUuid": "783533a7-f82f-4fde-9ed8-385e0b38a5dd"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Bosque",
+                      "persistentUuid": "511377b2-a309-493b-a650-5dfc59433d78"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Campo",
+                      "persistentUuid": "85b72823-ab02-4e12-802d-95ba4dbd2cb0"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Alcantarillas",
+                      "persistentUuid": "b8f9a8f5-a2eb-489b-b745-1a1a6a53610a"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Comercio",
+                      "persistentUuid": "f77ad4dc-0188-4495-859a-a5a91a228c6b"
+                    }
+                  ],
+                  "persistentUuid": "cb1d8352-b993-4ae0-802f-b738c9661851"
                 }
               ]
             },
@@ -76232,30 +76237,16 @@
                           "type": "structure",
                           "children": [
                             {
-                              "name": "Descripcion",
-                              "persistentUuid": "ed85fb16-5f6c-4c91-8ebd-a8e865910f17",
-                              "type": "string",
-                              "value": "Discount, faster extraction and access to Level 1."
-                            },
-                            {
                               "name": "Nombre",
                               "persistentUuid": "db3e3b35-3d1d-43d4-94ce-85df0761f7f0",
                               "type": "string",
                               "value": "Communications"
                             },
                             {
-                              "name": "Notas",
-                              "type": "structure",
-                              "folded": true,
-                              "children": [
-                                {
-                                  "name": "N3",
-                                  "type": "string",
-                                  "value": "access to Level 1",
-                                  "persistentUuid": "f295be27-702f-4a5c-bcc1-18f70d5d5f45"
-                                }
-                              ],
-                              "persistentUuid": "5aeaad98-fbaf-4af5-8141-578ff94568b7"
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Shop discount and faster extraction.",
+                              "persistentUuid": "dc7b4185-c93d-46c7-9b3b-1361ae23a2ec"
                             }
                           ]
                         },
@@ -77506,12 +77497,6 @@
                           "type": "structure",
                           "children": [
                             {
-                              "name": "Ayuda",
-                              "persistentUuid": "948b0d65-63df-41c3-9d97-537c2bdb16c6",
-                              "type": "string",
-                              "value": "Pick a recipe and press Craft: uses material from the stash, then the backpack; the result goes to the backpack (or the stash).   Esc: close"
-                            },
-                            {
                               "name": "Bloqueada",
                               "persistentUuid": "de37e976-f588-4906-b5ae-6688d99843ac",
                               "type": "string",
@@ -77614,6 +77599,30 @@
                               "persistentUuid": "2a3bfc1d-4f21-44b9-900c-22e36a52c1f1",
                               "type": "string",
                               "value": "This bench has no recipes"
+                            },
+                            {
+                              "name": "Comprar",
+                              "type": "string",
+                              "value": "Buy and craft",
+                              "persistentUuid": "647d5c58-de27-4c12-a469-409323f16cee"
+                            },
+                            {
+                              "name": "SinDinero",
+                              "type": "string",
+                              "value": "Not enough money",
+                              "persistentUuid": "deac31b4-8f38-49e6-9d32-2373ee0f42a3"
+                            },
+                            {
+                              "name": "Compra",
+                              "type": "string",
+                              "value": "Buys what is missing: {lista}",
+                              "persistentUuid": "5e06be1b-d11e-4322-8902-126fd929c13c"
+                            },
+                            {
+                              "name": "Ayuda",
+                              "type": "string",
+                              "value": "Pick a recipe and press Craft: it spends material from the stash, then the backpack; anything missing that is on sale is bought on the spot. The result goes to your backpack (or the stash).   Esc: close",
+                              "persistentUuid": "2841b2fa-1962-49d2-b4ff-d09a5c0a0186"
                             }
                           ]
                         },
@@ -103037,19 +103046,6 @@
                   "value": 2
                 },
                 {
-                  "folded": true,
-                  "name": "Requiere",
-                  "persistentUuid": "efc90881-48e5-461b-ab1d-5c35c6a0662b",
-                  "type": "array",
-                  "children": [
-                    {
-                      "persistentUuid": "e46591fd-0e2c-428d-9396-c09b54ebd98a",
-                      "type": "string",
-                      "value": "Mejora_AccesoNivel1"
-                    }
-                  ]
-                },
-                {
                   "name": "Tema",
                   "persistentUuid": "cc2a2dde-6828-4953-b29c-ba077f79574e",
                   "type": "string",
@@ -111072,19 +111068,6 @@
                   ]
                 },
                 {
-                  "folded": true,
-                  "name": "Requiere",
-                  "persistentUuid": "16ed656b-8e2d-4deb-a9a8-26a5b74266e3",
-                  "type": "array",
-                  "children": [
-                    {
-                      "persistentUuid": "d838af4f-55fa-49ba-afb9-8ba8e0659560",
-                      "type": "string",
-                      "value": "Mejora_AccesoNivel1"
-                    }
-                  ]
-                },
-                {
                   "name": "Texto",
                   "persistentUuid": "07f178ee-4e9d-4960-8372-2996e684ac85",
                   "type": "string",
@@ -112441,12 +112424,6 @@
               "type": "structure",
               "children": [
                 {
-                  "name": "Descripcion",
-                  "persistentUuid": "71578ebb-9565-4223-bbb6-6790dc57137b",
-                  "type": "string",
-                  "value": "Descuento, extraccion rapida y acceso al Nivel 1."
-                },
-                {
                   "folded": true,
                   "name": "Niveles",
                   "persistentUuid": "16b719e4-0f56-48c0-b8ec-44fbb571c49b",
@@ -112595,13 +112572,6 @@
                         },
                         {
                           "folded": true,
-                          "name": "Efectos",
-                          "persistentUuid": "13b0e16c-4a38-462f-9f22-9f532a647536",
-                          "type": "structure",
-                          "children": []
-                        },
-                        {
-                          "folded": true,
                           "name": "Requiere",
                           "persistentUuid": "15b0f898-1d9d-4ae6-b3a9-09ffa181d560",
                           "type": "array",
@@ -112619,6 +112589,20 @@
                               "value": "Mejora_AccesoNivel1"
                             }
                           ]
+                        },
+                        {
+                          "name": "Efectos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Descuento",
+                              "type": "number",
+                              "value": 0.05,
+                              "persistentUuid": "49e5e1ec-33be-4507-9ef3-61b4e92e05b5"
+                            }
+                          ],
+                          "persistentUuid": "9e8c8e74-1f6e-49dd-859c-bc1ec3946ca4"
                         }
                       ]
                     }
@@ -112657,18 +112641,10 @@
                   "persistentUuid": "a7ef2377-cdcb-4a69-b6fa-da16ca718df1"
                 },
                 {
-                  "name": "Notas",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "N3",
-                      "type": "string",
-                      "value": "acceso al Nivel 1",
-                      "persistentUuid": "7e668648-1582-4bb1-9555-2a14a14b18c4"
-                    }
-                  ],
-                  "persistentUuid": "9c26d5a3-72cd-4486-928c-a4567ec4cfbe"
+                  "name": "Descripcion",
+                  "type": "string",
+                  "value": "Descuento en tiendas y extraccion rapida.",
+                  "persistentUuid": "053a8e02-9625-4a4d-a55d-2cef18f3a9a9"
                 }
               ]
             },
@@ -147015,12 +146991,6 @@
               "type": "structure",
               "children": [
                 {
-                  "name": "Ayuda",
-                  "persistentUuid": "36134c4d-87d7-46c6-a901-944db1923bec",
-                  "type": "string",
-                  "value": "Elige una receta y pulsa Fabricar: gasta material del alijo y luego de la mochila; el resultado va a la mochila (o al alijo).   Esc: cerrar"
-                },
-                {
                   "name": "Bloqueada",
                   "persistentUuid": "726ab552-b327-4869-9d48-75abf1fa0a8d",
                   "type": "string",
@@ -147123,6 +147093,30 @@
                   "persistentUuid": "1526d107-cf43-41b3-a939-59a4059fe0e0",
                   "type": "string",
                   "value": "Esta mesa no tiene recetas"
+                },
+                {
+                  "name": "Comprar",
+                  "type": "string",
+                  "value": "Comprar y fabricar",
+                  "persistentUuid": "8dab6def-5368-41dc-a9da-8f70634645e4"
+                },
+                {
+                  "name": "SinDinero",
+                  "type": "string",
+                  "value": "Falta dinero",
+                  "persistentUuid": "1d7c4563-0ab6-4b77-98ce-01c37ef79b67"
+                },
+                {
+                  "name": "Compra",
+                  "type": "string",
+                  "value": "Compra lo que falta: {lista}",
+                  "persistentUuid": "759ee0c7-1d20-4dc6-9222-2054b6eea964"
+                },
+                {
+                  "name": "Ayuda",
+                  "type": "string",
+                  "value": "Elige una receta y pulsa Fabricar: gasta material del alijo y luego de la mochila; lo que falte y se venda se compra al momento. El resultado va a la mochila (o al alijo).   Esc: cerrar",
+                  "persistentUuid": "f48783ca-ca7f-4155-8088-f0cab6ef2838"
                 }
               ]
             },
@@ -154023,6 +154017,72 @@
                         }
                       ],
                       "persistentUuid": "408d34c7-5a12-452c-81ff-541640b3bf69"
+                    },
+                    {
+                      "name": "",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 10,
+                          "persistentUuid": "0538a8f7-ee31-46dd-a091-e8943ef1fcc5"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "64110a1d-7461-4551-902f-a8f904d616ca"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Chatarra",
+                          "persistentUuid": "1f6b838c-c983-4ea4-8137-1579f72b2c01"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 45,
+                          "persistentUuid": "0da845c2-0768-4e88-8e7a-e9f480540caf"
+                        }
+                      ],
+                      "persistentUuid": "0886483e-e5c9-4adf-ae35-da114a5f8c8b"
+                    },
+                    {
+                      "name": "",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "8b723083-4954-4104-8e39-54b5ec58baf1"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "f7fd239d-7649-4d90-969b-e1cbae0fa3a0"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Aceite",
+                          "persistentUuid": "424a0272-bcc8-49aa-ad81-975b27283461"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 25,
+                          "persistentUuid": "f3ce2eb7-620d-47a5-af33-4c9c1dae6f78"
+                        }
+                      ],
+                      "persistentUuid": "ce938e21-efab-493b-83ae-dc4bc7f54c94"
                     }
                   ]
                 }
@@ -155299,6 +155359,138 @@
                         }
                       ],
                       "persistentUuid": "da26c048-afa6-4e08-9f69-9bfd3eca1d94"
+                    },
+                    {
+                      "name": "",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "503eba5d-4903-4700-a12a-86a37f690824"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "32edc677-df19-413a-b3f6-0dd01db9f036"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Refrigerante",
+                          "persistentUuid": "1531d93c-96d7-45f0-bb0c-cabced9a163b"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 45,
+                          "persistentUuid": "36b1e114-a5b5-42d7-84f1-593099eec2c0"
+                        }
+                      ],
+                      "persistentUuid": "39ddc0a4-2e0e-43b2-8ac3-07a5aaf85f67"
+                    },
+                    {
+                      "name": "",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "828dc0b3-2862-41f4-b248-9185f89adc81"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "64454c23-d56c-4a91-ab5c-d723dc7aca71"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "PlacaCircuito",
+                          "persistentUuid": "9875c64e-f345-4341-a466-aa86ba8e162c"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 32,
+                          "persistentUuid": "c113bd1e-1d52-4e94-9340-97fa54605113"
+                        }
+                      ],
+                      "persistentUuid": "e78e878e-9d84-4b32-8d5b-d4e8e08e953f"
+                    },
+                    {
+                      "name": "",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "7c026aca-7ec0-4e99-a69d-03214a2a51d5"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "5b373e5a-e17e-43cd-8543-1e025a35bc40"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "LenteOptica",
+                          "persistentUuid": "592a439f-0104-455e-90ee-100e42a8c162"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 40,
+                          "persistentUuid": "cfdc5959-5d9f-4836-a94f-24a3eca3b926"
+                        }
+                      ],
+                      "persistentUuid": "e684f7c1-464f-4282-8c03-92d9706d14f3"
+                    },
+                    {
+                      "name": "",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8ab21447-033e-48a0-8020-ec3f37fba7cf"
+                        },
+                        {
+                          "name": "Coste",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [],
+                          "persistentUuid": "1713e644-200f-49c2-b7b9-c57858875f28"
+                        },
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "AleacionLigera",
+                          "persistentUuid": "08459248-f088-4351-b49b-5747f4f183a7"
+                        },
+                        {
+                          "name": "Precio",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "c1dfdd92-1fad-4bfa-9bf7-3409c7a68de5"
+                        }
+                      ],
+                      "persistentUuid": "429cc77d-a340-4da3-b043-9418fb6e1db6"
                     }
                   ]
                 }
@@ -210454,9 +210646,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 22) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 23) {",
                 "    const C = game.lsComercio = {",
-                "      version: 22,",
+                "      version: 23,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -210474,14 +210666,18 @@
                 "        const orden = function (c) { const i = pref.indexOf(c); return i >= 0 ? i - 1000 : (K.Categorias[c] || {}).Orden || 999; };",
                 "        return Object.keys(n).sort(function (a, b) { return orden(a) - orden(b); }).map(function (c) { return { cat: c, n: n[c] }; });",
                 "      },",
+                "      enVenta: function (o) { // o = una entrada de Vende",
+                "        const PG = game.lsProgreso;",
+                "        if (game.lsExpediciones && ((L.def(o.ItemId) || {}).Rareza || 0) > game.lsExpediciones.tope()) return false; // las tiendas tampoco pasan del tope (ADR-099)",
+                "        return !PG || (PG.cumple(o.Requiere) && !(PG.esMejora(o.ItemId) && PG.tiene(o.ItemId))); // desbloqueo de venta / mejora ya instalada",
+                "      },",
                 "      stock: function (id, cat) { // cat opcional: solo esa categoria",
                 "        const v = C.vendedor(id), lista = [], grid = { w: v.Ancho, h: v.Alto };",
                 "        const PG = game.lsProgreso;",
                 "        const area = function (o) { const t = L.tam(o.ItemId); return t.w * t.h; };",
                 "        (v.Vende || []).slice().sort(function (a, b) { return area(b) - area(a); }).forEach(function (o) { // lo grande primero: asi cabe todo",
                 "          const mejora = PG && PG.esMejora(o.ItemId);",
-                "          if (game.lsExpediciones && ((L.def(o.ItemId) || {}).Rareza || 0) > game.lsExpediciones.tope()) return; // las tiendas tampoco pasan del tope (ADR-099)",
-                "          if (PG && (!PG.cumple(o.Requiere) || (mejora && PG.tiene(o.ItemId)))) return; // desbloqueo de venta / mejora ya instalada",
+                "          if (!C.enVenta(o)) return;",
                 "          const e = L.nueva(o.ItemId, o.Cantidad || 1);",
                 "          if (!e || (cat && C.catDe(e.ItemId) !== cat)) return;",
                 "          const t = L.tam(e.ItemId), pos = L.hueco(lista, t.w, t.h, grid);",
@@ -210547,7 +210743,21 @@
                 "    mesa: function (id) { const m = G().get(\"DatosGame\").getChild(\"Mesas\"); return id && m.hasChild(id) ? m.getChild(id).toJSObject() : null; },",
                 "    receta: function (rid) { const R = G().get(\"DatosGame\").getChild(\"Recetas\"); return R.hasChild(rid) ? R.getChild(rid).toJSObject() : null; },",
                 "    recetas: function (mesaId) { const R = game.lsDatos.leer(\"Recetas\"); return Object.keys(R).filter(function (k) { return R[k].Banco === mesaId; }); },",
-                "    pagoReceta: function (r) { const c = Object.assign({}, r.Coste), cr = c.Creditos || 0; delete c.Creditos; return { Precio: cr, Coste: c }; },",
+                "    // Lo que venden ahora las tiendas: { ItemId: creditos por unidad }, en la mas barata (ADR-132)",
+                "    ofertas: function () {",
+                "      const V = game.lsDatos.leer(\"Vendedores\"), PG = game.lsProgreso, r = {};",
+                "      Object.keys(V).forEach(function (id) { (V[id].Vende || []).forEach(function (o) {",
+                "        if (Object.keys(o.Coste || {}).length || !C.enVenta(o)) return;",
+                "        const u = (PG ? PG.precio(o.Precio) : o.Precio) / (o.Cantidad || 1); if (!(r[o.ItemId] <= u)) r[o.ItemId] = u;",
+                "      }); });",
+                "      return r;",
+                "    },",
+                "    // Lo que cuesta una receta ahora: { Precio, Coste, Compra }. El material que falta y se vende sale de Coste, pasa a Compra {ItemId: n} y suma su precio (unidades sueltas)",
+                "    pagoReceta: function (r, ofertas) {",
+                "      const c = Object.assign({}, r.Coste), x = {}, of = ofertas || C.ofertas(); let cr = c.Creditos || 0; delete c.Creditos;",
+                "      Object.keys(c).forEach(function (k) { const n = c[k] - C.materiales(k); if (n > 0 && of[k]) { x[k] = n; cr += Math.ceil(of[k] * n); c[k] -= n; if (!c[k]) delete c[k]; } });",
+                "      return { Precio: cr, Coste: c, Compra: x };",
+                "    },",
                 "    // Fabrica al momento: el resultado va a la mochila y, si no cabe, al alijo. Si no cabe en ninguno no se cobra. Devuelve la clave de texto del resultado.",
                 "    fabricar: function (rid) {",
                 "      const r = C.receta(rid), PG = game.lsProgreso, pf = G().get(\"Perfil\");",
@@ -210555,8 +210765,8 @@
                 "      if (PG && !PG.cumple(r.Requiere)) return \"Bloqueada\";",
                 "      const t = C.pagoReceta(r);",
                 "      if (!C.puedePagar(t)) return \"Falta\";",
-                "      // pagar() gasta antes lo marcado: si hay algo marcado de algun material, se usa y lo fabricado sale marcado",
-                "      const hecho = function () { const e = L.nueva(r.Resultado, r.Cantidad || 1); if ([\"Alijo\", \"Mochila\"].some(function (k) { return pf.getChild(k).toJSObject().some(function (z) { return t.Coste[z.ItemId] > 0 && L.marcado(z); }); })) e.Estado.Comprado = 1; return e; };",
+                "      // pagar() gasta antes lo marcado: si hay algo marcado de algun material, o se compra ahora, lo fabricado sale marcado",
+                "      const hecho = function () { const e = L.nueva(r.Resultado, r.Cantidad || 1); if (Object.keys(t.Compra).length || [\"Alijo\", \"Mochila\"].some(function (k) { return pf.getChild(k).toJSObject().some(function (z) { return t.Coste[z.ItemId] > 0 && L.marcado(z); }); })) e.Estado.Comprado = 1; return e; };",
                 "      let donde = \"Hecho\";",
                 "      const m = pf.getChild(\"Mochila\"), m0 = m.toJSObject();",
                 "      if (L.meter(m, hecho(), \"Mochila\") > 0) {",
@@ -210574,16 +210784,16 @@
                 "      const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Fabricar\"), t = function (k) { return T.getChild(k).getAsString(); };",
                 "      const md = C.mesa(mesaId), req = function (rs) { return t(\"Requiere\") + \" \" + (rs || []).map(function (r) { return game.lsModulos ? game.lsModulos.nombreReq(r) : r; }).join(\", \"); };",
                 "      if (md && game.lsProgreso && !game.lsProgreso.cumple(md.Requiere)) return [{ id: \"bloq\", titulo: md.Nombre, lineas: [req(md.Requiere), \"\"], boton: t(\"Bloqueada\"), ok: false, hacer: null }]; // estacion sin su modulo: una fila con el motivo",
-                "      const PG = game.lsProgreso, moneda = G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
+                "      const PG = game.lsProgreso, of = C.ofertas(), moneda = G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString();",
                 "      const filas = C.recetas(mesaId).map(function (rid) {",
-                "        const r = C.receta(rid), pago = C.pagoReceta(r), d = L.def(r.Resultado) || {};",
+                "        const r = C.receta(rid), pago = C.pagoReceta(r, of), compra = Object.keys(pago.Compra), d = L.def(r.Resultado) || {};",
                 "        const n = r.Cantidad || 1, nombre = L.nombre(r.Resultado) + (n > 1 ? \" x\" + n : \"\");",
                 "        const bloq = PG && !PG.cumple(r.Requiere);",
-                "        const mat = Object.keys(pago.Coste).map(function (k) { return L.nombre(k) + \" \" + C.materiales(k) + \"/\" + pago.Coste[k]; });",
-                "        if (pago.Precio) mat.push(moneda + \" \" + C.creditos().getAsNumber() + \"/\" + pago.Precio);",
-                "        const ok = !bloq && C.puedePagar(pago);",
-                "        return { id: rid, icono: d.Icono, color: L.rareza(r.Resultado).Color, titulo: nombre, lineas: [bloq ? t(\"Requiere\") + \" \" + (r.Requiere || []).map(PG.nombre).join(\", \") : mat.join(\"   \"), d.Descripcion || \"\"],",
-                "          boton: bloq ? t(\"Bloqueada\") : ok ? t(\"Fabricar\") : t(\"Falta\"), ok: ok,",
+                "        const mat = Object.keys(r.Coste).filter(function (k) { return k !== \"Creditos\"; }).map(function (k) { return L.nombre(k) + \" \" + C.materiales(k) + \"/\" + r.Coste[k]; });",
+                "        const ok = !bloq && C.puedePagar(pago), sePuede = compra.length && Object.keys(pago.Coste).every(function (k) { return C.materiales(k) >= pago.Coste[k]; }); // con lo que venden ya no falta material",
+                "        const precio = sePuede ? pago.Precio : r.Coste.Creditos || 0; if (precio) mat.push(moneda + \" \" + C.creditos().getAsNumber() + \"/\" + precio);",
+                "        return { id: rid, icono: d.Icono, color: L.rareza(r.Resultado).Color, titulo: nombre, lineas: [bloq ? t(\"Requiere\") + \" \" + (r.Requiere || []).map(PG.nombre).join(\", \") : mat.join(\"   \"), !bloq && sePuede ? t(\"Compra\").replace(\"{lista}\", compra.map(function (k) { return pago.Compra[k] + \" \" + L.nombre(k); }).join(\", \")) : d.Descripcion || \"\"],",
+                "          boton: bloq ? t(\"Bloqueada\") : ok ? t(compra.length ? \"Comprar\" : \"Fabricar\") : t(sePuede ? \"SinDinero\" : \"Falta\"), ok: ok,",
                 "          hacer: function () { const k = C.fabricar(rid); return (T.hasChild(k) ? t(k) : k).replace(\"{nombre}\", nombre); } };",
                 "      });",
                 "      if (!md || !md.Categorias) return md && md.Reparar ? filas.concat(C.filasReparacion()) : filas;",
