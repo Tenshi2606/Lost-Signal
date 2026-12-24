@@ -38,6 +38,26 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 241-245: paredes, pasos, enfoque, cinemáticas, mapa, terminales y dar objetos
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Pégate a una pared con una caja, una salida o un amigo caído al otro lado. | No sale el aviso de F. Por la puerta, sí. | |
+| 2 | Lanza una granada de fragmentación con un robot al otro lado del muro, y deja que te lancen una a ti. | Ni a él ni a ti os hace daño. El círculo de aviso se corta en la pared. | |
+| 3 | Dale un golpe cuerpo a cuerpo a un enemigo. | Un golpe, un daño. Con un muro en medio, ninguno. | |
+| 4 | Mira los cuatro pasos entre mapas. | Bien visibles, con la luz centrada en ellos. | |
+| 5 | Entra en varias habitaciones y muévete por ellas. | Se enfoca sin encerrarte: el HUD no tapa los bordes y puedes mirar lejos al apuntar. | |
+| 6 | En la cinemática de entrada: toca F, pulsa Esc, y luego mantén F. | Solo se salta manteniendo F, con su barra. No recibes daño. | |
+| 7 | Abre el mapa, anda, haz clic en un sitio, clic en otro y clic encima. | Andas con él abierto y se transparenta. Hay una sola marca; encima se quita. Esc lo cierra sin abrir la pausa. | |
+| 8 | Con la marca puesta, cierra el mapa. | Chincheta con los pasos que faltan; fuera de la pantalla, flecha en el borde. | |
+| 9 | Arrastra el mapa hasta perderte de vista. | Tu flecha «Tú» queda en el borde, hacia donde estás. | |
+| 10 | Usa un terminal. | Se abre el mapa con una salida nueva, tu marca en ella y los lugares del sector con su nombre. Otra vez F: solo abre el mapa. | |
+| 11 | Busca en una caja. | Cada objeto descubierto destella con el color de su calidad. | |
+| 12 | En el móvil: mapa abierto, joystick con un dedo y toque en el mapa con otro. | Andas y marcas a la vez. | |
+| 13 | Con un amigo: abrid los dos el mapa y poned marcas. | Os veis con vuestro color, y la marca del otro. Si uno usa un terminal, el otro recibe la salida. | |
+| 14 | Con un amigo cerca: clic derecho en un objeto, «Dar a tu amigo». Repite con su mochila llena, y en el Santuario. | Pasa a su mochila. Llena: sigue siendo tuyo; en el Santuario va a su almacén. | |
+| 15 | Extraed los dos, cerrad y volved a entrar. | Cada uno conserva lo suyo en su almacén. | |
+
 ## Fases 238-240: Santuario como sala, cajas compartidas y comodidad
 
 | # | Qué hacer | Qué debe pasar | Resultado |
@@ -298,10 +318,8 @@ Para que salga: `ConfigGame.Debug.Evento` = `Jefe_Capataz` (vaciarlo después). 
 |---|---|---|
 | 1 | Buscar un terminal: poste con pantalla y luz azul. Hay 4 en el Nivel 0 y 5 en el Nivel 1. | Se ve de lejos y no tapa el paso. |
 | 2 | F encima de él. | Aviso, sonido, y los enemigos cercanos van a mirar. |
-| 3 | M. | Los muros de ese sector en gris, sin relleno. El porcentaje no sube. Aros naranjas con nombre y segundos. |
-| 4 | Esperar a que se acaben los segundos. | Los aros se apagan y desaparecen; los muros grises se quedan. |
-| 5 | Ir a una anomalía. | Hay algo: un alijo, un puesto, un nido... Al llegar, el aro pasa a ser el lugar con su nombre. |
-| 6 | Extraer o morir y volver a ese nivel. | El contorno sigue; las señales no. |
+| 3 | Mira el mapa, que se abre solo (fase 243). | Los muros de ese sector en gris, sin relleno. El porcentaje no sube. Una salida nueva y los lugares del sector, con su nombre. |
+| 6 | Extraer o morir y volver a ese nivel. | El contorno sigue; la salida y los lugares, no. |
 | 7 | Con el localizador de salidas puesto, mirar el mapa tras un pulso. | La salida más cercana sale 30 s. |
 
 ## Fases 178 a 180: sonido
@@ -325,14 +343,14 @@ Con auriculares o altavoces normales. Los sonidos son provisionales: importa si 
 |---|---|---|
 | 1 | En una expedición, andar por cuatro o cinco salas y pulsar M. | Sale el mapa con esas salas, sus paredes y puertas, y un punto blanco donde estás. Lo que no has pisado está en negro; los huecos azules son caminos por explorar. |
 | 2 | Rueda, arrastrar, `+`, `-` y Centrar. | Acerca, mueve y vuelve a ti. ¿Se lee bien? |
-| 3 | Dejar el mapa abierto con un enemigo cerca. | El juego no se para. Al recibir el golpe se cierra; al andar o rodar, también. |
+| 3 | Dejar el mapa abierto con un enemigo cerca. | El juego no se para. Al recibir el golpe se cierra; al andar, no (fase 243). |
 | 4 | Clic fuera del mapa, Esc, F y Tab. | Lo cierran, y ese clic no dispara ni Esc abre la pausa. |
 | 5 | Botón Mapa del inventario y de la pausa. | Se cierra lo que había y sale el mapa. |
 | 6 | Andar siempre hacia un lado hasta dar la vuelta al nivel. | El mapa sigue bien y no se repite. |
 | 7 | Extraer y volver al mismo nivel; otra vez, muriendo. | Lo explorado sigue ahí. |
 | 8 | Con controles táctiles: botón MAPA. | No tapa nada; se arrastra con el dedo y se cierra con la X. |
 | 9 | Ver una salida, alejarte varias salas y volver con el mapa. | La salida sale con su nombre: verde abierta, ámbar hay que llamarla, rojo cerrada. ¿Llegas sin dar vueltas? |
-| 10 | Clic derecho en el mapa en dos sitios; otra vez sobre uno. En táctil, Marcar y un toque. | Sale tu marca rosa donde has pulsado; pulsar encima la quita. No recoge objetos del suelo. |
+| 10 | Clic o toque en el mapa en dos sitios; otra vez encima (fase 243). | Una sola marca, la última; pulsar encima la quita. |
 | 11 | Terminar la expedición y volver al nivel. | Siguen tus marcas, el portal y la salida fija. Las demás salidas y los lugares (Nido, Munición...) hay que volver a encontrarlos. |
 | 12 | Con una misión que señale algo. | Su rombo sale también en el mapa. |
 | 13 | Con mucho nivel explorado y el mapa abierto, mirar los FPS. | Sin tirones. |

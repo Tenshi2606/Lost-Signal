@@ -34,7 +34,7 @@ Revisión del combate tras J0-J2 (`Docs/historico/18`). No se reconstruye nada q
   - `Efecto` (qué hace).
   - `Radio`, `Dano` (centro) y `DanoMin` (borde), con caída lineal.
   - `TipoDano` (color del número).
-  - `Muros` (1 = un muro tapa).
+  - `Muros` (0 a 1: cuánto daño quita una pared en medio; 1 = nada pasa, fase 241).
   - `Jugador` (multiplicador del daño al jugador; 0 = no le daña).
   - `VFX` (fase 109; antes `Temblor`, `Sonido` y `Visual`).
 - Objeto: `Items.<Id>` de Tipo `arrojadizo`, con `Explosion` y `Lanzar {Alcance, Velocidad, Mecha, Objeto, Animacion, Giro}`.

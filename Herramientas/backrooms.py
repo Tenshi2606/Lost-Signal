@@ -276,8 +276,6 @@ def genera(d):
         sitios = [(x, y) for y in range(y0 + 1, y0 + P - 3) for x in range(x0 + 1, x0 + P - 2) if all(vacio(x + i, y + j) for i in (0, 1) for j in range(4)) and all(8 <= col[(y - 1) % H][(x + i) % W] <= 11 for i in (0, 1))]
         if forma == "EscaleraBaja" or not sitios: forma = "EscaleraBaja"; x, y = centro((p[4], p[5])); sal = (80, 32) if vacio(x + 2, y) and vacio(x + 3, y + 1) else (32, 66)
         else: (x, y), sal = min(sitios, key=lambda q: abs(q[0] - x0 - M)), (32, 66)
-        luz = next(((x + i, y) for i in (2, -1) if vacio(x + i, y)), None)
-        if luz: deco[luz[1] % H][luz[0] % W] = 18
         pasos.append((*p[:4], x, y, forma, *sal))
     for y in range(H):
         for x in range(W):

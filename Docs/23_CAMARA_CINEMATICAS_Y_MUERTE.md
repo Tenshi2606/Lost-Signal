@@ -22,8 +22,8 @@ Sustituye a la extensión `SmoothCamera`, al zoom de arranque de `Sis_Jugador`, 
 ## 2. Cinemáticas (`Sis_Cinematicas`, `lsCine`, ADR-050)
 ```
 DatosGame.Cinematicas.<Id>
-  Bloquea 1   el jugador no controla ni recibe daño
-  Saltable 1  F, Esc (o tocar la pantalla en táctil) la termina
+  Bloquea 1   el jugador no controla ni recibe daño, tampoco 1 s después, y ningún enemigo va a por él
+  Saltable s  hay que mantener F (o el dedo) esos segundos; 0 = no se salta. Esc no la corta (fase 242)
   UnaVez 1    una por expedición
   Barras px   barras de cine (0 = sin barras)
   Oculta []   capas que se esconden mientras dura (HUD = Interfaz, Controles)

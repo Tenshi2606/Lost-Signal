@@ -142,7 +142,7 @@ if (de("RobotGuardia") && de("RobotEscopeta")) { assert(de("RobotGuardia").cubie
 for (const r of res) { const I = globales.r.DatosGame.Enemigos[r.tipo].IA, T = I.Tactica; if (T.Agresividad < 1) assert(r.alDescubierto < r.recarga * 0.5 || r.lejos > r.dist * 1.25, r.tipo + " recarga a la vista y sin apartarse"); if (T.Asoma) assert(r.asoma > 4, r.tipo + " no se asoma: " + r.asoma); assert(I.Dash ? r.saltos > 8 : r.saltos === 0, r.tipo + " impulsos " + r.saltos); }
 
 // ---------- Puertas (lsPuertas, Docs/27): dos salas unidas solo por una puerta cerrada y el jugador, con ruido, al otro lado ----------
-const PU = bloque("// Puertas (Sis_Puertas"), puertas = [];
+const PU = bloque("// Puertas (Sis_Puertas"), puertas = []; globales.r.DatosGame.Puertas.Madera.Abierta = 0; // aqui se prueba cerrada (de serie, parte empieza abierta)
 juego.lsMapa = { estado: () => new Var(svars.r, "MapaPrueba") }; globales.r.Expedicion.Estado = "EnCurso"; // lo que le hace falta de los demas sistemas
 for (const [tipo, puerta] of [["RobotGuardia", "Metal"], ["SkornBruto", "Madera"], ["Skorn", "Madera"], ["RobotGuardia", "Blindada"], ["SkornBruto", "Blindada"]]) for (const H of [true, false]) {
   sc.objs = {}; for (const k of Object.keys(sc)) if (k.startsWith("ls")) delete sc[k]; svars.r.MapaPrueba = {}; sc.lsExpedicion = {};

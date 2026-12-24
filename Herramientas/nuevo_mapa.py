@@ -81,9 +81,9 @@ for rt, orden, c, r in getattr(M, "PATRULLAS", []):
 for c, r, ang in getattr(M, "APARICIONES", None) or [(*M.JUGADOR, 0)]:
     ins.append(nueva("PuntoAparicion", c * T + 16, r * T + 16, [], b=plantilla("PuntoAparicion"), angle=ang))
 for n, t, c, r in M.EXTRACCION:
-    ins.append(nueva("PuntoExtraccion", c * T, r * T, [ivar("Nombre", n), ivar("Tiempo", t), ivar("Tipo", getattr(M, "TIPOS_SALIDA", {}).get(n, ""))]))
+    ins.append(nueva("PuntoExtraccion", c * T, r * T, [ivar("Nombre", n), ivar("Tiempo", t), ivar("Tipo", getattr(M, "TIPOS_SALIDA", {}).get(n, ""))], opacity=255))
 def portal(pid, dest, lleg, nom, c, r, forma="EscaleraBaja", sx=32, sy=66):  # forma = animacion (DatosGame.Portales); sale a (sx, sy) px del Portal
-    return nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", dest), ivar("Llegada", lleg), ivar("Nombre", nom), ivar("SalidaX", sx), ivar("SalidaY", sy)], zOrder=4, numberProperties=dibujo("Portal", forma))
+    return nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", dest), ivar("Llegada", lleg), ivar("Nombre", nom), ivar("SalidaX", sx), ivar("SalidaY", sy)], b=NUEVA, zOrder=4, numberProperties=dibujo("Portal", forma))  # NUEVA: a su tamano y opaco
 for q in M.PORTALES: ins.append(portal(*q))
 for z, n, c, r, w, h in M.ZONAS:
     ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", z), ivar("Cantidad", n)], width=w * T, height=h * T, customSize=True))
