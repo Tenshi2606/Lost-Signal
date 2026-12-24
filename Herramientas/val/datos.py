@@ -711,10 +711,10 @@ for t in (D["Config"].get("UsoRapido") or {}).get("Tipos") or []:
     if t not in TIPOS: err(f"Config.UsoRapido.Tipos: '{t}' desconocido")
 kb = D["Config"]["KitBasico"]; _TK = D["Textos"]["Kit"]
 if kb.get("Defecto") not in kb["Kits"] or not 1 <= len(kb["Kits"]) <= 4: err("Config.KitBasico: Defecto es uno de Kits, y en la pantalla caben cuatro")
-for _k, _q in kb["Kits"].items():  # kits de partida nueva (fase 226)
-    w = f"Config.KitBasico.Kits.{_k}"
-    if not _TK["Nombres"].get(_k) or not _TK["Estilo"].get(_k): err(f"{w}: falta su texto en Textos.Kit.Nombres o Estilo")
-    if sum(I.get(o.get("ItemId"), {}).get("Tipo") == "arma" for o in _q["Objetos"]) != 1: err(f"{w}: un arma, y solo una")
+for _k, _q in [*kb["Kits"].items(), ("", {"Objetos": kb["Reposicion"]})]:  # kits de partida nueva (fase 226) y lo que el Encargado repone aunque no este en ellos (fase 228)
+    w = f"Config.KitBasico.Kits.{_k}" if _k else "Config.KitBasico.Reposicion"
+    if _k and not _TK["Nombres"].get(_k) or _k and not _TK["Estilo"].get(_k): err(f"{w}: falta su texto en Textos.Kit.Nombres o Estilo")
+    if sum(I.get(o.get("ItemId"), {}).get("Tipo") == "arma" for o in _q["Objetos"]) != (1 if _k else 0): err(f"{w}: un arma, y solo una")
     for o in _q["Objetos"]:
         d = I.get(o.get("ItemId")); h = J["Equipo"].get(o.get("Hueco")) if o.get("Hueco") else None
         if not d: err(f"{w}: '{o.get('ItemId')}' inexistente")

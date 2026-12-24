@@ -93,7 +93,7 @@ const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getCh
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(typeof hub.getGame().lsProgreso.version,'number'); assert.equal(typeof hub.getGame().lsModulos.version,'number');
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===46);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===47);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 const DLG0={}; ['Armero','Chatarrero','Encargado','Ingeniero','Mecanico'].forEach(k=>{ const v=G('DatosGame').getChild('Vendedores').getChild(k); DLG0[k]=v.getChild('Dialogo').toJSObject(); v.removeChild('Dialogo'); });
@@ -101,19 +101,20 @@ run(codeMarked('// Perfil v3 por defecto'),hub);
 G('Partida').getChild('Sistema').getChild('Aplicable').setNumber(0);
 run(codeMarked('// Aplica Partida.Carga'),hub);
 const P=()=>G('Perfil').toJSObject();
-// fase 75 (bloque E): la carga ya no da el kit; lo pide el jugador al NPC (lsInv.kitEntregar) con condiciones por datos
-assert(!P().Equipo.Arma1.ItemId && P().Mochila.length===0,'perfil nuevo sin kit'); assert.equal(Lib.kitCumple(G('Perfil')),'','sin arma: se puede pedir');
-assert(Lib.kitEntregar(G('Perfil')),'kit: entregado'); assert.equal(P().Equipo.Arma1.ItemId,'Arma_Pistola','kit: pistola'); assert.equal(P().Equipo.Mochila.ItemId,'MochilaPequena','kit: mochila'); assert.equal(P().Mochila.find(e=>e.ItemId==='Municion_9mm').Cantidad,36,'kit: municion'); assert.equal(P().Mochila.find(e=>e.ItemId==='Cinta').Cantidad,2,'kit: curacion');
-assert.equal(P().Kit.Entregas,1); assert.equal(Lib.kitCumple(G('Perfil')),'TieneArma','con arma en equipo no se repite');
-{ const PF=G('Perfil'), arma=P().Equipo.Arma1, eq=PF.getChild('Equipo'); eq.getChild('Arma1').fromJSObject(Lib.equipoDe({}).Arma1); PF.getChild('Alijo').fromJSObject([Object.assign({},arma,{X:0,Y:0,Seccion:'Armas'})]);
-  assert.equal(Lib.kitCumple(PF),'TieneArma','arma guardada en el alijo NO es kit perdido'); PF.getChild('Alijo').fromJSObject([]);
-  assert.equal(Lib.kitCumple(PF),'Espera','sin arma pero sin haber extraido: no hay kit duplicado'); assert(!Lib.kitEntregar(PF)); assert.equal(P().Kit.Entregas,1);
-  PF.getChild('Estadisticas').getChild('Expediciones').add(1); assert.equal(Lib.kitCumple(PF),'Espera','salir y morir no lo renueva (fase 142)'); PF.getChild('Estadisticas').getChild('Extracciones').add(1); assert.equal(Lib.kitCumple(PF),'','tras extraer se puede pedir'); PF.getChild('Estadisticas').getChild('Extracciones').setNumber(0);
-  const mo=PF.getChild('Mochila'); const m0=mo.toJSObject(); eq.getChild('Arma1').fromJSObject(Lib.nueva('Arma_Pistola',1)); PF.getChild('Alijo').fromJSObject([]);
-  // arma en la mochila tambien cuenta
-  eq.getChild('Arma1').fromJSObject(Lib.equipoDe({}).Arma1); mo.fromJSObject([Lib.nueva('Arma_Pistola',1)]); assert.equal(Lib.kitCumple(PF),'TieneArma','arma en mochila');
+// fase 228 (ADR-126): el Encargado da lo que falte para salir, una vez por expedicion aunque mueras
+const falta=()=>Lib.kitFalta(G('Perfil')).map(o=>o.ItemId+':'+o.Cantidad).sort();
+assert(!P().Equipo.Arma1.ItemId && P().Mochila.length===0,'perfil nuevo sin kit'); assert.equal(Lib.kitCumple(G('Perfil')),''); assert.deepEqual(falta(),['Arma_Pistola:1','ChalecoLigero:1','Cinta:2','MochilaPequena:1','Municion_9mm:36']);
+assert(Lib.kitEntregar(G('Perfil')),'kit: entregado'); assert.equal(P().Equipo.Arma1.ItemId,'Arma_Pistola','kit: pistola'); assert.equal(P().Equipo.Torso.ItemId,'ChalecoLigero'); assert.equal(P().Equipo.Mochila.ItemId,'MochilaPequena','kit: mochila'); assert.equal(P().Mochila.find(e=>e.ItemId==='Municion_9mm').Cantidad,36,'kit: municion'); assert.equal(P().Mochila.find(e=>e.ItemId==='Cinta').Cantidad,2,'kit: curacion');
+assert.equal(P().Kit.Entregas,1); assert.equal(Lib.kitCumple(G('Perfil')),'Tiene','con todo no se repite');
+{ const PF=G('Perfil'), arma=P().Equipo.Arma1, eq=PF.getChild('Equipo'), al=PF.getChild('Alijo'); eq.getChild('Arma1').fromJSObject(Lib.equipoDe({}).Arma1); al.fromJSObject([Object.assign({},arma,{X:0,Y:0,Seccion:'Armas'})]);
+  assert.equal(Lib.kitCumple(PF),'Tiene','lo guardado en el alijo cuenta'); al.fromJSObject([Object.assign({},arma,{Estado:{Cargador:0,Durabilidad:0},X:0,Y:0})]); if(Lib.dur(al.toJSObject()[0])) assert.deepEqual(falta(),['Arma_Pistola:1'],'un arma inutilizada no cuenta'); al.fromJSObject([]);
+  assert.equal(Lib.kitCumple(PF),'Espera','dos veces sin salir, no'); assert(!Lib.kitEntregar(PF)); assert.equal(P().Kit.Entregas,1);
+  PF.getChild('Estadisticas').getChild('Expediciones').add(1); assert.equal(Lib.kitCumple(PF),'','salir y morir ya vale para pedir otra vez'); PF.getChild('Estadisticas').getChild('Expediciones').setNumber(0);
+  const mo=PF.getChild('Mochila'); const m0=mo.toJSObject();
+  al.fromJSObject([Object.assign(Lib.nueva('Arma_Rifle',1),{X:0,Y:0})]); { const f=Lib.kitFalta(PF), cal=G('DatosGame').toJSObject().Armas.Rifle.Calibre; assert.deepEqual(f.map(o=>o.ItemId),[Lib.municionDe(cal)],'arma propia: solo sus balas'); }
+  mo.fromJSObject(m0.map(e=>e.ItemId==='Cinta'?Object.assign({},e,{Cantidad:1}):e)); al.fromJSObject([]); eq.getChild('Arma1').fromJSObject(Lib.nueva('Arma_Pistola',1)); assert.deepEqual(falta(),['Cinta:1'],'solo la que falta');
   // el resto de pruebas parte del kit antiguo (pistola + 36 balas, sin mochila equipada ni vendas)
-  eq.getChild('Mochila').fromJSObject(Lib.equipoDe({}).Mochila); mo.fromJSObject(m0.filter(e=>e.ItemId==='Municion_9mm').map(e=>{ assert.equal(e.Estado.Kit,1,'marcada'); delete e.Estado.Kit; return e; })); eq.getChild('Arma1').fromJSObject(Lib.nueva('Arma_Pistola',1)); }
+  eq.getChild('Mochila').fromJSObject(Lib.equipoDe({}).Mochila); eq.getChild('Torso').fromJSObject(Lib.equipoDe({}).Torso); mo.fromJSObject(m0.filter(e=>e.ItemId==='Municion_9mm').map(e=>{ assert.equal(e.Estado.Kit,1,'marcada'); delete e.Estado.Kit; return e; })); eq.getChild('Arma1').fromJSObject(Lib.nueva('Arma_Pistola',1)); }
 G('Partida').getChild('Sistema').getChild('CargaHecha').setNumber(1);
 // abrir con Tab
 inp('Inventario',1); frame(hub,UI);
@@ -221,7 +222,7 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   const arr=(a,b)=>{ mouse(hub,a[0],a[1],true); frame(hub,COM,UI); mouse(hub,b[0],b[1],true); frame(hub,COM,UI); mouse(hub,b[0],b[1],false); frame(hub,COM,UI); };
   const val=Math.floor(35*VD.FactorCompra);
   // lo comprado no se vende hasta extraerlo (fase 146)
-  assert(Lib.comprado(P().Mochila.find(e=>e.ItemId==='KitReparacion'))); arr(enM('KitReparacion'),[1280-40-VD.Ancho*C+C*7+5,70+C*5+5]); assert.equal(L().length,0); assert(/Comprado/.test(aviso()),aviso()); assert(textos().includes('●'),'se ve la marca'); { const M=G('Perfil').getChild('Mochila'), l=M.toJSObject(); l.forEach(Lib.limpiaMarca); M.fromJSObject(l); hub.lsInvUI.sucio=true; }
+  assert(Lib.comprado(P().Mochila.find(e=>e.ItemId==='KitReparacion'))); arr(enM('KitReparacion'),[1280-40-VD.Ancho*C+C*7+5,70+C*5+5]); assert.equal(L().length,0); assert(/Comprado/.test(aviso()),aviso()); assert(textos().includes('no $'),'se ve la marca'); { const M=G('Perfil').getChild('Mochila'), l=M.toJSObject(); l.forEach(Lib.limpiaMarca); M.fromJSObject(l); hub.lsInvUI.sucio=true; }
   arr(enM('KitReparacion'),[1280-40-VD.Ancho*C+C*7+5,70+C*5+5]); assert.equal(LV().length,1,'kit en la casilla Vender'); assert(textos().some(t=>/Cobras/.test(t)&&t.includes(String(val))),'el total sale en el mismo fotograma: '+textos().join('|')); assert.equal(LC().length,0); assert(!L()[0].Tienda,'es una venta'); assert(textos().includes('+'+val),'se ve lo que cobras al momento: '+textos().join('|')); assert(!P().Mochila.some(e=>e.ItemId==='KitReparacion'),'protegido: ya no esta en la mochila'); assert.equal(cr(),60,'no cobra aun');
   hacerTrato(); assert.equal(cr(),60+val,'vende el kit'); assert.equal(L().length,0);
   arr(enM('DiscoDatos'),[1280-40-VD.Ancho*C+5,70+5]); assert(/No compra/.test(aviso())); assert(P().Mochila.some(e=>e.ItemId==='DiscoDatos'),'no lo quiere: vuelve'); assert.equal(L().length,0);
@@ -1503,7 +1504,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   assert.equal(typeof CO.version,'number'); assert.deepEqual(CO.recetas('Taller').sort(),Object.entries(G('DatosGame').getChild('Recetas').toJSObject()).filter(([,r])=>r.Banco==='Taller').map(([k])=>k).sort(),'una sola estacion con todas las recetas');
   { const PF=G('Perfil'), sv=PF.toJSObject(); PF.getChild('Equipo').fromJSObject(Lib.equipoDe({})); PF.getChild('Mochila').fromJSObject([]); PF.getChild('Alijo').fromJSObject([]); PF.getChild('Kit').fromJSObject({Entregas:0,Marca:-1});
     let f=CO.filasKit(); assert.equal(f.length,1); assert(f[0].ok&&/Pistola/i.test(f[0].lineas[0]),'fila de kit lista: '+f[0].lineas[0]); assert.equal(f[0].hacer(),G('DatosGame').getChild('Textos').getChild('Kit').getChild('Hecho').getAsString()); assert.equal(PF.getChild('Equipo').getChild('Arma1').toJSObject().ItemId,'Arma_Pistola');
-    f=CO.filasKit(); assert(!f[0].ok&&f[0].lineas[1]===G('DatosGame').getChild('Textos').getChild('Kit').getChild('TieneArma').getAsString(),'ya no se ofrece'); assert.equal(PF.getChild('Kit').getChild('Entregas').getAsNumber(),1);
+    f=CO.filasKit(); assert(!f[0].ok&&f[0].lineas[0]===G('DatosGame').getChild('Textos').getChild('Kit').getChild('Tiene').getAsString(),'ya no se ofrece'); assert.equal(PF.getChild('Kit').getChild('Entregas').getAsNumber(),1);
     assert(DLG0.Encargado.Opciones.includes('Kit'),'el Encargado ofrece el kit'); PF.fromJSObject(sv); }
   PF().getChild('Mochila').fromJSObject([]); PF().getChild('Alijo').fromJSObject([]); PF().getChild('Creditos').setNumber(100);
   Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',5),'Alijo'); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Componentes',2),'Alijo');
@@ -2166,8 +2167,8 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
     const IN=me.lsIntroE, CI=G('DatosGame').toJSObject().Config.Introduccion; assert(IN&&!disco.Partida2.Meta,'primero la introduccion'); assert.equal(me.getObjects('Niebla').length,CI.Niebla.length); const vistos=new Set(); for(let i=0;i<400&&!IN.fin;i++){ const r0=reloj; paso(); reloj=r0+90; if(IN.txt) vistos.add(IN.txt.text); } assert(IN.fin,'acaba sola'); assert.equal(vistos.size,CI.Pasos.length,'salen todos los textos'); assert.equal(disco.Partida2.Meta.Kit.str,'Choque');
     // carga de esa partida: se entrega ese kit y se recuerda para el Encargado
     const PF=G('Perfil'), snP=PF.toJSObject(), sis=G('Partida').getChild('Sistema'), snS=sis.toJSObject(), h2=mkScene('Santuario'); h2.getGame().lsInv=Lib; PF.fromJSObject(Lib.perfilDefecto()); sis.getChild('Resultado').setString('Nuevo'); sis.getChild('Aplicable').setNumber(0); run(codeMarked('// Aplica Partida.Carga'),h2); const pf=PF.toJSObject();
-    assert.equal(pf.Kit.Id,'Choque'); assert.equal(pf.Kit.Entregas,1); assert.deepEqual([pf.Equipo.Arma1.ItemId,pf.Equipo.Torso.ItemId,pf.Equipo.Mochila.ItemId],['Arma_Recortada','ChalecoLigero','MochilaPequena']); assert.equal(pf.Mochila.reduce((n,e)=>n+(e.ItemId==='Municion_12g'?e.Cantidad:0),0),14); assert.equal(Lib.kitCumple(PF),'TieneArma','y no se pide dos veces');
-    KI.forEach(k=>{ PF.fromJSObject(Lib.perfilDefecto()); PF.getChild('Kit').getChild('Id').setString(k); assert(Lib.kitEntregar(PF)); const q=PF.toJSObject(); assert.equal(q.Alijo.length,0,k+': cabe en la mochila'); assert([].concat(q.Mochila,Object.values(q.Equipo).filter(e=>e.ItemId)).every(e=>e.Estado.Kit===1)); }); PF.getChild('Kit').getChild('Id').setString('YaNoExiste'); assert.equal(Lib.kitObjetos()[0].ItemId,'Arma_Pistola','un kit retirado: el de Defecto');
+    assert.equal(pf.Kit.Id,'Choque'); assert.equal(pf.Kit.Entregas,1); assert.deepEqual([pf.Equipo.Arma1.ItemId,pf.Equipo.Torso.ItemId,pf.Equipo.Mochila.ItemId],['Arma_Recortada','ChalecoLigero','MochilaPequena']); assert.equal(pf.Mochila.reduce((n,e)=>n+(e.ItemId==='Municion_12g'?e.Cantidad:0),0),14); assert.equal(Lib.kitCumple(PF),'Tiene','y no se pide dos veces');
+    KI.forEach(k=>{ PF.fromJSObject(Lib.perfilDefecto()); PF.getChild('Kit').getChild('Id').setString(k); assert(Lib.kitEntregar(PF,true)); const q=PF.toJSObject(); assert.equal(q.Alijo.length,0,k+': cabe en la mochila'); assert.equal(!!q.Equipo.Torso.ItemId,k==='Choque',k+': el entero, sin reposicion'); assert([].concat(q.Mochila,Object.values(q.Equipo).filter(e=>e.ItemId)).every(e=>e.Estado.Kit===1)); }); PF.getChild('Kit').getChild('Id').setString('YaNoExiste'); assert.equal(Lib.kitObjetos()[0].ItemId,'Arma_Pistola','un kit retirado: el de Defecto');
     PF.fromJSObject(snP); sis.fromJSObject(snS); }
   const T=()=>me.getVariables().get('UI').getChild('Transiciones').getChild('TransicionEstado').getAsNumber(), DE=()=>G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').getAsString();
   assert.equal(T(),1); assert.equal(DE(),'Santuario','crear va a una escena que existe'); assert(proj.layouts.some(l=>l.name===DE())); assert.equal(G('Partida').getChild('Actual').getChild('Archivo').getAsString(),'Partida2'); assert.equal(disco.Partida2.Meta.Existe.value,1);

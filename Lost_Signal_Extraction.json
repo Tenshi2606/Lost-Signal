@@ -48092,26 +48092,6 @@
               "type": "structure",
               "children": [
                 {
-                  "name": "Condiciones",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "SinArma",
-                      "type": "number",
-                      "value": 1,
-                      "persistentUuid": "45b54f0a-7f33-45ae-8605-a25619bcdc5f"
-                    },
-                    {
-                      "name": "Renueva",
-                      "type": "string",
-                      "value": "Extracciones",
-                      "persistentUuid": "09e1eb0b-040d-47b4-ae57-b861eb528d0d"
-                    }
-                  ],
-                  "persistentUuid": "8b2c031e-ee0b-43b2-bc1a-3086e8f4f888"
-                },
-                {
                   "name": "Defecto",
                   "type": "string",
                   "value": "Equilibrado",
@@ -48589,6 +48569,53 @@
                     }
                   ],
                   "persistentUuid": "f36500d4-e1e0-4031-a120-43838ffb09b4"
+                },
+                {
+                  "name": "Condiciones",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Renueva",
+                      "type": "string",
+                      "value": "Expediciones",
+                      "persistentUuid": "2bc77f40-a1e7-4993-985a-65143b5a9dd3"
+                    }
+                  ],
+                  "persistentUuid": "800080b8-d84d-4669-b682-79e64ac931b7"
+                },
+                {
+                  "name": "Reposicion",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "ChalecoLigero",
+                          "persistentUuid": "49356c99-b97d-450b-9542-7deeba2d7b0a"
+                        },
+                        {
+                          "name": "Cantidad",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "50942946-dd5f-4f0d-8b80-a851c93ef2e3"
+                        },
+                        {
+                          "name": "Hueco",
+                          "type": "string",
+                          "value": "Torso",
+                          "persistentUuid": "9a1f8987-e917-4682-8832-4357b7bed370"
+                        }
+                      ],
+                      "persistentUuid": "3922f64d-1acc-4782-9d58-019ad3d7fcc0"
+                    }
+                  ],
+                  "persistentUuid": "9ef9c313-6be6-4af8-947c-9f21c6bcf6e9"
                 }
               ]
             },
@@ -70849,8 +70876,8 @@
                             {
                               "name": "DelKit",
                               "type": "string",
-                              "value": "From the starter kit: cannot be sold",
-                              "persistentUuid": "4aed1a09-2208-4127-a999-b72c12118b30"
+                              "value": "Free from the Foreman: extract it from a raid before you can sell it",
+                              "persistentUuid": "0f39b0d1-234b-430d-9d06-9fad4de4e49e"
                             }
                           ]
                         },
@@ -71865,12 +71892,6 @@
                               "persistentUuid": "669455ac-364d-441f-a0fa-76bf68162249"
                             },
                             {
-                              "name": "DelKit",
-                              "type": "string",
-                              "value": "From the starter kit: cannot be sold",
-                              "persistentUuid": "eacf5ce9-7f52-418d-95ad-88da05df434d"
-                            },
-                            {
                               "name": "Comprado",
                               "type": "string",
                               "value": "Bought: extract it from a raid before you can sell it",
@@ -72073,6 +72094,18 @@
                               "type": "string",
                               "value": "Hold: options   Double tap: quick move   Drag: move, equip, attach to a weapon or load it",
                               "persistentUuid": "cba20ca3-7b1b-46bc-91f6-6621da148209"
+                            },
+                            {
+                              "name": "DelKit",
+                              "type": "string",
+                              "value": "Free from the Foreman: extract it from a raid before you can sell it",
+                              "persistentUuid": "c674bf6f-7167-48da-9fd4-05592c8e5052"
+                            },
+                            {
+                              "name": "NoVende",
+                              "type": "string",
+                              "value": "no $",
+                              "persistentUuid": "da85fcc7-6487-48ea-a297-c883e29d2e51"
                             }
                           ]
                         },
@@ -72275,12 +72308,6 @@
                               "value": "Receive"
                             },
                             {
-                              "name": "Contiene",
-                              "persistentUuid": "cd6da91e-c73c-40ff-a0fe-9579152d64ad",
-                              "type": "string",
-                              "value": "Includes: {lista}"
-                            },
-                            {
                               "name": "Hecho",
                               "persistentUuid": "9e258f1d-9843-40bf-a558-97f091f690a2",
                               "type": "string",
@@ -72291,30 +72318,6 @@
                               "persistentUuid": "13befd1e-9863-4cf0-929c-c725d2a664fc",
                               "type": "string",
                               "value": "No kit"
-                            },
-                            {
-                              "name": "TieneArma",
-                              "persistentUuid": "09839fa5-c8f6-4eaf-9de4-bc8ff3abbcf9",
-                              "type": "string",
-                              "value": "You still have a weapon (equipment, backpack or stash)"
-                            },
-                            {
-                              "name": "Titulo",
-                              "persistentUuid": "f698864f-be8b-4397-9fd1-e47372307076",
-                              "type": "string",
-                              "value": "Starter kit"
-                            },
-                            {
-                              "name": "Espera",
-                              "type": "string",
-                              "value": "You already got it: extract alive from an expedition to ask for another",
-                              "persistentUuid": "1aa4cb63-8f48-46c6-a79c-e98ff973335c"
-                            },
-                            {
-                              "name": "Elige",
-                              "type": "string",
-                              "value": "Choose what you wake up with. If you lose it all, the Foreman will give you the same kit.",
-                              "persistentUuid": "0158a1d7-c7e2-486e-9338-3024644bef41"
                             },
                             {
                               "name": "Nombres",
@@ -72423,6 +72426,42 @@
                                 }
                               ],
                               "persistentUuid": "36cbb1b2-3695-4e19-b0c5-28cb93d8ea5f"
+                            },
+                            {
+                              "name": "Titulo",
+                              "type": "string",
+                              "value": "Free gear for the next raid",
+                              "persistentUuid": "31c14ffc-9e60-40cf-ba52-add6bd34755e"
+                            },
+                            {
+                              "name": "Contiene",
+                              "type": "string",
+                              "value": "You are missing this, so take it: {lista}",
+                              "persistentUuid": "441a880d-edf0-4e17-b3c1-87114fc06f61"
+                            },
+                            {
+                              "name": "Tiene",
+                              "type": "string",
+                              "value": "You have a weapon, ammo, repairs, a vest and a backpack: ready to go",
+                              "persistentUuid": "da290ffb-028b-4a67-bd5f-18e4c4d5fbb4"
+                            },
+                            {
+                              "name": "Espera",
+                              "type": "string",
+                              "value": "Once per raid: come back from the next one, even dead, and I will give you more",
+                              "persistentUuid": "d382d099-94c2-4484-84ba-7ce0d899c7fc"
+                            },
+                            {
+                              "name": "Regla",
+                              "type": "string",
+                              "value": "Marked \"no $\": you can sell it once you extract it from a raid",
+                              "persistentUuid": "e313f581-b177-4ee1-828a-3acc66fd6dc5"
+                            },
+                            {
+                              "name": "Elige",
+                              "type": "string",
+                              "value": "Choose what you wake up with. If you lose it, the Foreman replaces what you are missing, once per raid.",
+                              "persistentUuid": "5add30d7-2d06-45bf-99eb-6988d0eceb30"
                             }
                           ]
                         },
@@ -73307,142 +73346,6 @@
                           "type": "structure",
                           "children": [
                             {
-                              "folded": true,
-                              "name": "Ayudas",
-                              "persistentUuid": "e80e5a9d-1099-4648-9fa3-3888bc37df8c",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Comerciar",
-                                  "persistentUuid": "adf5720f-ee2d-4a2c-a3cd-d4769e6aa0d0",
-                                  "type": "string",
-                                  "value": "See what they sell and sell them items from your backpack or stash"
-                                },
-                                {
-                                  "name": "Curarse",
-                                  "persistentUuid": "f15492d2-a6c1-48f5-946b-e8da3b1a0916",
-                                  "type": "string",
-                                  "value": "Check your integrity and repair it (paid)"
-                                },
-                                {
-                                  "name": "Entregar",
-                                  "persistentUuid": "100137a4-131c-4014-9129-93b12c798192",
-                                  "type": "string",
-                                  "value": "Turn in finished jobs"
-                                },
-                                {
-                                  "name": "Fabricar",
-                                  "persistentUuid": "7c6fa050-6326-4442-85c9-906b2d5d344f",
-                                  "type": "string",
-                                  "value": "Craft at the workbench"
-                                },
-                                {
-                                  "name": "Hablar",
-                                  "persistentUuid": "619a001a-7d39-41dd-9e85-032fdfaeafc4",
-                                  "type": "string",
-                                  "value": "Chat for a while"
-                                },
-                                {
-                                  "name": "Kit",
-                                  "persistentUuid": "e96d8d5b-9e52-4e8b-a178-5a5742e91f55",
-                                  "type": "string",
-                                  "value": "Ask for the basic gear if you lost it"
-                                },
-                                {
-                                  "name": "Misiones",
-                                  "persistentUuid": "18433002-4b84-48ae-a33d-649553ae0f74",
-                                  "type": "string",
-                                  "value": "See, accept and turn in jobs"
-                                },
-                                {
-                                  "name": "Modulos",
-                                  "persistentUuid": "8ed804e6-97ff-41c1-a058-151798776567",
-                                  "type": "string",
-                                  "value": "Install Sanctuary modules"
-                                },
-                                {
-                                  "name": "Reparar",
-                                  "persistentUuid": "ebaa9cec-0211-4e83-b38d-04d0724efa7b",
-                                  "type": "string",
-                                  "value": "Repair weapons and vests (paid)"
-                                },
-                                {
-                                  "name": "Salir",
-                                  "persistentUuid": "e17ae631-b248-4696-85fc-f8f58af4b54d",
-                                  "type": "string",
-                                  "value": "Say goodbye"
-                                }
-                              ]
-                            },
-                            {
-                              "folded": true,
-                              "name": "Opciones",
-                              "persistentUuid": "3bd75c10-6777-499c-9636-fb15d8f62655",
-                              "type": "structure",
-                              "children": [
-                                {
-                                  "name": "Comerciar",
-                                  "persistentUuid": "b8c5239b-99b4-4b66-a9e8-3ae4e128d3e4",
-                                  "type": "string",
-                                  "value": "Trade"
-                                },
-                                {
-                                  "name": "Curarse",
-                                  "persistentUuid": "aa9f3f90-115a-410c-9f53-a2be78bd0f94",
-                                  "type": "string",
-                                  "value": "Heal me"
-                                },
-                                {
-                                  "name": "Entregar",
-                                  "persistentUuid": "12cdf4d5-1ac3-49e4-818f-7927a8eccda8",
-                                  "type": "string",
-                                  "value": "Turn in"
-                                },
-                                {
-                                  "name": "Fabricar",
-                                  "persistentUuid": "f9684f38-f137-40af-a702-d71014642d9d",
-                                  "type": "string",
-                                  "value": "Craft"
-                                },
-                                {
-                                  "name": "Hablar",
-                                  "persistentUuid": "ceaccdf7-11a8-48cf-b84c-c205a0812d25",
-                                  "type": "string",
-                                  "value": "Talk"
-                                },
-                                {
-                                  "name": "Kit",
-                                  "persistentUuid": "12ea2478-2fda-4b3e-9fef-24444f5c8db9",
-                                  "type": "string",
-                                  "value": "Starter kit"
-                                },
-                                {
-                                  "name": "Misiones",
-                                  "persistentUuid": "edb23186-ce32-4037-8da9-b2bc8222a763",
-                                  "type": "string",
-                                  "value": "Jobs"
-                                },
-                                {
-                                  "name": "Modulos",
-                                  "persistentUuid": "83e2b94b-45f0-47ef-ab5b-c88ef108f087",
-                                  "type": "string",
-                                  "value": "Modules"
-                                },
-                                {
-                                  "name": "Reparar",
-                                  "persistentUuid": "a04ef8c8-4ed8-4a3b-a806-faf835b26a1e",
-                                  "type": "string",
-                                  "value": "Repair"
-                                },
-                                {
-                                  "name": "Salir",
-                                  "persistentUuid": "fd37216a-d5d9-45ed-9b9a-7f9a1fa6a7bc",
-                                  "type": "string",
-                                  "value": "Leave"
-                                }
-                              ]
-                            },
-                            {
                               "name": "Requiere",
                               "persistentUuid": "3f418295-dfa9-41c4-8522-1c7e9ebdc7ee",
                               "type": "string",
@@ -73453,6 +73356,142 @@
                               "persistentUuid": "9cc47e9d-2da9-4c50-b490-36d3fb566f06",
                               "type": "string",
                               "value": "Nothing to offer"
+                            },
+                            {
+                              "name": "Opciones",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Comerciar",
+                                  "type": "string",
+                                  "value": "Trade",
+                                  "persistentUuid": "b163fcb8-a155-4cf5-88ea-43723e8670eb"
+                                },
+                                {
+                                  "name": "Curarse",
+                                  "type": "string",
+                                  "value": "Heal me",
+                                  "persistentUuid": "baa2151a-7eed-4166-b520-6c6c7183448d"
+                                },
+                                {
+                                  "name": "Entregar",
+                                  "type": "string",
+                                  "value": "Turn in",
+                                  "persistentUuid": "4f08944e-eaaa-49a8-811c-fce009aa02be"
+                                },
+                                {
+                                  "name": "Fabricar",
+                                  "type": "string",
+                                  "value": "Craft",
+                                  "persistentUuid": "54ddaa5c-c08a-49d7-9d48-ed89b4ee7ac0"
+                                },
+                                {
+                                  "name": "Hablar",
+                                  "type": "string",
+                                  "value": "Talk",
+                                  "persistentUuid": "e4ff0e12-4fb8-4393-b6f6-8d5e6fb04e21"
+                                },
+                                {
+                                  "name": "Kit",
+                                  "type": "string",
+                                  "value": "Free gear",
+                                  "persistentUuid": "eacbfe1a-47e2-4c54-bf9e-4e5384413eeb"
+                                },
+                                {
+                                  "name": "Misiones",
+                                  "type": "string",
+                                  "value": "Jobs",
+                                  "persistentUuid": "9b81dbe0-2452-4803-b368-f0fb1f6422b8"
+                                },
+                                {
+                                  "name": "Modulos",
+                                  "type": "string",
+                                  "value": "Modules",
+                                  "persistentUuid": "1bd97812-20e3-4d41-b69b-283b7ab07566"
+                                },
+                                {
+                                  "name": "Reparar",
+                                  "type": "string",
+                                  "value": "Repair",
+                                  "persistentUuid": "7d2def32-ff4c-44ff-95ce-1f6e33e389be"
+                                },
+                                {
+                                  "name": "Salir",
+                                  "type": "string",
+                                  "value": "Leave",
+                                  "persistentUuid": "75a0c008-f216-4522-986c-31ae0041c454"
+                                }
+                              ],
+                              "persistentUuid": "be5ec87f-8ec0-4e8a-a9a4-906720182797"
+                            },
+                            {
+                              "name": "Ayudas",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Comerciar",
+                                  "type": "string",
+                                  "value": "See what they sell and sell them items from your backpack or stash",
+                                  "persistentUuid": "60a1aa00-a988-4272-b652-ce3e7855a4b8"
+                                },
+                                {
+                                  "name": "Curarse",
+                                  "type": "string",
+                                  "value": "Check your integrity and repair it (paid)",
+                                  "persistentUuid": "23c607fc-32fa-4ba3-a04c-2b361c22c4d9"
+                                },
+                                {
+                                  "name": "Entregar",
+                                  "type": "string",
+                                  "value": "Turn in finished jobs",
+                                  "persistentUuid": "cb17e926-0ab3-4ed9-946d-adf1fc700b7e"
+                                },
+                                {
+                                  "name": "Fabricar",
+                                  "type": "string",
+                                  "value": "Craft at the workbench",
+                                  "persistentUuid": "bfeb6778-a2e0-4f1f-9b07-104ca5b38eae"
+                                },
+                                {
+                                  "name": "Hablar",
+                                  "type": "string",
+                                  "value": "Chat for a while",
+                                  "persistentUuid": "a446db3c-56cf-4511-8562-d3c5d504f9f6"
+                                },
+                                {
+                                  "name": "Kit",
+                                  "type": "string",
+                                  "value": "Gives you what you are missing, once per raid",
+                                  "persistentUuid": "a4014c52-4891-46fa-a873-d22d0000cc0c"
+                                },
+                                {
+                                  "name": "Misiones",
+                                  "type": "string",
+                                  "value": "See, accept and turn in jobs",
+                                  "persistentUuid": "31319c7b-2857-4ac3-ac99-b90e77b27da8"
+                                },
+                                {
+                                  "name": "Modulos",
+                                  "type": "string",
+                                  "value": "Install Sanctuary modules",
+                                  "persistentUuid": "c3fd7154-dd91-455f-a4dc-3d25683813d8"
+                                },
+                                {
+                                  "name": "Reparar",
+                                  "type": "string",
+                                  "value": "Repair weapons and vests (paid)",
+                                  "persistentUuid": "1179872a-bb47-42d8-b563-856c90d5845f"
+                                },
+                                {
+                                  "name": "Salir",
+                                  "type": "string",
+                                  "value": "Say goodbye",
+                                  "persistentUuid": "0632fc92-091e-4722-b6e6-be36d06d2268"
+                                }
+                              ],
+                              "persistentUuid": "a31f7db2-00a7-4c17-bc03-6e068cd61304"
                             }
                           ]
                         },
@@ -138206,8 +138245,8 @@
                 {
                   "name": "DelKit",
                   "type": "string",
-                  "value": "Del kit inicial: no se puede vender",
-                  "persistentUuid": "088bb2d2-0c18-460f-8677-b7d6baac7b51"
+                  "value": "Gratis del Encargado: sácalo de una expedición para poder venderlo",
+                  "persistentUuid": "b15709af-257e-41f1-85dd-9c6d332b3da5"
                 }
               ]
             },
@@ -139222,12 +139261,6 @@
                   "persistentUuid": "b18a4e92-63e5-4157-8430-b1a76476eb6d"
                 },
                 {
-                  "name": "DelKit",
-                  "type": "string",
-                  "value": "Del kit inicial: no se puede vender",
-                  "persistentUuid": "b359a241-a249-4a1c-b789-92b5968af9d1"
-                },
-                {
                   "name": "Comprado",
                   "type": "string",
                   "value": "Comprado: sácalo de una expedición para poder venderlo",
@@ -139430,6 +139463,18 @@
                   "type": "string",
                   "value": "Mantener: opciones   Doble toque: mover rápido   Arrastrar: mover, equipar, montar en un arma o cargarla",
                   "persistentUuid": "c5bfaa18-dd70-4e1e-a1eb-a1720aacc0e2"
+                },
+                {
+                  "name": "DelKit",
+                  "type": "string",
+                  "value": "Gratis del Encargado: sácalo de una expedición para poder venderlo",
+                  "persistentUuid": "0f5dff99-2d76-48ad-9448-a84b0d0cbfef"
+                },
+                {
+                  "name": "NoVende",
+                  "type": "string",
+                  "value": "no $",
+                  "persistentUuid": "8c56bd91-3234-4186-aea7-a85b7c6b0e8a"
                 }
               ]
             },
@@ -139632,12 +139677,6 @@
                   "value": "Recibir"
                 },
                 {
-                  "name": "Contiene",
-                  "persistentUuid": "88985804-c630-471a-b5a7-7f5d0d3df0ee",
-                  "type": "string",
-                  "value": "Incluye: {lista}"
-                },
-                {
                   "name": "Hecho",
                   "persistentUuid": "a86d1f5f-5092-412e-969a-662d1405fe4c",
                   "type": "string",
@@ -139648,30 +139687,6 @@
                   "persistentUuid": "a5f53056-a47d-4d7c-88f1-23d4ad903192",
                   "type": "string",
                   "value": "Sin kit"
-                },
-                {
-                  "name": "TieneArma",
-                  "persistentUuid": "db88a71a-c41a-489b-bfb4-c96f7cf3e660",
-                  "type": "string",
-                  "value": "Aún tienes un arma (equipo, mochila o alijo)"
-                },
-                {
-                  "name": "Titulo",
-                  "persistentUuid": "1e3b555d-6b9c-43f6-82bc-6be3eb79c071",
-                  "type": "string",
-                  "value": "Kit inicial"
-                },
-                {
-                  "name": "Espera",
-                  "type": "string",
-                  "value": "Ya lo recibiste: extrae con vida de una expedición para pedir otro",
-                  "persistentUuid": "6ec7d635-34eb-43b1-8a85-937a3af89580"
-                },
-                {
-                  "name": "Elige",
-                  "type": "string",
-                  "value": "Elige con qué despiertas. Si lo pierdes todo, el Encargado te dará el mismo kit.",
-                  "persistentUuid": "38ca7140-c23e-40e5-99be-38df7837ff79"
                 },
                 {
                   "name": "Nombres",
@@ -139780,6 +139795,42 @@
                     }
                   ],
                   "persistentUuid": "463f88cf-1a1f-4221-9159-317f882ff2dd"
+                },
+                {
+                  "name": "Titulo",
+                  "type": "string",
+                  "value": "Equipo gratis para salir",
+                  "persistentUuid": "3795d29b-5ef4-4ebc-a77c-309a420f0eb3"
+                },
+                {
+                  "name": "Contiene",
+                  "type": "string",
+                  "value": "Te falta y te doy: {lista}",
+                  "persistentUuid": "bc455328-0459-4da3-949f-af234086f354"
+                },
+                {
+                  "name": "Tiene",
+                  "type": "string",
+                  "value": "Tienes arma, balas, curas, chaleco y mochila: puedes salir",
+                  "persistentUuid": "851e9651-6370-43d8-99e7-b2cc0ad7cd0d"
+                },
+                {
+                  "name": "Espera",
+                  "type": "string",
+                  "value": "Una vez por expedición: vuelve de la próxima, aunque mueras, y te doy más",
+                  "persistentUuid": "efa42553-0172-42f5-9e79-06ea281e45e6"
+                },
+                {
+                  "name": "Regla",
+                  "type": "string",
+                  "value": "Sale marcado «no $»: se puede vender cuando lo saques de una expedición",
+                  "persistentUuid": "60c2b5d3-3423-4ffc-b665-0363f971fcdf"
+                },
+                {
+                  "name": "Elige",
+                  "type": "string",
+                  "value": "Elige con qué despiertas. Si lo pierdes, el Encargado te repone lo que te falte en cada expedición.",
+                  "persistentUuid": "6501442e-5c27-4f4f-95fa-60813b36059c"
                 }
               ]
             },
@@ -140670,142 +140721,6 @@
               "type": "structure",
               "children": [
                 {
-                  "folded": true,
-                  "name": "Ayudas",
-                  "persistentUuid": "e2ac6ff0-9ed8-489a-baef-06037278ab2e",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "Comerciar",
-                      "persistentUuid": "0cbee404-9d23-4045-b412-3b511d24008d",
-                      "type": "string",
-                      "value": "Ver lo que vende y venderle objetos de tu mochila o alijo"
-                    },
-                    {
-                      "name": "Curarse",
-                      "persistentUuid": "4a7cb2ec-beae-4855-8447-67d85acdcf6c",
-                      "type": "string",
-                      "value": "Consultar tu integridad y repararla (de pago)"
-                    },
-                    {
-                      "name": "Entregar",
-                      "persistentUuid": "2c0c5ef8-2e87-400d-a892-907c6b1599b7",
-                      "type": "string",
-                      "value": "Entregar encargos terminados"
-                    },
-                    {
-                      "name": "Fabricar",
-                      "persistentUuid": "72abdf6e-33d3-4724-ba42-31974a7d57bf",
-                      "type": "string",
-                      "value": "Fabricar en la mesa de trabajo"
-                    },
-                    {
-                      "name": "Hablar",
-                      "persistentUuid": "ae3c2bf6-751f-459d-9fcf-53798d84270d",
-                      "type": "string",
-                      "value": "Charlar un rato"
-                    },
-                    {
-                      "name": "Kit",
-                      "persistentUuid": "75ea090c-18e9-467c-89e1-1f6ae958a646",
-                      "type": "string",
-                      "value": "Pedir el equipo básico si lo has perdido"
-                    },
-                    {
-                      "name": "Misiones",
-                      "persistentUuid": "93e429cd-10e3-43df-aac3-c1aa73ad8f06",
-                      "type": "string",
-                      "value": "Ver, aceptar y entregar encargos"
-                    },
-                    {
-                      "name": "Modulos",
-                      "persistentUuid": "53914ef3-8fa3-4857-8c5e-24953c0e458c",
-                      "type": "string",
-                      "value": "Instalar módulos del Santuario"
-                    },
-                    {
-                      "name": "Reparar",
-                      "persistentUuid": "e12b7503-5fc5-4e06-84c3-750562f36122",
-                      "type": "string",
-                      "value": "Reparar armas y chalecos (de pago)"
-                    },
-                    {
-                      "name": "Salir",
-                      "persistentUuid": "327becb1-558e-4488-96df-084c0ca1e9f5",
-                      "type": "string",
-                      "value": "Despedirse"
-                    }
-                  ]
-                },
-                {
-                  "folded": true,
-                  "name": "Opciones",
-                  "persistentUuid": "32078119-406e-4356-9e1f-5bda82530118",
-                  "type": "structure",
-                  "children": [
-                    {
-                      "name": "Comerciar",
-                      "persistentUuid": "3101ca1b-c7cf-422a-b14d-871e16897f8d",
-                      "type": "string",
-                      "value": "Comerciar"
-                    },
-                    {
-                      "name": "Curarse",
-                      "persistentUuid": "63e7f886-24a5-4c65-a61b-daabec0c8eb1",
-                      "type": "string",
-                      "value": "Curarme"
-                    },
-                    {
-                      "name": "Entregar",
-                      "persistentUuid": "4de14788-8a45-443a-a602-d5445fbbe174",
-                      "type": "string",
-                      "value": "Entregar"
-                    },
-                    {
-                      "name": "Fabricar",
-                      "persistentUuid": "ff377e72-94c1-4721-8077-ee072eae0500",
-                      "type": "string",
-                      "value": "Fabricar"
-                    },
-                    {
-                      "name": "Hablar",
-                      "persistentUuid": "cce5bfa3-3633-4b33-b3ac-c8232471fc5e",
-                      "type": "string",
-                      "value": "Hablar"
-                    },
-                    {
-                      "name": "Kit",
-                      "persistentUuid": "eeb4e370-349c-4f3f-94f9-f882ad5355c4",
-                      "type": "string",
-                      "value": "Kit inicial"
-                    },
-                    {
-                      "name": "Misiones",
-                      "persistentUuid": "3fa12de0-6a63-42df-ba0c-6a6339323a31",
-                      "type": "string",
-                      "value": "Encargos"
-                    },
-                    {
-                      "name": "Modulos",
-                      "persistentUuid": "259f28b6-8641-4e0a-888c-39c3de5712bb",
-                      "type": "string",
-                      "value": "Módulos"
-                    },
-                    {
-                      "name": "Reparar",
-                      "persistentUuid": "6f1e3bcc-a8de-4fb1-95da-f2ce76596f66",
-                      "type": "string",
-                      "value": "Reparar"
-                    },
-                    {
-                      "name": "Salir",
-                      "persistentUuid": "00ad0844-36e4-44bc-bef8-bcf3f701dc6e",
-                      "type": "string",
-                      "value": "Salir"
-                    }
-                  ]
-                },
-                {
                   "name": "Requiere",
                   "persistentUuid": "f8aea082-201a-4255-8955-d9edaf2a68ad",
                   "type": "string",
@@ -140816,6 +140731,142 @@
                   "persistentUuid": "0c512545-0192-425f-8e6e-4cc265942585",
                   "type": "string",
                   "value": "No tiene nada que ofrecer"
+                },
+                {
+                  "name": "Opciones",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Comerciar",
+                      "type": "string",
+                      "value": "Comerciar",
+                      "persistentUuid": "597b1639-8b91-4fc5-a886-5070b3ede7f1"
+                    },
+                    {
+                      "name": "Curarse",
+                      "type": "string",
+                      "value": "Curarme",
+                      "persistentUuid": "d6847ccd-7972-4937-82ec-94d8f3a23c37"
+                    },
+                    {
+                      "name": "Entregar",
+                      "type": "string",
+                      "value": "Entregar",
+                      "persistentUuid": "c7893f41-4635-4281-9109-d87885096c5d"
+                    },
+                    {
+                      "name": "Fabricar",
+                      "type": "string",
+                      "value": "Fabricar",
+                      "persistentUuid": "5cf3586c-5d0c-48ab-a926-655244108a32"
+                    },
+                    {
+                      "name": "Hablar",
+                      "type": "string",
+                      "value": "Hablar",
+                      "persistentUuid": "a8d3a2ef-faab-45ab-b4e2-6188082c52d1"
+                    },
+                    {
+                      "name": "Kit",
+                      "type": "string",
+                      "value": "Equipo gratis",
+                      "persistentUuid": "ab406e65-9bde-44e7-98dc-f123225e680f"
+                    },
+                    {
+                      "name": "Misiones",
+                      "type": "string",
+                      "value": "Encargos",
+                      "persistentUuid": "ad828641-bdf1-45d6-90cd-c52123d42ceb"
+                    },
+                    {
+                      "name": "Modulos",
+                      "type": "string",
+                      "value": "Módulos",
+                      "persistentUuid": "e2e7297a-e449-42e4-966c-aa2651f40df3"
+                    },
+                    {
+                      "name": "Reparar",
+                      "type": "string",
+                      "value": "Reparar",
+                      "persistentUuid": "179a9dae-9412-4649-a2d2-d61f1410a18f"
+                    },
+                    {
+                      "name": "Salir",
+                      "type": "string",
+                      "value": "Salir",
+                      "persistentUuid": "8f8af73c-bd33-436d-b776-7657a8071093"
+                    }
+                  ],
+                  "persistentUuid": "274bf6fb-c6bb-4844-ba3d-986fd65d7d6f"
+                },
+                {
+                  "name": "Ayudas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Comerciar",
+                      "type": "string",
+                      "value": "Ver lo que vende y venderle objetos de tu mochila o alijo",
+                      "persistentUuid": "9a1ca950-c916-496d-9fce-9319601fc100"
+                    },
+                    {
+                      "name": "Curarse",
+                      "type": "string",
+                      "value": "Consultar tu integridad y repararla (de pago)",
+                      "persistentUuid": "8b3d946f-8f64-4be9-8f96-78175270a831"
+                    },
+                    {
+                      "name": "Entregar",
+                      "type": "string",
+                      "value": "Entregar encargos terminados",
+                      "persistentUuid": "09d39ecb-0a00-448c-9f94-3cf66526b531"
+                    },
+                    {
+                      "name": "Fabricar",
+                      "type": "string",
+                      "value": "Fabricar en la mesa de trabajo",
+                      "persistentUuid": "31715534-1eeb-40af-8a02-d281d5353b8f"
+                    },
+                    {
+                      "name": "Hablar",
+                      "type": "string",
+                      "value": "Charlar un rato",
+                      "persistentUuid": "97f0d0de-806d-41ea-a6fa-9e66d3a2cef9"
+                    },
+                    {
+                      "name": "Kit",
+                      "type": "string",
+                      "value": "Te da lo que te falte para salir, una vez por expedición",
+                      "persistentUuid": "1b51fd80-e35f-4995-97d9-b2ece1f3356a"
+                    },
+                    {
+                      "name": "Misiones",
+                      "type": "string",
+                      "value": "Ver, aceptar y entregar encargos",
+                      "persistentUuid": "f54ffca6-81e9-4e48-8c5f-90e67abeb2b1"
+                    },
+                    {
+                      "name": "Modulos",
+                      "type": "string",
+                      "value": "Instalar módulos del Santuario",
+                      "persistentUuid": "954e22dc-ad56-4ab8-a933-f2790fa75884"
+                    },
+                    {
+                      "name": "Reparar",
+                      "type": "string",
+                      "value": "Reparar armas y chalecos (de pago)",
+                      "persistentUuid": "f3ea19b2-120d-4d42-a663-3911867ac4a5"
+                    },
+                    {
+                      "name": "Salir",
+                      "type": "string",
+                      "value": "Despedirse",
+                      "persistentUuid": "7bac13c8-2220-4142-88b6-ec5579455022"
+                    }
+                  ],
+                  "persistentUuid": "8da91c1a-f32f-466c-8d05-e2703e1b8833"
                 }
               ]
             },
@@ -185499,7 +185550,7 @@
                         "  const archivo = g.get(\"Partida\").getChild(\"Actual\").getChild(\"Archivo\").getAsString(), ST = gdjs.evtTools.storage;",
                         "  if (sis.getChild(\"Resultado\").getAsString() === \"Nuevo\" && ST.elementExistsInJSONFile(archivo, \"Meta/Kit\")) {",
                         "    ST.readStringFromJSONFile(archivo, \"Meta/Kit\", null, perfil.getChild(\"Kit\").getChild(\"Id\"));",
-                        "    L.kitEntregar(perfil);",
+                        "    L.kitEntregar(perfil, true);",
                         "  }",
                         "  if (perfil.getChild(\"ExpedicionEnCurso\").getAsString() !== \"\") {",
                         "    perfil.getChild(\"ExpedicionEnCurso\").setString(\"\");",
@@ -192850,7 +192901,7 @@
                 "    if (def.Icono && r.w >= 2 * C && r.h >= 2 * C) creados.push(texto(def.Corto || def.Nombre, r.x + 7, r.y + 3, 10, r.w - 10, 26)); // con sitio, su nombre arriba",
                 "    if (creados.length > 1) creados[1].setColor(CA.Nombre);",
                 "    if (pie) { const t = texto(pie, 0, 0, 12); if (pp && pp.c) t.setColor(pp.c); t.setPosition(r.x + r.w - t.getWidth() - 3, r.y + r.h - t.getHeight() - 1); t.setZOrder(1003); creados.push(t); if (!r.lleva) U.placas.push([t.getX() - 2, t.getY(), t.getWidth() + 4, t.getHeight()]); }",
-                "    if (L.marcado(e) && !e.Tienda) { const m = texto(\"●\", r.x + 3, r.y + r.h - 15, 9); m.setColor(L.esKit(e) ? \"150;150;150\" : \"240;170;60\"); creados.push(m); } // no se puede vender: gris = kit, naranja = comprado",
+                "    if (L.marcado(e) && !e.Tienda) { const m = texto(tx(\"NoVende\"), r.x + 3, r.y + r.h - 15, 9); m.setColor(\"240;170;60\"); creados.push(m); } // no se puede vender hasta extraerlo",
                 "    return creados;",
                 "  };",
                 "  Object.assign(K, { texto: texto, textoEn: textoEn, apila: apila, icono: icono, dibujarItem: dibujarItem });",
@@ -193752,11 +193803,11 @@
                 "//      vaCon (un arma con sus balas y sus accesorios), statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 46) return;",
+                "  if (game.lsInv && game.lsInv.version === 47) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 46,",
+                "    version: 47,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -193827,13 +193878,13 @@
                 "      }",
                 "      return inst;",
                 "    },",
-                "    // Se pueden apilar: el mismo objeto con la misma marca. marcado = no se puede vender: del kit (para siempre) o comprado (hasta extraerlo, ADR-084)",
+                "    // Se pueden apilar: el mismo objeto con la misma marca. marcado = no se puede vender hasta extraerlo: gratis del Encargado o comprado (ADR-084 y 126)",
                 "    esKit: function (e) { return !!(e && e.Estado && e.Estado.Kit); },",
                 "    comprado: function (e) { return !!(e && e.Estado && e.Estado.Comprado); },",
                 "    marcado: function (e) { return L.esKit(e) || L.comprado(e); },",
                 "    mismo: function (a, b) { return a.ItemId === b.ItemId && L.esKit(a) === L.esKit(b) && L.comprado(a) === L.comprado(b); },",
-                "    // Extraer quita la marca de comprado a un objeto y a sus accesorios",
-                "    limpiaMarca: function (e) { if (e && e.Estado) { delete e.Estado.Comprado; const pz = e.Estado.Piezas || {}; Object.keys(pz).forEach(function (r) { L.limpiaMarca(pz[r]); }); } return e; },",
+                "    // Extraer quita la marca a un objeto y a sus accesorios",
+                "    limpiaMarca: function (e) { if (e && e.Estado) { delete e.Estado.Comprado; delete e.Estado.Kit; delete e.Estado.BalasKit; const pz = e.Estado.Piezas || {}; Object.keys(pz).forEach(function (r) { L.limpiaMarca(pz[r]); }); } return e; },",
                 "    // true si un objeto w x h cabe en (x,y) sin pisar a nadie (salvo 'ignorar').",
                 "    libre: function (lista, w, h, x, y, grid, ignorar) {",
                 "      if (x < 0 || y < 0 || x + w > grid.w || y + h > grid.h) return false;",
@@ -194172,8 +194223,8 @@
                 "    // Kit inicial por datos (fases 75 y 226, Config.KitBasico.Kits.<Id>.Objetos): el elegido al empezar la partida (Perfil.Kit.Id), o el de Defecto. Un objeto con Hueco libre va a ese hueco (la mochila primero, para que quepa el resto);",
                 "    // si no, a la mochila; lo que no quepa, al alijo. No toca Perfil.Kit (lo anota quien lo pide).",
                 "    kitObjetos: function () { const k = game.lsDatos.leer(\"Config.KitBasico\"), id = G().get(\"Perfil\").getChild(\"Kit\").getChild(\"Id\").getAsString(); return (k.Kits[id] || k.Kits[k.Defecto]).Objetos; },",
-                "    kitDar: function (equipoVar, mochilaVar, alijoVar) {",
-                "      const os = L.kitObjetos().slice();",
+                "    kitDar: function (equipoVar, mochilaVar, alijoVar, objetos) {",
+                "      const os = (objetos || L.kitObjetos()).slice();",
                 "      os.sort(function (a, b) { return (b.Hueco === \"Mochila\" ? 1 : 0) - (a.Hueco === \"Mochila\" ? 1 : 0); });",
                 "      let n = 0;",
                 "      os.forEach(function (o) {",
@@ -194198,24 +194249,39 @@
                 "      v.get(\"Cargador\").setNumber(typeof d.Cargador === \"number\" ? d.Cargador : -1); v.get(\"Durabilidad\").setNumber(typeof d.Durabilidad === \"number\" ? d.Durabilidad : -1); v.get(\"Kit\").setNumber(d.Kit || 0); v.get(\"Piezas\").fromJSObject(d.Piezas || {});",
                 "      return o;",
                 "    },",
-                "    // Kit perdido = ningun arma en equipo, mochila ni alijo (la que esta guardada en el alijo cuenta como tenida).",
-                "    kitPerdido: function (perfil) {",
-                "      const eq = perfil.getChild(\"Equipo\").toJSObject();",
-                "      if (L.armaId(eq.Arma1) || L.armaId(eq.Arma2)) return false;",
-                "      const tiene = function (v) { return L.contar(v, function (e) { return !!L.armaId(e); }) > 0; };",
-                "      return !tiene(perfil.getChild(\"Mochila\")) && !tiene(perfil.getChild(\"Alijo\"));",
+                "    // Lo que le falta al jugador para salir (ADR-126), mirando equipo, mochila, caja fuerte y alijo; lo inutilizado no cuenta. Sale de su kit y de Config.KitBasico.Reposicion (lo que un kit no trae, como el chaleco).",
+                "    // Arma, pieza y mochila: si no tiene ninguna para ese hueco. Curas: las que falten. Balas: para un arma que ya tenga (las de su kit, o dos cargadores), o las del arma que se le da.",
+                "    kitFalta: function (perfil) {",
+                "      const A = game.lsDatos.leer(\"Armas\"), H = L.huecos(), eq = perfil.getChild(\"Equipo\").toJSObject() || {};",
+                "      const tengo = Object.keys(eq).map(function (k) { return eq[k]; }).concat(arr(perfil.getChild(\"Mochila\")), arr(perfil.getChild(\"CajaFuerte\")), arr(perfil.getChild(\"Alijo\"))).filter(function (e) { const u = e && e.ItemId && L.def(e.ItemId) ? L.dur(e) : null; return e && e.ItemId && L.def(e.ItemId) && !(u && u.dur <= 0); });",
+                "      const cuantas = function (f) { return tengo.reduce(function (s, e) { return s + (f(L.def(e.ItemId), e) ? e.Cantidad || 1 : 0); }, 0); };",
+                "      const kit = L.kitObjetos(), os = kit.concat(game.lsDatos.leer(\"Config.KitBasico.Reposicion\").filter(function (o) { return !kit.some(function (k) { return k.Hueco === o.Hueco; }); }));",
+                "      const armas = tengo.filter(function (e) { return !!L.armaId(e); }), suya = kit.find(function (o) { return L.def(o.ItemId).Tipo === \"arma\"; }), r = [];",
+                "      const balas = function (id) { // lo que le falta de municion a esa arma",
+                "        const c = A[id].Calibre, k = kit.find(function (o) { return L.def(o.ItemId).Calibre === c && L.def(o.ItemId).Tipo === \"municion\"; });",
+                "        return { ItemId: L.municionDe(c), Cantidad: (k ? k.Cantidad : 2 * A[id].CapacidadCargador) - cuantas(function (d) { return d.Tipo === \"municion\" && d.Calibre === c; }) };",
+                "      };",
+                "      const b = (armas.length ? armas.map(L.armaId) : [L.def(suya.ItemId).ArmaId]).map(balas);",
+                "      if (b.every(function (x) { return x.Cantidad > 0; }) && b[0].ItemId) r.push(b[0]);",
+                "      os.forEach(function (o) {",
+                "        const d = L.def(o.ItemId);",
+                "        if (d.Tipo === \"municion\") return;",
+                "        const n = d.Tipo === \"reparacion\" ? o.Cantidad - cuantas(function (x) { return x.Tipo === d.Tipo; }) : cuantas(function (x) { return L.encaja(x, o.Hueco); }) ? 0 : o.Cantidad;",
+                "        if (n > 0) r.push(Object.assign({}, o, { Cantidad: n }));",
+                "      });",
+                "      return r;",
                 "    },",
-                "    // Condiciones: SinArma; Renueva = contador de Perfil.Estadisticas que tiene que subir desde la ultima entrega (Extracciones = una por estancia en el Santuario).",
+                "    // Condiciones.Renueva = contador de Perfil.Estadisticas que tiene que subir desde la ultima entrega (Expediciones = una por salida, tambien si mueres).",
                 "    // \"\" = se puede entregar; si no, la clave de Textos.Kit con el motivo. Condiciones por datos.",
                 "    kitCumple: function (perfil) {",
                 "      const c = game.lsDatos.leer(\"Config.KitBasico.Condiciones\");",
-                "      if (c.SinArma && !L.kitPerdido(perfil)) return \"TieneArma\";",
+                "      if (!L.kitFalta(perfil).length) return \"Tiene\";",
                 "      if (c.Renueva && perfil.getChild(\"Kit\").getChild(\"Marca\").getAsNumber() >= perfil.getChild(\"Estadisticas\").getChild(c.Renueva).getAsNumber()) return \"Espera\";",
                 "      return \"\";",
                 "    },",
-                "    // Entrega y anota (Perfil.Kit). Devuelve false si no se cumple.",
-                "    kitEntregar: function (perfil) {",
-                "      if (L.kitCumple(perfil) || !L.kitDar(perfil.getChild(\"Equipo\"), perfil.getChild(\"Mochila\"), perfil.getChild(\"Alijo\"))) return false;",
+                "    // Entrega y anota (Perfil.Kit). Devuelve false si no se cumple. todo = el kit entero (partida nueva); si no, solo lo que falte",
+                "    kitEntregar: function (perfil, todo) {",
+                "      if (L.kitCumple(perfil) || !L.kitDar(perfil.getChild(\"Equipo\"), perfil.getChild(\"Mochila\"), perfil.getChild(\"Alijo\"), todo ? null : L.kitFalta(perfil))) return false;",
                 "      const K = perfil.getChild(\"Kit\"); K.getChild(\"Entregas\").add(1); const r = game.lsDatos.leer(\"Config.KitBasico.Condiciones\").Renueva; K.getChild(\"Marca\").setNumber(r ? perfil.getChild(\"Estadisticas\").getChild(r).getAsNumber() : 0);",
                 "      return true;",
                 "    },",
@@ -200593,9 +200659,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 21) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 22) {",
                 "    const C = game.lsComercio = {",
-                "      version: 21,",
+                "      version: 22,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
@@ -200814,8 +200880,8 @@
                 "      // Kit inicial (fase 75): una fila con lo que incluye y el motivo si no se puede pedir.",
                 "      filasKit: function () {",
                 "        const T = game.lsDatos.leer(\"Textos.Kit\"), P = G().get(\"Perfil\"), mot = L.kitCumple(P);",
-                "        const lista = L.kitObjetos().map(function (o) { return o.Cantidad + \" \" + L.nombre(o.ItemId); }).join(\", \");",
-                "        return [{ id: \"kit\", titulo: T.Titulo, lineas: [T.Contiene.replace(\"{lista}\", lista), mot ? T[mot] : \"\"], boton: mot ? \"-\" : T.Boton, ok: !mot,",
+                "        const lista = L.kitFalta(P).map(function (o) { return o.Cantidad + \" \" + L.nombre(o.ItemId); }).join(\", \");",
+                "        return [{ id: \"kit\", titulo: T.Titulo, lineas: [mot ? T[mot] : T.Contiene.replace(\"{lista}\", lista), T.Regla], boton: mot ? \"-\" : T.Boton, ok: !mot,",
                 "          hacer: function () { return L.kitEntregar(P) ? T.Hecho : T[L.kitCumple(P) || \"Nada\"]; } }];",
                 "      },",
                 "      // ---------- Dialogo de NPC (fase 64): Vendedores.<Id>.Dialogo + Config.NPC.Opciones; panel de lista \"npc\" (id = NPC) ----------",
