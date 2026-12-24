@@ -54,6 +54,23 @@ for e in EXT.values():
         for lib, n in re.findall(r"game\.(ls[A-Z]\w*)\.version\s*(?:===|!==)\s*(\d+)", c):
             vs = set(re.findall(r"^\s*version:\s*(\d+),", c, re.M))
             if vs and n not in vs: errores.append(f"{e['name']}: {lib} comprueba la version {n} pero el objeto es {sorted(vs)}")
+# ADR-130: una libreria que crece se parte en piezas. Un bloque pasado de TOPE = sacar una pieza (Docs/13), no subir el tope.
+TOPE = 24000
+def _piezas(evs, ext):
+    nucleo = None
+    for e in evs:
+        if "inlineCode" in e:
+            c = "\n".join(e["inlineCode"]); m = re.match(r"// \[pieza de (ls\w+)\] (\w+):", c)
+            if len(c) > TOPE: errores.append(f"{ext}: el bloque «{e['inlineCode'][0][:60]}» tiene {len(c)} letras (tope {TOPE}): saca una pieza (Docs/13)")
+            if not m: nucleo = c
+            elif not nucleo or not re.search(r"game\." + m.group(1) + r" = |\b\w+\.piezas = \{\}", nucleo): errores.append(f"{ext}: la pieza {m.group(1)}.{m.group(2)} no va justo detras de su libreria")
+            else:
+                da = set(re.findall(r"(\w+):", (re.search(r"\.dentro = \{(.*?)\};", nucleo, re.S) or [0, ""])[1]))
+                pide = set(re.findall(r"\w+", (re.search(r"const \{(.*?)\} = \w+\.dentro;", c) or [0, ""])[1]))
+                if pide - da: errores.append(f"{ext}: la pieza {m.group(1)}.{m.group(2)} pide {sorted(pide - da)} y su libreria no lo da en `dentro`")
+                if m.group(2) != "Paso" and f".piezas.{m.group(2)} = true" not in c: errores.append(f"{ext}: la pieza {m.group(1)}.{m.group(2)} no se apunta en `piezas`")
+        _piezas(e.get("events", []), ext)
+for e in EXT.values(): _piezas(e["events"], e["name"])
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import piezas  # fase 201: dos librerias que se necesitan a la vez ya no se pueden llevar por separado
 for k in piezas.ciclos(piezas.analiza(p)): errores.append(f"{k}: se necesita a si misma a traves de otra libreria (python3 Herramientas/piezas.py {k}); ponle guarda a una de las dos")

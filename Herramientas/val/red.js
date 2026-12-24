@@ -1,7 +1,7 @@
 // Pruebas de jugar con un amigo (lsRed, fase 214): varias pantallas de mentira y una red de mentira que se porta como la extension P2P (un mensaje llega a los dos fotogramas, desordenado si toca).
 //   node Herramientas/val/red.js Lost_Signal_Extraction.json
 // La conexion de verdad (internet, servidor de encuentro, router) solo se puede probar en GDevelop con dos aparatos: Docs/12.
-const fs=require('fs'), assert=require('assert'), p=JSON.parse(fs.readFileSync(process.argv[2]||'Lost_Signal_Extraction.json','utf8'));
+const fs=require('fs'), assert=require('assert'), p=require('./junta.js')(JSON.parse(fs.readFileSync(process.argv[2]||'Lost_Signal_Extraction.json','utf8')));
 const js=v=>v.type==='structure'?Object.fromEntries((v.children||[]).map(c=>[c.name,js(c)])):v.type==='array'?(v.children||[]).map(js):v.value;
 const DG=js(p.variables.find(v=>v.name==='DatosGame')), bloques=[]; (function ve(l){ l.forEach(e=>{ if(e.type==='BuiltinCommonInstructions::JsCode') bloques.push([].concat(e.inlineCode).join('\n')); ve(e.events||[]); }); })(p.externalEvents.find(e=>e.name==='Sis_Red').events);
 const CODIGO=bloques.find(c=>c.startsWith('// Jugar con un amigo')); assert(CODIGO); const ESPEJOS=bloques.find(c=>c.startsWith('// Enemigos compartidos')); assert(ESPEJOS); assert(JSON.stringify(p.externalEvents.find(e=>e.name==='Sis_Red')).includes('"P2P::IsReady"'),'sin un evento que use P2P, la extension no se exporta');

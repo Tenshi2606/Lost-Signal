@@ -1,6 +1,6 @@
 // Simulacion sin motor: ejecuta los JS reales del proyecto con dobles minimos de gdjs.
 const fs = require('fs'), assert = require('assert');
-const proj = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const proj = require(__dirname + '/junta.js')(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')));
 // obstaculos del Pathfinding: muros y cajas, como en el proyecto
 const MANAGER={getManager:sc=>({getAllObstaclesAround(x,y,r,res){ res.length=0; ['Colisiones','Contenedor'].forEach(n=>sc.getObjects(n).forEach(o=>res.push({owner:o,isImpassable:()=>true}))); }})};
 const gdjsStub={PathfindingObstaclesManager:MANAGER,evtTools:{storage:{elementExistsInJSONFile:()=>false,writeStringInJSONFile(){}},sound:altavoz(),runtimeScene:{resetTimer(sc,n){ (sc.timersReset||(sc.timersReset=[])).push(n); },getTimerElapsedTimeInSecondsOrNaN:(sc,n)=>sc.temporizador&&n in sc.temporizador?sc.temporizador[n]:NaN}}}; globalThis.gdjs=gdjsStub;

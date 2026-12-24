@@ -3,7 +3,7 @@
 // Es una aproximacion: detecta fallos de logica y geometria, pero lo que vale es ver a los enemigos en GDevelop (Docs/12).
 // Uso: node Herramientas/val/navegacion.js Lost_Signal_Extraction.json [--fps=60] [--publica] [--semilla=1] [--ronda=240]   (--publica = como si GDevelop no tuviera la funcion interna de los margenes exactos)
 const fs = require("fs"), path = require("path"), assert = require("assert");
-const ruta = process.argv[2], proj = JSON.parse(fs.readFileSync(ruta, "utf8")), FPS = +(process.argv.find(a => a.startsWith("--fps=")) || "--fps=60").slice(6);
+const ruta = process.argv[2], proj = require("./junta.js")(JSON.parse(fs.readFileSync(ruta, "utf8"))), FPS = +(process.argv.find(a => a.startsWith("--fps=")) || "--fps=60").slice(6);
 let semilla = +(process.argv.find(a => a.startsWith("--semilla=")) || "--semilla=1").slice(10); Math.random = () => { semilla = (semilla + 0x6D2B79F5) | 0; let t = Math.imul(semilla ^ (semilla >>> 15), 1 | semilla); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; // azar con semilla: el mismo resultado cada vez
 const DT = 1 / FPS, REC = Object.fromEntries(proj.resources.resources.map(r => [r.name, r.file]));
 // ---------- variables ----------
