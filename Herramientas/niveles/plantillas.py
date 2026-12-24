@@ -17,7 +17,7 @@ COMUN = dict(
     RUTAS={"Skorn_A": (5, 3, 0), "Skorn_B": (5, 3, 0), "Robots_A": (6, 3, 1)}, PATRULLAS={"Inicio": 2, "Max": 3, "Cada": 60, "Distancia": 800, "Grupos": ronda(Skorn=3, Robots=2)},
     GUARDIAS=["Vastago", "Skorn", "SkornAcechador", "RobotGuardia", "Skorn"],
     AJUSTES={"RarezaMax": 2, "Excepciones": []}, EVENTOS={"Min": 0, "Max": 1, "Lista": [{"Evento": "Suministros", "Peso": 1}, {"Evento": "Pelea_Bandos", "Peso": 1}]}, SUELTO={"Tabla": "Suelto_Pasillos", "Min": 10, "Max": 14}, CLIMAS=[],
-    REPARTO={"Sectores": [4, 3], "Salidas": {"Separacion": 1000, "Entrada": 600, "Rutas": 2, "Tile": 19, "Interruptor": {"Min": 500, "Max": 1300}}, "Terminales": {"Cantidad": 3, "Separacion": 1100, "Entrada": 600},
+    REPARTO={"Sectores": [4, 3], "Salidas": {"Separacion": 1000, "Entrada": 600, "Rutas": 2, "Tile": 19, "Interruptor": {"Min": 500, "Max": 1300}, "Libres": {"Entrada": 1300, "Separacion": 1200}}, "Terminales": {"Cantidad": 3, "Separacion": 1100, "Entrada": 600},
         "Interes": {"Presupuesto": 5, "Separacion": 700, "Entrada": 300, "Lista": interes(Puesto=2, Banco=3, Municion=2, Botiquin=2)}, "Cajas": {"Separacion": 360},
         "Enemigos": {"Separacion": 420, "Entrada": 560, "Relleno": .5, "Encuentros": [SKORN, GUARDIA]}})
 AIRE = dict(LUZ=0, OSCURAS=0, CLIMAS=[{"Clima": "", "Peso": 3}, {"Clima": "Lluvia", "Peso": 1}, {"Clima": "Niebla", "Peso": 1}])  # al aire libre

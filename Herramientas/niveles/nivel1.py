@@ -8,7 +8,7 @@ globals().update(genera(dict(
     EN={"Nombre": "Level 1", "Descripcion": "Dim concrete warehouses. Better loot and armed robots."},
     BOTIN=[("Armeria", 12, 1, 2, 2, 4, ["CajaArmas", "CajaArmas", "Caja", "Caja"]), ("Taller", 3, 6, 3, 1, 6, ["Caja", "Caja", "Caja", "Caja"])],
     CAJAS=["Caja"] * 5 + ["CajaRica"] + ["Caja"] * 3 + ["CajaArmas"],
-    PORTALES=[("Nivel1_Subida", "Nivel0", "Nivel0_Bajada", "Nivel 0", 0, 0)],
+    PORTALES=[("Nivel1_Subida", "Nivel0", "Nivel0_Bajada", "Nivel 0", 0, 0, "EscaleraSube")],
     EXTRACCION=[("Muelle", 9, 14, 9), ("Conducto", 14, 0, 9)], ENTRADAS=4, INTERIOR="Edificio", SALAS_CAMBIAN=(30, "Almacen"),
     RUTAS={"Skorn_A": (5, 3, 0), "Skorn_B": (5, 3, 0), "Robots_A": (6, 3, 1), "Robots_B": (6, 3, 1), "Robots_C": (6, 3, 1), "Explora_A": (12, 4, 1), "Explora_B": (10, 4, 1)},
     PATRULLAS={"Inicio": 3, "Max": 5, "Cada": 45, "Distancia": 700, "Grupos": [

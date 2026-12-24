@@ -7,7 +7,7 @@ Datos: ID, ESCENA, NOMBRE, TEMA (DatosGame.Temas), SEMILLA, CELDAS (columnas, fi
   BOTIN [(id de ZonasBotin, celda x, celda y, ancho, alto, suelo 4 o 6, [tipos de caja])], CAJAS [tipos repartidos por el resto],
   LLAVES {id de zona de BOTIN: (tipo de puerta, ItemId)} (opcional): esa zona tiene una sola puerta, con llave, y nadie necesita cruzarla para llegar a otro sitio,
   AVENIDAS [fila] (opcional): esa fila de celdas y la de abajo son una sola calle, sin muros entre ellas, que da la vuelta al mapa (con Grosor 3, 13 tiles de ancho),
-  PORTALES [(Id, Destino, Llegada, Nombre, celda x, celda y)], EXTRACCION [(Nombre, segundos, celda x, celda y, tipo de DatosGame.Extracciones; sin el, Libre)], ENTRADAS (numero de puntos de aparicion),
+  PORTALES [(Id, Destino, Llegada, Nombre, celda x, celda y, forma)] (forma de DatosGame.Portales, opcional; todas menos EscaleraBaja van contra un muro al norte), EXTRACCION [(Nombre, segundos, celda x, celda y, tipo de DatosGame.Extracciones; sin el, Libre)], ENTRADAS (numero de puntos de aparicion),
   RUTAS {nombre: (puntos, celdas entre punto y punto, 1 = puede pasar por puertas / 0 = solo por pasos sin puerta)}: rondas de patrulla que vuelven a su principio,
   PATRULLAS (DatosGame.Mapas.<Id>.Patrullas: que grupos las recorren; Docs/28), INTERIOR (Id de DatosGame.Interiores para las zonas de botin; "" = no se tratan como interior),
   SALAS_CAMBIAN (cuantas celdas, grupo de DatosGame.VersionesSala): esas celdas eligen su version al empezar cada expedicion (Docs/29),
@@ -260,7 +260,6 @@ def genera(d):
             for q in range(2, W, 6):
                 y = ((f + 1) * P) % H
                 if col[y][q] == -1 and deco[y][q] in (-1, *range(20, 28)): deco[y][q] = FLECHA
-    for p in d["PORTALES"]: x, y = centro((p[4], p[5])); deco[y][x] = 18
     for e in d["EXTRACCION"]: x, y = centro((e[2], e[3])); deco[y][x] = 19
     for y in range(H):           # el muro con suelo debajo ensena su cara; al pie, una sombra suave
         for x in range(W):
@@ -271,6 +270,15 @@ def genera(d):
     for (a, b), t in paso.items():
         if t == "paso" and escalon(a, b):
             for i in (-1, 0, 1): deco[b[1] * P][a[0] * P + M + i] = ESCALERA
+    pasos = []  # un paso entre mapas parece lo que es: escalera, ventana o tunel contra un muro al norte; sin muro donde ponerlo, una escalera que baja en el suelo
+    for p in d["PORTALES"]:
+        x0, y0 = p[4] * P, p[5] * P; forma = p[6] if len(p) > 6 else "EscaleraSube"; vacio = lambda x, y: col[y % H][x % W] == -1
+        sitios = [(x, y) for y in range(y0 + 1, y0 + P - 3) for x in range(x0 + 1, x0 + P - 2) if all(vacio(x + i, y + j) for i in (0, 1) for j in range(4)) and all(8 <= col[(y - 1) % H][(x + i) % W] <= 11 for i in (0, 1))]
+        if forma == "EscaleraBaja" or not sitios: forma = "EscaleraBaja"; x, y = centro((p[4], p[5])); sal = (80, 32) if vacio(x + 2, y) and vacio(x + 3, y + 1) else (32, 66)
+        else: (x, y), sal = min(sitios, key=lambda q: abs(q[0] - x0 - M)), (32, 66)
+        luz = next(((x + i, y) for i in (2, -1) if vacio(x + i, y)), None)
+        if luz: deco[luz[1] % H][luz[0] % W] = 18
+        pasos.append((*p[:4], x, y, forma, *sal))
     for y in range(H):
         for x in range(W):
             if col[y][x] in E["Atraviesa"]:
@@ -289,7 +297,7 @@ def genera(d):
     paleta = d.get("PALETA") or {}; animar(suelo, deco, paleta.get("Agua"), paleta.get("Exterior"))
     m = {k: v for k, v in d.items() if k not in ("PORTALES", "EXTRACCION", "GUARDIAS", "CAJAS", "JEFES", "BOTIN", "PUERTAS", "RUTAS", "PATRULLAS", "SALAS_CAMBIAN", "CASAS", "PASILLOS", "TARIMAS", "PISCINAS", "GONDOLAS", "CALZADA", "SENDA")}
     m.update(BUCLE=1, W=W, H=H, T=32, suelo=suelo, col=col, deco=deco, TILE_HIT_COL=list(range(8, 16)) + [PRETIL], JUGADOR=ap[0][:2], APARICIONES=ap, GUARDIAS=guardias, PATRULLAS=patrullas, GRUPOS=d["PATRULLAS"], CAJAS=cajas, PUERTAS=puertas, ZONAS=zonas, SPAWNERS=spawn, ENLACES=d.get("ENLACES", []),
-             PORTALES=[(*p[:4], *centro((p[4], p[5]))) for p in d["PORTALES"]], EXTRACCION=[(e[0], e[1], *centro((e[2], e[3]))) for e in d["EXTRACCION"]], TIPOS_SALIDA={e[0]: e[4] for e in d["EXTRACCION"] if len(e) > 4}, JEFES=[(j[0], j[1], *centro((j[2], j[3]))) for j in d["JEFES"]],
+             PORTALES=pasos, EXTRACCION=[(e[0], e[1], *centro((e[2], e[3]))) for e in d["EXTRACCION"]], TIPOS_SALIDA={e[0]: e[4] for e in d["EXTRACCION"] if len(e) > 4}, JEFES=[(j[0], j[1], *centro((j[2], j[3]))) for j in d["JEFES"]],
              SALAS_CAMBIAN=[(grupo, x * P + 1, y * P + 1, P - 1, P - 1) for x, y in cambian],
              ZONAS_BOTIN=[(b[0], b[1] * P + 1, b[2] * P + 1, b[3] * P - 1, b[4] * P - 1) for b in d["BOTIN"]])
     def comprobar():
@@ -299,7 +307,7 @@ def genera(d):
             for q in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)):
                 q = (q[0] % W, q[1] % H)
                 if q not in vis and col[q[1]][q[0]] == -1: vis.add(q); pila.append(q)
-        pts = [a[:2] for a in ap] + [p[4:] for p in m["PORTALES"]] + [e[2:] for e in m["EXTRACCION"]] + [q[2:] for q in patrullas] + [g[1:3] for g in guardias] + [c[1:] for c in cajas] + [s[3:] for s in spawn] + [j[2:] for j in m["JEFES"]]
+        pts = [a[:2] for a in ap] + [p[4:6] for p in m["PORTALES"]] + [e[2:] for e in m["EXTRACCION"]] + [q[2:] for q in patrullas] + [g[1:3] for g in guardias] + [c[1:] for c in cajas] + [s[3:] for s in spawn] + [j[2:] for j in m["JEFES"]]
         malos = [q for q in pts if q not in vis]; assert not malos, malos
     m["comprobar"] = comprobar
     return m

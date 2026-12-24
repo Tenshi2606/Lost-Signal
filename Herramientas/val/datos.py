@@ -347,7 +347,10 @@ for k, e in EN.items():
     g = (e.get("Combate") or {}).get("Granada")
     if g and (I.get(g.get("ItemId"), {}).get("Tipo") != "arrojadizo" or g.get("Explosion") not in D["Explosiones"] or min(g.get("Cantidad", 0), g.get("Cada", 0), g.get("Oculto", 0)) <= 0): err(f"Enemigos.{k}.Combate.Granada: ItemId arrojadizo, Explosion de Explosiones, Cantidad, Cada y Oculto > 0")
 # Capas de las escenas jugables: base, Lighting (oscurece solo el mundo) y Avisos (barras y lupas, sin oscurecer). Cada tipo de cosa va siempre en su orden Z
-ORDENZ = {"Suelos": 0, "Decoraciones": 1, "Portal": 2, "PuntoExtraccion": 2, "Colisiones": 3, "Contenedor": 4, "Puerta": 4}
+for _k, _q in D["Portales"].items():  # forma de un paso entre mapas (fase 231)
+    if _k not in {a["name"] for o in p["objects"] if o["name"] == "Portal" for a in o["animations"]}: err(f"Portales.{_k}: el objeto Portal no tiene esa animacion (Herramientas/arte_mundo.py)")
+    if not D["Textos"]["Portales"].get(_k) or _q["Sonido"] not in D["Sonidos"] or _q["Transicion"] not in D["Transiciones"]: err(f"Portales.{_k}: falta su texto en Textos.Portales, su Sonido o su Transicion")
+ORDENZ = {"Suelos": 0, "Decoraciones": 1, "PuntoExtraccion": 2, "Colisiones": 3, "Portal": 4, "Contenedor": 4, "Puerta": 4}
 for l in p["layouts"]:
     if l["name"].startswith("Menu_"): continue
     if [x["name"] for x in l["layers"]][1:3] != ["Lighting", "Avisos"] or not l["layers"][1]["isLightingLayer"]: err(f"{l['name']}: encima de la capa base van Lighting (de iluminacion) y Avisos, en ese orden")

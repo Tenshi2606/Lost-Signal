@@ -3,6 +3,7 @@ Uso:  python3 Herramientas/arte_mundo.py proyecto.json [--rehacer]      (necesit
 - Pinta solo los PNG que faltan (assets/mundo/salidas y assets/mundo/maquinas) y pone sus animaciones en PuntoExtraccion, Interruptor, Terminal e Instalacion. Con --rehacer los vuelve a pintar todos.
 - Dibujo definitivo: pinta encima del PNG con el mismo nombre y no uses --rehacer despues.
 - Maquinas: una animacion por dibujo, <Dibujo><nivel> (Reactor1, Reactor2...), con <Dibujo> = id del modulo (DatosGame.Modulos). Base = el hueco sin construir.
+- Paso entre mapas nuevo (Portal): una funcion mas en PORTALES, y su DatosGame.Portales.<Forma>.
 - Mueble nuevo: una funcion mas en MUEBLES (lienzo de 32 x 32; a = 1 abierto) con el Id de su DatosGame.Contenedores.
 - Maquina nueva: una funcion mas en MAQUINAS que pinta sobre un lienzo de 64 x 64 segun su nivel."""
 import sys, os, math
@@ -145,6 +146,41 @@ def c_cuadro(l, a):
     l.tubo(16, 8, 16, 1, c="#6a7078", g=1); l.caja(7, 7, 25, 26, "#6a7078")
     if a: _hueco(l, 9, 9, 23, 24); [l.d.line([11 + i * 3, 10, 11 + i * 3, 23], fill=rgb(c)) for i, c in enumerate(("#d84848", "#e6b84a", "#4f9ad8", "#5fd06a"))]; l.caja(3, 7, 8, 26, "#8a93a0")
     else: l.d.polygon([(17, 10), (12, 18), (15, 18), (14, 23), (20, 15), (17, 15)], fill=rgb("#ffd84a"), outline=rgb("#14141a"))
+# Pasos entre mapas (fase 231): el objeto Portal con forma. EscaleraBaja es un hueco en el suelo (64 x 64); las demas van contra un muro al norte y sus 32 px de arriba lo tapan (64 x 96).
+def grad(l, x0, y0, x1, y1, c, k0, k1):
+    for y in range(y0, y1 + 1): l.d.line([x0, y, x1, y], fill=rgb(c, k0 + (k1 - k0) * (y - y0) / max(1, y1 - y0)))
+def p_baja(l):
+    l.d.rectangle([4, 2, 59, 61], fill=rgb("#0b0b10")); l.caja(2, 0, 61, 5, "#8a8674"); l.caja(2, 0, 7, 61, "#8a8674"); l.caja(56, 0, 61, 61, "#8a8674")
+    for i in range(7):  # peldanos: el de abajo es el primero; cada uno, mas hondo y oscuro
+        y = 54 - i * 7; k = 1.1 - i * .15; l.d.rectangle([9 + i, y, 54 - i, y + 6], fill=rgb("#7d7a6c", k)); l.d.line([9 + i, y + 6, 54 - i, y + 6], fill=rgb("#0b0b10")); l.d.line([9 + i, y, 54 - i, y], fill=rgb("#c2bd9e", k))
+    l.tubo((10, 60), (15, 10), c="#a8a28a", g=2); l.tubo((53, 60), (48, 10), c="#a8a28a", g=2); l.luz(32, 9, "#ffb648", 1)
+def p_sube(l):
+    l.caja(4, 2, 59, 40, "#6e6a5c"); grad(l, 9, 6, 54, 40, "#ffe9a8", .95, .35)  # hueco con luz arriba
+    for i in range(9):
+        y = 88 - i * 7; m = i * 1.6; k = .72 + i * .05; l.d.rectangle([5 + m, y, 58 - m, y + 7], fill=rgb("#8d8976", k), outline=rgb("#14141a")); l.d.line([6 + m, y + 1, 57 - m, y + 1], fill=rgb("#d8d2b2", k))
+    l.tubo((4, 92), (18, 26), c="#5d6470", g=3); l.tubo((59, 92), (45, 26), c="#5d6470", g=3); l.luz(32, 5, "#fff2c0", 2)
+def p_ventana(l):
+    l.d.polygon([(10, 38), (53, 38), (62, 92), (1, 92)], fill=(170, 205, 235, 46)); l.d.polygon([(18, 38), (45, 38), (51, 80), (12, 80)], fill=(200, 225, 245, 50))  # la luz de fuera, en el suelo
+    l.caja(6, 1, 57, 37, "#74695a"); grad(l, 10, 5, 53, 32, "#a9c8dc", .75, 1.1)
+    for x, h in ((12, 16), (20, 9), (27, 19), (37, 12), (45, 21)): l.d.rectangle([x, 32 - h, x + 6, 32], fill=rgb("#4c5c6c"))  # tejados al otro lado
+    l.d.line([32, 5, 32, 13], fill=rgb("#3c342a"), width=3); l.d.line([10, 18, 17, 18], fill=rgb("#3c342a"), width=3)
+    l.d.polygon([(10, 5), (22, 5), (10, 15)], fill=(235, 245, 255, 120)); l.d.polygon([(53, 5), (53, 20), (43, 5)], fill=(235, 245, 255, 120))
+    l.caja(4, 33, 59, 39, "#8d8069"); l.sombra(14, 56, 50, 66); l.caja(17, 44, 47, 62, "#7a5f3e"); l.tapa(17, 42, 47, 50, "#7a5f3e"); l.d.line([22, 51, 22, 61], fill=rgb("#4a3824")); l.d.line([42, 51, 42, 61], fill=rgb("#4a3824"))
+    for x, y in ((9, 48), (53, 52), (50, 70), (13, 72), (30, 78)): l.d.polygon([(x, y), (x + 4, y + 1), (x + 1, y + 4)], fill=(225, 240, 250, 210))
+def p_tunel(l):
+    l.d.ellipse([2, 0, 61, 62], fill=rgb("#77746c"), outline=rgb("#14141a")); l.d.rectangle([2, 31, 61, 64], fill=rgb("#77746c")); l.d.line([2, 31, 2, 64], fill=rgb("#14141a")); l.d.line([61, 31, 61, 64], fill=rgb("#14141a"))
+    for i in range(9):  # anillos hacia el fondo
+        k = max(.05, .75 - i * .09); l.d.ellipse([8 + i * 2.4, 6 + i * 2.6, 55 - i * 2.4, 58 - i * .8], fill=rgb("#5b574e", k)); l.d.rectangle([8 + i * 2.4, 32 + i * .8, 55 - i * 2.4, 64 - i * 1.6], fill=rgb("#5b574e", k))
+    for x in (14, 32, 49): l.d.line([x, 1 + abs(x - 32) // 3, x, 6 + abs(x - 32) // 3], fill=rgb("#4a473f"))
+    l.d.line([26, 92, 30, 48], fill=rgb("#8a8f96"), width=2); l.d.line([38, 92, 34, 48], fill=rgb("#8a8f96"), width=2)
+    for i in range(6): l.d.rectangle([22 + i * 1.3, 88 - i * 7, 42 - i * 1.3, 90 - i * 7], fill=rgb("#4d3c2a", 1.2 - i * .12))
+    for x, y, r in ((6, 66, 5), (55, 67, 6), (12, 74, 3), (50, 78, 3), (58, 58, 4)): l.d.ellipse([x - r, y - r * .7, x + r, y + r * .7], fill=rgb("#6a665c"), outline=rgb("#26241f"))
+    l.luz(32, 9, "#ff5a48", 2)
+PORTALES = {"EscaleraBaja": p_baja, "EscaleraSube": p_sube, "Ventana": p_ventana, "Tunel": p_tunel}
+def portal(p, ruta, forma, pinta, rehacer):
+    alto = 64 if forma == "EscaleraBaja" else 96; pon(p, ruta, "Portal", "Paso_" + forma, "pasos", pinta, rehacer, alto)
+    a = next(a for a in next(x for x in p["objects"] if x["name"] == "Portal")["animations"] if a["name"] == forma)["directions"][0]["sprites"][0]; y = alto - 64
+    a.update(hasCustomCollisionMask=True, originPoint={"name": "origine", "x": 0, "y": y}, centerPoint={"automatic": False, "name": "centre", "x": 32, "y": y + 32}, customCollisionMask=[[{"x": q[0], "y": q[1]} for q in ((0, y), (64, y), (64, alto), (0, alto))]])
 MUEBLES = {"CajaHerramientas": c_herramientas, "Cajonera": c_cajonera, "Taquilla": c_taquilla, "Armario": c_armario, "Nevera": c_nevera, "Papelera": c_papelera, "Petate": c_petate, "BotiquinPared": c_botiquin, "ArmarioPared": c_alacena, "CuadroElectrico": c_cuadro}
 def mueble(p, ruta, tipo, pinta, rehacer):  # animacion con el nombre del tipo y dos fotogramas, copiada de Caja (origen y mascara)
     o = next(x for x in p["objects"] if x["name"] == "Contenedor"); fs = []
@@ -156,9 +192,9 @@ def mueble(p, ruta, tipo, pinta, rehacer):  # animacion con el nombre del tipo y
     a = copy.deepcopy(next(a for a in o["animations"] if a["name"] == "Caja")); a["name"] = tipo
     for s, rec in zip(a["directions"][0]["sprites"], fs): s["image"] = rec
     o["animations"].append(a)
-def pon(p, ruta, objeto, nombre, carpeta, pinta, rehacer):
+def pon(p, ruta, objeto, nombre, carpeta, pinta, rehacer, alto=64):
     f = "assets/mundo/%s/%s.png" % (carpeta, nombre); real = os.path.join(os.path.dirname(os.path.abspath(ruta)), f); rec = nombre + ".png"; o = next(x for x in p["objects"] if x["name"] == objeto); an = nombre.split("_", 1)[1]
-    if rehacer or not os.path.exists(real): os.makedirs(os.path.dirname(real), exist_ok=True); l = L(); pinta(l); l.im.save(real)
+    if rehacer or not os.path.exists(real): os.makedirs(os.path.dirname(real), exist_ok=True); l = L(64, alto); pinta(l); l.im.save(real)
     if not any(x["name"] == rec for x in p["resources"]["resources"]): p["resources"]["resources"].append({"file": f, "kind": "image", "metadata": "", "name": rec, "smoothed": False, "userAdded": True})
     if any(a["name"] == an for a in o["animations"]): return
     o["animations"].append({"name": an, "useMultipleDirections": False, "directions": [{"looping": False, "timeBetweenFrames": 0.08, "sprites": [{"hasCustomCollisionMask": False, "image": rec, "points": [], "originPoint": {"name": "origine", "x": 0, "y": 0}, "centerPoint": {"automatic": True, "name": "centre", "x": 0, "y": 0}, "customCollisionMask": []}]}]})
@@ -174,6 +210,7 @@ def todo(p, ruta, rehacer=False):
     for n, a in (("Cerrada", 0), ("Abierta", 1)): pon(p, ruta, "PuntoExtraccion", "Salida_" + n, "salidas", lambda l, a=a: salida(l, a), rehacer)
     for n, a in (("Apagado", 0), ("Encendido", 1)): pon(p, ruta, "Interruptor", "Generador_" + n, "salidas", lambda l, a=a: generador(l, a), rehacer)
     pon(p, ruta, "Terminal", "Sector_Terminal", "salidas", terminal, rehacer)
+    for k, f in PORTALES.items(): portal(p, ruta, k, f, rehacer)
     for k, f in MUEBLES.items(): mueble(p, ruta, k, f, rehacer)
     if next(x for x in p["objects"] if x["name"] == "Instalacion"):
         pon(p, ruta, "Instalacion", "Maquina_Base", "maquinas", lambda l: m_base(l, 0), rehacer)
