@@ -164,6 +164,24 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 ### ◐ EST-51 Enemigos de zona repetidos con un amigo · fallo encontrado por `azar.js` (fase 226)
 - **Causa:** si el amigo ya había traído un enemigo de una zona, al pisarla tú salía otro con el mismo Id. **Solución:** la zona se salta los que ya están. **Pruebas:** S (`sim.js`, semilla 6 del Nivel 1).
 
+### ◐ EST-52 El kit gratis no llegaba · fallo confirmado (fase 228)
+- **Causa:** exigía no tener ningún arma y haber extraído. **Solución:** ADR-126. **Pruebas:** S (`sim.js`, `guardado.js`) · M.
+
+### ◐ EST-53 Robots que recargan, se asoman y se impulsan · mejora pedida (fases 229 y 230)
+- **Solución:** ADR-127. **Pruebas:** S (`navegacion.js`: tiempo a cubierto, recargas al descubierto y saltos) · M: si se sienten justos solo se sabe jugando.
+
+### ◐ EST-54 Pasos con forma, salidas y muebles · mejora pedida (fases 231 a 233)
+- **Solución:** ADR-128 y ADR-129. **Pruebas:** V · S (`mapa.py`, `reparto.js`, `botin.js`) · M.
+
+### ◐ EST-55 Dos montones con el mismo identificador · fallo encontrado por `azar.js` (fase 233)
+- **Causa:** si solo cabía una parte de un montón, `lsInv.meter` dejaba el sobrante con el mismo `uid` que la parte guardada. **Solución:** el sobrante recibe uno nuevo. **Pruebas:** S (`sim.js`, semilla 231 del Nivel 0).
+
+### ⏸ EST-56 Nivel especial de túneles de búnker · idea del usuario (24-dic)
+- Ahí irían las zonas tóxicas y de descargas, hoy fuera de los mapas. Basta con poner `Fuga` y `Subestacion` en su `Reparto.Interes.Lista` y su línea en `Ajustes.Excepciones`. **Espera:** a que lo pida.
+
+### ☐ EST-57 `lsIA` es la pieza más grande · deuda (fase 233)
+- **Evidencia:** 56 KB en un bloque; la siguiente tiene 42. No hay dependencias en círculo (`piezas.py`). **Solución:** si se añade otra maniobra, sacar las tácticas de los armados a su propia librería. No antes: partirla ahora no arregla nada.
+
 ## P3 — Rendimiento
 
 ### ⏸ EST-12 Medir en GDevelop (P0.3) · rendimiento

@@ -146,6 +146,51 @@ def c_cuadro(l, a):
     l.tubo(16, 8, 16, 1, c="#6a7078", g=1); l.caja(7, 7, 25, 26, "#6a7078")
     if a: _hueco(l, 9, 9, 23, 24); [l.d.line([11 + i * 3, 10, 11 + i * 3, 23], fill=rgb(c)) for i, c in enumerate(("#d84848", "#e6b84a", "#4f9ad8", "#5fd06a"))]; l.caja(3, 7, 8, 26, "#8a93a0")
     else: l.d.polygon([(17, 10), (12, 18), (15, 18), (14, 23), (20, 15), (17, 15)], fill=rgb("#ffd84a"), outline=rgb("#14141a"))
+# Fase 233
+def c_expendedora(l, a):
+    l.sombra(3, 25, 29, 31); l.caja(4, 1, 28, 29, "#a83a4a"); l.d.rectangle([7, 4, 19, 20], fill=rgb("#1d2a38")); [l.d.rectangle([8 + i * 4, y, 10 + i * 4, y + 3], fill=rgb(c)) for y in (5, 10, 15) for i, c in enumerate(("#e6b84a", "#5fd06a", "#4f9ad8"))]
+    l.d.rectangle([22, 6, 25, 10], fill=rgb("#8fe0ff")); l.d.rectangle([22, 13, 25, 14], fill=rgb("#14141a"))
+    if a: _hueco(l, 7, 22, 20, 27, "#e6b84a", "#d84848")
+    else: l.d.rectangle([7, 23, 20, 26], fill=rgb("#2c1a20"))
+def c_archivador(l, a):
+    l.sombra(6, 25, 27, 31); l.caja(8, 2, 25, 29, "#7d8894")
+    for i, y in enumerate((4, 12, 20)):
+        l.caja(10, y, 23, y + 7, "#97a3b0"); l.d.rectangle([14, y + 1, 19, y + 2], fill=rgb("#e6e0cc")); _tirador(l, 16, y + 4)
+        if a and i == 1: _hueco(l, 10, y, 23, y + 6, "#e6e0cc", "#d8c27a", "#e6e0cc"); l.caja(9, y + 6, 24, y + 12, "#a9b5c2"); _tirador(l, 16, y + 9)
+def c_congelador(l, a):
+    l.sombra(1, 24, 31, 31); l.caja(1, 8, 31, 28, "#c9d3de"); l.d.line([4, 24, 28, 24], fill=rgb("#4f9ad8"), width=2)
+    if a: _hueco(l, 3, 10, 29, 20, "#d84848", "#8fe0ff", "#e6b84a", "#e6e0cc"); l.caja(1, 3, 31, 9, "#e4ebf2")
+    else: l.caja(1, 7, 31, 14, "#e4ebf2"); _tirador(l, 16, 17)
+def c_escritorio(l, a):
+    l.sombra(1, 24, 31, 31); l.caja(1, 9, 31, 18, "#8a6246"); l.caja(2, 18, 11, 28, "#6b4a34"); l.caja(21, 18, 30, 28, "#6b4a34"); l.d.rectangle([12, 18, 20, 25], fill=rgb("#1a1412"))
+    l.caja(5, 3, 14, 11, "#3a3d46"); l.d.rectangle([6, 4, 12, 8], fill=rgb("#2f6a58")); l.d.rectangle([19, 11, 26, 15], fill=rgb("#e6e0cc")); _tirador(l, 6, 22)
+    if a: _hueco(l, 22, 19, 29, 24, "#e6e0cc", "#d8c27a"); l.caja(20, 24, 31, 30, "#8a6246")
+    else: _tirador(l, 25, 22)
+def c_carrito(l, a):
+    l.sombra(3, 24, 29, 31); l.tubo(26, 12, 30, 6, c="#d84848", g=1); l.d.polygon([(3, 9), (27, 9), (24, 22), (6, 22)], fill=rgb("#3c434c"), outline=rgb("#14141a"))
+    if a: _hueco(l, 6, 10, 24, 15, "#e6b84a", "#5fd06a", "#d84848")
+    [l.d.line([x, 10, x + (1 if x < 15 else -1), 21], fill=rgb("#b9c3cf")) for x in range(6, 26, 4)]; [l.d.line([4, y, 26, y], fill=rgb("#b9c3cf")) for y in (9, 15, 21)]; [l.d.ellipse([x, 25, x + 4, 29], fill=rgb("#14141a")) for x in (7, 20)]
+def c_contenedorbasura(l, a):
+    l.sombra(0, 24, 31, 31); l.caja(1, 9, 30, 27, "#3e6b4a"); [l.d.line([x, 13, x, 25], fill=rgb("#2c4e36"), width=2) for x in (8, 15, 22)]
+    if a: _hueco(l, 3, 9, 28, 16, "#a5763f", "#8a93a0", "#e6e0cc"); l.caja(1, 2, 30, 8, "#4d8259")
+    else: l.caja(0, 6, 31, 12, "#4d8259")
+def c_registradora(l, a):
+    l.sombra(3, 24, 29, 31); l.caja(4, 14, 28, 28, "#5a5f6b"); l.caja(7, 9, 25, 16, "#727987"); l.caja(12, 2, 24, 9, "#3a3d46"); l.d.rectangle([14, 4, 22, 6], fill=rgb("#5fd06a")); [l.d.rectangle([9 + i * 4, 11, 11 + i * 4, 13], fill=rgb("#e6e0cc")) for i in range(4)]
+    if a: _hueco(l, 6, 18, 26, 23, "#d8c27a", "#c98a3c", "#6d8a4a"); l.caja(3, 23, 29, 29, "#727987")
+    else: _tirador(l, 16, 22)
+def c_barril(l, a):
+    l.sombra(6, 24, 26, 31); l.caja(8, 6, 24, 28, "#b0682c"); [l.d.line([8, y, 24, y], fill=rgb("#6a3c18"), width=2) for y in (13, 21)]
+    l.d.ellipse([8, 2, 24, 10], fill=rgb("#14141a" if a else "#cc7e3a"), outline=rgb("#14141a"))
+    if a: _hueco(l, 11, 4, 21, 8, "#c3cad4", "#8a93a0"); l.d.ellipse([1, 20, 11, 30], fill=rgb("#cc7e3a"), outline=rgb("#14141a"))
+    else: l.d.rectangle([12, 15, 20, 19], fill=rgb("#e6b84a"))
+def c_tronco(l, a):
+    l.sombra(1, 23, 31, 31); l.d.rounded_rectangle([1, 11, 28, 27], 4, fill=rgb("#6b4a34"), outline=rgb("#14141a")); [l.d.line([4, y, 18, y], fill=rgb("#4e3524")) for y in (15, 19, 23)]; l.d.rectangle([5, 10, 13, 12], fill=rgb("#5c7a3c"))
+    l.d.ellipse([18, 11, 30, 27], fill=rgb("#a5763f"), outline=rgb("#14141a")); l.d.ellipse([21, 14, 28, 24], fill=rgb("#1a1412"))
+    if a: _hueco(l, 21, 16, 28, 22, "#d84848", "#c3cad4")
+def c_buzon(l, a):
+    l.sombra(9, 25, 23, 31); l.caja(14, 18, 18, 29, "#5a4030"); l.d.rounded_rectangle([6, 6, 26, 19], 4, fill=rgb("#3f5f8f"), outline=rgb("#14141a")); l.d.line([24, 8, 24, 2], fill=rgb("#d84848"), width=2)
+    if a: _hueco(l, 8, 9, 20, 16, "#e6e0cc", "#e6e0cc"); l.caja(6, 17, 21, 22, "#5a7fb8")
+    else: l.d.rectangle([9, 11, 19, 12], fill=rgb("#14141a"))
 # Pasos entre mapas (fase 231): el objeto Portal con forma. EscaleraBaja es un hueco en el suelo (64 x 64); las demas van contra un muro al norte y sus 32 px de arriba lo tapan (64 x 96).
 def grad(l, x0, y0, x1, y1, c, k0, k1):
     for y in range(y0, y1 + 1): l.d.line([x0, y, x1, y], fill=rgb(c, k0 + (k1 - k0) * (y - y0) / max(1, y1 - y0)))
@@ -181,7 +226,8 @@ def portal(p, ruta, forma, pinta, rehacer):
     alto = 64 if forma == "EscaleraBaja" else 96; pon(p, ruta, "Portal", "Paso_" + forma, "pasos", pinta, rehacer, alto)
     a = next(a for a in next(x for x in p["objects"] if x["name"] == "Portal")["animations"] if a["name"] == forma)["directions"][0]["sprites"][0]; y = alto - 64
     a.update(hasCustomCollisionMask=True, originPoint={"name": "origine", "x": 0, "y": y}, centerPoint={"automatic": False, "name": "centre", "x": 32, "y": y + 32}, customCollisionMask=[[{"x": q[0], "y": q[1]} for q in ((0, y), (64, y), (64, alto), (0, alto))]])
-MUEBLES = {"CajaHerramientas": c_herramientas, "Cajonera": c_cajonera, "Taquilla": c_taquilla, "Armario": c_armario, "Nevera": c_nevera, "Papelera": c_papelera, "Petate": c_petate, "BotiquinPared": c_botiquin, "ArmarioPared": c_alacena, "CuadroElectrico": c_cuadro}
+MUEBLES = {"CajaHerramientas": c_herramientas, "Cajonera": c_cajonera, "Taquilla": c_taquilla, "Armario": c_armario, "Nevera": c_nevera, "Papelera": c_papelera, "Petate": c_petate, "BotiquinPared": c_botiquin, "ArmarioPared": c_alacena, "CuadroElectrico": c_cuadro,
+    "Expendedora": c_expendedora, "Archivador": c_archivador, "Congelador": c_congelador, "Escritorio": c_escritorio, "Carrito": c_carrito, "ContenedorBasura": c_contenedorbasura, "CajaRegistradora": c_registradora, "Barril": c_barril, "TroncoHueco": c_tronco, "Buzon": c_buzon}
 def mueble(p, ruta, tipo, pinta, rehacer):  # animacion con el nombre del tipo y dos fotogramas, copiada de Caja (origen y mascara)
     o = next(x for x in p["objects"] if x["name"] == "Contenedor"); fs = []
     for i in (0, 1):

@@ -38,6 +38,18 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 228-233: kit, robots, pasos, salidas y muebles
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Muere en una expedición sin arma en el almacén y habla con el Encargado. | Te ofrece solo lo que te falta (arma, balas, curas, chaleco, mochila). Pídelo otra vez: tienes que salir antes. | |
+| 2 | Mira en el inventario lo que te ha dado e intenta venderlo. Extrae con ello y vuelve a probar. | «no $» en naranja y no se vende. Tras extraer, la marca desaparece y se vende. | |
+| 3 | Pelea con un robot de asalto (Nivel 1) cerca de un muro. | Se asoma, dispara, se tapa. Al recargar se esconde o retrocede. | |
+| 4 | En el Nivel 1, lejos de la entrada, busca al robot relámpago (amarillo) y al cazador (morado). | Se impulsan con una estela y un sonido. No cruzan muros. Se les puede ganar. | |
+| 5 | Baja del Nivel 0 al Nivel 1 y vuelve; del Nivel 1 al Centro y vuelve. | Escalera que baja, escalera que sube, ventana y túnel. Texto y sonido de cada uno. Apareces delante, no dentro del muro. | |
+| 6 | Entra dos o tres veces en cada nivel y mira el mapa. | La salida sin condición no está junto a la entrada ni pegada a las que piden algo. | |
+| 7 | Busca los muebles nuevos: expendedora, archivador, escritorio, carrito, barril, buzón, tronco… | Cambian según el nivel, se abren y su dibujo cambia. Hay cocinas y vestuarios, ninguna enfermería y ninguna zona tóxica. | |
+
 ## Fases 224-227: muebles, recogida, kits e introducción
 
 | # | Qué hacer | Qué debe pasar | Resultado |

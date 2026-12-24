@@ -39,8 +39,10 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 | Bruto | va recto, rompe puertas, embiste de lejos y golpea fuerte con mucho aviso | rodar en el golpe; que choque contra un muro (se aturde) |
 | Vástago | casi no ve, oye bien, es lento y pega más que nadie | sigilo, o distancia |
 | Guardia | aguanta su sitio, tiro a tiro, y se cubre pronto | rodearlo o acercarse mientras recarga |
-| Asalto | ráfagas, te busca el lado, granadas si te escondes; llama a otros | no quedarse quieto |
+| Asalto | se asoma, suelta una ráfaga y se tapa (`Tactica.Asoma`); te busca el lado, granadas si te escondes; llama a otros | no quedarse quieto |
 | Escopeta | viene de frente en zigzag y casi no se cubre | mantenerlo lejos |
+| Relámpago (`RobotVeloz`, fase 230) | amarillo, muy rápido y frágil; se impulsa de lado cada poco y dispara subfusil | esperar a que acabe el impulso; escopeta |
+| Cazador (`RobotCazador`, fase 230) | morado, se impulsa hacia ti y remata con escopeta | rodar cuando salta y castigar la recarga |
 | Unidad pesada | lenta, explosivos, no se cubre hasta estar grave | cobertura y paciencia |
 | Explorador | no ataca: avisa y huye | derribarlo antes del aviso |
 
