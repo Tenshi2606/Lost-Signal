@@ -64254,20 +64254,26 @@
                     {
                       "name": "Segundos",
                       "type": "number",
-                      "value": 25,
+                      "value": 40,
                       "persistentUuid": "31d43ba4-9e9e-4df4-9bcb-c5c57ce8217a"
                     },
                     {
                       "name": "Levantar",
                       "type": "number",
-                      "value": 4,
+                      "value": 3,
                       "persistentUuid": "0c983c67-5a03-49c1-a8ef-252cdd9d97e3"
                     },
                     {
                       "name": "Rango",
                       "type": "number",
-                      "value": 55,
+                      "value": 70,
                       "persistentUuid": "2dddfa53-1cea-44fa-9e61-dc2472e94d53"
+                    },
+                    {
+                      "name": "CortaGolpe",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "f935bf07-c43e-4710-a53b-a82f01afb0dc"
                     }
                   ],
                   "persistentUuid": "59af863e-c299-49f1-a23d-00f82607a28c"
@@ -86046,7 +86052,7 @@
                     {
                       "name": "Rango",
                       "type": "number",
-                      "value": 55,
+                      "value": 70,
                       "persistentUuid": "9302e6b6-dfba-40f2-8714-aed4665a672d"
                     }
                   ],
@@ -217590,7 +217596,7 @@
                 "// [pieza de lsRed] Ayuda: levantar a un amigo caido (fase 235, ADR-131).",
                 "//   Con alguien en pie en tu mapa, caer no es morir: Player.Estado.Ayuda = 1 retiene la muerte (evento Muerte_2_Caido) hasta Config.Red.Ayuda.Segundos; mientras te levantan, ese reloj se para. Si nadie puede ir, mueres como siempre.",
                 "//   Viaja en el estado de cada uno: cae = [numero de esta caida, lo que le queda 0-1], lev = [a quien levanto, su numero de caida, 0-1]. Con un 1 se levanta el: nadie toca la partida de otro.",
-                "//   Config.Red.Ayuda {Segundos (en el suelo), Levantar s, Rango px (de mas lejos se corta)}. Se corta tambien al disparar, rodar, recibir un golpe o caer tu.",
+                "//   Config.Red.Ayuda {Segundos (en el suelo), Levantar s, Rango px (de mas lejos se corta), CortaGolpe}. Se corta tambien al disparar, rodar o caer tu.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), R = game.lsRed; if (!R || R.piezas.Ayuda) return;",
                 "  const { g, C, T, ahora, di } = R.dentro;",
@@ -217620,7 +217626,7 @@
                 "      const L = E.lev; if (!L) return; const e = hay[L.n], o = scene.lsRedE && scene.lsRedE[L.n];",
                 "      if (!e || !e.cae || e.cae[0] !== L.cae || !o || muerte !== 0) { E.lev = null; return; }",
                 "      if (L.fin) { if (ahora() - L.fin > 3) E.lev = null; return; } // se repite hasta que se le ve en pie",
-                "      if ((pl.lsGolpes || 0) !== L.golpes || v.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1 || g.get(\"Input\").getChild(\"Disparo\").getAsNumber() === 1 || Math.hypot(o.o.getCenterXInScene() - pl.getCenterXInScene(), o.o.getCenterYInScene() - pl.getCenterYInScene()) > q.Rango * 1.5) { E.lev = null; return; }",
+                "      if ((q.CortaGolpe === 1 && (pl.lsGolpes || 0) !== L.golpes) || v.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1 || g.get(\"Input\").getChild(\"Disparo\").getAsNumber() === 1 || Math.hypot(o.o.getCenterXInScene() - pl.getCenterXInScene(), o.o.getCenterYInScene() - pl.getCenterYInScene()) > q.Rango * 1.5) { E.lev = null; return; }",
                 "      if ((L.t += dt) >= q.Levantar) L.fin = ahora();",
                 "    }",
                 "  });",
@@ -217742,7 +217748,8 @@
                 "    marcas: function (scene, pl, L) {",
                 "      const M = C().Marcas, D = scene.lsRedDib || (scene.lsRedDib = scene.createObject(\"UI_Inv_Dibujo\")); D.setLayer(\"Avisos\"); D.setZOrder(59);",
                 "      const hay = R.presentes(scene), una = function (o, n, cae) {",
-                "        const x = o.getCenterXInScene(), y = o.getDrawableY() - M.Alto, l = M.Lados[n % M.Lados.length] || 16, figura = function (r) { for (let i = 0; i <= l; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / l, px = x + Math.cos(a) * r, py = y - Math.sin(a) * r; if (i) D.drawPathLineTo(px, py); else D.beginFillPath(px, py); } D.endFillPath(); };",
+                "        let x = o.getCenterXInScene(), y = o.getDrawableY() - M.Alto; const cam = cae && scene.getLayer(\"\"); if (cam && cam.getCameraWidth) { const w = cam.getCameraWidth() / 2 - 24, h = cam.getCameraHeight() / 2 - 24; x = Math.max(cam.getCameraX() - w, Math.min(cam.getCameraX() + w, x)); y = Math.max(cam.getCameraY() - h, Math.min(cam.getCameraY() + h, y)); } // caido fuera de la pantalla: en el borde",
+                "        const l = M.Lados[n % M.Lados.length] || 16, figura = function (r) { for (let i = 0; i <= l; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / l, px = x + Math.cos(a) * r, py = y - Math.sin(a) * r; if (i) D.drawPathLineTo(px, py); else D.beginFillPath(px, py); } D.endFillPath(); };",
                 "        D.setOutlineSize(0); D.setFillOpacity(230); D.setFillColor(\"10;10;14\"); figura(M.Tam + 2); D.setFillOpacity(255); D.setFillColor(M.Colores[n % M.Colores.length]); figura(M.Tam);",
                 "        if (cae) { // caido: lo que le queda, o cuanto falta para que este en pie",
                 "          const k = R.levantan(scene, hay, n, cae[0]); D.setFillColor(k < 0 ? M.Caido : M.Levanta); D.drawTorus(x, y, M.Tam + 4, M.Tam + 7, -90, -90 + 360 * (k < 0 ? cae[1] : k));",
