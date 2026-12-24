@@ -81960,6 +81960,12 @@
                               "type": "string",
                               "value": "no $",
                               "persistentUuid": "da85fcc7-6487-48ea-a297-c883e29d2e51"
+                            },
+                            {
+                              "name": "Montar",
+                              "type": "string",
+                              "value": "Attach to weapon",
+                              "persistentUuid": "3036c70a-25e0-4c16-919b-5b3719499554"
                             }
                           ]
                         },
@@ -83742,6 +83748,18 @@
                               "persistentUuid": "cf9c0e3e-4264-4424-bccb-ec33fd9f82dc",
                               "type": "string",
                               "value": "Repair {nombre}"
+                            },
+                            {
+                              "name": "Todo",
+                              "type": "string",
+                              "value": "Repair all ({n})",
+                              "persistentUuid": "99f736b0-e1db-4d0b-98b9-7d66078d50c6"
+                            },
+                            {
+                              "name": "HechoTodo",
+                              "type": "string",
+                              "value": "Everything repaired",
+                              "persistentUuid": "2d982765-ed21-46d4-b341-702c90a5e4d7"
                             }
                           ]
                         },
@@ -151247,6 +151265,12 @@
                   "type": "string",
                   "value": "no $",
                   "persistentUuid": "8c56bd91-3234-4186-aea7-a85b7c6b0e8a"
+                },
+                {
+                  "name": "Montar",
+                  "type": "string",
+                  "value": "Montar en el arma",
+                  "persistentUuid": "495df42d-e8af-47d6-a931-88bf604788aa"
                 }
               ]
             },
@@ -153041,6 +153065,18 @@
                   "persistentUuid": "a51330ec-d17f-4975-8144-90d051b89fce",
                   "type": "string",
                   "value": "Reparar {nombre}"
+                },
+                {
+                  "name": "Todo",
+                  "type": "string",
+                  "value": "Reparar todo ({n})",
+                  "persistentUuid": "a1642493-e9a6-477d-882e-abd4401dedd5"
+                },
+                {
+                  "name": "HechoTodo",
+                  "type": "string",
+                  "value": "Todo reparado",
+                  "persistentUuid": "9c2554db-5a49-48c1-af3e-4421912eaaa3"
                 }
               ]
             },
@@ -205351,12 +205387,27 @@
                 "// Accion nueva: una entrada en `acciones` { k, t(K, f) clave de su texto en Textos.Inventario (sin t, la propia k), si(K, f) sale para ese objeto?, hacer(K, f, uid) }; f = K.localiza(uid) = { p: panel, r: { e: objeto, x, y, w, h } }.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
-                "  if (PT.Menu && PT.Menu.version === 3) return;",
+                "  if (PT.Menu && PT.Menu.version === 4) return;",
                 "  const suyo = function (f) { return !f.p.tienda && !f.p.zona; }, puesto = function (f) { return f.p.slot && !f.p.cuerpo; };",
                 "  const def = function (K, f) { return K.L.def(f.r.e.ItemId) || {}; };",
                 "  // A la mochila y, en el Santuario, lo que no quepa al almacen. Devuelve lo que se queda sin sitio",
                 "  const guarda = function (K, e) { const r = K.L.meter(K.mochilaP.v, e, \"Mochila\"); if (r > 0) e.Cantidad = r; return r > 0 && !K.enExp ? K.L.meter(K.perfil.getChild(\"Alijo\"), e, \"Alijo\") : r; };",
+                "  // El arma puesta donde entra ese accesorio: primero una con el hueco libre",
+                "  const armaPara = function (K, f) {",
+                "    let ocupada = null; const d = def(K, f);",
+                "    for (const p of K.paneles) {",
+                "      if (!p.slot || p.pieza || p.cuerpo || p.tienda || p.zona || p.rapido !== undefined) continue;",
+                "      const e = p.v.toJSObject(), id = K.L.armaId(e); if (!id || !K.L.encajaPieza(d, id, d.Ranura)) continue;",
+                "      const q = e.Estado.Piezas && e.Estado.Piezas[d.Ranura]; if (!q || !q.ItemId) return { uid: e.uid, vieja: null }; ocupada = ocupada || { uid: e.uid, vieja: q };",
+                "    }",
+                "    return ocupada;",
+                "  };",
                 "  const acciones = [",
+                "    { k: \"Montar\", si: function (K, f) { return suyo(f) && !f.p.pieza && def(K, f).Tipo === \"accesorio\" && !!armaPara(K, f); }, hacer: function (K, f, uid) { // en el arma que llevas puesta; el que hubiera vuelve a la mochila",
+                "      const a = armaPara(K, f), e = f.r.e, R = def(K, f).Ranura; if (!K.puedeSacar(f.p)) return; K.quita(f.p, uid);",
+                "      if (a.vieja && guarda(K, a.vieja) > 0) { K.devolver({ e: e, v: f.p.v, slot: !!f.p.slot }); K.L.aviso(K.scene, K.tx(\"NoCabeTodo\"), 2); return; }",
+                "      K.pieza(a.uid, R).fromJSObject(e);",
+                "    } },",
                 "    { k: \"Equipar\", si: function (K, f) { return suyo(f) && !puesto(f) && K.huecos(f.r.e).length > 0; }, hacer: function (K, f, uid) { // al hueco libre; si no hay, se cambia por lo que lleva",
                 "      const e = f.r.e, d = { e: e, v: f.p.v, slot: !!f.p.slot, tipo: f.p.tipo }, q = K.huecos(e)[0]; K.quita(f.p, uid);",
                 "      const r = K.destinoPanel(d, q); if (r.ok && r.hacer()) return;",
@@ -214405,11 +214456,15 @@
                 "    filasReparacion: function () {",
                 "      const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Reparar\"), t = function (k) { return T.getChild(k).getAsString(); };",
                 "      const ppp = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Reparacion\").getChild(\"CreditosPorPunto\").getAsNumber();",
-                "      return C.reparables().map(function (x, i) {",
+                "      const rep = C.reparables(), filas = rep.map(function (x, i) {",
                 "        const pago = { Precio: Math.ceil((x.max - x.dur) * ppp), Coste: {} }, ok = C.puedePagar(pago);",
                 "        return { id: \"rep\" + i, titulo: t(\"Titulo\").replace(\"{nombre}\", x.nombre) + \"  \" + Math.ceil(x.dur) + \"/\" + x.max, lineas: [C.costeTexto(pago), \"\"], boton: ok ? t(\"Boton\") : t(\"Falta\"), ok: ok,",
                 "          hacer: function () { if (!C.pagar(pago)) return t(\"Falta\"); x.poner(); return t(\"Hecho\").replace(\"{nombre}\", x.nombre); } };",
                 "      });",
+                "      if (rep.length < 2) return filas;",
+                "      const total = { Precio: rep.reduce(function (n, x) { return n + Math.ceil((x.max - x.dur) * ppp); }, 0), Coste: {} }, ok = C.puedePagar(total);",
+                "      return [{ id: \"todoRep\", titulo: t(\"Todo\").replace(\"{n}\", rep.length), lineas: [C.costeTexto(total), \"\"], boton: ok ? t(\"Boton\") : t(\"Falta\"), ok: ok,",
+                "        hacer: function () { if (!C.pagar(total)) return t(\"Falta\"); C.reparables().forEach(function (x) { x.poner(); }); return t(\"HechoTodo\"); } }].concat(filas);",
                 "    }",
                 "  });",
                 "  C.piezas.Taller = true;",
