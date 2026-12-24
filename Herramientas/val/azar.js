@@ -72,6 +72,17 @@ const CASO={ santuario:function(){
  const im=()=>sc.inputM; const E=()=>G('Expedicion').toJSObject();
  const K=['Arriba','Abajo','Izquierda','Derecha'];
  if(process.env.PRUEBA) require(process.env.PRUEBA)({nueva,lay:()=>lay,paso:(q)=>{ sc=q; paso(); },G,assert,avisos,MAPA,Lib,I,proj}); // val/reparto.js y val/botin.js usan este mismo montaje
+ // Semillas pares: con un amigo en el mismo mapa (lsRed, lsEspejos) que va y viene, unas veces lleva el los enemigos y otras yo, y manda cosas al azar: bien formadas, viejas y rotas
+ { const nada=()=>false; gdjsStub.evtTools.p2p={isReady:()=>true,onError:nada,onDisconnect:nada,onConnection:nada,getEvent:()=>({isTriggered:nada}),getConnectionInstance:nada,sendDataTo(){},disconnectFromAllPeers(){}}; }
+ let viejas=[], ESP=0, DUE=0; const DOS={}; const RD=(l)=>l[R(l.length)], EN=Object.keys(D.getChild('Enemigos').toJSObject());
+ const amigo=pl=>{ const A=sc.game.lsRed, X=sc.game.lsEspejos; if(!A||!X||!pl||!A.fuera(sc)) return; if(!A.rol) Object.assign(A,{rol:'invitado',estado:'dentro',codigo:'12345678',destino:'x',yo:1});
+  if(t%6===0&&t%900<750){ const Z=A.fuera(sc)?A.presentes(sc):{}, mio=JSON.parse(JSON.stringify(A.mio(sc,pl))), v=X.revisa(mio); ['k','h','u','c','b'].forEach(q=>assert.equal(v[q].length,(mio[q]||[]).length,'lo que mando lo entiende el otro: '+q+' '+JSON.stringify(mio[q]))); assert(JSON.stringify(mio).length<12000);
+   const manda=(t/400|0)%2, filas=(sc.lsSeguidos||[]).filter(s=>s.o.lsIA&&s.o.vars.get('Estado').getChild('Muriendo').getAsNumber()!==1).slice(0,24).map(s=>{ const k=X.foto(sc,s.o,s.id,0); k[2]+=R(60)-30; k[3]+=R(60)-30; k[4]=R(360); k[5]=Math.max(1,k[5]-R(3)); k[6]=R(6); k[8]=R(8); k[9]+=R(8)===0?1:0; k[10]+=R(4)===0?R(3):0; k[11]+=R(20)===0?1:0; k[13]=R(30)===0?1.5:0; k[14]=R(2); if(R(40)===0){ k[19]+=1; k[20]=pl.x; k[21]=pl.y; } return k; });
+   if(R(5)===0) filas.push(['Amigo_'+R(6),RD(EN),pl.x+R(400)-200,pl.y+R(400)-200,0,20,3,1,4,0,0,0,0,0,0,'','','',0,0,0,0]); if(R(9)===0) filas.push(RD(viejas.concat([[1],null,'x']))); viejas=filas.slice(0,5);
+   const id=()=>filas.length?String((RD(filas)||['q'])[0]):'q', P=(sc.game.lsPuertas?sc.game.lsPuertas.lista(sc):[]);
+   const d={n:0,e:sc.getName(),s:G('Expedicion').getChild('Semilla').getAsNumber(),x:pl.x+100,y:pl.y+R(80),a:R(360),m:'walk',w:'Pistola',d:t,v:R(50)?1:0,o:manda,r:R(100),p:1,k:manda?filas:[],f:R(15)===0?[id()]:[],h:manda?[]:[[id(),t,t/50|0,1]],u:R(20)?[]:[[t,pl.x,pl.y,80,0,pl.x,pl.y]],c:R(20)?[]:[['Zona'+R(9)+'_0',RD(EN),pl.x+90,pl.y,'','','','']],b:[]};
+   if(R(30)===0) d[RD(Object.keys(d))]=RD([null,-1,'x',[],{},1e99]); A.pon(sc,0,JSON.parse(JSON.stringify(d))); }
+  if(t%900===800) A.otros={}; const E=sc.lsEspejosE; if(E){ if(E.dueno) DUE++; ESP=Math.max(ESP,E.espejos.size); const ids={}; if(t%50===0) Object.keys(DOS).forEach(k=>delete DOS[k]); (sc.lsSeguidos||[]).forEach(s=>{ if(ids[s.id]) DOS[s.id]=(DOS[s.id]||0)+1; assert(!(DOS[s.id]>3),'t='+t+' dos enemigos con el Id '+s.id); ids[s.id]=1; assert(Number.isFinite(s.o.x+s.o.y),'t='+t+' '+s.id+' sin sitio'); }); } };
  for(t=0;t<N;t++){ 
   if(t%20===0) K.forEach(k=>inp(k,R(3)===0?1:0)); inp('Correr',R(2)); ['Interactuar','Rodar','Recargar','Inventario','Atras','Rapido','Curar','CambiarArma','Granada','Mapa'].forEach(k=>{ if(G('Input').hasChild(k)) inp(k,R(k==='Inventario'||k==='Mapa'?200:k==='Atras'?150:25)===0?1:0); });
   if(R(20)===0) inp('Disparo',R(2)); if(R(60)===0) inp('Apuntar',R(2)); inp('ApuntarX',sc.getObjects('Player')[0]?sc.getObjects('Player')[0].x+R(600)-300:0); inp('ApuntarY',R(600));
@@ -87,6 +98,7 @@ const CASO={ santuario:function(){
   { const es=sc.svars.get('EstadosGame'), M=es.getChild('Muerte'), m=M.getAsNumber(), F=es.getChild('Flujo'); if(m===0&&t>30&&pl.vars.get('Vida').getChild('Actual').getAsNumber()<=0){ M.setNumber(1); pl.vars.get('Estado').getChild('Actual').setNumber(3); sc.tm1=t; } else if(m===1&&t-sc.tm1>40) M.setNumber(2); else if(m===2&&G('Expedicion').getChild('Estado').getAsString()==='Terminada') M.setNumber(3);
    const so=F.getChild('Solicitud').getAsString(); if(so==='Pausa'){ F.getChild('Estado').setString('Pausa'); es.getChild('Pausa').setNumber(1); F.getChild('Solicitud').setString(''); PAU++; } else if(so==='Continuar'){ F.getChild('Estado').setString('Jugando'); es.getChild('Pausa').setNumber(0); F.getChild('Solicitud').setString(''); }
    const de=G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').getAsString(); if(/^Mapa_/.test(de)&&de!==sc.getName()){ if((sc.tv=(sc.tv||0)+1)>60){ VIA++; G('ConfigGame').getChild('Transicion').getChild('TransicionDestino').setString(''); lay=proj.layouts.find(l=>l.name===de); const g0=sc.game; sc=nueva(de); Object.keys(g0).filter(k=>/^ls/.test(k)).forEach(k=>{ sc.game[k]=g0[k]; }); } } }
+  if(S0%2===0) amigo(pl);
   paso(); if(sc.lsFinal) FINAL++;
   const x=E(), v={}; if(x.Estado==='EnCurso'){ const l=[]; (x.Mochila||[]).forEach(e=>l.push(['Mochila',e])); Object.keys(x.Equipo||{}).forEach(k=>x.Equipo[k].ItemId&&l.push(['Eq.'+k,x.Equipo[k]])); const U=sc.lsInvUI; if(U&&U.drag) l.push(['drag',U.drag.e]); const mp=(x.Mapas||{})[x.MapaActual]||{}; Object.keys(mp.Cajas||{}).forEach(c=>((mp.Cajas[c]||{}).Contenido||[]).forEach(e=>l.push(['Caja '+c,e])));
    l.forEach(([k,e])=>{ if(!e.uid) return; assert(!v[e.uid],'t='+t+' uid repetido '+e.ItemId+' en '+k+' y '+v[e.uid]); v[e.uid]=k; assert(e.Cantidad>0,'t='+t+' cantidad '+e.ItemId+' '+k); }); }
@@ -94,6 +106,6 @@ const CASO={ santuario:function(){
   if(x.Estado==='Terminada'&&!FIN) FIN=t;
  }
  assert.deepEqual(avisos,{},'avisos del juego'); assert(!FIN||FINAL>0,'la partida acaba sin pantalla de resultados');
- console.log('AZAR mapa '+SEM+': '+(FIN?E().Resultado.Tipo:'sin acabar')+', viajes '+VIA); process.exit(0); }
+ console.log('AZAR mapa '+SEM+': '+(FIN?E().Resultado.Tipo:'sin acabar')+', viajes '+VIA+(S0%2?'':', con un amigo: hasta '+ESP+' espejos, mios '+Math.round(DUE/N*100)+' %')); process.exit(0); }
 } }[process.env.AZAR].toString();
 const M=new (require('module'))(path.join(__dirname,'sim.js')); M.paths=module.paths; M._compile(SIM.slice(0,SIM.indexOf(CORTE))+'\nconst SEM=Number(process.argv[3]);\n'+ALAZAR+CASO.slice(CASO.indexOf('{')),path.join(__dirname,'sim.js'));

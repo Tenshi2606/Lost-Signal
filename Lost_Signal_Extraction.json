@@ -5631,6 +5631,38 @@
         "preloadAsSound": false,
         "preloadInCache": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/iconos/Robot_Cabeza.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/Robot_Cabeza.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Robot_Torso.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/Robot_Torso.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Robot_Brazos.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/Robot_Brazos.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/iconos/Robot_Piernas.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/iconos/Robot_Piernas.png",
+        "smoothed": false,
+        "userAdded": false
       }
     ]
   },
@@ -23658,6 +23690,122 @@
                 {
                   "hasCustomCollisionMask": false,
                   "image": "assets/iconos/Hueco_Complemento.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Robot_Cabeza",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/Robot_Cabeza.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Robot_Torso",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/Robot_Torso.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Robot_Brazos",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/Robot_Brazos.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "centerPoint": {
+                    "automatic": true,
+                    "name": "centre",
+                    "x": 0,
+                    "y": 0
+                  },
+                  "customCollisionMask": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Robot_Piernas",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.08,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": false,
+                  "image": "assets/iconos/Robot_Piernas.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -44777,6 +44925,12 @@
                   "type": "number",
                   "value": 72,
                   "persistentUuid": "dda92c5a-02bf-4b98-8962-d5cae04e8a12"
+                },
+                {
+                  "name": "VeCaidos",
+                  "type": "number",
+                  "value": 45,
+                  "persistentUuid": "a170f094-dc5e-4c84-8e72-c1a54ba2089a"
                 }
               ]
             },
@@ -53294,12 +53448,6 @@
               "folded": true,
               "children": [
                 {
-                  "name": "Version",
-                  "type": "number",
-                  "value": 1,
-                  "persistentUuid": "97d4ae30-358c-46c6-a1ba-1d2be39441a0"
-                },
-                {
                   "name": "Prefijo",
                   "type": "string",
                   "value": "lostsignal-",
@@ -53362,6 +53510,108 @@
                     }
                   ],
                   "persistentUuid": "c331886b-655f-4933-9fc3-02cd5d42d129"
+                },
+                {
+                  "name": "Version",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "cbce2254-d073-4c44-8705-b35ad34f1268"
+                },
+                {
+                  "name": "Enemigos",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Radio",
+                      "type": "number",
+                      "value": 1500,
+                      "persistentUuid": "6c310a17-52cd-4a78-9d0d-44decb783129"
+                    },
+                    {
+                      "name": "Maximo",
+                      "type": "number",
+                      "value": 24,
+                      "persistentUuid": "45266ec6-2d94-41a6-a755-2aa65ac596d2"
+                    }
+                  ],
+                  "persistentUuid": "edadbc9a-654d-4aaf-8522-93d3c9f60852"
+                },
+                {
+                  "name": "Marcas",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 9,
+                      "persistentUuid": "73e3a0d8-38ae-4037-a1e4-34d1ea96f535"
+                    },
+                    {
+                      "name": "Tam",
+                      "type": "number",
+                      "value": 5,
+                      "persistentUuid": "24626801-3422-4551-b545-73e5516eadbb"
+                    },
+                    {
+                      "name": "Colores",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "255;90;80",
+                          "persistentUuid": "9462e8a9-04ea-42e6-b1c1-328ac00fe259"
+                        },
+                        {
+                          "type": "string",
+                          "value": "70;160;255",
+                          "persistentUuid": "46c99194-c3cb-4a95-9807-f4e53eee04d4"
+                        },
+                        {
+                          "type": "string",
+                          "value": "255;210;50",
+                          "persistentUuid": "fdbe44f9-39c4-487d-895a-bd89eea85e9f"
+                        },
+                        {
+                          "type": "string",
+                          "value": "90;225;120",
+                          "persistentUuid": "e0d83649-5a99-450b-b069-7ca5d352012b"
+                        }
+                      ],
+                      "persistentUuid": "f84df29d-1e3c-460b-aeb8-5c0314cbb0a0"
+                    },
+                    {
+                      "name": "Lados",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "7b443c8e-ec6c-48d0-b6d9-4f4a183a01d0"
+                        },
+                        {
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "f48d76c4-2c83-47bf-8f49-0535c30d9c39"
+                        },
+                        {
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "d7f62048-40b3-457f-b5ba-7bb0cd987b79"
+                        },
+                        {
+                          "type": "number",
+                          "value": 6,
+                          "persistentUuid": "def5e382-34ca-4187-b416-5c156f35e137"
+                        }
+                      ],
+                      "persistentUuid": "2ed21b14-de4a-493a-97f8-dcf2ca2cd6d3"
+                    }
+                  ],
+                  "persistentUuid": "05bc1c0d-1943-455e-a960-d027d0f183dc"
                 }
               ],
               "persistentUuid": "a78fa07a-5e79-4f3d-b115-ae4d63124101"
@@ -55237,18 +55487,6 @@
                       "value": "Arma_Rifle"
                     },
                     {
-                      "name": "Brazos",
-                      "persistentUuid": "fd45b78c-0e1f-412d-8e73-b6fbee698515",
-                      "type": "string",
-                      "value": ""
-                    },
-                    {
-                      "name": "Cabeza",
-                      "persistentUuid": "c2929875-a51e-4bbe-b4ae-82f8583fc1b7",
-                      "type": "string",
-                      "value": "BlindajePantalla"
-                    },
-                    {
                       "name": "Piernas",
                       "persistentUuid": "67f13358-db39-4cf0-b630-68e9ef3a796f",
                       "type": "string",
@@ -55259,6 +55497,18 @@
                       "persistentUuid": "95e37b3d-648a-4037-9f14-23b2e55e7323",
                       "type": "string",
                       "value": "ChalecoEstandar"
+                    },
+                    {
+                      "name": "Cabeza",
+                      "type": "string",
+                      "value": "CascoSellado",
+                      "persistentUuid": "0091204a-61ff-4d2b-8797-c16966c709ba"
+                    },
+                    {
+                      "name": "Brazos",
+                      "type": "string",
+                      "value": "BrazosReforzados",
+                      "persistentUuid": "067ae6ca-38a8-4b77-9d43-67150fac1ed6"
                     }
                   ]
                 },
@@ -57624,6 +57874,38 @@
                       "type": "number",
                       "value": 1,
                       "persistentUuid": "ae4c7912-3a44-4a7b-9c7c-b5861414f383"
+                    },
+                    {
+                      "name": "Miedo",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Vida",
+                          "type": "number",
+                          "value": 0.45,
+                          "persistentUuid": "189e8374-5e5e-41a9-9e2c-b0ec42ff37e8"
+                        },
+                        {
+                          "name": "Aliados",
+                          "type": "number",
+                          "value": 500,
+                          "persistentUuid": "21e2569b-1a21-47e3-bbbd-58fc970fbb6f"
+                        },
+                        {
+                          "name": "Tiempo",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "bb4423e7-bd94-40c1-870b-85d1a15f6e2a"
+                        },
+                        {
+                          "name": "Velocidad",
+                          "type": "number",
+                          "value": 1.25,
+                          "persistentUuid": "c71df3cc-4ecd-4b60-bad9-bd2934859107"
+                        }
+                      ],
+                      "persistentUuid": "2363cb96-d7e4-42a4-b7c3-e67e2cd7e05b"
                     }
                   ]
                 },
@@ -58449,6 +58731,125 @@
                       "persistentUuid": "53acaae6-8964-441a-927a-c65752d4e495",
                       "type": "string",
                       "value": "rompe"
+                    },
+                    {
+                      "name": "Patrones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Tipo",
+                              "type": "string",
+                              "value": "Embestida",
+                              "persistentUuid": "d45aa711-b23f-4d36-8cdf-350ff3563e93"
+                            },
+                            {
+                              "name": "Aviso",
+                              "type": "number",
+                              "value": 0.8,
+                              "persistentUuid": "35f5bd10-1f81-4cb2-b553-2e2d773fb7cd"
+                            },
+                            {
+                              "name": "Fija",
+                              "type": "number",
+                              "value": 0.25,
+                              "persistentUuid": "0bf4ce25-de1f-42c3-a1e9-ed35db48b66f"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 90,
+                              "persistentUuid": "a32d7900-7070-48af-b194-41a5a80b9069"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 240,
+                              "persistentUuid": "51e36235-8031-40a5-9393-d586d4b4eae2"
+                            },
+                            {
+                              "name": "Cada",
+                              "type": "number",
+                              "value": 8,
+                              "persistentUuid": "03ab264c-9a3c-4652-8a38-5eeb3545f252"
+                            },
+                            {
+                              "name": "Cansado",
+                              "type": "number",
+                              "value": 0.8,
+                              "persistentUuid": "23e273d4-b5a4-4901-ab28-c1d49b42829c"
+                            },
+                            {
+                              "name": "Sonido",
+                              "type": "string",
+                              "value": "Jefe_Embestida",
+                              "persistentUuid": "c100b881-b44b-46a3-b6bd-2b2b618c33bd"
+                            },
+                            {
+                              "name": "Largo",
+                              "type": "number",
+                              "value": 280,
+                              "persistentUuid": "950c2b77-fd3b-4ed6-9d13-1d376e3e9c89"
+                            },
+                            {
+                              "name": "Velocidad",
+                              "type": "number",
+                              "value": 330,
+                              "persistentUuid": "6c154ba2-4c5c-4dd9-88ca-43983f77e3da"
+                            },
+                            {
+                              "name": "Ancho",
+                              "type": "number",
+                              "value": 4,
+                              "persistentUuid": "d04cb118-167b-4fd4-adc4-bbdcb4a73587"
+                            },
+                            {
+                              "name": "Dano",
+                              "type": "number",
+                              "value": 1.2,
+                              "persistentUuid": "6089035a-ab11-4f5b-a8ab-974d381fff7e"
+                            },
+                            {
+                              "name": "Choque",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Aturde",
+                                  "type": "number",
+                                  "value": 1.6,
+                                  "persistentUuid": "d533d25c-52ff-48ac-a837-a044adf147f8"
+                                },
+                                {
+                                  "name": "Debil",
+                                  "type": "number",
+                                  "value": 1.4,
+                                  "persistentUuid": "a28a17f7-78a4-4284-9f40-59665b9ee40c"
+                                },
+                                {
+                                  "name": "Explosion",
+                                  "type": "string",
+                                  "value": "",
+                                  "persistentUuid": "02a59920-b85d-4f5c-a6c8-ae5daaef7de6"
+                                },
+                                {
+                                  "name": "Sonido",
+                                  "type": "string",
+                                  "value": "Jefe_Choque",
+                                  "persistentUuid": "049a97e7-fecc-4c7c-b115-823b4d9f7172"
+                                }
+                              ],
+                              "persistentUuid": "3bf0801b-fa04-4257-9c9b-3498e5bd0f42"
+                            }
+                          ],
+                          "persistentUuid": "22a90b6b-2ba0-410b-afaf-e7f070b1eb09"
+                        }
+                      ],
+                      "persistentUuid": "20f741ea-2134-422d-b55b-e4bac04f9042"
                     }
                   ]
                 },
@@ -64487,6 +64888,20 @@
                                   "persistentUuid": "2db6d090-0636-494f-a7e1-a005b169b417",
                                   "type": "string",
                                   "value": "Arms"
+                                },
+                                {
+                                  "name": "Cuerpo",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Etiqueta",
+                                      "type": "string",
+                                      "value": "Arms",
+                                      "persistentUuid": "7048a2a9-cb9f-4f43-95f5-aacab1dea729"
+                                    }
+                                  ],
+                                  "persistentUuid": "fedd21de-7ba5-429d-8728-9dbf83a9177f"
                                 }
                               ]
                             },
@@ -64515,8 +64930,44 @@
                                   "persistentUuid": "a0e67565-1e0a-44ae-a0fd-049e63dad917",
                                   "type": "string",
                                   "value": "Legs"
+                                },
+                                {
+                                  "name": "Cuerpo",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Etiqueta",
+                                      "type": "string",
+                                      "value": "Legs",
+                                      "persistentUuid": "f678df5e-b0cf-4c7a-8e18-69f4eb5777df"
+                                    }
+                                  ],
+                                  "persistentUuid": "d7f8b16a-483c-4b3f-885e-42618122ab28"
                                 }
                               ]
+                            },
+                            {
+                              "name": "Cabeza",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Cuerpo",
+                                  "type": "structure",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "name": "Etiqueta",
+                                      "type": "string",
+                                      "value": "Helmet",
+                                      "persistentUuid": "0134e244-6335-4e54-9d6e-b1a105292cbe"
+                                    }
+                                  ],
+                                  "persistentUuid": "a81da727-37c6-44f5-9ea5-eb6cbd0bb8b3"
+                                }
+                              ],
+                              "persistentUuid": "7dd94d53-66ae-44f3-83e5-f3dda285e6c8"
                             }
                           ]
                         },
@@ -69471,12 +69922,6 @@
                           "folded": true,
                           "children": [
                             {
-                              "name": "Explica",
-                              "type": "string",
-                              "value": "Test: you see each other in the Sanctuary and in the same level. Enemies and loot are separate.\nWhoever joins can see your IP address: only share the code with people you trust.",
-                              "persistentUuid": "72dafbc8-ed4c-4d65-b6f0-2a2f014e6057"
-                            },
-                            {
                               "name": "Activar",
                               "type": "string",
                               "value": "Turn on",
@@ -69589,6 +70034,54 @@
                               "type": "string",
                               "value": "Your friend is in: {mapa}",
                               "persistentUuid": "f46f2453-d849-46b3-9aa7-bc75ac23e130"
+                            },
+                            {
+                              "name": "Explica",
+                              "type": "string",
+                              "value": "Enemies and doors are shared. Loot, crates and missions are your own.",
+                              "persistentUuid": "b36e3a3e-7762-48b5-bc75-eca03972a351"
+                            },
+                            {
+                              "name": "Propone",
+                              "type": "string",
+                              "value": "Your friend wants to go to {mapa}. Go together?",
+                              "persistentUuid": "93d4ec74-15b0-4aad-ab9c-c6256db57562"
+                            },
+                            {
+                              "name": "Pregunta",
+                              "type": "string",
+                              "value": "You suggest going to {mapa}",
+                              "persistentUuid": "3250531a-cb23-4fc2-aaaa-b70e298f4e2d"
+                            },
+                            {
+                              "name": "Esperando",
+                              "type": "string",
+                              "value": "Waiting for everyone to accept...",
+                              "persistentUuid": "08049c81-a337-47e5-bd44-4b41bde930b7"
+                            },
+                            {
+                              "name": "Aceptar",
+                              "type": "string",
+                              "value": "Accept",
+                              "persistentUuid": "d97fa70f-5b24-41c4-a138-c7e1d06b7b17"
+                            },
+                            {
+                              "name": "Rechazar",
+                              "type": "string",
+                              "value": "Not now",
+                              "persistentUuid": "30d34f3c-40a4-4334-a95a-ea8d36eeb5ee"
+                            },
+                            {
+                              "name": "NoQuiere",
+                              "type": "string",
+                              "value": "Your friend does not want to go now",
+                              "persistentUuid": "20235d44-9291-4777-b8cd-a8e99ec002ae"
+                            },
+                            {
+                              "name": "Retirada",
+                              "type": "string",
+                              "value": "The trip is off",
+                              "persistentUuid": "4e0ac1d9-887f-4372-bfed-d85362f882c1"
                             }
                           ],
                           "persistentUuid": "316e9d69-4569-4070-ab15-c96e9e99bc70"
@@ -88645,6 +89138,26 @@
                       "type": "string",
                       "value": "Hueco_Brazos",
                       "persistentUuid": "0924966d-7e62-4d88-ba77-b37451c4931d"
+                    },
+                    {
+                      "name": "Cuerpo",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Icono",
+                          "type": "string",
+                          "value": "Robot_Brazos",
+                          "persistentUuid": "9bf1d1be-9e04-4e4f-9d3a-5fb85ffbd376"
+                        },
+                        {
+                          "name": "Etiqueta",
+                          "type": "string",
+                          "value": "Brazos",
+                          "persistentUuid": "e737a101-74d9-4be0-949f-c09f20a40771"
+                        }
+                      ],
+                      "persistentUuid": "d0b0ac59-85c1-4889-a467-6a329c68f300"
                     }
                   ]
                 },
@@ -88709,6 +89222,26 @@
                       "type": "string",
                       "value": "Hueco_Cabeza",
                       "persistentUuid": "bb807981-6d20-486d-9404-6bf3d9922304"
+                    },
+                    {
+                      "name": "Cuerpo",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Icono",
+                          "type": "string",
+                          "value": "Robot_Cabeza",
+                          "persistentUuid": "39d339f7-3cd2-4670-9d7a-2161d746cca1"
+                        },
+                        {
+                          "name": "Etiqueta",
+                          "type": "string",
+                          "value": "Casco",
+                          "persistentUuid": "9f3dae98-cd40-4fb3-8676-56a0c21891e4"
+                        }
+                      ],
+                      "persistentUuid": "2c55f05e-827c-4982-a284-eb34c9ff1725"
                     }
                   ]
                 },
@@ -88837,6 +89370,26 @@
                       "type": "string",
                       "value": "Hueco_Piernas",
                       "persistentUuid": "e1bf8501-dda2-4c3a-a1b4-2396b863629b"
+                    },
+                    {
+                      "name": "Cuerpo",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Icono",
+                          "type": "string",
+                          "value": "Robot_Piernas",
+                          "persistentUuid": "a67d0692-fee3-42d7-8ac7-0fb0642d7a16"
+                        },
+                        {
+                          "name": "Etiqueta",
+                          "type": "string",
+                          "value": "Piernas",
+                          "persistentUuid": "96e6d9b3-3799-4b40-b078-01d9326ddd20"
+                        }
+                      ],
+                      "persistentUuid": "b22e83ef-0ffb-4928-a0ff-eac23c215825"
                     }
                   ]
                 },
@@ -88901,6 +89454,26 @@
                       "type": "string",
                       "value": "Hueco_Torso",
                       "persistentUuid": "ba8d97b0-9771-4e67-838e-b08c6db08446"
+                    },
+                    {
+                      "name": "Cuerpo",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Icono",
+                          "type": "string",
+                          "value": "Robot_Torso",
+                          "persistentUuid": "06b0e5d6-dc89-4519-98ff-b878578a392f"
+                        },
+                        {
+                          "name": "Etiqueta",
+                          "type": "string",
+                          "value": "Torso",
+                          "persistentUuid": "1d8a9f4c-d85f-41db-b1ff-661b95149107"
+                        }
+                      ],
+                      "persistentUuid": "1f63c3a7-cdaa-47ff-80ea-954c1659bbf7"
                     }
                   ]
                 }
@@ -110177,79 +110750,6 @@
               "persistentUuid": "e7fb41b0-bede-45c6-ac7a-3ae04ecc2fce"
             },
             {
-              "name": "PasosAgua",
-              "type": "structure",
-              "folded": true,
-              "children": [
-                {
-                  "name": "Bucle",
-                  "type": "number",
-                  "value": 0,
-                  "persistentUuid": "bcca76e5-97c3-41d3-99cb-08972f0486cd"
-                },
-                {
-                  "name": "Grupo",
-                  "type": "string",
-                  "value": "Juego",
-                  "persistentUuid": "43754a91-4aa8-4603-a55c-224c019f23f5"
-                },
-                {
-                  "name": "Recurso",
-                  "type": "string",
-                  "value": "pasos_agua.wav",
-                  "persistentUuid": "05399505-1ff9-4492-8352-1cc1e1c3e0aa"
-                },
-                {
-                  "name": "TonoMax",
-                  "type": "number",
-                  "value": 1.06,
-                  "persistentUuid": "49e5bda0-67fe-4b4b-a1fd-cdcfdf1e0821"
-                },
-                {
-                  "name": "TonoMin",
-                  "type": "number",
-                  "value": 0.94,
-                  "persistentUuid": "7b4b5e67-f327-45a5-a782-607607cc1d09"
-                },
-                {
-                  "name": "Unico",
-                  "type": "number",
-                  "value": 0,
-                  "persistentUuid": "39a1696e-4396-4516-8902-f17092c83dce"
-                },
-                {
-                  "name": "Volumen",
-                  "type": "number",
-                  "value": 0.22,
-                  "persistentUuid": "f57f2a35-597f-4ceb-b93e-ea91eea5d3bd"
-                },
-                {
-                  "name": "Variantes",
-                  "type": "array",
-                  "folded": true,
-                  "children": [
-                    {
-                      "type": "string",
-                      "value": "pasos_agua_v2.wav",
-                      "persistentUuid": "84482b62-4677-4c23-a090-485920545b75"
-                    },
-                    {
-                      "type": "string",
-                      "value": "pasos_agua_v3.wav",
-                      "persistentUuid": "5b3a0cab-d1fc-4920-8fde-81009c6ac3f1"
-                    },
-                    {
-                      "type": "string",
-                      "value": "pasos_agua_v4.wav",
-                      "persistentUuid": "4dd9dff4-2ecd-4ae1-8b78-b03ffdfc0c9d"
-                    }
-                  ],
-                  "persistentUuid": "9c71b1a1-4fa3-4a36-9d15-c9221c5d328f"
-                }
-              ],
-              "persistentUuid": "42c18792-a4ca-46cc-84cd-e73f035db803"
-            },
-            {
               "name": "CambioArma",
               "type": "structure",
               "folded": true,
@@ -110466,6 +110966,79 @@
                 }
               ],
               "persistentUuid": "82d64fda-4e49-4526-b914-d68a19f58c29"
+            },
+            {
+              "name": "PasosAgua",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "a9267b54-ac53-4a8a-88c9-c5cff8c015de"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "2b4240fe-4d42-43b2-833b-2abd493b1668"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "pasos_agua.wav",
+                  "persistentUuid": "8472cdcc-e530-4a5b-a0fc-b95f5fd36f20"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.06,
+                  "persistentUuid": "8d3ff880-3ef7-498f-9968-86916c3aab16"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.94,
+                  "persistentUuid": "c5e131a0-b3dd-4ddb-b9fa-243d68d83515"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "9a88d6a7-7bbd-4c9d-80b1-1dc24b86f622"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.22,
+                  "persistentUuid": "6ce94c9f-db50-475f-a048-15111b96aff7"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "pasos_agua_v2.wav",
+                      "persistentUuid": "1f925065-5879-4c28-ae6c-32776bdc3a9f"
+                    },
+                    {
+                      "type": "string",
+                      "value": "pasos_agua_v3.wav",
+                      "persistentUuid": "6ef4b5cc-16b7-46ee-b3e1-ee4d284db0cb"
+                    },
+                    {
+                      "type": "string",
+                      "value": "pasos_agua_v4.wav",
+                      "persistentUuid": "0d247b69-021c-4702-9d29-d9899216b542"
+                    }
+                  ],
+                  "persistentUuid": "6837dd16-d089-430f-891c-c7a37b52d559"
+                }
+              ],
+              "persistentUuid": "5eeb172c-197d-4a7a-b1aa-64743a300079"
             }
           ]
         },
@@ -133025,12 +133598,6 @@
               "folded": true,
               "children": [
                 {
-                  "name": "Explica",
-                  "type": "string",
-                  "value": "Prueba: os veis en el Santuario y en el mismo nivel. Enemigos y botín van aparte.\nQuien se une puede ver tu dirección IP: da el código solo a gente de confianza.",
-                  "persistentUuid": "ee039b30-6d02-427d-9be7-3dbc10230fda"
-                },
-                {
                   "name": "Activar",
                   "type": "string",
                   "value": "Activar",
@@ -133143,6 +133710,54 @@
                   "type": "string",
                   "value": "Tu amigo está en: {mapa}",
                   "persistentUuid": "45e15fed-bf35-4132-a0a0-b61207c05d7d"
+                },
+                {
+                  "name": "Explica",
+                  "type": "string",
+                  "value": "Enemigos y puertas son los mismos para todos. Cada uno lleva su botín, sus cajas y sus misiones.",
+                  "persistentUuid": "11de4a59-6b52-421e-bac0-54d40eac36f0"
+                },
+                {
+                  "name": "Propone",
+                  "type": "string",
+                  "value": "Tu amigo quiere ir a {mapa}. ¿Vais juntos?",
+                  "persistentUuid": "ae69f52b-df85-465b-8ce5-e91418ef0e56"
+                },
+                {
+                  "name": "Pregunta",
+                  "type": "string",
+                  "value": "Propones ir a {mapa}",
+                  "persistentUuid": "d41dd270-1891-4f71-8417-1e6b39bac614"
+                },
+                {
+                  "name": "Esperando",
+                  "type": "string",
+                  "value": "Esperando a que acepten todos...",
+                  "persistentUuid": "c647e16f-f66f-4d50-a232-accd055af05a"
+                },
+                {
+                  "name": "Aceptar",
+                  "type": "string",
+                  "value": "Aceptar",
+                  "persistentUuid": "edcfe176-3b14-43e4-b689-3396dd8d782e"
+                },
+                {
+                  "name": "Rechazar",
+                  "type": "string",
+                  "value": "Ahora no",
+                  "persistentUuid": "2dd0358f-0394-4247-9e8b-77079a6e51c5"
+                },
+                {
+                  "name": "NoQuiere",
+                  "type": "string",
+                  "value": "Tu amigo ahora no quiere salir",
+                  "persistentUuid": "7484cb27-69e6-4904-bde1-a8d8c3d1099e"
+                },
+                {
+                  "name": "Retirada",
+                  "type": "string",
+                  "value": "Ya no se sale",
+                  "persistentUuid": "a1305fe9-af5b-4279-b1e1-8586df7bc804"
                 }
               ],
               "persistentUuid": "aca40137-aa0b-44df-99f1-7a621f6aaa50"
@@ -173382,12 +173997,12 @@
                 "    };",
                 "  }",
                 "  if (game.lsDatos.escena !== runtimeScene) { game.lsDatos.escena = runtimeScene; game.lsDatos.limpiar(); }",
-                "  if (!game.lsJugador || game.lsJugador.version !== 4) {",
-                "    const REMOTOS = [\"JugadorRemoto\"]; // con lsSoloVista (la base de lsRed) se ve pero no cuenta: los enemigos aun no se comparten",
+                "  if (!game.lsJugador || game.lsJugador.version !== 5) {",
+                "    const REMOTOS = [\"JugadorRemoto\"];",
                 "    const J = game.lsJugador = {",
-                "      version: 4,",
+                "      version: 5,",
                 "      local: function (scene) { return scene.getObjects(\"Player\")[0]; },",
-                "      todos: function (scene) { let l = scene.getObjects(\"Player\"); REMOTOS.forEach(function (n) { const r = scene.getObjects(n); l = l.concat((r || []).filter(function (o) { return !o.lsSoloVista; })); }); return l; },",
+                "      todos: function (scene) { let l = scene.getObjects(\"Player\"); REMOTOS.forEach(function (n) { const r = scene.getObjects(n); if (r && r.length) l = l.concat(r); }); return l; },",
                 "      // Tambien vale para un enemigo (el rival de una pelea entre bandos)",
                 "      vivo: function (scene, o) { const v = o.getVariables(); if (o.lsBando) return v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() !== 1 && v.get(\"Stats\").getChild(\"VidaActual\").getAsNumber() > 0; return o.getName() === \"Player\" ? scene.getVariables().get(\"EstadosGame\").getChild(\"Muerte\").getAsNumber() === 0 : o.getVariables().get(\"Vida\").getChild(\"Actual\").getAsNumber() > 0; },",
                 "      mira: function (scene, o) { if (o !== J.local(scene)) return null; const I = game.getVariables().get(\"Input\"); return Math.atan2(I.getChild(\"ApuntarY\").getAsNumber() - o.getCenterYInScene(), I.getChild(\"ApuntarX\").getAsNumber() - o.getCenterXInScene()) * 180 / Math.PI; },",
@@ -177139,7 +177754,7 @@
                 "        else if (n(\"Inicializado\") !== 1) return \"\";",
                 "        else if (v.get(\"Ataque\").getChild(\"Fase\").getAsNumber() >= 1) estado = \"Atacar\";",
                 "        else if (o.lsHerido > ahora && A.resolver(nombre, \"Herido\")) estado = \"Herido\";",
-                "        else { const pf = o.getBehavior(\"Pathfinding\"); estado = (pf && pf.getSpeed() > 1) || (o.lsIA && o.lsIA.P && o.lsIA.P.paso === \"va\") ? \"Caminar\" : \"Idle\"; } // un jefe que embiste no va por el Pathfinding",
+                "        else { estado = (game.lsNav && game.lsNav.velocidad(o) > 1) || (o.lsIA && o.lsIA.P && o.lsIA.P.paso === \"va\") ? \"Caminar\" : \"Idle\"; } // un jefe que embiste no va por el Pathfinding",
                 "        A.aplicar(o, nombre, estado); Es.getChild(\"AnimAnterior\").setNumber(A.CODIGOS[estado]);",
                 "        return estado;",
                 "      },",
@@ -181415,7 +182030,7 @@
                 "        const h = J.Equipo[k], arma = h && h.Acepta === \"arma\"; if (!arma && !(h && h.Pos)) { console.warn(\"[Inventario] hueco sin sitio en los restos: \" + k); return; }",
                 "        const v = U.equipo.getChild(k);",
                 "        paneles.push({ slot: true, cuerpo: true, hueco: k, x: arma ? xA : xHueco(xE, h), y: fila(arma ? nA : h.Pos.Fila), w: h.Ancho, h: h.Alto, v: v, roto: v.toJSObject().Destruido || \"\",",
-                "          titulo: arma && !nA ? U.otroTitulo : \"\", etiqueta: arma ? k.replace(\"Arma\", \"\") : h.Etiqueta || k });",
+                "          titulo: arma && !nA ? U.otroTitulo : \"\", etiqueta: arma ? k.replace(\"Arma\", \"\") : (h.Cuerpo || h).Etiqueta || k });",
                 "        if (arma) nA++;",
                 "      });",
                 "      Object.assign(otroP, { x: xA, y: fila(nA) + 22, titulo: nA ? tx(\"OtrosObjetos\") : U.otroTitulo });",
@@ -181746,7 +182361,7 @@
                 "      if (p === mochilaP && KC) texto(tx(\"Carga\") + \" \" + (Math.round(KC.peso * 10) / 10) + \" / \" + Math.round(KC.max) + \" kg\", p.x, p.y + p.h * C + 14, 13).setColor(colCarga(KC));",
                 "      if (p.titulo) texto(p.titulo + (p.slot ? \"\" : \"   \" + lista.reduce(function (s, r) { return s + (r.w / C) * (r.h / C); }, 0) + \"/\" + p.w * p.h), p.x + (p.tam ? 0 : 3), p.y - (p.sec || p.tabs ? 50 : p.tam ? 24 : 28), p.tam || 15).setColor(MA.Titulo);",
                 "      if (p.slot && !lista.length) { // vacio: la silueta de lo que va; su nombre, al pasar por encima",
-                "        const f = (J.Equipo[p.hueco] || {}).Icono; if (f) icono(f, p.x + p.w * C / 2, p.y + p.h * C / 2, p.w * C - 16, p.h * C - 16);",
+                "        const h = J.Equipo[p.hueco] || {}, f = (p.cuerpo && h.Cuerpo || h).Icono; if (f) icono(f, p.x + p.w * C / 2, p.y + p.h * C / 2, p.w * C - 16, p.h * C - 16);",
                 "        if (!f || p === panelBajo) textoEn(p.etiqueta, { x: p.x, y: f ? p.y + p.h * C - 15 : p.y, w: p.w * C, h: f ? 14 : p.h * C }, 10).setColor(CA.Nombre);",
                 "      }",
                 "      if (p.roto && !lista.length) { const dr = L.def(p.roto) || {}; texto((dr.Corto || dr.Nombre || p.roto) + \" \" + tx(\"Destruido\"), p.x + 4, p.y + 20, 11, p.w * C - 8, p.h * C - 22).setColor(\"200;90;80\"); } // lo llevaba, pero no ha sobrevivido",
@@ -182264,9 +182879,9 @@
                 "  const E = g.get(\"Expedicion\");",
                 "  if (!runtimeScene.lsExpedicion || E.getChild(\"Estado\").getAsString() !== \"EnCurso\") return;",
                 "  const nombresEnemigos = function () { return Object.keys(g.get(\"DatosGame\").getChild(\"Enemigos\").toJSObject() || {}); };",
-                "  if (!game.lsMapa || game.lsMapa.version !== 13) {",
+                "  if (!game.lsMapa || game.lsMapa.version !== 14) {",
                 "    game.lsMapa = {",
-                "      version: 13,",
+                "      version: 14,",
                 "      // Instrumentacion temporal: ConfigGame.Debug.Mapa = 1 -> \"[Persist] <mapa> ...\" en consola",
                 "      log: function () { if (g.get(\"ConfigGame\").getChild(\"Debug\").getChild(\"Mapa\").getAsNumber() === 1) console.log.apply(console, [\"[Persist] \" + g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()].concat([].slice.call(arguments))); },",
                 "      estado: function () { return g.get(\"Expedicion\").getChild(\"Mapas\").getChild(g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()); },",
@@ -182304,15 +182919,29 @@
                 "        game.lsMapa.log(\"seguir\", id, e.n, e.vida !== undefined ? \"restaurado X=\" + Math.round(o.getX()) + \" Y=\" + Math.round(o.getY()) + \" vida=\" + e.vida : \"nuevo\");",
                 "        t.push(e);",
                 "      },",
+                "      // Un enemigo como dato {X, Y, Vida, Tipo, Ruta, Arma, Conjunto, Jefe}, y al reves (Vida y Ruta, opcionales; Quieto = sin animacion de aparecer)",
+                "      foto: function (o) {",
+                "        const v = o.getVariables(), co = v.get(\"Colocacion\"), I = v.get(\"Identificacion\");",
+                "        return { X: o.getX(), Y: o.getY(), Vida: v.get(\"Stats\").getChild(\"VidaActual\").getAsNumber(), Tipo: o.getName(), Ruta: co.getChild(\"Ruta\").getAsString(), Arma: co.getChild(\"Arma\").getAsString(), Conjunto: I.getChild(\"Conjunto\").getAsString(), Jefe: I.getChild(\"Jefe\").getAsString() };",
+                "      },",
+                "      recrear: function (scene, id, v) {",
+                "        const antes = (scene.lsSeguidos || []).length, pon = function (o) { const s = scene.lsSeguidos[scene.lsSeguidos.length - 1]; if (v.Vida > 0) s.vida = v.Vida; return o; };",
+                "        if (v.Jefe) { if (scene.lsJefeNuevo) scene.lsJefeNuevo(id, v.Jefe, v.X, v.Y); return (scene.lsSeguidos || []).length > antes ? pon(scene.lsSeguidos[scene.lsSeguidos.length - 1].o) : null; } // no sale si el hueco de jefe del mapa es de otro",
+                "        const o = scene.createObject(v.Tipo); if (!o) return null;",
+                "        o.setPosition(v.X, v.Y); o.setZOrder(6);",
+                "        [\"Ruta\", \"Arma\"].forEach(function (k) { o.getVariables().get(\"Colocacion\").getChild(k).setString(v[k] || \"\"); }); o.getVariables().get(\"Identificacion\").getChild(\"Conjunto\").setString(v.Conjunto || \"\");",
+                "        if (!game.lsEnemigos.preparar(scene, o, v.Tipo, !v.Quieto)) { o.deleteFromScene(); return null; }",
+                "        game.lsMapa.seguir(scene, o, id); return pon(o);",
+                "      },",
                 "      // Vuelca lo que no se guarda solo (suelo y zonas). Lo llama portales.js antes de cambiar de escena.",
                 "      volcar: function (scene) {",
                 "        const M = game.lsMapa.estado();",
                 "        const vivos = {};",
                 "        (scene.lsSeguidos || []).forEach(function (e) {",
-                "          const co = e.o.getVariables().get(\"Colocacion\");",
                 "          if (scene.getObjects(e.n).indexOf(e.o) < 0 || e.o.getVariables().get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) { M.getChild(\"Muertos\").getChild(e.id).setNumber(1); return; } // murio en este mismo fotograma",
-                "          vivos[e.id] = { X: e.o.getX(), Y: e.o.getY(), Vida: e.o.getVariables().get(\"Stats\").getChild(\"VidaActual\").getAsNumber(), Tipo: e.n, Ruta: co.getChild(\"Ruta\").getAsString(), Arma: co.getChild(\"Arma\").getAsString(), Conjunto: e.o.getVariables().get(\"Identificacion\").getChild(\"Conjunto\").getAsString(), Jefe: e.o.getVariables().get(\"Identificacion\").getChild(\"Jefe\").getAsString() };",
+                "          vivos[e.id] = game.lsMapa.foto(e.o);",
                 "        });",
+                "        if (scene.lsEspejosE) scene.lsEspejosE.fuera.forEach(function (v, id) { if (!vivos[id] && !M.getChild(\"Muertos\").hasChild(id)) vivos[id] = v; }); // los que llevaba el juego de un amigo",
                 "        M.getChild(\"Vivos\").fromJSObject(vivos);",
                 "        game.lsMapa.log(\"volcar: vivos=\" + JSON.stringify(Object.keys(vivos)) + \" muertos=\" + JSON.stringify(Object.keys(M.getChild(\"Muertos\").toJSObject() || {})));",
                 "        M.getChild(\"Suelo\").fromJSObject(scene.getObjects(\"ItemRecolectable\").filter(function (o) { return o.getVariables().get(\"Recogido\").getAsNumber() === 0; }).map(function (o) {",
@@ -182373,13 +183002,7 @@
                 "      const v = vivos[id];",
                 "      if (v.Jefe) return; // los jefes los vuelve a crear quien los puso (jefes.js, lsMisiones), con sus stats",
                 "      if (!v.Tipo || muertos.hasChild(id) || (runtimeScene.lsSeguidos || []).some(function (s) { return s.id === id; })) { if (v.Tipo) LM.log(\"zona: no se recrea\", id, muertos.hasChild(id) ? \"(muerto)\" : \"(ya en escena)\"); return; }",
-                "      const o = runtimeScene.createObject(v.Tipo);",
-                "      if (!o) return;",
-                "      LM.log(\"zona: recreado\", id, v.Tipo);",
-                "      o.setPosition(v.X, v.Y); o.setZOrder(6);",
-                "      [\"Ruta\", \"Arma\"].forEach(function (k) { o.getVariables().get(\"Colocacion\").getChild(k).setString(v[k] || \"\"); }); o.getVariables().get(\"Identificacion\").getChild(\"Conjunto\").setString(v.Conjunto || \"\");",
-                "      if (!game.lsEnemigos.preparar(runtimeScene, o, v.Tipo, true)) { o.deleteFromScene(); return; }",
-                "      LM.seguir(runtimeScene, o, id);",
+                "      LM.log(\"zona: recreado\", id, v.Tipo); LM.recrear(runtimeScene, id, v);",
                 "    });",
                 "  }",
                 "  // ---------- Cada fotograma: seguidos que mueren o desaparecen; vida guardada (tras preparar) ----------",
@@ -186359,13 +186982,13 @@
                 "  Object.keys(game.getVariables().get(\"DatosGame\").getChild(\"Enemigos\").getAllChildren()).forEach(function (nombre) {",
                 "    const Z = Vo[game.lsDatos.leer(\"Enemigos.\" + nombre + \".Config.Voz\")] || {};",
                 "    runtimeScene.getObjects(nombre).forEach(function (e) {",
-                "      const v = e.getVariables(), muriendo = v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1, x = e.getCenterXInScene(), y = e.getCenterYInScene(), pf = e.getBehavior(\"Pathfinding\");",
+                "      const v = e.getVariables(), muriendo = v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1, x = e.getCenterXInScene(), y = e.getCenterYInScene(), vel = game.lsNav ? game.lsNav.velocidad(e) : 0;",
                 "      const f = F.de(runtimeScene, nombre, v.get(\"Identificacion\").getChild(\"Jefe\").getAsString());",
                 "      if (muriendo) { if (!e.lsMuerto) { e.lsMuerto = true; F.crear(runtimeScene, f.Muerte, x, y); di(Z.Muerte, Z, e); } return; }",
                 "      if (v.get(\"Dano\").getChild(\"Pendiente\").getAsNumber() > 0) F.crear(runtimeScene, f.Impacto, x, y);",
-                "      const anda = !quieto && pf && !pf.destinationReached() && pf.getSpeed() > 5; const piso = anda && game.lsNivel ? game.lsNivel.piso(runtimeScene, x, y + 12) : null; if (anda && f.Pasos) F.rastro(runtimeScene, e, (piso && piso.Efecto) || f.Pasos, pf.getSpeed() / 100);",
+                "      const anda = !quieto && vel > 5; const piso = anda && game.lsNivel ? game.lsNivel.piso(runtimeScene, x, y + 12) : null; if (anda && f.Pasos) F.rastro(runtimeScene, e, (piso && piso.Efecto) || f.Pasos, vel / 100);",
                 "      const vz = e.lsVoz || (e.lsVoz = { d: Math.random() * (Z.Paso || 0), est: \"\", t: { Duda: 0, Alerta: 0 } }), est = v.get(\"IA\").getChild(\"Estado\").getAsString(), ve = est === \"persigue\" ? \"Alerta\" : est === \"alerta\" || est === \"investiga\" ? \"Duda\" : \"\"; if (!quieto) { vz.t.Duda -= dt; vz.t.Alerta -= dt; }",
-                "      if (anda && Z.Pasos && (vz.d += pf.getSpeed() * dt) >= Z.Paso) { vz.d = 0; di((piso && piso.Enemigos && piso.Paso) || Z.Pasos, Z, e); }",
+                "      if (anda && Z.Pasos && (vz.d += vel * dt) >= Z.Paso) { vz.d = 0; di((piso && piso.Enemigos && piso.Paso) || Z.Pasos, Z, e); }",
                 "      if (ve !== vz.est) { vz.est = ve; if (ve && vz.t[ve] <= 0) { vz.t[ve] = Vo.Calla; di(Z[ve], Z, e); } } // no lo repite cada vez que te pierde y te vuelve a ver",
                 "    });",
                 "  });",
@@ -187681,13 +188304,13 @@
                 "// El tamano sale de la mascara de colision del sprite x su escala: un enemigo nuevo no necesita configurar nada (val/enemigos.py avisa si no encaja).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsNav && game.lsNav.version === 6) return;",
+                "  if (game.lsNav && game.lsNav.version === 7) return;",
                 "  const OBS = [], P = [0, 0], RAD = Math.PI / 180, ANILLOS = [];",
                 "  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) ANILLOS.push([i, j]);",
                 "  ANILLOS.sort(function (a, b) { return Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]); }); // celdas alrededor de un destino, de cerca a lejos",
                 "  const mod = function (a, b) { return ((a % b) + b) % b; };",
                 "  const N = game.lsNav = {",
-                "    version: 6,",
+                "    version: 7,",
                 "    cfg: null, cupo: 0, todos: [], // Config.IA, rutas que quedan este fotograma y objetos vivos (los pone quien la usa con fotograma())",
                 "    medidas: { rutas: 0, fallos: 0, atascos: 0, cortes: 0, ms: 0, max: 0 },",
                 "",
@@ -187819,6 +188442,8 @@
                 "    },",
                 "",
                 "    // ---------- Movimiento ----------",
+                "    // px/s a los que anda un enemigo ahora mismo (0 = parado). Un espejo (lsEspejos) no usa el Pathfinding",
+                "    velocidad: function (e) { if (e.lsEspejo) return e.lsEspejo.v > 8 ? e.lsEspejo.v : 0; const pf = e.getBehavior(\"Pathfinding\"); return pf && !pf.destinationReached() ? pf.getSpeed() : 0; },",
                 "    // La ruta en curso sirve? false = hay que pedir otra",
                 "    avanza: function (scene, n, dt) {",
                 "      const cfg = N.cfg, pf = n.pf, m = Math.hypot(n.e.getX() - n.lx, n.e.getY() - n.ly);",
@@ -187928,6 +188553,9 @@
                 "//   Flanquea 1: en grupo se reparten: el mas cercano te aguanta de frente y los demas te entran por los lados (Config.IA.Flanco: grados que se separa cada uno; L.repartir).",
                 "//   Acecha (opcional, cuerpo a cuerpo) {Distancia px, Angulo grados, Paciencia s}: mientras le apuntas (a menos de Angulo / 2) no entra: da vueltas a Distancia para salirse de tu mirada. Si dejas de mirarlo, le das o se le acaba la Paciencia, ataca.",
                 "//   Huida (perfil vigia) {Distancia px, Aliados px, Velocidad x}: en cuanto te ve da la alarma y corre lejos de ti, hacia el companero libre mas cercano (a menos de Aliados px), hasta estar a Distancia.",
+                "//   Patrones (opcional): los mismos ataques avisados que un jefe (lsPatrones), para cualquier enemigo.",
+                "//   Miedo (opcional) {Vida 0-1, Aliados px, Tiempo s, Velocidad x}: por debajo de esa parte de su vida, y si pelea solo, corre una vez hacia un companero libre; al acabar Tiempo lo llama y vuelve a por ti.",
+                "//   Companero caido: en guardia, quien ve caer o encuentra a uno de los suyos (Config.IA.VeCaidos s despues de morir; 0 = no) va a mirar.",
                 "//   Decisiones en combate (tirador): malherido (menos de Config.IA.Grave de su vida) o recargando = se cubre; tu recargando = sale y se acerca; tras cubrirse asoma por el sitio con tiro pegado a la cobertura.",
                 "//   Alarma (opcional): {Alcance px, Cada s, VFX}: mientras te ve persiguiendo, cada tanto da la alarma: suena y se ve (su VFX) y llama a todos los que esten a menos de Alcance.",
                 "//   Puertas: que hace ante una cerrada (lsPuertas): \"abre\" | \"rompe\" | \"\" (para el es un muro: pierde la ruta).",
@@ -187941,7 +188569,7 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav;",
                 "  if (!N) return;",
-                "  if (!game.lsIA || game.lsIA.version !== 22) {",
+                "  if (!game.lsIA || game.lsIA.version !== 24) {",
                 "    const RAD = Math.PI / 180;",
                 "    const K = { t: 0 }; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
                 "    const difAng = function (a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); };",
@@ -187950,7 +188578,7 @@
                 "    const aqui = function (scene, c, q) { return game.lsBucle ? game.lsBucle.cerca(scene, q.x, q.y, c.e.getX(), c.e.getY()) : [q.x, q.y]; };",
                 "    const casa = function (c) { c.vCasaX.setNumber(c.e.getX()); c.vCasaY.setNumber(c.e.getY()); };",
                 "    const L = game.lsIA = {",
-                "      version: 22, datos: K, // datos: los del fotograma, para lsPatrones",
+                "      version: 24, datos: K, // datos: los del fotograma, para lsPatrones",
                 "      medidas: { ms: 0, max: 0, frames: 0, activos: 0, t: 0 },",
                 "",
                 "      // Definiciones convertidas una vez por escena (DatosGame no cambia en juego)",
@@ -187984,7 +188612,7 @@
                 "          N.mover(scene, c.nav, dx, dy);",
                 "        };",
                 "        return e.lsIA = {",
-                "          jefe: J && J.Patrones ? J : null, fase: -1, P: null, tPat: 0, usados: {}, // patrones",
+                "          pats: J && J.Patrones ? J : def.IA.Patrones ? { Patrones: def.IA.Patrones } : null, miedo: 0, fase: -1, P: null, tPat: 0, usados: {}, // patrones",
                 "          e: e, nav: N.crear(e), def: def, id: id, perfil: L.PERFILES[nom] || L.PERFILES.comun, fijo: def.IA.Movimiento === \"fijo\", ruta: K.D.rutas[v.get(\"Colocacion\").getChild(\"Ruta\").getAsString()] || null,",
                 "          vEstado: ia.getChild(\"Estado\"), vSinVer: ia.getChild(\"SinVer\"), vUltX: ia.getChild(\"UltX\"), vUltY: ia.getChild(\"UltY\"), vCasaX: ia.getChild(\"CasaX\"), vCasaY: ia.getChild(\"CasaY\"),",
                 "          vMirada: ia.getChild(\"Mirada\"), vBase: ia.getChild(\"MiradaBase\"), vVidaVista: ia.getChild(\"VidaVista\"), vAtaca: ia.getChild(\"Ataca\"), vVida: S.getChild(\"VidaActual\"), vVel: S.getChild(\"VelocidadActual\"),",
@@ -188017,6 +188645,8 @@
                 "          } else est = \"alerta\";",
                 "        } else if (est !== \"persigue\" && L.oir(scene, c, d)) {",
                 "          c.llego = false; c.vSinVer.setNumber(0); if (est !== \"busca\") { est = \"investiga\"; c.tE = 0; }",
+                "        } else if (est === \"guardia\" && L.caido(scene, c, d)) {",
+                "          c.llego = false; c.vSinVer.setNumber(0); est = \"investiga\"; c.tE = 0;",
                 "        } else if (alerta) {",
                 "          c.vSinVer.add(c.dt);",
                 "          if (!(est === \"persigue\" && K.vivo && c.tac && c.tac.fase && c.dist <= d.Perder)) // a cubierto no te ve a proposito: aguanta",
@@ -188024,6 +188654,15 @@
                 "        }",
                 "        if (dCasa > d.Correa && !c.ve && !herido && c.dist > d.Vision && est !== \"guardia\") est = \"vuelve\"; // Vision < Perder: no se engancha y suelta en el borde",
                 "        c.estado = est;",
+                "      },",
+                "      // Ve a uno de los suyos en el suelo (scene.lsCaidos): cada cuerpo pone en alerta a uno solo",
+                "      caido: function (scene, c, d) {",
+                "        const q = scene.lsCaidos && scene.lsCaidos.find(function (q) {",
+                "          if (q.bando !== c.e.lsBando) return false;",
+                "          const p = aqui(scene, c, q), r = Math.hypot(p[0] - c.ex, p[1] - c.ey); if (r > d.Vision || (r > d.Cerca && difAng(Math.atan2(p[1] - c.ey, p[0] - c.ex) / RAD, c.vMirada.getAsNumber()) > d.Angulo / 2) || !game.lsEnemigos.despejado(scene, c.ex, c.ey, p[0], p[1], K.cfg.PasoVista)) return false;",
+                "          c.vUltX.setNumber(p[0]); c.vUltY.setNumber(p[1]); return true;",
+                "        });",
+                "        if (q) { scene.lsCaidos.splice(scene.lsCaidos.indexOf(q), 1); c.motivo = \"aviso\"; } return !!q;",
                 "      },",
                 "      // Oye al jugador (Player.Ruido, ruido.js) o un ruido suelto (lsRuidos): apunta a donde ir",
                 "      oir: function (scene, c, d) {",
@@ -188093,6 +188732,7 @@
                 "        },",
                 "        alerta: function (scene, c) { L.parar(scene, c); },",
                 "        persigue: function (scene, c) {",
+                "          if (L.asustado(scene, c) || (c.pats && game.lsPatrones && game.lsPatrones.elige(scene, c))) return;",
                 "          if (c.def.IA.Movimiento === \"rango\") L.tirador(scene, c);",
                 "          else if (!L.acecha(scene, c) && !L.rodea(scene, c)) {",
                 "            const a = (c.id % 12) * 30 * RAD, r = c.vRango.getAsNumber() * 0.8, x = K.px + Math.cos(a) * r, y = K.py + Math.sin(a) * r;",
@@ -188100,7 +188740,8 @@
                 "            else L.acercar(scene, c);",
                 "          }",
                 "        },",
-                "        busca: function (scene, c) { // al ultimo sitio donde te noto; alli rastrea Olvido s",
+                "        busca: function (scene, c) {",
+                "          if (L.asustado(scene, c)) return; // al ultimo sitio donde te noto; alli rastrea Olvido s",
                 "          const d = c.def.IA.Deteccion, x = c.vUltX.getAsNumber(), y = c.vUltY.getAsNumber();",
                 "          const B = d.Busqueda > 0 && !c.fijo && (!c.llego || !c.pat) ? L.batida(c, x, y) : null, radio = B ? d.Busqueda * Math.sqrt(B.n) : 0; // la misma zona para cada uno",
                 "          if (!c.llego) {",
@@ -188120,6 +188761,20 @@
                 "        }",
                 "      },",
                 "      // ---------- Maniobras: las usa cualquier estado; cada una hace algo solo si el enemigo tiene su dato ----------",
+                "      // Miedo: true = huye. c.miedo: segundos que le quedan huyendo; -1 = ya lo hizo",
+                "      asustado: function (scene, c) {",
+                "        const M = c.def.IA.Miedo; if (!M || c.fijo || !c.nav.pf || c.miedo < 0) return false;",
+                "        if (!c.miedo) {",
+                "          if (c.estado !== \"persigue\" || c.vVida.getAsNumber() >= c.vMax.getAsNumber() * M.Vida) return false;",
+                "          if (N.todos.some(function (n) { const o = n.e.lsIA; return o && o !== c && n.e.lsBando === c.e.lsBando && o.vEstado.getAsString() === \"persigue\" && lejos(c, n.e.getX(), n.e.getY()) < M.Aliados; })) return false; // en grupo aguanta",
+                "          c.miedo = M.Tiempo; c.paso = null;",
+                "        }",
+                "        if ((c.miedo -= c.dt) > 0) {",
+                "          if (L.sigue(scene, c, M.Velocidad) || K.buscan <= 0) return true;",
+                "          c.paso = L.escape(scene, c, M.Aliados); if (c.paso) { N.olvidar(c.nav); L.ir(scene, c, c.paso.x, c.paso.y, M.Velocidad); return true; }",
+                "        }",
+                "        c.miedo = -1; c.paso = null; L.ruido(scene, c.ex, c.ey, 0, M.Aliados / 2, c.vUltX.getAsNumber(), c.vUltY.getAsNumber(), true); return false; // pasado el susto (o acorralado): llama y pelea",
+                "      },",
                 "      // Punto a (x, y) px de donde esta al que se puede ir en linea recta, o null",
                 "      cercano: function (scene, c, x, y) {",
                 "        const x0 = c.e.getX(), y0 = c.e.getY(), d = N.celda(scene, c.nav, x0 + x, y0 + y);",
@@ -188290,7 +188945,7 @@
                 "      // Con `percibir` propio sustituye tambien los sentidos (lo usa val/laboratorio.js).",
                 "      PERFILES: {",
                 "        comun: {},",
-                "        jefe: { persigue: function (scene, c) { if (!game.lsPatrones || !game.lsPatrones.elige(scene, c)) L.ESTADOS.persigue(scene, c); } },",
+                "        jefe: {},",
                 "        // Vigia (Explorador): no pelea. Te ve, da la alarma y huye hacia los suyos; a salvo, se queda mirando. Al perderte espera Olvido s y vuelve a su ronda.",
                 "        vigia: {",
                 "          persigue: function (scene, c) {",
@@ -188329,13 +188984,13 @@
                 "        if ((c.ve || c.herido) && c.estado !== \"guardia\") c.vBase.setNumber(c.ang);",
                 "        c.vMirada.setNumber(m); c.vEstado.setString(c.estado);",
                 "        c.vCombate.setNumber(c.estado === \"persigue\" || c.estado === \"busca\" ? 1 : 0);",
-                "        c.vAtaca.setNumber(c.tiro && !c.P && c.estado === \"persigue\" && c.dist <= c.vRango.getAsNumber() ? 1 : 0);",
+                "        c.vAtaca.setNumber(c.tiro && !c.P && !(c.miedo > 0) && c.estado === \"persigue\" && c.dist <= c.vRango.getAsNumber() ? 1 : 0);",
                 "        c.e.flipX(Math.cos(m * RAD) > 0 !== (c.def.Config.MiraDerecha === 1));",
                 "      },",
                 "      entra: function (c) {",
                 "        if (c.antes && c.estado === \"guardia\") c.espera = c.def.IA.Patrulla.Espera; // al aparecer conserva su espera al azar: no salen todos a la vez",
                 "        if (c.tac) { c.tac.fase = \"\"; c.tac.p = c.tac.asomo = null; }",
-                "        if (!(c.antes === \"persigue\" && c.estado === \"busca\" && c.def.IA.Huida)) c.paso = null; // quien huye no se para al perderte de vista",
+                "        if (!(c.antes === \"persigue\" && c.estado === \"busca\" && (c.def.IA.Huida || c.miedo > 0))) c.paso = null; // quien huye no se para al perderte de vista",
                 "        if (c.salto) L.saltar(c, null); c.tAcecho = 0;",
                 "        c.antes = c.estado; c.tE = 0; c.nav.quieto = 0; c.nav.repath = 0; c.pat = null; c.iR = c.enPunto = -1; c.llego = false; if (c.estado !== \"vuelve\") c.rincones = [];",
                 "        if (c.nav.fallos) N.olvidar(c.nav); // si no, conserva la ruta: si el destino nuevo es casi el mismo no se recalcula",
@@ -188349,11 +189004,12 @@
                 "        K.t += dt; // reloj propio: el de la escena sigue en el menu de pausa y recargaba los ataques del jefe",
                 "        N.fotograma(cfg); K.buscan = 1; // una busqueda de sitio o cobertura por fotograma entre todos",
                 "        const l = scene.lsRuidos; if (l) while (l.length && (l[0].t -= dt) <= 0) l.shift(); // caducan en orden",
+                "        const ca = scene.lsCaidos; if (ca) while (ca.length && (ca[0].t -= dt) <= 0) ca.shift();",
                 "        const dbg = g.get(\"ConfigGame\").getChild(\"Debug\"), medir = dbg.getChild(\"IA\").getAsNumber() === 1, t0 = medir ? performance.now() : 0;",
                 "        let activos = 0;",
                 "        for (let i = 0; i < D.nombres.length; i++) { // primero la lista de vivos: la separacion mira a los demas",
                 "          const os = scene.getObjects(D.nombres[i]);",
-                "          for (let j = 0; j < os.length; j++) { const c = os[j].lsIA || L.memoria(scene, os[j], D.Enemigos[D.nombres[i]]); if (c.vMuriendo.getAsNumber() !== 1) N.todos.push(c.nav); }",
+                "          for (let j = 0; j < os.length; j++) { const c = os[j].lsIA || L.memoria(scene, os[j], D.Enemigos[D.nombres[i]]); if (c.vMuriendo.getAsNumber() !== 1) N.todos.push(c.nav); else if (!c.caido) { c.caido = true; (scene.lsCaidos || (scene.lsCaidos = [])).push({ x: c.e.getCenterXInScene(), y: c.e.getCenterYInScene(), bando: c.e.lsBando, t: cfg.VeCaidos }); } }",
                 "        }",
                 "        const balas = scene.getObjects(\"Bala\").some(function (b) { return !b.getVariables().get(\"Enemigo\").getAsString(); });",
                 "        if ((scene.lsReparto = (scene.lsReparto || 0) - dt) <= 0) { scene.lsReparto = cfg.Reparto; L.repartir(scene); }",
@@ -188362,9 +189018,10 @@
                 "          for (let j = 0; j < os.length; j++) {",
                 "            const c = os[j].lsIA;",
                 "            if (!c || c.vInicializado.getAsNumber() !== 1 || c.vMuriendo.getAsNumber() === 1 || c.vSpawn.getAsNumber() === 1) continue;",
+                "            if (os[j].lsEspejo) { L.espejo(scene, c, os[j], dt); continue; } // lo mueve el juego de un amigo (lsEspejos)",
                 "            const va = os[j].lsEmpuje && L.empujado(scene, c, os[j], dt);",
                 "            if (os[j].lsAturde && L.aturdido(scene, c, os[j], dt)) continue;",
-                "            if (c.jefe && game.lsPatrones && game.lsPatrones.patron(scene, c, os[j], dt)) continue;",
+                "            if (c.pats && game.lsPatrones && game.lsPatrones.patron(scene, c, os[j], dt)) continue;",
                 "            if (c.vAtaque.getAsNumber() !== 0) L.golpe(scene, c, os[j], dt); else c.tGolpe = 0;",
                 "            c.t -= dt; c.dt += dt;",
                 "            if (va) { c.t = 0; continue; } // piensa en cuanto se para",
@@ -188390,14 +189047,20 @@
                 "      golpe: function (scene, c, e, dt) {",
                 "        const G = c.def.Combate.Golpe, F = game.lsDatos.leer(\"Config.Golpe\"), f = c.vAtaque.getAsNumber(); if (!G || f === 3) return;",
                 "        if (!c.tGolpe && game.lsSonido) { const Z = game.lsDatos.leer(\"Config.Voces\")[c.def.Config.Voz] || {}; game.lsSonido.tocar(scene, Z.Prepara || F.Sonido, e.getCenterXInScene(), e.getCenterYInScene(), { Tono: Z.Tono }); }",
-                "        c.tGolpe = (c.tGolpe || 0) + dt;",
+                "        if (!c.tGolpe) c.nGolpe = (c.nGolpe || 0) + 1; c.tGolpe = (c.tGolpe || 0) + dt;",
                 "        const fijo = f === 2 || c.tGolpe >= G.Preparacion - G.Fija, o = c.objetivo, x = e.getCenterXInScene(), y = e.getCenterYInScene();",
-                "        if (!fijo && o) { c.vMirada.setNumber(Math.atan2(o.getCenterYInScene() - y, o.getCenterXInScene() - x) / RAD); e.flipX(o.getCenterXInScene() > x !== (c.def.Config.MiraDerecha === 1)); }",
+                "        if (!fijo && o && !e.lsEspejo) { c.vMirada.setNumber(Math.atan2(o.getCenterYInScene() - y, o.getCenterXInScene() - x) / RAD); e.flipX(o.getCenterXInScene() > x !== (c.def.Config.MiraDerecha === 1)); }",
                 "        const d = scene.lsDibGolpe || (scene.lsDibGolpe = scene.createObject(\"UI_Inv_Dibujo\")), a = c.vMirada.getAsNumber() * RAD, ca = Math.cos(a), sa = Math.sin(a), h = F.Lado / 2; d.setLayer(\"Avisos\"); d.setZOrder(4);",
                 "        d.setOutlineSize(1); d.setOutlineColor(fijo ? F.Fijo : F.Color); d.setFillColor(fijo ? F.Fijo : F.Color); d.setFillOpacity(f === 2 ? 170 : 30 + 90 * Math.min(1, c.tGolpe / G.Preparacion));",
                 "        d.beginFillPath(x + ca * h + sa * h, y + sa * h - ca * h);",
                 "        [[3, -1], [3, 1], [1, 1]].forEach(function (q) { d.drawPathLineTo(x + ca * h * q[0] - sa * h * q[1], y + sa * h * q[0] + ca * h * q[1]); });",
                 "        d.endFillPath();",
+                "      },",
+                "      // Un espejo no piensa: solo lo que se ve de el (aturdido, ataque de jefe y aviso del golpe)",
+                "      espejo: function (scene, c, e, dt) {",
+                "        if (e.lsAturde && L.aturdido(scene, c, e, dt)) return;",
+                "        if (c.pats && c.objetivo && game.lsPatrones && game.lsPatrones.patron(scene, c, e, dt)) return;",
+                "        if (c.vAtaque.getAsNumber() !== 0) L.golpe(scene, c, e, dt); else c.tGolpe = 0;",
                 "      },",
                 "      // Empujado (lsEnemigos.empujar): sale rapido y frena, igual a cualquier FPS; un muro lo para. true = aun se mueve. Despues, Config.Empuje.Cada s sin otro empuje",
                 "      empujado: function (scene, c, e, dt) {",
@@ -188454,6 +189117,7 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// Ataques de jefe (Sis_Enemigos, fases 185 y 197, ADR-101): libreria game.lsPatrones = los patrones de DatosGame.Jefes.<Id>. La llama lsIA; un ataque nuevo se escribe aqui, en PATRONES, sin tocar la IA.",
+                "// Vale para cualquier enemigo con Enemigos.<X>.IA.Patrones (fase 219): misma lista, sin fases.",
                 "// Jefes por patrones (P4.4, ADR-101): Jefes.<Id>.Perfil = \"jefe\" y Patrones [...] (y Fases[i].Patrones, que sustituyen a los de antes al bajar de su Umbral; al cambiar de fase, un momento sin atacar: Config.Jefes.Cambio s).",
                 "//   Un patron: aviso (dibujado, con su Sonido; se puede cortar aturdiendolo) -> accion -> Cansado s quieto. Entre dos, Config.Jefes.Pausa s peleando como su enemigo. El primero de la lista que se pueda usar manda.",
                 "//   Todos: {Tipo, Aviso s, Fija s (antes de actuar deja de seguirte), Min y Max px a los que lo usa, Cada s, Cansado s, Sonido, Veces (en toda la fase; opcional)}.",
@@ -188462,33 +189126,34 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav, L = game.lsIA;",
                 "  if (!N || !L || !game.lsEnemigos) return;",
-                "  if (!game.lsPatrones || game.lsPatrones.version !== 1) {",
+                "  if (!game.lsPatrones || game.lsPatrones.version !== 2) {",
                 "    const RAD = Math.PI / 180, K = L.datos;",
                 "    const J = game.lsPatrones = {",
-                "      version: 1,",
-                "      patrones: function (c) { return (c.fase > 0 && c.jefe.Fases[c.fase - 1].Patrones) || c.jefe.Patrones; },",
+                "      version: 2,",
+                "      patrones: function (c) { return (c.fase > 0 && c.pats.Fases[c.fase - 1].Patrones) || c.pats.Patrones; },",
                 "      empieza: function (scene, c, d, aviso) {",
                 "        c.P = { d: d, paso: \"aviso\", t: 0, aviso: aviso, a: c.ang, resto: 0, dado: false, van: c.P ? c.P.van + 1 : 0 }; c.paso = null; N.parar(scene, c.nav);",
                 "        if (d.Sonido && game.lsSonido) game.lsSonido.tocar(scene, d.Sonido, c.e.getCenterXInScene(), c.e.getCenterYInScene());",
                 "      },",
                 "      elige: function (scene, c) {",
-                "        c.tPat -= c.dt; if (!c.jefe || c.P || c.tPat > 0 || !c.ve || c.fijo || c.vAtaque.getAsNumber() !== 0) return false;",
+                "        c.tPat -= c.dt; if (!c.pats || c.P || c.tPat > 0 || !c.ve || c.fijo || c.vAtaque.getAsNumber() !== 0) return false;",
                 "        const l = J.patrones(c), i = l.findIndex(function (d, i) {",
                 "          const u = c.usados[c.fase + \"|\" + i] || { n: 0, t: -Infinity }, T = J.PATRONES[d.Tipo];",
                 "          return T && c.dist >= d.Min && c.dist <= d.Max && K.t - u.t >= d.Cada && !(d.Veces > 0 && u.n >= d.Veces) && (!T.puede || T.puede(scene, c, d));",
                 "        });",
                 "        if (i < 0) return false;",
-                "        const k = c.fase + \"|\" + i; c.usados[k] = { n: (c.usados[k] ? c.usados[k].n : 0) + 1, t: K.t }; J.empieza(scene, c, l[i], l[i].Aviso); return true;",
+                "        const k = c.fase + \"|\" + i; c.usados[k] = { n: (c.usados[k] ? c.usados[k].n : 0) + 1, t: K.t }; c.nPatron = (c.nPatron || 0) + 1; c.iPatron = i; J.empieza(scene, c, l[i], l[i].Aviso); return true;",
                 "      },",
                 "      // Cada fotograma. true = lo lleva un patron: ni piensa ni anda por su cuenta",
                 "      patron: function (scene, c, e, dt) {",
-                "        const F = game.lsDatos.leer(\"Config.Jefes\"), k = c.vVida.getAsNumber() / c.vMax.getAsNumber(), fase = (c.jefe.Fases || []).filter(function (f) { return k <= f.Umbral; }).length;",
+                "        if (!c.objetivo) return false; // recien creado: aun no ha pensado",
+                "        const F = game.lsDatos.leer(\"Config.Jefes\"), k = c.vVida.getAsNumber() / c.vMax.getAsNumber(), fase = (c.pats.Fases || []).filter(function (f) { return k <= f.Umbral; }).length;",
                 "        if (fase !== c.fase && (c.fase < 0 || c.vAtaque.getAsNumber() === 0)) { const nace = c.fase < 0; c.fase = fase; if (!nace) { c.P = null; J.empieza(scene, c, { Tipo: \"Cambio\", Sonido: F.Sonido, Cansado: 0 }, F.Cambio); } }",
                 "        const P = c.P; if (!P) return false;",
                 "        const d = P.d, T = J.PATRONES[d.Tipo], o = c.objetivo, x = e.getCenterXInScene(), y = e.getCenterYInScene(); P.t += dt; c.vAtaca.setNumber(0);",
                 "        if (!game.lsJugador.vivo(scene, o)) { c.P = null; return false; }",
                 "        if (P.paso === \"aviso\") {",
-                "          const fijo = P.t >= P.aviso - (d.Fija || 0); if (!fijo) P.a = Math.atan2(o.getCenterYInScene() - y, o.getCenterXInScene() - x) / RAD;",
+                "          const fijo = P.t >= P.aviso - (d.Fija || 0); if (e.lsEspejo) P.a = e.lsEspejo.a; else if (!fijo) P.a = Math.atan2(o.getCenterYInScene() - y, o.getCenterXInScene() - x) / RAD;",
                 "          c.vMirada.setNumber(P.a); e.flipX(Math.cos(P.a * RAD) > 0 !== (c.def.Config.MiraDerecha === 1));",
                 "          const D = scene.lsDibPatron || (scene.lsDibPatron = scene.createObject(\"UI_Inv_Dibujo\")), G = game.lsDatos.leer(\"Config.Golpe\"), color = T.color ? F[T.color] : fijo ? G.Fijo : G.Color;",
                 "          D.setLayer(\"Avisos\"); D.setZOrder(4); D.setOutlineSize(1); D.setOutlineColor(color); D.setOutlineOpacity(230); D.setFillColor(color); T.dibuja(scene, c, D, x, y, Math.min(1, P.t / P.aviso));",
@@ -188509,7 +189174,9 @@
                 "            const P = c.P, d = P.d, a = P.a * RAD, s = Math.min(P.resto, d.Velocidad * dt), libre = N.desplaza(scene, c.nav, Math.cos(a) * s, Math.sin(a) * s), o = c.objetivo, nx = e.getCenterXInScene(), ny = e.getCenterYInScene(); P.resto -= s;",
                 "            if (game.lsFx) game.lsFx.rastro(scene, e, \"PolvoPasos\", 3);",
                 "            if (!P.dado && Math.hypot(o.getCenterXInScene() - nx, o.getCenterYInScene() - ny) < c.nav.radio + d.Ancho) { // una vez por embestida; rodar la atraviesa (supervivencia.js)",
-                "              P.dado = true; const Da = o.getVariables().get(\"Dano\"); Da.getChild(\"Pendiente\").add(c.e.getVariables().get(\"Ataque\").getChild(\"Dano\").getAsNumber() * d.Dano); Da.getChild(\"Fuente\").setString(e.getName()); o.lsGolpeDe = [x, y];",
+                "              P.dado = true; const n = e.getVariables().get(\"Ataque\").getChild(\"Dano\").getAsNumber() * d.Dano;",
+                "              if (o.lsIA) game.lsEnemigos.danar(o, n, \"Rival\"); // pelea de bandos",
+                "              else { const Da = o.getVariables().get(\"Dano\"); Da.getChild(\"Pendiente\").add(n); Da.getChild(\"Fuente\").setString(e.getName()); o.lsGolpeDe = [x, y]; }",
                 "            }",
                 "            if (!libre) {",
                 "              const C = d.Choque; if (C.Sonido && game.lsSonido) game.lsSonido.tocar(scene, C.Sonido, nx, ny);",
@@ -188530,6 +189197,7 @@
                 "          puede: function (scene, c) { return !game.lsMapa.estado().getChild(\"Llamadas\").hasChild(J.deMapa(c)); },",
                 "          dibuja: function (scene, c, D, x, y, k) { D.setFillOpacity(0); [0, 0.33, 0.66].forEach(function (q) { const r = (k * 3 + q) % 1; D.setOutlineOpacity(230 * (1 - r)); D.drawCircle(x, y, c.nav.radio + 60 * r); }); },",
                 "          va: function (scene, c, e, dt, x, y) {",
+                "            if (e.lsEspejo) return true; // los trae el dueño",
                 "            game.lsMapa.estado().getChild(\"Llamadas\").getChild(J.deMapa(c)).setNumber(1);",
                 "            game.lsEnemigos.grupo(scene, c.P.d.Encuentro, e.getX(), e.getY(), J.deMapa(c) + \"_Llamada\").forEach(function (n) { const ia = n.getVariables().get(\"IA\"); ia.getChild(\"Estado\").setString(\"busca\"); ia.getChild(\"UltX\").setNumber(c.objetivo.getCenterXInScene()); ia.getChild(\"UltY\").setNumber(c.objetivo.getCenterYInScene()); });",
                 "            return true;",
@@ -188657,29 +189325,31 @@
                 "    if (e.lsArmado !== M || scene.getObjects(M.n).indexOf(e) < 0 || Es.getChild(\"Muriendo\").getAsNumber() === 1) { // murio, lo borraron o el motor lo reciclo",
                 "      if (M.arma) M.arma.deleteFromScene(); if (e.lsArmado === M) e.lsArmado = null; return false;",
                 "    }",
-                "    const ia = v.get(\"IA\"), x = e.getPointX(\"Center\"), y = e.getPointY(\"Center\"), pf = e.getBehavior(\"Pathfinding\"), estado = ia.getChild(\"Estado\").getAsString();",
+                "    const Es0 = e.lsEspejo, ia = v.get(\"IA\"), x = e.getPointX(\"Center\"), y = e.getPointY(\"Center\"), pf = e.getBehavior(\"Pathfinding\"), estado = ia.getChild(\"Estado\").getAsString();",
                 "    const o = (e.lsIA && e.lsIA.objetivo) || game.lsJugador.local(scene); if (!o) return true; // su objetivo lo elige lsIA",
                 "    const px = o.getCenterXInScene(), py = o.getCenterYInScene(), vivo = game.lsJugador.vivo(scene, o);",
                 "    if (M.arma) {",
                 "      const saca = function (i) { M.i = i; M.raf = M.a.Rafaga; M.cd = 0.5; suena(\"CambioArma\", x, y); };",
                 "      M.armas.forEach(function (w, i) { if (w.rec > 0 && (w.rec -= dt) <= 0) { w.inst.Estado.Cargador = w.st.CapacidadCargador; if (i === M.i) suena(W.cfg(w.id).SonidoRecargaFin, x, y); } });",
-                "      if (M.i && M.armas[0].rec <= 0 && M.raf === M.a.Rafaga) saca(0); // la principal ya esta lista",
+                "      if (Es0) { if (M.tiros === undefined) M.tiros = Es0.tiros; M.tiros = Math.max(M.tiros, Es0.tiros - 3); if (Es0.arma !== M.i && M.armas[Es0.arma]) saca(Es0.arma); M.raf = M.a.Rafaga; }",
+                "      else if (M.i && M.armas[0].rec <= 0 && M.raf === M.a.Rafaga) saca(0); // la principal ya esta lista",
                 "      let w = M.armas[M.i];",
-                "      const ve = vivo && !E0.aturdido(e) && ia.getChild(\"SinVer\").getAsNumber() === 0 && (estado === \"persigue\" || estado === \"alerta\"), ang = ve ? Math.atan2(py - y, px - x) / RAD : ia.getChild(\"Mirada\").getAsNumber();",
-                "      const falta = W.sostener(scene, M.arma, { id: w.id, x: x, y: y, angulo: ang, izquierda: Math.cos(ang * RAD) < 0, quieto: !pf || pf.getSpeed() <= 1, giro: M.a.Giro, fase: e.id, recarga: w.rec > 0 ? 1 - w.rec / (w.st.TiempoRecarga * M.a.Recarga) : -1 });",
+                "      const ve = !Es0 && vivo && !E0.aturdido(e) && ia.getChild(\"SinVer\").getAsNumber() === 0 && (estado === \"persigue\" || estado === \"alerta\"), ang = ve ? Math.atan2(py - y, px - x) / RAD : ia.getChild(\"Mirada\").getAsNumber();",
+                "      const falta = W.sostener(scene, M.arma, { id: w.id, x: x, y: y, angulo: ang, izquierda: Math.cos(ang * RAD) < 0, quieto: game.lsNav.velocidad(e) <= 1, giro: M.a.Giro, fase: e.id, recarga: w.rec > 0 ? 1 - w.rec / (w.st.TiempoRecarga * M.a.Recarga) : -1 });",
                 "      M.cd = Math.max(0, M.cd - dt);",
                 "      // Avisa: apunta antes de cada rafaga (Aviso s). Si deja de tenerte a tiro, empieza de nuevo",
-                "      const listo = w.rec <= 0 && vivo && M.def.Combate.Tipo === \"arma\" && ia.getChild(\"Ataca\").getAsNumber() === 1 && Es.getChild(\"SpawnAnimacion\").getAsNumber() === 0; M.frio += dt;",
+                "      const listo = Es0 ? Es0.apunta : w.rec <= 0 && vivo && M.def.Combate.Tipo === \"arma\" && ia.getChild(\"Ataca\").getAsNumber() === 1 && Es.getChild(\"SpawnAnimacion\").getAsNumber() === 0; M.frio += dt;",
                 "      if (!listo) M.apunta = 0;",
-                "      else if (M.a.Aviso > 0 && M.raf === M.a.Rafaga && M.cd <= M.a.Aviso) {",
+                "      else if (M.a.Aviso > 0 && (Es0 || (M.raf === M.a.Rafaga && M.cd <= M.a.Aviso))) {",
                 "        if (!M.apunta && M.frio > 2) suena((game.lsDatos.leer(\"Config.Voces\")[M.def.Config.Voz] || {}).Prepara, x, y); // solo al empezar a dispararte, no en cada rafaga",
                 "        M.apunta += dt; M.frio = 0;",
                 "        const q = M.arma.getAngle() * RAD, u = Math.cos(q), t = Math.sin(q), a = D.IA.Apunta, d = Math.hypot(px - x, py - y), k = Math.min(1, M.apunta / M.a.Aviso), fin = Math.min(1, game.lsNav.recta(scene, x, y, x + u * d, y + t * d, 4)) * d;",
                 "        if (fin > 16) { G.dib.setOutlineColor(a.Color); G.dib.setOutlineOpacity(a.Opacidad * (0.3 + 0.7 * k)); G.dib.drawLineV2(x + u * 16, y + t * 16, x + u * fin, y + t * fin, a.Grosor * (0.4 + 0.6 * k)); }",
                 "      }",
-                "      if (w.rec <= 0 && M.cd <= 0 && (M.apunta >= M.a.Aviso || M.raf < M.a.Rafaga) && vivo && M.def.Combate.Tipo === \"arma\" && ia.getChild(\"Ataca\").getAsNumber() === 1 && Es.getChild(\"Inicializado\").getAsNumber() === 1 && Es.getChild(\"SpawnAnimacion\").getAsNumber() === 0 && falta <= D.IA.ErrorDisparo) {",
+                "      if (Es0 ? M.cd <= 0 && M.tiros < Es0.tiros : w.rec <= 0 && M.cd <= 0 && (M.apunta >= M.a.Aviso || M.raf < M.a.Rafaga) && vivo && M.def.Combate.Tipo === \"arma\" && ia.getChild(\"Ataca\").getAsNumber() === 1 && Es.getChild(\"Inicializado\").getAsNumber() === 1 && Es.getChild(\"SpawnAnimacion\").getAsNumber() === 0 && falta <= D.IA.ErrorDisparo) {",
                 "        W.disparar(scene, M.arma, w.st, { id: w.id, dano: w.st.Dano * v.get(\"Ataque\").getChild(\"Dano\").getAsNumber(), penetracion: 0, error: M.a.Dispersion, velocidad: M.a.VelocidadBala, enemigo: M.n, bando: e.lsBando, desde: [x, y] });",
                 "        const cad = w.st.Cadencia * M.a.Cadencia;",
+                "        M.tiros = (M.tiros || 0) + 1; if (Es0) { M.cd = cad * 0.7; return true; } // un espejo dispara lo que dice el dueño: ni cargador ni recarga",
                 "        w.inst.Estado.Cargador--; M.raf--; M.cd = cad;",
                 "        M.frio = 0; if (M.raf <= 0) { M.raf = M.a.Rafaga; M.apunta = 0; M.cd = Math.max(cad, v.get(\"Ataque\").getChild(\"Cadencia\").getAsNumber()); }",
                 "        if (w.inst.Estado.Cargador <= 0) {",
@@ -188691,13 +189361,13 @@
                 "      M.recarga = w.rec > 0;",
                 "    }",
                 "    const Q = M.gr, c = e.lsIA;",
-                "    if (Q && Q.n > 0 && c) {",
+                "    if (Q && Q.n > 0 && c && !Es0) {",
                 "      const C = M.def.Combate.Granada; Q.cd -= dt;",
                 "      Q.oculto = !D.Enemigos[o.getName()] && (estado === \"persigue\" || estado === \"busca\") && vivo && !c.tiro && !E0.aturdido(e) ? Q.oculto + dt : 0;",
                 "      if (Q.oculto >= C.Oculto && Q.cd <= 0 && G.granada <= 0 && ia.getChild(\"SinVer\").getAsNumber() < C.Oculto + 3) {",
                 "        Q.cd = 0.5; // si no hay por donde, lo vuelve a mirar en medio segundo",
                 "        const it = L.def(C.ItemId), ex = C.Explosion || it.Explosion, q = tiroGranada(x, y, ia.getChild(\"UltX\").getAsNumber(), ia.getChild(\"UltY\").getAsNumber(), it.Lanzar.Alcance, game.lsExplosivos.def(ex).Radio, C.Min);",
-                "        if (q && game.lsExplosivos.lanzar(scene, C.ItemId, x, y, q[0], q[1], { de: M.n, Explosion: ex })) { Q.n--; Q.cd = C.Cada; Q.oculto = 0; G.granada = D.IA.GranadaGrupo; suena(\"GranadaAviso\", x, y); }",
+                "        if (q && game.lsExplosivos.lanzar(scene, C.ItemId, x, y, q[0], q[1], { de: M.n, Explosion: ex })) { Q.n--; c.lanzo = [(c.lanzo ? c.lanzo[0] : 0) + 1, q[0], q[1]]; Q.cd = C.Cada; Q.oculto = 0; G.granada = D.IA.GranadaGrupo; suena(\"GranadaAviso\", x, y); }",
                 "      }",
                 "    }",
                 "    return true;",
@@ -188866,9 +189536,9 @@
                 "// preparar() la aplica a una instancia. La usan los enemigos colocados a mano y el spawn por zona.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsEnemigos && game.lsEnemigos.version === 26) return;",
+                "  if (game.lsEnemigos && game.lsEnemigos.version === 27) return;",
                 "  game.lsEnemigos = {",
-                "    version: 26,",
+                "    version: 27,",
                 "    // Linea de (x0,y0) a (x1,y1) sin muros (tilemap Colisiones) ni puertas cerradas, probando un punto cada `paso` px. La usan la vista de la IA y las explosiones (fase 94).",
                 "    despejado: function (scene, x0, y0, x1, y1, paso) {",
                 "      if (game.lsPuertas && game.lsPuertas.corta(scene, x0, y0, x1, y1)) return false;",
@@ -188877,11 +189547,12 @@
                 "      return true;",
                 "    },",
                 "    // tipo \"Rival\" = se lo ha hecho otro enemigo (pelea de bandos, lsArmas.balas): ni marca de acierto ni cuenta como muerte tuya.",
+                "    // tipo \"Amigo\" = lo ha hecho otro jugador (lsEspejos): cuenta, pero la marca de acierto sale en su pantalla.",
                 "    // Dano centralizado: suma a Dano.Pendiente; lo aplica el grupo Sis_Enemigos_DanoRecibido (vida, numero, color, flash).",
                 "    danar: function (e, n, tipo) {",
                 "      const v = e && e.getVariables(); if (!v || !(n > 0) || v.get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return false;",
-                "      v.get(\"Dano\").getChild(\"Pendiente\").add(n * (this.aturdido(e) && e.lsAturde.debil || 1)); v.get(\"Dano\").getChild(\"Tipo\").setString(tipo || \"Normal\");",
-                "      if (game.lsMarcas && tipo !== \"Rival\") game.lsMarcas.acierto(e.getRuntimeScene(), \"Acierto\");",
+                "      v.get(\"Dano\").getChild(\"Pendiente\").add(n * (!e.lsEspejo && this.aturdido(e) && e.lsAturde.debil || 1)); v.get(\"Dano\").getChild(\"Tipo\").setString(tipo === \"Amigo\" ? \"Normal\" : tipo || \"Normal\");",
+                "      if (game.lsMarcas && tipo !== \"Rival\" && tipo !== \"Amigo\") game.lsMarcas.acierto(e.getRuntimeScene(), \"Acierto\");",
                 "      return true;",
                 "    },",
                 "    // Aturdir s segundos (fase 141): no piensa, no anda y no ataca; lsIA.paso lleva la cuenta. Al acabar es inmune Config.Aturdir.Inmune s (nadie se queda clavado para siempre).",
@@ -188989,7 +189660,7 @@
                 "      ia.getChild(\"Mirada\").setNumber(ia.getChild(\"MiradaBase\").getAsNumber());",
                 "      ia.getChild(\"VidaVista\").setNumber(vida);",
                 "      [\"SinVer\", \"UltX\", \"UltY\", \"Ataca\"].forEach(function (k) { ia.getChild(k).setNumber(0); });",
-                "      e.lsIA = e.lsArmado = e.lsPatrulla = e.lsVoz = null; e.lsMuerto = false; e.lsAnimActual = e.lsAnimVida = e.lsHerido = undefined; // el motor recicla instancias borradas: fuera la memoria del enemigo anterior",
+                "      e.lsIA = e.lsArmado = e.lsPatrulla = e.lsVoz = e.lsEspejo = null; e.lsMuerto = false; e.lsAnimActual = e.lsAnimVida = e.lsHerido = undefined; // el motor recicla instancias borradas: fuera la memoria del enemigo anterior",
                 "      return true;",
                 "    }",
                 "  };",
@@ -189128,12 +189799,12 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), E = game.lsEnemigos, LM = game.lsMapa, I = game.lsIA, g = game.getVariables();",
                 "  if (!E || !LM || !I || !runtimeScene.lsExpedicion || g.get(\"Expedicion\").getChild(\"Estado\").getAsString() !== \"EnCurso\") return;",
-                "  if (!game.lsPatrullas || game.lsPatrullas.version !== 3) {",
+                "  if (!game.lsPatrullas || game.lsPatrullas.version !== 4) {",
                 "    const DG = g.get(\"DatosGame\"), PASO = 0.25;",
                 "    const azar = function (lista) { let r = Math.random() * lista.reduce(function (s, x) { return s + (x.Peso || 0); }, 0); return lista.find(function (x) { return (r -= x.Peso || 0) < 0; }) || lista[0]; };",
                 "    const cerca = function (scene, p, x, y) { return game.lsBucle ? game.lsBucle.cerca(scene, p.x, p.y, x, y) : [p.x, p.y]; }; // en un mapa sin fin, la copia de ese punto junto a (x, y)",
                 "    const P = game.lsPatrullas = {",
-                "      version: 3,",
+                "      version: 4,",
                 "      estado: function (scene) {",
                 "        if (scene.lsPat) return scene.lsPat;",
                 "        const M = DG.getChild(\"Mapas\"), id = g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString(), c = M.hasChild(id) && M.getChild(id).hasChild(\"Patrullas\") ? M.getChild(id).getChild(\"Patrullas\").toJSObject() : null, v = LM.estado().getChild(\"Patrullas\");",
@@ -189173,6 +189844,7 @@
                 "        LM.log(\"patrulla \" + n, d.Encuentro, ruta); return true;",
                 "      },",
                 "      paso: function (scene) {",
+                "        if (scene.lsEspejosE && !scene.lsEspejosE.dueno) return; // las lleva el juego de un amigo",
                 "        const S = P.estado(scene), est = scene.getVariables().get(\"EstadosGame\"); if (est.getChild(\"Pausa\").getAsNumber() === 1 || est.getChild(\"Muerte\").getAsNumber() !== 0 || !scene.getObjects(\"Player\").length) return;",
                 "        S.t += scene.getTimeManager().getElapsedTime() / 1000; if (S.t < PASO) return;",
                 "        const dt = S.t; S.t = 0;",
@@ -189701,7 +190373,7 @@
                 "  if (!P || !player || runtimeScene.lsExpedicion) return;",
                 "  if (game.lsModulos && game.lsModulos.sincroniza) game.lsModulos.sincroniza(runtimeScene); // maquinas segun el nivel de cada modulo (fase 154)",
                 "  if (game.lsExpediciones && game.lsExpediciones.partirA) { // Partir (centro de expediciones): la misma transicion que el selector antiguo",
-                "    const esc = game.lsExpediciones.partirA, gv = G(); game.lsExpediciones.partirA = \"\";",
+                "    const esc = game.lsExpediciones.partirA, gv = G(); game.lsExpediciones.partirA = \"\"; if (game.lsRed && game.lsRed.propone(runtimeScene, esc)) return; // con amigos delante, tienen que decir que si",
                 "    gv.get(\"Partida\").getChild(\"Actual\").getChild(\"EscenaBase\").setString(\"Santuario\");",
                 "    gv.get(\"ConfigGame\").getChild(\"Transicion\").getChild(\"TransicionDestino\").setString(esc);",
                 "    gv.get(\"ConfigGame\").getChild(\"Transicion\").getChild(\"Espera\").setNumber(0.6);",
@@ -191689,12 +192361,12 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), g = game.getVariables(), DG = g.get(\"DatosGame\"), N = game.lsNav, LM = game.lsMapa;",
                 "  if (!N || !LM || !runtimeScene.lsExpedicion || g.get(\"Expedicion\").getChild(\"Estado\").getAsString() !== \"EnCurso\") return;",
-                "  if (!game.lsPuertas || game.lsPuertas.version !== 6) {",
+                "  if (!game.lsPuertas || game.lsPuertas.version !== 7) {",
                 "    const COSTE = 8, RETARDO = 0.35, HOLGURA = 2, NADA = []; // COSTE: rodea si el rodeo es corto (en celdas de 16 px); RETARDO: lo que tarda un robot en abrirla",
                 "    const suena = function (scene, q, cual) { if (game.lsSonido) game.lsSonido.tocar(scene, q.def.Sonidos[cual], q.x, q.y); };",
                 "    const puede = function (q, llave) { return P.llave(q) ? false : llave === \"abre\" ? q.def.Robots === 1 : llave === \"rompe\" && q.def.Vida > 0; };",
                 "    const P = game.lsPuertas = {",
-                "      version: 6,",
+                "      version: 7,",
                 "      lista: function (scene) { return scene.lsPuertasLista || NADA; },",
                 "      montar: function (scene) {",
                 "        const defs = DG.getChild(\"Puertas\"), M = LM.estado().getChild(\"Puertas\");",
@@ -191705,7 +192377,7 @@
                 "          o.pauseAnimation(); o.setAnimationFrame(0);",
                 "          const c = N.cuerpo(o), d = defs.getChild(tipo).toJSObject(), v = M.getChild(id), w = c.max[0] - c.min[0], h = c.max[1] - c.min[1], H = a.slice(-1) === \"H\";",
                 "          if (!v.hasChild(\"Vida\")) v.fromJSObject({ Abierta: 0, Vida: d.Vida });",
-                "          const q = { o: o, def: d, v: v, vida: v.getChild(\"Vida\").getAsNumber(), abierta: v.getChild(\"Abierta\").getAsNumber() === 1, k: 0, t: 0, l: c.min[0], a: c.min[1], r: c.max[0], b: c.max[1], x: c.min[0] + w / 2, y: c.min[1] + h / 2, obs: o.getBehavior(\"PathfindingObstacle\"), tapa: true,",
+                "          const q = { id: id, o: o, def: d, v: v, vida: v.getChild(\"Vida\").getAsNumber(), abierta: v.getChild(\"Abierta\").getAsNumber() === 1, k: 0, t: 0, l: c.min[0], a: c.min[1], r: c.max[0], b: c.max[1], x: c.min[0] + w / 2, y: c.min[1] + h / 2, obs: o.getBehavior(\"PathfindingObstacle\"), tapa: true,",
                 "            sombra: game.lsNivel ? (H ? game.lsNivel.sombra(scene, c.min[0], c.min[1] + 2, w, 8) : game.lsNivel.sombra(scene, c.min[0] + w / 2 - 4, c.min[1] - 24, 8, h + 34)) : null }; // la vertical llega hasta la tira de los muros de arriba y de abajo",
                 "          q.rota = d.Vida > 0 && q.vida <= 0; if (q.abierta) q.k = 1;",
                 "          o.lsMover = function (dx, dy) { q.l += dx; q.r += dx; q.x += dx; q.a += dy; q.b += dy; q.y += dy; }; // mapa sin fin (lsBucle)",
@@ -191754,6 +192426,11 @@
                 "          game.lsInv.aviso(scene, DG.getChild(\"Textos\").getChild(\"Expedicion\").getChild(gasta ? \"LlaveGastada\" : \"LlaveUsada\").getAsString().replace(\"{llave}\", fz ? fz.nombre : game.lsInv.nombre(k)), 2.5);",
                 "        }",
                 "        if (!q.abierta) P.abrir(scene, q); else if (!P.cerrar(scene, q)) game.lsInv.aviso(scene, DG.getChild(\"Textos\").getChild(\"Expedicion\").getChild(\"PuertaOcupada\").getAsString(), 1.5);",
+                "      },",
+                "      // Como la ha dejado otro jugador (lsEspejos)",
+                "      pon: function (scene, q, abierta, vida, llave) {",
+                "        if (llave === 1) q.v.getChild(\"Llave\").setNumber(1); if (abierta) P.abrir(scene, q); else P.cerrar(scene, q);",
+                "        if (q.def.Vida > 0 && vida < q.vida) P.golpear(scene, q, q.vida - vida);",
                 "      },",
                 "      golpear: function (scene, q, n) {",
                 "        if (q.rota || !(q.def.Vida > 0) || P.llave(q)) return;",
@@ -192145,19 +192822,186 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Jugar con un amigo (Sis_Red, fase 214, ADR-116, Docs/29): libreria game.lsRed. Base de prueba sobre la extension P2P de GDevelop: los robots se ven andar, apuntar y disparar si estan en la misma escena.",
-                "//   Aun NO se comparte: enemigos, cajas, puertas, dano y botin. Cada pantalla lleva los suyos y nadie escribe en la partida de otro.",
+                "// Enemigos compartidos (Sis_Red, fase 218, ADR-117, Docs/29): libreria game.lsEspejos. Un solo jugador mueve los enemigos de cada mapa (el dueño); los demas ven un espejo de cada uno.",
+                "//   Dueño: el primero que llega al mapa. Si se va, o llegan dos a la vez, el de numero mas bajo. Los que no son dueño retiran sus enemigos (sin contarlos como muertos) y guardan donde estaban, por si les toca serlo.",
+                "//   Espejo: es un enemigo de verdad (e.lsEspejo): se ve, suena, dispara y pega al jugador de esta pantalla, pero no piensa (lsIA.espejo): donde esta, que mira, cuando pega y cuando muere lo dice el dueño.",
+                "//   Dano: el que le haces a un espejo no lo mata; se manda la suma y el dueño aplica la diferencia, asi un mensaje perdido o repetido da igual. Al morir, cada pantalla deja su cuerpo con su botin.",
+                "//   Las puertas van aparte: cualquiera las abre y los demas lo ven.",
+                "//   Lo que viaja en el estado de cada jugador (lsRed): o (1 = soy el dueño), r (ruido que hago), k (enemigos cerca de los demas, FORMA), f (muertos), y del que no lo es: p (a que dueño le habla), h (dano), u (ruidos sueltos), c (enemigos que le han salido a el: zona, oleada, mision); de todos: b (puertas).",
+                "//   Config.Red.Enemigos {Radio (px alrededor de cada amigo), Maximo (por mensaje)}",
+                "//   revisa(d) limpia lo que llega; mio(scene, pl, yo) lo que mando; paso(scene, pl, yo, presentes {n: estado}) una vez por fotograma en una expedicion; solo() = nadie mas aqui: vuelve a ser todo mio",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame();",
+                "  if (game.lsEspejos && game.lsEspejos.version === 1) return;",
+                "  const EST = [\"guardia\", \"alerta\", \"investiga\", \"persigue\", \"busca\", \"vuelve\"], MOT = [\"\", \"vista\", \"ruido\", \"golpe\", \"aviso\"], RAD = Math.PI / 180;",
+                "  // Una letra por dato: S texto, n numero. Enemigo: id, tipo, x, y, mira, vida, estado, motivo, marcas (1 apunta, 2 apareciendo, 4 en combate), golpes, tiros, patrones, cual, aturdido s (negativo = debil), a por quien, arma, conjunto, jefe, arma en mano, granadas, su x, su y",
+                "  const FORMA = { k: \"SSnnnnnnnnnnnnnSSSnnnn\", h: \"Snnn\", u: \"nnnnnnn\", c: \"SSnnSSSS\", b: \"nSnnn\" }, TOPE = { k: 40, h: 40, u: 10, c: 24, b: 60 };",
+                "  const D = function (r) { return game.lsDatos.leer(r) || {}; }, tiene = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); }, ahora = function () { return performance.now() / 1000; };",
+                "  const texto = function (s) { return typeof s === \"string\" && s.length <= 80 && s !== \"__proto__\"; };",
+                "  const fila = function (f, q) { return Array.isArray(q) && q.length === f.length && q.every(function (v, i) { return f[i] === \"S\" ? texto(v) : typeof v === \"number\" && isFinite(v) && Math.abs(v) <= 1e8; }); };",
+                "  const existe = function (tipo, arma, conj, jefe) { return tiene(D(\"Enemigos\"), tipo) && (!arma || tiene(D(\"Items\"), arma)) && (!conj || conj === \"-\" || tiene(D(\"Conjuntos\"), conj)) && (!jefe || (tiene(D(\"Jefes\"), jefe) && D(\"Jefes\")[jefe].Objeto === tipo)); };",
+                "  const cerca = function (scene, x, y, a, b) { return game.lsBucle ? game.lsBucle.cerca(scene, x, y, a, b) : [x, y]; };",
+                "  const muertos = function () { return game.lsMapa.estado().getChild(\"Muertos\"); };",
+                "  const S = function (scene) { return scene.lsEspejosE || (scene.lsEspejosE = { dueno: false, de: -1, libre: 0, t: ahora(), otros: \"\", espejos: new Map(), fuera: new Map(), dano: new Map(), hecho: {}, nace: [], ruidos: [], oido: {}, nRuido: 0, vistos: null, recien: [], gira: 0, puertas: new Map(), pn: 0, abre: [], abrio: {} }); };",
+                "  const X = game.lsEspejos = {",
+                "    version: 1,",
+                "    revisa: function (d) {",
+                "      const r = { o: d.o === 1 ? 1 : 0, r: typeof d.r === \"number\" && d.r >= 0 && d.r <= 1000 ? d.r : 0, p: typeof d.p === \"number\" ? d.p : -1, f: (Array.isArray(d.f) ? d.f : []).filter(function (s) { return texto(s) && s; }).slice(0, 40) };",
+                "      Object.keys(FORMA).forEach(function (c) { r[c] = (Array.isArray(d[c]) ? d[c] : []).slice(0, TOPE[c]).filter(function (q) { return fila(FORMA[c], q); }); });",
+                "      r.k = r.k.filter(function (q) { return q[0] && existe(q[1], q[15], q[16], q[17]); }); r.c = r.c.filter(function (q) { return q[0] && existe(q[1], q[5], q[6], q[7]); });",
+                "      return r;",
+                "    },",
+                "    // ---------- Lo que mando (Config.Red.PorSegundo veces por segundo) ----------",
+                "    mio: function (scene, pl, yo, presentes) {",
+                "      const E = S(scene), t = ahora(), r = { o: E.dueno ? 1 : 0, r: Math.round(pl.getVariables().get(\"Ruido\").getChild(\"Nivel\").getAsNumber()) }, ns = Object.keys(presentes); if (!ns.length) return r;",
+                "      E.abre = E.abre.filter(function (q) { return t - q.t < 2; }); if (E.abre.length) r.b = E.abre.map(function (q) { return q.q; });",
+                "      if (!E.dueno) {",
+                "        r.p = E.de; r.h = []; E.dano.forEach(function (q) { if (t - q.t < 3) r.h.push(q.q); });",
+                "        E.ruidos = E.ruidos.filter(function (q) { return t - q.t < 1; }).slice(-TOPE.u); r.u = E.ruidos.map(function (q) { return q.q; });",
+                "        E.nace = E.nace.filter(function (q) { return t - q.t < 2; }).slice(-TOPE.c); r.c = E.nace.map(function (q) { return q.q; }); return r;",
+                "      }",
+                "      const c = D(\"Config.Red\").Enemigos, l = [];",
+                "      (scene.lsSeguidos || []).forEach(function (s) {",
+                "        const e = s.o; if (!e.lsIA || e.getVariables().get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return;",
+                "        const d = Math.min.apply(null, ns.map(function (n) { const p = presentes[n], q = cerca(scene, e.getX(), e.getY(), p.x, p.y); return Math.hypot(q[0] - p.x, q[1] - p.y); })); if (d <= c.Radio) l.push([d, s]);",
+                "      });",
+                "      r.k = l.sort(function (a, b) { return a[0] - b[0]; }).slice(0, c.Maximo).map(function (q) { return X.foto(scene, q[1].o, q[1].id, yo); });",
+                "      const M = Object.keys(muertos().getAllChildren()); if (!E.vistos) E.vistos = new Set(M); // los de antes van por turnos; los que mueren ahora, primero",
+                "      M.forEach(function (id) { if (!E.vistos.has(id)) { E.vistos.add(id); E.recien.push({ id: id, t: t }); } }); E.recien = E.recien.filter(function (q) { return t - q.t < 3; });",
+                "      r.f = E.recien.slice(-12).map(function (q) { return q.id; }); for (let i = 0; i < Math.min(8, M.length); i++) r.f.push(M[E.gira++ % M.length]);",
+                "      return r;",
+                "    },",
+                "    foto: function (scene, e, id, yo) {",
+                "      const v = e.getVariables(), c = e.lsIA, A = e.lsArmado, I = v.get(\"Identificacion\"), a = A && A.arma ? A.arma.getAngle() : c.vMirada.getAsNumber(), T = e.lsAturde && e.lsAturde.t > 0 ? Math.round(e.lsAturde.t * 100) / 100 : 0, G = c.lanzo || [0, 0, 0], o = c.objetivo;",
+                "      return [id, e.getName(), Math.round(e.getX()), Math.round(e.getY()), Math.round(a), Math.round(c.vVida.getAsNumber() * 10) / 10, Math.max(0, EST.indexOf(c.vEstado.getAsString())), Math.max(0, MOT.indexOf(c.motivo)),",
+                "        (A && A.apunta > 0 ? 1 : 0) + (c.vSpawn.getAsNumber() === 1 ? 2 : 0) + (c.vCombate.getAsNumber() === 1 ? 4 : 0), c.nGolpe || 0, (A && A.tiros) || 0, c.nPatron || 0, c.iPatron || 0, T && e.lsAturde.debil ? -T : T,",
+                "        !o ? -1 : o.lsRedN !== undefined ? o.lsRedN : o.getName() === \"Player\" ? yo : -1, v.get(\"Colocacion\").getChild(\"Arma\").getAsString(), I.getChild(\"Conjunto\").getAsString(), I.getChild(\"Jefe\").getAsString(), A ? A.i : 0, G[0], Math.round(G[1]), Math.round(G[2])];",
+                "    },",
+                "    // ---------- Un fotograma ----------",
+                "    paso: function (scene, pl, yo, presentes) {",
+                "      const E = S(scene), ns = Object.keys(presentes).map(Number), t = ahora(), dt = scene.getTimeManager().getElapsedTime() / 1000, firma = ns.join();",
+                "      if (t - E.t > D(\"Config.Red\").Olvida && ns.length) E.dueno = false; // has estado fuera (ventana minimizada): otro lo lleva ya",
+                "      E.t = t;",
+                "      const jefes = ns.filter(function (n) { return presentes[n].o === 1; }).sort(function (a, b) { return a - b; });",
+                "      if (E.dueno && jefes.length && jefes[0] < yo) X.ceder(scene, E);",
+                "      else if (!E.dueno) {",
+                "        if (jefes.length) { if (E.de !== jefes[0]) X.ceder(scene, E); E.de = jefes[0]; E.libre = 0; }",
+                "        else if (!ns.length) X.tomar(scene, E); else if (ns.every(function (n) { return yo < n; }) && (E.libre += dt) > 0.5) X.tomar(scene, E);",
+                "      }",
+                "      if (firma !== E.otros) { Object.keys(E.hecho).forEach(function (n) { if (ns.indexOf(Number(n)) < 0) { delete E.hecho[n]; delete E.oido[n]; delete E.abrio[n]; } }); E.otros = firma; E.puertas.forEach(function (q) { if (q.tocada) q.f = \"\"; }); } // alguien nuevo: se le cuentan las puertas cambiadas",
+                "      X.lasPuertas(scene, E, ns, presentes, t);",
+                "      if (!ns.length) return;",
+                "      // La misma zona nos ha saltado a los dos (o a uno, cuando el otro ya la habia limpiado): los enemigos llevan el mismo Id y basta una vez",
+                "      const M = muertos(), hay = new Set(); scene.lsSeguidos = (scene.lsSeguidos || []).filter(function (s) { if (!hay.has(s.id) && !M.hasChild(s.id)) { hay.add(s.id); return true; } X.quita(scene, E, s); if (M.hasChild(s.id)) E.fuera.delete(s.id); return false; });",
+                "      if (E.dueno) X.atiende(scene, E, yo, ns, presentes); else X.sigue(scene, E, pl, yo, presentes, t, dt);",
+                "    },",
+                "    tomar: function (scene, E) {",
+                "      E.dueno = true; E.libre = 0; E.de = -1; E.hecho = {}; E.vistos = null; E.recien = [];",
+                "      E.espejos.forEach(function (q) { const e = q.e, c = e.lsIA; e.lsEspejo = null; if (e.lsArmado) e.lsArmado.apunta = 0; if (!c) return; c.t = 0; c.P = null; c.objetivo = null; c.vAtaca.setNumber(0); c.vVidaVista.setNumber(c.vVida.getAsNumber()); });",
+                "      const M = muertos(), hay = new Set((scene.lsSeguidos || []).map(function (s) { return s.id; }));",
+                "      E.fuera.forEach(function (v, id) { if (!M.hasChild(id) && !hay.has(id)) game.lsMapa.recrear(scene, id, v); }); E.fuera.clear(); E.espejos.clear(); E.dano.clear();",
+                "    },",
+                "    ceder: function (scene, E) { E.dueno = false; E.primera = true; E.dano.clear(); E.nace = []; E.ultimo = null; E.libre = 0; },",
+                "    // Fuera de la escena sin contar como muerto; su sitio queda apuntado",
+                "    quita: function (scene, E, s) { E.fuera.set(s.id, game.lsMapa.foto(s.o)); if (s.o.lsArmado && s.o.lsArmado.arma) { s.o.lsArmado.arma.deleteFromScene(); s.o.lsArmado.arma = null; } s.o.lsEspejo = null; s.o.deleteFromScene(); },",
+                "    // El dueño: lo que le cuentan los demas",
+                "    atiende: function (scene, E, yo, ns, presentes) {",
+                "      const de = {}; (scene.lsSeguidos || []).forEach(function (s) { de[s.id] = s.o; });",
+                "      ns.forEach(function (n) {",
+                "        const p = presentes[n], H = E.hecho[n] || (E.hecho[n] = { d: {} }); if (H.p === p) return; H.p = p; if (p.p !== yo) return;",
+                "        p.h.forEach(function (q) {",
+                "          const a = H.d[q[0]] && H.d[q[0]][1] <= q[1] ? H.d[q[0]] : [q[0], 0, 0, 0], e = de[q[0]]; H.d[q[0]] = q; if (!e || !game.lsEnemigos) return;",
+                "          if (q[1] > a[1]) game.lsEnemigos.danar(e, q[1] - a[1], \"Amigo\"); if (q[2] > a[2]) game.lsEnemigos.aturdir(e, q[3]);",
+                "        });",
+                "        p.u.forEach(function (q) { if (q[0] <= (E.oido[n] || 0)) return; E.oido[n] = q[0]; if (q[0] > 0 && game.lsIA) game.lsIA.ruido(scene, q[1], q[2], q[3], q[4], q[5], q[6]); });",
+                "        p.c.forEach(function (q) {",
+                "          if (de[q[0]] || muertos().hasChild(q[0])) return; const w = cerca(scene, q[2], q[3], p.x, p.y), e = game.lsMapa.recrear(scene, q[0], { Tipo: q[1], X: w[0], Y: w[1], Ruta: q[4], Arma: q[5], Conjunto: q[6], Jefe: q[7] }); if (!e) return;",
+                "          de[q[0]] = e; if (!q[7]) { const ia = e.getVariables().get(\"IA\"); ia.getChild(\"Estado\").setString(\"busca\"); ia.getChild(\"UltX\").setNumber(p.x); ia.getChild(\"UltY\").setNumber(p.y); } // le han salido a el: van a por el",
+                "        });",
+                "      });",
+                "    },",
+                "    // Los demas: espejos",
+                "    sigue: function (scene, E, pl, yo, presentes, t, dt) {",
+                "      const nuevos = [];",
+                "      scene.lsSeguidos = (scene.lsSeguidos || []).filter(function (s) {",
+                "        if (s.o.lsEspejo || s.o.getVariables().get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return true;",
+                "        X.quita(scene, E, s); const v = E.fuera.get(s.id); if (!E.primera && scene.getTimeManager().getTimeFromStart() > 3000) nuevos.push({ t: t, q: [s.id, s.n, Math.round(v.X), Math.round(v.Y), v.Ruta, v.Arma, v.Conjunto, v.Jefe] }); return false;",
+                "      });",
+                "      E.nace = E.nace.concat(nuevos); E.primera = false;",
+                "      (scene.lsRuidos || []).forEach(function (q) { if (q.id <= E.nRuido) return; E.nRuido = q.id; E.ruidos.push({ t: t, q: [q.id, q.x, q.y, q.k * 100, q.alcance, q.hx, q.hy].map(Math.round) }); });",
+                "      const d = presentes[E.de]; if (d && d !== E.ultimo) {",
+                "        E.ultimo = d; const M = muertos();",
+                "        d.f.forEach(function (id) { if (M.hasChild(id)) return; const q = E.espejos.get(id); E.fuera.delete(id); if (q) { E.espejos.delete(id); q.e.getVariables().get(\"Stats\").getChild(\"VidaActual\").setNumber(0); } else M.getChild(id).setNumber(1); }); // el espejo muere como cualquiera: cuerpo, baja y mision",
+                "        d.k.forEach(function (k) { if (M.hasChild(k[0])) return; let q = E.espejos.get(k[0]); if (!q) q = X.nuevo(scene, E, pl, k); if (q) X.pon(scene, q, k, t); });",
+                "      }",
+                "      E.espejos.forEach(function (q, id) {",
+                "        if (scene.getObjects(q.k[1]).indexOf(q.e) < 0) { E.espejos.delete(id); return; }",
+                "        if (t - q.t > 1) { const s = scene.lsSeguidos.find(function (w) { return w.o === q.e; }); scene.lsSeguidos = scene.lsSeguidos.filter(function (w) { return w !== s; }); E.espejos.delete(id); X.quita(scene, E, s || { id: id, o: q.e }); return; } // esta lejos",
+                "        X.mueve(scene, E, pl, yo, q, id, t, dt);",
+                "      });",
+                "    },",
+                "    nuevo: function (scene, E, pl, k) {",
+                "      if (scene.lsSeguidos.some(function (s) { return s.id === k[0]; })) return null; // aun se esta muriendo aqui",
+                "      const p = cerca(scene, k[2], k[3], pl.getX(), pl.getY()); if (k[17]) game.lsMapa.estado().getChild(\"Jefe\").setString(k[0]);",
+                "      const e = game.lsMapa.recrear(scene, k[0], { Tipo: k[1], X: p[0], Y: p[1], Ruta: \"\", Arma: k[15], Conjunto: k[16], Jefe: k[17], Quieto: !(k[8] & 2) }); if (!e) return null;",
+                "      e.setPosition(p[0], p[1]); E.fuera.delete(k[0]); const q = { e: e, k: k, t: 0, golpes: k[9], patrones: k[11], granadas: k[19], pega: false, aturde: null, tDano: 0 };",
+                "      e.lsEspejo = { v: 0, a: k[4], apunta: false, tiros: k[10], arma: k[18] }; E.espejos.set(k[0], q); return q;",
+                "    },",
+                "    pon: function (scene, q, k, t) {",
+                "      const e = q.e, m = e.lsEspejo, S0 = e.getVariables().get(\"Stats\").getChild(\"VidaActual\"); q.k = k; q.t = t;",
+                "      if (k[5] > 0 && (k[5] < S0.getAsNumber() || t - q.tDano > 0.4)) S0.setNumber(k[5]); // tu tiro se nota al momento; un mensaje de antes no le devuelve la vida",
+                "      m.a = k[4]; m.apunta = !!(k[8] & 1); m.tiros = k[10]; m.arma = k[18]; if (k[9] > q.golpes) q.pega = true; q.golpes = k[9];",
+                "    },",
+                "    mueve: function (scene, E, pl, yo, q, id, t, dt) {",
+                "      const e = q.e, k = q.k, m = e.lsEspejo, v = e.getVariables(), c = e.lsIA, p = cerca(scene, k[2], k[3], pl.getX(), pl.getY()), dx = p[0] - e.getX(), dy = p[1] - e.getY(), f = Math.hypot(dx, dy) > 200 ? 1 : 1 - Math.exp(-D(\"Config.Red\").Suaviza * dt);",
+                "      e.setPosition(e.getX() + dx * f, e.getY() + dy * f); if (dt > 0 && f < 1) m.v += (Math.hypot(dx, dy) * f / dt - m.v) * Math.min(1, dt * 10);",
+                "      const P = v.get(\"Dano\").getChild(\"Pendiente\"), n = P.getAsNumber(), vida = v.get(\"Stats\").getChild(\"VidaActual\").getAsNumber(), T = e.lsAturde, suma = function () { let r = E.dano.get(id); if (!r) { r = { q: [id, 0, 0, 0] }; E.dano.set(id, r); } r.t = t; r.q = r.q.slice(); return r.q; };",
+                "      if (n > 0) { const r = suma(); r[1] = Math.round((r[1] + n) * 100) / 100; q.tDano = t; P.setNumber(Math.max(0, Math.min(n, vida - 1))); } // el ultimo golpe lo confirma el dueño",
+                "      if (T && T.t > 0 && T !== q.aturde) { q.aturde = T; const r = suma(); r[2]++; r[3] = Math.round(T.t * 100) / 100; }",
+                "      if (k[13] && !(T && T.t > 0)) q.aturde = e.lsAturde = { t: Math.abs(k[13]), inmune: 0.1, debil: k[13] < 0 ? 1 : 0 };",
+                "      if (!c) return; // lsIA le da su memoria en su primer fotograma",
+                "      c.vMirada.setNumber(k[4]); e.flipX(Math.cos(k[4] * RAD) > 0 !== (c.def.Config.MiraDerecha === 1)); c.vEstado.setString(EST[k[6]] || \"guardia\"); c.motivo = MOT[k[7]] || \"\"; c.tE = 9; c.ve = k[6] === 3; c.vCombate.setNumber(k[8] & 4 ? 1 : 0); c.vSinVer.setNumber(c.ve ? 0 : 1);",
+                "      const R = scene.lsRedE && scene.lsRedE[k[14]]; c.objetivo = k[14] !== yo && R ? R.o : pl;",
+                "      if (q.pega) { if (c.vAtaque.getAsNumber() === 0) { c.vAtaca.setNumber(1); c.vCombate.setNumber(1); } else if (c.vAtaque.getAsNumber() === 1) { q.pega = false; c.vAtaca.setNumber(0); } } else c.vAtaca.setNumber(0);",
+                "      if (k[11] !== q.patrones && c.pats && game.lsPatrones) { q.patrones = k[11]; const d = game.lsPatrones.patrones(c)[k[12]]; if (d) game.lsPatrones.empieza(scene, c, d, d.Aviso); }",
+                "      if (k[19] > q.granadas) { const C = c.def.Combate.Granada, w = cerca(scene, k[20], k[21], e.getX(), e.getY()); if (C && game.lsExplosivos) game.lsExplosivos.lanzar(scene, C.ItemId, e.getCenterXInScene(), e.getCenterYInScene(), w[0], w[1], { de: k[1], Explosion: C.Explosion || D(\"Items\")[C.ItemId].Explosion }); } q.granadas = k[19];",
+                "    },",
+                "    // ---------- Puertas ----------",
+                "    lasPuertas: function (scene, E, ns, presentes, t) {",
+                "      const P = game.lsPuertas, l = P ? P.lista(scene) : []; if (!l.length) return;",
+                "      const firma = function (q) { return [q.abierta ? 1 : 0, Math.max(0, q.vida), q.v.getChild(\"Llave\").getAsNumber()]; };",
+                "      ns.forEach(function (n) { (presentes[n].b || []).forEach(function (b) {",
+                "        if (b[0] <= (E.abrio[n] || 0)) return; E.abrio[n] = b[0]; const q = l.find(function (w) { return w.id === b[1]; }); if (!q) return;",
+                "        P.pon(scene, q, b[2] === 1, b[3], b[4]); E.puertas.set(q.id, { f: firma(q).join(), tocada: true });",
+                "      }); });",
+                "      l.forEach(function (q) { const f = firma(q), a = E.puertas.get(q.id); if (!a) { E.puertas.set(q.id, { f: f.join(), tocada: q.abierta || f[2] === 1 || (q.def.Vida > 0 && q.vida < q.def.Vida) }); return; } if (a.f === f.join()) return; a.f = f.join(); a.tocada = true; E.abre.push({ t: t, q: [++E.pn, q.id].concat(f) }); });",
+                "    }",
+                "  };",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Jugar con un amigo (Sis_Red, fase 214, ADR-116, Docs/29): libreria game.lsRed. Sobre la extension P2P de GDevelop: los robots se ven andar, apuntar y disparar si estan en la misma escena, cada uno con su marca de color encima.",
+                "//   Enemigos y puertas se comparten (lsEspejos, bloque de al lado). Cajas, botin, salidas y misiones son de cada uno, y nadie escribe en la partida de otro.",
+                "//   Salir juntos (fase 217): con un amigo en el Santuario, Partir es una propuesta {num, escena, semilla}; se sale cuando todos los que estan alli aceptan. Si el amigo ya esta fuera, se va con el sin preguntar. Va en el estado de cada uno (t = lo que propongo, ta = lo que contesto): repetirlo da igual.",
+                "//   Con alguien en tu mapa, el menu de pausa no para el juego (sinPausa).",
                 "//   Anfitrion      menu de pausa > Jugar con un amigo > Activar: su juego recibe un codigo. Invitado: menu principal > Unirse a un amigo > ese codigo; entra con su propia partida.",
                 "//   Todo pasa por el anfitrion: cada invitado le manda su estado y el reparte los de todos. n = 0 anfitrion, 1..Maximo-1 invitados.",
-                "//   Config.Red {Version (de los mensajes: solo se juntan juegos con la misma), Prefijo (delante del codigo en el servidor de encuentro), Maximo (jugadores), PorSegundo (envios), Espera s (buscando), Olvida s (sin noticias, su robot se esconde), Suaviza (por segundo), Colores [uno por n]}",
+                "//   Config.Red {Version (de los mensajes: solo se juntan juegos con la misma), Prefijo (delante del codigo en el servidor de encuentro), Maximo (jugadores), PorSegundo (envios), Espera s (buscando), Olvida s (sin noticias, su robot se esconde), Suaviza (por segundo), Colores [tinte del robot, uno por n], Marcas {Alto, Tam (px), Colores, Lados (0 = circulo): la figura encima de cada uno, tambien la tuya}, Enemigos (lsEspejos)}",
                 "//   activar(), salir(), unir(codigo)      semilla() = la de la expedicion en la que ya este otro, o 0: asi el que llega despues ve el mismo mapa (Sis_Expedicion)",
+                "//   propone(scene, escena)  lo llama Sis_Comercio al partir: true = hay que esperar a los demas",
                 "//   tiro()         lo llama lsArmas cuando dispara el jugador      panel(...) = los dos menus (lsMenu, Panel \"libre\")      paso(scene) = una vez por fotograma",
                 "//   Lo que llega de fuera no es de fiar: revisa() lo mide y lo recorta todo, y lo que no cuadra se tira.",
                 "//   La extension (Extensions/P2P) solo entra en el juego si algun evento la usa: por eso existe el evento de abajo.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsRed || game.lsRed.version !== 1) {",
-                "    const LARGO = 8, MENU = \"Menu_Principal\", CANAL = \"lsRed\", g = game.getVariables();",
+                "  if (!game.lsRed || game.lsRed.version !== 2) {",
+                "    const LARGO = 8, TOPE = 12000, MENU = \"Menu_Principal\", CANAL = \"lsRed\", g = game.getVariables();",
                 "    const C = function () { return game.lsDatos.leer(\"Config.Red\"); }, T = function (k) { return game.lsDatos.leer(\"Textos.Red\")[k]; };",
                 "    const net = function () { return gdjs.evtTools.p2p; }, ahora = function () { return performance.now() / 1000; };",
                 "    const nuevo = function () { let s = \"\"; while (s.length < LARGO) s += Math.floor(Math.random() * 10); return s; };",
@@ -192170,10 +193014,12 @@
                 "    const revisa = function (d) {",
                 "      if (!d || typeof d !== \"object\" || !num(d.x, -1e8, 1e8) || !num(d.y, -1e8, 1e8) || !num(d.a, -360, 360) || !num(d.s, 0, 1e6) || !num(d.d, 0, 1e9) || !num(d.v, 0, 1)) return null;",
                 "      if (![d.e, d.m, d.w].every(function (t) { return typeof t === \"string\" && t.length <= 40; })) return null;",
-                "      return { e: d.e, s: Math.floor(d.s), x: d.x, y: d.y, a: d.a, m: d.m, w: Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Armas\"), d.w) ? d.w : \"\", d: Math.floor(d.d), v: d.v };",
+                "      const trato = Array.isArray(d.t) && num(d.t[0], 1, 1e9) && Object.keys(game.lsDatos.leer(\"Mapas\")).some(function (k) { return game.lsDatos.leer(\"Mapas\")[k].Escena === d.t[1]; }) && num(d.t[2], 1, 1e6) ? [d.t[0], d.t[1], Math.floor(d.t[2]), d.t[3] === 1 ? 1 : 0] : null;",
+                "      const dice = Array.isArray(d.ta) && num(d.ta[0], 0, 99) && num(d.ta[1], 1, 1e9) ? [d.ta[0], d.ta[1], d.ta[2] === 1 ? 1 : 0] : null;",
+                "      return Object.assign(game.lsEspejos.revisa(d), { e: d.e, s: Math.floor(d.s), x: d.x, y: d.y, a: d.a, m: d.m, w: Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Armas\"), d.w) ? d.w : \"\", d: Math.floor(d.d), v: d.v, t: trato, ta: dice });",
                 "    };",
                 "    const R = game.lsRed = {",
-                "      version: 1, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0,",
+                "      version: 2, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
                 "      otros: {},  // n -> { e: ultimo estado, t: cuando llego, d: disparos vistos }",
                 "      gente: Object.create(null),  // anfitrion: id de la conexion -> { n, q: ultimo mensaje }",
                 "      hay: function () { return !!net(); },",
@@ -192185,8 +193031,8 @@
                 "        if (!R.hay() || R.rol || codigo.length !== LARGO) return; if (codigo === R.codigo) { R.estado = \"propio\"; return; }",
                 "        R.abrir(); R.rol = \"invitado\"; R.estado = \"buscando\"; R.destino = C().Prefijo + codigo; R.q = -1;",
                 "      },",
-                "      salir: function (motivo) { if (R.rol) net().disconnectFromAllPeers(); R.rol = \"\"; R.estado = motivo || \"\"; R.otros = {}; R.gente = Object.create(null); },",
-                "      semilla: function () { const n = Object.keys(R.otros).find(function (k) { return R.otros[k].e.s > 0; }); return n === undefined ? 0 : R.otros[n].e.s; },",
+                "      salir: function (motivo) { if (R.rol) net().disconnectFromAllPeers(); R.rol = \"\"; R.estado = motivo || \"\"; R.trato = R.pacto = R.dice = null; R.otros = {}; R.gente = Object.create(null); },",
+                "      semilla: function () { if (R.pacto) return R.pacto.s; const n = Object.keys(R.otros).find(function (k) { return R.otros[k].e.s > 0; }); return n === undefined ? 0 : R.otros[n].e.s; },",
                 "      tiro: function () { R.tiros++; },",
                 "      nombreEscena: function (e) { const M = game.lsDatos.leer(\"Mapas\"), id = Object.keys(M).find(function (k) { return M[k].Escena === e; }), q = id && game.lsDatos.leer(\"Textos.Expediciones.Mapas\")[id]; return q ? q.Nombre : \"\"; },",
                 "      // ---------- Lo que llega ----------",
@@ -192213,10 +193059,15 @@
                 "        if (o) { o.e = e; o.t = ahora(); } else { R.otros[n] = { e: e, t: ahora(), d: e.d }; cambia(scene); }",
                 "        if (e.e !== antes && e.e !== scene.getName()) { const s = R.nombreEscena(e.e); if (s) di(scene, T(\"Viaja\").replace(\"{mapa}\", s)); }",
                 "      },",
+                "      fuera: function (scene) { return !!scene.lsExpedicion && g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\"; }, // en una expedicion sin terminar",
+                "      // Los demas que estan en esta escena y con mi semilla: n -> estado",
+                "      presentes: function (scene) {",
+                "        const q = {}, s = R.fuera(scene) ? g.get(\"Expedicion\").getChild(\"Semilla\").getAsNumber() : 0, c = C(); Object.keys(R.otros).forEach(function (n) { const o = R.otros[n]; if (o.e.e === scene.getName() && o.e.s === s && ahora() - o.t <= c.Olvida) q[n] = o.e; }); return q;",
+                "      },",
                 "      mio: function (scene, pl) {",
-                "        const E = g.get(\"Expedicion\"), v = pl.getVariables(), a = game.lsJugador.mira(scene, pl), lay = scene.lsExpedicion, est = scene.getVariables().get(\"EstadosGame\"), mx = v.get(\"Vida\").getChild(\"Maxima\").getAsNumber();",
-                "        return { n: R.yo, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
-                "          v: est.getChild(\"Muerte\").getAsNumber() > 0 ? 0 : mx > 0 ? Math.max(0, Math.min(1, v.get(\"Vida\").getChild(\"Actual\").getAsNumber() / mx)) : 1 };",
+                "        const E = g.get(\"Expedicion\"), v = pl.getVariables(), a = game.lsJugador.mira(scene, pl), lay = R.fuera(scene), T = R.trato, est = scene.getVariables().get(\"EstadosGame\"), mx = v.get(\"Vida\").getChild(\"Maxima\").getAsNumber();",
+                "        return Object.assign(lay ? game.lsEspejos.mio(scene, pl, R.yo, R.presentes(scene)) : { t: T && T.mio ? [T.num, T.e, T.s, 0] : R.pacto && R.pacto.num ? [R.pacto.num, R.pacto.e, R.pacto.s, 1] : 0, ta: R.dice || 0 }, { n: R.yo, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
+                "          v: est.getChild(\"Muerte\").getAsNumber() > 0 ? 0 : mx > 0 ? Math.max(0, Math.min(1, v.get(\"Vida\").getChild(\"Actual\").getAsNumber() / mx)) : 1 });",
                 "      },",
                 "      envia: function (scene, pl) {",
                 "        if (ahora() - (R.enviado || 0) < 1 / C().PorSegundo) return; R.enviado = ahora(); R.n = (R.n || 0) + 1; const yo = R.mio(scene, pl);",
@@ -192228,22 +193079,70 @@
                 "      },",
                 "      // ---------- Los robots de los demas en esta pantalla ----------",
                 "      robots: function (scene, pl) {",
-                "        const L = scene.lsRedE || (scene.lsRedE = {}), c = C(), seed = scene.lsExpedicion ? g.get(\"Expedicion\").getChild(\"Semilla\").getAsNumber() : 0, W = game.lsArmas, dt = scene.getTimeManager().getElapsedTime() / 1000;",
+                "        const L = scene.lsRedE || (scene.lsRedE = {}), c = C(), hay = R.rol ? R.presentes(scene) : {}, W = game.lsArmas, dt = scene.getTimeManager().getElapsedTime() / 1000;",
                 "        const quita = function (n) { const q = L[n]; if (q.arma) q.arma.deleteFromScene(); q.o.deleteFromScene(); delete L[n]; };",
-                "        Object.keys(L).forEach(function (n) { const r = R.otros[n]; if (!r || r.e.e !== scene.getName() || r.e.s !== seed || ahora() - r.t > c.Olvida) quita(n); });",
-                "        Object.keys(R.otros).forEach(function (n) {",
-                "          const r = R.otros[n], e = r.e; if (e.e !== scene.getName() || e.s !== seed || ahora() - r.t > c.Olvida) return;",
+                "        Object.keys(L).forEach(function (n) { if (!hay[n]) quita(n); });",
+                "        Object.keys(hay).forEach(function (n) {",
+                "          const r = R.otros[n], e = r.e;",
                 "          const p = game.lsBucle ? game.lsBucle.cerca(scene, e.x, e.y, pl.getX(), pl.getY()) : [e.x, e.y]; let q = L[n];",
-                "          if (!q) { const o = scene.createObject(\"JugadorRemoto\"); o.lsSoloVista = true; o.setZOrder(5); o.setScale(Math.abs(pl.getScale())); o.setColor(c.Colores[n % c.Colores.length]); o.setPosition(p[0], p[1]); q = L[n] = { o: o, arma: null }; r.d = e.d; }",
+                "          if (!q) { const o = scene.createObject(\"JugadorRemoto\"); o.lsRedN = Number(n); o.setZOrder(5); o.setScale(Math.abs(pl.getScale())); o.setColor(c.Colores[n % c.Colores.length]); o.setPosition(p[0], p[1]); q = L[n] = { o: o, arma: null }; r.d = e.d; }",
                 "          const o = q.o, lejos = Math.hypot(p[0] - o.getX(), p[1] - o.getY()) > 200, k = lejos ? 1 : 1 - Math.exp(-c.Suaviza * dt), izq = Math.cos(e.a * Math.PI / 180) < 0;",
                 "          o.setPosition(o.getX() + (p[0] - o.getX()) * k, o.getY() + (p[1] - o.getY()) * k); o.flipX(izq); if (e.m && o.getAnimationName() !== e.m) o.setAnimationName(e.m);",
-                "          o.getVariables().get(\"Vida\").getChild(\"Actual\").setNumber(e.v * o.getVariables().get(\"Vida\").getChild(\"Maxima\").getAsNumber());",
+                "          o.getVariables().get(\"Ruido\").getChild(\"Nivel\").setNumber(e.r); o.getVariables().get(\"Vida\").getChild(\"Actual\").setNumber(e.v * o.getVariables().get(\"Vida\").getChild(\"Maxima\").getAsNumber());",
                 "          const arma = e.w && e.v > 0 ? e.w : \"\";",
                 "          if (!arma || !W) { if (q.arma) { q.arma.deleteFromScene(); q.arma = null; } r.d = e.d; return; }",
                 "          if (!q.arma) q.arma = W.crear(scene, o); if (!q.arma) return;",
                 "          W.sostener(scene, q.arma, { id: arma, x: o.getPointX(\"Center\"), y: o.getPointY(\"Center\"), angulo: e.a, izquierda: izq, quieto: e.m === \"idle\", giro: 20, fase: Number(n) });",
-                "          if (e.d > r.d) W.fogonazo(scene, q.arma, arma); r.d = e.d; // sin bala: aun no se comparte el dano",
+                "          if (e.d > r.d) W.fogonazo(scene, q.arma, arma); r.d = e.d; // sin bala: el dano llega por lsEspejos",
                 "        });",
+                "        if (R.rol && Object.keys(R.otros).length) R.marcas(scene, pl, L);",
+                "      },",
+                "      // Una figura de color encima de cada jugador, tambien de ti: cada numero, la suya (color y forma)",
+                "      marcas: function (scene, pl, L) {",
+                "        const M = C().Marcas, D = scene.lsRedDib || (scene.lsRedDib = scene.createObject(\"UI_Inv_Dibujo\")); D.setLayer(\"Avisos\"); D.setZOrder(59);",
+                "        const una = function (o, n) {",
+                "          const x = o.getCenterXInScene(), y = o.getDrawableY() - M.Alto, l = M.Lados[n % M.Lados.length] || 16, figura = function (r) { for (let i = 0; i <= l; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / l, px = x + Math.cos(a) * r, py = y - Math.sin(a) * r; if (i) D.drawPathLineTo(px, py); else D.beginFillPath(px, py); } D.endFillPath(); };",
+                "          D.setOutlineSize(0); D.setFillOpacity(230); D.setFillColor(\"10;10;14\"); figura(M.Tam + 2); D.setFillOpacity(255); D.setFillColor(M.Colores[n % M.Colores.length]); figura(M.Tam);",
+                "        };",
+                "        if (!pl.isHidden()) una(pl, R.yo); Object.keys(L).forEach(function (n) { una(L[n].o, Number(n)); });",
+                "      },",
+                "      // ---------- Salir juntos ----------",
+                "      propone: function (scene, e) {",
+                "        if (!R.rol || R.pacto || !Object.keys(R.presentes(scene)).length) return false;",
+                "        if (R.trato) return true; R.trato = { mio: true, num: ++R.nTrato, e: e, s: 1 + Math.floor(Math.random() * 999999) }; R.dice = null; return true;",
+                "      },",
+                "      contesta: function (scene, si) { const Q = R.trato; if (!Q || Q.mio) return; R.dice = [Q.de, Q.num, si ? 1 : 0]; if (si) { Q.si = true; di(scene, T(\"Esperando\")); } else R.trato = null; R.cierra(scene); },",
+                "      cierra: function (scene) { const F = scene.getVariables().get(\"EstadosGame\").getChild(\"Flujo\"); if (F.getChild(\"Estado\").getAsString() === \"Pausa\") F.getChild(\"Solicitud\").setString(\"Continuar\"); },",
+                "      deja: function (scene, texto) { const Q = R.trato; R.trato = null; if (texto) di(scene, T(texto)); if (Q && Q.visto) R.cierra(scene); },",
+                "      parte: function (scene, Q) { R.pacto = { e: Q.e, s: Q.s, num: Q.mio ? Q.num : 0, t: ahora() }; R.deja(scene, \"\"); if (Q.e && game.lsExpediciones) game.lsExpediciones.partirA = Q.e; },",
+                "      acuerdo: function (scene) {",
+                "        if (R.fuera(scene)) { R.trato = R.pacto = R.dice = null; return; }",
+                "        if (R.pacto) { if (ahora() - R.pacto.t > 15) R.pacto = null; return; } // no ha llegado a salir",
+                "        const hay = R.presentes(scene), ns = Object.keys(hay); let Q = R.trato; if (!ns.length) R.dice = null;",
+                "        if (!Q) { const n = ns.find(function (k) { const t = hay[k].t; return t && !(R.dice && R.dice[0] === Number(k) && R.dice[1] === t[0]); }); if (n !== undefined) Q = R.trato = { de: Number(n), num: hay[n].t[0], e: hay[n].t[1], s: hay[n].t[2] }; }",
+                "        if (!Q) return;",
+                "        if (Q.mio) {",
+                "          if (!ns.length) return R.deja(scene, \"Sale\"); const no = function (n, v) { const d = hay[n].ta; return !!d && d[0] === R.yo && d[1] === Q.num && d[2] === v; };",
+                "          if (ns.some(function (n) { return no(n, 0); })) return R.deja(scene, \"NoQuiere\");",
+                "          const otra = ns.find(function (n) { return hay[n].t && Number(n) < R.yo; }); if (otra !== undefined) { R.trato = null; return; } // los dos a la vez: vale la del numero mas bajo",
+                "          if (ns.every(function (n) { return no(n, 1); })) return R.parte(scene, Q);",
+                "        } else {",
+                "          const o = R.otros[Q.de], t = o && o.e.t; if (Q.si && o && (o.e.e === Q.e || (t && t[0] === Q.num && t[3]))) return R.parte(scene, Q);",
+                "          if (!o || !t || t[0] !== Q.num) return R.deja(scene, \"Retirada\");",
+                "          if (Q.si) return;",
+                "        }",
+                "        // La pregunta sale en el menu de pausa; si tienes otro panel abierto, espera a que lo cierres",
+                "        const est = scene.getVariables().get(\"EstadosGame\"), F = est.getChild(\"Flujo\"), S = scene.lsMenuUI, pausa = F.getChild(\"Estado\").getAsString() === \"Pausa\";",
+                "        if (Q.visto) { if (!pausa) { if (Q.mio) R.deja(scene, \"Retirada\"); else R.contesta(scene, false); } return; }",
+                "        if (pausa) { if (S && S.abierto) { S.menu = \"Amigo\"; S.popup = null; S.sel = \"\"; S.v++; Q.visto = true; } }",
+                "        else if (est.getChild(\"UIAbierta\").getAsNumber() === 0 && est.getChild(\"Pausa\").getAsNumber() === 0 && !scene.lsTransicion) F.getChild(\"Solicitud\").setString(\"Pausa\");",
+                "        else if (!Q.mio && !Q.aviso) { Q.aviso = true; di(scene, T(\"Propone\").replace(\"{mapa}\", R.nombreEscena(Q.e))); }",
+                "      },",
+                "      // Con alguien en tu mapa el mundo no se para: el menu se abre encima, como el inventario",
+                "      sinPausa: function (scene, hay) {",
+                "        const est = scene.getVariables().get(\"EstadosGame\"), pausa = est.getChild(\"Flujo\").getChild(\"Estado\").getAsString() === \"Pausa\";",
+                "        if (scene.lsRedMenu && !pausa) { scene.lsRedMenu = false; est.getChild(\"UIAbierta\").setNumber(0); }",
+                "        if (hay && pausa && est.getChild(\"Pausa\").getAsNumber() === 1) { est.getChild(\"Pausa\").setNumber(0); est.getChild(\"UIAbierta\").setNumber(1); scene.lsRedMenu = true; [\"\", \"Avisos\"].forEach(function (l) { if (scene.hasLayer(l)) scene.getLayer(l).setTimeScale(1); }); }",
                 "      },",
                 "      paso: function (scene) {",
                 "        if (!R.codigo) return; // sin usar no cuesta nada",
@@ -192255,7 +193154,7 @@
                 "        }",
                 "        if (P.onConnection() && !R.rol) P.disconnectFromPeer(P.getConnectedPeer()); // la partida no esta abierta",
                 "        const ev = P.getEvent(CANAL);",
-                "        for (let i = 0; i < 60 && ev.isTriggered(); i++) { const s = ev.getData(), id = ev.getSender(); ev.popData(); if (s.length > 2000) continue; let m = null; try { m = JSON.parse(s); } catch (e) { continue; } R.recibe(scene, id, m); }",
+                "        for (let i = 0; i < 60 && ev.isTriggered(); i++) { const s = ev.getData(), id = ev.getSender(); ev.popData(); if (s.length > TOPE) continue; let m = null; try { m = JSON.parse(s); } catch (e) { continue; } R.recibe(scene, id, m); }",
                 "        if (R.estado === \"buscando\" && scene.lsMenuUI && scene.lsMenuUI.menu !== \"Unirse\") R.salir(); // ha vuelto atras",
                 "        if (R.estado === \"buscando\") {",
                 "          if (ahora() - R.t0 > c.Espera) R.salir(P.isReady() ? \"nadie\" : \"sinRed\");",
@@ -192264,7 +193163,10 @@
                 "        } else R.saluda = false;",
                 "        if (R.estado !== R.visto || P.isReady() !== R.listo) { R.visto = R.estado; R.listo = P.isReady(); cambia(scene); }",
                 "        if (scene.getName() === MENU) { if (R.entra) { R.entra = false; if (game.lsMenu) game.lsMenu.entrar(scene, game.lsMenu.ultima() || 1); } else if (R.rol && R.estado !== \"buscando\" && !(scene.lsMenuUI && scene.lsMenuUI.saliendo)) R.salir(); return; }",
-                "        if (pl && R.rol) R.envia(scene, pl); if (pl) R.robots(scene, pl);",
+                "        if (!pl) return; const hay = R.rol && R.fuera(scene) ? R.presentes(scene) : {};",
+                "        if (R.rol) R.acuerdo(scene);",
+                "        if (R.fuera(scene) && (R.rol || scene.lsEspejosE)) game.lsEspejos.paso(scene, pl, R.yo, hay);",
+                "        R.sinPausa(scene, Object.keys(hay).length > 0); if (R.rol) R.envia(scene, pl); R.robots(scene, pl);",
                 "      },",
                 "      // ---------- Menus ----------",
                 "      panel: function (scene, S, P, h) {",
@@ -192273,6 +193175,10 @@
                 "        const pasa = function (f) { return function () { f(); S.v++; }; };",
                 "        h.atras(b); if (!R.hay()) { linea(T(\"sinRed\"), 90, 18); return; }",
                 "        if (!une) {",
+                "          const Q = R.trato; if (Q) {",
+                "            linea(T(Q.mio ? \"Pregunta\" : \"Propone\").replace(\"{mapa}\", R.nombreEscena(Q.e)), 84, 18, E.Acento); if (Q.mio) { linea(T(\"Esperando\"), 130, 15, E.Apagado); boton(\"Cancelar\", 206, function () { R.deja(scene, \"\"); }); return; }",
+                "            boton(\"Aceptar\", 146, function () { R.contesta(scene, true); }); boton(\"Rechazar\", 206, function () { R.contesta(scene, false); }, { peligro: true }); return;",
+                "          }",
                 "          if (!R.rol) { linea(T(\"Explica\"), 80, 16); boton(\"Activar\", 200, pasa(R.activar)); return; }",
                 "          linea(R.rol === \"invitado\" ? T(\"dentro\") : !net().isReady() ? T(\"Abriendo\") : T(\"Codigo\"), 80, 16); if (R.rol === \"anfitrion\" && net().isReady()) linea(legible(R.codigo), 112, 40, E.Acento);",
                 "          linea(T(\"Conectados\").replace(\"{n}\", R.cuantos()).replace(\"{max}\", C().Maximo - 1), 172, 16, E.Apagado); boton(\"Desactivar\", 206, pasa(function () { R.salir(); }), { peligro: true }); return;",

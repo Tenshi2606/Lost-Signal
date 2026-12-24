@@ -38,6 +38,24 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 216-219: robots, agua, enemigos con un amigo y comportamientos
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Registra un robot caído. | Casco, chapa, brazos y piernas de robot; ninguna tele. | |
+| 2 | Anda y corre por agua. | Suena a chapoteo con gotas, no a siseo. | |
+| 3 | Aléjate de un Bruto unos cinco pasos. | Marca una franja en el suelo y embiste; de lado se esquiva; contra un muro se queda aturdido. | |
+| 4 | Hiere a un Skorn que esté solo, sin matarlo. | Huye unos 3 segundos y vuelve, con otro si lo había cerca. | |
+| 5 | Mata a un enemigo en silencio a la vista de otro. | El otro va a mirar el cuerpo. | |
+| 6 | **Dos aparatos** (los pasos 7 a 9 de las fases 211-215, primero). En el Santuario, los dos juntos. | Cada robot lleva encima su figura de color; la tuya es la misma en las dos pantallas. | |
+| 7 | Uno elige mapa y sale. El otro rechaza; luego, otra vez, acepta. | Con el no, nadie sale y se avisa. Con el sí, salís los dos al mismo mapa. | |
+| 8 | Juntos, buscad enemigos. | Los dos veis los mismos, en el mismo sitio. | |
+| 9 | Disparad al mismo; que lo mate el invitado. | Cae una vez, en las dos pantallas, y deja cuerpo en las dos. | |
+| 10 | Dejad que ataquen al invitado. | Le apuntan, le disparan y le quitan vida a él. | |
+| 11 | Abrid y romped una puerta. | Queda igual en las dos. | |
+| 12 | El que llegó primero extrae o cierra el juego. | El otro sigue con los mismos enemigos, sin saltos ni repetidos. | |
+| 13 | Con el amigo delante, abre el menú de pausa. | El juego sigue debajo. | |
+
 ## Fases 211-215: fuga, agua que corre, pisadas y jugar con un amigo
 
 | # | Qué hacer | Qué debe pasar | Resultado |
@@ -49,7 +67,7 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 | 5 | Granada, y rompe una puerta. | La explosión se oye fuerte y con cuerpo. | |
 | 6 | Suelta un arma con accesorios, cruza un portal, vuelve y recógela. | Cae un solo objeto y vuelve con todo puesto. | |
 | 7 | Dos aparatos con el juego exportado. Uno: pausa, Jugar con un amigo, Activar. Otro: menú principal, Unirse a un amigo, código. | Entra. En el Santuario os veis andar, apuntar y disparar. | |
-| 8 | El anfitrión entra a un nivel y luego el amigo al mismo. | Mismo reparto del mapa y os veis. Enemigos y cajas van aparte. | |
+| 8 | El anfitrión entra a un nivel y luego el amigo al mismo. | Mismo reparto del mapa y os veis. Las cajas van aparte. | |
 | 9 | Cierra el juego de uno; prueba un código falso. | El otro recibe el aviso y sigue jugando; el código falso lo dice y no se cuelga. | |
 
 ## Fases 207-210: interfaz, sin pausa, agua, luz y plantillas

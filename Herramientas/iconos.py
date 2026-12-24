@@ -85,6 +85,7 @@ DIBUJO = {
 }
 # Silueta de cada hueco vacio del inventario (fase 203): Jugador.Equipo.<Hueco>.Icono = "Hueco_<figura>"; figura = (dibujo, ancho y alto en casillas)
 HUECOS = {"Fusil": ("fusil", 4, 2), "Cabeza": ("tele", 2, 2), "Torso": ("chaleco", 2, 2), "Brazos": ("guante", 2, 2), "Piernas": ("piernas", 2, 2), "Mochila": ("mochila", 2, 2), "Complemento": ("engranaje", 2, 2)}
+ROBOT = {"Cabeza": ("casco", 2, 2), "Torso": ("chapa", 2, 2), "Brazos": ("brazo", 2, 2), "Piernas": ("pierna", 2, 2)} # lo mismo en los restos de un enemigo (Jugador.Equipo.<Hueco>.Cuerpo): no llevan una tele
 def rgb(h, k=1.0): return tuple(max(0, min(255, int(int(h[i:i + 2], 16) * k))) for i in (1, 3, 5)) + (255,)
 def pinta(fig, color, w, h):
     im = Image.new("RGBA", (32 * w, 32 * h)); d = ImageDraw.Draw(im); lado = 30 * min(w, h); k = lado / 16; ox, oy = (32 * w - lado) / 2, (32 * h - lado) / 2
@@ -125,9 +126,9 @@ def main():
         im.save(os.path.join(raiz, f)); n += 1
         alta(p, f, k, ("UI_Inv_Icono", "ItemRecolectable"))
         setchild(it, "Icono", k)
-    for k, q in HUECOS.items():
-        f = "assets/iconos/Hueco_%s.png" % k
+    for k, q in [("Hueco_" + k, q) for k, q in HUECOS.items()] + [("Robot_" + k, q) for k, q in ROBOT.items()]:
+        f = "assets/iconos/%s.png" % k
         if not os.path.exists(os.path.join(raiz, f)): silueta(*q).save(os.path.join(raiz, f)); n += 1
-        alta(p, f, "Hueco_" + k, ("UI_Inv_Icono",))
+        alta(p, f, k, ("UI_Inv_Icono",))
     guardar(p, ruta); print("%d dibujos puestos" % n)
 if __name__ == "__main__": main()

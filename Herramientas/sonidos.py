@@ -101,7 +101,7 @@ RECETAS = {
  "PasosMoqueta": pisada(T(0, .08, .5, 130, 75), S(0, .1, .8, 180, 800), S(.07, .09, .4, 220, 1000)),
  "PasosTierra": pisada(T(0, .06, .5, 120, 66), S(0, .12, .6, 180, 1100), S(.03, .1, .35, 900, 2600), S(.1, .11, .3, 700, 2200)),
  "PasosMadera": pisada(T(0, .1, .9, 175, 118), T(0, .06, .35, 340, 262), R(0, .03, .4, 1300, 450), T(.085, .07, .35, 210, 150), eco=(.1, .12, 900)),
- "PasosAgua": pisada(T(0, .07, .35, 130, 70), S(0, .16, .75, 220, 1000), S(.05, .2, .34, 700, 2100), B(.05, .2, .5, 320, 900, 6), eco=(.18, .1, 1400)),
+ "PasosAgua": pisada(R(0, .05, .55, 2600, 700, 250), B(.012, .13, 1.1, 210, 420, 3), B(.01, .26, .8, 480, 1500, 34), B(.05, .34, .7, 1400, 4200, 40), S(0, .16, .13, 900, 3400), eco=(.16, .08, 1800)),
  "Skorn_Paso": {"capas": [R(0, .05, 1, 900, 250), R(.02, .05, .4, 2600, 900, 500), T(0, .05, .35, 150, 70)], "fuerza": 1.4, "vol": .25, "tono": (.92, 1.08), "mas": {"Alcance": 520, "Prioridad": 0}},
  "Skorn_Alerta": {"capas": [T(0, .4, .7, 170, 430, "sierra"), T(.01, .39, .6, 181, 458, "sierra"), R(0, .4, .5, 1500, 4200, 700), T(.3, .22, .5, 430, 210, "sierra")], "eco": (.3, .25, 2200), "fuerza": 2, "vol": .6, "tono": (.94, 1.06), "mas": {"Prioridad": 2}},
  "Skorn_Prepara": {"capas": [T(0, .3, .8, 85, 165, "sierra"), T(0, .3, .5, 91, 172, "sierra"), R(0, .3, .5, 800, 2600, 400)], "fuerza": 1.8, "vol": .55, "tono": (.95, 1.05), "mas": {"Prioridad": 2}},
@@ -181,8 +181,8 @@ def capa(c, rnd):
     elif k == "b":
         lo, hi, m = c[4:]; x = np.zeros(n); env = 1
         for a in np.sort(rnd.random(m)) * .7 * dur:
-            i = int(a * F); u = np.arange(min(n - i, int(rnd.uniform(.02, .055) * F))) / F; d = len(u) / F; f = np.exp(rnd.uniform(np.log(lo), np.log(hi)))
-            x[i:i + len(u)] += rnd.uniform(.35, 1) * np.sin(2 * np.pi * f * (u + 3 * u * u)) * np.exp(-4.5 * u / d) * np.minimum(1, u / .003)
+            f = np.exp(rnd.uniform(np.log(lo), np.log(hi))); i = int(a * F); d = np.clip(24 / f, .007, .08); u = np.arange(min(n - i, int(d * F))) / F  # como en el agua: la grande es grave y dura, la pequena un chasquido agudo
+            x[i:i + len(u)] += rnd.uniform(.25, 1) * (1 - .7 * a / dur) * np.sqrt(lo / f) * np.sin(2 * np.pi * f * (u + .3 * u * u / d)) * np.exp(-4.5 * u / d) * np.minimum(1, u / min(.003, .1 * d))
     else: x = sum(np.sin(2 * np.pi * f * (1 + .003 * i) * q) * np.exp(-i * 9 * q) / (i + 1) for i, f in enumerate(c[4]))
     return int(t * F), x * env * vol
 def sonido(nombre, r, version=1):
