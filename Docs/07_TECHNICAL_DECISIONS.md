@@ -844,3 +844,17 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Números míos, sin confirmar:** 25 s en el suelo, 4 s para levantar, 55 px.
 - **Red:** `Config.Red.Version` pasa a 3: dos versiones distintas no se juntan.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor ni con dos aparatos.
+
+## ADR-132 — Fabricar comprando lo que falta y Nivel 1 abierto (pedido por el usuario el 24-dic-2026)
+- **Decisión:** el material que falta para una receta y que vende alguna tienda se compra solo al fabricar, por unidades sueltas y al precio de la tienda más barata (con su descuento). O se consigue todo o no se compra nada. El Chatarrero y el Mecánico venden todo el material hasta el morado; el dorado y el rojo hay que encontrarlos.
+- **Regla que se conserva:** lo fabricado con algo comprado sale marcado `Comprado` (ADR-084): no se vende hasta extraerlo.
+- **Nivel 1:** `Mapas.Nivel1` ya no lleva `Requiere` y está en `Config.Expediciones.Salidas`. El candado por datos sigue existiendo para otros niveles. Con el Nivel 1 abierto, las tiendas llegan al morado desde el principio (ADR-099).
+- **Comunicaciones 3** solo servía para abrirlo: ahora da un 5 % más de descuento. Quien tenía el permiso viejo recibe lo mismo. El objeto `Mejora_AccesoNivel1` se queda por las partidas antiguas.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-133 — Santuario en un campo, en una sola zona (pedido por el usuario el 24-dic-2026)
+- **Decisión:** un claro de 28 × 19 tiles (antes 33 × 29 con salas): taller y módulos al oeste, mercado al este, arco y selector de expediciones al norte de la plaza, altar al sur. Apareces en el centro. Ya no tiene interiores.
+- **Dibujos por código** (`Herramientas/arte_santuario.py`), provisionales: tiles, decorado y cinco vendedores con tres animaciones. El tile 14 de este tema es un obstáculo invisible que va debajo de un `Decorado`.
+- **Vendedores:** `lsComercio` pone la animación por nombre (`<Id>_Quieto`, `_Trabaja`, `_Saluda`; tiempos en `Config.NPC.Gente`). Sin dibujos propios sale el robot teñido de antes.
+- **Partidas viejas:** la posición guardada en el plano anterior se descarta una vez (`Perfil.Migraciones.SantuarioCampo`).
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.

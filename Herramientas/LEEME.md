@@ -34,6 +34,7 @@ Un mapa nuevo necesita un portal para llegar: ponlo en `ENLACES` del generador (
 
 ## Arte y sonido provisionales
 - `python3 Herramientas/arte_mundo.py Lost_Signal_Extraction.json`: salidas, generadores y máquinas de los módulos (necesita Pillow).
+- `python3 Herramientas/arte_santuario.py Lost_Signal_Extraction.json`: tiles, adornos y vendedores del Santuario (necesita Pillow).
 - `python3 Herramientas/sonidos.py Lost_Signal_Extraction.json`: disparos, impactos, acciones, salidas y resultados (necesita numpy). El definitivo se guarda encima con el mismo nombre en `assets/sonidos/`.
 - `python3 Herramientas/arte_armas.py Lost_Signal_Extraction.json`: dibujo e icono provisionales de las armas y sus proyectiles (necesita Pillow). Cada arma es una lista de rectángulos en `ARMAS`.
 

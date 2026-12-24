@@ -194,6 +194,14 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - **Solución:** ADR-131. Punto 6 de `Docs/29` §3. Quedan cajas y botín compartidos, y viajar juntos por un portal.
 - **Pruebas:** S (`red.js`, `azar.js`) · M con dos aparatos (`Docs/12` «Fases 234-235»).
 
+### ◐ EST-60 Material en las tiendas, fabricar comprando y Nivel 1 abierto · pedido por el usuario (fase 236)
+- **Solución:** ADR-132. **Pruebas:** S (`sim.js`, `botin.js`) · M (`Docs/12` «Fases 236-237»).
+- **Queda:** precios míos, sin confirmar.
+
+### ◐ EST-61 Santuario en un campo y vendedores con dibujo y animaciones · pedido por el usuario (fase 237)
+- **Solución:** ADR-133. **Pruebas:** S (`sim.js`, `mapa.py` y camino a cada servicio) · M (`Docs/12` «Fases 236-237»).
+- **Queda:** arte definitivo, encima de los PNG de `assets/mundo/santuario` y `assets/vendedores`.
+
 ## P3 — Rendimiento
 
 ### ⏸ EST-12 Medir en GDevelop (P0.3) · rendimiento

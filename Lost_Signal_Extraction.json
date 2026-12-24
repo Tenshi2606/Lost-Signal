@@ -121350,56 +121350,6 @@
             },
             {
               "folded": true,
-              "name": "AmbienteSantuario",
-              "persistentUuid": "03972f18-9858-4d6f-9748-88794a68e106",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Bucle",
-                  "persistentUuid": "a95f59b2-21f8-4d92-9baa-3dd2f5d188d8",
-                  "type": "number",
-                  "value": 1
-                },
-                {
-                  "name": "Grupo",
-                  "persistentUuid": "2b1748a2-1a76-43c5-8e63-a994f305b8e1",
-                  "type": "string",
-                  "value": "Ambiente"
-                },
-                {
-                  "name": "Recurso",
-                  "persistentUuid": "0c9dfff8-2ff3-488c-ae64-58e7e1d29eb5",
-                  "type": "string",
-                  "value": "ambiente_santuario.wav"
-                },
-                {
-                  "name": "TonoMax",
-                  "persistentUuid": "587f9a42-197d-4d44-87c7-dc08cecd7e45",
-                  "type": "number",
-                  "value": 1
-                },
-                {
-                  "name": "TonoMin",
-                  "persistentUuid": "d130c8a4-47d3-4e4c-be71-b0d912308487",
-                  "type": "number",
-                  "value": 1
-                },
-                {
-                  "name": "Unico",
-                  "persistentUuid": "a5f75296-6cb6-4b44-83f0-cf6b4dd9d1a4",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Volumen",
-                  "persistentUuid": "30fa2a18-5f08-4944-9a57-31487cf3c568",
-                  "type": "number",
-                  "value": 0.5
-                }
-              ]
-            },
-            {
-              "folded": true,
               "name": "Disparo",
               "persistentUuid": "e320aea7-ced3-4463-89c4-fa195a91ee4a",
               "type": "structure",
@@ -128655,6 +128605,56 @@
                 }
               ],
               "persistentUuid": "dbe92796-0b9a-474f-af9c-1919113c5cd5"
+            },
+            {
+              "name": "AmbienteSantuario",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "e3b2f552-2505-4207-94db-28d221be8b31"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Ambiente",
+                  "persistentUuid": "5608851f-2579-4f26-8e0c-ef8b5841d872"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "ambiente_santuario.wav",
+                  "persistentUuid": "d82dead4-fe4b-44bf-8ca1-256d5d88fb8d"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "f782a545-6453-494b-9623-ac0a135b5c70"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "03d0bcde-ee4b-471f-9dbb-a555d448505a"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "db66b07d-0c57-4fad-8310-1ff209cbd5ff"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.3,
+                  "persistentUuid": "d8496572-62ef-44b1-9c26-19a85e276132"
+                }
+              ],
+              "persistentUuid": "a47485cd-279b-4d70-8a8b-c85538eb3455"
             }
           ]
         },
