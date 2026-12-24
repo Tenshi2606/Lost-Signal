@@ -9,7 +9,9 @@ Capas (tiempos en s, frecuencias en Hz):
   R(t, dur, vol, lp, lp2, hp)     ruido con filtro que va de lp a lp2: golpes, disparos, aire
   T(t, dur, vol, f, f2, onda)     tono que baja o sube de f a f2: "seno", "cuadrada", "sierra"
   M(t, dur, vol, f...)            metal: varios tonos secos a la vez
-receta = {"capas": [...], "eco": (dur, vol, lp), "fuerza": saturacion, "vol": Volumen, "tono": (min, max), "grupo": "Juego", "mas": {otros campos de DatosGame.Sonidos}}"""
+  S(t, dur, vol, lo, hi)          roce: ruido entre lo y hi que entra y sale suave, sin golpe (hierba, tela, agua que se aparta)
+  B(t, dur, vol, lo, hi, n)       n burbujas sueltas: cada una, un tono corto que sube, empezando entre lo y hi
+receta = {"capas": [...], "eco": (dur, vol, lp), "fuerza": saturacion, "vol": Volumen, "tono": (min, max), "grupo": "Juego", "versiones": n (n archivos de la misma receta con otro azar: pisadas), "mas": {otros campos de DatosGame.Sonidos}}"""
 import sys, os, re, wave, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gd import *
@@ -18,6 +20,9 @@ F = 32000
 def R(t, dur, vol, lp=8000, lp2=None, hp=0): return ("r", t, dur, vol, lp, lp2 or lp, hp)
 def T(t, dur, vol, f, f2=None, onda="seno"): return ("t", t, dur, vol, f, f2 or f, onda)
 def M(t, dur, vol, *f): return ("m", t, dur, vol, f)
+def S(t, dur, vol, lo, hi): return ("s", t, dur, vol, lo, hi)
+def B(t, dur, vol, lo, hi, n): return ("b", t, dur, vol, lo, hi, n)
+def pisada(*capas, vol=.22, **k): return {"capas": list(capas), "fuerza": .5, "vol": vol, "tono": (.94, 1.06), "versiones": 4, **k}  # fuerza .5 = sin saturar
 def disparo(cuerpo, chasquido, grave, cola, brillo=7000, dur=.16):
     """Un disparo: chasquido, cuerpo de ruido que se apaga, golpe grave y cola."""
     return [R(0, .012, chasquido, 14000, hp=2500), R(0, dur, cuerpo, brillo, 500), T(0, dur * .8, grave * .5, 230, 62), R(.03, cola, .22, 1800, 250)]
@@ -71,6 +76,10 @@ RECETAS = {
  "Denegado": {"capas": [T(0, .08, .7, 196, 185, "cuadrada"), T(.1, .13, .7, 147, 139, "cuadrada")], "fuerza": 1, "vol": .32, "grupo": "Interfaz"},
  "LlaveAbre": {"capas": [M(0, .03, .7, 2400, 3600), M(.09, .03, .6, 2100, 3100), T(.2, .1, .8, 120, 70), M(.2, .14, .8, 540, 880, 1460), R(.2, .05, .6, 3500, 800), T(.34, .1, .25, 880), T(.42, .16, .3, 1318)], "eco": (.25, .2, 3000), "vol": .7},
  "RecogerRaro": {"capas": [R(0, .03, .4, 5000, 1500, 700), T(.03, .1, .4, 784), T(.09, .12, .4, 988), T(.15, .24, .45, 1480)], "eco": (.35, .25, 5000), "vol": .5, "grupo": "Interfaz"},
+ "CambioArma": {"capas": [S(0, .12, .5, 300, 1500), M(.07, .05, .5, 880, 1410, 2240), R(.07, .02, .5, 5000, 1500, 700), T(.07, .05, .4, 210, 110)], "eco": (.1, .08, 2500), "fuerza": .7, "vol": .3},
+ "Explosion": {"capas": [R(0, .02, 1, 9000, hp=1500), T(0, .5, 1.2, 95, 30), R(0, .5, .9, 2600, 160), R(.06, 1, .4, 900, 120), R(.35, .05, .15, 4200, 1800, 900), R(.52, .04, .12, 4800, 2000, 1000), R(.71, .04, .08, 4200, 1800, 900)], "eco": (.9, .35, 1000), "fuerza": 1.3, "vol": .75, "tono": (.94, 1.05), "versiones": 3},
+ "PuertaRota": {"capas": [T(0, .14, 1, 130, 52), M(0, .3, .6, 310, 515, 870), R(0, .09, .7, 3000, 500), M(.16, .2, .35, 420, 690, 1180), R(.2, .05, .3, 4000, 1200, 600), R(.31, .04, .2, 4500, 1600, 800)], "eco": (.4, .25, 1600), "fuerza": 1, "vol": .55, "tono": (.95, 1.05)},
+ "RobotCae": {"capas": [T(0, .12, .9, 120, 55), M(0, .16, .5, 390, 640, 1050), R(0, .05, .5, 2600, 600), M(.11, .12, .3, 520, 850, 1420), R(.12, .04, .3, 3200, 900)], "eco": (.25, .15, 1800), "fuerza": .9, "vol": .4, "tono": (.93, 1.06)},
  "Fabricar": {"capas": [M(0, .09, .8, 620, 990, 1700), R(0, .03, .6, 4000, 900), M(.17, .09, .8, 660, 1050, 1800), R(.17, .03, .6, 4000, 900), R(.34, .22, .4, 5200, 1500, 900), M(.36, .28, .5, 1240, 1870)], "eco": (.25, .2, 3500), "vol": .65},
  "Aprender": {"capas": [R(0, .12, .25, 6000, 2500, 1500), T(.08, .1, .35, 523), T(.16, .1, .35, 659), T(.24, .1, .35, 784), T(.32, .35, .4, 1046)], "eco": (.45, .3, 5000), "vol": .5, "grupo": "Interfaz"},
  "Construir": {"capas": [T(0, .5, .7, 60, 95, "sierra"), M(.05, .1, .7, 430, 710, 1200), M(.25, .1, .7, 470, 760, 1300), R(.45, .25, .5, 900, 5000), T(.62, .35, .8, 90, 45), M(.62, .5, .6, 392, 588, 784), T(.7, .5, .3, 784), T(.78, .55, .3, 1175)], "eco": (.6, .35, 3000), "fuerza": 1.6, "vol": .8},
@@ -87,7 +96,12 @@ RECETAS = {
  "Refuerzo": {"capas": [T(0, .5, .7, 95, 60, "sierra"), R(.02, .45, .5, 900, 260), M(.12, .2, .4, 310, 470), T(.5, .45, .5, 70, 48, "sierra")], "eco": (.9, .45, 1300), "fuerza": 1.8, "vol": 1},
  "Extraido": {"capas": [R(0, .5, .4, 800, 5500), T(.0, .16, .4, 392), T(.12, .16, .4, 523), T(.24, .16, .4, 659), T(.36, .7, .5, 784), T(.36, .7, .3, 1046), T(.36, .5, .5, 98, 98)], "eco": (.8, .35, 4500), "vol": .75},
  # ---------- Voces de los enemigos (Config.Voces.<Voz>): pasos, te ha notado, prepara el golpe, muere ----------
- "PasosAgua": {"capas": [R(0, .05, .5, 900, 300), R(.02, .16, .8, 5200, 1400, 600), T(.03, .07, .35, 420, 900), T(.09, .06, .25, 620, 1200)], "eco": (.12, .12, 2600), "fuerza": 1.2, "vol": .6, "tono": (.9, 1.12)},
+ # ---------- Pisadas del jugador (Temas.<T>.Pisos[].Paso; Pasos = el suelo que no dice nada): talon y luego punta, graves y cortas ----------
+ "Pasos": pisada(T(0, .06, .5, 180, 90), R(0, .04, .75, 1700, 500), S(.03, .08, .4, 350, 1500), T(.075, .045, .25, 230, 130), R(.075, .03, .35, 1900, 700), eco=(.12, .1, 1200)),
+ "PasosMoqueta": pisada(T(0, .08, .5, 130, 75), S(0, .1, .8, 180, 800), S(.07, .09, .4, 220, 1000)),
+ "PasosTierra": pisada(T(0, .06, .5, 120, 66), S(0, .12, .6, 180, 1100), S(.03, .1, .35, 900, 2600), S(.1, .11, .3, 700, 2200)),
+ "PasosMadera": pisada(T(0, .1, .9, 175, 118), T(0, .06, .35, 340, 262), R(0, .03, .4, 1300, 450), T(.085, .07, .35, 210, 150), eco=(.1, .12, 900)),
+ "PasosAgua": pisada(T(0, .07, .35, 130, 70), S(0, .16, .75, 220, 1000), S(.05, .2, .34, 700, 2100), B(.05, .2, .5, 320, 900, 6), eco=(.18, .1, 1400)),
  "Skorn_Paso": {"capas": [R(0, .05, 1, 900, 250), R(.02, .05, .4, 2600, 900, 500), T(0, .05, .35, 150, 70)], "fuerza": 1.4, "vol": .25, "tono": (.92, 1.08), "mas": {"Alcance": 520, "Prioridad": 0}},
  "Skorn_Alerta": {"capas": [T(0, .4, .7, 170, 430, "sierra"), T(.01, .39, .6, 181, 458, "sierra"), R(0, .4, .5, 1500, 4200, 700), T(.3, .22, .5, 430, 210, "sierra")], "eco": (.3, .25, 2200), "fuerza": 2, "vol": .6, "tono": (.94, 1.06), "mas": {"Prioridad": 2}},
  "Skorn_Prepara": {"capas": [T(0, .3, .8, 85, 165, "sierra"), T(0, .3, .5, 91, 172, "sierra"), R(0, .3, .5, 800, 2600, 400)], "fuerza": 1.8, "vol": .55, "tono": (.95, 1.05), "mas": {"Prioridad": 2}},
@@ -118,6 +132,8 @@ def cada(paso, dur, salta=()): return [i * paso for i in range(int(round(dur / p
 BUCLES = {
  "AmbienteHormigon": {"dur": 9, "vol": .32, "capas": [("n", 30, 110, .3, 1, .4), ("n", 160, 420, .28, 2, .6), ("n", 900, 2600, .07, 3, .7), ("t", 50, .06, 0, 0, "seno"), ("t", 150, .03, 1, .5, "seno"),
    ("g", [1.35, 4.8, 5.15], [T(0, .05, .5, 1500, 980), T(.012, .09, .3, 2300, 1500)], .45), ("g", [7.1], [T(0, .9, 1, 62, 34), M(.02, .7, .25, 143, 226, 351)], .5)], "eco": (1.6, .7, 1600)},
+ "AmbienteAlcantarilla": {"dur": 9, "vol": .34, "capas": [("n", 40, 130, .22, 1, .4), ("n", 220, 700, .34, 2, .25), ("n", 700, 1500, .13, 4, .4), ("t", 50, .03, 0, 0, "seno"),
+   ("g", [.7, 2.3, 3.05, 4.9, 6.2, 7.65, 8.3], [B(0, .16, .7, 380, 820, 3)], .35), ("g", [1.6, 5.6], [T(0, .06, .5, 900, 1300)], .3)], "eco": (1.4, .55, 1500)},
  "Lluvia": {"dur": 6, "vol": .34, "capas": [("n", 500, 9000, .5, 2, .15), ("n", 120, 500, .16, 1, .3), ("g", [i * .13 + (i * 37 % 11) * .009 for i in range(45)], [T(0, .02, .16, 2600, 1500), R(0, .012, .14, 9000, hp=2500)], .5)], "eco": (.4, .15, 5000)},
  "LluviaDentro": {"dur": 6, "vol": .26, "capas": [("n", 60, 420, .5, 2, .2), ("n", 420, 900, .1, 1, .3), ("g", [i * .29 + (i * 37 % 11) * .013 for i in range(20)], [T(0, .05, .3, 420, 260)], .4)], "eco": (.8, .4, 900)},
  "TensionCombate": {"dur": 4, "vol": .4, "capas": [("t", 110, .16, 8, .8, "sierra"), ("t", 116.5, .1, 4, .9, "sierra"), ("n", 200, 700, .16, 8, .8), ("g", cada(.5, 4), [T(0, .2, 1, 92, 42), R(0, .03, .3, 2400, 600)], .8), ("g", cada(1, 4) + [3.75], [M(0, .06, .5, 1240, 1870), R(0, .03, .5, 9000, hp=3000)], .3)], "eco": (.5, .25, 1800)},
@@ -160,10 +176,17 @@ def capa(c, rnd):
     elif k == "t":
         f, f2, onda = c[4:]; ph = np.cumsum(np.geomspace(f, f2, n)) / F * 2 * np.pi
         x = np.sin(ph) if onda == "seno" else sum(np.sin(ph * h) / h for h in (range(1, 9) if onda == "sierra" else range(1, 9, 2))) * .7; env = np.exp(-3 * q / dur) * np.minimum(1, q / .003) * np.minimum(1, (dur - q) / .01)
+    elif k == "s":
+        lo, hi = c[4:]; x = rnd.standard_normal(n); x = paso_bajo(x, hi, hi); x -= paso_bajo(x, lo, lo); x /= 3 * x.std() + 1e-9; env = np.sin(np.pi * (q / dur) ** .6) ** 1.5
+    elif k == "b":
+        lo, hi, m = c[4:]; x = np.zeros(n); env = 1
+        for a in np.sort(rnd.random(m)) * .7 * dur:
+            i = int(a * F); u = np.arange(min(n - i, int(rnd.uniform(.02, .055) * F))) / F; d = len(u) / F; f = np.exp(rnd.uniform(np.log(lo), np.log(hi)))
+            x[i:i + len(u)] += rnd.uniform(.35, 1) * np.sin(2 * np.pi * f * (u + 3 * u * u)) * np.exp(-4.5 * u / d) * np.minimum(1, u / .003)
     else: x = sum(np.sin(2 * np.pi * f * (1 + .003 * i) * q) * np.exp(-i * 9 * q) / (i + 1) for i, f in enumerate(c[4]))
     return int(t * F), x * env * vol
-def sonido(nombre, r):
-    rnd = np.random.default_rng(sum(map(ord, nombre))); cs = [capa(c, rnd) for c in r["capas"]]; eco = r.get("eco"); n = max(a + len(x) for a, x in cs) + (int(eco[0] * F) if eco else 0); s = np.zeros(n)
+def sonido(nombre, r, version=1):
+    rnd = np.random.default_rng(sum(map(ord, nombre)) + 7919 * (version - 1)); cs = [capa(c, rnd) for c in r["capas"]]; eco = r.get("eco"); n = max(a + len(x) for a, x in cs) + (int(eco[0] * F) if eco else 0); s = np.zeros(n)
     for a, x in cs: s[a:a + len(x)] += x
     if eco:
         m = int(eco[0] * F); ir = paso_bajo(rnd.standard_normal(m), eco[2], eco[2] * .4) * np.exp(-5 * np.arange(m) / m); ir /= np.sqrt((ir ** 2).sum()) + 1e-9; N = n + m
@@ -182,7 +205,9 @@ def todo(p, ruta, rehacer=()):
         a = archivo(n); hay = os.path.exists(os.path.join(os.path.dirname(os.path.abspath(ruta)), "assets", "sonidos", a)); b = n in BUCLES
         pon(p, ruta, a, None if hay and n not in rehacer else (lambda: bucle(n, r)) if b else (lambda: sonido(n, r)))
         tono = (1, 1) if b else r.get("tono", (.97, 1.03)); d = {"Bucle": int(b), "Grupo": "Ambiente" if b else r.get("grupo", "Juego"), "Recurso": a, "TonoMax": tono[1], "TonoMin": tono[0], "Unico": 0, "Volumen": r["vol"], **r.get("mas", {})}
-        if child(S, n) is None or n in rehacer: setchild(S, n, d)
+        if child(S, n) is None or n in rehacer:
+            for i in range(2, r.get("versiones", 1) + 1): b = a.replace(".wav", "_v%d.wav" % i); pon(p, ruta, b, lambda: sonido(n, r, i)); d.setdefault("Variantes", []).append(b)
+            setchild(S, n, d)
 def variantes(p, ruta, cuantas, nombres):
     S = child(gvar(p, "DatosGame"), "Sonidos"); files = {x["name"]: x["file"] for x in p["resources"]["resources"]}; raiz = os.path.dirname(os.path.abspath(ruta))
     for n in nombres:

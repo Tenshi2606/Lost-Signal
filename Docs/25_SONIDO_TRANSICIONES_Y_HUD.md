@@ -45,6 +45,7 @@ Todo provisional y hecho por código (`Herramientas/sonidos.py`). **Sin oír en 
 | Que se oiga desde menos lejos | `Sonidos.<Nombre>.Alcance` px (sin él, `ConfigGame.Audio.Alcance`) |
 | Cómo suena un enemigo | `Enemigos.<X>.Config.Voz` = una de `Config.Voces` {Pasos, Paso px, Duda, Alerta, Prepara, Muerte, Tono}. `Tono` cambia la misma voz: Acechador es Skorn más agudo, Vástago mucho más grave |
 | Tus pasos | `Config.Jugador.Pasos.<Sigilo / Andar / Correr>` {Cada px, Volumen}; el equipo que calla los pasos también los baja |
+| Pisada de un suelo nuevo | receta con `pisada(...)` en `sonidos.py` (`versiones` = cuántas distintas) y el tile en `Temas.<T>.Pisos` |
 | Ambiente de un nivel | `Config.Sonido.Escenas.<Escena>.Ambiente`; receta en `BUCLES` de `sonidos.py` |
 | Tensión | `Config.Sonido.Tension` {Combate, Extraccion, Entra, Sale}; "" = sin ella |
 

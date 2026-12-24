@@ -269,6 +269,9 @@ for k, t in TEM.items():
     if not isinstance(t.get("SinSombra"), list) or any("Radio" not in t.get(c, {}) for c in ("LuzJugador", "Cono")): err(f"Temas.{k}: falta SinSombra (lista), LuzJugador.Radio o Cono.Radio")
     for x in t.get("Luces") or []:
         if not (x.get("Radio", 0) > 0 and x.get("Tile", -1) >= 0): err(f"Temas.{k}.Luces, tile {x.get('Tile')}: Tile y Radio > 0")
+    for x in t.get("Pisos") or []:
+        if x.get("Paso") not in D["Sonidos"] or x.get("Efecto", "") not in {"", *D["VFX"]}: err(f"Temas.{k}.Pisos {x.get('Tiles')}: Paso es un sonido de Sonidos y Efecto, uno de VFX")
+    if any(q % 8 for q in t.get("Animados", {}).get("Tiles", [])): err(f"Temas.{k}.Animados: cada tile es el primero de su fila (multiplo de 8)")
     for x in t.get("Altos") or []:  # lo que sobresale de un tile solido (lsVision, Docs/30)
         if x.get("Animacion") not in {a["name"] for o in p["objects"] if o["name"] == "Alto" for a in o["animations"]} or not (8 <= x.get("Tile", -1) <= 15 and 0 <= x.get("Opacidad", -1) <= 255 and x.get("Base", -1) >= 0): err(f"Temas.{k}.Altos, tile {x.get('Tile')}: Animacion del objeto Alto, Tile solido 8-15, Base >= 0 y Opacidad 0-255")
 # Salas que cambian (Docs/29): cada version es un rectangulo de letras de la leyenda con el suelo libre unido

@@ -42,7 +42,7 @@ PLANTILLAS = {
         PALETA={"Suelo": [150, 146, 138], "Muro": [128, 134, 148], "Zona1": [150, 116, 84], "Zona2": [96, 124, 128], "Parpadea": .15, "Cambios": {"Ambiente": "84;84;88"}}, ESTILO={"Abierto": .35, "Columnas": .5, "Cobertura": [13, 13, 14], "Detalle": [20, 22, 22, 26, 27]},
         CASAS={"Separacion": 2, "Cantidad": 5, "Tipos": [("Enfermeria", 2, 1, 6, ["Caja", "Caja"]), ("Taller", 2, 1, 4, ["Caja", "Caja", "CajaRica"]), ("Armeria", 1, 1, 4, ["Caja", "CajaArmas"])]}, SUELTO={"Tabla": "Suelto_Comercio", "Min": 45, "Max": 60}),
     "Alcantarillas": dict(  # tuneles con un canal por el medio
-        TEMA="Alcantarilla", CELDAS=(13, 9), HUECOS=.3, LUZ=.5, OSCURAS=4, SALAS=5, PUERTA_BOTIN="Metal", PELIGRO=2, SONIDO="AmbienteHormigon", DESCRIPCION="El agua corre siempre hacia el mismo sitio. Tú también.",
+        TEMA="Alcantarilla", CELDAS=(13, 9), HUECOS=.3, LUZ=.5, OSCURAS=4, SALAS=5, PUERTA_BOTIN="Metal", PELIGRO=2, SONIDO="AmbienteAlcantarilla", DESCRIPCION="El agua corre siempre hacia el mismo sitio. Tú también.",
         PALETA={"Suelo": [96, 94, 84], "Muro": [122, 92, 74], "Zona1": [104, 104, 96], "Zona2": [58, 84, 70], "Ladrillo": 1, "Agua": 1, "Parpadea": .22, "Cambios": {"Ambiente": "44;52;50"}},
         ESTILO={"Grosor": 3, "Muro": [8], "Canal": 6, "Cobertura": [12], "Detalle": [20, 21, 24, 26, 27]}, CASAS={"Separacion": 3, "Cantidad": 4, "Tipos": [("Taller", 1, 1, 4, ["Caja", "Caja"]), ("Armeria", 2, 1, 4, ["Caja", "CajaArmas", "CajaRica"])]},
         GUARDIAS=["Vastago", "Skorn", "SkornAcechador", "SkornBruto", "Skorn"], PATRULLAS={"Distancia": 700, "Grupos": ronda(Skorn=4, SkornBruto=1)}, RUTAS={"Robots_A": None},
