@@ -9,7 +9,7 @@ globals().update(genera(dict(
     BOTIN=[("Cocina", 1, 1, 2, 1, 6, ["Caja", "Caja", "Caja"]), ("Oficinas", 9, 5, 2, 2, 4, ["Caja", "Caja", "Caja", "CajaRica"])],
     CAJAS=["Caja"] * 9 + ["CajaArmas"] * 2,
     PORTALES=[("Nivel0_Bajada", "Nivel1", "Nivel1_Subida", "Nivel 1", 13, 8, "EscaleraBaja")],
-    EXTRACCION=[("Escalera", 7, 0, 8), ("Montacargas", 11, 13, 0)], ENTRADAS=5, INTERIOR="Edificio", SALAS_CAMBIAN=(26, "Oficina"),
+    EXTRACCION=[("Escalera", 7, 0, 8), ("Montacargas", 11, 13, 0)], ENTRADAS=5, INTERIOR="Edificio", SALAS_CAMBIAN=(44, "Oficina"),
     RUTAS={"Skorn_A": (5, 3, 0), "Skorn_B": (5, 3, 0), "Skorn_C": (4, 3, 0), "Robots_A": (6, 3, 1), "Robots_B": (6, 3, 1), "Explora": (12, 4, 1)},
     PATRULLAS={"Inicio": 3, "Max": 4, "Cada": 50, "Distancia": 700, "Grupos": [
         {"Encuentro": "Ronda_Skorn", "Peso": 6, "Rutas": ["Skorn_A", "Skorn_B", "Skorn_C"]}, {"Encuentro": "Ronda_SkornBruto", "Peso": 1, "Rutas": ["Skorn_A", "Skorn_B"]},

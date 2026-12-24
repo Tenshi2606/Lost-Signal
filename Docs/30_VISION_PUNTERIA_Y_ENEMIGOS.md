@@ -38,7 +38,7 @@ Andar 160 → **130** px/s y correr 256 → **unos 200**. Los enemigos no se han
 ## 5. Ratón y mira telescópica (fase 137)
 **Ratón** (bloque `Raton` de `Sis_UI_HUD`). Jugando se esconde el cursor del sistema y queda solo el puntero del juego (un punto; con un arma, además la cruz de la dispersión). Vuelve a salir con la pausa, el inventario, los paneles, las tiendas y los diálogos: todo lo que ponga `EstadosGame.Pausa` o `UIAbierta`. **Una pantalla nueva que necesite ratón solo tiene que poner `UIAbierta` = 1.** Con los controles táctiles el cursor no se toca. Nada más llama a mostrar u ocultar el cursor.
 
-**Mira telescópica** (`lsArmas.dibujaMira`). Un arma con `DatosGame.Armas.<X>.Telescopica` cambia la cruz por la mira al apuntar (clic derecho): fuera del círculo se oscurece la pantalla, la cámara mira más lejos y el tiro va casi recto. Hoy la lleva el SKD9.
+**Mira telescópica** (`lsArmas.dibujaMira`). Un arma con `DatosGame.Armas.<X>.Telescopica` cambia la cruz por la mira al apuntar (clic derecho): fuera del círculo se oscurece la pantalla, la cámara mira más lejos y el tiro va casi recto. La llevan los francotiradores, la SK9 y la Cicatriz, y cualquier arma con la Mira de largo alcance montada (ADR-136).
 - `Radio` (px en pantalla), `Oscuro` 0-1 (cuánto tapa lo de fuera), `Apuntado` (dispersión que queda; `Config.Punteria.Apuntado` en las demás armas), `Adelanto` y `AdelantoMax` (cuánto se adelanta la cámara hacia el ratón y su tope en px del mundo).
 - Otra arma con mira: copiar esa rama en ella. Sin código.
 - La mira adelanta la cámara aunque la opción «Cámara sigue al ratón» esté apagada; si no, no serviría.
