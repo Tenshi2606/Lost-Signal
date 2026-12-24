@@ -785,3 +785,20 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Descartado:** un tema por hora del día (duplica tiles y sonidos) y un ciclo de día y noche en marcha (no lo ha pedido).
 - **Límite:** es solo aspecto: los enemigos ven igual con sol que a oscuras (el usuario no quiere lo contrario por ahora).
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-123 — El botín del mapa va en muebles, no por el suelo (el usuario lo pidió el 24-dic-2026)
+- **Decisión:** un mueble es un `Contenedor` más, con `Sitio` ("Suelo" en un rincón, "Muro" pegado a una pared, "Pared" colgado de ella) y `Tiradas`. Los coloca `lsReparto.muebles` con la semilla: `ZonasBotin.<Id>.Muebles` y `Mapas.<Id>.Reparto.Muebles`. Lo suelto solo sale encima de mesas y estanterías; el suelo ya no es un sitio (`Config.Sitios`). La letra `S` de un punto de interés es su `Mueble`.
+- **Descartado:** un objeto de escena por mueble (habría que copiarlo a todos los mapas) y un sistema aparte del saqueo.
+- **Límite:** los diez dibujos son provisionales (`Herramientas/arte_mundo.py`). El que cuelga de la pared tiene su centro dentro del muro: por eso lleva apuntada su zona (`o.lsZona`).
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-124 — Lo que recoges busca sitio solo (el usuario lo pidió el 24-dic-2026)
+- **Decisión:** un arma, pieza o mochila del suelo va a su hueco si está libre (`lsInv.equiparLibre`, opción «Equipar al recoger»). `lsInv.meter` recoloca la mochila o el almacén si así cabe; si no cabe, no mueve nada. Las cajas del mundo no se recolocan. Arrastrar de un panel a otro sobre un sitio ocupado lo mete donde quepa (en ámbar).
+- **Límite:** nunca cambia lo que ya llevas puesto, aunque lo nuevo sea mejor, ni se pone una pieza inutilizada. Los objetos siguen sin girar.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-125 — Kit inicial elegido al crear la partida, e introducción por datos (el usuario lo pidió el 24-dic-2026)
+- **Decisión:** `Config.KitBasico.Kits` (cuatro). La pantalla es un panel «libre» de `lsMenu` y la introducción vive en la misma librería, `lsInicio`. El Id elegido viaja en `Meta/Kit` del archivo de la partida; la carga de una partida nueva lo entrega y lo deja en `Perfil.Kit.Id`, y es el que repite el Encargado.
+- **Compatibilidad:** aditiva. Una partida vieja, sin Id, tiene el kit de `Defecto`, que es el de siempre.
+- **Límite:** los textos de la introducción son provisionales (`Textos.Introduccion`).
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.

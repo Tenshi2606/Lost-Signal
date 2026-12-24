@@ -292,7 +292,7 @@ def _llega(f):  # casillas del Plano a las que se llega desde fuera (alrededor s
                 v.add(z)
                 if g[z[0]][z[1]] not in SOLIDO: pila.append(z)
     return {(a - 1, b - 1) for a, b in v}
-SOLIDO = {l for l, x in LEY.items() if "Colisiones" in x} | set("123456789")
+SOLIDO = {l for l, x in LEY.items() if "Colisiones" in x} | set("S123456789")
 for k, x in D.get("PuntosInteres", {}).items():
     w, f, l = f"PuntosInteres.{k}", x.get("Plano") or [""], "".join(x.get("Plano") or []); n = "".join(str(i + 1) for i in range(len(x.get("Cajas") or [])))
     if x.get("Importancia") not in (1, 2, 3) or not x.get("Categoria"): err(f"{w}: Categoria e Importancia 1-3")
@@ -300,6 +300,7 @@ for k, x in D.get("PuntosInteres", {}).items():
     if set(l) - set(LEY) - set(".ES" + n): err(f"{w}: letras del Plano sin significado: {sorted(set(l) - set(LEY) - set('.ES' + n))}")
     if any(l.count(c) != 1 for c in n): err(f"{w}: cada caja sale una vez en el Plano")
     if ("E" in l) != bool(x.get("Encuentro")) or ("S" in l) != bool(x.get("Suelto")) or l.count("E") > 1: err(f"{w}: E en el Plano si y solo si hay Encuentro (una), S si y solo si hay Suelto")
+    if x.get("Suelto") and "Sitio" not in D["Contenedores"].get(x.get("Mueble"), {}): err(f"{w}: con Suelto hace falta Mueble, un tipo de Contenedores con Sitio")
     if x.get("Encuentro") and x["Encuentro"] not in D["Encuentros"]: err(f"{w}: Encuentro '{x['Encuentro']}' inexistente")
     for t in [x.get("Suelto")] + [c.get("Tabla") for c in x.get("Cajas") or []]:
         if t and t not in D["TablasLoot"]: err(f"{w}: TablaLoot '{t}' inexistente")
@@ -326,9 +327,10 @@ for k, m in D["Mapas"].items():
     r = m.get("Reparto")
     if not r: continue
     w = f"Mapas.{k}.Reparto"; q = lambda a, *c: all(isinstance((r.get(a) or {}).get(x), (int, float)) and r[a][x] >= 0 for x in c)
-    if set(r) - {"Sectores", "Salidas", "Terminales", "Interes", "Cajas", "Enemigos"} or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Terminales, Interes, Cajas y Enemigos"); continue
+    if set(r) - {"Sectores", "Salidas", "Terminales", "Interes", "Cajas", "Muebles", "Enemigos"} or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Terminales, Interes, Cajas, Muebles y Enemigos"); continue
     if "Salidas" in r and (not q("Salidas", "Separacion", "Entrada") or r["Salidas"].get("Rutas") not in (1, 2) or not 0 <= (r["Salidas"].get("Interruptor") or {}).get("Min", -1) < r["Salidas"]["Interruptor"].get("Max", 0)): err(f"{w}.Salidas: Separacion, Entrada, Rutas 1-2 e Interruptor (Min < Max)")
     if "Terminales" in r and (not q("Terminales", "Cantidad", "Separacion", "Entrada") or k not in D["Cartografia"]): err(f"{w}.Terminales: Cantidad, Separacion y Entrada, y el mapa con plano (Herramientas/cartografia.py)")
+    if "Muebles" in r and not q("Muebles", "Cantidad", "Separacion"): err(f"{w}.Muebles: Cantidad, Separacion y Lista")
     if "Cajas" in r and not q("Cajas", "Separacion"): err(f"{w}.Cajas: Separacion")
     if "Interes" in r and (not q("Interes", "Presupuesto", "Separacion", "Entrada") or any(z.get("Id") not in D.get("PuntosInteres", {}) or not z.get("Peso", 0) > 0 for z in r["Interes"].get("Lista") or [{}])): err(f"{w}.Interes: Presupuesto, Separacion, Entrada y Lista de PuntosInteres con Peso > 0")
     if "Enemigos" in r and (not q("Enemigos", "Separacion", "Entrada", "Relleno") or r["Enemigos"]["Relleno"] > 1 or any(z.get("Encuentro") not in D["Encuentros"] or not z.get("Peso", 0) > 0 or not 0 <= z.get("Lejos", 0) <= 1 for z in r["Enemigos"].get("Encuentros") or [{}])): err(f"{w}.Enemigos: Separacion, Entrada, Relleno 0-1 y Encuentros que existan, con Peso > 0 y Lejos 0-1")
@@ -380,6 +382,11 @@ for k, z in ZB.items():
     for c, n in (z.get("Tablas") or {}).items():
         tabla(f"ZonasBotin.{k}", n)
         if c not in CONT: err(f"ZonasBotin.{k}: '{c}' no es un tipo de Contenedores")
+for k, c in CONT.items():  # muebles (fase 224)
+    if c.get("Sitio") not in (None, "Suelo", "Muro", "Pared") or c.get("Tiradas", 1) < 1: err(f"Contenedores.{k}: Sitio Suelo, Muro o Pared, y Tiradas de 1 en adelante")
+    if "Sitio" in c and c["Ancho"] * c["Alto"] < c["Tiradas"] * 2: avisos.append(f"Contenedores.{k}: pequeño para {c['Tiradas']} tiradas")
+for _w, _m in [(f"ZonasBotin.{k}", z.get("Muebles")) for k, z in ZB.items()] + [(f"Mapas.{k}.Reparto", (m.get("Reparto") or {}).get("Muebles")) for k, m in D["Mapas"].items()]:
+    if _m and (not _m.get("Cantidad", 0) > 0 or any("Sitio" not in CONT.get(q.get("Tipo"), {}) or not q.get("Peso", 0) > 0 for q in _m.get("Lista") or [{}])): err(f"{_w}.Muebles: Cantidad > 0 y Lista [{{Tipo de Contenedores con Sitio, Peso > 0}}]")
 for _w, _s in [(f"ZonasBotin.{k}", z.get("Suelto")) for k, z in ZB.items()] + [(f"Mapas.{k}", m.get("Suelto")) for k, m in D["Mapas"].items()]:  # botin suelto (fase 144)
     if not _s: continue
     tabla(_w + ".Suelto", _s.get("Tabla"))
@@ -702,10 +709,19 @@ pos = [(h["Pos"]["Col"], h["Pos"]["Fila"]) for h in J["Equipo"].values() if h.ge
 if len(pos) != len(set(pos)): err("Jugador.Equipo: dos huecos en la misma Pos")
 for t in (D["Config"].get("UsoRapido") or {}).get("Tipos") or []:
     if t not in TIPOS: err(f"Config.UsoRapido.Tipos: '{t}' desconocido")
-kb = D["Config"].get("KitBasico") or {}
-for o in kb.get("Objetos") or []:
-    if o.get("ItemId") not in I: err(f"Config.KitBasico.Objetos: '{o.get('ItemId')}' inexistente")
-    if o.get("Hueco") and o["Hueco"] not in J["Equipo"]: err(f"Config.KitBasico.Objetos: hueco '{o['Hueco']}' inexistente")
+kb = D["Config"]["KitBasico"]; _TK = D["Textos"]["Kit"]
+if kb.get("Defecto") not in kb["Kits"] or not 1 <= len(kb["Kits"]) <= 4: err("Config.KitBasico: Defecto es uno de Kits, y en la pantalla caben cuatro")
+for _k, _q in kb["Kits"].items():  # kits de partida nueva (fase 226)
+    w = f"Config.KitBasico.Kits.{_k}"
+    if not _TK["Nombres"].get(_k) or not _TK["Estilo"].get(_k): err(f"{w}: falta su texto en Textos.Kit.Nombres o Estilo")
+    if sum(I.get(o.get("ItemId"), {}).get("Tipo") == "arma" for o in _q["Objetos"]) != 1: err(f"{w}: un arma, y solo una")
+    for o in _q["Objetos"]:
+        d = I.get(o.get("ItemId")); h = J["Equipo"].get(o.get("Hueco")) if o.get("Hueco") else None
+        if not d: err(f"{w}: '{o.get('ItemId')}' inexistente")
+        elif o.get("Hueco") and (not h or h["Acepta"] != d["Tipo"] or h.get("Parte") and h["Parte"] != d.get("Parte")): err(f"{w}: {o['ItemId']} no va en el hueco '{o['Hueco']}'")
+_in = D["Config"]["Introduccion"]
+if not _in["Fundido"] > 0 or any(not D["Textos"]["Introduccion"].get(q["Texto"]) or q["Segundos"] <= 2 * _in["Fundido"] or not q["Tam"] > 0 for q in _in["Pasos"]): err("Config.Introduccion.Pasos: Texto de Textos.Introduccion, Segundos mayor que dos Fundido y Tam")
+if _in.get("Sonido") and _in["Sonido"] not in D["Sonidos"]: err(f"Config.Introduccion.Sonido: '{_in['Sonido']}' no existe")
 IDI = D.get("Idiomas") or {}
 for cod in IDI.get("Orden", []):
     if cod not in (IDI.get("Lista") or {}): err(f"Idiomas.Orden: '{cod}' no esta en Lista")

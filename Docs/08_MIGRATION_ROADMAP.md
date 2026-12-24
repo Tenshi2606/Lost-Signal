@@ -152,6 +152,18 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 ### ◐ EST-47 Multijugador como opción prealfa · decisión del usuario (fase 220)
 - **Solución:** ADR-120. **Pruebas:** S (menús con y sin la opción) · M.
 
+### ◐ EST-48 Muebles y botín en su sitio · mejora pedida (fase 224)
+- **Solución:** ADR-123. Diez muebles. **Efecto medido:** abrir todo un mapa vale entre un 6 % y un 31 % más que antes (`botin.js`); si sobra, bajar `Reparto.Muebles.Cantidad`. **Pruebas:** V · S (`reparto.js`, `botin.js`) · M.
+
+### ◐ EST-49 Recogida e inventario más listos, atajos y táctil · mejora pedida (fase 225)
+- **Solución:** ADR-124. **Pruebas:** S (`sim.js`, `azar.js`) · M.
+
+### ◐ EST-50 Kit inicial, pantalla de partida nueva e introducción · mejora pedida (fases 226 y 227)
+- **Solución:** ADR-125. **Pendiente del usuario:** la historia de verdad. **Pruebas:** S (`sim.js`, `guardado.js`) · M.
+
+### ◐ EST-51 Enemigos de zona repetidos con un amigo · fallo encontrado por `azar.js` (fase 226)
+- **Causa:** si el amigo ya había traído un enemigo de una zona, al pisarla tú salía otro con el mismo Id. **Solución:** la zona se salta los que ya están. **Pruebas:** S (`sim.js`, semilla 6 del Nivel 1).
+
 ## P3 — Rendimiento
 
 ### ⏸ EST-12 Medir en GDevelop (P0.3) · rendimiento

@@ -1,8 +1,9 @@
-"""Dibujos provisionales de cosas del mundo (fases 151 y 154, Docs/34): salidas, generadores y maquinas de los modulos.
+"""Dibujos provisionales de cosas del mundo (fases 151, 154 y 224): salidas, generadores, maquinas de los modulos y muebles que se registran.
 Uso:  python3 Herramientas/arte_mundo.py proyecto.json [--rehacer]      (necesita Pillow; cierra GDevelop antes)
 - Pinta solo los PNG que faltan (assets/mundo/salidas y assets/mundo/maquinas) y pone sus animaciones en PuntoExtraccion, Interruptor, Terminal e Instalacion. Con --rehacer los vuelve a pintar todos.
 - Dibujo definitivo: pinta encima del PNG con el mismo nombre y no uses --rehacer despues.
 - Maquinas: una animacion por dibujo, <Dibujo><nivel> (Reactor1, Reactor2...), con <Dibujo> = id del modulo (DatosGame.Modulos). Base = el hueco sin construir.
+- Mueble nuevo: una funcion mas en MUEBLES (lienzo de 32 x 32; a = 1 abierto) con el Id de su DatosGame.Contenedores.
 - Maquina nueva: una funcion mas en MAQUINAS que pinta sobre un lienzo de 64 x 64 segun su nivel."""
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -99,6 +100,62 @@ def generador(l, on):
     l.caja(35, 24, 52, 48, "#3a3d46"); l.d.rectangle([42, 29, 45, 43], fill=rgb("#14141a")); y = 29 if on else 39; l.d.rectangle([39, y, 48, y + 4], fill=rgb("#d84848" if not on else "#5fd06a"), outline=rgb("#14141a")); l.luz(48, 14, "#7dff9a" if on else "#ff5a4a", 2)
 def terminal(l):  # poste con pantalla inclinada y antena: se distingue del generador de lejos
     l.sombra(12, 48, 52, 62); l.caja(18, 44, 46, 56, "#33363f"); l.caja(26, 32, 38, 46, "#4a505c"); l.tubo(46, 14, 46, 3, c="#8a93a0"); l.luz(46, 3, "#5acde1", 2); l.caja(12, 12, 52, 36, "#4a5563"); l.pantalla(16, 16, 48, 32, "#5acde1", 4); l.d.rectangle([36, 20, 44, 28], outline=rgb("#5acde1"))
+# ---------- Muebles que se registran (fase 224): 32 x 32, cerrado y abierto. <Tipo> de DatosGame.Contenedores ----------
+def _tirador(l, x, y): l.d.rectangle([x, y, x + 2, y + 1], fill=rgb("#d8c27a"))
+def _hueco(l, x0, y0, x1, y1, *cosas):  # interior a la vista
+    l.d.rectangle([x0, y0, x1, y1], fill=rgb("#0d0d11"))
+    for i, c in enumerate(cosas): l.d.rectangle([x0 + 1 + i * 4, y1 - 3, x0 + 3 + i * 4, y1], fill=rgb(c))
+def c_herramientas(l, a):
+    l.sombra(4, 24, 28, 31); l.caja(5, 15, 27, 27, "#a83a32"); l.tubo(12, 14, 12, 10, 20, 10, 20, 14, c="#8a93a0", g=1)
+    if a: _hueco(l, 7, 13, 25, 19, "#c3cad4", "#c98a3c", "#7f8f9f")
+    else: l.d.rectangle([14, 17, 17, 20], fill=rgb("#d8c27a"))
+def c_cajonera(l, a):
+    l.sombra(3, 25, 29, 31); l.caja(4, 6, 28, 28, "#7a5a3a")
+    for i, y in enumerate((9, 15, 21)):
+        l.caja(6, y, 26, y + 5, "#9a7448"); _tirador(l, 15, y + 2)
+        if a and i == 1: _hueco(l, 7, y, 25, y + 4, "#e6e0cc", "#5a7a96"); l.caja(6, y + 4, 26, y + 8, "#b08655"); _tirador(l, 15, y + 6)
+def c_taquilla(l, a):
+    l.sombra(6, 25, 26, 31); l.caja(8, 1, 24, 29, "#5d7288")
+    if a: _hueco(l, 10, 4, 20, 26, "#c98a3c", "#6d8a4a"); l.d.line([10, 13, 20, 13], fill=rgb("#5d7288", .8)); l.caja(20, 3, 25, 28, "#7f97ae")
+    else: [l.d.line([12, y, 20, y], fill=rgb("#2c3844")) for y in (5, 7, 9)]; _tirador(l, 19, 16)
+def c_armario(l, a):
+    l.sombra(1, 25, 31, 31); l.caja(2, 1, 30, 29, "#6b4a34")
+    if a: _hueco(l, 5, 4, 27, 26, "#7a8ea6", "#a5763f", "#8a5a3a", "#6d8a4a"); l.d.line([5, 14, 27, 14], fill=rgb("#8a6246")); l.caja(1, 2, 5, 28, "#8a6246"); l.caja(27, 2, 31, 28, "#8a6246")
+    else: l.caja(4, 3, 15, 27, "#8a6246"); l.caja(17, 3, 28, 27, "#8a6246"); _tirador(l, 12, 15); _tirador(l, 18, 15)
+def c_nevera(l, a):
+    l.sombra(5, 25, 27, 31); l.caja(6, 1, 26, 29, "#b9c3cf")
+    if a: _hueco(l, 8, 11, 21, 27, "#d84848", "#5fd06a", "#e6b84a"); l.d.line([8, 19, 21, 19], fill=rgb("#8a93a0")); l.caja(21, 10, 27, 28, "#d5dde6")
+    else: l.d.line([7, 10, 25, 10], fill=rgb("#6a7078")); l.d.line([22, 4, 22, 7], fill=rgb("#4a505c")); l.d.line([22, 13, 22, 19], fill=rgb("#4a505c"))
+def c_papelera(l, a):
+    l.sombra(7, 24, 25, 31); l.d.polygon([(9, 12), (23, 12), (21, 28), (11, 28)], fill=rgb("#5a5f6b"), outline=rgb("#14141a")); [l.d.line([x, 15, x + (1 if x < 16 else -1), 26], fill=rgb("#3a3d46")) for x in (12, 16, 20)]
+    if a: _hueco(l, 10, 10, 22, 14, "#e6e0cc", "#a5763f")
+    else: l.d.ellipse([8, 8, 24, 14], fill=rgb("#727987"), outline=rgb("#14141a"))
+def c_petate(l, a):
+    l.sombra(2, 22, 30, 30); l.d.rounded_rectangle([3, 13, 29, 27], 5, fill=rgb("#5c6b3c"), outline=rgb("#14141a")); [l.d.line([x, 14, x, 26], fill=rgb("#3e4a28"), width=2) for x in (10, 22)]; l.tubo(11, 13, 16, 8, 21, 13, c="#3e4a28", g=1)
+    if a: _hueco(l, 8, 14, 24, 19, "#c98a3c", "#c3cad4", "#d84848")
+def c_botiquin(l, a):  # de pared: sin sombra en el suelo
+    l.caja(8, 9, 24, 24, "#d5dde6")
+    if a: _hueco(l, 10, 11, 22, 22, "#5fd06a", "#d84848", "#e6e0cc"); l.caja(4, 9, 9, 24, "#eef2f6")
+    else: l.d.rectangle([15, 12, 17, 21], fill=rgb("#d84848")); l.d.rectangle([11, 15, 21, 17], fill=rgb("#d84848"))
+def c_alacena(l, a):
+    l.caja(3, 8, 29, 24, "#7a5a3a")
+    if a: _hueco(l, 6, 10, 26, 22, "#8a5a3a", "#4f7a96", "#e6b84a", "#6d8a4a"); l.caja(1, 8, 6, 24, "#9a7448"); l.caja(26, 8, 31, 24, "#9a7448")
+    else: l.caja(5, 10, 15, 22, "#9a7448"); l.caja(17, 10, 27, 22, "#9a7448"); _tirador(l, 12, 18); _tirador(l, 18, 18)
+def c_cuadro(l, a):
+    l.tubo(16, 8, 16, 1, c="#6a7078", g=1); l.caja(7, 7, 25, 26, "#6a7078")
+    if a: _hueco(l, 9, 9, 23, 24); [l.d.line([11 + i * 3, 10, 11 + i * 3, 23], fill=rgb(c)) for i, c in enumerate(("#d84848", "#e6b84a", "#4f9ad8", "#5fd06a"))]; l.caja(3, 7, 8, 26, "#8a93a0")
+    else: l.d.polygon([(17, 10), (12, 18), (15, 18), (14, 23), (20, 15), (17, 15)], fill=rgb("#ffd84a"), outline=rgb("#14141a"))
+MUEBLES = {"CajaHerramientas": c_herramientas, "Cajonera": c_cajonera, "Taquilla": c_taquilla, "Armario": c_armario, "Nevera": c_nevera, "Papelera": c_papelera, "Petate": c_petate, "BotiquinPared": c_botiquin, "ArmarioPared": c_alacena, "CuadroElectrico": c_cuadro}
+def mueble(p, ruta, tipo, pinta, rehacer):  # animacion con el nombre del tipo y dos fotogramas, copiada de Caja (origen y mascara)
+    o = next(x for x in p["objects"] if x["name"] == "Contenedor"); fs = []
+    for i in (0, 1):
+        rec = "Caja_%s%d.png" % (tipo, i); f = "assets/mundo/cajas/" + rec; real = os.path.join(os.path.dirname(os.path.abspath(ruta)), f); fs.append(rec)
+        if rehacer or not os.path.exists(real): l = L(32, 32); pinta(l, i); l.im.save(real)
+        if not any(x["name"] == rec for x in p["resources"]["resources"]): p["resources"]["resources"].append({"file": f, "kind": "image", "metadata": "", "name": rec, "smoothed": False, "userAdded": True})
+    if any(a["name"] == tipo for a in o["animations"]): return
+    a = copy.deepcopy(next(a for a in o["animations"] if a["name"] == "Caja")); a["name"] = tipo
+    for s, rec in zip(a["directions"][0]["sprites"], fs): s["image"] = rec
+    o["animations"].append(a)
 def pon(p, ruta, objeto, nombre, carpeta, pinta, rehacer):
     f = "assets/mundo/%s/%s.png" % (carpeta, nombre); real = os.path.join(os.path.dirname(os.path.abspath(ruta)), f); rec = nombre + ".png"; o = next(x for x in p["objects"] if x["name"] == objeto); an = nombre.split("_", 1)[1]
     if rehacer or not os.path.exists(real): os.makedirs(os.path.dirname(real), exist_ok=True); l = L(); pinta(l); l.im.save(real)
@@ -117,6 +174,7 @@ def todo(p, ruta, rehacer=False):
     for n, a in (("Cerrada", 0), ("Abierta", 1)): pon(p, ruta, "PuntoExtraccion", "Salida_" + n, "salidas", lambda l, a=a: salida(l, a), rehacer)
     for n, a in (("Apagado", 0), ("Encendido", 1)): pon(p, ruta, "Interruptor", "Generador_" + n, "salidas", lambda l, a=a: generador(l, a), rehacer)
     pon(p, ruta, "Terminal", "Sector_Terminal", "salidas", terminal, rehacer)
+    for k, f in MUEBLES.items(): mueble(p, ruta, k, f, rehacer)
     if next(x for x in p["objects"] if x["name"] == "Instalacion"):
         pon(p, ruta, "Instalacion", "Maquina_Base", "maquinas", lambda l: m_base(l, 0), rehacer)
         for k, (f, n) in MAQUINAS.items():

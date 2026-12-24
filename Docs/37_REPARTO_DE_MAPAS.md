@@ -35,7 +35,7 @@ Si algo no cabe, afloja la separación al 80, 60 y 40 %. Si ni así, se queda do
 - Las puertas con llave cuentan como cerradas: ninguna salida ni caja suelta queda detrás de una.
 
 ## 4. Puntos de interés
-`DatosGame.PuntosInteres.<Id>` {Categoria, Importancia 1-3, Plano, Cajas, Suelto, Encuentro}. El `Plano` es de 5 x 5 como mucho, con las letras de `Config.Salas.Leyenda` y además `1`-`9` = caja, `E` = encuentro, `S` = un objeto suelto. Necesita un claro de 7 x 7 y sale centrado en él, girado o en espejo al azar (fase 205): no cuentes con qué lado mira a dónde.
+`DatosGame.PuntosInteres.<Id>` {Categoria, Importancia 1-3, Plano, Cajas, Suelto, Encuentro}. El `Plano` es de 5 x 5 como mucho, con las letras de `Config.Salas.Leyenda` y además `1`-`9` = caja, `E` = encuentro, `S` = un mueble de `Mueble` con la tabla `Suelto` (fase 224). Necesita un claro de 7 x 7 y sale centrado en él, girado o en espejo al azar (fase 205): no cuentes con qué lado mira a dónde.
 
 | Id | Categoría | Importancia | Qué hay |
 |---|---|---|---|
