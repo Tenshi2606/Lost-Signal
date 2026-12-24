@@ -43,9 +43,9 @@ Grupos que recorren rutas de `PuntoPatrulla` juntos: todos van al mismo punto, a
 - **Lanzamisiles** (`Armas.Lanzamisiles`, munición `Municion_Cohete`): un misil lento de 60 de daño en 95 px. También en cajas ricas, muy raro. Tus explosiones no te hieren (`Explosiones.Misil.Jugador` = 0, igual que la granada); las de un enemigo sí, y a los suyos no.
 
 ## 6. Santuario
-Desde la fase 237 (ADR-133) es un claro en el campo, en una sola zona y sin interiores: plaza en el centro (ahí apareces), arco y selector de expediciones (`TV_MapaSelector`) justo al norte con el Encargado y su tablón, tarima del taller al oeste (mesa, almacén y las máquinas donde se mejora la base), mercado al este y altar con estanque al sur. Las máquinas son una `Instalacion` por módulo.
-- **Adorno:** objeto `Decorado` (una animación por cosa: `Arco`, `Altar`, `Tablon`, `Puesto_*`), con el tile 14 (invisible, choca) debajo.
-- **Aspecto:** `python3 Herramientas/arte_santuario.py`; su cabecera dice qué es cada tile. `Temas.Santuario` pone la luz de tarde.
+Desde la fase 238 (ADR-133) es una sala partida en tres por dos tabiques con puertas anchas, sin interiores: taller y módulos al oeste, recibidor en el centro (ahí apareces; selector `TV_MapaSelector`, tablón y Encargado) y mercado al este.
+- **Adorno:** objeto `Decorado` (una animación por cosa: `Tablon`, `Puesto_*`), con el tile 14 (invisible, choca) debajo.
+- **Aspecto:** `python3 Herramientas/arte_santuario.py`; su cabecera dice qué es cada tile. `Temas.Santuario` pone la luz.
 
 ## 7. Otros cambios
 - **Estamina:** en partida, correr (`Config.Combate.CosteCorrer`) y rodar (`Config.Jugador.Rodar.Coste`) gastan siempre, haya combate o no. En el Santuario, nada (`CosteCorrerFuera`, `CosteFuera`).

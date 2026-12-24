@@ -38,6 +38,18 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 238-240: Santuario como sala, cajas compartidas y comodidad
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Continúa una partida y recorre las tres zonas del Santuario. | Apareces en el recibidor; pasas por las dos puertas sin engancharte. | |
+| 2 | Clic derecho en un accesorio, con un arma puesta que lo admita. | «Montar en el arma» lo coloca; si había otro, vuelve a la mochila. | |
+| 3 | Con dos cosas estropeadas, abre la mesa del taller. | «Reparar todo (2)» cobra la suma una vez. | |
+| 4 | Con un amigo: abre una caja y que él la abra después. | Ve lo mismo. Lo que coges desaparece de la suya y le sale un aviso. | |
+| 5 | Matad un robot y mirad sus restos los dos. | Mismo contenido. | |
+| 6 | Déjate caer lejos de tu amigo. | Ve tu marca en el borde; te levanta en 3 s aunque le den. | |
+| 7 | Menú «Jugar con un amigo». | «Jugadores 2 de 4». | |
+
 ## Fases 236-237: fabricar comprando, Nivel 1 abierto y Santuario en el campo
 
 | # | Qué hacer | Qué debe pasar | Resultado |

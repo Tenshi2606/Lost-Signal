@@ -852,9 +852,17 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Comunicaciones 3** solo servía para abrirlo: ahora da un 5 % más de descuento. Quien tenía el permiso viejo recibe lo mismo. El objeto `Mejora_AccesoNivel1` se queda por las partidas antiguas.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
 
-## ADR-133 — Santuario en un campo, en una sola zona (pedido por el usuario el 24-dic-2026)
-- **Decisión:** un claro de 28 × 19 tiles (antes 33 × 29 con salas): taller y módulos al oeste, mercado al este, arco y selector de expediciones al norte de la plaza, altar al sur. Apareces en el centro. Ya no tiene interiores.
-- **Dibujos por código** (`Herramientas/arte_santuario.py`), provisionales: tiles, decorado y cinco vendedores con tres animaciones. El tile 14 de este tema es un obstáculo invisible que va debajo de un `Decorado`.
+## ADR-133 — Santuario pequeño, en una sola zona (pedido por el usuario el 24-dic-2026)
+- **Decisión:** una sala de 28 × 19 tiles (antes 33 × 29) partida por dos tabiques con puertas anchas: taller y módulos al oeste, recibidor con el selector de expediciones y el tablón en el centro, mercado al este. Apareces en el recibidor. Sin decorados de backrooms (fase 238; la primera versión era un claro en el campo).
+- **Dibujos por código** (`Herramientas/arte_santuario.py`), provisionales: tiles, puestos, tablón y cinco vendedores con tres animaciones. El tile 14 de este tema es un obstáculo invisible que va debajo de un `Decorado`.
 - **Vendedores:** `lsComercio` pone la animación por nombre (`<Id>_Quieto`, `_Trabaja`, `_Saluda`; tiempos en `Config.NPC.Gente`). Sin dibujos propios sale el robot teñido de antes.
-- **Partidas viejas:** la posición guardada en el plano anterior se descarta una vez (`Perfil.Migraciones.SantuarioCampo`).
+- **Partidas viejas:** la posición guardada en el plano anterior se descarta una vez (`Perfil.Migraciones.SantuarioHabitacion`).
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-134 — Con un amigo, cajas y restos compartidos (pedido por el usuario el 24-dic-2026)
+- **Decisión:** lo que hay dentro de cada caja y cada cuerpo es el mismo para todos; la mochila, el equipo y las misiones siguen siendo de cada uno. Se avisa de lo que coge el otro. El panel dice «Jugadores n de máximo».
+- **Cómo:** pieza `lsRed.Botin`. Cada caja lleva `Red {V, N, F}`: gana el cambio más nuevo y, a la vez, el jugador de número más bajo. Lo que llega se limpia (`botinRevisa`). `Config.Red.Botin`. Los restos usan el Id del robot, igual en todas las pantallas.
+- **Límite conocido:** si los dos cogen lo mismo antes de que llegue el mensaje, los dos se lo quedan. Lo que se tira al suelo sigue siendo de cada uno.
+- **Levantar a un amigo:** un golpe ya no lo corta (`Config.Red.Ayuda.CortaGolpe` = 0), 40 s en el suelo, 3 s para levantar, 70 px, y si cae fuera de la pantalla su marca queda en el borde. Cambia los números de ADR-131.
+- **Red:** `Config.Red.Version` = 4.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor ni con dos aparatos.

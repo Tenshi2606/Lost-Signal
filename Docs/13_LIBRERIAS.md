@@ -163,3 +163,5 @@ Fases 228-233: `lsInv` v47 `kitFalta(perfil)`, `kitCumple` ("Tiene", "Espera" o 
 Fases 224-227: **`lsInicio` v1** (Sis_Menu_Principal; ADR-125): `kits`, `panel`, `empezar`, `paso` (true mientras dura la introducción); estado en `scene.lsIntroE`. `lsReparto` v7 `rincon`, `mueble`, `muebles`; `lsNivel` v15 lee `o.lsZona`; `lsInv` v46 `equiparLibre`, `kitObjetos`, y `meter` recoloca (`L.reordenada`); `lsMenu` v7 `P.rects`, `P.iconos` y `entrar(scene, n, kit)`; partes `Almacen` v4 y `Menu` v3 con atajos (`scene.lsTeclasInv`, lo pone «Una interfaz no dispara»).
 
 Fases 236-237: `lsComercio` v23 `enVenta(oferta)`, `ofertas()` ({ItemId: créditos por unidad}), `pagoReceta(receta, ofertas)` con `Compra`; Paso anima a los vendedores (`Config.NPC.Gente`).
+
+Fases 238-240: `lsRed` v4, pieza **Botin** (`botinMio`, `botinRevisa`, `botin`); parte de inventario `Menu` v4 (`Montar`).

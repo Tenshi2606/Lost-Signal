@@ -6041,30 +6041,6 @@
         "userAdded": true
       },
       {
-        "file": "assets/mundo/altos/Arbol_Flor.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "Arbol_Flor.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/mundo/santuario/Decorado_Arco.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "Decorado_Arco.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/mundo/santuario/Decorado_Altar.png",
-        "kind": "image",
-        "metadata": "",
-        "name": "Decorado_Altar.png",
-        "smoothed": false,
-        "userAdded": true
-      },
-      {
         "file": "assets/mundo/santuario/Decorado_Tablon.png",
         "kind": "image",
         "metadata": "",
@@ -39098,35 +39074,6 @@
               ]
             }
           ]
-        },
-        {
-          "name": "Arbol_Flor",
-          "useMultipleDirections": false,
-          "directions": [
-            {
-              "looping": false,
-              "timeBetweenFrames": 0.08,
-              "sprites": [
-                {
-                  "hasCustomCollisionMask": false,
-                  "image": "Arbol_Flor.png",
-                  "points": [],
-                  "originPoint": {
-                    "name": "origine",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "centerPoint": {
-                    "automatic": true,
-                    "name": "centre",
-                    "x": 0,
-                    "y": 0
-                  },
-                  "customCollisionMask": []
-                }
-              ]
-            }
-          ]
         }
       ]
     },
@@ -64296,7 +64243,7 @@
                 {
                   "name": "Version",
                   "type": "number",
-                  "value": 3,
+                  "value": 4,
                   "persistentUuid": "5c0cf0ff-02a0-4bc5-ae0a-0a501538e771"
                 },
                 {
@@ -64307,23 +64254,61 @@
                     {
                       "name": "Segundos",
                       "type": "number",
-                      "value": 25,
+                      "value": 40,
                       "persistentUuid": "31d43ba4-9e9e-4df4-9bcb-c5c57ce8217a"
                     },
                     {
                       "name": "Levantar",
                       "type": "number",
-                      "value": 4,
+                      "value": 3,
                       "persistentUuid": "0c983c67-5a03-49c1-a8ef-252cdd9d97e3"
                     },
                     {
                       "name": "Rango",
                       "type": "number",
-                      "value": 55,
+                      "value": 70,
                       "persistentUuid": "2dddfa53-1cea-44fa-9e61-dc2472e94d53"
+                    },
+                    {
+                      "name": "CortaGolpe",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "f935bf07-c43e-4710-a53b-a82f01afb0dc"
                     }
                   ],
                   "persistentUuid": "59af863e-c299-49f1-a23d-00f82607a28c"
+                },
+                {
+                  "name": "Botin",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Cada",
+                      "type": "number",
+                      "value": 0.25,
+                      "persistentUuid": "e7af1e4c-05bc-4516-a2c8-19c8c92376c8"
+                    },
+                    {
+                      "name": "Recientes",
+                      "type": "number",
+                      "value": 3,
+                      "persistentUuid": "cc53213e-1341-44ae-92b5-d6bb7117d915"
+                    },
+                    {
+                      "name": "Turnos",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "50a53024-6c94-46fa-8fae-3e0926e9d359"
+                    },
+                    {
+                      "name": "Letras",
+                      "type": "number",
+                      "value": 5000,
+                      "persistentUuid": "986f6c85-34a1-4bb8-9b77-558a514fa892"
+                    }
+                  ],
+                  "persistentUuid": "6789fa79-bcf9-4e1c-874c-f635553d0092"
                 }
               ],
               "persistentUuid": "a78fa07a-5e79-4f3d-b115-ae4d63124101"
@@ -81975,6 +81960,12 @@
                               "type": "string",
                               "value": "no $",
                               "persistentUuid": "da85fcc7-6487-48ea-a297-c883e29d2e51"
+                            },
+                            {
+                              "name": "Montar",
+                              "type": "string",
+                              "value": "Attach to weapon",
+                              "persistentUuid": "3036c70a-25e0-4c16-919b-5b3719499554"
                             }
                           ]
                         },
@@ -83757,6 +83748,18 @@
                               "persistentUuid": "cf9c0e3e-4264-4424-bccb-ec33fd9f82dc",
                               "type": "string",
                               "value": "Repair {nombre}"
+                            },
+                            {
+                              "name": "Todo",
+                              "type": "string",
+                              "value": "Repair all ({n})",
+                              "persistentUuid": "99f736b0-e1db-4d0b-98b9-7d66078d50c6"
+                            },
+                            {
+                              "name": "HechoTodo",
+                              "type": "string",
+                              "value": "Everything repaired",
+                              "persistentUuid": "2d982765-ed21-46d4-b341-702c90a5e4d7"
                             }
                           ]
                         },
@@ -84781,12 +84784,6 @@
                               "persistentUuid": "1423d92c-7649-4467-9e44-637289ca849c"
                             },
                             {
-                              "name": "Conectados",
-                              "type": "string",
-                              "value": "Connected: {n} of {max}",
-                              "persistentUuid": "0d0ee163-9d3a-4a71-a0e3-a96f5c08ee0d"
-                            },
-                            {
                               "name": "Escribe",
                               "type": "string",
                               "value": "Type the code your friend gave you",
@@ -84949,10 +84946,22 @@
                               "persistentUuid": "ccacd5c4-3d18-44e4-b6d8-f49f48c6a979"
                             },
                             {
+                              "name": "Conectados",
+                              "type": "string",
+                              "value": "Players: {n} of {max}",
+                              "persistentUuid": "4e68472d-2bea-44aa-a5f5-a6c84a8c2218"
+                            },
+                            {
+                              "name": "Coge",
+                              "type": "string",
+                              "value": "Your friend takes: {cosas}",
+                              "persistentUuid": "a1e138a9-9d8d-45b0-82fc-adc37fa21c7d"
+                            },
+                            {
                               "name": "Explica",
                               "type": "string",
-                              "value": "Enemies and doors are the same for everyone, and you can lift each other up. Each player has their own loot, boxes and missions.",
-                              "persistentUuid": "967cea91-2810-4597-b126-0058f8737344"
+                              "value": "Up to {max} players. Enemies, doors, boxes and remains are the same for everyone, and you can revive each other. Each keeps their own backpack and missions.",
+                              "persistentUuid": "41633c23-ca38-44c5-bacc-c18c79c63d47"
                             }
                           ],
                           "persistentUuid": "316e9d69-4569-4070-ab15-c96e9e99bc70"
@@ -86061,7 +86070,7 @@
                     {
                       "name": "Rango",
                       "type": "number",
-                      "value": 55,
+                      "value": 70,
                       "persistentUuid": "9302e6b6-dfba-40f2-8714-aed4665a672d"
                     }
                   ],
@@ -128615,46 +128624,46 @@
                   "name": "Bucle",
                   "type": "number",
                   "value": 1,
-                  "persistentUuid": "e3b2f552-2505-4207-94db-28d221be8b31"
+                  "persistentUuid": "c376be06-43e4-45b8-937d-97d232719231"
                 },
                 {
                   "name": "Grupo",
                   "type": "string",
                   "value": "Ambiente",
-                  "persistentUuid": "5608851f-2579-4f26-8e0c-ef8b5841d872"
+                  "persistentUuid": "7aa88cf4-d540-4df8-8391-6b2481874948"
                 },
                 {
                   "name": "Recurso",
                   "type": "string",
                   "value": "ambiente_santuario.wav",
-                  "persistentUuid": "d82dead4-fe4b-44bf-8ca1-256d5d88fb8d"
+                  "persistentUuid": "51e6b10c-c5c2-48d8-880f-d358d2e8e725"
                 },
                 {
                   "name": "TonoMax",
                   "type": "number",
                   "value": 1,
-                  "persistentUuid": "f782a545-6453-494b-9623-ac0a135b5c70"
+                  "persistentUuid": "6806f4a4-32b4-4a53-94c8-e51bcc549bc4"
                 },
                 {
                   "name": "TonoMin",
                   "type": "number",
                   "value": 1,
-                  "persistentUuid": "03d0bcde-ee4b-471f-9dbb-a555d448505a"
+                  "persistentUuid": "ba0607a8-cafc-4ea1-b751-54d5e7405054"
                 },
                 {
                   "name": "Unico",
                   "type": "number",
                   "value": 0,
-                  "persistentUuid": "db66b07d-0c57-4fad-8310-1ff209cbd5ff"
+                  "persistentUuid": "86af787a-fa74-442d-aaae-66015d37b4e7"
                 },
                 {
                   "name": "Volumen",
                   "type": "number",
                   "value": 0.3,
-                  "persistentUuid": "d8496572-62ef-44b1-9c26-19a85e276132"
+                  "persistentUuid": "9cebbd8b-cc1f-46ee-a5eb-091ac5a7126e"
                 }
               ],
-              "persistentUuid": "a47485cd-279b-4d70-8a8b-c85538eb3455"
+              "persistentUuid": "b127e26d-1535-48e0-bb4e-61426e1bcd2d"
             }
           ]
         },
@@ -149522,79 +149531,9 @@
               "folded": true,
               "children": [
                 {
-                  "name": "Altos",
-                  "type": "array",
-                  "folded": true,
-                  "children": [
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Animacion",
-                          "type": "string",
-                          "value": "Arbol_Flor",
-                          "persistentUuid": "4c8a16c3-a394-493d-a909-2e0049d6f1b2"
-                        },
-                        {
-                          "name": "Base",
-                          "type": "number",
-                          "value": 24,
-                          "persistentUuid": "85486750-8b34-4677-bb6c-91bbe195a345"
-                        },
-                        {
-                          "name": "Opacidad",
-                          "type": "number",
-                          "value": 80,
-                          "persistentUuid": "d927f940-47d8-4c86-b69a-674f88ead269"
-                        },
-                        {
-                          "name": "Tile",
-                          "type": "number",
-                          "value": 12,
-                          "persistentUuid": "14ba2b58-c59e-464d-952e-c545821b340a"
-                        }
-                      ],
-                      "persistentUuid": "2f73b05e-ce9f-43e4-b403-fa4fba3fa0f3"
-                    },
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Animacion",
-                          "type": "string",
-                          "value": "Arbol",
-                          "persistentUuid": "af403f1e-061c-47d0-a407-023aa7456a3d"
-                        },
-                        {
-                          "name": "Base",
-                          "type": "number",
-                          "value": 24,
-                          "persistentUuid": "6de2130e-023c-4529-ac16-0062397d4634"
-                        },
-                        {
-                          "name": "Opacidad",
-                          "type": "number",
-                          "value": 80,
-                          "persistentUuid": "827aba70-7d4c-4103-a1da-0df9b1196b7e"
-                        },
-                        {
-                          "name": "Tile",
-                          "type": "number",
-                          "value": 15,
-                          "persistentUuid": "846454cb-a1d5-4985-a617-527fa6998d41"
-                        }
-                      ],
-                      "persistentUuid": "4d7e3845-8d00-4194-90f1-b05086801ab0"
-                    }
-                  ],
-                  "persistentUuid": "21d24b17-9006-4275-999f-06dc30f06dd4"
-                },
-                {
                   "name": "Ambiente",
                   "type": "string",
-                  "value": "206;192;184",
+                  "value": "168;160;172",
                   "persistentUuid": "b53eefac-ac67-4b48-ae88-3816b4bba2e9"
                 },
                 {
@@ -149629,7 +149568,7 @@
                         {
                           "name": "Tile",
                           "type": "number",
-                          "value": 16,
+                          "value": 17,
                           "persistentUuid": "f61f8091-a542-41c6-a2d5-755708d31b54"
                         },
                         {
@@ -149646,31 +149585,6 @@
                         }
                       ],
                       "persistentUuid": "7a967861-95e6-4483-b055-5556a75e63b1"
-                    },
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Tile",
-                          "type": "number",
-                          "value": 17,
-                          "persistentUuid": "0a19feaa-2e32-4bcf-b87e-fec42b98a652"
-                        },
-                        {
-                          "name": "Radio",
-                          "type": "number",
-                          "value": 150,
-                          "persistentUuid": "d5d69222-01f8-4298-85b9-075628102591"
-                        },
-                        {
-                          "name": "Color",
-                          "type": "string",
-                          "value": "70;54;22",
-                          "persistentUuid": "35f06596-ac4a-4902-88a4-e729169a4bbc"
-                        }
-                      ],
-                      "persistentUuid": "9baa5c60-4609-42f4-ad00-53609cb15db1"
                     }
                   ],
                   "persistentUuid": "ef5b9ec5-ca70-4904-a6df-3d5cadf3bd49"
@@ -149742,191 +149656,18 @@
                   "children": [
                     {
                       "type": "number",
-                      "value": 13,
-                      "persistentUuid": "6008e5c6-12ed-4514-a91a-79bbd373319c"
+                      "value": 13
                     },
                     {
                       "type": "number",
-                      "value": 14,
-                      "persistentUuid": "74bba57d-8942-4fbd-9205-c7cc18d17313"
+                      "value": 14
                     },
                     {
                       "type": "number",
-                      "value": 15,
-                      "persistentUuid": "79fdcef9-f23a-4423-a442-3ab94c3254c9"
-                    },
-                    {
-                      "type": "number",
-                      "value": 12,
-                      "persistentUuid": "99c05c04-ad12-406b-aade-77cf78bbeee0"
-                    },
-                    {
-                      "type": "number",
-                      "value": 29,
-                      "persistentUuid": "2b5f550b-10c7-45cd-a707-f25fd16cc5e5"
+                      "value": 29
                     }
                   ],
                   "persistentUuid": "68844c56-743a-4aaa-b47a-65f4ebf25d75"
-                },
-                {
-                  "name": "Animados",
-                  "type": "structure",
-                  "folded": true,
-                  "children": [
-                    {
-                      "name": "Fps",
-                      "type": "number",
-                      "value": 8,
-                      "persistentUuid": "f629d37f-54c3-4f8e-ae09-f54ebfc0ccd9"
-                    },
-                    {
-                      "name": "Tiles",
-                      "type": "array",
-                      "folded": true,
-                      "children": [
-                        {
-                          "type": "number",
-                          "value": 32,
-                          "persistentUuid": "775e2a52-cfba-424c-9c28-fbcf005864b5"
-                        },
-                        {
-                          "type": "number",
-                          "value": 56,
-                          "persistentUuid": "ae8097d5-487f-4242-a1e9-fa367d91428d"
-                        }
-                      ],
-                      "persistentUuid": "58cc19fc-f779-4796-9cfe-5a78ecff5730"
-                    }
-                  ],
-                  "persistentUuid": "2f5dbdc2-cc6d-4094-a94a-31ea6136a9de"
-                },
-                {
-                  "name": "Pisos",
-                  "type": "array",
-                  "folded": true,
-                  "children": [
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Tiles",
-                          "type": "array",
-                          "folded": true,
-                          "children": [
-                            {
-                              "type": "number",
-                              "value": 32,
-                              "persistentUuid": "e21401d5-3b27-449e-be0f-481bbd891a02"
-                            }
-                          ],
-                          "persistentUuid": "8889fe38-01b5-4e0c-81f7-6e8b7d5c66b9"
-                        },
-                        {
-                          "name": "Paso",
-                          "type": "string",
-                          "value": "PasosAgua",
-                          "persistentUuid": "30ffc6d9-04d0-4d70-9e0b-1da03998a1a7"
-                        },
-                        {
-                          "name": "Efecto",
-                          "type": "string",
-                          "value": "Salpicadura",
-                          "persistentUuid": "806b2946-8c93-4722-b4f8-d1add61dcf92"
-                        },
-                        {
-                          "name": "Enemigos",
-                          "type": "number",
-                          "value": 1,
-                          "persistentUuid": "f2f53c0d-7cff-419b-962f-637fd5298168"
-                        }
-                      ],
-                      "persistentUuid": "76ebf745-a891-46c6-8bfc-e513b8f79779"
-                    },
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Tiles",
-                          "type": "array",
-                          "folded": true,
-                          "children": [
-                            {
-                              "type": "number",
-                              "value": 0,
-                              "persistentUuid": "aa8799cf-ac01-452d-9590-a203aeea3065"
-                            },
-                            {
-                              "type": "number",
-                              "value": 1,
-                              "persistentUuid": "9cd107d9-a7e1-42c5-b73c-3bb6b2b27270"
-                            },
-                            {
-                              "type": "number",
-                              "value": 2,
-                              "persistentUuid": "ca3b7ceb-b907-4bd3-b503-63a00bfc1c31"
-                            },
-                            {
-                              "type": "number",
-                              "value": 3,
-                              "persistentUuid": "ee4a56f7-7397-45d0-8606-6ff132661f47"
-                            },
-                            {
-                              "type": "number",
-                              "value": 31,
-                              "persistentUuid": "22b8afaf-eb34-4de3-b246-d833aee626c9"
-                            },
-                            {
-                              "type": "number",
-                              "value": 56,
-                              "persistentUuid": "cdda0a65-630a-4d05-b4c0-acc32658b0a1"
-                            }
-                          ],
-                          "persistentUuid": "54e05247-343b-49e4-8550-089adaca18a9"
-                        },
-                        {
-                          "name": "Paso",
-                          "type": "string",
-                          "value": "PasosTierra",
-                          "persistentUuid": "0e4fe02f-cac3-48ba-8d48-a7f3196c0f82"
-                        }
-                      ],
-                      "persistentUuid": "2eb87523-f791-4509-a83f-30eca8fe2c38"
-                    },
-                    {
-                      "type": "structure",
-                      "folded": true,
-                      "children": [
-                        {
-                          "name": "Tiles",
-                          "type": "array",
-                          "folded": true,
-                          "children": [
-                            {
-                              "type": "number",
-                              "value": 4,
-                              "persistentUuid": "d3d40808-6d50-49fa-9b84-ef4305cd3bf2"
-                            },
-                            {
-                              "type": "number",
-                              "value": 5,
-                              "persistentUuid": "a8e6cf80-7b43-439f-aeb1-82ba25c590e7"
-                            }
-                          ],
-                          "persistentUuid": "adb11e43-590c-4cf0-bfbe-bc8d48c2c946"
-                        },
-                        {
-                          "name": "Paso",
-                          "type": "string",
-                          "value": "PasosMadera",
-                          "persistentUuid": "894bdb4d-55a5-4f8b-9bc2-e66bbada8617"
-                        }
-                      ],
-                      "persistentUuid": "c189cc9a-dd22-4691-8fd0-891e754718ce"
-                    }
-                  ],
-                  "persistentUuid": "e9cdc8b5-165d-4921-b422-8658845f9de8"
                 }
               ],
               "persistentUuid": "7749c4bb-6357-484e-a6d8-5fae81f88759"
@@ -151524,6 +151265,12 @@
                   "type": "string",
                   "value": "no $",
                   "persistentUuid": "8c56bd91-3234-4186-aea7-a85b7c6b0e8a"
+                },
+                {
+                  "name": "Montar",
+                  "type": "string",
+                  "value": "Montar en el arma",
+                  "persistentUuid": "495df42d-e8af-47d6-a931-88bf604788aa"
                 }
               ]
             },
@@ -153318,6 +153065,18 @@
                   "persistentUuid": "a51330ec-d17f-4975-8144-90d051b89fce",
                   "type": "string",
                   "value": "Reparar {nombre}"
+                },
+                {
+                  "name": "Todo",
+                  "type": "string",
+                  "value": "Reparar todo ({n})",
+                  "persistentUuid": "a1642493-e9a6-477d-882e-abd4401dedd5"
+                },
+                {
+                  "name": "HechoTodo",
+                  "type": "string",
+                  "value": "Todo reparado",
+                  "persistentUuid": "9c2554db-5a49-48c1-af3e-4421912eaaa3"
                 }
               ]
             },
@@ -154348,12 +154107,6 @@
                   "persistentUuid": "45836bf2-b99e-4ba3-93a7-e578a584f64b"
                 },
                 {
-                  "name": "Conectados",
-                  "type": "string",
-                  "value": "Conectados: {n} de {max}",
-                  "persistentUuid": "67d9400a-3e28-40a1-8b1e-8b4aa91ef58c"
-                },
-                {
                   "name": "Escribe",
                   "type": "string",
                   "value": "Escribe el código que te ha dado tu amigo",
@@ -154516,10 +154269,22 @@
                   "persistentUuid": "92d5fc5b-ba56-4b2f-9786-bb8a0e63a0c7"
                 },
                 {
+                  "name": "Conectados",
+                  "type": "string",
+                  "value": "Jugadores: {n} de {max}",
+                  "persistentUuid": "819201c5-304f-4297-941e-033a251225f3"
+                },
+                {
+                  "name": "Coge",
+                  "type": "string",
+                  "value": "Tu amigo coge: {cosas}",
+                  "persistentUuid": "e5bddaf0-c115-44c4-8a5d-4476e709be69"
+                },
+                {
                   "name": "Explica",
                   "type": "string",
-                  "value": "Enemigos y puertas son los mismos para todos, y podéis levantaros si uno cae. Cada uno lleva su botín, sus cajas y sus misiones.",
-                  "persistentUuid": "e4066f72-0cd0-4465-974b-2190c9887b48"
+                  "value": "Hasta {max} jugadores. Enemigos, puertas, cajas y restos son los mismos para todos, y podéis levantaros si uno cae. Cada uno lleva su mochila y sus misiones.",
+                  "persistentUuid": "da92c113-1f52-4a87-be4a-456e5ed1da5b"
                 }
               ],
               "persistentUuid": "aca40137-aa0b-44df-99f1-7a621f6aaa50"
@@ -167340,7 +167105,7 @@
               "value": 0
             },
             {
-              "name": "SantuarioCampo",
+              "name": "SantuarioHabitacion",
               "persistentUuid": "95f337c8-16d5-400f-8540-f7bda4815fc8",
               "type": "number",
               "value": 0
@@ -170714,7 +170479,7 @@
           "stringProperties": [
             {
               "name": "tilemap",
-              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[0,0,0,0,0,0,3,2,2,0,1,0,0,0,0,3,2,2,2,0,0,1,1,2,2,0,1,1],[1,0,1,0,3,2,1,0,2,1,2,2,1,0,1,1,0,0,2,0,0,1,0,1,1,0,3,0],[0,0,0,1,1,0,0,1,0,1,1,3,3,0,2,3,2,0,0,3,0,0,0,0,1,0,0,0],[0,1,5,5,5,5,5,5,5,5,0,56,0,1,0,2,2,1,0,0,0,0,0,2,0,0,3,1],[3,0,4,4,4,4,4,4,4,4,2,56,0,1,56,1,2,1,1,1,0,3,3,0,3,3,1,0],[2,0,5,5,5,5,5,5,5,5,0,0,7,6,7,6,2,2,2,1,56,0,1,0,2,2,1,1],[0,0,4,4,4,4,4,4,4,4,0,2,6,7,6,7,2,0,31,31,31,31,31,31,31,1,1,2],[2,0,5,5,5,5,5,5,5,5,0,6,7,6,7,6,7,0,31,31,31,31,31,31,31,2,0,2],[3,1,4,4,4,4,4,4,4,4,6,7,6,7,6,7,6,7,31,31,31,31,31,31,31,0,1,0],[0,3,5,5,5,5,5,5,5,5,7,6,7,6,7,6,7,6,31,31,31,31,31,31,31,56,0,3],[0,1,4,4,4,4,4,4,4,4,6,7,6,7,6,7,6,7,1,1,0,31,31,56,0,3,3,3],[1,0,5,5,5,5,5,5,5,5,0,6,7,6,7,6,7,0,1,0,0,31,31,56,0,3,0,2],[1,1,4,4,4,4,4,4,4,4,1,0,6,7,6,7,2,0,0,1,2,31,31,31,31,2,0,3],[0,0,5,5,5,5,5,5,5,5,56,1,3,6,7,2,2,1,56,1,2,31,31,31,31,0,1,0],[2,1,4,4,4,4,4,4,4,4,1,1,1,1,3,0,0,1,1,56,1,0,0,0,2,2,1,0],[3,2,1,56,2,1,1,0,1,0,1,0,0,2,1,2,0,32,32,32,0,3,56,2,0,1,56,1],[1,0,0,2,3,0,2,0,1,2,0,1,0,1,0,56,32,32,32,32,32,56,0,0,0,3,1,2],[1,56,0,1,3,0,0,2,0,3,0,1,1,2,0,2,32,32,32,32,32,0,0,0,0,3,1,0],[3,0,0,3,3,1,3,0,2,1,1,2,0,0,0,1,1,1,0,1,2,2,0,0,0,0,1,0]]}]}"
+              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[0,4,4,4,4,4,4,4,4,0,1,0,0,0,0,3,2,2,2,7,6,7,6,7,6,7,6,1],[1,5,5,5,5,5,5,5,5,1,2,2,1,0,1,0,0,0,2,6,7,6,7,6,7,6,7,0],[0,4,4,4,4,4,4,4,4,0,0,0,1,1,0,0,0,0,0,7,6,7,6,7,6,7,6,2],[0,5,5,5,5,5,5,5,5,3,0,0,0,0,2,0,0,0,3,6,7,6,7,6,7,6,7,1],[0,4,4,4,4,4,4,4,4,0,0,0,0,2,2,1,0,0,0,7,6,7,6,7,6,7,6,0],[2,5,5,5,5,5,5,5,5,3,0,1,2,1,2,1,1,1,0,6,7,6,7,6,7,6,7,0],[3,4,4,4,4,4,4,4,4,0,2,0,2,0,2,2,2,1,2,7,6,7,6,7,6,7,6,0],[1,5,5,5,5,5,5,5,5,2,2,0,1,0,2,0,0,1,3,6,7,6,7,6,7,6,7,0],[2,4,4,4,4,4,4,4,4,4,1,0,1,2,1,0,0,1,6,7,6,7,6,7,6,7,6,1],[1,5,5,5,5,5,5,5,5,5,0,0,2,0,1,0,0,0,7,6,7,6,7,6,7,6,7,3],[0,4,4,4,4,4,4,4,4,4,3,0,1,1,1,3,1,3,6,7,6,7,6,7,6,7,6,1],[2,5,5,5,5,5,5,5,5,5,2,0,0,0,0,1,1,1,7,6,7,6,7,6,7,6,7,0],[0,4,4,4,4,4,4,4,4,3,0,2,1,1,3,0,1,0,0,7,6,7,6,7,6,7,6,1],[1,5,5,5,5,5,5,5,5,0,2,1,0,0,2,0,0,1,2,6,7,6,7,6,7,6,7,0],[2,4,4,4,4,4,4,4,4,1,2,3,0,2,2,1,0,1,2,7,6,7,6,7,6,7,6,1],[0,5,5,5,5,5,5,5,5,1,1,1,3,0,0,1,1,1,1,6,7,6,7,6,7,6,7,2],[1,4,4,4,4,4,4,4,4,0,0,2,1,2,0,0,1,0,0,7,6,7,6,7,6,7,6,0],[0,5,5,5,5,5,5,5,5,1,0,1,0,0,0,2,0,1,0,6,7,6,7,6,7,6,7,0],[0,4,4,4,4,4,4,4,4,1,1,2,0,2,0,1,0,1,0,7,6,7,6,7,6,7,6,0]]}]}"
             }
           ],
           "initialVariables": []
@@ -170738,7 +170503,7 @@
           "stringProperties": [
             {
               "name": "tilemap",
-              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,23,-1,-1,-1,-1,-1,27,-1,-1,22,-1,-1,19,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,22,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,47,40,40,44,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,20,-1],[-1,-1,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,43,-1,-1,41,-1,-1,47,40,40,40,40,40,44,-1,-1,-1],[-1,21,18,-1,-1,-1,-1,-1,-1,-1,-1,47,-1,-1,-1,-1,44,-1,43,-1,-1,-1,-1,-1,41,20,18,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,40,-1,-1,-1,-1,-1,-1,40,-1,-1,-1,-1,-1,-1,41,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,42,42,42,-1,-1,42,45,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,42,-1,-1,-1,-1,-1,-1,45,-1,-1,-1,43,41,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,46,-1,-1,-1,-1,45,-1,-1,-1,21,43,41,-1,-1,-1,-1,-1],[-1,-1,18,-1,-1,-1,-1,-1,-1,-1,17,16,46,-1,-1,45,16,-1,-1,21,-1,43,-1,40,44,19,-1,-1],[-1,18,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,20,46,45,20,-1,23,-1,16,20,46,42,42,45,-1,-1,-1],[-1,23,-1,-1,-1,-1,-1,-1,-1,-1,-1,20,-1,-1,-1,-1,-1,-1,-1,-1,27,-1,-1,-1,-1,-1,-1,-1],[-1,-1,24,-1,-1,-1,23,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,47,40,44,22,-1,-1,-1,-1,18,18,-1],[-1,-1,19,-1,21,20,22,-1,18,-1,-1,18,-1,-1,-1,-1,47,26,-1,26,44,-1,-1,-1,-1,19,-1,-1],[-1,-1,-1,-1,-1,27,24,18,23,20,18,18,-1,-1,-1,16,46,42,42,42,45,-1,-1,18,-1,21,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]]}]}"
+              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,17,-1,-1,-1,-1,-1,-1,17,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,19,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,19,-1,-1,17,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,18,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,17,-1,18,-1,-1,-1,-1,17,-1,17,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]]}]}"
             }
           ],
           "initialVariables": []
@@ -170761,53 +170526,9 @@
           "stringProperties": [
             {
               "name": "tilemap",
-              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],[8,10,9,9,11,9,11,9,9,9,11,10,9,11,9,10,9,9,9,9,9,11,9,11,9,9,10,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,14,14,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,14,14,-1,-1,14,14,14,14,14,14,14,14,15,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,14,14,14,14,14,14,14,14,-1,8],[8,12,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,12,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,15,8],[8,15,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,14,14,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,14,14,-1,8],[8,12,-1,-1,-1,-1,-1,-1,-1,-1,14,14,-1,-1,-1,-1,14,-1,-1,-1,-1,-1,-1,-1,-1,-1,15,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,14,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,12,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,13,-1,-1,13,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,15,-1,-1,-1,-1,-1,12,-1,-1,12,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,15,-1,-1,-1,-1,-1,-1,-1,15,-1,-1,14,-1,-1,-1,-1,-1,-1,12,-1,15,-1,15,8],[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]]}]}"
+              "value": "{\"tileWidth\":32,\"tileHeight\":32,\"dimX\":28,\"dimY\":19,\"layers\":[{\"id\":0,\"alpha\":1,\"tiles\":[[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],[8,9,11,11,10,11,9,11,10,8,10,9,9,9,9,9,9,9,8,10,10,9,9,9,9,9,9,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,14,-1,-1,-1,-1,-1,-1,14,8,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,14,14,8,14,14,14,14,14,14,14,14,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,14,14,14,14,14,14,14,14,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,9,-1,-1,-1,-1,-1,-1,-1,-1,9,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,14,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,14,14,14,14,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,14,14,14,14,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,14,-1,-1,-1,-1,-1,-1,14,8,14,-1,-1,-1,-1,-1,-1,-1,8],[8,-1,-1,-1,-1,-1,-1,-1,-1,8,-1,13,13,-1,-1,13,13,-1,8,-1,-1,-1,-1,-1,-1,-1,-1,8],[8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]]}]}"
             }
           ],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "depth": 1,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "",
-          "name": "Decorado",
-          "persistentUuid": "73ac1dc9-0ba7-4c7b-aaef-ca9569ed9375",
-          "width": 0,
-          "x": 448,
-          "y": 160,
-          "zOrder": 4,
-          "numberProperties": [
-            {
-              "name": "animation",
-              "value": 0
-            }
-          ],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "depth": 1,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "",
-          "name": "Decorado",
-          "persistentUuid": "e88fb727-3b85-4a9b-bf79-bb72e1d8910d",
-          "width": 0,
-          "x": 448,
-          "y": 496,
-          "zOrder": 4,
-          "numberProperties": [
-            {
-              "name": "animation",
-              "value": 1
-            }
-          ],
-          "stringProperties": [],
           "initialVariables": []
         },
         {
@@ -170820,7 +170541,29 @@
           "name": "Decorado",
           "persistentUuid": "e79fc98d-8f22-4331-8956-7f3f4967936d",
           "width": 0,
-          "x": 544,
+          "x": 808,
+          "y": 464,
+          "zOrder": 4,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 3
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": []
+        },
+        {
+          "angle": 0,
+          "customSize": false,
+          "depth": 1,
+          "height": 0,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Decorado",
+          "persistentUuid": "a0ec8fb8-6e64-41c0-a192-f40d6b457780",
+          "width": 0,
+          "x": 808,
           "y": 176,
           "zOrder": 4,
           "numberProperties": [
@@ -170840,37 +170583,15 @@
           "keepRatio": true,
           "layer": "",
           "name": "Decorado",
-          "persistentUuid": "a0ec8fb8-6e64-41c0-a192-f40d6b457780",
-          "width": 0,
-          "x": 640,
-          "y": 176,
-          "zOrder": 4,
-          "numberProperties": [
-            {
-              "name": "animation",
-              "value": 3
-            }
-          ],
-          "stringProperties": [],
-          "initialVariables": []
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "depth": 1,
-          "height": 0,
-          "keepRatio": true,
-          "layer": "",
-          "name": "Decorado",
           "persistentUuid": "7a9c8b72-b80e-4d53-a592-ba5b93b25881",
           "width": 0,
-          "x": 764,
+          "x": 672,
           "y": 176,
           "zOrder": 4,
           "numberProperties": [
             {
               "name": "animation",
-              "value": 4
+              "value": 1
             }
           ],
           "stringProperties": [],
@@ -170886,15 +170607,10 @@
           "name": "Decorado",
           "persistentUuid": "d09b3169-6b4a-466a-af60-f2d9ee45df81",
           "width": 0,
-          "x": 764,
-          "y": 384,
+          "x": 544,
+          "y": 160,
           "zOrder": 4,
-          "numberProperties": [
-            {
-              "name": "animation",
-              "value": 5
-            }
-          ],
+          "numberProperties": [],
           "stringProperties": [],
           "initialVariables": []
         },
@@ -170908,8 +170624,8 @@
           "name": "TV_MapaSelector",
           "persistentUuid": "861d82c0-d097-4b33-8987-c5f48f9a0050",
           "width": 0,
-          "x": 380,
-          "y": 224,
+          "x": 448,
+          "y": 152,
           "zOrder": 4,
           "numberProperties": [],
           "stringProperties": [],
@@ -170926,7 +170642,7 @@
           "persistentUuid": "6bf5a8b7-394e-4c44-ba46-a8474b20709e",
           "width": 32,
           "x": 448,
-          "y": 304,
+          "y": 320,
           "zOrder": 2,
           "numberProperties": [],
           "stringProperties": [],
@@ -170941,8 +170657,8 @@
           "name": "Contenedor",
           "persistentUuid": "388db241-f8f2-4bde-bfbd-cdeed732b25a",
           "width": 0,
-          "x": 300,
-          "y": 208,
+          "x": 240,
+          "y": 228,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -170973,8 +170689,8 @@
           "name": "MesaTrabajo",
           "persistentUuid": "43ebdeef-5b08-4a19-90a0-dd4334d9f3fb",
           "width": 0,
-          "x": 216,
-          "y": 296,
+          "x": 168,
+          "y": 312,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171001,8 +170717,8 @@
           "name": "Vendedor",
           "persistentUuid": "49dac517-029c-4706-bfd8-fb77810e6b39",
           "width": 32,
-          "x": 544,
-          "y": 200,
+          "x": 528,
+          "y": 192,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171029,8 +170745,8 @@
           "name": "Vendedor",
           "persistentUuid": "0f120c2f-f28a-4c6f-b07c-01cdc5f6e6a8",
           "width": 32,
-          "x": 640,
-          "y": 200,
+          "x": 672,
+          "y": 208,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171057,8 +170773,8 @@
           "name": "Vendedor",
           "persistentUuid": "959751b6-e03d-4bec-8592-e456a7485a22",
           "width": 32,
-          "x": 764,
-          "y": 200,
+          "x": 808,
+          "y": 208,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171085,8 +170801,8 @@
           "name": "Vendedor",
           "persistentUuid": "484079ee-4a1a-4e0b-8767-31b959ab31bd",
           "width": 32,
-          "x": 764,
-          "y": 408,
+          "x": 808,
+          "y": 492,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171113,8 +170829,8 @@
           "name": "Vendedor",
           "persistentUuid": "1ffbd529-9b01-4d2c-9639-eddbe43ac1df",
           "width": 32,
-          "x": 344,
-          "y": 280,
+          "x": 352,
+          "y": 256,
           "zOrder": 5,
           "numberProperties": [
             {
@@ -171140,8 +170856,8 @@
           "name": "Instalacion",
           "persistentUuid": "1e1b1140-c32f-4a6f-ae4b-3eb8b6980a81",
           "width": 0,
-          "x": 64,
-          "y": 96,
+          "x": 40,
+          "y": 104,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171167,8 +170883,8 @@
           "name": "Instalacion",
           "persistentUuid": "fd7cad7c-a889-49f9-a3e2-ced7257ec2cd",
           "width": 0,
-          "x": 128,
-          "y": 96,
+          "x": 102,
+          "y": 104,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171194,8 +170910,8 @@
           "name": "Instalacion",
           "persistentUuid": "f7b3b649-438d-411f-8f3c-1a262fafade4",
           "width": 0,
-          "x": 192,
-          "y": 96,
+          "x": 164,
+          "y": 104,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171221,8 +170937,8 @@
           "name": "Instalacion",
           "persistentUuid": "9ff41224-bb30-447f-bb15-94aa51b77a7f",
           "width": 0,
-          "x": 256,
-          "y": 96,
+          "x": 226,
+          "y": 104,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171248,8 +170964,8 @@
           "name": "Instalacion",
           "persistentUuid": "e59b4cad-8db1-4084-b0ab-823404b5b193",
           "width": 0,
-          "x": 64,
-          "y": 200,
+          "x": 40,
+          "y": 208,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171275,8 +170991,8 @@
           "name": "Instalacion",
           "persistentUuid": "724471ae-d747-4d30-963f-7536702942cf",
           "width": 0,
-          "x": 64,
-          "y": 296,
+          "x": 40,
+          "y": 400,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171302,8 +171018,8 @@
           "name": "Instalacion",
           "persistentUuid": "933341b6-5837-4a9a-8b96-9d4fed987aa8",
           "width": 0,
-          "x": 64,
-          "y": 400,
+          "x": 40,
+          "y": 500,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171329,8 +171045,8 @@
           "name": "Instalacion",
           "persistentUuid": "c6d3aa99-af5c-4291-945d-2e65ac54106d",
           "width": 0,
-          "x": 128,
-          "y": 400,
+          "x": 102,
+          "y": 500,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171356,8 +171072,8 @@
           "name": "Instalacion",
           "persistentUuid": "6835800a-ea51-4871-a212-49013a125806",
           "width": 0,
-          "x": 192,
-          "y": 400,
+          "x": 164,
+          "y": 500,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171383,8 +171099,8 @@
           "name": "Instalacion",
           "persistentUuid": "a94f056b-61d3-47ac-a966-f64562f49dc3",
           "width": 0,
-          "x": 256,
-          "y": 400,
+          "x": 226,
+          "y": 500,
           "zOrder": 4,
           "numberProperties": [
             {
@@ -171410,8 +171126,8 @@
           "name": "Instalacion",
           "persistentUuid": "ba046d0e-697d-47d7-97d9-76340fad4de7",
           "width": 0,
-          "x": 600,
-          "y": 336,
+          "x": 628,
+          "y": 470,
           "zOrder": 4,
           "numberProperties": [],
           "stringProperties": [],
@@ -171433,7 +171149,7 @@
           "opacity": 0,
           "persistentUuid": "ecdc2d05-b2de-4e75-88dd-2c8c398e9d1b",
           "width": 192,
-          "x": 352,
+          "x": 320,
           "y": 96,
           "zOrder": -1,
           "numberProperties": [],
@@ -171499,7 +171215,7 @@
           "opacity": 0,
           "persistentUuid": "baaa15a2-c57a-4e8c-a234-15b7895cfd5f",
           "width": 288,
-          "x": 576,
+          "x": 608,
           "y": 96,
           "zOrder": -1,
           "numberProperties": [],
@@ -171533,7 +171249,7 @@
           "persistentUuid": "e4d84a7a-011e-46e7-8444-135a736defbd",
           "width": 224,
           "x": 320,
-          "y": 256,
+          "y": 224,
           "zOrder": -1,
           "numberProperties": [],
           "stringProperties": [],
@@ -171579,7 +171295,7 @@
             {
               "name": "Color",
               "type": "string",
-              "value": "70;56;20"
+              "value": "40;70;76"
             }
           ]
         },
@@ -171593,8 +171309,8 @@
           "name": "LuzNivel",
           "persistentUuid": "8a787c01-f662-4395-a1d7-90c55b717fc1",
           "width": 32,
-          "x": 380,
-          "y": 200,
+          "x": 160,
+          "y": 300,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -171602,12 +171318,12 @@
             {
               "name": "Radio",
               "type": "number",
-              "value": 80
+              "value": 200
             },
             {
               "name": "Color",
               "type": "string",
-              "value": "10;50;60"
+              "value": "60;44;20"
             }
           ]
         },
@@ -171621,8 +171337,8 @@
           "name": "LuzNivel",
           "persistentUuid": "8939ea6c-a35b-45fd-8b0b-9897c4f73d7b",
           "width": 32,
-          "x": 448,
-          "y": 440,
+          "x": 736,
+          "y": 300,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -171630,12 +171346,12 @@
             {
               "name": "Radio",
               "type": "number",
-              "value": 130
+              "value": 200
             },
             {
               "name": "Color",
               "type": "string",
-              "value": "60;44;16"
+              "value": "56;40;24"
             }
           ]
         },
@@ -171649,8 +171365,8 @@
           "name": "LuzNivel",
           "persistentUuid": "8e91e294-d50b-409f-880c-0c75c24a99d2",
           "width": 32,
-          "x": 640,
-          "y": 150,
+          "x": 448,
+          "y": 420,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -171658,12 +171374,12 @@
             {
               "name": "Radio",
               "type": "number",
-              "value": 100
+              "value": 170
             },
             {
               "name": "Color",
               "type": "string",
-              "value": "50;36;14"
+              "value": "40;36;44"
             }
           ]
         },
@@ -171677,8 +171393,8 @@
           "name": "LuzNivel",
           "persistentUuid": "17121f8a-6b89-43d4-bdd1-4bc53ac830a6",
           "width": 32,
-          "x": 764,
-          "y": 150,
+          "x": 160,
+          "y": 110,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -171686,12 +171402,12 @@
             {
               "name": "Radio",
               "type": "number",
-              "value": 100
+              "value": 120
             },
             {
               "name": "Color",
               "type": "string",
-              "value": "50;36;14"
+              "value": "40;30;14"
             }
           ]
         },
@@ -171705,36 +171421,8 @@
           "name": "LuzNivel",
           "persistentUuid": "3da8d7e9-53a5-4aa8-8dc9-da1686b397e7",
           "width": 32,
-          "x": 764,
-          "y": 360,
-          "zOrder": 0,
-          "numberProperties": [],
-          "stringProperties": [],
-          "initialVariables": [
-            {
-              "name": "Radio",
-              "type": "number",
-              "value": 100
-            },
-            {
-              "name": "Color",
-              "type": "string",
-              "value": "50;36;14"
-            }
-          ]
-        },
-        {
-          "angle": 0,
-          "customSize": false,
-          "depth": 1,
-          "height": 32,
-          "keepRatio": true,
-          "layer": "Lighting",
-          "name": "LuzNivel",
-          "persistentUuid": "bb34b017-b420-4569-9f9b-dd2c03d72d3f",
-          "width": 32,
-          "x": 216,
-          "y": 270,
+          "x": 736,
+          "y": 120,
           "zOrder": 0,
           "numberProperties": [],
           "stringProperties": [],
@@ -171747,7 +171435,7 @@
             {
               "name": "Color",
               "type": "string",
-              "value": "46;36;18"
+              "value": "40;30;14"
             }
           ]
         }
@@ -172067,64 +171755,6 @@
           "effects": [],
           "behaviors": [],
           "animations": [
-            {
-              "name": "Arco",
-              "useMultipleDirections": false,
-              "directions": [
-                {
-                  "looping": false,
-                  "timeBetweenFrames": 0.1,
-                  "sprites": [
-                    {
-                      "hasCustomCollisionMask": false,
-                      "image": "Decorado_Arco.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 64.0,
-                        "y": 112
-                      },
-                      "centerPoint": {
-                        "automatic": false,
-                        "name": "centre",
-                        "x": 64.0,
-                        "y": 112
-                      },
-                      "customCollisionMask": []
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "name": "Altar",
-              "useMultipleDirections": false,
-              "directions": [
-                {
-                  "looping": false,
-                  "timeBetweenFrames": 0.1,
-                  "sprites": [
-                    {
-                      "hasCustomCollisionMask": false,
-                      "image": "Decorado_Altar.png",
-                      "points": [],
-                      "originPoint": {
-                        "name": "origine",
-                        "x": 48.0,
-                        "y": 88
-                      },
-                      "centerPoint": {
-                        "automatic": false,
-                        "name": "centre",
-                        "x": 48.0,
-                        "y": 88
-                      },
-                      "customCollisionMask": []
-                    }
-                  ]
-                }
-              ]
-            },
             {
               "name": "Tablon",
               "useMultipleDirections": false,
@@ -198286,18 +197916,6 @@
               "actions": [],
               "events": [
                 {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "0) Estado limpio"
-                },
-                {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [],
                   "actions": [
@@ -198548,18 +198166,6 @@
                           ]
                         }
                       ]
-                    },
-                    {
-                      "type": "BuiltinCommonInstructions::Comment",
-                      "color": {
-                        "b": 109,
-                        "g": 230,
-                        "r": 255,
-                        "textB": 0,
-                        "textG": 0,
-                        "textR": 0
-                      },
-                      "comment": "3) Version: campo Version del JSON"
                     },
                     {
                       "type": "BuiltinCommonInstructions::Standard",
@@ -198930,11 +198536,11 @@
                         "  if (sis.getChild(\"Aplicable\").getAsNumber() === 1) {",
                         "    const c = g.get(\"Partida\").getChild(\"Carga\").toJSObject() || {};",
                         "    const version = sis.getChild(\"VersionLeida\").getAsNumber();",
-                        "    perfil.getChild(\"Migraciones\").getChild(\"SantuarioCampo\").setNumber(1);",
+                        "    perfil.getChild(\"Migraciones\").getChild(\"SantuarioHabitacion\").setNumber(1);",
                         "    if (c.Posicion) {",
                         "      perfil.getChild(\"Posicion\").getChild(\"X\").setNumber(num(c.Posicion.X, 400));",
                         "      perfil.getChild(\"Posicion\").getChild(\"Y\").setNumber(num(c.Posicion.Y, 400));",
-                        "      perfil.getChild(\"Posicion\").getChild(\"Guardada\").setNumber(num(c.Migraciones && c.Migraciones.SantuarioCampo === 1 ? c.Posicion.Guardada : 0, 0)); // partidas viejas: sin posicion (o la de otro plano del Santuario)",
+                        "      perfil.getChild(\"Posicion\").getChild(\"Guardada\").setNumber(num(c.Migraciones && c.Migraciones.SantuarioHabitacion === 1 ? c.Posicion.Guardada : 0, 0)); // partidas viejas: sin posicion (o la de otro plano del Santuario)",
                         "    }",
                         "    // Integridad del Santuario (fase 63). Partidas viejas: entero.",
                         "    { const rb = c.Robot || {}; perfil.getChild(\"Robot\").fromJSObject({ Actual: typeof rb.Actual === \"number\" && rb.Actual >= 0 ? rb.Actual : -1, Estructural: num(rb.Estructural, 0) }); }",
@@ -200290,18 +199896,6 @@
               "actions": [],
               "events": [
                 {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Crear Numeros Flotantes"
-                },
-                {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [
                     {
@@ -200391,18 +199985,6 @@
                   ],
                   "events": [
                     {
-                      "type": "BuiltinCommonInstructions::Comment",
-                      "color": {
-                        "b": 255,
-                        "g": 255,
-                        "r": 255,
-                        "textB": 0,
-                        "textG": 0,
-                        "textR": 0
-                      },
-                      "comment": "Daño \"Normal\""
-                    },
-                    {
                       "type": "BuiltinCommonInstructions::Standard",
                       "conditions": [
                         {
@@ -200483,18 +200065,6 @@
                       ]
                     },
                     {
-                      "type": "BuiltinCommonInstructions::Comment",
-                      "color": {
-                        "b": 28,
-                        "g": 231,
-                        "r": 248,
-                        "textB": 0,
-                        "textG": 0,
-                        "textR": 0
-                      },
-                      "comment": "Daño \"Critico\""
-                    },
-                    {
                       "type": "BuiltinCommonInstructions::Standard",
                       "conditions": [
                         {
@@ -200535,18 +200105,6 @@
                       ]
                     },
                     {
-                      "type": "BuiltinCommonInstructions::Comment",
-                      "color": {
-                        "b": 27,
-                        "g": 2,
-                        "r": 208,
-                        "textB": 255,
-                        "textG": 255,
-                        "textR": 255
-                      },
-                      "comment": "Daño \"Sangrado\""
-                    },
-                    {
                       "type": "BuiltinCommonInstructions::Standard",
                       "conditions": [
                         {
@@ -200585,18 +200143,6 @@
                           ]
                         }
                       ]
-                    },
-                    {
-                      "type": "BuiltinCommonInstructions::Comment",
-                      "color": {
-                        "b": 35,
-                        "g": 166,
-                        "r": 245,
-                        "textB": 0,
-                        "textG": 0,
-                        "textR": 0
-                      },
-                      "comment": "Daño \"Fuego\""
                     },
                     {
                       "type": "BuiltinCommonInstructions::Standard",
@@ -201855,35 +201401,11 @@
               ]
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Desactivar Sprint"
-            },
-            {
               "folded": true,
               "type": "BuiltinCommonInstructions::Standard",
               "conditions": [],
               "actions": [],
               "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Shift NO presionado"
-                },
                 {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [
@@ -201935,18 +201457,6 @@
                   ]
                 },
                 {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Sin movimiento"
-                },
-                {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [
                     {
@@ -201996,18 +201506,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Stamina agotada"
                 },
                 {
                   "type": "BuiltinCommonInstructions::Standard",
@@ -202083,18 +201581,6 @@
                   ]
                 },
                 {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Muerto"
-                },
-                {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [
                     {
@@ -202148,18 +201634,6 @@
               ]
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Regenerar Stamina"
-            },
-            {
               "type": "BuiltinCommonInstructions::Standard",
               "conditions": [
                 {
@@ -202208,18 +201682,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Resetear estado Agotado"
             },
             {
               "type": "BuiltinCommonInstructions::Standard",
@@ -204920,18 +204382,6 @@
               ],
               "events": [
                 {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Guardar Pos"
-                },
-                {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [],
                   "actions": [
@@ -204946,18 +204396,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Pausar Cronometros"
                 },
                 {
                   "type": "BuiltinCommonInstructions::Standard",
@@ -205121,18 +204559,6 @@
                 }
               ],
               "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Reanudar Cronometros"
-                },
                 {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [],
@@ -205783,12 +205209,27 @@
                 "// Accion nueva: una entrada en `acciones` { k, t(K, f) clave de su texto en Textos.Inventario (sin t, la propia k), si(K, f) sale para ese objeto?, hacer(K, f, uid) }; f = K.localiza(uid) = { p: panel, r: { e: objeto, x, y, w, h } }.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
-                "  if (PT.Menu && PT.Menu.version === 3) return;",
+                "  if (PT.Menu && PT.Menu.version === 4) return;",
                 "  const suyo = function (f) { return !f.p.tienda && !f.p.zona; }, puesto = function (f) { return f.p.slot && !f.p.cuerpo; };",
                 "  const def = function (K, f) { return K.L.def(f.r.e.ItemId) || {}; };",
                 "  // A la mochila y, en el Santuario, lo que no quepa al almacen. Devuelve lo que se queda sin sitio",
                 "  const guarda = function (K, e) { const r = K.L.meter(K.mochilaP.v, e, \"Mochila\"); if (r > 0) e.Cantidad = r; return r > 0 && !K.enExp ? K.L.meter(K.perfil.getChild(\"Alijo\"), e, \"Alijo\") : r; };",
+                "  // El arma puesta donde entra ese accesorio: primero una con el hueco libre",
+                "  const armaPara = function (K, f) {",
+                "    let ocupada = null; const d = def(K, f);",
+                "    for (const p of K.paneles) {",
+                "      if (!p.slot || p.pieza || p.cuerpo || p.tienda || p.zona || p.rapido !== undefined) continue;",
+                "      const e = p.v.toJSObject(), id = K.L.armaId(e); if (!id || !K.L.encajaPieza(d, id, d.Ranura)) continue;",
+                "      const q = e.Estado.Piezas && e.Estado.Piezas[d.Ranura]; if (!q || !q.ItemId) return { uid: e.uid, vieja: null }; ocupada = ocupada || { uid: e.uid, vieja: q };",
+                "    }",
+                "    return ocupada;",
+                "  };",
                 "  const acciones = [",
+                "    { k: \"Montar\", si: function (K, f) { return suyo(f) && !f.p.pieza && def(K, f).Tipo === \"accesorio\" && !!armaPara(K, f); }, hacer: function (K, f, uid) { // en el arma que llevas puesta; el que hubiera vuelve a la mochila",
+                "      const a = armaPara(K, f), e = f.r.e, R = def(K, f).Ranura; if (!K.puedeSacar(f.p)) return; K.quita(f.p, uid);",
+                "      if (a.vieja && guarda(K, a.vieja) > 0) { K.devolver({ e: e, v: f.p.v, slot: !!f.p.slot }); K.L.aviso(K.scene, K.tx(\"NoCabeTodo\"), 2); return; }",
+                "      K.pieza(a.uid, R).fromJSObject(e);",
+                "    } },",
                 "    { k: \"Equipar\", si: function (K, f) { return suyo(f) && !puesto(f) && K.huecos(f.r.e).length > 0; }, hacer: function (K, f, uid) { // al hueco libre; si no hay, se cambia por lo que lleva",
                 "      const e = f.r.e, d = { e: e, v: f.p.v, slot: !!f.p.slot, tipo: f.p.tipo }, q = K.huecos(e)[0]; K.quita(f.p, uid);",
                 "      const r = K.destinoPanel(d, q); if (r.ok && r.hacer()) return;",
@@ -207880,7 +207321,7 @@
                 "  const { G, arr } = L.dentro;",
                 "  Object.assign(L, {",
                 "    perfilDefecto: function () {",
-                "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], CajaFuerte: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioCampo: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1, Id: \"\" }, Robot: { Actual: -1, Estructural: 0 },",
+                "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], CajaFuerte: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioHabitacion: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1, Id: \"\" }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
                 "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Cartografia: {}, Marcadores: {}, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
                 "    },",
@@ -209982,18 +209423,6 @@
               ]
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Cambiar slot 1"
-            },
-            {
               "folded": true,
               "type": "BuiltinCommonInstructions::Standard",
               "conditions": [
@@ -210096,18 +209525,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Cambiar slot 2"
             },
             {
               "folded": true,
@@ -210522,18 +209939,6 @@
               "eventsSheetExpanded": false
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 209,
-                "g": 108,
-                "r": 172,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Auto"
-            },
-            {
               "type": "BuiltinCommonInstructions::Standard",
               "conditions": [
                 {
@@ -210647,18 +210052,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 209,
-                "g": 108,
-                "r": 172,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Semiauto"
             },
             {
               "type": "BuiltinCommonInstructions::Standard",
@@ -210952,18 +210345,6 @@
               ]
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": " Completar recarga"
-            },
-            {
               "type": "BuiltinCommonInstructions::Standard",
               "conditions": [
                 {
@@ -211033,18 +210414,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Cancelar recarga al cambiar arma\n"
             },
             {
               "type": "BuiltinCommonInstructions::Standard",
@@ -211589,18 +210958,6 @@
               "actions": [],
               "events": [
                 {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Animación terminada → liberar al enemigo"
-                },
-                {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [
                     {
@@ -211654,18 +211011,6 @@
                 "textR": 0
               },
               "comment": "Golpe cuerpo a cuerpo (Combate.Tipo = melee). Ataque.Fase: 0 libre, 1 prepara, 2 golpea (HitboxEnemys), 3 espera su cadencia."
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Iniciar Ataque"
             },
             {
               "type": "BuiltinCommonInstructions::ForEach",
@@ -211773,18 +211118,6 @@
               ]
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Preparar Ataque"
-            },
-            {
               "type": "BuiltinCommonInstructions::ForEach",
               "object": "Enemys",
               "conditions": [
@@ -211833,18 +211166,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Crear Hitbox"
             },
             {
               "type": "BuiltinCommonInstructions::ForEach",
@@ -211977,18 +211298,6 @@
               ]
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Expirar HitboxEnemys por duracion (propia)"
-            },
-            {
               "folded": true,
               "type": "BuiltinCommonInstructions::ForEach",
               "object": "HitboxEnemys",
@@ -212020,18 +211329,6 @@
               ]
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Reset flag daño por frame"
-            },
-            {
               "type": "BuiltinCommonInstructions::Standard",
               "conditions": [
                 {
@@ -212058,18 +211355,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Daño Player"
             },
             {
               "folded": true,
@@ -212171,18 +211456,6 @@
               ]
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Cerrar HitboxEnemys (comun: expiro o impacto)"
-            },
-            {
               "type": "BuiltinCommonInstructions::ForEach",
               "object": "HitboxEnemys",
               "conditions": [
@@ -212200,18 +211473,6 @@
               ],
               "actions": [],
               "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Resetear dueño"
-                },
                 {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [
@@ -212262,18 +211523,6 @@
                   ]
                 },
                 {
-                  "type": "BuiltinCommonInstructions::Comment",
-                  "color": {
-                    "b": 109,
-                    "g": 230,
-                    "r": 255,
-                    "textB": 0,
-                    "textG": 0,
-                    "textR": 0
-                  },
-                  "comment": "Eliminar"
-                },
-                {
                   "type": "BuiltinCommonInstructions::Standard",
                   "conditions": [],
                   "actions": [
@@ -212289,18 +211538,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Finalizar Cooldown"
             },
             {
               "type": "BuiltinCommonInstructions::ForEach",
@@ -212640,7 +211877,9 @@
                 "      // Un jefe (Identificacion.Jefe = Id en DatosGame.Jefes) usa el botin y el nombre del jefe.",
                 "      const jid = o.getVariables().get(\"Identificacion\").getChild(\"Jefe\").getAsString(), J = g.get(\"DatosGame\").getChild(\"Jefes\");",
                 "      const def = defs.getChild(nombre).toJSObject(), b = jid && J.hasChild(jid) ? J.getChild(jid).toJSObject() : { TablaLoot: def.Loot.Tabla, Nombre: def.Config.Etiqueta === 0 ? \"\" : def.Config.Nombre || nombre, Color: def.Config.Color };",
-                "      const c = { Id: \"Cuerpo_\" + L.uid(), Anim: nombre, X: o.getX(), Y: o.getY(), Flip: o.isFlippedX() ? 1 : 0,",
+                "      // con un amigo, el mismo robot deja los mismos restos en todas las pantallas (pieza Botin de lsRed)",
+                "      const seg = game.lsRed && game.lsRed.rol ? (runtimeScene.lsSeguidos || []).find(function (q) { return q.o === o; }) : null;",
+                "      const c = { Id: \"Cuerpo_\" + (seg ? seg.id : L.uid()), Anim: nombre, X: o.getX(), Y: o.getY(), Flip: o.isFlippedX() ? 1 : 0,",
                 "        TablaLoot: b.TablaLoot, Nombre: b.Nombre ? restos + \" \" + b.Nombre : restos, Color: b.Color || \"\", Escala: Math.abs(o.getScale()) };",
                 "      const EL = game.lsEnemigos; if (EL) Object.assign(c, EL.botin(o, nombre)); // Equipo (sus huecos) y Lleva (municion y objetos de su Loot)",
                 "      const lista = LM.estado().getChild(\"Cuerpos\"), arr = lista.toJSObject();",
@@ -213962,18 +213201,6 @@
               "comment": "Lo que el muro empuja y el roce con el jugador. La separacion entre enemigos la hace lsNav al elegir destino."
             },
             {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 70,
-                "g": 228,
-                "r": 60,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Colision con player"
-            },
-            {
               "type": "BuiltinCommonInstructions::Standard",
               "conditions": [
                 {
@@ -214012,18 +213239,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 70,
-                "g": 228,
-                "r": 60,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Colision con tilemap"
             },
             {
               "type": "BuiltinCommonInstructions::Standard",
@@ -214414,18 +213629,6 @@
               "parameterObjects": "",
               "useStrict": true,
               "eventsSheetExpanded": false
-            },
-            {
-              "type": "BuiltinCommonInstructions::Comment",
-              "color": {
-                "b": 109,
-                "g": 230,
-                "r": 255,
-                "textB": 0,
-                "textG": 0,
-                "textR": 0
-              },
-              "comment": "Inicializar Enemigos"
             },
             {
               "type": "BuiltinCommonInstructions::ForEach",
@@ -214835,11 +214038,15 @@
                 "    filasReparacion: function () {",
                 "      const T = G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Reparar\"), t = function (k) { return T.getChild(k).getAsString(); };",
                 "      const ppp = G().get(\"DatosGame\").getChild(\"Config\").getChild(\"Reparacion\").getChild(\"CreditosPorPunto\").getAsNumber();",
-                "      return C.reparables().map(function (x, i) {",
+                "      const rep = C.reparables(), filas = rep.map(function (x, i) {",
                 "        const pago = { Precio: Math.ceil((x.max - x.dur) * ppp), Coste: {} }, ok = C.puedePagar(pago);",
                 "        return { id: \"rep\" + i, titulo: t(\"Titulo\").replace(\"{nombre}\", x.nombre) + \"  \" + Math.ceil(x.dur) + \"/\" + x.max, lineas: [C.costeTexto(pago), \"\"], boton: ok ? t(\"Boton\") : t(\"Falta\"), ok: ok,",
                 "          hacer: function () { if (!C.pagar(pago)) return t(\"Falta\"); x.poner(); return t(\"Hecho\").replace(\"{nombre}\", x.nombre); } };",
                 "      });",
+                "      if (rep.length < 2) return filas;",
+                "      const total = { Precio: rep.reduce(function (n, x) { return n + Math.ceil((x.max - x.dur) * ppp); }, 0), Coste: {} }, ok = C.puedePagar(total);",
+                "      return [{ id: \"todoRep\", titulo: t(\"Todo\").replace(\"{n}\", rep.length), lineas: [C.costeTexto(total), \"\"], boton: ok ? t(\"Boton\") : t(\"Falta\"), ok: ok,",
+                "        hacer: function () { if (!C.pagar(total)) return t(\"Falta\"); C.reparables().forEach(function (x) { x.poner(); }); return t(\"HechoTodo\"); } }].concat(filas);",
                 "    }",
                 "  });",
                 "  C.piezas.Taller = true;",
@@ -217844,7 +217051,7 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// Jugar con un amigo (Sis_Red, fase 214, ADR-116, Docs/29): libreria game.lsRed. Sobre la extension P2P de GDevelop: los robots se ven andar, apuntar y disparar si estan en la misma escena, cada uno con su marca de color encima.",
-                "//   Enemigos y puertas se comparten (lsEspejos, bloque de al lado). Cajas, botin, salidas y misiones son de cada uno, y nadie escribe en la partida de otro.",
+                "//   Enemigos y puertas se comparten (lsEspejos, bloque de al lado). Cajas y restos tambien (pieza Botin). Mochila, salidas y misiones son de cada uno, y nadie escribe en la partida de otro.",
                 "//   Salir juntos (fase 217): con un amigo en el Santuario, Partir es una propuesta {num, escena, semilla}; se sale cuando todos los que estan alli aceptan. Si el amigo ya esta fuera, se va con el sin preguntar. Va en el estado de cada uno (t = lo que propongo, ta = lo que contesto): repetirlo da igual.",
                 "//   Con alguien en tu mapa, el menu de pausa no para el juego (sinPausa).",
                 "//   Anfitrion      menu de pausa > Jugar con un amigo > Activar: su juego recibe un codigo. Invitado: menu principal > Unirse a un amigo > ese codigo; entra con su propia partida.",
@@ -217856,11 +217063,11 @@
                 "//   tiro()         lo llama lsArmas cuando dispara el jugador      panel(...) = los dos menus (lsMenu, Panel \"libre\")      paso(scene) = una vez por fotograma",
                 "//   Lo que llega de fuera no es de fiar: revisa() lo mide y lo recorta todo, y lo que no cuadra se tira.",
                 "//   La extension (Extensions/P2P) solo entra en el juego si algun evento la usa: por eso existe el evento de abajo.",
-                "// PIEZAS (ADR-130), en los bloques siguientes: Acuerdo, Ayuda, Vista.",
+                "// PIEZAS (ADR-130), en los bloques siguientes: Acuerdo, Ayuda, Botin, Vista.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsRed || game.lsRed.version !== 3) {",
-                "    const LARGO = 8, TOPE = 12000, MENU = \"Menu_Principal\", CANAL = \"lsRed\", g = game.getVariables();",
+                "  if (!game.lsRed || game.lsRed.version !== 4) {",
+                "    const LARGO = 8, TOPE = 48000, MENU = \"Menu_Principal\", CANAL = \"lsRed\", g = game.getVariables();",
                 "    const C = function () { return game.lsDatos.leer(\"Config.Red\"); }, T = function (k) { return game.lsDatos.leer(\"Textos.Red\")[k]; };",
                 "    const net = function () { return gdjs.evtTools.p2p; }, ahora = function () { return performance.now() / 1000; };",
                 "    const nuevo = function () { let s = \"\"; while (s.length < LARGO) s += Math.floor(Math.random() * 10); return s; };",
@@ -217874,11 +217081,11 @@
                 "      if (![d.e, d.m, d.w].every(function (t) { return typeof t === \"string\" && t.length <= 40; })) return null;",
                 "      const trato = Array.isArray(d.t) && num(d.t[0], 1, 1e9) && Object.keys(game.lsDatos.leer(\"Mapas\")).some(function (k) { return game.lsDatos.leer(\"Mapas\")[k].Escena === d.t[1]; }) && num(d.t[2], 1, 1e6) ? [d.t[0], d.t[1], Math.floor(d.t[2]), d.t[3] === 1 ? 1 : 0] : null;",
                 "      const dice = Array.isArray(d.ta) && num(d.ta[0], 0, 99) && num(d.ta[1], 1, 1e9) ? [d.ta[0], d.ta[1], d.ta[2] === 1 ? 1 : 0] : null;",
-                "      return Object.assign(game.lsEspejos.revisa(d), { e: d.e, s: Math.floor(d.s), x: d.x, y: d.y, a: d.a, m: d.m, w: Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Armas\"), d.w) ? d.w : \"\", d: Math.floor(d.d), v: d.v, t: trato, ta: dice,",
+                "      return Object.assign(game.lsEspejos.revisa(d), { z: R.botinRevisa(d.z), e: d.e, s: Math.floor(d.s), x: d.x, y: d.y, a: d.a, m: d.m, w: Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Armas\"), d.w) ? d.w : \"\", d: Math.floor(d.d), v: d.v, t: trato, ta: dice,",
                 "        cae: Array.isArray(d.cae) && num(d.cae[0], 1, 1e9) && num(d.cae[1], 0, 1) ? [d.cae[0], d.cae[1]] : 0, lev: Array.isArray(d.lev) && num(d.lev[0], 0, 99) && num(d.lev[1], 1, 1e9) && num(d.lev[2], 0, 1) ? [d.lev[0], d.lev[1], d.lev[2]] : 0 });",
                 "    };",
                 "    const R = game.lsRed = {",
-                "      version: 3, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
+                "      version: 4, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
                 "      otros: {},  // n -> { e: ultimo estado, t: cuando llego, d: disparos vistos }",
                 "      gente: Object.create(null),  // anfitrion: id de la conexion -> { n, q: ultimo mensaje }",
                 "      hay: function () { return !!net(); },",
@@ -217925,7 +217132,7 @@
                 "      },",
                 "      mio: function (scene, pl) {",
                 "        const E = g.get(\"Expedicion\"), v = pl.getVariables(), a = game.lsJugador.mira(scene, pl), lay = R.fuera(scene), T = R.trato, est = scene.getVariables().get(\"EstadosGame\"), mx = v.get(\"Vida\").getChild(\"Maxima\").getAsNumber();",
-                "        return Object.assign(lay ? game.lsEspejos.mio(scene, pl, R.yo, R.presentes(scene)) : { t: T && T.mio ? [T.num, T.e, T.s, 0] : R.pacto && R.pacto.num ? [R.pacto.num, R.pacto.e, R.pacto.s, 1] : 0, ta: R.dice || 0 }, R.auxilio(scene), { n: R.yo, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
+                "        return Object.assign(lay ? game.lsEspejos.mio(scene, pl, R.yo, R.presentes(scene)) : { t: T && T.mio ? [T.num, T.e, T.s, 0] : R.pacto && R.pacto.num ? [R.pacto.num, R.pacto.e, R.pacto.s, 1] : 0, ta: R.dice || 0 }, R.auxilio(scene), lay && Object.keys(R.otros).length ? { z: R.botinMio(scene, R.yo) } : null, { n: R.yo, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
                 "          v: est.getChild(\"Muerte\").getAsNumber() > 0 ? 0 : mx > 0 ? Math.max(0, Math.min(1, v.get(\"Vida\").getChild(\"Actual\").getAsNumber() / mx)) : 1 });",
                 "      },",
                 "      envia: function (scene, pl) {",
@@ -217959,6 +217166,7 @@
                 "        if (R.rol) R.acuerdo(scene);",
                 "        if (R.fuera(scene) && (R.rol || scene.lsEspejosE)) game.lsEspejos.paso(scene, pl, R.yo, hay);",
                 "        if (R.fuera(scene) && (R.rol || scene.lsAyudaE)) R.ayuda(scene, pl, hay);",
+                "        if (R.fuera(scene) && R.rol) R.botin(scene, hay);",
                 "        R.sinPausa(scene, Object.keys(hay).length > 0); if (R.rol) R.envia(scene, pl); R.robots(scene, pl);",
                 "      }",
                 "    };",
@@ -218025,7 +217233,7 @@
                 "// [pieza de lsRed] Ayuda: levantar a un amigo caido (fase 235, ADR-131).",
                 "//   Con alguien en pie en tu mapa, caer no es morir: Player.Estado.Ayuda = 1 retiene la muerte (evento Muerte_2_Caido) hasta Config.Red.Ayuda.Segundos; mientras te levantan, ese reloj se para. Si nadie puede ir, mueres como siempre.",
                 "//   Viaja en el estado de cada uno: cae = [numero de esta caida, lo que le queda 0-1], lev = [a quien levanto, su numero de caida, 0-1]. Con un 1 se levanta el: nadie toca la partida de otro.",
-                "//   Config.Red.Ayuda {Segundos (en el suelo), Levantar s, Rango px (de mas lejos se corta)}. Se corta tambien al disparar, rodar, recibir un golpe o caer tu.",
+                "//   Config.Red.Ayuda {Segundos (en el suelo), Levantar s, Rango px (de mas lejos se corta), CortaGolpe}. Se corta tambien al disparar, rodar o caer tu.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), R = game.lsRed; if (!R || R.piezas.Ayuda) return;",
                 "  const { g, C, T, ahora, di } = R.dentro;",
@@ -218055,11 +217263,89 @@
                 "      const L = E.lev; if (!L) return; const e = hay[L.n], o = scene.lsRedE && scene.lsRedE[L.n];",
                 "      if (!e || !e.cae || e.cae[0] !== L.cae || !o || muerte !== 0) { E.lev = null; return; }",
                 "      if (L.fin) { if (ahora() - L.fin > 3) E.lev = null; return; } // se repite hasta que se le ve en pie",
-                "      if ((pl.lsGolpes || 0) !== L.golpes || v.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1 || g.get(\"Input\").getChild(\"Disparo\").getAsNumber() === 1 || Math.hypot(o.o.getCenterXInScene() - pl.getCenterXInScene(), o.o.getCenterYInScene() - pl.getCenterYInScene()) > q.Rango * 1.5) { E.lev = null; return; }",
+                "      if ((q.CortaGolpe === 1 && (pl.lsGolpes || 0) !== L.golpes) || v.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1 || g.get(\"Input\").getChild(\"Disparo\").getAsNumber() === 1 || Math.hypot(o.o.getCenterXInScene() - pl.getCenterXInScene(), o.o.getCenterYInScene() - pl.getCenterYInScene()) > q.Rango * 1.5) { E.lev = null; return; }",
                 "      if ((L.t += dt) >= q.Levantar) L.fin = ahora();",
                 "    }",
                 "  });",
                 "  R.piezas.Ayuda = true;",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// [pieza de lsRed] Botin: cajas y restos compartidos (fase 239, ADR-134).",
+                "//   Lo que hay dentro de cada caja o cuerpo del mapa es el mismo para todos: el primero que la abre la llena y lo que uno coge desaparece para los demas. La mochila sigue siendo de cada uno.",
+                "//   Cada caja lleva Red {V (cambios), N (quien hizo el ultimo), F (firma)} en Expedicion.Mapas.<Id>.Cajas; gana el cambio mas nuevo y, a la vez, el jugador de numero mas bajo.",
+                "//   Viaja en el estado de cada uno: z = [[id, tipo, V, N, contenido, equipo o 0]]. Config.Red.Botin {Cada s (se miran las cajas), Recientes s, Turnos, Letras}",
+                "//   shortcut: si los dos cogen lo mismo en menos de lo que tarda el mensaje, los dos se lo quedan; para evitarlo tendria que repartirlo un solo juego.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), R = game.lsRed; if (!R || R.piezas.Botin) return;",
+                "  const { g, C, T, ahora, di } = R.dentro, MALAS = [\"__proto__\", \"constructor\", \"prototype\"];",
+                "  // Lo que llega de fuera: solo datos sueltos, poco hondos, y objetos que existan",
+                "  const sano = function (x, hondo) {",
+                "    if (typeof x === \"number\") return isFinite(x); if (typeof x === \"boolean\") return true; if (typeof x === \"string\") return x.length <= 60;",
+                "    if (!x || typeof x !== \"object\" || hondo > 5) return false; const k = Object.keys(x); if (k.length > 60) return false;",
+                "    return k.every(function (c) { return MALAS.indexOf(c) < 0 && sano(x[c], hondo + 1) && (c !== \"ItemId\" || x[c] === \"\" || Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Items\"), x[c])) && (c !== \"Cantidad\" || (x[c] >= 0 && x[c] <= 9999)); });",
+                "  };",
+                "  const sinBusqueda = function (l) { return l.map(function (e) { const o = Object.assign({}, e); delete o.Busqueda; return o; }); };",
+                "  const lee = function (c) { return { l: c.getChild(\"Contenido\").toJSObject() || [], q: c.hasChild(\"Equipo\") ? c.getChild(\"Equipo\").toJSObject() : 0 }; };",
+                "  const firma = function (d) { return JSON.stringify([sinBusqueda(d.l), d.q]); };",
+                "  const cuenta = function (d) { const n = {}; d.l.concat(d.q ? Object.keys(d.q).map(function (h) { return d.q[h]; }) : []).forEach(function (e) { if (e && e.ItemId) n[e.ItemId] = (n[e.ItemId] || 0) + (e.Cantidad || 1); }); return n; };",
+                "  const E = function (scene) { return scene.lsBotinE || (scene.lsBotinE = { t: 0, recientes: {}, gira: 0, hecho: {}, sale: [] }); };",
+                "  Object.assign(R, {",
+                "    botinRevisa: function (z) {",
+                "      return (Array.isArray(z) ? z : []).slice(0, 12).filter(function (q) {",
+                "        return Array.isArray(q) && q.length === 6 && typeof q[0] === \"string\" && q[0].length <= 80 && MALAS.indexOf(q[0]) < 0 && typeof q[1] === \"string\" && q[1].length <= 40 && q[2] >= 1 && q[2] <= 1e9 && q[3] >= 0 && q[3] <= 99 &&",
+                "          Array.isArray(q[4]) && q[4].length <= 60 && q[4].every(function (e) { return e && typeof e.ItemId === \"string\" && e.ItemId && sano(e, 1); }) && (q[5] === 0 || (!Array.isArray(q[5]) && sano(q[5], 1)));",
+                "      });",
+                "    },",
+                "    // Lo mio: apunta los cambios y devuelve lo que toca mandar",
+                "    botinMio: function (scene, yo) {",
+                "      const S = E(scene), t = ahora(), c = C().Botin; if (!game.lsMapa || t - S.t < c.Cada) return S.sale; S.t = t;",
+                "      const cajas = game.lsMapa.estado().getChild(\"Cajas\"), ids = [];",
+                "      Object.keys(cajas.getAllChildren()).forEach(function (id) {",
+                "        const x = cajas.getChild(id); if (!x.hasChild(\"Contenido\")) return; const d = lee(x), f = firma(d), r = x.getChild(\"Red\");",
+                "        if (r.getChild(\"F\").getAsString() !== f) { r.getChild(\"F\").setString(f); r.getChild(\"V\").setNumber(r.getChild(\"V\").getAsNumber() + 1); r.getChild(\"N\").setNumber(yo); S.recientes[id] = t; }",
+                "        ids.push(id);",
+                "      });",
+                "      // primero lo que acaba de cambiar; el resto va por turnos, para el que llega despues o pierde un mensaje",
+                "      const l = ids.filter(function (id) { return t - (S.recientes[id] || -1e9) < c.Recientes; });",
+                "      for (let i = 0; i < Math.min(c.Turnos, ids.length); i++) { const id = ids[S.gira++ % ids.length]; if (l.indexOf(id) < 0) l.push(id); }",
+                "      let letras = 0; S.sale = [];",
+                "      l.forEach(function (id) {",
+                "        const x = cajas.getChild(id), d = lee(x), q = [id, x.getChild(\"Tipo\").getAsString(), x.getChild(\"Red\").getChild(\"V\").getAsNumber(), x.getChild(\"Red\").getChild(\"N\").getAsNumber(), d.l, d.q], n = JSON.stringify(q).length;",
+                "        if (!S.sale.length || letras + n <= c.Letras) { S.sale.push(q); letras += n; }",
+                "      });",
+                "      return S.sale;",
+                "    },",
+                "    botin: function (scene, hay) {",
+                "      if (!game.lsMapa) return;",
+                "      const S = E(scene), cajas = game.lsMapa.estado().getChild(\"Cajas\"), U = scene.lsInvUI;",
+                "      Object.keys(hay).forEach(function (n) {",
+                "        const p = hay[n]; if (S.hecho[n] === p.z) return; let pendiente = false;",
+                "        p.z.forEach(function (q) {",
+                "          const id = q[0], hayCaja = cajas.hasChild(id), x = hayCaja ? cajas.getChild(id) : null, tiene = !!x && x.hasChild(\"Contenido\");",
+                "          if (tiene) { const v = x.getChild(\"Red\").getChild(\"V\").getAsNumber(), de = x.getChild(\"Red\").getChild(\"N\").getAsNumber(); if (q[2] < v || (q[2] === v && q[3] >= de)) return; }",
+                "          const abierta = tiene && U && U.abierto && U.otro === x.getChild(\"Contenido\");",
+                "          if (abierta && U.drag) { pendiente = true; return; } // con un objeto en la mano no se le cambia la caja",
+                "          const antes = tiene ? lee(x) : null, mias = {}; if (antes) antes.l.forEach(function (e) { mias[e.uid] = e; });",
+                "          const l = q[4].map(function (e) { const o = Object.assign({}, e), m = mias[e.uid]; if (m) { delete o.Busqueda; if (m.Busqueda) o.Busqueda = m.Busqueda; } return o; });",
+                "          const y = cajas.getChild(id); y.getChild(\"Tipo\").setString(q[1]); y.getChild(\"Contenido\").fromJSObject(l); if (q[5]) y.getChild(\"Equipo\").fromJSObject(q[5]);",
+                "          const d = lee(y), r = y.getChild(\"Red\"); r.getChild(\"V\").setNumber(q[2]); r.getChild(\"N\").setNumber(q[3]); r.getChild(\"F\").setString(firma(d));",
+                "          if (!tiene) scene.lsCajasVistas = false; // se ve abierta",
+                "          if (abierta) U.sucio = true;",
+                "          if (antes) { const a = cuenta(antes), b = cuenta(d), idos = Object.keys(a).filter(function (k) { return a[k] > (b[k] || 0); }).map(function (k) { return (game.lsInv ? game.lsInv.nombre(k) : k) + (a[k] - (b[k] || 0) > 1 ? \" x\" + (a[k] - (b[k] || 0)) : \"\"); });",
+                "            if (idos.length) di(scene, T(\"Coge\").replace(\"{cosas}\", idos.slice(0, 3).join(\", \"))); }",
+                "        });",
+                "        if (!pendiente) S.hecho[n] = p.z;",
+                "      });",
+                "    }",
+                "  });",
+                "  R.piezas.Botin = true;",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",
@@ -218099,7 +217385,8 @@
                 "    marcas: function (scene, pl, L) {",
                 "      const M = C().Marcas, D = scene.lsRedDib || (scene.lsRedDib = scene.createObject(\"UI_Inv_Dibujo\")); D.setLayer(\"Avisos\"); D.setZOrder(59);",
                 "      const hay = R.presentes(scene), una = function (o, n, cae) {",
-                "        const x = o.getCenterXInScene(), y = o.getDrawableY() - M.Alto, l = M.Lados[n % M.Lados.length] || 16, figura = function (r) { for (let i = 0; i <= l; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / l, px = x + Math.cos(a) * r, py = y - Math.sin(a) * r; if (i) D.drawPathLineTo(px, py); else D.beginFillPath(px, py); } D.endFillPath(); };",
+                "        let x = o.getCenterXInScene(), y = o.getDrawableY() - M.Alto; const cam = cae && scene.getLayer(\"\"); if (cam && cam.getCameraWidth) { const w = cam.getCameraWidth() / 2 - 24, h = cam.getCameraHeight() / 2 - 24; x = Math.max(cam.getCameraX() - w, Math.min(cam.getCameraX() + w, x)); y = Math.max(cam.getCameraY() - h, Math.min(cam.getCameraY() + h, y)); } // caido fuera de la pantalla: en el borde",
+                "        const l = M.Lados[n % M.Lados.length] || 16, figura = function (r) { for (let i = 0; i <= l; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / l, px = x + Math.cos(a) * r, py = y - Math.sin(a) * r; if (i) D.drawPathLineTo(px, py); else D.beginFillPath(px, py); } D.endFillPath(); };",
                 "        D.setOutlineSize(0); D.setFillOpacity(230); D.setFillColor(\"10;10;14\"); figura(M.Tam + 2); D.setFillOpacity(255); D.setFillColor(M.Colores[n % M.Colores.length]); figura(M.Tam);",
                 "        if (cae) { // caido: lo que le queda, o cuanto falta para que este en pie",
                 "          const k = R.levantan(scene, hay, n, cae[0]); D.setFillColor(k < 0 ? M.Caido : M.Levanta); D.drawTorus(x, y, M.Tam + 4, M.Tam + 7, -90, -90 + 360 * (k < 0 ? cae[1] : k));",
@@ -218124,15 +217411,15 @@
                 "          linea(T(Q.mio ? \"Pregunta\" : \"Propone\").replace(\"{mapa}\", R.nombreEscena(Q.e)), 84, 18, E.Acento); if (Q.mio) { linea(T(\"Esperando\"), 130, 15, E.Apagado); boton(\"Cancelar\", 206, function () { R.deja(scene, \"\"); }); return; }",
                 "          boton(\"Aceptar\", 146, function () { R.contesta(scene, true); }); boton(\"Rechazar\", 206, function () { R.contesta(scene, false); }, { peligro: true }); return;",
                 "        }",
-                "        if (!R.rol) { linea(T(\"Explica\"), 80, 16); boton(\"Activar\", 200, pasa(R.activar)); return; }",
+                "        if (!R.rol) { linea(T(\"Explica\").replace(\"{max}\", C().Maximo), 80, 16); boton(\"Activar\", 200, pasa(R.activar)); return; }",
                 "        linea(R.rol === \"invitado\" ? T(\"dentro\") : !net().isReady() ? T(\"Abriendo\") : T(\"Codigo\"), 80, 16); if (R.rol === \"anfitrion\" && net().isReady()) linea(legible(R.codigo), 112, 40, E.Acento);",
-                "        linea(T(\"Conectados\").replace(\"{n}\", R.cuantos()).replace(\"{max}\", C().Maximo - 1), 172, 16, E.Apagado); boton(\"Desactivar\", 206, pasa(function () { R.salir(); }), { peligro: true }); return;",
+                "        linea(T(\"Conectados\").replace(\"{n}\", R.cuantos() + 1).replace(\"{max}\", C().Maximo), 172, 16, E.Apagado); boton(\"Desactivar\", 206, pasa(function () { R.salir(); }), { peligro: true }); return;",
                 "      }",
                 "      const s = R.escrito, busca = R.estado === \"buscando\"; linea(legible((s + \"--------\").slice(0, LARGO)), 74, 36, E.Acento); linea(R.estado && R.estado !== \"abierta\" ? T(R.estado) : T(\"Escribe\"), 122, 15, E.Apagado);",
                 "      const pon = function (t) { return pasa(function () { if (busca) return; R.estado = \"\"; R.escrito = t === \"<\" ? s.slice(0, -1) : (s + t).slice(0, LARGO); }); };",
                 "      [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"<\", \"0\"].forEach(function (t, i) { h.item(\"n\" + t, b.x + 130 + (i % 3) * 102, b.y + 160 + Math.floor(i / 3) * 54, 96, 46, t, pon(t), { al: \"center\" }); });",
                 "      h.item(\"unir\", b.x + 334, b.y + 322, 96, 46, h.TX(\"Red\", busca ? \"Cancelar\" : \"Unir\"), pasa(function () { if (busca) R.salir(); else if (s.length === LARGO) R.unir(s); }), { al: \"center\", activo: s.length === LARGO });",
-                "      linea(T(\"Explica\"), 384, 13, E.Apagado);",
+                "      linea(T(\"Explica\").replace(\"{max}\", C().Maximo), 384, 13, E.Apagado);",
                 "      const k = g.get(\"Input\").getChild(\"TeclaNueva\"); S.tecleo = function () { const q = /^(?:Num|Numpad)([0-9])$/.exec(k.getAsString()); if (q) pon(q[1])(); else if (k.getAsString() === \"Back\") pon(\"<\")(); };",
                 "    }",
                 "  });",
