@@ -323,7 +323,12 @@ for _i in D["PuntosInteres"]:
     if _i not in D["Textos"]["Mapa"]["Interes"]: err(f"PuntosInteres.{_i}: sin nombre en Textos.Mapa.Interes (sale en el mapa)")
 if set(LEY) & set("ES123456789"): err("Config.Salas.Leyenda: E, S y 1-9 son de los Planos de PuntosInteres")
 _TE = D["Config"]["Mapa"]["Terminal"]
-if not (_TE["Senal"] > 0 and _TE["Ruido"] >= 0 and _TE["Sonido"] in D["Sonidos"] and _TE["Luz"]["Radio"] > 0): err("Config.Mapa.Terminal: Senal > 0 (s), Ruido >= 0 (px), Sonido de DatosGame.Sonidos y Luz {Radio, Color}")
+_M = D["Config"]["Mapa"]
+if not (_M["Marcas"] >= 1 and 0 < _M["Andando"] <= 1 and {"Margen", "Tam", "Texto", "Cerca"} <= set(_M["Guia"]) and all(q["X"] >= 0 and q["X"] + q["Ancho"] <= 1280 and q["Y"] + q["Alto"] <= 720 for q in (_M["Panel"], _M["PanelTactil"]))): err("Config.Mapa: Marcas >= 1, Andando 0-1, Guia {Margen, Tam, Texto, Cerca} y paneles dentro de la pantalla")
+if not D["Config"]["Red"]["Regalo"]["Rango"] > 0: err("Config.Red.Regalo: Rango > 0 (px)")
+for _k, _p in D["Puertas"].items():
+    if not 0 <= _p.get("Abierta", 0) <= 1 or (_p.get("Abierta") and _p["Cierra"]): err(f"Puertas.{_k}.Abierta: 0-1, y solo en una que no se cierre sola")
+if not (_TE["Ruido"] >= 0 and _TE["Sonido"] in D["Sonidos"] and _TE["Luz"]["Radio"] > 0): err("Config.Mapa.Terminal: Ruido >= 0 (px), Sonido de DatosGame.Sonidos y Luz {Radio, Color}")
 for k, m in D["Mapas"].items():
     r = m.get("Reparto")
     if not r: continue
@@ -348,8 +353,12 @@ for k, e in EN.items():
     g = (e.get("Combate") or {}).get("Granada")
     if g and (I.get(g.get("ItemId"), {}).get("Tipo") != "arrojadizo" or g.get("Explosion") not in D["Explosiones"] or min(g.get("Cantidad", 0), g.get("Cada", 0), g.get("Oculto", 0)) <= 0): err(f"Enemigos.{k}.Combate.Granada: ItemId arrojadizo, Explosion de Explosiones, Cantidad, Cada y Oculto > 0")
 # Capas de las escenas jugables: base, Lighting (oscurece solo el mundo) y Avisos (barras y lupas, sin oscurecer). Cada tipo de cosa va siempre en su orden Z
+for _l in p["layouts"]:  # fase 241: un paso o una salida copiados de otra instancia heredaban su tamano y su transparencia
+    for _i in _l["instances"]:
+        if _i["name"] in ("Portal", "PuntoExtraccion", "Interruptor") and (_i.get("opacity", 255) != 255 or _i["name"] == "Portal" and _i["customSize"]): err(f"{_l['name']}: {_i['name']} en ({_i['x']}, {_i['y']}) va estirado o transparente")
 for _k, _q in D["Portales"].items():  # forma de un paso entre mapas (fase 231)
     if _k not in {a["name"] for o in p["objects"] if o["name"] == "Portal" for a in o["animations"]}: err(f"Portales.{_k}: el objeto Portal no tiene esa animacion (Herramientas/arte_mundo.py)")
+    if not (_q.get("Luz") or {}).get("Radio") or not re.fullmatch(r"\d+;\d+;\d+", _q["Luz"].get("Color", "")): err(f"Portales.{_k}: Luz lleva Radio y Color (r;g;b)")
     if not D["Textos"]["Portales"].get(_k) or _q["Sonido"] not in D["Sonidos"] or _q["Transicion"] not in D["Transiciones"]: err(f"Portales.{_k}: falta su texto en Textos.Portales, su Sonido o su Transicion")
 ORDENZ = {"Suelos": 0, "Decoraciones": 1, "PuntoExtraccion": 2, "Colisiones": 3, "Portal": 4, "Contenedor": 4, "Puerta": 4}
 for l in p["layouts"]:
@@ -437,7 +446,7 @@ for k, m in D["Mapas"].items():
 # Interiores (ADR-065) y mensajes (ADR-064)
 for k, x in D.get("Interiores", {}).items():
     if not re.fullmatch(r"(\d+;\d+;\d+)?", x.get("Techo", "falta")): err(f"Interiores.{k}: Techo = \"r;g;b\" o \"\" (sin techo)")
-    if not (0 <= x.get("Oscurece", -1) <= 1 and x.get("Margen", -1) >= 0 and x.get("Duracion", 0) > 0 and 0 < x.get("ZoomMin", 0) <= x.get("ZoomMax", 0)): err(f"Interiores.{k}: Oscurece 0-1, Margen >= 0, Duracion > 0 y 0 < ZoomMin <= ZoomMax")
+    if not (0 <= x.get("Oscurece", -1) <= 1 and x.get("Margen", -1) >= 0 and x.get("Aire", -1) >= 0 and 0 <= x.get("Sigue", -1) <= 1 and x.get("Duracion", 0) > 0 and 0 < x.get("ZoomMin", 0) <= x.get("ZoomMax", 0)): err(f"Interiores.{k}: Oscurece y Sigue 0-1, Margen y Aire >= 0, Duracion > 0 y 0 < ZoomMin <= ZoomMax")
 for k in ("Zona", "Aviso"):
     if k not in D["Config"].get("Mensajes", {}): err(f"Config.Mensajes.{k}: falta")
 for k, x in D["Config"].get("Mensajes", {}).items():

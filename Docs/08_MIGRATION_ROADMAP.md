@@ -213,6 +213,25 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - **Pruebas:** S (`sim.js`) · M (`Docs/12` «Fases 238-240»).
 - **Queda (sin aprobar):** ver «Qué falta» abajo.
 
+### ◐ EST-65 Nada atraviesa una pared · pedido por el usuario (fase 241)
+- **Solución:** ADR-135. De paso, corregido un golpe cuerpo a cuerpo que creaba una zona de daño por fotograma y podía contar varias veces.
+- **Pruebas:** S (`sim.js`, `navegacion.js`) · M (`Docs/12` «Fases 241-245»).
+
+### ◐ EST-66 Pasos centrados, enfoque de salas y cinemáticas · pedido por el usuario (fases 241 y 242)
+- **Solución:** los pasos tienen su propia luz centrada (`Portales.<Forma>.Luz`); pasos, salidas e interruptores estaban al 20 % de opacidad. Enfoque con aire para el HUD (`Interiores.<Id>.Aire` y `Sigue`).
+- **Pruebas:** S (`sim.js`, `red.js`) y vista dibujada de los pasos · M.
+
+### ◐ EST-67 Mapa con una marca, terminales útiles y mapa compartido · pedido por el usuario (fase 243)
+- **Solución:** ADR-135. **Pruebas:** S (`carto.js`, `red.js`) · M; el mapa con dedos y joystick, en un aparato.
+
+### ◐ EST-68 Dar objetos a un amigo · pedido por el usuario (fase 244)
+- **Evidencia (leído):** cada juego escribe solo su propio perfil al acabar una expedición; el botín y el almacén ya eran de cada uno.
+- **Solución:** ADR-135. **Pruebas:** S (`red.js`) · M con dos aparatos.
+
+### ◐ EST-69 Saqueo y generación · pedido por el usuario (fase 245)
+- **Solución:** destello del color de la calidad al descubrir; terminales de espaldas a una pared; parte de las puertas de madera empieza abierta según la semilla.
+- **Pruebas:** S (`reparto.js`, `azar.js`) · M.
+
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
 2. Primera expedición guiada y un motivo para volver (EST-43).
@@ -268,4 +287,4 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - Cerrar el juego a mitad de una expedición pierde lo llevado: regla de riesgo del juego.
 
 ## Decisiones aprobadas que siguen valiendo (usuario, 23-dic-2026)
-Lo cartografiado se conserva al morir; el mapa abierto se cierra al moverse; excepciones de rareza de ADR-099 con la recompensa dorada de `Mis_Capataz`; la Unidad pesada deja su arma inservible; las tiendas venden hasta el tope del nivel más alto abierto. **Fuera:** minimapa permanente, aviso de sector en el HUD, más armas o jefes, otro generador de mapas y cambiar la navegación.
+Lo cartografiado se conserva al morir; (el mapa abierto se cerraba al moverse hasta la fase 243, ADR-135); excepciones de rareza de ADR-099 con la recompensa dorada de `Mis_Capataz`; la Unidad pesada deja su arma inservible; las tiendas venden hasta el tope del nivel más alto abierto. **Fuera:** minimapa permanente, aviso de sector en el HUD, más armas o jefes, otro generador de mapas y cambiar la navegación.

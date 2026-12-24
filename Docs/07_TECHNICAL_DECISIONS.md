@@ -866,3 +866,14 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Levantar a un amigo:** un golpe ya no lo corta (`Config.Red.Ayuda.CortaGolpe` = 0), 40 s en el suelo, 3 s para levantar, 70 px, y si cae fuera de la pantalla su marca queda en el borde. Cambia los números de ADR-131.
 - **Red:** `Config.Red.Version` = 4.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor ni con dos aparatos.
+
+## ADR-135 — Lo justo detrás de una pared, el mapa que acompaña y dar objetos a un amigo (pedido por el usuario el 24-dic-2026)
+- **Paredes:** lo que se usa con F, las explosiones, los avisos de granada enemiga y los golpes de cerca preguntan a los tiles (`lsNivel`, pieza Muros). `Explosiones.<Id>.Muros` pasa a ser una parte de 0 a 1: cuánto daño quita una pared. Fragmentación y las demás, 1; Pulso, 0,6.
+- **Mapa:** una sola marca por nivel (`Config.Mapa.Marcas`), con clic o toque, y se ve en el mundo con su distancia. Se anda con el mapa abierto: sustituye a la decisión de cerrarlo al moverse. Sigue cerrándose con un golpe.
+- **Terminales:** antes solo dejaban aros que caducaban. Ahora cada uno, una vez por expedición, enseña las salidas de su sector y la más cercana que no conozcas, los lugares del sector con su nombre, y pone tu marca en esa salida si no tenías. Cambia a ADR-104.
+- **Dar objetos:** excepción única a «nada de red escribe la mochila» (ADR-116): lo mete el juego de quien lo recibe, tras limpiarlo, y quien lo da no lo pierde hasta la confirmación. **Límite conocido:** si se corta justo en medio, lo tienen los dos.
+- **Compartido con un amigo:** marca, salidas encontradas y terminales usados. Lo explorado, no.
+- **Cinemáticas:** saltar pide mantener F un momento, eres intocable mientras dura y 1 s después, y ningún menú ni invitación la corta.
+- **Red:** `Config.Red.Version` = 5.
+- **Números míos, sin confirmar:** 0,6 de Pulso, 64 px de aire y 0,35 de seguimiento en interiores, 260 px para dar, 30 % de puertas de madera abiertas, una salida por terminal.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor ni con dos aparatos.
