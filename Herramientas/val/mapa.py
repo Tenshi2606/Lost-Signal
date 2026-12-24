@@ -162,6 +162,9 @@ for m in escenas:
         if not otra: mal("Portal", var(i, "Id"), "escena destino inexistente", md.get("Escena")); continue
         llega = [j for j in otra["instances"] if j["name"] == "Portal" and var(j, "Id", "") == var(i, "Llegada", "")]
         if not llega: mal("Portal", var(i, "Id"), "Llegada", var(i, "Llegada"), "no existe en", otra["name"]); continue
+        an = OBJ["Portal"]["animations"]; k = next((int(v["value"]) for v in i["numberProperties"] if v["name"] == "animation"), 0); forma = an[k]["name"] if k < len(an) else ""  # fase 231
+        if forma not in D["Portales"]: mal("Portal", var(i, "Id"), "sin forma: elige su animacion entre", ", ".join(D["Portales"]))
+        elif forma != "EscaleraBaja" and not all(libre(i["x"] + x, i["y"] - 16) for x in (16, 48)): mal("Portal", var(i, "Id"), forma, "va pegado a un muro al norte")
         r = libre(i["x"] + var(i, "SalidaX", 40) + 16, i["y"] + var(i, "SalidaY", 0) + 16)  # al llegar por este portal
         if r: mal("llegada junto al portal", var(i, "Id"), r)
     for i in m["instances"]:

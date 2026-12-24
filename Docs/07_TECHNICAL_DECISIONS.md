@@ -487,6 +487,7 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Estado:** implementada (fase 141). Sin probar en GDevelop.
 
 ## ADR-080 — El kit inicial se renueva al extraer y no vale nada (pedida por el usuario, 22-dic-2026)
+> Cambiada por ADR-126: ahora se repone una vez por expedición, aunque mueras, y lo del kit se puede vender una vez extraído.
 - **Decisión:** la marca va en el objeto (`Estado.Kit`), no en una lista aparte: así sobrevive a tirarlo, guardarlo o cargar la partida. Cambio aditivo: `Perfil.Version` sigue en 3.
 - **Consecuencia:** quien muere con el kit no puede pedir otro hasta extraer.
 - **Estado:** implementada (fase 142). Sin probar en GDevelop.
@@ -802,3 +803,44 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Compatibilidad:** aditiva. Una partida vieja, sin Id, tiene el kit de `Defecto`, que es el de siempre.
 - **Límite:** los textos de la introducción son provisionales (`Textos.Introduccion`).
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-126 — El Encargado repone lo que falta, una vez por expedición (el usuario lo pidió el 24-dic-2026; cambia ADR-080)
+- **Problema:** el kit solo volvía al extraer y solo si no tenías ningún arma en ningún sitio, así que al morir te quedabas sin nada.
+- **Decisión:** `Condiciones.Renueva` = "Expediciones": cuenta salir, acabes como acabes. `lsInv.kitFalta(perfil)` mira arma, sus balas, curas, chaleco y mochila en el equipo, la mochila, la caja fuerte y el almacén, y da solo lo que no tengas (lo inutilizado no cuenta). Sale de tu kit y, si el kit no lo trae, de `Config.KitBasico.Reposicion` (el chaleco).
+- **La marca «no $»:** lo gratis y lo comprado no se vende hasta extraerlo una vez; `limpiaMarca` la quita a los dos. Antes lo del kit no se vendía nunca.
+- **Riesgo:** quien guarde todo en el almacén no recibe nada; quien venda lo que extrae puede ganar unos créditos por salida.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-127 — Los robots recargan y se cubren como un jugador, y se impulsan (el usuario lo pidió el 24-dic-2026)
+- **Decisión:** tres datos. `Tactica.Asoma {Rafagas, Veces}`: sale del refugio, suelta sus ráfagas y se vuelve a tapar. `Config.IA.RecargaAntes`: recarga antes de quedarse a cero si está a cubierto o hace rato que no te ve; mientras recarga busca refugio o retrocede, nunca avanza. `IA.Dash {Cada, Paso, Velocidad, Impulso}`: salto corto de lado, hacia ti o hacia atrás, con estela.
+- **Munición:** infinita, pero el cargador se vacía.
+- **Dos enemigos nuevos** con esos datos: `RobotVeloz` y `RobotCazador`, solo en el Nivel 1 y el Centro. Papel de cada uno: `Docs/20`.
+- **Límite:** un impulso va recto y no pasa de 600 px/s (`val/enemigos.py`), para que `lsNav.desplaza` no cruce muros.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-128 — Un paso entre mapas tiene forma (el usuario lo pidió el 24-dic-2026)
+- **Decisión:** `DatosGame.Portales.<Forma>` {Sonido, Transicion} y la animación del mismo nombre del objeto `Portal`: EscaleraBaja, EscaleraSube, Ventana y Tunel. La forma es la animación de la instancia; el texto sale de `Textos.Portales`. Nada de lógica nueva: sigue siendo el mismo portal.
+- **Colocación:** la escalera que baja va en el suelo; las otras tres, contra una pared al norte. `backrooms.py` busca ese sitio solo y, si no lo hay, pone una escalera que baja. `val/mapa.py` lo comprueba.
+- **Límite:** los dibujos son provisionales.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-129 — Salidas libres lejos, y salas con sentido (el usuario lo pidió el 24-dic-2026)
+- **Salidas:** `Reparto.Salidas.Libres {Entrada, Separacion}`. Las que no piden nada quedan lejos de donde entras esa vez y de las que sí piden algo. Si no cabe, se afloja poco a poco, como el resto del reparto.
+- **Salas:** las zonas Enfermería pasan a Cocina o Vestuario. Diez muebles más y cinco puntos de interés, con `Muebles {letra: tipo}` en su plano para poner varios tipos distintos. Cada nivel tiene su lista.
+- **Zonas tóxicas y de descargas:** fuera de todos los niveles y plantillas; el código, los datos y sus pruebas siguen. Idea del usuario: un nivel especial de túneles de búnker (EST-56).
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-130 — Una librería grande va en piezas (el usuario lo pidió el 24-dic-2026)
+- **Problema:** once sistemas crecían en un solo bloque cada uno.
+- **Decisión:** la librería sigue siendo una (`game.lsX`, mismos métodos). Su bloque es el **núcleo**: crea el objeto, `lsX.piezas = {}` y `lsX.dentro` (funciones y constantes privadas que las piezas necesitan). Los bloques siguientes, en el mismo grupo, son **piezas**: empiezan por `// [pieza de lsX] Nombre: ...`, se ejecutan una vez y añaden sus métodos con `Object.assign`. Lo que corre cada fotograma va al final, en la pieza `Paso`.
+- **Inventario y saqueo** no son objetos sino pasos de un fotograma: cada pieza recibe lo común en `K` por `scene.lsInvPaso` / `scene.lsSaqueoPaso`, y solo corre si la anterior llegó al final.
+- **Descartado:** una librería nueva por trozo (cambiaría todas las llamadas) y extensiones de GDevelop (regla 5).
+- **Control:** `val/librerias.py`, tope de 24 mil letras por bloque. Las pruebas las ven enteras gracias a `val/junta.js`; `piezas.py` también.
+- **Estado:** aceptada e implementada; partidas simuladas idénticas; sin probar en el motor.
+
+## ADR-131 — Levantar a un amigo caído (el usuario pidió avanzar el multijugador el 24-dic-2026)
+- **Decisión:** con alguien en pie en tu mapa, a 0 de integridad caes en lugar de morir. Tienes `Config.Red.Ayuda.Segundos`; un amigo te levanta con F durante `Levantar` segundos, y mientras tanto tu reloj se para. Si no queda nadie en pie, mueres. Solo o sin red, nada cambia (`Config.Muerte.Caido` sigue en 0).
+- **Cómo:** pieza `lsRed.Ayuda`. `Player.Estado.Ayuda` = 1 retiene el evento de muerte. Cada uno dice «estoy caído» y «te levanto»; el que se levanta lo hace él, con la revivida de la fase 113.
+- **Números míos, sin confirmar:** 25 s en el suelo, 4 s para levantar, 55 px.
+- **Red:** `Config.Red.Version` pasa a 3: dos versiones distintas no se juntan.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor ni con dos aparatos.

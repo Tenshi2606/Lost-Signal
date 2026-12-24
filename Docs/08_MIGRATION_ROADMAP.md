@@ -164,6 +164,36 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 ### ◐ EST-51 Enemigos de zona repetidos con un amigo · fallo encontrado por `azar.js` (fase 226)
 - **Causa:** si el amigo ya había traído un enemigo de una zona, al pisarla tú salía otro con el mismo Id. **Solución:** la zona se salta los que ya están. **Pruebas:** S (`sim.js`, semilla 6 del Nivel 1).
 
+### ◐ EST-52 El kit gratis no llegaba · fallo confirmado (fase 228)
+- **Causa:** exigía no tener ningún arma y haber extraído. **Solución:** ADR-126. **Pruebas:** S (`sim.js`, `guardado.js`) · M.
+
+### ◐ EST-53 Robots que recargan, se asoman y se impulsan · mejora pedida (fases 229 y 230)
+- **Solución:** ADR-127. **Pruebas:** S (`navegacion.js`: tiempo a cubierto, recargas al descubierto y saltos) · M: si se sienten justos solo se sabe jugando.
+
+### ◐ EST-54 Pasos con forma, salidas y muebles · mejora pedida (fases 231 a 233)
+- **Solución:** ADR-128 y ADR-129. **Pruebas:** V · S (`mapa.py`, `reparto.js`, `botin.js`) · M.
+
+### ◐ EST-55 Dos montones con el mismo identificador · fallo encontrado por `azar.js` (fase 233)
+- **Causa:** si solo cabía una parte de un montón, `lsInv.meter` dejaba el sobrante con el mismo `uid` que la parte guardada. **Solución:** el sobrante recibe uno nuevo. **Pruebas:** S (`sim.js`, semilla 231 del Nivel 0).
+
+### ⏸ EST-56 Nivel especial de túneles de búnker · idea del usuario (24-dic)
+- Ahí irían las zonas tóxicas y de descargas, hoy fuera de los mapas. Basta con poner `Fuga` y `Subestacion` en su `Reparto.Interes.Lista` y su línea en `Ajustes.Excepciones`. **Espera:** a que lo pida.
+
+### ◐ EST-57 Los sistemas grandes, en piezas · deuda (fase 234)
+- **Problema:** `lsIA` era un solo bloque de 57 mil letras; inventario, objetos, comercio, misiones y reparto iban detrás. Cada cambio obligaba a leerlo todo.
+- **Solución:** ADR-130. Van en piezas `lsIA`, `lsInv`, `lsComercio`, `lsMisiones`, `lsReparto`, `lsRed`, `lsArmas`, `lsNivel`, `lsExtraccion`, el inventario y el saqueo. El código se ha movido, no reescrito.
+- **Para que no vuelva:** `val/librerias.py` falla si un bloque pasa de 24 mil letras o si a una pieza le falta algo de su núcleo.
+- **Acepta:** la misma partida al azar sale igual línea a línea antes y después. **Pruebas:** S (hecho, semillas 262 y 263) · M (jugar con normalidad, sin errores en la consola).
+- **Queda:** `sim.js` y `datos.py` siguen siendo archivos grandes; son pruebas, no van en el juego.
+
+### ◐ EST-58 Dos jefes a la vez con un amigo · fallo encontrado por `azar.js` (fase 235)
+- **Causa:** `lsEspejos` creaba el jefe del otro jugador aunque aquí siguiera vivo uno distinto (por ejemplo, el de una misión tuya).
+- **Solución:** espera a que el primero se retire. **Pruebas:** S (`red.js` y `azar.js`) · M con dos aparatos.
+
+### ◐ EST-59 Levantar a un amigo caído · mejora del multijugador (fase 235)
+- **Solución:** ADR-131. Punto 6 de `Docs/29` §3. Quedan cajas y botín compartidos, y viajar juntos por un portal.
+- **Pruebas:** S (`red.js`, `azar.js`) · M con dos aparatos (`Docs/12` «Fases 234-235»).
+
 ## P3 — Rendimiento
 
 ### ⏸ EST-12 Medir en GDevelop (P0.3) · rendimiento

@@ -18,7 +18,7 @@ El **plano** (muros, puertas, zonas, rutas) lo dibujas tú o el generador, y no 
 ## 2. Reglas de un mapa (`Reparto`)
 El apartado que falta no se toca. Un mapa sin `Reparto` se queda como está en el editor.
 - `Sectores [columnas, filas]`: todo se reparte primero en los sectores con menos cosas.
-- `Salidas {Separacion, Entrada, Rutas, Tile, Interruptor {Min, Max}}`: píxeles entre salidas y hasta cualquier entrada o portal. `Rutas 2` = tiene que haber dos caminos distintos. El interruptor queda entre Min y Max de su salida.
+- `Salidas {Separacion, Entrada, Rutas, Tile, Interruptor {Min, Max}}`: píxeles entre salidas y hasta cualquier entrada o portal. `Rutas 2` = tiene que haber dos caminos distintos. El interruptor queda entre Min y Max de su salida. `Libres {Entrada, Separacion}` (fase 232) = lo lejos que quedan las que no piden nada de donde entras esa vez y de las que sí piden algo.
 - `Interes {Presupuesto, Separacion, Entrada, Lista [{Id, Peso}]}`: se eligen puntos hasta gastar el presupuesto; cada uno cuesta su `Importancia` y los importantes salen más lejos de las entradas.
 - `Terminales {Cantidad, Separacion, Entrada}` (fase 181): como mucho uno por sector. Lo que dan y cuánto dura: `Config.Mapa.Terminal`.
 - `Cajas {Separacion}`: las sueltas van a rincones.
@@ -35,7 +35,7 @@ Si algo no cabe, afloja la separación al 80, 60 y 40 %. Si ni así, se queda do
 - Las puertas con llave cuentan como cerradas: ninguna salida ni caja suelta queda detrás de una.
 
 ## 4. Puntos de interés
-`DatosGame.PuntosInteres.<Id>` {Categoria, Importancia 1-3, Plano, Cajas, Suelto, Encuentro}. El `Plano` es de 5 x 5 como mucho, con las letras de `Config.Salas.Leyenda` y además `1`-`9` = caja, `E` = encuentro, `S` = un mueble de `Mueble` con la tabla `Suelto` (fase 224). Necesita un claro de 7 x 7 y sale centrado en él, girado o en espejo al azar (fase 205): no cuentes con qué lado mira a dónde.
+`DatosGame.PuntosInteres.<Id>` {Categoria, Importancia 1-3, Plano, Cajas, Suelto, Encuentro}. El `Plano` es de 5 x 5 como mucho, con las letras de `Config.Salas.Leyenda` y además `1`-`9` = caja, `E` = encuentro, `S` = un mueble de `Mueble` con la tabla `Suelto` (fase 224); una letra de `Muebles {letra: tipo}` = ese mueble con su propio botín (fase 233). Necesita un claro de 7 x 7 y sale centrado en él, girado o en espejo al azar (fase 205): no cuentes con qué lado mira a dónde.
 
 | Id | Categoría | Importancia | Qué hay |
 |---|---|---|---|
@@ -47,6 +47,12 @@ Si algo no cabe, afloja la separación al 80, 60 y 40 %. Si ni así, se queda do
 | `Puesto` | Enemigos | 3 | armas y caja reforzada con dos robots |
 | `Fuga` | Peligro | 2 | aire tóxico; premio y material de taller |
 | `Subestacion` | Peligro | 3 | descargas a ratos; premio y armas |
+| `Comedor`, `Campamento` | Supervivencia | 1 | comida y curas; nevera y expendedora, o petates y troncos |
+| `Despacho`, `Vertedero` | Material | 1 | papeles, o chatarra y barriles |
+| `Tienda` | Material | 2 | congelador, caja registradora y carrito |
+
+`Fuga` y `Subestacion` no salen hoy en ningún nivel (ADR-129).
+
 
 **Peligro (fase 221, ADR-121):** con `Peligro` = un Id de `DatosGame.Peligros`, el punto queda dentro de una zona que hace daño (su plano y una casilla más). Su primera caja es el premio: tiene que valer más que una caja reforzada, y `Interes_<Id>` va en `Ajustes.Excepciones` de cada mapa que lo use. Zona suelta, sin punto de interés: una `ZonaTrigger` con la variable `Peligro`. Campos: cabecera de `lsPeligro`.
 

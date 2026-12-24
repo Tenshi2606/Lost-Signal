@@ -6,9 +6,9 @@ globals().update(genera(dict(
     PUERTAS={"Madera": 4, "Metal": 1, "": 4}, PUERTA_BOTIN="Madera",
     DESCRIPCION="Pasillos amarillos que se repiten. El zumbido no para nunca.", PELIGRO=1, DESDE_SANTUARIO=1, SONIDO="AmbienteNivel", TRANSICION="Glitch",
     EN={"Nombre": "Level 0", "Descripcion": "Yellow corridors, over and over. The hum never stops."},
-    BOTIN=[("Enfermeria", 1, 1, 2, 1, 6, ["Caja", "Caja", "Caja"]), ("Oficinas", 9, 5, 2, 2, 4, ["Caja", "Caja", "Caja", "CajaRica"])],
+    BOTIN=[("Cocina", 1, 1, 2, 1, 6, ["Caja", "Caja", "Caja"]), ("Oficinas", 9, 5, 2, 2, 4, ["Caja", "Caja", "Caja", "CajaRica"])],
     CAJAS=["Caja"] * 9 + ["CajaArmas"] * 2,
-    PORTALES=[("Nivel0_Bajada", "Nivel1", "Nivel1_Subida", "Nivel 1", 13, 8)],
+    PORTALES=[("Nivel0_Bajada", "Nivel1", "Nivel1_Subida", "Nivel 1", 13, 8, "EscaleraBaja")],
     EXTRACCION=[("Escalera", 7, 0, 8), ("Montacargas", 11, 13, 0)], ENTRADAS=5, INTERIOR="Edificio", SALAS_CAMBIAN=(26, "Oficina"),
     RUTAS={"Skorn_A": (5, 3, 0), "Skorn_B": (5, 3, 0), "Skorn_C": (4, 3, 0), "Robots_A": (6, 3, 1), "Robots_B": (6, 3, 1), "Explora": (12, 4, 1)},
     PATRULLAS={"Inicio": 3, "Max": 4, "Cada": 50, "Distancia": 700, "Grupos": [

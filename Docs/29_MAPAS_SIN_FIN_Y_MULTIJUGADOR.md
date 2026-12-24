@@ -33,7 +33,7 @@ Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se le
 ## 3. Multijugador: qué está listo y qué falta
 **Prealfa y apagado de serie (fase 220, ADR-120):** se enciende en Opciones > General. No condiciona lo nuevo; se pulirá al final.
 
-**Hoy (fases 214 y 218, ADR-116 a 118):** el anfitrión activa en el menú de pausa y da un código; el amigo entra desde el menú principal. Hasta cuatro. Se sale de expedición si todos aceptan. Se comparten el reparto del mapa, los robots, los enemigos (los lleva uno), los ruidos y las puertas. De la lista «Falta», 1 y 3 están hechos para los enemigos; quedan cajas y botín (2), levantar a un caído (6) y viajar juntos por un portal (8).
+**Hoy (fases 214 y 218, ADR-116 a 118):** el anfitrión activa en el menú de pausa y da un código; el amigo entra desde el menú principal. Hasta cuatro. Se sale de expedición si todos aceptan. Se comparten el reparto del mapa, los robots, los enemigos (los lleva uno), los ruidos y las puertas. De la lista «Falta», 1 y 3 están hechos para los enemigos; 6 también (fase 235, ADR-131: con un amigo en pie caes en lugar de morir, y él te levanta con F). Quedan cajas y botín (2) y viajar juntos por un portal (8).
 
 **Arreglado en la fase 132**
 | Fallaba porque | Ahora |

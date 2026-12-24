@@ -38,6 +38,30 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 234-235: sistemas en piezas y levantar a un amigo
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Previsualiza el Santuario y un nivel con la consola del depurador abierta. | Ningún error en rojo. | |
+| 2 | Abre inventario, almacén, tienda y taller; arrastra, equipa, tira y recoge algo. | Todo igual que antes. | |
+| 3 | En un nivel: pelea, registra una caja y un cuerpo, abre una puerta, llama a una salida. | Todo igual que antes. | |
+| 4 | Con un amigo en el mismo nivel, déjate caer a 0. | Caes, sale «Has caído», y un aro rojo encima se va gastando. El amigo lo ve también. | |
+| 5 | El amigo se acerca, pulsa F y espera 4 s. | El aro se pone verde y te levantas con parte de la integridad. Un golpe, disparar o alejarse lo corta. | |
+| 6 | Caed los dos, o que el amigo salga del nivel. | Muere quien esté en el suelo. | |
+| 7 | Cae jugando solo. | Mueres como siempre. | |
+
+## Fases 228-233: kit, robots, pasos, salidas y muebles
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Muere en una expedición sin arma en el almacén y habla con el Encargado. | Te ofrece solo lo que te falta (arma, balas, curas, chaleco, mochila). Pídelo otra vez: tienes que salir antes. | |
+| 2 | Mira en el inventario lo que te ha dado e intenta venderlo. Extrae con ello y vuelve a probar. | «no $» en naranja y no se vende. Tras extraer, la marca desaparece y se vende. | |
+| 3 | Pelea con un robot de asalto (Nivel 1) cerca de un muro. | Se asoma, dispara, se tapa. Al recargar se esconde o retrocede. | |
+| 4 | En el Nivel 1, lejos de la entrada, busca al robot relámpago (amarillo) y al cazador (morado). | Se impulsan con una estela y un sonido. No cruzan muros. Se les puede ganar. | |
+| 5 | Baja del Nivel 0 al Nivel 1 y vuelve; del Nivel 1 al Centro y vuelve. | Escalera que baja, escalera que sube, ventana y túnel. Texto y sonido de cada uno. Apareces delante, no dentro del muro. | |
+| 6 | Entra dos o tres veces en cada nivel y mira el mapa. | La salida sin condición no está junto a la entrada ni pegada a las que piden algo. | |
+| 7 | Busca los muebles nuevos: expendedora, archivador, escritorio, carrito, barril, buzón, tronco… | Cambian según el nivel, se abren y su dibujo cambia. Hay cocinas y vestuarios, ninguna enfermería y ninguna zona tóxica. | |
+
 ## Fases 224-227: muebles, recogida, kits e introducción
 
 | # | Qué hacer | Qué debe pasar | Resultado |

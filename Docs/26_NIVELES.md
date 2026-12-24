@@ -38,7 +38,7 @@ Al empezar la escena lee `Colisiones` y pone tiras finas invisibles (`SombraMuro
 
 **Capas** de toda escena jugable, de abajo arriba: base (el mundo), `Lighting`, `Avisos` (barras de vida, lupas, números de daño: siguen a la cámara pero no se oscurecen) y las de interfaz.
 
-**Orden Z** en la base (lo comprueba `val/datos.py`): 0 suelo, 1 decoración, 2 portales y salidas, 3 muros, 4 puertas, cajas, cuerpos, objetos e instalaciones, 5 jugador, balas y vendedores, 6 enemigos; el arma, uno más que quien la lleva.
+**Orden Z** en la base (lo comprueba `val/datos.py`): 0 suelo, 1 decoración, 2 salidas, 3 muros, 4 pasos entre mapas, puertas, cajas, cuerpos, objetos e instalaciones, 5 jugador, balas y vendedores, 6 enemigos; el arma, uno más que quien la lleva.
 
 ## 4. Niveles backrooms
 | Nivel | Tamaño | Qué tiene |
@@ -65,7 +65,8 @@ Una `ZonaTrigger` con la variable `Botin` = Id de `DatosGame.ZonasBotin`. Las ca
 
 | Zona | Dónde | Qué da |
 |---|---|---|
-| Enfermería | Nivel 0 | Cinta, kits, placas, pantallas |
+| Cocina | Nivel 0 | latas, cinta, kits, celdas |
+| Vestuario | Centro | cinta, munición, chalecos y mochilas pequeñas |
 | Oficinas | Nivel 0 | Discos de datos, fragmentos de orbe |
 | Taller | Nivel 1 | Chatarra, componentes, baterías, piezas |
 | Armería | Nivel 1 | Munición, granadas; sus cajas de armas, armas |

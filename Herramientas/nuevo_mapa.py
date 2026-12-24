@@ -82,8 +82,9 @@ for c, r, ang in getattr(M, "APARICIONES", None) or [(*M.JUGADOR, 0)]:
     ins.append(nueva("PuntoAparicion", c * T + 16, r * T + 16, [], b=plantilla("PuntoAparicion"), angle=ang))
 for n, t, c, r in M.EXTRACCION:
     ins.append(nueva("PuntoExtraccion", c * T, r * T, [ivar("Nombre", n), ivar("Tiempo", t), ivar("Tipo", getattr(M, "TIPOS_SALIDA", {}).get(n, ""))]))
-for pid, dest, lleg, nom, c, r in M.PORTALES:
-    ins.append(nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", dest), ivar("Llegada", lleg), ivar("Nombre", nom)]))
+def portal(pid, dest, lleg, nom, c, r, forma="EscaleraBaja", sx=32, sy=66):  # forma = animacion (DatosGame.Portales); sale a (sx, sy) px del Portal
+    return nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", dest), ivar("Llegada", lleg), ivar("Nombre", nom), ivar("SalidaX", sx), ivar("SalidaY", sy)], zOrder=4, numberProperties=dibujo("Portal", forma))
+for q in M.PORTALES: ins.append(portal(*q))
 for z, n, c, r, w, h in M.ZONAS:
     ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", z), ivar("Cantidad", n)], width=w * T, height=h * T, customSize=True))
 for k, (b, c, r, w, h) in enumerate(getattr(M, "ZONAS_BOTIN", [])):
@@ -105,10 +106,10 @@ if tema:
 for o in sc["objects"]:
     if o["name"] == "Colisiones":
         o["content"]["tilesWithHitBox"] = ",".join(str(t) for t in sorted(set(int(x) for x in o["content"]["tilesWithHitBox"].split(",") if x) | set(M.TILE_HIT_COL)))
-for esc, pid, lleg, c, r in M.ENLACES:
+for esc, pid, lleg, c, r, *forma in M.ENLACES:
     otra = escena(p, esc); assert otra, "no existe la escena " + esc
     otra["instances"] = [i for i in otra["instances"] if not (i["name"] == "Portal" and any(v["name"] == "Id" and v["value"] == pid for v in i["initialVariables"]))]
-    otra["instances"].append(nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", M.ID), ivar("Llegada", lleg), ivar("Nombre", M.NOMBRE)]))
+    otra["instances"].append(portal(pid, M.ID, lleg, M.NOMBRE, c, r, *forma))
 cfg = child(dg, "Config")
 if getattr(M, "DESCRIPCION", ""):
     en = child(child(child(child(dg, "Idiomas"), "Traducciones"), "en"), "Textos")

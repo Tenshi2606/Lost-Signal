@@ -51,6 +51,25 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 
 **Regla:** un bloque que corre antes que el creador de una librería (o en una escena sin ella) debe protegerse (`const L = game.lsInv; if (!L) return;` o `E ? … : …`). En el primer fotograma esos bloques no hacen nada; desde el segundo todo existe. El validador falla si falta la guarda.
 
+## Librerías en piezas (ADR-130)
+| Sistema | Núcleo y piezas |
+|---|---|
+| `lsIA` | núcleo (memoria, pensar, perfiles) · Percepcion · Estados · Maniobras · Impulsos · Tirador · Golpes · Depurar · Paso |
+| `lsInv` | núcleo (instancias, cuadrículas, equipo, peso) · Almacen · Botin · Armas · Rapido · Kit |
+| `lsComercio` | núcleo (catálogo, precios, pagar) · Taller · Personas · Trato · Paso (vendedores) |
+| `lsMisiones` | núcleo (progreso) · Eventos · Tablon |
+| `lsReparto` | núcleo (terreno, sitios, validar) · Salidas · Lugares · Enemigos |
+| `lsRed` | núcleo (conexión, mensajes, `revisa`) · Acuerdo · Ayuda · Vista · Paso |
+| `lsArmas` | núcleo (sostener, disparar) · Balas · Mira · Jugador · Paso |
+| `lsNivel` | núcleo (montar, salas, tiles) · Luz · Botin · Paso |
+| `lsExtraccion` | núcleo (tipos, progreso) · Vista · Oleada · Paso |
+| Inventario | paneles · Raton · Dibujo, más las partes `lsInvPartes` (ADR-105) |
+| Saqueo | panel abierto · Cajas · Selector |
+
+**Añadir una pieza:** copia un bloque `// [pieza de lsX] ...`, ponlo detrás del núcleo y antes de `Paso`, cambia el nombre en la primera línea, en la guarda y en la última línea. Lo privado del núcleo se pide con `const { ... } = X.dentro` (si no está, se añade allí). Un método que ya existe en otra pieza se cambia allí, no se repite. Pasa `val/librerias.py`.
+
+**¿Cuándo?** Cuando el validador avisa del tope, o cuando lo nuevo es un tema propio (una maniobra, un tipo de panel, algo más con un amigo).
+
 ## Estado: temporal vs persistente
 - `DatosGame`: definiciones, solo lectura.
 - `Perfil`: lo único que se guarda (`ToJSON(Perfil)` en Sis_Guardado, solo al pedirlo).
@@ -138,5 +157,7 @@ Fases 211-215: **`lsRed` v1** (Sis_Red, carpeta 1 Nucleo; ADR-116): `activar`, `
 Fases 216-219: **`lsEspejos` v1** (Sis_Red, antes de `lsRed`; ADR-117): `revisa`, `mio`, `foto`, `paso`; estado en `scene.lsEspejosE`; un espejo lleva `e.lsEspejo`. `lsRed` v2: `fuera`, `presentes`, `propone`, `contesta` (ADR-118), marcas y menú sin pausa; ya no existe `lsSoloVista`, un remoto lleva `lsRedN`. `lsJugador` v5 (`todos` cuenta a los remotos). `lsMapa` v14 `foto(o)` y `recrear(scene, id, v)`. `lsNav` v7 `velocidad(e)` (úsala en vez de `pf.getSpeed()`: vale para espejos). `lsIA` v24 (`caido`, `asustado`, `espejo`, `c.pats`). `lsPatrones` v2 (cualquier enemigo). `lsPatrullas` v4, `lsEnemigos` v27 (tipo de daño `Amigo`), `lsPuertas` v7 (`q.id`, `pon`).
 
 Fases 220-223: **`lsPeligro` v1** (Sis_Nivel, después de `lsClima`; ADR-121): `fase(d, t)`, `paso`; estado en `scene.lsPeligroE`; deja en `Player.lsPeligro` el estado de la zona pisada, que pone `supervivencia.js`. `lsNivel` v14: luz del clima al montar, y `fuente` da `Interes_<Id>` en las cajas de un punto de interés. `lsReparto` v6: `Peligro` de un punto. `lsMenu` v6: condición `Multijugador`. `lsOpciones` v4: `Aplica: "Red"`.
+
+Fases 228-233: `lsInv` v47 `kitFalta(perfil)`, `kitCumple` ("Tiene", "Espera" o ""), `kitEntregar(perfil, todo)`, y `meter` da `uid` nuevo a lo que no cabe; `lsComercio` v22 (filas del kit); `lsIA` v25 `refugio`, `dash` y datos `Tactica.Asoma`, `IA.Dash`; `lsReparto` v9 `Salidas.Libres` y `Muebles {letra: tipo}` de un punto de interés; formas de `Portal` (`DatosGame.Portales`).
 
 Fases 224-227: **`lsInicio` v1** (Sis_Menu_Principal; ADR-125): `kits`, `panel`, `empezar`, `paso` (true mientras dura la introducción); estado en `scene.lsIntroE`. `lsReparto` v7 `rincon`, `mueble`, `muebles`; `lsNivel` v15 lee `o.lsZona`; `lsInv` v46 `equiparLibre`, `kitObjetos`, y `meter` recoloca (`L.reordenada`); `lsMenu` v7 `P.rects`, `P.iconos` y `entrar(scene, n, kit)`; partes `Almacen` v4 y `Menu` v3 con atajos (`scene.lsTeclasInv`, lo pone «Una interfaz no dispara»).
