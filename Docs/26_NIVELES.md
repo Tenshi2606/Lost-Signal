@@ -45,7 +45,7 @@ Al empezar la escena lee `Colisiones` y pone tiras finas invisibles (`SombraMuro
 |---|---|---|
 | Nivel 0 (oficinas amarillas, peligro 1) | 112 × 72 tiles, sin fin | sale en la tele; 46 puertas, 18 cajas, 5 entradas, 2 salidas |
 | Centro (ciudad, peligro 3; región de prueba en gris, fase 187) | 80 × 64 tiles, sin fin | portal desde el Nivel 1; una avenida de 13 tiles, 2 edificios (uno con llave), 1 salida |
-| Nivel 1 (almacén de hormigón, peligro 2) | 120 × 80 tiles, sin fin | se baja desde el 0 con el Permiso del Nivel 1; 66 puertas, 18 cajas, robots |
+| Nivel 1 (almacén de hormigón, peligro 2) | 120 × 80 tiles, sin fin | se sale directo desde el Santuario o se baja desde el 0 (ADR-132); 66 puertas, 18 cajas, robots |
 
 Desde la fase 132 no tienen borde: por donde sales, entras por el otro lado (`Docs/29` §1). El generador ya no pone muro exterior.
 

@@ -9,7 +9,7 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 | # | Qué hacer | Qué debe pasar | Resultado |
 |---|---|---|---|
 | 1 | Abrir el juego, dejar pasar el logo y crear una partida. | Menú sin parpadeos; entras en el Santuario. | |
-| 2 | Andar, correr, rodar y sigilo (C) por todo el Santuario. | No te atascas en puertas ni máquinas. | |
+| 2 | Andar, correr, rodar y sigilo (C) por todo el Santuario. | No te atascas en puestos, setos ni máquinas. | |
 | 3 | Tab: mover, equipar, partir y ordenar objetos. | Nada se solapa, se duplica ni desaparece. | |
 | 4 | Hablar con dos vendedores; comprar y vender. | Créditos correctos; lo comprado no se puede vender. | |
 | 5 | Elegir expedición y viajar al Nivel 0. | Transición de tele y mapa a la vista, con luz y sin saltos. | |
@@ -28,7 +28,7 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 | 18 | Otra: morir con botín. | Pantalla en rojo con lo perdido; el almacén sigue intacto. | |
 | 19 | Construir un módulo y desarmar un objeto. | Se cobra una vez y el efecto se nota. | |
 | 20 | Guardar en Pausa, cerrar el juego y volver a entrar con «Continuar». | Todo está como lo dejaste. | |
-| 21 | Con acceso al Nivel 1 (`Perfil.Mapas` o comprándolo): cruzar el portal y volver. | Enemigos muertos, cajas y salidas siguen igual. | |
+| 21 | Cruzar el portal del Nivel 0 al Nivel 1 y volver. | Enemigos muertos, cajas y salidas siguen igual. | |
 | 22 | Guardado roto: con una partida que ya hayas cargado una vez, vuelve al menú, abre la consola de la previsualización (Ctrl+Mayús+I) y escribe `localStorage.setItem("GDJS_Partida1", "roto")` (el número es el de la partida de prueba). Pulsa «Continuar». Si no te apetece, sáltalo. | Aviso «El guardado estaba dañado…» y la partida como en la última carga. | |
 | 23 | Perfilador del depurador, un minuto en el Santuario. | Apunta FPS y los tres costes mayores. | |
 | 24 | Lo mismo en el Nivel 0, andando sin pelear. | Igual. | |
@@ -37,6 +37,20 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 **Después**, anota tres cosas que se sientan mal al moverte, disparar o extraer: mandan sobre el orden de P1.
 
 # Detalle por fases
+
+## Fases 236-237: fabricar comprando, Nivel 1 abierto y Santuario en el campo
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Continúa una partida vieja. | Apareces en la plaza, no dentro de un seto. | |
+| 2 | Da una vuelta entera pegado a los bordes, máquinas, puestos y bancos. | No te atascas ni sales del claro; los árboles se aclaran al pasar por detrás. | |
+| 3 | Acércate a cada vendedor y aléjate. | Saluda y te mira; de lejos, a ratos trabaja. Sin parpadeos. | |
+| 4 | Usa el selector, el almacén, la mesa y las once máquinas. | Todos responden a F y ninguno tapa a otro. | |
+| 5 | En la mesa, elige una receta sin tener material, con créditos. | «Comprar y fabricar», la lista de lo que compra y el precio; cobra una vez y te da el objeto, que no se puede vender todavía. | |
+| 6 | Lo mismo sin créditos. | «Falta dinero» y no pasa nada. | |
+| 7 | Partida nueva: abre el selector. | El Nivel 1 sale abierto y se puede ir directo. | |
+| 8 | Mira el agua, las flores, los faroles y la luz. | El agua y las flores se mueven; nada parpadea ni se ve quemado. | |
+| 9 | Escucha un minuto. | Brisa y pájaros, sin corte al repetirse. | |
 
 ## Fases 234-235: sistemas en piezas y levantar a un amigo
 
@@ -527,7 +541,7 @@ Hazlo en un móvil de verdad; con el ratón no hay dedos. Opciones → Controles
 | 6 | Que te persiga un Skorn normal y cerrar la puerta. | Se queda fuera, te busca un rato y vuelve. |
 | 7 | Lo mismo con un robot y con un Skorn bruto. | El robot la abre; el bruto la golpea hasta romperla. |
 | 8 | Abrir cajas. | Se ven cerradas y, al abrirlas, abiertas; las lupas y barras no salen oscurecidas. |
-| 9 | Nivel 0 → Nivel 1 con el Permiso del Nivel 1, y volver. | Las puertas siguen como las dejaste. Sin el permiso, el portal lo pide. |
+| 9 | Nivel 0 → Nivel 1 por el portal, y volver. | Las puertas siguen como las dejaste. |
 | 10 | FPS en los dos niveles (depurador). | Cerca de 60. |
 | 11 | Continuar una partida de antes. | Carga igual; si tenías el Permiso de la Mina, ahora es el del Nivel 1. |
 
