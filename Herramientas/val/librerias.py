@@ -2,18 +2,20 @@
 Por cada escena expande los enlaces en orden y comprueba que todo bloque JS que usa una libreria antes de su
 bloque creador la proteja (p. ej. `const L = game.lsInv; if (!L) return;`). Tambien exige `version` (no `v`).
 Uso: python3 Herramientas/val/librerias.py Lost_Signal_Extraction.json   (sale con 1 si hay errores)"""
-import json, re, sys
+import json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import piezas
 p = json.load(open(sys.argv[1], encoding="utf-8"))
 EXT = {e["name"]: e for e in p["externalEvents"]}
 def bloques(evs, vistos):
-    for e in evs:
+    for i, e in enumerate(evs):
         if e.get("type") == "BuiltinCommonInstructions::Link":
             t = e.get("target")
             if t in EXT and t not in vistos: yield from bloques(EXT[t]["events"], vistos | {t})
-        if "inlineCode" in e: yield ("\n".join(e["inlineCode"]), "/".join(sorted(vistos)) or "escena")
+        if "inlineCode" in e and not e["inlineCode"][0].startswith(piezas.PIEZA): yield (piezas.entera(evs, i), "/".join(sorted(vistos)) or "escena")
         yield from bloques(e.get("events", []), vistos)
 # Sintaxis de cada bloque JS (fase 86): un parentesis de menos solo se veia al ejecutar la simulacion. Necesita `node`; sin el, se omite.
-import shutil, subprocess, tempfile, os
+import shutil, subprocess, tempfile
 def _sintaxis():
     if not shutil.which("node"): return []
     mal, vistos = [], set()
@@ -62,7 +64,9 @@ def _piezas(evs, ext):
         if "inlineCode" in e:
             c = "\n".join(e["inlineCode"]); m = re.match(r"// \[pieza de (ls\w+)\] (\w+):", c)
             if len(c) > TOPE: errores.append(f"{ext}: el bloque «{e['inlineCode'][0][:60]}» tiene {len(c)} letras (tope {TOPE}): saca una pieza (Docs/13)")
-            if not m: nucleo = c
+            if not m:
+                if not c.startswith(piezas.PIEZA): nucleo = c
+                elif not nucleo: errores.append(f"{ext}: «{e['inlineCode'][0][:60]}» no va detras de su bloque")
             elif not nucleo or not re.search(r"game\." + m.group(1) + r" = |\b\w+\.piezas = \{\}", nucleo): errores.append(f"{ext}: la pieza {m.group(1)}.{m.group(2)} no va justo detras de su libreria")
             else:
                 da = set(re.findall(r"(\w+):", (re.search(r"\.dentro = \{(.*?)\};", nucleo, re.S) or [0, ""])[1]))
@@ -71,8 +75,7 @@ def _piezas(evs, ext):
                 if m.group(2) != "Paso" and f".piezas.{m.group(2)} = true" not in c: errores.append(f"{ext}: la pieza {m.group(1)}.{m.group(2)} no se apunta en `piezas`")
         _piezas(e.get("events", []), ext)
 for e in EXT.values(): _piezas(e["events"], e["name"])
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-import piezas  # fase 201: dos librerias que se necesitan a la vez ya no se pueden llevar por separado
+# fase 201: dos librerias que se necesitan a la vez ya no se pueden llevar por separado
 for k in piezas.ciclos(piezas.analiza(p)): errores.append(f"{k}: se necesita a si misma a traves de otra libreria (python3 Herramientas/piezas.py {k}); ponle guarda a una de las dos")
 print("Creadores:", {k: sorted(v) for k, v in sorted(tabla.items()) if k in GAME})
 print("\n".join(errores) if errores else "SIN ERRORES")

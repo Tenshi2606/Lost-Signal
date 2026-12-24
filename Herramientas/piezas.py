@@ -10,14 +10,18 @@ CREA = re.compile(r"(?:game|runtimeScene\.getGame\(\))\.(ls[A-Z]\w*) = ")
 PIEZA = "// [pieza de "  # una libreria grande va en varios bloques seguidos (ADR-130): aqui cuenta entera
 
 
+def entera(evs, i):
+    """El bloque i con las piezas que le siguen."""
+    c = "\n".join(evs[i]["inlineCode"])
+    for s in evs[i + 1:]:
+        if "inlineCode" not in s or not s["inlineCode"][0].startswith(PIEZA): break
+        c += "\n" + "\n".join(s["inlineCode"])
+    return c
+
+
 def bloques(evs, ext):
     for i, e in enumerate(evs):
-        if "inlineCode" in e and not e["inlineCode"][0].startswith(PIEZA):
-            c = "\n".join(e["inlineCode"])
-            for s in evs[i + 1:]:
-                if "inlineCode" not in s or not s["inlineCode"][0].startswith(PIEZA): break
-                c += "\n" + "\n".join(s["inlineCode"])
-            yield ext, c
+        if "inlineCode" in e and not e["inlineCode"][0].startswith(PIEZA): yield ext, entera(evs, i)
         yield from bloques(e.get("events", []), ext)
 
 
