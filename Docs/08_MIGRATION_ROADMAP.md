@@ -101,6 +101,18 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 ### ◐ EST-30 Bosques, campos y alcantarillas · mejora pedida (fase 206)
 - **Solución:** opciones nuevas de `backrooms.py` y `nuevo_tema.py`; tres niveles de prueba en la pestaña Pruebas (`Mapa_Bosque`, `Mapa_Campo`, `Mapa_Alcantarillas`). Los mapas de antes salen idénticos. **Límites:** `Docs/37` §7. **Dep:** antes de publicar, decidir si se quedan. **Pruebas:** V · S · M (sobre todo FPS del bosque: unos 1700 árboles en el plano, dibujados solo cerca).
 
+### ◐ EST-31 Disparar al tocar una interfaz · bug confirmado (fase 207)
+- **Causa y solución:** ADR-110. **Acepta:** ningún clic en un panel, botón o tienda dispara, ni al cerrarlo sin soltar. **Pruebas:** S · M.
+
+### ◐ EST-32 Inventario y cofres sin pausa · mejora pedida (fase 208)
+- **Solución:** ADR-111. **Riesgo:** medio: abrir el inventario en combate ahora es peligroso; ver si se siente justo. **Pruebas:** S · M.
+
+### ◐ EST-33 Agua, árboles que se cruzan y luz · mejora pedida (fase 209)
+- **Solución:** ADR-112. **Pruebas:** S · M (sonido del agua, sombra de las rocas, lámparas que fallan).
+
+### ◐ EST-34 Plantillas de nivel y generador · mejora pedida (fase 210)
+- **Solución:** ADR-113 y `Docs/37` §7. Nivel de prueba nuevo: `Mapa_Comercio`. **Dep:** antes de publicar, decidir qué niveles de la pestaña Pruebas se quedan. **Pruebas:** V (una de cada plantilla) · S · M.
+
 ## P3 — Rendimiento
 
 ### ⏸ EST-12 Medir en GDevelop (P0.3) · rendimiento

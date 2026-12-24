@@ -130,3 +130,5 @@ Fase 189: `lsComercio` v21 `vaciar(e, orden)` (balas y accesorios de un arma a l
 Fases 191-197: `lsMenu` v5 paneles «libres» (`Panel` = librería con `panel(scene, S, P, u)`), elementos que se arrastran y botones propios de una categoría de opciones; parte `Lista` v2 filas y páginas por datos (`Config.UI.Paneles.<tipo>.Fila`); `lsExpediciones` v9 orden de pestañas y niveles; `lsReparto` v3 una pasada; `lsNivel` v11 `cerca` (luces y sombras cerca de la cámara, ADR-109); `lsIA` v21 presta `datos` a `lsPatrones`.
 
 Fases 202-206: el núcleo del inventario carga un arma con tiempo (`U.carga`, reloj real); `lsReparto` v4 `gira(plano, 0-7)`.
+
+Fases 207-210: bloque «Una interfaz no dispara» de Sis_Input (ADR-110); `lsMovimiento` v9; `lsNivel` v12 `piso(scene, x, y)`, `S.deco`, lámparas que fallan y sombras redondas; `lsVision` v3 (lo alto también en `Decoraciones`); `lsReparto` v5 (no coloca nada sobre un árbol); `lsIA` v22 (el grupo de patrulla no se separa).
