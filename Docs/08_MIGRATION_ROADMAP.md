@@ -179,8 +179,20 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 ### ⏸ EST-56 Nivel especial de túneles de búnker · idea del usuario (24-dic)
 - Ahí irían las zonas tóxicas y de descargas, hoy fuera de los mapas. Basta con poner `Fuga` y `Subestacion` en su `Reparto.Interes.Lista` y su línea en `Ajustes.Excepciones`. **Espera:** a que lo pida.
 
-### ☐ EST-57 `lsIA` es la pieza más grande · deuda (fase 233)
-- **Evidencia:** 56 KB en un bloque; la siguiente tiene 42. No hay dependencias en círculo (`piezas.py`). **Solución:** si se añade otra maniobra, sacar las tácticas de los armados a su propia librería. No antes: partirla ahora no arregla nada.
+### ◐ EST-57 Los sistemas grandes, en piezas · deuda (fase 234)
+- **Problema:** `lsIA` era un solo bloque de 57 mil letras; inventario, objetos, comercio, misiones y reparto iban detrás. Cada cambio obligaba a leerlo todo.
+- **Solución:** ADR-130. Van en piezas `lsIA`, `lsInv`, `lsComercio`, `lsMisiones`, `lsReparto`, `lsRed`, `lsArmas`, `lsNivel`, `lsExtraccion`, el inventario y el saqueo. El código se ha movido, no reescrito.
+- **Para que no vuelva:** `val/librerias.py` falla si un bloque pasa de 24 mil letras o si a una pieza le falta algo de su núcleo.
+- **Acepta:** la misma partida al azar sale igual línea a línea antes y después. **Pruebas:** S (hecho, semillas 262 y 263) · M (jugar con normalidad, sin errores en la consola).
+- **Queda:** `sim.js` y `datos.py` siguen siendo archivos grandes; son pruebas, no van en el juego.
+
+### ◐ EST-58 Dos jefes a la vez con un amigo · fallo encontrado por `azar.js` (fase 235)
+- **Causa:** `lsEspejos` creaba el jefe del otro jugador aunque aquí siguiera vivo uno distinto (por ejemplo, el de una misión tuya).
+- **Solución:** espera a que el primero se retire. **Pruebas:** S (`red.js` y `azar.js`) · M con dos aparatos.
+
+### ◐ EST-59 Levantar a un amigo caído · mejora del multijugador (fase 235)
+- **Solución:** ADR-131. Punto 6 de `Docs/29` §3. Quedan cajas y botín compartidos, y viajar juntos por un portal.
+- **Pruebas:** S (`red.js`, `azar.js`) · M con dos aparatos (`Docs/12` «Fases 234-235»).
 
 ## P3 — Rendimiento
 

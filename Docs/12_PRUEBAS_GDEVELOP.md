@@ -38,6 +38,18 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 234-235: sistemas en piezas y levantar a un amigo
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Previsualiza el Santuario y un nivel con la consola del depurador abierta. | Ningún error en rojo. | |
+| 2 | Abre inventario, almacén, tienda y taller; arrastra, equipa, tira y recoge algo. | Todo igual que antes. | |
+| 3 | En un nivel: pelea, registra una caja y un cuerpo, abre una puerta, llama a una salida. | Todo igual que antes. | |
+| 4 | Con un amigo en el mismo nivel, déjate caer a 0. | Caes, sale «Has caído», y un aro rojo encima se va gastando. El amigo lo ve también. | |
+| 5 | El amigo se acerca, pulsa F y espera 4 s. | El aro se pone verde y te levantas con parte de la integridad. Un golpe, disparar o alejarse lo corta. | |
+| 6 | Caed los dos, o que el amigo salga del nivel. | Muere quien esté en el suelo. | |
+| 7 | Cae jugando solo. | Mueres como siempre. | |
+
 ## Fases 228-233: kit, robots, pasos, salidas y muebles
 
 | # | Qué hacer | Qué debe pasar | Resultado |

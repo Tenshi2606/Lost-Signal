@@ -829,3 +829,18 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Salas:** las zonas Enfermería pasan a Cocina o Vestuario. Diez muebles más y cinco puntos de interés, con `Muebles {letra: tipo}` en su plano para poner varios tipos distintos. Cada nivel tiene su lista.
 - **Zonas tóxicas y de descargas:** fuera de todos los niveles y plantillas; el código, los datos y sus pruebas siguen. Idea del usuario: un nivel especial de túneles de búnker (EST-56).
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-130 — Una librería grande va en piezas (el usuario lo pidió el 24-dic-2026)
+- **Problema:** once sistemas crecían en un solo bloque cada uno.
+- **Decisión:** la librería sigue siendo una (`game.lsX`, mismos métodos). Su bloque es el **núcleo**: crea el objeto, `lsX.piezas = {}` y `lsX.dentro` (funciones y constantes privadas que las piezas necesitan). Los bloques siguientes, en el mismo grupo, son **piezas**: empiezan por `// [pieza de lsX] Nombre: ...`, se ejecutan una vez y añaden sus métodos con `Object.assign`. Lo que corre cada fotograma va al final, en la pieza `Paso`.
+- **Inventario y saqueo** no son objetos sino pasos de un fotograma: cada pieza recibe lo común en `K` por `scene.lsInvPaso` / `scene.lsSaqueoPaso`, y solo corre si la anterior llegó al final.
+- **Descartado:** una librería nueva por trozo (cambiaría todas las llamadas) y extensiones de GDevelop (regla 5).
+- **Control:** `val/librerias.py`, tope de 24 mil letras por bloque. Las pruebas las ven enteras gracias a `val/junta.js`; `piezas.py` también.
+- **Estado:** aceptada e implementada; partidas simuladas idénticas; sin probar en el motor.
+
+## ADR-131 — Levantar a un amigo caído (el usuario pidió avanzar el multijugador el 24-dic-2026)
+- **Decisión:** con alguien en pie en tu mapa, a 0 de integridad caes en lugar de morir. Tienes `Config.Red.Ayuda.Segundos`; un amigo te levanta con F durante `Levantar` segundos, y mientras tanto tu reloj se para. Si no queda nadie en pie, mueres. Solo o sin red, nada cambia (`Config.Muerte.Caido` sigue en 0).
+- **Cómo:** pieza `lsRed.Ayuda`. `Player.Estado.Ayuda` = 1 retiene el evento de muerte. Cada uno dice «estoy caído» y «te levanto»; el que se levanta lo hace él, con la revivida de la fase 113.
+- **Números míos, sin confirmar:** 25 s en el suelo, 4 s para levantar, 55 px.
+- **Red:** `Config.Red.Version` pasa a 3: dos versiones distintas no se juntan.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor ni con dos aparatos.

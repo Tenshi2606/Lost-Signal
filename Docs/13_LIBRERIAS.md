@@ -51,6 +51,25 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 
 **Regla:** un bloque que corre antes que el creador de una librería (o en una escena sin ella) debe protegerse (`const L = game.lsInv; if (!L) return;` o `E ? … : …`). En el primer fotograma esos bloques no hacen nada; desde el segundo todo existe. El validador falla si falta la guarda.
 
+## Librerías en piezas (ADR-130)
+| Sistema | Núcleo y piezas |
+|---|---|
+| `lsIA` | núcleo (memoria, pensar, perfiles) · Percepcion · Estados · Maniobras · Impulsos · Tirador · Golpes · Depurar · Paso |
+| `lsInv` | núcleo (instancias, cuadrículas, equipo, peso) · Almacen · Botin · Armas · Rapido · Kit |
+| `lsComercio` | núcleo (catálogo, precios, pagar) · Taller · Personas · Trato · Paso (vendedores) |
+| `lsMisiones` | núcleo (progreso) · Eventos · Tablon |
+| `lsReparto` | núcleo (terreno, sitios, validar) · Salidas · Lugares · Enemigos |
+| `lsRed` | núcleo (conexión, mensajes, `revisa`) · Acuerdo · Ayuda · Vista · Paso |
+| `lsArmas` | núcleo (sostener, disparar) · Balas · Mira · Jugador · Paso |
+| `lsNivel` | núcleo (montar, salas, tiles) · Luz · Botin · Paso |
+| `lsExtraccion` | núcleo (tipos, progreso) · Vista · Oleada · Paso |
+| Inventario | paneles · Raton · Dibujo, más las partes `lsInvPartes` (ADR-105) |
+| Saqueo | panel abierto · Cajas · Selector |
+
+**Añadir una pieza:** copia un bloque `// [pieza de lsX] ...`, ponlo detrás del núcleo y antes de `Paso`, cambia el nombre en la primera línea, en la guarda y en la última línea. Lo privado del núcleo se pide con `const { ... } = X.dentro` (si no está, se añade allí). Un método que ya existe en otra pieza se cambia allí, no se repite. Pasa `val/librerias.py`.
+
+**¿Cuándo?** Cuando el validador avisa del tope, o cuando lo nuevo es un tema propio (una maniobra, un tipo de panel, algo más con un amigo).
+
 ## Estado: temporal vs persistente
 - `DatosGame`: definiciones, solo lectura.
 - `Perfil`: lo único que se guarda (`ToJSON(Perfil)` en Sis_Guardado, solo al pedirlo).

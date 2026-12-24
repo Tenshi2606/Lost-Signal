@@ -125,6 +125,8 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Suelo que suena o salpica | `Temas.<T>.Pisos` [{Tiles de Suelos, Paso = Id de Sonidos, Efecto = Id de VFX, Enemigos 1 = también ellos}] | `lsNivel.piso` |
 | Tile animado (agua, hierba, gotera; ADR-115) | una tira de 8 fotogramas en la mitad de abajo de la imagen del tema y su primer tile en `Temas.<T>.Animados` {Fps, Tiles}; en el mapa se pinta ese primer tile | `lsNivel.anima` |
 | Jugar con un amigo (ADR-116) | `Config.Red` {Maximo, PorSegundo, Espera, Colores…}; textos en `Textos.Red`. Si cambia lo que se envía, subir `Config.Red.Version` | `lsRed` |
+| Levantar a un caído (ADR-131) | `Config.Red.Ayuda` {Segundos, Levantar, Rango}; colores del aro en `Config.Red.Marcas` {Caido, Levanta}; con cuánta integridad, `Config.Muerte.Revivir` | `lsRed` (pieza Ayuda) |
+| Código nuevo en un sistema grande (ADR-130) | una pieza: `Docs/13` «Librerías en piezas» | `val/librerias.py` |
 | Lámpara que falla, sombra redonda, nivel de día | `Temas.<T>.Luces[].Parpadea` 0-1; `Temas.<T>.Redondos` [tiles]; `Temas.<T>.Ambiente` claro | `lsNivel` |
 | Panel o ventana nueva | poner `EstadosGame.UIAbierta` = 1 mientras esté abierta: ya no dispara ni apunta (ADR-110) | Sis_Input |
 | Accesorio que detecta algo (fase 163, ADR-097, `Docs/36` §2) | `Items.<Id>.Sensor` {Busca, Alcance, Cada, Muestra, Ruido, Max, Nombre, Senal}; tipos en `Config.Sensores.Tipos` | `lsSensores` |
