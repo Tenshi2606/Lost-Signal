@@ -64243,7 +64243,7 @@
                 {
                   "name": "Version",
                   "type": "number",
-                  "value": 3,
+                  "value": 4,
                   "persistentUuid": "5c0cf0ff-02a0-4bc5-ae0a-0a501538e771"
                 },
                 {
@@ -64271,6 +64271,38 @@
                     }
                   ],
                   "persistentUuid": "59af863e-c299-49f1-a23d-00f82607a28c"
+                },
+                {
+                  "name": "Botin",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Cada",
+                      "type": "number",
+                      "value": 0.25,
+                      "persistentUuid": "e7af1e4c-05bc-4516-a2c8-19c8c92376c8"
+                    },
+                    {
+                      "name": "Recientes",
+                      "type": "number",
+                      "value": 3,
+                      "persistentUuid": "cc53213e-1341-44ae-92b5-d6bb7117d915"
+                    },
+                    {
+                      "name": "Turnos",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "50a53024-6c94-46fa-8fae-3e0926e9d359"
+                    },
+                    {
+                      "name": "Letras",
+                      "type": "number",
+                      "value": 5000,
+                      "persistentUuid": "986f6c85-34a1-4bb8-9b77-558a514fa892"
+                    }
+                  ],
+                  "persistentUuid": "6789fa79-bcf9-4e1c-874c-f635553d0092"
                 }
               ],
               "persistentUuid": "a78fa07a-5e79-4f3d-b115-ae4d63124101"
@@ -84728,12 +84760,6 @@
                               "persistentUuid": "1423d92c-7649-4467-9e44-637289ca849c"
                             },
                             {
-                              "name": "Conectados",
-                              "type": "string",
-                              "value": "Connected: {n} of {max}",
-                              "persistentUuid": "0d0ee163-9d3a-4a71-a0e3-a96f5c08ee0d"
-                            },
-                            {
                               "name": "Escribe",
                               "type": "string",
                               "value": "Type the code your friend gave you",
@@ -84896,10 +84922,22 @@
                               "persistentUuid": "ccacd5c4-3d18-44e4-b6d8-f49f48c6a979"
                             },
                             {
+                              "name": "Conectados",
+                              "type": "string",
+                              "value": "Players: {n} of {max}",
+                              "persistentUuid": "4e68472d-2bea-44aa-a5f5-a6c84a8c2218"
+                            },
+                            {
+                              "name": "Coge",
+                              "type": "string",
+                              "value": "Your friend takes: {cosas}",
+                              "persistentUuid": "a1e138a9-9d8d-45b0-82fc-adc37fa21c7d"
+                            },
+                            {
                               "name": "Explica",
                               "type": "string",
-                              "value": "Enemies and doors are the same for everyone, and you can lift each other up. Each player has their own loot, boxes and missions.",
-                              "persistentUuid": "967cea91-2810-4597-b126-0058f8737344"
+                              "value": "Up to {max} players. Enemies, doors, boxes and remains are the same for everyone, and you can revive each other. Each keeps their own backpack and missions.",
+                              "persistentUuid": "41633c23-ca38-44c5-bacc-c18c79c63d47"
                             }
                           ],
                           "persistentUuid": "316e9d69-4569-4070-ab15-c96e9e99bc70"
@@ -154027,12 +154065,6 @@
                   "persistentUuid": "45836bf2-b99e-4ba3-93a7-e578a584f64b"
                 },
                 {
-                  "name": "Conectados",
-                  "type": "string",
-                  "value": "Conectados: {n} de {max}",
-                  "persistentUuid": "67d9400a-3e28-40a1-8b1e-8b4aa91ef58c"
-                },
-                {
                   "name": "Escribe",
                   "type": "string",
                   "value": "Escribe el código que te ha dado tu amigo",
@@ -154195,10 +154227,22 @@
                   "persistentUuid": "92d5fc5b-ba56-4b2f-9786-bb8a0e63a0c7"
                 },
                 {
+                  "name": "Conectados",
+                  "type": "string",
+                  "value": "Jugadores: {n} de {max}",
+                  "persistentUuid": "819201c5-304f-4297-941e-033a251225f3"
+                },
+                {
+                  "name": "Coge",
+                  "type": "string",
+                  "value": "Tu amigo coge: {cosas}",
+                  "persistentUuid": "e5bddaf0-c115-44c4-8a5d-4476e709be69"
+                },
+                {
                   "name": "Explica",
                   "type": "string",
-                  "value": "Enemigos y puertas son los mismos para todos, y podéis levantaros si uno cae. Cada uno lleva su botín, sus cajas y sus misiones.",
-                  "persistentUuid": "e4066f72-0cd0-4465-974b-2190c9887b48"
+                  "value": "Hasta {max} jugadores. Enemigos, puertas, cajas y restos son los mismos para todos, y podéis levantaros si uno cae. Cada uno lleva su mochila y sus misiones.",
+                  "persistentUuid": "da92c113-1f52-4a87-be4a-456e5ed1da5b"
                 }
               ],
               "persistentUuid": "aca40137-aa0b-44df-99f1-7a621f6aaa50"
@@ -212158,7 +212202,9 @@
                 "      // Un jefe (Identificacion.Jefe = Id en DatosGame.Jefes) usa el botin y el nombre del jefe.",
                 "      const jid = o.getVariables().get(\"Identificacion\").getChild(\"Jefe\").getAsString(), J = g.get(\"DatosGame\").getChild(\"Jefes\");",
                 "      const def = defs.getChild(nombre).toJSObject(), b = jid && J.hasChild(jid) ? J.getChild(jid).toJSObject() : { TablaLoot: def.Loot.Tabla, Nombre: def.Config.Etiqueta === 0 ? \"\" : def.Config.Nombre || nombre, Color: def.Config.Color };",
-                "      const c = { Id: \"Cuerpo_\" + L.uid(), Anim: nombre, X: o.getX(), Y: o.getY(), Flip: o.isFlippedX() ? 1 : 0,",
+                "      // con un amigo, el mismo robot deja los mismos restos en todas las pantallas (pieza Botin de lsRed)",
+                "      const seg = game.lsRed && game.lsRed.rol ? (runtimeScene.lsSeguidos || []).find(function (q) { return q.o === o; }) : null;",
+                "      const c = { Id: \"Cuerpo_\" + (seg ? seg.id : L.uid()), Anim: nombre, X: o.getX(), Y: o.getY(), Flip: o.isFlippedX() ? 1 : 0,",
                 "        TablaLoot: b.TablaLoot, Nombre: b.Nombre ? restos + \" \" + b.Nombre : restos, Color: b.Color || \"\", Escala: Math.abs(o.getScale()) };",
                 "      const EL = game.lsEnemigos; if (EL) Object.assign(c, EL.botin(o, nombre)); // Equipo (sus huecos) y Lleva (municion y objetos de su Loot)",
                 "      const lista = LM.estado().getChild(\"Cuerpos\"), arr = lista.toJSObject();",
@@ -217362,7 +217408,7 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// Jugar con un amigo (Sis_Red, fase 214, ADR-116, Docs/29): libreria game.lsRed. Sobre la extension P2P de GDevelop: los robots se ven andar, apuntar y disparar si estan en la misma escena, cada uno con su marca de color encima.",
-                "//   Enemigos y puertas se comparten (lsEspejos, bloque de al lado). Cajas, botin, salidas y misiones son de cada uno, y nadie escribe en la partida de otro.",
+                "//   Enemigos y puertas se comparten (lsEspejos, bloque de al lado). Cajas y restos tambien (pieza Botin). Mochila, salidas y misiones son de cada uno, y nadie escribe en la partida de otro.",
                 "//   Salir juntos (fase 217): con un amigo en el Santuario, Partir es una propuesta {num, escena, semilla}; se sale cuando todos los que estan alli aceptan. Si el amigo ya esta fuera, se va con el sin preguntar. Va en el estado de cada uno (t = lo que propongo, ta = lo que contesto): repetirlo da igual.",
                 "//   Con alguien en tu mapa, el menu de pausa no para el juego (sinPausa).",
                 "//   Anfitrion      menu de pausa > Jugar con un amigo > Activar: su juego recibe un codigo. Invitado: menu principal > Unirse a un amigo > ese codigo; entra con su propia partida.",
@@ -217374,11 +217420,11 @@
                 "//   tiro()         lo llama lsArmas cuando dispara el jugador      panel(...) = los dos menus (lsMenu, Panel \"libre\")      paso(scene) = una vez por fotograma",
                 "//   Lo que llega de fuera no es de fiar: revisa() lo mide y lo recorta todo, y lo que no cuadra se tira.",
                 "//   La extension (Extensions/P2P) solo entra en el juego si algun evento la usa: por eso existe el evento de abajo.",
-                "// PIEZAS (ADR-130), en los bloques siguientes: Acuerdo, Ayuda, Vista.",
+                "// PIEZAS (ADR-130), en los bloques siguientes: Acuerdo, Ayuda, Botin, Vista.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsRed || game.lsRed.version !== 3) {",
-                "    const LARGO = 8, TOPE = 12000, MENU = \"Menu_Principal\", CANAL = \"lsRed\", g = game.getVariables();",
+                "  if (!game.lsRed || game.lsRed.version !== 4) {",
+                "    const LARGO = 8, TOPE = 48000, MENU = \"Menu_Principal\", CANAL = \"lsRed\", g = game.getVariables();",
                 "    const C = function () { return game.lsDatos.leer(\"Config.Red\"); }, T = function (k) { return game.lsDatos.leer(\"Textos.Red\")[k]; };",
                 "    const net = function () { return gdjs.evtTools.p2p; }, ahora = function () { return performance.now() / 1000; };",
                 "    const nuevo = function () { let s = \"\"; while (s.length < LARGO) s += Math.floor(Math.random() * 10); return s; };",
@@ -217392,11 +217438,11 @@
                 "      if (![d.e, d.m, d.w].every(function (t) { return typeof t === \"string\" && t.length <= 40; })) return null;",
                 "      const trato = Array.isArray(d.t) && num(d.t[0], 1, 1e9) && Object.keys(game.lsDatos.leer(\"Mapas\")).some(function (k) { return game.lsDatos.leer(\"Mapas\")[k].Escena === d.t[1]; }) && num(d.t[2], 1, 1e6) ? [d.t[0], d.t[1], Math.floor(d.t[2]), d.t[3] === 1 ? 1 : 0] : null;",
                 "      const dice = Array.isArray(d.ta) && num(d.ta[0], 0, 99) && num(d.ta[1], 1, 1e9) ? [d.ta[0], d.ta[1], d.ta[2] === 1 ? 1 : 0] : null;",
-                "      return Object.assign(game.lsEspejos.revisa(d), { e: d.e, s: Math.floor(d.s), x: d.x, y: d.y, a: d.a, m: d.m, w: Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Armas\"), d.w) ? d.w : \"\", d: Math.floor(d.d), v: d.v, t: trato, ta: dice,",
+                "      return Object.assign(game.lsEspejos.revisa(d), { z: R.botinRevisa(d.z), e: d.e, s: Math.floor(d.s), x: d.x, y: d.y, a: d.a, m: d.m, w: Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Armas\"), d.w) ? d.w : \"\", d: Math.floor(d.d), v: d.v, t: trato, ta: dice,",
                 "        cae: Array.isArray(d.cae) && num(d.cae[0], 1, 1e9) && num(d.cae[1], 0, 1) ? [d.cae[0], d.cae[1]] : 0, lev: Array.isArray(d.lev) && num(d.lev[0], 0, 99) && num(d.lev[1], 1, 1e9) && num(d.lev[2], 0, 1) ? [d.lev[0], d.lev[1], d.lev[2]] : 0 });",
                 "    };",
                 "    const R = game.lsRed = {",
-                "      version: 3, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
+                "      version: 4, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
                 "      otros: {},  // n -> { e: ultimo estado, t: cuando llego, d: disparos vistos }",
                 "      gente: Object.create(null),  // anfitrion: id de la conexion -> { n, q: ultimo mensaje }",
                 "      hay: function () { return !!net(); },",
@@ -217443,7 +217489,7 @@
                 "      },",
                 "      mio: function (scene, pl) {",
                 "        const E = g.get(\"Expedicion\"), v = pl.getVariables(), a = game.lsJugador.mira(scene, pl), lay = R.fuera(scene), T = R.trato, est = scene.getVariables().get(\"EstadosGame\"), mx = v.get(\"Vida\").getChild(\"Maxima\").getAsNumber();",
-                "        return Object.assign(lay ? game.lsEspejos.mio(scene, pl, R.yo, R.presentes(scene)) : { t: T && T.mio ? [T.num, T.e, T.s, 0] : R.pacto && R.pacto.num ? [R.pacto.num, R.pacto.e, R.pacto.s, 1] : 0, ta: R.dice || 0 }, R.auxilio(scene), { n: R.yo, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
+                "        return Object.assign(lay ? game.lsEspejos.mio(scene, pl, R.yo, R.presentes(scene)) : { t: T && T.mio ? [T.num, T.e, T.s, 0] : R.pacto && R.pacto.num ? [R.pacto.num, R.pacto.e, R.pacto.s, 1] : 0, ta: R.dice || 0 }, R.auxilio(scene), lay && Object.keys(R.otros).length ? { z: R.botinMio(scene, R.yo) } : null, { n: R.yo, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
                 "          v: est.getChild(\"Muerte\").getAsNumber() > 0 ? 0 : mx > 0 ? Math.max(0, Math.min(1, v.get(\"Vida\").getChild(\"Actual\").getAsNumber() / mx)) : 1 });",
                 "      },",
                 "      envia: function (scene, pl) {",
@@ -217477,6 +217523,7 @@
                 "        if (R.rol) R.acuerdo(scene);",
                 "        if (R.fuera(scene) && (R.rol || scene.lsEspejosE)) game.lsEspejos.paso(scene, pl, R.yo, hay);",
                 "        if (R.fuera(scene) && (R.rol || scene.lsAyudaE)) R.ayuda(scene, pl, hay);",
+                "        if (R.fuera(scene) && R.rol) R.botin(scene, hay);",
                 "        R.sinPausa(scene, Object.keys(hay).length > 0); if (R.rol) R.envia(scene, pl); R.robots(scene, pl);",
                 "      }",
                 "    };",
@@ -217587,6 +217634,84 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
+                "// [pieza de lsRed] Botin: cajas y restos compartidos (fase 239, ADR-134).",
+                "//   Lo que hay dentro de cada caja o cuerpo del mapa es el mismo para todos: el primero que la abre la llena y lo que uno coge desaparece para los demas. La mochila sigue siendo de cada uno.",
+                "//   Cada caja lleva Red {V (cambios), N (quien hizo el ultimo), F (firma)} en Expedicion.Mapas.<Id>.Cajas; gana el cambio mas nuevo y, a la vez, el jugador de numero mas bajo.",
+                "//   Viaja en el estado de cada uno: z = [[id, tipo, V, N, contenido, equipo o 0]]. Config.Red.Botin {Cada s (se miran las cajas), Recientes s, Turnos, Letras}",
+                "//   shortcut: si los dos cogen lo mismo en menos de lo que tarda el mensaje, los dos se lo quedan; para evitarlo tendria que repartirlo un solo juego.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), R = game.lsRed; if (!R || R.piezas.Botin) return;",
+                "  const { g, C, T, ahora, di } = R.dentro, MALAS = [\"__proto__\", \"constructor\", \"prototype\"];",
+                "  // Lo que llega de fuera: solo datos sueltos, poco hondos, y objetos que existan",
+                "  const sano = function (x, hondo) {",
+                "    if (typeof x === \"number\") return isFinite(x); if (typeof x === \"boolean\") return true; if (typeof x === \"string\") return x.length <= 60;",
+                "    if (!x || typeof x !== \"object\" || hondo > 5) return false; const k = Object.keys(x); if (k.length > 60) return false;",
+                "    return k.every(function (c) { return MALAS.indexOf(c) < 0 && sano(x[c], hondo + 1) && (c !== \"ItemId\" || x[c] === \"\" || Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Items\"), x[c])) && (c !== \"Cantidad\" || (x[c] >= 0 && x[c] <= 9999)); });",
+                "  };",
+                "  const sinBusqueda = function (l) { return l.map(function (e) { const o = Object.assign({}, e); delete o.Busqueda; return o; }); };",
+                "  const lee = function (c) { return { l: c.getChild(\"Contenido\").toJSObject() || [], q: c.hasChild(\"Equipo\") ? c.getChild(\"Equipo\").toJSObject() : 0 }; };",
+                "  const firma = function (d) { return JSON.stringify([sinBusqueda(d.l), d.q]); };",
+                "  const cuenta = function (d) { const n = {}; d.l.concat(d.q ? Object.keys(d.q).map(function (h) { return d.q[h]; }) : []).forEach(function (e) { if (e && e.ItemId) n[e.ItemId] = (n[e.ItemId] || 0) + (e.Cantidad || 1); }); return n; };",
+                "  const E = function (scene) { return scene.lsBotinE || (scene.lsBotinE = { t: 0, recientes: {}, gira: 0, hecho: {}, sale: [] }); };",
+                "  Object.assign(R, {",
+                "    botinRevisa: function (z) {",
+                "      return (Array.isArray(z) ? z : []).slice(0, 12).filter(function (q) {",
+                "        return Array.isArray(q) && q.length === 6 && typeof q[0] === \"string\" && q[0].length <= 80 && MALAS.indexOf(q[0]) < 0 && typeof q[1] === \"string\" && q[1].length <= 40 && q[2] >= 1 && q[2] <= 1e9 && q[3] >= 0 && q[3] <= 99 &&",
+                "          Array.isArray(q[4]) && q[4].length <= 60 && q[4].every(function (e) { return e && typeof e.ItemId === \"string\" && e.ItemId && sano(e, 1); }) && (q[5] === 0 || (!Array.isArray(q[5]) && sano(q[5], 1)));",
+                "      });",
+                "    },",
+                "    // Lo mio: apunta los cambios y devuelve lo que toca mandar",
+                "    botinMio: function (scene, yo) {",
+                "      const S = E(scene), t = ahora(), c = C().Botin; if (!game.lsMapa || t - S.t < c.Cada) return S.sale; S.t = t;",
+                "      const cajas = game.lsMapa.estado().getChild(\"Cajas\"), ids = [];",
+                "      Object.keys(cajas.getAllChildren()).forEach(function (id) {",
+                "        const x = cajas.getChild(id); if (!x.hasChild(\"Contenido\")) return; const d = lee(x), f = firma(d), r = x.getChild(\"Red\");",
+                "        if (r.getChild(\"F\").getAsString() !== f) { r.getChild(\"F\").setString(f); r.getChild(\"V\").setNumber(r.getChild(\"V\").getAsNumber() + 1); r.getChild(\"N\").setNumber(yo); S.recientes[id] = t; }",
+                "        ids.push(id);",
+                "      });",
+                "      // primero lo que acaba de cambiar; el resto va por turnos, para el que llega despues o pierde un mensaje",
+                "      const l = ids.filter(function (id) { return t - (S.recientes[id] || -1e9) < c.Recientes; });",
+                "      for (let i = 0; i < Math.min(c.Turnos, ids.length); i++) { const id = ids[S.gira++ % ids.length]; if (l.indexOf(id) < 0) l.push(id); }",
+                "      let letras = 0; S.sale = [];",
+                "      l.forEach(function (id) {",
+                "        const x = cajas.getChild(id), d = lee(x), q = [id, x.getChild(\"Tipo\").getAsString(), x.getChild(\"Red\").getChild(\"V\").getAsNumber(), x.getChild(\"Red\").getChild(\"N\").getAsNumber(), d.l, d.q], n = JSON.stringify(q).length;",
+                "        if (!S.sale.length || letras + n <= c.Letras) { S.sale.push(q); letras += n; }",
+                "      });",
+                "      return S.sale;",
+                "    },",
+                "    botin: function (scene, hay) {",
+                "      if (!game.lsMapa) return;",
+                "      const S = E(scene), cajas = game.lsMapa.estado().getChild(\"Cajas\"), U = scene.lsInvUI;",
+                "      Object.keys(hay).forEach(function (n) {",
+                "        const p = hay[n]; if (S.hecho[n] === p.z) return; let pendiente = false;",
+                "        p.z.forEach(function (q) {",
+                "          const id = q[0], hayCaja = cajas.hasChild(id), x = hayCaja ? cajas.getChild(id) : null, tiene = !!x && x.hasChild(\"Contenido\");",
+                "          if (tiene) { const v = x.getChild(\"Red\").getChild(\"V\").getAsNumber(), de = x.getChild(\"Red\").getChild(\"N\").getAsNumber(); if (q[2] < v || (q[2] === v && q[3] >= de)) return; }",
+                "          const abierta = tiene && U && U.abierto && U.otro === x.getChild(\"Contenido\");",
+                "          if (abierta && U.drag) { pendiente = true; return; } // con un objeto en la mano no se le cambia la caja",
+                "          const antes = tiene ? lee(x) : null, mias = {}; if (antes) antes.l.forEach(function (e) { mias[e.uid] = e; });",
+                "          const l = q[4].map(function (e) { const o = Object.assign({}, e), m = mias[e.uid]; if (m) { delete o.Busqueda; if (m.Busqueda) o.Busqueda = m.Busqueda; } return o; });",
+                "          const y = cajas.getChild(id); y.getChild(\"Tipo\").setString(q[1]); y.getChild(\"Contenido\").fromJSObject(l); if (q[5]) y.getChild(\"Equipo\").fromJSObject(q[5]);",
+                "          const d = lee(y), r = y.getChild(\"Red\"); r.getChild(\"V\").setNumber(q[2]); r.getChild(\"N\").setNumber(q[3]); r.getChild(\"F\").setString(firma(d));",
+                "          if (!tiene) scene.lsCajasVistas = false; // se ve abierta",
+                "          if (abierta) U.sucio = true;",
+                "          if (antes) { const a = cuenta(antes), b = cuenta(d), idos = Object.keys(a).filter(function (k) { return a[k] > (b[k] || 0); }).map(function (k) { return (game.lsInv ? game.lsInv.nombre(k) : k) + (a[k] - (b[k] || 0) > 1 ? \" x\" + (a[k] - (b[k] || 0)) : \"\"); });",
+                "            if (idos.length) di(scene, T(\"Coge\").replace(\"{cosas}\", idos.slice(0, 3).join(\", \"))); }",
+                "        });",
+                "        if (!pendiente) S.hecho[n] = p.z;",
+                "      });",
+                "    }",
+                "  });",
+                "  R.piezas.Botin = true;",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
                 "// [pieza de lsRed] Vista: lo que se ve de los demas: robots, marcas y el panel.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), R = game.lsRed; if (!R || R.piezas.Vista) return;",
@@ -217642,15 +217767,15 @@
                 "          linea(T(Q.mio ? \"Pregunta\" : \"Propone\").replace(\"{mapa}\", R.nombreEscena(Q.e)), 84, 18, E.Acento); if (Q.mio) { linea(T(\"Esperando\"), 130, 15, E.Apagado); boton(\"Cancelar\", 206, function () { R.deja(scene, \"\"); }); return; }",
                 "          boton(\"Aceptar\", 146, function () { R.contesta(scene, true); }); boton(\"Rechazar\", 206, function () { R.contesta(scene, false); }, { peligro: true }); return;",
                 "        }",
-                "        if (!R.rol) { linea(T(\"Explica\"), 80, 16); boton(\"Activar\", 200, pasa(R.activar)); return; }",
+                "        if (!R.rol) { linea(T(\"Explica\").replace(\"{max}\", C().Maximo), 80, 16); boton(\"Activar\", 200, pasa(R.activar)); return; }",
                 "        linea(R.rol === \"invitado\" ? T(\"dentro\") : !net().isReady() ? T(\"Abriendo\") : T(\"Codigo\"), 80, 16); if (R.rol === \"anfitrion\" && net().isReady()) linea(legible(R.codigo), 112, 40, E.Acento);",
-                "        linea(T(\"Conectados\").replace(\"{n}\", R.cuantos()).replace(\"{max}\", C().Maximo - 1), 172, 16, E.Apagado); boton(\"Desactivar\", 206, pasa(function () { R.salir(); }), { peligro: true }); return;",
+                "        linea(T(\"Conectados\").replace(\"{n}\", R.cuantos() + 1).replace(\"{max}\", C().Maximo), 172, 16, E.Apagado); boton(\"Desactivar\", 206, pasa(function () { R.salir(); }), { peligro: true }); return;",
                 "      }",
                 "      const s = R.escrito, busca = R.estado === \"buscando\"; linea(legible((s + \"--------\").slice(0, LARGO)), 74, 36, E.Acento); linea(R.estado && R.estado !== \"abierta\" ? T(R.estado) : T(\"Escribe\"), 122, 15, E.Apagado);",
                 "      const pon = function (t) { return pasa(function () { if (busca) return; R.estado = \"\"; R.escrito = t === \"<\" ? s.slice(0, -1) : (s + t).slice(0, LARGO); }); };",
                 "      [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"<\", \"0\"].forEach(function (t, i) { h.item(\"n\" + t, b.x + 130 + (i % 3) * 102, b.y + 160 + Math.floor(i / 3) * 54, 96, 46, t, pon(t), { al: \"center\" }); });",
                 "      h.item(\"unir\", b.x + 334, b.y + 322, 96, 46, h.TX(\"Red\", busca ? \"Cancelar\" : \"Unir\"), pasa(function () { if (busca) R.salir(); else if (s.length === LARGO) R.unir(s); }), { al: \"center\", activo: s.length === LARGO });",
-                "      linea(T(\"Explica\"), 384, 13, E.Apagado);",
+                "      linea(T(\"Explica\").replace(\"{max}\", C().Maximo), 384, 13, E.Apagado);",
                 "      const k = g.get(\"Input\").getChild(\"TeclaNueva\"); S.tecleo = function () { const q = /^(?:Num|Numpad)([0-9])$/.exec(k.getAsString()); if (q) pon(q[1])(); else if (k.getAsString() === \"Back\") pon(\"<\")(); };",
                 "    }",
                 "  });",
