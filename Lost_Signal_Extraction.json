@@ -5823,6 +5823,46 @@
         "name": "Caja_CuadroElectrico1.png",
         "smoothed": false,
         "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/enemigo_dash.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "enemigo_dash.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/portal_escalera.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "portal_escalera.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/portal_ventana.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "portal_ventana.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/portal_tunel.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "portal_tunel.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
       }
     ]
   },
@@ -25462,6 +25502,102 @@
               ]
             }
           ]
+        },
+        {
+          "name": "RobotVeloz",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.1,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "52.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RobotCazador",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.1,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "52.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -40252,6 +40388,2316 @@
           ]
         }
       ]
+    },
+    {
+      "adaptCollisionMaskAutomatically": false,
+      "assetStoreId": "",
+      "name": "RobotVeloz",
+      "persistentUuid": "c7c6d007-02be-4871-8bcc-598e6e5a7c0a",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [
+        {
+          "folded": true,
+          "name": "Colocacion",
+          "persistentUuid": "5205c2d0-e817-4309-a86b-1122678b3ab2",
+          "type": "structure",
+          "children": [
+            {
+              "name": "Arma",
+              "persistentUuid": "eaafffcb-32bc-48da-8f48-eb4da8016b07",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Id",
+              "persistentUuid": "06a939a8-851a-41bf-9ca9-c2ed45c9a104",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Mirada",
+              "persistentUuid": "eb14ee18-c316-4438-990c-74c2864ec812",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Ruta",
+              "persistentUuid": "0fa472b8-036e-4694-9005-37710642af12",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "Identificacion",
+          "persistentUuid": "b73dcfa9-e426-4411-b7f7-6f5a515dd36e",
+          "type": "structure",
+          "children": [
+            {
+              "name": "IDPropio",
+              "persistentUuid": "af0d34a7-7c82-4a7c-b870-b2cf00427cb0",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "IdMapa",
+              "persistentUuid": "eb7cae81-5f0e-4ebb-8e73-3cefe1d0459e",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Jefe",
+              "persistentUuid": "99eb9c0a-6f5b-467c-8222-e6517d827d86",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Conjunto",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "a68862b9-df57-48d6-ad83-abb67533cf10"
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "Stats",
+          "persistentUuid": "c8106cf8-4e08-431a-ba42-5ad9bb8fcccc",
+          "type": "structure",
+          "children": [
+            {
+              "name": "VelocidadActual",
+              "persistentUuid": "0f54170e-d016-49c8-b81e-c0467a223f31",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "VidaActual",
+              "persistentUuid": "75955942-e017-4e97-9bd0-27694988ae1a",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "VidaMaxima",
+              "persistentUuid": "84d07fa7-d648-46ed-9e7d-82eee99f1c33",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "Ataque",
+          "persistentUuid": "b3cd092a-931d-46fd-8aa8-7c3f71f062d8",
+          "type": "structure",
+          "children": [
+            {
+              "name": "Cadencia",
+              "persistentUuid": "063250b0-2ef3-414f-8c65-cbf894cdaf39",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Dano",
+              "persistentUuid": "440ac6f3-c4e7-4865-93db-d755f25f0d5a",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Duracion",
+              "persistentUuid": "41e0cf7e-24c8-4185-b553-9771da08178e",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Fase",
+              "persistentUuid": "85ecd527-9af7-463c-a422-f28e6b47278e",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "HitboxCreada",
+              "persistentUuid": "d7a4a072-9ccc-4480-ad1b-bf553ea487cf",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Preparacion",
+              "persistentUuid": "8fcfac68-77c7-4c17-8420-54389822b776",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Rango",
+              "persistentUuid": "b3d60adb-8e6f-4c15-9af9-724eb81c6c2f",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Tipo",
+              "persistentUuid": "38ff495b-689a-4b6c-9380-28742ab1bde7",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "Dano",
+          "persistentUuid": "43664f36-3ce5-4361-af2e-1c31f45d9881",
+          "type": "structure",
+          "children": [
+            {
+              "name": "Color",
+              "persistentUuid": "fd448577-5583-4d13-86a3-6a0a8844f8cb",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Mostrar",
+              "persistentUuid": "416a1f7a-42ba-44fe-91c6-e07e71f9f2f0",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Pendiente",
+              "persistentUuid": "2a948347-e9d0-4907-a135-5c13307e1900",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Tipo",
+              "persistentUuid": "da8535af-9695-40c5-99f2-3d60dbc69ead",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Ultimo",
+              "persistentUuid": "995777cb-a3f9-4c4a-88dc-298e5b1ffac1",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "Estado",
+          "persistentUuid": "83a946eb-5aca-4ebc-a9bd-8b5b90ff2916",
+          "type": "structure",
+          "children": [
+            {
+              "name": "AnimAnterior",
+              "persistentUuid": "96dd09d9-5e71-442f-bea0-068e6a61453f",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "DanoPlayerEsteFrame",
+              "persistentUuid": "ad7a0c4d-4c39-4b2a-8403-13f17c34ca54",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Encombate",
+              "persistentUuid": "8c1529e4-c387-417c-8165-ef3d8d9dd2de",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Inicializado",
+              "persistentUuid": "aa5e40b2-5f2b-4bf4-a328-c65bcc7a49e8",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "LootSoltado",
+              "persistentUuid": "24d82f28-2d5a-44d8-a396-680434f12b9c",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Muriendo",
+              "persistentUuid": "8fa3b69d-1b29-4169-9404-1e1f1a7081de",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "SpawnAnimacion",
+              "persistentUuid": "66ec2642-c64d-4f01-9623-627a026d4eb3",
+              "type": "number",
+              "value": 1
+            },
+            {
+              "name": "SpawnTiempoInicio",
+              "persistentUuid": "0711bfe0-55f7-448f-941c-d77702a161fe",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "TiempoDeSpawn",
+              "persistentUuid": "8e8d2148-2a1c-41f6-9012-96dd6326850c",
+              "type": "number",
+              "value": 0.8
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "IA",
+          "persistentUuid": "e77ef7d8-f40e-454c-b555-d57733baa53d",
+          "type": "structure",
+          "children": [
+            {
+              "name": "Ataca",
+              "persistentUuid": "f3bc548f-6901-4da0-8f9c-eea5b64348ba",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "CasaX",
+              "persistentUuid": "9807febb-28e4-4b72-8163-8afcbc75995e",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "CasaY",
+              "persistentUuid": "1087a15c-aec9-417d-9699-8618dd482687",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Estado",
+              "persistentUuid": "d3d9c717-e94a-4c8b-a3bb-fd4d6ec84b56",
+              "type": "string",
+              "value": "guardia"
+            },
+            {
+              "name": "Mirada",
+              "persistentUuid": "6c7ed22a-94b9-41f4-bdad-1eec529ccd0d",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "MiradaBase",
+              "persistentUuid": "3f5dc975-7d17-46d1-98b3-5603011efa32",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "SinVer",
+              "persistentUuid": "1cd6dab2-3936-4caa-b6f0-aa30fba9c6a5",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "UltX",
+              "persistentUuid": "3bf168a0-1fec-47b1-9809-499e78cd1396",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "UltY",
+              "persistentUuid": "7d9d581c-3643-47f0-93cf-9ef87b479dab",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "VidaVista",
+              "persistentUuid": "c1c964ba-851c-40c1-aaf1-420dd63d9b27",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "disabled": true,
+          "effectType": "HslAdjustment",
+          "name": "Effect",
+          "doubleParameters": {
+            "alpha": 1,
+            "hue": 0,
+            "lightness": 1,
+            "saturation": 0
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
+        },
+        {
+          "disabled": true,
+          "effectType": "Adjustment",
+          "name": "Silueta",
+          "doubleParameters": {
+            "alpha": 0.85,
+            "blue": 0.1,
+            "brightness": 2,
+            "contrast": 0,
+            "gamma": 1,
+            "green": 0.85,
+            "red": 1,
+            "saturation": 0
+          },
+          "stringParameters": {},
+          "booleanParameters": {}
+        }
+      ],
+      "behaviors": [
+        {
+          "name": "FlashEffect",
+          "type": "Flash::FlashEffect",
+          "Effect": "Effect",
+          "HalfPeriodTime": 0.2,
+          "IsFlashing": false,
+          "FlashDuration": 0,
+          "EffectName": ""
+        },
+        {
+          "name": "Pathfinding",
+          "type": "PathfindingBehavior::PathfindingBehavior",
+          "angleOffset": 300,
+          "angularMaxSpeed": 180,
+          "rotateObject": false,
+          "smoothingMaxCellGap": 0,
+          "extraBorder": 0,
+          "cellHeight": 16,
+          "cellWidth": 16,
+          "gridOffsetX": 0,
+          "allowDiagonals": true,
+          "gridOffsetY": 0,
+          "acceleration": 400,
+          "maxSpeed": 0
+        }
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.4,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "33.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "34.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "35.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "36.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "walk",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.2,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "37.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "38.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "39.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "40.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "run",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.2,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "41.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "42.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "43.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "44.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "45.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "46.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "death",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.1,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "47.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "48.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "49.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "50.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "51.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "52.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "adaptCollisionMaskAutomatically": false,
+      "assetStoreId": "",
+      "name": "RobotCazador",
+      "persistentUuid": "822d5922-8846-4aff-9808-04613e0855fc",
+      "type": "Sprite",
+      "updateIfNotVisible": false,
+      "variables": [
+        {
+          "folded": true,
+          "name": "Colocacion",
+          "persistentUuid": "d494f660-1a7d-4fde-8834-ac1e92838a54",
+          "type": "structure",
+          "children": [
+            {
+              "name": "Arma",
+              "persistentUuid": "0eef8c4b-0be7-4961-b01d-ee5326807296",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Id",
+              "persistentUuid": "63a8bee8-b9ee-498f-974f-f704ea9e3431",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Mirada",
+              "persistentUuid": "fc765b7e-e8b5-447d-b537-a597a36f560b",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Ruta",
+              "persistentUuid": "ee195601-4d6b-4224-86d0-3b4f5de557ac",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "Identificacion",
+          "persistentUuid": "35e1d995-34e7-4ab4-ad13-8c6014d40a7d",
+          "type": "structure",
+          "children": [
+            {
+              "name": "IDPropio",
+              "persistentUuid": "a94e6271-0c71-45bd-b70e-d678d64146d7",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "IdMapa",
+              "persistentUuid": "a5ae9ed2-52c7-4df2-8d7c-023db7bf827b",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Jefe",
+              "persistentUuid": "677a47ac-e84f-438e-90d3-e65a356986fd",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Conjunto",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "95d53caa-254e-45f9-b197-5a26a96d75ad"
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "Stats",
+          "persistentUuid": "9efbf103-42c1-418a-8bf8-f3b9aa12684e",
+          "type": "structure",
+          "children": [
+            {
+              "name": "VelocidadActual",
+              "persistentUuid": "279d1a72-2cc5-41e3-9203-a15ace7917cc",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "VidaActual",
+              "persistentUuid": "a2b0d9f9-1fa6-4708-981a-06a0f9920c9c",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "VidaMaxima",
+              "persistentUuid": "fd1125ca-44e2-4407-984a-72e24f364336",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "Ataque",
+          "persistentUuid": "b86419b6-3af2-4513-86ba-eb83cb24fb5d",
+          "type": "structure",
+          "children": [
+            {
+              "name": "Cadencia",
+              "persistentUuid": "b6617e5b-8b91-4007-b113-9e0917edd36e",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Dano",
+              "persistentUuid": "d3266c72-9fa3-4a24-b4e6-c0f77cf57e1f",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Duracion",
+              "persistentUuid": "785d23a5-a6ea-46e0-a472-4aab0ae2b566",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Fase",
+              "persistentUuid": "81580f35-6480-45f3-bd14-30b71d7d2c6c",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "HitboxCreada",
+              "persistentUuid": "66e8a419-59c4-4e9a-9c10-706058371349",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Preparacion",
+              "persistentUuid": "aa22d010-2e25-4f01-9c56-3e013052a1b3",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Rango",
+              "persistentUuid": "a73a0be2-e59b-43f0-a173-7d4eb44ec596",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Tipo",
+              "persistentUuid": "c12eaf44-0185-4f6e-9abe-0ab2f4a28d85",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "Dano",
+          "persistentUuid": "bc4cc718-0ae8-4d3e-ba19-9676a0b9f926",
+          "type": "structure",
+          "children": [
+            {
+              "name": "Color",
+              "persistentUuid": "cede9043-2cd4-4fe2-a93b-3a53cacef481",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Mostrar",
+              "persistentUuid": "589ac462-2d25-4864-b42e-de5a2272f597",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Pendiente",
+              "persistentUuid": "2a20d5f6-5f7e-48ea-8482-a2e79b3d1278",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Tipo",
+              "persistentUuid": "2ee84883-8fe9-48ce-a6c8-0ac24fe36d8d",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "name": "Ultimo",
+              "persistentUuid": "30e098dc-c105-4802-ba37-dceed43ae26d",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "Estado",
+          "persistentUuid": "5b38ae2f-b391-4ae6-924c-a213eb3aa8c3",
+          "type": "structure",
+          "children": [
+            {
+              "name": "AnimAnterior",
+              "persistentUuid": "0c7def52-0a1b-4f90-aa13-0f829e04e0dc",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "DanoPlayerEsteFrame",
+              "persistentUuid": "00868b26-d2bf-43ad-aefe-78a1858093c7",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Encombate",
+              "persistentUuid": "3b3e6ab5-1cef-4991-9f6e-158c69b72eaa",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Inicializado",
+              "persistentUuid": "eb47a59e-c2a4-4cc5-976e-feb81c5c68f3",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "LootSoltado",
+              "persistentUuid": "97311250-ed10-42ea-a965-487705dc8a21",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Muriendo",
+              "persistentUuid": "d284757f-d725-4968-bc25-2adf0064438c",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "SpawnAnimacion",
+              "persistentUuid": "7f400fd3-d975-4ac3-bc0a-511544cd669a",
+              "type": "number",
+              "value": 1
+            },
+            {
+              "name": "SpawnTiempoInicio",
+              "persistentUuid": "70007ab5-ecc2-4d16-9893-3fe74e599a0c",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "TiempoDeSpawn",
+              "persistentUuid": "37e2f23e-0428-442d-adfd-c0c4e8a346e6",
+              "type": "number",
+              "value": 0.8
+            }
+          ]
+        },
+        {
+          "folded": true,
+          "name": "IA",
+          "persistentUuid": "65b42ad6-7fc7-403d-8c8e-2c534adacbfc",
+          "type": "structure",
+          "children": [
+            {
+              "name": "Ataca",
+              "persistentUuid": "b5c461b3-6f0a-46dd-a867-9cb5f71f5fad",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "CasaX",
+              "persistentUuid": "f3e6643a-effb-4e4e-adea-ebc29f513b69",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "CasaY",
+              "persistentUuid": "419c009e-54d1-4fd5-9f80-63585f300e38",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "Estado",
+              "persistentUuid": "986611fa-c859-4ca1-a861-f2530780eac1",
+              "type": "string",
+              "value": "guardia"
+            },
+            {
+              "name": "Mirada",
+              "persistentUuid": "3be2160e-693f-4acd-8fba-c09342995154",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "MiradaBase",
+              "persistentUuid": "b5ddf29c-ead0-4fc8-a003-0e94b41b4fef",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "SinVer",
+              "persistentUuid": "087898a8-50b1-45f4-abb0-25babc4da57a",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "UltX",
+              "persistentUuid": "292e8884-0e33-4b87-bb9d-77c83641584c",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "UltY",
+              "persistentUuid": "f03410d7-6828-41bb-9b5c-d0afbb64a4c3",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "name": "VidaVista",
+              "persistentUuid": "4b92a694-2fda-4867-aaf5-3684b03de79d",
+              "type": "number",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "effects": [
+        {
+          "disabled": true,
+          "effectType": "HslAdjustment",
+          "name": "Effect",
+          "doubleParameters": {
+            "alpha": 1,
+            "hue": 0,
+            "lightness": 1,
+            "saturation": 0
+          },
+          "stringParameters": {},
+          "booleanParameters": {
+            "colorize": false
+          }
+        },
+        {
+          "disabled": true,
+          "effectType": "Adjustment",
+          "name": "Silueta",
+          "doubleParameters": {
+            "alpha": 0.85,
+            "blue": 0.1,
+            "brightness": 2,
+            "contrast": 0,
+            "gamma": 1,
+            "green": 0.85,
+            "red": 1,
+            "saturation": 0
+          },
+          "stringParameters": {},
+          "booleanParameters": {}
+        }
+      ],
+      "behaviors": [
+        {
+          "name": "FlashEffect",
+          "type": "Flash::FlashEffect",
+          "Effect": "Effect",
+          "HalfPeriodTime": 0.2,
+          "IsFlashing": false,
+          "FlashDuration": 0,
+          "EffectName": ""
+        },
+        {
+          "name": "Pathfinding",
+          "type": "PathfindingBehavior::PathfindingBehavior",
+          "angleOffset": 300,
+          "angularMaxSpeed": 180,
+          "rotateObject": false,
+          "smoothingMaxCellGap": 0,
+          "extraBorder": 0,
+          "cellHeight": 16,
+          "cellWidth": 16,
+          "gridOffsetX": 0,
+          "allowDiagonals": true,
+          "gridOffsetY": 0,
+          "acceleration": 400,
+          "maxSpeed": 0
+        }
+      ],
+      "animations": [
+        {
+          "name": "idle",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.4,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "33.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "34.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "35.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "36.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "walk",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.2,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "37.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "38.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "39.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "40.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "run",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.2,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "41.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "42.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "43.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "44.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "45.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "46.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "death",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": false,
+              "timeBetweenFrames": 0.1,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "47.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "48.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "49.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "50.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "51.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "52.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "objectsFolderStructure": {
@@ -40373,6 +42819,12 @@
                   },
                   {
                     "objectName": "SkornCria"
+                  },
+                  {
+                    "objectName": "RobotVeloz"
+                  },
+                  {
+                    "objectName": "RobotCazador"
                   }
                 ]
               },
@@ -40649,6 +43101,12 @@
         },
         {
           "name": "SkornCria"
+        },
+        {
+          "name": "RobotVeloz"
+        },
+        {
+          "name": "RobotCazador"
         }
       ]
     }
@@ -47446,6 +49904,12 @@
                   "type": "number",
                   "value": 45,
                   "persistentUuid": "a170f094-dc5e-4c84-8e72-c1a54ba2089a"
+                },
+                {
+                  "name": "RecargaAntes",
+                  "type": "number",
+                  "value": 0.5,
+                  "persistentUuid": "fd6834f7-c3bc-4d3a-a091-c918e6958cd0"
                 }
               ]
             },
@@ -58688,6 +61152,126 @@
                 }
               ],
               "persistentUuid": "b1d8189a-2106-49b3-a7a1-75b48e9251e8"
+            },
+            {
+              "name": "Solo_Veloz",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "c6c4f0ed-25f9-4a91-a843-61959b55db85"
+                },
+                {
+                  "name": "Tipos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "RobotVeloz",
+                          "persistentUuid": "d4d889e3-eabd-42a2-bbaa-6019687ff8a9"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "40f28a4c-ba65-4213-a0d5-e0b41652717e"
+                        }
+                      ],
+                      "persistentUuid": "9fe998a0-e595-4011-8526-6ef98178f0f2"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "RobotCazador",
+                          "persistentUuid": "24c22650-07c4-4c56-acdb-d28bb3fa6b7d"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "060c84d1-030d-4fe8-9d2d-27a074989b4d"
+                        }
+                      ],
+                      "persistentUuid": "92bcc5ca-3e59-4cd8-9ffc-fe71bf0958ce"
+                    }
+                  ],
+                  "persistentUuid": "88d5d320-0f77-4030-8cea-85b6d80176b8"
+                }
+              ],
+              "persistentUuid": "64ceadbc-cd19-4188-b002-260432486157"
+            },
+            {
+              "name": "Caza",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Cantidad",
+                  "type": "number",
+                  "value": 2,
+                  "persistentUuid": "f1f20b68-a1e4-4ce1-bb1a-96f125d62543"
+                },
+                {
+                  "name": "Tipos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "RobotVeloz",
+                          "persistentUuid": "8bb80392-7ab4-4ea3-9f2b-5cbbce49ddfa"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8c810999-2885-475d-8676-2231b5fa57e5"
+                        }
+                      ],
+                      "persistentUuid": "cfd3e16e-6b98-4bce-afeb-0a4b7a471067"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "RobotCazador",
+                          "persistentUuid": "df0debd0-3c4e-4418-b82b-9239fda94ee2"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "6025bc9e-cea2-4180-9997-2fffbf31620a"
+                        }
+                      ],
+                      "persistentUuid": "66e49c90-419d-4f9b-bdf9-d631913e21ed"
+                    }
+                  ],
+                  "persistentUuid": "4697ebb7-5610-4946-9fe5-03af26486977"
+                }
+              ],
+              "persistentUuid": "8783cb1b-1bbb-41b0-aa75-703b009d513c"
             }
           ]
         },
@@ -59704,6 +62288,26 @@
                           "persistentUuid": "54971a00-c179-4b1e-8f77-4dbc859d26eb",
                           "type": "number",
                           "value": 1.2
+                        },
+                        {
+                          "name": "Asoma",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Rafagas",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "993d64a2-c8cf-4cb3-9c83-a3eb8e20a204"
+                            },
+                            {
+                              "name": "Veces",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "df275ab7-8346-487e-b58e-8778b9faf73e"
+                            }
+                          ],
+                          "persistentUuid": "c39bae05-e571-40ee-b4e4-21d8d6435d6c"
                         }
                       ]
                     },
@@ -61348,6 +63952,26 @@
                           "persistentUuid": "26c7204f-f082-4c88-a56f-b035a65511da",
                           "type": "number",
                           "value": 1.8
+                        },
+                        {
+                          "name": "Asoma",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Rafagas",
+                              "type": "number",
+                              "value": 3,
+                              "persistentUuid": "a5afb252-1c0a-47b3-aa9b-286293d2b9c4"
+                            },
+                            {
+                              "name": "Veces",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "734efe62-91c2-4aa4-964a-f144737dae39"
+                            }
+                          ],
+                          "persistentUuid": "a0f84e19-c0a5-428a-9d68-aaec1c9d302a"
                         }
                       ]
                     },
@@ -64540,6 +67164,1556 @@
                 }
               ],
               "persistentUuid": "121b90b3-65e6-4351-bd92-e99a8dabf2e6"
+            },
+            {
+              "name": "RobotVeloz",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Combate",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Arma",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cadencia",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "40e83ae3-a131-442e-a649-f77021ef4426"
+                        },
+                        {
+                          "name": "Dispersion",
+                          "type": "number",
+                          "value": 7,
+                          "persistentUuid": "7f49d479-e491-4bfe-93c5-c1df75801845"
+                        },
+                        {
+                          "name": "Giro",
+                          "type": "number",
+                          "value": 11,
+                          "persistentUuid": "1f4f1748-b160-487c-8e3f-c03134dfa59d"
+                        },
+                        {
+                          "name": "Rafaga",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "ceeed31f-a80a-4c97-9a12-5de36d54f325"
+                        },
+                        {
+                          "name": "Recarga",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "bfb8a631-0d12-412c-aa98-9e5d4e0f1eaf"
+                        },
+                        {
+                          "name": "VelocidadBala",
+                          "type": "number",
+                          "value": 0.5,
+                          "persistentUuid": "6f92d2c8-053c-4d86-8d4c-683c241d1d53"
+                        },
+                        {
+                          "name": "Azar",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "ItemId",
+                                  "type": "string",
+                                  "value": "Arma_Zumbador",
+                                  "persistentUuid": "35e771d0-5ee0-4a90-8b78-4dd665c1e771"
+                                },
+                                {
+                                  "name": "Peso",
+                                  "type": "number",
+                                  "value": 60,
+                                  "persistentUuid": "2d3b5550-aa69-48c8-953d-2d9d27af44c5"
+                                }
+                              ],
+                              "persistentUuid": "15e5a428-6bb2-4511-9c0c-789734624cf4"
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "ItemId",
+                                  "type": "string",
+                                  "value": "Arma_Avispa",
+                                  "persistentUuid": "2008503c-ad9f-4741-9af7-0f3443acf5b7"
+                                },
+                                {
+                                  "name": "Peso",
+                                  "type": "number",
+                                  "value": 25,
+                                  "persistentUuid": "834a3a35-43e0-4ff5-a373-cb3f7e4231f7"
+                                }
+                              ],
+                              "persistentUuid": "d27e060a-d0b4-44e3-9099-298bf889ae27"
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "ItemId",
+                                  "type": "string",
+                                  "value": "Arma_Vibora",
+                                  "persistentUuid": "03224660-9e3c-44cb-8247-c8f536389e3f"
+                                },
+                                {
+                                  "name": "Peso",
+                                  "type": "number",
+                                  "value": 15,
+                                  "persistentUuid": "e88d87e1-9037-4676-b245-a4de9fab094e"
+                                }
+                              ],
+                              "persistentUuid": "51d56707-771d-4eae-acb7-22732ed37bfb"
+                            }
+                          ],
+                          "persistentUuid": "c53032d4-2845-4299-aa52-11f06be5ad73"
+                        },
+                        {
+                          "name": "Aviso",
+                          "type": "number",
+                          "value": 0.35,
+                          "persistentUuid": "751e3770-6ccd-4fe3-bb91-7229bc237da3"
+                        }
+                      ],
+                      "persistentUuid": "334878da-a21f-4e50-974a-cb0b7ec46d9f"
+                    },
+                    {
+                      "name": "Cadencia",
+                      "type": "number",
+                      "value": 1.1,
+                      "persistentUuid": "be2dac5b-a2c1-4c19-8cf3-ac181f54d2ff"
+                    },
+                    {
+                      "name": "Dano",
+                      "type": "number",
+                      "value": 0.38,
+                      "persistentUuid": "e9ed55ac-78af-4d30-9d61-feb954659a5a"
+                    },
+                    {
+                      "name": "Distancia",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Ataque",
+                          "type": "number",
+                          "value": 230,
+                          "persistentUuid": "4248c7c3-8c2e-4511-8e95-c93c9dc6d8d7"
+                        },
+                        {
+                          "name": "Minima",
+                          "type": "number",
+                          "value": 80,
+                          "persistentUuid": "073df0c8-9952-42e2-9d6b-869f21a2bff6"
+                        },
+                        {
+                          "name": "Preferida",
+                          "type": "number",
+                          "value": 145,
+                          "persistentUuid": "aaf8ce09-b2eb-4041-981e-e68ee0131675"
+                        }
+                      ],
+                      "persistentUuid": "8f644aef-c679-404b-b33d-a7eeefada5ab"
+                    },
+                    {
+                      "name": "Efectos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "DanoMin",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "92054653-9448-4c7a-a1ca-c3bca4f31f4b"
+                        },
+                        {
+                          "name": "Estados",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Chance",
+                                  "type": "number",
+                                  "value": 0.3,
+                                  "persistentUuid": "17761bdb-ec6f-46e7-a176-a239a529d806"
+                                },
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "SangradoLeve",
+                                  "persistentUuid": "586a37a8-2b1f-49cb-ab76-26ad95c3225f"
+                                }
+                              ],
+                              "persistentUuid": "883743b6-8557-4219-8a49-9b9ebf3af81e"
+                            }
+                          ],
+                          "persistentUuid": "db65f358-67ba-46c7-8fc5-1d7c8b31d05c"
+                        },
+                        {
+                          "name": "Estructural",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.1,
+                              "persistentUuid": "18e7666f-17c9-4c1d-9ba4-81aa5f39ea51"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 5,
+                              "persistentUuid": "f6a6f94e-da7c-4b27-9704-1533952b937a"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "26eab4f6-7cc7-484d-9760-3ecc765d1001"
+                            }
+                          ],
+                          "persistentUuid": "89b66497-3d0a-49ee-aa87-ef811a0f2dce"
+                        }
+                      ],
+                      "persistentUuid": "83ef5a25-3455-4eee-93d5-6820d0a3a783"
+                    },
+                    {
+                      "name": "Tipo",
+                      "type": "string",
+                      "value": "arma",
+                      "persistentUuid": "dd588fcf-46b5-401d-bc99-0be2198fb2bc"
+                    }
+                  ],
+                  "persistentUuid": "f83a5400-8fd6-471f-a732-87f5e7de6428"
+                },
+                {
+                  "name": "Config",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Animaciones",
+                      "type": "string",
+                      "value": "Robot",
+                      "persistentUuid": "c34d38a0-41d0-4d0d-98d9-e119b37b934d"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "255;236;110",
+                      "persistentUuid": "369ac9de-48b3-465f-82f3-b6f207e4b3c3"
+                    },
+                    {
+                      "name": "Escala",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "27b073ff-2c7f-49ce-b7a1-2b7451dd52e1"
+                    },
+                    {
+                      "name": "Etiqueta",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "4dd19eb9-bfdc-4bcc-8037-b68cdaff6b98"
+                    },
+                    {
+                      "name": "MiraDerecha",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "7cd3f60a-05c2-404d-a5f0-d72332bf9eaa"
+                    },
+                    {
+                      "name": "Nombre",
+                      "type": "string",
+                      "value": "Robot relámpago",
+                      "persistentUuid": "15e377be-e024-4cb2-9bf6-97c7a9eaaa9e"
+                    },
+                    {
+                      "name": "Voz",
+                      "type": "string",
+                      "value": "Robot",
+                      "persistentUuid": "7698300e-88f1-433d-a27b-2cc273c2bbc4"
+                    }
+                  ],
+                  "persistentUuid": "c75fdfe9-4808-449c-add7-026f75ae16fd"
+                },
+                {
+                  "name": "Equipo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Acc1",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "da42e6b7-5c47-4769-858f-e4acebf2b87a"
+                    },
+                    {
+                      "name": "Acc2",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "5daa982e-1153-4c1c-b5f1-c14865c705e9"
+                    },
+                    {
+                      "name": "Acc3",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "41a888e8-b16d-4aec-b4bc-5c6e31667c11"
+                    },
+                    {
+                      "name": "Arma1",
+                      "type": "string",
+                      "value": "Arma_Zumbador",
+                      "persistentUuid": "232b99a6-182c-4537-ac61-984367ba43f7"
+                    },
+                    {
+                      "name": "Piernas",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "c9305b97-7c66-4ace-8766-2e5c5d841d46"
+                    },
+                    {
+                      "name": "Torso",
+                      "type": "string",
+                      "value": "ChalecoLigero",
+                      "persistentUuid": "d5c148b4-12dc-4b82-82e5-96b8b9a9ff12"
+                    },
+                    {
+                      "name": "Cabeza",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "0e0e4208-75df-451b-9eeb-af0efb6277ba"
+                    },
+                    {
+                      "name": "Brazos",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "c43204b1-3027-4610-9011-d77bcd5a537a"
+                    }
+                  ],
+                  "persistentUuid": "c04117c3-29d1-4714-83a5-de15ff2d6740"
+                },
+                {
+                  "name": "IA",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Deteccion",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Angulo",
+                          "type": "number",
+                          "value": 100,
+                          "persistentUuid": "f7dd435c-2c3d-4b51-85b3-34b107a2a2d0"
+                        },
+                        {
+                          "name": "Avisa",
+                          "type": "number",
+                          "value": 220,
+                          "persistentUuid": "44643e71-8f15-46af-8e37-1fe234728e73"
+                        },
+                        {
+                          "name": "Busqueda",
+                          "type": "number",
+                          "value": 90,
+                          "persistentUuid": "94fc9921-effd-4fec-b0f0-ec3205bd34cd"
+                        },
+                        {
+                          "name": "Cerca",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "43a6e279-51af-478b-aa43-303b6ef61ec7"
+                        },
+                        {
+                          "name": "Correa",
+                          "type": "number",
+                          "value": 1100,
+                          "persistentUuid": "14638a24-a84f-47d7-96f1-1b5a99830003"
+                        },
+                        {
+                          "name": "Oido",
+                          "type": "number",
+                          "value": 400,
+                          "persistentUuid": "1863a9cd-df5c-4b42-8c59-343af2ff01c3"
+                        },
+                        {
+                          "name": "Olvido",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "d5f05d35-d910-40e1-a2c0-29e81cd6cea9"
+                        },
+                        {
+                          "name": "Perder",
+                          "type": "number",
+                          "value": 660,
+                          "persistentUuid": "47282d89-a9da-483c-b847-8431ae8a3290"
+                        },
+                        {
+                          "name": "Reaccion",
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "f54780d2-018b-46ee-a94c-7680453131c1"
+                        },
+                        {
+                          "name": "Vision",
+                          "type": "number",
+                          "value": 330,
+                          "persistentUuid": "3327780b-85e1-4083-9e69-ea840386071a"
+                        }
+                      ],
+                      "persistentUuid": "af7e465b-9af8-4d1f-a9f1-7bad48ff7a78"
+                    },
+                    {
+                      "name": "Movimiento",
+                      "type": "string",
+                      "value": "rango",
+                      "persistentUuid": "5a64b069-66ab-45c6-987d-ec9f03d5802e"
+                    },
+                    {
+                      "name": "Patrulla",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Espera",
+                          "type": "number",
+                          "value": 2.5,
+                          "persistentUuid": "3821e784-bb29-4054-a1b8-c285030f195c"
+                        },
+                        {
+                          "name": "Radio",
+                          "type": "number",
+                          "value": 120,
+                          "persistentUuid": "366aa10f-d932-4f21-acfc-3d6e3839495f"
+                        },
+                        {
+                          "name": "Velocidad",
+                          "type": "number",
+                          "value": 0.45,
+                          "persistentUuid": "b36ac9bc-1965-486d-b68e-eceda771b4e7"
+                        }
+                      ],
+                      "persistentUuid": "0210c7e6-ef53-480a-a093-a5907b3c4c11"
+                    },
+                    {
+                      "name": "Perfil",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "f2a1f319-d0a2-4765-9359-19d6a0935cce"
+                    },
+                    {
+                      "name": "Puertas",
+                      "type": "string",
+                      "value": "abre",
+                      "persistentUuid": "e8b8a0d9-9e44-4e88-9fb3-6b35312512c2"
+                    },
+                    {
+                      "name": "Tactica",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Agresividad",
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "14711fef-4a8e-4ac7-990c-7ad48929b7d0"
+                        },
+                        {
+                          "name": "BuscaCobertura",
+                          "type": "number",
+                          "value": 7,
+                          "persistentUuid": "60a6f01d-fd6c-415d-a413-8c9afb24a5a3"
+                        },
+                        {
+                          "name": "Exposicion",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "bb75b821-73ad-43ad-9411-2791ed83c2a3"
+                        },
+                        {
+                          "name": "Recuperacion",
+                          "type": "number",
+                          "value": 0.5,
+                          "persistentUuid": "1667b767-b7e0-46ee-92c6-2526b5fc0d6a"
+                        }
+                      ],
+                      "persistentUuid": "03fa75dc-be8a-4527-83c8-556d9c51ab35"
+                    },
+                    {
+                      "name": "Zigzag",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Paso",
+                          "type": "number",
+                          "value": 72,
+                          "persistentUuid": "7270b80a-a8a4-4237-8953-be0c9b88450c"
+                        },
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 28,
+                          "persistentUuid": "d6f56139-0aed-4b57-b6fc-d10a48557c18"
+                        },
+                        {
+                          "name": "Velocidad",
+                          "type": "number",
+                          "value": 1.25,
+                          "persistentUuid": "587542f0-0041-4b8d-af49-ea73aa6ec4e3"
+                        }
+                      ],
+                      "persistentUuid": "24663703-7076-4353-a9c8-d59effc058cd"
+                    },
+                    {
+                      "name": "Esquiva",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Distancia",
+                          "type": "number",
+                          "value": 320,
+                          "persistentUuid": "dc21972f-f396-4a8a-8106-f12ca9d9514b"
+                        },
+                        {
+                          "name": "Paso",
+                          "type": "number",
+                          "value": 44,
+                          "persistentUuid": "555b7466-b104-4e62-9c1d-e9204a351800"
+                        },
+                        {
+                          "name": "Velocidad",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "65e1a885-a927-4f8f-a52b-a45edfcf1952"
+                        },
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "05f4b0af-9859-44e3-b410-b73619a08d92"
+                        },
+                        {
+                          "name": "Impulso",
+                          "type": "number",
+                          "value": 2400,
+                          "persistentUuid": "3d471fc7-492c-4c79-8f2b-bbfaa66c3868"
+                        },
+                        {
+                          "name": "Chance",
+                          "type": "number",
+                          "value": 0.6,
+                          "persistentUuid": "fa6899fb-f974-4f61-9c9f-91c72a8a8840"
+                        }
+                      ],
+                      "persistentUuid": "05671519-c8b4-47cd-b95d-8af9ce9d4e00"
+                    },
+                    {
+                      "name": "Flanquea",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "3332f1a7-c2cc-45f0-86c4-cf5930785312"
+                    },
+                    {
+                      "name": "Dash",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "d20dbfc9-9432-4ced-a7e6-c8cfe93dc779"
+                        },
+                        {
+                          "name": "Paso",
+                          "type": "number",
+                          "value": 88,
+                          "persistentUuid": "754fa0ab-e45e-48f3-987e-1bfd9dd3b83a"
+                        },
+                        {
+                          "name": "Velocidad",
+                          "type": "number",
+                          "value": 4.2,
+                          "persistentUuid": "c5495b83-039e-4d97-a53a-9c55b47c161a"
+                        },
+                        {
+                          "name": "Impulso",
+                          "type": "number",
+                          "value": 3800,
+                          "persistentUuid": "bf58063f-eeea-4c60-826d-0684c55e3d64"
+                        }
+                      ],
+                      "persistentUuid": "0056545e-2f6d-49a3-a100-1ab2af85bca3"
+                    }
+                  ],
+                  "persistentUuid": "2d81e7f0-cdc1-4a20-9b07-f1e3ff6d16cd"
+                },
+                {
+                  "name": "Loot",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Arma",
+                      "type": "number",
+                      "value": 0.15,
+                      "persistentUuid": "e120c5a1-ff01-4e2a-bb80-9d42371373f7"
+                    },
+                    {
+                      "name": "Municion",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Chance",
+                          "type": "number",
+                          "value": 0.8,
+                          "persistentUuid": "e2ab268f-ca72-4792-8345-34b3a5ad5f38"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 24,
+                          "persistentUuid": "d4d2c9e9-e15e-4535-a821-6315750949f9"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 10,
+                          "persistentUuid": "20691a48-554c-4c01-af29-24cafd19a2ed"
+                        }
+                      ],
+                      "persistentUuid": "08b4ca77-0cdf-44e3-bbbe-468d305bcec6"
+                    },
+                    {
+                      "name": "Objetos",
+                      "type": "array",
+                      "folded": true,
+                      "children": [],
+                      "persistentUuid": "c9020b40-4007-44fd-9c74-4e08f6d9ebde"
+                    },
+                    {
+                      "name": "Piezas",
+                      "type": "number",
+                      "value": 0.25,
+                      "persistentUuid": "467c2352-92f1-4bbf-bcd3-609a00e0ccaf"
+                    },
+                    {
+                      "name": "Tabla",
+                      "type": "string",
+                      "value": "Robot_Fuerte",
+                      "persistentUuid": "99c3574f-9b58-4f03-bd39-0825ddf07733"
+                    }
+                  ],
+                  "persistentUuid": "8c00d6ae-bb05-47a7-889c-3a06c646f13d"
+                },
+                {
+                  "name": "Stats",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Velocidad",
+                      "type": "number",
+                      "value": 98,
+                      "persistentUuid": "58899f99-4c34-4042-97bf-c06ba6aabc2b"
+                    },
+                    {
+                      "name": "Vida",
+                      "type": "number",
+                      "value": 34,
+                      "persistentUuid": "1a80bc2f-864a-407c-b2e5-8bedae086b43"
+                    },
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 0.8,
+                      "persistentUuid": "797c2fcf-4e2c-4fef-9f02-7b71ab384a06"
+                    }
+                  ],
+                  "persistentUuid": "6df30bb1-773f-4a28-bed9-8a38feed0711"
+                },
+                {
+                  "name": "VFX",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Impacto",
+                      "type": "string",
+                      "value": "ImpactoMetal",
+                      "persistentUuid": "bf03af02-8971-4797-8b18-99f1db227ee0"
+                    },
+                    {
+                      "name": "Muerte",
+                      "type": "string",
+                      "value": "MuerteRobot",
+                      "persistentUuid": "512a1608-ec90-4eda-bc3a-c93a7ddc66db"
+                    }
+                  ],
+                  "persistentUuid": "63dad279-73fa-40e9-99a6-69b61528af97"
+                },
+                {
+                  "name": "Conjuntos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Conjunto",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "6a5aad2d-8257-43d0-8c03-799bb534bdd8"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 65,
+                          "persistentUuid": "22913683-f5f5-43e7-9e8e-10c11284d8f8"
+                        }
+                      ],
+                      "persistentUuid": "18378bb0-31be-4a54-b7aa-2c851e2c7dfc"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Conjunto",
+                          "type": "string",
+                          "value": "AsaltoTirador",
+                          "persistentUuid": "aae8bdf0-05e6-4eb8-96fe-101bb6f00be4"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 20,
+                          "persistentUuid": "4e973dac-09a8-4c5d-af32-2a4dd7cfdebd"
+                        }
+                      ],
+                      "persistentUuid": "258033be-2679-4080-9638-ab057eb1fc85"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Conjunto",
+                          "type": "string",
+                          "value": "AsaltoPesado",
+                          "persistentUuid": "d3c2a9d1-2174-429f-a036-30d099e2f5ec"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 15,
+                          "persistentUuid": "dc326508-3860-47da-811c-61d78d51d0c6"
+                        }
+                      ],
+                      "persistentUuid": "b1ab964b-63ac-40a8-98f7-1cd9325cf874"
+                    }
+                  ],
+                  "persistentUuid": "0fcada58-1f8d-48dc-bfe0-9a52e250809b"
+                }
+              ],
+              "persistentUuid": "aa689cd1-83f5-4f28-9951-45219d949669"
+            },
+            {
+              "name": "RobotCazador",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Combate",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Arma",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cadencia",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c9a81a1c-3f61-447b-9d8e-bf09ba5e9659"
+                        },
+                        {
+                          "name": "Dispersion",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "01949d2d-f77b-4fc8-a8ef-5b9da4272bfc"
+                        },
+                        {
+                          "name": "Giro",
+                          "type": "number",
+                          "value": 9,
+                          "persistentUuid": "4e7de321-ed92-4e9c-8f16-78dbfa53095e"
+                        },
+                        {
+                          "name": "Rafaga",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "2ee2bfea-3e18-485a-a9dc-3345005532b5"
+                        },
+                        {
+                          "name": "Recarga",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "0a75bd38-8b3a-49b6-bc22-834069c6bb35"
+                        },
+                        {
+                          "name": "VelocidadBala",
+                          "type": "number",
+                          "value": 0.45,
+                          "persistentUuid": "4eeeac2c-8aa4-4ee9-ab8d-d5fd6b6cb18f"
+                        },
+                        {
+                          "name": "Azar",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "ItemId",
+                                  "type": "string",
+                                  "value": "Arma_Recortada",
+                                  "persistentUuid": "db74e991-d5a0-4340-baa0-209a79ed7c9b"
+                                },
+                                {
+                                  "name": "Peso",
+                                  "type": "number",
+                                  "value": 80,
+                                  "persistentUuid": "f1c3c188-ab65-4c3d-83a4-1b8bc22c8580"
+                                }
+                              ],
+                              "persistentUuid": "5e671d22-8fd8-4392-811b-6c0ecd98684e"
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "ItemId",
+                                  "type": "string",
+                                  "value": "Arma_Escopeta",
+                                  "persistentUuid": "5fbac120-2e39-4131-b52b-f3e2505ba4f5"
+                                },
+                                {
+                                  "name": "Peso",
+                                  "type": "number",
+                                  "value": 20,
+                                  "persistentUuid": "7d5454aa-bd92-48c2-b651-a113d2b9fce2"
+                                }
+                              ],
+                              "persistentUuid": "c74ea382-9f18-4ddd-9007-9e5e04534978"
+                            }
+                          ],
+                          "persistentUuid": "ce3d8024-09a2-4f8b-babc-ea36f1458edb"
+                        },
+                        {
+                          "name": "Aviso",
+                          "type": "number",
+                          "value": 0.4,
+                          "persistentUuid": "5d1d075f-a49e-4dcd-bb4a-2bb8581a9c66"
+                        }
+                      ],
+                      "persistentUuid": "7c9ba7c4-1801-4793-a867-2da295171002"
+                    },
+                    {
+                      "name": "Cadencia",
+                      "type": "number",
+                      "value": 0.7,
+                      "persistentUuid": "0e727c2a-40b1-4253-af75-6c3ccdbb0f54"
+                    },
+                    {
+                      "name": "Dano",
+                      "type": "number",
+                      "value": 0.32,
+                      "persistentUuid": "b8aa3139-b7d9-48d1-8c67-6cb6c1989ad8"
+                    },
+                    {
+                      "name": "Distancia",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Ataque",
+                          "type": "number",
+                          "value": 135,
+                          "persistentUuid": "3ed1e2e8-bc7d-491e-8bcb-d589bc54b33e"
+                        },
+                        {
+                          "name": "Minima",
+                          "type": "number",
+                          "value": 40,
+                          "persistentUuid": "377e82fb-083a-4a73-ad25-cef7886a2db3"
+                        },
+                        {
+                          "name": "Preferida",
+                          "type": "number",
+                          "value": 80,
+                          "persistentUuid": "f3a9d90c-77ff-4e46-995f-0247a8a28440"
+                        }
+                      ],
+                      "persistentUuid": "021711dc-fb9d-4c2b-b9a5-4a1af70195e1"
+                    },
+                    {
+                      "name": "Efectos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "DanoMin",
+                          "type": "number",
+                          "value": 4,
+                          "persistentUuid": "2c64caaa-8986-4df6-80fe-9962dd737532"
+                        },
+                        {
+                          "name": "Estados",
+                          "type": "array",
+                          "folded": true,
+                          "children": [
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Chance",
+                                  "type": "number",
+                                  "value": 0.3,
+                                  "persistentUuid": "c6555076-3267-4745-83cc-3e00cec9db09"
+                                },
+                                {
+                                  "name": "Id",
+                                  "type": "string",
+                                  "value": "SangradoLeve",
+                                  "persistentUuid": "9acd5aba-36f5-4662-9c83-70d914a7a37f"
+                                }
+                              ],
+                              "persistentUuid": "5a3e73cb-581d-4efa-9713-9723e0e1b7cd"
+                            }
+                          ],
+                          "persistentUuid": "e50a01bc-2aca-4a22-b5fe-a3b9017f70a5"
+                        },
+                        {
+                          "name": "Estructural",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.1,
+                              "persistentUuid": "0f9d1e4c-7cbb-48f8-ac9c-6ce91020ce4e"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 5,
+                              "persistentUuid": "8fb02d19-2a91-4395-bf5f-3bbe296c3879"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "517c18bf-ea1a-4efc-a1c4-ee6c965097b2"
+                            }
+                          ],
+                          "persistentUuid": "a5fc4555-4d53-482a-b50f-7ce1304df71d"
+                        }
+                      ],
+                      "persistentUuid": "904c1f41-5bfe-4b25-bd1f-62c8154eded9"
+                    },
+                    {
+                      "name": "Tipo",
+                      "type": "string",
+                      "value": "arma",
+                      "persistentUuid": "631e8906-2ee7-4e55-a3c0-5c87c1f80bd5"
+                    }
+                  ],
+                  "persistentUuid": "b6c97df4-35d7-477f-8522-3334cd37bc69"
+                },
+                {
+                  "name": "Config",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Animaciones",
+                      "type": "string",
+                      "value": "Robot",
+                      "persistentUuid": "a5b85aa6-6c9e-42f8-9a9f-0fd7293f5408"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "196;130;255",
+                      "persistentUuid": "a61c3893-9e60-420e-9ea1-39d2fabdb619"
+                    },
+                    {
+                      "name": "Escala",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "4036c3f0-1f24-4d70-a9da-d570a79416d3"
+                    },
+                    {
+                      "name": "Etiqueta",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "d31d23ba-db95-40fc-baaa-a30471d07303"
+                    },
+                    {
+                      "name": "MiraDerecha",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "ccb6a8da-53c1-42fd-b0db-383fb685e140"
+                    },
+                    {
+                      "name": "Nombre",
+                      "type": "string",
+                      "value": "Robot cazador",
+                      "persistentUuid": "151a8035-c290-4692-8ec3-2ac6d9f37533"
+                    },
+                    {
+                      "name": "Voz",
+                      "type": "string",
+                      "value": "Robot",
+                      "persistentUuid": "3a960d73-363a-4429-ab3f-9b698894ea8f"
+                    }
+                  ],
+                  "persistentUuid": "70d90259-24da-48b2-96f3-789b34261986"
+                },
+                {
+                  "name": "Equipo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Acc1",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "e174291c-97d3-4de2-a1d2-43ebc40764d3"
+                    },
+                    {
+                      "name": "Acc2",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "a5cc52b0-0b32-489d-b04a-853d9ac853ff"
+                    },
+                    {
+                      "name": "Acc3",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "07662338-6db1-4c70-a31d-648c5a1bf03e"
+                    },
+                    {
+                      "name": "Arma1",
+                      "type": "string",
+                      "value": "Arma_Recortada",
+                      "persistentUuid": "c8597be6-2683-4687-80da-4c69d6a50d0d"
+                    },
+                    {
+                      "name": "Brazos",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "4448e17d-e764-4d65-9726-54225b6c1520"
+                    },
+                    {
+                      "name": "Cabeza",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "dd4a5f56-f660-4c5d-88fe-b700600e2653"
+                    },
+                    {
+                      "name": "Piernas",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "0fb9fc8c-fe30-4206-a362-a8045c4a4932"
+                    },
+                    {
+                      "name": "Torso",
+                      "type": "string",
+                      "value": "ChalecoEstandar",
+                      "persistentUuid": "de5d7ac5-9fae-4df9-83d5-baff78f28868"
+                    }
+                  ],
+                  "persistentUuid": "db508d5b-888f-4504-8da5-fb7d49e200ae"
+                },
+                {
+                  "name": "IA",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Deteccion",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Angulo",
+                          "type": "number",
+                          "value": 100,
+                          "persistentUuid": "50d83718-a7ea-4042-bd76-bc9cadc69170"
+                        },
+                        {
+                          "name": "Avisa",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "30dc0651-8b86-43f0-a580-4086787f9be2"
+                        },
+                        {
+                          "name": "Busqueda",
+                          "type": "number",
+                          "value": 90,
+                          "persistentUuid": "a3dc1a9b-8a12-4059-b2a9-3c5747c3fdd5"
+                        },
+                        {
+                          "name": "Cerca",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "376e02dd-68f3-4f2c-8223-6499e9ed52e6"
+                        },
+                        {
+                          "name": "Correa",
+                          "type": "number",
+                          "value": 1100,
+                          "persistentUuid": "dd272797-5f48-48b4-b9a4-047db8705725"
+                        },
+                        {
+                          "name": "Oido",
+                          "type": "number",
+                          "value": 400,
+                          "persistentUuid": "73555f0f-ecb5-4f58-8e8f-6b496c7fe24d"
+                        },
+                        {
+                          "name": "Olvido",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "d5d95e0f-fd98-43eb-aa69-9a1f1fc2bb0d"
+                        },
+                        {
+                          "name": "Perder",
+                          "type": "number",
+                          "value": 620,
+                          "persistentUuid": "8f0609e0-e629-48e0-98f4-4cf81a20bc4e"
+                        },
+                        {
+                          "name": "Reaccion",
+                          "type": "number",
+                          "value": 0.35,
+                          "persistentUuid": "7c668662-5abe-4b09-a6e9-14e38586a133"
+                        },
+                        {
+                          "name": "Vision",
+                          "type": "number",
+                          "value": 260,
+                          "persistentUuid": "075a2ed1-196f-4fb8-b00b-5dac1e0bb98c"
+                        }
+                      ],
+                      "persistentUuid": "69043fde-f175-48cc-8e1d-ce42a0cd1c52"
+                    },
+                    {
+                      "name": "Movimiento",
+                      "type": "string",
+                      "value": "rango",
+                      "persistentUuid": "ff4c826f-8663-4b84-8f11-f9f3f599602c"
+                    },
+                    {
+                      "name": "Patrulla",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Espera",
+                          "type": "number",
+                          "value": 2.5,
+                          "persistentUuid": "9f40ab14-9eb1-4126-b635-c0c331bf259a"
+                        },
+                        {
+                          "name": "Radio",
+                          "type": "number",
+                          "value": 120,
+                          "persistentUuid": "5d5d4e84-9ec7-4e2a-91d7-2821ce9c6820"
+                        },
+                        {
+                          "name": "Velocidad",
+                          "type": "number",
+                          "value": 0.45,
+                          "persistentUuid": "e036569e-85a3-40a0-8e02-9c30bc8effa5"
+                        }
+                      ],
+                      "persistentUuid": "3cd3766c-a0f6-4f1c-9168-87b86c706a2c"
+                    },
+                    {
+                      "name": "Perfil",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "2b1988ce-36dc-4782-a7bc-10c175f2bc94"
+                    },
+                    {
+                      "name": "Puertas",
+                      "type": "string",
+                      "value": "abre",
+                      "persistentUuid": "e357c3bc-827d-4de8-8aff-99f48dda5be9"
+                    },
+                    {
+                      "name": "Tactica",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Agresividad",
+                          "type": "number",
+                          "value": 0.8,
+                          "persistentUuid": "cbc3b1fb-f097-4771-b544-1d26a136e9b2"
+                        },
+                        {
+                          "name": "BuscaCobertura",
+                          "type": "number",
+                          "value": 8,
+                          "persistentUuid": "7aa00e76-fd93-4d64-8363-cd50af8b7d57"
+                        },
+                        {
+                          "name": "Exposicion",
+                          "type": "number",
+                          "value": 0,
+                          "persistentUuid": "907ba089-b3e6-4c00-8108-b186fbcfdb47"
+                        },
+                        {
+                          "name": "Recuperacion",
+                          "type": "number",
+                          "value": 0.4,
+                          "persistentUuid": "4e96701e-71ac-4790-a166-bcbfc5b2945f"
+                        }
+                      ],
+                      "persistentUuid": "42802fad-f6ad-4dac-91bf-ef2597cb2c0c"
+                    },
+                    {
+                      "name": "Zigzag",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Paso",
+                          "type": "number",
+                          "value": 64,
+                          "persistentUuid": "1995b94b-f5c0-4e5e-8be1-8ad27f90686f"
+                        },
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 32,
+                          "persistentUuid": "f5475e96-b2bc-48d4-a8b9-ba24c2e6a81a"
+                        },
+                        {
+                          "name": "Velocidad",
+                          "type": "number",
+                          "value": 1.3,
+                          "persistentUuid": "0241f30c-e6a6-4cda-9f43-7b44f8c4fe07"
+                        }
+                      ],
+                      "persistentUuid": "987880b7-0b36-43ce-9c7f-bb6eb78a7a34"
+                    },
+                    {
+                      "name": "Esquiva",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Distancia",
+                          "type": "number",
+                          "value": 320,
+                          "persistentUuid": "11052056-5058-48df-a538-05c4361a6c50"
+                        },
+                        {
+                          "name": "Paso",
+                          "type": "number",
+                          "value": 44,
+                          "persistentUuid": "d07e149d-0c91-4747-9bf6-cfe379c1721b"
+                        },
+                        {
+                          "name": "Velocidad",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "4255aed6-aa1f-4fc2-86b7-418b5085f40f"
+                        },
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 1.4,
+                          "persistentUuid": "bbc39f1d-e4b0-4269-b8e0-688c5316291d"
+                        },
+                        {
+                          "name": "Impulso",
+                          "type": "number",
+                          "value": 2400,
+                          "persistentUuid": "1ca9949c-95c6-456b-801a-6ed08b09e394"
+                        },
+                        {
+                          "name": "Chance",
+                          "type": "number",
+                          "value": 0.5,
+                          "persistentUuid": "2fde5118-a185-4a35-8504-305663ee485a"
+                        }
+                      ],
+                      "persistentUuid": "31af2bba-caa2-46cd-84eb-abb76431e60e"
+                    },
+                    {
+                      "name": "Flanquea",
+                      "type": "number",
+                      "value": 0,
+                      "persistentUuid": "4abebeb5-f2eb-4347-8d6a-c956e3b8f89d"
+                    },
+                    {
+                      "name": "Dash",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 2.6,
+                          "persistentUuid": "42643316-eca2-4922-bad0-2a90756e6c31"
+                        },
+                        {
+                          "name": "Paso",
+                          "type": "number",
+                          "value": 104,
+                          "persistentUuid": "438d22e6-1003-46cd-a36d-83ff2908691c"
+                        },
+                        {
+                          "name": "Velocidad",
+                          "type": "number",
+                          "value": 4.6,
+                          "persistentUuid": "ee355662-2577-4363-87a2-73e2e6c74bf6"
+                        },
+                        {
+                          "name": "Impulso",
+                          "type": "number",
+                          "value": 3800,
+                          "persistentUuid": "d3a2bc50-baf2-4122-bec1-2930fde4f144"
+                        }
+                      ],
+                      "persistentUuid": "be94dbd9-1e70-4593-ab8b-ea373afc1db4"
+                    }
+                  ],
+                  "persistentUuid": "f9db4280-bd9b-422e-bf1f-1b6a6400630c"
+                },
+                {
+                  "name": "Loot",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Arma",
+                      "type": "number",
+                      "value": 0.15,
+                      "persistentUuid": "3d528520-304c-41b6-9cf2-9789d7aa4e07"
+                    },
+                    {
+                      "name": "Municion",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Chance",
+                          "type": "number",
+                          "value": 0.8,
+                          "persistentUuid": "a2dbd1f8-dd7d-43aa-9ce8-092d05829b8c"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 8,
+                          "persistentUuid": "bf36465e-58cb-4e2d-8a18-ff061007f139"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "ae0a7fec-1d20-4c8f-b045-916b0483d51e"
+                        }
+                      ],
+                      "persistentUuid": "d823d993-1110-4b4b-b11c-4e141ac0dc4f"
+                    },
+                    {
+                      "name": "Objetos",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Chance",
+                              "type": "number",
+                              "value": 0.1,
+                              "persistentUuid": "59947808-33e4-49e3-a94a-b68f4b89d04b"
+                            },
+                            {
+                              "name": "ItemId",
+                              "type": "string",
+                              "value": "Granada",
+                              "persistentUuid": "fdfb4917-649d-49f6-9dbd-ef45b8d30a7b"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "e7dab5c0-035e-42ba-9ae2-8002e713f4ad"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "e047c3cb-a842-4371-b63b-f7e709663b8f"
+                            }
+                          ],
+                          "persistentUuid": "70582860-2ede-4308-a9c0-b64b5de6c505"
+                        }
+                      ],
+                      "persistentUuid": "a0ef29d5-b0eb-4115-b461-23cb51937bc8"
+                    },
+                    {
+                      "name": "Piezas",
+                      "type": "number",
+                      "value": 0.2,
+                      "persistentUuid": "d4d2bbe9-b10a-4d2c-91aa-2ebc9e0c042f"
+                    },
+                    {
+                      "name": "Tabla",
+                      "type": "string",
+                      "value": "Robot_Fuerte",
+                      "persistentUuid": "19dd57d3-f2ff-4fed-b4e4-663e44c9cde5"
+                    }
+                  ],
+                  "persistentUuid": "1cca1ba5-6d5a-4f6f-b29a-55de3f29b586"
+                },
+                {
+                  "name": "Stats",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Velocidad",
+                      "type": "number",
+                      "value": 90,
+                      "persistentUuid": "51e42593-b149-4faf-b2bf-1ef22db07ceb"
+                    },
+                    {
+                      "name": "Vida",
+                      "type": "number",
+                      "value": 52,
+                      "persistentUuid": "d5faa92d-9359-4a45-93a3-e88ae160a4fe"
+                    },
+                    {
+                      "name": "Peso",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "2a7b66aa-43b8-4efe-8e67-cbe4ca50b4e0"
+                    }
+                  ],
+                  "persistentUuid": "619625ed-85c5-4525-bcba-35c516da8dec"
+                },
+                {
+                  "name": "VFX",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Impacto",
+                      "type": "string",
+                      "value": "ImpactoMetal",
+                      "persistentUuid": "f22169ff-86a6-42b2-a13c-82c244282719"
+                    },
+                    {
+                      "name": "Muerte",
+                      "type": "string",
+                      "value": "MuerteRobot",
+                      "persistentUuid": "fda75401-308a-4837-b989-6b6803525c9f"
+                    }
+                  ],
+                  "persistentUuid": "4d2c240e-6934-4a46-8db8-735378345032"
+                },
+                {
+                  "name": "Conjuntos",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Conjunto",
+                          "type": "string",
+                          "value": "",
+                          "persistentUuid": "323f4bad-84a1-4455-b5d5-5cb72ad30359"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 70,
+                          "persistentUuid": "941282d4-f436-4a26-915a-fd4985578385"
+                        }
+                      ],
+                      "persistentUuid": "4ad4a924-e72d-4514-aa3a-72adc181fca6"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Conjunto",
+                          "type": "string",
+                          "value": "EscopetaCarga",
+                          "persistentUuid": "c799911a-0ba8-49d3-8377-78deb48634ac"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 30,
+                          "persistentUuid": "d4360f52-4a29-4b29-a045-059472f38a5a"
+                        }
+                      ],
+                      "persistentUuid": "2f964b46-e622-4b91-8684-29d36b993081"
+                    }
+                  ],
+                  "persistentUuid": "ca2fecfa-5539-431f-9176-5019ae73b56a"
+                }
+              ],
+              "persistentUuid": "c5c24c3c-2c10-42cf-bd47-afdd275d912a"
             }
           ]
         },
@@ -75536,6 +79710,50 @@
                             }
                           ],
                           "persistentUuid": "be254eb8-7cba-480a-86a9-24a86567fb84"
+                        },
+                        {
+                          "name": "RobotVeloz",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Config",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "Lightning robot",
+                                  "persistentUuid": "ca94f086-557e-428d-9b4e-ae1f76b7d8d1"
+                                }
+                              ],
+                              "persistentUuid": "03642e0d-6ed4-4c77-93cd-96b71ebbded8"
+                            }
+                          ],
+                          "persistentUuid": "8e184ed5-b8a3-406f-883d-84c1cd277e0e"
+                        },
+                        {
+                          "name": "RobotCazador",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Config",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Nombre",
+                                  "type": "string",
+                                  "value": "Hunter robot",
+                                  "persistentUuid": "fb458dd9-9537-4688-ba7f-1db34246bea1"
+                                }
+                              ],
+                              "persistentUuid": "30c5f834-2677-46c4-88a3-d8b885451910"
+                            }
+                          ],
+                          "persistentUuid": "539ec485-c4de-48d7-8e16-6eed007cf577"
                         }
                       ],
                       "persistentUuid": "9a2001c2-75db-45ba-bdb6-e86861755ec7"
@@ -97187,6 +101405,56 @@
                                 }
                               ],
                               "persistentUuid": "80f69dd7-31cf-4ccc-a524-ec3ba83facef"
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Encuentro",
+                                  "type": "string",
+                                  "value": "Solo_Veloz",
+                                  "persistentUuid": "5e578ad2-1233-4736-b372-95cea8e21440"
+                                },
+                                {
+                                  "name": "Peso",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "418ba712-288a-4ea2-a2a1-d269c1f54a0c"
+                                },
+                                {
+                                  "name": "Lejos",
+                                  "type": "number",
+                                  "value": 0.35,
+                                  "persistentUuid": "c80d990a-3c0e-48cc-acf0-8696f828f7b8"
+                                }
+                              ],
+                              "persistentUuid": "09315e26-78ae-4ea5-8490-2723bcf52797"
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Encuentro",
+                                  "type": "string",
+                                  "value": "Caza",
+                                  "persistentUuid": "3faf5476-003c-4022-ad16-5f827b7e01b4"
+                                },
+                                {
+                                  "name": "Peso",
+                                  "type": "number",
+                                  "value": 1,
+                                  "persistentUuid": "c950ebf5-f604-4e7f-9089-3596e2ad3fef"
+                                },
+                                {
+                                  "name": "Lejos",
+                                  "type": "number",
+                                  "value": 0.6,
+                                  "persistentUuid": "ccc28123-dcbf-4e83-b90f-9aa8f5ffb2e4"
+                                }
+                              ],
+                              "persistentUuid": "718f5b64-0fb1-4f9e-88f6-cf59cdc3cea1"
                             }
                           ],
                           "persistentUuid": "d3b9d106-66e2-44f6-a92a-d7cf3486cd11"
@@ -98657,6 +102925,50 @@
                                 }
                               ],
                               "persistentUuid": "b933b7ed-23bc-4f52-9d34-e91d4cab10eb"
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Encuentro",
+                                  "type": "string",
+                                  "value": "Solo_Veloz",
+                                  "persistentUuid": "92590314-ddb8-49a6-8afd-4b4835d4d213"
+                                },
+                                {
+                                  "name": "Peso",
+                                  "type": "number",
+                                  "value": 3,
+                                  "persistentUuid": "d7134cd9-8a85-417c-b671-439345b87dc6"
+                                }
+                              ],
+                              "persistentUuid": "ba484da0-7e2f-40eb-964e-e6a6b9be32b9"
+                            },
+                            {
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Encuentro",
+                                  "type": "string",
+                                  "value": "Caza",
+                                  "persistentUuid": "d6176274-4ac5-4dba-9583-781ec6d1bf4e"
+                                },
+                                {
+                                  "name": "Peso",
+                                  "type": "number",
+                                  "value": 2,
+                                  "persistentUuid": "57d1393f-c86f-4b5d-8675-41080ecfa77d"
+                                },
+                                {
+                                  "name": "Lejos",
+                                  "type": "number",
+                                  "value": 0.4,
+                                  "persistentUuid": "ff10d592-3d44-427c-838b-cb0e630fb8ce"
+                                }
+                              ],
+                              "persistentUuid": "0c929d77-0bcd-471d-9456-6b94709a196d"
                             }
                           ],
                           "persistentUuid": "89cc8546-2aec-413f-bdf4-fd1af1670eb1"
@@ -118267,6 +122579,212 @@
                 }
               ],
               "persistentUuid": "5eeb172c-197d-4a7a-b1aa-64743a300079"
+            },
+            {
+              "name": "Enemigo_Dash",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "4875bb28-b0bd-4fc4-863c-068f8c4f49e9"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "ab0286a8-4801-460b-822a-ca0c099b7ea5"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "enemigo_dash.wav",
+                  "persistentUuid": "7594c506-c636-4670-853d-6a3cd196d401"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.08,
+                  "persistentUuid": "65f81cf9-5105-4c90-93b7-c1d0cec87aca"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.92,
+                  "persistentUuid": "d1eb3528-9489-41fb-835b-9fff7e659d0a"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "30c909bd-b74b-4aa4-80f4-9bc2cd049c63"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "819ba0a3-3c71-4fa0-bae7-c07067be1570"
+                },
+                {
+                  "name": "Prioridad",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "52f5e718-d64f-4081-a96e-85a7e765f774"
+                }
+              ],
+              "persistentUuid": "ca1b3a68-3193-4ba6-be31-9fc10a7c6505"
+            },
+            {
+              "name": "Portal_Escalera",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "a72a6f58-c7cc-4087-a51c-cab08b65dcaf"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "8dca6b2e-bb0b-417f-a55b-0c95b635cbf7"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "portal_escalera.wav",
+                  "persistentUuid": "b5e27e2b-3ca7-4d52-9092-508f5597fe8b"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "6bbde264-e9de-4dcd-91fb-93dbdf3c60b8"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "bc51943d-5c65-49c4-81a8-1b4abaf2c35f"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "d6d06a63-b83a-4231-9852-d9e67e5ccc1e"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.55,
+                  "persistentUuid": "53e87785-c7b0-4632-80e6-8bf6e8cc3b43"
+                }
+              ],
+              "persistentUuid": "f98dd168-f5fe-4f03-bbb8-39f353c25c42"
+            },
+            {
+              "name": "Portal_Ventana",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "db0903d9-03b2-4372-8671-406ccbfed65f"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "61ac54b7-691c-41c7-adeb-1bd845501826"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "portal_ventana.wav",
+                  "persistentUuid": "cf8ec9b5-251c-4399-a9a8-84183d51e381"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "450d8d01-e57f-4f84-b21d-59f631521b7f"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "a1595c23-76de-4dbc-bcdd-e82954128a8e"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "1b6b7f7b-efa6-456f-8390-5ddc636d90f0"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.55,
+                  "persistentUuid": "2911fce2-ee13-421c-a07f-8f3ee6d2f4e0"
+                }
+              ],
+              "persistentUuid": "ead318e0-3736-4765-a813-608d8151bd72"
+            },
+            {
+              "name": "Portal_Tunel",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "cd5e915e-48c6-439a-b940-66006297c825"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "e863c3c2-545a-4975-8898-2af0e2c45478"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "portal_tunel.wav",
+                  "persistentUuid": "a2d65af1-9fcb-4e02-926f-1638081393bb"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.03,
+                  "persistentUuid": "19ce2c51-6600-42d4-824d-ccc77ce60b90"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.97,
+                  "persistentUuid": "85cb3bd1-73b4-42fa-afbe-179dad8dce1d"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "4cb85e44-e5ba-4c7f-a7f1-2e5ca91c1dce"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.6,
+                  "persistentUuid": "465ce0f6-686e-4636-8c9b-05eb09f4d98b"
+                }
+              ],
+              "persistentUuid": "dbe92796-0b9a-474f-af9c-1919113c5cd5"
             }
           ]
         },
@@ -199141,6 +203659,9 @@
                 "//   Tactica (solo Movimiento rango): Agresividad 0-1 (0 = se cubre siempre que puede, 1 = nunca) | BuscaCobertura s (minimo entre dos busquedas de cobertura) | Exposicion s (tiempo a tiro antes de cambiar de sitio; 0 = no le importa) | Recuperacion s (minimo que pasa a cubierto).",
                 "//   Zigzag (opcional) {Paso px, Ancho px, Velocidad x}: al correr hacia ti va dando bandazos de Ancho px a cada lado cada Paso px (Velocidad compensa el rodeo). De cerca, o si no te ve, va recto.",
                 "//   Esquiva (opcional) {Chance 0-1, Distancia px, Paso px, Velocidad x, Impulso px/s2, Cada s}: si te ve y una bala tuya le viene encima a menos de Distancia, da un salto de Paso px a un lado (Impulso = lo rapido que arranca). Decide como mucho una vez cada Cada s.",
+                "//   Tactica.Asoma (opcional) {Rafagas, Veces}: dispara ese numero de rafagas y vuelve a su cobertura (t.refugio); tras Recuperacion s asoma otra vez, y a las Veces cambia de sitio.",
+                "//   Recargar (e.lsArmado.recarga): busca cobertura siempre, sin contar BuscaCobertura; si no hay, se aleja, y nunca avanza mientras tanto. Solo a Agresividad 1 le da igual.",
+                "//   Dash (opcional) {Cada s, Paso px, Velocidad x, Impulso px/s2}: impulso rapido cada Cada s (+-30 %): hacia ti en diagonal si estas lejos, a un lado a su distancia, y hacia atras si recarga o estas encima. Nunca en mitad de una rafaga.",
                 "//   Flanquea 1: en grupo se reparten: el mas cercano te aguanta de frente y los demas te entran por los lados (Config.IA.Flanco: grados que se separa cada uno; L.repartir).",
                 "//   Acecha (opcional, cuerpo a cuerpo) {Distancia px, Angulo grados, Paciencia s}: mientras le apuntas (a menos de Angulo / 2) no entra: da vueltas a Distancia para salirse de tu mirada. Si dejas de mirarlo, le das o se le acaba la Paciencia, ataca.",
                 "//   Huida (perfil vigia) {Distancia px, Aliados px, Velocidad x}: en cuanto te ve da la alarma y corre lejos de ti, hacia el companero libre mas cercano (a menos de Aliados px), hasta estar a Distancia.",
@@ -199160,7 +203681,7 @@
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav;",
                 "  if (!N) return;",
-                "  if (!game.lsIA || game.lsIA.version !== 24) {",
+                "  if (!game.lsIA || game.lsIA.version !== 25) {",
                 "    const RAD = Math.PI / 180;",
                 "    const K = { t: 0 }; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
                 "    const difAng = function (a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); };",
@@ -199169,7 +203690,7 @@
                 "    const aqui = function (scene, c, q) { return game.lsBucle ? game.lsBucle.cerca(scene, q.x, q.y, c.e.getX(), c.e.getY()) : [q.x, q.y]; };",
                 "    const casa = function (c) { c.vCasaX.setNumber(c.e.getX()); c.vCasaY.setNumber(c.e.getY()); };",
                 "    const L = game.lsIA = {",
-                "      version: 24, datos: K, // datos: los del fotograma, para lsPatrones",
+                "      version: 25, datos: K, // datos: los del fotograma, para lsPatrones",
                 "      medidas: { ms: 0, max: 0, frames: 0, activos: 0, t: 0 },",
                 "",
                 "      // Definiciones convertidas una vez por escena (DatosGame no cambia en juego)",
@@ -199199,7 +203720,7 @@
                 "        // El mapa sin fin lo lleva al otro lado (lsBucle): sus posiciones guardadas van con el; la ruta, que era la de antes, se pide otra vez",
                 "        e.lsMover = function (dx, dy) {",
                 "          const c = e.lsIA; if (!c) return;",
-                "          c.vUltX.add(dx); c.vUltY.add(dy); c.vCasaX.add(dx); c.vCasaY.add(dy); c.pat = c.paso = null; c.rincones.forEach(function (q) { q[0] += dx; q[1] += dy; }); if (c.salto) L.saltar(c, null); if (c.tac) { c.tac.fase = \"\"; c.tac.p = c.tac.asomo = null; }",
+                "          c.vUltX.add(dx); c.vUltY.add(dy); c.vCasaX.add(dx); c.vCasaY.add(dy); c.pat = c.paso = null; c.rincones.forEach(function (q) { q[0] += dx; q[1] += dy; }); if (c.salto) L.saltar(c, null); if (c.tac) { c.tac.fase = \"\"; c.tac.p = c.tac.asomo = c.tac.refugio = null; }",
                 "          N.mover(scene, c.nav, dx, dy);",
                 "        };",
                 "        return e.lsIA = {",
@@ -199211,7 +203732,7 @@
                 "          vigila: ia.getChild(\"MiradaBase\").getAsNumber(), // hacia donde mira en su puesto",
                 "          t: (id % 6) / 6 * K.cfg.Tick, dt: 0, tE: 0, antes: \"\", oyo: 0, ve: false, // reparto: no piensan todos en el mismo fotograma",
                 "          espera: Math.random() * 2, pat: null, iR: -1, enPunto: -1, llego: false, centro: false, rincones: [], tL: 0, tAlarma: 0, tAviso: 0, motivo: \"\", // patrulla, busqueda, alarma, llamada pendiente y por que esta despierto",
-                "          paso: null, lado: id % 2 ? 1 : -1, salto: null, tSalto: 0, flanco: null, turno: 0, tAcecho: 0, vMax: S.getChild(\"VidaMaxima\") // zigzag o huida, esquivar y reparto del grupo",
+                "          paso: null, lado: id % 2 ? 1 : -1, salto: null, tSalto: 0, tDash: 0, estela: null, flanco: null, turno: 0, tAcecho: 0, vMax: S.getChild(\"VidaMaxima\") // zigzag o huida, esquivar y reparto del grupo",
                 "        };",
                 "      },",
                 "",
@@ -199399,27 +203920,47 @@
                 "        }",
                 "        return null;",
                 "      },",
-                "      // Empieza (q = sitio) o termina (null) el salto: mientras dura arranca con Impulso",
-                "      saltar: function (c, q) {",
-                "        if (q) { c.acel = c.salto ? c.acel : c.nav.pf.getAcceleration(); c.nav.pf.setAcceleration(c.def.IA.Esquiva.Impulso); q.t = 0.5; }",
+                "      // Empieza (q = sitio, M = Esquiva o Dash) o termina (null) el salto: mientras dura arranca con M.Impulso",
+                "      saltar: function (c, q, M) {",
+                "        if (q) { c.acel = c.salto ? c.acel : c.nav.pf.getAcceleration(); c.nav.pf.setAcceleration(M.Impulso); q.t = 0.5; q.vel = M.Velocidad; }",
                 "        else if (c.salto) c.nav.pf.setAcceleration(c.acel);",
                 "        c.salto = q; N.olvidar(c.nav);",
                 "      },",
-                "      // true = se esta apartando de una bala (manda sobre lo demas)",
+                "      // true = se esta apartando de una bala o dando un impulso (manda sobre lo demas)",
                 "      esquivar: function (scene, c) {",
-                "        const E = c.def.IA.Esquiva; if (!E || c.fijo || !c.nav.pf) return false;",
-                "        c.tSalto -= c.dt;",
+                "        const E = c.def.IA.Esquiva, D = c.def.IA.Dash; if (!(E || D) || c.fijo || !c.nav.pf) return false;",
+                "        c.tSalto -= c.dt; c.tDash -= c.dt;",
                 "        if (c.salto) {",
-                "          if ((c.salto.t -= c.dt) > 0 && !L.ir(scene, c, c.salto.x, c.salto.y, E.Velocidad)) return true;",
+                "          if ((c.salto.t -= c.dt) > 0 && !L.ir(scene, c, c.salto.x, c.salto.y, c.salto.vel)) return true;",
                 "          L.saltar(c, null); return false;",
                 "        }",
-                "        if (c.tSalto > 0 || !c.ve || c.estado !== \"persigue\") return false;",
+                "        if (!c.ve || c.estado !== \"persigue\") return false;",
+                "        return !!(E && c.tSalto <= 0 && L.aparta(scene, c, E)) || !!(D && c.tDash <= 0 && L.dash(scene, c, D));",
+                "      },",
+                "      aparta: function (scene, c, E) {",
                 "        const b = L.balaEncima(scene, c, E.Distancia); if (b === null) return false;",
                 "        c.tSalto = E.Cada; if (Math.random() >= E.Chance) return false;",
                 "        const a = b * RAD, s = Math.random() < 0.5 ? 1 : -1;",
                 "        const q = L.cercano(scene, c, -Math.sin(a) * E.Paso * s, Math.cos(a) * E.Paso * s) || L.cercano(scene, c, Math.sin(a) * E.Paso * s, -Math.cos(a) * E.Paso * s);",
                 "        if (!q) return false;",
-                "        c.paso = null; L.saltar(c, q); L.ir(scene, c, q.x, q.y, E.Velocidad); return true;",
+                "        c.paso = null; L.saltar(c, q, E); L.ir(scene, c, q.x, q.y, E.Velocidad); return true;",
+                "      },",
+                "      dash: function (scene, c, D) {",
+                "        const A = c.e.lsArmado, S = c.def.Combate.Distancia, t = c.tac && c.tac.fase ? c.tac.p : null;",
+                "        if (A && (A.apunta > 0 || A.raf < A.a.Rafaga)) { c.tDash = 0.1; return false; } // en cuanto acabe la rafaga",
+                "        c.tDash = D.Cada * (0.7 + Math.random() * 0.6);",
+                "        const s = Math.random() < 0.5 ? 1 : -1; let a = c.ang, g = (A && A.recarga) || c.dist < S.Minima ? 135 : c.dist > S.Preferida * 1.2 ? 35 : 90;",
+                "        if (t) { if (lejos(c, t[0], t[1]) < D.Paso) return false; a = Math.atan2(t[1] - c.e.getY(), t[0] - c.e.getX()) / RAD; g = 0; } // de camino a su cobertura",
+                "        const va = function (g) { return L.cercano(scene, c, Math.cos((a + g) * RAD) * D.Paso, Math.sin((a + g) * RAD) * D.Paso); }, q = va(g * s) || va(-g * s);",
+                "        if (!q) return false;",
+                "        c.paso = null; L.saltar(c, q, D); c.estela = { x: c.ex, y: c.ey, t: 0 }; if (game.lsSonido) game.lsSonido.tocar(scene, \"Enemigo_Dash\", c.ex, c.ey);",
+                "        L.ir(scene, c, q.x, q.y, D.Velocidad); return true;",
+                "      },",
+                "      // Lo que se ve del impulso: una estela de su color desde donde salio, y polvo. Cada fotograma; dura 0,25 s mas que el",
+                "      estela: function (scene, c, dt) {",
+                "        const q = c.estela, x = c.e.getCenterXInScene(), y = c.e.getCenterYInScene(), d = Math.hypot(x - q.x, y - q.y) || 1; if (c.salto) { if (game.lsFx) game.lsFx.rastro(scene, c.e, \"PolvoPasos\", 3); } else if ((q.t += dt) > 0.25) { c.estela = null; return; }",
+                "        const G = scene.lsDibGolpe || (scene.lsDibGolpe = scene.createObject(\"UI_Inv_Dibujo\")), k = 1 - q.t / 0.25, u = -(y - q.y) / d * c.nav.radio * 0.8, v = (x - q.x) / d * c.nav.radio * 0.8; G.setLayer(\"Avisos\"); G.setZOrder(4);",
+                "        G.setOutlineSize(0); G.setFillColor(c.def.Config.Color || \"255;255;255\"); G.setFillOpacity(90 * k); G.beginFillPath(x + u, y + v); G.drawPathLineTo(x - u, y - v); G.drawPathLineTo(q.x, q.y); G.endFillPath();",
                 "      },",
                 "      // Reparto del grupo, cada Config.IA.Reparto s: c.flanco = grados (vistos desde el jugador) por donde le toca entrar; null = de frente. Cada uno conserva su turno mientras siga en la pelea.",
                 "      repartir: function (scene) {",
@@ -199478,22 +204019,26 @@
                 "      // ---------- Combate a distancia (Movimiento rango, dentro de persigue) ----------",
                 "      // tac.fase \"\" = disparando o yendo a un sitio de tiro (tac.p); \"cubierto\" = yendo a una cobertura o esperando en ella. Recargar, que le den o llevar Exposicion s a tiro le hacen buscar cobertura; sin ella, cambia de sitio.",
                 "      tirador: function (scene, c) {",
-                "        const S = c.def.Combate.Distancia, T = c.def.IA.Tactica, t = c.tac || (c.tac = { fase: \"\", p: null, asomo: null, t: 0, quieto: 0, expuesto: 0, prox: 0, mira: 0 }), recarga = !!(c.e.lsArmado && c.e.lsArmado.recarga);",
+                "        const S = c.def.Combate.Distancia, T = c.def.IA.Tactica, A = c.e.lsArmado, t = c.tac || (c.tac = { fase: \"\", p: null, asomo: null, refugio: null, veces: 0, raf: A ? A.rafagas : 0, prisa: 0, t: 0, quieto: 0, expuesto: 0, prox: 0, mira: 0 }), recarga = !!(A && A.recarga);",
                 "        const grave = c.vVida.getAsNumber() < c.vMax.getAsNumber() * K.cfg.Grave, aprovecha = K.recarga && !grave && !recarga, pref = aprovecha ? Math.max(S.Minima * 1.2, S.Preferida * 0.6) : S.Preferida; // estas recargando: es el momento de acercarse",
-                "        t.prox -= c.dt; t.mira -= c.dt; t.t += c.dt; if (c.tiro) t.expuesto += c.dt;",
+                "        const O = T.Asoma, corre = recarga && T.Agresividad < 1, prisa = corre || (!!O && !!A && !aprovecha && A.rafagas - t.raf >= O.Rafagas);",
+                "        t.prox -= c.dt; t.prisa -= c.dt; t.mira -= c.dt; t.t += c.dt; if (c.tiro) t.expuesto += c.dt;",
+                "        if (t.fase === \"atras\") { if (recarga && !c.nav.fallos && t.t < 3 && !L.ir(scene, c, t.p[0], t.p[1], 1)) return; t.fase = \"\"; t.p = null; }",
                 "        if (t.fase) {",
                 "          const llego = L.ir(scene, c, t.p[0], t.p[1], 1); if (llego) t.quieto += c.dt;",
                 "          if (!(c.nav.fallos || (llego && c.tiro) || (llego && (aprovecha || t.quieto >= T.Recuperacion) && !recarga) || t.t > 4 + T.Recuperacion + (recarga ? 4 : 0))) return; // te tiene a tiro = ya no es cobertura",
                 "          t.fase = \"\"; t.p = t.asomo; t.asomo = null; t.expuesto = 0; if (t.p) t.mira = 0; // asoma",
                 "        }",
-                "        if (c.tiro && t.prox <= 0 && K.buscan > 0 && (recarga || c.herido || (T.Exposicion > 0 && t.expuesto >= T.Exposicion))) {",
-                "          t.prox = T.BuscaCobertura; t.expuesto = 0;",
-                "          const q = grave || (!aprovecha && Math.random() >= T.Agresividad) ? L.cobertura(scene, c) : null;",
+                "        if (c.tiro && K.buscan > 0 && (prisa ? t.prisa <= 0 : t.prox <= 0 && (recarga || c.herido || (T.Exposicion > 0 && t.expuesto >= T.Exposicion)))) {",
+                "          t.prox = T.BuscaCobertura; t.prisa = 1; t.expuesto = 0; if (A) t.raf = A.rafagas;",
+                "          const q = grave || prisa || (!aprovecha && Math.random() >= T.Agresividad) ? L.refugio(scene, c, t, O) : null, e = !q && corre ? L.escape(scene, c, 0) : null;",
                 "          if (q) { t.asomo = q.asomo; t.fase = \"cubierto\"; t.t = t.quieto = 0; }",
-                "          t.p = q || L.puesto(scene, c, 48);",
+                "          if (e) { t.fase = \"atras\"; t.t = 0; } // recarga a descubierto: se aleja",
+                "          t.p = q || (e ? [e.x, e.y] : L.puesto(scene, c, 48));",
                 "        }",
                 "        if (t.p && !t.fase && t.mira <= 0) { t.mira = 0.5; const d = Math.hypot(t.p[0] - K.px, t.p[1] - K.py); if (d < S.Minima * 0.8 || d > c.vRango.getAsNumber() || !L.tiroDesde(scene, c, t.p[0], t.p[1])) t.p = null; } // el jugador se movio: ese sitio ya no vale",
                 "        if (t.p) { if (!L.ir(scene, c, t.p[0], t.p[1], 1)) return; if (!t.fase) t.p = null; return; }",
+                "        if (corre || (O && t.refugio && c.tiro && c.dist >= S.Minima && c.dist <= c.vRango.getAsNumber())) { c.paso = null; L.parar(scene, c); return; } // recargando no avanza; asomado, dispara desde ahi",
                 "        if (c.flanco !== null && c.tiro && t.mira <= 0 && K.buscan > 0 && difAng(c.ang + 180, c.flanco) > 45) { // le toca un lado: busca sitio de tiro alli",
                 "          t.mira = 1; const q = L.puesto(scene, c, 48); if (q && difAng(Math.atan2(q[1] - K.py, q[0] - K.px) / RAD, c.flanco) < difAng(c.ang + 180, c.flanco) - 15) { t.p = q; L.ir(scene, c, q[0], q[1], 1); return; }",
                 "        }",
@@ -199516,15 +204061,21 @@
                 "        }",
                 "        return q;",
                 "      },",
-                "      // Sitio mas cercano donde un muro o una caja para las balas del jugador, al que se llega en linea recta (sin rodear) y sin pegarse a el. Prefiere una con asomo: un paso al lado desde el que si hay tiro (q.asomo)",
-                "      cobertura: function (scene, c) {",
+                "      // Vuelve al sitio desde el que asoma mientras le sirva; si no, o si ya ha asomado bastante, busca otro",
+                "      refugio: function (scene, c, t, O) {",
+                "        const r = t.refugio;",
+                "        if (r && O && r.asomo && t.veces < O.Veces && !N.ocupada(c.nav, r[0], r[1]) && L.tapado(scene, c, r[0], r[1]) && game.lsEnemigos.despejado(scene, c.e.getX(), c.e.getY(), r[0], r[1], 8)) { t.veces++; return r; }",
+                "        t.veces = 1; return t.refugio = L.cobertura(scene, c, r) || (r ? L.cobertura(scene, c) : null);",
+                "      },",
+                "      // Sitio mas cercano donde un muro o una caja para las balas del jugador, al que se llega en linea recta (sin rodear) y sin pegarse a el. Prefiere una con asomo: un paso al lado desde el que si hay tiro (q.asomo). no (opcional) = sitio que ya no quiere",
+                "      cobertura: function (scene, c, no) {",
                 "        const x0 = c.e.getX(), y0 = c.e.getY(), min = c.def.Combate.Distancia.Minima; K.buscan--;",
                 "        for (let r = 32; r <= K.cfg.CoberturaRadio; r += 32) {",
                 "          let q = null, mejor = -Infinity;",
                 "          for (let i = 0; i < 16; i++) {",
                 "            const a = i * Math.PI / 8, d = N.celda(scene, c.nav, x0 + Math.cos(a) * r, y0 + Math.sin(a) * r); if (!d) continue;",
                 "            const x = d[0], y = d[1], dj = Math.hypot(x - K.px, y - K.py);",
-                "            if (dj < min || dj + 80 <= mejor || N.ocupada(c.nav, x, y) || !L.tapado(scene, c, x, y) || !game.lsEnemigos.despejado(scene, x0, y0, x, y, 8)) continue;",
+                "            if (dj < min || dj + 80 <= mejor || (no && Math.hypot(x - no[0], y - no[1]) < 64) || N.ocupada(c.nav, x, y) || !L.tapado(scene, c, x, y) || !game.lsEnemigos.despejado(scene, x0, y0, x, y, 8)) continue;",
                 "            const v = [[32, 0], [-32, 0], [0, 32], [0, -32]].find(function (v) { const o = N.celda(scene, c.nav, x + v[0], y + v[1]); return o && L.tiroDesde(scene, c, o[0], o[1]); }), nota = dj + (v ? 80 : 0);",
                 "            if (nota > mejor) { mejor = nota; q = [x, y]; q.asomo = v ? [x + v[0], y + v[1]] : null; } // a igual paseo, la que deja asomar y la mas alejada del jugador",
                 "          }",
@@ -199580,7 +204131,7 @@
                 "      },",
                 "      entra: function (c) {",
                 "        if (c.antes && c.estado === \"guardia\") c.espera = c.def.IA.Patrulla.Espera; // al aparecer conserva su espera al azar: no salen todos a la vez",
-                "        if (c.tac) { c.tac.fase = \"\"; c.tac.p = c.tac.asomo = null; }",
+                "        if (c.tac) { c.tac.fase = \"\"; c.tac.p = c.tac.asomo = c.tac.refugio = null; }",
                 "        if (!(c.antes === \"persigue\" && c.estado === \"busca\" && (c.def.IA.Huida || c.miedo > 0))) c.paso = null; // quien huye no se para al perderte de vista",
                 "        if (c.salto) L.saltar(c, null); c.tAcecho = 0;",
                 "        c.antes = c.estado; c.tE = 0; c.nav.quieto = 0; c.nav.repath = 0; c.pat = null; c.iR = c.enPunto = -1; c.llego = false; if (c.estado !== \"vuelve\") c.rincones = [];",
@@ -199614,6 +204165,7 @@
                 "            if (os[j].lsAturde && L.aturdido(scene, c, os[j], dt)) continue;",
                 "            if (c.pats && game.lsPatrones && game.lsPatrones.patron(scene, c, os[j], dt)) continue;",
                 "            if (c.vAtaque.getAsNumber() !== 0) L.golpe(scene, c, os[j], dt); else c.tGolpe = 0;",
+                "            if (c.estela) L.estela(scene, c, dt);",
                 "            c.t -= dt; c.dt += dt;",
                 "            if (va) { c.t = 0; continue; } // piensa en cuanto se para",
                 "            if (c.t > 0 && !(balas && c.ve && c.def.IA.Esquiva && c.tSalto <= c.dt)) continue; // con balas tuyas en el aire, quien sabe esquivar esta atento cada fotograma",
@@ -199876,7 +204428,7 @@
                 "//   Combate.Arma {Rafaga (disparos seguidos), Cadencia (x la del arma), Recarga (x la del arma), Dispersion (grados de error), VelocidadBala (x), Giro (suavidad al apuntar), Aviso (s que apunta con la linea a la vista antes de cada rafaga; cuenta dentro de la pausa, asi que solo retrasa el primer tiro; 0 = no avisa), Azar [{ItemId, Peso}] (su arma, al azar), Proyectil (Id de Proyectiles que dispara con un arma de balas normales)}. Combate.Dano MULTIPLICA el dano del arma.",
                 "//   Combate.Granada (opcional) {ItemId (arrojadizo), Explosion (Id de Explosiones; \"\" = la del objeto), Cantidad, Cada s, Oculto s (lo que aguantas a cubierto antes de que la tire), Min px (mas cerca no)}: si te ha visto y estas donde sus balas no llegan (caja, muro, esquina),",
                 "//     busca un punto libre junto a tu ultima posicion conocida y la lanza. Entre todos, una cada Config.IA.GranadaGrupo s.",
-                "//   Combate.Cadencia = pausa entre rafagas. No gasta municion: el cargador solo marca cuando recarga. Con Arma2, al vaciar una saca la otra y la guardada se recarga sola.",
+                "//   Combate.Cadencia = pausa entre rafagas. No gasta municion: el cargador solo marca cuando recarga (vacio, o a menos de Config.IA.RecargaAntes de lleno si esta a cubierto o ya no te ve). Con Arma2, al vaciar una saca la otra y la guardada se recarga sola.",
                 "// lsEnemigos.preparar lo viste (e.lsEquipo). Dispara cuando la IA lo decide (IA.Ataca = 1). e.lsArmado.recarga = el arma en la mano se esta recargando (la IA aprovecha para cubrirse).",
                 "// Barra de vida (fase 188): de TODOS los enemigos, equipados o no, y debajo la del chaleco si lleva. Config.BarraEnemigo {Ancho, Alto, AltoArmadura, Borde, Sube px sobre la cabeza} y los colores de Config.HUDVida: sin nombre ni textos.",
                 "//   Solo sale si esta alerta o herido y no lo tapa nada (e.lsTapado, lsVision). Un jefe con Patrones no la lleva: tiene la suya arriba (Sis_Expedicion).",
@@ -199897,7 +204449,7 @@
                 "      if (e.lsArmado || !e.lsEquipo || e.getVariables().get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return;",
                 "      const def = D.Enemigos[n], mods = R.modulosDe(e.lsEquipo).arma, a = Object.assign({ Rafaga: 1, Cadencia: 1, Recarga: 1, Dispersion: 0, VelocidadBala: 1, Giro: 10, Aviso: 0 }, def.Combate.Arma);",
                 "      const armas = [\"Arma1\", \"Arma2\"].filter(function (h) { return e.lsEquipo[h]; }).map(function (h) { return { inst: e.lsEquipo[h], id: L.armaId(e.lsEquipo[h]), st: L.statsArma(e.lsEquipo[h], mods, a.Proyectil), rec: 0 }; });",
-                "      G.lista.push(e.lsArmado = { e: e, n: n, def: def, a: a, armas: armas, i: 0, arma: armas.length ? W.crear(scene, e) : null, gr: def.Combate.Granada ? { n: def.Combate.Granada.Cantidad, cd: 0, oculto: 0 } : null, cd: 0, raf: a.Rafaga, recarga: false, apunta: 0, frio: 9 });",
+                "      G.lista.push(e.lsArmado = { e: e, n: n, def: def, a: a, armas: armas, i: 0, arma: armas.length ? W.crear(scene, e) : null, gr: def.Combate.Granada ? { n: def.Combate.Granada.Cantidad, cd: 0, oculto: 0 } : null, cd: 0, raf: a.Rafaga, rafagas: 0, recarga: false, apunta: 0, frio: 9 });",
                 "    });",
                 "  });",
                 "  G.dib.clear();",
@@ -199925,6 +204477,8 @@
                 "      if (Es0) { if (M.tiros === undefined) M.tiros = Es0.tiros; M.tiros = Math.max(M.tiros, Es0.tiros - 3); if (Es0.arma !== M.i && M.armas[Es0.arma]) saca(Es0.arma); M.raf = M.a.Rafaga; }",
                 "      else if (M.i && M.armas[0].rec <= 0 && M.raf === M.a.Rafaga) saca(0); // la principal ya esta lista",
                 "      let w = M.armas[M.i];",
+                "      const mente = e.lsIA, recargar = function () { w.rec = w.st.TiempoRecarga * M.a.Recarga; M.raf = M.a.Rafaga; M.apunta = 0; };",
+                "      if (!Es0 && mente && w.rec <= 0 && !mente.tiro && w.inst.Estado.Cargador < w.st.CapacidadCargador * D.IA.RecargaAntes && (ia.getChild(\"SinVer\").getAsNumber() > 2 || (mente.tac && mente.tac.fase === \"cubierto\"))) { recargar(); suena(W.cfg(w.id).SonidoRecarga, x, y); }",
                 "      const ve = !Es0 && vivo && !E0.aturdido(e) && ia.getChild(\"SinVer\").getAsNumber() === 0 && (estado === \"persigue\" || estado === \"alerta\"), ang = ve ? Math.atan2(py - y, px - x) / RAD : ia.getChild(\"Mirada\").getAsNumber();",
                 "      const falta = W.sostener(scene, M.arma, { id: w.id, x: x, y: y, angulo: ang, izquierda: Math.cos(ang * RAD) < 0, quieto: game.lsNav.velocidad(e) <= 1, giro: M.a.Giro, fase: e.id, recarga: w.rec > 0 ? 1 - w.rec / (w.st.TiempoRecarga * M.a.Recarga) : -1 });",
                 "      M.cd = Math.max(0, M.cd - dt);",
@@ -199942,9 +204496,9 @@
                 "        const cad = w.st.Cadencia * M.a.Cadencia;",
                 "        M.tiros = (M.tiros || 0) + 1; if (Es0) { M.cd = cad * 0.7; return true; } // un espejo dispara lo que dice el dueño: ni cargador ni recarga",
                 "        w.inst.Estado.Cargador--; M.raf--; M.cd = cad;",
-                "        M.frio = 0; if (M.raf <= 0) { M.raf = M.a.Rafaga; M.apunta = 0; M.cd = Math.max(cad, v.get(\"Ataque\").getChild(\"Cadencia\").getAsNumber()); }",
+                "        M.frio = 0; if (M.raf <= 0) { M.rafagas++; M.raf = M.a.Rafaga; M.apunta = 0; M.cd = Math.max(cad, v.get(\"Ataque\").getChild(\"Cadencia\").getAsNumber()); }",
                 "        if (w.inst.Estado.Cargador <= 0) {",
-                "          w.rec = w.st.TiempoRecarga * M.a.Recarga; M.raf = M.a.Rafaga;",
+                "          recargar();",
                 "          const otra = M.armas.findIndex(function (q) { return q.rec <= 0 && q.st.DistanciaMax >= Math.hypot(px - x, py - y); });",
                 "          if (otra >= 0) { saca(otra); w = M.armas[otra]; } else suena(W.cfg(w.id).SonidoRecarga, x, y);",
                 "        }",
