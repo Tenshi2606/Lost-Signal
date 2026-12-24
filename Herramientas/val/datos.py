@@ -306,6 +306,17 @@ for k, x in D.get("PuntosInteres", {}).items():
     for c in x.get("Cajas") or []:
         if c.get("Tipo") not in D["Contenedores"]: err(f"{w}: contenedor '{c.get('Tipo')}' inexistente")
     if [1 for a, q in enumerate(f) for b, c in enumerate(q) if c in ".ES" + n and (a, b) not in _llega(f)]: err(f"{w}: hay casillas del Plano a las que no se llega")
+    if x.get("Peligro") and (x["Peligro"] not in D["Peligros"] or not x.get("Cajas")): err(f"{w}: Peligro '{x['Peligro']}' inexistente, o sin una caja de premio")
+# Zonas peligrosas (fase 221)
+for k, x in D["Peligros"].items():
+    w = f"Peligros.{k}"
+    if not re.fullmatch(r"\d+;\d+;\d+", x.get("Color", "")): err(f"{w}: Color 'r;g;b'")
+    if x.get("Estado") and x["Estado"] not in EST: err(f"{w}: Estado '{x['Estado']}' inexistente")
+    if not x.get("Estado") and not x.get("Golpe", 0) > 0: err(f"{w}: sin Estado ni Golpe no hace nada")
+    if x.get("Golpe", 0) > 0 and (not x.get("Cada", 0) > 0 or not D["Textos"]["Resumen"]["Causas"].get(k)): err(f"{w}: un Golpe necesita Cada > 0 y su Textos.Resumen.Causas")
+    if x.get("Descanso", 0) > 0 and not (x.get("Activo", 0) > 0 and 0 < x.get("Aviso", 0) <= x["Descanso"]): err(f"{w}: con Descanso, Activo > 0 y Aviso entre 0 y Descanso")
+    if x.get("Sonido") and x["Sonido"] not in D["Sonidos"]: err(f"{w}: Sonido '{x['Sonido']}' inexistente")
+    if k not in D["Textos"]["Zonas"]: err(f"{w}: sin nombre en Textos.Zonas")
 for _i in D["PuntosInteres"]:
     if _i not in D["Textos"]["Mapa"]["Interes"]: err(f"PuntosInteres.{_i}: sin nombre en Textos.Mapa.Interes (sale en el mapa)")
 if set(LEY) & set("ES123456789"): err("Config.Salas.Leyenda: E, S y 1-9 son de los Planos de PuntosInteres")
@@ -390,6 +401,7 @@ for l in p["layouts"]:
         for v in i.get("initialVariables", []) if i["name"] == "ZonaTrigger" else []:
             if v["name"] == "Botin" and v.get("value") and v["value"] not in ZB: err(f"{l['name']}: ZonaTrigger con Botin '{v['value']}' que no esta en ZonasBotin")
             if v["name"] == "Interior" and v.get("value") and v["value"] not in D.get("Interiores", {}): err(f"{l['name']}: ZonaTrigger con Interior '{v['value']}' que no esta en Interiores")
+            if v["name"] == "Peligro" and v.get("value") and v["value"] not in D["Peligros"]: err(f"{l['name']}: ZonaTrigger con Peligro '{v['value']}' que no esta en Peligros")
             if v["name"] == "Sala" and v.get("value") and v["value"] not in D.get("VersionesSala", {}): err(f"{l['name']}: ZonaTrigger con Sala '{v['value']}' que no esta en VersionesSala")
             if v["name"] == "Nombre" and v.get("value") and v["value"] not in D["Textos"]["Zonas"]: err(f"{l['name']}: ZonaTrigger con Nombre '{v['value']}' que no esta en Textos.Zonas")
 # Recursos que nadie usa (fase 196)
@@ -399,7 +411,9 @@ for r in p["resources"]["resources"]:
 # Clima (fase 194)
 for k, x in D.get("Climas", {}).items():
     g = x.get("Gotas")
-    if not g and not x.get("Niebla"): err(f"Climas.{k}: sin Gotas ni Niebla")
+    z = x.get("Luz")
+    if not g and not x.get("Niebla") and not z: err(f"Climas.{k}: sin Gotas, Niebla ni Luz")
+    if z and (("Ambiente" in z and not re.fullmatch(r"\d+;\d+;\d+", z["Ambiente"])) or not 0 < z.get("Brillo", 1) <= 4 or not 0 <= z.get("Apagadas", 0) <= 1 or not 0 <= z.get("Falla", 0) <= 1): err(f"Climas.{k}.Luz: Ambiente 'r;g;b', Brillo 0-4, Apagadas y Falla 0-1")
     if g and not (0 < g.get("Cantidad", 0) <= 400 and g.get("Cae", 0) > 0 and g.get("Altura", 0) > 0 and "Lado" in g and g.get("Largo", 0) > 0 and g.get("Grosor", 0) > 0 and 0 <= g.get("Opacidad", -1) <= 255 and g.get("Salpica", -1) >= 0): err(f"Climas.{k}.Gotas: Cantidad 1-400, Cae, Altura, Largo y Grosor > 0, Lado, Opacidad 0-255 y Salpica >= 0")
     for q in ([g] if g else []) + (x.get("Niebla") or []):
         if not re.fullmatch(r"\d+;\d+;\d+", q.get("Color", "")): err(f"Climas.{k}: Color 'r;g;b'")
@@ -466,7 +480,7 @@ for k, j in D.get("Jefes", {}).items():
     tabla(f"Jefes.{k}", j.get("TablaLoot"))
     if bool(j.get("Patrones")) != (j.get("Perfil") == "jefe"): err(f"Jefes.{k}: Patrones y Perfil 'jefe' van juntos")
 for k, j in [(f"Jefes.{k}", j) for k, j in D.get("Jefes", {}).items()] + [(f"Enemigos.{k}.IA", e["IA"]) for k, e in EN.items()]:
-    if j.get("Miedo") and not (0 < j["Miedo"].get("Vida", 0) < 1 and all(j["Miedo"].get(c, 0) > 0 for c in ("Aliados", "Tiempo", "Velocidad"))): err(f"{k}.Miedo: Vida entre 0 y 1, y Aliados, Tiempo y Velocidad mayores que 0")
+    if j.get("Miedo") and not (0 < j["Miedo"].get("Vida", 0) <= 1 and all(j["Miedo"].get(c, 0) > 0 for c in ("Aliados", "Tiempo", "Velocidad"))): err(f"{k}.Miedo: Vida mayor que 0 y hasta 1, y Aliados, Tiempo y Velocidad mayores que 0")
     for d in [d for l in [j] + (j.get("Fases") or []) for d in l.get("Patrones") or []]:  # P4.4, ADR-101
         t = d.get("Tipo"); quien = f"{k}: patron {t}"; ch = d.get("Choque") or {}
         pide = {"Embestida": ("Largo", "Velocidad", "Ancho", "Dano", "Choque"), "Area": ("Explosion",), "Refuerzos": ("Encuentro",)}.get(t)
@@ -760,6 +774,7 @@ for k, v in D.get("Vendedores", {}).items():
     if v.get("Modulos") and not MODS: err(f"Vendedores.{k}: Modulos = 1 pero no hay DatosGame.Modulos")
 for k, d in I.items():
     if d.get("Tipo") == "mejora" and k not in SUST and MODS: avisos.append(f"Items.{k}: mejora sin modulo que la sustituya")
+usadas |= {t for x in D["PuntosInteres"].values() for t in [x.get("Suelto")] + [c.get("Tabla") for c in x["Cajas"]]}
 for k in TL:
     if k not in usadas: avisos.append(f"TablasLoot.{k}: ninguna fuente la usa")
 for k, d in I.items():

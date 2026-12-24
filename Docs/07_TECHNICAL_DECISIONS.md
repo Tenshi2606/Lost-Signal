@@ -766,3 +766,22 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión:** los ataques avisados de un jefe (`lsPatrones`) valen para cualquier enemigo: `Enemigos.<X>.IA.Patrones`. Nuevo `IA.Miedo` y, para todos, `Config.IA.VeCaidos` (quien encuentra a uno de los suyos caído va a mirar).
 - **Quién lo usa hoy:** el Bruto embiste y se aturde contra un muro; el Skorn herido y solo huye una vez y vuelve con otro. Los números son míos: ajustar jugando.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-120 — Jugar con un amigo es una opción prealfa, apagada (el usuario lo decidió el 24-dic-2026)
+- **Decisión:** `ConfigGame.Juego.Multijugador` = 0. Mientras esté así, los menús no enseñan «Jugar con un amigo» ni «Unirse» (`Si: "Multijugador"` en sus botones) y `lsRed` no se conecta. Se enciende en Opciones > General; al apagarla, se corta la conexión.
+- **Consecuencia:** lo nuevo se diseña y se prueba para un jugador. No hay que retrasar ni adaptar nada por la red; se pulirá al final.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-121 — Zonas peligrosas: un dato que se pega a una zona o a un punto de interés (el usuario lo pidió el 24-dic-2026)
+- **Decisión:** `DatosGame.Peligros.<Id>` dice qué hace (un `Estado` mientras estás dentro, o un `Golpe` con su ritmo y su aviso). Vale para una `ZonaTrigger` puesta a mano (variable `Peligro`) y para un punto de interés (`Peligro`), que la crea alrededor de su plano. Librería `lsPeligro`.
+- **Lo que quita el estado no cuenta como golpe,** así que no te cierra la caja: decides cuánto aguantas registrando. Una descarga sí te corta, pero se ve venir y rodar la evita.
+- **El premio** es la primera caja del punto, con tabla propia (`Zona_Peligro`): vale más que una caja reforzada (`val/botin.js` falla si no) y respeta el tope del nivel; un 5 % de las expediciones da un objeto un color por encima (`Ajustes.Excepciones`, fuente `Interes_<Id>`).
+- **Descartado:** una variable nueva en cada enemigo o caja, y zonas con código propio.
+- **Límite:** solo hiere al jugador. Los enemigos la cruzan sin daño; para lo contrario, `lsNav` tendría que rodearla.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-122 — La luz del día la pone el clima (el usuario lo pidió el 24-dic-2026; amplía ADR-107)
+- **Decisión:** `Climas.<Id>.Luz` {Ambiente o Brillo, Apagadas, Falla}. Un día de sol, un atardecer o un apagón en los pasillos son lo mismo que la lluvia: una fila en `Mapas.<Id>.Climas`, elegida con la semilla. Se aplica una vez, al montar el nivel, y no cuesta nada después.
+- **Descartado:** un tema por hora del día (duplica tiles y sonidos) y un ciclo de día y noche en marcha (no lo ha pedido).
+- **Límite:** es solo aspecto: los enemigos ven igual con sol que a oscuras (el usuario no quiere lo contrario por ahora).
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.

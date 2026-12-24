@@ -45,6 +45,10 @@ Si algo no cabe, afloja la separación al 80, 60 y 40 %. Si ni así, se queda do
 | `Municion` | Combate | 2 | munición y armas con un guardia |
 | `Nido` | Enemigos | 2 | una caja rica con tres Skorn |
 | `Puesto` | Enemigos | 3 | armas y caja reforzada con dos robots |
+| `Fuga` | Peligro | 2 | aire tóxico; premio y material de taller |
+| `Subestacion` | Peligro | 3 | descargas a ratos; premio y armas |
+
+**Peligro (fase 221, ADR-121):** con `Peligro` = un Id de `DatosGame.Peligros`, el punto queda dentro de una zona que hace daño (su plano y una casilla más). Su primera caja es el premio: tiene que valer más que una caja reforzada, y `Interes_<Id>` va en `Ajustes.Excepciones` de cada mapa que lo use. Zona suelta, sin punto de interés: una `ZonaTrigger` con la variable `Peligro`. Campos: cabecera de `lsPeligro`.
 
 Aprovechan las cajas sueltas del mapa antes de crear otras: más puntos no son más cajas.
 

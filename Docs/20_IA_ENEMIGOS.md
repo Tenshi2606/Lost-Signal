@@ -34,6 +34,7 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 | Tipo | Se le reconoce porque | Cómo se responde |
 |---|---|---|
 | Skorn | va en grupo y te rodea (`Flanquea`); herido y solo, huye y vuelve con otro (`Miedo`) | un pasillo, o matar primero al de frente |
+| Skorn cría | manada de cinco o seis, rápida y muy débil; la que se queda sola huye una vez (`Miedo.Vida` 1) | escopeta, granada o un pasillo |
 | Acechador | no entra mientras le apuntas y ataca donde no miras (`Acecha`); llama a otros | mirarlo y matarlo antes de que se lance |
 | Bruto | va recto, rompe puertas, embiste de lejos y golpea fuerte con mucho aviso | rodar en el golpe; que choque contra un muro (se aturde) |
 | Vástago | casi no ve, oye bien, es lento y pega más que nadie | sigilo, o distancia |
