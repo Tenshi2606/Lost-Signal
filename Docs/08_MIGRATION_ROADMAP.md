@@ -136,14 +136,21 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 ### ◐ EST-42 Más comportamientos de enemigo por datos · mejora pedida (fase 219)
 - **Solución:** ADR-119. De paso, un **bug confirmado:** herir a un jefe antes de su primer pensamiento cortaba el juego. **Pruebas:** S (`navegacion.js`) · M.
 
-### ☐ EST-43 Base que falta frente a Zero Sievert · propuesta, sin aprobar
-Comparado con su página de Steam, sus notas de versión y artículos. **Ya hay:** mapas generados, botín que se descubre poco a poco, módulos de base, accesorios, bandos que pelean, suministros, clima, jefes y misiones. **Falta, por orden de lo que más da con menos:**
-1. **Zonas peligrosas** (anomalías): un sitio que hace daño o deja un estado y guarda algo bueno. Sería un dato más en `PuntosInteres`, `Estados` y `VFX`.
-2. **Clima y oscuridad que cambian la vista y el oído de los enemigos.** Hoy son solo aspecto (ADR-107).
-3. **Manada pequeña:** un enemigo débil que viene en grupo grande. Es una ficha nueva con lo que ya hay; necesita dibujo.
-4. **Reputación** con los dos bandos que ya existen: que uno deje de dispararte si le ayudas.
-5. **Un estado nuevo aparte del sangrado** (por ejemplo, interferencia en la pantalla del robot).
-- **Fuera a propósito:** hambre, sed y árbol de habilidades; el robot ya tiene energía, módulos y piezas, y sería copiar.
+### ⏸ EST-43 Base que falta frente a Zero Sievert · propuesta, revisada por el usuario el 24-dic
+- **Hecho:** zonas peligrosas y manada (EST-44 y 45). **Aparcado por el usuario:** reputación con bandos y clima que cambie la vista de los enemigos. **Fuera a propósito:** hambre, sed y árbol de habilidades.
+- **Lo que yo pondría después, en este orden** (sin aprobar): 1) un motivo para bajar y un final de la alfa, con notas o grabaciones que se encuentran en los niveles: hoy no hay ningún objeto que cuente algo; 2) una primera expedición guiada: no hay tutorial; 3) que la señal, la que da nombre al juego, haga algo en los niveles; 4) un enemigo o jefe propio de cada tipo de nivel; 5) un estado aparte del sangrado y del tóxico.
+
+### ◐ EST-44 Zonas peligrosas · mejora pedida (fase 221)
+- **Solución:** ADR-121. Dos de muestra: `Fuga` (aire tóxico) y `Subestacion` (descargas). **Riesgo:** bajo. **Pruebas:** V · S (`sim.js`, `reparto.js`, `botin.js`) · M.
+
+### ◐ EST-45 Manadas pequeñas · mejora pedida (fase 222)
+- **Solución:** `SkornCria` (mismo dibujo, más pequeño) y los encuentros `Manada` (6) y `Ronda_Manada` (5) en seis mapas. No es código nuevo: `Miedo.Vida` = 1 significa «se asusta en cuanto se queda sola». **Riesgo:** en Campo y Bosque puede haber casi 30 enemigos repartidos; medir en EST-12. **Pruebas:** S (`navegacion.js`) · M.
+
+### ◐ EST-46 Días de sol y luz distinta en cada expedición · mejora pedida (fase 223)
+- **Solución:** ADR-122. **Pruebas:** V · S · M.
+
+### ◐ EST-47 Multijugador como opción prealfa · decisión del usuario (fase 220)
+- **Solución:** ADR-120. **Pruebas:** S (menús con y sin la opción) · M.
 
 ## P3 — Rendimiento
 

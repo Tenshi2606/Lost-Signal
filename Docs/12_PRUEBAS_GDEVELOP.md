@@ -38,6 +38,18 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 220-223: opción prealfa, zonas peligrosas, manadas y luz
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Mira el menú principal y el de pausa. Luego enciende Opciones > General > «Multijugador (prealfa)». | Antes no hay nada de jugar con un amigo; después, sí. | |
+| 2 | Entra en el Bosque o las Alcantarillas hasta dar con una zona verde. | Al entrar avisa «Peligro: aire tóxico», pierdes unos 2,5 de vida por segundo y la caja no se cierra. Al salir se pasa solo. | |
+| 3 | Abre la caja reforzada de dentro. | Mejor botín que una caja normal. | |
+| 4 | En el Nivel 1 o el Centro comercial busca una zona azul. | Descansa, avisa y descarga con rayos; entre descargas se puede entrar. Rodar la evita. | |
+| 5 | Encuentra una manada (Bosque, Campo, Alcantarillas). | Varios Skorn pequeños y rápidos que caen de un tiro; el último huye un momento. El juego no va a tirones. | |
+| 6 | Entra varias veces en el Campo. | Casi siempre sol, con sombras de nubes que pasan despacio; a veces atardecer o niebla. | |
+| 7 | Entra varias veces en el Nivel 0. | Unas veces normal, otras muy iluminado, con averías o casi a oscuras. Para verlo directo: `ConfigGame.Debug.Clima` = `Encendido`, `Averia` o `Apagon` (vacío al acabar). | |
+
 ## Fases 216-219: robots, agua, enemigos con un amigo y comportamientos
 
 | # | Qué hacer | Qué debe pasar | Resultado |

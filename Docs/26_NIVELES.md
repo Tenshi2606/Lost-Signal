@@ -92,4 +92,14 @@ Prueba: 7 mapas más creados con `nuevo_mapa.py` (9 en total, uno de 240×192). 
 7. Un portal puede volver a un mapa distinto del que saliste y ningún validador lo dice (puede ser a propósito). Las salas interiores solo pueden ser rectángulos.
 
 ## 10. Clima (fase 194, `lsClima`, ADR-107)
-`Mapas.<Id>.Climas` da la lista con pesos; con la misma semilla sale el mismo. Va por encima de los techos y debajo del HUD, y la luz del nivel lo oscurece. En un interior se desvanece. En Opciones > Vídeo se apaga lo que se ve, no lo que suena. En un generador: `CLIMAS = [{"Clima": "Lluvia", "Peso": 1}]`. Hoy solo lo usa `Mapa_Centro`.
+`Mapas.<Id>.Climas` da la lista con pesos; con la misma semilla sale el mismo. Va por encima de los techos y debajo del HUD, y la luz del nivel lo oscurece. En un interior se desvanece. En Opciones > Vídeo se apaga lo que se ve, no lo que suena. En un generador: `CLIMAS = [{"Clima": "Lluvia", "Peso": 1}]`.
+
+**La luz de hoy (fase 223, ADR-122):** `Climas.<Id>.Luz` {`Ambiente` "r;g;b" en vez de la del tema, o `Brillo` que la multiplica; `Apagadas` 0-1, lámparas sin luz; `Falla` 0-1, las que parpadean}. Un clima puede ser solo luz.
+
+| Clima | Dónde | Qué se ve |
+|---|---|---|
+| `Soleado` | Campo, Bosque | luz plena, sombras de nubes y motas en el aire |
+| `Atardecer` | Campo, Bosque | luz naranja |
+| `Encendido` | Nivel 0, Nivel 1, Centro comercial | todas las lámparas y más claridad |
+| `Averia` | los de dentro | más de la mitad de las lámparas fallan |
+| `Apagon` | los de dentro | tres de cada cuatro apagadas: manda tu linterna |
