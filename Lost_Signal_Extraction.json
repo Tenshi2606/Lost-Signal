@@ -6090,6 +6090,12 @@
               "persistentUuid": "56321116-29e1-48f2-b9c8-5f1398495cd0",
               "type": "number",
               "value": 0
+            },
+            {
+              "name": "Ayuda",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "52b00d53-726f-4310-906d-03d72c88fae9"
             }
           ]
         },
@@ -38849,6 +38855,12 @@
               "persistentUuid": "f833959e-9e76-4819-806d-46807ef7ac61",
               "type": "number",
               "value": 0
+            },
+            {
+              "name": "Ayuda",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "1ab6d350-f310-4484-9082-3ad6539e7a16"
             }
           ]
         },
@@ -60397,12 +60409,6 @@
                   "persistentUuid": "c331886b-655f-4933-9fc3-02cd5d42d129"
                 },
                 {
-                  "name": "Version",
-                  "type": "number",
-                  "value": 2,
-                  "persistentUuid": "cbce2254-d073-4c44-8705-b35ad34f1268"
-                },
-                {
                   "name": "Enemigos",
                   "type": "structure",
                   "folded": true,
@@ -60494,9 +60500,53 @@
                         }
                       ],
                       "persistentUuid": "2ed21b14-de4a-493a-97f8-dcf2ca2cd6d3"
+                    },
+                    {
+                      "name": "Caido",
+                      "type": "string",
+                      "value": "255;80;70",
+                      "persistentUuid": "80c064c4-779e-4b50-98dc-7c556456edd4"
+                    },
+                    {
+                      "name": "Levanta",
+                      "type": "string",
+                      "value": "120;220;140",
+                      "persistentUuid": "6c331146-5298-4088-8796-559f4a4036ba"
                     }
                   ],
                   "persistentUuid": "05bc1c0d-1943-455e-a960-d027d0f183dc"
+                },
+                {
+                  "name": "Version",
+                  "type": "number",
+                  "value": 3,
+                  "persistentUuid": "5c0cf0ff-02a0-4bc5-ae0a-0a501538e771"
+                },
+                {
+                  "name": "Ayuda",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Segundos",
+                      "type": "number",
+                      "value": 25,
+                      "persistentUuid": "31d43ba4-9e9e-4df4-9bcb-c5c57ce8217a"
+                    },
+                    {
+                      "name": "Levantar",
+                      "type": "number",
+                      "value": 4,
+                      "persistentUuid": "0c983c67-5a03-49c1-a8ef-252cdd9d97e3"
+                    },
+                    {
+                      "name": "Rango",
+                      "type": "number",
+                      "value": 55,
+                      "persistentUuid": "2dddfa53-1cea-44fa-9e61-dc2472e94d53"
+                    }
+                  ],
+                  "persistentUuid": "59af863e-c299-49f1-a23d-00f82607a28c"
                 }
               ],
               "persistentUuid": "a78fa07a-5e79-4f3d-b115-ae4d63124101"
@@ -81052,12 +81102,6 @@
                               "persistentUuid": "f46f2453-d849-46b3-9aa7-bc75ac23e130"
                             },
                             {
-                              "name": "Explica",
-                              "type": "string",
-                              "value": "Enemies and doors are shared. Loot, crates and missions are your own.",
-                              "persistentUuid": "b36e3a3e-7762-48b5-bc75-eca03972a351"
-                            },
-                            {
                               "name": "Propone",
                               "type": "string",
                               "value": "Your friend wants to go to {mapa}. Go together?",
@@ -81098,6 +81142,48 @@
                               "type": "string",
                               "value": "The trip is off",
                               "persistentUuid": "4e0ac1d9-887f-4372-bfed-d85362f882c1"
+                            },
+                            {
+                              "name": "Caido",
+                              "type": "string",
+                              "value": "You are down. Your friend can lift you.",
+                              "persistentUuid": "97b8db9e-4cd0-4e5b-9ca8-19d8c3a2458d"
+                            },
+                            {
+                              "name": "HaCaido",
+                              "type": "string",
+                              "value": "Your friend is down. Go lift them.",
+                              "persistentUuid": "03f578f2-9187-4ee5-8ca6-263c30155563"
+                            },
+                            {
+                              "name": "Levantar",
+                              "type": "string",
+                              "value": "Lift",
+                              "persistentUuid": "45c01669-e9a6-4c3e-89bd-d9539e2151f3"
+                            },
+                            {
+                              "name": "Levantando",
+                              "type": "string",
+                              "value": "Lifting",
+                              "persistentUuid": "497ac3b4-4247-4227-a1a5-aeea63cd553c"
+                            },
+                            {
+                              "name": "Amigo",
+                              "type": "string",
+                              "value": "your friend",
+                              "persistentUuid": "2ef83669-3ff3-4be6-8395-1256ef9a63f6"
+                            },
+                            {
+                              "name": "EnPie",
+                              "type": "string",
+                              "value": "Your friend lifted you.",
+                              "persistentUuid": "ccacd5c4-3d18-44e4-b6d8-f49f48c6a979"
+                            },
+                            {
+                              "name": "Explica",
+                              "type": "string",
+                              "value": "Enemies and doors are the same for everyone, and you can lift each other up. Each player has their own loot, boxes and missions.",
+                              "persistentUuid": "967cea91-2810-4597-b126-0058f8737344"
                             }
                           ],
                           "persistentUuid": "316e9d69-4569-4070-ab15-c96e9e99bc70"
@@ -82185,6 +82271,32 @@
                     }
                   ],
                   "persistentUuid": "ae5de815-7f94-4a96-ac78-97fa3668eebb"
+                },
+                {
+                  "name": "Levantar",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Habilitado",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "b2e10cc1-ca0a-48ee-9902-59c6391da002"
+                    },
+                    {
+                      "name": "Prioridad",
+                      "type": "number",
+                      "value": 26,
+                      "persistentUuid": "66de1e45-387e-417e-b3f0-4fe208602339"
+                    },
+                    {
+                      "name": "Rango",
+                      "type": "number",
+                      "value": 55,
+                      "persistentUuid": "9302e6b6-dfba-40f2-8714-aed4665a672d"
+                    }
+                  ],
+                  "persistentUuid": "cf1eb905-9d13-45f9-8856-c8ef565be8f5"
                 }
               ]
             }
@@ -150517,12 +150629,6 @@
                   "persistentUuid": "45e15fed-bf35-4132-a0a0-b61207c05d7d"
                 },
                 {
-                  "name": "Explica",
-                  "type": "string",
-                  "value": "Enemigos y puertas son los mismos para todos. Cada uno lleva su botín, sus cajas y sus misiones.",
-                  "persistentUuid": "11de4a59-6b52-421e-bac0-54d40eac36f0"
-                },
-                {
                   "name": "Propone",
                   "type": "string",
                   "value": "Tu amigo quiere ir a {mapa}. ¿Vais juntos?",
@@ -150563,6 +150669,48 @@
                   "type": "string",
                   "value": "Ya no se sale",
                   "persistentUuid": "a1305fe9-af5b-4279-b1e1-8586df7bc804"
+                },
+                {
+                  "name": "Caido",
+                  "type": "string",
+                  "value": "Has caído. Tu amigo puede levantarte.",
+                  "persistentUuid": "cb76b37d-de4d-4173-9737-01655b81fb15"
+                },
+                {
+                  "name": "HaCaido",
+                  "type": "string",
+                  "value": "Tu amigo ha caído. Ve a levantarlo.",
+                  "persistentUuid": "985bff34-96f4-4b5a-9e7f-c4eece0d7905"
+                },
+                {
+                  "name": "Levantar",
+                  "type": "string",
+                  "value": "Levantar",
+                  "persistentUuid": "641eb2c9-96e8-49c1-993f-66ef71d5fa3c"
+                },
+                {
+                  "name": "Levantando",
+                  "type": "string",
+                  "value": "Levantando",
+                  "persistentUuid": "9a58416e-f96a-44a8-ae09-06667a4fc029"
+                },
+                {
+                  "name": "Amigo",
+                  "type": "string",
+                  "value": "a tu amigo",
+                  "persistentUuid": "674d6458-9aab-4141-a2e7-73735e3c2f08"
+                },
+                {
+                  "name": "EnPie",
+                  "type": "string",
+                  "value": "Tu amigo te ha levantado.",
+                  "persistentUuid": "92d5fc5b-ba56-4b2f-9786-bb8a0e63a0c7"
+                },
+                {
+                  "name": "Explica",
+                  "type": "string",
+                  "value": "Enemigos y puertas son los mismos para todos, y podéis levantaros si uno cae. Cada uno lleva su botín, sus cajas y sus misiones.",
+                  "persistentUuid": "e4066f72-0cd0-4465-974b-2190c9887b48"
                 }
               ],
               "persistentUuid": "aca40137-aa0b-44df-99f1-7a621f6aaa50"
@@ -205098,6 +205246,17 @@
                         ">=",
                         "GlobalVariable(DatosGame.Config.Muerte.Caido)"
                       ]
+                    },
+                    {
+                      "type": {
+                        "value": "NumberObjectVariable"
+                      },
+                      "parameters": [
+                        "Player",
+                        "Estado.Ayuda",
+                        "=",
+                        "0"
+                      ]
                     }
                   ],
                   "actions": [
@@ -213337,7 +213496,7 @@
                 "//   revisa(d) limpia lo que llega; mio(scene, pl, yo) lo que mando; paso(scene, pl, yo, presentes {n: estado}) una vez por fotograma en una expedicion; solo() = nadie mas aqui: vuelve a ser todo mio",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsEspejos && game.lsEspejos.version === 1) return;",
+                "  if (game.lsEspejos && game.lsEspejos.version === 2) return;",
                 "  const EST = [\"guardia\", \"alerta\", \"investiga\", \"persigue\", \"busca\", \"vuelve\"], MOT = [\"\", \"vista\", \"ruido\", \"golpe\", \"aviso\"], RAD = Math.PI / 180;",
                 "  // Una letra por dato: S texto, n numero. Enemigo: id, tipo, x, y, mira, vida, estado, motivo, marcas (1 apunta, 2 apareciendo, 4 en combate), golpes, tiros, patrones, cual, aturdido s (negativo = debil), a por quien, arma, conjunto, jefe, arma en mano, granadas, su x, su y",
                 "  const FORMA = { k: \"SSnnnnnnnnnnnnnSSSnnnn\", h: \"Snnn\", u: \"nnnnnnn\", c: \"SSnnSSSS\", b: \"nSnnn\" }, TOPE = { k: 40, h: 40, u: 10, c: 24, b: 60 };",
@@ -213349,7 +213508,7 @@
                 "  const muertos = function () { return game.lsMapa.estado().getChild(\"Muertos\"); };",
                 "  const S = function (scene) { return scene.lsEspejosE || (scene.lsEspejosE = { dueno: false, de: -1, libre: 0, t: ahora(), otros: \"\", espejos: new Map(), fuera: new Map(), dano: new Map(), hecho: {}, nace: [], ruidos: [], oido: {}, nRuido: 0, vistos: null, recien: [], gira: 0, puertas: new Map(), pn: 0, abre: [], abrio: {} }); };",
                 "  const X = game.lsEspejos = {",
-                "    version: 1,",
+                "    version: 2,",
                 "    revisa: function (d) {",
                 "      const r = { o: d.o === 1 ? 1 : 0, r: typeof d.r === \"number\" && d.r >= 0 && d.r <= 1000 ? d.r : 0, p: typeof d.p === \"number\" ? d.p : -1, f: (Array.isArray(d.f) ? d.f : []).filter(function (s) { return texto(s) && s; }).slice(0, 40) };",
                 "      Object.keys(FORMA).forEach(function (c) { r[c] = (Array.isArray(d[c]) ? d[c] : []).slice(0, TOPE[c]).filter(function (q) { return fila(FORMA[c], q); }); });",
@@ -213447,6 +213606,7 @@
                 "    },",
                 "    nuevo: function (scene, E, pl, k) {",
                 "      if (scene.lsSeguidos.some(function (s) { return s.id === k[0]; })) return null; // aun se esta muriendo aqui",
+                "      if (k[17] && (scene.lsJefes || []).length) return null; // un jefe por mapa: el de antes (el mio, o el de otro dueño) tiene que irse primero",
                 "      const p = cerca(scene, k[2], k[3], pl.getX(), pl.getY()); if (k[17]) game.lsMapa.estado().getChild(\"Jefe\").setString(k[0]);",
                 "      const e = game.lsMapa.recrear(scene, k[0], { Tipo: k[1], X: p[0], Y: p[1], Ruta: \"\", Arma: k[15], Conjunto: k[16], Jefe: k[17], Quieto: !(k[8] & 2) }); if (!e) return null;",
                 "      e.setPosition(p[0], p[1]); E.fuera.delete(k[0]); const q = { e: e, k: k, t: 0, golpes: k[9], patrones: k[11], granadas: k[19], pega: false, aturde: null, tDano: 0 };",
@@ -213500,13 +213660,14 @@
                 "//   Config.Red {Version (de los mensajes: solo se juntan juegos con la misma), Prefijo (delante del codigo en el servidor de encuentro), Maximo (jugadores), PorSegundo (envios), Espera s (buscando), Olvida s (sin noticias, su robot se esconde), Suaviza (por segundo), Colores [tinte del robot, uno por n], Marcas {Alto, Tam (px), Colores, Lados (0 = circulo): la figura encima de cada uno, tambien la tuya}, Enemigos (lsEspejos)}",
                 "//   activar(), salir(), unir(codigo)      semilla() = la de la expedicion en la que ya este otro, o 0: asi el que llega despues ve el mismo mapa (Sis_Expedicion)",
                 "//   propone(scene, escena)  lo llama Sis_Comercio al partir: true = hay que esperar a los demas",
+                "//   Caer con un amigo cerca (fase 235): pieza Ayuda.",
                 "//   tiro()         lo llama lsArmas cuando dispara el jugador      panel(...) = los dos menus (lsMenu, Panel \"libre\")      paso(scene) = una vez por fotograma",
                 "//   Lo que llega de fuera no es de fiar: revisa() lo mide y lo recorta todo, y lo que no cuadra se tira.",
                 "//   La extension (Extensions/P2P) solo entra en el juego si algun evento la usa: por eso existe el evento de abajo.",
-                "// PIEZAS (ADR-130), en los bloques siguientes: Acuerdo, Vista.",
+                "// PIEZAS (ADR-130), en los bloques siguientes: Acuerdo, Ayuda, Vista.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsRed || game.lsRed.version !== 2) {",
+                "  if (!game.lsRed || game.lsRed.version !== 3) {",
                 "    const LARGO = 8, TOPE = 12000, MENU = \"Menu_Principal\", CANAL = \"lsRed\", g = game.getVariables();",
                 "    const C = function () { return game.lsDatos.leer(\"Config.Red\"); }, T = function (k) { return game.lsDatos.leer(\"Textos.Red\")[k]; };",
                 "    const net = function () { return gdjs.evtTools.p2p; }, ahora = function () { return performance.now() / 1000; };",
@@ -213521,10 +213682,11 @@
                 "      if (![d.e, d.m, d.w].every(function (t) { return typeof t === \"string\" && t.length <= 40; })) return null;",
                 "      const trato = Array.isArray(d.t) && num(d.t[0], 1, 1e9) && Object.keys(game.lsDatos.leer(\"Mapas\")).some(function (k) { return game.lsDatos.leer(\"Mapas\")[k].Escena === d.t[1]; }) && num(d.t[2], 1, 1e6) ? [d.t[0], d.t[1], Math.floor(d.t[2]), d.t[3] === 1 ? 1 : 0] : null;",
                 "      const dice = Array.isArray(d.ta) && num(d.ta[0], 0, 99) && num(d.ta[1], 1, 1e9) ? [d.ta[0], d.ta[1], d.ta[2] === 1 ? 1 : 0] : null;",
-                "      return Object.assign(game.lsEspejos.revisa(d), { e: d.e, s: Math.floor(d.s), x: d.x, y: d.y, a: d.a, m: d.m, w: Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Armas\"), d.w) ? d.w : \"\", d: Math.floor(d.d), v: d.v, t: trato, ta: dice });",
+                "      return Object.assign(game.lsEspejos.revisa(d), { e: d.e, s: Math.floor(d.s), x: d.x, y: d.y, a: d.a, m: d.m, w: Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Armas\"), d.w) ? d.w : \"\", d: Math.floor(d.d), v: d.v, t: trato, ta: dice,",
+                "        cae: Array.isArray(d.cae) && num(d.cae[0], 1, 1e9) && num(d.cae[1], 0, 1) ? [d.cae[0], d.cae[1]] : 0, lev: Array.isArray(d.lev) && num(d.lev[0], 0, 99) && num(d.lev[1], 1, 1e9) && num(d.lev[2], 0, 1) ? [d.lev[0], d.lev[1], d.lev[2]] : 0 });",
                 "    };",
                 "    const R = game.lsRed = {",
-                "      version: 2, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
+                "      version: 3, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
                 "      otros: {},  // n -> { e: ultimo estado, t: cuando llego, d: disparos vistos }",
                 "      gente: Object.create(null),  // anfitrion: id de la conexion -> { n, q: ultimo mensaje }",
                 "      hay: function () { return !!net(); },",
@@ -213571,7 +213733,7 @@
                 "      },",
                 "      mio: function (scene, pl) {",
                 "        const E = g.get(\"Expedicion\"), v = pl.getVariables(), a = game.lsJugador.mira(scene, pl), lay = R.fuera(scene), T = R.trato, est = scene.getVariables().get(\"EstadosGame\"), mx = v.get(\"Vida\").getChild(\"Maxima\").getAsNumber();",
-                "        return Object.assign(lay ? game.lsEspejos.mio(scene, pl, R.yo, R.presentes(scene)) : { t: T && T.mio ? [T.num, T.e, T.s, 0] : R.pacto && R.pacto.num ? [R.pacto.num, R.pacto.e, R.pacto.s, 1] : 0, ta: R.dice || 0 }, { n: R.yo, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
+                "        return Object.assign(lay ? game.lsEspejos.mio(scene, pl, R.yo, R.presentes(scene)) : { t: T && T.mio ? [T.num, T.e, T.s, 0] : R.pacto && R.pacto.num ? [R.pacto.num, R.pacto.e, R.pacto.s, 1] : 0, ta: R.dice || 0 }, R.auxilio(scene), { n: R.yo, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
                 "          v: est.getChild(\"Muerte\").getAsNumber() > 0 ? 0 : mx > 0 ? Math.max(0, Math.min(1, v.get(\"Vida\").getChild(\"Actual\").getAsNumber() / mx)) : 1 });",
                 "      },",
                 "      envia: function (scene, pl) {",
@@ -213604,6 +213766,7 @@
                 "        if (!pl) return; const hay = R.rol && R.fuera(scene) ? R.presentes(scene) : {};",
                 "        if (R.rol) R.acuerdo(scene);",
                 "        if (R.fuera(scene) && (R.rol || scene.lsEspejosE)) game.lsEspejos.paso(scene, pl, R.yo, hay);",
+                "        if (R.fuera(scene) && (R.rol || scene.lsAyudaE)) R.ayuda(scene, pl, hay);",
                 "        R.sinPausa(scene, Object.keys(hay).length > 0); if (R.rol) R.envia(scene, pl); R.robots(scene, pl);",
                 "      }",
                 "    };",
@@ -213667,6 +213830,53 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
+                "// [pieza de lsRed] Ayuda: levantar a un amigo caido (fase 235, ADR-131).",
+                "//   Con alguien en pie en tu mapa, caer no es morir: Player.Estado.Ayuda = 1 retiene la muerte (evento Muerte_2_Caido) hasta Config.Red.Ayuda.Segundos; mientras te levantan, ese reloj se para. Si nadie puede ir, mueres como siempre.",
+                "//   Viaja en el estado de cada uno: cae = [numero de esta caida, lo que le queda 0-1], lev = [a quien levanto, su numero de caida, 0-1]. Con un 1 se levanta el: nadie toca la partida de otro.",
+                "//   Config.Red.Ayuda {Segundos (en el suelo), Levantar s, Rango px (de mas lejos se corta)}. Se corta tambien al disparar, rodar, recibir un golpe o caer tu.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), R = game.lsRed; if (!R || R.piezas.Ayuda) return;",
+                "  const { g, C, T, ahora, di } = R.dentro;",
+                "  Object.assign(R, {",
+                "    auxilio: function (scene) {",
+                "      const E = scene.lsAyudaE, L = E && E.lev; if (!E) return { cae: 0, lev: 0 }; const q = C().Ayuda;",
+                "      return { cae: E.num ? [E.num, Math.max(0, 1 - E.t / q.Segundos)] : 0, lev: L ? [L.n, L.cae, L.fin ? 1 : Math.min(0.99, L.t / q.Levantar)] : 0 };",
+                "    },",
+                "    // Quien esta levantando al jugador n en su caida num: 0-1, o -1",
+                "    levantan: function (scene, hay, n, num) { let r = -1; Object.keys(hay).map(function (k) { return hay[k].lev; }).concat([R.auxilio(scene).lev]).forEach(function (l) { if (l && l[0] === n && l[1] === num) r = Math.max(r, l[2]); }); return r; },",
+                "    ayuda: function (scene, pl, hay) {",
+                "      const E = scene.lsAyudaE || (scene.lsAyudaE = { num: 0, t: 0, lev: null, avisos: {} }), q = C().Ayuda, dt = scene.getTimeManager().getElapsedTime() / 1000, ns = Object.keys(hay), v = pl.getVariables(), Es = v.get(\"Estado\");",
+                "      const muerte = scene.getVariables().get(\"EstadosGame\").getChild(\"Muerte\").getAsNumber(), quien = ns.some(function (n) { return hay[n].v > 0; });",
+                "      // Yo en el suelo",
+                "      if (muerte !== 1) { if (E.num && muerte === 0) di(scene, T(\"EnPie\")); E.num = E.t = 0; }",
+                "      else {",
+                "        if (!E.num) { E.num = R.nCae = (R.nCae || 0) + 1; if (quien) di(scene, T(\"Caido\")); }",
+                "        const k = R.levantan(scene, hay, R.yo, E.num); if (k < 0) E.t += dt; if (k === 1) Es.getChild(\"Revivir\").setNumber(1);",
+                "      }",
+                "      Es.getChild(\"Ayuda\").setNumber(quien && E.t < q.Segundos ? 1 : 0);",
+                "      // Los demas",
+                "      ns.forEach(function (n) { const c = hay[n].cae; if (c && E.avisos[n] !== c[0]) { E.avisos[n] = c[0]; if (muerte === 0) di(scene, T(\"HaCaido\")); } });",
+                "      const F = scene.lsFuentes || (scene.lsFuentes = {}); if (!F.JugadorRemoto) F.JugadorRemoto = { tipo: \"Levantar\", info: function (o) {",
+                "        const n = o.lsRedN, e = R.presentes(scene)[n], L = E.lev; if (!e || !e.cae) return null;",
+                "        return { nombre: T(\"Amigo\"), accion: L ? T(\"Levantando\") + \" \" + Math.max(0, C().Ayuda.Levantar - L.t).toFixed(1) + \"s\" : T(\"Levantar\"), usar: function () { if (!E.lev) E.lev = { n: n, cae: e.cae[0], t: 0, fin: 0, golpes: pl.lsGolpes || 0 }; } };",
+                "      } };",
+                "      const L = E.lev; if (!L) return; const e = hay[L.n], o = scene.lsRedE && scene.lsRedE[L.n];",
+                "      if (!e || !e.cae || e.cae[0] !== L.cae || !o || muerte !== 0) { E.lev = null; return; }",
+                "      if (L.fin) { if (ahora() - L.fin > 3) E.lev = null; return; } // se repite hasta que se le ve en pie",
+                "      if ((pl.lsGolpes || 0) !== L.golpes || v.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1 || g.get(\"Input\").getChild(\"Disparo\").getAsNumber() === 1 || Math.hypot(o.o.getCenterXInScene() - pl.getCenterXInScene(), o.o.getCenterYInScene() - pl.getCenterYInScene()) > q.Rango * 1.5) { E.lev = null; return; }",
+                "      if ((L.t += dt) >= q.Levantar) L.fin = ahora();",
+                "    }",
+                "  });",
+                "  R.piezas.Ayuda = true;",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
                 "// [pieza de lsRed] Vista: lo que se ve de los demas: robots, marcas y el panel.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), R = game.lsRed; if (!R || R.piezas.Vista) return;",
@@ -213696,11 +213906,14 @@
                 "    // Una figura de color encima de cada jugador, tambien de ti: cada numero, la suya (color y forma)",
                 "    marcas: function (scene, pl, L) {",
                 "      const M = C().Marcas, D = scene.lsRedDib || (scene.lsRedDib = scene.createObject(\"UI_Inv_Dibujo\")); D.setLayer(\"Avisos\"); D.setZOrder(59);",
-                "      const una = function (o, n) {",
+                "      const hay = R.presentes(scene), una = function (o, n, cae) {",
                 "        const x = o.getCenterXInScene(), y = o.getDrawableY() - M.Alto, l = M.Lados[n % M.Lados.length] || 16, figura = function (r) { for (let i = 0; i <= l; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / l, px = x + Math.cos(a) * r, py = y - Math.sin(a) * r; if (i) D.drawPathLineTo(px, py); else D.beginFillPath(px, py); } D.endFillPath(); };",
                 "        D.setOutlineSize(0); D.setFillOpacity(230); D.setFillColor(\"10;10;14\"); figura(M.Tam + 2); D.setFillOpacity(255); D.setFillColor(M.Colores[n % M.Colores.length]); figura(M.Tam);",
+                "        if (cae) { // caido: lo que le queda, o cuanto falta para que este en pie",
+                "          const k = R.levantan(scene, hay, n, cae[0]); D.setFillColor(k < 0 ? M.Caido : M.Levanta); D.drawTorus(x, y, M.Tam + 4, M.Tam + 7, -90, -90 + 360 * (k < 0 ? cae[1] : k));",
+                "        }",
                 "      };",
-                "      if (!pl.isHidden()) una(pl, R.yo); Object.keys(L).forEach(function (n) { una(L[n].o, Number(n)); });",
+                "      if (!pl.isHidden()) una(pl, R.yo, R.auxilio(scene).cae); Object.keys(L).forEach(function (n) { una(L[n].o, Number(n), hay[n] && hay[n].cae); });",
                 "    },",
                 "    // Con alguien en tu mapa el mundo no se para: el menu se abre encima, como el inventario",
                 "    sinPausa: function (scene, hay) {",
