@@ -38,6 +38,18 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 224-227: muebles, recogida, kits e introducción
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Menú > Jugar > un hueco vacío. | Pantalla «Partida nueva» con cuatro kits, sus armas dibujadas y barras; nada se sale ni se pisa. | |
+| 2 | Elige uno, pulsa Comenzar y deja correr la introducción. Repite en otro hueco con Enter, y en otro con Esc. | Pantalla negra, texto grande y niebla; Enter pasa de frase y Esc la salta. Entras en el Santuario con ese kit puesto. | |
+| 3 | Entra en cada nivel y busca muebles. | Armarios y taquillas pegados a la pared, botiquines y cuadros colgados, papeleras y cajas en rincones. Se abren todos, también los de pared. Nada tirado por el suelo. | |
+| 4 | Con un hueco de arma libre y la mochila llena, recoge un arma. Igual con un chaleco. | Va a su hueco y avisa «Equipado». | |
+| 5 | Deja sitio repartido en la mochila y recoge algo grande. | Entra y avisa «Mochila reordenada». | |
+| 6 | Con el inventario abierto: R, Q, E, X y 3 sobre objetos. | Ordena, toma o guarda todo, equipa o usa, suelta y enlaza a la ranura. Cerrado, 3, 4 y 5 usan su ranura. | |
+| 7 | En un móvil: mantén un objeto y toca botones pequeños. | Las opciones son altas y se aciertan a la primera. | |
+
 ## Fases 220-223: opción prealfa, zonas peligrosas, manadas y luz
 
 | # | Qué hacer | Qué debe pasar | Resultado |

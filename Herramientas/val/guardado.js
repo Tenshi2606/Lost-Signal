@@ -19,7 +19,7 @@ const CASO=function(){
   for(let k=0;k<40;k++) Lib.meter(PF.getChild('Alijo'),objeto(de(ids)),'Alijo'); for(let k=0;k<12;k++) Lib.meter(PF.getChild('Mochila'),objeto(de(ids)),'Mochila');
   if(Lib.grid('CajaFuerte').w) for(let k=0;k<3;k++){ const id=de(ids.filter(Lib.cajaAcepta)); Lib.meter(PF.getChild('CajaFuerte'),objeto(id),'CajaFuerte'); }
   const q=PF.toJSObject(), mi=Object.keys(DG.Misiones), ma=Object.keys(DG.Mapas), pl=ids.filter(k=>I[k].Tipo==='plano');
-  Object.assign(q,{Creditos:R(9000),Posicion:{X:R(900),Y:R(900),Guardada:1},Robot:{Actual:R(100),Estructural:R(20)},Kit:{Entregas:R(3),Marca:R(5)},Estadisticas:{Expediciones:9,Extracciones:5,Muertes:3,Abandonos:1,MejorBotin:R(5000)}});
+  Object.assign(q,{Creditos:R(9000),Posicion:{X:R(900),Y:R(900),Guardada:1},Robot:{Actual:R(100),Estructural:R(20)},Kit:{Entregas:R(3),Marca:R(5),Id:'Choque'},Estadisticas:{Expediciones:9,Extracciones:5,Muertes:3,Abandonos:1,MejorBotin:R(5000)}});
   q.Migraciones={CajasSantuario:1,AlijoSecciones:1,SantuarioNuevo:1}; q.Misiones.Activas[mi[0]]={Progreso:{0:1}}; q.Misiones.Hechas[mi[1]]=1; ma.forEach(m=>{ q.Mapas[m]=2; }); pl.forEach(k=>{ if(R(2)) q.Planos[k]=1; }); q.Cartografia[ma[0]]='1a 2c|S3'; q.Marcadores[ma[0]]=[{X:3,Y:4}];
   q.Progreso.Mejoras.Mejora_AccesoNivel1=1; const ra=ids.filter(k=>Lib.rapidoCompat(I[k])); q.Rapido=[ra[0],'',ra[1]]; return q; };
  const dif=(a,b,r='')=>{ if(texto(a)===texto(b)) return ''; if(a&&b&&typeof a==='object'&&typeof b==='object') for(const k of new Set(Object.keys(a).concat(Object.keys(b)))){ const d=dif(a[k],b[k],r+'.'+k); if(d) return d; } else return r+': '+texto(a)+' -> '+texto(b); return ''; };
