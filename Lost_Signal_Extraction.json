@@ -297,20 +297,6 @@
         "userAdded": false
       },
       {
-        "file": "assets/sonidos/Explosion 10.aac",
-        "kind": "audio",
-        "metadata": "",
-        "name": "Explosion 10.aac",
-        "preloadAsMusic": false,
-        "preloadAsSound": false,
-        "preloadInCache": false,
-        "userAdded": false,
-        "origin": {
-          "identifier": "https://asset-resources.gdevelop.io/public-resources/Arcade/Sound effects/Explosions/c67e738f5969ca4f36afa86ad71943d5e0b45eed014017977749f4fb47ba3d53_Explosion 10.aac",
-          "name": "gdevelop-asset-store"
-        }
-      },
-      {
         "file": "assets/efectos/SangreImpacto2.png",
         "kind": "image",
         "metadata": "{\"extension\":\".png\",\"pskl\":{}}",
@@ -4515,26 +4501,6 @@
         "userAdded": true
       },
       {
-        "file": "assets/sonidos/explosion_10_v2.wav",
-        "kind": "audio",
-        "metadata": "",
-        "name": "explosion_10_v2.wav",
-        "preloadAsMusic": false,
-        "preloadAsSound": false,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
-        "file": "assets/sonidos/explosion_10_v3.wav",
-        "kind": "audio",
-        "metadata": "",
-        "name": "explosion_10_v3.wav",
-        "preloadAsMusic": false,
-        "preloadAsSound": false,
-        "preloadInCache": false,
-        "userAdded": true
-      },
-      {
         "file": "assets/sonidos/skorn_paso_v2.wav",
         "kind": "audio",
         "metadata": "",
@@ -5611,6 +5577,56 @@
         "kind": "audio",
         "metadata": "",
         "name": "cambio_arma.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/explosion.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "explosion.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/explosion_v2.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "explosion_v2.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/explosion_v3.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "explosion_v3.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/puerta_rota.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "puerta_rota.wav",
+        "preloadAsMusic": false,
+        "preloadAsSound": false,
+        "preloadInCache": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/sonidos/robot_cae.wav",
+        "kind": "audio",
+        "metadata": "",
+        "name": "robot_cae.wav",
         "preloadAsMusic": false,
         "preloadAsSound": false,
         "preloadInCache": false,
@@ -11155,6 +11171,11 @@
           "type": "number",
           "value": 0,
           "persistentUuid": "2b0baf80-d6ea-4819-8da9-d2dec4b79b74"
+        },
+        {
+          "name": "Piezas",
+          "type": "structure",
+          "children": []
         }
       ],
       "effects": [
@@ -103496,74 +103517,6 @@
             },
             {
               "folded": true,
-              "name": "Explosion",
-              "persistentUuid": "13a72064-8825-4d2c-8880-56a4c152a315",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Bucle",
-                  "persistentUuid": "e7461448-ca8b-460b-89ef-1a4182eb6653",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Grupo",
-                  "persistentUuid": "52db5d4c-e173-4e41-8fe7-8947514c2807",
-                  "type": "string",
-                  "value": "Juego"
-                },
-                {
-                  "name": "Recurso",
-                  "persistentUuid": "b5692d8f-4c1c-40e2-af4c-2987c5efd4a0",
-                  "type": "string",
-                  "value": "Explosion 10.aac"
-                },
-                {
-                  "name": "TonoMax",
-                  "persistentUuid": "3e80049d-5543-4c7a-95a4-b524908f5ad0",
-                  "type": "number",
-                  "value": 1.1
-                },
-                {
-                  "name": "TonoMin",
-                  "persistentUuid": "708a2515-f84b-4ddf-8d52-364bbae5ce11",
-                  "type": "number",
-                  "value": 0.9
-                },
-                {
-                  "name": "Unico",
-                  "persistentUuid": "e3cb82aa-d71a-45ce-82d8-97b4913efc7a",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Volumen",
-                  "persistentUuid": "d5f80498-e60f-4ae2-b1b6-9061d3b71738",
-                  "type": "number",
-                  "value": 0.9
-                },
-                {
-                  "name": "Variantes",
-                  "type": "array",
-                  "folded": true,
-                  "children": [
-                    {
-                      "type": "string",
-                      "value": "explosion_10_v2.wav",
-                      "persistentUuid": "3d16e1ae-1e0e-4d93-b1a1-b1ab2db144aa"
-                    },
-                    {
-                      "type": "string",
-                      "value": "explosion_10_v3.wav",
-                      "persistentUuid": "d5a15ae6-c872-4bcc-ac1f-52532491ab59"
-                    }
-                  ],
-                  "persistentUuid": "2d32661b-e27f-412d-8074-3f6ccbb640e3"
-                }
-              ]
-            },
-            {
-              "folded": true,
               "name": "Fuga",
               "persistentUuid": "a8ed06a3-7bc0-425b-be77-f150979b099e",
               "type": "structure",
@@ -104226,56 +104179,6 @@
             },
             {
               "folded": true,
-              "name": "PuertaRota",
-              "persistentUuid": "3ea4b6c2-f9c5-4886-b720-afa43d8d8841",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Bucle",
-                  "persistentUuid": "bea8e663-0052-4519-89e5-2b315c89daa5",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Grupo",
-                  "persistentUuid": "212497c2-1c53-43e6-9e0a-023018eccd82",
-                  "type": "string",
-                  "value": "Juego"
-                },
-                {
-                  "name": "Recurso",
-                  "persistentUuid": "28a4292a-4981-4d71-a643-e5d49885e58f",
-                  "type": "string",
-                  "value": "Explosion 10.aac"
-                },
-                {
-                  "name": "TonoMax",
-                  "persistentUuid": "5d0c5f60-b2e7-4349-9fc7-88ba13f40888",
-                  "type": "number",
-                  "value": 1.9
-                },
-                {
-                  "name": "TonoMin",
-                  "persistentUuid": "9172d5e7-ef1f-4959-830b-893fcd5164ae",
-                  "type": "number",
-                  "value": 1.7
-                },
-                {
-                  "name": "Unico",
-                  "persistentUuid": "99baf08c-c2d8-4d5e-902f-ee2f70a9df65",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Volumen",
-                  "persistentUuid": "c863a81f-741e-4ebc-8982-8970dc4aafd7",
-                  "type": "number",
-                  "value": 0.4
-                }
-              ]
-            },
-            {
-              "folded": true,
               "name": "Recarga",
               "persistentUuid": "8c099de2-f5c6-4f09-8dcf-ee2e4c6f1f76",
               "type": "structure",
@@ -104371,56 +104274,6 @@
                   "persistentUuid": "1cbbfbe9-aee3-4aed-b108-e2dbcc17a5c5",
                   "type": "number",
                   "value": 0.6
-                }
-              ]
-            },
-            {
-              "folded": true,
-              "name": "RobotCae",
-              "persistentUuid": "91e2141d-f2fc-4fb2-bf31-8e111b79a1b8",
-              "type": "structure",
-              "children": [
-                {
-                  "name": "Bucle",
-                  "persistentUuid": "4d4efd2f-1509-46a6-bf80-3460477c2606",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Grupo",
-                  "persistentUuid": "eadc05d6-138f-46ee-9e0f-90b1189149ac",
-                  "type": "string",
-                  "value": "Juego"
-                },
-                {
-                  "name": "Recurso",
-                  "persistentUuid": "95333005-966d-4a13-8005-d53e8416ff7d",
-                  "type": "string",
-                  "value": "Explosion 10.aac"
-                },
-                {
-                  "name": "TonoMax",
-                  "persistentUuid": "3559b78d-36e3-455a-b113-90044b9f1eeb",
-                  "type": "number",
-                  "value": 1.5
-                },
-                {
-                  "name": "TonoMin",
-                  "persistentUuid": "e9106d3d-17ee-430e-8f07-fb3d4a48f189",
-                  "type": "number",
-                  "value": 1.3
-                },
-                {
-                  "name": "Unico",
-                  "persistentUuid": "e7e3cde8-fc50-4dfc-bb3e-7a67bdb04524",
-                  "type": "number",
-                  "value": 0
-                },
-                {
-                  "name": "Volumen",
-                  "persistentUuid": "326b50b5-cb69-4a87-9575-391cbf0a1bd2",
-                  "type": "number",
-                  "value": 0.4
                 }
               ]
             },
@@ -110445,6 +110298,174 @@
                 }
               ],
               "persistentUuid": "fc194cb9-e4af-42ec-bcd1-c8580166db2e"
+            },
+            {
+              "name": "PuertaRota",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "764e81bf-55f5-45b8-a0d1-c9eef381d585"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "9dcde0c4-bb2b-4d8f-99e4-40ff03e01256"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "puerta_rota.wav",
+                  "persistentUuid": "9306c528-6ea5-41af-b1a0-838b65cd45e7"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.05,
+                  "persistentUuid": "b8992ca2-b65f-4a20-8d99-d732f5799f7e"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.95,
+                  "persistentUuid": "875e37ef-4dbe-48c9-b104-47f1b6ce4b4b"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "e1ef6db6-7cec-4b34-82d8-bd09df87239f"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.55,
+                  "persistentUuid": "ff3579de-4d7f-48f3-b8fa-64c83154c40a"
+                }
+              ],
+              "persistentUuid": "1490ed3e-18b8-4789-9014-eb21aa9d56d4"
+            },
+            {
+              "name": "RobotCae",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "7e9eabff-99de-4624-b2b1-236c643c5648"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "082cd7bf-45d8-4d82-8e39-05023ee1394b"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "robot_cae.wav",
+                  "persistentUuid": "8060c864-be0e-4d6f-99cc-2b24937a542e"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.06,
+                  "persistentUuid": "bfee742f-024c-4575-99e3-e86ea545c033"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.93,
+                  "persistentUuid": "ea633f1c-0057-4c31-aaef-ecaa63a27f0d"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "25059f6e-34dc-4909-a41f-ff15327ff880"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "60a6bc93-1aee-4806-b4b9-b44fdc58f0b0"
+                }
+              ],
+              "persistentUuid": "13b8adba-49e9-4715-8654-d34b8cdf5515"
+            },
+            {
+              "name": "Explosion",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Bucle",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "79dfefcc-318e-443b-b72d-0b9983a9021e"
+                },
+                {
+                  "name": "Grupo",
+                  "type": "string",
+                  "value": "Juego",
+                  "persistentUuid": "14066284-0380-48b9-af18-4b8b07da1a1f"
+                },
+                {
+                  "name": "Recurso",
+                  "type": "string",
+                  "value": "explosion.wav",
+                  "persistentUuid": "e9ec824f-d865-4a64-9638-b10bc8955d00"
+                },
+                {
+                  "name": "TonoMax",
+                  "type": "number",
+                  "value": 1.05,
+                  "persistentUuid": "a90b0e93-cb65-41e0-bc2a-0492dff7919f"
+                },
+                {
+                  "name": "TonoMin",
+                  "type": "number",
+                  "value": 0.94,
+                  "persistentUuid": "6e317ade-1c30-4cab-afff-188ca31dbbe5"
+                },
+                {
+                  "name": "Unico",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "e1d22f89-6b20-4504-8b1a-322fbce1bc38"
+                },
+                {
+                  "name": "Volumen",
+                  "type": "number",
+                  "value": 0.75,
+                  "persistentUuid": "583b1176-bff6-4c39-b96a-fc67e05e9eb1"
+                },
+                {
+                  "name": "Variantes",
+                  "type": "array",
+                  "folded": true,
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "explosion_v2.wav",
+                      "persistentUuid": "b5bc2858-2eb7-4ffd-8c54-c992824e91ce"
+                    },
+                    {
+                      "type": "string",
+                      "value": "explosion_v3.wav",
+                      "persistentUuid": "7c0f0029-893d-4833-8973-1e4a069c8517"
+                    }
+                  ],
+                  "persistentUuid": "ca36b797-a873-49bb-8d89-a6befa03e76a"
+                }
+              ],
+              "persistentUuid": "82d64fda-4e49-4526-b914-d68a19f58c29"
             }
           ]
         },
@@ -181538,12 +181559,8 @@
                 "    } };",
                 "  };",
                 "  const tirarAlSuelo = function (e) {",
-                "    if (!L.soltar(runtimeScene, { ItemId: e.ItemId, Cantidad: e.Cantidad, Cargador: L.armaId(e) ? e.Estado.Cargador : -1, Durabilidad: e.Estado && e.Estado.Durabilidad, Kit: L.marcaSuelo(e) },",
-                "      player.getCenterXInScene() + Math.random() * 30 - 15, player.getCenterYInScene() + Math.random() * 30 - 15)) return false;",
-                "    // shortcut: el suelo solo guarda ItemId/Cantidad/Cargador, asi que los accesorios del arma caen sueltos al lado.",
-                "    const pz = (e.Estado && e.Estado.Piezas) || {};",
-                "    Object.keys(pz).forEach(function (r) { if (pz[r] && pz[r].ItemId) tirarAlSuelo(pz[r]); });",
-                "    return true;",
+                "    return !!L.soltar(runtimeScene, { ItemId: e.ItemId, Cantidad: e.Cantidad, Cargador: L.armaId(e) ? e.Estado.Cargador : -1, Durabilidad: e.Estado && e.Estado.Durabilidad, Kit: L.marcaSuelo(e), Piezas: e.Estado && e.Estado.Piezas },",
+                "      player.getCenterXInScene() + Math.random() * 30 - 15, player.getCenterYInScene() + Math.random() * 30 - 15);",
                 "  };",
                 "",
                 "  // Mover rapido: mochila <-> panel derecho; un arma va a un hueco de equipo libre si sale de un panel (salvo soloPanel).",
@@ -182247,9 +182264,9 @@
                 "  const E = g.get(\"Expedicion\");",
                 "  if (!runtimeScene.lsExpedicion || E.getChild(\"Estado\").getAsString() !== \"EnCurso\") return;",
                 "  const nombresEnemigos = function () { return Object.keys(g.get(\"DatosGame\").getChild(\"Enemigos\").toJSObject() || {}); };",
-                "  if (!game.lsMapa || game.lsMapa.version !== 12) {",
+                "  if (!game.lsMapa || game.lsMapa.version !== 13) {",
                 "    game.lsMapa = {",
-                "      version: 12,",
+                "      version: 13,",
                 "      // Instrumentacion temporal: ConfigGame.Debug.Mapa = 1 -> \"[Persist] <mapa> ...\" en consola",
                 "      log: function () { if (g.get(\"ConfigGame\").getChild(\"Debug\").getChild(\"Mapa\").getAsNumber() === 1) console.log.apply(console, [\"[Persist] \" + g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()].concat([].slice.call(arguments))); },",
                 "      estado: function () { return g.get(\"Expedicion\").getChild(\"Mapas\").getChild(g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()); },",
@@ -182300,7 +182317,7 @@
                 "        game.lsMapa.log(\"volcar: vivos=\" + JSON.stringify(Object.keys(vivos)) + \" muertos=\" + JSON.stringify(Object.keys(M.getChild(\"Muertos\").toJSObject() || {})));",
                 "        M.getChild(\"Suelo\").fromJSObject(scene.getObjects(\"ItemRecolectable\").filter(function (o) { return o.getVariables().get(\"Recogido\").getAsNumber() === 0; }).map(function (o) {",
                 "          const v = o.getVariables();",
-                "          return { ItemId: v.get(\"ItemId\").getAsString(), Cantidad: v.get(\"Cantidad\").getAsNumber(), Cargador: v.get(\"Cargador\").getAsNumber(), Durabilidad: v.get(\"Durabilidad\").getAsNumber(), Kit: v.get(\"Kit\").getAsNumber(), X: o.getX(), Y: o.getY() };",
+                "          return { ItemId: v.get(\"ItemId\").getAsString(), Cantidad: v.get(\"Cantidad\").getAsNumber(), Cargador: v.get(\"Cargador\").getAsNumber(), Durabilidad: v.get(\"Durabilidad\").getAsNumber(), Kit: v.get(\"Kit\").getAsNumber(), Piezas: v.get(\"Piezas\").toJSObject(), X: o.getX(), Y: o.getY() };",
                 "        }));",
                 "        scene.getObjects(\"ZonaTrigger\").forEach(function (z) {",
                 "          if (z.getVariables().get(\"Disparada\").getAsNumber() === 1) M.getChild(\"Zonas\").getChild(String(z.getVariables().get(\"IDZona\").getAsNumber())).setNumber(1);",
@@ -182610,11 +182627,11 @@
                 "//      vaCon (un arma con sus balas y sus accesorios), statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 42) return;",
+                "  if (game.lsInv && game.lsInv.version === 43) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 42,",
+                "    version: 43,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -183026,7 +183043,7 @@
                 "      return n > 0;",
                 "    },",
                 "    marcaSuelo: function (e) { const s = e.Estado || {}; return (s.Kit ? 1 : s.BalasKit > 0 ? 2 : 0) + (s.Comprado ? 4 : 0); },",
-                "    // Objeto del suelo (fase 77): d = {ItemId, Cantidad, Cargador, Durabilidad, Kit (suma: 1 = del kit, 2 = solo sus balas, 4 = comprado; sale de marcaSuelo)}. Animacion = Items.<Id>.Icono o Idle (placeholder); lado mayor = Config.Suelo.Tam.",
+                "    // Objeto del suelo (fase 77): d = {ItemId, Cantidad, Cargador, Durabilidad, Piezas (accesorios del arma), Kit (suma: 1 = del kit, 2 = solo sus balas, 4 = comprado; sale de marcaSuelo)}. Animacion = Items.<Id>.Icono o Idle (placeholder); lado mayor = Config.Suelo.Tam.",
                 "    soltar: function (scene, d, x, y) {",
                 "      const o = scene.createObject(\"ItemRecolectable\"); if (!o) return null;",
                 "      const def = L.def(d.ItemId), v = o.getVariables();",
@@ -183035,7 +183052,7 @@
                 "      if (m > tam) o.setScale(tam / m);",
                 "      o.setPosition(x, y); o.setZOrder(4);",
                 "      v.get(\"ItemId\").setString(d.ItemId); v.get(\"Cantidad\").setNumber(d.Cantidad); v.get(\"Recogido\").setNumber(0);",
-                "      v.get(\"Cargador\").setNumber(typeof d.Cargador === \"number\" ? d.Cargador : -1); v.get(\"Durabilidad\").setNumber(typeof d.Durabilidad === \"number\" ? d.Durabilidad : -1); v.get(\"Kit\").setNumber(d.Kit || 0);",
+                "      v.get(\"Cargador\").setNumber(typeof d.Cargador === \"number\" ? d.Cargador : -1); v.get(\"Durabilidad\").setNumber(typeof d.Durabilidad === \"number\" ? d.Durabilidad : -1); v.get(\"Kit\").setNumber(d.Kit || 0); v.get(\"Piezas\").fromJSObject(d.Piezas || {});",
                 "      return o;",
                 "    },",
                 "    // Kit perdido = ningun arma en equipo, mochila ni alijo (la que esta guardada en el alijo cuenta como tenida).",
@@ -184047,6 +184064,7 @@
                 "    const durS = ov.get(\"Durabilidad\").getAsNumber();",
                 "    const kitS = ov.get(\"Kit\").getAsNumber(); if (nueva && kitS & 1) nueva.Estado.Kit = 1; if (nueva && kitS & 4) nueva.Estado.Comprado = 1; if (nueva && kitS & 3 && nueva.Estado.Cargador > 0) nueva.Estado.BalasKit = nueva.Estado.Cargador;",
                 "    if (nueva && durS >= 0) nueva.Estado.Durabilidad = durS; // y su durabilidad (fase 62)",
+                "    const pz = ov.get(\"Piezas\").toJSObject(); if (nueva && Object.keys(pz).length) nueva.Estado.Piezas = pz; // y sus accesorios (fase 215)",
                 "    const resto = nueva ? L.meter(L.raiz(runtimeScene).getChild(\"Mochila\"), nueva, \"Mochila\") : 0;",
                 "    if (resto > 0) {",
                 "      ov.get(\"Cantidad\").setNumber(resto);",

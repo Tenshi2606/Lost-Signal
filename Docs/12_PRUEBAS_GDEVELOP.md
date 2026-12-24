@@ -38,6 +38,20 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 211-215: fuga, agua que corre, pisadas y jugar con un amigo
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Con una fuga, abre una caja y el mapa. | Siguen abiertos mientras pierdes vida. Si te pega un enemigo, se cierran. | |
+| 2 | Alcantarillas: mira los canales. Pulsa pausa. | El agua corre y con la pausa se para. No bajan los FPS. | |
+| 3 | Bosque o Campo: mira la hierba. Nivel 0 y Nivel 1: los charcos. | Se mueve; gotean. | |
+| 4 | Anda, corre y ve agachado por hormigón, moqueta, tierra, madera y agua. | Cada suelo suena distinto, sin chirriar ni saturar; agachado, más bajo. | |
+| 5 | Granada, y rompe una puerta. | La explosión se oye fuerte y con cuerpo. | |
+| 6 | Suelta un arma con accesorios, cruza un portal, vuelve y recógela. | Cae un solo objeto y vuelve con todo puesto. | |
+| 7 | Dos aparatos con el juego exportado. Uno: pausa, Jugar con un amigo, Activar. Otro: menú principal, Unirse a un amigo, código. | Entra. En el Santuario os veis andar, apuntar y disparar. | |
+| 8 | El anfitrión entra a un nivel y luego el amigo al mismo. | Mismo reparto del mapa y os veis. Enemigos y cajas van aparte. | |
+| 9 | Cierra el juego de uno; prueba un código falso. | El otro recibe el aviso y sigue jugando; el código falso lo dice y no se cuelga. | |
+
 ## Fases 207-210: interfaz, sin pausa, agua, luz y plantillas
 
 | # | Qué hacer | Qué debe pasar | Resultado |

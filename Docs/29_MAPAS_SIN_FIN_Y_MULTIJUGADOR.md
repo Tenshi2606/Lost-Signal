@@ -31,7 +31,7 @@ Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se le
 | Trozos infinitos generados al andar | No hay sitio al que volver: se pierden la extracción, los portales y lo que dejaste atrás. |
 
 ## 3. Multijugador: qué está listo y qué falta
-No hay red. Esto es lo que se ha mirado para que añadirla no obligue a rehacer el juego.
+**Desde la fase 214 hay una base (`lsRed`, ADR-116):** el anfitrión activa en el menú de pausa y da un código; el amigo entra desde el menú principal. Hasta cuatro se ven andar, apuntar y disparar en el Santuario y en un mismo nivel, con el mismo reparto. Todo lo de «Falta» sigue faltando, menos compartir la semilla. Esto es lo que se ha mirado para que añadirla no obligue a rehacer el juego.
 
 **Arreglado en la fase 132**
 | Fallaba porque | Ahora |

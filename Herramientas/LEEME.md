@@ -12,6 +12,7 @@ Trabajan sobre el JSON con GDevelop CERRADO (o recarga el proyecto despues). Esc
 | Comprobar que guardar y cargar no pierde nada | `node val/guardado.js salida.json [semillas]` |
 | Medir el botín de cada nivel por todas sus fuentes | `node val/botin.js salida.json [expediciones] [mapa]` |
 | Comprobar que lo explorado es lo pisado y se guarda | `node val/carto.js salida.json [semillas] [mapa]` |
+| Comprobar jugar con un amigo (varias pantallas, red falsa) | `node val/red.js salida.json` |
 | Comprobar el reparto con muchas semillas | `node val/reparto.js salida.json [semillas] [mapa] [primera]` |
 | Comprobar que las herramientas de crear funcionan y no pisan nada | `python3 -I val/herramientas.py ../Lost_Signal_Extraction.json` (necesita Pillow; trabaja en una carpeta temporal) |
 | Tema nuevo (tiles y luz) | `python nuevo_tema.py ../Lost_Signal_Extraction.json ../salida.json Nombre '{"Suelo":[120,60,50],"Muro":[160,80,70],"Zona1":[60,60,90],"Zona2":[90,90,60]}'` (necesita Pillow; las imagenes van a `assets/mundo/` junto a la salida) |

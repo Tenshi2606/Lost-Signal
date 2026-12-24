@@ -93,7 +93,7 @@ const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getCh
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(typeof hub.getGame().lsProgreso.version,'number'); assert.equal(typeof hub.getGame().lsModulos.version,'number');
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===42);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===43);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 const DLG0={}; ['Armero','Chatarrero','Encargado','Ingeniero','Mecanico'].forEach(k=>{ const v=G('DatosGame').getChild('Vendedores').getChild(k); DLG0[k]=v.getChild('Dialogo').toJSObject(); v.removeChild('Dialogo'); });
@@ -966,6 +966,12 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   clic(900,650); assert(!U2.ctx,'clic fuera cierra el menu');
   // mantener sin soltar el menu de un arma: Inspeccionar abre el armado; Soltar tira el arma y sus accesorios
   cerrar(); XM.fromJSObject(xm0); Lib.peso=peso0; map.getObjects('ItemRecolectable').slice(s0).forEach(o=>o.setPosition(9999,9999));
+  // fase 215 (EST-08): el arma cae con sus accesorios puestos, el mapa los guarda y se recoge igual
+  { map.getObjects('ItemRecolectable').slice().forEach(o=>o.deleteFromScene()); const a=Object.assign(Lib.nueva('Arma_Pistola',1),{X:0,Y:0}), D=G('DatosGame').toJSObject(), r=D.Armas.Pistola.Ranuras[0], ac=Object.keys(D.Items).find(id=>Lib.encajaPieza(D.Items[id],'Pistola',r)); assert(ac,'hay un accesorio para la pistola');
+    a.Estado.Cargador=5; a.Estado.Piezas={[r]:Lib.nueva(ac,1)}; XM.fromJSObject([a]); inp('Inventario',1); frame(map,EXP,CONT,UI); frame(map,UI); der(40+5,200+5); { const o=map.lsInvUI.ctx.ops.find(z=>z.k==='Soltar'); clic(o.x+5,o.y+5); } cerrar(); assert.equal(tirar(),1,'un solo objeto en el suelo');
+    map.getGame().lsMapa.volcar(map); const S=Object.values(E().Mapas).map(m=>m.Suelo||[]).flat().find(s=>s.Piezas&&s.Piezas[r]); assert.equal(S.Piezas[r].ItemId,ac,'el mapa guarda los accesorios'); map.getObjects('ItemRecolectable').slice().forEach(o=>o.deleteFromScene());
+    Lib.soltar(map,S,505,400); frame(map,EXP,CONT,UI); for(let k=0;k<200&&!XM.toJSObject().length;k++){ inp('Interactuar',k%2?0:1); frame(map,EXP,CONT,UI); }
+    const v=XM.toJSObject()[0]; assert(v&&v.ItemId==='Arma_Pistola','recogida'); assert.equal(v.Estado.Cargador,5); assert.equal(v.Estado.Piezas[r].ItemId,ac,'vuelve con su accesorio'); inp('Interactuar',0); XM.fromJSObject(xm0); map.getObjects('ItemRecolectable').slice().forEach(o=>o.deleteFromScene()); }
   // Santuario: no sale Soltar (el suelo no se guarda)
   { const PM=G('Perfil').getChild('Mochila'), pm0=PM.toJSObject(); PM.fromJSObject([Object.assign(Lib.nueva('Cinta',1),{X:0,Y:0})]); inp('Inventario',1); frame(hub,UI); frame(hub,UI); const UH=hub.lsInvUI; dcho(hub,40+5,200+5,UI); assert(UH.ctx&&!UH.ctx.ops.some(o=>o.k==='Soltar')); inp('Inventario',1); frame(hub,UI); PM.fromJSObject(pm0); hub.lsAviso=null; }
 }

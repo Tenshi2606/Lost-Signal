@@ -57,10 +57,8 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - **Problema:** precios de módulos y del acceso al Nivel 1 puestos sin medir. **Solución:** ajustar con cinco expediciones reales; después, el módulo de cartografía.
 - **Acepta:** llegar al Nivel 1 pide varias expediciones buenas. **Dep:** EST-04. **Pruebas:** S (`botin.js`) · M.
 
-### ☐ EST-08 Un arma tirada al suelo suelta sus accesorios aparte · límite de diseño
-- **Evidencia:** `tirarAlSuelo` en `Sis_Inventario`; el objeto del suelo guarda `ItemId`, cantidad, cargador, durabilidad y marcas, no las piezas. No se pierde nada, pero hay que recogerlo por separado.
-- **Solución:** guardar `Piezas` en el suelo. **Toca:** `lsInv.soltar`, recogida, `lsMapa.volcar`. **Riesgo:** medio (persistencia del mapa). Solo si molesta al usuario.
-- **Acepta:** se recoge igual que se tiró, también tras cruzar un portal. **Pruebas:** S · M.
+### ◐ EST-08 Un arma tirada al suelo suelta sus accesorios aparte · límite de diseño (fase 215)
+- **Solución:** el objeto del suelo guarda `Piezas`; se recoge igual que se tiró, también tras cruzar un portal. **Pruebas:** S · M.
 
 ### ◐ EST-17 El jugador coloca sus botones táctiles · mejora pedida (fase 191)
 - **Solución:** Opciones > Controles > «Colocar botones táctiles»: arrastrar, tamaño y opacidad por botón o de todos, y restablecer. Librería `lsTactil` (ADR-108). **Riesgo:** medio, toca la entrada táctil: el reparto de fábrica es el mismo.
@@ -112,6 +110,18 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 
 ### ◐ EST-34 Plantillas de nivel y generador · mejora pedida (fase 210)
 - **Solución:** ADR-113 y `Docs/37` §7. Nivel de prueba nuevo: `Mapa_Comercio`. **Dep:** antes de publicar, decidir qué niveles de la pestaña Pruebas se quedan. **Pruebas:** V (una de cada plantilla) · S · M.
+
+### ◐ EST-35 La fuga cerraba el saqueo y el mapa · bug confirmado (fase 211)
+- **Solución:** ADR-114. **Pruebas:** S · M.
+
+### ◐ EST-36 Tiles animados · mejora pedida (fase 212)
+- **Solución:** ADR-115. **Riesgo:** medio, depende de una pieza interna del motor. **Pruebas:** S · M (que el agua se mueva y que los FPS no bajen).
+
+### ◐ EST-37 Pisadas y explosiones · bug confirmado y mejora pedida (fases 213 y 215)
+- **Causa:** el agua saturaba porque el paso del jugador pisaba el volumen propio del sonido; la explosión usaba un archivo tan flojo que casi no se oía. **Solución:** el volumen del modo y el del sonido se multiplican; sonidos nuevos por suelo; explosión, puerta rota y robot que cae con receta propia. **Pruebas:** S · M (de oído). Los disparos y los jefes suenan mucho más fuerte que lo demás: ajustar cuando el usuario los oiga.
+
+### ◐ EST-38 Base para jugar con un amigo · mejora pedida (fase 214)
+- **Solución:** ADR-116. **Dep:** antes de compartir enemigos o botín, EST-28. **Pruebas:** S · M con dos aparatos (`Docs/12`).
 
 ## P3 — Rendimiento
 

@@ -113,7 +113,9 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Punto de interés | `DatosGame.PuntosInteres.<Id>` {Categoria, Importancia 1-3, Plano, Cajas, Suelto, Encuentro} + una línea en `Mapas.<Id>.Reparto.Interes.Lista` (`Docs/37` §4) | `lsReparto.interes` |
 | Repetir una expedición | `ConfigGame.Debug.Semilla` = número (0 = al azar) | Sis_Expedicion, `lsDatos.azar` |
 | Mapa generado (pasillos, oficinas, piscinas, comercio, alcantarillas, bosque, campo, carretera, ciudad) | tres líneas con `nivel("Plantilla", ID, NOMBRE, SEMILLA)` y `nuevo_mapa.py` (`Docs/37` §7). Entorno nuevo: una entrada en `niveles/plantillas.py`; `val/herramientas.py` la prueba sola | `plantillas.py`, `backrooms.py` |
-| Suelo que suena o salpica | `Temas.<T>.Pisos` [{Tiles de Suelos, Paso = Id de Sonidos, Efecto = Id de VFX}] | `lsNivel.piso` |
+| Suelo que suena o salpica | `Temas.<T>.Pisos` [{Tiles de Suelos, Paso = Id de Sonidos, Efecto = Id de VFX, Enemigos 1 = también ellos}] | `lsNivel.piso` |
+| Tile animado (agua, hierba, gotera; ADR-115) | una tira de 8 fotogramas en la mitad de abajo de la imagen del tema y su primer tile en `Temas.<T>.Animados` {Fps, Tiles}; en el mapa se pinta ese primer tile | `lsNivel.anima` |
+| Jugar con un amigo (ADR-116) | `Config.Red` {Maximo, PorSegundo, Espera, Colores…}; textos en `Textos.Red`. Si cambia lo que se envía, subir `Config.Red.Version` | `lsRed` |
 | Lámpara que falla, sombra redonda, nivel de día | `Temas.<T>.Luces[].Parpadea` 0-1; `Temas.<T>.Redondos` [tiles]; `Temas.<T>.Ambiente` claro | `lsNivel` |
 | Panel o ventana nueva | poner `EstadosGame.UIAbierta` = 1 mientras esté abierta: ya no dispara ni apunta (ADR-110) | Sis_Input |
 | Accesorio que detecta algo (fase 163, ADR-097, `Docs/36` §2) | `Items.<Id>.Sensor` {Busca, Alcance, Cada, Muestra, Ruido, Max, Nombre, Senal}; tipos en `Config.Sensores.Tipos` | `lsSensores` |

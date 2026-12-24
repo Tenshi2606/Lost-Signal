@@ -132,3 +132,5 @@ Fases 191-197: `lsMenu` v5 paneles «libres» (`Panel` = librería con `panel(sc
 Fases 202-206: el núcleo del inventario carga un arma con tiempo (`U.carga`, reloj real); `lsReparto` v4 `gira(plano, 0-7)`.
 
 Fases 207-210: bloque «Una interfaz no dispara» de Sis_Input (ADR-110); `lsMovimiento` v9; `lsNivel` v12 `piso(scene, x, y)`, `S.deco`, lámparas que fallan y sombras redondas; `lsVision` v3 (lo alto también en `Decoraciones`); `lsReparto` v5 (no coloca nada sobre un árbol); `lsIA` v22 (el grupo de patrulla no se separa).
+
+Fases 211-215: **`lsRed` v1** (Sis_Red, carpeta 1 Nucleo; ADR-116): `activar`, `unir`, `salir`, `semilla`, `tiro`, `panel`, `paso`; no la necesita nadie (todos la llaman con guarda). `lsNivel` v13 `anima`; `lsJugador` v4 (`todos` y `cercano` no cuentan a quien tenga `lsSoloVista`); `lsArmas` v16 `fogonazo(scene, arma, id)`; `lsInv` v43 y `lsMapa` v13 (`Piezas` en el suelo). Validador nuevo: `val/red.js` (varias pantallas y una red falsa).

@@ -62,7 +62,7 @@ Ordenado en estas fases: «lo más cercano que se puede usar» (§2), sacar grup
 Lo que limita al crecer, por orden:
 1. **Dificultad y botín iguales en todos los niveles**: `Mapas.<Id>.Peligro` es solo texto. Hace falta `Mapas.<Id>.Ajustes {Vida, Dano, Rareza}`.
 2. (Hecho el 23-dic) `Sis_Inventario` ya va por partes: ADR-105.
-3. **Un tema tiene 32 tiles** y los 8 sólidos están todos usados. Más muebles = ampliar el atlas en `nuevo_tema.py` y `lsNivel`.
+3. **Un tema tiene 32 tiles fijos** (y 32 animados, ADR-115) y los 8 sólidos están todos usados. Más muebles = ampliar el atlas en `nuevo_tema.py` y `lsNivel`.
 4. **Un solo JSON de 5,5 MB**: con unos 10 mapas conviene «guardar como carpeta» de GDevelop (`Docs/26` §9).
 5. **`Config.Sonido.Escenas`** pide una línea por mapa: podría salir de su tema.
 6. **Sin probar en el motor desde la fase 97**: es el riesgo mayor. Cada bloque nuevo se apoya en otros que nadie ha jugado.

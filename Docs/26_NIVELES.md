@@ -3,13 +3,14 @@
 Pedido por el usuario. Decisiones en `07` (ADR-060 a 062); pruebas en `12`. **Nada probado en GDevelop**: solo simulación y dibujos simulados. Los muros 3D de la fase 126 se quitaron en la 129 a petición del usuario.
 
 ## 1. Los tiles
-Un tema (el aspecto de un nivel) = **una imagen de 8 × 4 tiles de 32 px**, siempre en el mismo orden. Cambiar de tema es cambiar la imagen.
+Un tema (el aspecto de un nivel) = **una imagen de 8 × 8 tiles de 32 px**, siempre en el mismo orden (0-31 fijos, 32-63 animados). Cambiar de tema es cambiar la imagen.
 
 | Capa | Tiles | Cuáles |
 |---|---|---|
 | Suelos (Z 0) | 0-7 | 0-3 normal, 4-5 zona de botín 1, 6-7 zona de botín 2 |
 | Decoraciones (Z 1) | 16-31 | 16-17 lámpara, 18 luz de emergencia, 19 luz de salida, 20-27 detalles, 28 sombra al pie del muro, 29-31 libres |
 | Colisiones (Z 3) | 8-15 | 8 muro visto desde arriba, 9 cara del muro, 10-11 cara con detalle, 12 columna, 13 murete, 14 bloque, 15 árbol (maceta y tronco). Lo alto de 12 y 15 lo pone `lsVision` (`Docs/30` §1) |
+| Animados | 32-63 | tiras de 8 fotogramas, un tile por fotograma: 32 agua quieta, 40 agua a la derecha, 48 agua hacia abajo (en Suelos), 56 hierba o gotera (en Decoraciones). En el mapa se pone siempre el primero de la tira |
 
 La altura se lee porque el tile de más abajo de cada muro es su **cara** (9-11) y lleva sombra debajo (28). No hay transparencias ni nada que cambie en marcha. La imagen (`assets/mundo/Nivel_<Tema>_Tiles.png`) es **provisional**: se pinta encima con el mismo tamaño.
 
@@ -83,7 +84,7 @@ Una `ZonaTrigger` con la variable `Botin` = Id de `DatosGame.ZonasBotin`. Las ca
 Prueba: 7 mapas más creados con `nuevo_mapa.py` (9 en total, uno de 240×192). Se crean sin tocar código y pasan los validadores y `sim.js`. Límites, por importancia:
 1. **Todos los mapas son igual de difíciles y dan lo mismo.** `Mapas.<Id>.Peligro` es solo un texto: la vida y el daño de los enemigos y el botín de las cajas (`Contenedores.<Tipo>.TablaLoot`) son iguales en todos. Hoy solo se cambia por zona (`ZonasBotin`), con jefes o con otros enemigos. Sin resolver.
 2. **Lo común se copia en cada escena** (capas, variables, tilemaps y sus tiles sólidos). Añadir una capa obliga a tocar todas. No se puede evitar en GDevelop, pero `val/datos.py` ya avisa si un mapa se queda atrás, y también si le falta tema, sonido o entrada en `Mapas`.
-3. **Tiles por tema.** Atlas de 32, ya lleno (29 pretil, 30 escalera, 31 camino); sólidos, 8-15 y 29: un mueble sólido nuevo pide ampliar el atlas, y ese rango está escrito en `nuevo_tema.py`, `nuevo_mapa.py`, `datos.py` y `tilesWithHitBox`.
+3. **Tiles por tema.** Los 32 fijos ya están llenos (29 pretil, 30 escalera, 31 camino); sólidos, 8-15 y 29: un mueble sólido nuevo pide ampliar el atlas, y ese rango está escrito en `nuevo_tema.py`, `nuevo_mapa.py`, `datos.py` y `tilesWithHitBox`.
 4. **Tamaño de un mapa sin fin.** Se guardan 9 copias de los muros: 112×72 son unos 72.000 tiles; 240×192, unos 415.000. Mejor no pasar de unos 150×150 hasta medirlo en el motor.
    **Mapas grandes (fase 195, ADR-109):** luces y sombras solo existen cerca de la cámara, así que ya no pesan. Lo que queda son los tiles: para un mapa enorme usa `Bucle` = 0 (sin copias) y cierra el borde con muro, o reparte la zona en varias escenas unidas por portales. Menos piezas sueltas y más tiles: un mueble pintado en el tilemap no cuesta nada. Los enemigos lejanos ya piensan menos (`Config.IA.TickLejos`).
 5. **Un solo archivo de proyecto.** Cada mapa suma entre 0,2 y 0,7 MB: dos ramas que lo editen a la vez chocan.

@@ -729,3 +729,19 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Por qué no prefabs de sala dibujados a mano:** ya existen para el detalle (`VersionesSala`, `PuntosInteres`); lo que faltaba era el conjunto.
 - **Los mapas anteriores no cambian:** el generador da el mismo plano para Nivel 0, Nivel 1 y Centro.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-114 — Un panel lo cierra un golpe, no una fuga (el usuario lo pidió el 24-dic-2026)
+- **Decisión:** `Player.lsGolpes` sube solo cuando entra daño de un ataque; el saqueo y el mapa se cierran si cambia. Sangrar, fugas y demás estados siguen quitando vida con el panel abierto, sin cerrarlo.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-115 — Tiles animados con la animación de tiles del propio motor (el usuario lo pidió el 24-dic-2026)
+- **Decisión:** la imagen de un tema pasa de 32 a 64 tiles; la mitad nueva son tiras de 8 fotogramas (32 agua quieta, 40 corre a la derecha, 48 corre hacia abajo, 56 hierba o gotera). `Temas.<T>.Animados` {Fps, Tiles}. Los 32 de antes no cambian de número.
+- **Cómo:** `lsNivel.anima` marca una vez los tiles y luego solo avanza el contador del dibujante: lo mueve la gráfica, sin rehacer el mapa. **Descartado:** cambiar tiles cada fotograma (reconstruye el mapa entero) y un sprite por charco (cientos de objetos).
+- **Riesgo:** usa por dentro el dibujante de tilemaps de GDevelop 5.7.290 (leído en su código). Si una versión nueva lo cambia, el agua se queda quieta; nada más falla.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-116 — Red: P2P con código, manda el anfitrión, y de momento solo verse (el usuario lo pidió el 24-dic-2026)
+- **Decisión:** extensión P2P de GDevelop (ya viene con el editor). El anfitrión activa desde su partida (menú de pausa) y da un código de 8 cifras; el amigo entra desde el menú principal. Todo pasa por el anfitrión. Librería `lsRed`, objeto `JugadorRemoto`, datos en `Config.Red`.
+- **Se comparte:** posición, puntería, arma y disparos (a la vista) y la semilla del mapa. **No se comparte:** enemigos, cajas, puertas, daño, botín. Nadie escribe en la partida de otro. Lo siguiente está en `Docs/29` §3 y empieza por EST-28.
+- **Seguridad:** lo que llega de fuera se mide y se recorta (`revisa`); lo que no cuadra se tira. El otro ve tu IP, y el menú lo avisa. El servidor de encuentro es el público de PeerJS: vale para probar; antes de publicar, uno propio.
+- **Estado:** aceptada e implementada; simulada, y la conexión probada entre navegadores con PeerJS y un servidor local. Sin probar: la extensión dentro de GDevelop, el servidor público y dos casas distintas.
