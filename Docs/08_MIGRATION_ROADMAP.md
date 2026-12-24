@@ -242,6 +242,12 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 ### ◐ EST-72 El arma decide la vista de un enemigo y miras en más armas · pedido por el usuario (fases 248 y 249)
 - **Solución:** ADR-136. **Pruebas:** S (`sim.js`, `navegacion.js`) · M.
 
+### ◐ EST-73 Francotiradores que aciertan · pedido por el usuario (fase 250)
+- **Solución:** ADR-137. **Riesgo:** medio: puede ser demasiado; se baja con `Tirador.Predice` o subiendo `Fija`. **Pruebas:** S (`sim.js`) · M.
+
+### ◐ EST-74 Con tres o más, un amigo con el juego congelado se quedaba quieto para siempre en las pantallas de los demás · bug (fase 250)
+- **Evidencia:** reproducido en `red.js`: el anfitrión seguía reenviando su último estado. **Solución:** no reenvía a quien lleva `Config.Red.Olvida` s callado; al volver se le ve otra vez. **Pruebas:** S (`red.js`) · M (tres aparatos).
+
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
 2. Primera expedición guiada y un motivo para volver (EST-43).

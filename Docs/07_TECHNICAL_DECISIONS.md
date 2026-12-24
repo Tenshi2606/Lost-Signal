@@ -887,3 +887,11 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Miras:** `Telescopica` vale también en un accesorio. Entre la del arma y la montada manda la más larga. La holográfica no lleva: solo mejora números.
 - **Números míos, sin confirmar:** vista 1,7-1,8 (francotiradores), 1,25 (SK9), 1,2 (Cicatriz), 0,8-0,85 (subfusiles), 1,4 (mira larga montada); la SK9 y la Cicatriz ganan una mira corta.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-137 — Los francotiradores apuntan adonde vas a estar (pedido por el usuario el 24-dic-2026)
+- **Problema (leído):** la Unidad pesada con SKD9 disparaba a donde estabas, con 6° de error y una bala a 325 px/s: andando en línea recta no te daba nunca.
+- **Decisión:** `Armas.<X>.Tirador` (dato opcional; lo llevan SKD9, Halcón y Behemot) manda sobre `Combate.Arma` de quien la lleve. `Predice` = cuánto de tu movimiento adelanta; `Fija` = al final del aviso deja de seguirte y la línea roja engorda. Ese hueco es la defensa: cambiar de rumbo, parar, rodar o taparte.
+- **Medido en `sim.js`** (300 px, 20 tiros por caso): quieto, andando recto o corriendo recto te da en 9 o 10 de cada 10; cambiando de rumbo o parando cuando la línea engorda, 0. Taparte corta el aviso y empieza de nuevo.
+- **Con un amigo:** el espejo que te apunta a ti calcula el adelanto en tu pantalla; si no, el retraso de la red haría fallar siempre.
+- **Números míos, sin confirmar:** `Fija` 0,25 s, error 1,5°, bala a 650 px/s. El daño no cambia.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
