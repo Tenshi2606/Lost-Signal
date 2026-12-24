@@ -652,6 +652,7 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 | Permanente | `Perfil.Cartografia.<Mapa>` | Habitaciones y conexiones exploradas o conocidas, salidas fijas vistas, marcadores propios |
 | De la expedición | `Expedicion.Mapas.<Mapa>.Carto` | Lo nuevo de esta salida, salidas y puntos de interés vistos, señales con caducidad |
 
+- **Cambiado por ADR-136 (fase 247):** ya no hay capa permanente; cada expedición empieza sin descubrir.
 - **Regla para saber qué es permanente:** lo que no cambia entre expediciones se conserva; lo que se sortea se borra al acabar.
 - **Ids fijos:** la herramienta los da una vez y no los reutiliza. Al repetirla, una habitación con la misma forma conserva el suyo; si cambia de forma, recibe uno nuevo. Así un descubrimiento guardado nunca enseña una sala que ya no es así.
 - **Se deduce de la escena, no del generador:** el Nivel 0 está retocado a mano. Se parte en celdas de 8 × 8 tiles; donde no hay pared entre celdas, es la misma habitación. En una zona abierta, la habitación grande se descubre celda a celda.
@@ -877,3 +878,12 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Red:** `Config.Red.Version` = 5.
 - **Números míos, sin confirmar:** 0,6 de Pulso, 64 px de aire y 0,35 de seguimiento en interiores, 260 px para dar, 30 % de puertas de madera abiertas, una salida por terminal.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor ni con dos aparatos.
+
+## ADR-136 — El mapa se descubre en cada expedición, el arma decide cuánto ve un enemigo y miras en más armas (pedido por el usuario el 24-dic-2026)
+- **Mapa:** lo explorado y lo que enseña un terminal valen solo para esa expedición. Sustituye a «lo cartografiado se conserva al morir» de ADR-104. Desaparece `Perfil.Cartografia`; una partida vieja que la traiga carga igual y se ignora. La marca sí se guarda, una por nivel y cada una por su lado.
+- **Salas que cambian:** cada versión de una celda suelta sale además girada o en espejo (`VersionesSala.<G>.<V>.Gira`), y cambian más celdas: 44 en el Nivel 0 (antes 26) y 51 en el Nivel 1 (antes 30). Las paredes y los pasos siguen fijos. Las zonas de botín no giran: sus cajas tienen sitio.
+- **Equipar solo:** lo que compras, o coges con «Tomar», va a su hueco si está libre. Nunca cambia lo que llevas. Se apaga con la misma opción que ya había (Equipar al recoger).
+- **Vista de los enemigos:** `Armas.<X>.Vista` multiplica su distancia de visión (sin él, 1). Con mira, además disparan de algo más lejos (la mitad de lo que ganan de vista). Oído, cono, reacción y a qué distancia te pierden no bajan nunca. Lo aplica solo `lsIA.conArma`.
+- **Miras:** `Telescopica` vale también en un accesorio. Entre la del arma y la montada manda la más larga. La holográfica no lleva: solo mejora números.
+- **Números míos, sin confirmar:** vista 1,7-1,8 (francotiradores), 1,25 (SK9), 1,2 (Cicatriz), 0,8-0,85 (subfusiles), 1,4 (mira larga montada); la SK9 y la Cicatriz ganan una mira corta.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.

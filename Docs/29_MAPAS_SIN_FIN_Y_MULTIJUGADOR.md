@@ -13,7 +13,7 @@ El plano se cierra sobre sí mismo: quien sale por la derecha entra por la izqui
 Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se lee con `lsBucle.cerca(scene, x, y, rx, ry)` (su copia más cercana a `rx, ry`). Si guardas posiciones de un objeto, ponle `obj.lsMover(dx, dy)`.
 
 ## 2. Salas que cambian (fase 136, ADR-073)
-**Esqueleto fijo y salas con versiones** (aprobado por el usuario). Lo que orienta no cambia nunca: entradas, salidas, portales, zonas de botín y pasos entre celdas. Lo de dentro de 26 celdas del Nivel 0 y 30 del Nivel 1 se elige al empezar cada expedición: columnas, cubículos, bloques, barricada, jardín con árboles, libre u oscura.
+**Esqueleto fijo y salas con versiones** (aprobado por el usuario). Lo que orienta no cambia nunca: entradas, salidas, portales, zonas de botín y pasos entre celdas. Lo de dentro de 44 celdas del Nivel 0 y 51 del Nivel 1 se elige al empezar cada expedición: columnas, cubículos, bloques, barricada, jardín con árboles, libre u oscura, girada o en espejo (ADR-136).
 
 - **Semilla:** `Expedicion.Semilla` sale al azar al empezar. Misma semilla = mismas salas, así que al ir y volver por un portal todo sigue igual, y en red todos verían lo mismo.
 - **Versión nueva:** `DatosGame.VersionesSala.<Grupo>.<Version>` {Peso, Luz (0 = quita sus lámparas), Plano}. El `Plano` son 7 filas de 7 letras: `.` libre, `C` columna, `M` murete, `B` bloque, `A` árbol, `L` lámpara. Las letras están en `Config.Salas.Leyenda` {Letra: {Colisiones y/o Decoraciones: tile}}; se pueden añadir más.

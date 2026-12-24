@@ -29,9 +29,10 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Otra cosa alta (estantería, poste) | animación nueva del objeto `Alto` + línea en `Temas.<Tema>.Altos` {Tile, Animacion, Base, Opacidad}; o el objeto `Alto` a mano | `lsVision` |
 | Techo que se quita al entrar | `Interiores.<Id>.Techo` = "r;g;b", o un objeto `Techo` estirado encima | `lsVision` |
 | Silueta del que ataca escondido | `Config.Vision.Silueta` {Alcance, Cada}; color en el efecto `Silueta` del enemigo | `lsVision` |
-| Versión de una sala / sala que cambia (fase 136, `Docs/29` §2) | `VersionesSala.<Grupo>.<Version>` {Peso, Luz, Plano} / `ZonaTrigger` con `Sala` = grupo. Tras poner la zona, `indice_mapas.py`. Comprobar con `val/mapa.py` | `lsNivel` |
+| Versión de una sala / sala que cambia (fase 136, `Docs/29` §2) | `VersionesSala.<Grupo>.<Version>` {Peso, Luz, Plano, Gira (1 = sale girada o en espejo; solo cuadradas)} / `ZonaTrigger` con `Sala` = grupo. Tras poner la zona, `indice_mapas.py`. Comprobar con `val/mapa.py` | `lsNivel` |
 | Precisión de las armas (fase 134, `Docs/30` §2) | `Armas.<X>.Stats.Spread` (grados sin apuntar) y `Config.Punteria` | `lsArmas` |
-| Mira telescópica de un arma (fase 137, `Docs/30` §5) | `Armas.<X>.Telescopica` {Radio, Oscuro, Apuntado, Adelanto, AdelantoMax}: copiar la de `SKD9` | `lsArmas`, `lsCamara` |
+| Mira telescópica de un arma o de un accesorio (`Docs/30` §5) | `Armas.<X>.Telescopica` o `Items.<Id>.Telescopica` {Radio, Oscuro, Apuntado, Adelanto, AdelantoMax}: copiar la de `SKD9` o `MiraLarga`. Manda la más larga. Sin ella, la mira solo mejora números | `lsInv.statsArma`, `lsArmas`, `lsCamara` |
+| Que un enemigo vea más o menos lejos con un arma (ADR-136) | `Armas.<X>.Vista` (1 = la de siempre) o un accesorio con `Mult {Vista}` | `lsIA.conArma` |
 | Pantalla nueva que use el ratón (fase 137) | poner `EstadosGame.UIAbierta` = 1 al abrirla y 0 al cerrarla: el cursor sale solo | `Sis_UI_HUD` (Raton) |
 | Granadas de un enemigo (fase 133, `Docs/30` §4) | `Enemigos.<X>.Combate.Granada` {ItemId, Explosion, Cantidad, Cada, Oculto, Min} | `lsIA`, `lsExplosivos` |
 | Cono de visión (fase 131, `Docs/28` §1) | `Temas.<Id>.Cono {Radio, Color}` (Radio 0 = sin cono); forma = `assets/efectos/Luz_Cono.png` | `lsNivel` |

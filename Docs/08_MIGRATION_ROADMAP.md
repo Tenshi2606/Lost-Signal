@@ -232,6 +232,16 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - **Solución:** destello del color de la calidad al descubrir; terminales de espaldas a una pared; parte de las puertas de madera empieza abierta según la semilla.
 - **Pruebas:** S (`reparto.js`, `azar.js`) · M.
 
+### ◐ EST-70 Equipar solo al comprar y al coger · pedido por el usuario (fase 246)
+- **Evidencia (leído):** solo lo hacían el suelo y el doble clic; la compra y «Tomar» iban siempre a la mochila. **Solución:** ADR-136. **Pruebas:** S (`sim.js`) · M.
+
+### ◐ EST-71 El mapa se descubre en cada expedición y salas más al azar · pedido por el usuario (fase 247)
+- **Evidencia (leído):** lo explorado se guardaba en el perfil a propósito (ADR-104). Solo cambiaban 26 y 30 celdas, con seis versiones y siempre en la misma postura. La marca ya era de cada nivel; ahora hay una prueba.
+- **Solución:** ADR-136. **Pruebas:** S (`carto.js`, `mapa.py`, `reparto.js`, `sim.js`) · M. Bosque, Campo, Alcantarillas, Comercio y Centro no tienen salas que cambien por dentro.
+
+### ◐ EST-72 El arma decide la vista de un enemigo y miras en más armas · pedido por el usuario (fases 248 y 249)
+- **Solución:** ADR-136. **Pruebas:** S (`sim.js`, `navegacion.js`) · M.
+
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
 2. Primera expedición guiada y un motivo para volver (EST-43).
@@ -287,4 +297,4 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - Cerrar el juego a mitad de una expedición pierde lo llevado: regla de riesgo del juego.
 
 ## Decisiones aprobadas que siguen valiendo (usuario, 23-dic-2026)
-Lo cartografiado se conserva al morir; (el mapa abierto se cerraba al moverse hasta la fase 243, ADR-135); excepciones de rareza de ADR-099 con la recompensa dorada de `Mis_Capataz`; la Unidad pesada deja su arma inservible; las tiendas venden hasta el tope del nivel más alto abierto. **Fuera:** minimapa permanente, aviso de sector en el HUD, más armas o jefes, otro generador de mapas y cambiar la navegación.
+(Lo cartografiado se conservaba al morir hasta la fase 247, ADR-136); (el mapa abierto se cerraba al moverse hasta la fase 243, ADR-135); excepciones de rareza de ADR-099 con la recompensa dorada de `Mis_Capataz`; la Unidad pesada deja su arma inservible; las tiendas venden hasta el tope del nivel más alto abierto. **Fuera:** minimapa permanente, aviso de sector en el HUD, más armas o jefes, otro generador de mapas y cambiar la navegación.

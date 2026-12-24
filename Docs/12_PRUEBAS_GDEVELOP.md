@@ -38,6 +38,20 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 246-249: equipar solo, mapa por expedición, vista de los enemigos y miras
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | En el Santuario, con el hueco del torso vacío, compra un chaleco. Compra otro. | El primero se pone solo; el segundo va a la mochila. No se pueden vender. | |
+| 2 | En una caja o unos restos: clic derecho en una pieza, «Tomar», con su hueco vacío y con él ocupado. | Vacío: se pone. Ocupado: a la mochila, sin quitarte nada. | |
+| 3 | Explora el Nivel 0, muere o extrae y vuelve a entrar. | El mapa empieza sin descubrir. | |
+| 4 | Pon una marca en el Nivel 0, pasa al Nivel 1 por un portal, pon otra y vuelve. | Cada nivel conserva la suya, también en la expedición siguiente. | |
+| 5 | Entra tres veces seguidas en el mismo nivel. | Muchas más salas cambian por dentro. Ninguna puerta queda tapada. | |
+| 6 | Acércate de frente a una Unidad pesada con SKD9. | Te ve desde mucho más lejos que antes y dispara de lejos, avisando con su línea roja. ¿Se siente injusto? | |
+| 7 | Acércate a un robot con subfusil y a otro con fusil. | El del subfusil tarda algo más en verte; una vez te ve, pelea igual. | |
+| 8 | Monta la Mira de largo alcance en un Rifle y apunta. Luego la holográfica. | La larga: aro oscuro y cámara más lejos, algo menos que un francotirador. La holográfica: la cruz de siempre, más cerrada. | |
+| 9 | Apunta con la SK9 y con la Cicatriz sin accesorios. | Mira corta, con menos oscuro y menos alcance. | |
+
 ## Fases 241-245: paredes, pasos, enfoque, cinemáticas, mapa, terminales y dar objetos
 
 | # | Qué hacer | Qué debe pasar | Resultado |
@@ -319,7 +333,7 @@ Para que salga: `ConfigGame.Debug.Evento` = `Jefe_Capataz` (vaciarlo después). 
 | 1 | Buscar un terminal: poste con pantalla y luz azul. Hay 4 en el Nivel 0 y 5 en el Nivel 1. | Se ve de lejos y no tapa el paso. |
 | 2 | F encima de él. | Aviso, sonido, y los enemigos cercanos van a mirar. |
 | 3 | Mira el mapa, que se abre solo (fase 243). | Los muros de ese sector en gris, sin relleno. El porcentaje no sube. Una salida nueva y los lugares del sector, con su nombre. |
-| 6 | Extraer o morir y volver a ese nivel. | El contorno sigue; la salida y los lugares, no. |
+| 6 | Extraer o morir y volver a ese nivel. | Nada de eso sigue (fase 247). |
 | 7 | Con el localizador de salidas puesto, mirar el mapa tras un pulso. | La salida más cercana sale 30 s. |
 
 ## Fases 178 a 180: sonido
@@ -347,11 +361,11 @@ Con auriculares o altavoces normales. Los sonidos son provisionales: importa si 
 | 4 | Clic fuera del mapa, Esc, F y Tab. | Lo cierran, y ese clic no dispara ni Esc abre la pausa. |
 | 5 | Botón Mapa del inventario y de la pausa. | Se cierra lo que había y sale el mapa. |
 | 6 | Andar siempre hacia un lado hasta dar la vuelta al nivel. | El mapa sigue bien y no se repite. |
-| 7 | Extraer y volver al mismo nivel; otra vez, muriendo. | Lo explorado sigue ahí. |
+| 7 | Extraer y volver al mismo nivel; otra vez, muriendo. | El mapa empieza sin descubrir (fase 247). |
 | 8 | Con controles táctiles: botón MAPA. | No tapa nada; se arrastra con el dedo y se cierra con la X. |
 | 9 | Ver una salida, alejarte varias salas y volver con el mapa. | La salida sale con su nombre: verde abierta, ámbar hay que llamarla, rojo cerrada. ¿Llegas sin dar vueltas? |
 | 10 | Clic o toque en el mapa en dos sitios; otra vez encima (fase 243). | Una sola marca, la última; pulsar encima la quita. |
-| 11 | Terminar la expedición y volver al nivel. | Siguen tus marcas, el portal y la salida fija. Las demás salidas y los lugares (Nido, Munición...) hay que volver a encontrarlos. |
+| 11 | Terminar la expedición y volver al nivel. | Sigue tu marca. Todo lo demás hay que volver a encontrarlo (fase 247). |
 | 12 | Con una misión que señale algo. | Su rombo sale también en el mapa. |
 | 13 | Con mucho nivel explorado y el mapa abierto, mirar los FPS. | Sin tirones. |
 

@@ -116,9 +116,10 @@ for k, d in I.items():
             if e not in EST: err(f"Items.{k}: Quita '{e}' no esta en Estados")
     for e in ((d.get("Mod") or {}).get("Resist") or {}): 
         if e not in EST: err(f"Items.{k}: Mod.Resist '{e}' no esta en Estados")
+for n, te in [(f"Armas.{k}", a.get("Telescopica")) for k, a in A.items()] + [(f"Items.{k}", d.get("Telescopica")) for k, d in I.items()]:
+    if te is not None and not (isinstance(te, dict) and all(isinstance(te.get(c), (int, float)) and te[c] > 0 for c in ("Radio", "Oscuro", "Apuntado", "Adelanto", "AdelantoMax")) and te["Oscuro"] <= 1 and te["Apuntado"] < 1): err(f"{n}.Telescopica: Radio, Oscuro (0-1), Apuntado (<1), Adelanto y AdelantoMax > 0")
 for k, a in A.items():
-    te = a.get("Telescopica")
-    if te is not None and not (isinstance(te, dict) and all(isinstance(te.get(c), (int, float)) and te[c] > 0 for c in ("Radio", "Oscuro", "Apuntado", "Adelanto", "AdelantoMax")) and te["Oscuro"] <= 1 and te["Apuntado"] < 1): err(f"Armas.{k}.Telescopica: Radio, Oscuro (0-1), Apuntado (<1), Adelanto y AdelantoMax > 0")
+    if not a.get("Vista", 1) > 0: err(f"Armas.{k}.Vista: tiene que ser > 0 (1 = la de siempre)")
     if a.get("Calibre") and not any(d.get("Tipo") == "municion" and d.get("Calibre") == a["Calibre"] for d in I.values()): err(f"Armas.{k}: no hay municion de calibre {a['Calibre']}")
     for r in a.get("Ranuras") or []:
         if r not in RAN: err(f"Armas.{k}: ranura '{r}' no esta en Ranuras")
@@ -280,6 +281,7 @@ for g, vs in D.get("VersionesSala", {}).items():
     for k, x in vs.items():
         w, f = f"VersionesSala.{g}.{k}", x.get("Plano") or [""]
         if not (x.get("Peso", 0) > 0 and x.get("Luz") in (0, 1)) or len({len(q) for q in f}) != 1 or not f[0]: err(f"{w}: Peso > 0, Luz 0/1 y Plano con filas iguales"); continue
+        if x.get("Gira", 0) not in (0, 1) or (x.get("Gira") and len(f) != len(f[0])): err(f"{w}: Gira 0/1, y solo con un Plano cuadrado")
         if set("".join(f)) - set(LEY) - {"."}: err(f"{w}: letras que no estan en Config.Salas.Leyenda: {sorted(set(''.join(f)) - set(LEY) - {'.'})}")
     if len({(len(x["Plano"]), len(x["Plano"][0])) for x in vs.values()}) != 1: err(f"VersionesSala.{g}: todas sus versiones miden lo mismo")
 # Reparto de mapas (ADR-098, Docs/37): puntos de interes y reglas de cada mapa

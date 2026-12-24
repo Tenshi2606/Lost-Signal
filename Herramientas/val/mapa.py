@@ -130,6 +130,11 @@ for m in escenas:
     for x in sorted({q[0] for q in pts} - usan): mal("PuntoPatrulla con una Ruta que no usa ningun enemigo ni patrulla:", repr(x))
     # Salas que cambian (lsNivel, Docs/29): cualquier version cabe en su sitio, no tapa a nadie, no se parte en dos y deja libres sus pasos
     LEY = D["Config"]["Salas"]["Leyenda"]
+    def gira(pl, k):  # la misma cuenta que lsReparto.gira
+        l = [list(f) for f in pl]
+        if k & 4: l = [list(f) for f in zip(*l)]
+        if k & 1: l.reverse()
+        return ["".join(reversed(f) if k & 2 else f) for f in l]
     for z in m["instances"]:
         g = var(z, "Sala", "") if z["name"] == "ZonaTrigger" else ""
         if not g: continue
@@ -138,8 +143,7 @@ for m in escenas:
         w, h, c0, r0 = int(w), int(h), int(c0), int(r0); fuera = lambda c, r: not libre(cx + (c0 + c + .5) * ts, cy + (r0 + r + .5) * ts)
         bordes = [[((c, r), fuera(c + dx, r + dy)) for c, r in l] for l, dx, dy in (([(c, 0) for c in range(w)], 0, -1), ([(c, h - 1) for c in range(w)], 0, 1), ([(0, r) for r in range(h)], -1, 0), ([(w - 1, r) for r in range(h)], 1, 0))]
         dentro = {(int((x - z["x"]) // ts), int((y - z["y"]) // ts)): i["name"] for i in m["instances"] if i["name"] in COSAS + ("PuntoPatrulla",) for x, y in [centro(i)] if z["x"] <= x < z["x"] + w * ts and z["y"] <= y < z["y"] + h * ts}
-        for k, v in D["VersionesSala"].get(g, {}).items():
-            pl = v["Plano"]
+        for k, pl in ((f"{k} giro {i}", gira(v["Plano"], i)) for k, v in D["VersionesSala"].get(g, {}).items() for i in range(8 if v.get("Gira") else 1)):  # como lsNivel.plano
             if (len(pl), len(pl[0])) != (h, w): mal("Sala", q, k, "no mide", w, "x", h); continue
             ok = {(c, r) for r in range(h) for c in range(w) if "Colisiones" not in LEY.get(pl[r][c], {})}; vis, pila = set(), [next(iter(ok))]
             while pila:

@@ -133,6 +133,8 @@ lsIA = {
 
 ## 4. Datos (solo campos con consumidor)
 
+`Vision` es sin arma: la suya la multiplica (`Armas.<X>.Vista`, ADR-136).
+
 Se mantienen `Deteccion {Vision, Angulo, Cerca, Oido, Perder, Olvido, Correa}`, `Patrulla {Radio, Espera, Velocidad}`, `Basico.*`, `Config.IA.*`. Se añade:
 
 | Campo | Dónde | Consumidor | Por qué |
