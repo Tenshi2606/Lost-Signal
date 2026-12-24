@@ -202,6 +202,24 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - **Solución:** ADR-133. **Pruebas:** S (`sim.js`, `mapa.py` y camino a cada servicio) · M (`Docs/12` «Fases 236-237»).
 - **Queda:** arte definitivo, encima de los PNG de `assets/mundo/santuario` y `assets/vendedores`.
 
+### ◐ EST-62 Santuario como una sala, sin decorados de backrooms · pedido por el usuario (fase 238)
+- **Solución:** ADR-133. **Pruebas:** S (`sim.js`, `mapa.py`, `datos.py`) · M (`Docs/12` «Fases 238-240»).
+
+### ◐ EST-63 Con un amigo: cajas compartidas y levantarlo más fácil · pedido por el usuario (fase 239)
+- **Solución:** ADR-134. **Pruebas:** S (`red.js`) · M con dos aparatos.
+
+### ◐ EST-64 Comodidad: montar accesorios y reparar todo · pedido por el usuario (fase 240)
+- **Solución:** clic derecho en un accesorio, «Montar en el arma»; fila «Reparar todo» en la mesa. 37 rótulos de eventos borrados.
+- **Pruebas:** S (`sim.js`) · M (`Docs/12` «Fases 238-240»).
+- **Queda (sin aprobar):** ver «Qué falta» abajo.
+
+#### Qué falta (propuesta, fase 240)
+1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
+2. Primera expedición guiada y un motivo para volver (EST-43).
+3. Misiones encadenadas por vendedor, con premio que abra cosas en su tienda.
+4. Mejoras de la base que se noten en la sala (cambiar el dibujo ya existe; falta que den algo nuevo que hacer).
+5. Lo tirado al suelo compartido y repartir por un solo juego, si el multijugador pasa de prueba.
+
 ## P3 — Rendimiento
 
 ### ⏸ EST-12 Medir en GDevelop (P0.3) · rendimiento
