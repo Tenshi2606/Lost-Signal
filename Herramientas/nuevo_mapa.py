@@ -101,7 +101,7 @@ if tema:
         nuevo_tema.tema(p, tema, M.PALETA, nuevo_tema.crear(os.path.dirname(os.path.abspath(dst)), tema, M.PALETA)); print("Tema nuevo", tema)
     atlas = to_py(child(child(dg, "Temas"), tema))["Tiles"]
     for o in sc["objects"]:
-        if o["type"] == "TileMap::SimpleTileMap": o["content"].update(atlasImage=atlas, rowCount=4, columnCount=8, tileSize=32, tilesWithHitBox="")
+        if o["type"] == "TileMap::SimpleTileMap": o["content"].update(atlasImage=atlas, rowCount=8, columnCount=8, tileSize=32, tilesWithHitBox="")
 for o in sc["objects"]:
     if o["name"] == "Colisiones":
         o["content"]["tilesWithHitBox"] = ",".join(str(t) for t in sorted(set(int(x) for x in o["content"]["tilesWithHitBox"].split(",") if x) | set(M.TILE_HIT_COL)))

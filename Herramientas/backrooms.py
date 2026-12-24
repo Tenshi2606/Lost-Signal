@@ -30,6 +30,23 @@ Datos: ID, ESCENA, NOMBRE, TEMA (DatosGame.Temas), SEMILLA, CELDAS (columnas, fi
 Lo que no lleva celda se coloca al azar (misma semilla = mismo mapa); los guardias, lejos de las entradas."""
 import random
 P = 8; M = P // 2  # M = tile central de una celda
+def animar(suelo, deco, agua=0, exterior=0):
+    """Pone los tiles animados del tema (nuevo_tema.py, 32-63) donde el plano ya tiene los quietos: el agua corre a lo largo de su canal y se queda quieta en estanques y cruces."""
+    H, W = len(suelo), len(suelo[0]); es = [[bool(agua) and t in (6, 7, 32, 40, 48) for t in f] for f in suelo]
+    def largo(x, y, dx, dy):
+        n = 1
+        for s in (1, -1):
+            i = s
+            while abs(i) < 9 and es[(y + dy * i) % H][(x + dx * i) % W]: n += 1; i += s
+        return n
+    for y in range(H):
+        for x in range(W):
+            if es[y][x]:
+                h, v = largo(x, y, 1, 0), largo(x, y, 0, 1); suelo[y][x] = 40 if h > 2 * v else 48 if v > 2 * h else 32
+                if 20 <= deco[y][x] <= 27 or deco[y][x] == 56: deco[y][x] = -1  # ni manchas ni charcos encima del agua
+                if not es[y - 1][x] and deco[y][x] == -1: deco[y][x] = 28  # la sombra de la orilla de arriba: el agua queda hundida
+            elif exterior and suelo[y][x] == 2 and (x * 7 + y * 13) % 3 == 0: suelo[y][x] = 56
+            if deco[y][x] == 26 and not exterior and (x * 7 + y * 13) % 2: deco[y][x] = 56
 INTERIOR = {"Grosor": 1, "Muro": [8], "Ruido": 0, "Suelto": 0, "Columna": 12, "Abierto": 0, "Columnas": .7, "Canal": -1, "Cobertura": [13, 13, 14], "Detalle": [20, 20, 21, 22, 23, 24, 26, 27], "Atraviesa": []}
 PRETIL, ESCALERA, FLECHA = 29, 30, 25  # el pretil choca; los otros dos, no
 def coloca(d):
@@ -269,6 +286,7 @@ def genera(d):
     cuantas, grupo = d.get("SALAS_CAMBIAN", (0, ""))
     aptas = [c for c in celdas if c not in zona and c not in sala and c not in usadas and c not in entradas and c not in emboscada]; assert len(aptas) >= cuantas, "solo caben %d celdas que cambian" % len(aptas)
     cambian = sorted(random.Random(d["SEMILLA"] * 1000 + 7).sample(aptas, cuantas))
+    paleta = d.get("PALETA") or {}; animar(suelo, deco, paleta.get("Agua"), paleta.get("Exterior"))
     m = {k: v for k, v in d.items() if k not in ("PORTALES", "EXTRACCION", "GUARDIAS", "CAJAS", "JEFES", "BOTIN", "PUERTAS", "RUTAS", "PATRULLAS", "SALAS_CAMBIAN", "CASAS", "PASILLOS", "TARIMAS", "PISCINAS", "GONDOLAS", "CALZADA", "SENDA")}
     m.update(BUCLE=1, W=W, H=H, T=32, suelo=suelo, col=col, deco=deco, TILE_HIT_COL=list(range(8, 16)) + [PRETIL], JUGADOR=ap[0][:2], APARICIONES=ap, GUARDIAS=guardias, PATRULLAS=patrullas, GRUPOS=d["PATRULLAS"], CAJAS=cajas, PUERTAS=puertas, ZONAS=zonas, SPAWNERS=spawn, ENLACES=d.get("ENLACES", []),
              PORTALES=[(*p[:4], *centro((p[4], p[5]))) for p in d["PORTALES"]], EXTRACCION=[(e[0], e[1], *centro((e[2], e[3]))) for e in d["EXTRACCION"]], TIPOS_SALIDA={e[0]: e[4] for e in d["EXTRACCION"] if len(e) > 4}, JEFES=[(j[0], j[1], *centro((j[2], j[3]))) for j in d["JEFES"]],
