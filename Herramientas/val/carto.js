@@ -68,7 +68,7 @@ const lista=s=>{ const sc=monta(s); sc.lsCineE=null; sc.game.lsCine.entrada=()=>
   const aqui=sc.lsCartoE.vistas; assert(sc.game.lsMapaPanel.lugares(sc).filter(q=>q.tipo==='Interes').every(q=>aqui.has(Math.floor(q.x/8)+','+Math.floor(q.y/8))),'un lugar de otra expedicion'); G('Perfil').getChild('Marcadores').fromJSObject({}); }
 { // terminales, y señales que caducan
   let n=12, sc=lista(n), te=sc.getObjects('Terminal');
-  while(te.length<2&&n<30){ PF.fromJSObject({}); sc=lista(++n); te=sc.getObjects('Terminal'); }
+  while(te.length<2&&n<30){ sc=lista(++n); te=sc.getObjects('Terminal'); }
   const L=()=>sc.game.lsCarto, S=()=>sc.lsCartoE, P=sc.game.lsMapaPanel, T0=E.getChild('Tiempo'), K=G('DatosGame').getChild('Config').getChild('Mapa').toJSObject().Terminal, lu=t=>P.lugares(sc).filter(q=>q.tipo===t), sec=o=>L().sector(S(),L().celda(sc,o.getCenterXInScene(),o.getCenterYInScene()));
   const sal=sc.getObjects('PuntoExtraccion'), nom=o=>o.vars.get('Nombre').getAsString(), MR=()=>L().marcas(MAPA); sal.forEach(o=>E.getChild('Mapas').getChild(MAPA).getChild('Salidas').getChild(nom(o)).getChild('Vista').setNumber(0));
   assert(te.length>0); assert.equal(S().sectores.size,0); assert.equal(P.geometria(sc).contorno.length,0); G('Perfil').getChild('Marcadores').fromJSObject({});
