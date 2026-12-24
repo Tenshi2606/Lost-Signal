@@ -65,7 +65,8 @@ Una `ZonaTrigger` con la variable `Botin` = Id de `DatosGame.ZonasBotin`. Las ca
 
 | Zona | Dónde | Qué da |
 |---|---|---|
-| Enfermería | Nivel 0 | Cinta, kits, placas, pantallas |
+| Cocina | Nivel 0 | latas, cinta, kits, celdas |
+| Vestuario | Centro | cinta, munición, chalecos y mochilas pequeñas |
 | Oficinas | Nivel 0 | Discos de datos, fragmentos de orbe |
 | Taller | Nivel 1 | Chatarra, componentes, baterías, piezas |
 | Armería | Nivel 1 | Munición, granadas; sus cajas de armas, armas |
