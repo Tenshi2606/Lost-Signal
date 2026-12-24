@@ -31,7 +31,7 @@ Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se le
 | Trozos infinitos generados al andar | No hay sitio al que volver: se pierden la extracción, los portales y lo que dejaste atrás. |
 
 ## 3. Multijugador: qué está listo y qué falta
-**Desde la fase 214 hay una base (`lsRed`, ADR-116):** el anfitrión activa en el menú de pausa y da un código; el amigo entra desde el menú principal. Hasta cuatro se ven andar, apuntar y disparar en el Santuario y en un mismo nivel, con el mismo reparto. Todo lo de «Falta» sigue faltando, menos compartir la semilla. Esto es lo que se ha mirado para que añadirla no obligue a rehacer el juego.
+**Hoy (fases 214 y 218, ADR-116 a 118):** el anfitrión activa en el menú de pausa y da un código; el amigo entra desde el menú principal. Hasta cuatro. Se sale de expedición si todos aceptan. Se comparten el reparto del mapa, los robots, los enemigos (los lleva uno), los ruidos y las puertas. De la lista «Falta», 1 y 3 están hechos para los enemigos; quedan cajas y botín (2), levantar a un caído (6) y viajar juntos por un portal (8).
 
 **Arreglado en la fase 132**
 | Fallaba porque | Ahora |
@@ -61,7 +61,7 @@ Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se le
 | Multijugador de GDevelop (salas) | hasta 8 jugadores, sala hecha, cambia de anfitrión si se va | pide cuenta de GDevelop; sincroniza posiciones y variables por su cuenta, y eso choca con `lsBucle` y con `Expedicion`: habría que apagarlo casi todo |
 | Compartir pantalla (Steam Remote Play o parecido) | nada que programar en red | una sola cámara y un inventario a pantalla completa: no encaja |
 
-**Recomendado:** P2P con código, dos a cuatro jugadores que se conocen, y el anfitrión decide todo. Primer paso, y prueba de si merece la pena: dos robots que se ven andar y disparar en un mapa, sin botín ni enemigos. Antes, EST-28.
+**Recomendado:** P2P con código, dos a cuatro jugadores que se conocen, y el anfitrión decide todo. Hecho en las fases 214 y 218. Un sitio donde puede fallar: en un mapa sin fin, dos jugadores muy lejos el uno del otro ven cada uno su copia de un enemigo.
 
 ## 4. Rendimiento
 Los datos de diseño se copiaban enteros cada vez que alguien los leía: unas 74 copias por fotograma (30 KB). `lsDatos` los lee una vez y los comparte: quedan unas 20 (6,5 KB). Medido sin motor, con el juego en marcha en el simulador; los FPS de verdad hay que mirarlos en GDevelop.

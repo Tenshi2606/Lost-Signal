@@ -465,8 +465,10 @@ for k, j in D.get("Jefes", {}).items():
     if j.get("Objeto") not in EN: err(f"Jefes.{k}: Objeto '{j.get('Objeto')}' no esta en Enemigos")
     tabla(f"Jefes.{k}", j.get("TablaLoot"))
     if bool(j.get("Patrones")) != (j.get("Perfil") == "jefe"): err(f"Jefes.{k}: Patrones y Perfil 'jefe' van juntos")
+for k, j in [(f"Jefes.{k}", j) for k, j in D.get("Jefes", {}).items()] + [(f"Enemigos.{k}.IA", e["IA"]) for k, e in EN.items()]:
+    if j.get("Miedo") and not (0 < j["Miedo"].get("Vida", 0) < 1 and all(j["Miedo"].get(c, 0) > 0 for c in ("Aliados", "Tiempo", "Velocidad"))): err(f"{k}.Miedo: Vida entre 0 y 1, y Aliados, Tiempo y Velocidad mayores que 0")
     for d in [d for l in [j] + (j.get("Fases") or []) for d in l.get("Patrones") or []]:  # P4.4, ADR-101
-        t = d.get("Tipo"); quien = f"Jefes.{k}: patron {t}"; ch = d.get("Choque") or {}
+        t = d.get("Tipo"); quien = f"{k}: patron {t}"; ch = d.get("Choque") or {}
         pide = {"Embestida": ("Largo", "Velocidad", "Ancho", "Dano", "Choque"), "Area": ("Explosion",), "Refuerzos": ("Encuentro",)}.get(t)
         if pide is None: err(f"{quien}: tipo desconocido"); continue
         falta = [c for c in ("Aviso", "Fija", "Min", "Max", "Cada", "Cansado", "Sonido") + pide if c not in d]

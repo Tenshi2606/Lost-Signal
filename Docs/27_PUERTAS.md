@@ -47,3 +47,5 @@ Quien sabe pasar puertas prefiere un rodeo corto a abrir una (coste 8 celdas de 
 ## 6. Llaves (fase 152, ADR-090)
 - Variable de instancia `Llave` = Id de un objeto de `Tipo: "llave"`; vacía = puerta normal. `Candado` y `Acceso` son irrompibles y tienen su dibujo.
 - La llave se gasta (`Puertas.<Id>.Llave` = 1) y desde entonces se abre como las demás esa expedición. Los enemigos no la abren ni la rompen mientras esté cerrada con llave.
+
+**Con un amigo (fase 218):** abrir, cerrar o romper una puerta se ve igual en las dos pantallas (`lsEspejos`). Las llaves son de cada uno.

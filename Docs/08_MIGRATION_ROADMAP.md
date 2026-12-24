@@ -123,6 +123,28 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 ### ◐ EST-38 Base para jugar con un amigo · mejora pedida (fase 214)
 - **Solución:** ADR-116. **Dep:** antes de compartir enemigos o botín, EST-28. **Pruebas:** S · M con dos aparatos (`Docs/12`).
 
+### ◐ EST-39 Los robots enemigos enseñaban tus piezas (cabeza de tele) · bug confirmado (fase 216)
+- **Causa:** el cuerpo usaba los iconos del jugador y el Asalto llevaba tu pantalla blindada. **Solución:** `Jugador.Equipo.<Hueco>.Cuerpo` {Icono, Etiqueta} y `CascoSellado`. **Pruebas:** S · M.
+
+### ◐ EST-40 Pisar agua sonaba a siseo · bug confirmado (fase 217)
+- **Causa:** la receta era casi todo ruido y las burbujas, demasiado cortas. **Solución:** golpe grave y gotas que suben de tono (`Herramientas/sonidos.py`). **Pruebas:** S · M (de oído).
+
+### ◐ EST-41 Enemigos compartidos, marca y salir juntos · mejora pedida (fase 218)
+- **Solución:** ADR-117 y ADR-118. **Riesgo:** alto hasta probarlo en dos aparatos. **Pruebas:** S (`red.js`, `azar.js` con semilla par) · M.
+- **Bugs que sacaron las pruebas al azar:** el mismo enemigo dos veces al cambiar de dueño o al saltar la misma emboscada en las dos pantallas.
+
+### ◐ EST-42 Más comportamientos de enemigo por datos · mejora pedida (fase 219)
+- **Solución:** ADR-119. De paso, un **bug confirmado:** herir a un jefe antes de su primer pensamiento cortaba el juego. **Pruebas:** S (`navegacion.js`) · M.
+
+### ☐ EST-43 Base que falta frente a Zero Sievert · propuesta, sin aprobar
+Comparado con su página de Steam, sus notas de versión y artículos. **Ya hay:** mapas generados, botín que se descubre poco a poco, módulos de base, accesorios, bandos que pelean, suministros, clima, jefes y misiones. **Falta, por orden de lo que más da con menos:**
+1. **Zonas peligrosas** (anomalías): un sitio que hace daño o deja un estado y guarda algo bueno. Sería un dato más en `PuntosInteres`, `Estados` y `VFX`.
+2. **Clima y oscuridad que cambian la vista y el oído de los enemigos.** Hoy son solo aspecto (ADR-107).
+3. **Manada pequeña:** un enemigo débil que viene en grupo grande. Es una ficha nueva con lo que ya hay; necesita dibujo.
+4. **Reputación** con los dos bandos que ya existen: que uno deje de dispararte si le ayudas.
+5. **Un estado nuevo aparte del sangrado** (por ejemplo, interferencia en la pantalla del robot).
+- **Fuera a propósito:** hambre, sed y árbol de habilidades; el robot ya tiene energía, módulos y piezas, y sería copiar.
+
 ## P3 — Rendimiento
 
 ### ⏸ EST-12 Medir en GDevelop (P0.3) · rendimiento
@@ -146,6 +168,7 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 - **Solución:** `Herramientas/piezas.py` lo calcula del proyecto (bloque, librerías obligatorias y opcionales, datos, variables y objetos). `val/librerias.py` falla si dos librerías se necesitan a la vez. **Resultado:** ninguna lo hace; 10 no necesitan nada y 21 más, solo una (casi siempre `lsDatos`). **Límite:** mira el texto, no lo ejecuta fuera del juego. **Pruebas:** V.
 
 ### ☐ EST-28 Separar en `Expedicion` lo del mundo y lo del jugador · deuda, antes de la red
+- **Desde la fase 218** ya no lo piden los enemigos (ADR-117), solo compartir cajas y botín.
 - **Evidencia:** `Docs/29` §3 punto 2. Hoy no molesta a un jugador; con red obliga a tocar guardado, resultados y todo lo que lee la run. **Solución:** solo si se decide hacer multijugador, y como primer paso. **Riesgo:** alto.
 
 ### ☑ EST-13 Probar las herramientas de contenido con un comando · deuda (fase 190)

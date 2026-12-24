@@ -742,6 +742,27 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 
 ## ADR-116 — Red: P2P con código, manda el anfitrión, y de momento solo verse (el usuario lo pidió el 24-dic-2026)
 - **Decisión:** extensión P2P de GDevelop (ya viene con el editor). El anfitrión activa desde su partida (menú de pausa) y da un código de 8 cifras; el amigo entra desde el menú principal. Todo pasa por el anfitrión. Librería `lsRed`, objeto `JugadorRemoto`, datos en `Config.Red`.
-- **Se comparte:** posición, puntería, arma y disparos (a la vista) y la semilla del mapa. **No se comparte:** enemigos, cajas, puertas, daño, botín. Nadie escribe en la partida de otro. Lo siguiente está en `Docs/29` §3 y empieza por EST-28.
+- **Se comparte:** posición, puntería, arma y disparos (a la vista) y la semilla del mapa. **No se comparte:** cajas ni botín (enemigos y puertas, desde ADR-117). Nadie escribe en la partida de otro. Lo siguiente está en `Docs/29` §3 y empieza por EST-28.
 - **Seguridad:** lo que llega de fuera se mide y se recorta (`revisa`); lo que no cuadra se tira. El otro ve tu IP, y el menú lo avisa. El servidor de encuentro es el público de PeerJS: vale para probar; antes de publicar, uno propio.
 - **Estado:** aceptada e implementada; simulada, y la conexión probada entre navegadores con PeerJS y un servidor local. Sin probar: la extensión dentro de GDevelop, el servidor público y dos casas distintas.
+
+## ADR-117 — Enemigos compartidos: un jugador los lleva y los demás ven un espejo (el usuario lo pidió el 24-dic-2026; amplía ADR-116)
+- **Decisión:** en cada mapa manda uno, el primero que llega (en empate, el número más bajo). Los demás guardan los suyos sin contarlos como muertos y ven un **espejo** de los que lleva él. Librería `lsEspejos` (`Sis_Red`).
+- **Un espejo es un enemigo normal** (`e.lsEspejo`) que no piensa: se ve, suena, deja cuerpo, dispara y pega en cada pantalla a su propio jugador. Así el daño que recibes lo decide lo que tú ves, y sirven igual los enemigos futuros sin escribir red.
+- **Daño a un enemigo:** cada uno manda el total que lleva hecho, no cada golpe: repetir o perder un mensaje no cuenta dos veces. El golpe de gracia lo confirma quien manda.
+- **Si el que manda se va,** otro sigue con ellos donde estaban. Los Id iguales (la misma emboscada en dos pantallas) se quedan en uno.
+- **También se comparten:** puertas y ruidos. **No:** cajas, botín, salidas, misiones ni bajas a medias; cada uno tiene los suyos. Nada de fuera escribe `Perfil`, ni la mochila ni el equipo de otro.
+- **Por eso no hizo falta EST-28** para los enemigos: lo que se comparte del mapa es solo `Muertos`. Para compartir cajas y botín sí hará falta.
+- **Límites:** 24 enemigos a menos de 1500 px (`Config.Red.Enemigos`); no se ven las balas del amigo (sí su fogonazo) ni la recarga de un robot ajeno; el empujón de quien no manda no mueve al enemigo.
+- **Estado:** aceptada e implementada, simulada (`val/red.js`, `val/sim.js` y partidas al azar con un amigo falso, `val/azar.js` con semilla par). Sin probar en el motor.
+
+## ADR-118 — Salir juntos: se empieza si todos dicen que sí (el usuario lo pidió el 24-dic-2026)
+- **Decisión:** con amigos en el Santuario, elegir mapa y salir es una propuesta. A los demás se les abre la pregunta; si uno dice que no, cierra el menú o tarda, nadie sale. Si todos aceptan, salen con la misma semilla.
+- **Mi elección, sin confirmar:** si un amigo ya está dentro, vas a su mapa sin preguntar; dentro de un mapa con un amigo, el menú de pausa no para el mundo.
+- **Marca:** cada jugador lleva encima una figura de su color (`Config.Red.Marcas`); la figura también cambia, por quien no distingue colores.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-119 — Más comportamientos con datos, no con enemigos nuevos (el usuario lo pidió el 24-dic-2026)
+- **Decisión:** los ataques avisados de un jefe (`lsPatrones`) valen para cualquier enemigo: `Enemigos.<X>.IA.Patrones`. Nuevo `IA.Miedo` y, para todos, `Config.IA.VeCaidos` (quien encuentra a uno de los suyos caído va a mirar).
+- **Quién lo usa hoy:** el Bruto embiste y se aturde contra un muro; el Skorn herido y solo huye una vez y vuelve con otro. Los números son míos: ajustar jugando.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
