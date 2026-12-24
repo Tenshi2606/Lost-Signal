@@ -73,20 +73,30 @@ Medido con `val/reparto.js` (modelo, no motor):
 
 La distancia de 317 y 385 px a una entrada que da la herramienta es de las dos salidas fijas. Hay más enemigos que antes: si es demasiado, baja `Relleno`.
 
-## 7. Otros entornos
-`backrooms.py` separa el plano (celdas y pasos) de cómo se pinta (`ESTILO`): grosor y tiles del muro, ruido del borde, muros sueltos. Sin `ESTILO` el resultado es idéntico al de antes.
+## 7. Plantillas y generador (fase 210, ADR-113)
+Un nivel nuevo es una plantilla y lo que cambie. Archivo de tres líneas en `Herramientas/niveles/`:
 
-| Quiero | Datos | Ejemplo |
+```python
+from plantillas import nivel
+globals().update(nivel("Piscinas", ID="Bano", NOMBRE="Los baños", SEMILLA=8, DESDE_SANTUARIO=1))
+```
+y `python3 Herramientas/nuevo_mapa.py Lost_Signal_Extraction.json Lost_Signal_Extraction.json Herramientas/niveles/bano.py`, con GDevelop cerrado. Crea escena, tema, ficha y plano del mapa. Otra `SEMILLA`, otro plano; `CELDAS`, el tamaño: salidas y casas se recolocan solas.
+
+| Plantilla | Qué da | Datos que la hacen |
 |---|---|---|
-| Bosque | `ESTILO` Grosor 3, Muro [15], Ruido, Suelto, Abierto 0,25 | `niveles/bosque.py` |
-| Campo abierto con casas cada X | `ESTILO` Abierto 1; `CASAS` {Separacion (celdas de 8 tiles), Cantidad, Tipos} | `niveles/campo.py` |
-| Alcantarillas | `ESTILO` Grosor 3, Muro [8], Canal 6 (agua); paleta con `Ladrillo` y `Agua` | `niveles/alcantarillas.py` |
-| Ciudad | `ESTILO` Grosor 3, Muro [8]; `AVENIDAS` | `niveles/centro.py`, `ciudad.py` (plantilla) |
-| Oficinas o almacenes | sin `ESTILO` | `niveles/nivel0.py`, `nivel1.py` |
+| Pasillos | corredores rectos con cuartos a los lados | `PASILLOS` |
+| Oficinas | cuartos pequeños, mesas, vestíbulo en alto | `SALAS_CAMBIAN`, `TARIMAS` |
+| Piscinas | salas alicatadas con agua | `PISCINAS`, `PALETA.Agua` |
+| Comercio | galería, tiendas con estanterías llenas, planta alta | `GONDOLAS`, `TARIMAS`, `SUELTO` |
+| Alcantarillas | túneles con canal | `ESTILO.Canal` |
+| Bosque | árboles que se cruzan, rocas, sendas | `ESTILO.Atraviesa`, `SENDA` |
+| Campo | llanura de día, casas unidas por caminos | `CASAS`, `SENDA`, `PALETA.Dia` |
+| Carretera | carretera sin fin con casas a los lados | `AVENIDAS`, `CALZADA` |
+| Ciudad | manzanas, avenida, edificios | `ESTILO.Grosor` 3, `AVENIDAS`, `CALZADA` |
 
-`PALETA` en el mismo archivo crea el tema si no existe: cuatro colores y `Exterior`, `Ladrillo`, `Agua`, `Papel` (`nuevo_tema.py`). Las casas nunca pisan salidas, portales, emboscadas ni avenidas, y su separación cuenta también al dar la vuelta al mapa.
+Cada dato se explica en la cabecera de `backrooms.py`; los colores y la luz, en `nuevo_tema.py`. Los niveles hechos a mano se siguen haciendo en GDevelop: todo lo de este apartado son tiles y datos normales. Un tile 15 en `Decoraciones` es un árbol que se cruza; en `Colisiones`, uno que no.
 
-**Lo que no hace:** ríos, caminos, relieve ni varias zonas distintas en un mismo mapa; el plano se decide al crear el nivel y cada expedición solo reparte lo de dentro. El agua es dibujo: ni frena ni suena. Todo va sobre celdas de 8 tiles, así que en un bosque los árboles hacen manchas algo regulares.
+**Lo que no hace:** ríos, alturas de verdad (la tarima es un dibujo con pretil: nadie dispara desde arriba) ni varias zonas distintas en un mismo mapa. El plano se decide al crear el nivel; cada expedición solo reparte lo de dentro. Todo va sobre celdas de 8 tiles.
 
 En la ciudad las calles son de 5 tiles, así que los puntos de interés (7 x 7) solo caben en las plazas o en una avenida (`AVENIDAS`, fase 187: dos filas de celdas sin muro entre ellas, 13 tiles). `LLAVES` cierra una zona de botín con una sola puerta y llave, y nada queda detrás. Ejemplo: `niveles/centro.py`.
 

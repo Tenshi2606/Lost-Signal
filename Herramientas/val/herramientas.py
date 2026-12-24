@@ -1,10 +1,12 @@
 """Prueba las herramientas que crean contenido (nuevo_*.py, nueva_puerta.py) en una carpeta temporal: el proyecto no se toca.
-Uso:  python3 -I Herramientas/val/herramientas.py Lost_Signal_Extraction.json   (~10 s, necesita Pillow)
+Uso:  python3 -I Herramientas/val/herramientas.py Lost_Signal_Extraction.json   (~40 s, necesita Pillow)
 1. Cada una crea algo encima de lo que dejo la anterior. 2. El resultado pasa los cuatro validadores.
 3. Repetir la misma orden tiene que negarse sin escribir nada: ninguna pisa lo que ya existe."""
 import sys, os, shutil, subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
 VAL = os.path.dirname(os.path.abspath(__file__)); HER = os.path.dirname(VAL); src = os.path.abspath(sys.argv[1])
+sys.path[:0] = [HER, os.path.join(HER, "niveles")]; sys.dont_write_bytecode = True
+from plantillas import PLANTILLAS
 ORDENES = [
     ("nuevo_item.py", "PruebaCinta", "Cinta", '{"Repara": 40}', "--loot", "Contenedor_Basico=10"),
     ("nuevo_arma.py", "PruebaRevolver", "Pistola", '{"Arma": {"Dano": 35}, "Item": {"Valor": 90}}', "--loot", "Contenedor_Armas=8"),
@@ -13,7 +15,7 @@ ORDENES = [
     ("nueva_puerta.py", "PruebaPuerta", '{"Nombre": "Puerta de prueba", "Vida": 20}', "[120,190,200]"),
     ("nuevo_tema.py", "PruebaTema", '{"Suelo":[120,60,50],"Muro":[160,80,70],"Zona1":[60,60,90],"Zona2":[90,90,60]}'),
     ("nuevo_mapa.py", "mapa_nuevo.py"),
-    ("nuevo_mapa.py", "mapa_campo.py"),  # con PALETA (tema nuevo), CASAS y pestaña nueva
+    *(("nuevo_mapa.py", "mapa_%s.py" % k) for k in PLANTILLAS),  # una de cada: PALETA (tema nuevo), CASAS y pestaña nueva
     ("nuevo_mapa.py", "mapa_pisa.py"),  # escena nueva con el ID de otro mapa: siempre se niega (EST-03)
 ]
 def corre(guion, *args):
@@ -30,9 +32,8 @@ with tempfile.TemporaryDirectory() as tmp:
     for n, cambio in (("mapa_nuevo.py", 'ID="PruebaMapa", ESCENA="Mapa_Prueba"'), ("mapa_pisa.py", 'ID="Nivel0", ESCENA="Mapa_Pisa"')):
         nuevo = gen.replace('ID="Nivel0", ESCENA="Mapa_Nivel0"', cambio); assert nuevo != gen, "nivel0.py ha cambiado: no se encuentra su ID"
         with open(en(n), "w", encoding="utf-8") as f: f.write(nuevo)
-    with open(os.path.join(HER, "niveles", "campo.py"), encoding="utf-8") as f: gen = f.read()
-    nuevo = gen.replace('ID="Campo", ESCENA="Mapa_Campo"', 'ID="PruebaCampo", ESCENA="Mapa_PruebaCampo"').replace('TEMA="Campo"', 'TEMA="PruebaCampo"').replace('CATEGORIA="Pruebas"', 'CATEGORIA="PruebaPestana"'); assert nuevo.count("Prueba") >= 4, "campo.py ha cambiado"
-    with open(en("mapa_campo.py"), "w", encoding="utf-8") as f: f.write(nuevo)
+    for k in PLANTILLAS:
+        with open(en("mapa_%s.py" % k), "w", encoding="utf-8") as f: f.write('from plantillas import nivel\nglobals().update(nivel("%s", ID="Prueba%s", NOMBRE="Prueba", TEMA="Prueba%s", SEMILLA=3, DESDE_SANTUARIO=1, CATEGORIA="PruebaPestana"))\n' % (k, k, k))
     def lanza(o, dst): return corre(os.path.join(HER, o[0]), en("p.json"), en(dst), *(en(a) if a.startswith("mapa_") else a for a in o[1:]))
     for o in ORDENES[:-1]:
         rc, sale = lanza(o, "sale.json"); bien = rc == 0 and os.path.exists(en("sale.json"))

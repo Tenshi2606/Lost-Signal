@@ -47,9 +47,21 @@ No hay red. Esto es lo que se ha mirado para que añadirla no obligue a rehacer 
 1. **Quién manda:** un jugador (el anfitrión) decide enemigos, patrullas, botín y puertas; los demás lo reciben. Hoy cada pantalla tiraría sus propios dados.
 2. **Separar `Expedicion`:** mezcla lo del mundo (`Mapas`) con lo personal (`Mochila`, `Equipo`, `Robot`, `Botin`). Lo primero lo llevaría el anfitrión; lo segundo, cada uno.
 3. **Daño:** cada pantalla resuelve lo que recibe su propio jugador. Falta avisar del daño hecho a un enemigo.
-4. **Pausa:** menú, cinemáticas y pausa paran el mundo entero; en red no pueden.
+4. **Pausa:** desde la fase 208 el inventario, los cofres y las tiendas no paran nada. Quedan el menú de pausa, los resultados, las transiciones y el parón de impacto de un golpe (`PausaImpacto`): en red, solo visuales.
 5. **Mapa sin fin:** las posiciones se envían dentro de una vuelta y cada pantalla las coloca con `lsBucle.cerca`. Dos jugadores lejos el uno del otro ven cada uno su copia; un enemigo que persigue a ambos lo resuelve el anfitrión.
 6. **Muerte:** `Config.Muerte.Caido` ya deja a un jugador en el suelo esperando ayuda; falta la acción de levantarlo.
+7. **Azar:** el reparto del mapa sale de la semilla (dos pantallas con la misma ven lo mismo). Enemigos, patrullas y botín de cajas usan además `Math.random`: por eso tiene que mandar el anfitrión, no basta con compartir la semilla.
+8. **Cambiar de mapa:** un portal cambia la escena de quien lo cruza. Lo sencillo es que viajen todos juntos.
+9. **Guardado:** cada uno el suyo en su aparato. Lo que se extrae se apunta en el `Perfil` propio; el anfitrión nunca lo escribe por otro.
+
+**Para jugar con un amigo que abre su partida** (mirado en la documentación de GDevelop el 23-dic-2026; nada probado)
+| Opción | A favor | En contra |
+|---|---|---|
+| Extensión P2P, con un código | sin cuenta; mandas tú qué se envía, y eso hace falta por los mapas sin fin | cada uno ve la IP del otro; hace falta un servidor pequeño para encontrarse; la sincronización se escribe entera |
+| Multijugador de GDevelop (salas) | hasta 8 jugadores, sala hecha, cambia de anfitrión si se va | pide cuenta de GDevelop; sincroniza posiciones y variables por su cuenta, y eso choca con `lsBucle` y con `Expedicion`: habría que apagarlo casi todo |
+| Compartir pantalla (Steam Remote Play o parecido) | nada que programar en red | una sola cámara y un inventario a pantalla completa: no encaja |
+
+**Recomendado:** P2P con código, dos a cuatro jugadores que se conocen, y el anfitrión decide todo. Primer paso, y prueba de si merece la pena: dos robots que se ven andar y disparar en un mapa, sin botín ni enemigos. Antes, EST-28.
 
 ## 4. Rendimiento
 Los datos de diseño se copiaban enteros cada vez que alguien los leía: unas 74 copias por fotograma (30 KB). `lsDatos` los lee una vez y los comparte: quedan unas 20 (6,5 KB). Medido sin motor, con el juego en marcha en el simulador; los FPS de verdad hay que mirarlos en GDevelop.

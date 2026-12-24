@@ -38,6 +38,19 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 207-210: interfaz, sin pausa, agua, luz y plantillas
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Con un arma en la mano, abre inventario, mapa, cofre y tienda; pulsa botones y ciérralos sin soltar el ratón. | No dispara nunca. Al soltar y volver a pulsar, sí. | |
+| 2 | Abre el inventario con un enemigo cerca. | El juego sigue, tu robot no anda y te pueden dar. | |
+| 3 | Arrastra un objeto y, sin soltarlo, deja que te maten o pulsa pausa. | El inventario se cierra y el objeto no se pierde. | |
+| 4 | Alcantarillas: anda por el agua y por la orilla, tú y un enemigo. | En el agua suena y salpica; fuera, polvo y paso normal. | |
+| 5 | Alcantarillas o Centro comercial: mira las lámparas. | Unas pocas se apagan un momento, despacio. | |
+| 6 | Bosque: cruza árboles y dispara a través; mira la sombra de una roca de noche. | Se pasa por debajo y la copa se aclara; la roca sí para, y su sombra no es una caja. | |
+| 7 | Campo. | Es de día y los caminos llevan a las casas. | |
+| 8 | Centro comercial: tiendas, sube una escalera, busca en las estanterías. | Objetos en los estantes; a la tarima solo se entra por la escalera; los enemigos también suben. | |
+
 ## Fases 202-206: carga con tiempo, aspecto y niveles nuevos
 
 | # | Qué hacer | Qué debe pasar | Resultado |

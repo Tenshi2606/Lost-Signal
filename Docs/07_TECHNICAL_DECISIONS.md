@@ -705,3 +705,27 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Medido en simulación, no en el motor:** en un mapa nueve veces mayor, montar baja de 8,2 a 2,2 s y los objetos de 4214 a 845.
 - **Queda:** un mapa sin fin guarda copias de sus tiles. Para uno enorme, `Bucle` = 0 (`Docs/26` §9).
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-110 — Una interfaz abierta no dispara (el usuario lo pidió el 23-dic-2026)
+- **Problema:** cada panel apagaba el disparo por su cuenta; al que se le olvidaba, o al soltar el botón justo después de cerrar, el arma disparaba.
+- **Decisión:** lo hace un solo bloque de `Sis_Input`, antes de las acciones del jugador: con `UIAbierta`, `Pausa` o transición, y hasta que se suelte el botón, no hay disparo, clic ni apuntado. Un panel nuevo solo pone `UIAbierta`.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-111 — Inventario, cofres y tiendas no paran el juego (el usuario lo pidió el 23-dic-2026; sustituye a ADR-015 en la pausa y amplía ADR-037)
+- **Decisión:** nada de eso pone `Pausa` ni para el tiempo, tampoco en el Santuario. El robot se queda quieto con el inventario abierto. Solo paran la pausa, los resultados y las transiciones.
+- **Al cortarse** (muerte, pausa, transición, cinemática, final): el inventario se cierra solo y lo que se llevaba arrastrando vuelve a su sitio antes de liquidar la expedición.
+- **Mi elección, sin confirmar:** recibir daño no cierra el inventario (el panel de saqueo sí se cierra).
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-112 — Lo que se pisa, lo que se cruza y la luz son datos del tema (el usuario lo pidió el 23-dic-2026)
+- **Suelo:** `Temas.<T>.Pisos` [{Tiles, Paso, Efecto}]; lo leen los pasos del jugador y de los enemigos con `lsNivel.piso`. Hoy, agua. No frena.
+- **Árboles:** el tile 15 se pinta en `Decoraciones`: no choca ni para balas, no es obstáculo de ruta. `lsVision` busca lo alto también ahí. No esconde de los enemigos: la vista solo la cortan los muros y las rocas.
+- **Luz:** `Luces[].Parpadea` 0-1, siempre las mismas lámparas y despacio (la prueba falla con dos cambios por segundo: nada de destellos). `Redondos`: una sombra redonda por roca en vez de tiras rectas. Un nivel de día es solo un `Ambiente` claro (`PALETA.Dia`).
+- **Patrullas:** en terreno abierto cada uno rodeaba por su lado; el que se separa del primero vuelve con él (`lsIA` v22).
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-113 — Plantillas de nivel en un solo archivo (el usuario lo pidió el 23-dic-2026)
+- **Decisión:** `Herramientas/niveles/plantillas.py` = `COMUN` + una entrada por entorno; un nivel es `nivel("Plantilla", ID, NOMBRE, SEMILLA, cambios)`. El plano sigue saliendo de `backrooms.py`, con espacios nuevos: pasillos, tarimas con escalera, piscinas, tiendas, calzada y sendas.
+- **Por qué no prefabs de sala dibujados a mano:** ya existen para el detalle (`VersionesSala`, `PuntosInteres`); lo que faltaba era el conjunto.
+- **Los mapas anteriores no cambian:** el generador da el mismo plano para Nivel 0, Nivel 1 y Centro.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.

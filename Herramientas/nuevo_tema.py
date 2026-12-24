@@ -1,11 +1,12 @@
 """Tema nuevo para los niveles (ADR-062, Docs/26): dibuja su imagen provisional y crea DatosGame.Temas.<Nombre>.
 Uso:  python3 nuevo_tema.py proyecto.json salida.json Nombre '{"Suelo":[r,g,b],"Muro":[r,g,b],"Zona1":[r,g,b],"Zona2":[r,g,b],"Papel":1}'
-Opciones de los datos, ademas de los cuatro colores: "Papel" 1 = paredes empapeladas, "Ladrillo" 1 = de ladrillo (sin ninguna, hormigon); "Agua" 1 = el suelo de zona 2 (6-7) es agua;
-  "Exterior" 1 = suelo con hierba, el 12 es una roca y el 15 un tronco sin maceta; "Cambios" {...} = lo que cambie de DatosGame.Temas.<Nombre> (por ejemplo {"Ambiente": "110;118;130"} para verse sin lamparas).
+Opciones de los datos, ademas de los cuatro colores: "Papel" 1 = paredes empapeladas, "Ladrillo" 1 = de ladrillo (sin ninguna, hormigon); "Agua" 1 = el suelo de zona 2 (6-7) es agua (suena y salpica al pisarla: Temas.<T>.Pisos);
+  "Exterior" 1 = suelo con hierba, el 12 es una roca (sombra redonda) y el 15 un tronco sin maceta; "Camino" [r,g,b] = color del 31 (asfalto si no se pone; [120,98,66] = tierra);
+  "Dia" 1 = se ve todo sin lamparas ni linterna; "Parpadea" 0-1 = que parte de las lamparas falla; "Cambios" {...} = lo que cambie de DatosGame.Temas.<Nombre> (por ejemplo {"Ambiente": "110;118;130"} para verse sin lamparas).
 Imagen: assets/mundo/Nivel_<Nombre>_Tiles.png = 8 x 4 tiles de 32 px, el mismo orden en todos los temas. Para el arte definitivo se pinta encima con el mismo tamano. No pisa una imagen que ya exista.
   0-3 suelo normal | 4-5 suelo de zona 1 | 6-7 suelo de zona 2
   8 muro visto desde arriba | 9 cara del muro (el que tiene suelo debajo) | 10-11 cara con detalle | 12 columna | 13 mesa | 14 estanteria | 15 maceta con tronco (colision). Las mesas y estanterias son donde sale el botin (Temas.<T>.Sitios)
-  16 lampara | 17 lampara vertical | 18 luz de emergencia | 19 luz de salida | 20-27 mancha, grieta, papel, cable, rejilla, flecha, charco, escombro | 28 sombra al pie de un muro | 29-31 libres (decoracion, sin colision)
+  16 lampara | 17 lampara vertical | 18 luz de emergencia | 19 luz de salida | 20-27 mancha, grieta, papel, cable, rejilla, flecha, charco, escombro | 28 sombra al pie de un muro | 29 pretil de una tarima (choca) | 30 escalera | 31 camino o asfalto (suelo)
 Ademas dibuja assets/mundo/altos/Columna_<Nombre>.png (lo que sobresale del tile 12) y la anade al objeto Alto (Temas.<Nombre>.Altos, Docs/30).
 Necesita Pillow."""
 import sys, os, random, math, copy
@@ -119,11 +120,20 @@ def deco(i, rnd):
     elif i == 11: [d.rectangle([x, y, x + s, y + s], fill=(*k((120, 116, 108), rnd.uniform(.7, 1.1)), 255)) for x, y, s in ((5, 20, 5), (12, 12, 7), (20, 21, 4), (22, 9, 3), (9, 7, 3))]
     elif i == 12: [d.line([0, y, T, y], fill=(0, 0, 0, 92 - y * 8)) for y in range(11)]
     return im
+def extra(i, col, rnd):  # 29 pretil, 30 escalera (se sube hacia arriba), 31 camino
+    if i == 2:
+        c = col.get("Camino", (72, 74, 78)); im = grano(lisa(c), rnd, 8); d = ImageDraw.Draw(im); [d.ellipse([x, y, x + 2, y + 1], fill=(*k(c, rnd.uniform(.75, 1.2)), 255)) for x, y in ((rnd.randint(1, 28), rnd.randint(1, 28)) for _ in range(9))]; return im
+    m = col["Muro"] if i == 0 else col["Zona1"]; im = lisa(m); d = ImageDraw.Draw(im); a = lambda f: (*k(m, f), 255)
+    if i == 0: d.rectangle([0, 0, 31, 31], fill=a(.62)); d.rectangle([3, 3, 28, 28], fill=a(.95)); d.rectangle([6, 6, 25, 25], fill=a(.8))
+    else:
+        for n in range(4): y = 24 - n * 8; d.rectangle([0, y, 31, y + 4], fill=a(.78 + n * .13)); d.line([0, y, 31, y], fill=a(1.05 + n * .13)); d.rectangle([0, y + 5, 31, y + 7], fill=a(.42 + n * .06))  # mas claro cuanto mas alto
+        d.rectangle([0, 0, 1, 31], fill=a(.35)); d.rectangle([30, 0, 31, 31], fill=a(.35))
+    return grano(im, rnd, 4)
 def crear(carpeta, nombre, col):
     rnd = random.Random(nombre); at = Image.new("RGBA", (COLS * T, FILAS * T), (0, 0, 0, 0))
     for i in range(32):
         c = col["Suelo"] if i < 4 else col["Zona1"] if i < 6 else col["Zona2"]; m = col["Muro"]
-        ext = col.get("Exterior"); im = agua(c, i, rnd) if i in (6, 7) and col.get("Agua") else fuera(c, i, rnd) if i < 4 and ext else natural(i, rnd) if i in (12, 15) and ext else suelo(c, i, rnd) if i < 8 else techo(m, rnd) if i == 8 else cara(m, next((q for q in ("Papel", "Ladrillo") if col.get(q)), ""), rnd, i - 9) if i < 12 else bulto(m, i - 12, rnd) if i < 16 else deco(i - 16, rnd)
+        ext = col.get("Exterior"); im = agua(c, i, rnd) if i in (6, 7) and col.get("Agua") else fuera(c, i, rnd) if i < 4 and ext else natural(i, rnd) if i in (12, 15) and ext else suelo(c, i, rnd) if i < 8 else techo(m, rnd) if i == 8 else cara(m, next((q for q in ("Papel", "Ladrillo") if col.get(q)), ""), rnd, i - 9) if i < 12 else bulto(m, i - 12, rnd) if i < 16 else deco(i - 16, rnd) if i < 29 else extra(i - 29, col, rnd)
         at.paste(im, (i % COLS * T, i // COLS * T))
     n = "Nivel_%s_Tiles.png" % nombre; f = os.path.join(carpeta, "assets", "mundo", n)
     c = os.path.join(carpeta, "assets", "mundo", "altos", "Columna_%s.png" % nombre); os.makedirs(os.path.dirname(c), exist_ok=True)
@@ -146,8 +156,12 @@ def tema(p, nombre, col, img, cambios=None):
     recurso(p, "assets/mundo/" + img)
     luz = [round(178 * v / max(col["Suelo"])) for v in col["Suelo"]]; tubo = ";".join(map(str, luz))
     # Ambiente + lampara no pasan de 255: si se pasan, el color se quema
-    d = {"Tiles": img, "Ambiente": ";".join(str(v * 3 // 7) for v in luz), "LuzJugador": {"Radio": 150, "Color": "50;54;60"}, "Cono": {"Radio": 330, "Color": "124;122;112"}, "SinSombra": [13, 14, 15], "Sitios": {"Mesa": [13], "Estanteria": [14]}, "Altos": altos(p, nombre, col.get("Exterior")),
+    d = {"Tiles": img, "Ambiente": ";".join(str(v * 3 // 7) for v in luz), "LuzJugador": {"Radio": 150, "Color": "50;54;60"}, "Cono": {"Radio": 330, "Color": "124;122;112"}, "SinSombra": [13, 14, 15, 29], "Sitios": {"Mesa": [13], "Estanteria": [14]}, "Altos": altos(p, nombre, col.get("Exterior")),
          "Luces": [{"Tile": 16, "Radio": 240, "Color": tubo}, {"Tile": 17, "Radio": 240, "Color": tubo}, {"Tile": 18, "Radio": 130, "Color": "170;40;30"}, {"Tile": 19, "Radio": 130, "Color": "40;170;90"}]}
+    if col.get("Exterior"): d["Redondos"] = [12]
+    if col.get("Agua"): d["Pisos"] = [{"Tiles": [6, 7], "Paso": "PasosAgua", "Efecto": "Salpicadura"}]
+    if col.get("Dia"): d.update(Ambiente="236;234;222", LuzJugador={"Radio": 0, "Color": "0;0;0"}, Cono={"Radio": 0, "Color": "0;0;0"})
+    for q in d["Luces"][:2]: q.update(Parpadea=col.get("Parpadea", 0), **({"Color": "24;24;20"} if col.get("Dia") else {}))
     dg = gvar(p, "DatosGame")
     if not child(dg, "Temas"): setchild(dg, "Temas", {})
     setchild(child(dg, "Temas"), nombre, mezclar(d, cambios or col.get("Cambios") or {}))

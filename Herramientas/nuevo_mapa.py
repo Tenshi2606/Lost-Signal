@@ -18,7 +18,7 @@ REPARTO = DatosGame.Mapas.<ID>.Reparto: reglas de lsReparto para ese mapa (Docs/
 BUCLE 1 = mapa sin fin: sus bordes casan (lsBucle, Docs/29); DESCRIPCION, PELIGRO 1-3, EN {Nombre, Descripcion}, DESDE_SANTUARIO 1 (abierto en la tele desde el principio), FIJA 1 (al descubrirlo se queda en la tele; sin ella solo se llega por portal), CATEGORIA (pestaña de la tele, por defecto Estratos), TRANSICION y SONIDO (ambiente): con ellos el mapa queda dado de alta entero, con su ficha.
 Luego: python val/mapa.py salida.json  (desde Herramientas/)  (comprueba que nada quede en una pared y que los portales casen)."""
 import sys, os, copy, importlib.util
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [q for a in [os.path.dirname(os.path.abspath(__file__))] for q in (a, os.path.join(a, "niveles"))]  # niveles: plantillas.py
 from gd import *
 REHACER = "--rehacer" in sys.argv
 args = [a for a in sys.argv[1:] if a != "--rehacer"]

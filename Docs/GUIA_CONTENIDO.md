@@ -112,7 +112,10 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Terminales de sector: cuántos, cuánto duran sus señales, ruido y luz (fase 181, ADR-104) | `Mapas.<Id>.Reparto.Terminales` y `Config.Mapa.Terminal` {Senal s, Ruido px, Sonido, Luz} | `lsReparto.terminales`, `lsCarto.consultar` |
 | Punto de interés | `DatosGame.PuntosInteres.<Id>` {Categoria, Importancia 1-3, Plano, Cajas, Suelto, Encuentro} + una línea en `Mapas.<Id>.Reparto.Interes.Lista` (`Docs/37` §4) | `lsReparto.interes` |
 | Repetir una expedición | `ConfigGame.Debug.Semilla` = número (0 = al azar) | Sis_Expedicion, `lsDatos.azar` |
-| Mapa de bosque, campo con casas, alcantarillas o ciudad | copiar `Herramientas/niveles/bosque.py`, `campo.py`, `alcantarillas.py` o `centro.py`, cambiar ID, ESCENA, NOMBRE, TEMA y PALETA, y pasarlo por `nuevo_mapa.py`; otro entorno = otro `ESTILO` (`Docs/37` §7) | `backrooms.py` |
+| Mapa generado (pasillos, oficinas, piscinas, comercio, alcantarillas, bosque, campo, carretera, ciudad) | tres líneas con `nivel("Plantilla", ID, NOMBRE, SEMILLA)` y `nuevo_mapa.py` (`Docs/37` §7). Entorno nuevo: una entrada en `niveles/plantillas.py`; `val/herramientas.py` la prueba sola | `plantillas.py`, `backrooms.py` |
+| Suelo que suena o salpica | `Temas.<T>.Pisos` [{Tiles de Suelos, Paso = Id de Sonidos, Efecto = Id de VFX}] | `lsNivel.piso` |
+| Lámpara que falla, sombra redonda, nivel de día | `Temas.<T>.Luces[].Parpadea` 0-1; `Temas.<T>.Redondos` [tiles]; `Temas.<T>.Ambiente` claro | `lsNivel` |
+| Panel o ventana nueva | poner `EstadosGame.UIAbierta` = 1 mientras esté abierta: ya no dispara ni apunta (ADR-110) | Sis_Input |
 | Accesorio que detecta algo (fase 163, ADR-097, `Docs/36` §2) | `Items.<Id>.Sensor` {Busca, Alcance, Cada, Muestra, Ruido, Max, Nombre, Senal}; tipos en `Config.Sensores.Tipos` | `lsSensores` |
 | Accesorio de rescate / que fuerza puertas | `Items.<Id>.Rescate` {Umbral, Repara, Quita} / `Items.<Id>.AbreLlaves` {Rareza, Coste, Ruido} | supervivencia.js / `lsPuertas` |
 | Pieza o accesorio que cambia un atributo | `Items.<Id>.Mod.Stat {<Atributo de Config.Jugador.Base>: {Suma, Mult}}` | `lsRobot`, `lsStats` |
