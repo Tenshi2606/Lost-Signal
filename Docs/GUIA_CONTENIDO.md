@@ -32,6 +32,7 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Versión de una sala / sala que cambia (fase 136, `Docs/29` §2) | `VersionesSala.<Grupo>.<Version>` {Peso, Luz, Plano, Gira (1 = sale girada o en espejo; solo cuadradas)} / `ZonaTrigger` con `Sala` = grupo. Tras poner la zona, `indice_mapas.py`. Comprobar con `val/mapa.py` | `lsNivel` |
 | Precisión de las armas (fase 134, `Docs/30` §2) | `Armas.<X>.Stats.Spread` (grados sin apuntar) y `Config.Punteria` | `lsArmas` |
 | Mira telescópica de un arma o de un accesorio (`Docs/30` §5) | `Armas.<X>.Telescopica` o `Items.<Id>.Telescopica` {Radio, Oscuro, Apuntado, Adelanto, AdelantoMax}: copiar la de `SKD9` o `MiraLarga`. Manda la más larga. Sin ella, la mira solo mejora números | `lsInv.statsArma`, `lsArmas`, `lsCamara` |
+| Que los enemigos con un arma apunten adonde vas a estar (ADR-137) | `Armas.<X>.Tirador` {Predice 0-1, Fija s (el hueco para esquivar), Dispersion, VelocidadBala, Giro}: copiar el de `SKD9` | bloque de enemigos equipados |
 | Que un enemigo vea más o menos lejos con un arma (ADR-136) | `Armas.<X>.Vista` (1 = la de siempre) o un accesorio con `Mult {Vista}` | `lsIA.conArma` |
 | Pantalla nueva que use el ratón (fase 137) | poner `EstadosGame.UIAbierta` = 1 al abrirla y 0 al cerrarla: el cursor sale solo | `Sis_UI_HUD` (Raton) |
 | Granadas de un enemigo (fase 133, `Docs/30` §4) | `Enemigos.<X>.Combate.Granada` {ItemId, Explosion, Cantidad, Cada, Oculto, Min} | `lsIA`, `lsExplosivos` |

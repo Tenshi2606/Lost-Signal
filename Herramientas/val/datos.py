@@ -119,6 +119,8 @@ for k, d in I.items():
 for n, te in [(f"Armas.{k}", a.get("Telescopica")) for k, a in A.items()] + [(f"Items.{k}", d.get("Telescopica")) for k, d in I.items()]:
     if te is not None and not (isinstance(te, dict) and all(isinstance(te.get(c), (int, float)) and te[c] > 0 for c in ("Radio", "Oscuro", "Apuntado", "Adelanto", "AdelantoMax")) and te["Oscuro"] <= 1 and te["Apuntado"] < 1): err(f"{n}.Telescopica: Radio, Oscuro (0-1), Apuntado (<1), Adelanto y AdelantoMax > 0")
 for k, a in A.items():
+    ti = a.get("Tirador")
+    if ti is not None and not (0 < ti.get("Predice", 0) <= 1 and ti.get("Fija", 0) >= 0.2 and ti.get("VelocidadBala", 1) > 0): err(f"Armas.{k}.Tirador: Predice (0-1], Fija >= 0.2 (el hueco para esquivar) y VelocidadBala > 0")
     if not a.get("Vista", 1) > 0: err(f"Armas.{k}.Vista: tiene que ser > 0 (1 = la de siempre)")
     if a.get("Calibre") and not any(d.get("Tipo") == "municion" and d.get("Calibre") == a["Calibre"] for d in I.values()): err(f"Armas.{k}: no hay municion de calibre {a['Calibre']}")
     for r in a.get("Ranuras") or []:

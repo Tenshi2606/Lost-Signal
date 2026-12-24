@@ -49515,6 +49515,44 @@
                   "type": "number",
                   "value": 1.7,
                   "persistentUuid": "671422e0-db5f-418e-a48d-88b65bd67d67"
+                },
+                {
+                  "name": "Tirador",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Predice",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "8e43ebc4-2a25-4701-83c1-bcdcfef0f233"
+                    },
+                    {
+                      "name": "Fija",
+                      "type": "number",
+                      "value": 0.25,
+                      "persistentUuid": "e683c56b-556c-44e0-93b7-ce88642b37b6"
+                    },
+                    {
+                      "name": "Dispersion",
+                      "type": "number",
+                      "value": 1.5,
+                      "persistentUuid": "ca410ab4-a3d7-43d8-a3b4-0753cdc43dcd"
+                    },
+                    {
+                      "name": "VelocidadBala",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "06967bbc-045a-4594-9ee8-1f3255c0da94"
+                    },
+                    {
+                      "name": "Giro",
+                      "type": "number",
+                      "value": 12,
+                      "persistentUuid": "4ea6a84e-7186-4cc0-af29-5ec304f396af"
+                    }
+                  ],
+                  "persistentUuid": "01bb092c-a308-4744-92c7-3f56774fd881"
                 }
               ]
             },
@@ -51540,6 +51578,44 @@
                   "type": "number",
                   "value": 1.7,
                   "persistentUuid": "ade393f9-20b3-4da7-a69d-ccbc7d728534"
+                },
+                {
+                  "name": "Tirador",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Predice",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "b1c249de-6701-416c-a9e9-2831c3ea9e90"
+                    },
+                    {
+                      "name": "Fija",
+                      "type": "number",
+                      "value": 0.25,
+                      "persistentUuid": "e33bf2c2-5b0e-494e-8cd7-272d06af9ee7"
+                    },
+                    {
+                      "name": "Dispersion",
+                      "type": "number",
+                      "value": 1.5,
+                      "persistentUuid": "df64168d-7240-43e5-8726-033f1ea1ec80"
+                    },
+                    {
+                      "name": "VelocidadBala",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "08883582-2d46-4389-85c4-8d547b7962d3"
+                    },
+                    {
+                      "name": "Giro",
+                      "type": "number",
+                      "value": 12,
+                      "persistentUuid": "fb245c54-158e-4bb6-aad2-bb5f2737ff39"
+                    }
+                  ],
+                  "persistentUuid": "05f6cf7b-2ccb-4e23-894d-16408cd37558"
                 }
               ],
               "persistentUuid": "cb76d361-86e8-442e-84c3-758bf0c7d6c7"
@@ -52470,6 +52546,44 @@
                   "type": "number",
                   "value": 1.8,
                   "persistentUuid": "068cf6f5-8814-4a0a-ab88-a2405f8104bd"
+                },
+                {
+                  "name": "Tirador",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Predice",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "622d7645-7820-4ad1-8b64-b29fb72c2e2a"
+                    },
+                    {
+                      "name": "Fija",
+                      "type": "number",
+                      "value": 0.25,
+                      "persistentUuid": "c54a962c-ac76-486a-844b-42c102ce5ebf"
+                    },
+                    {
+                      "name": "Dispersion",
+                      "type": "number",
+                      "value": 1.5,
+                      "persistentUuid": "bdb4edb1-3515-44aa-8e85-c27345919950"
+                    },
+                    {
+                      "name": "VelocidadBala",
+                      "type": "number",
+                      "value": 1,
+                      "persistentUuid": "7b375b14-b555-43fc-97fb-36ec42f67514"
+                    },
+                    {
+                      "name": "Giro",
+                      "type": "number",
+                      "value": 12,
+                      "persistentUuid": "15d33053-7877-4468-9f85-2057e379886e"
+                    }
+                  ],
+                  "persistentUuid": "f50c989a-2325-4c2c-8c9b-d19b4d6c5d03"
                 }
               ],
               "persistentUuid": "88d7a400-e8e8-4286-a120-deac8d785635"
@@ -214947,6 +215061,7 @@
                 "// Enemigos equipados (Sis_Enemigos, fases 103 y 108, ADR-040/041): los que tienen algo en DatosGame.Enemigos.<X>.Equipo llevan los mismos objetos que el jugador, con los mismos numeros.",
                 "//   Equipo {<Hueco de Jugador.Equipo>: ItemId}: Arma1 y Arma2; piezas y complementos dan integridad, proteccion y velocidad (lsRobot). La variable de instancia Arma (ItemId) cambia el Arma1 de uno concreto.",
                 "//   Combate.Arma {Rafaga (disparos seguidos), Cadencia (x la del arma), Recarga (x la del arma), Dispersion (grados de error), VelocidadBala (x), Giro (suavidad al apuntar), Aviso (s que apunta con la linea a la vista antes de cada rafaga; cuenta dentro de la pausa, asi que solo retrasa el primer tiro; 0 = no avisa), Azar [{ItemId, Peso}] (su arma, al azar), Proyectil (Id de Proyectiles que dispara con un arma de balas normales)}. Combate.Dano MULTIPLICA el dano del arma.",
+                "//   Armas.<X>.Tirador (opcional; francotiradores, ADR-137) {Predice (0-1 de lo que te vas a mover hasta que llegue la bala), Fija s (al final del aviso deja de seguirte: el hueco para cambiar de rumbo, con la linea gruesa) y cualquier campo de Combate.Arma}: con esa arma, manda sobre Combate.Arma.",
                 "//   Combate.Granada (opcional) {ItemId (arrojadizo), Explosion (Id de Explosiones; \"\" = la del objeto), Cantidad, Cada s, Oculto s (lo que aguantas a cubierto antes de que la tire), Min px (mas cerca no)}: si te ha visto y estas donde sus balas no llegan (caja, muro, esquina),",
                 "//     busca un punto libre junto a tu ultima posicion conocida y la lanza. Entre todos, una cada Config.IA.GranadaGrupo s.",
                 "//   Combate.Cadencia = pausa entre rafagas. No gasta municion: el cargador solo marca cuando recarga (vacio, o a menos de Config.IA.RecargaAntes de lleno si esta a cubierto o ya no te ve). Con Arma2, al vaciar una saca la otra y la guardada se recarga sola.",
@@ -214968,9 +215083,9 @@
                 "    if (!D.Enemigos[n].Equipo) return;",
                 "    scene.getObjects(n).forEach(function (e) {",
                 "      if (e.lsArmado || !e.lsEquipo || e.getVariables().get(\"Estado\").getChild(\"Muriendo\").getAsNumber() === 1) return;",
-                "      const def = D.Enemigos[n], mods = R.modulosDe(e.lsEquipo).arma, a = Object.assign({ Rafaga: 1, Cadencia: 1, Recarga: 1, Dispersion: 0, VelocidadBala: 1, Giro: 10, Aviso: 0 }, def.Combate.Arma);",
+                "      const def = D.Enemigos[n], mods = R.modulosDe(e.lsEquipo).arma, a = Object.assign({ Rafaga: 1, Cadencia: 1, Recarga: 1, Dispersion: 0, VelocidadBala: 1, Giro: 10, Aviso: 0, Predice: 0, Fija: 0 }, def.Combate.Arma, (game.lsDatos.leer(\"Armas\")[L.armaId(e.lsEquipo.Arma1 || {})] || {}).Tirador);",
                 "      const armas = [\"Arma1\", \"Arma2\"].filter(function (h) { return e.lsEquipo[h]; }).map(function (h) { return { inst: e.lsEquipo[h], id: L.armaId(e.lsEquipo[h]), st: L.statsArma(e.lsEquipo[h], mods, a.Proyectil), rec: 0 }; });",
-                "      G.lista.push(e.lsArmado = { e: e, n: n, def: def, a: a, armas: armas, i: 0, arma: armas.length ? W.crear(scene, e) : null, gr: def.Combate.Granada ? { n: def.Combate.Granada.Cantidad, cd: 0, oculto: 0 } : null, cd: 0, raf: a.Rafaga, rafagas: 0, recarga: false, apunta: 0, frio: 9 });",
+                "      G.lista.push(e.lsArmado = { e: e, n: n, def: def, a: a, armas: armas, i: 0, arma: armas.length ? W.crear(scene, e) : null, gr: def.Combate.Granada ? { n: def.Combate.Granada.Cantidad, cd: 0, oculto: 0 } : null, cd: 0, raf: a.Rafaga, rafagas: 0, recarga: false, apunta: 0, frio: 9, fijo: null });",
                 "    });",
                 "  });",
                 "  G.dib.clear();",
@@ -214998,9 +215113,21 @@
                 "      if (Es0) { if (M.tiros === undefined) M.tiros = Es0.tiros; M.tiros = Math.max(M.tiros, Es0.tiros - 3); if (Es0.arma !== M.i && M.armas[Es0.arma]) saca(Es0.arma); M.raf = M.a.Rafaga; }",
                 "      else if (M.i && M.armas[0].rec <= 0 && M.raf === M.a.Rafaga) saca(0); // la principal ya esta lista",
                 "      let w = M.armas[M.i];",
+                "      // Un espejo que te apunta a ti calcula el adelanto en tu pantalla: con lo que tarda la red, el del dueño llegaria tarde",
                 "      const mente = e.lsIA, recargar = function () { w.rec = w.st.TiempoRecarga * M.a.Recarga; M.raf = M.a.Rafaga; M.apunta = 0; };",
                 "      if (!Es0 && mente && w.rec <= 0 && !mente.tiro && w.inst.Estado.Cargador < w.st.CapacidadCargador * D.IA.RecargaAntes && (ia.getChild(\"SinVer\").getAsNumber() > 2 || (mente.tac && mente.tac.fase === \"cubierto\"))) { recargar(); suena(W.cfg(w.id).SonidoRecarga, x, y); }",
-                "      const ve = !Es0 && vivo && !E0.aturdido(e) && ia.getChild(\"SinVer\").getAsNumber() === 0 && (estado === \"persigue\" || estado === \"alerta\"), ang = ve ? Math.atan2(py - y, px - x) / RAD : ia.getChild(\"Mirada\").getAsNumber();",
+                "      const ve = (!Es0 || (M.a.Predice > 0 && M.apunta > 0 && o === game.lsJugador.local(scene))) && vivo && !E0.aturdido(e) && ia.getChild(\"SinVer\").getAsNumber() === 0 && (estado === \"persigue\" || estado === \"alerta\"), fijando = M.a.Fija > 0 && M.apunta >= M.a.Aviso - M.a.Fija;",
+                "      if (M.a.Predice > 0) { // velocidad de su objetivo, suavizada; un salto (portal, mapa sin fin, otro objetivo) no cuenta",
+                "        const V = M.vel || (M.vel = { x: 0, y: 0, px: px, py: py }), dx = px - V.px, dy = py - V.py, q = 1 - Math.exp(-dt / 0.12); V.px = px; V.py = py;",
+                "        if (Math.hypot(dx, dy) < 60) { V.x += (dx / dt - V.x) * q; V.y += (dy / dt - V.y) * q; }",
+                "      }",
+                "      const adonde = function () { // hacia donde vas a estar; un muro en tu camino tambien te para a ti",
+                "        if (!(M.a.Predice > 0)) return [px, py];",
+                "        let qx = px, qy = py; for (let i = 0; i < 3; i++) { const t = (M.a.Fija + Math.hypot(qx - x, qy - y) / (w.st.VelocidadProyectil * M.a.VelocidadBala)) * M.a.Predice; qx = px + M.vel.x * t; qy = py + M.vel.y * t; } // mas de una vuelta: si te alejas, la bala tarda mas",
+                "        const k = Math.min(1, game.lsNav.recta(scene, px, py, qx, qy, 4)); return [px + (qx - px) * k, py + (qy - py) * k];",
+                "      };",
+                "      if (!fijando) M.fijo = null;",
+                "      let ang = ia.getChild(\"Mirada\").getAsNumber(); if (ve) { if (fijando && M.fijo !== null) ang = M.fijo; else { const q = adonde(); ang = Math.atan2(q[1] - y, q[0] - x) / RAD; if (fijando) M.fijo = ang; } }",
                 "      const falta = W.sostener(scene, M.arma, { id: w.id, x: x, y: y, angulo: ang, izquierda: Math.cos(ang * RAD) < 0, quieto: game.lsNav.velocidad(e) <= 1, giro: M.a.Giro, fase: e.id, recarga: w.rec > 0 ? 1 - w.rec / (w.st.TiempoRecarga * M.a.Recarga) : -1 });",
                 "      M.cd = Math.max(0, M.cd - dt);",
                 "      // Avisa: apunta antes de cada rafaga (Aviso s). Si deja de tenerte a tiro, empieza de nuevo",
@@ -215009,8 +215136,8 @@
                 "      else if (M.a.Aviso > 0 && (Es0 || (M.raf === M.a.Rafaga && M.cd <= M.a.Aviso))) {",
                 "        if (!M.apunta && M.frio > 2) suena((game.lsDatos.leer(\"Config.Voces\")[M.def.Config.Voz] || {}).Prepara, x, y); // solo al empezar a dispararte, no en cada rafaga",
                 "        M.apunta += dt; M.frio = 0;",
-                "        const q = M.arma.getAngle() * RAD, u = Math.cos(q), t = Math.sin(q), a = D.IA.Apunta, d = Math.hypot(px - x, py - y), k = Math.min(1, M.apunta / M.a.Aviso), fin = Math.min(1, game.lsNav.recta(scene, x, y, x + u * d, y + t * d, 4)) * d;",
-                "        if (fin > 16) { G.dib.setOutlineColor(a.Color); G.dib.setOutlineOpacity(a.Opacidad * (0.3 + 0.7 * k)); G.dib.drawLineV2(x + u * 16, y + t * 16, x + u * fin, y + t * fin, a.Grosor * (0.4 + 0.6 * k)); }",
+                "        const q = M.arma.getAngle() * RAD, u = Math.cos(q), t = Math.sin(q), a = D.IA.Apunta, d = Math.hypot(px - x, py - y), k = Math.min(1, M.apunta / M.a.Aviso), gordo = M.a.Fija > 0 && M.apunta >= M.a.Aviso - M.a.Fija ? 2.5 : 1, fin = Math.min(1, game.lsNav.recta(scene, x, y, x + u * d, y + t * d, 4)) * d;",
+                "        if (fin > 16) { G.dib.setOutlineColor(a.Color); G.dib.setOutlineOpacity(a.Opacidad * (0.3 + 0.7 * k)); G.dib.drawLineV2(x + u * 16, y + t * 16, x + u * fin, y + t * fin, a.Grosor * (0.4 + 0.6 * k) * gordo); }",
                 "      }",
                 "      if (Es0 ? M.cd <= 0 && M.tiros < Es0.tiros : w.rec <= 0 && M.cd <= 0 && (M.apunta >= M.a.Aviso || M.raf < M.a.Rafaga) && vivo && M.def.Combate.Tipo === \"arma\" && ia.getChild(\"Ataca\").getAsNumber() === 1 && Es.getChild(\"Inicializado\").getAsNumber() === 1 && Es.getChild(\"SpawnAnimacion\").getAsNumber() === 0 && falta <= D.IA.ErrorDisparo) {",
                 "        W.disparar(scene, M.arma, w.st, { id: w.id, dano: w.st.Dano * v.get(\"Ataque\").getChild(\"Dano\").getAsNumber(), penetracion: 0, error: M.a.Dispersion, velocidad: M.a.VelocidadBala, enemigo: M.n, bando: e.lsBando, desde: [x, y] });",
@@ -219054,7 +219181,7 @@
                 "// PIEZAS (ADR-130), en los bloques siguientes: Acuerdo, Ayuda, Botin, Regalo, Mapa, Vista.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsRed || game.lsRed.version !== 4) {",
+                "  if (!game.lsRed || game.lsRed.version !== 5) {",
                 "    const LARGO = 8, TOPE = 48000, MENU = \"Menu_Principal\", CANAL = \"lsRed\", g = game.getVariables();",
                 "    const C = function () { return game.lsDatos.leer(\"Config.Red\"); }, T = function (k) { return game.lsDatos.leer(\"Textos.Red\")[k]; };",
                 "    const net = function () { return gdjs.evtTools.p2p; }, ahora = function () { return performance.now() / 1000; };",
@@ -219073,7 +219200,7 @@
                 "        cae: Array.isArray(d.cae) && num(d.cae[0], 1, 1e9) && num(d.cae[1], 0, 1) ? [d.cae[0], d.cae[1]] : 0, lev: Array.isArray(d.lev) && num(d.lev[0], 0, 99) && num(d.lev[1], 1, 1e9) && num(d.lev[2], 0, 1) ? [d.lev[0], d.lev[1], d.lev[2]] : 0 });",
                 "    };",
                 "    const R = game.lsRed = {",
-                "      version: 4, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
+                "      version: 5, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
                 "      otros: {},  // n -> { e: ultimo estado, t: cuando llego, d: disparos vistos }",
                 "      gente: Object.create(null),  // anfitrion: id de la conexion -> { n, q: ultimo mensaje }",
                 "      hay: function () { return !!net(); },",
@@ -219127,7 +219254,7 @@
                 "        if (ahora() - (R.enviado || 0) < 1 / C().PorSegundo) return; R.enviado = ahora(); R.n = (R.n || 0) + 1; const yo = R.mio(scene, pl);",
                 "        if (R.rol === \"invitado\") { if (R.estado === \"dentro\") manda(R.destino, { t: \"e\", q: R.n, j: [yo] }); return; }",
                 "        Object.keys(R.gente).forEach(function (id) {",
-                "          const j = [yo]; Object.keys(R.gente).forEach(function (o) { const n = R.gente[o].n; if (o !== id && R.otros[n]) j.push(Object.assign({}, R.otros[n].e, { n: n })); });",
+                "          const j = [yo]; Object.keys(R.gente).forEach(function (o) { const n = R.gente[o].n; if (o !== id && R.otros[n] && ahora() - R.otros[n].t <= C().Olvida) j.push( /* uno congelado no se reenvia: los demas lo verian quieto para siempre */ Object.assign({}, R.otros[n].e, { n: n })); });",
                 "          manda(id, { t: \"e\", q: R.n, j: j });",
                 "        });",
                 "      },",
