@@ -44,7 +44,7 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 | Relámpago (`RobotVeloz`, fase 230) | amarillo, muy rápido y frágil; se impulsa de lado cada poco y dispara subfusil | esperar a que acabe el impulso; escopeta |
 | Cazador (`RobotCazador`, fase 230) | morado, se impulsa hacia ti y remata con escopeta | rodar cuando salta y castigar la recarga |
 | Francotirador (`RobotTirador`, fase 252) | verde; dispara de lejos con aviso, se aparta si te acercas y, al perderte, vigila el sitio en vez de buscarte | cambiar de rumbo cuando la línea engorda; llegar tapado |
-| Robot élite (`RobotElite`, fase 255) | tu silueta en gris con bufanda roja; rueda, cambia de arma según la distancia, se tapa para curarse y pelea con todos | no dejarle curarse; aprovechar cuando pelea con otros |
+| Robot élite (`RobotElite`, fase 255) | tu silueta en gris con bufanda roja; rueda, cambia de arma según la distancia, se tapa para curarse y pelea con todos; desde la fase 263 tiene tu vida, entra a saquear y te rastrea | no dejarle curarse; aprovechar cuando pelea con otros |
 | Unidad pesada | lenta, solo lanzamisiles: marca en el suelo dónde va a caer; no se cubre hasta estar grave | salir del círculo, o un muro entre medias |
 | Explorador | no ataca: avisa y huye | derribarlo antes del aviso |
 
@@ -60,6 +60,8 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 **Cambia al jugar:** los enemigos dudan 0,1–0,4 s al verte; oírte ya no cuenta como combate hasta que te ven; el acechador avisa a los que están a 220 px; no pegan a través de paredes; una granada atrae a los que la oyen.
 
 **Comprobado sin motor:** `sim.js` (transiciones, ataque, destinos, fallo de ruta, atasco, cupo, patrullas, ruidos, aviso, torreta, perfil, reciclado) y `val/mapa.py` (con las cajas como obstáculo, ningún enemigo, spawner ni jefe de Gasolinera y Mina queda aislado). **No comprobado:** nada en GDevelop; ni el temblor en esquinas ni el coste real.
+
+**Fase 263 (ADR-148).** Pieza Incursion: el élite entra por otra entrada, va de caja en caja (`Tramo` px como mucho entre una y otra, `Registra` s en cada una) y cada `Pista.Cada` s le llega una zona donde podrías estar, con `Pista.Error` px de error. Todos se reponen con `Config.IA.Repone` cuando los dejas en paz. **Fase 265:** `ir` cruza escaleras; `c.tras` es la que te vio coger.
 
 ## 1. Qué había (antes de la fase 97)
 

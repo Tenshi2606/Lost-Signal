@@ -103,7 +103,7 @@ y `python3 Herramientas/nuevo_mapa.py Lost_Signal_Extraction.json Lost_Signal_Ex
 | Bosque | árboles que se cruzan, rocas, sendas | `ESTILO.Atraviesa`, `SENDA` |
 | Campo | llanura de día, casas unidas por caminos | `CASAS`, `SENDA`, `PALETA.Dia` |
 | Carretera | carretera sin fin con casas a los lados | `AVENIDAS`, `CALZADA` |
-| Ciudad | manzanas, avenida, edificios | `ESTILO.Grosor` 3, `AVENIDAS`, `CALZADA` |
+| Ciudad | manzanas, dos avenidas y edificios de hasta tres plantas (fase 266) | `EDIFICIOS`, `TABIQUES`, `AVENIDAS`, `CALZADA`, `Reparto.PorZona` |
 
 Cada dato se explica en la cabecera de `backrooms.py`; los colores y la luz, en `nuevo_tema.py`. Los niveles hechos a mano se siguen haciendo en GDevelop: todo lo de este apartado son tiles y datos normales. Un tile 15 en `Decoraciones` es un árbol que se cruza; en `Colisiones`, uno que no.
 

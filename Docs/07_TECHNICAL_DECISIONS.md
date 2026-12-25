@@ -975,3 +975,32 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Marca:** `Estado.Recuperado` = 1 no se quita nunca. No se vende, no se junta con lo demás, y pasa a lo que salga de desarmarlo, fabricar con él o pagarlo en un trueque. Sobrevive al suelo, a las cajas, a darlo y al guardado.
 - **Límite aceptado:** las balas recuperadas pierden la marca si se cargan en un arma y se sacan; valen menos de lo que costaron.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor ni con dos aparatos.
+
+## ADR-148 — El élite entra a saquear como otro jugador, y todos se reponen (EST-93 y 94, pedido por el usuario el 25-dic-2026)
+- **Problema:** el élite caía fácil, salía en una patrulla y no buscaba nada; un enemigo herido se quedaba herido.
+- **Un jugador más:** misma vida que tú (100), un conjunto completo de piezas que protege igual que el tuyo, y sueltas todo: arma, piezas, balas y las curas que no gastó. `Mapas.<Id>.Incursor {Encuentro, Chance, Tarda, Distancia}` lo mete una vez por expedición en una entrada que no es la tuya, lejos de todos, con aviso; la semilla decide si sale y cuándo.
+- **Qué hace:** `Enemigos.<X>.IA.Incursion` (pieza Incursion de `lsIA`): va de caja en caja, y cada cierto tiempo recibe una pista con error de por dónde andas. No sabe dónde estás: te tiene que ver u oír. Herido se cubre y se cura, como en ADR-140, ahora también si no estaba peleando.
+- **Reponerse:** `Config.IA.Repone {Tras, Ritmo, Tope}`: cualquier enemigo al que dejas en paz recupera vida poco a poco, hasta el 80 %.
+- **Medido (duelos simulados):** antes perdía 12 de 12; ahora gana 5 de 12.
+- **Límites:** no se marcha por una salida ni recoge lo que tiras. El botín de las cajas que mira no desaparece: solo se apuntan.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-149 — Las armas de los robots sobreviven gastadas y los planos salen (EST-95 y 96, pedido por el usuario el 25-dic-2026)
+- **Armas:** la que suelta un robot sale con la durabilidad de `Loot.Desgaste [min, max]`, no casi rota. Para que no sea dinero fácil, lo gastado se vende por menos: `Config.Reparacion.ValorRoto` es lo que vale a cero.
+- **Planos:** `Config.Progreso.PlanoSobre` = 1 deja que un plano pase un color del tope del mapa, y los que ya sabes no salen. Más peso en las tablas de sala, jefe, élite y zona peligrosa.
+- **Estado:** aceptada e implementada; `botin.js` mide que el riesgo siga pagando. Sin probar en el motor.
+
+## ADR-150 — Edificios por pisos con el sistema de interiores (EST-97, pedido por el usuario el 25-dic-2026)
+- **Problema:** los edificios eran de una planta y la ciudad de prueba, pequeña.
+- **Decisión:** una planta alta es otro trozo del mismo mapa, cerrado, con su `ZonaTrigger` de `Interior` "Piso". Una escalera son dos `Portal` con `Destino` vacío que se nombran por `Llegada`. Nada de cambiar de escena, ni de colisiones por altura: luz, puertas, IA, guardado y amigo funcionan como en cualquier sala.
+- **Quién lo sabe:** solo `lsInterior` (pieza Pisos). La IA pregunta `hacia` para ir de una planta a otra; el reparto cuenta las escaleras como pasos.
+- **Si te vas por la escalera:** quien te ve cogerla te sigue. No es un botón de escape.
+- **Generador:** `CASAS` con un 6.º dato, sus plantas; `EDIFICIOS` y plantilla «Ciudad». `Mapa_Centro` se ha rehecho: 144 x 112 tiles y 10 plantas altas. Cambia la regla de no ampliarlo hasta EST-05, porque el usuario lo ha pedido.
+- **Límites:** la planta alta está en otro solar: en la calle se ve como un edificio cerrado y no se dispara de una planta a otra. A la ciudad se llega por el portal del Nivel 1; luego queda en la tele.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-151 — Lo que tiras al suelo lo recoge tu amigo (EST-98, pedido por el usuario el 25-dic-2026)
+- **Decisión:** pieza Suelo de `lsRed`. Cada objeto que un jugador tira lleva un Id; los demás lo ven y lo cogen con F. Al recogerlo, el Id pasa a `SueloIdos` y desaparece para todos. Si coges solo una parte, lo que queda es un objeto nuevo. Conserva balas, desgaste, accesorios y marcas.
+- **Qué no:** el botín suelto que trae el mapa sigue siendo de cada uno. Versión de red 6: los dos necesitan el mismo juego.
+- **Límite:** si los dos lo cogen en el mismo cuarto de segundo, los dos se lo quedan, como en las cajas (ADR-134).
+- **Estado:** aceptada e implementada, simulada con red de mentira; sin probar con dos aparatos.

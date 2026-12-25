@@ -21,7 +21,7 @@ def ficha(p, D, id_mapa):
         elif n == "ZonaTrigger" and v.get("Botin"): f["ZonasBotin"].append(v["Botin"])
         elif n == "ZonaTrigger" and not v.get("Sala"): f["Zonas"].append({"Id": v.get("IDZona", 0), "Cantidad": v.get("Cantidad", 0)})
         elif n == "PuntoExtraccion": f["Extracciones"].append({"Nombre": v.get("Nombre", ""), "Tiempo": v.get("Tiempo", 0), "Tipo": v.get("Tipo") or "Libre"})
-        elif n == "Portal": f["Portales"].append({"Id": v.get("Id", ""), "Destino": v.get("Destino", "")})
+        elif n == "Portal" and v.get("Destino"): f["Portales"].append({"Id": v.get("Id", ""), "Destino": v.get("Destino", "")})
     f["Firma"] = hashlib.sha256(json.dumps(rel, ensure_ascii=False).encode()).hexdigest()[:16]
     return f
 if __name__ == "__main__":
