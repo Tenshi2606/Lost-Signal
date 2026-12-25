@@ -60972,9 +60972,41 @@
                       "type": "string",
                       "value": "Reparando",
                       "persistentUuid": "f14cb5d4-bf0b-404d-9b45-fb2f906a8b68"
+                    },
+                    {
+                      "name": "Calma",
+                      "type": "number",
+                      "value": 0.9,
+                      "persistentUuid": "a4a588ca-dbcc-4b63-a8c9-56c145833c4c"
                     }
                   ],
                   "persistentUuid": "fa20a2d2-2690-4126-9097-b79603e84e23"
+                },
+                {
+                  "name": "Repone",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Tras",
+                      "type": "number",
+                      "value": 8,
+                      "persistentUuid": "f9e68b4e-9dfc-4902-a1cd-9a94f805868d"
+                    },
+                    {
+                      "name": "Ritmo",
+                      "type": "number",
+                      "value": 0.05,
+                      "persistentUuid": "57c8a643-cee5-45bd-a3c6-0a86f6e82a56"
+                    },
+                    {
+                      "name": "Tope",
+                      "type": "number",
+                      "value": 0.8,
+                      "persistentUuid": "c61b33fd-aaaf-4734-8a76-ead067145940"
+                    }
+                  ],
+                  "persistentUuid": "aa74e613-5f43-4cc7-aac0-6f0de5e77c22"
                 }
               ]
             },
@@ -74157,6 +74189,32 @@
                             }
                           ],
                           "persistentUuid": "c39bae05-e571-40ee-b4e4-21d8d6435d6c"
+                        },
+                        {
+                          "name": "Lateral",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Paso",
+                              "type": "number",
+                              "value": 48,
+                              "persistentUuid": "5a2d7ad0-d5f2-4cee-903c-9926204cef3f"
+                            },
+                            {
+                              "name": "Cada",
+                              "type": "number",
+                              "value": 1.1,
+                              "persistentUuid": "18704eea-1243-4f6c-9f14-e2f3d0dbca08"
+                            },
+                            {
+                              "name": "Velocidad",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "d332044b-31a0-4fac-8e9b-3001b6b45dbb"
+                            }
+                          ],
+                          "persistentUuid": "518f325c-55ed-498c-ba89-e388570156c9"
                         }
                       ]
                     },
@@ -75078,6 +75136,46 @@
                       "type": "number",
                       "value": 0,
                       "persistentUuid": "553cb4a2-daff-4ff1-b57c-d6019e132c55"
+                    },
+                    {
+                      "name": "Cura",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "307738f5-20a3-4862-85c6-239c7e36842b"
+                        },
+                        {
+                          "name": "Objetos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "SelladorIndustrial",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "3c333382-5cac-43ec-af32-f88eb32205fe"
+                            }
+                          ],
+                          "persistentUuid": "fb89fdc2-98c7-475b-82d4-03af6af0e490"
+                        },
+                        {
+                          "name": "Suelta",
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "3186965d-8980-42bf-8ab0-831aaac0a30a"
+                        },
+                        {
+                          "name": "Vida",
+                          "type": "number",
+                          "value": 0.45,
+                          "persistentUuid": "c62b7bb6-4104-406e-a3f4-f96db2df977c"
+                        }
+                      ],
+                      "persistentUuid": "bfee0646-624a-4775-a27b-b1c847d57780"
                     }
                   ]
                 },
@@ -77967,6 +78065,46 @@
                           "persistentUuid": "51ef7a0b-ed4a-4505-bb8b-c783ec171389"
                         }
                       ]
+                    },
+                    {
+                      "name": "Cura",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "cd2d9eeb-553b-41ad-b508-bee5dff6e118"
+                        },
+                        {
+                          "name": "Objetos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "KitReparacion",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "5ddadadb-ccdb-4892-b899-9678b4bbf938"
+                            }
+                          ],
+                          "persistentUuid": "f95dac16-8a6a-4c32-8336-422daad97d5d"
+                        },
+                        {
+                          "name": "Suelta",
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "1c99ef30-1e6c-403a-9ccb-8cc8dd597343"
+                        },
+                        {
+                          "name": "Vida",
+                          "type": "number",
+                          "value": 0.35,
+                          "persistentUuid": "302f7595-8e19-412d-aee4-218cd67f1361"
+                        }
+                      ],
+                      "persistentUuid": "3ef4a93a-e7e6-4df1-8098-9d4e16f0e8fe"
                     }
                   ]
                 },
@@ -79556,6 +79694,32 @@
                           "type": "number",
                           "value": 0.5,
                           "persistentUuid": "1667b767-b7e0-46ee-92c6-2526b5fc0d6a"
+                        },
+                        {
+                          "name": "Lateral",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Paso",
+                              "type": "number",
+                              "value": 56,
+                              "persistentUuid": "b484db50-8dd1-4c3f-83a4-eae5404538c0"
+                            },
+                            {
+                              "name": "Cada",
+                              "type": "number",
+                              "value": 0.7,
+                              "persistentUuid": "5fe5833c-2d84-4afc-8d93-eedda8122369"
+                            },
+                            {
+                              "name": "Velocidad",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "129e842d-de42-49bb-9f91-9af53be48150"
+                            }
+                          ],
+                          "persistentUuid": "3dfdf6a4-4bc9-4ccd-94fc-723d66dbcc58"
                         }
                       ],
                       "persistentUuid": "03fa75dc-be8a-4527-83c8-556d9c51ab35"
@@ -79667,6 +79831,46 @@
                         }
                       ],
                       "persistentUuid": "0056545e-2f6d-49a3-a100-1ab2af85bca3"
+                    },
+                    {
+                      "name": "Cura",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "d683937e-ad6a-4bfe-b269-3861d7995f55"
+                        },
+                        {
+                          "name": "Objetos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "SelladorIndustrial",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "ad3ae990-9b7b-4cff-a5d5-3c43d951723d"
+                            }
+                          ],
+                          "persistentUuid": "f3325a9a-e16e-4823-b8fd-4f8096cfe0af"
+                        },
+                        {
+                          "name": "Suelta",
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "9eb0dc6d-e2ee-483a-947e-aa2006ee485e"
+                        },
+                        {
+                          "name": "Vida",
+                          "type": "number",
+                          "value": 0.45,
+                          "persistentUuid": "aa7b167d-275c-4759-a481-88c9b3192383"
+                        }
+                      ],
+                      "persistentUuid": "042a797d-aa4c-4fdc-a6cd-8ba340e5558a"
                     }
                   ],
                   "persistentUuid": "2d81e7f0-cdc1-4a20-9b07-f1e3ff6d16cd"
@@ -80426,6 +80630,46 @@
                         }
                       ],
                       "persistentUuid": "be94dbd9-1e70-4593-ab8b-ea373afc1db4"
+                    },
+                    {
+                      "name": "Cura",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Cada",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "321f3925-cd6a-41f2-85eb-c0b1b3229e34"
+                        },
+                        {
+                          "name": "Objetos",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "KitReparacion",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "fc2766c4-37e9-4464-a151-ab2b5744cbc9"
+                            }
+                          ],
+                          "persistentUuid": "f1d3332f-1f67-4474-979d-b6ff86cf00ae"
+                        },
+                        {
+                          "name": "Suelta",
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "1d780f96-6f62-4976-a297-556eb20a6d5c"
+                        },
+                        {
+                          "name": "Vida",
+                          "type": "number",
+                          "value": 0.45,
+                          "persistentUuid": "0e5cbffc-b084-4c23-aba1-2b19fc32b234"
+                        }
+                      ],
+                      "persistentUuid": "c364f54a-80db-4a02-8768-3558f4d89a30"
                     }
                   ],
                   "persistentUuid": "f9db4280-bd9b-422e-bf1f-1b6a6400630c"
@@ -81420,7 +81664,7 @@
                         {
                           "name": "Dispersion",
                           "type": "number",
-                          "value": 4,
+                          "value": 3,
                           "persistentUuid": "5fd3f3d6-6699-4c19-9499-d83573cee51d"
                         },
                         {
@@ -81444,7 +81688,7 @@
                         {
                           "name": "VelocidadBala",
                           "type": "number",
-                          "value": 0.6,
+                          "value": 0.8,
                           "persistentUuid": "30a1122e-8968-4f40-b358-2cce82dcf961"
                         },
                         {
@@ -81535,6 +81779,12 @@
                             }
                           ],
                           "persistentUuid": "bc00b34b-b523-40c9-a2bb-5065fc5ac144"
+                        },
+                        {
+                          "name": "Predice",
+                          "type": "number",
+                          "value": 0.6,
+                          "persistentUuid": "c07205ed-e9f3-4c6f-89ec-575befd43bdf"
                         }
                       ],
                       "persistentUuid": "bd876830-6543-4f00-8212-2279ad7db110"
@@ -81548,7 +81798,7 @@
                     {
                       "name": "Dano",
                       "type": "number",
-                      "value": 0.42,
+                      "value": 0.6,
                       "persistentUuid": "01032a54-b5f9-4a7f-8ff0-7bedcc3921f0"
                     },
                     {
@@ -81966,26 +82216,26 @@
                         {
                           "name": "Agresividad",
                           "type": "number",
-                          "value": 0.45,
-                          "persistentUuid": "9bd222ee-2dd7-4fed-b030-65a6fee9bb33"
+                          "value": 0.3,
+                          "persistentUuid": "64aa1f02-494d-4550-b85b-f0da27cb7823"
                         },
                         {
                           "name": "BuscaCobertura",
                           "type": "number",
-                          "value": 3.5,
-                          "persistentUuid": "af4c00e5-a0ef-4dbc-86a5-bbaedfc5ae3d"
+                          "value": 2,
+                          "persistentUuid": "bae468ae-5ad3-4d84-844e-9447cd120c8a"
                         },
                         {
                           "name": "Exposicion",
                           "type": "number",
-                          "value": 2.5,
-                          "persistentUuid": "f65bfb75-0130-47b1-aed8-87bb722a4e34"
+                          "value": 2.2,
+                          "persistentUuid": "cda1f3f1-3de1-43ce-98a7-ba95af2bb62c"
                         },
                         {
                           "name": "Recuperacion",
                           "type": "number",
                           "value": 1,
-                          "persistentUuid": "451b535c-5813-4fa1-aed6-8c23fc762e8e"
+                          "persistentUuid": "1e845234-f5dd-4769-a516-5d1703989cde"
                         },
                         {
                           "name": "Asoma",
@@ -81996,19 +82246,45 @@
                               "name": "Rafagas",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "9f33bd5a-2de2-43ff-8a2d-9edd4c228f8b"
+                              "persistentUuid": "be289994-179e-4b4f-b86f-018312465749"
                             },
                             {
                               "name": "Veces",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "a155d627-c7b8-4cb7-a4fb-e011c6bca7b1"
+                              "persistentUuid": "276064b2-d7f5-4be9-b934-91a33e12ee10"
                             }
                           ],
-                          "persistentUuid": "74dedfc1-652b-4ff5-8c3e-788ec6450063"
+                          "persistentUuid": "272ede4b-9b47-49cc-81e3-68dfe6105442"
+                        },
+                        {
+                          "name": "Lateral",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Paso",
+                              "type": "number",
+                              "value": 56,
+                              "persistentUuid": "dfb58540-3ef2-4f4e-87f8-cfa71c6cd9ed"
+                            },
+                            {
+                              "name": "Cada",
+                              "type": "number",
+                              "value": 0.5,
+                              "persistentUuid": "66d785c5-a718-4c47-b147-ff79d38fc6bd"
+                            },
+                            {
+                              "name": "Velocidad",
+                              "type": "number",
+                              "value": 1.15,
+                              "persistentUuid": "0e26d344-cbe3-40dd-99e8-0548ffc37965"
+                            }
+                          ],
+                          "persistentUuid": "124cb035-f978-46d9-af4d-ea0aa17acfb7"
                         }
                       ],
-                      "persistentUuid": "08084d81-662e-4a14-91ed-00c94faa64de"
+                      "persistentUuid": "dd80ef06-9ab6-4158-96dc-b7a3be43cb78"
                     },
                     {
                       "name": "Esquiva",
@@ -82068,8 +82344,8 @@
                         {
                           "name": "Cada",
                           "type": "number",
-                          "value": 4,
-                          "persistentUuid": "d35efdf8-8712-4832-9e3f-9d4f89fa49db"
+                          "value": 3,
+                          "persistentUuid": "02fac1b4-efa5-4707-aa90-e74b40d083cf"
                         },
                         {
                           "name": "Objetos",
@@ -82079,32 +82355,32 @@
                             {
                               "name": "KitReparacion",
                               "type": "number",
-                              "value": 1,
-                              "persistentUuid": "27b7e233-420e-42df-a4ca-26a11be6ac90"
+                              "value": 2,
+                              "persistentUuid": "d7a2132b-b6b4-4096-8e50-9d71ad936125"
                             },
                             {
                               "name": "SelladorIndustrial",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "10de9946-a743-40bc-9336-26e4bc7fa8dd"
+                              "persistentUuid": "b5ac4956-fe30-45a4-bb12-f6916898f6f4"
                             }
                           ],
-                          "persistentUuid": "7bc0cc07-b699-4eef-8063-e0f448e9aed5"
+                          "persistentUuid": "bf025fac-4dda-4424-8bd7-6f9d9c2589be"
                         },
                         {
                           "name": "Suelta",
                           "type": "number",
-                          "value": 0.5,
-                          "persistentUuid": "0f101a54-bde0-4b21-8383-5431cbded582"
+                          "value": 1,
+                          "persistentUuid": "ea1dd5ce-99bc-4033-ad35-a571ec14af4e"
                         },
                         {
                           "name": "Vida",
                           "type": "number",
-                          "value": 0.5,
-                          "persistentUuid": "b2b96686-aeea-4734-b8bc-4a4393735de0"
+                          "value": 0.55,
+                          "persistentUuid": "f269f444-0e16-4c9e-a2b7-776bc696dd8c"
                         }
                       ],
-                      "persistentUuid": "34fa04ac-2739-4a66-b95a-81e496a8e2fe"
+                      "persistentUuid": "762e58f1-e0fb-435d-a9ad-df7ae5d02337"
                     },
                     {
                       "name": "Dash",
@@ -82181,6 +82457,70 @@
                         }
                       ],
                       "persistentUuid": "7c3508aa-a7aa-42a0-9e86-c68c1ee854b4"
+                    },
+                    {
+                      "name": "Incursion",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Tramo",
+                          "type": "number",
+                          "value": 900,
+                          "persistentUuid": "6e626a3f-61ae-494f-b3aa-7250daccb80c"
+                        },
+                        {
+                          "name": "Rastro",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "4529a151-e888-48c8-9212-d0d360e08a25"
+                        },
+                        {
+                          "name": "Pista",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Cada",
+                              "type": "number",
+                              "value": 35,
+                              "persistentUuid": "fe085d04-ba7c-4f4d-9490-e8b2af928fbf"
+                            },
+                            {
+                              "name": "Error",
+                              "type": "number",
+                              "value": 220,
+                              "persistentUuid": "8db5902f-b6cd-4c40-abc1-cc29cb65c5e5"
+                            }
+                          ],
+                          "persistentUuid": "81ca1c24-9015-471b-85b4-121e187d57cb"
+                        },
+                        {
+                          "name": "Registra",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "84d793b5-6c9d-4cc7-a366-8eb78ee571bd"
+                        },
+                        {
+                          "name": "Velocidad",
+                          "type": "number",
+                          "value": 0.85,
+                          "persistentUuid": "aab84204-bf1f-421d-af94-d672febe2552"
+                        },
+                        {
+                          "name": "Carga",
+                          "type": "number",
+                          "value": 5,
+                          "persistentUuid": "d158498d-fc0a-41c9-bbde-17c0412de027"
+                        },
+                        {
+                          "name": "Viaje",
+                          "type": "number",
+                          "value": 40,
+                          "persistentUuid": "7c2e7e87-8649-4933-8e2d-547f107f504a"
+                        }
+                      ],
+                      "persistentUuid": "9f2e7abd-bb9b-4719-843d-b87916ad24f2"
                     }
                   ],
                   "persistentUuid": "a7d5d2fd-ee61-4ebf-992a-6ad17e03284d"
@@ -82193,7 +82533,7 @@
                     {
                       "name": "Arma",
                       "type": "number",
-                      "value": 0.6,
+                      "value": 1,
                       "persistentUuid": "3b1cfead-4d50-4793-b999-1d07d3ecef43"
                     },
                     {
@@ -82232,7 +82572,7 @@
                     {
                       "name": "Piezas",
                       "type": "number",
-                      "value": 0.45,
+                      "value": 1,
                       "persistentUuid": "2bc10a72-1d48-4994-945e-f9f3f01d65e0"
                     },
                     {
@@ -82258,7 +82598,7 @@
                     {
                       "name": "Vida",
                       "type": "number",
-                      "value": 60,
+                      "value": 100,
                       "persistentUuid": "f412e4cb-b1eb-48cd-9789-6907135190dc"
                     }
                   ],
@@ -82297,16 +82637,16 @@
                           "name": "Conjunto",
                           "type": "string",
                           "value": "EliteLigero",
-                          "persistentUuid": "ab05e698-8c9a-4be5-8b56-19c73d67546e"
+                          "persistentUuid": "0043ceea-8b1b-44cf-8c56-e6bd6ae3c9e6"
                         },
                         {
                           "name": "Peso",
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "d0b943e1-f254-40cb-9962-ef3b8c8968d6"
+                          "persistentUuid": "811a3413-2d83-49b9-aa77-8f566c6a3ab1"
                         }
                       ],
-                      "persistentUuid": "e3c85201-0006-4e9e-91ae-1afcaef92306"
+                      "persistentUuid": "9911bcf6-8012-4fe7-822e-981e869f9034"
                     },
                     {
                       "type": "structure",
@@ -82316,16 +82656,16 @@
                           "name": "Conjunto",
                           "type": "string",
                           "value": "EliteAsalto",
-                          "persistentUuid": "9f2b11ab-bd02-42a3-9ac3-7dfc4f541d9b"
+                          "persistentUuid": "7292e7bf-7276-4aa6-95ea-105b34174251"
                         },
                         {
                           "name": "Peso",
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "18334df1-db50-44a8-841b-cf31275cea9b"
+                          "persistentUuid": "80f14eac-efa3-40de-9523-1883421a4b3e"
                         }
                       ],
-                      "persistentUuid": "40e04824-d606-4a98-a9da-b5d7604268ba"
+                      "persistentUuid": "86f072bd-be87-4466-834e-777155c10c1a"
                     },
                     {
                       "type": "structure",
@@ -82335,16 +82675,16 @@
                           "name": "Conjunto",
                           "type": "string",
                           "value": "EliteDuelo",
-                          "persistentUuid": "235b1ab9-bde2-4d9a-bf62-e57962dfbabb"
+                          "persistentUuid": "ed8f4b58-aa5d-4f82-ade0-442b63854b85"
                         },
                         {
                           "name": "Peso",
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "f20f348c-c8ae-482f-bf8b-ddf0433bf838"
+                          "persistentUuid": "f9ec0bb5-579e-46fc-9a00-60b4969d5a50"
                         }
                       ],
-                      "persistentUuid": "1ceeafa8-315b-43cd-82af-4e645eaf53ec"
+                      "persistentUuid": "7920e0fe-6f3f-4ea6-bc2d-9450ce8bc34e"
                     },
                     {
                       "type": "structure",
@@ -82354,16 +82694,16 @@
                           "name": "Conjunto",
                           "type": "string",
                           "value": "EliteLince",
-                          "persistentUuid": "54e7e053-0421-4413-9337-87a8b8e16189"
+                          "persistentUuid": "417d7a68-a913-4e3e-8b7f-69ec6b784906"
                         },
                         {
                           "name": "Peso",
                           "type": "number",
                           "value": 3,
-                          "persistentUuid": "444d6df8-389d-40e9-8bb0-e1abc03072b7"
+                          "persistentUuid": "421d24ea-4c61-4170-adcd-83f521a61b44"
                         }
                       ],
-                      "persistentUuid": "dd4abd96-bf1c-4e7d-9954-9992e28f8823"
+                      "persistentUuid": "df1240c4-970f-4fad-9103-f448d7d584ec"
                     },
                     {
                       "type": "structure",
@@ -82373,16 +82713,16 @@
                           "name": "Conjunto",
                           "type": "string",
                           "value": "EliteTirador",
-                          "persistentUuid": "54f03145-cdcc-425b-a832-429e08955f66"
+                          "persistentUuid": "14a27f09-9511-483d-818f-4a1bf508a878"
                         },
                         {
                           "name": "Peso",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "982df52f-bf94-4dfa-b748-2d137c8218dc"
+                          "persistentUuid": "0e48ee66-ddee-4732-b9e8-8a4bf6a39476"
                         }
                       ],
-                      "persistentUuid": "8b4e62af-9756-4ff0-a0bc-f0151dd3c65d"
+                      "persistentUuid": "620603bc-3925-4fdb-859e-eafb6029e7cc"
                     },
                     {
                       "type": "structure",
@@ -82392,16 +82732,16 @@
                           "name": "Conjunto",
                           "type": "string",
                           "value": "EliteEnergia",
-                          "persistentUuid": "d1b81586-f33f-401e-b6d7-473f299d46b4"
+                          "persistentUuid": "7bf1235b-bf17-426c-be7b-cc9cf6dcd149"
                         },
                         {
                           "name": "Peso",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "69f5d155-f646-4067-9069-7138519d2e62"
+                          "persistentUuid": "ad7fddcb-5253-4734-9ed3-46f4b53bcf46"
                         }
                       ],
-                      "persistentUuid": "973e2e8a-bcd1-4809-8337-bca2adaf64e8"
+                      "persistentUuid": "c03ebb4e-9ed2-48d8-bcbe-2b44f06491f9"
                     },
                     {
                       "type": "structure",
@@ -82411,19 +82751,57 @@
                           "name": "Conjunto",
                           "type": "string",
                           "value": "EliteTitan",
-                          "persistentUuid": "1b006403-0368-4a3f-8d28-e903c3ebb1e7"
+                          "persistentUuid": "87e857a6-01d1-4693-a600-9befe7812191"
                         },
                         {
                           "name": "Peso",
                           "type": "number",
                           "value": 2,
-                          "persistentUuid": "9562c563-c05d-44c8-8024-711f60568502"
+                          "persistentUuid": "1bb016d7-508e-439e-a4e8-84174358d2f7"
                         }
                       ],
-                      "persistentUuid": "391b997e-0963-48dc-b6cf-b3fe80697a70"
+                      "persistentUuid": "67f7a7ee-9e45-40bf-89a6-9dc8eec4c3c1"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Conjunto",
+                          "type": "string",
+                          "value": "EliteBruto",
+                          "persistentUuid": "4d60767f-8a3d-4261-8728-465a011823d7"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "41796ded-ba4a-4dd8-83f1-162366f41040"
+                        }
+                      ],
+                      "persistentUuid": "545ac573-b703-4cab-9d18-547371aa0a76"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Conjunto",
+                          "type": "string",
+                          "value": "EliteCorto",
+                          "persistentUuid": "abeb7c72-4e75-41fb-89f7-55dee4b3d1f6"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "2e4a8c95-ce92-42ab-9fc5-04ad9d2cd4f4"
+                        }
+                      ],
+                      "persistentUuid": "e6cb19ef-f52a-4392-ad6c-8d628cf1b9b1"
                     }
                   ],
-                  "persistentUuid": "8c35d58e-f1ff-48f7-b998-85830ddab467"
+                  "persistentUuid": "44ebbe5d-1ef3-4087-8050-1eb87f21b182"
                 }
               ],
               "persistentUuid": "d81b2b6b-edf7-42e0-8eb7-35f446ad1a3d"
@@ -89181,6 +89559,12 @@
                               "type": "string",
                               "value": "Backpack sorted to make room",
                               "persistentUuid": "53a75389-5a66-4282-ab3d-ef014402ada6"
+                            },
+                            {
+                              "name": "Incursor",
+                              "type": "string",
+                              "value": "Another robot has entered the area",
+                              "persistentUuid": "397d5d4d-832a-4ab3-8579-912e384dbd3a"
                             }
                           ]
                         },
@@ -114950,6 +115334,52 @@
                     }
                   ],
                   "persistentUuid": "a5d85593-a6ba-4b0a-8841-495018301c56"
+                },
+                {
+                  "name": "Incursor",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Encuentro",
+                      "type": "string",
+                      "value": "Ronda_Elite",
+                      "persistentUuid": "a7c5d338-f67c-41bc-8e8f-8c35c5734324"
+                    },
+                    {
+                      "name": "Chance",
+                      "type": "number",
+                      "value": 0.35,
+                      "persistentUuid": "9be973d6-a597-48c9-8eb0-dadd255dfdf7"
+                    },
+                    {
+                      "name": "Tarda",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "f753e161-608a-4ac2-89c2-8db742b36c4a"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 180,
+                          "persistentUuid": "27e47bda-09d8-4233-a6c2-55c337193d1d"
+                        }
+                      ],
+                      "persistentUuid": "0feadb07-40d5-478c-9e84-148c12423ee0"
+                    },
+                    {
+                      "name": "Distancia",
+                      "type": "number",
+                      "value": 700,
+                      "persistentUuid": "558e4e4a-8a14-4893-9c63-76b449e02deb"
+                    }
+                  ],
+                  "persistentUuid": "d654a9eb-2540-4a68-8698-449aada5f00b"
                 }
               ]
             },
@@ -115128,13 +115558,13 @@
                               "name": "Encuentro",
                               "type": "string",
                               "value": "Ronda_Robots",
-                              "persistentUuid": "21dbc20e-1079-416e-8615-e0ad6c0111a5"
+                              "persistentUuid": "b76470d7-fa8a-4be8-be43-7a0577bdcbfb"
                             },
                             {
                               "name": "Peso",
                               "type": "number",
                               "value": 5,
-                              "persistentUuid": "f4da1d40-cfca-4d08-9338-4d1df5aba1da"
+                              "persistentUuid": "6d1c13e0-714e-4248-821c-0a8602f03330"
                             },
                             {
                               "name": "Rutas",
@@ -115144,23 +115574,23 @@
                                 {
                                   "type": "string",
                                   "value": "Robots_A",
-                                  "persistentUuid": "b6ca21ea-090b-4a82-96e6-8271d1f8380c"
+                                  "persistentUuid": "5bdcfbc8-5520-4a33-b819-1b2d83800a26"
                                 },
                                 {
                                   "type": "string",
                                   "value": "Robots_B",
-                                  "persistentUuid": "92ccdc3d-9f7d-4448-a0e8-8b212f317e14"
+                                  "persistentUuid": "7f88fb6d-451d-46e9-a10b-eadd29782b33"
                                 },
                                 {
                                   "type": "string",
                                   "value": "Robots_C",
-                                  "persistentUuid": "e3dcfa94-5ac5-4eed-9c55-a5358f8057ff"
+                                  "persistentUuid": "32a56e26-868c-43f3-8f9a-c5b1400a8f7f"
                                 }
                               ],
-                              "persistentUuid": "0ef94ad3-6a80-4474-9505-588bf9f708bf"
+                              "persistentUuid": "ba54b2b3-0cbb-4509-ae92-add7e2ef7945"
                             }
                           ],
-                          "persistentUuid": "678a5a42-2588-401d-94be-2180e90e023d"
+                          "persistentUuid": "b951431f-af31-49ed-b514-cef02cf33bbe"
                         },
                         {
                           "type": "structure",
@@ -115170,13 +115600,13 @@
                               "name": "Encuentro",
                               "type": "string",
                               "value": "Ronda_Pesada",
-                              "persistentUuid": "44dd54ee-e7dc-4d81-a4e1-f19330f8e071"
+                              "persistentUuid": "d35d197e-e8d4-479f-a1e7-a909a6e8ad6e"
                             },
                             {
                               "name": "Peso",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "63a4e9db-4c52-409c-b481-339d3ca11853"
+                              "persistentUuid": "974aaa2a-b119-4170-b0c8-9bf36dadd6c7"
                             },
                             {
                               "name": "Rutas",
@@ -115186,23 +115616,23 @@
                                 {
                                   "type": "string",
                                   "value": "Robots_A",
-                                  "persistentUuid": "6345396c-afca-4316-8642-f94927b2517d"
+                                  "persistentUuid": "d0efb664-da36-42c2-bec9-10ccf48a0232"
                                 },
                                 {
                                   "type": "string",
                                   "value": "Robots_B",
-                                  "persistentUuid": "df3b0fc3-ba7c-4c2a-ae44-67e453171bf6"
+                                  "persistentUuid": "002fd642-9dc3-4bc8-ad85-b4113042af7c"
                                 },
                                 {
                                   "type": "string",
                                   "value": "Robots_C",
-                                  "persistentUuid": "461b3bd6-5ec4-4f12-a04f-e3ff233bf95d"
+                                  "persistentUuid": "3b5b5f01-d89a-45f0-843c-a1b480088b97"
                                 }
                               ],
-                              "persistentUuid": "c1365c1a-87b8-4447-bc06-025ab73df992"
+                              "persistentUuid": "ddadf991-f3c8-4cf1-a225-17c768fc3811"
                             }
                           ],
-                          "persistentUuid": "7f1e7f24-86ba-4258-b1d7-9207c739eab5"
+                          "persistentUuid": "b1636acf-d894-4f2d-aca6-63eca71e3210"
                         },
                         {
                           "type": "structure",
@@ -115212,13 +115642,13 @@
                               "name": "Encuentro",
                               "type": "string",
                               "value": "Ronda_Skorn",
-                              "persistentUuid": "0e46e1f3-931d-4114-8743-674602809f78"
+                              "persistentUuid": "2fa0ef71-335b-4def-876f-49459f8cba7c"
                             },
                             {
                               "name": "Peso",
                               "type": "number",
                               "value": 3,
-                              "persistentUuid": "192172e5-024e-4b18-bec4-771fe3a39a1d"
+                              "persistentUuid": "798bc924-5ee2-4039-a1fb-9ce70e95896a"
                             },
                             {
                               "name": "Rutas",
@@ -115228,18 +115658,18 @@
                                 {
                                   "type": "string",
                                   "value": "Skorn_A",
-                                  "persistentUuid": "12233405-8825-4898-8355-8059ab76e034"
+                                  "persistentUuid": "a76152b1-c5e2-4865-823d-6f5643fdfbcc"
                                 },
                                 {
                                   "type": "string",
                                   "value": "Skorn_B",
-                                  "persistentUuid": "338d4117-8640-4760-af60-cf31ed0c215f"
+                                  "persistentUuid": "144215e5-748b-4d89-ac6d-c9fdfcf6fefa"
                                 }
                               ],
-                              "persistentUuid": "eb8c142e-a096-4313-b321-a9388e825720"
+                              "persistentUuid": "c50394b8-20c2-4584-8b86-fa3a093b76f6"
                             }
                           ],
-                          "persistentUuid": "af1737a5-b75e-4cc1-a12f-8e15a656362c"
+                          "persistentUuid": "7fc990bc-55bf-4ae9-967c-2b2635f7837e"
                         },
                         {
                           "type": "structure",
@@ -115249,13 +115679,13 @@
                               "name": "Encuentro",
                               "type": "string",
                               "value": "Ronda_SkornBruto",
-                              "persistentUuid": "a5b43d0f-6e65-4023-9a26-815efe463a2e"
+                              "persistentUuid": "ab7a5e7b-969c-4b83-94ab-8af78f0a25bf"
                             },
                             {
                               "name": "Peso",
                               "type": "number",
                               "value": 2,
-                              "persistentUuid": "9fd9faae-afc1-457c-9e94-d757a09b0e6a"
+                              "persistentUuid": "51b8d489-dc19-4b2b-8a26-4024d4776965"
                             },
                             {
                               "name": "Rutas",
@@ -115265,18 +115695,18 @@
                                 {
                                   "type": "string",
                                   "value": "Skorn_A",
-                                  "persistentUuid": "6703dc5d-74bb-4d19-96fb-141e287f1d7a"
+                                  "persistentUuid": "c944de99-6f98-497b-87fd-44d8d1e6f6e0"
                                 },
                                 {
                                   "type": "string",
                                   "value": "Skorn_B",
-                                  "persistentUuid": "8b52300f-c9cd-43d9-84a4-4f3ceff57b60"
+                                  "persistentUuid": "16cd69a6-6e29-4227-9b4a-0fdc4a5d1c52"
                                 }
                               ],
-                              "persistentUuid": "16c13e12-9b31-4d15-b011-95dcdaa739f5"
+                              "persistentUuid": "2a2ae3b1-9f24-4e38-9d3d-dd1791d36c49"
                             }
                           ],
-                          "persistentUuid": "93c50818-4a35-4724-b861-a71cbc8f49fe"
+                          "persistentUuid": "7a49a4f0-5070-48f8-ba3e-73810e141dc5"
                         },
                         {
                           "type": "structure",
@@ -115286,13 +115716,13 @@
                               "name": "Encuentro",
                               "type": "string",
                               "value": "Ronda_Explorador",
-                              "persistentUuid": "473d4390-992e-47bd-9b8e-289d093053f4"
+                              "persistentUuid": "c1b7d59f-a52a-4f44-b167-985c9a7e5e5e"
                             },
                             {
                               "name": "Peso",
                               "type": "number",
                               "value": 1,
-                              "persistentUuid": "58dc4cfb-1c8f-4c85-a0d2-40844480ade6"
+                              "persistentUuid": "b74b08f3-bd5e-4bcc-a635-d6e64dea827c"
                             },
                             {
                               "name": "Rutas",
@@ -115302,18 +115732,18 @@
                                 {
                                   "type": "string",
                                   "value": "Explora_A",
-                                  "persistentUuid": "100efe4f-4ee8-441d-938f-a3f36052e707"
+                                  "persistentUuid": "6c1c22c6-b9a6-42f8-9fcd-c27d3f91cffa"
                                 },
                                 {
                                   "type": "string",
                                   "value": "Explora_B",
-                                  "persistentUuid": "92b71c7e-97b2-4c92-b6f2-6a80de5c63fd"
+                                  "persistentUuid": "c8d3301e-4375-40ce-9478-4e561cd596bb"
                                 }
                               ],
-                              "persistentUuid": "89aa3917-26ab-4c05-8abd-966d227ce3df"
+                              "persistentUuid": "cfc72b54-8e50-46c8-a504-8c62cdda082c"
                             }
                           ],
-                          "persistentUuid": "879d9b48-94b7-4ff6-bad9-47b390bb4b1b"
+                          "persistentUuid": "8edb757a-c9c3-4988-a54e-21d6a47ac1bc"
                         },
                         {
                           "type": "structure",
@@ -115323,13 +115753,13 @@
                               "name": "Encuentro",
                               "type": "string",
                               "value": "Ronda_Manada",
-                              "persistentUuid": "ac9aff78-be9b-4bef-94cb-ff88344f431b"
+                              "persistentUuid": "1dd6b370-40d5-45b1-97c1-2f92432f03c8"
                             },
                             {
                               "name": "Peso",
                               "type": "number",
                               "value": 1,
-                              "persistentUuid": "7dfc2825-ec04-4817-9512-695c8ddd8ad0"
+                              "persistentUuid": "8d210e70-5373-446b-8270-ff6c1407266b"
                             },
                             {
                               "name": "Rutas",
@@ -115339,63 +115769,21 @@
                                 {
                                   "type": "string",
                                   "value": "Skorn_A",
-                                  "persistentUuid": "a613a09c-ade4-4549-83d1-6a57bf13436e"
+                                  "persistentUuid": "df02e92a-6711-4fa7-97a9-1d62e29485e1"
                                 },
                                 {
                                   "type": "string",
                                   "value": "Skorn_B",
-                                  "persistentUuid": "d9cd8a78-4949-45c9-ba60-608bcd1d1bbe"
+                                  "persistentUuid": "de2364d9-f722-4bf1-ad5d-f8486a23b311"
                                 }
                               ],
-                              "persistentUuid": "e0f09380-f19f-4194-be55-0c5b28308ed9"
+                              "persistentUuid": "ba9973e0-a6f1-4d66-8326-d5929a59f2e7"
                             }
                           ],
-                          "persistentUuid": "324a5441-2151-4a3f-85ba-926b3a3bc8ef"
-                        },
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Encuentro",
-                              "type": "string",
-                              "value": "Ronda_Elite",
-                              "persistentUuid": "8ea992ad-5872-43ee-a92c-d59eb2f61401"
-                            },
-                            {
-                              "name": "Peso",
-                              "type": "number",
-                              "value": 1,
-                              "persistentUuid": "30a7d3e0-fb92-4d60-ac7e-c776186f2102"
-                            },
-                            {
-                              "name": "Rutas",
-                              "type": "array",
-                              "folded": true,
-                              "children": [
-                                {
-                                  "type": "string",
-                                  "value": "Robots_A",
-                                  "persistentUuid": "8719cc53-5389-4cec-95ff-79600b025423"
-                                },
-                                {
-                                  "type": "string",
-                                  "value": "Robots_B",
-                                  "persistentUuid": "84ab25b4-6d51-4e34-9999-ef77c2c4ce49"
-                                },
-                                {
-                                  "type": "string",
-                                  "value": "Robots_C",
-                                  "persistentUuid": "1d7d9fe0-f955-4af1-a7df-c368e96f1255"
-                                }
-                              ],
-                              "persistentUuid": "fff384fe-409e-4d10-80ff-f3ca23929d81"
-                            }
-                          ],
-                          "persistentUuid": "36b63cf6-59c0-49d7-a311-315b837269a2"
+                          "persistentUuid": "add76418-7443-4353-b17e-e471540489b1"
                         }
                       ],
-                      "persistentUuid": "e48998da-db4e-42ce-b36e-a7692839fdbf"
+                      "persistentUuid": "65b2d2c1-060b-4ec8-bf53-0a4b8a18261f"
                     }
                   ]
                 },
@@ -117007,6 +117395,52 @@
                     }
                   ],
                   "persistentUuid": "3e4e45e4-5441-43c0-8644-863ff6700e89"
+                },
+                {
+                  "name": "Incursor",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Encuentro",
+                      "type": "string",
+                      "value": "Ronda_Elite",
+                      "persistentUuid": "c0e88cb6-4952-4eb5-a8b6-8d99bc10f597"
+                    },
+                    {
+                      "name": "Chance",
+                      "type": "number",
+                      "value": 0.6,
+                      "persistentUuid": "4452bcee-2a4d-4896-a8f2-cc6edea49183"
+                    },
+                    {
+                      "name": "Tarda",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "41df568e-6a68-46fc-8284-cd29db8f568d"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 180,
+                          "persistentUuid": "3d2c8580-8059-4eb4-8225-2cc48dd7d33f"
+                        }
+                      ],
+                      "persistentUuid": "6b25213b-bd72-4263-825d-7c5d4f3e3b0c"
+                    },
+                    {
+                      "name": "Distancia",
+                      "type": "number",
+                      "value": 700,
+                      "persistentUuid": "4a4bbecc-208d-4c35-8f8d-db6e589b1fa0"
+                    }
+                  ],
+                  "persistentUuid": "0a0149a7-dc3e-48fe-b8a2-6d583cf10bbe"
                 }
               ]
             },
@@ -117176,13 +117610,13 @@
                               "name": "Encuentro",
                               "type": "string",
                               "value": "Ronda_Robots",
-                              "persistentUuid": "508df958-4a89-468b-ab32-bd494cb750ea"
+                              "persistentUuid": "fa686c33-4f61-4153-9af2-4c5d9ec8eaca"
                             },
                             {
                               "name": "Peso",
                               "type": "number",
                               "value": 1,
-                              "persistentUuid": "cfe3824d-0d53-48d4-8939-6d3f68a3ddf8"
+                              "persistentUuid": "5b23f9c4-1cc9-46b5-8559-4c89272ee4c7"
                             },
                             {
                               "name": "Rutas",
@@ -117192,48 +117626,16 @@
                                 {
                                   "type": "string",
                                   "value": "Robots_A",
-                                  "persistentUuid": "9cf1af43-336a-4a0e-ad42-8a0ec88f2bc6"
+                                  "persistentUuid": "ec813ba1-0d8e-4cb1-bf55-4196f1ff800b"
                                 }
                               ],
-                              "persistentUuid": "441e087a-d71e-4cae-b45b-b7e56715ab0e"
+                              "persistentUuid": "4d102a0d-7882-4f78-be9f-cab039789460"
                             }
                           ],
-                          "persistentUuid": "50ee5dcb-18fe-4849-9f32-dfd86afc29c3"
-                        },
-                        {
-                          "type": "structure",
-                          "folded": true,
-                          "children": [
-                            {
-                              "name": "Encuentro",
-                              "type": "string",
-                              "value": "Ronda_Elite",
-                              "persistentUuid": "a43d225f-67b9-45e6-976e-6e5152d4e126"
-                            },
-                            {
-                              "name": "Peso",
-                              "type": "number",
-                              "value": 0.2,
-                              "persistentUuid": "537bc0aa-59b2-44ea-a7c0-493d12c70beb"
-                            },
-                            {
-                              "name": "Rutas",
-                              "type": "array",
-                              "folded": true,
-                              "children": [
-                                {
-                                  "type": "string",
-                                  "value": "Robots_A",
-                                  "persistentUuid": "caeb978b-c73e-4c55-9173-ad2b40caf332"
-                                }
-                              ],
-                              "persistentUuid": "f618712a-de5a-48ce-b006-46499745a7f7"
-                            }
-                          ],
-                          "persistentUuid": "a875ee04-62d1-4e74-842b-41e5e8c82e81"
+                          "persistentUuid": "f1fbaa46-483b-4c4d-bffd-21cee1d90ea9"
                         }
                       ],
-                      "persistentUuid": "a48e683a-e186-4242-b95c-ec6ef7cc8d19"
+                      "persistentUuid": "c5d29b51-d5d5-4ded-a07b-90c5df55699a"
                     }
                   ],
                   "persistentUuid": "b3fb8830-e43b-469b-aca8-903de4232398"
@@ -118250,6 +118652,52 @@
                     }
                   ],
                   "persistentUuid": "e3702ede-3134-48e6-8673-ebbc6e5d0f8d"
+                },
+                {
+                  "name": "Incursor",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Encuentro",
+                      "type": "string",
+                      "value": "Ronda_Elite",
+                      "persistentUuid": "31b50d09-b0e5-4419-9865-04505db4ee43"
+                    },
+                    {
+                      "name": "Chance",
+                      "type": "number",
+                      "value": 0.75,
+                      "persistentUuid": "3c9f7e1a-0006-4edc-83a4-bb589b91c935"
+                    },
+                    {
+                      "name": "Tarda",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "b6cd1e3e-90e9-4ec2-9b5d-b5bbe2fcbe02"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 180,
+                          "persistentUuid": "3b69e9b6-eca9-4406-aec5-dbc827f8f208"
+                        }
+                      ],
+                      "persistentUuid": "e1e88416-da8a-49d2-89a6-bab027f46b6e"
+                    },
+                    {
+                      "name": "Distancia",
+                      "type": "number",
+                      "value": 700,
+                      "persistentUuid": "49726d40-0a71-402b-8aa7-bedb82d01c96"
+                    }
+                  ],
+                  "persistentUuid": "4a3e3751-0e08-484d-ab84-94f68153e05d"
                 }
               ]
             },
@@ -119447,6 +119895,52 @@
                     }
                   ],
                   "persistentUuid": "1cfad394-c92e-4652-9f2d-6888d4a9db9b"
+                },
+                {
+                  "name": "Incursor",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Encuentro",
+                      "type": "string",
+                      "value": "Ronda_Elite",
+                      "persistentUuid": "714c10dc-4616-43c4-b146-a0be034c33e3"
+                    },
+                    {
+                      "name": "Chance",
+                      "type": "number",
+                      "value": 0.4,
+                      "persistentUuid": "ad9b78e6-b29b-4b71-8885-396d0f60dcc3"
+                    },
+                    {
+                      "name": "Tarda",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "961de270-f110-4668-8e2c-742114599a14"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 180,
+                          "persistentUuid": "f9a16f1c-b65e-4710-b34f-675eb0fa8f5d"
+                        }
+                      ],
+                      "persistentUuid": "a4df7cf5-8d70-45b5-8a3e-758aed19144f"
+                    },
+                    {
+                      "name": "Distancia",
+                      "type": "number",
+                      "value": 700,
+                      "persistentUuid": "d6e394c7-e15f-4bd2-9319-f1534a0efe65"
+                    }
+                  ],
+                  "persistentUuid": "9df834b2-b94d-4fae-9dcb-3c822b4773af"
                 }
               ]
             },
@@ -120660,6 +121154,52 @@
                     }
                   ],
                   "persistentUuid": "663a0d33-fdc9-40b5-9547-3e03e8bdaec1"
+                },
+                {
+                  "name": "Incursor",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Encuentro",
+                      "type": "string",
+                      "value": "Ronda_Elite",
+                      "persistentUuid": "b7d93e64-df23-4597-aae4-c85a545b5b06"
+                    },
+                    {
+                      "name": "Chance",
+                      "type": "number",
+                      "value": 0.4,
+                      "persistentUuid": "8d471330-c003-48f4-91a0-5b97148bacf1"
+                    },
+                    {
+                      "name": "Tarda",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "eaaca2bc-cf56-4bc1-9548-3e82941d16b0"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 180,
+                          "persistentUuid": "72ee1072-c63d-435b-a368-f47ffc4f6cb7"
+                        }
+                      ],
+                      "persistentUuid": "67eaa88a-417e-4a91-8786-07c9553964bc"
+                    },
+                    {
+                      "name": "Distancia",
+                      "type": "number",
+                      "value": 700,
+                      "persistentUuid": "e3a31579-0003-4b8f-84f5-7f0fd19fa7dd"
+                    }
+                  ],
+                  "persistentUuid": "6110ade7-eb1e-48f6-b93f-93e951ba5bdc"
                 }
               ]
             },
@@ -121862,6 +122402,52 @@
                     }
                   ],
                   "persistentUuid": "15d7590d-b402-48e0-a072-a1196ccacc8d"
+                },
+                {
+                  "name": "Incursor",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Encuentro",
+                      "type": "string",
+                      "value": "Ronda_Elite",
+                      "persistentUuid": "54ef66d1-0dd3-4382-ab26-9917eb6b100e"
+                    },
+                    {
+                      "name": "Chance",
+                      "type": "number",
+                      "value": 0.35,
+                      "persistentUuid": "fee8a340-5acc-4d93-ba5e-3a96bbdf99e5"
+                    },
+                    {
+                      "name": "Tarda",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "756a1caf-eddc-4211-a57b-039b6ec3088f"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 180,
+                          "persistentUuid": "5a42b203-ab47-4512-b655-a619cbf33737"
+                        }
+                      ],
+                      "persistentUuid": "9beb82d7-e233-4d6b-aca9-6b052110c873"
+                    },
+                    {
+                      "name": "Distancia",
+                      "type": "number",
+                      "value": 700,
+                      "persistentUuid": "fb4daa87-7bd5-4c89-a16b-5bbb58ef42ed"
+                    }
+                  ],
+                  "persistentUuid": "cc750737-8b9f-4cf3-bca2-d51c184d0b54"
                 }
               ]
             },
@@ -123102,6 +123688,52 @@
                     }
                   ],
                   "persistentUuid": "f15d0422-a3e1-4685-b36f-5c726e911ee1"
+                },
+                {
+                  "name": "Incursor",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Encuentro",
+                      "type": "string",
+                      "value": "Ronda_Elite",
+                      "persistentUuid": "ef1c996a-a33f-4afc-aa43-1c70278b445e"
+                    },
+                    {
+                      "name": "Chance",
+                      "type": "number",
+                      "value": 0.5,
+                      "persistentUuid": "c6099757-3237-4b47-acdd-4329f976544d"
+                    },
+                    {
+                      "name": "Tarda",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 50,
+                          "persistentUuid": "a67d4e16-ae1d-4807-9b35-ff1aa892def6"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 180,
+                          "persistentUuid": "46a25c36-c8b0-4ddd-a41c-d04af648fd1e"
+                        }
+                      ],
+                      "persistentUuid": "d73c4618-338c-4146-9e66-bb84a08dc8f8"
+                    },
+                    {
+                      "name": "Distancia",
+                      "type": "number",
+                      "value": 700,
+                      "persistentUuid": "8f5d717e-990a-4cf7-9094-632298f9d206"
+                    }
+                  ],
+                  "persistentUuid": "aab00ffa-971d-4e0a-ac5d-e5f1287476ca"
                 }
               ]
             }
@@ -159435,6 +160067,12 @@
                   "type": "string",
                   "value": "Mochila reordenada para hacer sitio",
                   "persistentUuid": "6373eaf4-8538-4ae5-92c1-f9690d94ef80"
+                },
+                {
+                  "name": "Incursor",
+                  "type": "string",
+                  "value": "Otro robot ha entrado en la zona",
+                  "persistentUuid": "94dbc7e8-23ab-4ed7-ad8b-d1d8c8a54cfb"
                 }
               ]
             },
@@ -173445,28 +174083,46 @@
                   "name": "Arma1",
                   "type": "string",
                   "value": "Arma_Carabina",
-                  "persistentUuid": "775f8a3a-c9b9-4cd3-a367-e137d8a0e7fd"
+                  "persistentUuid": "41761369-b2d8-4deb-beeb-eb26d25a2702"
                 },
                 {
                   "name": "Arma2",
                   "type": "string",
                   "value": "Arma_Recortada",
-                  "persistentUuid": "513b27d3-9f5d-4140-ae67-f271f8416c92"
+                  "persistentUuid": "da8875f1-25cb-48b3-bfaf-258e24190b3b"
                 },
                 {
                   "name": "Torso",
                   "type": "string",
                   "value": "ChalecoLigero",
-                  "persistentUuid": "10116be3-6988-4d8c-8c0b-431d58e81d80"
+                  "persistentUuid": "2e86d2f6-7387-4f58-8ff2-3516d1bf28a1"
                 },
                 {
                   "name": "Cabeza",
                   "type": "string",
                   "value": "VisorTactico",
-                  "persistentUuid": "57064321-9d8f-40bd-b237-2d4acbaae8bb"
+                  "persistentUuid": "cff9cf00-33d3-430d-9754-65af8392c5c5"
+                },
+                {
+                  "name": "Acc1",
+                  "type": "string",
+                  "value": "PlacaCeramica",
+                  "persistentUuid": "5a2f8050-e364-40db-84eb-09eecc548fd6"
+                },
+                {
+                  "name": "Piernas",
+                  "type": "string",
+                  "value": "ServosCarga",
+                  "persistentUuid": "a6897b70-5f92-45e7-84c2-97e7b16b9661"
+                },
+                {
+                  "name": "Brazos",
+                  "type": "string",
+                  "value": "BrazosReforzados",
+                  "persistentUuid": "bb183a77-2eca-458e-aa3b-617a04ea9f98"
                 }
               ],
-              "persistentUuid": "977e47d6-7e62-4f39-ae15-78d32b4e4a8c"
+              "persistentUuid": "d098c2a2-b375-47e8-a879-44893d7dea94"
             },
             {
               "name": "EliteAsalto",
@@ -173477,22 +174133,40 @@
                   "name": "Arma1",
                   "type": "string",
                   "value": "Arma_Rifle",
-                  "persistentUuid": "81162955-9ec9-4bef-a5de-b81b666b27dc"
+                  "persistentUuid": "26161c54-fa11-4c8b-a3ab-a2050d98101d"
                 },
                 {
                   "name": "Arma2",
                   "type": "string",
                   "value": "Arma_Escopeta",
-                  "persistentUuid": "5de1bb9e-406a-4d14-828f-66e2f58ae016"
+                  "persistentUuid": "f14ac4c0-60f3-46eb-bf43-7f19294c4fd1"
                 },
                 {
                   "name": "Torso",
                   "type": "string",
                   "value": "ChalecoEstandar",
-                  "persistentUuid": "e5d528fa-68ad-4d74-a2f4-d8f0cf77f206"
+                  "persistentUuid": "a3da2861-77f5-4bdf-a495-015bb9a14231"
+                },
+                {
+                  "name": "Cabeza",
+                  "type": "string",
+                  "value": "CascoSellado",
+                  "persistentUuid": "5a965c4d-6648-47ae-b29a-afcd0003b3ef"
+                },
+                {
+                  "name": "Brazos",
+                  "type": "string",
+                  "value": "BrazosReforzados",
+                  "persistentUuid": "004fab8f-d190-4f4e-8c20-077329f86cad"
+                },
+                {
+                  "name": "Acc1",
+                  "type": "string",
+                  "value": "DisipadorImpacto",
+                  "persistentUuid": "36e19f9f-4cf1-46a4-b757-2ed59ec630c9"
                 }
               ],
-              "persistentUuid": "cc0d00cb-b200-469c-ace4-8e60370b3649"
+              "persistentUuid": "82d885b0-4233-4130-aeea-73cebf6a6634"
             },
             {
               "name": "EliteDuelo",
@@ -173503,28 +174177,40 @@
                   "name": "Arma1",
                   "type": "string",
                   "value": "Arma_Aguila",
-                  "persistentUuid": "62d6181b-1590-4546-8bc0-abfdcc022116"
+                  "persistentUuid": "d21fd386-b15a-4ab9-86a5-96c04d21bbe5"
                 },
                 {
                   "name": "Arma2",
                   "type": "string",
                   "value": "Arma_Avispa",
-                  "persistentUuid": "8154ad2c-1795-4891-94fa-1f2ef1e9ddb8"
+                  "persistentUuid": "290ce31a-98e8-4582-8af4-f8d52520dc69"
                 },
                 {
                   "name": "Torso",
                   "type": "string",
                   "value": "ChalecoLigero",
-                  "persistentUuid": "c4de211e-d107-486b-88d5-1f2c4840deea"
+                  "persistentUuid": "3ebc6f1b-586a-4f74-92bb-2aad50a6b45a"
                 },
                 {
                   "name": "Cabeza",
                   "type": "string",
                   "value": "CascoSellado",
-                  "persistentUuid": "e77710cb-dee0-40a7-ab56-7c4cdc42c4d0"
+                  "persistentUuid": "dc50e517-5b53-484f-b2ac-70df17f22320"
+                },
+                {
+                  "name": "Brazos",
+                  "type": "string",
+                  "value": "ActuadoresPrecision",
+                  "persistentUuid": "66b881c1-179d-44b2-b14f-986cd709f691"
+                },
+                {
+                  "name": "Acc1",
+                  "type": "string",
+                  "value": "NucleoLigero",
+                  "persistentUuid": "362458b5-b434-4ba7-a8d1-15fa00d4ff4d"
                 }
               ],
-              "persistentUuid": "ad20e3bd-c480-42eb-862e-67cc281d4569"
+              "persistentUuid": "9c5be26b-961a-422d-9928-ac77ae9990a3"
             },
             {
               "name": "EliteLince",
@@ -173535,28 +174221,46 @@
                   "name": "Arma1",
                   "type": "string",
                   "value": "Arma_Lince",
-                  "persistentUuid": "871ce9bd-8d63-4cee-865d-a7e0ce79b4ba"
+                  "persistentUuid": "6117c1a7-5759-4c2b-897b-d81513fa5019"
                 },
                 {
                   "name": "Arma2",
                   "type": "string",
                   "value": "Arma_EscopetaAuto",
-                  "persistentUuid": "5c30eed7-2fb8-4547-a39f-766a1b33ecdc"
+                  "persistentUuid": "efa883be-4468-49ef-b53d-dbfffdc14c32"
                 },
                 {
                   "name": "Torso",
                   "type": "string",
                   "value": "ChalecoEstandar",
-                  "persistentUuid": "23eae5e7-d308-437e-8f5d-2dbf903dce1a"
+                  "persistentUuid": "a246b83b-521b-4ba6-95f0-512bb4e7c5a2"
                 },
                 {
                   "name": "Brazos",
                   "type": "string",
                   "value": "BrazosAsalto",
-                  "persistentUuid": "18ad29ee-8dd8-472a-b18f-c9640a191cd7"
+                  "persistentUuid": "4788bb29-2922-4cf3-9977-513b5a5d1cd3"
+                },
+                {
+                  "name": "Cabeza",
+                  "type": "string",
+                  "value": "VisorTactico",
+                  "persistentUuid": "ac8cf76c-058b-4217-99d4-e673ae755aed"
+                },
+                {
+                  "name": "Piernas",
+                  "type": "string",
+                  "value": "PiernasCarrera",
+                  "persistentUuid": "2d063b87-78d1-4255-a6cc-c7c2262571f9"
+                },
+                {
+                  "name": "Acc1",
+                  "type": "string",
+                  "value": "PlacaCeramica",
+                  "persistentUuid": "4eff4771-04fd-4f26-a1aa-578a5d997c09"
                 }
               ],
-              "persistentUuid": "498b4914-1218-4652-82e4-0d0c4f3ae282"
+              "persistentUuid": "743ca35e-f30a-43fe-9ba1-7e56d7714ef0"
             },
             {
               "name": "EliteTirador",
@@ -173567,28 +174271,46 @@
                   "name": "Arma1",
                   "type": "string",
                   "value": "Arma_Halcon",
-                  "persistentUuid": "3c3e5f62-9858-4c96-9df1-61633318bc74"
+                  "persistentUuid": "f2d6f547-2462-4abd-9751-d9a3a1ad0a4d"
                 },
                 {
                   "name": "Arma2",
                   "type": "string",
                   "value": "Arma_Vibora",
-                  "persistentUuid": "47b2ec7b-d9c9-49b9-8a89-008590f602b1"
+                  "persistentUuid": "ae835307-a4a3-45f1-8af3-5ec46e20fcc1"
                 },
                 {
                   "name": "Torso",
                   "type": "string",
                   "value": "ChalecoLigero",
-                  "persistentUuid": "6d616f95-5f56-4b42-9ca2-e0214205dda8"
+                  "persistentUuid": "28617036-7329-4ec4-b78a-7756a0f9f32e"
                 },
                 {
                   "name": "Cabeza",
                   "type": "string",
                   "value": "VisorTactico",
-                  "persistentUuid": "cd006736-1bcc-4fe7-af1f-083ca2a5c199"
+                  "persistentUuid": "cfc54428-cb43-4eb1-8d8d-d6473a2dfd93"
+                },
+                {
+                  "name": "Brazos",
+                  "type": "string",
+                  "value": "ActuadoresPrecision",
+                  "persistentUuid": "dc30c5b1-d495-4588-8eaa-f1f1a44f76df"
+                },
+                {
+                  "name": "Piernas",
+                  "type": "string",
+                  "value": "PiernasCarrera",
+                  "persistentUuid": "d8730286-4b63-4288-904b-d8ffcf7f9bfb"
+                },
+                {
+                  "name": "Acc1",
+                  "type": "string",
+                  "value": "NucleoLigero",
+                  "persistentUuid": "8fc09100-6fd3-4ebb-87b3-998508052176"
                 }
               ],
-              "persistentUuid": "971de055-8a8d-45bb-a9fe-24f4353c1c96"
+              "persistentUuid": "3412afba-030c-484d-b1b3-747f065da761"
             },
             {
               "name": "EliteEnergia",
@@ -173599,28 +174321,46 @@
                   "name": "Arma1",
                   "type": "string",
                   "value": "Arma_Clarin",
-                  "persistentUuid": "63610276-e8a2-440e-865c-8a3c91a8498d"
+                  "persistentUuid": "2cc0d754-6858-43ec-8ec9-08d015b0ae81"
                 },
                 {
                   "name": "Arma2",
                   "type": "string",
                   "value": "Arma_PulsoP1",
-                  "persistentUuid": "e29cb68e-4b4a-460c-a1a2-9800a8fd7f71"
+                  "persistentUuid": "cfabc166-406a-40f1-b557-d461ac32ada5"
                 },
                 {
                   "name": "Torso",
                   "type": "string",
                   "value": "ChalecoEstandar",
-                  "persistentUuid": "03a166a3-310d-482e-b2d0-dc6cad422ef7"
+                  "persistentUuid": "0536d340-f6eb-497e-920b-a5feca866089"
                 },
                 {
                   "name": "Piernas",
                   "type": "string",
                   "value": "PiernasCarrera",
-                  "persistentUuid": "c14002a3-611f-43d3-baa6-d1481b299a40"
+                  "persistentUuid": "0de21f0a-66dd-4630-b9ff-b0a156a52adf"
+                },
+                {
+                  "name": "Cabeza",
+                  "type": "string",
+                  "value": "BlindajePantalla",
+                  "persistentUuid": "24a71b04-43b7-454d-8c8a-daefc753dee9"
+                },
+                {
+                  "name": "Brazos",
+                  "type": "string",
+                  "value": "BrazosAsalto",
+                  "persistentUuid": "7446fd98-3bec-4ba9-bc93-10f32db7ba1e"
+                },
+                {
+                  "name": "Acc1",
+                  "type": "string",
+                  "value": "BobinaRecarga",
+                  "persistentUuid": "7f650793-254f-47bf-8f60-b7d51fa70c7b"
                 }
               ],
-              "persistentUuid": "a87973bb-3821-4529-aaee-b3e0c50e864c"
+              "persistentUuid": "6aae471e-b126-4de9-8fc6-c9a1d87efa2c"
             },
             {
               "name": "EliteTitan",
@@ -173631,22 +174371,134 @@
                   "name": "Arma1",
                   "type": "string",
                   "value": "Arma_Cicatriz",
-                  "persistentUuid": "20e48543-54fe-4e31-a170-2ae860505eab"
+                  "persistentUuid": "e138d321-3e3e-4eed-b23f-6a26e77ea676"
                 },
                 {
                   "name": "Arma2",
                   "type": "string",
                   "value": "Arma_Prisma",
-                  "persistentUuid": "4b2f237a-6b3d-4ac1-b516-16ef5d1570ea"
+                  "persistentUuid": "5f026af7-b66b-4665-83ce-5e6d1bd929af"
                 },
                 {
                   "name": "Torso",
                   "type": "string",
                   "value": "ChalecoPesado",
-                  "persistentUuid": "bb58fca5-225d-4657-9ea9-2509ac289cab"
+                  "persistentUuid": "6705f8f3-2f73-4673-9fea-f4c190b5551b"
+                },
+                {
+                  "name": "Cabeza",
+                  "type": "string",
+                  "value": "CascoSellado",
+                  "persistentUuid": "538adbd2-c487-4cc0-8fcf-821d791c0c66"
+                },
+                {
+                  "name": "Brazos",
+                  "type": "string",
+                  "value": "BrazosAsalto",
+                  "persistentUuid": "9bb5a7a7-9877-4f67-b5fe-7fa315612bb0"
+                },
+                {
+                  "name": "Piernas",
+                  "type": "string",
+                  "value": "PiernasBlindadas",
+                  "persistentUuid": "3a2393ad-4232-4468-825d-d5cf347631da"
+                },
+                {
+                  "name": "Acc1",
+                  "type": "string",
+                  "value": "PlacaCeramica",
+                  "persistentUuid": "c77f732e-4e31-402b-a153-20d0acf1fd5d"
                 }
               ],
-              "persistentUuid": "f26ad97c-58fa-4326-a9ef-b02ed54a0fb8"
+              "persistentUuid": "2d5bc603-23ec-4580-a0ea-88ac1b22df6d"
+            },
+            {
+              "name": "EliteBruto",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Arma1",
+                  "type": "string",
+                  "value": "Arma_VK47",
+                  "persistentUuid": "cc929e36-3957-473f-a327-e5b19befca0f"
+                },
+                {
+                  "name": "Arma2",
+                  "type": "string",
+                  "value": "Arma_SB24",
+                  "persistentUuid": "a49e582d-35f3-4f75-bbd8-8b192a906f9f"
+                },
+                {
+                  "name": "Torso",
+                  "type": "string",
+                  "value": "ChalecoEstandar",
+                  "persistentUuid": "84fa23f0-8b29-46cf-a077-5c158d93055f"
+                },
+                {
+                  "name": "Cabeza",
+                  "type": "string",
+                  "value": "BlindajePantalla",
+                  "persistentUuid": "3e016326-ab46-4a0e-8eb9-a7581ed6f147"
+                },
+                {
+                  "name": "Brazos",
+                  "type": "string",
+                  "value": "BrazosReforzados",
+                  "persistentUuid": "c52b4023-c22c-465a-a8b2-68b8e0f31924"
+                },
+                {
+                  "name": "Acc1",
+                  "type": "string",
+                  "value": "PlacaCeramica",
+                  "persistentUuid": "e450aa7b-30e4-4db1-a37b-919239fb6bde"
+                }
+              ],
+              "persistentUuid": "3eb21aab-c994-449a-ac91-d9d8aac8782c"
+            },
+            {
+              "name": "EliteCorto",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Arma1",
+                  "type": "string",
+                  "value": "Arma_SK9",
+                  "persistentUuid": "37e13b61-6a83-4008-b14a-f38648fa48f7"
+                },
+                {
+                  "name": "Arma2",
+                  "type": "string",
+                  "value": "Arma_Revolver",
+                  "persistentUuid": "ba4c12dc-f5b1-42d6-88ac-f4b4fa48f3d2"
+                },
+                {
+                  "name": "Torso",
+                  "type": "string",
+                  "value": "ChalecoEstandar",
+                  "persistentUuid": "96d054ca-f9e9-4d46-8b1b-1131c570ba13"
+                },
+                {
+                  "name": "Cabeza",
+                  "type": "string",
+                  "value": "VisorTactico",
+                  "persistentUuid": "9365d13e-0a8c-49c1-8f6c-d475cb18e578"
+                },
+                {
+                  "name": "Brazos",
+                  "type": "string",
+                  "value": "ActuadoresPrecision",
+                  "persistentUuid": "0d7db1fc-770b-4dd7-b707-db4bddede633"
+                },
+                {
+                  "name": "Acc1",
+                  "type": "string",
+                  "value": "DisipadorImpacto",
+                  "persistentUuid": "1b0cfc65-c07c-4f78-9e84-fb12fa5d37bc"
+                }
+              ],
+              "persistentUuid": "6b9c413b-ad26-48d3-be63-188f9bab9e44"
             }
           ],
           "persistentUuid": "99ad8aa8-3297-49c5-beb9-8e843a6fa695"
@@ -219929,10 +220781,10 @@
                 "    const r = almacen.getChild(b.id), nuevo = !r.hasChild(\"Contenido\"), lista = r.getChild(\"Contenido\");",
                 "    r.getChild(\"Tipo\").setString(b.tipo);",
                 "    if (enExp) r.getChild(\"Buscado\").setNumber(1); // abierta: la cuenta el resumen de la expedicion (Sis_Expedicion)",
-                "    if (nuevo) { // botin tirado una sola vez (el de un cuerpo ya se tiro al morir: Sis_Enemigos)",
+                "    if (nuevo) { // Saqueada: un robot que saquea se llevo una tirada (lsIA, Incursion). Botin tirado una sola vez (el de un cuerpo ya se tiro al morir: Sis_Enemigos)",
                 "      lista.fromJSObject([]);",
                 "      const N = game.lsNivel, tabla = N ? N.tabla(runtimeScene, o, b.tipo, b.def.TablaLoot) : b.def.TablaLoot, fuente = N ? N.fuente(runtimeScene, o) : \"\";",
-                "      for (let k = 0; k < b.def.Tiradas; k++) L.tirar(tabla, fuente).forEach(function (e) { L.meter(lista, e, b.def); });",
+                "      for (let k = r.hasChild(\"Saqueada\") ? 1 : 0; k < b.def.Tiradas; k++) L.tirar(tabla, fuente).forEach(function (e) { L.meter(lista, e, b.def); });",
                 "      dibuja(o);",
                 "      if (enExp) L.preparaBusqueda(lista); // cada objeto con su propio tiempo, sin descubrir",
                 "    }",
@@ -223802,11 +224654,11 @@
                 "// Estados (IA.Estado): guardia, alerta, investiga (oyo algo), persigue, busca (te perdio), vuelve. Los muros tapan la vista, no el oido. Las cajas no tapan la vista pero si las balas: quien lleva arma mira tambien la linea de tiro (lsNav.recta).",
                 "// Lo leen otros: IA.Estado/SinVer/UltX/UltY, IA.Ataca = 1 (puede atacar ya: lo usan el golpe y los enemigos con arma), Estado.Encombate = 1 (persigue o busca).",
                 "// ir() es la unica puerta a lsNav. Sin ruta el enemigo se para y cambia de plan: nunca se teletransporta. La posicion de un enemigo es su punto de origen.",
-                "// PIEZAS (ADR-130), en los bloques siguientes: Percepcion, Objetivo, Estados, Maniobras, Impulsos, Tirador, Retirada, Golpes, Depurar.",
+                "// PIEZAS (ADR-130), en los bloques siguientes: Percepcion, Objetivo, Estados, Maniobras, Impulsos, Tirador, Retirada, Incursion, Golpes, Depurar.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), N = game.lsNav;",
                 "  if (!N) return;",
-                "  if (!game.lsIA || game.lsIA.version !== 31) {",
+                "  if (!game.lsIA || game.lsIA.version !== 32) {",
                 "    const RAD = Math.PI / 180;",
                 "    const K = { t: 0 }; // datos del fotograma y objetivo (px, py, vivo, ruido) del enemigo que esta pensando (se reutiliza: sin basura por fotograma)",
                 "    const difAng = function (a, b) { return Math.abs(((a - b) % 360 + 540) % 360 - 180); };",
@@ -223814,7 +224666,7 @@
                 "    // Punto fijo del mapa (de una ruta), en su copia mas cercana a este enemigo: en un mapa sin fin es el mismo sitio cada vuelta (lsBucle)",
                 "    const aqui = function (scene, c, q) { return game.lsBucle ? game.lsBucle.cerca(scene, q.x, q.y, c.e.getX(), c.e.getY()) : [q.x, q.y]; };",
                 "    const L = game.lsIA = {",
-                "      version: 31, datos: K, // datos: los del fotograma, para lsPatrones",
+                "      version: 32, datos: K, // datos: los del fotograma, para lsPatrones",
                 "      medidas: { ms: 0, max: 0, frames: 0, activos: 0, t: 0 },",
                 "",
                 "      // Definiciones convertidas una vez por escena (DatosGame no cambia en juego)",
@@ -223866,7 +224718,7 @@
                 "          vRango: At.getChild(\"Rango\"), vInicializado: Es.getChild(\"Inicializado\"), vMuriendo: Es.getChild(\"Muriendo\"), vSpawn: Es.getChild(\"SpawnAnimacion\"), vAtaque: At.getChild(\"Fase\"), vCombate: Es.getChild(\"Encombate\"),",
                 "          vigila: ia.getChild(\"MiradaBase\").getAsNumber(), // hacia donde mira en su puesto",
                 "          t: (id % 6) / 6 * K.cfg.Tick, dt: 0, tE: 0, antes: \"\", oyo: 0, ve: false, // reparto: no piensan todos en el mismo fotograma",
-                "          espera: Math.random() * 2, pat: null, iR: -1, enPunto: -1, llego: false, centro: false, rincones: [], tL: 0, tAlarma: 0, tAviso: 0, motivo: \"\", // patrulla, busqueda, alarma, llamada pendiente y por que esta despierto",
+                "          jefe: !!J, calma: 0, repone: false, espera: Math.random() * 2, pat: null, iR: -1, enPunto: -1, llego: false, centro: false, rincones: [], tL: 0, tAlarma: 0, tAviso: 0, motivo: \"\", // patrulla, busqueda, alarma, llamada pendiente y por que esta despierto",
                 "          paso: null, lado: id % 2 ? 1 : -1, salto: null, tSalto: 0, tDash: 0, estela: null, flanco: null, turno: 0, tAcecho: 0, vMax: S.getChild(\"VidaMaxima\") // zigzag o huida, esquivar y reparto del grupo",
                 "        };",
                 "      },",
@@ -223967,7 +224819,7 @@
                 "            if (c.pats && game.lsPatrones && game.lsPatrones.patron(scene, c, os[j], dt)) continue;",
                 "            if (c.vAtaque.getAsNumber() !== 0) L.golpe(scene, c, os[j], dt); else c.tGolpe = 0;",
                 "            if (c.estela) L.estela(scene, c, dt);",
-                "            if (c.cura && c.cura.usa) L.curando(scene, c, dt); else c.fxCura = 0;",
+                "            if ((c.cura && c.cura.usa) || c.repone) L.curando(scene, c, dt); else c.fxCura = 0;",
                 "            c.t -= dt; c.dt += dt;",
                 "            if (va) { c.t = 0; continue; } // piensa en cuanto se para",
                 "            if (c.t > 0 && !((balas || (hayBalas && c.def.IA.Objetivos)) && c.ve && c.def.IA.Esquiva && c.tSalto <= c.dt)) continue; // con balas tuyas en el aire, quien sabe esquivar esta atento cada fotograma",
@@ -223975,9 +224827,9 @@
                 "            const o = c.objetivo = L.objetivo(scene, c), rival = J.todos(scene).indexOf(o) < 0; K.px = o.getCenterXInScene(); K.py = o.getCenterYInScene(); K.vivo = J.vivo(scene, o); K.ruido = rival ? 1 : o.getVariables().get(\"Ruido\").getChild(\"Nivel\").getAsNumber() / 100; // a quien ve, oye y ataca este",
                 "            K.recarga = !rival && o.getVariables().get(\"Armas\").getChild(\"Recarga\").getChild(\"Recargando\").getAsNumber() === 1;",
                 "            c.dist = Math.hypot(K.px - c.ex, K.py - c.ey); c.ang = Math.atan2(K.py - c.ey, K.px - c.ex) / RAD;",
-                "            c.t = cfg.Tick;",
+                "            c.t = cfg.Tick; L.repone(scene, c);",
                 "            // Lejos y en guardia: solo atiende a ruidos y golpes. Los que hacen una ruta siguen andando, pensando menos",
-                "            if (c.dist > cfg.DistActiva && c.vEstado.getAsString() === \"guardia\" && c.vVida.getAsNumber() >= c.vVidaVista.getAsNumber() && !(scene.lsRuidos && scene.lsRuidos.length)) { c.t = cfg.TickLejos; if (c.ruta) L.pensar(scene, c); }",
+                "            if (c.dist > cfg.DistActiva && c.vEstado.getAsString() === \"guardia\" && c.vVida.getAsNumber() >= c.vVidaVista.getAsNumber() && !(scene.lsRuidos && scene.lsRuidos.length)) { c.t = cfg.TickLejos; if (c.ruta || c.def.IA.Incursion) L.pensar(scene, c); }",
                 "            else { activos++; L.pensar(scene, c); }",
                 "            c.dt = 0;",
                 "          }",
@@ -224148,6 +225000,7 @@
                 "    // ---------- Estados: cada uno decide a donde ir; si cambia c.estado, el nuevo actua en el mismo tick ----------",
                 "    ESTADOS: {",
                 "      guardia: function (scene, c) {",
+                "        if (L.retirada(scene, c)) return; if (c.def.IA.Incursion) { L.incursion(scene, c); return; }",
                 "        const p = c.def.IA.Patrulla, G = c.e.lsPatrulla;",
                 "        if (c.ruta && G) {",
                 "          if (G.iR < 0 || c.enPunto === G.iR) return; // esperando al grupo",
@@ -224186,6 +225039,7 @@
                 "      },",
                 "      investiga: function (scene, c) { L.ESTADOS.busca(scene, c); },",
                 "      vuelve: function (scene, c) {",
+                "        if (L.retirada(scene, c)) return; if (c.def.IA.Incursion) { casa(c); c.estado = \"guardia\"; return; } // no tiene puesto: sigue desde donde esta",
                 "        const x = c.vCasaX.getAsNumber(), y = c.vCasaY.getAsNumber();",
                 "        if (lejos(c, x, y) >= 12 && !L.ir(scene, c, x, y, 1)) return;",
                 "        if (c.nav.fallos) casa(c); // no puede volver: se queda aqui de guardia",
@@ -224389,6 +225243,7 @@
                 "// [pieza de lsIA] Tirador: enemigos con arma: distancia, cobertura, asomarse y recargar.",
                 "//   Tactica (solo Movimiento rango): Agresividad 0-1 (0 = se cubre siempre que puede, 1 = nunca) | BuscaCobertura s (minimo entre dos busquedas de cobertura) | Exposicion s (tiempo a tiro antes de cambiar de sitio; 0 = no le importa) | Recuperacion s (minimo que pasa a cubierto) | Vigila s (opcional: al perderte no va a buscarte; durante ese tiempo toma un sitio con tiro a donde te vio y espera apuntando).",
                 "//   Tactica.Asoma (opcional) {Rafagas, Veces}: dispara ese numero de rafagas y vuelve a su cobertura (t.refugio); tras Recuperacion s asoma otra vez, y a las Veces cambia de sitio.",
+                "//   Tactica.Lateral (opcional) {Paso px, Cada s, Velocidad x}: a su distancia y a tiro no se planta: da pasos a un lado y a otro mientras dispara (el elite, como tu).",
                 "//   Recargar (e.lsArmado.recarga): busca cobertura siempre, sin contar BuscaCobertura; si no hay, se aleja, y nunca avanza mientras tanto. Solo a Agresividad 1 le da igual.",
                 "//   Decisiones en combate (tirador): malherido (menos de Config.IA.Grave de su vida) o recargando = se cubre; tu recargando = sale y se acerca; tras cubrirse asoma por el sitio con tiro pegado a la cobertura.",
                 "(function (runtimeScene) {",
@@ -224409,7 +225264,7 @@
                 "        if (!(c.nav.fallos || (llego && c.tiro) || (llego && (aprovecha || t.quieto >= T.Recuperacion) && !recarga) || t.t > 4 + T.Recuperacion + (recarga ? 4 : 0))) return; // te tiene a tiro = ya no es cobertura",
                 "        t.fase = \"\"; t.p = t.asomo; t.asomo = null; t.expuesto = 0; if (t.p) t.mira = 0; // asoma",
                 "      }",
-                "      if (c.tiro && K.buscan > 0 && (prisa ? t.prisa <= 0 : t.prox <= 0 && (recarga || c.herido || (T.Exposicion > 0 && t.expuesto >= T.Exposicion)))) {",
+                "      if ((c.tiro || c.herido) && K.buscan > 0 && (prisa ? t.prisa <= 0 : t.prox <= 0 && (recarga || c.herido || (T.Exposicion > 0 && t.expuesto >= T.Exposicion)))) {",
                 "        t.prox = T.BuscaCobertura; t.prisa = 1; t.expuesto = 0; if (A) t.raf = A.rafagas;",
                 "        const q = grave || prisa || (!aprovecha && Math.random() >= T.Agresividad) ? L.refugio(scene, c, t, O) : null, e = !q && corre ? L.escape(scene, c, 0) : null;",
                 "        if (q) { t.asomo = q.asomo; t.fase = \"cubierto\"; t.t = t.quieto = 0; }",
@@ -224422,10 +225277,17 @@
                 "      if (c.flanco !== null && c.tiro && t.mira <= 0 && K.buscan > 0 && difAng(c.ang + 180, c.flanco) > 45) { // le toca un lado: busca sitio de tiro alli",
                 "        t.mira = 1; const q = L.puesto(scene, c, 48); if (q && difAng(Math.atan2(q[1] - K.py, q[0] - K.px) / RAD, c.flanco) < difAng(c.ang + 180, c.flanco) - 15) { t.p = q; L.ir(scene, c, q[0], q[1], 1); return; }",
                 "      }",
-                "      if (c.tiro && c.dist >= S.Minima && c.dist <= pref * 1.15) { c.paso = null; L.parar(scene, c); return; }",
+                "      if (c.tiro && c.dist >= S.Minima && c.dist <= pref * 1.15) { if (T.Lateral && L.lateral(scene, c, T.Lateral, t)) return; c.paso = null; L.parar(scene, c); return; }",
                 "      if (!aprovecha && t.mira <= 0 && K.buscan > 0) { t.mira = 0.7; t.p = L.puesto(scene, c, 0); if (t.p) { L.ir(scene, c, t.p[0], t.p[1], 1); return; } }",
                 "      if (c.dist < S.Minima && T.Agresividad < 1 && c.tiro) { if (K.buscan > 0 && !L.sigue(scene, c, 1)) { c.paso = L.escape(scene, c, 0); if (c.paso) { N.olvidar(c.nav); L.ir(scene, c, c.paso.x, c.paso.y, 1); } else L.parar(scene, c); } return; } // encima y sin otro sitio: se aparta",
                 "      if (c.dist > pref || !c.tiro) L.acercar(scene, c); else L.parar(scene, c); // no hay sitio bueno: se acerca, o aguanta donde esta",
+                "    },",
+                "    // Un paso al lado sin perder el tiro. t.lat = s hasta el siguiente. true = esta en ello",
+                "    lateral: function (scene, c, V, t) {",
+                "      if (c.paso && c.paso.lateral) return L.sigue(scene, c, V.Velocidad);",
+                "      if ((t.lat = (t.lat === undefined ? V.Cada : t.lat) - c.dt) > 0) return false;",
+                "      t.lat = V.Cada * (0.6 + Math.random() * 0.8); const a = c.ang * RAD, al = function (s) { const q = L.cercano(scene, c, -Math.sin(a) * V.Paso * s, Math.cos(a) * V.Paso * s); return q && L.tiroDesde(scene, c, q.x, q.y) ? q : null; }, s = Math.random() < 0.7 ? -c.lado : c.lado, q = al(s);",
+                "      c.lado = q ? s : -s; if (!q) return false; q.t = 0.8; q.lateral = true; c.paso = q; N.olvidar(c.nav); L.ir(scene, c, q.x, q.y, V.Velocidad); return true;",
                 "    },",
                 "    // Te perdio y tiene Tactica.Vigila: toma un sitio con tiro a donde te vio por ultima vez y espera mirando alli. true = sigue vigilando",
                 "    vigila: function (scene, c) {",
@@ -224485,6 +225347,8 @@
               "inlineCode": [
                 "// [pieza de lsIA] Retirada: un enemigo malherido se tapa y gasta un curativo suyo.",
                 "//   IA.Cura (opcional) {Vida 0-1 (por debajo de esa parte de su vida se retira), Objetos {ItemId: cuantos lleva}, Cada s (entre dos intentos), Suelta 0-1 (que el cuerpo tenga cada uno que no gasto)}: Repara y TiempoUso son los del objeto (Repara = % de su vida).",
+                "//   En calma (guardia, vuelve) se cura antes: por debajo de Config.IA.Cura.Calma. Con curativos de varios tamaños usa el que mejor tapa lo que le falta.",
+                "//   Reponerse (todos menos los jefes, lleven curativos o no): IA.Repone o Config.IA.Repone {Tras s (sin verte y sin que le den), Ritmo (parte de su vida por segundo; 0 = no se repone), Tope 0-1 (hasta donde)}. Si le das espacio, vuelve entero.",
                 "//   Solo se cura donde no le llegan tus balas. Si le dan mientras se cura, se corta y no gasta nada. Si en Config.IA.Cura.Busca s no encuentra donde, sigue peleando.",
                 "//   Config.IA.Cura {Busca s, VFX, Sonido}. c.cura {quedan, usa (ItemId que esta usando), t, busca, espera, p}. Un espejo lo ensena con e.lsEspejo.cura.",
                 "(function (runtimeScene) {",
@@ -224493,17 +225357,17 @@
                 "  Object.assign(L, {",
                 "    // true = manda sobre el combate: va a taparse o se esta curando",
                 "    retirada: function (scene, c) {",
-                "      const R = c.def.IA.Cura; if (!R || c.fijo || !c.nav.pf) return false;",
+                "      const R = c.def.IA.Cura; if (!R || !game.lsInv || c.fijo || !c.nav.pf) return false;",
                 "      const q = c.cura || (c.cura = { quedan: Object.assign({}, R.Objetos), usa: \"\", t: 0, busca: 0, espera: 0, p: null, fx: 0 });",
                 "      const deja = function (s) { q.usa = \"\"; q.busca = q.t = 0; q.p = null; q.espera = s; N.olvidar(c.nav); return false; };",
-                "      const vida = c.vVida.getAsNumber(), max = c.vMax.getAsNumber();",
+                "      const vida = c.vVida.getAsNumber(), max = c.vMax.getAsNumber(), calma = c.estado === \"guardia\" || c.estado === \"vuelve\";",
                 "      if (q.usa) {",
                 "        const d = game.lsInv.def(q.usa); if (c.herido || !L.aSalvo(scene, c, c.e.getX(), c.e.getY())) return deja(R.Cada);",
                 "        L.parar(scene, c); q.t += c.dt; if (q.t < d.TiempoUso) return true;",
                 "        q.quedan[q.usa]--; const v = Math.min(max, vida + max * d.Repara / 100); c.vVida.setNumber(v); c.vVidaVista.setNumber(v); return deja(1);",
                 "      }",
-                "      if ((q.espera -= c.dt) > 0 || vida >= max * R.Vida) return false;",
-                "      const id = Object.keys(q.quedan).find(function (k) { return q.quedan[k] > 0; }); if (!id) return false;",
+                "      if ((q.espera -= c.dt) > 0 || vida >= max * (calma ? Math.max(R.Vida, K.cfg.Cura.Calma) : R.Vida)) return false;",
+                "      const falta = 100 * (1 - vida / max), da = function (k) { const r = game.lsInv.def(k).Repara; return r <= falta ? -r : 1000 + r; }, id = Object.keys(q.quedan).filter(function (k) { return q.quedan[k] > 0; }).sort(function (a, b) { return da(a) - da(b); })[0]; if (!id) return false; // el mayor que no se desperdicia; si todos sobran, el menor",
                 "      if ((q.busca += c.dt) > K.cfg.Cura.Busca) return deja(R.Cada);",
                 "      if (L.aSalvo(scene, c, c.e.getX(), c.e.getY())) { q.usa = id; q.t = 0; q.p = null; c.paso = null; L.parar(scene, c); return true; }",
                 "      if (!q.p && K.buscan > 0) { const e = L.cobertura(scene, c) || (K.buscan = 1, L.escape(scene, c, 0)); q.p = e ? (Array.isArray(e) ? e : [e.x, e.y]) : null; c.paso = null; N.olvidar(c.nav); }",
@@ -224511,8 +225375,15 @@
                 "      if (L.ir(scene, c, q.p[0], q.p[1], 1)) q.p = null;",
                 "      return true;",
                 "    },",
+                "    // Con tiempo por delante se recompone solo. c.calma = s sin verte ni recibir dano; c.repone = lo esta haciendo ahora (se ve y se oye, como al curarse)",
+                "    repone: function (scene, c) {",
+                "      const R = c.def.IA.Repone || K.cfg.Repone, vida = c.vVida.getAsNumber(), tope = c.vMax.getAsNumber() * R.Tope; c.repone = false;",
+                "      c.calma = c.ve || c.estado === \"persigue\" || vida < c.vVidaVista.getAsNumber() ? 0 : c.calma + c.dt;",
+                "      if (c.jefe || c.calma < R.Tras || vida >= tope || !(R.Ritmo > 0)) return;",
+                "      const v = Math.min(tope, vida + c.vMax.getAsNumber() * R.Ritmo * c.dt); c.vVida.setNumber(v); c.vVidaVista.setNumber(v); c.repone = v < tope;",
+                "    },",
                 "    // Ahi no le llega un tiro de lado a lado, ni esta encima el que lo persigue",
-                "    aSalvo: function (scene, c, x, y) { return !K.vivo || (Math.hypot(x - K.px, y - K.py) >= c.def.Combate.Distancia.Minima && L.tapado(scene, c, x, y)); },",
+                "    aSalvo: function (scene, c, x, y) { return !K.vivo || ((c.estado === \"guardia\" || c.estado === \"vuelve\") && c.dist > c.def.IA.Deteccion.Vision) || (Math.hypot(x - K.px, y - K.py) >= c.def.Combate.Distancia.Minima && L.tapado(scene, c, x, y)); },",
                 "    // Lo que se ve y se oye mientras se cura (cada fotograma)",
                 "    curando: function (scene, c, dt) {",
                 "      const C = K.cfg.Cura; if (!c.fxCura && game.lsSonido) game.lsSonido.tocar(scene, C.Sonido, c.e.getCenterXInScene(), c.e.getCenterYInScene());",
@@ -224520,6 +225391,45 @@
                 "    }",
                 "  });",
                 "  L.piezas.Retirada = true;",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// [pieza de lsIA] Incursion: el que ha entrado a saquear, como tu (robot elite, ADR-148). En calma va de caja en caja, cada vez mas cerca de ti, y se lleva cosas.",
+                "//   IA.Incursion (opcional) {Tramo px (lo mas lejos que elige su siguiente sitio, mientras quede alguno), Rastro (0 = le da igual donde estes; cuanto mas, antes elige los que lo acercan a ti), Pista {Cada s, Error px} (cada tanto da con tu rastro y va hacia donde andas, con ese error), Registra s (por caja), Velocidad (x la suya, andando en calma), Carga (objetos que le caben), Viaje s (si tarda mas, a otro sitio)}",
+                "//   Sus sitios son las cajas y los PuntoPatrulla del mapa. De una caja sin abrir se lleva una de sus tiradas: queda con una menos (Cajas.<Id>.Saqueada, Sis_Contenedores). Lo que lleva (e.lsCarga) sale en su cuerpo (lsEnemigos.botin).",
+                "//   Quien lo saca al mapa y cuando: DatosGame.Mapas.<Id>.Incursor (lsPatrullas).",
+                "// shortcut: no recoge restos ni se va por una salida; si un dia tiene que extraer, es otro sitio al que ir cuando lleve Carga objetos.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), L = game.lsIA; if (!L || L.piezas.Incursion) return;",
+                "  const { N, RAD, K, lejos, aqui } = L.dentro;",
+                "  Object.assign(L, {",
+                "    incursion: function (scene, c) {",
+                "      const I = c.def.IA.Incursion, q = c.inc || (c.inc = { o: null, p: null, t: 0, mira: 0, pista: I.Pista.Cada, vistos: new Set() }); q.pista -= c.dt;",
+                "      if (c.fijo || !c.nav.pf) return;",
+                "      if (!q.o && !q.p) {",
+                "        if ((q.t -= c.dt) > 0) return;",
+                "        if (K.vivo && q.pista <= 0) { const a = Math.random() * 2 * Math.PI, r = Math.random() * I.Pista.Error; q.pista = I.Pista.Cada; q.t = 0; q.p = { x: K.px + Math.cos(a) * r, y: K.py + Math.sin(a) * r }; N.olvidar(c.nav); return; }",
+                "        const d2 = function (o) { const p = aqui(scene, c, { x: o.getCenterXInScene(), y: o.getCenterYInScene() }), d = lejos(c, p[0], p[1]); return (d > I.Tramo ? 1e5 : 0) + d * 0.5 + Math.hypot(p[0] - K.px, p[1] - K.py) * I.Rastro; };",
+                "        let mejor = Infinity; [\"Contenedor\", \"PuntoPatrulla\"].forEach(function (n) { scene.getObjects(n).forEach(function (o) { if (q.vistos.has(o)) return; const d = d2(o); if (d < mejor) { mejor = d; q.o = o; } }); });",
+                "        q.t = 0; N.olvidar(c.nav); if (!q.o) { q.vistos.clear(); q.t = 2; return; } // ya lo ha visto todo: otra vuelta",
+                "      }",
+                "      const p = aqui(scene, c, q.p || { x: q.o.getCenterXInScene(), y: q.o.getCenterYInScene() }), caja = !!q.o && q.o.getName() === \"Contenedor\", deja = function () { if (q.o) q.vistos.add(q.o); q.o = q.p = null; q.t = q.mira = 0; c.vCasaX.setNumber(c.e.getX()); c.vCasaY.setNumber(c.e.getY()); }; // su puesto anda con el",
+                "      if (!q.mira) { if ((q.t += c.dt) > I.Viaje) return deja(); if (!L.ir(scene, c, p[0], p[1], I.Velocidad)) return; if (c.nav.fallos || !caja || lejos(c, p[0], p[1]) > 96) return deja(); }",
+                "      c.vBase.setNumber(Math.atan2(p[1] - c.ey, p[0] - c.ex) / RAD); if ((q.mira += c.dt) >= I.Registra) { L.saquea(c, q.o, I.Carga); deja(); }",
+                "    },",
+                "    saquea: function (c, o, cabe) {",
+                "      const LI = game.lsInv, LM = game.lsMapa, l = c.e.lsCarga || (c.e.lsCarga = []), t = o.getVariables().get(\"Tipo\").getAsString(), d = LI && LI.contenedor(t); if (!LM || !d || !d.TablaLoot || l.length >= cabe) return;",
+                "      const r = LM.estado().getChild(\"Cajas\").getChild(LI.idCaja(o)); if (r.hasChild(\"Contenido\") || r.hasChild(\"Saqueada\")) return; // abierta por ti: ya no queda nada para el",
+                "      r.getChild(\"Saqueada\").setNumber(1); const NV = game.lsNivel, s = c.e.getRuntimeScene(); LI.tirar(NV ? NV.tabla(s, o, t, d.TablaLoot) : d.TablaLoot, \"\").slice(0, cabe - l.length).forEach(function (e) { l.push(e); });",
+                "    }",
+                "  });",
+                "  L.piezas.Incursion = true;",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",
@@ -224801,6 +225711,7 @@
                 "//   Armas.<X>.Tirador (opcional; francotiradores, ADR-137) {Predice (0-1 de lo que te vas a mover hasta que llegue la bala), Fija s y cualquier campo de Combate.Arma}: con esa arma, manda sobre Combate.Arma.",
                 "//     Mientras apunta, la linea fina te sigue; a Fija s del tiro elige un punto (M.fijo: adonde vas a estar, con su Dispersion ya dentro), la linea salta alli gruesa y no se mueve: es el hueco para cambiar de rumbo.",
                 "//     La linea ES el camino de la bala: de la boca del arma al primer muro o a su alcance (ADR-138). Si te pierde menos de Config.IA.Apunta.Aguanta s, no empieza de nuevo.",
+                "//   Sin Fija, Combate.Arma.Predice adelanta cada tiro esa parte de lo que te vas a mover (el elite).",
                 "//   Combate.Arma.Zona 1 (con Fija; armas que explotan, ADR-139): el tiro explota al llegar al punto elegido y, desde que lo elige, se ve en el suelo lo que va a danar.",
                 "//   Combate.Granada (opcional) {ItemId (arrojadizo), Explosion (Id de Explosiones; \"\" = la del objeto), Cantidad, Cada s, Oculto s (lo que aguantas a cubierto antes de que la tire), Min px (mas cerca no)}: si te ha visto y estas donde sus balas no llegan (caja, muro, esquina),",
                 "//     busca un punto libre junto a tu ultima posicion conocida y la lanza. Entre todos, una cada Config.IA.GranadaGrupo s.",
@@ -224874,7 +225785,7 @@
                 "      let ang = ia.getChild(\"Mirada\").getAsNumber(), izq = Math.cos(ang * RAD) < 0;",
                 "      if (ve || (M.a.Fija > 0 && M.apunta > 0)) {",
                 "        if (fijando && !M.fijo && ve) { const q = adonde(), d = Math.hypot(q[0] - x, q[1] - y), a = Math.atan2(q[1] - y, q[0] - x) + (Math.random() * 2 - 1) * M.a.Dispersion * RAD; M.fijo = [x + Math.cos(a) * d, y + Math.sin(a) * d]; if (M.a.Zona && w.st.ExplosionProyectil) { const k = Math.min(1, game.lsNav.recta(scene, x, y, M.fijo[0], M.fijo[1], 2)); M.zona = game.lsExplosivos.avisa(scene, x + (M.fijo[0] - x) * k, y + (M.fijo[1] - y) * k, w.st.ExplosionProyectil, M.a.Fija + d / (w.st.VelocidadProyectil * M.a.VelocidadBala)); } }",
-                "        if (ve) M.sitio = [px, py];",
+                "        if (ve) M.sitio = M.a.Fija > 0 ? [px, py] : adonde(); // sin punto fijado, el adelanto va en cada tiro",
                 "        const q = M.fijo || M.sitio || [px, py]; ang = Math.atan2(q[1] - y, q[0] - x) / RAD; izq = q[0] < x;",
                 "        if (M.a.Fija > 0) { const b = M.arma.getAngle() * RAD, lado = (M.arma.getPointY(\"Disparo\") - y) * Math.cos(b) - (M.arma.getPointX(\"Disparo\") - x) * Math.sin(b); ang -= Math.asin(Math.max(-0.5, Math.min(0.5, lado / Math.max(1, Math.hypot(q[0] - x, q[1] - y))))) / RAD; } // la boca no esta en el centro: sin esto la bala pasa unos px al lado",
                 "      }",
@@ -225056,9 +225967,9 @@
                 "// preparar() la aplica a una instancia. La usan los enemigos colocados a mano y el spawn por zona.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsEnemigos && game.lsEnemigos.version === 30) return;",
+                "  if (game.lsEnemigos && game.lsEnemigos.version === 31) return;",
                 "  game.lsEnemigos = {",
-                "    version: 30,",
+                "    version: 31,",
                 "    // Linea de (x0,y0) a (x1,y1) sin muros (tilemap Colisiones) ni puertas cerradas, probando un punto cada `paso` px. La usan la vista de la IA y las explosiones (fase 94).",
                 "    despejado: function (scene, x0, y0, x1, y1, paso) {",
                 "      if (game.lsPuertas && game.lsPuertas.corta(scene, x0, y0, x1, y1)) return false;",
@@ -225124,6 +226035,7 @@
                 "      });",
                 "      (l.Objetos || []).forEach(function (o) { pon(o.ItemId, o); });",
                 "      const Cu = def.IA.Cura, q = Cu && (e.lsIA && e.lsIA.cura ? e.lsIA.cura.quedan : Cu.Objetos); if (q) Object.keys(q).forEach(function (k) { for (let n = q[k]; n > 0; n--) pon(k, { Chance: Cu.Suelta }); }); // los curativos que no gasto",
+                "      (e.lsCarga || []).forEach(function (i) { out.push(i); }); // y lo que ha ido saqueando (lsIA, Incursion)",
                 "      return { Equipo: puesto, Lleva: out };",
                 "    },",
                 "    // Objetos enemigo = claves de DatosGame.Enemigos (mismo nombre que el objeto en GDevelop y en el grupo Enemys)",
@@ -225187,7 +226099,7 @@
                 "      ia.getChild(\"Mirada\").setNumber(ia.getChild(\"MiradaBase\").getAsNumber());",
                 "      ia.getChild(\"VidaVista\").setNumber(vida);",
                 "      [\"SinVer\", \"UltX\", \"UltY\", \"Ataca\"].forEach(function (k) { ia.getChild(k).setNumber(0); });",
-                "      e.lsIA = e.lsArmado = e.lsPatrulla = e.lsVoz = e.lsEspejo = e.lsAgresor = null; e.lsMuerto = false; e.lsAnimActual = e.lsAnimVida = e.lsHerido = undefined; // el motor recicla instancias borradas: fuera la memoria del enemigo anterior",
+                "      e.lsIA = e.lsArmado = e.lsCarga = e.lsPatrulla = e.lsVoz = e.lsEspejo = e.lsAgresor = null; e.lsMuerto = false; e.lsAnimActual = e.lsAnimVida = e.lsHerido = undefined; // el motor recicla instancias borradas: fuera la memoria del enemigo anterior",
                 "      return true;",
                 "    }",
                 "  };",
@@ -225324,19 +226236,21 @@
                 "//   DatosGame.Encuentros.<Id> {Cantidad, Tipos [{Tipo, Peso}]}: quien va en el grupo (los mismos encuentros que usan las zonas).",
                 "//   Un grupo va junto: todos van al mismo punto, al paso del mas lento, y salen al siguiente cuando han llegado los que siguen de ronda (lsIA, estado guardia). Si uno te descubre, avisa a los que tenga a Config.IA.AvisaGrupo px.",
                 "//   Cada uno lleva el Id \"Patrulla<n>_<i>\": los vivos se guardan al cambiar de mapa (lsMapa.volcar) y al volver se juntan solos por su Id. El numero de grupo y la espera viven en Expedicion.Mapas.<Mapa>.Patrullas {N, T}.",
+                "//   DatosGame.Mapas.<Id>.Incursor {Encuentro, Chance 0-1, Tarda {Min, Max} s, Distancia px}: otro que entra a saquear, una vez por expedicion y nivel (ADR-148): aparece en un PuntoAparicion que no es el tuyo y a mas de Distancia de todos, como si entrara a la partida.",
+                "//     Si sale y cuando lo dice la semilla. Expedicion.Mapas.<Mapa>.Patrullas.E = s que faltan (-1 = ya salio o no sale). Su Id es \"Incursor_<i>\".",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), E = game.lsEnemigos, LM = game.lsMapa, I = game.lsIA, g = game.getVariables();",
                 "  if (!E || !LM || !I || !runtimeScene.lsExpedicion || g.get(\"Expedicion\").getChild(\"Estado\").getAsString() !== \"EnCurso\") return;",
-                "  if (!game.lsPatrullas || game.lsPatrullas.version !== 4) {",
+                "  if (!game.lsPatrullas || game.lsPatrullas.version !== 5) {",
                 "    const DG = g.get(\"DatosGame\"), PASO = 0.25;",
                 "    const azar = function (lista) { let r = Math.random() * lista.reduce(function (s, x) { return s + (x.Peso || 0); }, 0); return lista.find(function (x) { return (r -= x.Peso || 0) < 0; }) || lista[0]; };",
                 "    const cerca = function (scene, p, x, y) { return game.lsBucle ? game.lsBucle.cerca(scene, p.x, p.y, x, y) : [p.x, p.y]; }; // en un mapa sin fin, la copia de ese punto junto a (x, y)",
                 "    const P = game.lsPatrullas = {",
-                "      version: 4,",
+                "      version: 5,",
                 "      estado: function (scene) {",
                 "        if (scene.lsPat) return scene.lsPat;",
                 "        const M = DG.getChild(\"Mapas\"), id = g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString(), c = M.hasChild(id) && M.getChild(id).hasChild(\"Patrullas\") ? M.getChild(id).getChild(\"Patrullas\").toJSObject() : null, v = LM.estado().getChild(\"Patrullas\");",
-                "        const S = scene.lsPat = { c: c && c.Grupos && c.Grupos.length ? c : null, v: v, t: 0, grupos: {}, inicio: 0 };",
+                "        const S = scene.lsPat = { c: c && c.Grupos && c.Grupos.length ? c : null, q: game.lsDatos.leer(\"Mapas.\" + id + \".Incursor\"), id: id, v: v, t: 0, grupos: {}, inicio: 0 };",
                 "        if (S.c && !v.hasChild(\"N\")) { v.getChild(\"N\").setNumber(0); v.getChild(\"T\").setNumber(c.Cada); S.inicio = c.Inicio; } // solo la primera visita de la expedicion",
                 "        return S;",
                 "      },",
@@ -225351,6 +226265,18 @@
                 "        Object.keys(G).forEach(function (k) { G[k].m = G[k].nuevos; G[k].nuevos = null;",
                 "          G[k].vel = Math.min.apply(null, G[k].m.map(function (e) { return e.lsIA ? e.lsIA.vVel.getAsNumber() * e.lsIA.def.IA.Patrulla.Velocidad : Infinity; }).concat(1e3)); }); // al paso del mas lento",
                 "        S.grupos = G; return Object.keys(G);",
+                "      },",
+                "      // El que entra a saquear",
+                "      incursor: function (scene, S, dt) {",
+                "        const q = S.q, v = S.v; if (!q) return;",
+                "        if (!v.hasChild(\"E\")) { const a = game.lsDatos.azar; v.getChild(\"E\").setNumber(a(\"Incursor\" + S.id) < q.Chance ? q.Tarda.Min + a(\"Incursor_T\" + S.id) * (q.Tarda.Max - q.Tarda.Min) : -1); }",
+                "        const T = v.getChild(\"E\"); if (T.getAsNumber() < 0) return; T.setNumber(Math.max(0, T.getAsNumber() - dt)); if (T.getAsNumber() > 0) return;",
+                "        const J = game.lsJugador, pl = J.local(scene), en = scene.lsEntrada, l = scene.getObjects(\"PuntoAparicion\").map(function (o) { return cerca(scene, { x: o.getX(), y: o.getY() }, pl.getCenterXInScene(), pl.getCenterYInScene()).slice(); })",
+                "          .filter(function (p) { return J.todos(scene).every(function (o) { return Math.hypot(p[0] - o.getCenterXInScene(), p[1] - o.getCenterYInScene()) >= q.Distancia; }); });",
+                "        const otros = en ? l.filter(function (p) { const e = cerca(scene, en, p[0], p[1]); return Math.hypot(p[0] - e[0], p[1] - e[1]) > 64; }) : l, p = (otros.length ? otros : l)[Math.floor(Math.random() * (otros.length || l.length))];",
+                "        if (!p) { T.setNumber(5); return; } // estas demasiado cerca de todas las entradas: lo intenta luego",
+                "        T.setNumber(-1); E.grupo(scene, q.Encuentro, p[0], p[1], \"Incursor\"); LM.log(\"incursor\", q.Encuentro);",
+                "        if (game.lsInv) game.lsInv.aviso(scene, game.lsDatos.leer(\"Textos.Expedicion.Incursor\"), 4);",
                 "      },",
                 "      // Todos a la vez de un punto al siguiente",
                 "      avanzar: function (scene, q, dt) {",
@@ -225377,6 +226303,7 @@
                 "        S.t += scene.getTimeManager().getElapsedTime() / 1000; if (S.t < PASO) return;",
                 "        const dt = S.t; S.t = 0;",
                 "        let vivos = P.juntar(scene, S); vivos.forEach(function (k) { P.avanzar(scene, S.grupos[k], dt); });",
+                "        P.incursor(scene, S, dt);",
                 "        if (!S.c) return;",
                 "        if (S.inicio > 0) { S.inicio--; P.sacar(scene, S); return; } // uno por paso: no aparecen todos en el mismo fotograma",
                 "        const T = S.v.getChild(\"T\"); if (vivos.length >= S.c.Max) return;",
