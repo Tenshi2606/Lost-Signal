@@ -59,7 +59,7 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 | `lsComercio` | núcleo (catálogo, precios, pagar) · Taller · Personas · Trato · Tanda (mercancía al azar) · Paso (vendedores) |
 | `lsMisiones` | núcleo (progreso) · Eventos · Tablon |
 | `lsReparto` | núcleo (terreno, sitios, validar) · Salidas · Lugares · Enemigos |
-| `lsRed` | núcleo (conexión, mensajes, `revisa`) · Acuerdo · Ayuda · Botin · Regalo · Mapa · Vuelta (esperar, mirar, recuperar) · Vista · Paso |
+| `lsRed` | núcleo (conexión, mensajes, `revisa`) · Acuerdo · Ayuda · Botin · Regalo · Suelo · Mapa · Vuelta (esperar, mirar, recuperar) · Vista · Paso |
 | `lsMapaPanel` | núcleo (panel) · Guia (la marca en el mundo) |
 | `lsArmas` | núcleo (sostener, disparar) · Balas · Mira · Jugador · Paso |
 | `lsNivel` | núcleo (montar, salas, tiles) · Muros · Luz · Botin · Paso |
