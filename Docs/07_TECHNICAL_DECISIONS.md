@@ -958,3 +958,20 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Cada artículo, una vez:** al cerrar el trato sale de la tanda, y si ya no está el trato entero se deshace.
 - **Hoy:** `Ambulante` («Viajante»), en el mercado del Santuario. Los mapas definitivos cambiarán qué vende, no cómo.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-146 — Al acabar tu expedición mientras la de tu amigo sigue: esperar y mirar (EST-88 y 89, aprobado por el usuario el 25-dic-2026)
+- **Problema:** quien volvía al Santuario y salía otra vez entraba en la misma expedición (tomaba la semilla del amigo); y al morir solo quedaba la pantalla de resultados.
+- **Esperar:** `Perfil.Vuelta.Semilla` es la última expedición en la que entraste. Mientras un amigo siga en ella, salir está bloqueado y se dice por qué; se avisa cuando acaba. Cortar la conexión, uno u otro, también lo desbloquea. Está en `Perfil`, así que cerrar el juego no lo salta. La partida del amigo no cambia: si llevabas tú los enemigos, los toma él (ADR-117).
+- **Mirar:** al morir del todo con un amigo en tu mapa, la pérdida se guarda en ese momento, y la pantalla de resultados espera. Tu robot, escondido, va con el suyo: así cámara, luces, techos y mapa sin fin funcionan sin código nuevo. Se deja con F, Enter o espacio, tocando el aviso, o solo cuando el amigo sale del mapa, muere o se corta.
+- **No participas:** para los demás ya no estás (semilla 0); solo viaja `mi`, la semilla que miras, para que el dueño te cuente los enemigos de esa zona. Nada de lo que hagas llega a su partida.
+- **Límites:** con varios amigos se mira a uno (el primero en pie); al cruzar él a otro nivel, se acaba.
+- **Estado:** aceptada e implementada, simulada con pantallas y red de mentira; sin probar en el motor ni con dos aparatos.
+
+## ADR-147 — Recuperar lo que trajiste si un amigo extrae (EST-90, aprobado por el usuario el 25-dic-2026)
+- **Regla:** mueres y un amigo que estaba en tu expedición extrae: recuperas lo que sacaste del Santuario y aún llevabas al morir. El botín, nunca. En solitario se pierde todo, como siempre.
+- **Qué cuenta como tuyo:** `Expedicion.BotinBase`, lo mismo que ya separa tu botín en los resultados. Lo que tiraste y volviste a coger, o lo que estabas dando a un amigo, no vuelve. Las armas vuelven sin balas y sin los accesorios que encontraste. Lo de la caja fuerte no se había perdido.
+- **Una sola vez:** la lista se apunta en `Perfil.Vuelta.Lista` en el mismo guardado que la pérdida, y se vacía en el mismo que la entrega. Los objetos salieron del `Perfil` al partir, así que no hay copia posible. Al salir a otra expedición se olvida.
+- **Desconectarse no da ventaja:** si se corta antes de que tu amigo extraiga, solo vuelve si os juntáis otra vez con él todavía en esa expedición o recién salido.
+- **Marca:** `Estado.Recuperado` = 1 no se quita nunca. No se vende, no se junta con lo demás, y pasa a lo que salga de desarmarlo, fabricar con él o pagarlo en un trueque. Sobrevive al suelo, a las cajas, a darlo y al guardado.
+- **Límite aceptado:** las balas recuperadas pierden la marca si se cargan en un arma y se sacan; valen menos de lo que costaron.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor ni con dos aparatos.

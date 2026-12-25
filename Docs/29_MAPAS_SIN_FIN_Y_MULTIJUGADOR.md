@@ -33,7 +33,16 @@ Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se le
 ## 3. Multijugador: qué está listo y qué falta
 **Prealfa y apagado de serie (fase 220, ADR-120):** se enciende en Opciones > General. No condiciona lo nuevo; se pulirá al final.
 
-**Hoy (fases 214 y 218, ADR-116 a 118):** el anfitrión activa en el menú de pausa y da un código; el amigo entra desde el menú principal. Hasta cuatro. Se sale de expedición si todos aceptan. Se comparten el reparto del mapa, los robots, los enemigos (los lleva uno), los ruidos y las puertas. De la lista «Falta», 1 y 3 están hechos para los enemigos; 6 también (fase 235, ADR-131: con un amigo en pie caes en lugar de morir, y él te levanta con F). Quedan cajas y botín (2) y viajar juntos por un portal (8).
+**Hoy (fases 214 a 261):** el anfitrión activa en el menú de pausa y da un código; el amigo entra desde el menú principal. Hasta cuatro.
+| Qué | Cómo |
+|---|---|
+| Salir | si todos aceptan (ADR-118); quien ha vuelto antes espera (ADR-146) |
+| Compartido | reparto del mapa, enemigos (los lleva uno), ruidos, puertas, cajas y restos, marca, salidas y sectores del mapa (ADR-116, 117, 134 y 135) |
+| De cada uno | mochila, equipo, misiones, lo explorado y su partida guardada |
+| Caer y morir | te levantan (ADR-131); muerto, miras a tu amigo (ADR-146); si él extrae, recuperas lo que trajiste (ADR-147) |
+| Dar un objeto | menú del objeto (ADR-135) |
+| Se ve del otro | robot, arma, balas, curarse, sigilo y marca de color |
+| Falta | probarlo con dos aparatos (EST-87), lo tirado al suelo y cruzar juntos un portal |
 
 **Arreglado en la fase 132**
 | Fallaba porque | Ahora |
@@ -43,9 +52,9 @@ Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se le
 | Zonas de emboscada y puertas solo miraban a uno | Las dispara cualquiera; una puerta no se cierra sobre nadie |
 | Los golpes cuerpo a cuerpo salían hacia `Player` | Salen hacia donde mira el enemigo |
 
-**Regla:** `Player` es siempre el de esta pantalla. Los demás serán otro objeto, `JugadorRemoto`, con sus mismas variables. Todo lo local (cámara, HUD, inventario, cinemáticas) sigue valiendo sin tocarlo.
+**Regla:** `Player` es siempre el de esta pantalla. Los demás son otro objeto, `JugadorRemoto`, con sus mismas variables. Todo lo local (cámara, HUD, inventario, cinemáticas) sigue valiendo sin tocarlo.
 
-**Falta, y es trabajo de cuando haya red**
+**Lista de partida (fase 132).** Hechos: 1 y 3 para los enemigos, 2 para las cajas, 4, 5, 6, 7 y 9. Queda el 8.
 1. **Quién manda:** un jugador (el anfitrión) decide enemigos, patrullas, botín y puertas; los demás lo reciben. Hoy cada pantalla tiraría sus propios dados.
 2. **Separar `Expedicion`:** mezcla lo del mundo (`Mapas`) con lo personal (`Mochila`, `Equipo`, `Robot`, `Botin`). Lo primero lo llevaría el anfitrión; lo segundo, cada uno.
 3. **Daño:** cada pantalla resuelve lo que recibe su propio jugador. Falta avisar del daño hecho a un enemigo.

@@ -19,6 +19,7 @@ El **plano** (muros, puertas, zonas, rutas) lo dibujas tú o el generador, y no 
 El apartado que falta no se toca. Un mapa sin `Reparto` se queda como está en el editor.
 - `Sectores [columnas, filas]`: todo se reparte primero en los sectores con menos cosas.
 - `Salidas {Separacion, Entrada, Rutas, Tile, Interruptor {Min, Max}}`: píxeles entre salidas y hasta cualquier entrada o portal. `Rutas 2` = tiene que haber dos caminos distintos. El interruptor queda entre Min y Max de su salida. `Libres {Entrada, Separacion}` (fase 232) = lo lejos que quedan las que no piden nada de donde entras esa vez y de las que sí piden algo.
+- `Pasos {Entrada, Salida, Separacion}` (fase 256, ADR-143): los `Portal` se colocan lo primero, así de lejos de donde entras, de las salidas y entre ellos. Con `Fija` = 1 en la instancia no se mueve.
 - `Interes {Presupuesto, Separacion, Entrada, Lista [{Id, Peso}]}`: se eligen puntos hasta gastar el presupuesto; cada uno cuesta su `Importancia` y los importantes salen más lejos de las entradas.
 - `Terminales {Cantidad, Separacion, Entrada}` (fase 181): como mucho uno por sector. Lo que dan y cuánto dura: `Config.Mapa.Terminal`.
 - `Cajas {Separacion}`: las sueltas van a rincones.

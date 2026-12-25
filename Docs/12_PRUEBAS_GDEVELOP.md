@@ -38,6 +38,19 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 259 a 261: morir, esperar y recuperar con un amigo (dos aparatos)
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Los dos en el Nivel 0. Uno vuelve al Santuario e intenta salir otra vez. | No le deja y le dice que su amigo sigue dentro. Cuando el amigo acaba, sale «Ya puedes salir otra vez». | |
+| 2 | Uno muere del todo (dejar pasar el tiempo en el suelo). | Su pantalla sigue al amigo, con sus enemigos, luces y techos; abajo dice cómo terminar. No aparece en la pantalla del otro. | |
+| 3 | El que mira pulsa F. | Sale la pantalla de resultados de siempre y vuelve al Santuario sin lo que llevaba. | |
+| 4 | El otro extrae. | Al primero le llega al almacén lo que trajo de casa, nunca el botín. Pone «Recuperado» y ningún vendedor lo compra. | |
+| 5 | Desarmar una de esas cosas. | El material tampoco se puede vender. | |
+| 6 | Repetirlo, pero el segundo también muere. | No vuelve nada. | |
+| 7 | Mientras uno mira, cerrar su juego y volver a entrar. | Lo perdido sigue perdido. | |
+| 8 | Disparar cerca del amigo. | En su pantalla se ven salir las balas y chocar, y los enemigos pierden la vida una sola vez. | |
+
 ## Fase 258: el Viajante
 
 | # | Qué hacer | Qué debe pasar | Resultado |
