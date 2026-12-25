@@ -64806,6 +64806,12 @@
                   "persistentUuid": "55d23185-2268-404f-ba6b-5a8f4a7d8e4c",
                   "type": "number",
                   "value": 0.5
+                },
+                {
+                  "name": "PlanoSobre",
+                  "type": "number",
+                  "value": 1,
+                  "persistentUuid": "f3acc564-69d8-4acc-a9c5-8c2f078507ba"
                 }
               ]
             },
@@ -64894,6 +64900,12 @@
                   "persistentUuid": "6529dbd2-e7a7-45d5-9665-a344eb0ba560",
                   "type": "number",
                   "value": 0.3
+                },
+                {
+                  "name": "ValorRoto",
+                  "type": "number",
+                  "value": 0.35,
+                  "persistentUuid": "3e338ca8-626b-4ad4-92ab-900ec7e8c018"
                 }
               ]
             },
@@ -74346,7 +74358,7 @@
                       "name": "Arma",
                       "persistentUuid": "e1aa0e40-7db9-4cf0-9a54-9416215b9f10",
                       "type": "number",
-                      "value": 0.15
+                      "value": 0.45
                     },
                     {
                       "folded": true,
@@ -74385,13 +74397,31 @@
                       "name": "Piezas",
                       "persistentUuid": "a552b940-fc16-45e9-9b31-777101bd9bc7",
                       "type": "number",
-                      "value": 0.25
+                      "value": 0.4
                     },
                     {
                       "name": "Tabla",
                       "persistentUuid": "ac76c0fe-2b3e-441c-a95a-ef4b05dd465a",
                       "type": "string",
                       "value": "Robot_Fuerte"
+                    },
+                    {
+                      "name": "Desgaste",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "ca94db96-a325-4c74-b8f0-9cc17f23e980"
+                        },
+                        {
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "b9673b8e-77a4-478a-86b6-0a7558fa388f"
+                        }
+                      ],
+                      "persistentUuid": "c17466e5-490d-4d4f-ba5d-42da62ec4a6e"
                     }
                   ]
                 },
@@ -75189,7 +75219,7 @@
                       "name": "Arma",
                       "persistentUuid": "8b8a90da-5067-4609-8222-2dfb0dd72011",
                       "type": "number",
-                      "value": 0.15
+                      "value": 0.45
                     },
                     {
                       "folded": true,
@@ -75260,13 +75290,31 @@
                       "name": "Piezas",
                       "persistentUuid": "1921d5a9-c10c-460f-a194-325ac787d8c8",
                       "type": "number",
-                      "value": 0.2
+                      "value": 0.4
                     },
                     {
                       "name": "Tabla",
                       "persistentUuid": "c43910b7-eeae-4f7d-8ef9-409dfe05eff4",
                       "type": "string",
                       "value": "Robot_Fuerte"
+                    },
+                    {
+                      "name": "Desgaste",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "deed311c-1caa-4a51-8f22-4ca712e7eb49"
+                        },
+                        {
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "17fd4111-e8fb-4a46-aa6a-9d6cbed28fb5"
+                        }
+                      ],
+                      "persistentUuid": "9a72cec1-86a0-4fde-8cd9-f24a8a6036e4"
                     }
                   ]
                 },
@@ -76064,7 +76112,7 @@
                       "name": "Arma",
                       "persistentUuid": "83daf660-1b85-425e-9434-c9e2b076a5dc",
                       "type": "number",
-                      "value": 0.2
+                      "value": 0.5
                     },
                     {
                       "folded": true,
@@ -76103,13 +76151,31 @@
                       "name": "Piezas",
                       "persistentUuid": "511bea9f-730b-4d2e-8bb2-fcbc6f42db04",
                       "type": "number",
-                      "value": 0.25
+                      "value": 0.45
                     },
                     {
                       "name": "Tabla",
                       "persistentUuid": "2e452394-2794-4c2b-b681-177504d6526b",
                       "type": "string",
                       "value": "Robot_Comun"
+                    },
+                    {
+                      "name": "Desgaste",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "16a7c29b-4ecc-4a04-98ca-dbae42d64a5a"
+                        },
+                        {
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "1111cc87-a387-4a2f-8c3b-5ee5c10e9935"
+                        }
+                      ],
+                      "persistentUuid": "20b0025e-b77a-4302-8082-620518d32a3a"
                     }
                   ]
                 },
@@ -78118,7 +78184,7 @@
                       "name": "Arma",
                       "persistentUuid": "5554a65e-499d-4cb1-9477-3afa77ea406f",
                       "type": "number",
-                      "value": 0.25
+                      "value": 0.5
                     },
                     {
                       "folded": true,
@@ -78282,13 +78348,31 @@
                       "name": "Piezas",
                       "persistentUuid": "f348c69e-f15e-4361-b690-632a8ed5b638",
                       "type": "number",
-                      "value": 0.25
+                      "value": 0.4
                     },
                     {
                       "name": "Tabla",
                       "type": "string",
                       "value": "Robot_Fuerte",
                       "persistentUuid": "e7ab4578-f47a-45e8-b267-7e1f33684b07"
+                    },
+                    {
+                      "name": "Desgaste",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 0.25,
+                          "persistentUuid": "ef2ec83e-1f03-48bf-bca9-04ba7518e8e4"
+                        },
+                        {
+                          "type": "number",
+                          "value": 0.6,
+                          "persistentUuid": "f3a554c9-c5a9-4ade-a1ff-fdb3721d9f7c"
+                        }
+                      ],
+                      "persistentUuid": "0b5c2a89-7c7e-4b85-96df-1d789cf52f0a"
                     }
                   ]
                 },
@@ -79883,7 +79967,7 @@
                     {
                       "name": "Arma",
                       "type": "number",
-                      "value": 0.15,
+                      "value": 0.45,
                       "persistentUuid": "e120c5a1-ff01-4e2a-bb80-9d42371373f7"
                     },
                     {
@@ -79922,7 +80006,7 @@
                     {
                       "name": "Piezas",
                       "type": "number",
-                      "value": 0.25,
+                      "value": 0.4,
                       "persistentUuid": "467c2352-92f1-4bbf-bcd3-609a00e0ccaf"
                     },
                     {
@@ -79930,6 +80014,24 @@
                       "type": "string",
                       "value": "Robot_Fuerte",
                       "persistentUuid": "99c3574f-9b58-4f03-bd39-0825ddf07733"
+                    },
+                    {
+                      "name": "Desgaste",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "80258fd5-2a92-4b66-a65a-eea09123c10e"
+                        },
+                        {
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "5cd3c02e-e108-4ba2-97a1-1415287ee368"
+                        }
+                      ],
+                      "persistentUuid": "e10c0e28-f613-4118-b0ec-08015ef4c923"
                     }
                   ],
                   "persistentUuid": "8c00d6ae-bb05-47a7-889c-3a06c646f13d"
@@ -80682,7 +80784,7 @@
                     {
                       "name": "Arma",
                       "type": "number",
-                      "value": 0.15,
+                      "value": 0.45,
                       "persistentUuid": "3d528520-304c-41b6-9cf2-9789d7aa4e07"
                     },
                     {
@@ -80753,7 +80855,7 @@
                     {
                       "name": "Piezas",
                       "type": "number",
-                      "value": 0.2,
+                      "value": 0.4,
                       "persistentUuid": "d4d2bbe9-b10a-4d2c-91aa-2ebc9e0c042f"
                     },
                     {
@@ -80761,6 +80863,24 @@
                       "type": "string",
                       "value": "Robot_Fuerte",
                       "persistentUuid": "19dd57d3-f2ff-4fed-b4e4-663e44c9cde5"
+                    },
+                    {
+                      "name": "Desgaste",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "f82e2927-22db-41aa-bf19-3763efda449f"
+                        },
+                        {
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "a6956479-6de9-4686-83cd-572bb0447462"
+                        }
+                      ],
+                      "persistentUuid": "65875fd5-0f09-47e2-a5e9-063ca0936b80"
                     }
                   ],
                   "persistentUuid": "1cca1ba5-6d5a-4f6f-b29a-55de3f29b586"
@@ -81494,7 +81614,7 @@
                     {
                       "name": "Arma",
                       "type": "number",
-                      "value": 0.12,
+                      "value": 0.4,
                       "persistentUuid": "70d54fdc-23c3-40bd-b7a4-3eefb8dcbcf4"
                     },
                     {
@@ -81533,7 +81653,7 @@
                     {
                       "name": "Piezas",
                       "type": "number",
-                      "value": 0.25,
+                      "value": 0.4,
                       "persistentUuid": "6e1fb914-c206-4b6c-ab29-fe3f2469c852"
                     },
                     {
@@ -81541,6 +81661,24 @@
                       "type": "string",
                       "value": "Robot_Fuerte",
                       "persistentUuid": "4152a490-af1d-45f9-aaf1-c604fd1ab696"
+                    },
+                    {
+                      "name": "Desgaste",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "2b1d1966-6e80-4cd6-b0b9-45d7162d2917"
+                        },
+                        {
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "0b248377-1f25-44ef-a692-e103cbe3d96a"
+                        }
+                      ],
+                      "persistentUuid": "8d2641c4-5196-45fb-8fc9-d65c30a133b9"
                     }
                   ],
                   "persistentUuid": "36079903-8241-4fb6-9124-72322b8f124d"
@@ -82580,6 +82718,24 @@
                       "type": "string",
                       "value": "Robot_Elite",
                       "persistentUuid": "621eeb72-2302-4c22-b64b-c18aa0cd67a3"
+                    },
+                    {
+                      "name": "Desgaste",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "number",
+                          "value": 0.45,
+                          "persistentUuid": "64510e9b-ebbb-404f-a5ef-04e629f4342b"
+                        },
+                        {
+                          "type": "number",
+                          "value": 0.9,
+                          "persistentUuid": "f471c291-bca8-4934-a7b5-be0879953714"
+                        }
+                      ],
+                      "persistentUuid": "08882708-879a-4658-ad03-c823ffadd572"
                     }
                   ],
                   "persistentUuid": "078e6e98-a93c-46ec-a0df-941a42ae2c63"
@@ -139290,7 +139446,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 2,
+                          "value": 1.4,
                           "persistentUuid": "ff64846b-c13e-4a4e-b666-6550d1f5cd06"
                         }
                       ],
@@ -139321,7 +139477,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 1,
+                          "value": 0.52,
                           "persistentUuid": "7af67c4f-a820-4750-96f4-b91615f3d009"
                         }
                       ],
@@ -140003,7 +140159,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 1.5,
+                          "value": 1.05,
                           "persistentUuid": "b77c08c4-6e76-4a7d-ac6b-c3f90f6f6924"
                         }
                       ],
@@ -140070,6 +140226,68 @@
                         }
                       ],
                       "persistentUuid": "4c78c7cf-e403-4c9f-9116-eb356a286de2"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Lince",
+                          "persistentUuid": "2c27181c-a608-469b-b3b2-8797a32ffbd9"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "91376dc0-5ff1-4635-a977-a3e3fca35200"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8a8d2612-ad26-40ed-b9ab-ff7da189c504"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 1.05,
+                          "persistentUuid": "8bfc89ea-9ac1-493c-98d2-28fc1ead07a3"
+                        }
+                      ],
+                      "persistentUuid": "af4bf24d-19f2-46ce-9e77-930b29e8c110"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Cicatriz",
+                          "persistentUuid": "5195b395-dcfc-4392-949a-9172e9ad63f6"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c255c423-2a63-4cf5-8e20-7146b9815a6e"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "69091c29-e465-4631-a6b0-e94e6e213e8f"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.52,
+                          "persistentUuid": "d27f5a5a-336a-4172-bd01-4feae5c70010"
+                        }
+                      ],
+                      "persistentUuid": "15a56121-bf06-4a4c-97d2-44c26de89942"
                     }
                   ]
                 },
@@ -140929,6 +141147,130 @@
                         }
                       ],
                       "persistentUuid": "a615ff6a-e604-45e9-8475-40af0df0d2c2"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Silenciador",
+                          "persistentUuid": "8da5a749-7687-4f6d-8d35-45eb40a18b8f"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8341832d-d0d5-4947-a553-6d5ae822b14a"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "ac832e23-dd5e-450b-8a70-6c42f7b2d829"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.21,
+                          "persistentUuid": "a6029ac6-d73f-4a69-adec-1723983562c1"
+                        }
+                      ],
+                      "persistentUuid": "90e9e9e4-9e49-4bb7-b583-81b1c3bf13ea"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Carabina",
+                          "persistentUuid": "5acf8c02-06f3-4b2a-a0bf-ba763121dec4"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "b333d1c9-518c-490c-b0ae-2b4be866bbe7"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d6854dfd-edaa-44af-bccd-e972db9eee0a"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.21,
+                          "persistentUuid": "7597902b-6741-42ee-87b2-fc83bab2642a"
+                        }
+                      ],
+                      "persistentUuid": "ef8ff404-cd38-444f-912b-3f91c8c254c8"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_PiernasCarrera",
+                          "persistentUuid": "e800499a-39d0-44ce-8552-0eb9bcb84a66"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "61c2c0b7-e524-479d-90d5-208d1155fefe"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d40c119b-05ec-44de-a7c3-37267f24411d"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.2,
+                          "persistentUuid": "a5863341-a39d-4c25-a18e-0cc3d2d72aae"
+                        }
+                      ],
+                      "persistentUuid": "918332b1-7932-4167-b8a5-8ffbad13011f"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_RadarPulso",
+                          "persistentUuid": "4a5a3692-1fde-40f0-b576-ec19b896f006"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "cdbf7b27-e00c-49a3-9987-164d15705f06"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "2f708b2f-8900-4ce0-bf4f-064baa8906d0"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.2,
+                          "persistentUuid": "fe2aacbc-03d3-4585-b2f6-83d946908f41"
+                        }
+                      ],
+                      "persistentUuid": "69128610-ac1e-4e86-8a10-3ff0f80d0967"
                     }
                   ]
                 },
@@ -141628,7 +141970,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 2,
+                          "value": 1.05,
                           "persistentUuid": "85b41757-b387-4aa4-9517-500ca042aa73"
                         }
                       ],
@@ -141659,7 +142001,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 2,
+                          "value": 0.7,
                           "persistentUuid": "236e080d-07af-4236-8472-fb4175795f29"
                         }
                       ],
@@ -141690,7 +142032,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 2,
+                          "value": 1.05,
                           "persistentUuid": "c4cf61f5-04f0-4fd8-98aa-dc17e729142c"
                         }
                       ],
@@ -141721,7 +142063,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 1.5,
+                          "value": 0.52,
                           "persistentUuid": "8d54de34-a1f0-4b54-8a63-8696bba758bc"
                         }
                       ],
@@ -142217,7 +142559,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 1.5,
+                          "value": 0.52,
                           "persistentUuid": "d95f00f6-c1c5-4c85-a29f-d4b1dbac21a4"
                         }
                       ],
@@ -142408,6 +142750,130 @@
                         }
                       ],
                       "persistentUuid": "fcfb6f8e-dbb7-4041-92e5-20fffcaaa0f8"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Lince",
+                          "persistentUuid": "31cb54bc-a1a0-4207-9c2a-c355fd8b706b"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "94baee33-a422-464d-a454-e94db93cbc22"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "f990a644-ae77-496a-86fe-43eaa92501e9"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "642164f2-4348-4e7a-9940-a0cd84e3dd1e"
+                        }
+                      ],
+                      "persistentUuid": "64fb5d9b-7d33-4c60-9817-2a570ba5557c"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_PlacaTitanio",
+                          "persistentUuid": "cb2a2c06-e6ce-440d-97a1-1f0fdfc90e8c"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "4fc926e9-a616-42d2-a5a9-8715c6c385a2"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8c304830-00ac-4d94-88aa-c19310afb251"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.88,
+                          "persistentUuid": "19d62ea0-0acd-4789-ba66-5659443a921e"
+                        }
+                      ],
+                      "persistentUuid": "ba8f33a9-1ef9-475c-a897-a62f70a1dfb8"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_RadarPulso",
+                          "persistentUuid": "32474a0a-9b34-48a1-a3e6-bae1f09116c5"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c9a28dea-7aca-40eb-a7bf-92f408c63784"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c1bd0097-749f-4b14-81ae-0843922417e5"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.7,
+                          "persistentUuid": "b334185a-f4a3-4eb0-b9df-d5ecb8c0fce0"
+                        }
+                      ],
+                      "persistentUuid": "b6ae8a1a-82ce-4947-b31e-1b318960de7b"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Prisma",
+                          "persistentUuid": "b842e57c-70fb-4133-a4e8-5c9150029f26"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "6b69c986-49d5-4ed0-a9b4-9d8791c91ca9"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "f40823d8-f7ad-4da3-987a-f62e1f02283e"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.35,
+                          "persistentUuid": "0e56485f-5b3b-459d-a13d-2482215ef218"
+                        }
+                      ],
+                      "persistentUuid": "06e059b9-bea9-4d30-a494-f1823123eb36"
                     }
                   ]
                 },
@@ -143010,6 +143476,68 @@
                           "value": 6
                         }
                       ]
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_PlacaTitanio",
+                          "persistentUuid": "c3b446ff-f373-4ca7-981b-357bb1dde68b"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "25875599-e69a-4fdc-a9c6-20cd13d16ae1"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d83d11f4-d917-469e-9fea-d7fcafa46e57"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.35,
+                          "persistentUuid": "f0a7942d-aba7-48c7-bd4c-a5bad8661372"
+                        }
+                      ],
+                      "persistentUuid": "594bb5d0-5fe2-425d-b651-adce47a61fa3"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_PiernasCarrera",
+                          "persistentUuid": "1d9a91b7-3ec7-4847-ba82-f58402803e4e"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "1657b09b-a68d-4de0-a095-1409e837a84e"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d0bb97a6-f3d2-4a8f-a2cd-0a58abbbc3f8"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.35,
+                          "persistentUuid": "1d0b2ad6-151d-4f81-9468-97bf93d46589"
+                        }
+                      ],
+                      "persistentUuid": "6be4698a-44d5-4fc9-a340-b89184e4057b"
                     }
                   ]
                 },
@@ -145175,6 +145703,68 @@
                         }
                       ],
                       "persistentUuid": "807f2dc5-53e9-494a-bd8e-79e8833e1ca5"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Carabina",
+                          "persistentUuid": "55702c89-f7e7-4c6d-a03f-aeffd676dc52"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8788f2bd-3758-4066-9bc2-8d277bc3a27c"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "f0c050a8-70a2-4f7d-be0c-6ace099086ec"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.28,
+                          "persistentUuid": "0da8fee5-38b9-4149-a098-aeae7bcf30b8"
+                        }
+                      ],
+                      "persistentUuid": "599ebf86-6f5b-4a55-b3ee-898f0322c9f3"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Silenciador",
+                          "persistentUuid": "90709be7-b6a8-49c7-b67f-6492e1c7aa1b"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c5271ef3-bca4-48aa-b37d-a31a83b68d1d"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "20725964-12fb-40b2-977e-624b5fc73d75"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.28,
+                          "persistentUuid": "6d4f654d-447d-45ba-8f37-1be34ce30d57"
+                        }
+                      ],
+                      "persistentUuid": "dca7cc97-e6c5-40cd-b087-13427ded6fb1"
                     }
                   ]
                 },
@@ -145631,6 +146221,161 @@
                         }
                       ],
                       "persistentUuid": "9633faf5-95f9-4249-bd25-486e617c211f"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Carabina",
+                          "persistentUuid": "2b25701d-5b0c-4a52-9082-287917a0d6ce"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "35bc19ad-8338-4db1-b78c-c5952c3ed4db"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "5efd52ce-091c-4cec-8b89-74bb47f4fed1"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.52,
+                          "persistentUuid": "620bee15-1b0c-4aef-bd28-52d58d413de6"
+                        }
+                      ],
+                      "persistentUuid": "6c19f649-f093-455e-8930-96a7c29fa5d4"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Lince",
+                          "persistentUuid": "bfc957da-f3f4-41f4-8fcd-a13fbd87209f"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "a2b89db1-26f8-45fc-bf83-0fca51a621da"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "4cfd4999-a0d0-497f-b344-cf4322dbf7c1"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.35,
+                          "persistentUuid": "dce838af-73f6-4e96-919e-a83c9e841850"
+                        }
+                      ],
+                      "persistentUuid": "53315acc-afe7-46d5-ae56-91e6748bb1cb"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Halcon",
+                          "persistentUuid": "19d7d581-e749-4a6e-ab68-003ef8439c1f"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "16a8e664-79d7-423a-8768-1395b386eb53"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "865dd5d9-5de1-423a-9a94-be6bd959daed"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.35,
+                          "persistentUuid": "7d57d437-05a9-43fd-93b0-a415a718e5ca"
+                        }
+                      ],
+                      "persistentUuid": "6a3e8877-8d6c-4d33-9ef8-fdaa89a4da6f"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_PlacaTitanio",
+                          "persistentUuid": "b4131af9-e9de-4d62-a47f-54459bdb291f"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "5f3e23b8-5fd2-4be1-b0f5-dad15abda57d"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "89a5a252-7a57-4dbf-8e0f-f52497c36dfe"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.35,
+                          "persistentUuid": "e2e399fb-d232-404d-b1e4-ebddf4e6c32c"
+                        }
+                      ],
+                      "persistentUuid": "923759de-c6cd-4e2c-a975-c008e609b95e"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_SKD9",
+                          "persistentUuid": "f7c9ee57-3cde-4f08-ad3c-5aa05d46e578"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "c233335d-8567-43d6-a515-df27e399456a"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "2a996946-620f-40f8-b4cd-bf535c1cdb5b"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.2,
+                          "persistentUuid": "25659046-b7a9-49f4-ada9-38c52b1a2a59"
+                        }
+                      ],
+                      "persistentUuid": "acc2677d-3d92-4150-8d56-ae79d3a69786"
                     }
                   ]
                 },
@@ -146808,11 +147553,73 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 1,
+                          "value": 0.88,
                           "persistentUuid": "6078df98-b1be-478a-87f4-68532293a076"
                         }
                       ],
                       "persistentUuid": "8c2cfc08-0fa3-4b89-95a1-56ec55cd74ee"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_RadarPulso",
+                          "persistentUuid": "e2da1688-3664-4a18-90d7-7205a992f443"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "69e98b6d-38bf-4344-860f-ba7951f286e0"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "e96565dd-1110-4302-b0fd-8f619e26d1e1"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.88,
+                          "persistentUuid": "3d45d8ea-492f-4e98-98b8-68090eeaa8b1"
+                        }
+                      ],
+                      "persistentUuid": "ffeaa758-3181-49c3-a6f4-8c9a036436d4"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Silenciador",
+                          "persistentUuid": "7dbf221b-6332-479e-8ecb-b6fb2bd1e5f5"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "e73840ab-14f8-430e-966d-dab79163eb69"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "e3cecf05-88c2-4fbe-a2d3-fb1269134c3d"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.52,
+                          "persistentUuid": "9207ff94-c890-4460-9cbf-6f2e5581dde8"
+                        }
+                      ],
+                      "persistentUuid": "c531f2b5-ef09-44c4-a3da-79700a5f7c90"
                     }
                   ]
                 },
@@ -147233,7 +148040,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 2,
+                          "value": 0.7,
                           "persistentUuid": "fe381fb1-feac-495a-9c6e-83164f4d211d"
                         }
                       ],
@@ -147264,7 +148071,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 1,
+                          "value": 0.35,
                           "persistentUuid": "68114577-7276-443a-8de7-b35d63a12b02"
                         }
                       ],
@@ -147419,7 +148226,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 1,
+                          "value": 0.35,
                           "persistentUuid": "b6b6527f-be92-4ce1-810b-786758b8bf7c"
                         }
                       ],
@@ -147811,7 +148618,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 1.5,
+                          "value": 0.52,
                           "persistentUuid": "8d35eb17-86ea-43f5-a4b3-4c2a076588c0"
                         }
                       ],
@@ -147842,7 +148649,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 0.8,
+                          "value": 0.28,
                           "persistentUuid": "8465c134-2d74-4957-8029-3a2497b3594c"
                         }
                       ],
@@ -147878,6 +148685,37 @@
                         }
                       ],
                       "persistentUuid": "07ce10bb-a602-40c2-ae6d-d289dd575170"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Decodificador",
+                          "persistentUuid": "5b50062d-7578-4092-9beb-521ddff33e5a"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8a16f12b-18f7-4631-a25f-05d60e1ad14e"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "1b00e3d1-0ea3-4bba-818a-ebb5d3b13a54"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 0.52,
+                          "persistentUuid": "26ccffdd-9c34-4221-acba-06f4313e124b"
+                        }
+                      ],
+                      "persistentUuid": "9fa7d979-ea90-4955-a46f-48b66992429c"
                     }
                   ],
                   "persistentUuid": "c236f870-58be-4ee5-a97a-91b35107c9fa"
@@ -148568,7 +149406,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 2,
+                          "value": 0.7,
                           "persistentUuid": "e8fcfb13-c0d8-45bb-99fb-f3e69b47a1d0"
                         }
                       ],
@@ -148599,7 +149437,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 1.5,
+                          "value": 0.52,
                           "persistentUuid": "32f2b3df-ca0f-40d0-b42a-0ea546de71b3"
                         }
                       ],
@@ -148993,7 +149831,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 2,
+                          "value": 0.7,
                           "persistentUuid": "f2ac87ff-ac8c-413f-b368-a11dac61b026"
                         }
                       ],
@@ -149024,7 +149862,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 0.8,
+                          "value": 0.28,
                           "persistentUuid": "de2ac7c2-1101-4edc-b018-0ccb98f9c5c6"
                         }
                       ],
@@ -149511,7 +150349,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 0.5,
+                          "value": 0.2,
                           "persistentUuid": "11b8c2e0-492a-4343-950d-259c5fedf337"
                         }
                       ],
@@ -150060,7 +150898,7 @@
                         {
                           "name": "Peso",
                           "type": "number",
-                          "value": 0.6,
+                          "value": 0.21,
                           "persistentUuid": "e3203ad9-656b-4a1b-be32-2b193e32a778"
                         }
                       ],
@@ -156715,6 +157553,285 @@
                         }
                       ],
                       "persistentUuid": "74da770b-354a-4a15-8eaa-fea106470212"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Carabina",
+                          "persistentUuid": "73ca74ce-5b94-4bb8-80a3-cfa55568b424"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "a15a02bd-d0db-4845-bace-fc314564c2ed"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "3ad65195-fdb2-43af-a453-47809e5a7bf4"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2.5,
+                          "persistentUuid": "5b9aa862-26d7-4aea-b0b5-a81feb6ab6fb"
+                        }
+                      ],
+                      "persistentUuid": "dc39a7a7-35a0-4fc4-894b-b985916ea4ba"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Lince",
+                          "persistentUuid": "970edb87-b779-4acd-a214-d316fd431c8e"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "0f5e87a8-610c-46ec-9a7e-e0dcd0df4778"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "3ba06b8f-10eb-4388-847b-0bfa972809b9"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2.5,
+                          "persistentUuid": "b6560a38-fa4a-4ce3-b5c6-6f3c01106d2b"
+                        }
+                      ],
+                      "persistentUuid": "ac54e8d9-1c71-4ed9-bbe9-a4621806f115"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Halcon",
+                          "persistentUuid": "d04d37e8-160d-4f3e-974b-97768570309a"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "da844a8e-4a1e-4e71-ad86-28ea92fd1f13"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "9eed7c77-79c0-425a-a17f-bc08fd73564e"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2.5,
+                          "persistentUuid": "dea3d724-270f-480d-8aa4-19fe0ed75f6c"
+                        }
+                      ],
+                      "persistentUuid": "f97e122c-62d1-4eeb-8795-b1e50d5e57de"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_PiernasCarrera",
+                          "persistentUuid": "2437afc3-4c3f-46c6-97cd-1911625be4bf"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "313ba479-34bc-47bd-b2d9-50584db171ed"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d7ccc286-a277-4c88-b0fe-59e342c9927a"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "47208f3a-0214-459f-9766-7ce51a379fc1"
+                        }
+                      ],
+                      "persistentUuid": "18312f38-cf9a-48e8-afe4-34d2d7ee6553"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Decodificador",
+                          "persistentUuid": "f93953e1-ecdd-428e-aa1c-92bd54e35b08"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "cb4d1a89-5f2d-4195-93f7-edba7ed1cd51"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "53dc18a0-6a15-44c4-96c5-8b008f9c6ffd"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "02ecc042-5142-4ead-a918-06c05f976502"
+                        }
+                      ],
+                      "persistentUuid": "8feea80b-2b2a-4626-b922-0b77629cb28d"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_RadarPulso",
+                          "persistentUuid": "82b3b702-362a-4d17-9a64-32c45d7365b3"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "f5efdf24-54e6-4c57-8260-451b2fb9de79"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "31f80cfb-6610-4475-b8fc-dd1985ea2d1f"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 2,
+                          "persistentUuid": "fde73d66-553f-4dac-a6e3-42b48bce108d"
+                        }
+                      ],
+                      "persistentUuid": "1042e7a8-3dd0-44f8-af4c-8fe71e3c8532"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_SKD9",
+                          "persistentUuid": "68e82149-ffc6-4b77-92d0-366d6c8b3e17"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d417771f-4e67-407e-922c-de0f142f5514"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "07d29b83-3e8b-41df-8355-d43a1c86b0ad"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 1.5,
+                          "persistentUuid": "2fb0b949-c939-496b-b1dd-ebf6a0e8f265"
+                        }
+                      ],
+                      "persistentUuid": "74b4e0e1-6477-41bd-b087-a07fbd4f4e35"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Cicatriz",
+                          "persistentUuid": "0273b312-7f2d-445a-b7ef-d58ea6ab3115"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "8bdbf541-08f1-4199-bcb9-3d3155324b8d"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "b381b043-7592-4cd2-a36b-88c6139a46fe"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 1.5,
+                          "persistentUuid": "efc71b53-fb90-4eeb-be73-a367593dbbd7"
+                        }
+                      ],
+                      "persistentUuid": "020f2461-da55-40d9-ba90-9c3d846756f5"
+                    },
+                    {
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "ItemId",
+                          "type": "string",
+                          "value": "Plano_Arma_Prisma",
+                          "persistentUuid": "cb295a3f-2e43-4b69-9a8c-e728e98f6077"
+                        },
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "d7662803-678e-4157-8ce0-b66ba49194d7"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "628aba83-9e65-4830-a2b0-7649e07d6750"
+                        },
+                        {
+                          "name": "Peso",
+                          "type": "number",
+                          "value": 1,
+                          "persistentUuid": "a5deefa1-98ab-421a-b072-3c8dfa9af9e6"
+                        }
+                      ],
+                      "persistentUuid": "25ec2e7f-4fe3-41f1-8805-4631381e2590"
                     }
                   ],
                   "persistentUuid": "290b5e53-0ad7-4d3b-9fb9-02d13e922a62"
@@ -219507,7 +220624,8 @@
                 "    // Tabla de loot -> lista de instancias nuevas. ItemId vacio = tirada sin premio.",
                 "    // Tope de rareza del mapa (ADR-099): DatosGame.Mapas.<Id>.Ajustes {RarezaMax, Excepciones [{Fuente, Rareza, Chance, Motivo}]}. Fuera de una expedicion no hay ninguno",
                 "    ajustes: function () { const E = G().get(\"Expedicion\"); return (E.getChild(\"Estado\").getAsString() === \"EnCurso\" && (game.lsDatos.leer(\"Mapas\")[E.getChild(\"MapaActual\").getAsString()] || {}).Ajustes) || {}; },",
-                "    dentroTope: function (itemId) { const t = L.ajustes().RarezaMax; return t === undefined || ((L.def(itemId) || {}).Rareza || 0) <= t; },",
+                "    //   Un plano puede pasar del tope del mapa en Config.Progreso.PlanoSobre calidades (ADR-149): solo ensena la receta, y hacerla sigue pidiendo sus materiales",
+                "    dentroTope: function (itemId) { const t = L.ajustes().RarezaMax, d = L.def(itemId) || {}; return t === undefined || (d.Rareza || 0) <= t + (d.Tipo === \"plano\" ? game.lsDatos.leer(\"Config.Progreso\").PlanoSobre : 0); },",
                 "    // Recompensa excepcional: un solo objeto por encima del tope, de la misma tabla, solo si la fuente (Sala_<zona>, Jefe_<Id>, Evento_<Id>) esta en la lista. Una por expedicion; la suerte de cada fuente la fija la semilla",
                 "    excepcional: function (entradas, fuente) {",
                 "      const a = L.ajustes(), x = (a.Excepciones || []).find(function (q) { return q.Fuente === fuente; }), v = G().get(\"Expedicion\").getChild(\"Excepcional\");",
@@ -219520,7 +220638,7 @@
                 "      const tablas = G().get(\"DatosGame\").getChild(\"TablasLoot\");",
                 "      if (!tablaId || !tablas.hasChild(tablaId)) return [];",
                 "      const t = tablas.getChild(tablaId).toJSObject();",
-                "      const todas = Array.isArray(t.Entradas) ? t.Entradas : [], entradas = todas.filter(function (e) { return !e.ItemId || L.dentroTope(e.ItemId); }); // lo que supera el tope sale del sorteo: no quedan huecos",
+                "      const sabidos = G().get(\"Perfil\").getChild(\"Planos\"), todas = Array.isArray(t.Entradas) ? t.Entradas : [], entradas = todas.filter(function (e) { return !e.ItemId || (L.dentroTope(e.ItemId) && !sabidos.hasChild(e.ItemId)); }); // lo que supera el tope y los planos que ya sabes salen del sorteo: no quedan huecos",
                 "      const total = entradas.reduce(function (s, e) { return s + (e.Peso > 0 ? e.Peso : 0); }, 0);",
                 "      const out = [];",
                 "      for (let i = 0; i < (t.Tiradas | 0) && total > 0; i++) {",
@@ -226021,13 +227139,14 @@
                 "    },",
                 "    aturdido: function (e) { return !!e.lsAturde && e.lsAturde.t > 0; },",
                 "    // Lo que deja al morir ademas de su Tabla: { Equipo {un hueco por clave de Enemigos.<X>.Equipo: el objeto, vacio, o vacio con Destruido = ItemId}, Lleva [municion y objetos] }.",
-                "    // Loot {Arma y Piezas 0-1 (que cada cosa puesta sobreviva, con su desgaste; el arma sale descargada; lo que supera el tope del mapa queda siempre inservible, ADR-099), Municion {Chance, Min, Max} (del calibre de cada arma que lleva), Objetos [{ItemId, Chance, Min, Max}]}",
+                "    // Loot {Arma y Piezas 0-1 (que cada cosa puesta sobreviva; el arma sale descargada), Desgaste [min, max] (opcional; parte de su durabilidad con la que queda, como mucho la que tenia; ADR-149); lo que supera el tope del mapa queda siempre inservible, ADR-099; Municion {Chance, Min, Max} (del calibre de cada arma que lleva), Objetos [{ItemId, Chance, Min, Max}]}",
                 "    botin: function (e, nombre) {",
                 "      const L = game.lsInv, DGm = game.getVariables().get(\"DatosGame\"), def = DGm.getChild(\"Enemigos\").getChild(nombre).toJSObject(), l = def.Loot || {}, eq = e.lsEquipo || {}, out = [], puesto = {};",
                 "      const pon = function (id, r) { const a = r.Min || 1, i = L.dentroTope(id) && Math.random() < r.Chance ? L.nueva(id, a + Math.floor(Math.random() * (Math.max(a, r.Max || a) - a + 1))) : null; if (i) out.push(i); };",
                 "      Object.keys(Object.assign({}, def.Equipo, eq)).forEach(function (h) {",
                 "        const i = eq[h], arma = i ? L.armaId(i) : \"\", vive = i && L.dentroTope(i.ItemId) && Math.random() < ((arma ? l.Arma : l.Piezas) || 0);",
                 "        if (vive && arma) i.Estado.Cargador = 0;",
+                "        const u = vive && l.Desgaste ? L.dur(i) : null; if (u) i.Estado.Durabilidad = Math.min(u.dur, Math.round(u.max * (l.Desgaste[0] + Math.random() * (l.Desgaste[1] - l.Desgaste[0]))));",
                 "        puesto[h] = vive ? i : Object.assign(L.vacio(), { Destruido: i ? i.ItemId : \"\" });",
                 "        if (!arma || !l.Municion) return;",
                 "        const cal = DGm.getChild(\"Armas\").getChild(arma).getChild(\"Calibre\").getAsString(), m = Object.keys(DGm.getChild(\"Items\").getAllChildren()).find(function (k) { const d = L.def(k); return d.Tipo === \"municion\" && d.Calibre === cal; });",
@@ -226511,9 +227630,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 25) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 26) {",
                 "    const C = game.lsComercio = {",
-                "      version: 25,",
+                "      version: 26,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        const d = id && v.hasChild(id) ? v.getChild(id).toJSObject() : null; if (d && d.Azar && C.tanda) d.Vende = C.tanda(id); return d;",
@@ -226556,7 +227675,8 @@
                 "      precioVenta: function (id, e) {",
                 "        const v = C.vendedor(id), d = e && L.def(e.ItemId);",
                 "        if (!v || !d || (v.Compra || []).indexOf(d.Tipo) < 0 || L.marcado(e)) return 0; // ni lo del kit inicial ni lo comprado",
-                "        return Math.max(1, Math.floor(d.Valor * v.FactorCompra)) * e.Cantidad;",
+                "        const u = L.dur(e), K = game.lsDatos.leer(\"Config.Reparacion\").ValorRoto; // lo gastado se paga menos: roto, ValorRoto de su valor",
+                "        return Math.max(1, Math.floor(d.Valor * v.FactorCompra * (u ? K + (1 - K) * u.frac : 1))) * e.Cantidad;",
                 "      },",
                 "      // Por que no se puede vender: clave de Textos.Comercio",
                 "      noVende: function (e) { return L.recuperado(e) ? \"Recuperado\" : L.comprado(e) ? \"Comprado\" : L.esKit(e) ? \"DelKit\" : \"NoCompra\"; },",
