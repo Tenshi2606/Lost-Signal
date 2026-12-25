@@ -194,3 +194,4 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Enemigo con dos armas que elige según la distancia (ADR-142) | `Enemigos.<X>.Combate.Arma` `Cambia`, `Cargadores`, `Familias`; `Combate.Distancia.PorArma`; sus equipos, `Conjuntos` | bloque «Enemigos equipados» |
 | Distancia de los pasos entre mapas a la entrada, a las salidas y entre ellos (ADR-143) | `Mapas.<Id>.Reparto.Pasos` {Entrada, Salida, Separacion}; `Fija` = 1 en el `Portal` = no se mueve | `lsReparto.pasos` |
 | Animación de un objeto que se usa sobre uno mismo (ADR-144) | `Items.<Id>.Anim` = un estado de `Animaciones.Player.Estados` | `lsAnim.estadoJugador` |
+| Vendedor de mercancía al azar (ADR-145) | `Vendedores.<Id>.Azar` {Articulos, MaxCategoria, Categorias[{Cat, Tipos[], Peso, Min, Max}], Calidad {Mejor, Anterior, Resto}, Especial (0-1, uno por tanda), Descuento {Min, Max}, SinReferencia, Suelo, Fuera[]} y `Vende` vacío. Se renueva al extraer |

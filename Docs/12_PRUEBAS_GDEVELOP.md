@@ -38,6 +38,15 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 258: el Viajante
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | En el Santuario, ir al mercado: figura morada con sombrero ancho entre el armero y el mecánico. Hablar y comerciar. | Seis artículos de varias clases, con precio algo más bajo que en las demás tiendas. | |
+| 2 | Comprar uno. | Desaparece de su lista y el objeto sale como comprado: no se puede vender hasta extraerlo. | |
+| 3 | Salir al menú y volver a entrar; después, morir en una expedición. | Tiene lo mismo que antes. | |
+| 4 | Extraer. | Trae otros seis. | |
+
 ## Fase 257: sigilo y curarse
 
 | # | Qué hacer | Qué debe pasar | Resultado |

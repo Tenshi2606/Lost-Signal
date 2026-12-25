@@ -949,3 +949,12 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Duración:** la animación sale de `Curacion.Usando`, así que dura lo que el objeto y se corta con él. Rodar manda. La máscara de choque es la misma que de pie.
 - **Con un amigo:** `JugadorRemoto` tiene las mismas animaciones y su nombre ya viajaba.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-145 — Progreso por mapas extraídos y vendedor de mercancía al azar (EST-85 y 86, aprobado por el usuario el 25-dic-2026)
+- **Problema:** los seis mapas abiertos son de prueba, así que «mapa abierto» no dice cuánto has avanzado; y no había ninguna tienda cuya mercancía cambiara.
+- **Progreso:** `Perfil.Extraidos {<Mapa>: veces}`, que sube solo al extraer. `lsExpediciones.ganado()` da la mejor calidad de esos mapas; sin ninguno, la del primero de `Config.Expediciones.Salidas`. Una partida vieja empieza sin ninguno. Las tiendas de siempre no cambian: siguen con `tope()`. Con los mapas definitivos no hay que tocar código.
+- **Mercancía:** `Vendedores.<Id>.Azar` (Articulos, MaxCategoria, Categorias, Calidad, Especial, Descuento, SinReferencia, Suelo, Fuera). `lsComercio` (pieza Tanda) sortea la tanda y la guarda en `Perfil.Tandas.<Id> {N, Lista}`; solo se renueva si han subido las extracciones. Morir, abandonar o salir y entrar no la cambia.
+- **Precio:** el más barato de los demás vendedores (o `SinReferencia` x Valor) menos el descuento, que se fija al crear la tanda y no se suma al del banco. Nunca baja de `Suelo` x Valor, que está por encima de lo que paga cualquier vendedor: revender no da ganancia, y además lo comprado no se vende hasta extraerlo (ADR-084).
+- **Cada artículo, una vez:** al cerrar el trato sale de la tanda, y si ya no está el trato entero se deshace.
+- **Hoy:** `Ambulante` («Viajante»), en el mercado del Santuario. Los mapas definitivos cambiarán qué vende, no cómo.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.

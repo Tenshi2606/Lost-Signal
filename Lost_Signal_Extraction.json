@@ -7095,6 +7095,134 @@
         "name": "assets/jugador/sellar_anda4.png",
         "smoothed": false,
         "userAdded": false
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Quieto0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Quieto0.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Quieto1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Quieto1.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Quieto2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Quieto2.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Quieto3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Quieto3.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Quieto4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Quieto4.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Quieto5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Quieto5.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Trabaja0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Trabaja0.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Trabaja1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Trabaja1.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Trabaja2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Trabaja2.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Trabaja3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Trabaja3.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Trabaja4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Trabaja4.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Trabaja5.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Trabaja5.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Saluda0.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Saluda0.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Saluda1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Saluda1.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Saluda2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Saluda2.png",
+        "smoothed": false,
+        "userAdded": true
+      },
+      {
+        "file": "assets/vendedores/Ambulante_Saluda3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "Ambulante_Saluda3.png",
+        "smoothed": false,
+        "userAdded": true
       }
     ]
   },
@@ -43719,6 +43847,618 @@
                 {
                   "hasCustomCollisionMask": true,
                   "image": "Chatarrero_Saluda3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ambulante_Quieto",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.28,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Quieto0.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Quieto1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Quieto2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Quieto3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Quieto4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Quieto5.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ambulante_Trabaja",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.14,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Trabaja0.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Trabaja1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Trabaja2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Trabaja3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Trabaja4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Trabaja5.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Ambulante_Saluda",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.16,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Saluda0.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Saluda1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Saluda2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 16,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 10,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 6
+                      },
+                      {
+                        "x": 22,
+                        "y": 32
+                      },
+                      {
+                        "x": 10,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "Ambulante_Saluda3.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -88225,6 +88965,12 @@
                               "type": "string",
                               "value": "Free from the Foreman: extract it from a raid before you can sell it",
                               "persistentUuid": "0f39b0d1-234b-430d-9d06-9fad4de4e49e"
+                            },
+                            {
+                              "name": "TratoAgotado",
+                              "type": "string",
+                              "value": "He only has one of those.",
+                              "persistentUuid": "3741da5e-852b-4d9c-b168-48280ac71126"
                             }
                           ]
                         },
@@ -92888,6 +93634,58 @@
                             }
                           ],
                           "persistentUuid": "68e6b7be-491f-42c5-83c6-aa41514ecebb"
+                        },
+                        {
+                          "name": "Ambulante",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Peddler",
+                              "persistentUuid": "6bd2c1e9-e9e9-4cdd-9b93-c655e14eba54"
+                            },
+                            {
+                              "name": "Dialogo",
+                              "type": "structure",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "name": "Descripcion",
+                                  "type": "string",
+                                  "value": "Carries a few things, a bit cheaper, and they change every time you come back from an expedition.",
+                                  "persistentUuid": "b6bce805-e835-48e5-a2d0-a0823ffaa05d"
+                                },
+                                {
+                                  "name": "Saludo",
+                                  "type": "string",
+                                  "value": "What you see is what there is. Tomorrow it'll be something else.",
+                                  "persistentUuid": "c91802a5-1ee2-423a-a321-d59f3c2062b2"
+                                },
+                                {
+                                  "name": "Charla",
+                                  "type": "array",
+                                  "folded": true,
+                                  "children": [
+                                    {
+                                      "type": "string",
+                                      "value": "Come back alive and I'll have new goods. If not, I'm stuck with these.",
+                                      "persistentUuid": "b7b61614-127c-42f6-b533-e471c59d1885"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "value": "The further you get, the better stuff they trust me with.",
+                                      "persistentUuid": "daaa8065-9074-4aa2-96f3-ffa8ddcbf569"
+                                    }
+                                  ],
+                                  "persistentUuid": "6740c8f9-252a-4139-8c35-d2a3eecf3985"
+                                }
+                              ],
+                              "persistentUuid": "30ddff28-5bd2-4f2c-b52b-11b20c3ad726"
+                            }
+                          ],
+                          "persistentUuid": "67970fdf-c413-475a-bcda-00ff5e38649f"
                         }
                       ]
                     },
@@ -158385,6 +159183,12 @@
                   "type": "string",
                   "value": "Gratis del Encargado: sácalo de una expedición para poder venderlo",
                   "persistentUuid": "b15709af-257e-41f1-85dd-9c6d332b3da5"
+                },
+                {
+                  "name": "TratoAgotado",
+                  "type": "string",
+                  "value": "Solo tiene uno de eso.",
+                  "persistentUuid": "32a656cb-51bf-4062-bcf2-b6bfac0566f6"
                 }
               ]
             },
@@ -167621,6 +168425,464 @@
                 }
               ],
               "persistentUuid": "4025ede4-9b64-445a-9ea6-14260652f794"
+            },
+            {
+              "name": "Ambulante",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Nombre",
+                  "type": "string",
+                  "value": "Viajante",
+                  "persistentUuid": "747e32d1-dc50-404d-bdf0-68bd3cac6241"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "190;150;235",
+                  "persistentUuid": "143585a8-4221-4689-9cf8-36317227b2a7"
+                },
+                {
+                  "name": "Compra",
+                  "type": "array",
+                  "folded": true,
+                  "children": [],
+                  "persistentUuid": "372b8125-8404-4fb1-b8cf-bd9502d62e28"
+                },
+                {
+                  "name": "FactorCompra",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "efe0726a-2307-4edc-98d4-1d013f9fa155"
+                },
+                {
+                  "name": "Ancho",
+                  "type": "number",
+                  "value": 8,
+                  "persistentUuid": "15de8fe6-fae2-472e-9273-f951ebef2bcc"
+                },
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 6,
+                  "persistentUuid": "1bb681f7-94e8-4f85-99ca-72e72c1e62e2"
+                },
+                {
+                  "name": "Vende",
+                  "type": "array",
+                  "folded": true,
+                  "children": [],
+                  "persistentUuid": "7328565e-2886-4b53-8d96-2bcc8c68639a"
+                },
+                {
+                  "name": "Azar",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Articulos",
+                      "type": "number",
+                      "value": 6,
+                      "persistentUuid": "6a2d9fa0-8549-49e7-b8dd-474e1fb67058"
+                    },
+                    {
+                      "name": "MaxCategoria",
+                      "type": "number",
+                      "value": 2,
+                      "persistentUuid": "ef096b3b-cfc8-4493-94cd-8790bb6c7c54"
+                    },
+                    {
+                      "name": "Categorias",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Cat",
+                              "type": "string",
+                              "value": "Curativos",
+                              "persistentUuid": "15d17e98-9ffd-402f-b05b-d4ebb6b78d12"
+                            },
+                            {
+                              "name": "Tipos",
+                              "type": "array",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "type": "string",
+                                  "value": "reparacion",
+                                  "persistentUuid": "b2c6d722-e43b-4193-a30a-758f9a5c6e9a"
+                                }
+                              ],
+                              "persistentUuid": "e3388197-7347-48a2-9400-2f52a58939c8"
+                            },
+                            {
+                              "name": "Peso",
+                              "type": "number",
+                              "value": 30,
+                              "persistentUuid": "4c5f7d00-bcf7-4974-9124-68e8ec5ad5f4"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "04a6ff49-6119-41b4-87c5-6b7b158f6106"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "352f4177-54d6-47ee-93e2-ea619f5db6eb"
+                            }
+                          ],
+                          "persistentUuid": "b59e793b-771b-4194-979d-c169be9e9297"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Cat",
+                              "type": "string",
+                              "value": "Componentes",
+                              "persistentUuid": "117cdada-294c-43cc-b2f9-bacd68047685"
+                            },
+                            {
+                              "name": "Tipos",
+                              "type": "array",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "type": "string",
+                                  "value": "material",
+                                  "persistentUuid": "1563028f-d795-4695-aa5d-98e6fb17dd07"
+                                }
+                              ],
+                              "persistentUuid": "b63fa9fc-3f9d-4c1b-bed0-e88c9ae049e3"
+                            },
+                            {
+                              "name": "Peso",
+                              "type": "number",
+                              "value": 25,
+                              "persistentUuid": "5ff75dc0-68dd-41ab-8e07-a86bf3ca7fcb"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 2,
+                              "persistentUuid": "93ed3de4-ef6f-4f94-858d-5dcbac4e8a4a"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 6,
+                              "persistentUuid": "4484e272-8456-43b6-b905-6774c9b90e3e"
+                            }
+                          ],
+                          "persistentUuid": "245716d4-b00f-4730-b641-f4b99fd49d22"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Cat",
+                              "type": "string",
+                              "value": "Equipo",
+                              "persistentUuid": "6e5fb8c0-c17f-48b1-92c0-854f90d4d179"
+                            },
+                            {
+                              "name": "Tipos",
+                              "type": "array",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "type": "string",
+                                  "value": "pieza",
+                                  "persistentUuid": "6d8cefcc-9cf6-4294-b627-aa344301fcab"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "complemento",
+                                  "persistentUuid": "3887caa2-7cf7-4228-a8ac-672c46768049"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "mochila",
+                                  "persistentUuid": "ee7c8cf5-65e0-451c-9742-b8193cb59e65"
+                                }
+                              ],
+                              "persistentUuid": "379d3aa2-5045-4b38-b5b5-da58a8bd12ed"
+                            },
+                            {
+                              "name": "Peso",
+                              "type": "number",
+                              "value": 20,
+                              "persistentUuid": "41e04aba-1193-4b22-b89a-078112d790a9"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "9bb16451-ebff-4353-8db5-53f15a95a216"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "aec84a38-45c0-4e18-9dc6-cd8a77a324df"
+                            }
+                          ],
+                          "persistentUuid": "fae2ea6f-0000-42a7-8373-1f53ff0f1cf3"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Cat",
+                              "type": "string",
+                              "value": "Armas",
+                              "persistentUuid": "665aab9b-67c8-4f69-9205-6d394cc1998d"
+                            },
+                            {
+                              "name": "Tipos",
+                              "type": "array",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "type": "string",
+                                  "value": "arma",
+                                  "persistentUuid": "46f19abe-967d-4dbe-90da-f01dd9783967"
+                                }
+                              ],
+                              "persistentUuid": "a0023c7a-70c3-4acf-b190-c129b7e42dd7"
+                            },
+                            {
+                              "name": "Peso",
+                              "type": "number",
+                              "value": 15,
+                              "persistentUuid": "c1566453-3549-40f4-bebe-820056d98b21"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "20d8eb9d-dada-4393-991a-599547739d65"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "d51b07ef-e6bc-4138-8e0e-0a98a5a46e34"
+                            }
+                          ],
+                          "persistentUuid": "7a89896d-8308-489f-89eb-52a45a963607"
+                        },
+                        {
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Cat",
+                              "type": "string",
+                              "value": "Otros",
+                              "persistentUuid": "7bd8c057-5b4e-4d3a-8e0e-3ee2bc51270d"
+                            },
+                            {
+                              "name": "Tipos",
+                              "type": "array",
+                              "folded": true,
+                              "children": [
+                                {
+                                  "type": "string",
+                                  "value": "municion",
+                                  "persistentUuid": "2a140356-abbd-4d1d-aca9-402d88fe2c31"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "arrojadizo",
+                                  "persistentUuid": "becf02e6-7ff7-4f9f-a845-fd9b16b89797"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "accesorio",
+                                  "persistentUuid": "4c008581-02f1-46da-9668-b263f2b89dae"
+                                }
+                              ],
+                              "persistentUuid": "2f5b3bfc-b5c7-4430-adb5-f6251286fda3"
+                            },
+                            {
+                              "name": "Peso",
+                              "type": "number",
+                              "value": 10,
+                              "persistentUuid": "c2131cb2-b2c6-42a8-8ecb-a7ae62303908"
+                            },
+                            {
+                              "name": "Min",
+                              "type": "number",
+                              "value": 1,
+                              "persistentUuid": "b8148617-ca0f-416e-9a40-e9df36ef7c57"
+                            },
+                            {
+                              "name": "Max",
+                              "type": "number",
+                              "value": 30,
+                              "persistentUuid": "acc0ce77-f16f-47d4-b879-8f026a85e19b"
+                            }
+                          ],
+                          "persistentUuid": "37d3b617-2707-44eb-8d54-6a7112e2433e"
+                        }
+                      ],
+                      "persistentUuid": "ff87170e-f17a-42c2-9d4a-f73d604588ae"
+                    },
+                    {
+                      "name": "Calidad",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Mejor",
+                          "type": "number",
+                          "value": 20,
+                          "persistentUuid": "25f393ef-d2f5-4dd2-be96-0a38990851b8"
+                        },
+                        {
+                          "name": "Anterior",
+                          "type": "number",
+                          "value": 35,
+                          "persistentUuid": "0518f167-2f0a-43ef-9e98-34446f560716"
+                        },
+                        {
+                          "name": "Resto",
+                          "type": "number",
+                          "value": 45,
+                          "persistentUuid": "8e015d4d-8e45-4baa-bcb7-56449ab50ae7"
+                        }
+                      ],
+                      "persistentUuid": "172b922f-557b-45d4-85be-8d1d2ce2c236"
+                    },
+                    {
+                      "name": "Especial",
+                      "type": "number",
+                      "value": 0.04,
+                      "persistentUuid": "643a1d76-de0b-4e05-83db-0f94810d7162"
+                    },
+                    {
+                      "name": "Descuento",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Min",
+                          "type": "number",
+                          "value": 0.05,
+                          "persistentUuid": "6d393984-ee56-44e7-b1e1-dca12a90b7fc"
+                        },
+                        {
+                          "name": "Max",
+                          "type": "number",
+                          "value": 0.2,
+                          "persistentUuid": "b1760aff-f8f2-4f63-849f-4ef87881a2c5"
+                        }
+                      ],
+                      "persistentUuid": "f2761be4-c270-4c74-b6e3-4fb68c80973b"
+                    },
+                    {
+                      "name": "SinReferencia",
+                      "type": "number",
+                      "value": 1.6,
+                      "persistentUuid": "4e0c6bf6-b9ee-4ef5-bff8-08bfb089ae85"
+                    },
+                    {
+                      "name": "Suelo",
+                      "type": "number",
+                      "value": 0.75,
+                      "persistentUuid": "2c35d43a-ea68-4e04-94c7-4c223a7e104d"
+                    },
+                    {
+                      "name": "Fuera",
+                      "type": "array",
+                      "folded": true,
+                      "children": [],
+                      "persistentUuid": "c98348c1-3b5c-4013-bcec-d291a9f9a541"
+                    }
+                  ],
+                  "persistentUuid": "1c4cad37-fc93-4e46-a526-5e46fc8bb455"
+                },
+                {
+                  "name": "Dialogo",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Descripcion",
+                      "type": "string",
+                      "value": "Trae pocas cosas, algo más baratas, y cambia cada vez que vuelves de una expedición.",
+                      "persistentUuid": "3078b42f-01c5-43b4-ae22-d240b8a90ec4"
+                    },
+                    {
+                      "name": "Saludo",
+                      "type": "string",
+                      "value": "Lo que ves es lo que hay. Mañana será otra cosa.",
+                      "persistentUuid": "5bc0b2f3-109f-44d2-95e0-dbb435d72a70"
+                    },
+                    {
+                      "name": "Charla",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Si vuelves vivo, traigo género nuevo. Si no, sigo con este.",
+                          "persistentUuid": "63d23e90-a46c-47c9-9015-13bb62238151"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Cuanto más lejos llegas tú, mejores cosas me fían a mí.",
+                          "persistentUuid": "321465de-ab03-4c96-aa50-8eeee530862f"
+                        }
+                      ],
+                      "persistentUuid": "711415e2-a8f2-47c3-9efa-e88747720de9"
+                    },
+                    {
+                      "name": "Opciones",
+                      "type": "array",
+                      "folded": true,
+                      "children": [
+                        {
+                          "type": "string",
+                          "value": "Comerciar",
+                          "persistentUuid": "0979f3c5-c7cd-431b-ae7e-6c5bb24c212f"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Hablar",
+                          "persistentUuid": "d2c0708c-77af-4af7-96c3-75f7a3d1c617"
+                        },
+                        {
+                          "type": "string",
+                          "value": "Salir",
+                          "persistentUuid": "53570ba8-f69a-4af4-aaae-e8ac1a73d360"
+                        }
+                      ],
+                      "persistentUuid": "8985f007-4681-4844-a221-b59935f75912"
+                    },
+                    {
+                      "name": "Retrato",
+                      "type": "string",
+                      "value": "",
+                      "persistentUuid": "eeeeadd9-0f3c-4029-858a-2054358b7e2a"
+                    }
+                  ],
+                  "persistentUuid": "4e175760-3e30-4342-80d1-c0e6d1ab330f"
+                }
+              ],
+              "persistentUuid": "0fc8ead1-8191-4103-b69e-cb5a6be504ef"
             }
           ]
         },
@@ -176131,6 +177393,20 @@
           "folded": true,
           "children": [],
           "persistentUuid": "71ba9680-84bf-4c73-a483-facfeda01830"
+        },
+        {
+          "name": "Extraidos",
+          "type": "structure",
+          "folded": true,
+          "children": [],
+          "persistentUuid": "bc1177c6-7953-4255-8839-f77ffe0362d0"
+        },
+        {
+          "name": "Tandas",
+          "type": "structure",
+          "folded": true,
+          "children": [],
+          "persistentUuid": "7e468467-2611-45b1-aedd-757e58c9c156"
         }
       ]
     },
@@ -180287,6 +181563,34 @@
               "name": "Color",
               "type": "string",
               "value": "40;30;14"
+            }
+          ]
+        },
+        {
+          "angle": 0,
+          "customSize": true,
+          "depth": 0,
+          "height": 32,
+          "keepRatio": true,
+          "layer": "",
+          "name": "Vendedor",
+          "persistentUuid": "b775517e-4bf8-4a55-b9ad-142bc07de1a4",
+          "width": 32,
+          "x": 808,
+          "y": 352,
+          "zOrder": 5,
+          "numberProperties": [
+            {
+              "name": "animation",
+              "value": 1
+            }
+          ],
+          "stringProperties": [],
+          "initialVariables": [
+            {
+              "name": "Id",
+              "type": "string",
+              "value": "Ambulante"
             }
           ]
         }
@@ -208686,6 +209990,9 @@
                         "    { const m = {}, pm = c.Progreso && c.Progreso.Mejoras; if (pm && typeof pm === \"object\") Object.keys(pm).forEach(function (k) { if (pm[k] === 1) m[RENOMBRADOS[k] || k] = 1; }); perfil.getChild(\"Progreso\").getChild(\"Mejoras\").fromJSObject(m); }",
                         "    // Planos aprendidos (fase 150): solo los que siguen en los datos. Partidas viejas: ninguno.",
                         "    { const o = {}, pl = c.Planos; if (pl && typeof pl === \"object\") Object.keys(pl).forEach(function (k) { if (pl[k] === 1 && (L.def(k) || {}).Tipo === \"plano\") o[k] = 1; }); perfil.getChild(\"Planos\").fromJSObject(o); }",
+                        "    // Mapas de los que has extraido y mercancia al azar (EST-85 y 86). Partidas viejas: ninguno, y la mercancia se hace al entrar",
+                        "    { const o = {}, ex = c.Extraidos; if (ex && typeof ex === \"object\") Object.keys(ex).forEach(function (k) { if (num(ex[k], 0) > 0 && g.get(\"DatosGame\").getChild(\"Mapas\").hasChild(k)) o[k] = Math.floor(ex[k]); }); perfil.getChild(\"Extraidos\").fromJSObject(o); }",
+                        "    { const o = {}, ta = c.Tandas, VE = game.lsDatos.leer(\"Vendedores\"); if (ta && typeof ta === \"object\") Object.keys(ta).forEach(function (k) { if (VE[k] && VE[k].Azar && ta[k] && Array.isArray(ta[k].Lista)) o[k] = { N: num(ta[k].N, -1), Lista: ta[k].Lista.filter(function (q) { return q && L.def(q.ItemId) && num(q.Cantidad, 0) >= 1 && num(q.Precio, 0) >= 1; }).map(function (q) { return { ItemId: q.ItemId, Cantidad: Math.floor(q.Cantidad), Precio: Math.ceil(q.Precio), Fijo: 1, Especial: q.Especial === 1 ? 1 : 0 }; }) }; }); perfil.getChild(\"Tandas\").fromJSObject(o); }",
                         "    { const o = {}, ma = c.Marcadores, max = game.lsDatos.leer(\"Config.Mapa\").Marcas; if (ma && typeof ma === \"object\") Object.keys(ma).forEach(function (k) { if (Array.isArray(ma[k]) && g.get(\"DatosGame\").getChild(\"Mapas\").hasChild(k)) o[k] = ma[k].filter(function (q) { return q && q.X >= 0 && q.Y >= 0; }).slice(-max).map(function (q) { return { X: num(q.X, 0), Y: num(q.Y, 0) }; }); }); perfil.getChild(\"Marcadores\").fromJSObject(o); }",
                         "    // Modulos del Santuario (S4): solo ids que siguen en los datos, nivel entero dentro del maximo. Partidas viejas: sin modulos.",
                         "    { const sm = c.Santuario && c.Santuario.Modulos, o = {}, LM = game.lsModulos; if (LM && sm && typeof sm === \"object\") Object.keys(sm).forEach(function (k) { const n = Math.floor(Number(sm[k] && sm[k].Nivel) || 0); if (LM.max(k) > 0 && n > 0) o[k] = { Nivel: Math.min(n, LM.max(k)) }; }); perfil.getChild(\"Santuario\").getChild(\"Modulos\").fromJSObject(o); }",
@@ -208795,6 +210102,7 @@
                         "  }",
                         "  const mal = { Downgrade: \"PartidaFutura\", Danado: \"PartidaIlegible\" }[sis.getChild(\"Resultado\").getAsString()];",
                         "  if (mal) L.aviso(runtimeScene, g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Menu\").getChild(mal).getAsString(), 10);",
+                        "  if (game.lsComercio && game.lsComercio.renueva && game.lsComercio.renueva()) guardar = true; // mercancia al azar: nueva tras cada extraccion",
                         "  if (guardar) runtimeScene.getVariables().get(\"Guardado\").getChild(\"Pedir\").setNumber(1);",
                         "})(runtimeScene);"
                       ],
@@ -215104,11 +216412,11 @@
                 "    U.cats = CO.categorias(U.tienda); if (!U.cats.some(function (k) { return k.cat === U.catT; })) U.catT = U.cats.length ? U.cats[0].cat : \"\";",
                 "    U.otro.fromJSObject(CO.stock(U.tienda, U.catT));",
                 "  };",
-                "  const repetida = function (K, c) { const PG = game.lsProgreso; return !!PG && PG.esMejora(c.ItemId) && K.U.trato.compra.some(function (z) { return z.ItemId === c.ItemId && z.uid !== c.uid; }); }; // una mejora se compra una vez",
+                "  const repetida = function (K, c) { const PG = game.lsProgreso, m = !!PG && PG.esMejora(c.ItemId); return (m || (c.Tienda && c.Tienda.Unico)) && K.U.trato.compra.some(function (z) { return z.ItemId === c.ItemId && z.uid !== c.uid; }) ? (m ? \"TratoMejora\" : \"TratoAgotado\") : \"\"; }; // una mejora, o lo que solo hay uno, se compra una vez",
                 "  const hueco = function (K, zona, z, e) { const t = K.L.tam(e.ItemId); return K.L.hueco(K.U.trato[zona], t.w, t.h, z.tipo); };",
                 "  const avisoVenta = function (K, e) { return K.CO.precioVenta(K.U.tienda, e) <= 0 ? K.CO.noVende(e) : hueco(K, \"venta\", K.T.zV, e) ? \"\" : \"TratoLleno\"; };",
                 "  const aVenta = function (K, e) { const av = avisoVenta(K, e); if (av) return av; const q = hueco(K, \"venta\", K.T.zV, e); e.X = q.x; e.Y = q.y; delete e.Seccion; K.U.trato.venta.push(e); return \"\"; };",
-                "  const aCompra = function (K, c) { const q = hueco(K, \"compra\", K.T.zC, c); if (repetida(K, c)) return \"TratoMejora\"; if (!q) return \"TratoLleno\"; c.X = q.x; c.Y = q.y; K.U.trato.compra.push(c); return \"\"; };",
+                "  const aCompra = function (K, c) { const q = hueco(K, \"compra\", K.T.zC, c); if (repetida(K, c)) return repetida(K, c); if (!q) return \"TratoLleno\"; c.X = q.x; c.Y = q.y; K.U.trato.compra.push(c); return \"\"; };",
                 "  const mas = function (t) { return Object.keys(t.Coste || {}).length ? \"+\" : \"\"; }; // ademas pide materiales",
                 "  PT.Tienda = {",
                 "    version: 1,",
@@ -215125,7 +216433,7 @@
                 "    },",
                 "    destino: function (K, d, p) {",
                 "      if (d.tienda || d.zonaC) { // lo de la tienda o de la casilla de compra solo se queda en la casilla de compra; soltarlo sobre la tienda lo quita",
-                "        if (p.zona === \"compra\") { const rc = K.destinoPanel(d, p); if (repetida(K, d.e)) { rc.ok = false; rc.aviso = \"TratoMejora\"; } return rc; }",
+                "        if (p.zona === \"compra\") { const rc = K.destinoPanel(d, p); if (repetida(K, d.e)) { rc.ok = false; rc.aviso = repetida(K, d.e); } return rc; }",
                 "        return p.tienda && d.zonaC ? { x: p.x, y: p.y, w: p.w * K.C, h: p.h * K.C, ok: true, hacer: function () { return true; } } : null;",
                 "      }",
                 "      if (p.zona === \"compra\") return null;",
@@ -216500,7 +217808,7 @@
                 "      if (fragmentos > 0) perfil.getChild(\"Creditos\").add(fragmentos);",
                 "      perfil.getChild(\"Mochila\").fromJSObject(lista.filter(function (e) { return !cobrar(e); }));",
                 "      const rb = E.getChild(\"Robot\").toJSObject() || {}; perfil.getChild(\"Robot\").fromJSObject({ Actual: typeof rb.Actual === \"number\" ? rb.Actual : -1, Estructural: rb.Estructural || 0 }); // sin curar; los estados no pasan",
-                "      est.getChild(\"Extracciones\").add(1);",
+                "      est.getChild(\"Extracciones\").add(1); perfil.getChild(\"Extraidos\").getChild(E.getChild(\"MapaActual\").getAsString()).add(1);",
                 "      if (game.lsMisiones) { game.lsMisiones.evento(\"Extraer\", { Mapa: E.getChild(\"MapaActual\").getAsString() }); game.lsMisiones.consolidar(); } // el progreso de misiones solo se asegura al extraer",
                 "    } else {",
                 "      est.getChild(tipo === \"Muerto\" ? \"Muertes\" : \"Abandonos\").add(1);",
@@ -217466,7 +218774,7 @@
                 "    perfilDefecto: function () {",
                 "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], CajaFuerte: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioHabitacion: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1, Id: \"\" }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
-                "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Marcadores: {}, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
+                "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Marcadores: {}, Extraidos: {}, Tandas: {}, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
                 "    },",
                 "    // Si el jugador no tiene ningun arma (equipo, mochila ni alijo) recibe el kit basico. Devuelve true si lo dio.",
                 "    kitBasico: function (equipoVar, mochilaVar, alijoVar) {",
@@ -218110,10 +219418,10 @@
                 "// v9 (fase 192): orden de la lista: pestañas como en Config.Expediciones.Categorias; dentro, a los que puedes ir, bloqueados, solo por portal y sin descubrir, y en cada grupo de menos a mas Peligro.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsExpediciones && game.lsExpediciones.version === 9) return;",
+                "  if (game.lsExpediciones && game.lsExpediciones.version === 10) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const X = game.lsExpediciones = {",
-                "    version: 9,",
+                "    version: 10,",
                 "    partirA: \"\",",
                 "    // { IdMapa: { desde: \"\" (sale el Santuario) | IdMapa del portal } } en orden de recorrido (salidas primero)",
                 "    rutas: function () {",
@@ -218159,6 +219467,8 @@
                 "        return fila;",
                 "      });",
                 "    },",
+                "    // Calidad que te has ganado: la mas alta de los mapas de los que ya has extraido (Perfil.Extraidos {<Id>: veces}); al empezar, la del primero de Salidas. No depende de que mapas esten abiertos (EST-85)",
+                "    ganado: function () { const Mp = game.lsDatos.leer(\"Mapas\"), P = G().get(\"Perfil\").getChild(\"Extraidos\"), t = function (k) { const a = (Mp[k] || {}).Ajustes; return a && a.RarezaMax !== undefined ? a.RarezaMax : 5; }; return Object.keys(Mp).filter(function (k) { return P.hasChild(k) && P.getChild(k).getAsNumber() > 0; }).reduce(function (m, k) { return Math.max(m, t(k)); }, t(game.lsDatos.leer(\"Config.Expediciones.Salidas\")[0])); },",
                 "    // Calidad mas alta que venden las tiendas: el tope del mejor nivel al que ya puedes ir (ADR-099)",
                 "    tope: function () { const Mp = game.lsDatos.leer(\"Mapas\"), PG = game.lsProgreso; return Object.keys(Mp).filter(function (k) { return X.estado(k) === \"abierto\" && (!PG || PG.cumple(Mp[k].Requiere)); }).reduce(function (t, k) { const a = Mp[k].Ajustes; return Math.max(t, a && a.RarezaMax !== undefined ? a.RarezaMax : 5); }, 0); },",
                 "    // Ficha del mapa: todo sale de datos (Ficha generada, Jefes, TablasLoot de sus cajas, Requiere). Botin = objetos con mas peso en las tablas de sus cajas.",
@@ -224157,18 +225467,18 @@
                 "//   Dinero: Perfil.Creditos. Vendedor nuevo = entrada en DatosGame.Vendedores + instancia de Vendedor con ese Id.",
                 "// Lo que compras (y lo que fabricas con ello) lleva Estado.Comprado: no se puede vender hasta sacarlo de una expedicion (ADR-084).",
                 "// La tienda se abre en el inventario (Sis_Inventario): arrastrar a su panel = vender; de su panel a tus paneles = comprar.",
-                "// PIEZAS (ADR-130), en los bloques siguientes: Taller, Personas, Trato.",
+                "// PIEZAS (ADR-130), en los bloques siguientes: Taller, Personas, Trato, Tanda (Vende sale al azar: Vendedores.<Id>.Azar).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 24) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 25) {",
                 "    const C = game.lsComercio = {",
-                "      version: 24,",
+                "      version: 25,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
-                "        return id && v.hasChild(id) ? v.getChild(id).toJSObject() : null;",
+                "        const d = id && v.hasChild(id) ? v.getChild(id).toJSObject() : null; if (d && d.Azar && C.tanda) d.Vende = C.tanda(id); return d;",
                 "      },",
                 "      creditos: function () { return G().get(\"Perfil\").getChild(\"Creditos\"); },",
                 "      // Mercancia como instancias colocadas en su cuadricula; cada una lleva Tienda = { Precio, Coste }",
@@ -224185,7 +225495,7 @@
                 "      },",
                 "      enVenta: function (o) { // o = una entrada de Vende",
                 "        const PG = game.lsProgreso;",
-                "        if (game.lsExpediciones && ((L.def(o.ItemId) || {}).Rareza || 0) > game.lsExpediciones.tope()) return false; // las tiendas tampoco pasan del tope (ADR-099)",
+                "        if (!o.Especial && game.lsExpediciones && ((L.def(o.ItemId) || {}).Rareza || 0) > game.lsExpediciones.tope()) return false; // las tiendas tampoco pasan del tope (ADR-099)",
                 "        return !PG || (PG.cumple(o.Requiere) && !(PG.esMejora(o.ItemId) && PG.tiene(o.ItemId))); // desbloqueo de venta / mejora ya instalada",
                 "      },",
                 "      stock: function (id, cat) { // cat opcional: solo esa categoria",
@@ -224199,7 +225509,7 @@
                 "          if (!e || (cat && C.catDe(e.ItemId) !== cat)) return;",
                 "          const t = L.tam(e.ItemId), pos = L.hueco(lista, t.w, t.h, grid);",
                 "          if (!pos) { console.warn(\"[Comercio] no cabe en la tienda de \" + id + \": \" + o.ItemId); return; }",
-                "          e.X = pos.x; e.Y = pos.y; e.Tienda = { Precio: PG && !mejora ? PG.precio(o.Precio) : o.Precio, Coste: o.Coste || {} };",
+                "          e.X = pos.x; e.Y = pos.y; e.Tienda = { Precio: PG && !mejora && !o.Fijo ? PG.precio(o.Precio) : o.Precio, Coste: o.Coste || {}, Unico: o.Fijo || 0 }; // Fijo: su descuento ya va en el precio y no se suma a otro; Unico: solo hay uno",
                 "          lista.push(e);",
                 "        });",
                 "        return lista;",
@@ -224518,6 +225828,7 @@
                 "        if (L.meter(P.getChild(\"Mochila\"), c, \"Mochila\") > 0) return deshacer(\"SinSitio\");",
                 "      }",
                 "      if (!JSON.parse(JSON.stringify(venta)).every(function (e) { return C.vaciar(e, [\"Mochila\", \"Alijo\"]); })) return deshacer(\"SinSitio\"); // se paga solo el arma: lo montado y las balas vuelven (EST-02)",
+                "      if (C.vende && !C.vende(id, compra)) return deshacer(\"TratoAgotado\");",
                 "      for (const e of mej) if (!PG.comprar(e.ItemId)) return deshacer(\"TratoMejora\"); // shortcut: si falla la 2a mejora la 1a queda instalada (ya cobrada); no hay mas de una por tienda hoy",
                 "      if (game.lsSonido) game.lsSonido.pide(\"Trato\");",
                 "      return { ok: true, neto: T.ingreso - T.precio };",
@@ -224534,6 +225845,64 @@
                 "    }",
                 "  });",
                 "  C.piezas.Trato = true;",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// [pieza de lsComercio] Tanda: el vendedor cuya mercancia sale al azar (ADR-145).",
+                "//   DatosGame.Vendedores.<Id>.Azar {Articulos, MaxCategoria (como mucho tantos de cada una), Categorias [{Cat, Tipos, Peso, Min, Max (unidades por articulo; una pila como mucho)}],",
+                "//     Calidad {Mejor, Anterior, Resto (pesos: la mas alta que te has ganado, la de antes y las demas)}, Especial 0-1 (un articulo un color por encima),",
+                "//     Descuento {Min, Max}, SinReferencia (x Valor si nadie mas lo vende), Suelo (x Valor, nunca mas barato: asi no se revende con ganancia), Fuera [ItemId que no salen]}",
+                "//   Perfil.Tandas.<Id> {N (extracciones al hacerla), Lista [{ItemId, Cantidad, Precio, Fijo 1, Especial}]}: precio incluido, no cambia hasta la siguiente. Lo que compras se quita.",
+                "//   Solo se renueva tras extraer (Estadisticas.Extracciones). renueva() lo llama la carga del Santuario y se guarda en el momento: cargar otra vez no la cambia.",
+                "//   La calidad sale de lsExpediciones.ganado() (mapas de los que has extraido), no de los mapas abiertos.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), C = game.lsComercio; if (!C || C.piezas.Tanda) return;",
+                "  const { L, G } = C.dentro;",
+                "  Object.assign(C, {",
+                "    tanda: function (id) { const T = G().get(\"Perfil\").getChild(\"Tandas\"); return T.hasChild(id) ? T.getChild(id).getChild(\"Lista\").toJSObject() || [] : []; },",
+                "    // Lo que cuesta una unidad en el vendedor mas barato que la tenga siempre, con sus materiales",
+                "    referencia: function (itemId, A) {",
+                "      const VE = game.lsDatos.leer(\"Vendedores\"), valor = function (k) { return (L.def(k) || {}).Valor || 0; }; let m = Infinity;",
+                "      Object.keys(VE).forEach(function (k) { (VE[k].Azar ? [] : VE[k].Vende || []).forEach(function (o) { if (o.ItemId === itemId) m = Math.min(m, (o.Precio + Object.keys(o.Coste || {}).reduce(function (s, c) { return s + valor(c) * o.Coste[c]; }, 0)) / (o.Cantidad || 1)); }); });",
+                "      return m < Infinity ? m : valor(itemId) * A.SinReferencia;",
+                "    },",
+                "    sorteaTanda: function (A, tope) {",
+                "      const I = game.lsDatos.leer(\"Items\"), ids = Object.keys(I).filter(function (k) { return (A.Fuera || []).indexOf(k) < 0; }), lista = [], n = {}; let especial = false;",
+                "      const entre = function (a, b) { return a + Math.random() * (b - a); }, sale = function (l) { let r = Math.random() * l.reduce(function (s, x) { return s + x.Peso; }, 0); return l.find(function (x) { return (r -= x.Peso) < 0; }) || l[l.length - 1]; };",
+                "      for (let i = 0; i < A.Articulos; i++) {",
+                "        const cats = A.Categorias.filter(function (c) { return (n[c.Cat] || 0) < A.MaxCategoria; }); if (!cats.length) break;",
+                "        const c = sale(cats), son = ids.filter(function (k) { return c.Tipos.indexOf(I[k].Tipo) >= 0 && !lista.some(function (q) { return q.ItemId === k; }); }), de = function (r) { return son.filter(function (k) { return I[k].Rareza === r; }); };",
+                "        n[c.Cat] = (n[c.Cat] || 0) + 1;",
+                "        const es = !especial && Math.random() < A.Especial && de(tope + 1).length > 0, q = sale([{ r: tope, Peso: A.Calidad.Mejor }, { r: tope - 1, Peso: A.Calidad.Anterior }, { r: Math.floor(Math.random() * Math.max(1, tope - 1)), Peso: A.Calidad.Resto }]);",
+                "        let r = es ? tope + 1 : Math.max(0, q.r), l = de(r); while (!l.length && r > 0) l = de(--r); // sin nada de ese color, el de debajo",
+                "        if (!l.length) { r = Math.max(0, q.r); while (!l.length && r < tope) l = de(++r); } if (!l.length) continue;",
+                "        const k = l[Math.floor(Math.random() * l.length)], d = I[k], u = Math.min(L.maxPila(d), Math.floor(entre(c.Min, c.Max + 1))), precio = Math.max(C.referencia(k, A) * (1 - entre(A.Descuento.Min, A.Descuento.Max)), d.Valor * A.Suelo); especial = especial || es;",
+                "        lista.push({ ItemId: k, Cantidad: u, Precio: Math.max(1, Math.ceil(precio * u)), Fijo: 1, Especial: es ? 1 : 0 });",
+                "      }",
+                "      return lista;",
+                "    },",
+                "    renueva: function () { // true = hay mercancia nueva: guardar ya",
+                "      const VE = game.lsDatos.leer(\"Vendedores\"), P = G().get(\"Perfil\"), N = P.getChild(\"Estadisticas\").getChild(\"Extracciones\").getAsNumber(), T = P.getChild(\"Tandas\"); let nueva = false;",
+                "      Object.keys(VE).forEach(function (id) {",
+                "        if (!VE[id].Azar || !game.lsExpediciones || (T.hasChild(id) && T.getChild(id).getChild(\"N\").getAsNumber() === N)) return;",
+                "        T.getChild(id).fromJSObject({ N: N, Lista: C.sorteaTanda(VE[id].Azar, game.lsExpediciones.ganado()) }); nueva = true;",
+                "      });",
+                "      return nueva;",
+                "    },",
+                "    // Quita de la tanda lo comprado. Devuelve false si algo ya no esta (o va dos veces)",
+                "    vende: function (id, compra) {",
+                "      const v = game.lsDatos.leer(\"Vendedores\")[id]; if (!v || !v.Azar) return true;",
+                "      const l = C.tanda(id); if (!compra.every(function (e) { const i = l.findIndex(function (q) { return q.ItemId === e.ItemId; }); if (i < 0) return false; l.splice(i, 1); return true; })) return false;",
+                "      G().get(\"Perfil\").getChild(\"Tandas\").getChild(id).getChild(\"Lista\").fromJSObject(l); return true;",
+                "    }",
+                "  });",
+                "  C.piezas.Tanda = true;",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",

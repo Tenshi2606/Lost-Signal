@@ -40,7 +40,7 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 | `lsOpciones` | Sis_Config_AudioVideo | 3 | opciones por datos (`Config.Opciones`): cargar, aplicar, guardar (fase 119, ADR-054) | `cargar categorias lista def valor texto frac poner mover restablecer` | `ConfigGame.*`, archivo `ConfigGlobal` |
 | `lsMenu` | Sis_Menu_Comun | 5 | menú principal y de pausa por datos (`Menus.Data`) y archivos de partida (fase 119, ADR-054) | `paso partida ultima entrar borrar` | `scene.lsMenuUI`, `Partida.Actual`, `EstadosGame.Flujo.Solicitud`, archivos `Partida<n>` |
 | `lsIdioma` | Sis_Config_AudioVideo (tras `lsOpciones`, al empezar cada escena) | 2 | idioma activo: base + capa de `DatosGame.Idiomas.Traducciones.<cod>` | `actual codigos nombre aplicar` | textos de `DatosGame` (ADR-029), `ConfigGame.Idioma` |
-| `lsComercio` | Sis_Comercio | 24 | créditos, precios, stock de vendedores | `creditos puedePagar pagar cobrar precioVenta costeTexto materiales stock vendedor mesa receta recetas fabricar filasMesa` | `Perfil.Creditos`, alijo/mochila (costes), `DatosGame.Recetas`, `DatosGame.Mesas` (v4: fabricar en mesas; el stock ya no lleva recetas; v6: `filasMesa` con `Mesas.<Id>.Categorias` da filas con `cat`/`catNombre`/`catBloq`); v7: `reparables` incluye todo el equipo con `DurabilidadMax`, armas incluidas); v8: servicio médico `salud opcionMedico curar filasMedico`); v9: diálogo de NPC `filasNPC opcionNPC fichaNPC`; v11: `filasKit`, `pedido` lo abre Sis_Comercio) |
+| `lsComercio` | Sis_Comercio | 25 | créditos, precios, stock de vendedores | `creditos puedePagar pagar cobrar precioVenta costeTexto materiales stock vendedor mesa receta recetas fabricar filasMesa` | `Perfil.Creditos`, alijo/mochila (costes), `DatosGame.Recetas`, `DatosGame.Mesas` (v4: fabricar en mesas; el stock ya no lleva recetas; v6: `filasMesa` con `Mesas.<Id>.Categorias` da filas con `cat`/`catNombre`/`catBloq`); v7: `reparables` incluye todo el equipo con `DurabilidadMax`, armas incluidas); v8: servicio médico `salud opcionMedico curar filasMedico`); v9: diálogo de NPC `filasNPC opcionNPC fichaNPC`; v11: `filasKit`, `pedido` lo abre Sis_Comercio) |
 | `lsTactil` | Sis_Input (antes del bloque de apuntado) | 1 | botones y joystick en pantalla, y dónde los ha puesto el jugador (fase 191, ADR-108). No depende del juego | `sitios leer acciones pinta quita`; contrato en su cabecera | `Controles/TactilAjuste` en `ConfigGlobal` |
 | `lsClima` | Sis_Nivel | 1 | lluvia, niebla y parecidos por datos (fase 194, ADR-107) | `elegir(mapa) paso` | `scene.lsClimaE`; no se guarda |
 | `lsPatrones` | Sis_Enemigos (tras `lsIA`) | 2 | ataques de jefe por datos (fases 185 y 197, ADR-101); los llama `lsIA` | `patrones empieza elige patron`; un tipo nuevo es una entrada en `PATRONES` | `e.lsIA.P` y `e.lsIA.usados` |
@@ -56,7 +56,7 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 |---|---|
 | `lsIA` | núcleo (memoria, pensar, perfiles) · Percepcion · Estados · Maniobras · Impulsos · Tirador · Golpes · Depurar · Paso |
 | `lsInv` | núcleo (instancias, cuadrículas, equipo, peso) · Almacen · Botin · Armas · Rapido · Kit |
-| `lsComercio` | núcleo (catálogo, precios, pagar) · Taller · Personas · Trato · Paso (vendedores) |
+| `lsComercio` | núcleo (catálogo, precios, pagar) · Taller · Personas · Trato · Tanda (mercancía al azar) · Paso (vendedores) |
 | `lsMisiones` | núcleo (progreso) · Eventos · Tablon |
 | `lsReparto` | núcleo (terreno, sitios, validar) · Salidas · Lugares · Enemigos |
 | `lsRed` | núcleo (conexión, mensajes, `revisa`) · Acuerdo · Ayuda · Botin · Regalo · Mapa · Vista · Paso |
@@ -80,7 +80,7 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 ## Más librerías
 | Librería | La crea | Versión | Notas | Funciones | Estado |
 |---|---|---|---|---|---|
-| `lsExpediciones` | Sis_Objetos (5.º bloque, tras `lsModulos`) | 9 | centro de expediciones: destinos por conexiones (`Config.Expediciones.Salidas` + portales), filas del panel, ficha del mapa, `partirA`; v3 resumen de la última expedición; v6 mapas que se descubren (`estado`, `descubrir`) y categorías | `rutas nombre filas ficha partirA filasResumen` | — |
+| `lsExpediciones` | Sis_Objetos (5.º bloque, tras `lsModulos`) | 10 | centro de expediciones: destinos por conexiones (`Config.Expediciones.Salidas` + portales), filas del panel, ficha del mapa, `partirA`; v3 resumen de la última expedición; v6 mapas que se descubren (`estado`, `descubrir`) y categorías | `rutas nombre filas ficha partirA filasResumen` | — |
 | `lsMovimiento` | Sis_Jugador (bloque del movimiento) | 7 | rodar y reglas de accion (fase 92): `Config.Jugador.Acciones`; `entrada()` se llama al final de Sis_Input | `entrada velocidad activo cfg coste activas accion puede cancela reglas` | — |
 | `lsExplosivos` | Sis_Armas (grupo «Sis_Armas_Explosivos») | 10 | granadas y explosiones por datos (`DatosGame.Explosiones`, `Items.<Id>.Lanzar`, `Proyectiles.<Id>.Explosion`); fase 95-96 | `def libre EFECTOS explotar proyectil lanzar paso` | — |
 | `lsCombate` | Sis_Enemigos (tras la IA) | 1 | estado de combate (`Expedicion.Combate`) | — (solo estado) | — |
@@ -182,6 +182,8 @@ Fase 255 (ADR-142): `lsIA` v31 `conArma(e, def, inst)` con `Combate.Distancia.Po
 Fase 256 (ADR-143): `lsReparto` v10, `pasos`, `cabePaso` y `entro` (pieza Salidas); `scene.lsLlego` = el `Portal` por el que acabas de llegar.
 
 Fase 257 (ADR-144): `lsAnim` v6, `estadoJugador` con `SigiloQuieto`, `Curar`, `Sellar` y sus `...Andando`; `Player.Curacion.Anim`.
+
+Fase 258 (ADR-145): `lsExpediciones` v10 `ganado()` (calidad por mapas extraídos); `lsComercio` v25, pieza Tanda: `tanda(id)`, `referencia(itemId, A)`, `sorteaTanda(A, tope)`, `renueva()` (la llama la carga del Santuario) y `vende(id, compra)` (la llama `trato`).
 
 Fases 246-249 (ADR-136): `lsComercio` v24 (`trato` equipa lo que tiene hueco libre); parte de inventario `Menu` v6; `lsCarto` v5 sin `permanente` ni `consolidar`, y `lsMapaPanel` v5 (solo `vistas`); `lsNivel` v17 `plano(scene, zona)` con `Gira`; `lsIA` v26 `conArma(e, def)` (`c.def` ya trae la vista de su arma); `lsArmas` v17 `telescopica(pl)` lee `pl.lsMira`, que apunta Sis_Expedicion con `lsInv.statsArma(...).Telescopica`.
 
