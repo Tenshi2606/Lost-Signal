@@ -454,11 +454,12 @@ for k, m in D["Mapas"].items():
     if q is None: continue
     if q.get("Encuentro") not in D["Encuentros"]: err(f"Mapas.{k}.Incursor: Encuentro '{q.get('Encuentro')}' no esta en Encuentros")
     if not (_num(q, "Chance", "Distancia") and q["Chance"] <= 1 and _num(q.get("Tarda"), "Min", "Max") and q["Tarda"]["Min"] <= q["Tarda"]["Max"]): err(f"Mapas.{k}.Incursor: Chance 0-1, Tarda {{Min, Max}} s y Distancia px")
+    if not (1 <= q.get("Max", 1) <= 3 and 0 <= q.get("Otro", 0) <= 1): err(f"Mapas.{k}.Incursor: Max 1-3 (cuantos pueden entrar) y Otro 0-1 (probabilidad de cada uno despues del primero)")
 _q = D["Config"]["IA"].get("Repone")
 if not (_num(_q, "Tras", "Ritmo", "Tope") and _q["Ritmo"] > 0 and _q["Tope"] <= 1): err("Config.IA.Repone: Tras s, Ritmo (parte de la vida por segundo) > 0 y Tope 0-1")
 for k, e in D["Enemigos"].items():
     q = (e.get("IA") or {}).get("Incursion"); z = (e.get("Loot") or {}).get("Desgaste")
-    if q is not None and not (_num(q, "Tramo", "Rastro", "Registra", "Velocidad", "Carga", "Viaje") and _num(q.get("Pista"), "Cada", "Error") and q["Velocidad"] > 0 and q["Viaje"] > 0): err(f"Enemigos.{k}.IA.Incursion: Tramo, Rastro, Pista {{Cada, Error}}, Registra, Velocidad, Carga y Viaje")
+    if q is not None and not (_num(q, "Tramo", "Rastro", "Registra", "Velocidad", "Carga", "Viaje") and _num(q.get("Pista"), "Cada", "Error") and 0 <= q["Pista"].get("Presas", 0) <= 1 and q["Velocidad"] > 0 and q["Viaje"] > 0): err(f"Enemigos.{k}.IA.Incursion: Tramo, Rastro, Pista {{Cada, Error}}, Registra, Velocidad, Carga y Viaje")
     if z is not None and not (isinstance(z, list) and len(z) == 2 and 0 <= z[0] <= z[1] <= 1): err(f"Enemigos.{k}.Loot.Desgaste: [min, max] entre 0 y 1")
 if not 0 < D["Config"]["Reparacion"].get("ValorRoto", 0) <= 1 or not isinstance(D["Config"]["Progreso"].get("PlanoSobre"), (int, float)): err("Config.Reparacion.ValorRoto (0-1] y Config.Progreso.PlanoSobre (colores por encima del tope)")
 _q = D["Config"]["Red"].get("Suelo")
