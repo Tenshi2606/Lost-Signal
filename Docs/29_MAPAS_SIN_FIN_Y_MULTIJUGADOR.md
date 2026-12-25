@@ -42,7 +42,7 @@ Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se le
 | Caer y morir | te levantan (ADR-131); muerto, miras a tu amigo (ADR-146); si él extrae, recuperas lo que trajiste (ADR-147) |
 | Dar un objeto | menú del objeto (ADR-135) |
 | Se ve del otro | robot, arma, balas, curarse, sigilo y marca de color |
-| Falta | probarlo con dos aparatos (EST-87), lo tirado al suelo y cruzar juntos un portal |
+| Falta | probarlo con dos aparatos (EST-87) y cruzar juntos un portal (lo tirado al suelo ya se comparte, ADR-151) |
 
 **Arreglado en la fase 132**
 | Fallaba porque | Ahora |

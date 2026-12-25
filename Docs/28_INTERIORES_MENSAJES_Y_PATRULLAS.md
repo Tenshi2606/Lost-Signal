@@ -27,6 +27,8 @@ Al entrar no se cambia de escena: lo de fuera se apaga y la cámara se queda fij
 
 `Interiores.<Id> {Oscurece 0-1, Margen px, Aire px, Sigue 0-1, Duracion s, ZoomMin, ZoomMax}`. `Aire` deja sitio al HUD y `Sigue` mueve la cámara un poco con el jugador (fase 242). Si la sala no cabe ni con `ZoomMin`, la cámara sigue al jugador sin salirse de ella. Hoy son interiores las cuatro zonas de botín. Límite: una zona es un rectángulo.
 
+**Pisos (fase 265, ADR-150).** Una planta alta es un recinto cerrado del mismo mapa con `Interior` "Piso"; se llega por una escalera (dos `Portal` con `Destino` vacío). Quien te ve cogerla te sigue. `val/mapa.py` comprueba que cada escalera tiene pareja y que no hay planta sin escalera; `val/navegacion.js`, que se sube, te ven y vuelven.
+
 ## 4. Patrullas (`lsPatrullas`, `Sis_Enemigos`)
 Grupos que recorren rutas de `PuntoPatrulla` juntos: todos van al mismo punto, al paso del más lento, y salen al siguiente cuando han llegado. Si uno te descubre, avisa a los de su alrededor (`Config.IA.AvisaGrupo` px). Cuando cae un grupo, pasado un tiempo sale otro, siempre lejos de ti.
 

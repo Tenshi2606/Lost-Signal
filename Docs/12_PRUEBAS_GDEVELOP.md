@@ -38,6 +38,21 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 263 a 267: élite, enemigos, armas, pisos y suelo
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Nivel 1: juega cuatro o cinco minutos, en varias expediciones. | En algunas sale «Otro robot ha entrado en la zona» y al rato te encuentra un élite. | |
+| 2 | Pelea con él y dale respiro cuando esté herido. | Se tapa, se cura y vuelve; aguanta parecido a ti. | |
+| 3 | Mátalo y registra el cuerpo. | Arma, piezas, balas y las curas que no usó. | |
+| 4 | Hiere a un Skorn o a un guardia y aléjate 20 segundos. | Ha recuperado parte de la vida, no toda. | |
+| 5 | Desde el Nivel 1, portal a la ciudad. Entra en un edificio con escalera y sube con F. | Fundido corto, apareces en la planta de arriba y el techo desaparece. | |
+| 6 | Que un robot te vea coger la escalera. | Sube detrás de ti a los pocos segundos. | |
+| 7 | Mira el mapa (M) en las dos plantas. | La escalera se nombra con su planta; lo explorado cuenta bien. | |
+| 8 | Perfilador un minuto en la ciudad. | Apunta FPS: es el mapa más grande. | |
+| 9 | Con un amigo: tira un arma con balas y accesorios. | La ve donde cayó, la coge con todo y desaparece de tu pantalla. | |
+| 10 | Con un amigo: tira algo, cruza un portal y vuelve. | Si él lo cogió, ya no está; si no, sigue ahí. | |
+
 ## Fases 259 a 261: morir, esperar y recuperar con un amigo (dos aparatos)
 
 | # | Qué hacer | Qué debe pasar | Resultado |
