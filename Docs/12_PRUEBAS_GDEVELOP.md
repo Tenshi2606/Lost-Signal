@@ -38,15 +38,16 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
-## Fase 250: francotiradores
+## Fases 250-251: francotiradores
 
 | # | Qué hacer | Qué debe pasar | Resultado |
 |---|---|---|---|
-| 1 | Ante una Unidad pesada con SKD9, anda o corre siempre recto. | La línea roja va por delante de ti y casi siempre te da. | |
+| 1 | Ante una Unidad pesada con SKD9, anda o corre siempre recto. | La línea fina te sigue; al engordar salta delante de ti y se queda quieta. La bala va justo por ella y casi siempre te da. | |
 | 2 | Cambia de rumbo, párate o rueda justo cuando la línea engorda. | Falla. Si no da tiempo a reaccionar, dímelo: se sube `Tirador.Fija`. | |
-| 3 | Escóndete mientras te apunta. | La línea desaparece y, al salir, el aviso empieza de nuevo. | |
+| 3 | Escóndete mientras te apunta. | La línea desaparece y, al salir, el aviso empieza de nuevo. Si solo te cruzas con una columna un instante, sigue sin parpadear. | |
 | 4 | Que te apunte desde fuera de la pantalla. | Se ve la línea entrar por el borde y se sabe de dónde viene. | |
 | 5 | Lo mismo con un amigo que se ha unido a tu partida. | En su pantalla, la línea lo sigue a él y acierta igual. | |
+| 6 | Ponte con un muro detrás y mira de dónde sale la línea. | Sale de la punta del arma, pasa por ti y acaba en el muro. El robot se para mientras está gruesa. | |
 
 ## Fases 246-249: equipar solo, mapa por expedición, vista de los enemigos y miras
 

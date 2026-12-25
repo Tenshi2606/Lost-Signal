@@ -167,6 +167,8 @@ Fases 236-237: `lsComercio` v23 `enVenta(oferta)`, `ofertas()` ({ItemId: crédit
 
 Fases 238-240: `lsRed` v4, pieza **Botin** (`botinMio`, `botinRevisa`, `botin`); parte de inventario `Menu` v4 (`Montar`).
 
+Fase 251 (ADR-138): `lsIA` v27 (un tirador con `e.lsArmado.fijo` se para); el bloque de enemigos equipados dibuja la línea por donde va la bala, y `fijo` es un punto [x, y].
+
 Fase 250 (ADR-137): el bloque de enemigos equipados lee `Armas.<X>.Tirador`; `lsRed` v5 no reenvía a quien lleva `Config.Red.Olvida` s callado.
 
 Fases 246-249 (ADR-136): `lsComercio` v24 (`trato` equipa lo que tiene hueco libre); parte de inventario `Menu` v6; `lsCarto` v5 sin `permanente` ni `consolidar`, y `lsMapaPanel` v5 (solo `vistas`); `lsNivel` v17 `plano(scene, zona)` con `Gira`; `lsIA` v26 `conArma(e, def)` (`c.def` ya trae la vista de su arma); `lsArmas` v17 `telescopica(pl)` lee `pl.lsMira`, que apunta Sis_Expedicion con `lsInv.statsArma(...).Telescopica`.

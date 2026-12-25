@@ -10,7 +10,7 @@
 - Se cierra cuando funciona, se integra, guarda bien, no va más lento, se ve y se oye, y no rompe lo que había.
 
 ## Orden recomendado
-lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ depende de que el usuario juegue.
+el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de EST-04 y EST-05 (jugando). Al final, EST-15. Lo marcado ⏸ depende de que el usuario juegue.
 
 ## P0 — Bugs y estabilidad
 
@@ -247,6 +247,33 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 
 ### ◐ EST-74 Con tres o más, un amigo con el juego congelado se quedaba quieto para siempre en las pantallas de los demás · bug (fase 250)
 - **Evidencia:** reproducido en `red.js`: el anfitrión seguía reenviando su último estado. **Solución:** no reenvía a quien lleva `Config.Red.Olvida` s callado; al volver se le ve otra vez. **Pruebas:** S (`red.js`) · M (tres aparatos).
+
+### ◐ EST-75 Láser y disparo del francotirador · pedido por el usuario (fase 251)
+- **Problema:** la línea parece apuntar mal y tiros que parecen dar pasan al lado. **Evidencia y causa (leído):** ADR-138.
+- **Solución:** ADR-138. **Afecta:** enemigos equipados (`Sis_Enemigos`), pieza Tirador de `lsIA`, `Armas.<X>.Tirador`, `Config.IA.Apunta`.
+- **Riesgo:** acierta algo más que antes; se baja con `Tirador.Dispersion` o subiendo `Fija`. **Dep:** ninguna.
+- **Acepta:** la bala a 2 px o menos de la línea; recto 7 de cada 10 o más; esquivando 1 de cada 10 o menos; 0,25 s de reacción; sin parpadeo. **Pruebas:** S (`sim.js`, `navegacion.js`, `red.js`, `azar.js`) · M pendiente (`Docs/12` «Fases 250-251»).
+
+#### Plan de evolución (aprobado empezar el 25-dic; cada fila, un PR, y se detalla al empezarla)
+| Tarea | Tipo | Solución | Dep. | Acepta |
+|---|---|---|---|---|
+| ☐ EST-76 Robot francotirador | IA | una variante que guarda distancia, retrocede con línea de visión si te acercas y busca otro sitio al perderte | 75 | retrocede, se recoloca y no dispara fuera de su distancia |
+| ☐ EST-77 Unidad pesada con lanzamisiles | IA | misil y explosión propios de robot, con aviso en el suelo; sin francotirador | 76 | nunca lleva francotirador; el impacto se avisa y se esquiva; un misil no quita más de media vida |
+| ☐ EST-78 Retirada y curación de robots | IA | pieza de `lsIA`: malherido, se cubre y gasta un curativo suyo | 76 | se cubre, se cura y se le puede cortar |
+| ☐ EST-79 Elegir objetivo | IA | pieza de `lsIA`: puntúa lo que ve u oye; se activa por datos | 78 | ataca a quien le ataca, prioriza al jugador y los demás enemigos no cambian |
+| ☐ EST-80 Robot élite: aspecto, equipo y bolsa | IA | enemigo con el equipo del jugador; aparición y recompensa por datos | 79 | sale con equipos distintos y suelta lo que lleva |
+| ☐ EST-81 Robot élite: decisiones y equilibrio | IA | cambio de arma por distancia, esquiva, cobertura | 80 | gana a robots normales y pierde contra un jugador cuidadoso |
+| ☐ EST-82 Distancias de los pasos entre niveles | mapas | reglas de `lsReparto` con reintento y, si no, el sitio del editor. Medido: la subida del Nivel 1 está siempre a 324 px de una salida; la vuelta de la ciudad, a 223 px de la entrada | nada | muchas semillas sin pasos cerca de la entrada o de una salida, todos accesibles |
+| ☐ EST-83 Animación de sigilo | presentación | dibujo provisional, también quieto | nada | se distingue andando y quieto, y en la pantalla del amigo |
+| ☐ EST-84 Animación de curación | presentación | estado ligado a `Curacion.Usando` | nada | dura lo que el objeto y se corta con él |
+| ☐ EST-85 Progreso por mapas | economía | los seis niveles están abiertos desde el principio: contar aquellos de los que ya has extraído (por decidir) | decisión del usuario | una partida nueva no da el mejor tope; las guardadas no pierden nada |
+| ☐ EST-86 Comerciante de mercancía aleatoria | economía | en `lsComercio`; existencias en `Perfil`, renovadas al extraer; descuento del 5 al 20 % | 85 | solo cambia al extraer y `botin.js` no encuentra cómo ganar revendiendo |
+| ☐ EST-87 Probar el multijugador con dos aparatos | multijugador | ⏸ la hace el usuario | nada | lista de lo que falla de verdad |
+| ☐ EST-88 Espera en el Santuario | multijugador | quien vuelve no reentra en la misma expedición | 87 | nadie reentra y el compañero sigue |
+| ☐ EST-89 Espectador | multijugador | la cámara sigue a un compañero; la pérdida se guarda al morir | 88 | mira, no participa y desconectarse no evita la pérdida |
+| ☐ EST-90 Recuperar el equipo inicial | multijugador | solo lo inicial que aún llevabas, con marca permanente de no vendible; ADR antes | 89 y decisión del usuario | cortes y reconexiones sin duplicar ni perder nada |
+| ☐ EST-91 Mejoras de sincronización | multijugador | una por PR según EST-87 | 87 | cada una con la suya |
+| ☐ EST-92 Limpieza y documentación del plan | organización | entre otras cosas, `Docs/29` §3 desfasado y «Permiso del Nivel 1» sin función | al final | cada retirada con la prueba de que nadie la usa |
 
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.

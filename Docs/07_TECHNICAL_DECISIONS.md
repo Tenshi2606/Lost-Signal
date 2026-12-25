@@ -893,5 +893,13 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión:** `Armas.<X>.Tirador` (dato opcional; lo llevan SKD9, Halcón y Behemot) manda sobre `Combate.Arma` de quien la lleve. `Predice` = cuánto de tu movimiento adelanta; `Fija` = al final del aviso deja de seguirte y la línea roja engorda. Ese hueco es la defensa: cambiar de rumbo, parar, rodar o taparte.
 - **Medido en `sim.js`** (300 px, 20 tiros por caso): quieto, andando recto o corriendo recto te da en 9 o 10 de cada 10; cambiando de rumbo o parando cuando la línea engorda, 0. Taparte corta el aviso y empieza de nuevo.
 - **Con un amigo:** el espejo que te apunta a ti calcula el adelanto en tu pantalla; si no, el retraso de la red haría fallar siempre.
-- **Números míos, sin confirmar:** `Fija` 0,25 s, error 1,5°, bala a 650 px/s. El daño no cambia.
+- **Números míos, sin confirmar:** `Fija` 0,25 s, error 1,5° (1° desde ADR-138), bala a 650 px/s. El daño no cambia.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor. La línea y el fijado los cambia ADR-138.
+
+## ADR-138 — La línea del francotirador es el camino de su bala (EST-75, aprobado por el usuario el 25-dic-2026)
+- **Problema (leído):** la línea iba al sitio previsto pero medía lo que había hasta ti: acababa en el vacío. Salía del centro del robot y no de la boca; la bala se desviaba hasta 1,5° después de marcar el centro; se guardaba un ángulo, y al moverse el robot se desplazaba; perderte un instante la reiniciaba.
+- **Decisión:** la línea fina te sigue a ti. A `Fija` s del tiro se elige un punto (adonde vas a estar, con el error ya dentro), la línea salta allí, engorda y no se mueve, y el robot se para. Sale de la boca y llega al primer muro o al alcance del arma. La puntería compensa que la boca no esté en el centro.
+- **Parpadeo:** `Config.IA.Apunta.Aguanta` (0,2 s): perderte menos que eso no reinicia el aviso. Taparte más sí lo corta.
+- **Medido en `sim.js`** (20 tiros por caso, contra el cuerpo del jugador): quieto o en línea recta, 19 o 20 de cada 20, a 300 px de lado y a 400 px de arriba abajo; cambiando de rumbo o parando al engordar, 0. La bala no se separa de la línea.
+- **Números míos, sin confirmar:** error 1° (antes 1,5°) y `Aguanta`. El daño, la velocidad y los 0,25 s de reacción no cambian. Los robots sin `Tirador` apuntan igual; su línea ahora también sale de la boca.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
