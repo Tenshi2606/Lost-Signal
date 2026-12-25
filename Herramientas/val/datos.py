@@ -337,7 +337,7 @@ for k, m in D["Mapas"].items():
     r = m.get("Reparto")
     if not r: continue
     w = f"Mapas.{k}.Reparto"; q = lambda a, *c: all(isinstance((r.get(a) or {}).get(x), (int, float)) and r[a][x] >= 0 for x in c)
-    if set(r) - {"Sectores", "Salidas", "Pasos", "Terminales", "Interes", "Cajas", "Muebles", "Enemigos"} or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Pasos, Terminales, Interes, Cajas, Muebles y Enemigos"); continue
+    if set(r) - {"Sectores", "Salidas", "Pasos", "Terminales", "Interes", "Cajas", "Muebles", "Enemigos", "PorZona"} or not 0 < r.get("PorZona", 1) <= 1 or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Pasos, Terminales, Interes, Cajas, Muebles, Enemigos y PorZona (0-1]"); continue
     if "Salidas" in r and (not q("Salidas", "Separacion", "Entrada") or r["Salidas"].get("Rutas") not in (1, 2) or not 0 <= (r["Salidas"].get("Interruptor") or {}).get("Min", -1) < r["Salidas"]["Interruptor"].get("Max", 0)): err(f"{w}.Salidas: Separacion, Entrada, Rutas 1-2 e Interruptor (Min < Max)")
     if "Terminales" in r and (not q("Terminales", "Cantidad", "Separacion", "Entrada") or k not in D["Cartografia"]): err(f"{w}.Terminales: Cantidad, Separacion y Entrada, y el mapa con plano (Herramientas/cartografia.py)")
     if "Muebles" in r and not q("Muebles", "Cantidad", "Separacion"): err(f"{w}.Muebles: Cantidad, Separacion y Lista")
@@ -447,6 +447,22 @@ for k, x in D.get("Climas", {}).items():
 for k, m in D["Mapas"].items():
     for q in m.get("Climas") or []:
         if (q.get("Clima") and q["Clima"] not in D["Climas"]) or not q.get("Peso", 0) > 0: err(f"Mapas.{k}.Climas: '{q.get('Clima')}' no existe o sin Peso")
+# Fases 263-267 (ADR-148 a 151): quien entra a saquear, reponerse, armas gastadas y pisos
+_num = lambda o, *c: all(isinstance((o or {}).get(k), (int, float)) and o[k] >= 0 for k in c)
+for k, m in D["Mapas"].items():
+    q = m.get("Incursor")
+    if q is None: continue
+    if q.get("Encuentro") not in D["Encuentros"]: err(f"Mapas.{k}.Incursor: Encuentro '{q.get('Encuentro')}' no esta en Encuentros")
+    if not (_num(q, "Chance", "Distancia") and q["Chance"] <= 1 and _num(q.get("Tarda"), "Min", "Max") and q["Tarda"]["Min"] <= q["Tarda"]["Max"]): err(f"Mapas.{k}.Incursor: Chance 0-1, Tarda {{Min, Max}} s y Distancia px")
+_q = D["Config"]["IA"].get("Repone")
+if not (_num(_q, "Tras", "Ritmo", "Tope") and _q["Ritmo"] > 0 and _q["Tope"] <= 1): err("Config.IA.Repone: Tras s, Ritmo (parte de la vida por segundo) > 0 y Tope 0-1")
+for k, e in D["Enemigos"].items():
+    q = (e.get("IA") or {}).get("Incursion"); z = (e.get("Loot") or {}).get("Desgaste")
+    if q is not None and not (_num(q, "Tramo", "Rastro", "Registra", "Velocidad", "Carga", "Viaje") and _num(q.get("Pista"), "Cada", "Error") and q["Velocidad"] > 0 and q["Viaje"] > 0): err(f"Enemigos.{k}.IA.Incursion: Tramo, Rastro, Pista {{Cada, Error}}, Registra, Velocidad, Carga y Viaje")
+    if z is not None and not (isinstance(z, list) and len(z) == 2 and 0 <= z[0] <= z[1] <= 1): err(f"Enemigos.{k}.Loot.Desgaste: [min, max] entre 0 y 1")
+if not 0 < D["Config"]["Reparacion"].get("ValorRoto", 0) <= 1 or not isinstance(D["Config"]["Progreso"].get("PlanoSobre"), (int, float)): err("Config.Reparacion.ValorRoto (0-1] y Config.Progreso.PlanoSobre (colores por encima del tope)")
+_q = D["Config"]["Red"].get("Suelo")
+if not (_num(_q, "Cada", "Recientes", "Turnos", "Tope") and 1 <= _q["Turnos"] <= 12): err("Config.Red.Suelo: Cada, Recientes, Turnos 1-12 y Tope")
 # Interiores (ADR-065) y mensajes (ADR-064)
 for k, x in D.get("Interiores", {}).items():
     if not re.fullmatch(r"(\d+;\d+;\d+)?", x.get("Techo", "falta")): err(f"Interiores.{k}: Techo = \"r;g;b\" o \"\" (sin techo)")

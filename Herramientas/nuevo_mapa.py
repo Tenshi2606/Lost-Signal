@@ -82,13 +82,13 @@ for c, r, ang in getattr(M, "APARICIONES", None) or [(*M.JUGADOR, 0)]:
     ins.append(nueva("PuntoAparicion", c * T + 16, r * T + 16, [], b=plantilla("PuntoAparicion"), angle=ang))
 for n, t, c, r in M.EXTRACCION:
     ins.append(nueva("PuntoExtraccion", c * T, r * T, [ivar("Nombre", n), ivar("Tiempo", t), ivar("Tipo", getattr(M, "TIPOS_SALIDA", {}).get(n, ""))], opacity=255))
-def portal(pid, dest, lleg, nom, c, r, forma="EscaleraBaja", sx=32, sy=66):  # forma = animacion (DatosGame.Portales); sale a (sx, sy) px del Portal
-    return nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", dest), ivar("Llegada", lleg), ivar("Nombre", nom), ivar("SalidaX", sx), ivar("SalidaY", sy)], b=NUEVA, zOrder=4, numberProperties=dibujo("Portal", forma))  # NUEVA: a su tamano y opaco
+def portal(pid, dest, lleg, nom, c, r, forma="EscaleraBaja", sx=32, sy=66):  # sin destino = escalera entre pisos, que no se mueve de sitio (lsInterior, pieza Pisos); forma = animacion (DatosGame.Portales); sale a (sx, sy) px del Portal
+    return nueva("Portal", c * T, r * T, [ivar("Id", pid), ivar("Destino", dest), ivar("Llegada", lleg), ivar("Nombre", nom), ivar("SalidaX", sx), ivar("SalidaY", sy)] + ([] if dest else [ivar("Fija", 1)]), b=NUEVA, zOrder=4, numberProperties=dibujo("Portal", forma))  # NUEVA: a su tamano y opaco
 for q in M.PORTALES: ins.append(portal(*q))
 for z, n, c, r, w, h in M.ZONAS:
     ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", z), ivar("Cantidad", n)], width=w * T, height=h * T, customSize=True))
 for k, (b, c, r, w, h) in enumerate(getattr(M, "ZONAS_BOTIN", [])):
-    ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", 101 + k), ivar("Cantidad", 0), ivar("Botin", b), ivar("Interior", getattr(M, "INTERIOR", ""))], width=w * T, height=h * T, customSize=True))
+    ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", 101 + k), ivar("Cantidad", 0), ivar("Botin", b), ivar("Interior", "Piso" if (getattr(M, "PLANTAS", None) or [0] * (k + 1))[k] else getattr(M, "INTERIOR", ""))], width=w * T, height=h * T, customSize=True))
 for k, (g, c, r, w, h) in enumerate(getattr(M, "SALAS_CAMBIAN", [])):
     ins.append(nueva("ZonaTrigger", c * T, r * T, [ivar("IDZona", 201 + k), ivar("Cantidad", 0), ivar("Sala", g)], width=w * T, height=h * T, customSize=True))
 for sid, z, tipo, c, r in M.SPAWNERS:

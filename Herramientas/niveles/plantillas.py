@@ -30,6 +30,11 @@ COMUN = dict(
 AIRE = dict(LUZ=0, OSCURAS=0, CLIMAS=[{"Clima": "", "Peso": 3}, {"Clima": "Lluvia", "Peso": 1}, {"Clima": "Niebla", "Peso": 1}])  # al aire libre
 HIERBA = {"Suelo": [134, 126, 70], "Muro": [150, 120, 92], "Zona1": [128, 98, 66], "Zona2": [120, 110, 96], "Exterior": 1, "Camino": [122, 100, 68]}
 CASA = [("Oficinas", 2, 1, 4, ["Caja", "Caja", "CajaRica"]), ("Cocina", 1, 1, 6, ["Caja", "Caja"]), ("Taller", 1, 2, 4, ["Caja", "Caja"])]
+# Edificios de ciudad: (planta baja: zona, ancho, alto, suelo, cajas, [plantas altas: (zona, cajas, quien te espera)]). Cuanto mas arriba, mejor lo que hay y peor la salida.
+EDIFICIOS = [("Oficinas", 3, 2, 4, ["Caja", "Caja"], [("Oficinas", ["Caja", "Caja"], ["RobotGuardia", "RobotGuardia"]), ("Armeria", ["CajaArmas", "CajaRica"], ["RobotAsalto", "RobotGuardia"])]),
+    ("Cocina", 2, 2, 6, ["Caja"], [("Vestuario", ["Caja"], ["Skorn", "SkornAcechador"]), ("Vestuario", ["Caja", "CajaRica"], ["SkornBruto", "Skorn"])]),
+    ("Taller", 2, 2, 4, ["Caja", "Caja"], [("Oficinas", ["Caja", "CajaArmas"], ["RobotEscopeta", "RobotGuardia"])]),
+    ("Cocina", 2, 1, 6, ["Caja", "Caja"])]
 PLANTILLAS = {
     # ---------- Interiores ----------
     "Pasillos": dict(  # corredores rectos que no acaban, con cuartos a los lados
@@ -73,11 +78,11 @@ PLANTILLAS = {
         TEMA="Carretera", CELDAS=(18, 10), HUECOS=1, SALAS=0, AVENIDAS=[4], CALZADA=31, DESCRIPCION="La carretera sigue. No hay pueblo al final.", PALETA={**HIERBA, "Suelo": [120, 122, 74], "Camino": [78, 80, 84], "Dia": 1},
         ESTILO={"Grosor": 1, "Muro": [15, 12], "Suelto": .25, "Columna": 15, "Columnas": .15, "Abierto": 1, "Cobertura": [12, 15], "Detalle": [20, 27], "Atraviesa": [15]}, CASAS={"Separacion": 2, "Cantidad": 8, "Tipos": CASA}, GUARDIAS=["RobotGuardia", "Skorn", "RobotGuardia", "Vastago"],
         REPARTO={"Enemigos": {"Separacion": 600, "Entrada": 700, "Encuentros": [ROBOTS, SKORN]}, "Cajas": {"Separacion": 500}, "Muebles": M_CASAS}),
-    "Ciudad": dict(AIRE,  # manzanas macizas, calles de 5, una avenida con calzada y edificios en los que se entra
-        TEMA="Ciudad", CELDAS=(16, 10), HUECOS=.55, SALAS=4, AVENIDAS=[4], CALZADA=31, PUERTA_BOTIN="Metal", PELIGRO=2, DESCRIPCION="Calles que no llevan a las afueras, porque no hay afueras.",
+    "Ciudad": dict(AIRE,  # manzanas macizas, calles de 5, dos avenidas con calzada y edificios de hasta tres plantas en los que se entra
+        TEMA="Ciudad", CELDAS=(18, 14), HUECOS=.55, SALAS=5, AVENIDAS=[3, 10], CALZADA=31, PUERTA_BOTIN="Metal", PELIGRO=2, DESCRIPCION="Calles que no llevan a las afueras, porque no hay afueras.",
         PALETA={"Suelo": [120, 120, 116], "Muro": [140, 134, 126], "Zona1": [120, 106, 90], "Zona2": [104, 116, 120], "Camino": [70, 72, 76], "Dia": 1}, ESTILO={"Grosor": 3, "Muro": [8], "Cobertura": [12], "Detalle": [20, 21, 24, 26, 27]},
-        CASAS={"Separacion": 2, "Cantidad": 6, "Tipos": CASA + [("Armeria", 1, 1, 6, ["CajaArmas", "Caja"])]}, GUARDIAS=["RobotGuardia", "RobotAsalto", "Skorn", "RobotEscopeta", "SkornAcechador"], PATRULLAS={"Inicio": 3, "Max": 4, "Cada": 50, "Grupos": ronda(Robots=5, Skorn=2)},
-        REPARTO={"Enemigos": {"Encuentros": [ROBOTS, GUARDIA, {**SKORN, "Peso": 2, "Lejos": .3}]}, "Interes": {"Presupuesto": 6, "Lista": interes(Puesto=3, Tienda=3, Vertedero=2, Municion=2, Despacho=2)}, "Muebles": M_CALLE}),
+        CASAS={"Separacion": 1, "Cantidad": 8, "Tipos": EDIFICIOS}, TABIQUES=.7, CAJAS=["Caja"] * 6 + ["CajaArmas"] * 2, GUARDIAS=["RobotGuardia", "RobotAsalto", "Skorn", "RobotEscopeta", "SkornAcechador", "RobotGuardia"], PATRULLAS={"Inicio": 3, "Max": 5, "Cada": 50, "Grupos": ronda(Robots=5, Skorn=2)},
+        REPARTO={"Sectores": [5, 4], "PorZona": .5, "Enemigos": {"Encuentros": [ROBOTS, GUARDIA, {**SKORN, "Peso": 2, "Lejos": .3}]}, "Interes": {"Presupuesto": 7, "Lista": interes(Puesto=3, Tienda=3, Vertedero=2, Municion=2, Despacho=2)}, "Muebles": {**M_CALLE, "Cantidad": 24}}),
 }
 def nivel(plantilla, **cambios):
     d = mezclar(mezclar(COMUN, PLANTILLAS[plantilla]), {"ESCENA": "Mapa_" + cambios["ID"], **cambios}); d["RUTAS"] = {k: v for k, v in d["RUTAS"].items() if v}

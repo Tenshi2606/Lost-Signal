@@ -1,4 +1,5 @@
 """Comprobador de mapas: cada cosa colocada esta sobre suelo libre (no pared, dentro del tilemap Colisiones/Suelos),
+escaleras entre pisos (Portal con Destino "", fase 265): Llegada = otra igual del mismo mapa que vuelve a ella, las dos con Fija = 1, en plantas distintas. Cuentan como camino.
 portales (Id unico, Destino en DatosGame.Mapas, Llegada existe en la otra escena, punto de llegada libre),
 Ids de enemigos/cajas unicos, cada DatosGame.Mapas.<Id>.Escena existe,
 vendedores con Id en DatosGame.Vendedores (Santuario: python3 -I val/mapa.py proyecto.json Santuario),
@@ -38,7 +39,7 @@ def centro(i):  # centro real de una instancia: su punto de origen no siempre es
     if n not in OBJ or not OBJ[n].get("animations"): return i["x"] + 16, i["y"] + 16
     a, b, c, d = caja(n); kx = i["width"] / (a + c) if i.get("customSize") else 1; ky = i["height"] / (b + d) if i.get("customSize") else 1
     return i["x"] + (c - a) / 2 * kx, i["y"] + (d - b) / 2 * ky
-def aislados(m, cx, cy, rows, ts, con_hit, inicios, bucle):
+def aislados(m, cx, cy, rows, ts, con_hit, inicios, bucle, sube):
     """Enemigos [(nombre, x, y, escala)] sin camino hasta el jugador, por la rejilla del Pathfinding ajustada como en lsNav.huella."""
     pl = next(i for i in m["instances"] if i["name"] == "PuntoAparicion"); H, W = len(rows), len(rows[0]); regiones, fuera = {}, []
     muro = {(c, r) for r in range(H) for c in range(W) if rows[r][c] != -1 and rows[r][c] & 0x1FFFFFFF in con_hit}
@@ -56,7 +57,9 @@ def aislados(m, cx, cy, rows, ts, con_hit, inicios, bucle):
             def cerca(x, y): a, b = round((x - ox) / C), round((y - oy) / C); return [(a + i, b + j) for i in (0, -1, 1) for j in (0, -1, 1)]
             pila = [k for k in cerca(pl["x"], pl["y"]) if cabe(*k)][:1]; vis = set(pila)
             while pila:
-                i, j = pila.pop()
+                i, j = pila.pop(); s = sube.get((int((i * C + ox) // ts), int((j * C + oy) // ts)))
+                for k in [k for k in cerca(s[0] * ts + ts / 2, s[1] * ts + ts / 2) if cabe(*k)] if s else []:
+                    if k not in vis: vis.add(k); pila.append(k)
                 for k in (((i + a) % (W * ts // C), (j + b) % (H * ts // C)) if bucle else (i + a, j + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
                     if k not in vis and cabe(*k): vis.add(k); pila.append(k)
             regiones[n, esc] = (vis, cerca)
@@ -90,6 +93,18 @@ for m in escenas:
         if i["name"] in D["Enemigos"]:
             for v in i["initialVariables"]:
                 if v["name"] != "Colocacion" or {c["name"]: c["type"] for c in v["children"]} != COL: mal(i["name"], (round(i["x"]), round(i["y"])), "variable de instancia", v["name"], ": solo se edita Colocacion, con sus", len(COL), "campos")
+    sube = {}  # escaleras entre pisos: tile donde se queda quien la usa -> el del otro extremo
+    pie = lambda i: (int((i["x"] + var(i, "SalidaX", 40)) // ts), int((i["y"] + var(i, "SalidaY", 0)) // ts)); pisos = [z for z in m["instances"] if z["name"] == "ZonaTrigger" and D["Interiores"].get(var(z, "Interior", ""), {}).get("Piso")]
+    planta = lambda i: next((var(z, "IDZona") for z in pisos if z["x"] <= pie(i)[0] * ts < z["x"] + z["width"] and z["y"] <= pie(i)[1] * ts < z["y"] + z["height"]), 0)
+    for i in m["instances"]:
+        if i["name"] != "Portal" or var(i, "Destino", ""): continue
+        j = next((j for j in m["instances"] if j["name"] == "Portal" and var(j, "Id", "") == var(i, "Llegada", "") and not var(j, "Destino", "")), None)
+        if not j or var(j, "Llegada", "") != var(i, "Id", ""): mal("escalera", var(i, "Id"), "sin otro extremo que vuelva a ella"); continue
+        sube[pie(i)] = pie(j)
+        if var(i, "Fija", 0) != 1: mal("escalera", var(i, "Id"), "sin Fija = 1: el reparto la moveria")
+        if planta(i) == planta(j): mal("escalera", var(i, "Id"), "une dos sitios de la misma planta: a uno le falta su ZonaTrigger con un Interior de Piso = 1")
+    for z in pisos:
+        if var(z, "IDZona") not in {planta(i) for i in m["instances"] if i["name"] == "Portal" and not var(i, "Destino", "")}: mal("planta alta sin escalera: zona", var(z, "IDZona"))
     cuenta = {}
     for i in m["instances"]:
         if i["name"] not in COSAS: continue
@@ -103,7 +118,7 @@ for m in escenas:
         t0 = (int(pj["x"] // ts), int(pj["y"] // ts)); vis, pila = {t0}, [t0]
         while pila:
             c, r = pila.pop()
-            for k in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)):
+            for k in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1), *([sube[c, r]] if (c, r) in sube else [])):
                 if bucle: k = (k[0] % col["dimX"], k[1] % col["dimY"])
                 if k not in vis and not libre(k[0] * ts + ts / 2, k[1] * ts + ts / 2): vis.add(k); pila.append(k)
         peligro = [(i["x"], i["y"]) for i in m["instances"] if i["name"] in D["Enemigos"]]
@@ -160,7 +175,7 @@ for m in escenas:
     for x in {x for x in pids if pids.count(x) > 1 or not x}: mal("Portal sin Id o repetido:", repr(x))
     for i in m["instances"]:
         if i["name"] != "Portal": continue
-        dest = var(i, "Destino", ""); md = D["Mapas"].get(dest)
+        dest = var(i, "Destino", ""); md = D["Mapas"].get(dest) if dest else {"Escena": m["name"]}  # sin destino: escalera entre pisos
         if not md: mal("Portal", var(i, "Id"), "Destino desconocido", dest); continue
         otra = LAY.get(md.get("Escena", ""))
         if not otra: mal("Portal", var(i, "Id"), "escena destino inexistente", md.get("Escena")); continue
@@ -195,7 +210,7 @@ for m in escenas:
         v2, pila = {t0}, [t0]
         while pila:
             c, r = pila.pop()
-            for k in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1)):
+            for k in ((c + 1, r), (c - 1, r), (c, r + 1), (c, r - 1), *([sube[c, r]] if (c, r) in sube else [])):
                 if bucle: k = (k[0] % col["dimX"], k[1] % col["dimY"])
                 if k not in v2 and k not in cer and not libre(k[0] * ts + ts / 2, k[1] * ts + ts / 2): v2.add(k); pila.append(k)
         for i in m["instances"]:
@@ -214,7 +229,7 @@ for m in escenas:
     ini = [(i["name"], i["x"], i["y"], B[i["name"]].get("Escala", 1)) for i in m["instances"] if i["name"] in B]
     ini += [(t, i["x"], i["y"], B[t].get("Escala", 1)) for i in m["instances"] if i["name"] == "EnemySpawner" for t in ([var(i, "Tipo", "")] if var(i, "Tipo", "") else [n for n in B if B[n]["Movimiento"] != "fijo"])]
     ini += [(D["Jefes"][j["Jefe"]]["Objeto"], j["X"], j["Y"], D["Jefes"][j["Jefe"]].get("Escala", 1)) for j in (D["Mapas"].get(mid, {}).get("Jefes") or []) if j.get("Jefe") in D.get("Jefes", {})]
-    for x in aislados(m, cx, cy, rows, ts, con_hit, [q for q in ini if B[q[0]]["Movimiento"] != "fijo"], bucle): print("  AVISO sin camino hasta el jugador:", x)
+    for x in aislados(m, cx, cy, rows, ts, con_hit, [q for q in ini if B[q[0]]["Movimiento"] != "fijo"], bucle, sube): print("  AVISO sin camino hasta el jugador:", x)
     # salidas (fase 151): Nombre unico, tipo en DatosGame.Extracciones, un Interruptor por salida con corriente y siempre una sin condiciones: nunca te quedas encerrado
     sal = [i for i in m["instances"] if i["name"] == "PuntoExtraccion"]; nom = [var(i, "Nombre", "") for i in sal]; tip = {var(i, "Nombre", ""): D["Extracciones"].get(var(i, "Tipo", "") or "Libre") for i in sal}; inte = [var(i, "Salida", "") for i in m["instances"] if i["name"] == "Interruptor"]
     for n in {n for n in nom if nom.count(n) > 1 or not n}: mal("salidas con el mismo Nombre (o sin el):", repr(n))
@@ -239,10 +254,10 @@ for m in escenas:
         if any(c["A"] == c["B"] or c["A"] not in hs or c["B"] not in hs for c in cs): mal("cartografia: una conexion no une dos habitaciones")
         if sorted(c["Puerta"] for c in cs if c["Puerta"]) != sorted(var(i, "Id", "") for i in m["instances"] if i["name"] == "Puerta"): mal("cartografia: puertas sin su conexion")
         if sorted(q for h in hs.values() for q in h["Portales"]) != sorted(var(i, "Id", "") for i in m["instances"] if i["name"] == "Portal"): mal("cartografia: portales sin su habitacion")
-        vis, pila = set(), [next(iter(hs))]
+        ESC = {var(i, "Id", ""): var(i, "Llegada", "") for i in m["instances"] if i["name"] == "Portal" and not var(i, "Destino", "")}; vis, pila = set(), [next(iter(hs))]
         while pila:
             k = pila.pop()
-            if k not in vis: vis.add(k); pila += [c["B"] if c["A"] == k else c["A"] for c in cs if k in (c["A"], c["B"])]
+            if k not in vis: vis.add(k); pila += [n for q in hs[k]["Portales"] if q in ESC for n in hs if ESC[q] in hs[n]["Portales"]] + [c["B"] if c["A"] == k else c["A"] for c in cs if k in (c["A"], c["B"])]
         if vis != set(hs): mal("cartografia: habitaciones sin conexion con el resto:", sorted(set(hs) - vis))
         p2 = {"layouts": [copy.deepcopy(m)]}; t2 = next(s for i in p2["layouts"][0]["instances"] if i["name"] == "Colisiones" for s in i["stringProperties"] if s["name"] == "tilemap"); g = json.loads(t2["value"]); x, y = map(int, d["Habitaciones"][-1]["Celdas"][0].split(","))
         fila = g["layers"][0]["tiles"][y * ca.P + 1]; fila[x * ca.P + 1] = 8 if fila[x * ca.P + 1] == -1 else -1; t2["value"] = json.dumps(g)  # retocar una sala solo cambia el Id de esa sala
