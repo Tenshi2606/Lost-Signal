@@ -934,3 +934,18 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Medido con el juego entero en Node** (`Mapa_Nivel1`, 12 duelos por rival, sitios al azar): gana 12 de 12 al Guardia y al Vástago, 11 al Escopeta, 10 al Francotirador y al Skorn (sin perder ninguno), 8 al Asalto (1 perdido, 3 sin acabar en un minuto). A un jugador que se queda quieto sin disparar lo tumba en 10 s (el Asalto, en 17); uno que le dispara sin fallar casi nunca le gana, y sale con 7 u 8 décimas de su vida. El golpe cuerpo a cuerpo y el jugador son una imitación: el ajuste fino es en GDevelop.
 - **Aparición:** `Encuentros.Ronda_Elite`, uno solo; una patrulla poco frecuente del Nivel 1 y rara en el Centro. **Premio:** su cuerpo, con tabla propia (`TablasLoot.Robot_Elite`), 60 % de dejar el arma y 45 % cada pieza, siempre con el tope de calidad del mapa.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-143 — Los pasos entre mapas también se reparten (EST-82, aprobado por el usuario el 25-dic-2026)
+- **Problema (medido, 60 semillas):** los `Portal` se quedaban donde los puso el editor. La subida del Nivel 1 estaba siempre a 324 px de la salida fija (el mapa da la vuelta) y la vuelta del Centro, a 223 px de una entrada.
+- **Decisión:** `Mapas.<Id>.Reparto.Pasos` {Entrada, Salida, Separacion}. `lsReparto.pasos` los coloca lo primero, con las mismas reglas que lo demás (azar con semilla, un sector cada uno, afloja la distancia hasta el 40 %). Las salidas ya se alejaban de los pasos. Si no cabe en ningún sitio, se queda en el del editor; `Fija` = 1 en la instancia lo deja siempre ahí. Un mapa sin `Pasos` no cambia.
+- **Sitio válido:** 2 x 2 casillas libres con hueco alrededor, a las que se llega; los de pared, contra una pared vista de frente.
+- **Al llegar por uno:** el jugador va con él (`scene.lsLlego`), y al volver sigue en el mismo sitio.
+- **Medido (25 semillas por mapa):** de donde entras a un paso, 912 px como poco (antes 223); de un paso a una salida, 479 px como poco (antes 324 siempre en la subida); entre dos pasos, 1.202.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-144 — Dibujos provisionales de sigilo y de curarse (EST-83 y 84, aprobado por el usuario el 25-dic-2026)
+- **Decisión:** se hacen con los dibujos que ya hay (`Herramientas/arte_jugador.py`): sigilo encogido con la pantalla tenue, andando y quieto; reparar con la pantalla verde y una cruz; sellar con la pantalla ámbar y chispas. Las dos últimas, andando y quieto.
+- **Por objeto:** `Items.<Id>.Anim` = estado de `Animaciones.Player.Estados` (sin él, `Curar`). Hoy Cinta, Sellador y Placa usan `Sellar`.
+- **Duración:** la animación sale de `Curacion.Usando`, así que dura lo que el objeto y se corta con él. Rodar manda. La máscara de choque es la misma que de pie.
+- **Con un amigo:** `JugadorRemoto` tiene las mismas animaciones y su nombre ya viajaba.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.

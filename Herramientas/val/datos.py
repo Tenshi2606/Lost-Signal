@@ -337,7 +337,7 @@ for k, m in D["Mapas"].items():
     r = m.get("Reparto")
     if not r: continue
     w = f"Mapas.{k}.Reparto"; q = lambda a, *c: all(isinstance((r.get(a) or {}).get(x), (int, float)) and r[a][x] >= 0 for x in c)
-    if set(r) - {"Sectores", "Salidas", "Terminales", "Interes", "Cajas", "Muebles", "Enemigos"} or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Terminales, Interes, Cajas, Muebles y Enemigos"); continue
+    if set(r) - {"Sectores", "Salidas", "Pasos", "Terminales", "Interes", "Cajas", "Muebles", "Enemigos"} or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Pasos, Terminales, Interes, Cajas, Muebles y Enemigos"); continue
     if "Salidas" in r and (not q("Salidas", "Separacion", "Entrada") or r["Salidas"].get("Rutas") not in (1, 2) or not 0 <= (r["Salidas"].get("Interruptor") or {}).get("Min", -1) < r["Salidas"]["Interruptor"].get("Max", 0)): err(f"{w}.Salidas: Separacion, Entrada, Rutas 1-2 e Interruptor (Min < Max)")
     if "Terminales" in r and (not q("Terminales", "Cantidad", "Separacion", "Entrada") or k not in D["Cartografia"]): err(f"{w}.Terminales: Cantidad, Separacion y Entrada, y el mapa con plano (Herramientas/cartografia.py)")
     if "Muebles" in r and not q("Muebles", "Cantidad", "Separacion"): err(f"{w}.Muebles: Cantidad, Separacion y Lista")

@@ -192,3 +192,5 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Enemigo que se retira y se cura (ADR-140) | `Enemigos.<X>.IA.Cura` {Vida 0-1, Objetos {ItemId: n}, Cada s, Suelta 0-1}; general, `Config.IA.Cura` {Busca, VFX, Sonido} | `lsIA.retirada` |
 | Enemigo que pelea con todos (ADR-141) | `Enemigos.<X>.IA.Objetivos` {Cada, Memoria, Jugador, Agresor, Cambia, Oculto}; qué hace cada campo, en la cabecera de la pieza Objetivo | `lsIA.elige` |
 | Enemigo con dos armas que elige según la distancia (ADR-142) | `Enemigos.<X>.Combate.Arma` `Cambia`, `Cargadores`, `Familias`; `Combate.Distancia.PorArma`; sus equipos, `Conjuntos` | bloque «Enemigos equipados» |
+| Distancia de los pasos entre mapas a la entrada, a las salidas y entre ellos (ADR-143) | `Mapas.<Id>.Reparto.Pasos` {Entrada, Salida, Separacion}; `Fija` = 1 en el `Portal` = no se mueve | `lsReparto.pasos` |
+| Animación de un objeto que se usa sobre uno mismo (ADR-144) | `Items.<Id>.Anim` = un estado de `Animaciones.Player.Estados` | `lsAnim.estadoJugador` |

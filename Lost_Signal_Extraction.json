@@ -6903,6 +6903,198 @@
         "name": "assets/enemigos/elite/roll4.png",
         "smoothed": false,
         "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sigilo1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sigilo1.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sigilo2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sigilo2.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sigilo3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sigilo3.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sigilo4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sigilo4.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sigilo_quieto1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sigilo_quieto1.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sigilo_quieto2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sigilo_quieto2.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sigilo_quieto3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sigilo_quieto3.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sigilo_quieto4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sigilo_quieto4.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/curar1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/curar1.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/curar2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/curar2.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/curar3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/curar3.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/curar4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/curar4.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/curar_anda1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/curar_anda1.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/curar_anda2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/curar_anda2.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/curar_anda3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/curar_anda3.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/curar_anda4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/curar_anda4.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sellar1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sellar1.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sellar2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sellar2.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sellar3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sellar3.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sellar4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sellar4.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sellar_anda1.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sellar_anda1.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sellar_anda2.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sellar_anda2.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sellar_anda3.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sellar_anda3.png",
+        "smoothed": false,
+        "userAdded": false
+      },
+      {
+        "file": "assets/jugador/sellar_anda4.png",
+        "kind": "image",
+        "metadata": "",
+        "name": "assets/jugador/sellar_anda4.png",
+        "smoothed": false,
+        "userAdded": false
       }
     ]
   },
@@ -7231,6 +7423,12 @@
           "persistentUuid": "be9e2f0e-6397-4cbe-ba39-2fcef9795174",
           "type": "structure",
           "children": [
+            {
+              "name": "Anim",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "e1d15a69-80e3-4394-b20f-9e52e815b5d4"
+            },
             {
               "name": "Progreso",
               "persistentUuid": "4347a1a3-d757-4bb5-9fb3-026d057a8942",
@@ -8283,6 +8481,942 @@
                 {
                   "hasCustomCollisionMask": true,
                   "image": "assets/jugador/roll4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sigilo",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.28,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sigilo_quieto",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.5,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo_quieto1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo_quieto2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo_quieto3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo_quieto4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "curar",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.25,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "curar_anda",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.25,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar_anda1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar_anda2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar_anda3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar_anda4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sellar",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.12,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sellar_anda",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.15,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar_anda1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar_anda2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar_anda3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar_anda4.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -26812,6 +27946,12 @@
           "persistentUuid": "7576124e-be91-41d8-a75f-daafac9b43c9",
           "type": "string",
           "value": ""
+        },
+        {
+          "name": "Fija",
+          "type": "number",
+          "value": 0,
+          "persistentUuid": "61216fbc-d94c-45fd-8a02-bc1106681351"
         }
       ],
       "effects": [],
@@ -43129,6 +44269,12 @@
           "type": "structure",
           "children": [
             {
+              "name": "Anim",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "47b1a253-47dc-4706-9ab6-525429b26393"
+            },
+            {
               "name": "Progreso",
               "persistentUuid": "1261482c-4770-4042-83d5-351792330322",
               "type": "number",
@@ -44111,6 +45257,942 @@
                 {
                   "hasCustomCollisionMask": true,
                   "image": "assets/jugador/roll4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sigilo",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.28,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sigilo_quieto",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.5,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo_quieto1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo_quieto2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo_quieto3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sigilo_quieto4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "curar",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.25,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "curar_anda",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.25,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar_anda1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar_anda2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar_anda3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/curar_anda4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sellar",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.12,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar4.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "sellar_anda",
+          "useMultipleDirections": false,
+          "directions": [
+            {
+              "looping": true,
+              "timeBetweenFrames": 0.15,
+              "sprites": [
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar_anda1.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar_anda2.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar_anda3.png",
+                  "points": [],
+                  "originPoint": {
+                    "name": "origine",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "centerPoint": {
+                    "automatic": false,
+                    "name": "centre",
+                    "x": 21,
+                    "y": 17.5
+                  },
+                  "customCollisionMask": [
+                    [
+                      {
+                        "x": 16,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 6
+                      },
+                      {
+                        "x": 25,
+                        "y": 32
+                      },
+                      {
+                        "x": 16,
+                        "y": 32
+                      }
+                    ]
+                  ]
+                },
+                {
+                  "hasCustomCollisionMask": true,
+                  "image": "assets/jugador/sellar_anda4.png",
                   "points": [],
                   "originPoint": {
                     "name": "origine",
@@ -51073,24 +53155,124 @@
                       ]
                     },
                     {
-                      "folded": true,
                       "name": "Sigilo",
-                      "persistentUuid": "a80ba3c5-62ab-4bd8-8eb3-8fb9b9f33439",
                       "type": "structure",
+                      "folded": true,
                       "children": [
                         {
                           "name": "Alt",
-                          "persistentUuid": "6d20c694-33cf-41c0-850a-a6ee04d8189b",
                           "type": "string",
-                          "value": "Caminar"
+                          "value": "Caminar",
+                          "persistentUuid": "c5f6b09b-96d7-43e5-878f-1aecb4d85504"
                         },
                         {
                           "name": "Anim",
-                          "persistentUuid": "0f128523-2eba-4145-bd6d-7ceaa6c674c4",
                           "type": "string",
-                          "value": ""
+                          "value": "sigilo",
+                          "persistentUuid": "6ba16a1c-c0d2-43c5-9044-7b21ab9f8e58"
                         }
-                      ]
+                      ],
+                      "persistentUuid": "bcaeab66-1ee1-49c0-a966-7d730eb8e92b"
+                    },
+                    {
+                      "name": "SigiloQuieto",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Idle",
+                          "persistentUuid": "289e24dc-20c8-4c55-8305-21253d83f0ca"
+                        },
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "sigilo_quieto",
+                          "persistentUuid": "3421210e-4c6b-4944-bff3-9ddd23760656"
+                        }
+                      ],
+                      "persistentUuid": "3dc7411d-1d81-4ff7-b7b7-c1c525dc84d4"
+                    },
+                    {
+                      "name": "Curar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Idle",
+                          "persistentUuid": "11deed53-a2c2-4d16-b859-072103211e2f"
+                        },
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "curar",
+                          "persistentUuid": "1eef107e-b347-4fa2-8e1b-34c2718a49df"
+                        }
+                      ],
+                      "persistentUuid": "9b76e86f-ff75-4b3e-a59f-af89a79f8199"
+                    },
+                    {
+                      "name": "CurarAndando",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Curar",
+                          "persistentUuid": "368ae729-e25c-4788-a268-8c3a2710dd55"
+                        },
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "curar_anda",
+                          "persistentUuid": "bd96660e-569a-423d-b023-81aac270ba12"
+                        }
+                      ],
+                      "persistentUuid": "7c071f8c-b8bf-4611-8b44-7a3f205d2342"
+                    },
+                    {
+                      "name": "Sellar",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Curar",
+                          "persistentUuid": "953e8f7d-42a1-44e7-9dfa-7f42ed9f95d5"
+                        },
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "sellar",
+                          "persistentUuid": "755835ff-a4b9-4b17-9409-5b8de9b88d15"
+                        }
+                      ],
+                      "persistentUuid": "3b57cbd6-a2bc-4c43-a37b-52e2d9765a8e"
+                    },
+                    {
+                      "name": "SellarAndando",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Alt",
+                          "type": "string",
+                          "value": "Sellar",
+                          "persistentUuid": "de1d3ed7-9667-484c-9e71-02c9298f9b31"
+                        },
+                        {
+                          "name": "Anim",
+                          "type": "string",
+                          "value": "sellar_anda",
+                          "persistentUuid": "45c0df43-bb1c-40ad-8728-387cf410fe92"
+                        }
+                      ],
+                      "persistentUuid": "7740eba6-728a-4eab-b0d1-36093d65057f"
                     }
                   ]
                 }
@@ -93749,6 +95931,12 @@
                   "type": "string",
                   "value": "Cinta",
                   "persistentUuid": "61f46ee9-612d-4267-8a07-f0cc87f149c7"
+                },
+                {
+                  "name": "Anim",
+                  "type": "string",
+                  "value": "Sellar",
+                  "persistentUuid": "70bb3c49-7aa0-42b1-8019-f7a99fcc342f"
                 }
               ]
             },
@@ -96588,6 +98776,12 @@
                   "type": "string",
                   "value": "PlacaBlindaje",
                   "persistentUuid": "d9e498f4-3031-419e-9b79-ab0c628d88b0"
+                },
+                {
+                  "name": "Anim",
+                  "type": "string",
+                  "value": "Sellar",
+                  "persistentUuid": "69cfc9a6-9db2-47c9-91c3-77a496aea575"
                 }
               ]
             },
@@ -100286,6 +102480,12 @@
                   "type": "string",
                   "value": "SelladorIndustrial",
                   "persistentUuid": "42f50a84-1a8c-4fa3-9115-ea1c16071034"
+                },
+                {
+                  "name": "Anim",
+                  "type": "string",
+                  "value": "Sellar",
+                  "persistentUuid": "7678d072-884b-4017-a399-26b1790e164f"
                 }
               ],
               "persistentUuid": "a7fcf4bb-5e16-410c-aa40-d227c91a48b1"
@@ -111302,6 +113502,32 @@
                         }
                       ],
                       "persistentUuid": "bd6972cf-829c-42ba-a51a-b4699e3ce35d"
+                    },
+                    {
+                      "name": "Pasos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Entrada",
+                          "type": "number",
+                          "value": 1100,
+                          "persistentUuid": "451a4f2e-7520-42de-af44-d44703470f08"
+                        },
+                        {
+                          "name": "Salida",
+                          "type": "number",
+                          "value": 900,
+                          "persistentUuid": "833aca1b-61b5-44e1-944e-0126df1a2be8"
+                        },
+                        {
+                          "name": "Separacion",
+                          "type": "number",
+                          "value": 1200,
+                          "persistentUuid": "faa03797-c504-4805-8fee-6d5a3f3ceb48"
+                        }
+                      ],
+                      "persistentUuid": "8ce16838-0a80-426e-98f9-3337dac36015"
                     }
                   ],
                   "persistentUuid": "22d110bb-5a1b-48ac-8d83-c82accf240fa"
@@ -113290,6 +115516,32 @@
                         }
                       ],
                       "persistentUuid": "3ecc5fb1-7f7a-42c5-8ec3-e152d4e8802a"
+                    },
+                    {
+                      "name": "Pasos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Entrada",
+                          "type": "number",
+                          "value": 1100,
+                          "persistentUuid": "621e131f-847d-4504-9109-ac47587a35ce"
+                        },
+                        {
+                          "name": "Salida",
+                          "type": "number",
+                          "value": 900,
+                          "persistentUuid": "f57a60ca-839a-4161-9051-3f33e8fc228a"
+                        },
+                        {
+                          "name": "Separacion",
+                          "type": "number",
+                          "value": 1200,
+                          "persistentUuid": "46f2163c-d91f-4870-b7ff-63b389951044"
+                        }
+                      ],
+                      "persistentUuid": "e92184f4-f9d1-4864-a9f8-f2eb2ef0a766"
                     }
                   ],
                   "persistentUuid": "c7099fa2-334b-412c-b0d0-a66d07370701"
@@ -114755,6 +117007,32 @@
                         }
                       ],
                       "persistentUuid": "4cc7c1ef-3922-448e-810f-f4e06a0158c1"
+                    },
+                    {
+                      "name": "Pasos",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Entrada",
+                          "type": "number",
+                          "value": 900,
+                          "persistentUuid": "b3b6c2ef-ed4e-47a6-a38d-778d8e9f05bd"
+                        },
+                        {
+                          "name": "Salida",
+                          "type": "number",
+                          "value": 700,
+                          "persistentUuid": "5876e951-1600-4920-b42e-f5769130a3d1"
+                        },
+                        {
+                          "name": "Separacion",
+                          "type": "number",
+                          "value": 900,
+                          "persistentUuid": "62293bbc-9289-41ee-942f-acda29c5162f"
+                        }
+                      ],
+                      "persistentUuid": "e670c6dc-06bd-46a1-b393-e0610974b204"
                     }
                   ],
                   "persistentUuid": "4c94e528-3182-4da7-9a95-fb7e4ab7e8bb"
@@ -209008,10 +211286,10 @@
                 "// Otros objetos: game.lsAnim.aplicar(objeto, \"Nombre\", \"Estado\"). Aqui: estado del jugador -> Estado.AnimacionDeseada (lo aplica el evento siguiente).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsAnim || game.lsAnim.version !== 5) {",
+                "  if (!game.lsAnim || game.lsAnim.version !== 6) {",
                 "    const D = function () { return game.getVariables().get(\"DatosGame\"); }, cache = {};",
                 "    game.lsAnim = {",
-                "      version: 5,",
+                "      version: 6,",
                 "      estados: function (objeto) {",
                 "        if (cache[objeto]) return cache[objeto];",
                 "        const A = D().getChild(\"Animaciones\"), EN = D().getChild(\"Enemigos\"), b = EN.hasChild(objeto) ? EN.getChild(objeto).getChild(\"Config\") : null, c = b && b.hasChild(\"Animaciones\") ? b.getChild(\"Animaciones\").getAsString() : \"\";",
@@ -209026,7 +211304,10 @@
                 "      },",
                 "      estadoJugador: function (p) {",
                 "        const v = p.getVariables(), n = function (a, b) { return v.get(a).getChild(b).getAsNumber(); };",
-                "        return n(\"Rodar\", \"Activo\") === 1 ? \"Rodar\" : n(\"Sprint\", \"Activo\") === 1 ? \"Correr\" : n(\"Movimiento\", \"EstaMoviendose\") === 1 ? (n(\"Movimiento\", \"Sigilo\") === 1 ? \"Sigilo\" : \"Caminar\") : \"Idle\";",
+                "        const anda = n(\"Movimiento\", \"EstaMoviendose\") === 1, sigilo = n(\"Movimiento\", \"Sigilo\") === 1;",
+                "        if (n(\"Rodar\", \"Activo\") === 1) return \"Rodar\";",
+                "        if (n(\"Curacion\", \"Usando\") === 1) return (v.get(\"Curacion\").getChild(\"Anim\").getAsString() || \"Curar\") + (anda ? \"Andando\" : \"\"); // Items.<Id>.Anim; dura lo que el objeto y se corta con el",
+                "        return n(\"Sprint\", \"Activo\") === 1 ? \"Correr\" : anda ? (sigilo ? \"Sigilo\" : \"Caminar\") : sigilo ? \"SigiloQuieto\" : \"Idle\";",
                 "      },",
                 "      // Enemigos (fase 84): el estado sale de las variables que ya existen y la animacion de los datos. Herido = bajo la vida (si su animacion esta dibujada).",
                 "      CODIGOS: { Idle: 0, Caminar: 1, Atacar: 2, Aparecer: 3, Muerte: 4, Herido: 5, Rodar: 6 },",
@@ -214416,7 +216697,7 @@
                 "      const player = runtimeScene.getObjects(\"Player\")[0];",
                 "      if (!portal) console.warn(\"[Mapa] Portal de llegada inexistente: \" + llegada);",
                 "      else if (player) {",
-                "        const pv = portal.getVariables();",
+                "        const pv = portal.getVariables(); runtimeScene.lsLlego = portal; // si lsReparto lo cambia de sitio, el jugador va con el",
                 "        player.setPosition(portal.getX() + pv.get(\"SalidaX\").getAsNumber(), portal.getY() + pv.get(\"SalidaY\").getAsNumber());",
                 "      }",
                 "    }",
@@ -217024,7 +219305,7 @@
                 "    }",
                 "    const d0 = trat(e0);",
                 "    if (!d0 || !R.sirve(d0, r)) { L.aviso(runtimeScene, T.SinEfecto, 1.5); return; }",
-                "    usando.setNumber(1); C.getChild(\"Progreso\").setNumber(0); C.getChild(\"Uid\").setString(e0.uid);",
+                "    usando.setNumber(1); C.getChild(\"Progreso\").setNumber(0); C.getChild(\"Uid\").setString(e0.uid); C.getChild(\"Anim\").setString(d0.Anim || \"\");",
                 "    return;",
                 "  }",
                 "  const e = lista.find(function (x) { return x.uid === C.getChild(\"Uid\").getAsString(); });",
@@ -223945,12 +226226,13 @@
                 "//   Sectores [columnas, filas]   el mapa se divide en esos sectores y todo se reparte entre ellos",
                 "//   Salidas  {Separacion px, Entrada px (lejos de entradas y portales), Rutas (2 = dos caminos distintos hasta la entrada), Interruptor {Min, Max} px hasta su salida, Tile (de Decoraciones, el que lleva debajo; opcional),",
                 "//             Libres {Entrada, Separacion} px: las salidas sin condicion (Tipo \"\" o Libre), lejos de donde entras esta vez y de las que piden algo}",
+                "//   Pasos    {Entrada px (hasta donde empiezas), Salida px, Separacion px (entre pasos)}   los Portal, antes que las salidas; uno que no cabe se queda donde lo puso el editor (EST-82, ADR-143)",
                 "//   Interes  {Presupuesto (suma de Importancia de los que salen), Separacion px, Entrada px (por Importancia: lo mejor, mas lejos), Lista [{Id de DatosGame.PuntosInteres, Peso}]}",
                 "//   Terminales {Cantidad, Separacion px, Entrada px}   como mucho uno por sector (fase 181). Los crea aqui; lo que hacen, en lsCarto.consultar",
                 "//   Cajas    {Separacion px}     las cajas que no estan en una zona de botin",
                 "//   Muebles  {Cantidad, Separacion px, Lista [{Tipo de DatosGame.Contenedores, Peso}]}   armarios, cajones, botiquines de pared...: los crea aqui (fase 224). ZonasBotin.<Id>.Muebles {Cantidad, Lista} = los de cada zona. Donde van: Contenedores.<Tipo>.Sitio \"Suelo\" (rincones), \"Muro\" (de espaldas a una pared) o \"Pared\" (colgado de ella)",
                 "//   Enemigos {Separacion px, Entrada px, Relleno 0-1 (probabilidad de que un sector sin nadie reciba un grupo), Encuentros [{Encuentro, Peso, Lejos 0-1 (desde que fraccion del camino mas largo puede salir)}]}",
-                "//   El apartado que falta, no se toca. Lo puesto a mano que no se mueve: variable Fija = 1 (salidas, interruptores y cajas), un guardia con Ruta o con Colocacion.Id, y todo lo que hay en zonas de botin y emboscadas. Lo demas cuenta con ello.",
+                "//   El apartado que falta, no se toca. Lo puesto a mano que no se mueve: variable Fija = 1 (salidas, pasos, interruptores y cajas), un guardia con Ruta o con Colocacion.Id, y todo lo que hay en zonas de botin y emboscadas. Lo demas cuenta con ello.",
                 "// DatosGame.PuntosInteres.<Id> {Categoria, Importancia 1-3, Plano [filas; las letras de Config.Salas.Leyenda, y ademas 1-9 = Cajas[n-1], E = Encuentro, S = un mueble del tipo Mueble con lo de Suelto dentro; una letra de Muebles {letra: tipo} = ese mueble con lo suyo; el borde, libre; sale girado o en espejo al azar, asi que no cuentes con donde queda cada lado], Cajas [{Tipo, Tabla (opcional)}], Suelto (TablaLoot), Mueble (tipo de Contenedores), Encuentro, Peligro (opcional: Id de DatosGame.Peligros que cubre el Plano y una casilla mas; su Cajas[0] es el premio)}",
                 "//   Coge las cajas sueltas del mapa de ese Tipo antes de crear otras: mas puntos de interes no son mas cajas.",
                 "// Todo sale de Expedicion.Semilla (lsDatos.azar): misma semilla, mismo reparto; asi al volver por un portal sigue igual. ConfigGame.Debug.Semilla = n repite una; Debug.Mapa = 1 la escribe en la consola con el resultado.",
@@ -223960,11 +226242,11 @@
                 "//   validar(scene, t, cfg)  lista de problemas del resultado (vacia = bien). La usan la consola y val/reparto.js",
                 "// PIEZAS (ADR-130), en los bloques siguientes: Salidas, Lugares, Enemigos.",
                 "(function (runtimeScene) {",
-                "  const game = runtimeScene.getGame(); if (game.lsReparto && game.lsReparto.version === 9) return;",
+                "  const game = runtimeScene.getGame(); if (game.lsReparto && game.lsReparto.version === 10) return;",
                 "  const T = 32, INTENTOS = 24;",
                 "  const txt = function (o, k) { return o.getVariables().get(k).getAsString(); }, num = function (o, k) { return o.getVariables().get(k).getAsNumber(); };",
                 "  const R = game.lsReparto = {",
-                "    version: 9,",
+                "    version: 10,",
                 "    // ---------- Terreno ----------",
                 "    terreno: function (scene, S, sec) {",
                 "      const A = S.tiles, F = A.length, C = A[0].length, bucle = game.getVariables().get(\"Mapa\").getChild(\"Bucle\").getAsNumber() === 1, t = { C: C, F: F, N: C * F, A: A };",
@@ -224027,6 +226309,7 @@
                 "    hacer: function (scene, S, deco) {",
                 "      const id = game.getVariables().get(\"Expedicion\").getChild(\"MapaActual\").getAsString(), c = (game.lsDatos.leer(\"Mapas\")[id] || {}).Reparto; if (!c) return true; if (!scene.lsMapaEstado || !game.lsEnemigos || !game.lsInv || !game.lsMapa) return false;",
                 "      const t = R.terreno(scene, S, c.Sectores), col = scene.getObjects(\"Colisiones\")[0], primera = !scene.lsVisitaPrevia, dado = function (k) { let n = 0; return function () { return game.lsDatos.azar(\"Reparto|\" + id + \"|\" + k + \"|\" + n++); }; }, tropa = dado(\"Tropa\"); // aparte: al volver no se crean, y los sitios no pueden cambiar",
+                "      if (c.Pasos) R.pasos(scene, t, c.Pasos, dado(\"Pasos\"), deco);",
                 "      const puestos = c.Salidas ? R.salidas(scene, t, c.Salidas, dado(\"Salidas\"), deco) : scene.getObjects(\"PuntoExtraccion\").map(t.de);",
                 "      if (c.Terminales) R.terminales(scene, t, c.Terminales, dado(\"Terminales\"), deco, puestos);",
                 "      const hechos = c.Interes ? R.interes(scene, S, t, c.Interes, dado(\"Interes\"), tropa, deco, col, puestos, primera, game.lsDatos.leer(\"Mapas\")[id].Jefes || []) : [];",
@@ -224049,10 +226332,10 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// [pieza de lsReparto] Salidas: salidas, sus interruptores y terminales.",
+                "// [pieza de lsReparto] Salidas: pasos entre mapas, salidas, sus interruptores y terminales.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), R = game.lsReparto; if (!R || R.piezas.Salidas) return;",
-                "  const { T, txt, num } = R.dentro;",
+                "  const { T, txt, num } = R.dentro, SOMBRA = 28; // la que echa un muro en Decoraciones",
                 "  Object.assign(R, {",
                 "    // Hay dos caminos distintos hasta la entrada principal? Se anda uno, se tapa (menos sus extremos) y se busca otro",
                 "    dosRutas: function (t, i) {",
@@ -224061,13 +226344,35 @@
                 "      while (d[q] > 0) { if (t.lejos(q, i) > 8 * T && t.lejos(q, a) > 8 * T) t.cerca(q, 1).forEach(function (j) { tapa[j] = 1; }); q = t.lados(q).find(anda); }",
                 "      return t.busca([a], tapa)[i] >= 0;",
                 "    },",
+                "    // Donde empieza la expedicion, si es en este mapa: la misma cuenta que lsMapa.aparecer, tambien al volver",
+                "    entro: function (scene, t) { const V = game.getVariables().get(\"Expedicion\"), en = scene.getObjects(\"PuntoAparicion\").map(t.de); return en.length && V.getChild(\"MapaActual\").getAsString() === V.getChild(\"MapaId\").getAsString() ? [en[Math.floor(game.lsDatos.azar(\"Entrada\") * en.length)]] : []; },",
+                "    // ---------- Pasos entre mapas ----------",
+                "    // Ocupa 2 x 2 casillas; todas menos la EscaleraBaja van contra una pared vista de frente. Hueco alrededor, y delante para salir",
+                "    cabePaso: function (t, i, deco, pared) {",
+                "      const c = i % t.C, f = (i - c) / t.C;",
+                "      for (let b = pared ? 0 : -1; b <= 2; b++) for (let a = -1; a <= 2; a++) { const j = t.i(c + a, f + b); if (j < 0 || !t.libre[j] || t.camino[j] < 0 || t.puerta[j] || t.alto[j] || t.zona[j]) return false; if (a >= 0 && a < 2 && b >= 0 && b < 2) { const q = deco.getTileAtGridCoordinates(j % t.C, Math.floor(j / t.C)); if (q !== -1 && !(pared && b === 0 && q === SOMBRA)) return false; } }",
+                "      return !pared || [0, 1].every(function (a) { const j = t.i(c + a, f - 1), q = j < 0 ? -1 : t.A[Math.floor(j / t.C)][j % t.C]; return q >= 9 && q <= 11; });",
+                "    },",
+                "    pasos: function (scene, t, c, azar, deco) {",
+                "      const son = scene.getObjects(\"Portal\"), fija = function (o) { return num(o, \"Fija\") === 1; }, carga = new Array(t.sectores).fill(0), entro = R.entro(scene, t), salidas = scene.getObjects(\"PuntoExtraccion\").filter(fija).map(t.de), cajas = R.lejosDe(t, scene.getObjects(\"Contenedor\").concat(scene.getObjects(\"PuntoPatrulla\")).map(t.de), 3 * T);",
+                "      const puestos = son.filter(fija).map(t.de), pl = scene.getObjects(\"Player\")[0];",
+                "      son.forEach(function (o) {",
+                "        if (fija(o)) return; const pared = o.getAnimationName() !== \"EscaleraBaja\", cand = []; for (let i = 0; i < t.N; i++) if (R.cabePaso(t, i, deco, pared) && cajas(i)) cand.push(i);",
+                "        const i = R.elige(t, cand, puestos, { sep: c.Separacion, mas: [[entro, c.Entrada], [salidas, c.Salida]], max: 1, carga: carga, azar: azar });",
+                "        if (i >= 0) {",
+                "          const x = o.getX(), y = o.getY(), p = t.xy(i); o.setPosition(p[0] - T / 2, p[1] - T / 2);",
+                "          if (pl && scene.lsLlego === o) pl.setPosition(pl.getX() + o.getX() - x, pl.getY() + o.getY() - y); // acabas de llegar por el",
+                "        }",
+                "        puestos.push(t.de(o)); carga[t.sector(t.de(o))]++;",
+                "      });",
+                "      t.entradas = scene.getObjects(\"PuntoAparicion\").concat(son).map(t.de); t.mira();",
+                "    },",
                 "    // ---------- Salidas y sus interruptores ----------",
                 "    salidas: function (scene, t, c, azar, deco) { // solo en suelo liso: una lampara o un dibujo del editor no se tapan",
                 "      const cajas = scene.getObjects(\"Contenedor\").map(t.de), carga = new Array(t.sectores).fill(0), puestos = [], entra = R.lejosDe(t, t.entradas, c.Entrada), sinCaja = R.lejosDe(t, cajas, 2 * T);",
                 "      const cand = R.sitios(t, 1, function (i) { return !t.zona[i] && entra(i) && sinCaja(i) && deco.getTileAtGridCoordinates(i % t.C, Math.floor(i / t.C)) === -1; }), son = scene.getObjects(\"PuntoExtraccion\"), mueve = son.filter(function (o) { return num(o, \"Fija\") !== 1; });",
                 "      son.forEach(function (o) { if (mueve.indexOf(o) < 0) { puestos.push(t.de(o)); carga[t.sector(t.de(o))]++; } });",
-                "      const sinPedir = function (o) { const q = txt(o, \"Tipo\"); return !q || q === \"Libre\"; }, V = game.getVariables().get(\"Expedicion\"), en = scene.getObjects(\"PuntoAparicion\").map(t.de), po = scene.getObjects(\"Portal\").map(t.de);",
-                "      const entro = en.length && V.getChild(\"MapaActual\").getAsString() === V.getChild(\"MapaId\").getAsString() ? [en[Math.floor(game.lsDatos.azar(\"Entrada\") * en.length)]] : po; // la misma cuenta que lsMapa.aparecer: al volver por un portal no cambia",
+                "      const sinPedir = function (o) { const q = txt(o, \"Tipo\"); return !q || q === \"Libre\"; }, e0 = R.entro(scene, t), entro = e0.length ? e0 : scene.getObjects(\"Portal\").map(t.de); // al volver por un portal no cambia",
                 "      const libres = [], piden = []; son.forEach(function (o) { if (mueve.indexOf(o) < 0) (sinPedir(o) ? libres : piden).push(t.de(o)); });",
                 "      mueve.filter(sinPedir).concat(mueve.filter(function (o) { return !sinPedir(o); })).forEach(function (o) { // las libres eligen primero",
                 "        const li = sinPedir(o), mas = c.Libres ? (li ? [[piden, c.Libres.Separacion], [entro, c.Libres.Entrada]] : [[libres, c.Libres.Separacion]]) : null;",

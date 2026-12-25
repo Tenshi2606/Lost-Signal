@@ -38,6 +38,20 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 257: sigilo y curarse
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | sigilo (C) quieto y andando | el robot se encoge y baja la luz de la pantalla; al salir, vuelve a estar de pie | |
+| 2 | usar un kit y luego cinta o sellador, quieto y andando | pantalla verde con cruz, o ámbar con chispas, justo lo que dura; si te dan o disparas, se corta | |
+
+## Fase 256: pasos entre mapas repartidos
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | entrar varias veces en el Nivel 0, el Nivel 1 y el Centro y buscar el paso (o `ConfigGame.Debug.Semilla`) | cada expedición está en otro sitio, lejos de donde empiezas y de las salidas, bien pegado a su pared | |
+| 2 | pasar al otro mapa y volver | apareces junto al paso, y sigue donde estaba | |
+
 ## Fase 255: robot élite
 
 | # | Qué hacer | Qué debe pasar | Resultado |
