@@ -77,7 +77,7 @@ Reglas:
 - El color de una calidad sale solo de `lsInv.rareza` y `lsInv.casilla` (`DatosGame.Rarezas`, ADR-093).
 - Un ataque avisado es un dato de `Jefes.<Id>.Patrones` o `Enemigos.<X>.IA.Patrones` que ejecuta `lsPatrones.PATRONES` (fases 185 y 197): siempre avisa y deja hueco. Hacerlo más débil un rato, solo con `lsEnemigos.aturdir(e, s, debil)`.
 - Un jefe por mapa como mucho: quién es lo decide solo `lsMisiones.jefe` y solo lo crea `scene.lsJefeNuevo` (fase 186).
-- `o.lsBando` solo lo pone `lsMapa.seguir` (sale del Id). El daño entre bandos entra con tipo `Rival`: no cuenta como tuyo (ADR-095).
+- `o.lsBando` solo lo pone `lsMapa.seguir` (sale del Id, o `*<nombre>` si tiene `IA.Objetivos`). Si dos enemigos se pelean lo dice solo `lsEnemigos.hostil`; ese daño entra con tipo `Rival` y quien lo hace: no cuenta como tuyo (ADR-095 y 141).
 - El progreso de una extracción solo lo lleva `lsExtraccion.enlazar` (ADR-100).
 - El final de una expedición solo lo enseña `lsResumen`, y solo él viaja al Santuario (ADR-092). Una salida es un tipo de `DatosGame.Extracciones` (ADR-089).
 - Lo que lleva el jugador se cuenta y se gasta con `lsInv.llevas`/`gasta` (mochila y `Perfil.CajaFuerte`), no leyendo la mochila. La caja fuerte es la excepción a «en la run se arriesga todo» (ADR-091).

@@ -911,3 +911,18 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Medido:** francotirador, se aparta en menos de 1 s y al perderte se queda a más de 300 px; misil de lleno 50 de vida o menos (de 100) y apartarse 115 px lo esquiva entero.
 - **Números míos, sin confirmar:** todos los de `Enemigos.RobotTirador`, `Explosiones.MisilRobot` y el aviso de 1,1 s. Sale en Nivel 1 y Centro y, pocas veces, en la Escuadra.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-140 — Un robot malherido se retira y se cura con lo suyo (EST-78, aprobado por el usuario el 25-dic-2026)
+- **Decisión:** pieza Retirada de `lsIA`, por datos (`Enemigos.<X>.IA.Cura`). Por debajo de `Vida` busca un sitio donde no le lleguen tiros y gasta un curativo de verdad: tarda y repara lo que dice el objeto (`Repara` = tanto por ciento de su vida). Si le dan, se corta y no lo gasta. Sin sitio en 7 s, pelea. Mientras se cura no dispara.
+- **Quién:** Guardia (sellador), Asalto y Francotirador (kit). Uno cada uno. Lo que no gasta puede quedar en su cuerpo (`Suelta` 0,3). Escopeta, Relámpago, Cazador y Unidad pesada no: su papel es apretar.
+- **Con un amigo:** la vida ya viajaba; un bit nuevo hace que el destello y el sonido salgan también en su pantalla.
+- **Límite conocido:** al volver a un mapa, un robot guardado vuelve con su curativo.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-141 — Cazadores: un enemigo que elige a quién ataca (EST-79, aprobado por el usuario el 25-dic-2026)
+- **Decisión:** pieza Objetivo de `lsIA`. Con `IA.Objetivos`, un enemigo pelea con todos los demás (bando `*<su nombre>`, que pone `lsMapa.seguir`). Puntúa a quien ve, oye o le acaba de dar: distancia menos ventajas (tú si te ve, quien le da, el que ya tiene) y se queda con la nota más baja. Lo piensa cada `Cada` s y recuerda `Memoria` s a quien pierde de vista.
+- **Los demás no cambian:** siguen yendo al jugador más cercano, y los bandos a su rival. Solo contra un cazador, y solo si lo tienen a la vista y más cerca que tú, le contestan.
+- **Daño entre enemigos:** `lsEnemigos.hostil(bandoA, bandoB)` es la única regla (balas, explosiones y golpes cuerpo a cuerpo, que antes no hacían nada a un rival). Entra como `Rival`: no cuenta como tuyo. `e.lsAgresor` = quién le dio el último.
+- **Con un amigo:** las balas de un espejo ya no hieren a otros enemigos en su pantalla: se sumaban a las del dueño y el daño entre bandos contaba dos veces (fallo que ya estaba).
+- **Fallo encontrado de paso:** en un mapa sin fin, una patrulla que andaba justo a media vuelta del jugador cambiaba de lado una y otra vez y se quedaba allí. `lsBucle` v2 deja 32 px de margen.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.

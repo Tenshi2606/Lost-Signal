@@ -38,6 +38,13 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 253: robots que se curan
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Dejar a un robot de asalto con poca vida y no perseguirlo. | Se tapa, suelta destellos verdes y a los 3 s recupera parte de la vida. Solo una vez. | |
+| 2 | Lo mismo, pero dispararle mientras se cura. | Se corta y vuelve a pelear. | |
+
 ## Fase 252: robot francotirador y Unidad pesada
 
 | # | Qué hacer | Qué debe pasar | Resultado |

@@ -189,3 +189,5 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
 | Robot que guarda el sitio al perderte (ADR-139) | `Enemigos.<X>.IA.Tactica.Vigila` s (0 o sin él = va a buscarte) | `lsIA.vigila` |
 | Enemigo con proyectil propio que avisa en el suelo (ADR-139) | `Combate.Arma` {Proyectil (Id de `Proyectiles`), Zona 1, Aviso s, Fija s} y `Explosiones.<Id>` | bloque de enemigos equipados, `lsExplosivos.avisa` |
+| Enemigo que se retira y se cura (ADR-140) | `Enemigos.<X>.IA.Cura` {Vida 0-1, Objetos {ItemId: n}, Cada s, Suelta 0-1}; general, `Config.IA.Cura` {Busca, VFX, Sonido} | `lsIA.retirada` |
+| Enemigo que pelea con todos (ADR-141) | `Enemigos.<X>.IA.Objetivos` {Cada, Memoria, Jugador, Agresor, Cambia, Oculto}; qué hace cada campo, en la cabecera de la pieza Objetivo | `lsIA.elige` |
