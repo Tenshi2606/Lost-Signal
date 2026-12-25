@@ -257,8 +257,8 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 #### Plan de evolución (aprobado empezar el 25-dic; cada fila, un PR, y se detalla al empezarla)
 | Tarea | Tipo | Solución | Dep. | Acepta |
 |---|---|---|---|---|
-| ☐ EST-76 Robot francotirador | IA | una variante que guarda distancia, retrocede con línea de visión si te acercas y busca otro sitio al perderte | 75 | retrocede, se recoloca y no dispara fuera de su distancia |
-| ☐ EST-77 Unidad pesada con lanzamisiles | IA | misil y explosión propios de robot, con aviso en el suelo; sin francotirador | 76 | nunca lleva francotirador; el impacto se avisa y se esquiva; un misil no quita más de media vida |
+| ◐ EST-76 Robot francotirador (fase 252) | IA | una variante que guarda distancia, retrocede con línea de visión si te acercas y busca otro sitio al perderte | 75 | retrocede, se recoloca y no dispara fuera de su distancia. **Hecho y simulado:** `navegacion.js` con 8 semillas |
+| ◐ EST-77 Unidad pesada con lanzamisiles (fase 252) | IA | misil y explosión propios de robot, con aviso en el suelo; sin francotirador | 76 | nunca lleva francotirador; el impacto se avisa y se esquiva; un misil no quita más de media vida. **Hecho y simulado:** `sim.js` |
 | ☐ EST-78 Retirada y curación de robots | IA | pieza de `lsIA`: malherido, se cubre y gasta un curativo suyo | 76 | se cubre, se cura y se le puede cortar |
 | ☐ EST-79 Elegir objetivo | IA | pieza de `lsIA`: puntúa lo que ve u oye; se activa por datos | 78 | ataca a quien le ataca, prioriza al jugador y los demás enemigos no cambian |
 | ☐ EST-80 Robot élite: aspecto, equipo y bolsa | IA | enemigo con el equipo del jugador; aparición y recompensa por datos | 79 | sale con equipos distintos y suelta lo que lleva |

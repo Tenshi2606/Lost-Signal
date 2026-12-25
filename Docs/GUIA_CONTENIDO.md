@@ -187,3 +187,5 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Ficha de comparar y casillas (fase 118, ADR-053) | `Config.UI.Comparar` {Ancho, Fila, Mejor, Peor, Igual, MenosEsMejor[stats en los que bajar es bueno]}; rejilla `Config.UI.Casilla` {Fondo, Linea, Grosor}; tamaño de casilla `Config.Inventario.Celda` | `lsRobot.comparar` (v9), Sis_Inventario |
 | Ordenar / Tomar todo / comparar (fase 89) | Nada que añadir: `lsInv.ordenar` usa el `Orden` de `Config.Comercio.Categorias` (un Tipo nuevo ordena con su categoría); `lsRobot.comparar` lee `Textos.Inventario.StatsArma` para las armas (un stat nuevo en esa plantilla también se compara) | Sis_Inventario |
 | Zona rica | caja `Contenedor` con `Tipo` = `CajaRica` (tabla `Contenedor_Rico`) cerca del jefe | contenedores.js |
+| Robot que guarda el sitio al perderte (ADR-139) | `Enemigos.<X>.IA.Tactica.Vigila` s (0 o sin él = va a buscarte) | `lsIA.vigila` |
+| Enemigo con proyectil propio que avisa en el suelo (ADR-139) | `Combate.Arma` {Proyectil (Id de `Proyectiles`), Zona 1, Aviso s, Fija s} y `Explosiones.<Id>` | bloque de enemigos equipados, `lsExplosivos.avisa` |

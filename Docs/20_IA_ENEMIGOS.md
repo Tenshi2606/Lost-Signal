@@ -43,7 +43,8 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 | Escopeta | viene de frente en zigzag y casi no se cubre | mantenerlo lejos |
 | Relámpago (`RobotVeloz`, fase 230) | amarillo, muy rápido y frágil; se impulsa de lado cada poco y dispara subfusil | esperar a que acabe el impulso; escopeta |
 | Cazador (`RobotCazador`, fase 230) | morado, se impulsa hacia ti y remata con escopeta | rodar cuando salta y castigar la recarga |
-| Unidad pesada | lenta, explosivos, no se cubre hasta estar grave; con francotirador apunta adonde vas a estar | cobertura, y cambiar de rumbo cuando la línea engorda |
+| Francotirador (`RobotTirador`, fase 252) | verde; dispara de lejos con aviso, se aparta si te acercas y, al perderte, vigila el sitio en vez de buscarte | cambiar de rumbo cuando la línea engorda; llegar tapado |
+| Unidad pesada | lenta, solo lanzamisiles: marca en el suelo dónde va a caer; no se cubre hasta estar grave | salir del círculo, o un muro entre medias |
 | Explorador | no ataca: avisa y huye | derribarlo antes del aviso |
 
 **Navegación (causas de §2.2, corregidas):**

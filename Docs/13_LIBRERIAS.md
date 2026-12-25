@@ -171,6 +171,8 @@ Fase 251 (ADR-138): `lsIA` v27 (un tirador con `e.lsArmado.fijo` se para); el bl
 
 Fase 250 (ADR-137): el bloque de enemigos equipados lee `Armas.<X>.Tirador`; `lsRed` v5 no reenvía a quien lleva `Config.Red.Olvida` s callado.
 
+Fase 252 (ADR-139): `lsIA` v28 `vigila` (`Tactica.Vigila`); `lsArmas` v18 `disparar` con `hasta` y `zona`; `lsExplosivos` v12 `avisa(scene, x, y, id, s)`.
+
 Fases 246-249 (ADR-136): `lsComercio` v24 (`trato` equipa lo que tiene hueco libre); parte de inventario `Menu` v6; `lsCarto` v5 sin `permanente` ni `consolidar`, y `lsMapaPanel` v5 (solo `vistas`); `lsNivel` v17 `plano(scene, zona)` con `Gira`; `lsIA` v26 `conArma(e, def)` (`c.def` ya trae la vista de su arma); `lsArmas` v17 `telescopica(pl)` lee `pl.lsMira`, que apunta Sis_Expedicion con `lsInv.statsArma(...).Telescopica`.
 
 Fases 241-245 (ADR-135): `lsNivel` v16 `tile(scene, capa, x, y)` y pieza **Muros** (`muro`, `alMano`, `alcance`); `lsEnemigos` v28; `lsExplosivos` v11 (`Muros` 0-1); `lsInterior` v2; `lsCamara` v6; `lsCine` v2; `lsJugador` v6 (`vivo`); `lsCarto` v4 `sector`, `aprende(scene, sectores, salidas)`, `salidas(scene)`, `ensena`; `lsMapaPanel` v4 `panel`, `tactil`, `pasos`, `amigos` y pieza **Guia**; `lsRed`, piezas **Regalo** (`puedeDar`, `dar`, `aQuien`) y **Mapa**, más `figura`; `lsPuertas` v8 (`Abierta`); parte de inventario `Menu` v5 (`Dar`).

@@ -903,3 +903,11 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Medido en `sim.js`** (20 tiros por caso, contra el cuerpo del jugador): quieto o en línea recta, 19 o 20 de cada 20, a 300 px de lado y a 400 px de arriba abajo; cambiando de rumbo o parando al engordar, 0. La bala no se separa de la línea.
 - **Números míos, sin confirmar:** error 1° (antes 1,5°) y `Aguanta`. El daño, la velocidad y los 0,25 s de reacción no cambian. Los robots sin `Tirador` apuntan igual; su línea ahora también sale de la boca.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-139 — Robot francotirador y Unidad pesada con lanzamisiles (EST-76 y 77, aprobado por el usuario el 25-dic-2026)
+- **Problema (leído):** ningún robot jugaba a distancia de verdad: los que llevaban francotirador avanzaban a buscarte como los demás. La Unidad pesada podía salir con francotirador y su misil era el tuyo.
+- **Decisión, francotirador:** `RobotTirador` es un dato (copia del Guardia). Lo nuevo de la IA vale para cualquier tirador: con el jugador a menos de `Distancia.Minima` y sin sitio mejor, se aparta con `lsIA.escape`; `Tactica.Vigila` s: al perderte no va a buscarte, toma un sitio con tiro a donde te vio y espera.
+- **Decisión, Unidad pesada:** solo `Arma_Lanzamisiles`, con `Combate.Arma.Proyectil` = `MisilRobot` (proyectil y explosión suyos; los del jugador no cambian). `Combate.Arma.Zona` 1: desde que elige el punto se pinta en el suelo lo que va a dañar (lo recortan los muros) y el misil explota allí aunque no choque.
+- **Medido:** francotirador, se aparta en menos de 1 s y al perderte se queda a más de 300 px; misil de lleno 50 de vida o menos (de 100) y apartarse 115 px lo esquiva entero.
+- **Números míos, sin confirmar:** todos los de `Enemigos.RobotTirador`, `Explosiones.MisilRobot` y el aviso de 1,1 s. Sale en Nivel 1 y Centro y, pocas veces, en la Escuadra.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
