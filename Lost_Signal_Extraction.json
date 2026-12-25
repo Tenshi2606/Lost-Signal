@@ -68941,7 +68941,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 40
+                          "value": 44
                         },
                         {
                           "name": "Texto",
@@ -68952,12 +68952,12 @@
                         {
                           "name": "X",
                           "type": "number",
-                          "value": 1226
+                          "value": 1228
                         },
                         {
                           "name": "Y",
                           "type": "number",
-                          "value": 470
+                          "value": 500
                         }
                       ]
                     },
@@ -68998,7 +68998,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 36
+                          "value": 42
                         },
                         {
                           "name": "Texto",
@@ -69009,12 +69009,12 @@
                         {
                           "name": "X",
                           "type": "number",
-                          "value": 1112
+                          "value": 1180
                         },
                         {
                           "name": "Y",
                           "type": "number",
-                          "value": 428
+                          "value": 395
                         }
                       ]
                     },
@@ -69050,7 +69050,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 30
+                          "value": 32
                         },
                         {
                           "name": "Texto",
@@ -69060,12 +69060,12 @@
                         {
                           "name": "X",
                           "type": "number",
-                          "value": 1245
+                          "value": 870
                         },
                         {
                           "name": "Y",
                           "type": "number",
-                          "value": 687
+                          "value": 645
                         }
                       ]
                     },
@@ -69112,7 +69112,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 72
+                          "value": 76
                         },
                         {
                           "name": "Texto",
@@ -69123,12 +69123,12 @@
                         {
                           "name": "X",
                           "type": "number",
-                          "value": 1100
+                          "value": 1095
                         },
                         {
                           "name": "Y",
                           "type": "number",
-                          "value": 555
+                          "value": 550
                         }
                       ]
                     },
@@ -69169,7 +69169,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 38
+                          "value": 40
                         },
                         {
                           "name": "Texto",
@@ -69227,7 +69227,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 38,
+                          "value": 40,
                           "persistentUuid": "28c718f5-c084-4ad9-92c2-a70840e703c1"
                         },
                         {
@@ -69239,7 +69239,7 @@
                         {
                           "name": "X",
                           "type": "number",
-                          "value": 140,
+                          "value": 146,
                           "persistentUuid": "e5eb1f95-4ba3-49fa-9aee-8e94149fa456"
                         },
                         {
@@ -69288,7 +69288,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 28
+                          "value": 32
                         },
                         {
                           "name": "Texto",
@@ -69304,7 +69304,7 @@
                         {
                           "name": "Y",
                           "type": "number",
-                          "value": 38
+                          "value": 40
                         }
                       ]
                     },
@@ -69345,7 +69345,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 36
+                          "value": 42
                         },
                         {
                           "name": "Texto",
@@ -69356,12 +69356,12 @@
                         {
                           "name": "X",
                           "type": "number",
-                          "value": 1105
+                          "value": 950
                         },
                         {
                           "name": "Y",
                           "type": "number",
-                          "value": 674
+                          "value": 600
                         }
                       ]
                     },
@@ -69402,7 +69402,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 38
+                          "value": 42
                         },
                         {
                           "name": "Texto",
@@ -69413,12 +69413,12 @@
                         {
                           "name": "X",
                           "type": "number",
-                          "value": 958
+                          "value": 945
                         },
                         {
                           "name": "Y",
                           "type": "number",
-                          "value": 574
+                          "value": 490
                         }
                       ]
                     },
@@ -69459,7 +69459,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 46
+                          "value": 48
                         },
                         {
                           "name": "Texto",
@@ -69475,7 +69475,7 @@
                         {
                           "name": "Y",
                           "type": "number",
-                          "value": 646
+                          "value": 640
                         }
                       ]
                     },
@@ -69516,7 +69516,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 36
+                          "value": 38
                         },
                         {
                           "name": "Texto",
@@ -69527,12 +69527,12 @@
                         {
                           "name": "X",
                           "type": "number",
-                          "value": 1000
+                          "value": 1070
                         },
                         {
                           "name": "Y",
                           "type": "number",
-                          "value": 664
+                          "value": 680
                         }
                       ]
                     },
@@ -69573,7 +69573,7 @@
                         {
                           "name": "R",
                           "type": "number",
-                          "value": 44
+                          "value": 46
                         },
                         {
                           "name": "Texto",
@@ -69584,12 +69584,12 @@
                         {
                           "name": "X",
                           "type": "number",
-                          "value": 985
+                          "value": 1040
                         },
                         {
                           "name": "Y",
                           "type": "number",
-                          "value": 474
+                          "value": 400
                         }
                       ]
                     }
@@ -226692,11 +226692,12 @@
                 "//     Editor { TamMin, TamMax, OpacidadMin, OpacidadMax, Paso (%), Rejilla (px) }",
                 "//   Lo que cambia el jugador: { <Nombre>: { X, Y, Tam %, Opacidad % } }, solo lo que ha tocado, en el archivo ConfigGlobal (es del aparato, no de la partida). Un boton nuevo o uno que ya no existe no lo rompe.",
                 "//   Uso: sitios() -> donde va cada uno | leer(scene, { visibles [nombres], joystick true/false, reservado(toque) }) -> estado de este fotograma | acciones(estado, visibles, avisa(accion)) | pinta(scene, capa, visibles, joystick) | quita(scene)",
+                "//   Un dedo es del boton donde empezo hasta que se levanta (ADR-154): si el boton desaparece (cerrar un panel) no pulsa el de debajo, y si resbala fuera no lo suelta ni pasa a otro. ignora(scene) = los dedos que haya ahora no son de nadie (un menu por medio).",
                 "//     estado = { toques, nuevos (fuera de botones), ahora {boton: true}, stick, sx, sy (-1 a 1), dir, corre, dejaCorrer, mano ([dx, dy] apuntando a mano, o null) }",
                 "//   Otro juego: copia este bloque, Config.Tactil y, si quieres el editor, el panel \"libre\" de lsMenu; lo unico propio es lo que hagas en avisa().",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsTactil && game.lsTactil.version === 1) return;",
+                "  if (game.lsTactil && game.lsTactil.version === 2) return;",
                 "  const ARCHIVO = \"ConfigGlobal\", CLAVE = \"Controles/TactilAjuste\", TODOS = \"*\", JOY = \"Joystick\";",
                 "  const def = function () { return game.lsDatos.leer(\"Config.Tactil\"); }, ST = function () { return gdjs.evtTools.storage; };",
                 "  const entre = function (v, a, b) { return Math.max(a, Math.min(b, v)); };",
@@ -226708,7 +226709,7 @@
                 "    Object.keys(l || {}).forEach(function (n) { const a = {}; [\"X\", \"Y\", \"Tam\", \"Opacidad\"].forEach(function (k) { if (l[n] && typeof l[n][k] === \"number\" && isFinite(l[n][k])) a[k] = l[n][k]; }); ajuste[n] = a; });",
                 "  };",
                 "  const L = game.lsTactil = {",
-                "    version: 1,",
+                "    version: 2,",
                 "    nombres: function () { return Object.keys(def().Botones); },",
                 "    // { <Nombre>: { X, Y, R, k (tamano, 1 = normal), Opacidad 0-1, Correr (solo el joystick) } }, siempre enteros dentro de la pantalla",
                 "    sitios: function () {",
@@ -226725,17 +226726,17 @@
                 "    restablecer: function (n) { if (n === TODOS) ajuste = {}; else { if (!ajuste) cargar(); delete ajuste[n]; } hecho = null; L.guardar(); },",
                 "    guardar: function () { ST().writeStringInJSONFile(ARCHIVO, CLAVE, JSON.stringify(ajuste)); },",
                 "    // ---------- Lectura de los dedos ----------",
-                "    estado: function (scene) { return scene.lsTactil || (scene.lsTactil = { antes: {}, ahora: {}, alterna: {}, vistos: {}, stick: null, dir: [1, 0], dib: null, textos: {} }); },",
+                "    estado: function (scene) { return scene.lsTactil || (scene.lsTactil = { toques: [], antes: {}, ahora: {}, alterna: {}, dueno: {}, stick: null, dir: [1, 0], dib: null, textos: {} }); },",
                 "    leer: function (scene, op) {",
                 "      const im = game.getInputManager(), c = def(), P = L.sitios(), T = L.estado(scene), J = P[JOY], W = game.getGameResolutionWidth();",
                 "      if (T.suelto) T.arr = T.mano = null; // la direccion a mano vale tambien el fotograma en que levantas el dedo: ahi disparan las semiautomaticas",
                 "      T.toques = im.getAllTouchIdentifiers().filter(function (id) { return id !== 1 && !im.hasTouchEnded(id); }).map(function (id) { return { id: id, x: im.getTouchX(id), y: im.getTouchY(id) }; }); // el 1 es el raton",
-                "      const enBoton = function (t) { return op.visibles.find(function (n) { return Math.hypot(t.x - P[n].X, t.y - P[n].Y) <= P[n].R; }); }, dedo = function (id) { return T.toques.find(function (t) { return t.id === id; }); };",
-                "      T.nuevos = T.toques.filter(function (t) { return !T.vistos[t.id] && !enBoton(t); });",
-                "      T.vistos = {}; T.toques.forEach(function (t) { T.vistos[t.id] = true; });",
+                "      const enBoton = function (t) { let q = \"\", m = 1; op.visibles.forEach(function (n) { const d = Math.hypot(t.x - P[n].X, t.y - P[n].Y) / P[n].R; if (d <= m) { m = d; q = n; } }); return q; }, dedo = function (id) { return T.toques.find(function (t) { return t.id === id; }); };",
+                "      const antes = T.dueno; T.dueno = {}; T.nuevos = [];",
+                "      T.toques.forEach(function (t) { const ya = t.id in antes, n = T.dueno[t.id] = ya ? antes[t.id] : enBoton(t); if (!ya && !n) T.nuevos.push(t); });",
                 "      const lado = function (t) { return J.X < W / 2 ? t.x < W * c.Joystick.Zona : t.x > W * (1 - c.Joystick.Zona); }; // marca a la derecha = joystick para zurdos",
                 "      if (T.stick && !dedo(T.stick.id) || !op.joystick) T.stick = null;",
-                "      if (!T.stick && op.joystick) { const t = T.toques.find(function (t) { return lado(t) && !enBoton(t) && !op.reservado(t); }); if (t) T.stick = { id: t.id, ox: t.x, oy: t.y }; }",
+                "      if (!T.stick && op.joystick) { const t = T.toques.find(function (t) { return lado(t) && !T.dueno[t.id] && !op.reservado(t); }); if (t) T.stick = { id: t.id, ox: t.x, oy: t.y }; }",
                 "      const corria = T.corre; T.sx = T.sy = 0; T.corre = false;",
                 "      if (T.stick) {",
                 "        const t = dedo(T.stick.id), dx = t.x - T.stick.ox, dy = t.y - T.stick.oy, l = Math.hypot(dx, dy), k = Math.min(1, l / J.R) / (l || 1);",
@@ -226744,12 +226745,13 @@
                 "      }",
                 "      T.dejaCorrer = !!corria && !T.corre;",
                 "      T.antes = T.ahora; T.ahora = {};",
-                "      T.toques.forEach(function (t) { const n = T.stick && t.id === T.stick.id ? \"\" : enBoton(t); if (!n) return; T.ahora[n] = true; if (c.Botones[n].Arrastra === 1 && !T.arr) T.arr = { id: t.id, n: n, x: t.x, y: t.y }; });",
+                "      T.toques.forEach(function (t) { const n = T.dueno[t.id]; if (!n || op.visibles.indexOf(n) < 0) return; T.ahora[n] = true; if (c.Botones[n].Arrastra === 1 && !T.arr) T.arr = { id: t.id, n: n, x: t.x, y: t.y }; });",
                 "      const a = T.arr && op.joystick ? dedo(T.arr.id) : null; T.suelto = !a;",
                 "      if (a) { T.ahora[T.arr.n] = true; const dx = a.x - T.arr.x, dy = a.y - T.arr.y, l = Math.hypot(dx, dy); if (l > c.Arrastre) T.mano = [dx / l, dy / l]; }",
                 "      T.arrastra = !!a && !!T.mano;",
                 "      return T;",
                 "    },",
+                "    ignora: function (scene) { const im = game.getInputManager(), T = L.estado(scene); T.stick = null; T.dueno = {}; im.getAllTouchIdentifiers().forEach(function (id) { if (!im.hasTouchEnded(id)) T.dueno[id] = \"\"; }); },",
                 "    acciones: function (T, visibles, avisa) {",
                 "      visibles.forEach(function (n) {",
                 "        const b = def().Botones[n], pulsado = !!T.ahora[n], antes = !!T.antes[n];",
@@ -226841,7 +226843,7 @@
                 "  if (!activo && raton && !T.raton && jugando) tocar(im.getCursorX(), im.getCursorY());",
                 "  T.raton = raton;",
                 "  if (!activo || !(jugando || inv)) {",
-                "    TC.quita(runtimeScene); T.stick = null;",
+                "    TC.quita(runtimeScene); TC.ignora(runtimeScene);",
                 "    if (!activo) { const m = runtimeScene.getLayer(\"\").convertCoords(im.getCursorX(), im.getCursorY(), 0, [0, 0]); apuntar(m[0], m[1]); }",
                 "    return;",
                 "  }",

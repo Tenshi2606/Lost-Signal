@@ -88,6 +88,11 @@ for k in ("TiempoSalida", "DistMax", "CosteCorrer", "CosteCorrerFuera"):
 if not D.get("Config", {}).get("Tactil", {}).get("Botones", {}).get("Rodar"): err("Config.Tactil.Botones.Rodar falta")
 _te = D["Config"]["Tactil"].get("Editor") or {}
 if not (0 < _te.get("TamMin", 0) <= 100 <= _te.get("TamMax", 0) and 0 < _te.get("OpacidadMin", 0) <= 100 <= _te.get("OpacidadMax", 0) and _te.get("Paso", 0) > 0 and _te.get("Rejilla", 0) > 0): err("Config.Tactil.Editor {TamMin, TamMax, OpacidadMin, OpacidadMax, Paso, Rejilla}: el 100 % tiene que caber entre minimo y maximo")
+_tb = list(D["Config"]["Tactil"].get("Botones", {}).items())
+for _i, (_n, _b) in enumerate(_tb): # todos con todos, tambien los de panel abierto: al cerrarlo, el dedo queda sobre lo que hubiera debajo
+    if _b["R"] < 30 or not (_b["R"] <= _b["X"] <= 1280 - _b["R"] and _b["R"] <= _b["Y"] <= 720 - _b["R"]): err(f"Config.Tactil.Botones.{_n}: R de 30 o mas y entero dentro de la pantalla")
+    for _m, _c in _tb[_i + 1:]:
+        if ((_b["X"] - _c["X"]) ** 2 + (_b["Y"] - _c["Y"]) ** 2) ** .5 < _b["R"] + _c["R"] + 8: err(f"Config.Tactil.Botones: {_n} y {_m} se tocan (deja 8 px)")
 for _n, _b in D["Config"]["Tactil"].get("Botones", {}).items():
     if _n in ("Joystick", "*"): err(f"Config.Tactil.Botones.{_n}: nombre reservado")
 for k, d in I.items():
