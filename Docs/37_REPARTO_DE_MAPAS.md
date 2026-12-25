@@ -29,6 +29,8 @@ En un mapa sin fin las distancias dan la vuelta al borde. Antes no se tenía en 
 
 Si algo no cabe, afloja la separación al 80, 60 y 40 %. Si ni así, se queda donde estaba en el editor.
 
+**Un sitio, una cosa (fase 269, ADR-153).** Todo lo que se reparte marca su hueco en una ocupación común, en este orden: lo fijo, salidas y pasos, lugares, cajas y, al final, enemigos. Vale para todos los mapas; `reparto.js` falla si algo se pisa.
+
 ## 3. Lo puesto a mano manda
 - `Fija = 1` en una salida, un interruptor o una caja: no se mueve (hoy, Ascensor viejo y Muelle).
 - No se mueven los guardias con `Ruta` o con `Colocacion.Id`, ni nada que esté dentro de una zona de botín.

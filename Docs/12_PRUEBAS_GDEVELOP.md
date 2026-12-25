@@ -38,6 +38,22 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 268 a 272: élite por módulos, mapas limpios, táctil y luz de amigos
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Varias expediciones largas en el Nivel 1. | Entran uno, dos o tres élites; si se cruzan, pelean entre ellos. | |
+| 2 | Espera a un élite tras una esquina y dispárale al salir. | Suele rodar. Si repites tiros, se queda sin energía y tarda en volver a rodar. | |
+| 3 | Deja que te vea de lejos y no dispares. | A veces se agacha y se levanta mirándote. Al primer tiro rueda; si insistes, ataca. | |
+| 4 | Pelea con él en una sala abierta. | Busca una pared o una caja en vez de quedarse en medio. | |
+| 5 | Mata un robot de cada tipo y registra el cuerpo. | Suelta su arma y sus piezas muy gastadas; venderlas da poco. | |
+| 6 | Mira cómo rueda cada robot. | Todos con la misma animación y estela. | |
+| 7 | Cinco expediciones en cada mapa. | Ninguna caja sobre un enemigo, una entrada, una salida, un terminal u otra caja. | |
+| 8 | Móvil: abre el inventario con un dedo en Rodar y ciérralo. | Cerrar no hace rodar ni disparar. Los botones no se tocan. | |
+| 9 | Móvil: si moviste botones antes, Opciones, Controles, restablecer. | Salen los sitios nuevos. | |
+| 10 | Con un amigo, en una zona oscura. | Ves la luz y el cono que sale de su cabeza y giran con él; se apagan si muere. | |
+| 11 | Entra varias veces en la ciudad. | La carga es más corta que antes. | |
+
 ## Fases 263 a 267: élite, enemigos, armas, pisos y suelo
 
 | # | Qué hacer | Qué debe pasar | Resultado |

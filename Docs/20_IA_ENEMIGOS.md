@@ -63,6 +63,12 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 
 **Fase 263 (ADR-148).** Pieza Incursion: el élite entra por otra entrada, va de caja en caja (`Tramo` px como mucho entre una y otra, `Registra` s en cada una) y cada `Pista.Cada` s le llega una zona donde podrías estar, con `Pista.Error` px de error. Todos se reponen con `Config.IA.Repone` cuando los dejas en paz. **Fase 265:** `ir` cruza escaleras; `c.tras` es la que te vio coger.
 
+**Fase 268 (ADR-152).** Módulos por datos, sirven a cualquier enemigo:
+- `IA.Energia` {Max, Regen, Retardo, Rodar (coste), Reserva (lo que guarda para rodar), Inmune, Correr {Velocidad, Gasto}, Agachado}: sin ella, rodar solo espera `Esquiva.Cada`.
+- `IA.Cautela` {Distancia, Mira, Cada, Sigilo}: cruza rodando la esquina que tú vigilas, rueda antes de tu disparo si ya le estabas apuntando y llega agachado a menos de `Sigilo` px.
+- `IA.Engano` {Chance, Cada, Distancia, Dura, Gesto, Vida, Perdona}: se agacha y se levanta para que te confíes; `Perdona` es cuántos disparos aguanta antes de ir a matar.
+- `Esquiva.Siempre` y `.Cubre`: rueda siempre que puede y hacia algo que lo tape. `Incursion.Pista.Presas`: cuántas de sus pistas llevan a otros enemigos y no a ti.
+
 ## 1. Qué había (antes de la fase 97)
 
 | Pieza | Dónde | Qué hace | Veredicto |

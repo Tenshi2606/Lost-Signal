@@ -1004,3 +1004,24 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Qué no:** el botín suelto que trae el mapa sigue siendo de cada uno. Versión de red 6: los dos necesitan el mismo juego.
 - **Límite:** si los dos lo cogen en el mismo cuarto de segundo, los dos se lo quedan, como en las cajas (ADR-134).
 - **Estado:** aceptada e implementada, simulada con red de mentira; sin probar con dos aparatos.
+
+## ADR-152 — El élite por módulos: energía, cautela y engaño; hasta tres, todos contra todos (EST-99 y 100, pedido por el usuario el 25-dic-2026)
+- **Decisión:** lo que hace listo al élite son datos sueltos de `Enemigos.<X>.IA` que lee cualquier enemigo: `Energia` (barra como la del jugador, `Reserva` para la rodada), `Cautela` (cruzar rodando la esquina que vigilas), `Engano` (agacharse y levantarse para parecer otro jugador). Piezas Energia y Astucia de `lsIA`; la rodada (`rueda`) es una sola para todos los robots.
+- **Engaño:** se corta con un tiro, aunque sea con silenciador; esquiva y, si insistes, va a matar.
+- **Varios:** `Mapas.<Id>.Incursor` {Max, Otro}: `Otro` es la probabilidad de cada uno de más. Cada cazador es su propio bando.
+- **Botín:** todo robot suelta el arma y las piezas que lleva, muy gastadas (`Loot.Desgaste`), y lo casi roto vale poco (`ValorRoto`).
+- **Límite:** entre élites puede haber peleas largas. **Estado:** aceptada e implementada, simulada con duelos; sin probar en el motor.
+
+## ADR-153 — Un sitio del mapa solo es de una cosa (EST-101, pedido por el usuario el 25-dic-2026)
+- **Decisión:** `lsReparto` lleva una ocupación común de todo lo que pone (salidas, pasos, cajas, muebles, terminales, jefes, rondas, entradas). Quien coloque algo después pregunta a `lsReparto.hueco(scene, x, y, con)`, que da el sitio libre más cercano. Es regla de todos los mapas; cada uno solo pone sus números.
+- **Qué no cambia:** el plano (paredes y salas) ni las semillas como sistema; sí cambia dónde cae cada cosa.
+- **Estado:** aceptada e implementada; `reparto.js` falla si dos cosas se pisan. Sin probar en el motor.
+
+## ADR-154 — Cada dedo es del botón donde empezó (EST-102, pedido por el usuario el 25-dic-2026)
+- **Decisión:** `lsTactil` guarda de qué botón es cada dedo hasta que se levanta. Si un panel cambia los botones con el dedo puesto, ese dedo no pulsa el nuevo. Entre dos botones gana el más cercano. `datos.py` falla si dos se tocan (8 px) o si uno baja de 30 px de radio.
+- **Estado:** aceptada e implementada, simulada; sin probar en un móvil. Quien haya movido sus botones conserva sus sitios.
+
+## ADR-155 — La luz de cada jugador se ve en todas las pantallas (EST-103, pedido por el usuario el 25-dic-2026)
+- **Decisión:** `lsNivel.alumbra` y `apaga` ponen luz y cono a cualquier dueño; `lsRed` (pieza Vista) lo usa con cada amigo. No viaja nada nuevo: sale del ángulo que ya se mandaba. Quien mira no alumbra.
+- **Menos datos:** un enemigo que no cambia se repite cada 0,4 s, no en cada envío. Versión de red 7: todos necesitan el mismo juego.
+- **Estado:** aceptada e implementada, simulada; sin probar con dos aparatos.
