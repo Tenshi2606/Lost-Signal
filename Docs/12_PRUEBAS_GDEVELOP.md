@@ -38,6 +38,16 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 255: robot élite
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Nivel 1: buscar la patrulla de un solo robot gris con bufanda roja (sale pocas veces; para verlo ya, sube `Mapas.Nivel1.Patrullas.Grupos`) | se distingue de ti a la primera; anda, rueda y dispara con el arma bien puesta en la mano | |
+| 2 | acercarse y alejarse | cambia de arma, no más de una vez cada tres segundos | |
+| 3 | dejarlo malherido y no seguirlo | se esconde, se cura (destello) y vuelve; hasta tres veces | |
+| 4 | verlo cerca de otros robots o de Skorn | pelean entre ellos; si te ve a ti, viene antes a por ti | |
+| 5 | registrar su cuerpo | a veces deja el arma o piezas que llevaba | |
+
 ## Fase 253: robots que se curan
 
 | # | Qué hacer | Qué debe pasar | Resultado |

@@ -44,6 +44,7 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 | Relámpago (`RobotVeloz`, fase 230) | amarillo, muy rápido y frágil; se impulsa de lado cada poco y dispara subfusil | esperar a que acabe el impulso; escopeta |
 | Cazador (`RobotCazador`, fase 230) | morado, se impulsa hacia ti y remata con escopeta | rodar cuando salta y castigar la recarga |
 | Francotirador (`RobotTirador`, fase 252) | verde; dispara de lejos con aviso, se aparta si te acercas y, al perderte, vigila el sitio en vez de buscarte | cambiar de rumbo cuando la línea engorda; llegar tapado |
+| Robot élite (`RobotElite`, fase 255) | tu silueta en gris con bufanda roja; rueda, cambia de arma según la distancia, se tapa para curarse y pelea con todos | no dejarle curarse; aprovechar cuando pelea con otros |
 | Unidad pesada | lenta, solo lanzamisiles: marca en el suelo dónde va a caer; no se cubre hasta estar grave | salir del círculo, o un muro entre medias |
 | Explorador | no ataca: avisa y huye | derribarlo antes del aviso |
 

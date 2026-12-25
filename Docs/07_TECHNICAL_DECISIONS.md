@@ -926,3 +926,11 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Con un amigo:** las balas de un espejo ya no hieren a otros enemigos en su pantalla: se sumaban a las del dueño y el daño entre bandos contaba dos veces (fallo que ya estaba).
 - **Fallo encontrado de paso:** en un mapa sin fin, una patrulla que andaba justo a media vuelta del jugador cambiaba de lado una y otra vez y se quedaba allí. `lsBucle` v2 deja 32 px de margen.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-142 — Robot élite: un enemigo que juega como tú (EST-80 y 81, aprobado por el usuario el 25-dic-2026)
+- **Decisión:** `RobotElite` es un dato (copia del Asalto) que junta lo ya hecho: equipo real del jugador (7 conjuntos con dos armas de distinta familia), esquiva, cobertura, impulso, retirada con tres curativos y pelea con todos. Su dibujo es el del jugador en gris, con bufanda roja y pantalla ámbar (`Herramientas/arte_elite.py`, provisional), y rueda de verdad.
+- **Lo nuevo, por datos y para cualquiera:** `Combate.Arma.Cambia` (saca la que mejor va a esa distancia, sin ir de una a otra), `Cargadores` (al acabarlos guarda esa arma; la última no se acaba nunca, para no dejarlo inofensivo), `Familias` (cuántos tiros por ráfaga según el arma) y `Combate.Distancia.PorArma` (pelea a la distancia de la que lleva en la mano).
+- **Dificultad por decisiones:** 60 de vida (el Escopeta tiene 60, la Unidad pesada más) y 0,42 del daño de su arma, como un Asalto.
+- **Medido con el juego entero en Node** (`Mapa_Nivel1`, 12 duelos por rival, sitios al azar): gana 12 de 12 al Guardia y al Vástago, 11 al Escopeta, 10 al Francotirador y al Skorn (sin perder ninguno), 8 al Asalto (1 perdido, 3 sin acabar en un minuto). A un jugador que se queda quieto sin disparar lo tumba en 10 s (el Asalto, en 17); uno que le dispara sin fallar casi nunca le gana, y sale con 7 u 8 décimas de su vida. El golpe cuerpo a cuerpo y el jugador son una imitación: el ajuste fino es en GDevelop.
+- **Aparición:** `Encuentros.Ronda_Elite`, uno solo; una patrulla poco frecuente del Nivel 1 y rara en el Centro. **Premio:** su cuerpo, con tabla propia (`TablasLoot.Robot_Elite`), 60 % de dejar el arma y 45 % cada pieza, siempre con el tope de calidad del mapa.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
