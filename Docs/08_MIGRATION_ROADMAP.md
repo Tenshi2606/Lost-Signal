@@ -10,7 +10,7 @@
 - Se cierra cuando funciona, se integra, guarda bien, no va más lento, se ve y se oye, y no rompe lo que había.
 
 ## Orden recomendado
-lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ depende de que el usuario juegue.
+el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de EST-04 y EST-05 (jugando). Al final, EST-15. Lo marcado ⏸ depende de que el usuario juegue.
 
 ## P0 — Bugs y estabilidad
 
@@ -247,6 +247,33 @@ lo que salga de EST-04 y EST-05 (jugando), y después EST-15. Lo marcado ⏸ dep
 
 ### ◐ EST-74 Con tres o más, un amigo con el juego congelado se quedaba quieto para siempre en las pantallas de los demás · bug (fase 250)
 - **Evidencia:** reproducido en `red.js`: el anfitrión seguía reenviando su último estado. **Solución:** no reenvía a quien lleva `Config.Red.Olvida` s callado; al volver se le ve otra vez. **Pruebas:** S (`red.js`) · M (tres aparatos).
+
+### ◐ EST-75 Láser y disparo del francotirador · pedido por el usuario (fase 251)
+- **Problema:** la línea parece apuntar mal y tiros que parecen dar pasan al lado. **Evidencia y causa (leído):** ADR-138.
+- **Solución:** ADR-138. **Afecta:** enemigos equipados (`Sis_Enemigos`), pieza Tirador de `lsIA`, `Armas.<X>.Tirador`, `Config.IA.Apunta`.
+- **Riesgo:** acierta algo más que antes; se baja con `Tirador.Dispersion` o subiendo `Fija`. **Dep:** ninguna.
+- **Acepta:** la bala a 2 px o menos de la línea; recto 7 de cada 10 o más; esquivando 1 de cada 10 o menos; 0,25 s de reacción; sin parpadeo. **Pruebas:** S (`sim.js`, `navegacion.js`, `red.js`, `azar.js`) · M pendiente (`Docs/12` «Fases 250-251»).
+
+#### Plan de evolución (aprobado empezar el 25-dic; cada fila, un PR, y se detalla al empezarla)
+| Tarea | Tipo | Solución | Dep. | Acepta |
+|---|---|---|---|---|
+| ◐ EST-76 Robot francotirador (fase 252) | IA | una variante que guarda distancia, retrocede con línea de visión si te acercas y busca otro sitio al perderte | 75 | retrocede, se recoloca y no dispara fuera de su distancia. **Hecho y simulado:** `navegacion.js` con 8 semillas |
+| ◐ EST-77 Unidad pesada con lanzamisiles (fase 252) | IA | misil y explosión propios de robot, con aviso en el suelo; sin francotirador | 76 | nunca lleva francotirador; el impacto se avisa y se esquiva; un misil no quita más de media vida. **Hecho y simulado:** `sim.js` |
+| ◐ EST-78 Retirada y curación de robots (fase 253) | IA | pieza de `lsIA`: malherido, se cubre y gasta un curativo suyo | 76 | se cubre, se cura y se le puede cortar. **Hecho y simulado:** `navegacion.js` (se tapa, se cura una vez, un golpe lo corta sin gastarlo) |
+| ◐ EST-79 Elegir objetivo (fase 254) | IA | pieza de `lsIA`: puntúa lo que ve u oye; se activa por datos | 78 | ataca a quien le ataca, prioriza al jugador y los demás enemigos no cambian. **Hecho y simulado:** `navegacion.js` (a quién va, no salta de uno a otro, los demás igual) |
+| ◐ EST-80 Robot élite: aspecto, equipo y bolsa (fase 255) | IA | enemigo con el equipo del jugador; aparición y recompensa por datos | 79 | sale con equipos distintos y suelta lo que lleva. **Hecho y simulado:** sale con siete equipos y suelta lo que lleva |
+| ◐ EST-81 Robot élite: decisiones y equilibrio (fase 255) | IA | cambio de arma por distancia, esquiva, cobertura | 80 | gana a robots normales y pierde contra un jugador cuidadoso. **Hecho y simulado:** `sim.js` (cambio de arma) y duelos uno contra uno (ADR-142) |
+| ◐ EST-82 Distancias de los pasos entre niveles (fase 256) | mapas | reglas de `lsReparto` con reintento y, si no, el sitio del editor. Medido: la subida del Nivel 1 está siempre a 324 px de una salida; la vuelta de la ciudad, a 223 px de la entrada | nada | muchas semillas sin pasos cerca de la entrada o de una salida, todos accesibles. **Hecho y simulado:** `reparto.js` comprueba distancias, que se llega, que no hay cajas encima y que al volver sigue en su sitio |
+| ◐ EST-83 Animación de sigilo (fase 257) | presentación | dibujo provisional, también quieto | nada | se distingue andando y quieto, y en la pantalla del amigo. **Hecho y simulado:** `sim.js` |
+| ◐ EST-84 Animación de curación (fase 257) | presentación | estado ligado a `Curacion.Usando` | nada | dura lo que el objeto y se corta con él. **Hecho y simulado:** `sim.js` (cada objeto la suya, se corta con él) |
+| ◐ EST-85 Progreso por mapas (fase 258) | economía | los seis niveles están abiertos desde el principio: contar aquellos de los que ya has extraído (por decidir) | decisión del usuario | una partida nueva no da el mejor tope; las guardadas no pierden nada. **Hecho y simulado:** `sim.js` (abierto no cuenta, extraído sí) y `guardado.js` |
+| ◐ EST-86 Comerciante de mercancía aleatoria (fase 258) | economía | en `lsComercio`; existencias en `Perfil`, renovadas al extraer; descuento del 5 al 20 % | 85 | solo cambia al extraer y `botin.js` no encuentra cómo ganar revendiendo. **Hecho y simulado:** `sim.js` (4.500 tandas: categorías, calidad, precio, agotar, renovar) y `guardado.js` |
+| ☐ EST-87 Probar el multijugador con dos aparatos | multijugador | ⏸ la hace el usuario | nada | lista de lo que falla de verdad |
+| ◐ EST-88 Espera en el Santuario (fase 259) | multijugador | quien vuelve no reentra en la misma expedición | 87 | nadie reentra y el compañero sigue. **Hecho y simulado:** `red.js` (no se repite, se avisa al acabar, cortar lo libera) |
+| ◐ EST-89 Espectador (fase 259) | multijugador | la cámara sigue a un compañero; la pérdida se guarda al morir | 88 | mira, no participa y desconectarse no evita la pérdida. **Hecho y simulado:** `red.js` (le sigue, ve sus enemigos, su daño no llega) y `sim.js` (los resultados esperan) |
+| ◐ EST-90 Recuperar el equipo inicial (fase 260) | multijugador | solo lo inicial que aún llevabas, con marca permanente de no vendible; ADR antes | 89 y decisión del usuario | cortes y reconexiones sin duplicar ni perder nada. **Hecho y simulado:** `red.js` (solo lo tuyo, una vez, nadie sale, se corta, en solitario), `sim.js` (la marca) y `guardado.js` |
+| ◐ EST-91 Mejoras de sincronización (fase 261) | multijugador | una por PR según EST-87 | 87 | cada una con la suya. **Hecho y simulado:** `sim.js` y `red.js`: las balas de un amigo se ven y no hieren; la curación ya se ve (EST-84). Lo tirado al suelo sigue sin compartirse: para dar algo está «Dar» |
+| ◐ EST-92 Limpieza y documentación del plan (fase 262) | organización | entre otras cosas, `Docs/29` §3 desfasado y «Permiso del Nivel 1» sin función | al final | cada retirada con la prueba de que nadie la usa. **Hecho y simulado:** `Docs/29` §3, `Docs/13` y `Docs/37` al día. No se retira nada: `Mejora_AccesoNivel1` la sigue dando Comunicaciones 3 y está en partidas guardadas |
 
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.

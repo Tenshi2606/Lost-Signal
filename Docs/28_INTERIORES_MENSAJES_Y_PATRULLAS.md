@@ -43,7 +43,7 @@ Grupos que recorren rutas de `PuntoPatrulla` juntos: todos van al mismo punto, a
 - **Lanzamisiles** (`Armas.Lanzamisiles`, munición `Municion_Cohete`): un misil lento de 60 de daño en 95 px. También en cajas ricas, muy raro. Tus explosiones no te hieren (`Explosiones.Misil.Jugador` = 0, igual que la granada); las de un enemigo sí, y a los suyos no.
 
 ## 6. Santuario
-Desde la fase 238 (ADR-133) es una sala partida en tres por dos tabiques con puertas anchas, sin interiores: taller y módulos al oeste, recibidor en el centro (ahí apareces; selector `TV_MapaSelector`, tablón y Encargado) y mercado al este.
+Desde la fase 238 (ADR-133) es una sala partida en tres por dos tabiques con puertas anchas, sin interiores: taller y módulos al oeste, recibidor en el centro (ahí apareces; selector `TV_MapaSelector`, tablón y Encargado) y mercado al este. En el mercado, entre el armero y el mecánico, está el Viajante (fase 258, ADR-145): seis artículos al azar que cambian al extraer.
 - **Adorno:** objeto `Decorado` (una animación por cosa: `Tablon`, `Puesto_*`), con el tile 14 (invisible, choca) debajo.
 - **Aspecto:** `python3 Herramientas/arte_santuario.py`; su cabecera dice qué es cada tile. `Temas.Santuario` pone la luz.
 

@@ -38,15 +38,77 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
-## Fase 250: francotiradores
+## Fases 259 a 261: morir, esperar y recuperar con un amigo (dos aparatos)
 
 | # | Qué hacer | Qué debe pasar | Resultado |
 |---|---|---|---|
-| 1 | Ante una Unidad pesada con SKD9, anda o corre siempre recto. | La línea roja va por delante de ti y casi siempre te da. | |
+| 1 | Los dos en el Nivel 0. Uno vuelve al Santuario e intenta salir otra vez. | No le deja y le dice que su amigo sigue dentro. Cuando el amigo acaba, sale «Ya puedes salir otra vez». | |
+| 2 | Uno muere del todo (dejar pasar el tiempo en el suelo). | Su pantalla sigue al amigo, con sus enemigos, luces y techos; abajo dice cómo terminar. No aparece en la pantalla del otro. | |
+| 3 | El que mira pulsa F. | Sale la pantalla de resultados de siempre y vuelve al Santuario sin lo que llevaba. | |
+| 4 | El otro extrae. | Al primero le llega al almacén lo que trajo de casa, nunca el botín. Pone «Recuperado» y ningún vendedor lo compra. | |
+| 5 | Desarmar una de esas cosas. | El material tampoco se puede vender. | |
+| 6 | Repetirlo, pero el segundo también muere. | No vuelve nada. | |
+| 7 | Mientras uno mira, cerrar su juego y volver a entrar. | Lo perdido sigue perdido. | |
+| 8 | Disparar cerca del amigo. | En su pantalla se ven salir las balas y chocar, y los enemigos pierden la vida una sola vez. | |
+
+## Fase 258: el Viajante
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | En el Santuario, ir al mercado: figura morada con sombrero ancho entre el armero y el mecánico. Hablar y comerciar. | Seis artículos de varias clases, con precio algo más bajo que en las demás tiendas. | |
+| 2 | Comprar uno. | Desaparece de su lista y el objeto sale como comprado: no se puede vender hasta extraerlo. | |
+| 3 | Salir al menú y volver a entrar; después, morir en una expedición. | Tiene lo mismo que antes. | |
+| 4 | Extraer. | Trae otros seis. | |
+
+## Fase 257: sigilo y curarse
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | sigilo (C) quieto y andando | el robot se encoge y baja la luz de la pantalla; al salir, vuelve a estar de pie | |
+| 2 | usar un kit y luego cinta o sellador, quieto y andando | pantalla verde con cruz, o ámbar con chispas, justo lo que dura; si te dan o disparas, se corta | |
+
+## Fase 256: pasos entre mapas repartidos
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | entrar varias veces en el Nivel 0, el Nivel 1 y el Centro y buscar el paso (o `ConfigGame.Debug.Semilla`) | cada expedición está en otro sitio, lejos de donde empiezas y de las salidas, bien pegado a su pared | |
+| 2 | pasar al otro mapa y volver | apareces junto al paso, y sigue donde estaba | |
+
+## Fase 255: robot élite
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Nivel 1: buscar la patrulla de un solo robot gris con bufanda roja (sale pocas veces; para verlo ya, sube `Mapas.Nivel1.Patrullas.Grupos`) | se distingue de ti a la primera; anda, rueda y dispara con el arma bien puesta en la mano | |
+| 2 | acercarse y alejarse | cambia de arma, no más de una vez cada tres segundos | |
+| 3 | dejarlo malherido y no seguirlo | se esconde, se cura (destello) y vuelve; hasta tres veces | |
+| 4 | verlo cerca de otros robots o de Skorn | pelean entre ellos; si te ve a ti, viene antes a por ti | |
+| 5 | registrar su cuerpo | a veces deja el arma o piezas que llevaba | |
+
+## Fase 253: robots que se curan
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Dejar a un robot de asalto con poca vida y no perseguirlo. | Se tapa, suelta destellos verdes y a los 3 s recupera parte de la vida. Solo una vez. | |
+| 2 | Lo mismo, pero dispararle mientras se cura. | Se corta y vuelve a pelear. | |
+
+## Fase 252: robot francotirador y Unidad pesada
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Nivel 1: encontrar un robot verde y acercarte a él. | Se aparta de espaldas o de lado y sigue disparando; no se queda quieto. | |
+| 2 | Esconderte de él. | No viene a buscarte: se coloca y espera mirando donde estabas. | |
+| 3 | Dejar que te dispare una Unidad pesada. | Un círculo en el suelo antes del misil; explota allí. Si sales del círculo, no te da. | |
+
+## Fases 250-251: francotiradores
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Ante un robot francotirador (verde, Nivel 1), anda o corre siempre recto. | La línea fina te sigue; al engordar salta delante de ti y se queda quieta. La bala va justo por ella y casi siempre te da. | |
 | 2 | Cambia de rumbo, párate o rueda justo cuando la línea engorda. | Falla. Si no da tiempo a reaccionar, dímelo: se sube `Tirador.Fija`. | |
-| 3 | Escóndete mientras te apunta. | La línea desaparece y, al salir, el aviso empieza de nuevo. | |
+| 3 | Escóndete mientras te apunta. | La línea desaparece y, al salir, el aviso empieza de nuevo. Si solo te cruzas con una columna un instante, sigue sin parpadear. | |
 | 4 | Que te apunte desde fuera de la pantalla. | Se ve la línea entrar por el borde y se sabe de dónde viene. | |
 | 5 | Lo mismo con un amigo que se ha unido a tu partida. | En su pantalla, la línea lo sigue a él y acierta igual. | |
+| 6 | Ponte con un muro detrás y mira de dónde sale la línea. | Sale de la punta del arma, pasa por ti y acaba en el muro. El robot se para mientras está gruesa. | |
 
 ## Fases 246-249: equipar solo, mapa por expedición, vista de los enemigos y miras
 

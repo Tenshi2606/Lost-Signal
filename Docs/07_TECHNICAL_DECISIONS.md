@@ -893,5 +893,85 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión:** `Armas.<X>.Tirador` (dato opcional; lo llevan SKD9, Halcón y Behemot) manda sobre `Combate.Arma` de quien la lleve. `Predice` = cuánto de tu movimiento adelanta; `Fija` = al final del aviso deja de seguirte y la línea roja engorda. Ese hueco es la defensa: cambiar de rumbo, parar, rodar o taparte.
 - **Medido en `sim.js`** (300 px, 20 tiros por caso): quieto, andando recto o corriendo recto te da en 9 o 10 de cada 10; cambiando de rumbo o parando cuando la línea engorda, 0. Taparte corta el aviso y empieza de nuevo.
 - **Con un amigo:** el espejo que te apunta a ti calcula el adelanto en tu pantalla; si no, el retraso de la red haría fallar siempre.
-- **Números míos, sin confirmar:** `Fija` 0,25 s, error 1,5°, bala a 650 px/s. El daño no cambia.
+- **Números míos, sin confirmar:** `Fija` 0,25 s, error 1,5° (1° desde ADR-138), bala a 650 px/s. El daño no cambia.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor. La línea y el fijado los cambia ADR-138.
+
+## ADR-138 — La línea del francotirador es el camino de su bala (EST-75, aprobado por el usuario el 25-dic-2026)
+- **Problema (leído):** la línea iba al sitio previsto pero medía lo que había hasta ti: acababa en el vacío. Salía del centro del robot y no de la boca; la bala se desviaba hasta 1,5° después de marcar el centro; se guardaba un ángulo, y al moverse el robot se desplazaba; perderte un instante la reiniciaba.
+- **Decisión:** la línea fina te sigue a ti. A `Fija` s del tiro se elige un punto (adonde vas a estar, con el error ya dentro), la línea salta allí, engorda y no se mueve, y el robot se para. Sale de la boca y llega al primer muro o al alcance del arma. La puntería compensa que la boca no esté en el centro.
+- **Parpadeo:** `Config.IA.Apunta.Aguanta` (0,2 s): perderte menos que eso no reinicia el aviso. Taparte más sí lo corta.
+- **Medido en `sim.js`** (20 tiros por caso, contra el cuerpo del jugador): quieto o en línea recta, 19 o 20 de cada 20, a 300 px de lado y a 400 px de arriba abajo; cambiando de rumbo o parando al engordar, 0. La bala no se separa de la línea.
+- **Números míos, sin confirmar:** error 1° (antes 1,5°) y `Aguanta`. El daño, la velocidad y los 0,25 s de reacción no cambian. Los robots sin `Tirador` apuntan igual; su línea ahora también sale de la boca.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-139 — Robot francotirador y Unidad pesada con lanzamisiles (EST-76 y 77, aprobado por el usuario el 25-dic-2026)
+- **Problema (leído):** ningún robot jugaba a distancia de verdad: los que llevaban francotirador avanzaban a buscarte como los demás. La Unidad pesada podía salir con francotirador y su misil era el tuyo.
+- **Decisión, francotirador:** `RobotTirador` es un dato (copia del Guardia). Lo nuevo de la IA vale para cualquier tirador: con el jugador a menos de `Distancia.Minima` y sin sitio mejor, se aparta con `lsIA.escape`; `Tactica.Vigila` s: al perderte no va a buscarte, toma un sitio con tiro a donde te vio y espera.
+- **Decisión, Unidad pesada:** solo `Arma_Lanzamisiles`, con `Combate.Arma.Proyectil` = `MisilRobot` (proyectil y explosión suyos; los del jugador no cambian). `Combate.Arma.Zona` 1: desde que elige el punto se pinta en el suelo lo que va a dañar (lo recortan los muros) y el misil explota allí aunque no choque.
+- **Medido:** francotirador, se aparta en menos de 1 s y al perderte se queda a más de 300 px; misil de lleno 50 de vida o menos (de 100) y apartarse 115 px lo esquiva entero.
+- **Números míos, sin confirmar:** todos los de `Enemigos.RobotTirador`, `Explosiones.MisilRobot` y el aviso de 1,1 s. Sale en Nivel 1 y Centro y, pocas veces, en la Escuadra.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-140 — Un robot malherido se retira y se cura con lo suyo (EST-78, aprobado por el usuario el 25-dic-2026)
+- **Decisión:** pieza Retirada de `lsIA`, por datos (`Enemigos.<X>.IA.Cura`). Por debajo de `Vida` busca un sitio donde no le lleguen tiros y gasta un curativo de verdad: tarda y repara lo que dice el objeto (`Repara` = tanto por ciento de su vida). Si le dan, se corta y no lo gasta. Sin sitio en 7 s, pelea. Mientras se cura no dispara.
+- **Quién:** Guardia (sellador), Asalto y Francotirador (kit). Uno cada uno. Lo que no gasta puede quedar en su cuerpo (`Suelta` 0,3). Escopeta, Relámpago, Cazador y Unidad pesada no: su papel es apretar.
+- **Con un amigo:** la vida ya viajaba; un bit nuevo hace que el destello y el sonido salgan también en su pantalla.
+- **Límite conocido:** al volver a un mapa, un robot guardado vuelve con su curativo.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-141 — Cazadores: un enemigo que elige a quién ataca (EST-79, aprobado por el usuario el 25-dic-2026)
+- **Decisión:** pieza Objetivo de `lsIA`. Con `IA.Objetivos`, un enemigo pelea con todos los demás (bando `*<su nombre>`, que pone `lsMapa.seguir`). Puntúa a quien ve, oye o le acaba de dar: distancia menos ventajas (tú si te ve, quien le da, el que ya tiene) y se queda con la nota más baja. Lo piensa cada `Cada` s y recuerda `Memoria` s a quien pierde de vista.
+- **Los demás no cambian:** siguen yendo al jugador más cercano, y los bandos a su rival. Solo contra un cazador, y solo si lo tienen a la vista y más cerca que tú, le contestan.
+- **Daño entre enemigos:** `lsEnemigos.hostil(bandoA, bandoB)` es la única regla (balas, explosiones y golpes cuerpo a cuerpo, que antes no hacían nada a un rival). Entra como `Rival`: no cuenta como tuyo. `e.lsAgresor` = quién le dio el último.
+- **Con un amigo:** las balas de un espejo ya no hieren a otros enemigos en su pantalla: se sumaban a las del dueño y el daño entre bandos contaba dos veces (fallo que ya estaba).
+- **Fallo encontrado de paso:** en un mapa sin fin, una patrulla que andaba justo a media vuelta del jugador cambiaba de lado una y otra vez y se quedaba allí. `lsBucle` v2 deja 32 px de margen.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-142 — Robot élite: un enemigo que juega como tú (EST-80 y 81, aprobado por el usuario el 25-dic-2026)
+- **Decisión:** `RobotElite` es un dato (copia del Asalto) que junta lo ya hecho: equipo real del jugador (7 conjuntos con dos armas de distinta familia), esquiva, cobertura, impulso, retirada con tres curativos y pelea con todos. Su dibujo es el del jugador en gris, con bufanda roja y pantalla ámbar (`Herramientas/arte_elite.py`, provisional), y rueda de verdad.
+- **Lo nuevo, por datos y para cualquiera:** `Combate.Arma.Cambia` (saca la que mejor va a esa distancia, sin ir de una a otra), `Cargadores` (al acabarlos guarda esa arma; la última no se acaba nunca, para no dejarlo inofensivo), `Familias` (cuántos tiros por ráfaga según el arma) y `Combate.Distancia.PorArma` (pelea a la distancia de la que lleva en la mano).
+- **Dificultad por decisiones:** 60 de vida (el Escopeta tiene 60, la Unidad pesada más) y 0,42 del daño de su arma, como un Asalto.
+- **Medido con el juego entero en Node** (`Mapa_Nivel1`, 12 duelos por rival, sitios al azar): gana 12 de 12 al Guardia y al Vástago, 11 al Escopeta, 10 al Francotirador y al Skorn (sin perder ninguno), 8 al Asalto (1 perdido, 3 sin acabar en un minuto). A un jugador que se queda quieto sin disparar lo tumba en 10 s (el Asalto, en 17); uno que le dispara sin fallar casi nunca le gana, y sale con 7 u 8 décimas de su vida. El golpe cuerpo a cuerpo y el jugador son una imitación: el ajuste fino es en GDevelop.
+- **Aparición:** `Encuentros.Ronda_Elite`, uno solo; una patrulla poco frecuente del Nivel 1 y rara en el Centro. **Premio:** su cuerpo, con tabla propia (`TablasLoot.Robot_Elite`), 60 % de dejar el arma y 45 % cada pieza, siempre con el tope de calidad del mapa.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-143 — Los pasos entre mapas también se reparten (EST-82, aprobado por el usuario el 25-dic-2026)
+- **Problema (medido, 60 semillas):** los `Portal` se quedaban donde los puso el editor. La subida del Nivel 1 estaba siempre a 324 px de la salida fija (el mapa da la vuelta) y la vuelta del Centro, a 223 px de una entrada.
+- **Decisión:** `Mapas.<Id>.Reparto.Pasos` {Entrada, Salida, Separacion}. `lsReparto.pasos` los coloca lo primero, con las mismas reglas que lo demás (azar con semilla, un sector cada uno, afloja la distancia hasta el 40 %). Las salidas ya se alejaban de los pasos. Si no cabe en ningún sitio, se queda en el del editor; `Fija` = 1 en la instancia lo deja siempre ahí. Un mapa sin `Pasos` no cambia.
+- **Sitio válido:** 2 x 2 casillas libres con hueco alrededor, a las que se llega; los de pared, contra una pared vista de frente.
+- **Al llegar por uno:** el jugador va con él (`scene.lsLlego`), y al volver sigue en el mismo sitio.
+- **Medido (25 semillas por mapa):** de donde entras a un paso, 912 px como poco (antes 223); de un paso a una salida, 479 px como poco (antes 324 siempre en la subida); entre dos pasos, 1.202.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-144 — Dibujos provisionales de sigilo y de curarse (EST-83 y 84, aprobado por el usuario el 25-dic-2026)
+- **Decisión:** se hacen con los dibujos que ya hay (`Herramientas/arte_jugador.py`): sigilo encogido con la pantalla tenue, andando y quieto; reparar con la pantalla verde y una cruz; sellar con la pantalla ámbar y chispas. Las dos últimas, andando y quieto.
+- **Por objeto:** `Items.<Id>.Anim` = estado de `Animaciones.Player.Estados` (sin él, `Curar`). Hoy Cinta, Sellador y Placa usan `Sellar`.
+- **Duración:** la animación sale de `Curacion.Usando`, así que dura lo que el objeto y se corta con él. Rodar manda. La máscara de choque es la misma que de pie.
+- **Con un amigo:** `JugadorRemoto` tiene las mismas animaciones y su nombre ya viajaba.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-145 — Progreso por mapas extraídos y vendedor de mercancía al azar (EST-85 y 86, aprobado por el usuario el 25-dic-2026)
+- **Problema:** los seis mapas abiertos son de prueba, así que «mapa abierto» no dice cuánto has avanzado; y no había ninguna tienda cuya mercancía cambiara.
+- **Progreso:** `Perfil.Extraidos {<Mapa>: veces}`, que sube solo al extraer. `lsExpediciones.ganado()` da la mejor calidad de esos mapas; sin ninguno, la del primero de `Config.Expediciones.Salidas`. Una partida vieja empieza sin ninguno. Las tiendas de siempre no cambian: siguen con `tope()`. Con los mapas definitivos no hay que tocar código.
+- **Mercancía:** `Vendedores.<Id>.Azar` (Articulos, MaxCategoria, Categorias, Calidad, Especial, Descuento, SinReferencia, Suelo, Fuera). `lsComercio` (pieza Tanda) sortea la tanda y la guarda en `Perfil.Tandas.<Id> {N, Lista}`; solo se renueva si han subido las extracciones. Morir, abandonar o salir y entrar no la cambia.
+- **Precio:** el más barato de los demás vendedores (o `SinReferencia` x Valor) menos el descuento, que se fija al crear la tanda y no se suma al del banco. Nunca baja de `Suelo` x Valor, que está por encima de lo que paga cualquier vendedor: revender no da ganancia, y además lo comprado no se vende hasta extraerlo (ADR-084).
+- **Cada artículo, una vez:** al cerrar el trato sale de la tanda, y si ya no está el trato entero se deshace.
+- **Hoy:** `Ambulante` («Viajante»), en el mercado del Santuario. Los mapas definitivos cambiarán qué vende, no cómo.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-146 — Al acabar tu expedición mientras la de tu amigo sigue: esperar y mirar (EST-88 y 89, aprobado por el usuario el 25-dic-2026)
+- **Problema:** quien volvía al Santuario y salía otra vez entraba en la misma expedición (tomaba la semilla del amigo); y al morir solo quedaba la pantalla de resultados.
+- **Esperar:** `Perfil.Vuelta.Semilla` es la última expedición en la que entraste. Mientras un amigo siga en ella, salir está bloqueado y se dice por qué; se avisa cuando acaba. Cortar la conexión, uno u otro, también lo desbloquea. Está en `Perfil`, así que cerrar el juego no lo salta. La partida del amigo no cambia: si llevabas tú los enemigos, los toma él (ADR-117).
+- **Mirar:** al morir del todo con un amigo en tu mapa, la pérdida se guarda en ese momento, y la pantalla de resultados espera. Tu robot, escondido, va con el suyo: así cámara, luces, techos y mapa sin fin funcionan sin código nuevo. Se deja con F, Enter o espacio, tocando el aviso, o solo cuando el amigo sale del mapa, muere o se corta.
+- **No participas:** para los demás ya no estás (semilla 0); solo viaja `mi`, la semilla que miras, para que el dueño te cuente los enemigos de esa zona. Nada de lo que hagas llega a su partida.
+- **Límites:** con varios amigos se mira a uno (el primero en pie); al cruzar él a otro nivel, se acaba.
+- **Estado:** aceptada e implementada, simulada con pantallas y red de mentira; sin probar en el motor ni con dos aparatos.
+
+## ADR-147 — Recuperar lo que trajiste si un amigo extrae (EST-90, aprobado por el usuario el 25-dic-2026)
+- **Regla:** mueres y un amigo que estaba en tu expedición extrae: recuperas lo que sacaste del Santuario y aún llevabas al morir. El botín, nunca. En solitario se pierde todo, como siempre.
+- **Qué cuenta como tuyo:** `Expedicion.BotinBase`, lo mismo que ya separa tu botín en los resultados. Lo que tiraste y volviste a coger, o lo que estabas dando a un amigo, no vuelve. Las armas vuelven sin balas y sin los accesorios que encontraste. Lo de la caja fuerte no se había perdido.
+- **Una sola vez:** la lista se apunta en `Perfil.Vuelta.Lista` en el mismo guardado que la pérdida, y se vacía en el mismo que la entrega. Los objetos salieron del `Perfil` al partir, así que no hay copia posible. Al salir a otra expedición se olvida.
+- **Desconectarse no da ventaja:** si se corta antes de que tu amigo extraiga, solo vuelve si os juntáis otra vez con él todavía en esa expedición o recién salido.
+- **Marca:** `Estado.Recuperado` = 1 no se quita nunca. No se vende, no se junta con lo demás, y pasa a lo que salga de desarmarlo, fabricar con él o pagarlo en un trueque. Sobrevive al suelo, a las cajas, a darlo y al guardado.
+- **Límite aceptado:** las balas recuperadas pierden la marca si se cargan en un arma y se sacan; valen menos de lo que costaron.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor ni con dos aparatos.

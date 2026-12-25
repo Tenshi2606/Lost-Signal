@@ -337,7 +337,7 @@ for k, m in D["Mapas"].items():
     r = m.get("Reparto")
     if not r: continue
     w = f"Mapas.{k}.Reparto"; q = lambda a, *c: all(isinstance((r.get(a) or {}).get(x), (int, float)) and r[a][x] >= 0 for x in c)
-    if set(r) - {"Sectores", "Salidas", "Terminales", "Interes", "Cajas", "Muebles", "Enemigos"} or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Terminales, Interes, Cajas, Muebles y Enemigos"); continue
+    if set(r) - {"Sectores", "Salidas", "Pasos", "Terminales", "Interes", "Cajas", "Muebles", "Enemigos"} or len(r.get("Sectores") or []) != 2 or min(r["Sectores"]) < 1: err(f"{w}: Sectores [columnas, filas] y solo Salidas, Pasos, Terminales, Interes, Cajas, Muebles y Enemigos"); continue
     if "Salidas" in r and (not q("Salidas", "Separacion", "Entrada") or r["Salidas"].get("Rutas") not in (1, 2) or not 0 <= (r["Salidas"].get("Interruptor") or {}).get("Min", -1) < r["Salidas"]["Interruptor"].get("Max", 0)): err(f"{w}.Salidas: Separacion, Entrada, Rutas 1-2 e Interruptor (Min < Max)")
     if "Terminales" in r and (not q("Terminales", "Cantidad", "Separacion", "Entrada") or k not in D["Cartografia"]): err(f"{w}.Terminales: Cantidad, Separacion y Entrada, y el mapa con plano (Herramientas/cartografia.py)")
     if "Muebles" in r and not q("Muebles", "Cantidad", "Separacion"): err(f"{w}.Muebles: Cantidad, Separacion y Lista")
@@ -804,6 +804,12 @@ for i_, c_ in enumerate(_cv):
 if _cv and _cv[-1].get("Mult", 0) < 0.25: err("Config.Peso.Curva: el ultimo Mult (minimo) no baja de 0,25: nunca inmoviliza")
 if not isinstance(D.get("Config", {}).get("Jugador", {}).get("Base", {}).get("CargaMax"), (int, float)): err("Config.Jugador.Base.CargaMax: falta")
 for k, v in D.get("Vendedores", {}).items():
+    if v.get("Azar"):  # mercancia al azar (ADR-145)
+        _z = v["Azar"]; _venta = max(q.get("FactorCompra", 0) for q in D["Vendedores"].values())
+        if not all(c.get("Peso", 0) > 0 and 1 <= c.get("Min", 0) <= c.get("Max", 0) and c.get("Tipos") and all(t in TIPOS for t in c["Tipos"]) for c in _z.get("Categorias") or [{}]) or len(_z["Categorias"]) * _z.get("MaxCategoria", 0) < _z.get("Articulos", 1e9): err(f"Vendedores.{k}.Azar: Categorias {{Cat, Tipos, Peso, Min, Max}} suficientes para Articulos")
+        if not 0 <= _z["Descuento"]["Min"] <= _z["Descuento"]["Max"] < 1 or not 0 <= _z["Especial"] <= 1 or _z["Suelo"] <= _venta: err(f"Vendedores.{k}.Azar: Descuento 0-1, Especial 0-1 y Suelo por encima de lo que pagan los demas ({_venta})")
+        for _f in _z.get("Fuera") or []:
+            if _f not in I: err(f"Vendedores.{k}.Azar.Fuera: '{_f}' no existe")
     if v.get("Modulos") and not MODS: err(f"Vendedores.{k}: Modulos = 1 pero no hay DatosGame.Modulos")
 for k, d in I.items():
     if d.get("Tipo") == "mejora" and k not in SUST and MODS: avisos.append(f"Items.{k}: mejora sin modulo que la sustituya")

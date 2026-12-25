@@ -126,7 +126,14 @@ def chatarrero(d, a, f, b):  # capucha, un ojo naranja y una mochila enorme de c
     if a == "Trabaja":  # lanza una tuerca y la recoge
         h = (0, 5, 9, 10, 8, 4)[f]; mano(d, 21, 18 + b, 26, 20 + b - (f in (0, 1)), "#7d6238"); d.rectangle([25, 16 + b - h, 28, 19 + b - h], fill=rgb("#dfe5ec")); d.point([(26, 17 + b - h), (27, 18 + b - h)], fill=rgb("#4a505c"))
     else: x, y = saluda(f) if a == "Saluda" else (24, 24); mano(d, 21, 18 + b, x, y, "#7d6238")
-GENTE = {"Encargado": encargado, "Armero": armero, "Mecanico": mecanico, "Ingeniero": ingeniero, "Chatarrero": chatarrero}
+def ambulante(d, a, f, b):  # sombrero ancho, poncho violeta, un ojo largo turquesa y un farol al cinto
+    d.rounded_rectangle([3, 12 + b, 12, 26 + b], 2, fill=rgb("#5a4a6e")); d.line([4, 17 + b, 11, 17 + b], fill=rgb("#3c3050")); d.rectangle([4, 9 + b, 11, 12 + b], fill=rgb("#b08a4a"))
+    d.rectangle([13, 27, 14, 30], fill=rgb("#33303a")); d.rectangle([18, 27, 19, 30], fill=rgb("#33303a")); d.polygon([(11, 15 + b), (21, 15 + b), (25, 28), (8, 28)], fill=rgb("#7a55a8")); d.polygon([(11, 15 + b), (14, 15 + b), (12, 28), (8, 28)], fill=rgb("#5a3d80")); d.line([10, 24, 24, 24], fill=rgb("#e0b85a"))
+    d.rounded_rectangle([10, 5 + b, 23, 14 + b], 3, fill=rgb("#cfc7d8")); d.rectangle([13, 8 + b, 22, 11 + b], fill=rgb("#1c1826")); (d.line([15, 10 + b, 21, 10 + b], fill=rgb("#5ce0d0")) if a == "Quieto" and f == 5 else d.rectangle([15, 9 + b, 21, 10 + b], fill=rgb("#5ce0d0")))
+    d.ellipse([5, 3 + b, 28, 7 + b], fill=rgb("#4a3a2c")); d.rectangle([11, 0 + b, 21, 4 + b], fill=rgb("#5e4a38")); d.line([11, 4 + b, 21, 4 + b], fill=rgb("#e0b85a"))
+    if a == "Trabaja": x, y = 25, (21, 20, 19, 19, 20, 21)[f] + b; mano(d, 22, 18 + b, x, y, "#7a55a8"); d.rectangle([x + 1, y - 4, x + 4, y], fill=rgb("#ffe08a" if f % 2 else "#ffc860"), outline=rgb("#6b5030"))  # balancea el farol
+    else: mano(d, 22, 18 + b, *(saluda(f) if a == "Saluda" else (24, 24)), "#7a55a8")
+GENTE = {"Encargado": encargado, "Armero": armero, "Mecanico": mecanico, "Ingeniero": ingeniero, "Chatarrero": chatarrero, "Ambulante": ambulante}
 ANIMACIONES = {"Quieto": (6, .28), "Trabaja": (6, .14), "Saluda": (4, .16)}  # cuadros, segundos por cuadro
 def persona(pinta, a, f):
     im = vacio(); pinta(ImageDraw.Draw(im, "RGBA"), a, f, 1 if a == "Quieto" and f in (2, 3, 4) else 0); m = im.getchannel("A").point(lambda v: 255 if v > 200 else 0)
