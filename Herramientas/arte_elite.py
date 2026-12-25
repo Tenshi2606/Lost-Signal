@@ -3,7 +3,7 @@ Uso (desde la raiz):  python3 Herramientas/arte_elite.py      escribe assets/ene
 Para el dibujo definitivo, pinta encima de esos PNG."""
 import colorsys, os
 from PIL import Image
-FOTOS = [str(n) for n in range(33, 53)] + ["roll1", "roll2", "roll3", "roll4"]
+FOTOS = [str(n) for n in range(33, 53)] + [a + str(n) for a in ("roll", "sigilo", "sigilo_quieto") for n in range(1, 5)]
 def tinta(r, g, b):
     h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255); h *= 360
     if s < 0.12: return r, g, b                                   # carcasa y negros: igual

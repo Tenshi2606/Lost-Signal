@@ -46,9 +46,11 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
     if K.get("Tipo") == "arma": pide.update({"Combate.Arma": ["Rafaga", "Cadencia", "Recarga", "Dispersion", "VelocidadBala", "Giro"], "Loot": ["Arma", "Piezas"], "Loot.Municion": ["Chance", "Min", "Max"]})
     elif K.get("Tipo") != "ninguno": pide["Combate.Golpe"] = ["Preparacion", "Duracion", "Fija"]
     if mov == "rango": pide["IA.Tactica"] = ["Agresividad", "BuscaCobertura", "Exposicion", "Recuperacion"]
-    for man, campos in (("Zigzag", ["Paso", "Ancho", "Velocidad"]), ("Esquiva", ["Chance", "Distancia", "Paso", "Velocidad", "Impulso", "Cada"]), ("Dash", ["Cada", "Paso", "Velocidad", "Impulso"]), ("Acecha", ["Distancia", "Angulo", "Paciencia"]), ("Huida", ["Distancia", "Aliados", "Velocidad"])): # Docs/31 §3
+    for man, campos in (("Zigzag", ["Paso", "Ancho", "Velocidad"]), ("Esquiva", ["Chance", "Distancia", "Paso", "Velocidad", "Impulso", "Cada"]), ("Dash", ["Cada", "Paso", "Velocidad", "Impulso"]), ("Acecha", ["Distancia", "Angulo", "Paciencia"]), ("Huida", ["Distancia", "Aliados", "Velocidad"]), ("Energia", ["Max", "Regen", "Retardo", "Rodar", "Reserva"]), ("Cautela", ["Distancia", "Mira", "Cada", "Sigilo"]), ("Engano", ["Chance", "Cada", "Dura", "Gesto", "Vida", "Perdona"])): # Docs/31 §3
         if man == "Dash" and man in E["IA"] and E["IA"][man]["Velocidad"] * E["Stats"]["Velocidad"] > 600: mal(n, "IA.Dash pasa de 600 px/s")
         if man in E["IA"] or (man == "Huida" and E["IA"].get("Perfil") == "vigia"): pide["IA." + man] = campos
+    if "Energia" in E["IA"] and E["IA"]["Energia"].get("Rodar", 0) > E["IA"]["Energia"].get("Max", 0): mal(n, "IA.Energia: Rodar cuesta mas que Max, nunca rodaria")
+    if ("Cautela" in E["IA"] or "Engano" in E["IA"]) and "Esquiva" not in E["IA"]: mal(n, "IA.Cautela e IA.Engano necesitan IA.Esquiva (Docs/20)")
     for sec, campos in pide.items():
         d = E
         for x in sec.split("."): d = (d or {}).get(x) or {}

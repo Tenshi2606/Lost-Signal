@@ -88,6 +88,11 @@ for k in ("TiempoSalida", "DistMax", "CosteCorrer", "CosteCorrerFuera"):
 if not D.get("Config", {}).get("Tactil", {}).get("Botones", {}).get("Rodar"): err("Config.Tactil.Botones.Rodar falta")
 _te = D["Config"]["Tactil"].get("Editor") or {}
 if not (0 < _te.get("TamMin", 0) <= 100 <= _te.get("TamMax", 0) and 0 < _te.get("OpacidadMin", 0) <= 100 <= _te.get("OpacidadMax", 0) and _te.get("Paso", 0) > 0 and _te.get("Rejilla", 0) > 0): err("Config.Tactil.Editor {TamMin, TamMax, OpacidadMin, OpacidadMax, Paso, Rejilla}: el 100 % tiene que caber entre minimo y maximo")
+_tb = list(D["Config"]["Tactil"].get("Botones", {}).items())
+for _i, (_n, _b) in enumerate(_tb): # todos con todos, tambien los de panel abierto: al cerrarlo, el dedo queda sobre lo que hubiera debajo
+    if _b["R"] < 30 or not (_b["R"] <= _b["X"] <= 1280 - _b["R"] and _b["R"] <= _b["Y"] <= 720 - _b["R"]): err(f"Config.Tactil.Botones.{_n}: R de 30 o mas y entero dentro de la pantalla")
+    for _m, _c in _tb[_i + 1:]:
+        if ((_b["X"] - _c["X"]) ** 2 + (_b["Y"] - _c["Y"]) ** 2) ** .5 < _b["R"] + _c["R"] + 8: err(f"Config.Tactil.Botones: {_n} y {_m} se tocan (deja 8 px)")
 for _n, _b in D["Config"]["Tactil"].get("Botones", {}).items():
     if _n in ("Joystick", "*"): err(f"Config.Tactil.Botones.{_n}: nombre reservado")
 for k, d in I.items():
@@ -454,11 +459,12 @@ for k, m in D["Mapas"].items():
     if q is None: continue
     if q.get("Encuentro") not in D["Encuentros"]: err(f"Mapas.{k}.Incursor: Encuentro '{q.get('Encuentro')}' no esta en Encuentros")
     if not (_num(q, "Chance", "Distancia") and q["Chance"] <= 1 and _num(q.get("Tarda"), "Min", "Max") and q["Tarda"]["Min"] <= q["Tarda"]["Max"]): err(f"Mapas.{k}.Incursor: Chance 0-1, Tarda {{Min, Max}} s y Distancia px")
+    if not (1 <= q.get("Max", 1) <= 3 and 0 <= q.get("Otro", 0) <= 1): err(f"Mapas.{k}.Incursor: Max 1-3 (cuantos pueden entrar) y Otro 0-1 (probabilidad de cada uno despues del primero)")
 _q = D["Config"]["IA"].get("Repone")
 if not (_num(_q, "Tras", "Ritmo", "Tope") and _q["Ritmo"] > 0 and _q["Tope"] <= 1): err("Config.IA.Repone: Tras s, Ritmo (parte de la vida por segundo) > 0 y Tope 0-1")
 for k, e in D["Enemigos"].items():
     q = (e.get("IA") or {}).get("Incursion"); z = (e.get("Loot") or {}).get("Desgaste")
-    if q is not None and not (_num(q, "Tramo", "Rastro", "Registra", "Velocidad", "Carga", "Viaje") and _num(q.get("Pista"), "Cada", "Error") and q["Velocidad"] > 0 and q["Viaje"] > 0): err(f"Enemigos.{k}.IA.Incursion: Tramo, Rastro, Pista {{Cada, Error}}, Registra, Velocidad, Carga y Viaje")
+    if q is not None and not (_num(q, "Tramo", "Rastro", "Registra", "Velocidad", "Carga", "Viaje") and _num(q.get("Pista"), "Cada", "Error") and 0 <= q["Pista"].get("Presas", 0) <= 1 and q["Velocidad"] > 0 and q["Viaje"] > 0): err(f"Enemigos.{k}.IA.Incursion: Tramo, Rastro, Pista {{Cada, Error}}, Registra, Velocidad, Carga y Viaje")
     if z is not None and not (isinstance(z, list) and len(z) == 2 and 0 <= z[0] <= z[1] <= 1): err(f"Enemigos.{k}.Loot.Desgaste: [min, max] entre 0 y 1")
 if not 0 < D["Config"]["Reparacion"].get("ValorRoto", 0) <= 1 or not isinstance(D["Config"]["Progreso"].get("PlanoSobre"), (int, float)): err("Config.Reparacion.ValorRoto (0-1] y Config.Progreso.PlanoSobre (colores por encima del tope)")
 _q = D["Config"]["Red"].get("Suelo")

@@ -280,6 +280,11 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-96 Planos que salen (fase 264) | botín | `PlanoSobre`, tablas y sin repetir los sabidos | nada | salen en todos los mapas. **Hecho y simulado:** `botin.js` |
 | ◐ EST-97 Edificios por pisos y ciudad grande (fases 265 y 266) | mapas | pieza Pisos, plantilla «Ciudad»; ADR-150 | nada | se sube, te siguen y vuelven. **Hecho y simulado:** `navegacion.js` (cada escalera), `mapa.py`, `reparto.js` |
 | ◐ EST-98 Suelo compartido con un amigo (fase 267) | multijugador | pieza Suelo de `lsRed`; ADR-151 | EST-87 | lo coge uno y solo uno. **Hecho y simulado:** `red.js` |
+| ◐ EST-99 Élite por módulos (fase 268) | enemigos | energía, cautela, engaño, hasta 3; ADR-152 | nada | rueda y se cubre como un jugador, pelean entre ellos. **Hecho y simulado:** `navegacion.js` y duelos |
+| ◐ EST-100 Todo robot suelta lo suyo muy gastado y rueda igual (fase 268) | economía | `Loot`, `ValorRoto`; ADR-152 | nada | **Hecho y simulado:** `datos.py`, `botin.js` |
+| ◐ EST-101 Nada encima de nada (fases 269 y 272) | mapas | ocupación común de `lsReparto`; ADR-153 | nada | cero solapes en los siete mapas y montar cuesta la mitad. **Hecho y simulado:** `reparto.js` |
+| ◐ EST-102 Táctil sin toques cruzados (fase 270) | táctil | dedo con dueño, botones recolocados; ADR-154 | nada | **Hecho y simulado:** `sim.js`, `datos.py` |
+| ◐ EST-103 Luz de cada jugador y menos datos (fase 271) | multijugador | ADR-155 | EST-87 | **Hecho y simulado:** `red.js` |
 
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
