@@ -40,7 +40,7 @@ Revisión del combate tras J0-J2 (`Docs/historico/18`). No se reconstruye nada q
 - Objeto: `Items.<Id>` de Tipo `arrojadizo`, con `Explosion` y `Lanzar {Alcance, Velocidad, Mecha, Objeto, Animacion, Giro}`.
 
 **Ciclo de vida.**
-1. E con una granada en la ranura de uso rápido elegida: supervivencia.js comprueba `lsMovimiento.puede("Lanzar")`, quita una de la mochila y llama a `lanzar()` hacia `Input.ApuntarX/Y`.
+1. G (acceso Granada, ADR-159): supervivencia.js comprueba `lsMovimiento.puede("Lanzar")`, quita una de la mochila y llama a `lanzar()` hacia `Input.ApuntarX/Y`.
 2. `lanzar()` crea el objeto `Arrojadizo` y lo apunta en `runtimeScene.lsArrojados`.
 3. `paso()` (cada fotograma en Sis_Armas, quieto en pausa) lo mueve hasta el punto, como mucho `Alcance`. Si choca con un muro de `Colisiones`, se queda ahí.
 4. A los `Mecha` s, `explotar()`:
@@ -62,7 +62,8 @@ Revisión del combate tras J0-J2 (`Docs/historico/18`). No se reconstruye nada q
 - Toda explosión pasa por `lsExplosivos.explotar`.
 - Todo daño a enemigos por `lsEnemigos.danar`.
 - Toda línea de muros por `lsEnemigos.despejado`.
-- Lanzar es una acción más de `Config.Jugador.Acciones` (`Lanzar`, sin entradas propias: comparte E con el uso rápido).
+- Lanzar es una acción más de `Config.Jugador.Acciones` (`Lanzar`; su tecla es la del acceso Granada).
+- Una explosión hiere a todos, también a quien la lanza (ADR-157).
 
 **Astraflare: qué se reutilizó.** (leído en el PC del usuario; Astraflare usa solo eventos, sin JS)
 - Tomado: los 5 fotogramas de `assets/Explosion Generica` (los mismos que su `Hab_EsferaFuego_Radio`), el sonido `Explosion 10.aac`, el daño en un solo momento, borrar el visual al acabar, el tope de explosiones vivas (16) y el tope de frecuencia del sonido.

@@ -20,7 +20,7 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 | 10 | Dejar que un Skorn te golpee y luego rodar para esquivar otro. | Arco hacia quien te da; rodando no recibes daño. | |
 | 11 | Pelear con un robot armado. | Se cubre y dispara; no atraviesa muros ni se queda clavado. | |
 | 12 | Esconderte tras perderlo de vista. | Te busca y luego vuelve a su sitio. | |
-| 13 | Curarte (Q elige, E usa) y lanzar una granada. | Gasta uno; la explosión no atraviesa muros. | |
+| 13 | Curarte (E), tratar un estado (Q) y lanzar una granada (G). | Gasta uno; la explosión no atraviesa muros. Si estás cerca, te hiere. | |
 | 14 | Pausar, entrar en Opciones, cambiar volumen y filtro de tele, volver. | Todo se para y se reanuda; el cambio se nota al momento. | |
 | 15 | Extraer por la salida libre; sal del círculo un momento y vuelve. | El anillo baja despacio y se retoma. «Botín asegurado» y una sola pantalla de resultados con lo que llevabas; vuelve al Santuario con ello. | |
 | 16 | Otra expedición: usar la salida ruidosa y aguantar. | Llegan enemigos desde fuera de la pantalla; al final se abre. | |
@@ -28,7 +28,7 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 | 18 | Otra: morir con botín. | Pantalla en rojo con lo perdido; el almacén sigue intacto. | |
 | 19 | Construir un módulo y desarmar un objeto. | Se cobra una vez y el efecto se nota. | |
 | 20 | Guardar en Pausa, cerrar el juego y volver a entrar con «Continuar». | Todo está como lo dejaste. | |
-| 21 | Cruzar el portal del Nivel 0 al Nivel 1 y volver. | Enemigos muertos, cajas y salidas siguen igual. | |
+| 21 | Cruzar el portal del Nivel 0 al Nivel 1. | Cuenta corta; el portal se apaga detrás de ti y no deja volver. | |
 | 22 | Guardado roto: con una partida que ya hayas cargado una vez, vuelve al menú, abre la consola de la previsualización (Ctrl+Mayús+I) y escribe `localStorage.setItem("GDJS_Partida1", "roto")` (el número es el de la partida de prueba). Pulsa «Continuar». Si no te apetece, sáltalo. | Aviso «El guardado estaba dañado…» y la partida como en la última carga. | |
 | 23 | Perfilador del depurador, un minuto en el Santuario. | Apunta FPS y los tres costes mayores. | |
 | 24 | Lo mismo en el Nivel 0, andando sin pelear. | Igual. | |
@@ -37,6 +37,53 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 **Después**, anota tres cosas que se sientan mal al moverte, disparar o extraer: mandan sobre el orden de P1.
 
 # Detalle por fases
+
+## Fases 273 a 283: actualización integral
+
+Nada de esto se ha probado en GDevelop, en un móvil ni con dos aparatos. Motivo: las simulaciones no llevan el motor (dibujo, luz, sonido, física, red de verdad). Haz primero la tabla A.
+
+**A. Un jugador, en el ordenador**
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Carga una partida que ya tuvieras, con mochila puesta. | Todo está: lo que llevabas, dentro de la mochila; encima, 12 bolsillos vacíos. | |
+| 2 | Pégate con la luz a esquinas, puntas de pared, puertas y pasillos de un tile; gira despacio. | La luz no pasa al otro lado, no parpadea y no deja un hilo en las esquinas. | |
+| 3 | Anda diez minutos en línea recta en el Nivel 0. | Las sombras siguen pegadas a las paredes. | |
+| 4 | Pierde poca vida y toca E; luego mucha y toca E. | Gasta primero algo pequeño y después algo grande. Con la vida llena no gasta. | |
+| 5 | Con una fuga, toca Q. Repite sin tener ningún estado. | La trata aunque tu preferido sea otro. Sin estados no gasta nada. | |
+| 6 | Mantén G, elige otra granada y suelta. Toca G. | Elegir no lanza; el toque lanza la elegida y la recuerda. | |
+| 7 | Tira una granada a tus pies y otra cerca de un grupo de robots. | Te hiere. Los robots se apartan, y a quien no llega le hiere aunque sean del mismo grupo. | |
+| 8 | Pelea con un élite que lance granadas en una sala cerrada. | Se aparta de la suya y no se mete en un rincón. | |
+| 9 | V hacia un enemigo, hacia una pared y hacia una esquina. | Golpe corto, un solo daño, para en la pared. Recorre la mitad que rodar. | |
+| 10 | Llena la mochila, suéltala, aléjate y recógela. Repite con otra puesta. | Vuelve con lo mismo y en su sitio. No entra en los bolsillos; una pequeña entra en una mayor. | |
+| 11 | Construye el Llavero, coge una llave y abre su puerta. | La llave va sola al llavero y la puerta la gasta. | |
+| 12 | Tab en una expedición; pestaña de expedición. Habla con el Encargado. | Nivel, tiempo, bajas y encargos. El Encargado, una pestaña por nivel. | |
+| 13 | Cruza un portal y date la vuelta. | Cuenta corta, el portal se apaga con su efecto y no deja volver. | |
+| 14 | Pelea con un robot de escopeta y con uno de francotirador; persigue al segundo. | El primero llega de tapadera en tapadera; el segundo se aleja disparando y no se queda en un rincón. | |
+| 15 | Dispara un arma casi rota hasta romperla. | Chasquido propio una vez, aviso, y al volver a apretar suena a «no se puede». | |
+
+**B. Móvil** (GDevelop, botón de vista previa en red; abre la dirección en el móvil, en horizontal)
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Entra en el Santuario y en un nivel. | La imagen llena la pantalla; vida, botones y mapa pegados a sus lados, nada cortado por la cámara del móvil. | |
+| 2 | Abre el almacén. | Casillas claramente más grandes; Subir y Bajar a la derecha; la X, arriba a la derecha. | |
+| 3 | Arrastra de la mochila al almacén, a un hueco de equipo y a la mochila puesta. | Lo que llevas se ve por encima del dedo y cae donde se ve. | |
+| 4 | Toca un objeto, tócalo dos veces, mantenlo. | Lo elige; lo mueve rápido; abre sus opciones. | |
+| 5 | Mantén Curar en plena carrera, elige y sigue corriendo. | El otro dedo no se suelta; elegir no gasta. | |
+| 6 | Gira el móvil o cambia el tamaño de la ventana con el inventario abierto. | Se recoloca sin perder lo que llevas en la mano. | |
+| 7 | Apaga el táctil en Opciones. | Vuelve la ventana de siempre. | |
+
+**C. Dos aparatos** (los dos con esta misma versión; Opciones > General > Jugar con un amigo; uno crea y da el código)
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Uno se deja tumbar; el otro se acerca y mantiene F. Suelta a la mitad y repite. | Sale «Levantar», el anillo avanza en las dos pantallas, se corta al soltar y al acabar se levanta una vez. | |
+| 2 | Uno recibe golpes mientras el otro mira. | Su barra baja y se ve el golpe en la otra pantalla. | |
+| 3 | Uno lanza una granada junto al otro. | Le hiere una vez. | |
+| 4 | Quita el wifi a uno (no al anfitrión) 20 segundos. | Sigues jugando solo mientras vuelve a llamar. «Conexión recuperada»: tu amigo te ve donde estás, con tu vida y tu equipo, y un solo robot tuyo. | |
+| 5 | Cierra el juego del invitado, ábrelo y carga la partida. Repite cuando el anfitrión ya haya extraído. | El Santuario pregunta si vuelves: sales donde estabas. En el segundo caso dice que esa expedición ya acabó y no se queda a medias. | |
+| 6 | Portal con uno lejos; luego juntos; luego uno se sale a media cuenta. | Pide que os juntéis; cuenta en las dos pantallas; se corta; al acabar viajáis los dos y queda cerrado para ambos. | |
 
 ## Fases 268 a 272: élite por módulos, mapas limpios, táctil y luz de amigos
 

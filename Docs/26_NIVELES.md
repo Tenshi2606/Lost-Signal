@@ -74,8 +74,8 @@ Una `ZonaTrigger` con la variable `Botin` = Id de `DatosGame.ZonasBotin`. Las ca
 ## 7. HUD (fase 128)
 - Abajo a la izquierda, un solo bloque: ruido, vida (con el número dentro) y estamina. El número salía media línea más arriba porque el texto estaba centrado sobre su propia Y: `Texto_Vida` tiene que seguir con alineación vertical **arriba** (fase 129).
 - Abajo a la derecha, el arma: nombre, balas en grande, reserva y una barra del cargador que se pone roja al 25 %. Sin arma no sale. Con botones táctiles pasa arriba.
-- Abajo en el centro, el uso rápido. Arriba a la izquierda, las misiones.
-- Todo en `DatosGame.Config.HUD`, `HUDVida`, `HUDEnergia`, `UsoRapido`, `Misiones` y `Ruido.Medidor`.
+- Abajo en el centro, los accesos rápidos (ADR-159). Arriba a la izquierda, las misiones.
+- Todo en `DatosGame.Config.HUD`, `HUDVida`, `HUDEnergia`, `Accesos.HUD`, `Misiones` y `Ruido.Medidor`.
 
 ## 8. Límites conocidos
 - En el editor los niveles se ven a plena luz: la luz sale al previsualizar.

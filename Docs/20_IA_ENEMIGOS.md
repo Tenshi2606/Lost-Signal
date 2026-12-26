@@ -69,6 +69,10 @@ guardia ──te ve──▶ alerta ──Reaccion s──▶ persigue ◀──
 - `IA.Engano` {Chance, Cada, Distancia, Dura, Gesto, Vida, Perdona}: se agacha y se levanta para que te confíes; `Perdona` es cuántos disparos aguanta antes de ir a matar.
 - `Esquiva.Siempre` y `.Cubre`: rueda siempre que puede y hacia algo que lo tape. `Incursion.Pista.Presas`: cuántas de sus pistas llevan a otros enemigos y no a ti.
 
+**Fase 275 (ADR-157).** Pieza Explosivos: todos se apartan de una granada. `Config.IA.Granada` vale para todos; `Enemigos.<X>.IA.Granada` lo cambia campo a campo (el élite reconoce las suyas y no se mete en un callejón).
+
+**Fase 281 (ADR-164).** Pieza Posicion: la distancia y la táctica salen del arma. `Config.IA.Posicion` = lista de perfiles {Nombre, Hasta (px de alcance útil), Distancia {Ataque, Suelo, Tope, Preferida, Minima}, Tactica, IA}. Un robot solo escribe lo que le hace distinto. `Tactica.Aborda` {Radio, Avance, Cada, Velocidad}: ir de cobertura en cobertura. `Tactica.Retrocede` {Desde, Velocidad, Salidas}: correr hacia atrás disparando sin meterse en un callejón.
+
 ## 1. Qué había (antes de la fase 97)
 
 | Pieza | Dónde | Qué hace | Veredicto |

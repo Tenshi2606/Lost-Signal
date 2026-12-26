@@ -10,7 +10,7 @@
 - Se cierra cuando funciona, se integra, guarda bien, no va más lento, se ve y se oye, y no rompe lo que había.
 
 ## Orden recomendado
-el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de EST-04 y EST-05 (jugando). Al final, EST-15. Lo marcado ⏸ depende de que el usuario juegue.
+el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de EST-04 y EST-05 (jugando), y las pruebas de las fases 273 a 283 (`Docs/12`). Al final, EST-15. Lo marcado ⏸ depende de que el usuario juegue.
 
 ## P0 — Bugs y estabilidad
 
@@ -285,6 +285,17 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-101 Nada encima de nada (fases 269 y 272) | mapas | ocupación común de `lsReparto`; ADR-153 | nada | cero solapes en los siete mapas y montar cuesta la mitad. **Hecho y simulado:** `reparto.js` |
 | ◐ EST-102 Táctil sin toques cruzados (fase 270) | táctil | dedo con dueño, botones recolocados; ADR-154 | nada | **Hecho y simulado:** `sim.js`, `datos.py` |
 | ◐ EST-103 Luz de cada jugador y menos datos (fase 271) | multijugador | ADR-155 | EST-87 | **Hecho y simulado:** `red.js` |
+| ◐ EST-104 Levantar, ver el daño y volver a la partida (fase 274) | multijugador | causa: la opción de levantar nunca salía; ADR-156 | EST-87 | se levanta una vez y por uno; quien vuelve no se duplica. **Hecho y simulado:** `red.js`, `sim.js` |
+| ◐ EST-105 Explosiones para todos y robots que huyen (fase 275) | combate, IA | ADR-157 | nada | hiere a cualquiera una vez; todos se apartan. **Hecho y simulado:** `sim.js`, `navegacion.js`, `red.js` |
+| ◐ EST-106 Luz que se colaba por las paredes (fase 273) | luz | huecos en puntas y esquinas de las sombras, sombras sin mover en mapas sin fin y luz un fotograma tarde; `Docs/26` §3 | nada | en 72.000 rayos por nivel se cuelan 86, 79 y 41 (antes 5.294, 5.839 y 2.833). **Hecho y simulado:** `sim.js` |
+| ◐ EST-107 Portales que se cruzan juntos y se cierran (fase 276) | expedición | `lsViaje`; ADR-158 | EST-87 | cuenta común, se corta, no se repite, se cierra para todos. **Hecho y simulado:** `red.js`, `sim.js` |
+| ◐ EST-108 Accesos rápidos por categoría (fase 277) | jugador | pieza Accesos de `lsInv`; ADR-159 | nada | nunca gasta algo que no sirve. **Hecho y simulado:** `sim.js`, `azar.js` |
+| ◐ EST-109 Embestida (fase 278) | jugador | `Config.Jugador.Habilidades`; ADR-160 | nada | un golpe por enemigo, sin cruzar paredes. **Hecho y simulado:** `sim.js` |
+| ◐ EST-110 Mochilas con contenido y llavero (fase 279) | inventario | zonas de una sola lista; ADR-161 y 162 | nada | nada se pierde ni se duplica, tampoco en partidas viejas. **Hecho y simulado:** `sim.js`, `guardado.js`, `azar.js` |
+| ◐ EST-111 «Tu expedición» y encargos por nivel (fase 280) | interfaz | `Misiones.<Id>.Mapa`; ADR-163 | nada | cada nivel enseña los suyos. **Hecho y simulado:** `sim.js`, `datos.py` |
+| ◐ EST-112 Robots según su arma (fase 281) | IA | `Config.IA.Posicion`; ADR-164 | nada | corta se acerca tapado, larga guarda distancia. **Hecho y simulado:** `navegacion.js` |
+| ◐ EST-113 Sonido de arma rota (fase 282) | sonido | ADR-165 | nada | suena una vez. **Hecho y simulado:** `sim.js` |
+| ◐ EST-114 Interfaz táctil que se adapta (fase 283) | táctil | ADR-166 | nada | nada se pisa ni se sale en tres formas de pantalla. **Hecho y simulado:** `sim.js`, `datos.py` |
 
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
