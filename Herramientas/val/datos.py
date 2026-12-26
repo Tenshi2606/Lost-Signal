@@ -102,6 +102,9 @@ for _i, (_n, _b) in enumerate(_tb): # todos con todos, tambien los de panel abie
     if _b["R"] < 30 or not (_b["R"] <= _b["X"] <= 1280 - _b["R"] and _b["R"] <= _b["Y"] <= 720 - _b["R"]): err(f"Config.Tactil.Botones.{_n}: R de 30 o mas y entero dentro de la pantalla")
     for _m, _c in _tb[_i + 1:]:
         if ((_b["X"] - _c["X"]) ** 2 + (_b["Y"] - _c["Y"]) ** 2) ** .5 < _b["R"] + _c["R"] + 8: err(f"Config.Tactil.Botones: {_n} y {_m} se tocan (deja 8 px)")
+_ti = D["Config"]["Tactil"].get("Inventario") or {} # ADR-166
+if D["Config"]["Tactil"].get("Pantalla") not in ("", "scaleOuter"): err("Config.Tactil.Pantalla: \"\" o \"scaleOuter\" (los otros modos pueden dejar cosas fuera)")
+if not (_ti.get("Celda", 0) >= D["Config"]["Inventario"]["Celda"] and _ti.get("Margen", 0) >= 84 and 34 <= _ti.get("Boton", 0) <= 36 and _ti.get("Holgura", -1) >= 0 and _ti.get("Alza", -1) >= 0): err("Config.Tactil.Inventario {Celda (tope), Margen de 84 o mas, Boton 34-36, Holgura, Alza}")
 for _n, _b in D["Config"]["Tactil"].get("Botones", {}).items():
     if _n in ("Joystick", "*"): err(f"Config.Tactil.Botones.{_n}: nombre reservado")
 for k, d in I.items():
