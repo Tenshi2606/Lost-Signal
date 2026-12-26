@@ -492,6 +492,21 @@ for e in _H.get("Etiquetas", []):
     if not D["Textos"]["HUD"].get(e.get("Clave")): err(f"Config.HUD.Etiquetas: falta Textos.HUD.{e.get('Clave')}")
 for q, b in [("Paneles", x) for x in _H.get("Paneles", [])] + [("Arma", _H.get("Arma", {}))]:
     if not (0 <= b.get("X", -1) and 0 <= b.get("Y", -1) and b["X"] + b["Ancho"] <= 1280 and b["Y"] + b["Alto"] <= 720): err(f"Config.HUD.{q}: se sale de la pantalla")
+# Posicion segun el arma (lsIA pieza Posicion, ADR-164): perfiles de corto a largo, completos y que valgan para todas las armas; con lo que cambie cada ficha, las distancias siguen en orden
+_PO = D["Config"]["IA"].get("Posicion") or []; _cp = lambda q: isinstance(q, (int, float))
+if [q.get("Hasta") for q in _PO] != sorted(q.get("Hasta", 0) for q in _PO) or not _PO: err("Config.IA.Posicion: de menor a mayor Hasta")
+for q in _PO:
+    for f in ("Ataque", "Suelo", "Tope", "Preferida", "Minima"):
+        if not _cp((q.get("Distancia") or {}).get(f)): err(f"Config.IA.Posicion.{q.get('Nombre')}: falta Distancia.{f}")
+    for f in ("Agresividad", "BuscaCobertura", "Exposicion", "Recuperacion"):
+        if not _cp((q.get("Tactica") or {}).get(f)): err(f"Config.IA.Posicion.{q.get('Nombre')}: falta Tactica.{f}")
+for k, w in A.items():
+    if _PO and w["DistanciaMax"] / (2 if w.get("Proyectiles", 1) > 1 else 1) > _PO[-1]["Hasta"]: err(f"Armas.{k}: ningun perfil de Config.IA.Posicion llega a su alcance")
+for k, e in EN.items():
+    if e["Combate"].get("Tipo") != "arma": continue
+    for q in _PO:
+        _d = {**q["Distancia"], **(e["Combate"].get("Distancia") or {})}
+        if not 0 < _d["Minima"] < _d["Preferida"] <= 1 or not 0 < _d["Ataque"] <= 1 or _d["Suelo"] > _d["Tope"]: err(f"Enemigos.{k}: con el perfil {q['Nombre']}, Minima < Preferida <= 1 (partes de Ataque), Ataque <= 1 y Suelo <= Tope")
 for k, e in EN.items():
     if k not in objetos: err(f"Enemigos.{k}: no existe el objeto {k}")
     for h, i in (e.get("Equipo") or {}).items():  # mismos huecos y objetos que el jugador
@@ -504,13 +519,11 @@ for k, e in EN.items():
     if K.get("Tipo") == "arma":
         w = A.get((I.get((e.get("Equipo") or {}).get("Arma1")) or {}).get("ArmaId"))
         if not w: err(f"Enemigos.{k}: Combate.Tipo arma sin Equipo.Arma1")
-        elif K["Distancia"]["Ataque"] > w["DistanciaMax"]: err(f"Enemigos.{k}: Combate.Distancia.Ataque mayor que el alcance de su arma")
         elif not any(d.get("Tipo") == "municion" and d.get("Calibre") == w.get("Calibre") for d in I.values()): err(f"Enemigos.{k}: ningun objeto de municion para el calibre de su arma")
     AR, AL = K.get("Arma") or {}, e["IA"].get("Alarma")
     for z in AR.get("Azar") or []:  # su arma sale al azar de aqui: las mismas reglas que Equipo.Arma1
         w = A.get((I.get(z.get("ItemId")) or {}).get("ArmaId"))
         if not w or not z.get("Peso", 0) > 0: err(f"Enemigos.{k}: Combate.Arma.Azar '{z.get('ItemId')}' no es un arma o no tiene Peso > 0")
-        elif K["Distancia"]["Ataque"] > w["DistanciaMax"]: err(f"Enemigos.{k}: Combate.Distancia.Ataque mayor que el alcance de {z['ItemId']}")
     if not 0 <= AR.get("Aviso", 0) < K["Cadencia"]: err(f"Enemigos.{k}: Combate.Arma.Aviso entre 0 y Combate.Cadencia (apunta dentro de la pausa entre rafagas)")
     if AR.get("Proyectil") and AR["Proyectil"] not in D["Proyectiles"]: err(f"Enemigos.{k}: Combate.Arma.Proyectil '{AR['Proyectil']}' no esta en Proyectiles")
     if AL and not (AL.get("Alcance", 0) > 0 and AL.get("Cada", 0) > 0 and AL.get("VFX") in VF): err(f"Enemigos.{k}: IA.Alarma necesita Alcance y Cada > 0 y un VFX que exista")
@@ -678,6 +691,11 @@ def acciones(ac, de, OB):  # las de una mision (Eventos) y las de un evento de m
 for k, m in D.get("Misiones", {}).items():
     if k not in ofrecidas: avisos.append(f"Misiones.{k}: ningun vendedor la ofrece")
     if not m.get("Objetivos"): err(f"Misiones.{k}: sin Objetivos")
+    # Mapa = pestana del tablon (ADR-163): un nivel que exista, o "" si vale en cualquiera; si todo lo que pide pasa en un solo nivel, tiene que ser ese
+    _mz = {q["Mapa"] for q in m.get("Objetivos") or [] if isinstance(q.get("Mapa"), str) and q["Mapa"]}
+    if "Mapa" not in m: err(f"Misiones.{k}: falta Mapa (Id de Mapas, o \"\" si vale en cualquiera)")
+    elif m["Mapa"] and m["Mapa"] not in D["Mapas"]: err(f"Misiones.{k}: Mapa '{m['Mapa']}' no esta en Mapas")
+    elif len(_mz) == 1 and len([q for q in m["Objetivos"] if q.get("Mapa")]) == len(m["Objetivos"]) and m["Mapa"] not in _mz: err(f"Misiones.{k}: Mapa '{m['Mapa']}' pero todo pasa en {_mz}")
     for r in m.get("Desbloquea") or []:
         if r not in D["Mapas"]: err(f"Misiones.{k}: Desbloquea '{r}' no esta en Mapas")
     for r in m.get("Requiere") or []:
@@ -787,7 +805,7 @@ def capa(base, ov, ruta):  # una traduccion solo puede tapar textos que existen 
 for cod, tr in (IDI.get("Traducciones") or {}).items():
     if cod not in (IDI.get("Lista") or {}): err(f"Idiomas.Traducciones.{cod}: no esta en Lista")
     capa(D, tr, f"Idiomas.Traducciones.{cod}")
-EFMOD = {"Desarme", "AlijoFilas", "Descuento", "ExtraccionRapida", "AlmacenCupo", "Stat", "Integridad", "CajaFuerte"}
+EFMOD = {"Desarme", "AlijoFilas", "Descuento", "ExtraccionRapida", "AlmacenCupo", "Stat", "Integridad", "CajaFuerte", "Llavero"}
 SUST = {}
 for k, m in MODS.items():
     if not m.get("Nombre") or not m.get("Niveles"): err(f"Modulos.{k}: faltan Nombre o Niveles")
@@ -906,6 +924,19 @@ CF = D["Config"]["CajaFuerte"]
 if sum((nv.get("Efectos") or {}).get("CajaFuerte", 0) for m in MODS.values() for nv in m["Niveles"]) > len(CF["Tamanos"]): err("Config.CajaFuerte.Tamanos: faltan tamanos para los niveles que la dan")
 for t_ in CF["NoAcepta"]:
     if t_ not in {d.get("Tipo") for d in I.values()}: err(f"Config.CajaFuerte.NoAcepta: ningun objeto es de tipo '{t_}'")
+
+# Llavero y mochilas (ADR-161 y 162): los niveles del modulo tienen su tamano; una mochila solo admite otras con menos casillas que ella (sin ciclos y sin ganar sitio)
+LV = D["Config"]["Llavero"]["Tamanos"]
+if sum((nv.get("Efectos") or {}).get("Llavero", 0) for m in MODS.values() for nv in m["Niveles"]) != len(LV): err("Config.Llavero.Tamanos: uno por nivel que da llavero")
+if any(b_["w"] * b_["h"] <= a_["w"] * a_["h"] for a_, b_ in zip(LV, LV[1:])) or any(t_["w"] > 4 or t_["h"] > 2 for t_ in LV): err("Config.Llavero.Tamanos: cada nivel, mas grande que el anterior; como mucho 4x2 (lo que cabe en el panel)")
+for k, d in I.items():
+    if d["Tipo"] == "llave" and (d["Ancho"], d["Alto"], d["MaxPila"]) != (1, 1, 1): err(f"Items.{k}: una llave ocupa una casilla y no se apila")
+    if d["Tipo"] != "mochila": continue
+    if d["CapAncho"] > 8 or d["CapAlto"] > 6: err(f"Items.{k}: como mucho 8x6 casillas (lo que cabe en el panel)")
+    for g_ in d.get("Guarda", []):
+        o_ = I.get(g_, {})
+        if o_.get("Tipo") != "mochila" or o_["CapAncho"] * o_["CapAlto"] >= d["CapAncho"] * d["CapAlto"]: err(f"Items.{k}.Guarda: '{g_}' tiene que ser una mochila mas pequena")
+if not all(isinstance(D["Config"]["Mochilas"].get(c_), (int, float)) and D["Config"]["Mochilas"][c_] >= 0 for c_ in ("Profundidad", "Llenas")): err("Config.Mochilas: faltan Profundidad y Llenas")
 
 # Desarmar (fase 159): cada calidad da material que existe; el modulo nunca devuelve mas de lo que vale el objeto (fabricar y desarmar no da dinero)
 DS = D["Config"]["Desarme"]

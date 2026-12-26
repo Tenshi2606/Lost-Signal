@@ -43,9 +43,9 @@ for n in sorted(set(D["Enemigos"]) | set(grupo)):
         if a not in anims: mal(n, "sin animacion", a)
     if "Basico" in E: mal(n, "tiene datos viejos (Basico): copia la forma de otro enemigo (Docs/22 §2)")
     pide = dict(CAMPOS)
-    if K.get("Tipo") == "arma": pide.update({"Combate.Arma": ["Rafaga", "Cadencia", "Recarga", "Dispersion", "VelocidadBala", "Giro"], "Loot": ["Arma", "Piezas"], "Loot.Municion": ["Chance", "Min", "Max"]})
+    if K.get("Tipo") == "arma": pide.pop("Combate.Distancia"); pide.update({"Combate.Arma": ["Rafaga", "Cadencia", "Recarga", "Dispersion", "VelocidadBala", "Giro"], "Loot": ["Arma", "Piezas"], "Loot.Municion": ["Chance", "Min", "Max"]})
     elif K.get("Tipo") != "ninguno": pide["Combate.Golpe"] = ["Preparacion", "Duracion", "Fija"]
-    if mov == "rango": pide["IA.Tactica"] = ["Agresividad", "BuscaCobertura", "Exposicion", "Recuperacion"]
+    if mov == "rango" and K.get("Tipo") != "arma": pide["IA.Tactica"] = ["Agresividad", "BuscaCobertura", "Exposicion", "Recuperacion"]
     for man, campos in (("Zigzag", ["Paso", "Ancho", "Velocidad"]), ("Esquiva", ["Chance", "Distancia", "Paso", "Velocidad", "Impulso", "Cada"]), ("Dash", ["Cada", "Paso", "Velocidad", "Impulso"]), ("Acecha", ["Distancia", "Angulo", "Paciencia"]), ("Huida", ["Distancia", "Aliados", "Velocidad"]), ("Energia", ["Max", "Regen", "Retardo", "Rodar", "Reserva"]), ("Cautela", ["Distancia", "Mira", "Cada", "Sigilo"]), ("Engano", ["Chance", "Cada", "Dura", "Gesto", "Vida", "Perdona"])): # Docs/31 §3
         if man == "Dash" and man in E["IA"] and E["IA"][man]["Velocidad"] * E["Stats"]["Velocidad"] > 600: mal(n, "IA.Dash pasa de 600 px/s")
         if man in E["IA"] or (man == "Huida" and E["IA"].get("Perfil") == "vigia"): pide["IA." + man] = campos

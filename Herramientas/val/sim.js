@@ -96,7 +96,7 @@ const C=40, CELDA=G('DatosGame').getChild('Config').getChild('Inventario').getCh
 let hub=mkScene('Santuario');
 run(LIB,hub); const L=hub.game.lsInv||globals; // lsInv lives on game
 const PROGB=codeMarked('// Progresion (Sis_Objetos)'), MISB=codeMarked('// Misiones (Sis_Objetos)'), MTICK=codeMarked('// Misiones (Sis_Expedicion)'), MHUD=codeMarked('// Misiones en el HUD'); run(PROGB,hub); run(MISB,hub); run(codeMarked('// Modulos del Santuario (Sis_Objetos'),hub); run(codeMarked('// Centro de expediciones (Sis_Objetos'),hub); assert.equal(typeof hub.getGame().lsProgreso.version,'number'); assert.equal(typeof hub.getGame().lsModulos.version,'number');
-const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===47);
+const Lib=hub.getGame().lsInv; assert(Lib && Lib.version===48);
 // fase 64: las pruebas viejas de vendedores usan el camino directo (sin Dialogo); el dialogo se prueba al final con DLG0
 const REC0=G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').getAsNumber(); G('DatosGame').getChild('Config').getChild('Saqueo').getChild('Recogida').getChild('Max').setNumber(0);
 const DLG0={}; ['Armero','Chatarrero','Encargado','Ingeniero','Mecanico'].forEach(k=>{ const v=G('DatosGame').getChild('Vendedores').getChild(k); DLG0[k]=v.getChild('Dialogo').toJSObject(); v.removeChild('Dialogo'); });
@@ -125,19 +125,33 @@ inp('Inventario',1); frame(hub,UI);
 const est=hub.svars.get('EstadosGame');
 assert.equal(est.getChild('UIAbierta').getAsNumber(),1); assert.equal(est.getChild('Pausa').getAsNumber(),0,'el inventario no pausa (ADR-111)'); assert.equal(hub.tm.scale,1,'el tiempo sigue');
 frame(hub,UI); assert(hub.cam.z>2.5,'zoom acercandose');
-// mochilas: sin mochila 4x3; equipada da su tamano; no se quita si lo de dentro no cabe (luego base 8x6 para el resto)
-{ const IM=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Mochila'), PM=G('Perfil').getChild('Mochila'), slot=[80+10*C+2*(2*C+14)+5,70+1*(2*C+26)+5]; /* Mochila: Pos {Col 2, Fila 1} */
-  assert.deepEqual(Lib.grid('Mochila'),{w:4,h:3},'sin mochila 4x3');
-  Lib.meter(PM,Lib.nueva('MochilaMediana',1),'Mochila'); hub.lsInvUI.sucio=true; frame(hub,UI);
-  const mm=P().Mochila.find(e=>e.ItemId==='MochilaMediana'); mouse(hub,40+mm.X*C+5,200+mm.Y*C+5,true); frame(hub,UI); mouse(hub,...slot,true); frame(hub,UI); mouse(hub,...slot,false); frame(hub,UI);
-  assert.equal(P().Equipo.Mochila.ItemId,'MochilaMediana','mochila al hueco'); assert.deepEqual(Lib.grid('Mochila'),{w:6,h:5},'mochila equipada 6x5');
-  const ch=Lib.nueva('Chatarra',1); ch.X=5; ch.Y=4; PM.fromJSObject(P().Mochila.concat([ch])); hub.lsInvUI.sucio=true;
-  mouse(hub,...slot,true); frame(hub,UI); mouse(hub,600,650,false); frame(hub,UI);
-  assert.equal(P().Equipo.Mochila.ItemId,'MochilaMediana','no se quita: no cabe'); assert(/Vacia la mochila/.test(hub.lsAviso.texto),'aviso mochila');
-  PM.fromJSObject(P().Mochila.filter(e=>e.uid!==ch.uid)); hub.lsInvUI.sucio=true;
-  mouse(hub,...slot,true); frame(hub,UI); assert.equal(P().Equipo.Mochila.ItemId,'','ahora si se levanta'); mouse(hub,600,650,false); frame(hub,UI);
-  assert.equal(P().Equipo.Mochila.ItemId,'MochilaMediana','soltar fuera en el Santuario = vuelve');
-  G('Perfil').getChild('Equipo').getChild('Mochila').fromJSObject(Lib.vacio()); IM.getChild('Ancho').setNumber(8); IM.getChild('Alto').setNumber(6); hub.lsAviso=null; hub.lsInvUI.sucio=true; frame(hub,UI); }
+const cel=e=>[40+e.X*C+5,200+(e.Seccion==='Bolsa'?Lib.grid('Mochila').h*C+46:0)+e.Y*C+5]; // esquina de un objeto en los bolsillos o, debajo, en la mochila puesta
+// mochilas (ADR-161): bolsillos 4x3 siempre; la puesta anade sus casillas debajo y se mueve con lo que lleva (luego bolsillos 8x6 para el resto)
+{ const IM=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Mochila'), PF=G('Perfil'), PM=PF.getChild('Mochila'), AL=PF.getChild('Alijo'), EM=PF.getChild('Equipo').getChild('Mochila'), slot=[80+10*C+2*(2*C+14)+5,70+1*(2*C+26)+5]; /* Mochila: Pos {Col 2, Fila 1} */
+  const tira=(a,b)=>{ hub.lsInvUI.sucio=true; mouse(hub,...a,true); frame(hub,UI); mouse(hub,...b,true); frame(hub,UI); mouse(hub,...b,false); frame(hub,UI); }, cosas=()=>{ const n={}; [P().Mochila,P().Alijo,Object.values(P().Equipo)].flat().filter(e=>e.ItemId).forEach(function f(e){ n[e.ItemId]=(n[e.ItemId]||0)+e.Cantidad; Lib.contenido(e).forEach(f); }); return JSON.stringify(Object.entries(n).sort()); }, pon=(e,S,x,y)=>Object.assign(e,{X:x,Y:y},S?{Seccion:S}:{});
+  const m0=PM.toJSObject(), a0=AL.toJSObject(), N=id=>Lib.nueva(id,1), ll=(id,...c)=>{ const e=N(id); e.Estado.Contenido=c.map((k,j)=>pon(N(k),'',j,0)); return e; };
+  assert.deepEqual([Lib.grid('Mochila'),Lib.grid('Bolsa')],[{w:4,h:3},{w:0,h:0}],'sin mochila, solo los bolsillos'); assert.equal(Lib.meter(PM,N('MochilaMediana'),'Mochila'),1,'una mochila no va a los bolsillos');
+  assert(Lib.equiparLibre(PF,ll('MochilaMediana','Chatarra')),'se pone sola'); assert.deepEqual(Lib.grid('Bolsa'),{w:6,h:5}); assert.equal(P().Mochila.find(e=>e.ItemId==='Chatarra').Seccion,'Bolsa','lo que traia, a sus casillas'); assert(!P().Equipo.Mochila.Estado.Contenido,'y no por duplicado');
+  PM.fromJSObject([...m0,pon(N('Chatarra'),'Bolsa',5,4),pon(N('Componentes'),'Bolsa',0,0)]); const todo=cosas(), kg=Lib.peso(PF);
+  hub.lsInvUI.sucio=true; frame(hub,UI); assert(hub.getObjects('UI_Inv_Texto').some(t=>/^BOLSILLOS/.test(t.text))&&hub.getObjects('UI_Inv_Texto').some(t=>/^Mochila mediana\s+2\/30/.test(t.text)),'dos bloques con su nombre');
+  mouse(hub,...slot,true); frame(hub,UI); assert(!P().Equipo.Mochila.ItemId&&P().Mochila.length===m0.length,'al levantarla se va todo con ella'); assert.equal(hub.lsInvUI.drag.e.Estado.Contenido.length,2); mouse(hub,600,650,false); frame(hub,UI);
+  assert.equal(cosas(),todo,'soltar fuera en el Santuario = vuelve entera'); assert.deepEqual(P().Mochila.filter(e=>e.Seccion==='Bolsa').map(e=>[e.X,e.Y]).sort(),[[0,0],[5,4]],'cada cosa en su sitio'); assert.equal(Lib.peso(PF),kg);
+  tira(cel(P().Mochila.find(e=>e.ItemId==='Componentes')),[40+3*C+5,200+2*C+5]); assert(!P().Mochila.find(e=>e.ItemId==='Componentes').Seccion,'de la mochila a un bolsillo'); assert.equal(cosas(),todo);
+  tira(slot,[845,75]); assert.deepEqual([P().Equipo.Mochila.ItemId,P().Alijo.filter(e=>/Mochila|Chatarra/.test(e.ItemId)).map(e=>e.ItemId).sort().join()],['','Chatarra,MochilaMediana'],'en el almacen se vacia sola'); assert.equal(cosas(),todo);
+  // cambiarla por otra: lo que llevabas pasa a la nueva y la vieja va a donde estaba
+  AL.fromJSObject([pon(N('MochilaGrande'),'General',0,0)]); Lib.mochilaVar(PF).fromJSObject(ll('MochilaPequena','Chatarra','Componentes','Cinta')); const t2=cosas(); tira([845,75],slot);
+  assert.equal(P().Equipo.Mochila.ItemId,'MochilaGrande'); assert.deepEqual(P().Alijo.map(e=>e.ItemId),['MochilaPequena']); assert.equal(P().Mochila.filter(e=>e.Seccion==='Bolsa').length,2,'Componentes se junto con la pila del bolsillo'); assert.equal(cosas(),t2,'nada se pierde ni se repite');
+  // mochilas dentro de mochilas
+  assert.equal(Lib.meter(PM,N('MochilaGrande'),'Mochila'),1,'no cabe una igual'); assert.equal(Lib.meter(PM,ll('MochilaPequena','Silenciador','Chatarra'),'Mochila'),0,'una mas pequena, con sus cosas'); assert.equal(Lib.meter(PM,ll('MochilaPequena','Silenciador'),'Mochila'),1,'otra con cosas, no'); assert.equal(Lib.meter(PM,N('MochilaMediana'),'Mochila'),0,'vacias, las que quepan');
+  const hondo=N('MochilaMediana'); hondo.Estado.Contenido=[pon(ll('MochilaPequena','Cinta'),'',0,0)]; PM.fromJSObject([]); assert.equal(Lib.meter(PM,hondo,'Mochila'),1,'mochila en mochila en mochila, no'); assert.equal(Lib.meter({toJSObject:()=>[],fromJSObject(){}},ll('MochilaPequena','Silenciador'),{w:9,h:9}),1,'en una caja, solo vacia');
+  { const d=ll('MochilaPequena','Silenciador','Chatarra'); assert.equal(Lib.valor([d]),['MochilaPequena','Silenciador','Chatarra'].reduce((s,k)=>s+Lib.def(k).Valor,0)); assert(Math.abs(Lib.pesoDe(d)-['MochilaPequena','Silenciador','Chatarra'].reduce((s,k)=>s+Lib.pesoDe(N(k)),0))<1e-9,'pesa lo de dentro');
+    Lib.meter(PM,d,'Mochila'); const t3=cosas(); hub.lsInvUI.sucio=true; frame(hub,UI); dcho(hub,...cel(P().Mochila[0]),UI); const op=hub.lsInvUI.ctx.ops.find(o=>o.k==='Vaciar'); assert(op,'se puede vaciar'); mouse(hub,op.x+5,op.y+5,false); frame(hub,UI); mouse(hub,op.x+5,op.y+5,true); frame(hub,UI); mouse(hub,op.x+5,op.y+5,false); frame(hub,UI);
+    assert.deepEqual(P().Mochila.map(e=>e.ItemId).sort(),['Chatarra','MochilaPequena','Silenciador']); assert.equal(cosas(),t3); }
+  // llavero: sin el modulo, como siempre; con el, cada llave a su casilla y solo llaves
+  { const M=PF.getChild('Santuario').getChild('Modulos'), s0=M.toJSObject(); PM.fromJSObject([]); assert.equal(Lib.grid('Llavero').w,0); Lib.meter(PM,N('Tarjeta'),'Mochila'); assert(!P().Mochila[0].Seccion,'sin llavero, al bolsillo'); M.fromJSObject({...s0,Llavero:{Nivel:1}}); assert.deepEqual(Lib.grid('Llavero'),{w:4,h:1});
+    for(let j=0;j<4;j++) Lib.meter(PM,N('LlaveArchivo'),'Mochila'); Lib.meter(PM,N('Cinta'),'Mochila','Llavero'); assert.deepEqual(P().Mochila.map(e=>e.ItemId+(e.Seccion||'')),['Tarjeta',...Array(4).fill('LlaveArchivoLlavero'),'Cinta']); Lib.meter(PM,N('LlaveArchivo'),'Mochila'); assert(!P().Mochila[6].Seccion,'lleno: al bolsillo'); assert.equal(Lib.contar(PM,e=>e.ItemId==='LlaveArchivo'),5,'las puertas las cuentan igual');
+    assert.equal(Lib.ordenarZonas(P().Mochila).filter(e=>e.Seccion==='Llavero').length,4,'ordenar no las saca'); M.fromJSObject({...s0,Llavero:{Nivel:2}}); assert.deepEqual(Lib.grid('Llavero'),{w:4,h:2}); hub.lsInvUI.sucio=true; frame(hub,UI); assert(hub.getObjects('UI_Inv_Texto').some(t=>/^Llavero/.test(t.text)),'se ve su panel'); M.fromJSObject(s0); }
+  EM.fromJSObject(Lib.vacio()); PM.fromJSObject(m0); AL.fromJSObject(a0); IM.getChild('Ancho').setNumber(8); IM.getChild('Alto').setNumber(6); hub.lsAviso=null; hub.lsInvUI.sucio=true; frame(hub,UI); }
 // arrastrar pistola del hueco Arma1 (40,70) al alijo celda (0,0): alijo x = 1280-40-400 = 840, y=70
 mouse(hub,60,80,true); frame(hub,UI); assert.equal(P().Equipo.Arma1.ItemId,'','pistola levantada');
 mouse(hub,840+10,70+10,true); frame(hub,UI); mouse(hub,850,80,false); frame(hub,UI);
@@ -222,7 +236,7 @@ assert(hub.getObjects('UI_Inv_Icono').length===0 && hub.getObjects('UI_Inv_Texto
   tab('Equipo'); der(...at('PlacaTitanio')); hacerTrato(); assert.equal(cr(),60); assert(/falta/.test(aviso())); assert(!P().Mochila.some(e=>e.ItemId==='PlacaTitanio')); assert.equal(L().length,1,'sigue en la casilla');
   der(...enZ(()=>true)); assert.equal(L().length,0,'clic derecho la quita');
   // vender arrastrando a su panel: sale de la mochila a la casilla (protegido), el valor se ve al momento y se cobra al hacer el trato
-  const enM=id=>{const e=P().Mochila.find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5];};
+  const enM=id=>{const e=P().Mochila.find(e=>e.ItemId===id); return [...cel(e)];};
   const arr=(a,b)=>{ mouse(hub,a[0],a[1],true); frame(hub,COM,UI); mouse(hub,b[0],b[1],true); frame(hub,COM,UI); mouse(hub,b[0],b[1],false); frame(hub,COM,UI); };
   const val=Math.floor(35*VD.FactorCompra);
   // lo comprado no se vende hasta extraerlo (fase 146)
@@ -317,6 +331,13 @@ G('DatosGame').getChild('Vendedores').getChild('Encargado').getChild('Misiones')
   // la mision que da una ubicacion abre su mapa al aceptarla (fase 139)
   { const p0=G('Perfil').toJSObject(), X=hub.getGame().lsExpediciones, PM=G('Perfil').getChild('Mapas'); PM.fromJSObject({}); G('Perfil').getChild('Progreso').getChild('Mejoras').getChild('Mejora_AccesoNivel1').setNumber(1); G('Perfil').getChild('Misiones').getChild('Activas').fromJSObject({});
     const fi=()=>MI.filas('Encargado').find(q=>q.id==='Mis_Nivel1'); assert(/ubicación de Nivel 1/.test(fi().lineas[1]),fi().lineas[1]); assert.equal(X.estado('Nivel1'),''); fi().hacer(); assert.equal(X.estado('Nivel1'),'abierto'); assert.equal(PM.getChild('Nivel1').getAsNumber(),2); assert.equal(MI.ubicacion('Mis_Nivel1'),'','ya la tienes'); G('Perfil').fromJSObject(p0); }
+  { // ADR-163: cada nivel tiene su pestana, de menos a mas peligro y al final la general; un nivel borrado o una mision vieja sin Mapa caen en la general, y «Tu expedicion» no repite nada
+    const p0=G('Perfil').toJSObject(), e0=G('Expedicion').toJSObject(), DMi=G('DatosGame').getChild('Misiones'), f=MI.filas('Encargado'), cats=[...new Set(f.map(q=>q.cat))]; assert.deepEqual(cats,['Nivel0','Nivel1','General']); assert(f.every((q,i)=>!i||f[i-1].cat===q.cat||cats.indexOf(f[i-1].cat)<cats.indexOf(q.cat)),'juntas');
+    assert.equal(f.length,G('DatosGame').getChild('Vendedores').getChild('Encargado').getChild('Misiones').toJSObject().length,'ninguna se pierde'); assert(f.filter(q=>q.cat==='Nivel1').every(q=>MI.def(q.id).Mapa==='Nivel1'));
+    DMi.getChild('Mis_Limpieza').getChild('Mapa').setString('Borrado'); assert.equal(MI.filas('Encargado').find(q=>q.id==='Mis_Limpieza').cat,'General'); DMi.getChild('Mis_Limpieza').getChild('Mapa').setString('Nivel0');
+    assert.deepEqual(MI.filasExpedicion(),[],'en el Santuario no hay expedicion'); G('Expedicion').getChild('Estado').setString('EnCurso'); G('Expedicion').getChild('MapaActual').setString('Nivel0'); G('Expedicion').getChild('Tiempo').setNumber(125);
+    G('Perfil').getChild('Misiones').getChild('Activas').fromJSObject({}); assert.deepEqual(MI.filasExpedicion().map(q=>q.id),['run','nada']); MI.aceptar('Mis_Limpieza'); const x=MI.filasExpedicion(); assert.deepEqual(x.map(q=>q.id),['run','Mis_Limpieza']); assert(/Nivel 0.*2:05/.test(x[0].titulo),x[0].titulo); assert(/0\/\d/.test(x[1].lineas[0]),x[1].lineas[0]);
+    G('Expedicion').fromJSObject(e0); G('Perfil').fromJSObject(p0); }
   // tope de activas
   G('DatosGame').getChild('Config').getChild('Misiones').getChild('MaxActivas').setNumber(2); G('Perfil').getChild('Progreso').getChild('Mejoras').getChild('Mejora_AccesoNivel1').setNumber(1);
   hablar(); assert(/maximo de encargos/.test(av()),av()); assert(!Pm().Activas.Mis_Nivel1,'tope de 2'); G('DatosGame').getChild('Config').getChild('Misiones').getChild('MaxActivas').setNumber(3);
@@ -367,20 +388,20 @@ assert.equal(E().ArmaActual.Reserva,1);
   assert.equal(st().Dano,20); assert.equal(st().Ruido,85); assert.equal(st().CapacidadCargador,12);
   ['Silenciador','CargadorAmpliado','CulataTactica'].forEach(i=>Lib.meter(moch,Lib.nueva(i,1),'Mochila'));
   assert(!Lib.encajaPieza(Lib.def('CulataTactica'),'Pistola','Culata'),'la pistola no tiene culata'); assert(Lib.encajaPieza(Lib.def('CulataTactica'),'SK9','Culata'));
-  const pos=id=>{const e=moch.toJSObject().find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5];};
+  const pos=id=>{const e=moch.toJSObject().find(e=>e.ItemId===id); return [...cel(e)];};
   const clic=(x,y,der)=>{ mouse(map,x,y,false); if(der){ rapidoCon(map,EXP,CONT,UI); return; } mouse(map,x,y,true); frame(map,EXP,CONT,UI); mouse(map,x,y,false); frame(map,EXP,CONT,UI); };
   inp('Inventario',1); frame(map,EXP,CONT,UI); assert(map.lsInvUI.abierto);
   dcho(map,260,80,EXP,CONT,UI); assert.equal(map.lsInvUI.ctx.ops.map(o=>o.k+':'+o.t).join(),'Mover:Quitar,SacarBalas:SacarBalas,Inspeccionar:Inspeccionar,Soltar:Soltar','clic derecho abre las opciones'); clic(900,650); assert(!map.lsInvUI.ctx&&!map.lsInvUI.armaSel,'fuera: se cierra y se quita la eleccion');
   clic(260,80); assert(!map.lsInvUI.ctx,'el izquierdo no abre opciones'); assert.equal(map.lsInvUI.armaSel,E().Equipo.Arma2.uid,'el izquierdo elige el arma y ensena sus ranuras'); assert.equal(E().Equipo.Arma2.ItemId,'Arma_Pistola','vuelve a su hueco');
-  frame(map,EXP,CONT,UI); assert(map.getObjects('UI_Inv_Texto').some(t=>/ARMADO: Pistola/.test(t.text)),'panel de armado');
+  frame(map,EXP,CONT,UI); assert(map.getObjects('UI_Inv_Texto').some(t=>/^ARMADO/.test(t.text)),'panel de armado');
   clic(...pos('Silenciador'),true); assert.equal(E().Equipo.Arma2.Estado.Piezas.Bocacha.ItemId,'Silenciador','clic derecho = a su ranura');
-  const [cx,cy]=pos('CargadorAmpliado'); mouse(map,cx,cy,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,516,true); frame(map,EXP,CONT,UI); mouse(map,40+2*92+10,516,false); frame(map,EXP,CONT,UI);
+  const [cx,cy]=pos('CargadorAmpliado'); mouse(map,cx,cy,true); frame(map,EXP,CONT,UI); mouse(map,54+8*C+10,200+6*C+46+2*(C+7)+10,true); frame(map,EXP,CONT,UI); mouse(map,54+8*C+10,200+6*C+46+2*(C+7)+10,false); frame(map,EXP,CONT,UI);
   assert.equal(E().Equipo.Arma2.Estado.Piezas.Cargador.ItemId,'CargadorAmpliado','arrastrar a la ranura');
   clic(...pos('CulataTactica'),true); assert(moch.toJSObject().some(e=>e.ItemId==='CulataTactica'),'sin ranura: no se mueve');
   { // caja fuerte (fase 154): clic derecho en la mochila la guarda; un arma no entra; desde la caja vuelve a la mochila
     const N=G('Perfil').getChild('Santuario').getChild('Modulos').getChild('CajaFuerte').getChild('Nivel'), CF=G('Perfil').getChild('CajaFuerte'), m1=moch.toJSObject(); N.setNumber(1); moch.fromJSObject([]); Lib.meter(moch,Lib.nueva('Componentes',1),'Mochila'); Lib.meter(moch,Lib.nueva('Mira',1)||Lib.nueva('Cinta',1),'Mochila');
     map.getGame().lsModulos=hub.getGame().lsModulos; map.lsInvUI.sucio=true; frame(map,EXP,CONT,UI); assert(map.getObjects('UI_Inv_Texto').some(t=>/^Caja fuerte/.test(t.text)),'se ve su panel'); clic(...pos('Componentes'),true); assert.deepEqual(CF.toJSObject().map(e=>e.ItemId),['Componentes']); assert.equal(moch.toJSObject().length,1);
-    const cx=40+Lib.grid('Mochila').w*C+14+5; clic(cx,200+58+5,true); assert.equal(CF.toJSObject().length,0,'vuelve'); assert(moch.toJSObject().some(e=>e.ItemId==='Componentes'));
+    const cx=40+Lib.grid('Mochila').w*C+14+5; clic(cx,200+5,true); assert.equal(CF.toJSObject().length,0,'vuelve'); assert(moch.toJSObject().some(e=>e.ItemId==='Componentes'));
     moch.fromJSObject([]); Lib.meter(moch,Lib.nueva('Arma_Pistola',1),'Mochila'); frame(map,EXP,CONT,UI); const eq=G('Expedicion').getChild('Equipo').getChild('Arma1'), e1=eq.toJSObject(); eq.fromJSObject(Lib.nueva('Arma_Rifle',1)); clic(...pos('Arma_Pistola'),true); assert.equal(CF.toJSObject().length,0,'un arma no entra'); assert.equal(moch.toJSObject().length,1); eq.fromJSObject(e1);
     N.setNumber(0); moch.fromJSObject(m1); frame(map,EXP,CONT,UI); }
   assert(map.lsInvUI.armaSel,'armado abierto'); clic(900,650); assert(!map.lsInvUI.armaSel,'pulsar en vacio cierra el armado (fase 76)');
@@ -485,12 +506,13 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   const anda=seg=>{ for(let i=0;i<seg/0.016;i++){ vivos.forEach(e=>{ const p=e.pf; if(!p||!p.dest) return; const dx=p.dest[0]-e.x, dy=p.dest[1]-e.y, d=Math.hypot(dx,dy), a=p.v*0.016; if(d<=a){ e.setPosition(...p.dest); p.dest=null; p.sp=0; } else { e.setPosition(e.x+dx/d*a,e.y+dy/d*a); p.sp=p.v; } }); piensa(); } };
   const sk=nace('Skorn',1000,1000,{Mirada:180}); const A=()=>ver(sk), enc=()=>sk.getVariables().get('Estado').getChild('Encombate').getAsNumber();
   assert.deepEqual([A().CasaX,A().CasaY,A().MiradaBase,A().Estado],[1000,1000,180,'guardia'],'puesto y mirada del editor');
-  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===34 && map.getGame().lsNav.version===7 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA; delete DEF.IA.Zigzag; // aqui se prueba ir recto; el zigzag, rodear y esquivar, en navegacion.js (con movimiento)
+  pl.setPosition(5000,5000); vivos=[sk]; run(IA,map); assert(LI().version===35 && map.getGame().lsNav.version===7 && sk.lsIA,'memoria creada'); const DEF=map.lsIADefs.Enemigos.Skorn, CF=map.lsIADefs.IA; delete DEF.IA.Zigzag; // aqui se prueba ir recto; el zigzag, rodear y esquivar, en navegacion.js (con movimiento)
   // fase 248: la vista sale del arma; con mira ve y dispara de mas lejos, con subfusil ve menos; oido, cono y cerca, iguales
   { const LE=map.lsIADefs.Enemigos, W=map.getGame().lsInv, v=(n,arma)=>LI().conArma({lsEquipo:{Arma1:W.nueva('Arma_'+arma,1)}},LE[n]), UP=LE.UnidadPesada, RV=LE.RobotVeloz, f=v('UnidadPesada','SKD9'), s=v('RobotVeloz','Zumbador'), dt=q=>q.IA.Deteccion, igual=(a,b)=>['Oido','Angulo','Cerca','Reaccion','Olvido','Correa'].forEach(k=>assert.equal(dt(a)[k],dt(b)[k],k));
-    assert(dt(f).Vision>=dt(UP).Vision*1.6&&dt(f).Perder>dt(f).Vision); assert(f.Combate.Distancia.Ataque>UP.Combate.Distancia.Ataque&&f.Combate.Distancia.Ataque<dt(f).Vision,'dispara a quien ya ve'); assert.equal(f.Combate.Distancia.Minima,UP.Combate.Distancia.Minima); igual(f,UP);
-    assert(dt(s).Vision<dt(RV).Vision&&dt(s).Vision>s.Combate.Distancia.Ataque); assert.equal(dt(s).Perder,dt(RV).Perder,'una vez te ve, no te pierde antes'); assert.deepEqual(s.Combate.Distancia,RV.Combate.Distancia); igual(s,RV);
-    assert.equal(v('RobotAsalto','Rifle'),LE.RobotAsalto,'con un fusil, como siempre'); assert.equal(LI().conArma({},LE.Skorn),LE.Skorn); const m=W.nueva('Arma_Rifle',1); m.Estado.Piezas={Mira:W.nueva('MiraLarga',1)}; assert(dt(LI().conArma({lsEquipo:{Arma1:m}},LE.RobotAsalto)).Vision>dt(LE.RobotAsalto).Vision,'usan la mira que lleve el arma'); }
+    assert(dt(f).Vision>=dt(UP).Vision*1.6&&dt(f).Perder>dt(f).Vision); assert(f.Combate.Distancia.Ataque<dt(f).Vision,'dispara a quien ya ve'); igual(f,UP); assert.equal(f.Perfil,'Larga'); assert.equal(s.Perfil,'Corta');
+    assert(dt(s).Vision<dt(RV).Vision&&dt(s).Vision>s.Combate.Distancia.Ataque); assert.equal(dt(s).Perder,dt(RV).Perder,'una vez te ve, no te pierde antes'); igual(s,RV);
+    { const e=v('RobotElite','Lince'), h=v('RobotElite','Halcon'), g=v('RobotElite','Recortada'); assert(h.IA.Tactica.Retrocede&&g.IA.Tactica.Aborda&&!e.IA.Tactica.Aborda,'cada arma, su manera de colocarse'); assert(g.Combate.Distancia.Ataque<e.Combate.Distancia.Ataque); assert.equal(g.IA.Tactica.Vigila,0,'lo que dice su ficha manda'); }
+    const RF=v('RobotAsalto','Rifle'); assert.equal(RF.Perfil,'Media'); assert.deepEqual(RF.IA.Deteccion,LE.RobotAsalto.IA.Deteccion,'con un fusil, ve como siempre'); assert.equal(LI().conArma({},LE.Skorn),LE.Skorn); const m=W.nueva('Arma_Rifle',1); m.Estado.Piezas={Mira:W.nueva('MiraLarga',1)}; assert(dt(LI().conArma({lsEquipo:{Arma1:m}},LE.RobotAsalto)).Vision>dt(LE.RobotAsalto).Vision,'usan la mira que lleve el arma'); }
   // alerta: duda Reaccion s antes de perseguir
   pl.setPosition(1000+D.Vision-20,1000); piensa(); sk.lsIA.espera=1e9; assert.equal(A().Estado,'guardia','a su espalda no te ve');
   pl.setPosition(1000-D.Vision+20,1000); piensa(); assert.equal(A().Estado,'alerta','te ve: duda'); assert.equal(enc(),0,'aun no es combate');
@@ -559,7 +581,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     const vis=[]; for(let i=0;i<80&&vis.length<4;i++){ anda(0.3); const k=pt.findIndex(o=>Math.hypot(o.x-g.x,o.y-g.y)<14); if(k>=0&&vis[vis.length-1]!==k) vis.push(k); }
     assert.deepEqual(vis,[1,2,0,1],'entra por el mas cercano y sigue el orden: '+vis); const c=ver(g); assert(pt.some(o=>Math.hypot(o.x-c.CasaX,o.y-c.CasaY)<14),'su puesto avanza con la ruta'); [g,...pt].forEach(o=>o.deleteFromScene()); }
   // rango: guarda distancia y dentro de su franja se queda. fijo (torreta): apunta y ataca sin moverse
-  { map.lsIADefs=null; const B=DG.getChild('RobotGuardia').getChild('Combate').getChild('Distancia').toJSObject(), t=nace('RobotGuardia',1000,3000,{Mirada:0}); vivos=[t]; pl.setPosition(1000+B.Minima-40,3000); piensa(); pon(t,'persigue'); piensa(60); assert(t.pf.dest&&Math.hypot(t.pf.dest[0]-pl.x,t.pf.dest[1]-pl.y)>=B.Minima*0.9,'demasiado cerca: se aparta '+t.pf.dest);
+  { map.lsIADefs=null; const t=nace('RobotGuardia',1000,3000,{Mirada:0}); vivos=[t]; pl.setPosition(1080,3000); piensa(); const B=t.lsIA.def.Combate.Distancia; pl.setPosition(1000+B.Minima-40,3000); piensa(); pon(t,'persigue'); piensa(60); assert(t.pf.dest&&Math.hypot(t.pf.dest[0]-pl.x,t.pf.dest[1]-pl.y)>=B.Minima*0.9,'demasiado cerca: se aparta '+t.pf.dest);
     pl.setPosition(1000+B.Preferida,3000); t.pf.dest=null; piensa(2); t.pf.dest=null; t.pf.n=0; t.lsIA.def.IA.Tactica.Exposicion=0; piensa(30); assert.equal(t.pf.n,0,'a buena distancia no se mueve'); assert.equal(ver(t).Ataca,1);
     // una caja no tapa la vista pero si la bala: no dispara y busca otro sitio con tiro limpio
     const cj=map.createObject('Contenedor'); cj.setPosition(1000+B.Preferida/2,3000); piensa(60); assert.equal(ver(t).Ataca,0,'no dispara a la caja'); assert.equal(ver(t).Estado,'persigue'); assert(t.pf.dest&&map.getGame().lsNav.recta(map,t.pf.dest[0],t.pf.dest[1],pl.x,pl.y,4)>1,'va a un sitio con tiro'); cj.deleteFromScene();
@@ -714,7 +736,7 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   inp('Inventario',1); frame(map,EXP,CONT,UI); assert(map.lsInvUI.abierto);
   const EQ=G('DatosGame').getChild('Jugador').getChild('Equipo').toJSObject();
   const xP=80+10*C, fila=i=>70+i*(2*C+26), rob=[xP+20,fila(4)+20+9], sl=k=>[xP+EQ[k].Pos.Col*(2*C+14)+10,fila(EQ[k].Pos.Fila)+10];
-  const pos=id=>{ const e=moch.toJSObject().find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5,e.uid]; };
+  const pos=id=>{ const e=moch.toJSObject().find(e=>e.ItemId===id); return [...cel(e),e.uid]; };
   const arrastra=(a,b)=>{ mouse(map,a[0],a[1],true); frame(map,EXP,CONT,UI); mouse(map,b[0],b[1],true); frame(map,EXP,CONT,UI); mouse(map,b[0],b[1],false); frame(map,EXP,CONT,UI); };
   let [cx,cy]=pos('ChasisReforzado'); arrastra([cx,cy],sl('Cabeza')); assert.equal(E().Equipo.Cabeza.ItemId,'','el chasis no va en la cabeza');
   arrastra([cx,cy],sl('Torso')); assert.equal(E().Equipo.Torso.ItemId,'ChasisReforzado','chasis en el torso');
@@ -841,7 +863,9 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   PF.getChild('Mochila').fromJSObject([Object.assign(Lib.nueva('ChalecoPesado',1),{X:0,Y:0})]); const rs=[], cr=sc.createObject; sc.createObject=n=>{ const o=cr(n); if(n==='UI_Inv_Dibujo') o.drawRectangle=(x,y,x2,y2)=>rs.push([x,y,x2,y2]); return o; };
   sc.svars.get('EstadosGame').getChild('Pausa').setNumber(0); inp('Inventario',1); frame(sc,UI); mouse(sc,45,120+2*c+5,false); rs.length=0; frame(sc,UI); assert(sc.lsInvUI.abierto);
   rs.forEach(r=>assert(r[0]>=-1&&r[1]>=-1&&r[2]<=1281&&r[3]<=721,'fuera de la pantalla '+r)); const gA=Lib.gridAlijo('General'), gM=Lib.grid('Mochila'), marco=rs.filter(r=>Math.abs(r[2]-r[0]-gA.w*c-12)<1&&Math.abs(r[3]-r[1]-gA.h*c-12)<1); assert.equal(marco.length,1,'marco del alijo');
-  const mo=[40,120+2*c,40+gM.w*c,120+2*c+gM.h*c], pz=440-6; assert(mo[2]<pz+40&&mo[2]<=80+10*c-6,'la mochila no llega a las piezas'); assert(mo[3]+66+c<720-130-28,'las ranuras de armado caben sobre el uso rapido'); assert(marco[0][0]>80+10*c+3*(2*c+14),'el alijo no pisa las piezas');
+  { const gB=Lib.gridMochila(Lib.def('MochilaGrande')), y1=120+2*c, y2=y1+3*c+46, xc=40+4*c+14, M=G('Perfil').getChild('Santuario').getChild('Modulos'), bl={bolsillos:[40,y1,4,3],mochila:[40,y2,gB.w,gB.h],armado:[54+8*c,y2,1.6,1+4*43/c]}, C1=G('DatosGame').getChild('Config').toJSObject(), mx=k=>C1[k].Tamanos.slice(-1)[0]; bl.caja=[xc,y1,mx('CajaFuerte').w,mx('CajaFuerte').h]; bl.llavero=[xc+2*c+14,y1,mx('Llavero').w,mx('Llavero').h]; bl.ordenar=[xc,y1+2*c+10,86/c,26/c]; bl.peso=[xc+2*c+30,y1+2*c+12,(4*c-16)/c,22/c]; bl.accesos=[40,720-120,(3*72+28)/c,2];
+    const r=Object.entries(bl).map(([k,q])=>[k,q[0],q[1],q[0]+q[2]*c,q[1]+q[3]*c]); r.forEach((a,i)=>{ assert(a[3]<=80+10*c-6&&a[4]<=720-34,a[0]+' no cabe a la izquierda'); r.slice(i+1).forEach(b=>assert(a[1]>=b[3]||b[1]>=a[3]||a[2]>=b[4]||b[2]>=a[4],a[0]+' pisa '+b[0])); }); }
+  assert(marco[0][0]>80+10*c+3*(2*c+14),'el alijo no pisa las piezas');
   const tx=sc.getObjects('UI_Inv_Texto').filter(t=>!t.hidden); ['EQUIPADO','NUEVO'].forEach(q=>assert(tx.some(t=>t.text===q||t.text==='EQUIPPED'||t.text==='NEW'),q)); const mas=tx.find(t=>t.text==='+30%'); assert(mas,'proteccion +30%'); assert.equal(mas.color,G('DatosGame').getChild('Config').getChild('UI').getChild('Comparar').getChild('Mejor').getAsString(),'subir proteccion en verde');
   assert.equal(tx.find(t=>t.text==='+6 kg').color,G('DatosGame').getChild('Config').getChild('UI').getChild('Comparar').getChild('Peor').getAsString(),'mas peso en rojo'); mouse(sc,700,300,false); frame(sc,UI); assert(!sc.getObjects('UI_Inv_Texto').some(t=>t.text==='+30%'),'al salir del objeto se va la comparacion');
   CELDA.setNumber(C); PF.fromJSObject(X0); }
@@ -1016,9 +1040,9 @@ assert(!big.dead,'no cabe: sigue en el suelo');
   // doble toque sigue moviendo rapido (no abre el menu a la segunda)
   // mantener pulsado ~0,45 s abre el menu sin arrastrar
   { const perfOld=globalThis.performance, TA=G('ConfigGame').getChild('Input').getChild('Tactil'), ta0=TA.getAsNumber(); let T=1000; Object.defineProperty(globalThis,'performance',{value:{now:()=>T},configurable:true,writable:true}); TA.setNumber(1);
-    const e=XM.toJSObject().find(z=>z.ItemId==='Chatarra'); mouse(map,40+e.X*C+5,200+e.Y*C+5,true); frame(map,EXP,CONT,UI); assert(U2.drag&&!U2.ctx,'al pulsar empieza el arrastre'); T+=300; frame(map,EXP,CONT,UI); assert(U2.drag&&!U2.ctx,'todavia no'); T+=300; frame(map,EXP,CONT,UI);
-    assert(!U2.drag&&U2.ctx&&U2.ctx.uid===e.uid,'mantener abre el menu'); assert(XM.toJSObject().some(z=>z.uid===e.uid),'el objeto vuelve a su sitio'); mouse(map,40+e.X*C+5,200+e.Y*C+5,false); frame(map,EXP,CONT,UI); assert(U2.ctx&&XM.toJSObject().filter(z=>z.uid===e.uid).length===1,'al soltar el boton no se duplica ni se cierra el menu'); clic(900,650);
-    TA.setNumber(0); mouse(map,40+e.X*C+5,200+e.Y*C+5,true); frame(map,EXP,CONT,UI); T+=900; frame(map,EXP,CONT,UI); assert(U2.drag&&!U2.ctx,'con raton, mantener no abre nada'); mouse(map,40+e.X*C+5,200+e.Y*C+5,false); frame(map,EXP,CONT,UI); TA.setNumber(ta0);
+    const e=XM.toJSObject().find(z=>z.ItemId==='Chatarra'); mouse(map,...cel(e),true); frame(map,EXP,CONT,UI); assert(U2.drag&&!U2.ctx,'al pulsar empieza el arrastre'); T+=300; frame(map,EXP,CONT,UI); assert(U2.drag&&!U2.ctx,'todavia no'); T+=300; frame(map,EXP,CONT,UI);
+    assert(!U2.drag&&U2.ctx&&U2.ctx.uid===e.uid,'mantener abre el menu'); assert(XM.toJSObject().some(z=>z.uid===e.uid),'el objeto vuelve a su sitio'); mouse(map,...cel(e),false); frame(map,EXP,CONT,UI); assert(U2.ctx&&XM.toJSObject().filter(z=>z.uid===e.uid).length===1,'al soltar el boton no se duplica ni se cierra el menu'); clic(900,650);
+    TA.setNumber(0); mouse(map,...cel(e),true); frame(map,EXP,CONT,UI); T+=900; frame(map,EXP,CONT,UI); assert(U2.drag&&!U2.ctx,'con raton, mantener no abre nada'); mouse(map,...cel(e),false); frame(map,EXP,CONT,UI); TA.setNumber(ta0);
     Object.defineProperty(globalThis,'performance',{value:perfOld,configurable:true,writable:true}); }
   clic(900,650); assert(!U2.ctx,'clic fuera cierra el menu');
   // mantener sin soltar el menu de un arma: Inspeccionar abre el armado; Soltar tira el arma y sus accesorios
@@ -1029,6 +1053,16 @@ assert(!big.dead,'no cabe: sigue en el suelo');
     map.getGame().lsMapa.volcar(map); const S=Object.values(E().Mapas).map(m=>m.Suelo||[]).flat().find(s=>s.Piezas&&s.Piezas[r]); assert.equal(S.Piezas[r].ItemId,ac,'el mapa guarda los accesorios'); map.getObjects('ItemRecolectable').slice().forEach(o=>o.deleteFromScene());
     Lib.soltar(map,S,505,400); frame(map,EXP,CONT,UI); for(let k=0;k<200&&!XM.toJSObject().length;k++){ inp('Interactuar',k%2?0:1); frame(map,EXP,CONT,UI); }
     const v=XM.toJSObject()[0]; assert(v&&v.ItemId==='Arma_Pistola','recogida'); assert.equal(v.Estado.Cargador,5); assert.equal(v.Estado.Piezas[r].ItemId,ac,'vuelve con su accesorio'); inp('Interactuar',0); XM.fromJSObject(xm0); map.getObjects('ItemRecolectable').slice().forEach(o=>o.deleteFromScene()); }
+  // ADR-161: la mochila puesta se tira con todo dentro, el mapa la guarda y al recogerla vuelve igual; llevando otra, solo si cabe dentro
+  { const EM=G('Expedicion').getChild('Equipo').getChild('Mochila'), em0=EM.toJSObject(), RA=G('Expedicion'), suelo=()=>map.getObjects('ItemRecolectable').slice(), recoge=()=>{ for(let k=0;k<200&&suelo().length&&!(map.lsAviso&&/Ya llevas/.test(map.lsAviso.texto));k++){ inp('Interactuar',k%2?0:1); frame(map,EXP,CONT,UI); } inp('Interactuar',0); }, S1=G('DatosGame').getChild('Config').getChild('Inventario').getChild('Mochila');
+    const con=(id,...c)=>{ const e=Lib.nueva(id,1); e.Estado.Contenido=c.map(([k,n],j)=>Object.assign(Lib.nueva(k,n),{X:j,Y:0})); return e; }, foto=()=>JSON.stringify(Lib.mochilaVar(RA).toJSObject());
+    XM.fromJSObject([Object.assign(Lib.nueva('Chatarra',1),{X:0,Y:0})]); const mg=con('MochilaMediana',['Cinta',2],['Municion_9mm',37],['Silenciador',1]); mg.Estado.Kit=1; Lib.mochilaVar(RA).fromJSObject(mg); const f0=foto(), kg=Lib.peso(RA), v0=RA.toJSObject().Mochila.length; assert.equal(v0,4);
+    inp('Inventario',1); frame(map,EXP,CONT,UI); frame(map,UI); der(80+10*C+2*(2*C+14)+5,70+1*(2*C+26)+5); { const o=map.lsInvUI.ctx.ops.find(z=>z.k==='Soltar'); clic(o.x+5,o.y+5); } cerrar(); assert.equal(suelo().length,1); assert.deepEqual([EM.toJSObject().ItemId,XM.toJSObject().map(e=>e.ItemId).join()],['','Chatarra'],'solo quedan los bolsillos'); assert(Lib.peso(RA)<kg);
+    map.getGame().lsMapa.volcar(map); const S=Object.values(E().Mapas).map(m=>m.Suelo||[]).flat().find(s=>s.ItemId==='MochilaMediana'); assert.equal(S.Contenido.length,3,'al cambiar de zona el mapa guarda lo de dentro'); suelo().forEach(o=>o.deleteFromScene());
+    Lib.soltar(map,S,505,400); recoge(); assert.equal(suelo().length,0); const a=JSON.parse(f0), b=JSON.parse(foto()), q=e=>e.Estado.Contenido.map(z=>[z.uid,z.ItemId,z.Cantidad,z.X,z.Y]); assert.deepEqual(q(b),q(a),'vuelve igual: ni pierde ni repite'); assert.equal(b.Estado.Kit,1); assert.equal(Lib.peso(RA),kg);
+    Lib.soltar(map,S,505,400); map.lsAviso=null; recoge(); assert.equal(suelo().length,1,'ya llevas una y no cabe'); assert.equal(XM.toJSObject().length,4); suelo().forEach(o=>o.deleteFromScene()); map.lsAviso=null;
+    Lib.mochilaVar(RA).fromJSObject(con('MochilaGrande',['Cinta',1])); Lib.soltar(map,{ItemId:'MochilaPequena',Cantidad:1,Contenido:S.Contenido},505,400); recoge(); { const m=XM.toJSObject().find(e=>e.ItemId==='MochilaPequena'); assert(m&&m.Seccion==='Bolsa'&&m.Estado.Contenido.length===3,'una menor entra en la grande con lo suyo'); }
+    EM.fromJSObject(em0); XM.fromJSObject(xm0); suelo().forEach(o=>o.deleteFromScene()); map.lsAviso=null; }
   // Santuario: no sale Soltar (el suelo no se guarda)
   { const PM=G('Perfil').getChild('Mochila'), pm0=PM.toJSObject(); PM.fromJSObject([Object.assign(Lib.nueva('Cinta',1),{X:0,Y:0})]); inp('Inventario',1); frame(hub,UI); frame(hub,UI); const UH=hub.lsInvUI; dcho(hub,40+5,200+5,UI); assert(UH.ctx&&!UH.ctx.ops.some(o=>o.k==='Soltar')); inp('Inventario',1); frame(hub,UI); PM.fromJSObject(pm0); hub.lsAviso=null; }
 }
@@ -1402,7 +1436,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
     sc.lsArmados.dib.drawLineV2=d0; pl.setPosition(x0,y0); fr.lsArmado.arma.deleteFromScene(); fr.lsArmado=null; fr.deleteFromScene(); sc.getObjects('Bala').slice().forEach(b=>b.deleteFromScene()); }
   // Robot elite (EST-80): saca el arma que mejor va a esa distancia, sin ir de una a otra; su distancia de combate es la de la que lleva; sin cargadores, la guarda y sigue con la otra
   { const el=sc.createObject('RobotElite'), v=el.vars, x0=pl.x, y0=pl.y; v.get('Colocacion').getChild('Arma').setString('Arma_Lince'); el.setPosition(x0+100,y0); Eg.preparar(sc,el,'RobotElite',false); v.get('Estado').getChild('Inicializado').setNumber(1); el.lsEquipo.Arma2=Lib.nueva('Arma_EscopetaAuto',1); const IA0=sc.getGame().lsIA, dl=IA0.defs(sc).Enemigos.RobotElite; el.lsIA={objetivo:pl,def:dl}; const pasa=s=>{ for(let i=0;i<Math.round(s/0.016);i++) run(EQ,sc); }; pasa(0.05); const F=el.lsArmado, mano=()=>F.armas[F.i].id, ataque=()=>el.lsIA.def.Combate.Distancia.Ataque;
-    pasa(4); assert.equal(mano(),'EscopetaAuto','de cerca, la escopeta'); const cerca=ataque(); assert(cerca<dl.Combate.Distancia.PorArma.Tope); el.setPosition(x0+330,y0); let n=0, a=F.i; for(let i=0;i<12;i++){ pasa(1); if(F.i!==a){ n++; a=F.i; } } assert.equal(mano(),'Lince','de lejos, la larga'); assert.equal(n,1,'un solo cambio'); assert(ataque()>cerca,'pelea mas lejos'); assert.equal(dl.Combate.Distancia.Ataque,300,'sin tocar los datos');
+    pasa(4); assert.equal(mano(),'EscopetaAuto','de cerca, la escopeta'); const cerca=ataque(); assert(cerca<dl.Combate.Distancia.Tope); el.setPosition(x0+330,y0); let n=0, a=F.i; for(let i=0;i<12;i++){ pasa(1); if(F.i!==a){ n++; a=F.i; } } assert.equal(mano(),'Lince','de lejos, la larga'); assert.equal(n,1,'un solo cambio'); assert(ataque()>cerca,'pelea mas lejos'); assert.equal(dl.Combate.Distancia.Ataque,undefined,'sin tocar los datos');
     { let c=0; a=F.i; for(let i=0;i<20;i++){ el.setPosition(x0+(i%2?205:225),y0); pasa(1); if(F.i!==a){ c++; a=F.i; } } assert(c<=1,'en el limite no va de una a otra: '+c); }
     el.setPosition(x0+330,y0); pasa(4); const l=F.armas[F.i]; l.quedan=0; l.inst.Estado.Cargador=1; F.cd=0; F.apunta=9; F.raf=1; v.get('IA').getChild('Estado').setString('persigue'); v.get('IA').getChild('SinVer').setNumber(0); v.get('IA').getChild('Ataca').setNumber(1); pasa(2); assert.equal(l.rec,Infinity,'sin cargadores'); assert.notEqual(F.armas[F.i],l,'usa la otra'); const u=F.armas[F.i]; u.quedan=0; u.inst.Estado.Cargador=1; F.cd=0; pasa(1.5); assert(u.rec<Infinity,'la ultima no se acaba');
     F.arma.deleteFromScene(); el.lsArmado=null; el.deleteFromScene(); sc.getObjects('Bala').slice().forEach(b=>b.deleteFromScene()); }
@@ -1514,7 +1548,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   PE.fromJSObject(Lib.equipoDe({})); PM.fromJSObject([]); run(SAL,hub);
   Lib.meter(PM,Lib.nueva('BrazosReforzados',1),'Mochila'); Lib.meter(PM,Lib.nueva('FiltroSellante',1),'Mochila'); Lib.meter(PM,Lib.nueva('ChasisReforzado',1),'Mochila');
   if(!hub.lsInvUI||!hub.lsInvUI.abierto){ inp('Inventario',1); frame(hub,UI); } hub.lsInvUI.sucio=true; frame(hub,UI);
-  const xP=80+10*C, fila=i=>70+i*(2*C+26), sl=k=>[xP+H[k].Pos.Col*(2*C+14)+10,fila(H[k].Pos.Fila)+10], pm=id=>{ const e=PM.toJSObject().find(e=>e.ItemId===id); return [40+e.X*C+5,200+e.Y*C+5]; };
+  const xP=80+10*C, fila=i=>70+i*(2*C+26), sl=k=>[xP+H[k].Pos.Col*(2*C+14)+10,fila(H[k].Pos.Fila)+10], pm=id=>{ const e=PM.toJSObject().find(e=>e.ItemId===id); return [...cel(e)]; };
   const arrastra=(a,b)=>{ mouse(hub,a[0],a[1],true); frame(hub,UI); mouse(hub,b[0],b[1],true); frame(hub,UI); mouse(hub,b[0],b[1],false); frame(hub,UI); };
   mouse(hub,...pm('BrazosReforzados'),false); frame(hub,UI); assert(/Integridad \+15/.test(hub.lsInvUI.tip.text)&&/Proteccion \+5%/.test(hub.lsInvUI.tip.text),'ficha con modificadores');
   arrastra(pm('BrazosReforzados'),sl('Acc1')); assert.equal(P2().Equipo.Acc1.ItemId,'','brazos no entran en un complemento'); assert(P2().Mochila.some(e=>e.ItemId==='BrazosReforzados'),'vuelve a la mochila');
@@ -1619,11 +1653,12 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   const npc=hub.createObject('Vendedor'); npc.getVariables().get('Id').setString('Encargado'); npc.setPosition(530,400);
   hub.lsAviso=null; hub.lsInteraccion.props=[]; frame(hub,COM,UI); inp('Interactuar',1); frame(hub,COM,UI); frame(hub,COM,UI);
   assert(U.abierto && U.menu && U.menu.tipo==='misiones','abre la lista de encargos');
-  const fila=id=>U.botones.find(b=>b.fila&&b.fila.id===id);
+  const pestana=c=>{ const b=U.pestL.find(b=>b.cat===c); assert(b,'pestana '+c); click(b); }, fila=id=>U.botones.find(b=>b.fila&&b.fila.id===id);
+  assert(!fila('Mis_Nivel1')&&!fila('Mis_Chatarra')&&fila('Mis_Limpieza'),'solo los del nivel elegido'); pestana('Nivel1');
   assert.equal(fila('Mis_Nivel1').fila.boton,'Bloqueada'); assert(/Permiso del Nivel 1/.test(fila('Mis_Nivel1').fila.lineas[1]),'dice que falta');
-  assert.equal(fila('Mis_Limpieza').fila.boton,'Aceptar'); click(fila('Mis_Limpieza')); assert(MI.activas().includes('Mis_Limpieza'),'aceptada con el boton');
+  pestana('Nivel0'); assert.equal(fila('Mis_Limpieza').fila.boton,'Aceptar'); click(fila('Mis_Limpieza')); assert(MI.activas().includes('Mis_Limpieza'),'aceptada con el boton');
   assert.equal(fila('Mis_Limpieza').fila.boton,'En curso'); assert(/Matar Vastago 0\/3/.test(fila('Mis_Limpieza').fila.lineas[0]),'progreso en la fila');
-  click(fila('Mis_Chatarra')); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',10),'Alijo'); hub.lsInvUI.sucio=true; frame(hub,COM,UI);
+  pestana('General'); click(fila('Mis_Chatarra')); Lib.meter(PF().getChild('Alijo'),Lib.nueva('Chatarra',10),'Alijo'); hub.lsInvUI.sucio=true; frame(hub,COM,UI);
   assert.equal(fila('Mis_Chatarra').fila.boton,'Entregar'); const c0=PF().getChild('Creditos').getAsNumber(); click(fila('Mis_Chatarra'));
   assert.equal(PF().getChild('Creditos').getAsNumber(),c0+120,'entrega con el boton'); assert.equal(fila('Mis_Chatarra').fila.boton,'Hecha');
   inp('Atras',1); frame(hub,COM,UI); frame(hub,UI); npc.deleteFromScene();
@@ -1668,7 +1703,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
   { const cu=l=>l.reduce((r,e)=>(r[e.ItemId]=(r[e.ItemId]||0)+e.Cantidad,r),{}), pon=l=>{ let y=0; return l.map(([id,n,s])=>{ const e=Lib.nueva(id,n); e.X=0; e.Y=y; e.Seccion=s; y+=Lib.tam(id).h; return e; }); };
     let l=pon([['Arma_Pistola',1,'General'],['Chatarra',5,'General'],['Chatarra',7,'Materiales'],['ChalecoLigero',1,'General'],['Municion_9mm',30,'General']]), o=Lib.ordenarAlijo(l);
     assert.equal(o.movidos,2); assert.deepEqual(cu(o.lista),cu(l)); const se=id=>o.lista.filter(e=>e.ItemId===id).map(e=>e.Seccion+e.Cantidad); assert.deepEqual([se('Arma_Pistola'),se('Chatarra'),se('ChalecoLigero'),se('Municion_9mm')],[['Armas1'],['Materiales12'],['General1'],['General30']]);
-    l=pon(Array.from({length:30},()=>['Arma_Rifle',1,'General'])); o=Lib.ordenarAlijo(l); assert(o.movidos>0&&o.movidos<30,'caben '+o.movidos); assert.equal(o.lista.length,30); assert(['General','Armas'].every(s=>{ const g=Lib.gridAlijo(s); return s==='General'||Lib.cabeEn(o.lista.filter(e=>e.Seccion===s),g); })); }
+    l=pon(Array.from({length:30},()=>['Arma_Rifle',1,'General'])); o=Lib.ordenarAlijo(l); assert(o.movidos>0&&o.movidos<30,'caben '+o.movidos); assert.equal(o.lista.length,30); assert(['General','Armas'].every(s=>{ const g=Lib.gridAlijo(s); return s==='General'||o.lista.filter(e=>e.Seccion===s).every(e=>e.X+Lib.tam(e.ItemId).w<=g.w&&e.Y+Lib.tam(e.ItemId).h<=g.h); })); }
   SM().fromJSObject({}); PA.fromJSObject([]); PM.fromJSObject([]);
   // interfaz: abre en General, que lo guarda todo; una seccion rechaza con aviso lo que no es suyo; en su pestana entra con su Seccion
   if(!hub.lsInvUI.abierto){ inp('Inventario',1); frame(hub,UI); inp('Inventario',0); frame(hub,UI); } assert(hub.lsInvUI.abierto); assert.equal(hub.lsInvUI.cat,'General','abre en General');
@@ -2540,7 +2575,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
 { const D=G('DatosGame').toJSObject(), EN=D.Idiomas.Traducciones.en.Items, sc=mkMapa('Mapa_Nivel0'), g=sc.getGame(); g.lsInv=Lib; run(codeMarked('// Armas en mano'),sc); const W=g.lsArmas, an=o=>proj.objects.find(x=>x.name===o).animations.map(a=>a.name), AN=an('Arma'), IC=an('UI_Inv_Icono'), SU=an('ItemRecolectable'), BA=an('Bala'), son=new Set(); assert(Object.keys(D.Armas).length>=30);
   for(const [id,a] of Object.entries(D.Armas)){ const [k,it]=Object.entries(D.Items).find(([,i])=>i.Tipo==='arma'&&i.ArmaId===id); assert(AN.includes(W.dibujo(id))&&IC.includes(it.Icono)&&SU.includes(it.Icono),id+': dibujo e icono'); assert(EN[k].Descripcion,id+': ingles'); assert.equal(Lib.nombreArma(id),it.Nombre); assert(D.Sonidos[a.Feedback.Sonido],id); son.add(a.Feedback.Sonido);
     const arma=sc.createObject('Arma'), n0=sc.getObjects('Bala').length, st=Lib.statsArma(Lib.nueva(k,1)); arma.lsDueno={}; W.disparar(sc,arma,st,{id,dano:st.Dano,enemigo:''}); const bs=sc.getObjects('Bala').slice(n0), q=D.Proyectiles[a.TipoProyectil]; assert.equal(bs.length,a.Proyectiles,id+': proyectiles'); assert(BA.includes(q.Animacion),id); assert.equal(bs[0].vars.get('VelocidadMax').getAsNumber(),q.Velocidad); assert.equal(bs[0].lsTramo.aturde,a.Aturde||0); assert.equal(bs[0].vars.get('ExplosionPropia').getAsString(),q.Explosion||''); }
-  assert.equal(son.size,Object.keys(D.Armas).length,'cada una suena distinto'); for(const [n,l] of Object.entries(AZAR)) for(const z of l) assert(D.Armas[D.Items[z.ItemId].ArmaId].DistanciaMax>=D.Enemigos[n].Combate.Distancia.Ataque,n+': '+z.ItemId);
+  assert.equal(son.size,Object.keys(D.Armas).length,'cada una suena distinto'); for(const [n,l] of Object.entries(AZAR)) for(const z of l) assert(D.Armas[D.Items[z.ItemId].ArmaId].DistanciaMax>=D.Config.IA.Posicion[0].Distancia.Suelo,n+': '+z.ItemId); // cuanto se acerca con cada una: navegacion.js
   // calidad = precio: a mas calidad, mas valor de media
   const v=[0,1,2,3,4,5].map(r=>{ const l=Object.values(D.Items).filter(i=>i.Tipo==='arma'&&i.Rareza===r).map(i=>i.Valor); return l.reduce((a,b)=>a+b,0)/l.length; }); v.slice(1).forEach((x,i)=>assert(x>v[i],'calidad '+(i+1)+': '+v)); }
 // familias de armas (P1.4): cada una se nota distinta (retroceso, destello, casquillo), el arma solo cambia lo suyo, y los casquillos no quitan sitio a los demas efectos
@@ -2687,7 +2722,7 @@ for(const [id,d] of Object.entries(items)){ if(d.Icono) assert(objDefs.UI_Inv_Ic
     V.fromJSObject({Progreso:0,Punto:''}); g.lsSonido={tocar(){}}; pl.setPosition(500,500); }
   // una oleada sin sitio se reintenta, y avisa de por donde viene; al menos 1,5 s entre salir y el primer golpe
   { const pts=sc.getObjects('PuntoPatrulla').slice(), x0=pts.map(o=>[o.x,o.y]); grupos.length=0; const r2=mk('R2','Ruidosa',20000); X.llamar(sc,r2); pts.forEach(o=>o.setPosition(20010,500)); pasa(1); pasa(1); assert.equal(grupos.length,0); assert.equal(E.getChild('Mapas').getChild('Nivel0').getChild('Salidas').getChild('R2').getChild('Oleada').getAsNumber(),0,'no se gasta'); pts.forEach(o=>o.setPosition(20600,500)); pasa(1.1); assert.equal(grupos.length,1); assert(/Refuerzos por el este/.test(JSON.stringify(sc.lsAviso)),JSON.stringify(sc.lsAviso)); pts.forEach((o,i)=>o.setPosition(x0[i][0],x0[i][1])); r2.deleteFromScene();
-    w.Oleadas.Encuentros.forEach(k=>D.Encuentros[k].Tipos.forEach(q=>{ const en=D.Enemigos[q.Tipo]; assert((w.Oleadas.Distancia-en.Combate.Distancia.Ataque)/en.Stats.Velocidad>=1.5,'sin tiempo de reaccion: '+q.Tipo); })); }
+    w.Oleadas.Encuentros.forEach(k=>D.Encuentros[k].Tipos.forEach(q=>{ const en=D.Enemigos[q.Tipo]; assert((w.Oleadas.Distancia-(en.Combate.Distancia.Ataque||en.Combate.Distancia.Tope||Math.max(...D.Config.IA.Posicion.map(z=>z.Distancia.Tope))))/en.Stats.Velocidad>=1.5,'sin tiempo de reaccion: '+q.Tipo); })); }
   // ningun tipo gana ni empata en todo a otro (menos es mejor); la Ruidosa tiene a favor que siempre esta en el mismo sitio
   { const X_=D.Extracciones, v=t=>{ const d=X_[t], c=d.Coste||{}; return [d.Interruptor||0,d.Desde||0,c.Creditos||0,(c.Items||[]).length,(d.Oleadas||{}).Grupos||0,d.Ruido||0,(d.Enlace||{}).Ruido||0,t==='Ruidosa'?0:1]; }, T_=Object.keys(X_); T_.forEach(a=>T_.forEach(b=>{ if(a!==b) assert(v(a).some((n,i)=>n>v(b)[i]),a+' siempre mejor que '+b); })); }
   // pestana Salidas del inventario: solo dice donde estan las vistas

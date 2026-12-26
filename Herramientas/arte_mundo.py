@@ -87,7 +87,11 @@ def m_desguace(l, n):  # trituradora: tolva con dientes y bandeja de piezas
     l.d.rectangle([16, 38, 38, 48], fill=rgb("#22242b")); [l.d.ellipse([17 + i * 6, 41, 22 + i * 6, 46], fill=rgb(c)) for i, c in enumerate(("#a8b0ba", "#c98a3c", "#7f8f9f")[:n])]
     [l.luz(43 + i * 4, 32, ("#ff8a3a", "#ffd84a", "#7dff9a")[i]) for i in range(n)]
     if n > 1: l.tubo(54, 30, 60, 30, 60, 48, c="#8a93a0")
-MAQUINAS = {"Desguace": (m_desguace, 3), "Almacen": (m_almacen, 2), "Armeria": (m_armeria, 2), "DepMunicion": (m_municion, 2), "DepMedico": (m_medico, 2), "Reactor": (m_reactor, 3), "Comunicaciones": (m_comunica, 3), "Taller": (m_taller, 1), "SoporteVital": (m_nucleo, 3), "Servos": (m_servos, 2), "CajaFuerte": (m_caja, 2)}
+def m_llavero(l, n):  # tablero de ganchos con llaves de colores
+    base(l); y0 = 20 if n < 2 else 8; l.caja(10, y0, 54, 50, "#4d5866"); l.caja(13, y0 + 3, 51, 47, "#2b3038")
+    for j in range(n):
+        for i, c in enumerate(("#ffd84a", "#5acde1", "#d84848", "#7dff9a")): x, y = 18 + i * 9, y0 + 8 + j * 17; l.d.ellipse([x - 3, y - 3, x + 3, y + 3], outline=rgb(c)); l.d.line([x, y + 3, x, y + 11], fill=rgb(c), width=2); l.d.line([x, y + 9, x + 3, y + 9], fill=rgb(c))
+MAQUINAS = {"Desguace": (m_desguace, 3), "Almacen": (m_almacen, 2), "Armeria": (m_armeria, 2), "DepMunicion": (m_municion, 2), "DepMedico": (m_medico, 2), "Reactor": (m_reactor, 3), "Comunicaciones": (m_comunica, 3), "Taller": (m_taller, 1), "SoporteVital": (m_nucleo, 3), "Servos": (m_servos, 2), "CajaFuerte": (m_caja, 2), "Llavero": (m_llavero, 2)}
 # ---------- Salidas y generador ----------
 def salida(l, abierta):  # plataforma con franjas y flechas: el color de cada tipo lo pone el tinte de la instancia
     l.d.rounded_rectangle([1, 1, 62, 62], 6, fill=rgb("#24272e"), outline=rgb("#101216")); l.d.rounded_rectangle([4, 4, 59, 59], 5, outline=rgb("#8d95a3"), width=2)
