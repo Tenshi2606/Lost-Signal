@@ -74291,6 +74291,86 @@
                 }
               ],
               "persistentUuid": "e66deff8-590d-4aae-bdc7-ba3882366d0e"
+            },
+            {
+              "name": "Viaje",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Cuenta",
+                  "type": "number",
+                  "value": 5,
+                  "persistentUuid": "4a9a3826-af6a-4a71-b370-5a5153f25288"
+                },
+                {
+                  "name": "Solo",
+                  "type": "number",
+                  "value": 1.5,
+                  "persistentUuid": "94513a05-ae04-47a0-8438-69090ee0de6b"
+                },
+                {
+                  "name": "Rango",
+                  "type": "number",
+                  "value": 120,
+                  "persistentUuid": "b74816df-bc09-49ae-9eb5-bc5889892114"
+                },
+                {
+                  "name": "Desvanece",
+                  "type": "number",
+                  "value": 0.9,
+                  "persistentUuid": "ce7cc05d-b4a3-4c11-825e-f692fa28cd59"
+                },
+                {
+                  "name": "Llega",
+                  "type": "number",
+                  "value": 1.5,
+                  "persistentUuid": "82dea381-12e3-4a83-94d8-aabe01037468"
+                },
+                {
+                  "name": "Ruido",
+                  "type": "number",
+                  "value": 0,
+                  "persistentUuid": "a98edf01-860e-4fbe-8ae7-76a040fedb49"
+                },
+                {
+                  "name": "Radio",
+                  "type": "number",
+                  "value": 34,
+                  "persistentUuid": "bad57358-5911-47bf-8bd5-3c08f16c0e03"
+                },
+                {
+                  "name": "Alto",
+                  "type": "number",
+                  "value": 44,
+                  "persistentUuid": "58fe106e-c440-4de6-8d1e-c25a63fb4855"
+                },
+                {
+                  "name": "Tam",
+                  "type": "number",
+                  "value": 26,
+                  "persistentUuid": "ff8a1597-ca18-4594-a710-d6c40cb21f46"
+                },
+                {
+                  "name": "Escala",
+                  "type": "number",
+                  "value": 0.4,
+                  "persistentUuid": "c84142ed-2aac-4549-9c59-2c86c3155876"
+                },
+                {
+                  "name": "Color",
+                  "type": "string",
+                  "value": "170;140;255",
+                  "persistentUuid": "f3a2eb5c-6411-4db1-adf6-cc6a96ecc687"
+                },
+                {
+                  "name": "ColorEspera",
+                  "type": "string",
+                  "value": "255;205;90",
+                  "persistentUuid": "17e0fa77-9af2-4fda-8883-62f2ae13d816"
+                }
+              ],
+              "persistentUuid": "6e941f35-a08f-4869-aa31-eaba27386bed"
             }
           ]
         },
@@ -97749,6 +97829,44 @@
                             }
                           ],
                           "persistentUuid": "a03b2330-25ff-45c1-a26e-36981e2bb9b1"
+                        },
+                        {
+                          "name": "Viaje",
+                          "type": "structure",
+                          "folded": true,
+                          "children": [
+                            {
+                              "name": "Espera",
+                              "type": "string",
+                              "value": "Someone is missing at the passage",
+                              "persistentUuid": "03b75da9-7b4f-45eb-b0a4-6edbf488db3e"
+                            },
+                            {
+                              "name": "Cuenta",
+                              "type": "string",
+                              "value": "Leaving in {t}",
+                              "persistentUuid": "ca1def1c-cdaf-4794-bef0-5c64537d6df4"
+                            },
+                            {
+                              "name": "Cierra",
+                              "type": "string",
+                              "value": "Closing",
+                              "persistentUuid": "555d02ea-b848-4be3-a2d6-27ad6239fa3d"
+                            },
+                            {
+                              "name": "Cancelar",
+                              "type": "string",
+                              "value": "Not yet",
+                              "persistentUuid": "de93f698-6d46-4774-a75b-087d0db16c5f"
+                            },
+                            {
+                              "name": "Cancelado",
+                              "type": "string",
+                              "value": "Travel cancelled",
+                              "persistentUuid": "42f35f3b-6b8b-407f-8e61-83d612b8879f"
+                            }
+                          ],
+                          "persistentUuid": "a6c1c81b-c2e7-43c8-b15d-394d633afb7f"
                         }
                       ]
                     },
@@ -170251,6 +170369,44 @@
                 }
               ],
               "persistentUuid": "b46a62b8-f126-4f7c-8fdb-66500079bb7e"
+            },
+            {
+              "name": "Viaje",
+              "type": "structure",
+              "folded": true,
+              "children": [
+                {
+                  "name": "Espera",
+                  "type": "string",
+                  "value": "Falta gente junto al paso",
+                  "persistentUuid": "66cc84ab-8d8d-4266-9a84-45bf4625f8f9"
+                },
+                {
+                  "name": "Cuenta",
+                  "type": "string",
+                  "value": "Salís en {t}",
+                  "persistentUuid": "e2de745c-e6c7-4361-a22c-a76b3e1ce9ba"
+                },
+                {
+                  "name": "Cierra",
+                  "type": "string",
+                  "value": "Se cierra",
+                  "persistentUuid": "69962d4a-c7b1-4fc4-8aa7-f3c41e2eace4"
+                },
+                {
+                  "name": "Cancelar",
+                  "type": "string",
+                  "value": "Esperar aún",
+                  "persistentUuid": "b9928eef-1c2e-4377-9bb1-3fea09803669"
+                },
+                {
+                  "name": "Cancelado",
+                  "type": "string",
+                  "value": "Viaje cancelado",
+                  "persistentUuid": "e52b0498-50a8-4c88-ad4f-f96f9b718487"
+                }
+              ],
+              "persistentUuid": "890d3c8e-dd23-4746-be21-a0967c8a4112"
             }
           ]
         },
@@ -229897,9 +230053,15 @@
                 "//   SalidaX/SalidaY (px desde el Portal donde queda el jugador al llegar), Transicion (efecto, opcional: DatosGame.Transiciones).",
                 "// Forma = la animacion de la instancia (EscaleraBaja, EscaleraSube, Ventana, Tunel; dibujos: Herramientas/arte_mundo.py). DatosGame.Portales.<Forma> {Sonido, Transicion} y Textos.Portales.<Forma>, lo que haces con F.",
                 "// Destino \"\" = escalera entre dos pisos del mismo mapa (lsInterior, pieza Pisos): Llegada = Id del otro extremo.",
-                "// Interactuar junto a un Portal: se guarda el estado del mapa y se cambia de escena SIN terminar la expedicion.",
+                "// Interactuar junto a un Portal: se guarda el estado del mapa y se cambia de escena SIN terminar la expedicion. No es al momento (fase 276, ADR-158): lo lleva game.lsViaje.",
+                "//   Config.Viaje {Cuenta s (con amigos), Solo s, Rango px (hasta donde cuenta como estar en el paso), Desvanece s, Llega s (lo que sigue abierto al llegar), Tam/Escala/Alto (cartel), Color, ColorEspera}",
+                "//   F: empieza la cuenta si todos los que estan en pie en este mapa estan junto al paso y en su mismo lado (sin pared en medio); si falta alguien, espera, y si se aparta vuelve a empezar. F otra vez, o apartarse quien la pidio, la cancela.",
+                "//   Al acabar, el paso se desvanece, se cierra (Expedicion.Mapas.<Id>.Pasos.<Id del Portal> = 1) y viajan todos. El del otro lado tambien se cierra al rato de llegar: por ahi no se vuelve.",
+                "//   Cerrado, solo se abre otra vez para quien se ha quedado separado: nadie aqui y algun amigo de su expedicion en el mapa al que lleva.",
+                "//   Viaja en el estado de lsRed: vj = [Id del Portal, lo que falta, 0 espera | 1 cuenta | 2 se cierra], de quien la pidio (si son dos, vale la del numero mas bajo); pc = pasos cerrados de este mapa.",
+                "//   Si quien la pidio ya no esta: si ha llegado al otro lado, vas detras; si se ha caido de la partida, se cancela.",
                 "(function (runtimeScene) {",
-                "  const game = runtimeScene.getGame(), F = runtimeScene.lsFuentes || (runtimeScene.lsFuentes = {}); if (F.Portal) return;",
+                "  const game = runtimeScene.getGame(), F = runtimeScene.lsFuentes || (runtimeScene.lsFuentes = {}); if (F.Portal) { game.lsViaje.paso(runtimeScene); return; }",
                 "  const g = game.getVariables(), E = g.get(\"Expedicion\"), t = function (k) { return g.get(\"DatosGame\").getChild(\"Textos\").getChild(\"Expedicion\").getChild(k).getAsString(); };",
                 "  const viajar = function (v, dm, f) {",
                 "    game.lsMapa.volcar(runtimeScene);",
@@ -229915,14 +230077,75 @@
                 "  };",
                 "  F.Portal = { obj: \"Portal\", tipo: \"Viajar\", info: function (o) { // fuente del selector comun (Sis_Contenedores)",
                 "    const v = o.getVariables(), mapas = g.get(\"DatosGame\").getChild(\"Mapas\"), destino = v.get(\"Destino\").getAsString();",
-                "    if (!game.lsMapa || E.getChild(\"Transito\").getAsNumber() === 1) return null;",
+                "    if (!game.lsMapa || E.getChild(\"Transito\").getAsNumber() === 1) return null; const Vj = runtimeScene.lsViajeE && runtimeScene.lsViajeE.v;",
+                "    if (destino && game.lsViaje.cerrado(runtimeScene, o)) return null; // ya no esta",
+                "    if (Vj && Vj.o === o) return Vj.mio && !Vj.k ? { nombre: \"\", accion: game.lsDatos.leer(\"Textos.Viaje.Cancelar\"), usar: function () { game.lsViaje.pide(runtimeScene, o); } } : null;",
                 "    const LI = game.lsInterior, fo = o.getAnimationName(), fe = game.lsDatos.leer(\"Portales\")[fo] || {}; if (!destino && LI && LI.usa) return { nombre: LI.rotulo(o), accion: game.lsDatos.leer(\"Textos.Portales.\" + fo), usar: function () { LI.usa(runtimeScene, o, fe); } };",
                 "    if (!mapas.hasChild(destino)) { console.warn(\"[Portal] Destino desconocido: \" + destino); return null; }",
                 "    const dm = mapas.getChild(destino), nombre = v.get(\"Nombre\").getAsString() || dm.getChild(\"Config\").getChild(\"Nombre\").getAsString(), faltan = game.lsProgreso ? game.lsProgreso.faltan(destino) : [];",
                 "    if (faltan.length) return { nombre: nombre, no: true, accion: t(\"MapaBloqueado\").replace(\"{mejora}\", faltan.join(\", \")), usar: function () { if (game.lsSonido) game.lsSonido.tocar(runtimeScene, \"Denegado\"); } }; // sin desbloquear (DatosGame.Mapas.<Id>.Requiere)",
                 "    const forma = o.getAnimationName(), f = game.lsDatos.leer(\"Portales\")[forma];",
-                "    return { nombre: nombre, accion: f ? game.lsDatos.leer(\"Textos.Portales.\" + forma) : t(\"Viajar\"), usar: function () { viajar(v, dm, f || {}); } };",
-                "  } };",
+                "    return { nombre: nombre, accion: f ? game.lsDatos.leer(\"Textos.Portales.\" + forma) : t(\"Viajar\"), usar: function () { game.lsViaje.pide(runtimeScene, o); } };",
+                "  }, viaja: function (o) { const v = o.getVariables(); viajar(v, g.get(\"DatosGame\").getChild(\"Mapas\").getChild(v.get(\"Destino\").getAsString()), game.lsDatos.leer(\"Portales\")[o.getAnimationName()] || {}); } };",
+                "  if (game.lsViaje && game.lsViaje.version === 1) return;",
+                "  const C = function () { return game.lsDatos.leer(\"Config.Viaje\"); }, T = function (k) { return game.lsDatos.leer(\"Textos.Viaje\")[k]; }, id = function (o) { return o.getVariables().get(\"Id\").getAsString(); }, destino = function (o) { return o.getVariables().get(\"Destino\").getAsString(); };",
+                "  const pasos = function (scene) { return scene.getObjects(\"Portal\").filter(destino); }, cerrados = function () { return game.lsMapa.estado().getChild(\"Pasos\"); }, red = function () { return game.lsRed && game.lsRed.rol ? game.lsRed : null; };",
+                "  const suena = function (scene, s, o) { if (game.lsSonido) game.lsSonido.tocar(scene, s, o.getCenterXInScene(), o.getCenterYInScene()); }, S = function (scene) { return scene.lsViajeE || (scene.lsViajeE = { v: null, k: new Map(), t: 0 }); };",
+                "  // Junto al paso y sin una pared en medio",
+                "  const junto = function (scene, o, q) { const x = q.getCenterXInScene(), y = q.getCenterYInScene(), N = game.lsNivel; return Math.hypot(x - o.getCenterXInScene(), y - o.getCenterYInScene()) <= C().Rango && (!N || !N.alMano || N.alMano(scene, x, y, o)); };",
+                "  const V = game.lsViaje = {",
+                "    version: 1,",
+                "    hay: function (scene) { const R = red(), h = R ? R.presentes(scene) : {}; Object.keys(h).forEach(function (n) { if (!(h[n].v > 0 || h[n].cae)) delete h[n]; }); return h; }, // los que siguen en la partida",
+                "    alli: function (scene, o, n) { const e = red() && red().otros[n], M = game.lsDatos.leer(\"Mapas\")[destino(o)]; return !!e && !!M && e.e.e === M.Escena && e.e.s === E.getChild(\"Semilla\").getAsNumber(); },",
+                "    separado: function (scene, o) { const R = red(); return !!R && !Object.keys(V.hay(scene)).length && Object.keys(R.otros).some(function (n) { return V.alli(scene, o, n); }); },",
+                "    cerrado: function (scene, o) { return cerrados().hasChild(id(o)) && !V.separado(scene, o); },",
+                "    pide: function (scene, o) {",
+                "      const Q = S(scene), v = Q.v; if (v && v.k) return; if (v && v.mio) return V.deja(scene, v.o === o ? \"Cancelado\" : \"\"); if (v) return;",
+                "      Q.v = { o: o, mio: true, t: 0, fase: 0, k: 0 }; suena(scene, \"SalidaLlamar\", o); if (game.lsIA && C().Ruido > 0) game.lsIA.ruido(scene, o.getCenterXInScene(), o.getCenterYInScene(), 0, C().Ruido);",
+                "    },",
+                "    deja: function (scene, texto) { S(scene).v = null; if (texto && game.lsInv) game.lsInv.aviso(scene, T(texto), 2); },",
+                "    // Lo que digo a los demas",
+                "    mio: function (scene) { const v = S(scene).v; return { vj: v && v.mio ? [id(v.o), Math.round(v.t * 100) / 100, v.fase] : 0, pc: Object.keys(cerrados().getAllChildren()) }; },",
+                "    revisa: function (d) {",
+                "      const q = d.vj, s = function (x) { return typeof x === \"string\" && x && x.length <= 60 && x !== \"__proto__\"; };",
+                "      return { vj: Array.isArray(q) && s(q[0]) && typeof q[1] === \"number\" && q[1] >= 0 && q[1] <= 600 && [0, 1, 2].indexOf(q[2]) >= 0 ? [q[0], q[1], q[2]] : 0, pc: (Array.isArray(d.pc) ? d.pc : []).filter(s).slice(0, 40) };",
+                "    },",
+                "    cierra: function (scene, v) { v.fase = 2; v.k = 1; cerrados().getChild(id(v.o)).setNumber(1); suena(scene, \"TeleApagar\", v.o); },",
+                "    paso: function (scene) {",
+                "      const Q = S(scene), c = C(), est = scene.getVariables().get(\"EstadosGame\"), pl = scene.getObjects(\"Player\")[0], dt = scene.getTimeManager().getElapsedTime() / 1000, X = cerrados(); if (!pl || E.getChild(\"Transito\").getAsNumber() === 1 || est.getChild(\"Pausa\").getAsNumber() === 1) return;",
+                "      const hay = V.hay(scene), ns = Object.keys(hay), l = pasos(scene), muerto = est.getChild(\"Muerte\").getAsNumber() !== 0; Q.t += dt;",
+                "      ns.forEach(function (n) { (hay[n].pc || []).forEach(function (k) { if (!X.hasChild(k) && l.some(function (o) { return id(o) === k; })) X.getChild(k).setNumber(1); }); });",
+                "      if (scene.lsLlego && destino(scene.lsLlego) && Q.t >= c.Llega && !Q.llego) { Q.llego = true; if (!X.hasChild(id(scene.lsLlego))) { X.getChild(id(scene.lsLlego)).setNumber(1); suena(scene, \"TeleApagar\", scene.lsLlego); } }",
+                "      let v = Q.v; if (v && v.k && muerto) v = Q.v = null;",
+                "      if (!v || !v.k) {",
+                "        const yo = red() ? red().yo : 0, ot = ns.filter(function (n) { return hay[n].vj; }).map(Number).sort(function (a, b) { return a - b; })[0];",
+                "        if (ot !== undefined && (!v || !v.mio || ot < yo)) { const q = hay[ot].vj, o = l.find(function (o) { return id(o) === q[0]; }); if (o) { if (!v || v.de !== ot || v.o !== o) v = Q.v = { o: o, de: ot, k: 0 }; v.t = q[1]; v.fase = q[2]; if (q[2] === 2) V.cierra(scene, v); } }",
+                "        else if (v && !v.mio) { if (v.fase && V.alli(scene, v.o, v.de)) V.cierra(scene, v); else { V.deja(scene, \"Cancelado\"); v = null; } } // mientras cambia de mapa sigue llegando su ultimo mensaje",
+                "        else if (v) {",
+                "          if (muerto || !junto(scene, v.o, pl)) { V.deja(scene, \"Cancelado\"); v = null; }",
+                "          else if (ns.every(function (n) { const r = scene.lsRedE && scene.lsRedE[n]; return hay[n].v > 0 && r && junto(scene, v.o, r.o); })) {",
+                "            if (!v.fase) { v.fase = 1; v.t = ns.length ? c.Cuenta : c.Solo; } else v.t = Math.max(0, v.t - dt);",
+                "            if (v.t <= 0) V.cierra(scene, v);",
+                "          } else { v.fase = 0; v.t = 0; }",
+                "        }",
+                "        if (v && !v.k && v.fase === 1 && Math.ceil(v.t) !== v.n) { v.n = Math.ceil(v.t); suena(scene, \"EnlaceTono\", v.o); }",
+                "      }",
+                "      // Lo que se ve: cada paso se desvanece o aparece poco a poco",
+                "      l.forEach(function (o) {",
+                "        const a = V.cerrado(scene, o) || (v && v.k && v.o === o) ? 0 : 1; let k = Q.k.has(o) ? Q.k.get(o) : a; k = a > k ? Math.min(a, k + dt / c.Desvanece) : Math.max(a, k - dt / c.Desvanece); if (Q.k.get(o) === k) return; Q.k.set(o, k);",
+                "        o.setOpacity(255 * k); if (o.isHidden() === k > 0) { o.hide(k <= 0); if (scene.lsNivelEstado) scene.lsNivelEstado.cx = undefined; } // su luz, tambien (lsNivel.cerca)",
+                "      });",
+                "      V.pinta(scene, Q, v && l.indexOf(v.o) >= 0 ? v : null, c);",
+                "      if (v && v.k && !(Q.k.get(v.o) > 0)) { Q.v = null; scene.lsFuentes.Portal.viaja(v.o); }",
+                "    },",
+                "    pinta: function (scene, Q, v, c) {",
+                "      if (!v) { if (Q.txt) Q.txt.hide(true); if (Q.dib) Q.dib.hide(true); return; }",
+                "      if (!Q.dib) { Q.dib = scene.createObject(\"UI_Inv_Dibujo\"); Q.dib.setLayer(\"Avisos\"); Q.dib.setZOrder(57); Q.txt = scene.createObject(\"UI_Inv_Texto\"); Q.txt.setLayer(\"Avisos\"); Q.txt.setZOrder(58); Q.txt.setCharacterSize(c.Tam); Q.txt.setScale(c.Escala); Q.txt.setTextAlignment(\"center\"); }",
+                "      const D = Q.dib, x = v.o.getCenterXInScene(), y = v.o.getCenterYInScene(), col = v.fase ? c.Color : c.ColorEspera, k = v.fase === 2 ? Q.k.get(v.o) || 0 : 1, total = Object.keys(V.hay(scene)).length ? c.Cuenta : c.Solo;",
+                "      Q.txt.hide(false); D.hide(false); Q.txt.setText(v.fase === 2 ? T(\"Cierra\") : v.fase ? T(\"Cuenta\").replace(\"{t}\", Math.ceil(v.t)) : T(\"Espera\")); Q.txt.setColor(col); Q.txt.setPosition(x - Q.txt.getWidth() / 2, y - c.Alto - Q.txt.getHeight());",
+                "      D.setOutlineSize(0); D.setFillColor(col); D.setFillOpacity(70 * k); D.drawTorus(x, y, c.Radio - 3, c.Radio, 0, 360); D.setFillOpacity(230 * k); D.drawTorus(x, y, c.Radio - 4, c.Radio + 1, -90, -90 + 360 * (v.fase ? Math.max(0.001, 1 - Math.min(1, v.t / total)) : 0.001));",
+                "    }",
+                "  };",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",
@@ -239448,7 +239671,7 @@
                 "        const Rd = M.Redondos || []; if (Rd.length) a.forEach(function (f, r) { f.forEach(function (t, c) { if (Rd.indexOf(limpio(t)) >= 0) S.fijas.push({ x: X + (c + 0.5) * T, y: Y + (r + 0.5) * T, w: 28, h: 26, redonda: true }); }); });",
                 "        this.sombras(a, M.SinSombra.concat(Rd), game.getVariables().get(\"Mapa\").getChild(\"Bucle\").getAsNumber() === 1).forEach(function (q) { S.fijas.push({ x: X + q[0] + q[2] / 2, y: Y + q[1] + q[3] / 2, w: q[2], h: q[3] }); });",
                 "        b.forEach(function (f, r) { f.forEach(function (t, c) { const d = M.Luces.find(function (q) { return q.Tile === limpio(t); }); if (d && !(Lz.Apagadas > 0 && game.lsDatos.azar(\"Lampara|\" + c + \",\" + r) < Lz.Apagadas)) S.fijas.push({ x: X + (c + 0.5) * T, y: Y + (r + 0.5) * T, w: 0, h: 0, luz: d, falla: (c * 7 + r * 13) % 100 < (Lz.Falla === undefined ? d.Parpadea || 0 : Lz.Falla) * 100 }); }); });",
-                "        scene.getObjects(\"Portal\").forEach(function (o) { const f = game.lsDatos.leer(\"Portales\")[o.getAnimationName()]; if (f && f.Luz) S.fijas.push({ x: o.getX() + T, y: o.getY() + T, w: 0, h: 0, luz: f.Luz }); }); // cada paso entre mapas lleva su propia luz, centrada",
+                "        scene.getObjects(\"Portal\").forEach(function (o) { const f = game.lsDatos.leer(\"Portales\")[o.getAnimationName()]; if (f && f.Luz) S.fijas.push({ x: o.getX() + T, y: o.getY() + T, w: 0, h: 0, luz: f.Luz, paso: o }); }); // cada paso entre mapas lleva su propia luz, centrada",
                 "        this.cerca(scene, S);",
                 "        return true;",
                 "      },",
@@ -239535,7 +239758,7 @@
                 "      const lay = scene.getLayer(\"\"), cx = lay.getCameraX(), cy = lay.getCameraY(); if (S.cx !== undefined && Math.abs(cx - S.cx) < 200 && Math.abs(cy - S.cy) < 200) return; S.cx = cx; S.cy = cy;",
                 "      const mx = lay.getCameraWidth() / 2 + LEJOS, my = lay.getCameraHeight() / 2 + LEJOS, B = scene.lsBucleE ? game.lsBucle : null;",
                 "      for (let i = 0; i < S.fijas.length; i++) {",
-                "        const q = S.fijas[i], p = B ? B.cerca(scene, q.x, q.y, cx, cy) : null, x = p ? p[0] : q.x, y = p ? p[1] : q.y, si = Math.abs(x - cx) < mx + q.w / 2 && Math.abs(y - cy) < my + q.h / 2;",
+                "        const q = S.fijas[i], p = B ? B.cerca(scene, q.x, q.y, cx, cy) : null, x = p ? p[0] : q.x, y = p ? p[1] : q.y, si = Math.abs(x - cx) < mx + q.w / 2 && Math.abs(y - cy) < my + q.h / 2 && !(q.paso && q.paso.isHidden()); // un paso cerrado no alumbra",
                 "        if (si && q.o && (Math.abs(x - q.px) > 1 || Math.abs(y - q.py) > 1)) q.o.setPosition(q.luz ? x : x - q.w / 2, q.luz ? y : y - q.h / 2); // en un mapa sin fin, la vuelta mas cercana ya es otra: sin esto el muro se quedaba sin sombra",
                 "        q.px = x; q.py = y;",
                 "        if (si && !q.o) q.o = q.luz ? luz(scene, x, y, q.luz) : this.sombra(scene, x - q.w / 2, y - q.h / 2, q.w, q.h, q.redonda); else if (!si && q.o) { q.o.deleteFromScene(); q.o = null; }",
@@ -241127,7 +241350,7 @@
                 "      if (![d.e, d.m, d.w].every(function (t) { return typeof t === \"string\" && t.length <= 40; })) return null;",
                 "      const trato = Array.isArray(d.t) && num(d.t[0], 1, 1e9) && Object.keys(game.lsDatos.leer(\"Mapas\")).some(function (k) { return game.lsDatos.leer(\"Mapas\")[k].Escena === d.t[1]; }) && num(d.t[2], 1, 1e6) ? [d.t[0], d.t[1], Math.floor(d.t[2]), d.t[3] === 1 ? 1 : 0] : null;",
                 "      const dice = Array.isArray(d.ta) && num(d.ta[0], 0, 99) && num(d.ta[1], 1, 1e9) ? [d.ta[0], d.ta[1], d.ta[2] === 1 ? 1 : 0] : null;",
-                "      return Object.assign(game.lsEspejos.revisa(d), { mapa: R.mapaRevisa(d.mapa), bo: R.explotaRevisa(d.bo), da: R.daRevisa(d.da), ra: R.raRevisa(d.ra), su: R.sueloRevisa(d.su), si: R.idosRevisa(d.si), z: R.botinRevisa(d.z), ci: d.ci === 1 ? 1 : 0, mi: num(d.mi, 1, 1e6) ? Math.floor(d.mi) : 0, ex: num(d.ex, 1, 1e6) ? Math.floor(d.ex) : 0, e: d.e, s: Math.floor(d.s), x: d.x, y: d.y, a: d.a, m: d.m, w: Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Armas\"), d.w) ? d.w : \"\", d: Math.floor(d.d), v: d.v, t: trato, ta: dice,",
+                "      return Object.assign(game.lsEspejos.revisa(d), game.lsViaje ? game.lsViaje.revisa(d) : { vj: 0, pc: [] }, { mapa: R.mapaRevisa(d.mapa), bo: R.explotaRevisa(d.bo), da: R.daRevisa(d.da), ra: R.raRevisa(d.ra), su: R.sueloRevisa(d.su), si: R.idosRevisa(d.si), z: R.botinRevisa(d.z), ci: d.ci === 1 ? 1 : 0, mi: num(d.mi, 1, 1e6) ? Math.floor(d.mi) : 0, ex: num(d.ex, 1, 1e6) ? Math.floor(d.ex) : 0, e: d.e, s: Math.floor(d.s), x: d.x, y: d.y, a: d.a, m: d.m, w: Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Armas\"), d.w) ? d.w : \"\", d: Math.floor(d.d), v: d.v, t: trato, ta: dice,",
                 "        dn: Array.isArray(d.dn) && num(d.dn[0], 0, 1e9) && num(d.dn[1], 0, 1e9) ? [d.dn[0], d.dn[1]] : [0, 0], es: (Array.isArray(d.es) ? d.es : []).filter(function (k) { return typeof k === \"string\" && Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Estados\"), k); }).slice(0, 6),",
                 "        cae: Array.isArray(d.cae) && num(d.cae[0], 1, 1e9) && num(d.cae[1], 0, 1) ? [d.cae[0], d.cae[1]] : 0, lev: Array.isArray(d.lev) && num(d.lev[0], 0, 99) && num(d.lev[1], 1, 1e9) && num(d.lev[2], 0, 1) ? [d.lev[0], d.lev[1], d.lev[2]] : 0 });",
                 "    };",
@@ -241186,7 +241409,7 @@
                 "      },",
                 "      mio: function (scene, pl) {",
                 "        const E = g.get(\"Expedicion\"), v = pl.getVariables(), a = game.lsJugador.mira(scene, pl), lay = R.fuera(scene), T = R.trato, est = scene.getVariables().get(\"EstadosGame\"), mx = v.get(\"Vida\").getChild(\"Maxima\").getAsNumber();",
-                "        return Object.assign(lay ? game.lsEspejos.mio(scene, pl, R.yo, Object.assign(R.miran(scene), R.presentes(scene))) : { t: T && T.mio ? [T.num, T.e, T.s, 0] : R.pacto && R.pacto.num ? [R.pacto.num, R.pacto.e, R.pacto.s, 1] : 0, ta: R.dice || 0 }, R.auxilio(scene), R.regalos(), R.vueltaMio(scene), lay && Object.keys(R.otros).length ? Object.assign({ z: R.botinMio(scene, R.yo), mapa: R.mapaMio(scene), bo: R.explotaMio() }, R.sueloMio(scene)) : null, { n: R.yo, dn: lay ? [pl.lsGolpes || 0, R.perdida(E)] : [0, 0], es: lay ? Object.keys(E.getChild(\"Robot\").getChild(\"Estados\").getAllChildren()) : [], ci: scene.lsCineE && scene.lsCineE.def.Bloquea ? 1 : 0, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
+                "        return Object.assign(lay ? game.lsEspejos.mio(scene, pl, R.yo, Object.assign(R.miran(scene), R.presentes(scene))) : { t: T && T.mio ? [T.num, T.e, T.s, 0] : R.pacto && R.pacto.num ? [R.pacto.num, R.pacto.e, R.pacto.s, 1] : 0, ta: R.dice || 0 }, R.auxilio(scene), R.regalos(), R.vueltaMio(scene), lay && Object.keys(R.otros).length ? Object.assign({ z: R.botinMio(scene, R.yo), mapa: R.mapaMio(scene), bo: R.explotaMio() }, game.lsViaje ? game.lsViaje.mio(scene) : null, R.sueloMio(scene)) : null, { n: R.yo, dn: lay ? [pl.lsGolpes || 0, R.perdida(E)] : [0, 0], es: lay ? Object.keys(E.getChild(\"Robot\").getChild(\"Estados\").getAllChildren()) : [], ci: scene.lsCineE && scene.lsCineE.def.Bloquea ? 1 : 0, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
                 "          v: est.getChild(\"Muerte\").getAsNumber() > 0 ? 0 : mx > 0 ? Math.max(0, Math.min(1, v.get(\"Vida\").getChild(\"Actual\").getAsNumber() / mx)) : 1 });",
                 "      },",
                 "      // Vida que he perdido en total en esta expedicion: solo sube, asi un mensaje repetido o perdido da igual",
