@@ -33,7 +33,7 @@ Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se le
 ## 3. Multijugador: qué está listo y qué falta
 **Prealfa y apagado de serie (fase 220, ADR-120):** se enciende en Opciones > General. No condiciona lo nuevo; se pulirá al final.
 
-**Hoy (fases 214 a 261):** el anfitrión activa en el menú de pausa y da un código; el amigo entra desde el menú principal. Hasta cuatro.
+**Hoy (fases 214 a 276):** el anfitrión activa en el menú de pausa y da un código; el amigo entra desde el menú principal. Hasta cuatro.
 | Qué | Cómo |
 |---|---|
 | Salir | si todos aceptan (ADR-118); quien ha vuelto antes espera (ADR-146) |
@@ -42,7 +42,10 @@ Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se le
 | Caer y morir | te levantan (ADR-131); muerto, miras a tu amigo (ADR-146); si él extrae, recuperas lo que trajiste (ADR-147) |
 | Dar un objeto | menú del objeto (ADR-135) |
 | Se ve del otro | robot, arma, balas, curarse, sigilo y marca de color |
-| Falta | probarlo con dos aparatos (EST-87) y cruzar juntos un portal (lo tirado al suelo ya se comparte, ADR-151) |
+| Cambiar de nivel | juntos, con cuenta, y el portal se cierra (ADR-158) |
+| Si se corta | se vuelve a llamar solo durante dos minutos y sigues siendo el mismo; si cerraste el juego, el Santuario pregunta al cargar. El anfitrión no puede volver (ADR-156) |
+| Explosiones | hieren también al amigo (ADR-157) |
+| Falta | probarlo con dos aparatos (EST-87) |
 
 **Arreglado en la fase 132**
 | Fallaba porque | Ahora |
@@ -54,7 +57,7 @@ Para programar: las coordenadas crecen sin límite. Un punto fijo del mapa se le
 
 **Regla:** `Player` es siempre el de esta pantalla. Los demás son otro objeto, `JugadorRemoto`, con sus mismas variables. Todo lo local (cámara, HUD, inventario, cinemáticas) sigue valiendo sin tocarlo.
 
-**Lista de partida (fase 132).** Hechos: 1 y 3 para los enemigos, 2 para las cajas, 4, 5, 6, 7 y 9. Queda el 8.
+**Lista de partida (fase 132).** Hechos: 1 y 3 para los enemigos, 2 para las cajas, 4, 5, 6, 7 y 9. El 8 lo cubre `lsViaje` (ADR-158).
 1. **Quién manda:** un jugador (el anfitrión) decide enemigos, patrullas, botín y puertas; los demás lo reciben. Hoy cada pantalla tiraría sus propios dados.
 2. **Separar `Expedicion`:** mezcla lo del mundo (`Mapas`) con lo personal (`Mochila`, `Equipo`, `Robot`, `Botin`). Lo primero lo llevaría el anfitrión; lo segundo, cada uno.
 3. **Daño:** cada pantalla resuelve lo que recibe su propio jugador. Falta avisar del daño hecho a un enemigo.

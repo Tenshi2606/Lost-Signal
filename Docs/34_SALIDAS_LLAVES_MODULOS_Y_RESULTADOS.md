@@ -28,7 +28,7 @@ Antes cada sistema buscaba «lo más cercano» y ponía su propio aviso. Ahora c
 
 ## 3. Llaves (ADR-090, `Docs/27` §6)
 - Variable `Llave` en la instancia de `Puerta` = el objeto que la abre. Se gasta y la puerta queda abierta esa expedición. Un robot no la abre ni la rompe.
-- 4 salas: Archivo y Puesto de seguridad (Nivel 0), Depósito y Cámara acorazada (Nivel 1), con 3 cajas cada una. La llave se busca primero en la mochila y luego en la caja fuerte.
+- 4 salas: Archivo y Puesto de seguridad (Nivel 0), Depósito y Cámara acorazada (Nivel 1), con 3 cajas cada una. La llave se busca en lo que llevas (bolsillos, mochila y llavero) y luego en la caja fuerte. Con el módulo Llavero van solas a sus casillas (`Config.Llavero.Tamanos`, ADR-162); al morir se pierden.
 - `val/mapa.py` avisa si la llave no existe, si no sale en ninguna tabla de botín o si detrás queda una salida, un portal o una entrada.
 
 ## 4. Sonido

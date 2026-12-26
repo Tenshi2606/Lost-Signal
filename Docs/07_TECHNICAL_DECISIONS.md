@@ -1025,3 +1025,78 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión:** `lsNivel.alumbra` y `apaga` ponen luz y cono a cualquier dueño; `lsRed` (pieza Vista) lo usa con cada amigo. No viaja nada nuevo: sale del ángulo que ya se mandaba. Quien mira no alumbra.
 - **Menos datos:** un enemigo que no cambia se repite cada 0,4 s, no en cada envío. Versión de red 7: todos necesitan el mismo juego.
 - **Estado:** aceptada e implementada, simulada; sin probar con dos aparatos.
+
+> Pedido por el usuario el 26-dic-2026 («Actualización integral»): ADR-156 a 166, EST-104 a 114, fases 273 a 283.
+
+## ADR-156 — Levantar, ver el daño y volver a una partida (EST-104)
+- **Por qué no se podía levantar a nadie:** la opción de ayudar era una fuente del selector que devolvía el sitio pero no el objeto (`obj`), y el selector la descartaba siempre. Nunca salía «Levantar».
+- **Uno solo levanta:** con alguien ya en ello, al otro se le dice «Ya lo están levantando». Cada caída lleva su número: al acabar se levanta una vez, y lo hace el propio caído.
+- **Daño:** cada uno resuelve lo suyo (ADR-116) y manda su vida; los demás ven su barra (`Config.Red.Marcas.Vida`), el destello y la reacción del golpe (`Config.Red.Golpe`). Nada se resta dos veces porque nadie resta por otro.
+- **Volver tras un corte:** tu expedición sigue sola en tu pantalla y el juego vuelve a llamar durante `Segundos`; al entrar eres el mismo jugador (Codigo, Ficha), no uno nuevo. Pasado ese tiempo juegas solo y puedes llamar desde la pausa.
+- **Volver tras cerrar el juego:** `Perfil.Reconexion` guarda una copia de tu `Expedicion` y tu sitio cada `Cada` s. Al cargar, el Santuario pregunta: volver o darla por perdida. Solo se vuelve si alguien sigue en esa expedición; si no, se dice y cuenta como abandonada. El anfitrión reserva tu sitio `Guarda` s. Datos: `Config.Red.Reconexion` {Segundos 120, Silencio 8, Guarda 900, Cada 10}.
+- **Límites:** el anfitrión no puede volver, porque la partida es suya: al cerrarla, cada uno sigue solo en la suya. Cerrar el juego estando caído es perder la expedición. Si los dos registráis la misma caja justo durante el corte, puede duplicarse algo.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor. Ni con dos aparatos.
+
+## ADR-157 — Una explosión hiere a cualquiera (EST-105)
+- **Decisión:** `lsExplosivos` aplica el daño a todo lo que haya en el radio, una vez por explosión: quien la lanzó, sus compañeros, otros bandos y otros jugadores. Única excepción por datos, `Explosiones.<Id>.Propios` = 0 (el golpe del Capataz, que es su puño y no una bomba). Un amigo recibe la tuya por `lsRed` (pieza Explosiones), y cada pantalla resuelve a su jugador.
+- **Cambia al jugar:** tus granadas, el pulso, el misil y las balas explosivas también te hieren a ti (`Jugador` = 1 en las ocho).
+- **Huir:** pieza Explosivos de `lsIA`, con `Config.IA.Granada` para todos y `Enemigos.<X>.IA.Granada` para afinar. Ven o reconocen la granada tras un tiempo de reacción, eligen salida contando paredes y otras explosiones, y luego siguen con lo suyo. El élite reconoce también las suyas, no la lanza si le va a dar, y mira que la salida no sea un callejón.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor. Versión de red 9: todos necesitan el mismo juego.
+
+## ADR-158 — Un portal se cruza juntos y se cierra (EST-107)
+- **Decisión:** `lsViaje` (Sis_Expedicion). F junto a un portal pide el viaje. Si todos los que están en pie en este mapa están a `Rango` px y en su mismo lado, sin pared en medio, empieza la cuenta (`Cuenta` s; `Solo` si vas solo); si falta alguien, espera. Quien se aparta la reinicia; F otra vez, o apartarse quien la pidió, la cancela. Al acabar viajáis a la vez, el portal se desvanece y queda cerrado para todos (`Expedicion.Mapas.<Id>.Pasos.<IdPortal>`), y el del otro lado también al rato de llegar. Datos: `Config.Viaje`.
+- **Quién manda:** la cuenta es de quien la pidió, y va en su estado; si la piden dos, vale la del número más bajo. Si se cae de la partida, se cancela; si ya ha llegado al otro lado, vas detrás.
+- **Excepción:** un portal cerrado se abre para quien se quedó separado de su compañero (volvió de un corte), y solo para él.
+- **Consecuencia:** ya no se vuelve al nivel anterior por el mismo portal. Las escaleras de un edificio (ADR-150) no son un viaje y siguen igual.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor. Ni con dos aparatos.
+
+## ADR-159 — Accesos rápidos por categoría (EST-108)
+- **Decisión:** pieza Accesos de `lsInv`. Curar, Tratar y Granada (`Config.Accesos.Lista`); un toque usa lo que más conviene y mantener (`Mantener` s) abre un selector que elige sin gastar. Lo elegido se recuerda en `Perfil.Accesos`; lo automático nunca lo pisa.
+- **Cómo elige:** Curar puntúa lo que sobra, lo que falta, el tiempo y cuántos quedan (`Pesos`). Tratar solo mira estados que tienes, por `Estados.<Id>.Prioridad`; `Urgente` (una fuga grave) manda sobre tu preferido. Granada usa la última elegida y, si se acaba, otra que lleves.
+- **Sustituye** a las tres ranuras (`Perfil.Rapido`, `Config.UsoRapido`, `Input.Rapido` y `Uso1-3`), que ya no existen. De una partida vieja solo pasa la granada como preferida.
+- **De paso:** la célula rápida nunca se podía usar (se miraba solo la vida); ya sirve si te falta energía.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-160 — Habilidades del jugador por datos: la embestida (EST-109)
+- **Decisión:** `Config.Jugador.Habilidades.<Id>`; la primera, `Embestir` {Distancia 56, Velocidad 480, Enfriamiento 1.6, Coste 12, Dano 20…}. Vive en `lsMovimiento`, con las mismas reglas de acciones que rodar, y pega una vez a cada enemigo que toca. Para en la primera pared: se mueve a pasos cortos, no salta.
+- **No sustituye a rodar:** recorre la mitad y no te hace intocable.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-161 — La mochila lleva lo suyo dentro (EST-110)
+- **Decisión:** los bolsillos (4x3) y la mochila puesta son zonas de la misma lista (`Expedicion.Mochila`, `e.Seccion`: "", "Bolsa", "Llavero"). Todo lo que ya sumaba, gastaba o guardaba esa lista sigue valiendo. Al soltar, guardar o dar una mochila, lo de dentro va en `Estado.Contenido`.
+- **Mochila en mochila:** cada una dice cuáles acepta (`Items.<Mochila>.Guarda`, solo más pequeñas). Vacías, las que quepan; con cosas dentro, `Config.Mochilas` {Llenas 1 a la vez, Profundidad 1}. Son copias, nunca referencias: no hay ciclos. En los bolsillos no entra ninguna y al almacén entra vacía (lo de dentro se guarda aparte).
+- **Cambia el espacio:** antes la mochila sustituía a los 12 huecos; ahora se suma.
+- **Partidas de antes:** si llevabas mochila, todo queda en ella en el mismo sitio (`Perfil.Migraciones.Bolsas`). Nada se borra; lo que no quepa va al almacén o a `Perfil.Excedente`.
+- **Si mueres**, se pierde con lo de dentro; si cambias de nivel, lo que dejaste en el suelo sigue en su mapa.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-162 — Llavero (EST-110)
+- **Decisión:** módulo `Llavero` del Santuario, como la caja fuerte: `Config.Llavero.Tamanos` (4 y luego 8 casillas). Las llaves van solas a él; sin el módulo, a los bolsillos, como siempre. Las puertas las buscan donde estén (`lsInv.llevas`).
+- **Riesgo:** no es la caja fuerte: al morir, las llaves se pierden.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-163 — «Tu expedición» y encargos por nivel (EST-111)
+- **Decisión:** el panel de la derecha tiene pestañas: equipo, expedición y salidas. La de expedición (`lsMisiones.filasExpedicion`) reúne nivel, tiempo, bajas, cajas y el progreso de cada encargo.
+- **Encargos:** `Misiones.<Id>.Mapa` = el nivel donde se hacen; el Encargado enseña una pestaña por nivel y otra general para los que valen en cualquiera. Sin `Mapa`, o con uno que no existe, caen en la general: ninguna misión guardada se pierde.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-164 — Cada robot busca el sitio de su arma (EST-112)
+- **Problema:** las distancias eran del robot, no del arma: con otra arma peleaba como si llevara la suya.
+- **Decisión:** `Config.IA.Posicion` = perfiles Corta, Media y Larga según el alcance útil del arma (la mitad si dispara varios perdigones). Cada uno da distancias, táctica y cobertura; lo que un robot escriba en `Combate.Distancia`, `IA.Tactica` o `IA` manda campo a campo. Se recalcula al cambiar de arma. Sustituye a `Combate.Distancia.PorArma`.
+- **Corta:** se acerca de cobertura en cobertura y busca tu lado (`Tactica.Aborda`). **Larga:** guarda distancia, y si le persigues corre hacia atrás disparando y evita los callejones (`Tactica.Retrocede`).
+- **Medido (simulado):** el de corta pasa 3,0 s a la vista al acercarse, y 5,8 s si va recto. Perseguido en una sala cerrada, el de larga mantiene 114 px de media, antes 73.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-165 — El arma avisa cuando se rompe (EST-113)
+- **Decisión:** sonido propio `ArmaRota`, con prioridad, en el disparo que la deja a cero, y una vez; apretar el gatillo después suena a «no se puede». Pasa por `lsSonido` (volumen, distancia).
+- **Quién más:** las armas de los robots no se gastan peleando; solo la tuya puede romperse. La de un amigo no la oyes.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor.
+
+## ADR-166 — La interfaz táctil ocupa el móvil y reparte el sitio (EST-114)
+- **Problema:** en un móvil alargado el juego salía con franjas a los lados, y las casillas medían lo mismo que en el ordenador.
+- **Pantalla:** con el táctil, `Config.Tactil.Pantalla` = "scaleOuter" (modo del motor): siempre se ven 1280 x 720 o más, y solo crece el lado que sobra. Todo dato de sitio sigue escrito para 1280 x 720; `lsDatos.ancla` pega cada tercio a su lado. `lsDatos.sitio` ya devuelve anclado.
+- **Inventario:** la casilla es la mayor que cabe (tope `Config.Tactil.Inventario.Celda`), contando bolsillos, mochila puesta, piezas y panel de la derecha. En un móvil 20:9 pasa de 36 a 50 px; en 16:9, a 40. Para ganar ese sitio, los accesos rápidos no salen en el inventario táctil (se eligen manteniendo su botón o en las opciones del objeto) y el almacén se ve por partes, con Subir y Bajar.
+- **Dedos:** botones de 36 px o más de alto; al rozar varios gana el más cercano; lo que arrastras va por encima del dedo (`Alza`); un toque que no se mueve no mueve nada. La X de cerrar tiene su margen propio a la derecha.
+- **Selector de accesos:** casillas de 76 px que encogen si hay muchas, para no llegar a los botones.
+- **Límite:** en el menú principal vale desde que se carga la opción; en una tableta 4:3 las casillas casi no crecen, porque manda el ancho.
+- **Estado:** aceptada e implementada, simulada; sin probar en el motor. Comprobado que nada se pisa ni se sale en 1280 x 720, 1600 x 720 y 1280 x 960. Sin probar en un móvil.
