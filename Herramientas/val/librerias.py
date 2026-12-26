@@ -51,6 +51,9 @@ def propios(evs):
         yield from propios(e.get("events", []))
 for e in EXT.values():
     for c in propios(e["events"]):
+        # `game` sin declarar: el juego se corta al llegar a esa linea (fase 284). Lo demas sin declarar lo ve val/motor.js al jugar
+        limpio = re.sub(r"(?m)//.*$", "", c)
+        if re.search(r"(?<![\w.$])game\.", limpio) and not re.search(r"\bgame\s*=(?!=)|function\s*\w*\s*\([^)]*\bgame\b|\{[^{}]*\bgame\b[^{}]*\}\s*=", limpio): errores.append(f"{e['name']}: un bloque usa `game` sin declararlo ({c[:50]!r})")
         if re.search(r"\b(ls[A-Z]\w*)\.v !==", c): errores.append(f"{e['name']}: usa .v en vez de .version")
         # fase 90: la guarda de version (`game.lsX.version === N`) debe coincidir con el `version: N` del objeto; si no, se recrea la libreria cada fotograma y pierde su estado
         for lib, n in re.findall(r"game\.(ls[A-Z]\w*)\.version\s*(?:===|!==)\s*(\d+)", c):

@@ -38,6 +38,16 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 284: avisos, HUD e inventario
+
+Probado con el motor real y sin ventana (`Herramientas/val/motor.js`): las ocho escenas, con ratón y con táctil, sin errores. Falta verlo a mano.
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Acércate a cada vendedor, a la mesa y a una puerta. | Sale el aviso con su tecla y el juego no se corta. | |
+| 2 | En una expedición, mira la esquina del arma. | Nombre y balas en claro, encima del panel. | |
+| 3 | Abre el inventario y luego el mapa (M). | Con el inventario no asoma la barra de vida por debajo; con el mapa sigue a la vista. | |
+
 ## Fases 273 a 283: actualización integral
 
 Nada de esto se ha probado en GDevelop, en un móvil ni con dos aparatos. Motivo: las simulaciones no llevan el motor (dibujo, luz, sonido, física, red de verdad). Haz primero la tabla A.
