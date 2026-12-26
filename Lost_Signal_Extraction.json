@@ -73790,6 +73790,32 @@
                       "type": "string",
                       "value": "120;220;140",
                       "persistentUuid": "6c331146-5298-4088-8796-559f4a4036ba"
+                    },
+                    {
+                      "name": "Vida",
+                      "type": "structure",
+                      "folded": true,
+                      "children": [
+                        {
+                          "name": "Ancho",
+                          "type": "number",
+                          "value": 26,
+                          "persistentUuid": "b0d90db1-1948-47a2-8280-bf8210a84ecf"
+                        },
+                        {
+                          "name": "Alto",
+                          "type": "number",
+                          "value": 3,
+                          "persistentUuid": "9a567d06-b9ed-450a-a6d1-d3beef4888d3"
+                        },
+                        {
+                          "name": "Baja",
+                          "type": "number",
+                          "value": 0.3,
+                          "persistentUuid": "ae4dc243-9ba0-40e4-9c80-afdf2bee7ea7"
+                        }
+                      ],
+                      "persistentUuid": "9abe371c-f450-447e-8886-ce2f49f2beed"
                     }
                   ],
                   "persistentUuid": "05bc1c0d-1943-455e-a960-d027d0f183dc"
@@ -73861,8 +73887,8 @@
                 {
                   "name": "Version",
                   "type": "number",
-                  "value": 7,
-                  "persistentUuid": "79d26dac-59de-4c46-b3e4-d34fd6b7b5eb"
+                  "value": 8,
+                  "persistentUuid": "84723858-e7e9-41f9-9e47-1b2c82aa1328"
                 },
                 {
                   "name": "Regalo",
@@ -73906,6 +73932,58 @@
                     }
                   ],
                   "persistentUuid": "88396d5b-7edb-4bcb-a6b2-32bff89abc07"
+                },
+                {
+                  "name": "Reconexion",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Segundos",
+                      "type": "number",
+                      "value": 120,
+                      "persistentUuid": "805b0eb9-7cb8-45d4-91f1-af3879331fb7"
+                    },
+                    {
+                      "name": "Silencio",
+                      "type": "number",
+                      "value": 8,
+                      "persistentUuid": "c79be438-f09b-4369-93e2-3020e3b04017"
+                    },
+                    {
+                      "name": "Guarda",
+                      "type": "number",
+                      "value": 900,
+                      "persistentUuid": "74b841a4-1b4c-4bd6-9ff2-b90563c37230"
+                    },
+                    {
+                      "name": "Cada",
+                      "type": "number",
+                      "value": 10,
+                      "persistentUuid": "37eb570e-ca05-473c-b2b2-0e508c6a8ce9"
+                    }
+                  ],
+                  "persistentUuid": "9421e8f6-10b9-4dc4-842d-56ffec6af147"
+                },
+                {
+                  "name": "Golpe",
+                  "type": "structure",
+                  "folded": true,
+                  "children": [
+                    {
+                      "name": "Dura",
+                      "type": "number",
+                      "value": 0.18,
+                      "persistentUuid": "7d9d3e9f-c2b9-4ebb-8501-d373289eacf0"
+                    },
+                    {
+                      "name": "Color",
+                      "type": "string",
+                      "value": "255;90;80",
+                      "persistentUuid": "82a31673-4c2b-48db-a43d-0dbb7d14ef73"
+                    }
+                  ],
+                  "persistentUuid": "542e168e-7ea9-4eff-8ca7-480f633b55cb"
                 }
               ],
               "persistentUuid": "a78fa07a-5e79-4f3d-b115-ae4d63124101"
@@ -97272,8 +97350,8 @@
                             {
                               "name": "Sale",
                               "type": "string",
-                              "value": "Your friend has left.",
-                              "persistentUuid": "2b4ca8c3-8855-44fb-897c-c947f4e5836d"
+                              "value": "Your friend has left. They can come back while you stay.",
+                              "persistentUuid": "c1dabe11-1330-425c-bef2-379d80574dfe"
                             },
                             {
                               "name": "Viaja",
@@ -97436,6 +97514,54 @@
                               "type": "string",
                               "value": "Your friend dropped: {cosa}",
                               "persistentUuid": "6b5607b5-6adc-4193-bed5-84577215e78e"
+                            },
+                            {
+                              "name": "YaLevantan",
+                              "type": "string",
+                              "value": "Someone is already helping",
+                              "persistentUuid": "84daf489-c65c-4ea3-a1b7-1e24ed087fd6"
+                            },
+                            {
+                              "name": "Vuelve",
+                              "type": "string",
+                              "value": "Your friend is back.",
+                              "persistentUuid": "77f35683-aeab-4f87-8900-179c1f5aaafe"
+                            },
+                            {
+                              "name": "DeVuelta",
+                              "type": "string",
+                              "value": "Connection restored.",
+                              "persistentUuid": "0d0e6722-bedc-4497-af13-e4046629975b"
+                            },
+                            {
+                              "name": "volviendo",
+                              "type": "string",
+                              "value": "Connection lost. Trying to reconnect...",
+                              "persistentUuid": "d87ee0fe-8daf-451c-ac55-63f8617e62af"
+                            },
+                            {
+                              "name": "Pendiente",
+                              "type": "string",
+                              "value": "You left an expedition with a friend. Go back?",
+                              "persistentUuid": "6ae42094-b2f3-4821-89d5-2c1101a64c29"
+                            },
+                            {
+                              "name": "Volver",
+                              "type": "string",
+                              "value": "Go back",
+                              "persistentUuid": "6a0e1957-89cb-4db4-8349-d029c95ba9c0"
+                            },
+                            {
+                              "name": "Perder",
+                              "type": "string",
+                              "value": "Give it up",
+                              "persistentUuid": "d27afd0d-1412-41c2-afa9-0b4398078a11"
+                            },
+                            {
+                              "name": "YaAcabo",
+                              "type": "string",
+                              "value": "That expedition is over. What you carried is lost.",
+                              "persistentUuid": "63df4799-c104-4e8a-a6e5-2217fb81fd34"
                             }
                           ],
                           "persistentUuid": "316e9d69-4569-4070-ab15-c96e9e99bc70"
@@ -169726,8 +169852,8 @@
                 {
                   "name": "Sale",
                   "type": "string",
-                  "value": "Tu amigo se ha ido.",
-                  "persistentUuid": "48822cf8-254b-47a9-a4bd-c8ced4a0b39e"
+                  "value": "Tu amigo se ha ido. Puede volver mientras sigas aquí.",
+                  "persistentUuid": "4960d1f9-4a9e-4428-9a70-dc0d32f38db1"
                 },
                 {
                   "name": "Viaja",
@@ -169890,6 +170016,54 @@
                   "type": "string",
                   "value": "Tu amigo ha tirado: {cosa}",
                   "persistentUuid": "1d5f9cec-308e-4f79-aba0-39e34865cdf7"
+                },
+                {
+                  "name": "YaLevantan",
+                  "type": "string",
+                  "value": "Ya lo están levantando",
+                  "persistentUuid": "0215e991-5a1b-4c1e-8b2b-be384e6063f6"
+                },
+                {
+                  "name": "Vuelve",
+                  "type": "string",
+                  "value": "Tu amigo ha vuelto a la partida.",
+                  "persistentUuid": "d51c1676-b392-44b4-b64b-34ee52a63143"
+                },
+                {
+                  "name": "DeVuelta",
+                  "type": "string",
+                  "value": "Conexión recuperada.",
+                  "persistentUuid": "b7ccfb04-2bde-488c-9bcb-ebc967e67647"
+                },
+                {
+                  "name": "volviendo",
+                  "type": "string",
+                  "value": "Se ha cortado. Intentando volver...",
+                  "persistentUuid": "fff79bd6-9e50-4dfa-ace2-c63512a18861"
+                },
+                {
+                  "name": "Pendiente",
+                  "type": "string",
+                  "value": "Dejaste a medias una expedición con un amigo. ¿Vuelves?",
+                  "persistentUuid": "7d9eadc3-2b0a-45c8-a72d-3709d3acfdc1"
+                },
+                {
+                  "name": "Volver",
+                  "type": "string",
+                  "value": "Volver con tu amigo",
+                  "persistentUuid": "9cfefb01-7ade-4c2c-a24f-b6d9a8a1e7c4"
+                },
+                {
+                  "name": "Perder",
+                  "type": "string",
+                  "value": "Darla por perdida",
+                  "persistentUuid": "544c382e-0504-4485-8084-90e09211eb9e"
+                },
+                {
+                  "name": "YaAcabo",
+                  "type": "string",
+                  "value": "Esa expedición ya ha acabado. Lo que llevabas se ha perdido.",
+                  "persistentUuid": "19778b91-dc0b-48ab-bb7b-1f2a2328f4f5"
                 }
               ],
               "persistentUuid": "aca40137-aa0b-44df-99f1-7a621f6aaa50"
@@ -184055,6 +184229,50 @@
             }
           ],
           "persistentUuid": "a9b9b1f6-6957-4794-9338-fb6004463f35"
+        },
+        {
+          "name": "Reconexion",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "Codigo",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "e641997c-d005-4075-87b1-3bfbff75b0e5"
+            },
+            {
+              "name": "Ficha",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "10e6ea84-afbc-4933-9ebb-a59375717a51"
+            },
+            {
+              "name": "Escena",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "1f7ea54a-fc09-4077-a5f1-9c98b4fe302d"
+            },
+            {
+              "name": "X",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "b584158c-671a-4d7a-8fc1-6a1b970cc23e"
+            },
+            {
+              "name": "Y",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "30c6fda6-6808-4fce-a985-f42c0cb56670"
+            },
+            {
+              "name": "Exp",
+              "type": "string",
+              "value": "",
+              "persistentUuid": "402b03d9-b906-415f-842d-22180a1e47c5"
+            }
+          ],
+          "persistentUuid": "cb9d1e24-6ff5-4b27-830f-2da025d364a6"
         }
       ]
     },
@@ -185987,6 +186205,32 @@
           "type": "number",
           "value": 0,
           "persistentUuid": "79640954-7752-4333-8cbe-2f0aaf154486"
+        },
+        {
+          "name": "Reaparece",
+          "type": "structure",
+          "folded": true,
+          "children": [
+            {
+              "name": "X",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "d6b2c005-d3cf-4257-b5ca-bca05d15f91a"
+            },
+            {
+              "name": "Y",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "42ceee1f-ce37-47b4-ae03-3f37b4840a3b"
+            },
+            {
+              "name": "Vale",
+              "type": "number",
+              "value": 0,
+              "persistentUuid": "4f04817c-4d13-45f5-9adb-42a1c91c6a8a"
+            }
+          ],
+          "persistentUuid": "4b327eba-5867-47b1-ad2b-b790caf7a2ce"
         }
       ]
     }
@@ -221450,7 +221694,7 @@
                         "    sinSitio.forEach(function (e) { const r = L.meter(destVar, e, tipo, true); if (r > 0) sobra.push(Object.assign({}, e, { Cantidad: r, uid: L.uid() })); });",
                         "    return sobra;",
                         "  };",
-                        "  let migrado = false;",
+                        "  let migrado = false; const c0 = function () { return g.get(\"Partida\").getChild(\"Carga\").toJSObject() || {}; };",
                         "  if (sis.getChild(\"Aplicable\").getAsNumber() === 1) {",
                         "    const c = g.get(\"Partida\").getChild(\"Carga\").toJSObject() || {};",
                         "    const version = sis.getChild(\"VersionLeida\").getAsNumber();",
@@ -221570,7 +221814,9 @@
                         "    ST.readStringFromJSONFile(archivo, \"Meta/Kit\", null, perfil.getChild(\"Kit\").getChild(\"Id\"));",
                         "    L.kitEntregar(perfil, true);",
                         "  }",
-                        "  if (perfil.getChild(\"ExpedicionEnCurso\").getAsString() !== \"\") {",
+                        "  { const r = c0().Reconexion || {}, t = function (k) { return typeof r[k] === \"string\" ? r[k] : \"\"; }; perfil.getChild(\"Reconexion\").fromJSObject({ Codigo: /^\\d{8}$/.test(t(\"Codigo\")) ? t(\"Codigo\") : \"\", Ficha: t(\"Ficha\"), Escena: t(\"Escena\"), X: num(r.X, 0), Y: num(r.Y, 0), Exp: t(\"Exp\") }); } // expedicion a medias en la partida de un amigo",
+                        "  if (perfil.getChild(\"ExpedicionEnCurso\").getAsString() !== \"\" && !(game.lsRed && game.lsRed.pendiente())) {",
+                        "    if (game.lsRed) game.lsRed.olvida();",
                         "    perfil.getChild(\"ExpedicionEnCurso\").setString(\"\");",
                         "    perfil.getChild(\"Estadisticas\").getChild(\"Expediciones\").add(1);",
                         "    perfil.getChild(\"Estadisticas\").getChild(\"Abandonos\").add(1);",
@@ -224071,10 +224317,10 @@
                 "// Otros objetos: game.lsAnim.aplicar(objeto, \"Nombre\", \"Estado\"). Aqui: estado del jugador -> Estado.AnimacionDeseada (lo aplica el evento siguiente).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsAnim || game.lsAnim.version !== 7) {",
+                "  if (!game.lsAnim || game.lsAnim.version !== 8) {",
                 "    const D = function () { return game.getVariables().get(\"DatosGame\"); }, cache = {};",
                 "    game.lsAnim = {",
-                "      version: 7,",
+                "      version: 8,",
                 "      estados: function (objeto) {",
                 "        if (cache[objeto]) return cache[objeto];",
                 "        const A = D().getChild(\"Animaciones\"), EN = D().getChild(\"Enemigos\"), b = EN.hasChild(objeto) ? EN.getChild(objeto).getChild(\"Config\") : null, c = b && b.hasChild(\"Animaciones\") ? b.getChild(\"Animaciones\").getAsString() : \"\";",
@@ -224092,6 +224338,7 @@
                 "        const anda = n(\"Movimiento\", \"EstaMoviendose\") === 1, sigilo = n(\"Movimiento\", \"Sigilo\") === 1;",
                 "        if (n(\"Rodar\", \"Activo\") === 1) return \"Rodar\";",
                 "        if (n(\"Curacion\", \"Usando\") === 1) return (v.get(\"Curacion\").getChild(\"Anim\").getAsString() || \"Curar\") + (anda ? \"Andando\" : \"\"); // Items.<Id>.Anim; dura lo que el objeto y se corta con el",
+                "        if (p.lsLevanta) return \"Curar\" + (anda ? \"Andando\" : \"\"); // levantando a un amigo (pieza Ayuda de lsRed)",
                 "        return n(\"Sprint\", \"Activo\") === 1 ? \"Correr\" : anda ? (sigilo ? \"Sigilo\" : \"Caminar\") : sigilo ? \"SigiloQuieto\" : \"Idle\";",
                 "      },",
                 "      // Enemigos (fase 84): el estado sale de las variables que ya existen y la animacion de los datos. Herido = bajo la vida (si su animacion esta dibujada).",
@@ -229166,6 +229413,7 @@
                 "  const cuenta = function () { const q = E.getChild(\"Equipo\").toJSObject() || {}, l = (E.getChild(\"Mochila\").toJSObject() || []).concat(Object.keys(q).map(function (k) { return q[k]; }).filter(function (e) { return e && e.ItemId; }));",
                 "    return { Objetos: l.reduce(function (s, e) { return s + (e.Cantidad || 1); }, 0), Valor: L.valor(l) }; };",
                 "",
+                "  const sinVuelta = function () { [\"Codigo\", \"Exp\"].forEach(function (k) { perfil.getChild(\"Reconexion\").getChild(k).setString(\"\"); }); }; // la expedicion a medias en la partida de un amigo (pieza Volver de lsRed)",
                 "  // ---------- Inicio (una vez por carga de escena): lo equipado y la mochila salen del Perfil y se arriesgan ----------",
                 "  if (!runtimeScene.lsExpedicion) {",
                 "    runtimeScene.lsExpedicion = true;",
@@ -229193,7 +229441,7 @@
                 "      perfil.getChild(\"Equipo\").fromJSObject(L.equipoDe({}));",
                 "      perfil.getChild(\"Mochila\").fromJSObject([]);",
                 "      perfil.getChild(\"Vuelta\").fromJSObject({ Semilla: E.getChild(\"Semilla\").getAsNumber(), Salio: 0, Lista: [] }); // la que no se repite, y se olvida lo pendiente de la anterior (pieza Vuelta de lsRed)",
-                "      perfil.getChild(\"ExpedicionEnCurso\").setString(E.getChild(\"Id\").getAsString());",
+                "      perfil.getChild(\"ExpedicionEnCurso\").setString(E.getChild(\"Id\").getAsString()); sinVuelta();",
                 "      perfil.getChild(\"Posicion\").getChild(\"Guardada\").setNumber(0); // al volver, punto de aparicion normal",
                 "      sv.get(\"Guardado\").getChild(\"Pedir\").setNumber(1);",
                 "    }",
@@ -229303,14 +229551,14 @@
                 "      Unidades: fin.Objetos, Inicio: ini.Objetos || 0, InicioValor: ini.Valor || 0, Duracion: Math.round(E.getChild(\"Tiempo\").getAsNumber()), // lo jugado: sin pausas",
                 "      Mapas: Object.keys(Mp).filter(function (m) { return Mp[m].Visitado === 1; }), Kills: E.getChild(\"Stats\").getChild(\"Kills\").getAsNumber(), Jefes: jefes, Cajas: cajas,",
                 "      Lista: det, Salida: E.getChild(\"Extraccion\").getChild(\"Salida\").getAsString(), Causa: tipo === \"Muerto\" ? E.getChild(\"Causa\").getAsString() : \"\", Record: record, MapaFin: E.getChild(\"MapaActual\").getAsString(), Misiones: conProg.length, Listas: tipo === \"Extraido\" && LM ? conProg.filter(function (id) { return LM.completa(id); }).length : 0, Visto: 0 });",
-                "    E.getChild(\"Estado\").setString(\"Terminada\");",
+                "    E.getChild(\"Estado\").setString(\"Terminada\"); sinVuelta(); // ya no se puede volver a ella",
                 "    perfil.getChild(\"ExpedicionEnCurso\").setString(\"\");",
                 "    sv.get(\"Guardado\").getChild(\"Pedir\").setNumber(1);",
                 "  };",
                 "  if (enCurso && muerto) { terminar(\"Muerto\"); return; }",
                 "  const destino = g.get(\"ConfigGame\").getChild(\"Transicion\").getChild(\"TransicionDestino\").getAsString();",
                 "  const saliendo = sv.get(\"UI\").getChild(\"Transiciones\").getChild(\"TransicionEstado\").getAsNumber() >= 1;",
-                "  if (enCurso && saliendo && destino !== runtimeScene.getName() && E.getChild(\"Transito\").getAsNumber() !== 1) { terminar(\"Abandonado\"); return; }",
+                "  if (enCurso && saliendo && destino !== runtimeScene.getName() && E.getChild(\"Transito\").getAsNumber() !== 1) { if (runtimeScene.lsVolvera || (runtimeScene.lsVolvera = !!game.lsRed && game.lsRed.guarda(runtimeScene, true))) return; terminar(\"Abandonado\"); return; } // invitado en la partida de un amigo: puede volver mientras siga (pieza Volver)",
                 "  runtimeScene.lsBotinT = (runtimeScene.lsBotinT || 0) - dt;",
                 "  if (enCurso && ((UI && UI.abierto) || runtimeScene.lsBotinT <= 0)) { runtimeScene.lsBotinT = 0.25; botin(false); } // con el inventario abierto, al momento",
                 "  if (!enCurso || pausa || caido) return;",
@@ -229483,6 +229731,8 @@
                 "    if (!runtimeScene.lsVisitaPrevia && game.lsMisiones) game.lsMisiones.evento(\"Llegar\", { Mapa: E.getChild(\"MapaActual\").getAsString() });",
                 "    const llegada = E.getChild(\"Llegada\").getAsString();",
                 "    if (!llegada && !runtimeScene.lsVisitaPrevia && E.getChild(\"MapaActual\").getAsString() === E.getChild(\"MapaId\").getAsString() && runtimeScene.getObjects(\"Player\").length) LM.aparecer(runtimeScene, runtimeScene.getObjects(\"Player\")[0]);",
+                "    const re = E.getChild(\"Reaparece\"); // de vuelta tras un corte (pieza Volver de lsRed)",
+                "    if (re.getChild(\"Vale\").getAsNumber() === 1 && runtimeScene.getObjects(\"Player\").length) { re.getChild(\"Vale\").setNumber(0); runtimeScene.getObjects(\"Player\")[0].setPosition(re.getChild(\"X\").getAsNumber(), re.getChild(\"Y\").getAsNumber()); runtimeScene.lsGracia = 3; }",
                 "    if (llegada) {",
                 "      E.getChild(\"Llegada\").setString(\"\");",
                 "      const portal = runtimeScene.getObjects(\"Portal\").find(function (p) { return p.getVariables().get(\"Id\").getAsString() === llegada; });",
@@ -230262,7 +230512,7 @@
                 "    perfilDefecto: function () {",
                 "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], CajaFuerte: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioHabitacion: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1, Id: \"\" }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
-                "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Marcadores: {}, Extraidos: {}, Tandas: {}, Vuelta: { Semilla: 0, Salio: 0, Lista: [] }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
+                "        ExpedicionEnCurso: \"\", Excedente: [], Rapido: [\"\", \"\", \"\"], Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Marcadores: {}, Extraidos: {}, Tandas: {}, Vuelta: { Semilla: 0, Salio: 0, Lista: [] }, Reconexion: { Codigo: \"\", Ficha: \"\", Escena: \"\", X: 0, Y: 0, Exp: \"\" }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
                 "    },",
                 "    // Si el jugador no tiene ningun arma (equipo, mochila ni alijo) recibe el kit basico. Devuelve true si lo dio.",
                 "    kitBasico: function (equipoVar, mochilaVar, alijoVar) {",
@@ -231370,7 +231620,7 @@
                 "  runtimeScene.lsSaqueoPaso = null;",
                 "  const { game, L, P, g, TX, tx, dbg, tecla, mano, usar, px, py, enExp, almacen, datosDe, abrir, pv } = K;",
                 "  // ---------- Saqueo contextual (fase 65): un selector comun para cajas, cuerpos y suelo ----------",
-                "  // Contrato de una fuente: { obj, tipo (Interaccion.Tipos), clase (Textos.Expedicion.Clase), rango, dist(o, x, y) (opcional), info(o) -> { nombre, accion, vacio, ultimo (se elige el ultimo), usar() } | null }.",
+                "  // Contrato de una fuente: { obj (sin el, el nombre con el que esta puesta en lsFuentes), tipo (Interaccion.Tipos), clase (Textos.Expedicion.Clase), rango, dist(o, x, y) (opcional), info(o) -> { nombre, accion, vacio, ultimo (se elige el ultimo), usar() } | null }.",
                 "  // info puede llevar no: true = ahora no se puede (sale en rojo; usar() dice por que).",
                 "  // Todo lo que se usa con F entra por aqui (ADR-089). Las fuentes de otros sistemas las pone cada libreria en runtimeScene.lsFuentes.<Objeto> (una vez): puertas, portales, vendedores, mesas, salidas, interruptores, maquinas. La rueda (Input.Rueda) cambia el elegido; F (Interactuar) lo usa.",
                 "  const S = runtimeScene.lsSaqueo || (runtimeScene.lsSaqueo = { sel: null, manual: false, sid: 0, cola: [], cadena: false, traga: false, bajo: null });",
@@ -231442,7 +231692,7 @@
                 "      return { nombre: \"[color=\" + color + \"]\" + L.nombre(id) + (cant > 1 ? \" x\" + cant : \"\") + \"[/color]\", vacio: false, accion: tx(\"Recoger\"), usar: function () { empezar(o); } };",
                 "    } }",
                 "  ];",
-                "  const OTRAS = runtimeScene.lsFuentes || {}; Object.keys(OTRAS).forEach(function (k) { FUENTES.push(Object.assign({ clase: \"\", rango: P.rango(OTRAS[k].tipo) }, OTRAS[k])); });",
+                "  const OTRAS = runtimeScene.lsFuentes || {}; Object.keys(OTRAS).forEach(function (k) { FUENTES.push(Object.assign({ obj: k, clase: \"\", rango: P.rango(OTRAS[k].tipo) }, OTRAS[k])); });",
                 "  // Nada se usa a traves de un muro o una puerta (lsNivel.alMano, fase 242); una puerta es ella misma lo que tapa. Lo que esta en un mueble se alcanza por encima de el",
                 "  const llega = function (F, o) { const N = game.lsNivel; return F.obj === \"Puerta\" || !N || !N.alMano || N.alMano(runtimeScene, px, py, o); };",
                 "  // Lo que señalas: el cursor o el dedo. Llega un poco mas lejos (Config.Saqueo.AlcanceSenalar x rango)",
@@ -240547,7 +240797,7 @@
                 "//   revisa(d) limpia lo que llega; mio(scene, pl, yo) lo que mando; paso(scene, pl, yo, presentes {n: estado}) una vez por fotograma en una expedicion; solo() = nadie mas aqui: vuelve a ser todo mio",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsEspejos && game.lsEspejos.version === 5) return;",
+                "  if (game.lsEspejos && game.lsEspejos.version === 6) return;",
                 "  const EST = [\"guardia\", \"alerta\", \"investiga\", \"persigue\", \"busca\", \"vuelve\"], MOT = [\"\", \"vista\", \"ruido\", \"golpe\", \"aviso\"], RAD = Math.PI / 180;",
                 "  // Una letra por dato: S texto, n numero. Enemigo: id, tipo, x, y, mira, vida, estado, motivo, marcas (1 apunta, 2 apareciendo, 4 en combate, 8 curandose, 16 rodando, 32 agachado, 64 corriendo), golpes, tiros, patrones, cual, aturdido s (negativo = debil), a por quien, arma, conjunto, jefe, arma en mano, granadas, su x, su y",
                 "  const FORMA = { k: \"SSnnnnnnnnnnnnnSSSnnnn\", h: \"Snnn\", u: \"nnnnnnn\", c: \"SSnnSSSS\", b: \"nSnnn\" }, TOPE = { k: 40, h: 40, u: 10, c: 24, b: 60 };",
@@ -240559,7 +240809,7 @@
                 "  const muertos = function () { return game.lsMapa.estado().getChild(\"Muertos\"); };",
                 "  const S = function (scene) { return scene.lsEspejosE || (scene.lsEspejosE = { dueno: false, de: -1, libre: 0, t: ahora(), otros: \"\", espejos: new Map(), fuera: new Map(), dano: new Map(), hecho: {}, nace: [], ruidos: [], oido: {}, nRuido: 0, vistos: null, recien: [], gira: 0, puertas: new Map(), pn: 0, abre: [], abrio: {} }); };",
                 "  const X = game.lsEspejos = {",
-                "    version: 5,",
+                "    version: 6,",
                 "    revisa: function (d) {",
                 "      const r = { o: d.o === 1 ? 1 : 0, r: typeof d.r === \"number\" && d.r >= 0 && d.r <= 1000 ? d.r : 0, p: typeof d.p === \"number\" ? d.p : -1, f: (Array.isArray(d.f) ? d.f : []).filter(function (s) { return texto(s) && s; }).slice(0, 40) };",
                 "      Object.keys(FORMA).forEach(function (c) { r[c] = (Array.isArray(d[c]) ? d[c] : []).slice(0, TOPE[c]).filter(function (q) { return fila(FORMA[c], q); }); });",
@@ -240573,6 +240823,7 @@
                 "      if (!E.dueno) {",
                 "        r.p = E.de; r.h = []; E.dano.forEach(function (q) { if (t - q.t < 3) r.h.push(q.q); });",
                 "        E.ruidos = E.ruidos.filter(function (q) { return t - q.t < 1; }).slice(-TOPE.u); r.u = E.ruidos.map(function (q) { return q.q; });",
+                "        const M = Object.keys(muertos().getAllChildren()); r.f = []; for (let i = 0; i < Math.min(4, M.length); i++) r.f.push(M[E.gira++ % M.length]); // por turnos: lo que mate alguien durante un corte muere para todos",
                 "        E.nace = E.nace.filter(function (q) { return t - q.t < 2; }).slice(-TOPE.c); r.c = E.nace.map(function (q) { return q.q; }); return r;",
                 "      }",
                 "      const c = D(\"Config.Red\").Enemigos, l = [];",
@@ -240630,6 +240881,7 @@
                 "          const a = H.d[q[0]] && H.d[q[0]][1] <= q[1] ? H.d[q[0]] : [q[0], 0, 0, 0], e = de[q[0]]; H.d[q[0]] = q; if (!e || !game.lsEnemigos) return;",
                 "          if (q[1] > a[1]) game.lsEnemigos.danar(e, q[1] - a[1], \"Amigo\"); if (q[2] > a[2]) game.lsEnemigos.aturdir(e, q[3]);",
                 "        });",
+                "        p.f.forEach(function (id) { if (muertos().hasChild(id)) return; const e = de[id]; if (e) e.getVariables().get(\"Stats\").getChild(\"VidaActual\").setNumber(0); else muertos().getChild(id).setNumber(1); });",
                 "        p.u.forEach(function (q) { if (q[0] <= (E.oido[n] || 0)) return; E.oido[n] = q[0]; if (q[0] > 0 && game.lsIA) game.lsIA.ruido(scene, q[1], q[2], q[3], q[4], q[5], q[6]); });",
                 "        p.c.forEach(function (q) {",
                 "          if (de[q[0]] || muertos().hasChild(q[0])) return; const w = cerca(scene, q[2], q[3], p.x, p.y), e = game.lsMapa.recrear(scene, q[0], { Tipo: q[1], X: w[0], Y: w[1], Ruta: q[4], Arma: q[5], Conjunto: q[6], Jefe: q[7] }); if (!e) return;",
@@ -240714,13 +240966,15 @@
                 "//   activar(), salir(), unir(codigo)      semilla() = la de la expedicion en la que ya este otro, o 0: asi el que llega despues ve el mismo mapa (Sis_Expedicion). La que ya has dejado no cuenta",
                 "//   propone(scene, escena)  lo llama Sis_Comercio al partir: true = hay que esperar a los demas",
                 "//   Caer con un amigo cerca (fase 235): pieza Ayuda.",
+                "//   Volver a la partida (fase 274): pieza Volver. El invitado se presenta con su ficha (un numero suyo): el anfitrion le guarda su sitio y le da el mismo n, y si la conexion vieja seguia ahi la quita, asi nunca hay dos.",
+                "//   dn = [golpes recibidos, vida perdida] y es = estados que tiene: los demas ven el golpe (pieza Vista) y su vida; nadie se lo aplica.",
                 "//   tiro()         lo llama lsArmas cuando dispara el jugador      panel(...) = los dos menus (lsMenu, Panel \"libre\")      paso(scene) = una vez por fotograma",
                 "//   Lo que llega de fuera no es de fiar: revisa() lo mide y lo recorta todo, y lo que no cuadra se tira.",
                 "//   La extension (Extensions/P2P) solo entra en el juego si algun evento la usa: por eso existe el evento de abajo.",
-                "// PIEZAS (ADR-130), en los bloques siguientes: Acuerdo, Ayuda, Botin, Regalo, Suelo, Mapa, Vuelta (esperar, mirar y recuperar lo tuyo), Vista.",
+                "// PIEZAS (ADR-130), en los bloques siguientes: Acuerdo, Ayuda, Botin, Regalo, Suelo, Mapa, Vuelta (esperar, mirar y recuperar lo tuyo), Volver (reconexion), Vista.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsRed || game.lsRed.version !== 8) {",
+                "  if (!game.lsRed || game.lsRed.version !== 9) {",
                 "    const LARGO = 8, TOPE = 48000, MENU = \"Menu_Principal\", CANAL = \"lsRed\", g = game.getVariables();",
                 "    const C = function () { return game.lsDatos.leer(\"Config.Red\"); }, T = function (k) { return game.lsDatos.leer(\"Textos.Red\")[k]; };",
                 "    const net = function () { return gdjs.evtTools.p2p; }, ahora = function () { return performance.now() / 1000; };",
@@ -240736,38 +240990,46 @@
                 "      const trato = Array.isArray(d.t) && num(d.t[0], 1, 1e9) && Object.keys(game.lsDatos.leer(\"Mapas\")).some(function (k) { return game.lsDatos.leer(\"Mapas\")[k].Escena === d.t[1]; }) && num(d.t[2], 1, 1e6) ? [d.t[0], d.t[1], Math.floor(d.t[2]), d.t[3] === 1 ? 1 : 0] : null;",
                 "      const dice = Array.isArray(d.ta) && num(d.ta[0], 0, 99) && num(d.ta[1], 1, 1e9) ? [d.ta[0], d.ta[1], d.ta[2] === 1 ? 1 : 0] : null;",
                 "      return Object.assign(game.lsEspejos.revisa(d), { mapa: R.mapaRevisa(d.mapa), da: R.daRevisa(d.da), ra: R.raRevisa(d.ra), su: R.sueloRevisa(d.su), si: R.idosRevisa(d.si), z: R.botinRevisa(d.z), ci: d.ci === 1 ? 1 : 0, mi: num(d.mi, 1, 1e6) ? Math.floor(d.mi) : 0, ex: num(d.ex, 1, 1e6) ? Math.floor(d.ex) : 0, e: d.e, s: Math.floor(d.s), x: d.x, y: d.y, a: d.a, m: d.m, w: Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Armas\"), d.w) ? d.w : \"\", d: Math.floor(d.d), v: d.v, t: trato, ta: dice,",
+                "        dn: Array.isArray(d.dn) && num(d.dn[0], 0, 1e9) && num(d.dn[1], 0, 1e9) ? [d.dn[0], d.dn[1]] : [0, 0], es: (Array.isArray(d.es) ? d.es : []).filter(function (k) { return typeof k === \"string\" && Object.prototype.hasOwnProperty.call(game.lsDatos.leer(\"Estados\"), k); }).slice(0, 6),",
                 "        cae: Array.isArray(d.cae) && num(d.cae[0], 1, 1e9) && num(d.cae[1], 0, 1) ? [d.cae[0], d.cae[1]] : 0, lev: Array.isArray(d.lev) && num(d.lev[0], 0, 99) && num(d.lev[1], 1, 1e9) && num(d.lev[2], 0, 1) ? [d.lev[0], d.lev[1], d.lev[2]] : 0 });",
                 "    };",
                 "    const R = game.lsRed = {",
-                "      version: 8, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
+                "      version: 9, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
                 "      otros: {},  // n -> { e: ultimo estado, t: cuando llego, d: disparos vistos }",
-                "      gente: Object.create(null),  // anfitrion: id de la conexion -> { n, q: ultimo mensaje }",
+                "      gente: Object.create(null),  // anfitrion: id de la conexion -> { n, q: ultimo mensaje, f: ficha }",
+                "      sitios: Object.create(null), // anfitrion: ficha del que se ha caido -> { n, t }",
                 "      hay: function () { return !!net(); },",
                 "      cuantos: function () { return Object.keys(R.otros).length; },",
                 "      // La conexion con el servidor de encuentro se abre una vez y dura hasta cerrar el juego: cerrarla y abrirla otra vez deja una fantasma con el mismo codigo (visto en la extension)",
                 "      abrir: function () { if (!R.codigo) { R.codigo = nuevo(); net().overrideId(C().Prefijo + R.codigo); net().useDefaultBrokerServer(); } R.t0 = ahora(); R.pide = 0; },",
-                "      activar: function () { if (!R.hay() || R.rol) return; R.abrir(); R.rol = \"anfitrion\"; R.estado = \"abierta\"; R.yo = 0; },",
+                "      activar: function () { if (!R.hay() || R.rol) return; R.abrir(); R.rol = \"anfitrion\"; R.estado = \"abierta\"; R.yo = 0; R.sitios = Object.create(null); },",
                 "      unir: function (codigo) {",
                 "        if (!R.hay() || R.rol || codigo.length !== LARGO) return; if (codigo === R.codigo) { R.estado = \"propio\"; return; }",
-                "        R.abrir(); R.rol = \"invitado\"; R.estado = \"buscando\"; R.destino = C().Prefijo + codigo; R.q = -1;",
+                "        R.abrir(); R.rol = \"invitado\"; R.estado = \"buscando\"; R.destino = C().Prefijo + codigo; R.con = codigo; if (!R.vuelve && !(R.ficha && codigo === R.antes)) R.ficha = nuevo() + nuevo(); R.antes = codigo; R.q = -1;",
                 "      },",
-                "      salir: function (motivo) { if (R.rol) net().disconnectFromAllPeers(); R.rol = \"\"; R.estado = motivo || \"\"; R.trato = R.pacto = R.dice = null; R.otros = {}; R.gente = Object.create(null); },",
+                "      salir: function (motivo) { if (R.rol === \"invitado\" && R.estado === \"dentro\" && !R.pendiente() && net().getConnectionInstance(R.destino)) manda(R.destino, { t: \"adios\", f: R.ficha }); if (R.rol) net().disconnectFromAllPeers(); R.rol = \"\"; R.estado = motivo || \"\"; R.trato = R.pacto = R.dice = R.vuelve = null; R.otros = {}; R.gente = Object.create(null); },",
                 "      semilla: function () { if (R.pacto) return R.pacto.s; const n = Object.keys(R.otros).find(function (k) { const s = R.otros[k].e.s; return s > 0 && s !== g.get(\"Perfil\").getChild(\"Vuelta\").getChild(\"Semilla\").getAsNumber(); }); return n === undefined ? 0 : R.otros[n].e.s; },",
                 "      tiro: function () { R.tiros++; },",
                 "      nombreEscena: function (e) { const M = game.lsDatos.leer(\"Mapas\"), id = Object.keys(M).find(function (k) { return M[k].Escena === e; }), q = id && game.lsDatos.leer(\"Textos.Expediciones.Mapas\")[id]; return q ? q.Nombre : \"\"; },",
                 "      // ---------- Lo que llega ----------",
                 "      recibe: function (scene, id, m) {",
                 "        const c = C(); if (!m || typeof m !== \"object\") return;",
+                "        if (!R.rol && m.t === \"hola\") return manda(id, { t: \"no\", m: \"cerrada\" }); // ya no la tengo abierta: que deje de llamar",
                 "        if (R.rol === \"anfitrion\") {",
-                "          const p = R.gente[id];",
-                "          if (m.t === \"hola\" && !p) {",
-                "            const usados = Object.keys(R.gente).map(function (k) { return R.gente[k].n; }); let n = 1; while (usados.indexOf(n) >= 0) n++;",
-                "            if (m.v !== c.Version || n >= c.Maximo) return manda(id, { t: \"no\", m: m.v !== c.Version ? \"version\" : \"llena\" });",
-                "            R.gente[id] = { n: n, q: -1 }; manda(id, { t: \"si\", n: n }); di(scene, T(\"Entra\")); cambia(scene);",
+                "          const p = R.gente[id]; if (m.t === \"adios\") { if (p) p.f = \"\"; if (typeof m.f === \"string\") delete R.sitios[m.f]; } // se va porque quiere: su sitio queda libre",
+                "          if (m.t === \"hola\") {",
+                "            if (p) return manda(id, { t: \"si\", n: p.n }); if (m.v !== c.Version) return manda(id, { t: \"no\", m: \"version\" });",
+                "            const f = typeof m.f === \"string\" && /^\\d{1,20}$/.test(m.f) ? m.f : \"\", vieja = f && Object.keys(R.gente).find(function (k) { return R.gente[k].f === f; }), S = R.sitios; Object.keys(S).forEach(function (k) { if (ahora() - S[k].t > c.Reconexion.Guarda) delete S[k]; });",
+                "            let n = vieja ? R.gente[vieja].n : S[f] ? S[f].n : 0; const vuelve = n > 0;",
+                "            if (!n) { const usados = Object.keys(R.gente).map(function (k) { return R.gente[k].n; }).concat(Object.keys(S).map(function (k) { return S[k].n; })); n = 1; while (usados.indexOf(n) >= 0) n++; }",
+                "            if (n >= c.Maximo) return manda(id, { t: \"no\", m: \"llena\" });",
+                "            if (vieja) { delete R.gente[vieja]; net().disconnectFromPeer(vieja); } delete S[f];",
+                "            R.gente[id] = { n: n, q: -1, f: f }; manda(id, { t: \"si\", n: n }); di(scene, T(vuelve ? \"Vuelve\" : \"Entra\")); cambia(scene);",
                 "          } else if (m.t === \"e\" && p && num(m.q, p.q + 1, 1e12) && Array.isArray(m.j)) { p.q = m.q; R.pon(scene, p.n, m.j[0]); }",
                 "        } else if (R.rol === \"invitado\" && id === R.destino) {",
-                "          if (m.t === \"no\") R.salir(m.m === \"version\" ? \"version\" : \"llena\");",
-                "          else if (m.t === \"si\" && R.estado === \"buscando\" && num(m.n, 1, c.Maximo - 1)) { R.yo = Math.floor(m.n); R.estado = \"dentro\"; R.entra = true; cambia(scene); }",
+                "          R.oido = ahora();",
+                "          if (m.t === \"no\") { const corte = R.estado === \"volviendo\"; R.salir(m.m === \"version\" || m.m === \"llena\" ? m.m : corte ? \"cortada\" : \"nadie\"); if (corte) di(scene, T(\"cortada\")); }",
+                "          else if (m.t === \"si\" && (R.estado === \"buscando\" || R.estado === \"volviendo\") && num(m.n, 1, c.Maximo - 1)) { R.yo = Math.floor(m.n); if (R.estado === \"volviendo\") di(scene, T(\"DeVuelta\")); else R.entra = !R.vuelve; R.estado = \"dentro\"; if (R.vuelve) R.vuelve.t = ahora(); cambia(scene); }",
                 "          else if (m.t === \"e\" && R.estado === \"dentro\" && num(m.q, R.q + 1, 1e12) && Array.isArray(m.j)) {",
                 "            R.q = m.q; const vienen = {}; m.j.slice(0, c.Maximo).forEach(function (d) { if (d && num(d.n, 0, c.Maximo - 1) && d.n !== R.yo) { const n = Math.floor(d.n); vienen[n] = 1; R.pon(scene, n, d); } });",
                 "            Object.keys(R.otros).forEach(function (n) { if (!vienen[n]) delete R.otros[n]; }); // el anfitrion ya no lo tiene",
@@ -240786,9 +241048,13 @@
                 "      },",
                 "      mio: function (scene, pl) {",
                 "        const E = g.get(\"Expedicion\"), v = pl.getVariables(), a = game.lsJugador.mira(scene, pl), lay = R.fuera(scene), T = R.trato, est = scene.getVariables().get(\"EstadosGame\"), mx = v.get(\"Vida\").getChild(\"Maxima\").getAsNumber();",
-                "        return Object.assign(lay ? game.lsEspejos.mio(scene, pl, R.yo, Object.assign(R.miran(scene), R.presentes(scene))) : { t: T && T.mio ? [T.num, T.e, T.s, 0] : R.pacto && R.pacto.num ? [R.pacto.num, R.pacto.e, R.pacto.s, 1] : 0, ta: R.dice || 0 }, R.auxilio(scene), R.regalos(), R.vueltaMio(scene), lay && Object.keys(R.otros).length ? Object.assign({ z: R.botinMio(scene, R.yo), mapa: R.mapaMio(scene) }, R.sueloMio(scene)) : null, { n: R.yo, ci: scene.lsCineE && scene.lsCineE.def.Bloquea ? 1 : 0, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
+                "        return Object.assign(lay ? game.lsEspejos.mio(scene, pl, R.yo, Object.assign(R.miran(scene), R.presentes(scene))) : { t: T && T.mio ? [T.num, T.e, T.s, 0] : R.pacto && R.pacto.num ? [R.pacto.num, R.pacto.e, R.pacto.s, 1] : 0, ta: R.dice || 0 }, R.auxilio(scene), R.regalos(), R.vueltaMio(scene), lay && Object.keys(R.otros).length ? Object.assign({ z: R.botinMio(scene, R.yo), mapa: R.mapaMio(scene) }, R.sueloMio(scene)) : null, { n: R.yo, dn: lay ? [pl.lsGolpes || 0, R.perdida(E)] : [0, 0], es: lay ? Object.keys(E.getChild(\"Robot\").getChild(\"Estados\").getAllChildren()) : [], ci: scene.lsCineE && scene.lsCineE.def.Bloquea ? 1 : 0, e: scene.getName(), s: lay ? E.getChild(\"Semilla\").getAsNumber() : 0, x: Math.round(pl.getX()), y: Math.round(pl.getY()), a: Math.round(a || 0), m: pl.getAnimationName(), w: lay ? v.get(\"Armas\").getChild(\"Slots\").getChild(\"NombreActual\").getAsString() : \"\", d: R.tiros,",
                 "          v: est.getChild(\"Muerte\").getAsNumber() > 0 ? 0 : mx > 0 ? Math.max(0, Math.min(1, v.get(\"Vida\").getChild(\"Actual\").getAsNumber() / mx)) : 1 });",
                 "      },",
+                "      // Vida que he perdido en total en esta expedicion: solo sube, asi un mensaje repetido o perdido da igual",
+                "      perdida: function (E) { const a = E.getChild(\"Robot\").getChild(\"Actual\").getAsNumber(), q = R.sangre && R.sangre.id === E.getChild(\"Id\").getAsString() ? R.sangre : (R.sangre = { id: E.getChild(\"Id\").getAsString(), a: a, n: 0 }); if (a < q.a) q.n += q.a - a; q.a = a; return Math.round(q.n * 10) / 10; },",
+                "      // Llamar al anfitrion hasta que conteste",
+                "      llama: function () { const P = net(), hay = !!P.getConnectionInstance(R.destino); if (hay && !R.saluda) R.pide = 0; R.saluda = hay; if (!P.isReady() || ahora() <= R.pide) return; if (hay) { manda(R.destino, { t: \"hola\", v: C().Version, f: R.ficha }); R.pide = ahora() + 1; } else { P.connect(R.destino); R.pide = ahora() + 5; } },",
                 "      envia: function (scene, pl) {",
                 "        if (ahora() - (R.enviado || 0) < 1 / C().PorSegundo) return; R.enviado = ahora(); R.n = (R.n || 0) + 1; const yo = R.mio(scene, pl);",
                 "        if (R.rol === \"invitado\") { if (R.estado === \"dentro\") manda(R.destino, { t: \"e\", q: R.n, j: [yo] }); return; }",
@@ -240801,25 +241067,24 @@
                 "        if (!R.codigo) return; // sin usar no cuesta nada",
                 "        const P = net(), c = C(), pl = game.lsJugador.local(scene);",
                 "        if (P.onError()) { const s = P.getLastError(); if (/is taken/.test(s) && !P.isReady()) { R.codigo = nuevo(); P.overrideId(c.Prefijo + R.codigo); cambia(scene); } else if (R.estado === \"buscando\" && /Could not connect to peer/.test(s)) R.salir(\"nadie\"); }",
+                "        if (R.rol === \"invitado\") R.sigue(scene);",
                 "        if (P.onDisconnect()) {",
-                "          const id = P.getDisconnectedPeer(), q = R.gente[id]; if (q) { delete R.gente[id]; delete R.otros[q.n]; di(scene, T(\"Sale\")); cambia(scene); }",
-                "          else if (R.rol === \"invitado\" && id === R.destino) { const dentro = R.estado === \"dentro\"; R.salir(dentro ? \"cortada\" : \"nadie\"); if (dentro) di(scene, T(\"cortada\")); }",
+                "          const id = P.getDisconnectedPeer(), q = R.gente[id]; if (q) { delete R.gente[id]; delete R.otros[q.n]; if (q.f) R.sitios[q.f] = { n: q.n, t: ahora() }; di(scene, T(\"Sale\")); cambia(scene); }",
+                "          else if (R.rol === \"invitado\" && id === R.destino) { if (R.estado === \"dentro\") R.corte(scene); else if (R.estado !== \"volviendo\") R.salir(\"nadie\"); }",
                 "        }",
-                "        if (P.onConnection() && !R.rol) P.disconnectFromPeer(P.getConnectedPeer()); // la partida no esta abierta",
                 "        const ev = P.getEvent(CANAL);",
                 "        for (let i = 0; i < 60 && ev.isTriggered(); i++) { const s = ev.getData(), id = ev.getSender(); ev.popData(); if (s.length > TOPE) continue; let m = null; try { m = JSON.parse(s); } catch (e) { continue; } R.recibe(scene, id, m); }",
-                "        if (R.estado === \"buscando\" && scene.lsMenuUI && scene.lsMenuUI.menu !== \"Unirse\") R.salir(); // ha vuelto atras",
+                "        if (R.estado === \"buscando\" && !R.vuelve && scene.lsMenuUI && scene.lsMenuUI.menu !== \"Unirse\") R.salir(); // ha vuelto atras",
                 "        if (R.estado === \"buscando\") {",
                 "          if (ahora() - R.t0 > c.Espera) R.salir(P.isReady() ? \"nadie\" : \"sinRed\");",
-                "          else if (P.isReady() && ahora() > R.pide) { if (P.getConnectionInstance(R.destino)) { manda(R.destino, { t: \"hola\", v: c.Version }); R.pide = ahora() + 1; } else { P.connect(R.destino); R.pide = ahora() + 5; } }",
-                "          if (P.getConnectionInstance(R.destino) && !R.saluda) { R.saluda = true; R.pide = 0; }",
-                "        } else R.saluda = false;",
+                "          else R.llama();",
+                "        }",
                 "        if (R.estado !== R.visto || P.isReady() !== R.listo) { R.visto = R.estado; R.listo = P.isReady(); cambia(scene); }",
                 "        if (scene.getName() === MENU) { if (R.entra) { R.entra = false; if (game.lsMenu) game.lsMenu.entrar(scene, game.lsMenu.ultima() || 1); } else if (R.rol && R.estado !== \"buscando\" && !(scene.lsMenuUI && scene.lsMenuUI.saliendo)) R.salir(); return; }",
                 "        if (!pl) return; const mira = !!scene.lsMira, hay = R.rol && (R.fuera(scene) || mira) ? R.presentes(scene) : {};",
                 "        if (R.rol) R.acuerdo(scene);",
                 "        if (R.rol || R.dando.length) R.regalo(scene, R.rol && !mira ? R.presentes(scene) : {});",
-                "        if (R.rol) R.anota(); if (!scene.lsExpedicion) R.vuelta(scene);",
+                "        if (R.rol) R.anota(); if (!scene.lsExpedicion) R.vuelta(scene); R.guarda(scene, false);",
                 "        if (mira) game.lsEspejos.paso(scene, pl, Infinity, hay); // quien mira nunca es el dueño",
                 "        else if (R.fuera(scene) && (R.rol || scene.lsEspejosE)) game.lsEspejos.paso(scene, pl, R.yo, hay);",
                 "        if (R.fuera(scene) && (R.rol || scene.lsAyudaE)) R.ayuda(scene, pl, hay);",
@@ -240911,15 +241176,17 @@
                 "        if (!E.num) { E.num = R.nCae = (R.nCae || 0) + 1; if (quien) di(scene, T(\"Caido\")); }",
                 "        const k = R.levantan(scene, hay, R.yo, E.num); if (k < 0) E.t += dt; if (k === 1) Es.getChild(\"Revivir\").setNumber(1);",
                 "      }",
-                "      Es.getChild(\"Ayuda\").setNumber(quien && E.t < q.Segundos ? 1 : 0);",
+                "      Es.getChild(\"Ayuda\").setNumber((quien || R.estado === \"volviendo\") && E.t < q.Segundos ? 1 : 0);",
                 "      // Los demas",
                 "      ns.forEach(function (n) { const c = hay[n].cae; if (c && E.avisos[n] !== c[0]) { E.avisos[n] = c[0]; if (muerte === 0) di(scene, T(\"HaCaido\")); } });",
                 "      const F = scene.lsFuentes || (scene.lsFuentes = {}); if (!F.JugadorRemoto) F.JugadorRemoto = { tipo: \"Levantar\", info: function (o) {",
                 "        const n = o.lsRedN, e = R.presentes(scene)[n], L = E.lev; if (!e || !e.cae) return null;",
+                "        if (!L && R.levantan(scene, R.presentes(scene), n, e.cae[0]) >= 0) return { nombre: T(\"Amigo\"), accion: T(\"YaLevantan\"), no: true, usar: function () {} }; // uno a la vez",
                 "        return { nombre: T(\"Amigo\"), accion: L ? T(\"Levantando\") + \" \" + Math.max(0, C().Ayuda.Levantar - L.t).toFixed(1) + \"s\" : T(\"Levantar\"), usar: function () { if (!E.lev) E.lev = { n: n, cae: e.cae[0], t: 0, fin: 0, golpes: pl.lsGolpes || 0 }; } };",
                 "      } };",
-                "      const L = E.lev; if (!L) return; const e = hay[L.n], o = scene.lsRedE && scene.lsRedE[L.n];",
+                "      const L = E.lev; pl.lsLevanta = !!L && !L.fin; if (!L) return; const e = hay[L.n], o = scene.lsRedE && scene.lsRedE[L.n];",
                 "      if (!e || !e.cae || e.cae[0] !== L.cae || !o || muerte !== 0) { E.lev = null; return; }",
+                "      if (!L.fin && ns.some(function (n) { const l = hay[n].lev; return Number(n) < R.yo && l && l[0] === L.n && l[1] === L.cae; })) { E.lev = null; return; } // los dos a la vez: sigue el de numero mas bajo",
                 "      if (L.fin) { if (ahora() - L.fin > 3) E.lev = null; return; } // se repite hasta que se le ve en pie",
                 "      if ((q.CortaGolpe === 1 && (pl.lsGolpes || 0) !== L.golpes) || v.get(\"Rodar\").getChild(\"Activo\").getAsNumber() === 1 || g.get(\"Input\").getChild(\"Disparo\").getAsNumber() === 1 || Math.hypot(o.o.getCenterXInScene() - pl.getCenterXInScene(), o.o.getCenterYInScene() - pl.getCenterYInScene()) > q.Rango * 1.5) { E.lev = null; return; }",
                 "      if ((L.t += dt) >= q.Levantar) L.fin = ahora();",
@@ -241035,7 +241302,7 @@
                 "    puedeDar: function (scene, e) { return R.dando.length < TOPE && !R.dando.some(function (q) { return q.e.uid === e.uid; }) && R.aQuien(scene) !== null; },",
                 "    dar: function (scene, v, e) { const n = R.aQuien(scene); if (n !== null) R.dando.push({ num: 1 + Math.floor(Math.random() * 999999998), para: n, e: JSON.parse(JSON.stringify(e)), v: v }); },",
                 "    regalo: function (scene, hay) {",
-                "      const U = scene.lsInvUI, toca = function () { if (U) U.sucio = true; };",
+                "      const U = scene.lsInvUI, toca = function () { if (U) U.sucio = true; R.tCopia = 0; };",
                 "      // Lo que doy: se va de mi mochila cuando dice cuantos se ha quedado",
                 "      R.dando = R.dando.filter(function (q) {",
                 "        const p = hay[q.para]; if (!p) { di(scene, T(\"NoDado\")); return false; } if (U && U.drag) return true; // con algo en la mano no se le cambia la mochila",
@@ -241082,7 +241349,7 @@
                 "    Object.keys(S.hay).forEach(function (id) { if (!(id in hay)) { V.getChild(id).setNumber(1); S.recientes[id] = ahora(); } }); S.hay = hay; return l;",
                 "  };",
                 "  Object.assign(R, {",
-                "    tira: function (o) { if (o) o.lsRedId = nuevo(); return o; }, // lo llama el inventario; tambien sin amigo, por si llega despues",
+                "    tira: function (o) { if (o) { o.lsRedId = nuevo(); R.tCopia = 0; } return o; }, // lo llama el inventario; tambien sin amigo, por si llega despues",
                 "    sueloRevisa: function (l) {",
                 "      return (Array.isArray(l) ? l : []).slice(0, 12).filter(function (q) { return Array.isArray(q) && ID.test(q[0]) && num(q[1], -1e8, 1e8) && num(q[2], -1e8, 1e8) && R.objetoSano(q[3]) && num(q[3].Cargador, -1, 9999) && num(q[3].Durabilidad, -1, 1e6) && num(q[3].Kit, 0, 15) && !!q[3].Piezas && typeof q[3].Piezas === \"object\"; })",
                 "        .map(function (q) { const d = q[3]; return [q[0], q[1], q[2], { ItemId: d.ItemId, Cantidad: Math.floor(Math.min(d.Cantidad, game.lsInv.maxPila(game.lsInv.def(d.ItemId)))), Cargador: d.Cargador, Durabilidad: d.Durabilidad, Kit: Math.floor(d.Kit), Piezas: d.Piezas }]; });",
@@ -241208,6 +241475,82 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
+                "// [pieza de lsRed] Volver: seguir en la partida de un amigo despues de un corte o de cerrar el juego (fase 274, ADR-156).",
+                "//   Config.Red.Reconexion {Segundos (lo que se intenta solo tras un corte), Silencio s (sin noticias del anfitrion = cortado), Guarda s (lo que el anfitrion reserva tu sitio), Cada s (entre dos copias de tu expedicion)}",
+                "//   Corte de red: tu expedicion sigue, solo, en tu pantalla; se vuelve a llamar hasta Segundos y al entrar eres el mismo n con lo que tengas en ese momento. Pasado ese tiempo juegas solo, y desde el menu de pausa se puede volver a llamar.",
+                "//   Juego cerrado (o salir al menu): mientras eres invitado, tu expedicion se guarda cada Cada s y al soltar o dar algo en Perfil.Reconexion {Codigo, Ficha, Escena, X, Y, Exp = JSON de Expedicion}. Es del mismo guardado que el resto del Perfil: o estan los dos, o ninguno.",
+                "//     Al cargar esa partida, el Santuario pregunta: volver o darla por perdida (lo de siempre al abandonar). Solo se vuelve si alguien sigue en esa misma expedicion (su semilla); si no, se dice y cuenta como abandonada.",
+                "//     Caido no se guarda: cerrar el juego en el suelo es perderla. El anfitrion no puede volver: la partida es suya y al cerrarla se acaba para todos (cada uno sigue solo en la suya).",
+                "//   lsGuardado: la carga llama a pendiente(); terminar() y una expedicion nueva, a olvida().",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), R = game.lsRed; if (!R || R.piezas.Volver) return;",
+                "  const { g, C, T, ahora, di, net } = R.dentro;",
+                "  const V = function () { return g.get(\"Perfil\").getChild(\"Reconexion\"); }, E = function () { return g.get(\"Expedicion\"); }, S = function (k) { return V().getChild(k).getAsString(); };",
+                "  const pide = function (scene) { scene.getVariables().get(\"Guardado\").getChild(\"Pedir\").setNumber(1); }, cambia = function (scene) { if (scene.lsMenuUI) scene.lsMenuUI.v++; };",
+                "  const lee = function () { try { const x = JSON.parse(S(\"Exp\")); return x && x.Estado === \"EnCurso\" && x.Semilla > 0 && x.Mapas && Array.isArray(x.Mochila) && x.Equipo ? x : null; } catch (e) { return null; } };",
+                "  Object.assign(R, {",
+                "    olvida: function () { V().fromJSObject({ Codigo: \"\", Ficha: \"\", Escena: \"\", X: 0, Y: 0, Exp: \"\" }); },",
+                "    // La expedicion que se quedo a medias y a la que se puede volver, o null",
+                "    pendiente: function () { const x = S(\"Codigo\") ? lee() : null; return x && x.Id === g.get(\"Perfil\").getChild(\"ExpedicionEnCurso\").getAsString() ? x : null; },",
+                "    // ---------- Corte ----------",
+                "    corte: function (scene) { R.estado = \"volviendo\"; R.tCorte = ahora(); R.pide = ahora() + 1; R.trato = R.pacto = R.dice = null; R.otros = {}; di(scene, T(\"volviendo\")); cambia(scene); },",
+                "    sigue: function (scene) {",
+                "      const q = C().Reconexion;",
+                "      if (R.estado === \"dentro\" && ahora() - R.oido > q.Silencio) { net().disconnectFromPeer(R.destino); R.corte(scene); }",
+                "      if (R.estado !== \"volviendo\") return;",
+                "      if (ahora() - R.tCorte > q.Segundos) { R.salir(\"cortada\"); di(scene, T(\"cortada\")); } else R.llama();",
+                "    },",
+                "    // Volver a llamar al mismo amigo desde el menu de pausa",
+                "    otraVez: function () { const f = R.ficha; if (R.rol || !R.con || !R.hay()) return; R.unir(R.con); R.ficha = f; if (R.rol) { R.estado = \"volviendo\"; R.tCorte = ahora(); } },",
+                "    // ---------- La copia ----------",
+                "    guarda: function (scene, ya) {",
+                "      if (!R.fuera(scene) || scene.lsMira || R.rol !== \"invitado\" || (R.estado !== \"dentro\" && R.estado !== \"volviendo\") || !g.get(\"Perfil\").getChild(\"ExpedicionEnCurso\").getAsString()) return false;",
+                "      const pl = game.lsJugador.local(scene), caido = scene.getVariables().get(\"EstadosGame\").getChild(\"Muerte\").getAsNumber() > 0; if (!pl) return false;",
+                "      if (caido) { if (S(\"Codigo\")) { R.olvida(); pide(scene); } return false; }",
+                "      if (!ya && ahora() - (R.tCopia || 0) < C().Reconexion.Cada) return false; R.tCopia = ahora();",
+                "      if (scene.lsInvUI && scene.lsInvUI.drag) return false; // un objeto en la mano no esta en ningun sitio",
+                "      const B = scene.lsBucleE, q = B ? game.lsBucle.cerca(scene, pl.getX(), pl.getY(), B.w / 2, B.h / 2) : [pl.getX(), pl.getY()];",
+                "      game.lsMapa.volcar(scene); V().fromJSObject({ Codigo: R.con, Ficha: R.ficha, Escena: scene.getName(), X: q[0], Y: q[1], Exp: JSON.stringify(E().toJSObject()) }); pide(scene); return true;",
+                "    },",
+                "    // ---------- En el Santuario ----------",
+                "    ofrece: function (scene) {",
+                "      if (scene.lsExpedicion || !game.lsJugador.local(scene) || g.get(\"Partida\").getChild(\"Sistema\").getChild(\"CargaHecha\").getAsNumber() !== 1 || !R.pendiente()) return;",
+                "      const M = scene.lsMenuUI, est = scene.getVariables().get(\"EstadosGame\"), F = est.getChild(\"Flujo\");",
+                "      if (R.vuelve && R.estado === \"dentro\") { // ya estoy dentro: ¿sigue alguien alli?",
+                "        const s = R.pendiente().Semilla; if (Object.keys(R.otros).some(function (n) { return R.otros[n].e.s === s; })) return R.regresa(scene);",
+                "        if (ahora() - R.vuelve.t > 4) { R.vuelve = null; R.pierde(scene); di(scene, T(\"YaAcabo\")); } return;",
+                "      }",
+                "      if (scene.lsOfrecida || !M || scene.lsTransicion || scene.lsCineE) return;",
+                "      if (M.abierto && F.getChild(\"Estado\").getAsString() === \"Pausa\") { M.menu = \"Amigo\"; M.popup = null; M.sel = \"\"; M.v++; scene.lsOfrecida = true; }",
+                "      else if (est.getChild(\"UIAbierta\").getAsNumber() === 0 && est.getChild(\"Pausa\").getAsNumber() === 0) F.getChild(\"Solicitud\").setString(\"Pausa\");",
+                "    },",
+                "    llamaDeVuelta: function () { if (R.rol || !R.pendiente()) return; R.vuelve = { t: 0 }; const f = S(\"Ficha\"); R.ficha = f; R.unir(S(\"Codigo\")); if (!R.rol) R.vuelve = null; },",
+                "    pierde: function (scene) {",
+                "      const P = g.get(\"Perfil\"), e = P.getChild(\"Estadisticas\"); R.olvida(); P.getChild(\"ExpedicionEnCurso\").setString(\"\"); e.getChild(\"Expediciones\").add(1); e.getChild(\"Abandonos\").add(1);",
+                "      pide(scene); cambia(scene);",
+                "    },",
+                "    regresa: function (scene) {",
+                "      const x = R.pendiente(), P = g.get(\"Perfil\"), L = game.lsInv, escena = S(\"Escena\"), Mp = game.lsDatos.leer(\"Mapas\"); if (!x || !Object.keys(Mp).some(function (k) { return Mp[k].Escena === escena; })) { R.vuelve = null; return R.pierde(scene); }",
+                "      const vale = function (e) { return !!e && !!L.def(e.ItemId) && e.Cantidad >= 1; };",
+                "      x.Mochila = x.Mochila.filter(vale); Object.keys(x.Equipo).forEach(function (k) { if (!vale(x.Equipo[k])) x.Equipo[k] = L.vacio(); });",
+                "      // Lo que te hayas puesto mientras tanto vuelve al almacen: en la expedicion llevas lo de alli",
+                "      const eq = P.getChild(\"Equipo\").toJSObject() || {}, X = P.getChild(\"Excedente\"), puesto = Object.keys(eq).map(function (k) { return eq[k]; }).concat(P.getChild(\"Mochila\").toJSObject() || []).filter(vale);",
+                "      P.getChild(\"Equipo\").fromJSObject(L.equipoDe({})); P.getChild(\"Mochila\").fromJSObject([]);",
+                "      puesto.forEach(function (e) { e.Cantidad = L.meter(P.getChild(\"Alijo\"), e, \"Alijo\"); if (e.Cantidad > 0) X.fromJSObject((X.toJSObject() || []).concat([e])); });",
+                "      E().fromJSObject(Object.assign(x, { Transito: 1, Llegada: \"\", Reaparece: { X: V().getChild(\"X\").getAsNumber(), Y: V().getChild(\"Y\").getAsNumber(), Vale: 1 } }));",
+                "      R.vuelve = null; pide(scene); R.cierra(scene); const t = g.get(\"ConfigGame\").getChild(\"Transicion\"); t.getChild(\"TransicionDestino\").setString(escena); t.getChild(\"Tipo\").setString(\"\"); scene.getVariables().get(\"UI\").getChild(\"Transiciones\").getChild(\"TransicionEstado\").setNumber(1);",
+                "    }",
+                "  });",
+                "  R.piezas.Volver = true;",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
                 "// [pieza de lsRed] Vista: lo que se ve de los demas: robots, marcas y el panel.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), R = game.lsRed; if (!R || R.piezas.Vista) return;",
@@ -241225,6 +241568,10 @@
                 "        if (!q) { const o = scene.createObject(\"JugadorRemoto\"); o.lsRedN = Number(n); o.setZOrder(5); o.setScale(Math.abs(pl.getScale())); o.setColor(c.Colores[n % c.Colores.length]); o.setPosition(p[0], p[1]); q = L[n] = { o: o, arma: null, luz: null, cono: null, a: e.a }; r.d = e.d; }",
                 "        const o = q.o; o.lsCine = e.ci === 1; const lejos = Math.hypot(p[0] - o.getX(), p[1] - o.getY()) > 200, k = lejos ? 1 : 1 - Math.exp(-c.Suaviza * dt), izq = Math.cos(e.a * Math.PI / 180) < 0;",
                 "        o.setPosition(o.getX() + (p[0] - o.getX()) * k, o.getY() + (p[1] - o.getY()) * k); o.flipX(izq); if (e.m && o.getAnimationName() !== e.m) o.setAnimationName(e.m);",
+                "        if (e.dn[0] > (q.dn ? q.dn[0] : e.dn[0]) || e.dn[1] > (q.dn ? q.dn[1] : e.dn[1])) { // le han dado: destello y chispas. Solo se ve; el dano ya se lo ha aplicado el",
+                "          q.herido = c.Golpe.Dura; if (e.dn[0] > q.dn[0] && game.lsFx) { const f = game.lsFx.de(scene, \"\"); game.lsFx.crear(scene, e.v > 0 ? f.Impacto : f.Muerte, o.getCenterXInScene(), o.getCenterYInScene()); }",
+                "        }",
+                "        q.dn = e.dn; if (q.herido > 0) { q.herido -= dt; o.setColor(q.herido > 0 ? c.Golpe.Color : c.Colores[n % c.Colores.length]); }",
                 "        o.getVariables().get(\"Ruido\").getChild(\"Nivel\").setNumber(e.r); o.getVariables().get(\"Vida\").getChild(\"Actual\").setNumber(e.v * o.getVariables().get(\"Vida\").getChild(\"Maxima\").getAsNumber());",
                 "        if (V) { q.a += (((e.a - q.a) % 360 + 540) % 360 - 180) * k; if (e.v > 0) V.alumbra(scene, q, o.getCenterXInScene(), o.getCenterYInScene(), q.a); else V.apaga(q); } // la luz de su cabeza, como la tuya",
                 "        const arma = e.w && e.v > 0 ? e.w : \"\";",
@@ -241246,6 +241593,9 @@
                 "        D.setOutlineSize(0); D.setFillOpacity(230); D.setFillColor(\"10;10;14\"); figura(M.Tam + 2); D.setFillOpacity(255); D.setFillColor(M.Colores[n % M.Colores.length]); figura(M.Tam);",
                 "        if (cae) { // caido: lo que le queda, o cuanto falta para que este en pie",
                 "          const k = R.levantan(scene, hay, n, cae[0]); D.setFillColor(k < 0 ? M.Caido : M.Levanta); D.drawTorus(x, y, M.Tam + 4, M.Tam + 7, -90, -90 + 360 * (k < 0 ? cae[1] : k));",
+                "        } else if (o !== pl && hay[n]) { // su vida y lo que tiene encima: sale de su ultimo mensaje, no de una cuenta de aqui",
+                "          const B = M.Vida, e = hay[n], x0 = x - B.Ancho / 2, y0 = y + M.Tam + 3; D.setFillOpacity(200); D.setFillColor(\"10;10;14\"); D.drawRectangle(x0 - 1, y0 - 1, x0 + B.Ancho + 1, y0 + B.Alto + 1); D.setFillOpacity(255); D.setFillColor(e.v < B.Baja ? M.Caido : M.Levanta); if (e.v > 0) D.drawRectangle(x0, y0, x0 + B.Ancho * e.v, y0 + B.Alto);",
+                "          e.es.forEach(function (id, i) { D.setFillColor(game.lsDatos.leer(\"Estados\")[id].Color); D.drawCircle(x0 + B.Ancho + 5 + i * 5, y0 + B.Alto / 2, 2); });",
                 "        }",
                 "      };",
                 "      if (!pl.isHidden()) una(pl, R.yo, R.auxilio(scene).cae); Object.keys(L).forEach(function (n) { una(L[n].o, Number(n), hay[n] && hay[n].cae); });",
@@ -241267,6 +241617,12 @@
                 "          linea(T(Q.mio ? \"Pregunta\" : \"Propone\").replace(\"{mapa}\", R.nombreEscena(Q.e)), 84, 18, E.Acento); if (Q.mio) { linea(T(\"Esperando\"), 130, 15, E.Apagado); boton(\"Cancelar\", 206, function () { R.deja(scene, \"\"); }); return; }",
                 "          boton(\"Aceptar\", 146, function () { R.contesta(scene, true); }); boton(\"Rechazar\", 206, function () { R.contesta(scene, false); }, { peligro: true }); return;",
                 "        }",
+                "        if (!scene.lsExpedicion && R.pendiente()) {",
+                "          if (R.rol) { linea(T(R.estado === \"dentro\" ? \"dentro\" : \"buscando\"), 90, 18); boton(\"Cancelar\", 206, pasa(function () { R.salir(); })); return; }",
+                "          linea(T(R.estado === \"nadie\" || R.estado === \"sinRed\" || R.estado === \"llena\" || R.estado === \"version\" ? R.estado : \"Pendiente\"), 84, 16); boton(\"Volver\", 146, pasa(R.llamaDeVuelta)); boton(\"Perder\", 206, pasa(function () { R.pierde(scene); }), { peligro: true }); return;",
+                "        }",
+                "        if (R.estado === \"volviendo\") { linea(T(\"volviendo\"), 90, 18); boton(\"Desactivar\", 206, pasa(function () { R.salir(); }), { peligro: true }); return; }",
+                "        if (!R.rol && R.con && R.fuera(scene)) { linea(T(R.estado || \"cortada\"), 90, 16); boton(\"Volver\", 146, pasa(R.otraVez)); return; }",
                 "        if (!R.rol) { linea(T(\"Explica\").replace(\"{max}\", C().Maximo), 80, 16); boton(\"Activar\", 200, pasa(R.activar)); return; }",
                 "        linea(R.rol === \"invitado\" ? T(\"dentro\") : !net().isReady() ? T(\"Abriendo\") : T(\"Codigo\"), 80, 16); if (R.rol === \"anfitrion\" && net().isReady()) linea(legible(R.codigo), 112, 40, E.Acento);",
                 "        linea(T(\"Conectados\").replace(\"{n}\", R.cuantos() + 1).replace(\"{max}\", C().Maximo), 172, 16, E.Apagado); boton(\"Desactivar\", 206, pasa(function () { R.salir(); }), { peligro: true }); return;",
@@ -241292,7 +241648,7 @@
                 "// [pieza de lsRed] Paso: lo que hace cada fotograma, con todas sus piezas puestas.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(); if (!game.lsRed) return;",
-                "  game.lsRed.paso(runtimeScene);",
+                "  game.lsRed.paso(runtimeScene); game.lsRed.ofrece(runtimeScene);",
                 "  const S = runtimeScene.lsMenuUI; if (S && S.abierto && S.menu === \"Unirse\" && S.tecleo && !S.quieto) S.tecleo();",
                 "})(runtimeScene);"
               ],
