@@ -32,6 +32,9 @@ Un mapa nuevo necesita un portal para llegar: ponlo en `ENLACES` del generador (
 - `python3 Herramientas/nuevo_arma.py Lost_Signal_Extraction.json Lost_Signal_Extraction.json Revolver Pistola '{"Arma": {"Dano": 35}, "Item": {"Valor": 90}}' --loot Contenedor_Armas=8`
 - Copian un objeto/arma existente y cambian solo lo que pasas. No sobrescriben Ids existentes, rechazan claves que la base no tiene (erratas) y solo guardan si `val/datos.py` pasa. Cierra GDevelop antes.
 
+## Probar con el motor real
+- `node Herramientas/val/motor.js Lost_Signal_Extraction.json`: exporta el juego con el motor de GDevelop y lo juega al azar sin ventana; falla con cualquier error. Se prepara una vez (`npm i`, fuera del repositorio): cabecera del archivo.
+
 ## Arte y sonido provisionales
 - `python3 Herramientas/arte_mundo.py Lost_Signal_Extraction.json`: salidas, generadores y máquinas de los módulos (necesita Pillow).
 - `python3 Herramientas/arte_santuario.py Lost_Signal_Extraction.json`: tiles, adornos y vendedores del Santuario (necesita Pillow).

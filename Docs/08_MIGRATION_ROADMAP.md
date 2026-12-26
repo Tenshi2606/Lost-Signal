@@ -296,6 +296,7 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-112 Robots según su arma (fase 281) | IA | `Config.IA.Posicion`; ADR-164 | nada | corta se acerca tapado, larga guarda distancia. **Hecho y simulado:** `navegacion.js` |
 | ◐ EST-113 Sonido de arma rota (fase 282) | sonido | ADR-165 | nada | suena una vez. **Hecho y simulado:** `sim.js` |
 | ◐ EST-114 Interfaz táctil que se adapta (fase 283) | táctil | ADR-166 | nada | nada se pisa ni se sale en tres formas de pantalla. **Hecho y simulado:** `sim.js`, `datos.py` |
+| ◐ EST-115 El juego se cortaba al acercarse a un vendedor, bug confirmado (fase 284) | interfaz | el aviso de interacción usaba `game` sin declararlo; ninguna prueba llevaba ese objeto. Prueba nueva con el motor real, `val/motor.js` | nada | jugar al azar en las ocho escenas, con ratón y con táctil, sin errores. **Hecho:** `motor.js` (reproduce el fallo con la versión anterior), `librerias.py`. De paso: arma y balas del HUD delante de su panel, el HUD no asoma bajo el inventario, títulos y peso dentro de su sitio |
 
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
