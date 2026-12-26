@@ -536,7 +536,7 @@ for k, j in [(f"Jefes.{k}", j) for k, j in D.get("Jefes", {}).items()] + [(f"Ene
         if d["Aviso"] < 0.8 or (d.get("Repite") and (d.get("AvisoRepite") or 0) < 0.5) or not 0 <= d["Fija"] < min(d["Aviso"], d.get("AvisoRepite") or 9): err(f"{quien}: aviso demasiado corto (0.8 s; 0.5 s la repetida) o Fija mayor que el")
         if d["Cansado"] <= 0 and not ch.get("Aturde"): err(f"{quien}: sin hueco para responder")
         for e in (d.get("Explosion"), ch.get("Explosion")):
-            if e and (e not in D["Explosiones"] or D["Explosiones"][e].get("Jugador")): err(f"{quien}: Explosion '{e}' no existe o es del jugador")
+            if e and (e not in D["Explosiones"] or D["Explosiones"][e].get("Propios") != 0): err(f"{quien}: Explosion '{e}' no existe o hiere a los suyos (Propios 0: es un golpe con el cuerpo)")
         if t == "Area" and (D["Explosiones"].get(d["Explosion"]) or {}).get("Radio", 999) > 140 * (d["Aviso"] - 0.25): err(f"{quien}: andando no da tiempo a salir del circulo")
         if t == "Refuerzos" and d["Encuentro"] not in D["Encuentros"]: err(f"{quien}: Encuentro '{d['Encuentro']}' no existe")
         for q in (d["Sonido"], ch.get("Sonido") or d["Sonido"]):
