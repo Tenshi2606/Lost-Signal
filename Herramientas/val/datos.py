@@ -86,6 +86,15 @@ CBT = D.get("Config", {}).get("Combate", {})
 for k in ("TiempoSalida", "DistMax", "CosteCorrer", "CosteCorrerFuera"):
     if not isinstance(CBT.get(k), (int, float)) or CBT[k] < 0: err(f"Config.Combate.{k}: falta o es negativo")
 if not D.get("Config", {}).get("Tactil", {}).get("Botones", {}).get("Rodar"): err("Config.Tactil.Botones.Rodar falta")
+for k, q in D["Config"]["Jugador"]["Habilidades"].items():  # habilidades de movimiento (ADR-160)
+    w = f"Config.Jugador.Habilidades.{k}"
+    if not 0 < q["Velocidad"] <= 600: err(f"{w}.Velocidad {q['Velocidad']}: a 20 FPS atravesaria un muro (max 600)")
+    if q["Distancia"] > RO["Velocidad"] * RO["Duracion"] * 0.7: err(f"{w}.Distancia {q['Distancia']}: casi como rodar")
+    if k not in D["Config"]["Jugador"]["Acciones"] or k not in D["Animaciones"]["Player"]["Estados"] or k not in D["Config"]["Tactil"]["Botones"] or k not in D["Config"]["Opciones"]["Lista"]: err(f"{w}: falta su regla en Acciones, su estado en Animaciones.Player, su boton tactil o su tecla")
+    for t in ("Sonido", "SonidoGolpe"):
+        if q[t] not in D["Sonidos"]: err(f"{w}.{t}: '{q[t]}' no existe")
+    for t in ("Efecto", "EfectoGolpe"):
+        if q[t] not in D["VFX"]: err(f"{w}.{t}: '{q[t]}' no existe")
 _te = D["Config"]["Tactil"].get("Editor") or {}
 if not (0 < _te.get("TamMin", 0) <= 100 <= _te.get("TamMax", 0) and 0 < _te.get("OpacidadMin", 0) <= 100 <= _te.get("OpacidadMax", 0) and _te.get("Paso", 0) > 0 and _te.get("Rejilla", 0) > 0): err("Config.Tactil.Editor {TamMin, TamMax, OpacidadMin, OpacidadMax, Paso, Rejilla}: el 100 % tiene que caber entre minimo y maximo")
 _tb = list(D["Config"]["Tactil"].get("Botones", {}).items())
@@ -746,8 +755,14 @@ for k, h in J["Equipo"].items():
     if h.get("Parte") and h["Parte"] not in J["Partes"]: err(f"Jugador.Equipo.{k}: Parte '{h['Parte']}' no esta en Partes")
 pos = [(h["Pos"]["Col"], h["Pos"]["Fila"]) for h in J["Equipo"].values() if h.get("Pos")]
 if len(pos) != len(set(pos)): err("Jugador.Equipo: dos huecos en la misma Pos")
-for t in (D["Config"].get("UsoRapido") or {}).get("Tipos") or []:
-    if t not in TIPOS: err(f"Config.UsoRapido.Tipos: '{t}' desconocido")
+_AC = D["Config"]["Accesos"]
+for k, q in _AC["Lista"].items():  # accesos rapidos (ADR-159): cada categoria tiene regla, algo que usar, boton, tecla y textos
+    w = f"Config.Accesos.Lista.{k}"
+    if q["Tipo"] not in TIPOS: err(f"{w}: Tipo '{q['Tipo']}' desconocido")
+    if q["Elige"] not in ("Vida", "Estados", "Ultima"): err(f"{w}: Elige '{q['Elige']}' sin regla (ELIGE, pieza Accesos de lsInv)")
+    if not any(i["Tipo"] == q["Tipo"] and (not q["Campos"] or any(i.get(c) for c in q["Campos"])) for i in D["Items"].values()): err(f"{w}: ningun objeto vale")
+    if (D["Config"]["Tactil"]["Botones"].get(k) or {}).get("Accion") != k + "Mantener": err(f"{w}: falta su boton tactil con Accion {k}Mantener")
+    if k not in D["Config"]["Opciones"]["Lista"] or k not in D["Textos"]["Jugador"]["Accesos"]: err(f"{w}: falta su tecla en Opciones o su texto")
 kb = D["Config"]["KitBasico"]; _TK = D["Textos"]["Kit"]
 if kb.get("Defecto") not in kb["Kits"] or not 1 <= len(kb["Kits"]) <= 4: err("Config.KitBasico: Defecto es uno de Kits, y en la pantalla caben cuatro")
 for _k, _q in [*kb["Kits"].items(), ("", {"Objetos": kb["Reposicion"]})]:  # kits de partida nueva (fase 226) y lo que el Encargado repone aunque no este en ellos (fase 228)
