@@ -31,6 +31,11 @@ def piezas(D):
             for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
                 if q in L: L.remove(q); v.append(q)
         if L: mal.append("%s tiene sitios sin salida: %s" % (n, sorted(L)[:4]))
+        v = [(x, y) for y in range(H) for x in range(W) if (x in (0, W - 1) or y in (0, H - 1)) and f[y][x] not in CHOCA]; vis = set(v)  # desde fuera y sin pasar por una subida
+        for x, y in v:
+            for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= a < W and 0 <= b < H and (a, b) not in vis and f[b][a] not in CHOCA and f[b][a] not in UNE: vis.add((a, b)); v.append((a, b))
+        if any(f[y][x] in ELEVADO for x, y in vis): mal.append("%s: a lo elevado se llega sin subir por una rampa o escalera" % n)
     return mal
 def ficha(n):
     p = cargar(sys.argv[1]); D = to_py(gvar(p, "DatosGame")); e = planos.de_escena(p, D, n); import importlib; m = importlib.import_module(n.lower())

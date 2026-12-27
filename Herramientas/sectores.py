@@ -12,7 +12,7 @@ Reglas de un sector (las que falten salen de la ficha, y luego de aqui): HUECOS,
 Todo es determinista y con limite: INTENTOS formas de repartir el mapa, y si ninguna vale, un error que dice por que."""
 import os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "niveles"))
-from estructuras import PROPS
+from estructuras import PROPS, ELEVADO, UNE
 P = 8; M = P // 2; INTENTOS = 60
 # Riesgo de serie de cada papel. Que se pone en cada uno durante la expedicion: DatosGame.Papeles (lsReparto)
 PAPELES = {"Entrada": 1, "Exploracion": 1, "Saqueo": 2, "Combate": 2, "Instalacion": 2, "Extraccion": 1, "AltoRiesgo": 3, "Secreto": 2}
@@ -160,4 +160,9 @@ def estampa(col, deco, x0, y0, plano, tiles, suelo=None):
             if clase in ("suelo", "escalera"): suelo[y][x] = tile
             if l == "L": deco[y][x] = 16
             if l == "C": cajas.append((x, y))
+    for b, f in enumerate(plano):  # lo que esta rodeado de suelo elevado (una caja, unos sacos, una luz) tambien esta arriba
+        for a, l in enumerate(f):
+            if l in ELEVADO or l in UNE or l in "%|": continue
+            q = [plano[j][i] for i, j in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)) if 0 <= j < len(plano) and 0 <= i < len(f) and plano[j][i] in ELEVADO]
+            if len(q) >= 2: suelo[y0 + 1 + b][x0 + 1 + a] = PROPS[q[0]][0]
     return cajas

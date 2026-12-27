@@ -80,7 +80,16 @@ def aceite(l):
     l.d.ellipse([4, 10, 26, 24], fill=(14, 14, 20, 175)); l.d.ellipse([18, 6, 29, 15], fill=(14, 14, 20, 150)); l.d.arc([8, 13, 18, 20], 180, 290, fill=(130, 150, 190, 170))
 def franja(l):
     for x in range(-12, 32, 12): l.d.polygon([(x, 22), (x + 6, 22), (x + 16, 10), (x + 10, 10)], fill=(201, 162, 39, 190))
-TILES = {64: estanteria, 65: palet, 66: deposito, 67: maquina, 68: servidores, 69: transformador, 70: armero, 71: tuberias, 72: derruido, 73: escritorio, 74: camilla, 75: sacos, 76: cama, 77: sofa, 78: laboratorio, 79: cinta, 80: banco, 81: tanque,
+def borde(l):
+    l.d.rectangle([0, 6, 31, 31], fill=rgb("#4e4538"))
+    for x, y, w in ((0, 8, 11), (13, 10, 9), (23, 7, 8), (4, 19, 12), (19, 21, 11)): l.d.polygon([(x, y + 8), (x + 2, y), (x + w - 2, y + 1), (x + w, y + 8)], fill=rgb("#7a6c56"), outline=rgb("#2a251d"))
+    l.d.rectangle([0, 0, 31, 6], fill=rgb("#8d8a5c")); l.d.line([0, 6, 31, 6], fill=rgb("#c2bc88"))
+def rampa(l):
+    for n in range(8): y = n * 4; l.d.rectangle([0, y, 31, y + 3], fill=rgb("#8a7656", 1.25 - n * .07)); l.d.line([0, y + 3, 31, y + 3], fill=rgb("#4e4230"))
+def elevado(l):
+    l.d.rectangle([0, 0, 31, 31], fill=rgb("#98925f"))
+    for x, y in ((4, 6), (19, 3), (11, 17), (26, 20), (6, 27), (21, 29)): l.d.line([x, y, x + 1, y - 3], fill=rgb("#bcb67c")); l.d.line([x + 3, y, x + 3, y - 2], fill=rgb("#6e6a44"))
+TILES = {64: estanteria, 65: palet, 66: deposito, 67: maquina, 68: servidores, 69: transformador, 70: armero, 71: tuberias, 72: derruido, 73: escritorio, 74: camilla, 75: sacos, 76: cama, 77: sofa, 78: laboratorio, 79: cinta, 80: banco, 81: tanque, 82: borde, 83: rampa, 84: elevado,
          86: plataforma, 88: papeles, 89: rastro, 90: cables, 91: silla, 92: hoguera, 93: casquillos, 94: aceite, 95: franja}
 def filas(semilla="props"):
     """Las filas 8-11 del atlas (8 x 4 tiles)."""

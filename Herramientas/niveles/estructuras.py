@@ -12,10 +12,13 @@ PROPS = {
     "D": (73, "bajo", "escritorio con pantalla"), "H": (74, "bajo", "camilla"), "S": (75, "bajo", "sacos terreros"), "B": (76, "bajo", "cama"), "F": (77, "bajo", "sofa"),
     "V": (78, "bajo", "mesa de laboratorio"), "N": (79, "bajo", "cinta transportadora"), "W": (80, "bajo", "banco de trabajo"),
     "^": (86, "suelo", "plataforma"), "=": (30, "escalera", "escalera de la plataforma"), "|": (29, "pretil", "barandilla"),
+    "%": (82, "pretil", "borde de roca"), "/": (83, "escalera", "rampa"), ",": (84, "suelo", "terreno elevado"),
     "1": (88, "deco", "papeles tirados"), "2": (89, "deco", "rastro oscuro"), "3": (90, "deco", "cables sueltos"), "4": (91, "deco", "silla volcada"),
     "5": (92, "deco", "hoguera apagada"), "6": (93, "deco", "casquillos"), "7": (94, "deco", "mancha de aceite"), "8": (95, "deco", "franja de peligro"),
 }
-SOLIDOS_PROPS = sorted(t for t, k, _ in PROPS.values() if k in ("alto", "bajo") )
+SOLIDOS_PROPS = sorted(t for t, k, _ in PROPS.values() if k in ("alto", "bajo", "pretil"))
+# Altura (ADR-172): un nivel mas, simulado. ELEVADO = suelo de arriba; UNE = por donde se sube; su borde es un "pretil" (choca, no tapa). La navegacion no sabe de alturas: solo de bordes y subidas.
+ELEVADO, UNE = "^,", "=/"
 CHOCA = {**LETRAS, **{l: t for l, (t, k, _) in PROPS.items() if k in ("alto", "bajo", "pretil")}}  # lo que va en Colisiones
 RELLENOS = {
     # Contra las paredes: rompen el cuadrado y dan donde esconderse
@@ -220,9 +223,9 @@ ESTRUCTURAS = {
     "Pasarela": {"Categoria": "Mantenimiento", "Papeles": ["Exploracion", "Instalacion", "Combate"], "Zona": "Taller", "Suelo": 4, "Cajas": ["CajaHerramientas", ["CajaRica", "Caja"]], "Cambia": {"Y": ["Y", "Y", "."]}, "Plano": [
         "Y.............Y",
         "Y...||||||....Y",
-        "...|^^^C^^^|...",
-        ".L.=^^^^^^^=.L.",
-        "...|^^^^^^^|...",
+        "....=^C^^=.....",
+        ".L..=^^^^=..L..",
+        "....=^^^^=.....",
         "Y...||||||....Y",
         "Y......C......Y"]},
     "Bombas": {"Categoria": "Mantenimiento", "Papeles": ["Exploracion", "Instalacion"], "Zona": "Taller", "Suelo": 4, "Cajas": ["CajaHerramientas", "Barril"], "Cambia": {"K": ["K", "K", "."], "7": ["7", "."]}, "Plano": [
@@ -281,4 +284,20 @@ ESTRUCTURAS = {
         "...6...........",
         "Z......ZZZ..C..",
         "ZZ...........ZZ"]},
+    "Loma": {"Categoria": "Exterior", "Papeles": ["AltoRiesgo", "Combate", "Exploracion"], "Zona": "Seguridad", "Suelo": 4, "Giros": [0, 1, 2, 3], "Cajas": ["CajaRica", "CajaArmas"], "Plano": [
+        "...............",
+        "...............",
+        "..%%%%%%%///%..",
+        "../,,,,,,,,,%..",
+        "../,C,,,,,,,%..",
+        "../,,,,,,,,,%..",
+        "..%,,,,S,,,,%..",
+        "..%,,,SS,,,,%..",
+        "..%,,,,,,,,,%..",
+        "..%,,,,,,,,,/..",
+        "..%,,,,,,,C,/..",
+        "..%,,,,,,,,,/..",
+        "..%///%%%%%%%..",
+        "...............",
+        "..............."]},
 }
