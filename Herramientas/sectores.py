@@ -7,14 +7,17 @@ Reglas de un sector (las que falten salen de la ficha, y luego de aqui): HUECOS,
   RELLENO {nombre de RELLENOS (niveles/estructuras.py), "" = nada: peso}: esquinas, nichos y cobertura dentro de cada celda;
   CASAS, como la de la ficha pero dentro del sector; un tipo puede ser el nombre de una de ESTRUCTURAS. Obligatorias = cuantas tienen que caber si o si;
   BOCAS n: conexiones minimas con otros sectores; BOCA {tipo: peso}: como son; LINDE (como ESTILO): de que es la pared que lo separa de los demas;
-  SUELO [tiles de Suelos].
+  SUELO [tiles de Suelos];
+  CORREDOR 0-1: que parte de sus celdas son pasillo (corredor()): pasillos que serpentean en vez de cuartos pegados.
 Todo es determinista y con limite: INTENTOS formas de repartir el mapa, y si ninguna vale, un error que dice por que."""
-import random
+import os, random, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "niveles"))
+from estructuras import PROPS
 P = 8; M = P // 2; INTENTOS = 60
 # Riesgo de serie de cada papel. Que se pone en cada uno durante la expedicion: DatosGame.Papeles (lsReparto)
 PAPELES = {"Entrada": 1, "Exploracion": 1, "Saqueo": 2, "Combate": 2, "Instalacion": 2, "Extraccion": 1, "AltoRiesgo": 3, "Secreto": 2}
 FORMAS = {"2x1": ["##"], "3x1": ["###"], "4x1": ["####"], "2x2": ["##", "##"], "3x2": ["###", "###"], "3x3": ["###", "###", "###"], "L": ["#.", "##"], "L4": ["#..", "###"], "L5": ["#..", "#..", "###"], "T": ["###", ".#."], "S": ["##.", ".##"], "Cruz": [".#.", "###", ".#."], "U": ["#.#", "###"]}
-REGLAS = {"PASOS": {"puerta": 3, "paso": 1, "nada": 1}, "DESCENTRA": 0, "ESPACIOS": {}, "RELLENO": {}, "BOCAS": 2, "BOCA": {"paso": 2, "puerta": 1, "ancho": 1}, "LINDE": {}, "SUELO": [], "CASAS": {}, "TABIQUES": 0}
+REGLAS = {"CORREDOR": 0, "PASOS": {"puerta": 3, "paso": 1, "nada": 1}, "DESCENTRA": 0, "ESPACIOS": {}, "RELLENO": {}, "BOCAS": 2, "BOCA": {"paso": 2, "puerta": 1, "ancho": 1}, "LINDE": {}, "SUELO": [], "CASAS": {}, "TABIQUES": 0}
 ANCHO = {"puerta": 2, "paso": 3, "ancho": 4}
 class NoCabe(Exception): pass
 def gira(filas, k):
@@ -24,10 +27,35 @@ def gira(filas, k):
     if k & 1: l.reverse()
     return ["".join(reversed(f) if k & 2 else f) for f in l]
 def corto(a, b, n): a = abs(a - b) % n; return min(a, n - a)
+def celdas(d):
+    """Las celdas que son mapa. MASCARA (una cadena por fila, "." = macizo) da alas, patios y siluetas que no son un rectangulo."""
+    NX, NY = d["CELDAS"]; m = d.get("MASCARA")
+    assert not m or len(m) == NY and all(len(f) == NX for f in m), "MASCARA no mide como CELDAS"
+    return [(x, y) for y in range(NY) for x in range(NX) if not m or m[y][x] != "."]
+def corredor(col, c, rnd, muro=8):
+    """La celda c deja de ser un cuarto: queda macizo salvo un pasillo de 3 tiles de cada uno de sus huecos al centro, con un codo. El centro queda libre."""
+    H, W = len(col), len(col[0]); x0, y0 = c[0] * P, c[1] * P; libre = lambda x, y: col[y % H][x % W] == -1
+    lados = []  # (lado, primer tile del hueco a lo largo del borde)
+    for lado, tiles in enumerate(([(x0, y0 + i) for i in range(1, P)], [(x0 + P, y0 + i) for i in range(1, P)], [(x0 + i, y0) for i in range(1, P)], [(x0 + i, y0 + P) for i in range(1, P)])):
+        a = [i for i, q in enumerate(tiles, 1) if libre(*q)]
+        if a: lados.append((lado, max(1, min(P - 3, a[len(a) // 2] - 1))))
+    for y in range(y0 + 1, y0 + P):
+        for x in range(x0 + 1, x0 + P): col[y][x] = muro
+    def abre(u0, v0, u1, v1):
+        for v in range(min(v0, v1), max(v0, v1) + 1):
+            for u in range(min(u0, u1), max(u0, u1) + 1):
+                if 1 <= u < P and 1 <= v < P: col[y0 + v][x0 + u] = -1
+    abre(M - 1, M - 1, M + 1, M + 1)
+    for lado, a in lados:  # se piensa como el lado izquierdo (u entra, v a lo largo) y se refleja o traspone
+        c_ = rnd.randint(2, 3)
+        for u0, v0, u1, v1 in ((1, a, c_ + 1, a + 2), (c_ - 1, min(a, M - 1), c_ + 1, max(a + 2, M + 1)), (c_ - 1, M - 1, M, M + 1)):
+            if lado % 2: u0, u1 = P - u1, P - u0
+            if lado < 2: abre(u0, v0, u1, v1)
+            else: abre(v0, u0, v1, u1)
 class Sectores:
     """de {celda: indice}, lista [sector], y lo que backrooms pregunta de una celda."""
     def __init__(self, d, intento):
-        self.d = d; self.NX, self.NY = d["CELDAS"]; self.celdas = [(x, y) for y in range(self.NY) for x in range(self.NX)]; self.intento = intento
+        self.d = d; self.NX, self.NY = d["CELDAS"]; self.celdas = celdas(d); self.hay = set(self.celdas); self.intento = intento
         self.lista = [{**s, "Riesgo": s.get("Riesgo", max(PAPELES[q] for q in s["Papeles"])), "Reglas": {**REGLAS, **s.get("Reglas", {})}} for s in d["SECTORES"]]
         ids = [s["Id"] for s in self.lista]; assert len(set(ids)) == len(ids) <= 26, "Ids de sector repetidos, o mas de 26"
         assert not d.get("AVENIDAS") and not d.get("PASILLOS") and not d.get("SALAS"), "con SECTORES, las avenidas, pasillos y salas se piden en las Reglas de cada uno (ESPACIOS)"
@@ -41,7 +69,7 @@ class Sectores:
     def es(self, k, papel): return papel in self.lista[k]["Papeles"]
     def seguro(self, k): return not self.es(k, "AltoRiesgo") and not self.es(k, "Secreto")
     def regla(self, c, que): r = self.lista[self.de[c]]["Reglas"]; return r[que] if que in r else self.d.get(que)
-    def junto(self, c): return [((c[0] + a) % self.NX, (c[1] + b) % self.NY) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+    def junto(self, c): return [q for q in (((c[0] + a) % self.NX, (c[1] + b) % self.NY) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))) if q in self.hay]
     def vecinos(self, k): return sorted({self.de[q] for c in self.celdas if self.de[c] == k for q in self.junto(c)} - {k})
     def lejos(self, a, b): return corto(a[0], b[0], self.NX) + corto(a[1], b[1], self.NY)
     def crece(self):
@@ -122,12 +150,14 @@ def rellena(col, c, dibujo, tiles, rnd, centro):
         if se_cruza(col, c, centro): return True
         for x, y, t in pone: col[y][x] = -1
     return False
-def estampa(col, deco, x0, y0, plano, tiles):
+def estampa(col, deco, x0, y0, plano, tiles, suelo=None):
     """Dibuja una ESTRUCTURA por dentro. Devuelve donde van sus cajas (letra C)."""
     cajas = []
     for b, f in enumerate(plano):
         for a, l in enumerate(f):
-            x, y = x0 + 1 + a, y0 + 1 + b; col[y][x] = tiles.get(l, -1)
+            x, y = x0 + 1 + a, y0 + 1 + b; col[y][x] = tiles.get(l, -1); tile, clase = PROPS.get(l, (None, None, None))[:2]
+            if clase == "deco": deco[y][x] = tile
+            if clase in ("suelo", "escalera"): suelo[y][x] = tile
             if l == "L": deco[y][x] = 16
             if l == "C": cajas.append((x, y))
     return cajas

@@ -255,7 +255,7 @@ for m in escenas:
         d, firma, avisos = ca.definicion(p, D, mid, (ca.escrita(D, mid, m["name"]) or [None])[0], m["name"]); hs = {h["Id"]: h for h in d["Habitaciones"]}; cs = d["Conexiones"]
         for a in avisos: mal("cartografia:", a)
         if ca.escrita(D, mid, m["name"]) != (d, firma): mal("la cartografia de", mid, "esta desactualizada: python3 Herramientas/indice_mapas.py proyecto.json (con GDevelop cerrado)")
-        if len(hs) != len(d["Habitaciones"]) or len({c["Id"] for c in cs}) != len(cs) or sum(len(h["Celdas"]) for h in hs.values()) != d["Columnas"] * d["Filas"]: mal("cartografia: Ids repetidos o celdas sin habitacion")
+        if len(hs) != len(d["Habitaciones"]) or len({c["Id"] for c in cs}) != len(cs) or len({c for h in hs.values() for c in h["Celdas"]}) != sum(len(h["Celdas"]) for h in hs.values()): mal("cartografia: Ids repetidos o celdas sin habitacion")
         if any(c["A"] == c["B"] or c["A"] not in hs or c["B"] not in hs for c in cs): mal("cartografia: una conexion no une dos habitaciones")
         if sorted(c["Puerta"] for c in cs if c["Puerta"]) != sorted(var(i, "Id", "") for i in m["instances"] if i["name"] == "Puerta"): mal("cartografia: puertas sin su conexion")
         if sorted(q for h in hs.values() for q in h["Portales"]) != sorted(var(i, "Id", "") for i in m["instances"] if i["name"] == "Portal"): mal("cartografia: portales sin su habitacion")

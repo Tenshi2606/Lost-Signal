@@ -51,13 +51,16 @@ def plano(p, D, mid, nombre=None):
         elif i["name"] == "Puerta": puertas[de(i)] = v
     hab = {}
     for cs in grupos.values():
+        if not any(libre(x * P + a, y * P + b) for x, y in cs for a in range(1, P) for b in range(1, P)) and not any(c in zonas for c in cs): continue  # maciza: fuera de la MASCARA no es mapa
         cs.sort(key=lambda c: (c[1], c[0])); S = set(cs); z = [zonas[c] for c in cs if c in zonas]; nombres = sorted({v["Botin"] for v in z})
         if len(nombres) > 1 or (z and len(z) < len(cs)): avisos.append("la zona de botin %s comparte habitacion con otra cosa (celdas %s)" % (nombres, cs[:4]))
         muros = []  # muros de dentro: el interior de cada celda y los bordes entre celdas suyas
         for x, y in cs:
             suyos = [(x * P + a, y * P + b) for b in range(P) for a in range(P) if (a or ((x - 1) % NX, y) in S) and (b or (x, (y - 1) % NY) in S)]
             muros.append("".join(".#"[not libre(*q)] for q in suyos)); abiertos = {q for q in ((x * P + a, y * P + b) for b in range(1, P) for a in range(1, P)) if libre(*q)}
-            if not abiertos: avisos.append("celda %d,%d sin suelo" % (x, y)); continue
+            if not abiertos:  # maciza: fuera de la MASCARA de la ficha no es mapa
+                if z: avisos.append("celda %d,%d sin suelo" % (x, y))
+                continue
             trozos = []  # un rincon suelto de P tiles o menos (arboles) no es otra sala
             while abiertos:
                 pila = [abiertos.pop()]; n = 0

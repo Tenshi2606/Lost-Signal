@@ -617,7 +617,8 @@ for l in _mapas:
         if _limpia(l[c]) != _limpia(base[c]): err(f"{n}: {c} distinto de {base['name']} (lo comun a los mapas se cambia en todas las escenas)")
     if [o["name"] for o in l["objects"]] != [o["name"] for o in base["objects"]]: err(f"{n}: objetos de escena distintos de {base['name']}")
     for o, b in zip(l["objects"], base["objects"]):
-        if o.get("content", {}).get("tilesWithHitBox") != b.get("content", {}).get("tilesWithHitBox"): err(f"{n}: {o['name']} no tiene los mismos tiles solidos que {base['name']}")
+        solidos = lambda q: {t for t in q.get("content", {}).get("tilesWithHitBox", "").split(",") if t and int(t) < 64}  # 64 en adelante: el catalogo, solo en los mapas que lo usan
+        if solidos(o) != solidos(b): err(f"{n}: {o['name']} no tiene los mismos tiles solidos que {base['name']}")
 for k, m in D["Mapas"].items():
     if m.get("Tema") not in D["Temas"]: err(f"Mapas.{k}: Tema '{m.get('Tema')}' no esta en DatosGame.Temas")
     if k not in D["Idiomas"]["Traducciones"]["en"].get("Textos", {}).get("Expediciones", {}).get("Mapas", {}): avisos.append(f"Mapas.{k}: sin nombre en ingles (saldra en espanol)")

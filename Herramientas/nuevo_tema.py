@@ -156,7 +156,7 @@ def extra(i, col, rnd):  # 29 pretil, 30 escalera (se sube hacia arriba), 31 cam
         d.rectangle([0, 0, 1, 31], fill=a(.35)); d.rectangle([30, 0, 31, 31], fill=a(.35))
     return grano(im, rnd, 4)
 def crear(carpeta, nombre, col):
-    rnd = random.Random(nombre); at = Image.new("RGBA", (COLS * T, FILAS * T), (0, 0, 0, 0))
+    rnd = random.Random(nombre); props = col.get("Props"); alto = 12 if props else FILAS; at = Image.new("RGBA", (COLS * T, alto * T), (0, 0, 0, 0))
     for i in range(32):
         c = col["Suelo"] if i < 4 else col["Zona1"] if i < 6 else col["Zona2"]; m = col["Muro"]
         ext = col.get("Exterior"); im = agua(c, i, rnd) if i in (6, 7) and col.get("Agua") else fuera(c, i, rnd) if i < 4 and ext else natural(i, rnd) if i in (12, 15) and ext else suelo(c, i, rnd) if i < 8 else techo(m, rnd) if i == 8 else cara(m, next((q for q in ("Papel", "Ladrillo") if col.get(q)), ""), rnd, i - 9) if i < 12 else bulto(m, i - 12, rnd) if i < 16 else deco(i - 16, rnd) if i < 29 else extra(i - 29, col, rnd)
@@ -164,7 +164,9 @@ def crear(carpeta, nombre, col):
     at.paste(animados(col, random.Random(nombre + "agua")), (0, 4 * T))
     n = "Nivel_%s_Tiles.png" % nombre; f = os.path.join(carpeta, "assets", "mundo", n)
     c = os.path.join(carpeta, "assets", "mundo", "altos", "Columna_%s.png" % nombre); os.makedirs(os.path.dirname(c), exist_ok=True)
-    if not os.path.exists(f): at.save(f)
+    if props:
+        import arte_props; at.paste(arte_props.filas(), (0, 8 * T))
+    if not os.path.exists(f) or Image.open(f).height < at.height: at.save(f)
     if not col.get("Exterior") and not os.path.exists(c): columna(Image.open(f).convert("RGBA")).save(c)
     return n
 def recurso(p, archivo):
@@ -178,6 +180,11 @@ def altos(p, nombre, exterior=0):
     o = next(x for x in p["objects"] if x["name"] == "Alto"); n = "Columna_" + nombre; img = recurso(p, "assets/mundo/altos/%s.png" % n)
     if not any(a["name"] == n for a in o["animations"]): a = copy.deepcopy(o["animations"][0]); a["name"] = n; a["directions"][0]["sprites"][0]["image"] = img; o["animations"].append(a)
     return [{"Tile": 12, "Animacion": n, "Base": 18, "Opacidad": 70}, arbol]
+def con_props(d):
+    """Lo que un tema sabe de las filas 8-11: lo bajo no tapa ni da sombra, y sobre que se apoya lo suelto."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "niveles")); from estructuras import PROPS
+    d["SinSombra"] = sorted(set(d["SinSombra"]) | {t for t, k, _ in PROPS.values() if k in ("bajo", "pretil")})
+    d["Sitios"] = {"Mesa": [13, 73, 78, 80], "Estanteria": [14, 64]}
 def tema(p, nombre, col, img, cambios=None):
     """Da de alta los recursos y DatosGame.Temas.<nombre>."""
     recurso(p, "assets/mundo/" + img)
@@ -186,6 +193,7 @@ def tema(p, nombre, col, img, cambios=None):
     d = {"Tiles": img, "Ambiente": ";".join(str(v * 3 // 7) for v in luz), "LuzJugador": {"Radio": 150, "Color": "50;54;60"}, "Cono": {"Radio": 330, "Color": "124;122;112"}, "SinSombra": [13, 14, 15, 29], "Sitios": {"Mesa": [13], "Estanteria": [14]}, "Animados": ANIMADOS, "Altos": altos(p, nombre, col.get("Exterior")),
          "Luces": [{"Tile": 16, "Radio": 240, "Color": tubo}, {"Tile": 17, "Radio": 240, "Color": tubo}, {"Tile": 18, "Radio": 130, "Color": "170;40;30"}, {"Tile": 19, "Radio": 130, "Color": "40;170;90"}]}
     if col.get("Exterior"): d["Redondos"] = [12]
+    if col.get("Props"): con_props(d)
     d["Pisos"] = [{"Tiles": [32, 40, 48] + ([6, 7] if col.get("Agua") else []), "Paso": "PasosAgua", "Efecto": "Salpicadura", "Enemigos": 1}]  # Enemigos 1: a ellos tambien les suena, en vez de su paso
     if col.get("Exterior"): d["Pisos"] += [{"Tiles": [0, 1, 2, 3, 31, 56], "Paso": "PasosTierra"}, {"Tiles": [4, 5], "Paso": "PasosMadera"}]
     if col.get("Dia"): d.update(Ambiente="236;234;222", LuzJugador={"Radio": 0, "Color": "0;0;0"}, Cono={"Radio": 0, "Color": "0;0;0"})
