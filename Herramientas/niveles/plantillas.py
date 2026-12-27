@@ -8,6 +8,7 @@ import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from backrooms import genera
 from gd import mezclar
+from reglas import REGLAS
 SKORN = {"Encuentro": "Par_Skorn", "Peso": 5}; ROBOTS = {"Encuentro": "Par_Robots", "Peso": 5}; GUARDIA = {"Encuentro": "Solo_Guardia", "Peso": 2}; BRUTO = {"Encuentro": "Solo_Bruto", "Peso": 1, "Lejos": .4}
 def ronda(**pesos): return [{"Encuentro": "Ronda_" + k, "Peso": v, "Rutas": ["Robots_A"] if k == "Robots" else ["Skorn_A", "Skorn_B"]} for k, v in pesos.items()]
 def muebles(n, **pesos): return {"Cantidad": n, "Separacion": 190, "Lista": [{"Tipo": k, "Peso": v} for k, v in pesos.items()]}
@@ -83,8 +84,39 @@ PLANTILLAS = {
         PALETA={"Suelo": [120, 120, 116], "Muro": [140, 134, 126], "Zona1": [120, 106, 90], "Zona2": [104, 116, 120], "Camino": [70, 72, 76], "Dia": 1}, ESTILO={"Grosor": 3, "Muro": [8], "Cobertura": [12], "Detalle": [20, 21, 24, 26, 27]},
         CASAS={"Separacion": 1, "Cantidad": 8, "Tipos": EDIFICIOS}, TABIQUES=.7, CAJAS=["Caja"] * 6 + ["CajaArmas"] * 2, GUARDIAS=["RobotGuardia", "RobotAsalto", "Skorn", "RobotEscopeta", "SkornAcechador", "RobotGuardia"], PATRULLAS={"Inicio": 3, "Max": 5, "Cada": 50, "Grupos": ronda(Robots=5, Skorn=2)},
         REPARTO={"Sectores": [5, 4], "PorZona": .5, "Enemigos": {"Encuentros": [ROBOTS, GUARDIA, {**SKORN, "Peso": 2, "Lejos": .3}]}, "Interes": {"Presupuesto": 7, "Lista": interes(Puesto=3, Tienda=3, Vertedero=2, Municion=2, Despacho=2)}, "Muebles": {**M_CALLE, "Cantidad": 24}}),
+    # ---------- Por sectores (ADR-167, Docs/39): cada parte del mapa se construye y se juega de otra manera ----------
+    "Bunker": dict(  # laberintico y cerrado: tuneles, cuartos, dos instalaciones y un solo patio
+        TEMA="Bunker", PERFIL="Laberintico", CELDAS=(15, 11), HUECOS=.2, SALAS=0, PUERTAS={"Madera": 1, "Metal": 2, "": 3}, PUERTA_BOTIN="Metal", LUZ=.7, OSCURAS=3, PELIGRO=2, DESCRIPCION="Lo construyeron para que nadie entrara. O para que nadie saliera.",
+        PALETA={"Suelo": [92, 98, 94], "Muro": [136, 142, 132], "Zona1": [112, 98, 78], "Zona2": [84, 104, 112], "Parpadea": .2, "Cambios": {"Ambiente": "62;66;66"}}, ESTILO={"Columnas": .3, "Cobertura": [13, 14]}, CAJAS=["Caja"] * 7 + ["CajaArmas"] * 2 + ["CajaRica"] * 2,
+        SECTORES=[{"Id": "Acceso", "Papeles": ["Entrada"], "Parte": 22, "Reglas": "Cuartos"}, {"Id": "Tuneles", "Papeles": ["Exploracion"], "Parte": 30, "Reglas": "Laberinto"}, {"Id": "Dormitorios", "Papeles": ["Saqueo", "Exploracion"], "Parte": 24, "Reglas": "Cuartos"},
+            {"Id": "Maquinas", "Papeles": ["Instalacion"], "Parte": 18, "Reglas": {"Base": "Naves", "CASAS": {"Separacion": 0, "Cantidad": 1, "Obligatorias": 1, "Tipos": ["SalaMaquinas"]}}}, {"Id": "Arsenal", "Papeles": ["AltoRiesgo"], "Parte": 20, "Reglas": {"Base": "Naves", "CASAS": {"Separacion": 0, "Cantidad": 1, "Obligatorias": 1, "Tipos": ["Cuartel"]}}},
+            {"Id": "Patio", "Papeles": ["Combate"], "Parte": 14, "Reglas": "Patio"}, {"Id": "Muelle", "Papeles": ["Extraccion"], "Parte": 22, "Reglas": "Naves"}, {"Id": "Cripta", "Papeles": ["Secreto"], "Celdas": 1, "Reglas": "Escondite"}],
+        RUTAS={"Skorn_A": (5, 3, 1), "Skorn_B": (5, 3, 1), "Robots_A": (7, 3, 1)}, GUARDIAS=["Vastago", "Skorn", "RobotGuardia", "SkornAcechador", "RobotEscopeta", "SkornBruto", "RobotGuardia"], AJUSTES={"RarezaMax": 3},
+        REPARTO={"Terminales": {"Cantidad": 4}, "Salidas": {"Separacion": 900}, "Interes": {"Presupuesto": 7, "Separacion": 620, "Lista": interes(Banco=3, Municion=3, Comedor=3, Despacho=2, Alijo=2, Nido=3, Botiquin=2)}, "Muebles": M_FABRICA, "Enemigos": {"Relleno": .8, "Encuentros": [SKORN, ROBOTS, GUARDIA, BRUTO]}}),
+    "Paramo": dict(AIRE,  # exterior abierto: se ve de lejos; manda el arma larga y saber de donde a donde cruzar
+        TEMA="Paramo", PERFIL="Exterior", CELDAS=(17, 13), HUECOS=1, SALAS=0, DESCRIPCION="Se ve todo desde todas partes. Eso incluye verte a ti.", PALETA={**HIERBA, "Suelo": [126, 122, 84], "Dia": 1}, PELIGRO=2,
+        ESTILO={"Grosor": 1, "Muro": [15, 12], "Suelto": .1, "Columna": 15, "Columnas": .1, "Cobertura": [12, 15], "Detalle": [20, 27]}, CAJAS=["Caja"] * 5 + ["CajaArmas"] * 2 + ["CajaRica"],
+        SECTORES=[{"Id": "Lindero", "Papeles": ["Entrada"], "Parte": 30, "Reglas": "Llanura"}, {"Id": "Bosque", "Papeles": ["Exploracion"], "Parte": 45, "Reglas": "Arboleda"}, {"Id": "Aldea", "Papeles": ["Saqueo", "AltoRiesgo"], "Parte": 40, "Reglas": {"Base": "Llanura", "CASAS": {"Separacion": 1, "Cantidad": 4, "Obligatorias": 3, "Tipos": ["Granja", "Almacen", "Granja", "Almacen"]}}},
+            {"Id": "Ruinas", "Papeles": ["Combate"], "Parte": 30, "Reglas": "Ruinas"}, {"Id": "Colina", "Papeles": ["AltoRiesgo"], "Parte": 22, "Reglas": {"Base": "Ruinas", "BOCAS": 3, "CASAS": {"Separacion": 1, "Cantidad": 2, "Obligatorias": 1, "Tipos": ["Torre", "Cuartel"]}}},
+            {"Id": "Camino", "Papeles": ["Extraccion"], "Parte": 40, "Reglas": "Llanura"}, {"Id": "Cueva", "Papeles": ["Secreto"], "Celdas": 1, "Reglas": "Escondite"}],
+        GUARDIAS=["RobotGuardia", "Skorn", "RobotTirador", "Vastago", "RobotGuardia", "SkornAcechador"], PATRULLAS={"Cada": 70, "Distancia": 900}, AJUSTES={"RarezaMax": 3},
+        REPARTO={"Salidas": {"Separacion": 1100, "Entrada": 700}, "Terminales": {"Separacion": 1100}, "Interes": {"Presupuesto": 8, "Separacion": 800, "Entrada": 400, "Lista": interes(Puesto=3, Nido=3, Alijo=2, Municion=2, Campamento=4, Vertedero=2, Banco=1)}, "Cajas": {"Separacion": 500}, "Muebles": M_CASAS, "Enemigos": {"Separacion": 560, "Entrada": 700, "Relleno": .7, "Encuentros": [ROBOTS, SKORN, GUARDIA]}}),
+    "Base": dict(  # hibrido: explanadas y patios entre edificios, oficinas y un tunel; cada sector pide otra arma
+        TEMA="Base", PERFIL="Hibrido", CELDAS=(17, 12), HUECOS=.45, SALAS=0, PUERTAS={"Metal": 2, "": 3}, PUERTA_BOTIN="Metal", LUZ=.75, OSCURAS=2, PELIGRO=2, DESCRIPCION="Mitad patio, mitad pasillo. En ninguna de las dos estás a salvo.",
+        PALETA={"Suelo": [118, 118, 110], "Muro": [140, 140, 128], "Zona1": [108, 100, 82], "Zona2": [92, 110, 118], "Parpadea": .15, "Cambios": {"Ambiente": "80;82;84"}}, ESTILO={"Columnas": .3, "Cobertura": [13, 14, 12]}, CAJAS=["Caja"] * 7 + ["CajaArmas"] * 2 + ["CajaRica"] * 2,
+        SECTORES=[{"Id": "Porton", "Papeles": ["Entrada"], "Parte": 30, "Reglas": "Patio"}, {"Id": "Oficinas", "Papeles": ["Saqueo", "Exploracion"], "Parte": 32, "Reglas": "Cuartos"}, {"Id": "Explanada", "Papeles": ["Combate"], "Parte": 34, "Reglas": "Explanada"},
+            {"Id": "Galerias", "Papeles": ["Exploracion", "Saqueo"], "Parte": 26, "Reglas": "Laberinto"}, {"Id": "Central", "Papeles": ["Instalacion"], "Parte": 24, "Reglas": {"Base": "Patio", "CASAS": {"Separacion": 1, "Cantidad": 2, "Obligatorias": 1, "Tipos": ["SalaMaquinas", "Almacen"]}}},
+            {"Id": "Mando", "Papeles": ["AltoRiesgo"], "Parte": 26, "Reglas": {"Base": "Naves", "CASAS": {"Separacion": 0, "Cantidad": 2, "Obligatorias": 1, "Tipos": ["Laboratorio", "Cuartel"]}}}, {"Id": "Pista", "Papeles": ["Extraccion"], "Parte": 30, "Reglas": "Explanada"}, {"Id": "Almacenillo", "Papeles": ["Secreto"], "Celdas": 1, "Reglas": "Escondite"}],
+        RUTAS={"Skorn_A": (5, 3, 1), "Skorn_B": (5, 3, 1), "Robots_A": (7, 3, 1)}, GUARDIAS=["RobotGuardia", "Skorn", "RobotAsalto", "Vastago", "RobotGuardia", "SkornAcechador", "RobotTirador"], AJUSTES={"RarezaMax": 3},
+        REPARTO={"Terminales": {"Cantidad": 4}, "Interes": {"Presupuesto": 8, "Separacion": 660, "Lista": interes(Puesto=3, Banco=2, Municion=3, Comedor=2, Despacho=2, Alijo=2, Vertedero=2, Nido=2)}, "Muebles": {**M_FABRICA, "Cantidad": 16}, "Enemigos": {"Relleno": .8, "Encuentros": [ROBOTS, GUARDIA, SKORN]}}),
 }
+def reglas(r):
+    """Las Reglas de un sector: el nombre de unas de REGLAS, o {"Base": nombre, lo que cambia}."""
+    return REGLAS[r] if isinstance(r, str) else mezclar(REGLAS[r["Base"]] if "Base" in r else {}, {k: v for k, v in r.items() if k != "Base"})
+SEMILLA = None  # la cambia quien quiera otro plano de la misma ficha (planos.py --semillas, nuevo_mapa.py con PLANOS)
 def nivel(plantilla, **cambios):
     d = mezclar(mezclar(COMUN, PLANTILLAS[plantilla]), {"ESCENA": "Mapa_" + cambios["ID"], **cambios}); d["RUTAS"] = {k: v for k, v in d["RUTAS"].items() if v}
+    if d.get("SECTORES"): d["SECTORES"] = [{**s, "Reglas": reglas(s["Reglas"])} for s in d["SECTORES"]]
+    if SEMILLA is not None: d["SEMILLA"] = SEMILLA
     if "EN" not in d: d["EN"] = {"Nombre": d["NOMBRE"], "Descripcion": d["DESCRIPCION"]}
     return genera(d)
