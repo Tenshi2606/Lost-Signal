@@ -38,6 +38,26 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 285 a 289: mapas por sectores (unos 30 minutos)
+
+Rama `claude/project-thread-yps30g` (PR #115). Los tres mapas están en el selector de expedición, pestaña Pruebas. Para repetir un plano: en GDevelop, variables globales > `ConfigGame` > `Debug` > `Semilla`, pon el número y previsualiza; al acabar, déjala en 0.
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Búnker con `Semilla` = 2, luego 5 y luego 1. | Tres planos distintos del mismo mapa. Repetir el 2 da otra vez el primero. | |
+| 2 | Búnker: anda cinco minutos sin mirar el mapa. | Pasillos que se tuercen y pocas líneas de vista; te pierdes un poco, pero sales. | |
+| 3 | En cualquiera de los tres, abre el mapa (M) mientras exploras. | Lo dibujado coincide con las paredes y los sectores salen con su nombre. | |
+| 4 | Busca el sector de alto riesgo (Arsenal, Colina o Mando). | Más enemigos y mejores cajas que en el resto. | |
+| 5 | Ve de la entrada a una salida libre evitando ese sector. | Se puede siempre. | |
+| 6 | Encuentra el secreto (Cripta, Cueva o Almacenillo). | Una sola puerta, sin luz, con una caja buena. | |
+| 7 | Páramo: cruza un claro con un robot tirador cerca. | Se ve lejos; hay rocas, casas o ruinas donde taparse. No hay bordes. | |
+| 8 | Base militar: haz una expedición por el patio y otra por dentro. | Las dos sirven y se sienten distintas. | |
+| 9 | Que te persiga una Unidad pesada por pasillos y puertas. | No se queda clavada. | |
+| 10 | Perfilador, un minuto en cada mapa y en el Nivel 1. | Apunta FPS y cuánto tarda en cargar. | |
+| 11 | Con un amigo: partid juntos al Búnker tres veces. | Siempre en el mismo plano, con las mismas salidas. | |
+
+**Para aprobar cada mapa:** ¿volverías a jugarlo?, ¿el riesgo compensa?, ¿qué sector sobra?
+
 ## Fase 284: avisos, HUD e inventario
 
 Probado con el motor real y sin ventana (`Herramientas/val/motor.js`): las ocho escenas, con ratón y con táctil, sin errores. Falta verlo a mano.

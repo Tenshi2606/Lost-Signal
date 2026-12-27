@@ -1100,3 +1100,25 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Selector de accesos:** casillas de 76 px que encogen si hay muchas, para no llegar a los botones.
 - **Límite:** en el menú principal vale desde que se carga la opción; en una tableta 4:3 las casillas casi no crecen, porque manda el ancho.
 - **Estado:** aceptada e implementada, simulada; sin probar en el motor. Comprobado que nada se pisa ni se sale en 1280 x 720, 1600 x 720 y 1280 x 960. Sin probar en un móvil.
+
+## ADR-167 — Los mapas se generan por sectores (EST-116 a 118)
+- **Problema:** un mapa entero salía de una sola receta: ni zonas distintas, ni sitios que evitar o buscar.
+- **Decisión:** se amplía `backrooms.py` con `sectores.py`: regiones conectadas, cada una con su papel, riesgo y reglas de construir. Formas en `niveles/reglas.py` y dibujos en `niveles/estructuras.py`: son datos.
+- **Compatibilidad:** sin `SECTORES` en la ficha, los muros salen idénticos (`val/planos.py` lo comprueba en cinco mapas). Niveles 0 y 1 sin tocar.
+- **Límites:** 60 intentos de reparto y error claro. Un plano tarda alrededor de 0,1 s.
+- **Descartado:** otro generador aparte y generar paredes dentro del juego.
+- **Estado:** dirección aprobada por el usuario (27-dic); implementada y simulada. Sin jugar a mano.
+
+## ADR-168 — El reparto lee el papel del sector (EST-119)
+- **Problema:** `lsReparto` trataba igual todo el mapa; el riesgo no pagaba ni avisaba.
+- **Decisión:** pieza `Sectores` de `lsReparto`: los pesos de `DatosGame.Papeles` multiplican a los de siempre. Un sector puede tener varios papeles y la semilla elige. Sin salidas libres ni entradas en alto riesgo, y a cada salida libre se llega sin cruzarlo.
+- **Botín:** mejor caja, nunca más calidad: `RarezaMax` sigue mandando.
+- **Compatibilidad:** un mapa sin sectores reparte lo mismo que antes, comprobado con 25 semillas en cada uno.
+- **Estado:** aprobada, implementada y simulada.
+
+## ADR-169 — Varios planos por mapa, elegidos por la semilla (EST-121)
+- **Problema:** un mapa con un solo plano se aprende en pocas partidas.
+- **Decisión:** cada plano es una escena; `lsDatos.escena(mapa, semilla)` dice cuál. `Mapas.<Id>.Escena` sigue siendo la identidad del mapa para selector, portales, misiones y red. La semilla se decide al partir, no al cargar.
+- **Por qué no otra cosa:** GDevelop pinta los tilemaps y sus colisiones desde la escena; montarlos en juego obligaría a rehacer lo que ya funciona.
+- **Consecuencias:** la cartografía va por plano y tu marca se borra al empezar en un mapa con varios. La versión de `lsRed` sube a 11: dos amigos necesitan la misma versión del juego.
+- **Estado:** aprobada, implementada y probada en el motor sin ventana; con dos aparatos, sin probar.

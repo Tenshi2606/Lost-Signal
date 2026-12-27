@@ -136,6 +136,7 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Menos muebles y botín suelto en un mapa con muchas zonas | `Mapas.<Id>.Reparto.PorZona` 0-1 | `lsReparto`, `lsNivel` |
 | Punto de interés | `DatosGame.PuntosInteres.<Id>` {Categoria, Importancia 1-3, Plano, Cajas, Suelto, Encuentro} + una línea en `Mapas.<Id>.Reparto.Interes.Lista` (`Docs/37` §4) | `lsReparto.interes` |
 | Repetir una expedición | `ConfigGame.Debug.Semilla` = número (0 = al azar) | Sis_Expedicion, `lsDatos.azar` |
+| Mapa por sectores, papel, regla, estructura, cobertura u otro plano de un mapa (fases 285 a 289, ADR-167 a 169) | la tabla de `Docs/39` §2 | `sectores.py`, `lsReparto` pieza Sectores, `lsDatos.escena` |
 | Mapa generado (pasillos, oficinas, piscinas, comercio, alcantarillas, bosque, campo, carretera, ciudad) | tres líneas con `nivel("Plantilla", ID, NOMBRE, SEMILLA)` y `nuevo_mapa.py` (`Docs/37` §7). Entorno nuevo: una entrada en `niveles/plantillas.py`; `val/herramientas.py` la prueba sola | `plantillas.py`, `backrooms.py` |
 | Suelo que suena o salpica | `Temas.<T>.Pisos` [{Tiles de Suelos, Paso = Id de Sonidos, Efecto = Id de VFX, Enemigos 1 = también ellos}] | `lsNivel.piso` |
 | Tile animado (agua, hierba, gotera; ADR-115) | una tira de 8 fotogramas en la mitad de abajo de la imagen del tema y su primer tile en `Temas.<T>.Animados` {Fps, Tiles}; en el mapa se pinta ese primer tile | `lsNivel.anima` |

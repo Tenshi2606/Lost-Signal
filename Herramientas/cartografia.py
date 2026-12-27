@@ -1,7 +1,7 @@
-"""Plano de cada nivel para el mapa (C1, ADR-104): escribe DatosGame.Cartografia.<Mapa> {Firma, Plano} desde la escena, no desde el generador (hay niveles retocados a mano).
+"""Plano de cada nivel para el mapa (C1, ADR-104): escribe DatosGame.Cartografia.<Mapa> {Firma, Plano} (y Cartografia.<Escena> por cada plano de mas, ADR-169) desde la escena, no desde el generador (hay niveles retocados a mano).
 Plano es un texto JSON: como variables de GDevelop ocuparia 25 veces mas, y nadie lo edita a mano. Dentro:
 Se parte en celdas de 8 x 8 tiles (la columna y la fila 0 de cada una son su borde). Donde el borde entre dos celdas esta abierto (ABIERTO tiles o mas de los 7: puede haber una columna en medio), son la misma habitacion; cada hueco menor es una conexion.
-  Columnas, Filas (celdas) · Sectores [{Id, X, Y, Ancho, Alto}] (los de Reparto.Sectores) · Siguiente {H, C}
+  Columnas, Filas (celdas) · Sectores [{Id, X, Y, Ancho, Alto}] (los de Reparto.Sectores) o, si el nivel los trae (Mapas.<Id>.Planos), [{Id, Nombre, Celdas ["x,y"]}] · Siguiente {H, C}
   Habitaciones [{Id "H<n>", Tipo Interior | Abierta | Sala, Nombre (zona de botin o ""), Sector, Forma, Celdas ["x,y"], Portales [Id], Tabiques ["x,y,D|B,desde,hasta": hueco parcial dentro de la propia habitacion]}]
   Conexiones [{Id "C<n>", A, B (habitaciones), Celda "x,y", Lado D|B (borde derecho o de abajo), Desde, Hasta (tiles 1-7 del hueco), Tipo Paso | Puerta, Puerta (Id), Llave}]
 Firma sale de los bordes de las celdas, tal como estan en el editor (sortear salas y los puntos de interes pueden tapar alguno): si los del juego no coinciden, el plano guardado no vale.
@@ -16,9 +16,9 @@ def fnv(s):  # la misma cuenta que puede hacer el juego (Math.imul)
     h = 2166136261
     for ch in s: h = (h ^ ord(ch)) * 16777619 & 0xFFFFFFFF
     return "%08x" % h
-def plano(p, D, mid):
+def plano(p, D, mid, nombre=None):
     """Lo que dice la escena, sin Ids: (columnas, filas, habitaciones {clave: datos}, conexiones {clave: datos}, firma, avisos)"""
-    esc = escena(p, D["Mapas"][mid]["Escena"]); col = next(i for i in esc["instances"] if i["name"] == "Colisiones")
+    esc = escena(p, nombre or D["Mapas"][mid]["Escena"]); col = next(i for i in esc["instances"] if i["name"] == "Colisiones")
     t = json.loads(next(s for s in col["stringProperties"] if s["name"] == "tilemap")["value"]); G, T = t["layers"][0]["tiles"], t["tileWidth"]; H, W = len(G), len(G[0])
     if W % P or H % P: raise SystemExit("%s: el plano mide %d x %d tiles, no son celdas de %d" % (mid, W, H, P))
     NX, NY = W // P, H // P; libre = lambda x, y: G[y % H][x % W] == -1; bucle = D["Mapas"][mid].get("Bucle") == 1
@@ -83,29 +83,33 @@ def plano(p, D, mid):
     firma = fnv("".join(".#"[not libre(x, y)] for y in range(H) for x in range(W) if x % P == 0 or y % P == 0))
     return NX, NY, hab, con, firma, avisos
 def clave(c): return "%s%s%d-%d %s" % (c["Celda"], c["Lado"], c["Desde"], c["Hasta"], c["Puerta"])
-def definicion(p, D, mid, vieja=None):
+def definicion(p, D, mid, vieja=None, nombre=None):
     """(plano, firma, avisos). vieja = el plano ya escrito: de ahi salen los Ids que se conservan"""
-    NX, NY, hab, con, firma, avisos = plano(p, D, mid); v = vieja or {}; sig = dict(v.get("Siguiente") or {"H": 1, "C": 1}); SX, SY = (D["Mapas"][mid].get("Reparto") or {}).get("Sectores") or [1, 1]
+    NX, NY, hab, con, firma, avisos = plano(p, D, mid, nombre); v = vieja or {}; sig = dict(v.get("Siguiente") or {"H": 1, "C": 1}); SX, SY = (D["Mapas"][mid].get("Reparto") or {}).get("Sectores") or [1, 1]
     idH = {(";".join(h["Celdas"]), h["Forma"]): h["Id"] for h in v.get("Habitaciones", [])}; idC = {clave(c): c["Id"] for c in v.get("Conexiones", [])}
     def nuevo(l): sig[l] += 1; return "%s%d" % (l, sig[l] - 1)
-    sector = lambda c: "S%d" % ((c[1] * SY // NY) * SX + c[0] * SX // NX + 1); ids = {}; hs = []
+    suyos = ((D["Mapas"][mid].get("Planos") or {}).get(nombre or D["Mapas"][mid]["Escena"]) or {}); filas = suyos.get("Celdas", "").split(" ")  # los sectores del nivel, si los trae
+    if filas != [""] and [len(f) for f in filas] != [NX] * NY: raise SystemExit("%s: Planos.Celdas no mide %d x %d celdas" % (mid, NX, NY))
+    sector = lambda c: "S%d" % (ord(filas[c[1]][c[0]]) - 64) if filas != [""] else "S%d" % ((c[1] * SY // NY) * SX + c[0] * SX // NX + 1); ids = {}; hs = []
     for k, h in sorted(hab.items(), key=lambda q: (q[1]["celdas"][0][1], q[1]["celdas"][0][0])):
         ids[k] = idH.get((k, h["Forma"])) or nuevo("H"); s = [sector(c) for c in h["celdas"]]
         hs.append({"Id": ids[k], "Tipo": h["Tipo"], "Nombre": h["Nombre"], "Sector": max(sorted(set(s)), key=s.count), "Forma": h["Forma"], "Celdas": k.split(";"), "Portales": h["Portales"], "Tabiques": h["Tabiques"]})
     cs = [{"Id": idC.get(k) or nuevo("C"), "A": ids[c["a"]], "B": ids[c["b"]], **{q: c[q] for q in ("Celda", "Lado", "Desde", "Hasta", "Tipo", "Puerta", "Llave")}} for k, c in con.items()]
     corte = lambda n, S: [min(c for c in range(n) if c * S // n == s) for s in range(S)] + [n]; cx, cy = corte(NX, SX), corte(NY, SY)
     ss = [{"Id": "S%d" % (b * SX + a + 1), "X": cx[a], "Y": cy[b], "Ancho": cx[a + 1] - cx[a], "Alto": cy[b + 1] - cy[b]} for b in range(SY) for a in range(SX)]
+    if filas != [""]: ss = [{"Id": "S%d" % (i + 1), "Nombre": s["Id"], "Celdas": ["%d,%d" % (x, y) for y in range(NY) for x in range(NX) if ord(filas[y][x]) - 65 == i]} for i, s in enumerate(suyos["Sectores"])]
     return {"Columnas": NX, "Filas": NY, "Sectores": ss, "Habitaciones": hs, "Conexiones": cs, "Siguiente": sig}, firma, avisos
-def escrita(D, mid):
-    v = (D.get("Cartografia") or {}).get(mid); return (json.loads(v["Plano"]), v["Firma"]) if v else None
-def escribe(p, mid):
+def donde(D, mid, nombre): return mid if nombre in (None, D["Mapas"][mid]["Escena"]) else nombre  # su clave en DatosGame.Cartografia
+def escrita(D, mid, nombre=None):
+    v = (D.get("Cartografia") or {}).get(donde(D, mid, nombre)); return (json.loads(v["Plano"]), v["Firma"]) if v else None
+def escribe(p, mid, nombre=None):
     """Pone la de un mapa al dia en el proyecto cargado. Devuelve (si ha cambiado, avisos)"""
-    DG = gvar(p, "DatosGame"); D = to_py(DG); ya = escrita(D, mid); d, firma, avisos = definicion(p, D, mid, ya and ya[0])
+    DG = gvar(p, "DatosGame"); D = to_py(DG); ya = escrita(D, mid, nombre); d, firma, avisos = definicion(p, D, mid, ya and ya[0], nombre)
     if child(DG, "Cartografia") is None: DG["children"].append(V("Cartografia", {}))
-    if ya != (d, firma): setchild(child(DG, "Cartografia"), mid, {"Firma": firma, "Plano": json.dumps(d, ensure_ascii=False, separators=(",", ":"))})
-    print(mid, len(d["Habitaciones"]), "habitaciones,", len(d["Conexiones"]), "conexiones,", len(d["Sectores"]), "sectores"); [print("  ERROR", a) for a in avisos]; return ya != (d, firma), avisos
+    if ya != (d, firma): setchild(child(DG, "Cartografia"), donde(D, mid, nombre), {"Firma": firma, "Plano": json.dumps(d, ensure_ascii=False, separators=(",", ":"))})
+    print(donde(D, mid, nombre), len(d["Habitaciones"]), "habitaciones,", len(d["Conexiones"]), "conexiones,", len(d["Sectores"]), "sectores"); [print("  ERROR", a) for a in avisos]; return ya != (d, firma), avisos
 if __name__ == "__main__":
-    ruta = sys.argv[1]; p = cargar(ruta); r = [escribe(p, m) for m in to_py(gvar(p, "DatosGame"))["Mapas"]]
+    ruta = sys.argv[1]; p = cargar(ruta); D = to_py(gvar(p, "DatosGame")); r = [escribe(p, m, e) for m in D["Mapas"] for e in planos_de(D, m)]
     if any(a for _, a in r): sys.exit("No se guarda: corrige los errores de arriba.")
     if any(c for c, _ in r): guardar_validado(p, ruta)
     else: print("Ya estaba al dia")
