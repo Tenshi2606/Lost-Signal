@@ -1586,3 +1586,18 @@ Escena `Prueba_IA`, previsualizar con la consola abierta. **El paso por huecos p
 | 15 | Nivel 0: encender el interruptor del Montacargas. | Está lejos de la salida pero no en la otra punta; da corriente. |
 | 16 | Cruzar un portal y volver. | Salidas, cajas, muebles y enemigos vivos siguen donde estaban. |
 | 17 | Mirar cómo carga un nivel. | Sin parón ni salidas que cambian de sitio a la vista. |
+
+## Fases 290 a 292: estructuras, grupos y altura (unos 20 minutos)
+
+Los tres mapas de demostración, pestaña Pruebas. Cierra GDevelop antes de actualizar la carpeta.
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Recorre los tres mapas. | Las salas se reconocen (dormitorio, armería, servidores, pasillo de tuberías). | |
+| 2 | Registra estanterías, vitrinas y armeros. | Se abren, con botín acorde, y alguna está saqueada. | |
+| 3 | Dispara por encima de camas, mesas y barandillas. | Se ve y se dispara por encima; no se atraviesan andando. | |
+| 4 | Sube a la loma del Páramo y a la pasarela del Búnker (planos 2 y 3). | Solo se sube por rampas y escaleras. | |
+| 5 | Que te persigan hasta arriba desde varios lados. | Suben por la rampa; ninguno se queda clavado. | |
+| 6 | Observa las patrullas sin que te vean. | Andan su ronda en grupo. | |
+| 7 | Dos expediciones con semillas distintas. | Cambian los grupos, y no todos los sitios buenos tienen guardia. | |
+| 8 | Perfilador en los tres. | Apunta FPS y carga. | |

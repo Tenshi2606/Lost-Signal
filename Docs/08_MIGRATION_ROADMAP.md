@@ -309,6 +309,9 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-120 | F5: Búnker, Páramo y Base militar (pestaña Pruebas) | **Hecho;** corre en el motor sin ventana. **Falta que el usuario los juegue y los apruebe** (`Docs/12`) |
 | ◐ EST-121 | F6: varios planos por mapa (ADR-169), el Búnker con tres | **Hecho;** falta con dos aparatos |
 | ☐ EST-122 | Niveles 0 y 1 por sectores | **Bloqueada** hasta aprobar EST-120: tienen retoques a mano (`Docs/38` §2) |
+| ◐ EST-123 | Catálogo de estructuras, tiles y contenedores propios, alas y pasillos (ADR-170, `Docs/40`) | **Hecho;** arte provisional, falta jugarlo |
+| ◐ EST-124 | Grupos de enemigos por sector (ADR-171) | **Hecho y simulado;** falta jugarlo |
+| ◐ EST-125 | Altura simulada: pasarela y loma (ADR-172) | **Prototipo;** falta probar la persecución a mano |
 
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.

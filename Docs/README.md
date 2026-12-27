@@ -35,6 +35,7 @@ Empieza por `CLAUDE.md` (reglas) y luego solo lo que toque la tarea.
 | Reparto de salidas, puntos de interés, cajas y enemigos; semillas; estilos de mapa | `37_REPARTO_DE_MAPAS.md` |
 | Mapas sin fin, salas que cambian, multijugador | `29_MAPAS_SIN_FIN_Y_MULTIJUGADOR.md` |
 | Mapas por sectores, papeles, estructuras y varios planos por mapa | `39_GENERADOR_POR_SECTORES.md` |
+| Estructuras, geometría, grupos de enemigos y altura | `40_ESTRUCTURAS_GEOMETRIA_GRUPOS_Y_ALTURA.md` |
 | Auditoría del generador de la que salió lo anterior (aprobada y hecha en las fases 285 a 289) | `38_AUDITORIA_GENERADOR_DE_MAPAS.md` |
 
 `historico/`: auditorías, planes y propuestas ya hechos o superados. Dentro de ellos, los nombres de otros documentos se refieren a cómo estaban entonces.

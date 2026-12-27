@@ -1122,3 +1122,19 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Por qué no otra cosa:** GDevelop pinta los tilemaps y sus colisiones desde la escena; montarlos en juego obligaría a rehacer lo que ya funciona.
 - **Consecuencias:** la cartografía va por plano y tu marca se borra al empezar en un mapa con varios. La versión de `lsRed` sube a 11: dos amigos necesitan la misma versión del juego.
 - **Estado:** aprobada, implementada y probada en el motor sin ventana; con dos aparatos, sin probar.
+
+## ADR-170 — Catálogo de estructuras, tiles propios en filas nuevas (EST-123)
+- **Problema:** se reciclaban los mismos muebles y paredes para todo.
+- **Decisión:** el catálogo son datos en `estructuras.py`; los dibujos nuevos van en las filas 8-11 del atlas, solo en temas con `Props`. `val/datos.py` compara entre mapas solo los tiles sólidos menores de 64.
+- **Compatibilidad:** las fichas sin lo nuevo dan el mismo plano que antes.
+- **Estado:** implementada; el arte es provisional.
+
+## ADR-171 — Grupos de enemigos por papel de sector (EST-124)
+- **Decisión:** `DatosGame.Grupos`, pieza `Grupos` de `lsReparto`, mismo cupo por sector. Una ronda guarda su recorrido en `Colocacion.Ruta` (`*x,y;x,y`), que entiende `lsIA` (v36): aguanta guardar y volver sin estado nuevo. No hay un segundo sistema de enemigos.
+- **Estado:** implementada y simulada.
+
+## ADR-172 — Altura simulada con bordes y subidas (EST-125)
+- **Decisión:** la altura es dibujo más conectividad: el borde es un tile sólido bajo y solo se sube por tiles de escalera o rampa. Sin variable de nivel.
+- **Por qué:** una altura real obliga a cambiar tiro, vista, navegación y cartografía; antes de eso se consulta.
+- **Límite:** sin pasos por debajo ni ventaja de altura.
+- **Estado:** prototipo.
