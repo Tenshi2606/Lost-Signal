@@ -7,7 +7,7 @@ Acaba con error si algun plano no sirve (ERROR). Los avisos no lo paran: son cos
   cubierto % de tiroteos a 6-11 tiles en los que hay donde taparse a 8 tiles o menos · salas y conexiones (huecos entre salas) · obligados = conexiones por las que hay que pasar si o si · sin salida = salas con un solo hueco"""
 import sys, os, json, math, random, time, importlib.util, statistics as st
 A = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [A, os.path.join(A, "niveles")]
-from gd import cargar, gvar, to_py, escena
+from gd import cargar, gvar, to_py, escena, planos_de
 P = 8; BAJO = {12, 13, 14, 15, 29}  # lo que tapa pero no corta la vista de un mapa
 LETRA = {"Contenedor": "cajas", "PuntoExtraccion": "salidas", "PuntoAparicion": "entradas", "Portal": "portales", "PuntoPatrulla": "rondas", "EnemySpawner": "emboscadas"}
 # que se espera de cada perfil: (minimo, maximo). Al aire libre casi no hay huecos que contar, asi que sus obligados no dicen nada. Se lee de PERFIL en la plantilla; sin el, solo lo comun
@@ -28,7 +28,7 @@ def de_escena(p, D, mid, nombre=None):
         elif i["name"] in D["Enemigos"]: pt["guardias"].append(q)
         elif i["name"] == "Puerta": puertas.append(q)
         elif i["name"] == "ZonaTrigger" and v.get("Botin"): zonas.append((*q, int(i["width"] // 32), int(i["height"] // 32)))
-    s = (D["Mapas"][mid].get("Planos") or {}).get(nombre); return {"Nombre": mid if nombre == D["Mapas"][mid]["Escena"] else nombre, "W": len(capa["Colisiones"][0]), "H": len(capa["Colisiones"]), "col": limpia(capa["Colisiones"]), "deco": limpia(capa["Decoraciones"]), "puntos": pt, "zonas": zonas, "puertas": puertas, "sectores": s and {"Celdas": s["Celdas"].split(" "), "Lista": s["Sectores"]}, "perfil": "", "falla": None}
+    s = (D["Mapas"][mid].get("Planos") or {}).get(nombre); return {"Nombre": mid if nombre == D["Mapas"][mid]["Escena"] else nombre, "W": len(capa["Colisiones"][0]), "H": len(capa["Colisiones"]), "col": limpia(capa["Colisiones"]), "deco": limpia(capa["Decoraciones"]), "puntos": pt, "zonas": zonas, "puertas": puertas, "sectores": s and s.get("Celdas") and {"Celdas": s["Celdas"].split(" "), "Lista": [{**x, "Riesgo": max(D["Papeles"][q]["Riesgo"] for q in x["Papeles"])} for x in s["Sectores"]]}, "perfil": "", "falla": None}
 
 def salas(q):
     """(sala de cada celda, [(celda a, celda b, tile del hueco)], {indice de las que son paso obligado}): las mismas habitaciones que cartografia.py"""
@@ -174,7 +174,7 @@ def uno(a):
     return q["Nombre"], "", r, frozenset((x, y) for y in range(q["H"]) for x in range(q["W"]) if q["col"][y][x] != -1), t, im and im.size
 def main():
     op = dict(a[2:].split("=") if "=" in a else (a[2:], "") for a in sys.argv[1:] if a.startswith("--")); que = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if not que: D = to_py(gvar(cargar(os.path.join(A, "..", "Lost_Signal_Extraction.json")), "DatosGame")); que = [e and "%s@%s" % (m, e) or m for m, v in D["Mapas"].items() for e in sorted(v.get("Planos") or [""])]
+    if not que: D = to_py(gvar(cargar(os.path.join(A, "..", "Lost_Signal_Extraction.json")), "DatosGame")); que = ["%s@%s" % (m, e) if k else m for m in D["Mapas"] for k, e in enumerate(planos_de(D, m))]
     s = op.get("semillas"); s = [None] if not s else [int(v) for v in s.split(",")] if "," in s else range(1, int(s) + 1); fotos = op.get("fotos"); fallos = 0
     import plantillas; from multiprocessing import Pool
     if fotos: os.makedirs(fotos, exist_ok=True)

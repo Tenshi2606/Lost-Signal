@@ -2,6 +2,8 @@
 contenedores, vendedores, enemigos, jefes, mapas, estados, transiciones, sonidos, iconos y huecos de equipo.
 Uso: python3 -I Herramientas/val/datos.py Lost_Signal_Extraction.json   (sale con 1 si hay errores; los avisos no fallan)"""
 import json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import gd
 p = json.load(open(sys.argv[1], encoding="utf-8"))
 def py(v):
     t = v.get("type")
@@ -362,6 +364,24 @@ for k, m in D["Mapas"].items():
     if "Interes" in r and (not q("Interes", "Presupuesto", "Separacion", "Entrada") or any(z.get("Id") not in D.get("PuntosInteres", {}) or not z.get("Peso", 0) > 0 for z in r["Interes"].get("Lista") or [{}])): err(f"{w}.Interes: Presupuesto, Separacion, Entrada y Lista de PuntosInteres con Peso > 0")
     if "Enemigos" in r and (not q("Enemigos", "Separacion", "Entrada", "Relleno") or r["Enemigos"]["Relleno"] > 1 or any(z.get("Encuentro") not in D["Encuentros"] or not z.get("Peso", 0) > 0 or not 0 <= z.get("Lejos", 0) <= 1 for z in r["Enemigos"].get("Encuentros") or [{}])): err(f"{w}.Enemigos: Separacion, Entrada, Relleno 0-1 y Encuentros que existan, con Peso > 0 y Lejos 0-1")
     if "Salidas" in r and not any(d["Tipo"] == "Libre" for d in (m.get("Ficha") or {}).get("Extracciones") or []): avisos.append(f"{w}: el mapa no tiene ninguna salida Libre")
+# Sectores con papel y varios planos por mapa (ADR-168 y 169, Docs/39)
+_PES = ("Enemigos", "Cajas", "Buenas", "Muebles", "Terminales", "Salidas", "Piden", "Pasos", "Eventos")
+for k, x in D["Papeles"].items():
+    if set(x) - {"Riesgo", "Interes", "Lugares", *_PES} or x.get("Riesgo") not in (1, 2, 3) or any(not isinstance(x.get(c), (int, float)) or x[c] < 0 for c in _PES) or len(x.get("Interes") or []) != 3 or min(x["Interes"]) < 0: err(f"Papeles.{k}: Riesgo 1-3, {', '.join(_PES)} de 0 en adelante e Interes con tres numeros")
+    if set(x.get("Lugares") or {}) - {q["Categoria"] for q in D["PuntosInteres"].values()}: err(f"Papeles.{k}.Lugares: una categoria que no tiene ningun punto de interes")
+    if x.get("Riesgo") == 3 and (x.get("Salidas") or x.get("Pasos")): err(f"Papeles.{k}: en alto riesgo no van salidas libres ni pasos entre mapas")
+for k, m in D["Mapas"].items():
+    pl = m.get("Planos") or {}
+    for e, q in pl.items():
+        w = f"Mapas.{k}.Planos.{e}"; s = q.get("Sectores") or []
+        if e not in escenas: err(f"{w}: no existe esa escena")
+        if not q: continue
+        if len({x["Id"] for x in s}) != len(s) or any(not x["Papeles"] or set(x["Papeles"]) - set(D["Papeles"]) for x in s): err(f"{w}: Sectores con Id unico y Papeles de DatosGame.Papeles")
+        if set(q["Celdas"]) - {" "} != {chr(65 + i) for i in range(len(s))}: err(f"{w}.Celdas: una letra por sector (A = el primero) y todas usadas")
+        if not any(set(x["Papeles"]) & {"Entrada"} for x in s) or not any(all(D["Papeles"][z]["Salidas"] > 0 for z in x["Papeles"]) for x in s): err(f"{w}: hace falta un sector de Entrada y otro donde siempre quepa una salida libre")
+    if pl and m["Escena"] not in pl: err(f"Mapas.{k}.Planos: falta el de su Escena")
+    if len(pl) > 1 and (m.get("Jefes") or m.get("Ambiente")): err(f"Mapas.{k}: con varios planos no valen Jefes ni Ambiente en un punto fijo (X, Y); un jefe, por Eventos")
+    if len(pl) > 1 and any((e.get("Donde") or {}).get("X") is not None for z in D["Misiones"].values() for e in z.get("Eventos") or [] if e.get("Mapa", k) == k): err(f"Mapas.{k}: tiene varios planos y una mision usa Donde X, Y")
 for k, x in D.get("PuntosInteres", {}).items():  # los peligrosos esperan a su nivel (ADR-129)
     if not x.get("Peligro") and not any(z.get("Id") == k for m in D["Mapas"].values() for z in ((m.get("Reparto") or {}).get("Interes") or {}).get("Lista") or []): avisos.append(f"PuntosInteres.{k}: ningun mapa lo tiene en su lista")
 if G_["ConfigGame"]["Debug"].get("Semilla") or G_["ConfigGame"]["Debug"].get("Evento"): avisos.append("ConfigGame.Debug: Semilla o Evento puestos; antes de publicar, 0 y vacio")
@@ -434,8 +454,7 @@ for t in sorted({d["Tipo"] for d in D["Items"].values()} - set(D["Config"]["Siti
 for k, m in D["Mapas"].items():
     if not m.get("Tema"): continue
     if m["Tema"] not in TEM: err(f"Mapas.{k}: Tema '{m['Tema']}' no esta en Temas"); continue
-    l = LAY.get(m.get("Escena"))
-    for o in l["objects"] if l else []:
+    for l, o in ((LAY[e], o) for e in gd.planos_de(D, k) if e in LAY for o in LAY[e]["objects"]):
         if o["type"] == "TileMap::SimpleTileMap" and o["content"]["atlasImage"] != TEM[m["Tema"]].get("Tiles"): err(f"{l['name']}: {o['name']} no usa la imagen de su tema")
 for l in p["layouts"]:
     for i in l["instances"]:
@@ -592,7 +611,7 @@ def _limpia(v): return {k: _limpia(x) for k, x in v.items() if k != "persistentU
 _mapas = [l for l in p["layouts"] if any(i["name"] == "PuntoExtraccion" for i in l["instances"])]
 for l in _mapas:
     n, base = l["name"], _mapas[0]
-    if not any(m.get("Escena") == n for m in D["Mapas"].values()): err(f"{n}: ninguna entrada de DatosGame.Mapas la usa")
+    if not gd.mapa_de(D, n): err(f"{n}: ninguna entrada de DatosGame.Mapas la usa")
     if n not in CS.get("Escenas", {}): err(f"{n}: falta Config.Sonido.Escenas.{n} (musica y ambiente)")
     for c in ("events", "layers", "variables"):
         if _limpia(l[c]) != _limpia(base[c]): err(f"{n}: {c} distinto de {base['name']} (lo comun a los mapas se cambia en todas las escenas)")
@@ -655,8 +674,8 @@ for l in p["layouts"]:
             if mid not in D.get("Mesas", {}): err(f"{l['name']}: MesaTrabajo con Id '{mid}' que no esta en Mesas")
 # Misiones (lsMisiones): ids de objetivos y recompensas; zonas y cajas existen en la escena del mapa; cada mision la ofrece un vendedor
 def inst(mapa, nombre, var):
-    esc = D["Mapas"].get(mapa, {}).get("Escena")
-    return {next((v.get("value") for v in i.get("initialVariables", []) if v["name"] == var), None) for l in p["layouts"] if l["name"] == esc for i in l["instances"] if i["name"] == nombre}
+    if mapa not in D["Mapas"]: return set()
+    q = [{next((v.get("value") for v in i.get("initialVariables", []) if v["name"] == var), None) for l in p["layouts"] if l["name"] == esc for i in l["instances"] if i["name"] == nombre} for esc in gd.planos_de(D, mapa)]; return set.intersection(*q)  # en todos sus planos
 TIP = D["Config"]["Misiones"].get("Tipos") or {}  # <Tipo>: [filtros que admite]
 DE = {"Mapa": D["Mapas"], "Enemigo": EN, "Jefe": D.get("Jefes", {}), "Arma": D["Armas"], "ItemId": I, "Npc": D.get("Vendedores", {}), "Receta": D.get("Recetas", {})}  # de donde sale cada filtro
 ACC = {"Npc": ["Npc", "Texto"], "Encuentro": [], "Item": ["ItemId"], "Botin": ["Tabla"], "Pelea": ["Bandos"], "Mensaje": ["Texto"], "Descubrir": ["Mapas"], "Cinematica": ["Cinematica"]}  # lo que pide cada Accion (lsMisiones, ACCIONES)

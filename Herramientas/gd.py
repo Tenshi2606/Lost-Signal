@@ -23,6 +23,8 @@ def setchild(v, name, val):
     v["children"] = [c for c in v["children"] if c["name"] != name] + [V(name, val)]
 def gvar(p, name): return next(v for v in p["variables"] if v["name"] == name)
 def escena(p, n): return next((l for l in p["layouts"] if l["name"] == n), None)
+def planos_de(D, mid): m = D["Mapas"][mid]; return [m["Escena"]] + sorted(e for e in m.get("Planos") or {} if e != m["Escena"])  # las escenas de un mapa: la suya y las de sus otros planos (ADR-169)
+def mapa_de(D, esc): return next((k for k, m in D["Mapas"].items() if m.get("Escena") == esc or esc in (m.get("Planos") or {})), None)
 def nuevos_uuid(x):
     if isinstance(x, dict):
         if "persistentUuid" in x: x["persistentUuid"] = U()

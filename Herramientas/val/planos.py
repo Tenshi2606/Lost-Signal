@@ -6,10 +6,11 @@ import sys, os
 sys.dont_write_bytecode = True; A = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); sys.path[:0] = [A, os.path.join(A, "niveles")]
 from estructuras import *
 from gd import cargar, gvar, to_py
+from sectores import PAPELES
 import planos, plantillas
-IGUALES = ["Centro", "Bosque", "Campo", "Alcantarillas", "Comercio"]  # quitar de aqui el que se retoque a mano en GDevelop
+IGUALES = ["Centro", "Bosque", "Campo", "Alcantarillas", "Comercio", "Bunker", "Paramo", "Base"]  # quitar de aqui el que se retoque a mano en GDevelop
 def piezas(D):
-    mal = []
+    mal = ["Riesgo de %s: %s en sectores.py y otro en DatosGame.Papeles" % (k, v) for k, v in PAPELES.items() if D["Papeles"].get(k, {}).get("Riesgo") != v]
     for n, f in RELLENOS.items():
         if len(f) != 7 or {len(l) for l in f} != {7}: mal.append("%s no mide 7 x 7" % n)
         if set("".join(f)) - {".", *LETRAS}: mal.append("%s usa letras que no existen" % n)

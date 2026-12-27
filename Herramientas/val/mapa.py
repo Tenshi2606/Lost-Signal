@@ -12,6 +12,7 @@ AVISO (no error) si un enemigo no puede llegar al jugador: misma rejilla y huell
 Uso: python3 -I val/mapa.py proyecto.json [Escena]"""
 import json, math, os, struct, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import gd
 from gd import huella
 p = json.load(open(sys.argv[1], encoding="utf-8"))
 escenas = [l for l in p["layouts"] if any(i["name"] == "PuntoExtraccion" for i in l["instances"])] if len(sys.argv) < 3 else [l for l in p["layouts"] if l["name"] == sys.argv[2]]
@@ -76,7 +77,7 @@ if errores: sys.exit("%d ERRORES" % errores)
 for m in escenas:
     print("Mapa", m["name"])
     cx, cy, col = tm(m, "Colisiones"); sx, sy, su = tm(m, "Suelos"); ts = col["tileWidth"]
-    rows = col["layers"][0]["tiles"]; bucle = next((md for md in D["Mapas"].values() if md.get("Escena") == m["name"]), {}).get("Bucle") == 1
+    rows = col["layers"][0]["tiles"]; bucle = (D["Mapas"].get(gd.mapa_de(D, m["name"])) or {}).get("Bucle") == 1
     if bucle:
         de, d2 = tm(m, "Decoraciones"), (col["dimX"], col["dimY"])
         if (cx, cy, sx, sy, de[0], de[1]) != (0,) * 6 or (su["dimX"], su["dimY"]) != d2 or (de[2]["dimX"], de[2]["dimY"]) != d2: mal("Bucle: los tres tilemaps tienen que estar en (0, 0) y medir lo mismo")
@@ -139,7 +140,7 @@ for m in escenas:
         if i["name"] == "Vendedor" and var(i, "Id", "") not in D.get("Vendedores", {}): mal("vendedor con Id desconocido", var(i, "Id"))
         if i["name"] == "PuntoExtraccion" and (var(i, "Tiempo", 0) or 0) < 0: mal("extraccion con Tiempo negativo")
     pts = [(var(i, "Ruta", ""), var(i, "Orden", 0)) for i in m["instances"] if i["name"] == "PuntoPatrulla"]; usan = {puesto(i, "Ruta") for i in m["instances"] if i["name"] in D["Enemigos"]} - {""}
-    pat = (next((md for md in D["Mapas"].values() if md.get("Escena") == m["name"]), {}).get("Patrullas") or {}).get("Grupos") or []; usan |= {r for g in pat for r in g["Rutas"] or [q[0] for q in pts]}
+    pat = ((D["Mapas"].get(gd.mapa_de(D, m["name"])) or {}).get("Patrullas") or {}).get("Grupos") or []; usan |= {r for g in pat for r in g["Rutas"] or [q[0] for q in pts]}
     for x in sorted({x for x in pts if pts.count(x) > 1}): mal("PuntoPatrulla repetido (Ruta, Orden):", x)
     for x in sorted(usan - {q[0] for q in pts}): mal("Ruta sin PuntoPatrulla (de un enemigo o de Mapas.<Id>.Patrullas):", x)
     for x in sorted({q[0] for q in pts} - usan): mal("PuntoPatrulla con una Ruta que no usa ningun enemigo ni patrulla:", repr(x))
@@ -216,7 +217,7 @@ for m in escenas:
         for i in m["instances"]:
             if i["name"] in ("PuntoExtraccion", "Portal", "PuntoAparicion", "Interruptor", "PuntoPatrulla") and tuple(int(q // ts) for q in centro(i)) not in v2: mal(i["name"], (round(i["x"]), round(i["y"])), "detras de una puerta con llave (o aislado)")
     for x in {x for x in eids if eids.count(x) > 1}: mal("Id repetido (enemigo, caja o puerta):", x)
-    mid = next((k for k, md in D["Mapas"].items() if md.get("Escena") == m["name"]), None)
+    mid = gd.mapa_de(D, m["name"]); suya = not mid or D["Mapas"][mid]["Escena"] == m["name"]  # no = otro plano del mismo mapa
     for j in (D["Mapas"].get(mid, {}).get("Jefes") or []):  # jefes: Id valido, objeto enemigo, punto libre, 0 <= Chance <= 1
         J = D.get("Jefes", {}).get(j.get("Jefe"))
         if not J: mal("Jefe desconocido", j.get("Jefe")); continue
@@ -243,13 +244,17 @@ for m in escenas:
     if mid and "Ficha" in D["Mapas"][mid]:  # ADR-034: la ficha (y su firma) sale de las instancias; si se edito el mapa hay que regenerarla
         import importlib.util, os
         sp = importlib.util.spec_from_file_location("indice_mapas", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "indice_mapas.py")); im = importlib.util.module_from_spec(sp); sp.loader.exec_module(im)
-        if im.ficha(p, D, mid) != D["Mapas"][mid]["Ficha"]: mal("la ficha de", mid, "esta desactualizada: python3 Herramientas/indice_mapas.py proyecto.json (con GDevelop cerrado)")
+        fi = im.ficha(p, D, mid, m["name"])
+        if not suya:  # los mismos pasos, salidas y emboscadas que el plano principal: misiones, portales y guardado valen en cualquiera
+            igual = lambda f: {k: sorted(json.dumps(x, sort_keys=True) for x in f[k]) for k in ("Extracciones", "Portales")}
+            if igual(fi) != igual(D["Mapas"][mid]["Ficha"]): mal(m["name"], "no tiene las mismas salidas y portales que", D["Mapas"][mid]["Escena"])
+        elif fi != D["Mapas"][mid]["Ficha"]: mal("la ficha de", mid, "esta desactualizada: python3 Herramientas/indice_mapas.py proyecto.json (con GDevelop cerrado)")
     elif mid: mal("Mapas." + mid, "sin Ficha: python3 Herramientas/indice_mapas.py proyecto.json")
     if mid:  # C1 (ADR-104): el plano del mapa sale de la escena
         import cartografia as ca, copy
-        d, firma, avisos = ca.definicion(p, D, mid, (ca.escrita(D, mid) or [None])[0]); hs = {h["Id"]: h for h in d["Habitaciones"]}; cs = d["Conexiones"]
+        d, firma, avisos = ca.definicion(p, D, mid, (ca.escrita(D, mid, m["name"]) or [None])[0], m["name"]); hs = {h["Id"]: h for h in d["Habitaciones"]}; cs = d["Conexiones"]
         for a in avisos: mal("cartografia:", a)
-        if ca.escrita(D, mid) != (d, firma): mal("la cartografia de", mid, "esta desactualizada: python3 Herramientas/indice_mapas.py proyecto.json (con GDevelop cerrado)")
+        if ca.escrita(D, mid, m["name"]) != (d, firma): mal("la cartografia de", mid, "esta desactualizada: python3 Herramientas/indice_mapas.py proyecto.json (con GDevelop cerrado)")
         if len(hs) != len(d["Habitaciones"]) or len({c["Id"] for c in cs}) != len(cs) or sum(len(h["Celdas"]) for h in hs.values()) != d["Columnas"] * d["Filas"]: mal("cartografia: Ids repetidos o celdas sin habitacion")
         if any(c["A"] == c["B"] or c["A"] not in hs or c["B"] not in hs for c in cs): mal("cartografia: una conexion no une dos habitaciones")
         if sorted(c["Puerta"] for c in cs if c["Puerta"]) != sorted(var(i, "Id", "") for i in m["instances"] if i["name"] == "Puerta"): mal("cartografia: puertas sin su conexion")
@@ -261,7 +266,7 @@ for m in escenas:
         if vis != set(hs): mal("cartografia: habitaciones sin conexion con el resto:", sorted(set(hs) - vis))
         p2 = {"layouts": [copy.deepcopy(m)]}; t2 = next(s for i in p2["layouts"][0]["instances"] if i["name"] == "Colisiones" for s in i["stringProperties"] if s["name"] == "tilemap"); g = json.loads(t2["value"]); x, y = map(int, d["Habitaciones"][-1]["Celdas"][0].split(","))
         fila = g["layers"][0]["tiles"][y * ca.P + 1]; fila[x * ca.P + 1] = 8 if fila[x * ca.P + 1] == -1 else -1; t2["value"] = json.dumps(g)  # retocar una sala solo cambia el Id de esa sala
-        d2, firma2, _ = ca.definicion(p2, D, mid, d); cambian = [a["Id"] for a, b in zip(d["Habitaciones"], d2["Habitaciones"]) if a["Id"] != b["Id"]]
+        d2, firma2, _ = ca.definicion(p2, D, mid, d, m["name"]); cambian = [a["Id"] for a, b in zip(d["Habitaciones"], d2["Habitaciones"]) if a["Id"] != b["Id"]]
         if cambian != [d["Habitaciones"][-1]["Id"]] or firma2 != firma or [c["Id"] for c in d2["Conexiones"]] != [c["Id"] for c in cs]: mal("cartografia: retocar una sala cambia mas que su Id:", cambian)
     print("  ", cuenta, "zonas", sorted(zonas))
 for k, md in D["Mapas"].items():

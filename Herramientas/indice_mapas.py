@@ -11,8 +11,8 @@ def vars_(i): return {v["name"]: to_py(v) for v in i.get("initialVariables", [])
 def relevantes(p, D, escena):
     nombres = set(D["Enemigos"]) | set(EXTRA)
     return sorted(((i["name"], round(i["x"]), round(i["y"]), json.dumps(vars_(i), sort_keys=True, ensure_ascii=False)) for i in escena["instances"] if i["name"] in nombres))
-def ficha(p, D, id_mapa):
-    esc = escena(p, D["Mapas"][id_mapa]["Escena"]); rel = relevantes(p, D, esc)
+def ficha(p, D, id_mapa, nombre=None):
+    esc = escena(p, nombre or D["Mapas"][id_mapa]["Escena"]); rel = relevantes(p, D, esc)
     f = {"Enemigos": {}, "Zonas": [], "Cajas": {}, "Extracciones": [], "Portales": [], "ZonasBotin": []}
     for n, x, y, v in rel:
         v = json.loads(v)
@@ -29,5 +29,5 @@ if __name__ == "__main__":
     for m in M["children"]:
         setchild(m, "Ficha", ficha(p, D, m["name"])); print(m["name"], "ficha escrita")
     from cartografia import escribe  # el plano del mapa sale de la misma escena
-    if any([escribe(p, m["name"])[1] for m in M["children"]]): sys.exit("No se guarda: corrige los errores de arriba.")
+    if any([escribe(p, m, e)[1] for m in D["Mapas"] for e in planos_de(D, m)]): sys.exit("No se guarda: corrige los errores de arriba.")
     guardar_validado(p, ruta)

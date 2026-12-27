@@ -5,8 +5,8 @@
 const fs=require('fs');
 if(require.main===module){ const cp=require('child_process'), path=require('path'), [,,P,n,mapa]=process.argv; let mal=0;
 const D=JSON.parse(fs.readFileSync(P,'utf8')).variables.find(v=>v.name==='DatosGame').children, L=D.find(v=>v.name==='Mapas').children.map(m=>m.name);
-Promise.all((mapa?[mapa]:L).map(m=>new Promise(fin=>cp.execFile(process.execPath,[path.join(__dirname,'azar.js'),P,'1'],{env:Object.assign({},process.env,{AZAR:'mapa',MAPA:m,PRUEBA:__filename,VECES:n||'1000'}),encoding:'utf8',maxBuffer:1<<28},(er,out,err)=>{ process.stdout.write(out||''); if(er){ mal++; console.log('FALLO '+m+'\n'+(err||'').split('\n').filter(l=>l.length<900).slice(0,30).join('\n')); } fin(); }))))
-.then(()=>{ console.log(mal?mal+' fallos':'OK botin'); process.exit(mal?1:0); }); return; }
+const cola=mapa?[mapa]:L, uno=m=>new Promise(fin=>cp.execFile(process.execPath,[path.join(__dirname,'azar.js'),P,'1'],{env:Object.assign({},process.env,{AZAR:'mapa',MAPA:m,PRUEBA:__filename,VECES:n||'1000'}),encoding:'utf8',maxBuffer:1<<28},(er,out,err)=>{ process.stdout.write(out||''); if(er){ mal++; console.log('FALLO '+m+'\n'+(err||'').split('\n').filter(l=>l.length<900).slice(0,30).join('\n')); } fin(); }));
+Promise.all([0,1,2,3].map(async()=>{ while(cola.length) await uno(cola.shift()); })).then(()=>{ console.log(mal?mal+' fallos':'OK botin'); process.exit(mal?1:0); }); return; }
 module.exports=X=>{
 const {nueva,paso,G,assert,MAPA,proj}=X, D=G('DatosGame').toJSObject(), M=D.Mapas[MAPA], A=M.Ajustes||{RarezaMax:5,Excepciones:[]}, V=Number(process.env.VECES), E=G('Expedicion'), I=D.Items, COL=['gris','verde','azul','morado','dorado','rojo'];
 const sc=nueva('Mapa_'+MAPA); for(let i=0;i<8&&!(sc.lsNivelEstado&&sc.lsNivelEstado.listo);i++) paso(sc); const L=sc.game.lsInv, EL=sc.game.lsEnemigos; assert.equal(E.getChild('Estado').getAsString(),'EnCurso'); assert.equal(E.getChild('MapaActual').getAsString(),MAPA);

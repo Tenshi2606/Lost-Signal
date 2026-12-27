@@ -2,15 +2,16 @@
 //   node Herramientas/val/carto.js Lost_Signal_Extraction.json [semillas = 10] [mapa]
 // Comprueba: descubierto = pisado; volver por un portal lo conserva; la expedición siguiente empieza sin descubrir, se acabe como se acabe; un plano cambiado solo enseña lo pisado; el panel solo dibuja lo explorado, no pausa ni cambia la partida, y se cierra cuando debe; un terminal da el contorno de su sector sin explorarlo y señales que caducan; salidas, portales, lugares y marcas. Usa el montaje de azar.js: no es el motor.
 if(require.main===module){ const cp=require('child_process'), path=require('path'), [,,P,n,mapa]=process.argv; let mal=0;
-const D=JSON.parse(require('fs').readFileSync(P,'utf8')).variables.find(v=>v.name==='DatosGame').children, L=D.find(v=>v.name==='Cartografia').children.map(m=>m.name);
-for(const m of mapa?[mapa]:L){ const r=cp.spawnSync(process.execPath,[path.join(__dirname,'azar.js'),P,'1'],{env:Object.assign({},process.env,{AZAR:'mapa',MAPA:m,PRUEBA:__filename,SEMILLAS:n||'10'}),encoding:'utf8',maxBuffer:1<<28}); process.stdout.write(r.stdout); if(r.status){ mal++; console.log(r.stderr.split('\n').slice(0,30).join('\n')); } }
-console.log(mal?mal+' fallos':'OK carto'); process.exit(mal?1:0); }
+const D=JSON.parse(require('fs').readFileSync(P,'utf8')).variables.find(v=>v.name==='DatosGame').children, L=D.find(v=>v.name==='Cartografia').children.map(m=>m.name.replace(/^Mapa_/,''));
+const cola=mapa?[mapa]:L, uno=m=>new Promise(fin=>cp.execFile(process.execPath,[path.join(__dirname,'azar.js'),P,'1'],{env:Object.assign({},process.env,{AZAR:'mapa',MAPA:m,PRUEBA:__filename,SEMILLAS:n||'10'}),encoding:'utf8',maxBuffer:1<<28},(er,out,err)=>{ process.stdout.write(out||''); if(er){ mal++; console.log('FALLO '+m+'\n'+err.split('\n').slice(0,30).join('\n')); } fin(); }));
+Promise.all([0,1,2,3].map(async()=>{ while(cola.length) await uno(cola.shift()); })).then(()=>{ console.log(mal?mal+' fallos':'OK carto'); process.exit(mal?1:0); }); return; } // de cuatro en cuatro
 module.exports=X=>{
-const {nueva,lay,paso,G,assert,avisos,MAPA}=X, E=G('Expedicion'), Se=G('ConfigGame').getChild('Debug').getChild('Semilla'), C0=lay().instances.find(q=>q.name==='Colisiones'), PL=JSON.parse(G('DatosGame').getChild('Cartografia').getChild(MAPA).getChild('Plano').getAsString());
+const VARIOS=Object.keys(X.G('DatosGame').getChild('Mapas').getChild(X.MAPA).toJSObject().Planos||{}), CLAVE=!VARIOS.length||X.ESC===X.G('DatosGame').getChild('Mapas').getChild(X.MAPA).getChild('Escena').getAsString()?X.MAPA:X.ESC;
+const {nueva,lay,paso,G,assert,avisos,MAPA,ESC}=X, E=G('Expedicion'), Se=G('ConfigGame').getChild('Debug').getChild('Semilla'), C0=lay().instances.find(q=>q.name==='Colisiones'), PL=JSON.parse(G('DatosGame').getChild('Cartografia').getChild(CLAVE).getChild('Plano').getAsString());
 const LADO=256, celdaDe=(x,y)=>[Math.floor((x-C0.x)/LADO),Math.floor((y-C0.y)/LADO)].map((v,i)=>{ const n=i?PL.Filas:PL.Columnas; return ((v%n)+n)%n; }).join(','), ord=s=>[...s].sort().join(' ');
-const monta=(s,vuelve)=>{ if(!vuelve){ E.getChild('Estado').setString('Terminada'); Se.setNumber(s); } const sc=nueva('Mapa_'+MAPA); for(let i=0;i<8&&!(sc.lsNivelEstado&&sc.lsNivelEstado.listo);i++) paso(sc); assert(sc.lsCartoE,'el nivel no se monta'); return sc; };
+const monta=(s,vuelve)=>{ if(!vuelve){ E.getChild('Estado').setString('Terminada'); Se.setNumber(s); } const sc=nueva(ESC); for(let i=0;i<8&&!(sc.lsNivelEstado&&sc.lsNivelEstado.listo);i++) paso(sc); assert(sc.lsCartoE,'el nivel no se monta'); return sc; };
 let pasos=0, bordes=0; const TIPOS=['Extraido','Muerto','Abandonado'];
-for(let s=1;s<=Number(process.env.SEMILLAS);s++){ let S=s*7919; const rnd=()=>{ S=(S*1103515245+12345)%2147483648; return S/2147483648; }, w=MAPA+' semilla '+s;
+for(let s=1;s<=Number(process.env.SEMILLAS);s++){ let S=s*7919; const rnd=()=>{ S=(S*1103515245+12345)%2147483648; return S/2147483648; }, w=ESC.slice(5)+' semilla '+s;
   let sc=monta(s), pl=sc.getObjects('Player')[0]; assert.equal(sc.lsCartoE.vale,true,w+': el plano no coincide con el nivel'); assert(sc.lsCartoE.vistas.size<=1,w+': no empieza sin descubrir: '+ord(sc.lsCartoE.vistas)); assert.equal(sc.lsCartoE.conocidas.size,0); const pisado=new Set();
   const anda=n=>{ let a=rnd()*6.28; for(let i=0;i<n;i++){ if(i%15===0) a=rnd()*6.28; const v=pl.x-C0.x; pl.setPosition(pl.x+Math.cos(a)*110,pl.y+Math.sin(a)*110); if(Math.floor(v/(PL.Columnas*LADO))!==Math.floor((pl.x-C0.x)/(PL.Columnas*LADO))) bordes++;
     sc.lsGracia=9; pl.vars.get('Vida').getChild('Actual').setNumber(100); paso(sc); pisado.add(celdaDe(pl.getCenterXInScene(),pl.getCenterYInScene())); pasos++; } };
@@ -26,7 +27,7 @@ for(let s=1;s<=Number(process.env.SEMILLAS);s++){ let S=s*7919; const rnd=()=>{ 
 }
 assert.deepEqual(avisos,{},'avisos del juego');
 { // plano cambiado a proposito: solo enseña lo pisado
-  const F=G('DatosGame').getChild('Cartografia').getChild(MAPA).getChild('Firma'), f0=F.getAsString(); F.setString('00000000'); const sc=monta(3), q=sc.lsCartoE, pl=sc.getObjects('Player')[0]; paso(sc);
+  const F=G('DatosGame').getChild('Cartografia').getChild(CLAVE).getChild('Firma'), f0=F.getAsString(); F.setString('00000000'); const sc=monta(3), q=sc.lsCartoE, pl=sc.getObjects('Player')[0]; paso(sc);
   assert.equal(q.vale,false); assert.equal(ord(q.vistas),celdaDe(pl.getCenterXInScene(),pl.getCenterYInScene()),'un plano viejo enseña de mas'); assert.equal(Object.keys(avisos).filter(k=>/\[Carto\]/.test(k)).length,1,'avisa');
   sc.svars.get('EstadosGame').getChild('Muerte').setNumber(2); paso(sc); assert.equal(E.getChild('Estado').getAsString(),'Terminada'); F.setString(f0); }
 // ---------- El panel (lsMapaPanel, C3) ----------
@@ -64,7 +65,7 @@ const lista=s=>{ const sc=monta(s); sc.lsCineE=null; sc.game.lsCine.entrada=()=>
   { const ta=G('ConfigGame').getChild('Input').getChild('Tactil'), L0=sc.lsTactil, p=K.PanelTactil, t=(id,x,y)=>({id,x,y}), pone=(l,n)=>{ sc.lsTactil={toques:l,nuevos:n}; f(); }; ta.setNumber(1); const jo=t(5,60,500), d=t(6,p.X+300,p.Y+250), m1=JSON.stringify(MR()); pone([jo],[jo]); assert(U.abierto&&!U.arrastra); pone([jo,d],[d]); pone([jo],[]); assert.notEqual(JSON.stringify(MR()),m1,'un toque marca andando a la vez'); assert.equal(MR().length,1); ta.setNumber(0); sc.lsTactil=L0; f(); }
   D.beginFillPath=b0; const guarda=JSON.stringify(MR()); suelta(); inp('Mapa',1); f(); f();
   // la expedicion siguiente: queda la marca; lo explorado, no
-  sc.svars.get('EstadosGame').getChild('Muerte').setNumber(2); paso(sc); assert.equal(E.getChild('Estado').getAsString(),'Terminada'); sc=lista(10); assert.equal(JSON.stringify(sc.game.lsCarto.marcas(MAPA)),guarda); assert.equal(lu('Marca').length,K.Marcas); assert(sc.lsCartoE.vistas.size<=1,'lo explorado no pasa a la siguiente');
+  sc.svars.get('EstadosGame').getChild('Muerte').setNumber(2); paso(sc); assert.equal(E.getChild('Estado').getAsString(),'Terminada'); sc=lista(10); assert.equal(JSON.stringify(sc.game.lsCarto.marcas(MAPA)),VARIOS.length>1?'[]':guarda); assert.equal(lu('Marca').length,VARIOS.length>1?0:K.Marcas); assert(sc.lsCartoE.vistas.size<=1,'lo explorado no pasa a la siguiente');
   const aqui=sc.lsCartoE.vistas; assert(sc.game.lsMapaPanel.lugares(sc).filter(q=>q.tipo==='Interes').every(q=>aqui.has(Math.floor(q.x/8)+','+Math.floor(q.y/8))),'un lugar de otra expedicion'); G('Perfil').getChild('Marcadores').fromJSObject({}); }
 { // terminales, y señales que caducan
   let n=12, sc=lista(n), te=sc.getObjects('Terminal');
@@ -74,7 +75,7 @@ const lista=s=>{ const sc=monta(s); sc.lsCineE=null; sc.game.lsCine.entrada=()=>
   assert(te.length>0); assert.equal(S().sectores.size,0); assert.equal(P.geometria(sc).contorno.length,0); G('Perfil').getChild('Marcadores').fromJSObject({});
   te.forEach((o,i)=>{ const v0=ord(S().vistas), p0=ord(S().vistas), q=sec(o), antes=L().salidas(sc).length, ruido=[], ia=sc.game.lsIA.ruido; sc.game.lsIA.ruido=(...a)=>ruido.push(a[4]);
     const F=sc.lsFuentes.Terminal.info(o); assert(F.nombre&&F.accion); sc.lsMapaUI.pide=0; F.usar(); assert(sc.lsMapaUI.pide>0,'abre el mapa'); const F2=sc.lsFuentes.Terminal.info(o); assert.notEqual(F2.accion,F.accion); F2.usar(); sc.game.lsIA.ruido=ia; sc.lsMapaUI.pide=0; assert.deepEqual(ruido,[K.Ruido],'consultar hace ruido una vez'); assert(S().sectores.has(q.Id)&&S().consultados.has(q.Id)); assert.equal(ord(S().vistas),v0,'conocer no es explorar'); assert.equal(ord(S().vistas),p0);
-    const cel=[...S().conocidas].filter(c=>L().en(q,c)); assert(cel.length>0&&cel.length<=q.Ancho*q.Alto); [...S().conocidas].forEach(c=>assert([...S().sectores].some(id=>L().en(S().plano.Sectores.find(z=>z.Id===id),c)),'enseña otro sector'));
+    const cel=[...S().conocidas].filter(c=>L().en(q,c)); assert(cel.length>0&&cel.length<=(q.Celdas?q.Celdas.length:q.Ancho*q.Alto)); [...S().conocidas].forEach(c=>assert([...S().sectores].some(id=>L().en(S().plano.Sectores.find(z=>z.Id===id),c)),'enseña otro sector'));
     assert(L().salidas(sc).length>antes||antes===sal.length,'cada terminal localiza una salida'); sal.filter(s=>L().en(q,L().celda(sc,s.getCenterXInScene(),s.getCenterYInScene()))).forEach(s=>assert(L().salidas(sc).includes(nom(s)),'las de su sector')); assert.equal(MR().length,1,'deja tu marca en la salida'); if(!i){ const m=MR()[0]; assert(sal.some(s=>{ const t=L().tile(sc,s); return Math.floor(t[0])===m.X&&Math.floor(t[1])===m.Y; })); }
     const H=sc.lsRepartoE.hechos.filter(h=>L().sector(S(),Math.floor(h.i%S().w/8)+','+Math.floor(Math.floor(h.i/S().w)/8))===q); H.forEach(h=>assert(lu('Interes').some(z=>Math.abs(z.x-h.i%S().w-.5)<.01&&Math.abs(z.y-Math.floor(h.i/S().w)-.5)<.01&&z.nombre),'los lugares del sector, con nombre')); });
   const g=P.geometria(sc); assert(g.contorno.length>0||[...S().conocidas].every(c=>S().vistas.has(c))); assert(g.contorno.every(q=>S().conocidas.has(q[0]+','+q[1])&&!S().vistas.has(q[0]+','+q[1]))); assert(g.suelo.every(q=>S().vistas.has(q[0]+','+q[1])),'rellena algo sin explorar');
@@ -90,5 +91,5 @@ const lista=s=>{ const sc=monta(s); sc.lsCineE=null; sc.game.lsCine.entrada=()=>
     so.tocar=t0; if(mapa) assert(!sc.lsMapaUI.abierto); const e=E.toJSObject(); delete e.Id; delete e.Inicio; const en=Object.keys(G('DatosGame').getChild('Enemigos').toJSObject()).flatMap(n=>sc.getObjects(n).map(o=>[n,Math.round(o.x*100),Math.round(o.y*100),o.vars.get('Stats').getChild('VidaActual').getAsNumber()])); return JSON.stringify([e,en]).replace(/"[0-9a-f]{8}-[0-9a-f-]{27}"/g,'"uid"').replace(/"uid":"[^"]*"/g,'"uid":0').replace(/,"Llave":0/g,'') /* mirar una puerta con llave crea el campo a 0: no cambia nada */; };
   const a=corre(false), b=corre(false); assert.equal(a,b,'la prueba no es repetible'); assert.equal(corre(true),a,'abrir el mapa cambia la partida'); Math.random=mr; }
 assert(Object.keys(avisos).every(k=>/\[Carto\]/.test(k)),'avisos: '+Object.keys(avisos));
-console.log('CARTO '+MAPA+', '+process.env.SEMILLAS+' semillas: '+pasos+' pasos, '+bordes+' cruces del borde'); process.exit(0);
+console.log('CARTO '+ESC.slice(5)+', '+process.env.SEMILLAS+' semillas: '+pasos+' pasos, '+bordes+' cruces del borde'); process.exit(0);
 };

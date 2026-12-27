@@ -63,7 +63,8 @@ const alAzar = ([tactil, OBJ]) => { // unas teclas, el raton o los dedos y, a ve
       await anda(700);
       if (!await espera(async () => await donde() === "Santuario", 16, async () => { await tecla(13); await anda(100); })) throw new Error("no se llega al Santuario desde el menu");
       await p.evaluate(t => { window.V("ConfigGame.Input.Tactil").setNumber(t ? 1 : 0); window.V("Perfil.Creditos").setNumber(9000); }, !!op.tactil); await anda(200);
-      if (destino !== "Santuario") { await p.evaluate(m => { window.juego.lsExpediciones.partirA = m; }, destino); if (!await espera(async () => await donde() === destino, 20, () => anda(30))) throw new Error("no se llega a " + destino); await anda(200); }
+      if (destino !== "Santuario") { await p.evaluate(m => { const J = window.juego, D = J.lsDatos, id = D.mapaDe(m); let s = 1; while (s < 999 && D.escena(id, s) !== m) s++; D.semilla = s; J.lsExpediciones.partirA = m; }, destino); // la semilla que lleva a ese plano (ADR-169)
+        if (!await espera(async () => await donde() === destino, 20, () => anda(30))) throw new Error("no se llega a " + destino); await anda(200); }
       for (let f = 0; f < N; f += 30) { await p.evaluate(alAzar, [!!op.tactil, OBJ]); await anda(30); const e = await donde(); visto[e] = (visto[e] || 0) + 30; }
       if (op.fotos) { fs.mkdirSync(op.fotos, { recursive: true }); await p.evaluate(() => window.paso(1, true)); await p.screenshot({ path: path.join(op.fotos, destino + ".png") }); }
     } catch (e) { errores.add(String(e.message).slice(0, 1200)); }

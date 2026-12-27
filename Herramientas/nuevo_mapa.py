@@ -12,6 +12,8 @@ Opcional: PATRULLAS [(Ruta, Orden, tile x, tile y)]; un guardia la sigue si su t
 Opcional: GRUPOS = DatosGame.Mapas.<ID>.Patrullas {Inicio, Max, Cada, Distancia, Grupos [{Encuentro, Peso, Rutas}]}: los grupos que recorren esas rutas y se reponen (Docs/28).
 Opcional: PUERTAS [(animacion de Puerta = <Tipo>_H o <Tipo>_V, tile x, tile y, ItemId que la abre)] (Docs/27; sin el ultimo, sin llave).
 Opcional: AJUSTES, EVENTOS y SUELTO = DatosGame.Mapas.<ID>.Ajustes, Eventos y Suelto; sin ellos, un mapa nuevo hereda los de la escena base.
+Opcional: SECTORES {Celdas, Lista} = las partes del nivel y su papel, para el reparto y el mapa (DatosGame.Mapas.<ID>.Planos.<ESCENA>; los pone backrooms.py, Docs/39);
+PLANOS [semillas] = otros planos del mismo mapa (ADR-169): por cada una, otra escena (ESCENA + "_B", "_C"...) con los mismos Ids. En cada expedicion la semilla elige uno. Un plano suelto: --plano=B.
 Opcional: TEMA = Id de DatosGame.Temas (atlas de 8 x 4 y luz); PALETA = datos de nuevo_tema.py: si el TEMA no existe, se crea con ellos; ZONAS_BOTIN [(Id de ZonasBotin, tile x, tile y, ancho, alto)]; INTERIOR = Id de DatosGame.Interiores para esas zonas;
 SALAS_CAMBIAN [(Grupo de VersionesSala, tile x, tile y, ancho, alto)] = salas que eligen version en cada expedicion (Docs/29);
 REPARTO = DatosGame.Mapas.<ID>.Reparto: reglas de lsReparto para ese mapa (Docs/37; sin el, un mapa nuevo hereda las de la escena base); TIPOS_SALIDA {Nombre: tipo de DatosGame.Extracciones};
@@ -21,11 +23,16 @@ import sys, os, copy, importlib.util
 sys.path[:0] = [q for a in [os.path.dirname(os.path.abspath(__file__))] for q in (a, os.path.join(a, "niveles"))]  # niveles: plantillas.py
 from gd import *
 REHACER = "--rehacer" in sys.argv
-args = [a for a in sys.argv[1:] if a != "--rehacer"]
+PLANO = next((a[8:] for a in sys.argv if a.startswith("--plano=")), "")
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
 src, dst, gen_path = args[:3]
 base_name = args[3] if len(args) > 3 else "Mapa_Nivel0"
+if PLANO:  # la misma ficha con otra semilla: hay que saberla antes de generar
+    import plantillas, re; plantillas.SEMILLA = [int(q) for q in re.search(r"\bPLANOS=\[([\d, ]+)\]", open(gen_path, encoding="utf-8").read()).group(1).split(",")][ord(PLANO) - 66]
 spec = importlib.util.spec_from_file_location("gen_mapa", gen_path); M = importlib.util.module_from_spec(spec); spec.loader.exec_module(M)
 M.comprobar()
+PRINCIPAL = M.ESCENA
+if PLANO: M.ESCENA += "_" + PLANO
 p = cargar(src)
 T = M.T
 dg = gvar(p, "DatosGame"); mapas = child(dg, "Mapas"); enemigos = set(to_py(child(dg, "Enemigos")))
@@ -35,7 +42,7 @@ sc = escena(p, M.ESCENA)
 if sc is not None and not REHACER:
     sys.exit("La escena %s ya existe: se edita en GDevelop (ADR-021). Para rehacerla desde el generador y PERDER los retoques a mano, anade --rehacer." % M.ESCENA)
 previo = child(mapas, M.ID)
-if previo is not None and to_py(child(previo, "Escena")) != M.ESCENA:
+if previo is not None and to_py(child(previo, "Escena")) != PRINCIPAL:
     sys.exit("El ID %s ya es de la escena %s: pon otro ID en el generador (con este se perderian los datos de ese mapa)." % (M.ID, to_py(child(previo, "Escena"))))
 if sc is None:
     sc = copy.deepcopy(base); nuevos_uuid(sc); sc["name"] = M.ESCENA; sc["mangledName"] = mangle(M.ESCENA)
@@ -48,7 +55,7 @@ if child(mapas, M.ID) is None:
     nuevo["children"] = [c for c in nuevo["children"] if c["name"] != "Requiere"]; setchild(nuevo, "Ambiente", [])  # son del mapa copiado
 dm = child(mapas, M.ID)
 child(child(dm, "Config"), "Nombre")["value"] = M.NOMBRE
-child(dm, "Escena")["value"] = M.ESCENA
+child(dm, "Escena")["value"] = PRINCIPAL
 setchild(dm, "Jefes", [{"Jefe": j, "Chance": c, "X": x * T, "Y": y * T} for j, c, x, y in M.JEFES])
 
 def plantilla(n):
@@ -106,7 +113,7 @@ if tema:
 for o in sc["objects"]:
     if o["name"] == "Colisiones":
         o["content"]["tilesWithHitBox"] = ",".join(str(t) for t in sorted(set(int(x) for x in o["content"]["tilesWithHitBox"].split(",") if x) | set(M.TILE_HIT_COL)))
-for esc, pid, lleg, c, r, *forma in M.ENLACES:
+for esc, pid, lleg, c, r, *forma in M.ENLACES if not PLANO else []:
     otra = escena(p, esc); assert otra, "no existe la escena " + esc
     otra["instances"] = [i for i in otra["instances"] if not (i["name"] == "Portal" and any(v["name"] == "Id" and v["value"] == pid for v in i["initialVariables"]))]
     otra["instances"].append(portal(pid, M.ID, lleg, M.NOMBRE, c, r, *forma))
@@ -129,10 +136,19 @@ if getattr(M, "TRANSICION", ""): setchild(dm, "Transicion", M.TRANSICION)
 if getattr(M, "SONIDO", ""): setchild(child(child(cfg, "Sonido"), "Escenas"), M.ESCENA, {"Musica": "", "Ambiente": M.SONIDO})
 sal = child(child(cfg, "Expediciones"), "Salidas")
 if getattr(M, "DESDE_SANTUARIO", 0) and M.ID not in to_py(sal): sal["children"].append(V(None, M.ID))
+S = getattr(M, "SECTORES", None); otros = child(dm, "Planos")
+if S or PLANO or otros:  # con un solo plano y sin sectores no hace falta
+    if otros is None: setchild(dm, "Planos", {}); otros = child(dm, "Planos")
+    if PLANO and child(otros, PRINCIPAL) is None: setchild(otros, PRINCIPAL, {})
+    setchild(otros, M.ESCENA, {"Celdas": S["Celdas"], "Sectores": [{"Id": s["Id"], "Papeles": s["Papeles"]} for s in S["Lista"]]} if S else {})
 from indice_mapas import ficha
-setchild(dm, "Ficha", ficha(p, to_py(dg), M.ID))
+if not PLANO: setchild(dm, "Ficha", ficha(p, to_py(dg), M.ID))
 from cartografia import escribe
-escribe(p, M.ID)
+escribe(p, M.ID, M.ESCENA)
 guardar(p, dst)
 print("Mapa %s (%s) %dx%d: %d cajas, %d guardias, %d extracciones, %d zonas, %d spawners, %d jefes, %d enlaces" % (
     M.ID, M.ESCENA, M.W, M.H, len(M.CAJAS), len(M.GUARDIAS), len(M.EXTRACCION), len(M.ZONAS), len(M.SPAWNERS), len(M.JEFES), len(M.ENLACES)))
+if not PLANO:  # y sus otros planos, uno a uno sobre lo recien escrito
+    import subprocess
+    for k in range(len(getattr(M, "PLANOS", []))):
+        if subprocess.run([sys.executable, *(["-B"] if sys.dont_write_bytecode else []), __file__, dst, dst, gen_path, base_name, "--plano=" + chr(66 + k), *(["--rehacer"] if REHACER else [])]).returncode: sys.exit("El plano %s no se ha podido crear" % chr(66 + k))
