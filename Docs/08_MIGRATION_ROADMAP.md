@@ -298,6 +298,18 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-114 Interfaz táctil que se adapta (fase 283) | táctil | ADR-166 | nada | nada se pisa ni se sale en tres formas de pantalla. **Hecho y simulado:** `sim.js`, `datos.py` |
 | ◐ EST-115 El juego se cortaba al acercarse a un vendedor, bug confirmado (fase 284) | interfaz | el aviso de interacción usaba `game` sin declararlo; ninguna prueba llevaba ese objeto. Prueba nueva con el motor real, `val/motor.js` | nada | jugar al azar en las ocho escenas, con ratón y con táctil, sin errores. **Hecho:** `motor.js` (reproduce el fallo con la versión anterior), `librerias.py`. De paso: arma y balas del HUD delante de su panel, el HUD no asoma bajo el inventario, títulos y peso dentro de su sitio |
 
+#### Generador por sectores (27-dic, fases 285 a 289, `Docs/39`, PR #115)
+
+| Tarea | Qué | Estado |
+|---|---|---|
+| ☑ EST-116 | F1: `planos.py`, ver, medir y comparar planos | **Hecho** |
+| ☑ EST-117 | F2: sectores en `backrooms.py` (ADR-167) | **Hecho:** los mapas de antes salen idénticos |
+| ☑ EST-118 | F3: formas, conexiones, cobertura y seis estructuras | **Hecho:** 40 semillas por plantilla |
+| ◐ EST-119 | F4: reparto por papeles (ADR-168) | **Hecho y simulado:** `reparto.js` |
+| ◐ EST-120 | F5: Búnker, Páramo y Base militar (pestaña Pruebas) | **Hecho;** corre en el motor sin ventana. **Falta que el usuario los juegue y los apruebe** (`Docs/12`) |
+| ◐ EST-121 | F6: varios planos por mapa (ADR-169), el Búnker con tres | **Hecho;** falta con dos aparatos |
+| ☐ EST-122 | Niveles 0 y 1 por sectores | **Bloqueada** hasta aprobar EST-120: tienen retoques a mano (`Docs/38` §2) |
+
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
 2. Primera expedición guiada y un motivo para volver (EST-43).

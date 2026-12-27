@@ -87,6 +87,8 @@ Medido con `val/reparto.js` (modelo, no motor):
 La distancia de 317 y 385 px a una entrada que da la herramienta es de las dos salidas fijas. Hay más enemigos que antes: si es demasiado, baja `Relleno`.
 
 ## 7. Plantillas y generador (fase 210, ADR-113)
+Para mapas con zonas distintas y varios planos: `Docs/39`. Sus plantillas (Bunker, Paramo, Base) están en el mismo archivo.
+
 Un nivel nuevo es una plantilla y lo que cambie. Archivo de tres líneas en `Herramientas/niveles/`:
 
 ```python

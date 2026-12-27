@@ -192434,6 +192434,11 @@
                     }
                   ],
                   "persistentUuid": "84647ce3-fbc9-4e6a-a262-044ce96761a1"
+                },
+                {
+                  "name": "Segura",
+                  "type": "number",
+                  "value": 1
                 }
               ],
               "persistentUuid": "ba9fcb3c-97f2-48b1-9bf1-1c2ff8bd070c"
@@ -264778,6 +264783,7 @@
                 "      const lleno = new Uint8Array(t.N); estorba.forEach(function (i) { t.cerca(i, 3).forEach(function (j) { lleno[j] = 1; }); });",
                 "      scene.getObjects(\"ZonaTrigger\").forEach(function (z) { if (txt(z, \"Botin\")) carga[t.sector(t.de(z))]++; }); // las zonas de botin puestas a mano ya son puntos de interes",
                 "      const cajas = scene.getObjects(\"Contenedor\").filter(function (o) { return num(o, \"Fija\") !== 1 && !t.zona[t.de(o)]; });",
+                "      (t.papeles || []).forEach(function (p) { if (p.Segura !== 1) return; const k = cajas.findIndex(function (o) { return game.lsDatos.leer(\"Contenedores\")[txt(o, \"Tipo\")].Buena === 1; }); if (k >= 0) cajas.splice(k, 1); }); // la de cada secreto queda reservada para el reparto de cajas",
                 "      while (queda > 0) {",
                 "        lista = lista.filter(function (q) { return P[q.Id].Importancia <= queda; }); if (!lista.length) break;",
                 "        const q = game.lsEnemigos.sortea(lista, azar), d = P[q.Id]; lista.splice(lista.indexOf(q), 1);",
@@ -264833,7 +264839,8 @@
                 "      const cand = []; for (let i = 0; i < t.N; i++) if (t.libre[i] && t.camino[i] >= 0 && !t.puerta[i] && !t.zona[i] && R.rincon(t, i) && entra(i) && libres(i)) cand.push(i);",
                 "      son.filter(suelta).forEach(t.quita); const ya = []; son.forEach(function (o) { if (!suelta(o)) { ya.push(t.de(o)); carga[t.sector(t.de(o))]++; } });",
                 "      const CT = game.lsDatos.leer(\"Contenedores\"), buena = function (o) { return t.papeles && CT[txt(o, \"Tipo\")].Buena === 1; };",
-                "      son.filter(function (o) { return suelta(o) && buena(o); }).concat(son.filter(function (o) { return suelta(o) && !buena(o); })).forEach(function (o) { const i = R.elige(t, cand.filter(function (i) { return !t.lleno[i]; }), ya, { peso: t.peso(buena(o) ? \"Buenas\" : \"Cajas\"), sep: c.Separacion, max: 99, carga: carga, azar: azar }); if (i >= 0) R.lleva(t, o, i); else t.marca(o); ya.push(t.de(o)); carga[t.sector(t.de(o))]++; });",
+                "      son.filter(function (o) { return suelta(o) && buena(o); }).concat(son.filter(function (o) { return suelta(o) && !buena(o); })).forEach(function (o) { let l = cand.filter(function (i) { return !t.lleno[i]; }); if (buena(o)) { const s = l.filter(function (i) { const k = t.sector(i); return t.papeles[k].Segura === 1 && !carga[k]; }); if (s.length) l = s; } // un secreto nunca esta vacio",
+                "        const i = R.elige(t, l, ya, { peso: t.peso(buena(o) ? \"Buenas\" : \"Cajas\"), sep: c.Separacion, max: 99, carga: carga, azar: azar }); if (i >= 0) R.lleva(t, o, i); else t.marca(o); ya.push(t.de(o)); carga[t.sector(t.de(o))]++; });",
                 "    }",
                 "  });",
                 "  R.piezas.Lugares = true;",
@@ -264883,7 +264890,7 @@
               "inlineCode": [
                 "// [pieza de lsReparto] Sectores: los que trae el plano, con su papel (ADR-168, Docs/39). Sin ellos no hace nada: manda la cuadricula de Reparto.Sectores.",
                 "//   DatosGame.Mapas.<Id>.Planos.<Escena> {Celdas (una letra por celda de 8 x 8 tiles, las filas separadas por un espacio; A = el primer sector), Sectores [{Id, Papeles [los que puede tener; se sortea uno por expedicion], Riesgo}]}   lo escribe nuevo_mapa.py",
-                "//   DatosGame.Papeles.<Papel> {Riesgo 1-3, y cuanto le toca de cada cosa por el sitio que ocupa (1 = lo normal, 0 = nada): Enemigos, Cajas, Buenas (las cajas con Contenedores.<Tipo>.Buena = 1), Muebles, Terminales, Salidas (libres), Piden (las que piden algo), Pasos, Eventos, Interes [por Importancia 1, 2 y 3], Lugares {Categoria de PuntosInteres: factor}}",
+                "//   DatosGame.Papeles.<Papel> {Riesgo 1-3, y cuanto le toca de cada cosa por el sitio que ocupa (1 = lo normal, 0 = nada): Enemigos, Cajas, Buenas (las cajas con Contenedores.<Tipo>.Buena = 1), Muebles, Terminales, Salidas (libres), Piden (las que piden algo), Pasos, Eventos, Interes [por Importancia 1, 2 y 3], Lugares {Categoria de PuntosInteres: factor}, Segura (1 = su primera caja es siempre una buena)}",
                 "//   Deja t.sector, t.sectores, t.papeles (el de cada sector), t.peso(clave, punto de interes) para R.elige, t.grupos(s, c) y t.riesgo (casillas de alto riesgo: nunca hace falta pisarlas para llegar a una salida libre)",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), R = game.lsReparto; if (!R || R.piezas.Sectores) return;",

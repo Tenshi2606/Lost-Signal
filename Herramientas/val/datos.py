@@ -367,7 +367,7 @@ for k, m in D["Mapas"].items():
 # Sectores con papel y varios planos por mapa (ADR-168 y 169, Docs/39)
 _PES = ("Enemigos", "Cajas", "Buenas", "Muebles", "Terminales", "Salidas", "Piden", "Pasos", "Eventos")
 for k, x in D["Papeles"].items():
-    if set(x) - {"Riesgo", "Interes", "Lugares", *_PES} or x.get("Riesgo") not in (1, 2, 3) or any(not isinstance(x.get(c), (int, float)) or x[c] < 0 for c in _PES) or len(x.get("Interes") or []) != 3 or min(x["Interes"]) < 0: err(f"Papeles.{k}: Riesgo 1-3, {', '.join(_PES)} de 0 en adelante e Interes con tres numeros")
+    if set(x) - {"Riesgo", "Interes", "Lugares", "Segura", *_PES} or x.get("Segura", 1) not in (0, 1) or x.get("Riesgo") not in (1, 2, 3) or any(not isinstance(x.get(c), (int, float)) or x[c] < 0 for c in _PES) or len(x.get("Interes") or []) != 3 or min(x["Interes"]) < 0: err(f"Papeles.{k}: Riesgo 1-3, {', '.join(_PES)} de 0 en adelante e Interes con tres numeros")
     if set(x.get("Lugares") or {}) - {q["Categoria"] for q in D["PuntosInteres"].values()}: err(f"Papeles.{k}.Lugares: una categoria que no tiene ningun punto de interes")
     if x.get("Riesgo") == 3 and (x.get("Salidas") or x.get("Pasos")): err(f"Papeles.{k}: en alto riesgo no van salidas libres ni pasos entre mapas")
 for k, m in D["Mapas"].items():
