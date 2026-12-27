@@ -107,9 +107,12 @@ if tema:
     if not child(child(dg, "Temas"), tema):
         import nuevo_tema; assert hasattr(M, "PALETA"), "el tema %s no existe y el generador no trae PALETA" % tema
         nuevo_tema.tema(p, tema, M.PALETA, nuevo_tema.crear(os.path.dirname(os.path.abspath(dst)), tema, M.PALETA)); print("Tema nuevo", tema)
+    elif getattr(M, "PALETA", {}).get("Props"):  # el tema ya existia sin el catalogo: se le ponen las filas 8-11
+        import nuevo_tema, arte_props; arte_props.poner(p, dst); nuevo_tema.crear(os.path.dirname(os.path.abspath(dst)), tema, M.PALETA)
+        t_ = to_py(child(child(dg, "Temas"), tema)); nuevo_tema.con_props(t_); setchild(child(dg, "Temas"), tema, t_)
     atlas = to_py(child(child(dg, "Temas"), tema))["Tiles"]
     for o in sc["objects"]:
-        if o["type"] == "TileMap::SimpleTileMap": o["content"].update(atlasImage=atlas, rowCount=8, columnCount=8, tileSize=32, tilesWithHitBox="")
+        if o["type"] == "TileMap::SimpleTileMap": o["content"].update(atlasImage=atlas, rowCount=12 if getattr(M, "PALETA", {}).get("Props") else 8, columnCount=8, tileSize=32, tilesWithHitBox="")
 for o in sc["objects"]:
     if o["name"] == "Colisiones":
         o["content"]["tilesWithHitBox"] = ",".join(str(t) for t in sorted(set(int(x) for x in o["content"]["tilesWithHitBox"].split(",") if x) | set(M.TILE_HIT_COL)))

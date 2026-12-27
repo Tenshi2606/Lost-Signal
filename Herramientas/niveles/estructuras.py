@@ -4,6 +4,22 @@ RELLENOS: dibujos de 7 x 7, el interior de una celda. Salen girados o en espejo;
 ESTRUCTURAS: instalaciones de varias celdas (8n - 1 tiles de lado) que se piden en CASAS por su nombre. Zona (DatosGame.ZonasBotin), Suelo (4 o 6), Cajas, Tropa (quien espera dentro; opcional), Plano.
   Sus puertas las pone el generador en el centro de cualquier lado de celda: ahi (los dos tiles 3 y 4 de cada 8, y dos de fondo) no puede haber nada. val/planos.py lo comprueba."""
 LETRAS = {"#": 8, "o": 12, "m": 13, "b": 14, "t": 15}
+# Elementos propios del catalogo (filas 8-11 del atlas, solo en los temas con "Props": 1; nuevo_tema.py los dibuja). Cada uno es de 1 tile y se lee bien girado.
+# letra: (tile, "alto" = tapa la vista y da sombra | "bajo" = choca pero se dispara por encima | "deco" = se pisa (Decoraciones) | "suelo" = en Suelos | "pretil" | "escalera", nombre)
+PROPS = {
+    "E": (64, "alto", "estanteria metalica"), "P": (65, "alto", "palet apilado"), "K": (66, "alto", "deposito"), "Q": (67, "alto", "maquina"), "R": (68, "alto", "armario de servidores"),
+    "X": (69, "alto", "transformador"), "A": (70, "alto", "armero blindado"), "Y": (71, "alto", "haz de tuberias"), "Z": (72, "alto", "muro derruido"), "J": (81, "alto", "tanque de muestras"),
+    "D": (73, "bajo", "escritorio con pantalla"), "H": (74, "bajo", "camilla"), "S": (75, "bajo", "sacos terreros"), "B": (76, "bajo", "cama"), "F": (77, "bajo", "sofa"),
+    "V": (78, "bajo", "mesa de laboratorio"), "N": (79, "bajo", "cinta transportadora"), "W": (80, "bajo", "banco de trabajo"),
+    "^": (86, "suelo", "plataforma"), "=": (30, "escalera", "escalera de la plataforma"), "|": (29, "pretil", "barandilla"),
+    "%": (82, "pretil", "borde de roca"), "/": (83, "escalera", "rampa"), ",": (84, "suelo", "terreno elevado"),
+    "1": (88, "deco", "papeles tirados"), "2": (89, "deco", "rastro oscuro"), "3": (90, "deco", "cables sueltos"), "4": (91, "deco", "silla volcada"),
+    "5": (92, "deco", "hoguera apagada"), "6": (93, "deco", "casquillos"), "7": (94, "deco", "mancha de aceite"), "8": (95, "deco", "franja de peligro"),
+}
+SOLIDOS_PROPS = sorted(t for t, k, _ in PROPS.values() if k in ("alto", "bajo", "pretil"))
+# Altura (ADR-172): un nivel mas, simulado. ELEVADO = suelo de arriba; UNE = por donde se sube; su borde es un "pretil" (choca, no tapa). La navegacion no sabe de alturas: solo de bordes y subidas.
+ELEVADO, UNE = "^,", "=/"
+CHOCA = {**LETRAS, **{l: t for l, (t, k, _) in PROPS.items() if k in ("alto", "bajo", "pretil")}}  # lo que va en Colisiones
 RELLENOS = {
     # Contra las paredes: rompen el cuadrado y dan donde esconderse
     "Chaflan": ["##...##", "#.....#", ".......", ".......", ".......", "#.....#", "##...##"],
@@ -23,8 +39,12 @@ RELLENOS = {
     "Arboleda": ["t.t....", ".tt.t..", "t.o....", ".t.....", ".....t.", "..t.o.t", "....tt."],
     "Ruina": [".......", ".###...", ".#.....", ".....#.", ".....#.", "...###.", "......."],
 }
+# ESTRUCTURAS, ademas: Categoria (FAMILIAS), Papeles (en que sectores puede ir), Giros (posturas de gira() permitidas; sin el, las 8), Cambia {letra: [por que letras puede salir cambiada, una a una: variantes]},
+# Guardia 0-1 (con Tropa: en que parte de los planos esta; sin el, siempre). En Cajas, una lista = una de esas al azar. En CASAS, "@Categoria" = una estructura al azar de esa familia que valga para el sector.
+FAMILIAS = ("Oficinas", "Almacenes", "Industrial", "Electrica", "Medica", "Militar", "Mantenimiento", "Residencial", "Laboratorio", "Exterior")
+ESTANTE = ["EstanteMercancia", "EstanteHerramientas", "EstanteSuministros", "EstanteSaqueado"]
 ESTRUCTURAS = {
-    "SalaMaquinas": {"Zona": "Taller", "Suelo": 4, "Cajas": ["CajaRica", "CajaHerramientas", "Caja"], "Tropa": ["RobotGuardia", "RobotGuardia"], "Plano": [
+    "SalaMaquinas": {"Categoria": "Industrial", "Papeles": ["Instalacion", "AltoRiesgo"], "Zona": "Taller", "Suelo": 4, "Cajas": ["CajaRica", "CajaHerramientas", "Caja"], "Tropa": ["RobotGuardia", "RobotGuardia"], "Plano": [
         "C......L......C",
         "...............",
         "...bb.....bb...",
@@ -40,7 +60,7 @@ ESTRUCTURAS = {
         "...............",
         "...............",
         "C......L......."]},
-    "Laboratorio": {"Zona": "Oficinas", "Suelo": 6, "Cajas": ["CajaRica", "Caja", "Caja"], "Tropa": ["RobotGuardia", "Vastago"], "Plano": [
+    "Laboratorio": {"Categoria": "Laboratorio", "Papeles": ["AltoRiesgo", "Instalacion"], "Zona": "Oficinas", "Suelo": 6, "Cajas": ["CajaRica", "Caja", "Caja"], "Tropa": ["RobotGuardia", "Vastago"], "Plano": [
         ".......#.......#.......",
         ".......#.......#.......",
         "..................bbb..",
@@ -56,7 +76,7 @@ ESTRUCTURAS = {
         "..................bbb..",
         ".......#.......#.......",
         "C......#.......#......."]},
-    "Cuartel": {"Zona": "Armeria", "Suelo": 4, "Cajas": ["CajaRica", "CajaArmas", "CajaArmas"], "Tropa": ["RobotAsalto", "RobotGuardia", "RobotGuardia"], "Plano": [
+    "Cuartel": {"Categoria": "Militar", "Papeles": ["AltoRiesgo", "Combate"], "Zona": "Armeria", "Suelo": 4, "Cajas": ["CajaRica", "CajaArmas", "CajaArmas"], "Tropa": ["RobotAsalto", "RobotGuardia", "RobotGuardia"], "Plano": [
         ".......................",
         ".......................",
         "...mm......mm......mm..",
@@ -72,7 +92,7 @@ ESTRUCTURAS = {
         "...mm......mm......mm..",
         ".......................",
         "C......................"]},
-    "Almacen": {"Zona": "Taller", "Suelo": 4, "Cajas": ["Caja", "Caja", "CajaHerramientas", "CajaRica"], "Plano": [
+    "Almacen": {"Categoria": "Almacenes", "Papeles": ["Saqueo", "Instalacion"], "Zona": "Taller", "Suelo": 4, "Cajas": ["Caja", "Caja", "CajaHerramientas", "CajaRica"], "Plano": [
         "C.............C",
         "...............",
         "..bb..bbb..bb..",
@@ -88,7 +108,7 @@ ESTRUCTURAS = {
         "..bb..bbb..bb..",
         "...............",
         "C.............C"]},
-    "Granja": {"Zona": "Cocina", "Suelo": 4, "Cajas": ["Caja", "CajaRica"], "Plano": [
+    "Granja": {"Categoria": "Exterior", "Papeles": ["Saqueo", "Exploracion", "AltoRiesgo"], "Zona": "Cocina", "Suelo": 4, "Cajas": ["Caja", "CajaRica"], "Plano": [
         ".......#.......",
         ".......#.......",
         ".......#..bb...",
@@ -96,7 +116,7 @@ ESTRUCTURAS = {
         "...............",
         "....bb.#.......",
         "C......#......C"]},
-    "Torre": {"Zona": "Taller", "Suelo": 4, "Cajas": ["CajaRica", "CajaArmas"], "Tropa": ["RobotTirador"], "Plano": [
+    "Torre": {"Categoria": "Exterior", "Papeles": ["AltoRiesgo", "Combate"], "Zona": "Taller", "Suelo": 4, "Cajas": ["CajaRica", "CajaArmas"], "Tropa": ["RobotTirador"], "Plano": [
         "C.....C",
         ".......",
         "...#...",
@@ -104,4 +124,180 @@ ESTRUCTURAS = {
         "...#...",
         ".......",
         "...L..."]},
+    "Despacho": {"Categoria": "Oficinas", "Papeles": ["Saqueo", "Exploracion"], "Zona": "Oficinas", "Suelo": 6, "Cajas": ["Archivador", "Escritorio"], "Cambia": {"D": ["D", "D", "."], "1": ["1", ".", "."]}, "Plano": [
+        "C.....C",
+        ".D...D.",
+        ".4..1..",
+        ".......",
+        ".......",
+        "DD...DD",
+        "..1L..."]},
+    "Archivos": {"Categoria": "Oficinas", "Papeles": ["Saqueo", "Exploracion", "Secreto"], "Zona": "Archivo", "Suelo": 6, "Cajas": ["Archivador", "Archivador"], "Cambia": {"E": ["E", "E", "E", "."]}, "Plano": [
+        "EE...EE",
+        "C.....C",
+        ".......",
+        ".......",
+        ".......",
+        "EE...EE",
+        "EE.L.EE"]},
+    "Deposito": {"Categoria": "Almacenes", "Papeles": ["Saqueo", "Instalacion"], "Zona": "Deposito", "Suelo": 4, "Cajas": [ESTANTE, ESTANTE, ESTANTE, ["Caja", "CajaHerramientas"]], "Cambia": {"E": ["E", "E", "."], "P": ["P", "P", "."]}, "Plano": [
+        "PP............P",
+        "PC..EEE.EE...CP",
+        "...............",
+        ".L...........L.",
+        "...............",
+        "PC..EEE.EE...CP",
+        "PP............P"]},
+    "NaveEstantes": {"Categoria": "Almacenes", "Papeles": ["Saqueo", "Combate", "Extraccion"], "Zona": "Deposito", "Suelo": 4, "Cajas": [ESTANTE, ESTANTE, ESTANTE, "CajaRica"], "Cambia": {"E": ["E", "E", "E", "."], "P": ["P", "."]}, "Plano": [
+        "C.............C",
+        "...............",
+        "..EE..PPP..EE..",
+        "..EE.......EE..",
+        "...L.......L...",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...............",
+        "...L.......L...",
+        "..EE.......EE..",
+        "..EE..PPP..EE..",
+        "...............",
+        "C.............C"]},
+    "Fundicion": {"Categoria": "Industrial", "Papeles": ["Instalacion", "Combate"], "Zona": "Taller", "Suelo": 4, "Cajas": ["CajaHerramientas", "Caja", "Barril"], "Cambia": {"K": ["K", "K", "."], "7": ["7", ".", "."]}, "Tropa": ["RobotGuardia", "RobotGuardia"], "Guardia": 0.6, "Plano": [
+        "KK............C",
+        "KK...NNN.N.....",
+        "...7...........",
+        ".L...........L.",
+        "...........7...",
+        "C....NNN.N...QQ",
+        "8888....C..8.QQ"]},
+    "Subestacion": {"Categoria": "Electrica", "Papeles": ["Instalacion", "AltoRiesgo"], "Zona": "Taller", "Suelo": 4, "Cajas": ["CuadroElectrico", "CajaHerramientas", "CajaRica"], "Cambia": {"3": ["3", "3", "."]}, "Plano": [
+        "XX...XX",
+        "X.....X",
+        ".3...3.",
+        "...C...",
+        ".3...3.",
+        "C.....C",
+        "XX.L.XX"]},
+    "SalaServidores": {"Categoria": "Electrica", "Papeles": ["Instalacion"], "Zona": "Seguridad", "Suelo": 4, "Cajas": ["CuadroElectrico", "Caja"], "Cambia": {"R": ["R", "R", "R", "."], "3": ["3", "."]}, "Plano": [
+        "C.............C",
+        ".R....RRR...RR.",
+        "...3.......3...",
+        "...L.......L...",
+        "...............",
+        ".R....RRR...RR.",
+        "C.............."]},
+    "Enfermeria": {"Categoria": "Medica", "Papeles": ["Saqueo", "Exploracion"], "Zona": "Cocina", "Suelo": 6, "Cajas": ["BotiquinPared", "VitrinaMedica"], "Cambia": {"H": ["H", "H", "."], "2": ["2", ".", "."]}, "Plano": [
+        "HH...HH",
+        ".C...C.",
+        ".......",
+        ".......",
+        "....2..",
+        "HH...HH",
+        "...L..."]},
+    "Quirofano": {"Categoria": "Medica", "Papeles": ["Instalacion", "Saqueo", "Secreto"], "Zona": "Cocina", "Suelo": 6, "Cajas": ["VitrinaMedica", "VitrinaMedica", "Nevera"], "Cambia": {"H": ["H", "H", "."], "J": ["J", "J", "."]}, "Plano": [
+        "JJ...C.......JJ",
+        "J.............J",
+        "...............",
+        "...H...L...H...",
+        "...2...........",
+        "C.............C",
+        "JJ...........JJ"]},
+    "PuestoControl": {"Categoria": "Militar", "Papeles": ["Combate", "Extraccion", "Entrada"], "Zona": "Armeria", "Suelo": 4, "Cajas": ["ArmeroMilitar"], "Cambia": {"S": ["S", "S", "S", "."], "6": ["6", ".", "."]}, "Tropa": ["RobotGuardia"], "Guardia": 0.5, "Plano": [
+        "SS...SS",
+        "S.....S",
+        ".......",
+        "..6.C..",
+        ".......",
+        "S..6..S",
+        "SS.L.SS"]},
+    "Armeria": {"Categoria": "Militar", "Papeles": ["AltoRiesgo", "Secreto"], "Zona": "Armeria", "Suelo": 4, "Cajas": ["ArmeroMilitar", "ArmeroMilitar", "CajaArmas"], "Cambia": {"A": ["A", "A", "."]}, "Plano": [
+        "AA............A",
+        "AC...........CA",
+        "......SSS......",
+        ".L....S.S....L.",
+        "......S.S......",
+        "A.....6C6.....A",
+        "AA...........AA"]},
+    "Pasarela": {"Categoria": "Mantenimiento", "Papeles": ["Exploracion", "Instalacion", "Combate"], "Zona": "Taller", "Suelo": 4, "Cajas": ["CajaHerramientas", ["CajaRica", "Caja"]], "Cambia": {"Y": ["Y", "Y", "."]}, "Plano": [
+        "Y.............Y",
+        "Y...||||||....Y",
+        "....=^C^^=.....",
+        ".L..=^^^^=..L..",
+        "....=^^^^=.....",
+        "Y...||||||....Y",
+        "Y......C......Y"]},
+    "Bombas": {"Categoria": "Mantenimiento", "Papeles": ["Exploracion", "Instalacion"], "Zona": "Taller", "Suelo": 4, "Cajas": ["CajaHerramientas", "Barril"], "Cambia": {"K": ["K", "K", "."], "7": ["7", "."]}, "Plano": [
+        "YY...YY",
+        "YK...KY",
+        ".7.....",
+        ".......",
+        ".....7.",
+        "C.....C",
+        "YY.L.YY"]},
+    "Dormitorio": {"Categoria": "Residencial", "Papeles": ["Saqueo", "Exploracion"], "Zona": "Vestuario", "Suelo": 6, "Cajas": [["Taquilla", "Petate"], ["Taquilla", "Petate"]], "Cambia": {"B": ["B", "B", "."]}, "Plano": [
+        "BB...BB",
+        ".C...C.",
+        ".......",
+        ".......",
+        ".......",
+        "BB...BB",
+        "BB.L.BB"]},
+    "SalaComun": {"Categoria": "Residencial", "Papeles": ["Exploracion", "Saqueo", "Entrada"], "Zona": "Cocina", "Suelo": 6, "Cajas": ["Nevera", "Expendedora"], "Cambia": {"F": ["F", "F", "."]}, "Plano": [
+        "C...F.........C",
+        "FF.....F.......",
+        "...............",
+        "...F...L...DD..",
+        "...1.......4...",
+        "...............",
+        "C.....F.......C"]},
+    "CamaraMuestras": {"Categoria": "Laboratorio", "Papeles": ["AltoRiesgo", "Instalacion", "Secreto"], "Zona": "Oficinas", "Suelo": 6, "Cajas": ["VitrinaMedica", "CajaRica"], "Cambia": {"J": ["J", "J", "."]}, "Plano": [
+        "JJ...JJ",
+        "J.....J",
+        ".......",
+        "..C.C..",
+        ".2...3.",
+        "J.....J",
+        "JJ.L.JJ"]},
+    "Ensayos": {"Categoria": "Laboratorio", "Papeles": ["Instalacion", "Saqueo"], "Zona": "Oficinas", "Suelo": 6, "Cajas": ["VitrinaMedica", "Archivador"], "Cambia": {"V": ["V", "V", "."]}, "Plano": [
+        "C.............C",
+        ".V....V.V...VV.",
+        "...............",
+        ".L...........L.",
+        "...1.......3...",
+        ".V....V.V...VV.",
+        "C.............."]},
+    "Refugio": {"Categoria": "Exterior", "Papeles": ["Exploracion", "Saqueo", "Combate", "Entrada"], "Zona": "Vestuario", "Suelo": 4, "Cajas": ["Petate", ["Barril", "Caja"]], "Cambia": {"Z": ["Z", "Z", "."]}, "Plano": [
+        "ZZ...ZZ",
+        "Z.....C",
+        ".......",
+        "...5...",
+        ".......",
+        "C.....Z",
+        "ZZ...ZZ"]},
+    "Derrumbe": {"Categoria": "Exterior", "Papeles": ["Combate", "Exploracion", "AltoRiesgo"], "Zona": "Taller", "Suelo": 4, "Cajas": ["Barril", "CajaHerramientas"], "Cambia": {"Z": ["Z", "Z", "."]}, "Plano": [
+        "ZZ............Z",
+        "Z.C.ZZZ.......Z",
+        "...............",
+        ".......S.......",
+        "...6...........",
+        "Z......ZZZ..C..",
+        "ZZ...........ZZ"]},
+    "Loma": {"Categoria": "Exterior", "Papeles": ["AltoRiesgo", "Combate", "Exploracion"], "Zona": "Seguridad", "Suelo": 4, "Giros": [0, 1, 2, 3], "Cajas": ["CajaRica", "CajaArmas"], "Plano": [
+        "...............",
+        "...............",
+        "..%%%%%%%///%..",
+        "../,,,,,,,,,%..",
+        "../,C,,,,,,,%..",
+        "../,,,,,,,,,%..",
+        "..%,,,,S,,,,%..",
+        "..%,,,SS,,,,%..",
+        "..%,,,,,,,,,%..",
+        "..%,,,,,,,,,/..",
+        "..%,,,,,,,C,/..",
+        "..%,,,,,,,,,/..",
+        "..%///%%%%%%%..",
+        "...............",
+        "..............."]},
 }

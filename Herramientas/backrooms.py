@@ -33,8 +33,8 @@ Datos: ID, ESCENA, NOMBRE, TEMA (DatosGame.Temas), SEMILLA, CELDAS (columnas, fi
 Lo que no lleva celda se coloca al azar (misma semilla = mismo mapa); los guardias, lejos de las entradas."""
 import os, random, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "niveles"))
-from sectores import ANCHO, INTENTOS, NoCabe, Sectores, estampa, gira, rellena
-from estructuras import ESTRUCTURAS, LETRAS, RELLENOS
+from sectores import ANCHO, INTENTOS, NoCabe, Sectores, celdas as celdas_de, corredor, estampa, gira, rellena
+from estructuras import ESTRUCTURAS, LETRAS, PROPS, RELLENOS, SOLIDOS_PROPS, CHOCA
 P = 8; M = P // 2  # M = tile central de una celda
 def animar(suelo, deco, agua=0, exterior=0):
     """Pone los tiles animados del tema (nuevo_tema.py, 32-63) donde el plano ya tiene los quietos: el agua corre a lo largo de su canal y se queda quieta en estanques y cruces."""
@@ -58,13 +58,13 @@ PRETIL, ESCALERA, FLECHA = 29, 30, 25  # el pretil choca; los otros dos, no
 def coloca(d, SE=None):
     """Pone celda a los PORTALES y a las EXTRACCION que no la traen: lo mas lejos posible de lo ya puesto."""
     NX, NY = d["CELDAS"]; rnd = random.Random(d["SEMILLA"] * 1000 + 17); lejos = lambda a, b: min(abs(a[0] - b[0]), NX - abs(a[0] - b[0])) + min(abs(a[1] - b[1]), NY - abs(a[1] - b[1]))
-    no = {(x, y) for _, zx, zy, w, h, *_ in d["BOTIN"] for x in range(zx, zx + w) for y in range(zy, zy + h)}; libres = [(x, y) for x in range(NX) for y in range(NY) if (x, y) not in no]; rnd.shuffle(libres)
+    no = {(x, y) for _, zx, zy, w, h, *_ in d["BOTIN"] for x in range(zx, zx + w) for y in range(zy, zy + h)}; libres = [(x, y) for x in range(NX) for y in range(NY) if (x, y) not in no and (not d.get("MASCARA") or d["MASCARA"][y][x] != ".")]; rnd.shuffle(libres)
     ya = [tuple(p[4:6]) for p in d["PORTALES"] if p[4] is not None] + [tuple(e[2:4]) for e in d["EXTRACCION"] if e[2] is not None] + [tuple(j[2:4]) for j in d["JEFES"]]
     def celda(papeles):  # con sectores, en los de esos papeles o, si no los hay, en uno tranquilo
         sitio = SE and ([c for c in libres if c not in ya and any(SE.es(SE.de[c], q) for q in papeles)] or [c for c in libres if c not in ya and SE.seguro(SE.de[c])])
         c = max((c for c in sitio or libres if c not in ya), key=lambda c: min((lejos(c, q) for q in ya), default=0)); ya.append(c); return c
     return {**d, "PORTALES": [(*p[:4], *celda(["Entrada", "Exploracion"]), *(p[6:] if SE else ())) if p[4] is None else p for p in d["PORTALES"]], "EXTRACCION": [(*e[:2], *celda(["Extraccion"]), *e[4:]) if e[2] is None else e for e in d["EXTRACCION"]]}
-def casas(d, vale=lambda c: True, semilla=11, planos=None):
+def casas(d, vale=lambda c: True, semilla=11, planos=None, papeles=()):
     """BOTIN con las casas de CASAS ya puestas: a cada una, el primer sitio al azar que deja su separacion (tambien al otro lado del borde, que da la vuelta)."""
     c = d["CASAS"]; NX, NY = d["CELDAS"]; rnd = random.Random(d["SEMILLA"] * 1000 + semilla if isinstance(semilla, int) else semilla); puestas = [b[1:5] for b in d["BOTIN"]]; botin = list(d["BOTIN"])
     ocupa = [(p[4], p[5], 1, 1) for p in d["PORTALES"]] + [(e[2], e[3], 1, 1) for e in d["EXTRACCION"]] + [(j[2], j[3], 1, 1) for j in d["JEFES"]] + [tuple(e[2:6]) for e in d["EMBOSCADAS"]] + [(0, f, NX, 2) for f in d.get("AVENIDAS", [])] + [(0, f, NX, 1) for f in d.get("PASILLOS", {}).get("Filas", [])] + [(k, 0, 1, NY) for k in d.get("PASILLOS", {}).get("Columnas", [])]
@@ -78,10 +78,20 @@ def casas(d, vale=lambda c: True, semilla=11, planos=None):
     alzan = []  # las plantas altas, cuando ya estan todos los edificios: lo que se quede sin solar es un piso, no una casa
     for k in range(c["Cantidad"]):
         tipo = c["Tipos"][k % len(c["Tipos"])]; plano = None
-        if isinstance(tipo, str): q = ESTRUCTURAS[tipo]; plano = gira(q["Plano"], rnd.randrange(8)); tipo = (q["Zona"], (len(plano[0]) + 1) // P, (len(plano) + 1) // P, q["Suelo"], q["Cajas"])
+        if isinstance(tipo, str):
+            if tipo.startswith("@"):  # una al azar de esa familia que valga aqui
+                puede = sorted(n for n, q in ESTRUCTURAS.items() if q["Categoria"] == tipo[1:] and set(q["Papeles"]) & set(papeles))
+                assert puede, "no hay estructuras de %s para %s" % (tipo[1:], papeles)
+                tipo = rnd.choice(puede)
+            q = ESTRUCTURAS[tipo]; assert not papeles or set(q["Papeles"]) & set(papeles), "%s no es para un sector %s" % (tipo, papeles)
+            plano = gira(q["Plano"], rnd.choice(q.get("Giros", range(8))))
+            if q.get("Cambia"): plano = ["".join(rnd.choice(q["Cambia"][l]) if l in q["Cambia"] else l for l in f) for f in plano]
+            cj = [rnd.choice(t) if isinstance(t, list) else t for t in q["Cajas"]]
+            tropa = q.get("Tropa") if q.get("Tropa") and (q.get("Guardia", 1) >= 1 or rnd.random() < q["Guardia"]) else None
+            tipo = (q["Zona"], (len(plano[0]) + 1) // P, (len(plano) + 1) // P, q["Suelo"], cj)
         z, w, h, suelo, cajas, *pisos = tipo; s = solar(w, h, c["Separacion"])
         if not s and k < c.get("Obligatorias", 0): raise NoCabe("no cabe %s" % c["Tipos"][k % len(c["Tipos"])])
-        if s and plano: planos[len(botin)] = plano; botin.append((z, *s, suelo, cajas, q["Tropa"]) if q.get("Tropa") else (z, *s, suelo, cajas)); continue
+        if s and plano: planos[len(botin)] = plano; botin.append((z, *s, suelo, cajas, tropa) if tropa else (z, *s, suelo, cajas)); continue
         if s: botin.append((z, *s, suelo, cajas)); alzan.append((len(botin) - 1, suelo, pisos[0] if pisos else []))
     torres = []  # [indices en BOTIN de sus plantas, de abajo arriba]
     for i, suelo, pisos in alzan:
@@ -99,7 +109,7 @@ def prepara(d):
             SE = Sectores(d, intento); q = coloca(d, SE); torres, planos = [], {}
             for k, s in enumerate(SE.lista):
                 if not s["Reglas"]["CASAS"]: continue
-                b, t = casas({**q, "CASAS": s["Reglas"]["CASAS"]}, lambda c: SE.de[c] == k, "%s|%s|casas%s" % (d["SEMILLA"], intento, s["Id"]), planos); q = {**q, "BOTIN": b}; torres += t
+                b, t = casas({**q, "CASAS": s["Reglas"]["CASAS"]}, lambda c: SE.de.get(c) == k, "%s|%s|casas%s" % (d["SEMILLA"], intento, s["Id"]), planos, s["Papeles"]); q = {**q, "BOTIN": b}; torres += t
             return SE, q, q["BOTIN"], torres, planos
         except NoCabe as e: porque = e
     raise SystemExit("%s: ningun reparto de sectores vale tras %d intentos: %s" % (d["ID"], INTENTOS, porque))
@@ -120,7 +130,7 @@ def genera(d):
     G = E["Grosor"] // 2; pinta = random.Random(d["SEMILLA"] * 1000 + 3)  # con su propio azar: el estilo no cambia el plano
     grid = lambda v=-1: [[v] * W for _ in range(H)]
     suelo, col, deco = grid(), grid(), grid()
-    celdas = [(x, y) for y in range(NY) for x in range(NX)]
+    celdas = celdas_de(d); hay = set(celdas)
     zona = {(x, y): i for i, (_, zx, zy, w, h, *_) in enumerate(d["BOTIN"]) for x in range(zx, zx + w) for y in range(zy, zy + h)}
     llaves = d.get("LLAVES", {}); cerrada = lambda c: c in zona and d["BOTIN"][zona[c]][0] in llaves
     avenida = {(x, (f + k) % NY): f for f in d.get("AVENIDAS", []) for k in (0, 1) for x in range(NX)}
@@ -135,7 +145,7 @@ def genera(d):
     # pasos entre celdas vecinas (b = la de la derecha o la de abajo de a): (celda, celda) -> "" muro | "puerta" (hueco de 2) | "paso" (de 3) | "nada"
     assert NX > 3 and NY > 3, "un nivel sin fin necesita al menos 4 x 4 celdas"
     junto = lambda c, dx, dy: ((c[0] + dx) % NX, (c[1] + dy) % NY)
-    bordes = [(c, junto(c, *v)) for c in celdas for v in ((1, 0), (0, 1))]
+    bordes = [(c, junto(c, *v)) for c in celdas for v in ((1, 0), (0, 1)) if junto(c, *v) in hay]
     hueco = lambda a, b: (b[0] * P, a[1] * P + desde.get((a, b), M - 1)) if a[1] == b[1] else (a[0] * P + desde.get((a, b), M - 1), b[1] * P)  # donde va la puerta de ese borde
     paso, desde = {}, {}  # desde = primer tile del hueco, si no es el del centro
     espacio = SE.espacios(set(zona) | usadas) if SE else {}
@@ -218,6 +228,17 @@ def genera(d):
                 x, y = ((b[0] * P + g) % W, (a[1] * P + i) % H) if vertical else ((a[0] * P + i) % W, (b[1] * P + g) % H)
                 if (x // P, y // P) in zona and not fino: continue
                 if col[y][x] != 8: col[y][x] = 8 if fino else pinta.choice(L["Muro"])
+    if len(hay) < NX * NY:  # fuera de la mascara, macizo; y la pared de las celdas que dan a ello por arriba o por la izquierda
+        for x in range(NX):
+            for y in range(NY):
+                if (x, y) not in hay:
+                    for r in range(P): col[y * P + r][x * P:x * P + P] = [8] * P
+                    continue
+                izq, arr = junto((x, y), -1, 0) not in hay, junto((x, y), 0, -1) not in hay
+                for i in range(P):
+                    if izq: col[y * P + i][x * P] = 8
+                    if arr: col[y * P][x * P + i] = 8
+                if junto((x, y), -1, -1) not in hay: col[y * P][x * P] = 8
     G = E["Grosor"] // 2; suyo = (lambda c: est(c)["Grosor"] // 2) if SE else lambda c: G
     for x in range(NX):          # esquinas sin muros alrededor: columna
         for y in range(NY):
@@ -231,7 +252,7 @@ def genera(d):
         for x, y in celdas:
             a, b = pinta.choice([2, P - 2]), pinta.choice([2, P - 2])
             if (x, y) not in zona and pinta.random() < est((x, y))["Suelto"] and col[y * P + b][x * P + a] == -1: col[y * P + b][x * P + a] = pinta.choice(est((x, y))["Muro"])
-    fijas_caja = {i: estampa(col, deco, d["BOTIN"][i][1] * P, d["BOTIN"][i][2] * P, q, LETRAS) for i, q in planos.items()}
+    fijas_caja = {i: estampa(col, deco, d["BOTIN"][i][1] * P, d["BOTIN"][i][2] * P, q, CHOCA, suelo) for i, q in planos.items()}
     emboscada = {(a, b) for e in d["EMBOSCADAS"] for a in range(e[2], e[2] + e[4]) for b in range(e[3], e[3] + e[5])}
     tienda = set(); mojada = lambda c: d.get("TARIMAS", 0) <= sala.get(c, -1) < d.get("TARIMAS", 0) + d.get("PISCINAS", 0)
     if d.get("GONDOLAS"):
@@ -292,22 +313,27 @@ def genera(d):
             x, y = random.Random(d["SEMILLA"] * 1000 + 23 + n * 10 + k).choice(sitios); puestas_e.append((x, y)); ids = ["%s_Esc%d_%d%s" % (d["ID"], n + 1, k + 1, s) for s in "ab"]
             escaleras += [(ids[0], "", ids[1], str(k + 1), ax * P + x, ay * P + y, "EscaleraSube", 32, 66), (ids[1], "", ids[0], str(k), bx * P + x, by * P + y, "EscaleraBaja", 32, 66)]
             pisa |= {(zx * P + x + q, zy * P + y + r) for zx, zy in ((ax, ay), (bx, by)) for q in range(-1, 3) for r in range(4)}
+    pasillo = set()
     if SE:
+        pas = random.Random(d["SEMILLA"] * 1000 + 29)
+        for c in celdas:
+            if c not in zona and c not in emboscada and regla(c, "CORREDOR") and pas.random() < regla(c, "CORREDOR"): corredor(col, c, pas); pasillo.add(c)
         con_centro = usadas | set(entradas)
         for c in celdas:
+            if c in pasillo: continue
             w = regla(c, "RELLENO"); q = rnd.choices(list(w), list(w.values()))[0] if w and c not in zona and c not in emboscada else ""
             if q and rellena(col, c, RELLENOS[q], LETRAS, rnd, c in con_centro): usadas.add(c)
     F = P - 1; ESQ = [(1, 1), (F, 1), (1, F), (F, F)]; cajas = []
     for i, (bid, x, y, w, h, _, tipos) in enumerate(d["BOTIN"]):
         sitios = fijas_caja[i] if i in fijas_caja else [(cx * P + a, cy * P + b) for cx in range(x, x + w) for cy in range(y, y + h) for a, b in ESQ]; sitios = [s for s in sitios if col[s[1]][s[0]] == -1 and s not in pisa]
-        for t, s in zip(tipos, rnd.sample(sitios, len(tipos))): cajas.append((t, *s))
-    sitios = [c for c in libres if c not in vecinas and not (SE and SE.es(SE.de[c], "Entrada"))]
+        for t, s in zip(tipos, rnd.sample(sitios, min(len(tipos), len(sitios)))): cajas.append((t, *s))  # una estructura estrecha puede quedarse con una menos
+    sitios = [c for c in libres if c not in vecinas and c not in pasillo and not (SE and SE.es(SE.de[c], "Entrada"))]
     for t, c in zip(d["CAJAS"], rnd.sample(sitios, len(d["CAJAS"]))):
         G = suyo(c); LIB = [(1 + G, 1 + G), (F - G, 1 + G), (1 + G, F - G), (F - G, F - G)]  # rincones de una celda de fuera
         a, b = rnd.choice([q for q in LIB if not E["Suelto"] and not SE or col[c[1] * P + q[1]][c[0] * P + q[0]] == -1] or [(M, M - 1)]); cajas.append((t, c[0] * P + a, c[1] * P + b))
     # coberturas y detalles
     for c in libres:
-        if c in usadas or c in vecinas or c in tienda or SE and regla(c, "RELLENO") or rnd.random() > .45: continue
+        if c in usadas or c in vecinas or c in tienda or c in pasillo or SE and regla(c, "RELLENO") or rnd.random() > .45: continue
         x, y = centro(c); t = rnd.choice(est(c)["Cobertura"]); a, b = rnd.choice([((0, 0), (1, 0)), ((0, 0), (0, 1)), ((-1, 0), (0, 0), (1, 0)), ((0, 0),)]) if t in (12, 13) else ((0, 0), (1, 0)), 0
         for dx, dy in a:
             if col[y + dy][x + dx] == -1: col[y + dy][x + dx] = t
@@ -387,11 +413,11 @@ def genera(d):
     cambian = sorted(random.Random(d["SEMILLA"] * 1000 + 7).sample(aptas, cuantas))
     paleta = d.get("PALETA") or {}; animar(suelo, deco, paleta.get("Agua"), paleta.get("Exterior"))
     m = {k: v for k, v in d.items() if k not in ("PORTALES", "EXTRACCION", "GUARDIAS", "CAJAS", "JEFES", "BOTIN", "PUERTAS", "RUTAS", "PATRULLAS", "SALAS_CAMBIAN", "CASAS", "PASILLOS", "TARIMAS", "PISCINAS", "GONDOLAS", "CALZADA", "SENDA", "TABIQUES", "SECTORES")}
-    m.update(BUCLE=1, W=W, H=H, T=32, suelo=suelo, col=col, deco=deco, TILE_HIT_COL=list(range(8, 16)) + [PRETIL], JUGADOR=ap[0][:2], APARICIONES=ap, GUARDIAS=guardias, PATRULLAS=patrullas, GRUPOS=d["PATRULLAS"], CAJAS=cajas, PUERTAS=puertas, ZONAS=zonas, SPAWNERS=spawn, ENLACES=d.get("ENLACES", []),
+    m.update(BUCLE=1, W=W, H=H, T=32, suelo=suelo, col=col, deco=deco, TILE_HIT_COL=list(range(8, 16)) + [PRETIL] + (SOLIDOS_PROPS if d.get("PALETA", {}).get("Props") else []), JUGADOR=ap[0][:2], APARICIONES=ap, GUARDIAS=guardias, PATRULLAS=patrullas, GRUPOS=d["PATRULLAS"], CAJAS=cajas, PUERTAS=puertas, ZONAS=zonas, SPAWNERS=spawn, ENLACES=d.get("ENLACES", []),
              PORTALES=pasos + escaleras, PLANTAS=[i in altas for i in range(len(d["BOTIN"]))], EXTRACCION=[(e[0], e[1], *centro((e[2], e[3]))) for e in d["EXTRACCION"]], TIPOS_SALIDA={e[0]: e[4] for e in d["EXTRACCION"] if len(e) > 4}, JEFES=[(j[0], j[1], *centro((j[2], j[3]))) for j in d["JEFES"]],
              SALAS_CAMBIAN=[(grupo, x * P + 1, y * P + 1, P - 1, P - 1) for x, y in cambian],
              ZONAS_BOTIN=[(b[0], b[1] * P + 1, b[2] * P + 1, b[3] * P - 1, b[4] * P - 1) for b in d["BOTIN"]])
-    if SE: m["SECTORES"] = {"Celdas": " ".join("".join(chr(65 + SE.de[x, y]) for x in range(NX)) for y in range(NY)), "Lista": [{"Id": s["Id"], "Papeles": s["Papeles"], "Riesgo": s["Riesgo"]} for s in SE.lista]}
+    if SE: m["SECTORES"] = {"Celdas": " ".join("".join(chr(65 + SE.de.get((x, y), 0)) for x in range(NX)) for y in range(NY)), "Lista": [{"Id": s["Id"], "Papeles": s["Papeles"], "Riesgo": s["Riesgo"]} for s in SE.lista]}
     def comprobar():
         pie = {e[0]: (e[4] + 1, e[5] + 2) for e in escaleras}; sube = {pie[e[0]]: [pie[e[2]]] for e in escaleras}; vis, pila = {ap[0][:2]}, [ap[0][:2]]
         while pila:

@@ -8,7 +8,8 @@ Promise.all([0,1,2,3].map(async()=>{ while(cola.length) await uno(cola.shift());
 module.exports=X=>{
 const VARIOS=Object.keys(X.G('DatosGame').getChild('Mapas').getChild(X.MAPA).toJSObject().Planos||{}), CLAVE=!VARIOS.length||X.ESC===X.G('DatosGame').getChild('Mapas').getChild(X.MAPA).getChild('Escena').getAsString()?X.MAPA:X.ESC;
 const {nueva,lay,paso,G,assert,avisos,MAPA,ESC}=X, E=G('Expedicion'), Se=G('ConfigGame').getChild('Debug').getChild('Semilla'), C0=lay().instances.find(q=>q.name==='Colisiones'), PL=JSON.parse(G('DatosGame').getChild('Cartografia').getChild(CLAVE).getChild('Plano').getAsString());
-const LADO=256, celdaDe=(x,y)=>[Math.floor((x-C0.x)/LADO),Math.floor((y-C0.y)/LADO)].map((v,i)=>{ const n=i?PL.Filas:PL.Columnas; return ((v%n)+n)%n; }).join(','), ord=s=>[...s].sort().join(' ');
+const LADO=256, celdaDe=(x,y)=>[Math.floor((x-C0.x)/LADO),Math.floor((y-C0.y)/LADO)].map((v,i)=>{ const n=i?PL.Filas:PL.Columnas; return ((v%n)+n)%n; }).join(','), ord=s=>[...s].filter(c=>SALAS.has(c)).sort().join(' '); // las celdas macizas (MASCARA) no son de ninguna sala: el paseo a saltos las pisa, el jugador no
+const SALAS=new Set(PL.Habitaciones.flatMap(h=>h.Celdas));
 const monta=(s,vuelve)=>{ if(!vuelve){ E.getChild('Estado').setString('Terminada'); Se.setNumber(s); } const sc=nueva(ESC); for(let i=0;i<8&&!(sc.lsNivelEstado&&sc.lsNivelEstado.listo);i++) paso(sc); assert(sc.lsCartoE,'el nivel no se monta'); return sc; };
 let pasos=0, bordes=0; const TIPOS=['Extraido','Muerto','Abandonado'];
 for(let s=1;s<=Number(process.env.SEMILLAS);s++){ let S=s*7919; const rnd=()=>{ S=(S*1103515245+12345)%2147483648; return S/2147483648; }, w=ESC.slice(5)+' semilla '+s;

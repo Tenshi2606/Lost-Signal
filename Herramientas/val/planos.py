@@ -17,17 +17,25 @@ def piezas(D):
     for n, e in ESTRUCTURAS.items():
         f = e["Plano"]; H, W = len(f), len(f[0])
         if (H + 1) % 8 or (W + 1) % 8 or {len(l) for l in f} != {W}: mal.append("%s no mide 8n - 1 tiles" % n); continue
-        if set("".join(f)) - {".", "C", "L", *LETRAS}: mal.append("%s usa letras que no existen" % n)
+        if set("".join(f)) - {".", "C", "L", *LETRAS, *PROPS}: mal.append("%s usa letras que no existen" % n)
         if "".join(f).count("C") < len(e["Cajas"]): mal.append("%s tiene mas cajas que sitios C" % n)
+        if e["Categoria"] not in FAMILIAS or set(e["Papeles"]) - set(PAPELES): mal.append("%s: categoria o papeles que no existen" % n)
+        if {q for l in e.get("Cambia", {}).values() for q in l} - {".", *LETRAS, *PROPS}: mal.append("%s: Cambia usa letras que no existen" % n)
+        cajas = [t for q in e["Cajas"] for t in (q if isinstance(q, list) else [q])]
         if e["Zona"] not in D["ZonasBotin"]: mal.append("%s: no existe la zona %s" % (n, e["Zona"]))
-        mal += ["%s: no existe %s" % (n, t) for t in e.get("Tropa", []) if t not in D["Enemigos"]] + ["%s: no existe la caja %s" % (n, t) for t in e["Cajas"] if t not in D["Contenedores"]]
-        tapa = [(x, y) for c in range(0, W, 8) for k in (2, 3) for x, y in ((c + k, 0), (c + k, 1), (c + k, H - 1), (c + k, H - 2)) if f[y][x] in LETRAS] + [(x, y) for c in range(0, H, 8) for k in (2, 3) for x, y in ((0, c + k), (1, c + k), (W - 1, c + k), (W - 2, c + k)) if f[y][x] in LETRAS]
+        mal += ["%s: no existe %s" % (n, t) for t in e.get("Tropa", []) if t not in D["Enemigos"]] + ["%s: no existe la caja %s" % (n, t) for t in cajas if t not in D["Contenedores"]]
+        tapa = [(x, y) for c in range(0, W, 8) for k in (2, 3) for x, y in ((c + k, 0), (c + k, 1), (c + k, H - 1), (c + k, H - 2)) if f[y][x] in CHOCA] + [(x, y) for c in range(0, H, 8) for k in (2, 3) for x, y in ((0, c + k), (1, c + k), (W - 1, c + k), (W - 2, c + k)) if f[y][x] in CHOCA]
         if tapa: mal.append("%s tapa el sitio de una puerta en %s" % (n, tapa[:4]))
-        L = {(x, y) for y in range(H) for x in range(W) if f[y][x] not in LETRAS}; v = [next(iter(L))]; L -= set(v)
+        L = {(x, y) for y in range(H) for x in range(W) if f[y][x] not in CHOCA}; v = [next(iter(L))]; L -= set(v)
         for x, y in v:
             for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
                 if q in L: L.remove(q); v.append(q)
         if L: mal.append("%s tiene sitios sin salida: %s" % (n, sorted(L)[:4]))
+        v = [(x, y) for y in range(H) for x in range(W) if (x in (0, W - 1) or y in (0, H - 1)) and f[y][x] not in CHOCA]; vis = set(v)  # desde fuera y sin pasar por una subida
+        for x, y in v:
+            for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= a < W and 0 <= b < H and (a, b) not in vis and f[b][a] not in CHOCA and f[b][a] not in UNE: vis.add((a, b)); v.append((a, b))
+        if any(f[y][x] in ELEVADO for x, y in vis): mal.append("%s: a lo elevado se llega sin subir por una rampa o escalera" % n)
     return mal
 def ficha(n):
     p = cargar(sys.argv[1]); D = to_py(gvar(p, "DatosGame")); e = planos.de_escena(p, D, n); import importlib; m = importlib.import_module(n.lower())
