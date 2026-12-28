@@ -38,6 +38,16 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 298: plantillas, ventanas del HUD y código (unos 10 minutos)
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | «Equipar rápido» > Granada: pon 2 de una y 1 de otra. En Curar, tres objetos distintos. Pulsa Equipar. | Lleva lo que tengas de cada uno; dice lo que falta y cuánto cuesta. | |
+| 2 | Cambia algo, espera a «Guardada», cierra el juego sin cerrar el panel y vuelve a entrar. Abre otra partida. | La plantilla sigue igual; la otra partida tiene las suyas. | |
+| 3 | «Guardar lo que llevo» sobre una plantilla con cosas, y «Vaciar». | Piden una segunda pulsación. | |
+| 4 | En un mapa con misiones, pulsa J varias veces; sal y entra. En móvil, el botón MIS. | La ventana se pliega y se despliega, y se queda como la dejaste. No tapa el tiempo. | |
+| 5 | Con un amigo: «Copiar» el código y «Pegar» en el otro. Separaos, que uno caiga y que uno cierre el juego. | El código entra solo. Su fila dice los pasos, el mapa, «Caído» o «Sin señal». Cada uno conserva sus plantillas. | |
+
 ## Fases 293 a 297: embestida, equipo rápido, tiempo, final y colinas (unos 20 minutos)
 
 | # | Qué hacer | Qué debe pasar | Resultado |

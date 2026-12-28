@@ -1167,3 +1167,9 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Cómo:** `Perfil.Plantillas` es aditivo (sin subir versión; se sanea al cargar). Se guarda qué objeto es, no una pieza concreta: al equipar se toma la que esté más entera y con más accesorios. La pantalla es una parte propia del inventario (`Config.UI.Paneles.equipar.Propio`), porque el panel de filas no sirve para una rejilla.
 - **Límite:** la plantilla no recuerda los accesorios montados en un arma.
 - **Estado:** implementada; vista en el motor sin ventana, sin jugar a mano.
+
+## ADR-179 — Varios consumibles por plantilla y ventanas del HUD (EST-133 y 134)
+- **Decisión (pedida por el usuario):** en una plantilla, Curar, Tratar y Granada son listas `[{Id, N}]`; la forma de antes, `{Id, N}`, se lee igual (aditivo, sin subir versión). Cada cambio pide guardar un segundo después del último, para no escribir en cada clic. Misiones, amigos y tiempo se dibujan en un solo bloque con los colores del HUD; `lsTiempo` ya no dibuja, solo cuenta.
+- **Rendimiento:** medido con el motor real sin ventana y sin dibujar, en Nivel 1 y Búnker: unos 3 ms de lógica por fotograma, de los 16,7 que hay. Lo más caro son las sombras del motor (0,4 ms) y separar enemigos de paredes (0,2 ms). No se toca: ganar tan poco no compensa el riesgo. Lo que cuesta dibujar en un equipo real sigue sin medir (EST-12).
+- **Límite:** no se puede poner nombre a una plantilla (se ve el de su arma); los accesorios del arma siguen sin recordarse.
+- **Estado:** implementada; vista en el motor sin ventana, sin jugar a mano.
