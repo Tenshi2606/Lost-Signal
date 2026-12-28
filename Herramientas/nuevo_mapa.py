@@ -77,7 +77,7 @@ ins = [tm("Suelos", M.suelo), tm("Decoraciones", M.deco), tm("Colisiones", M.col
 anim = lambda o, n: next(i for i, a in enumerate(next(x for x in p["objects"] if x["name"] == o)["animations"]) if a["name"] == n)
 dibujo = lambda o, n: [{"name": "animation", "value": anim(o, n)}]  # la animacion con la que se ve en el editor
 for k, (t, c, r) in enumerate(M.CAJAS):
-    ins.append(nueva("Contenedor", c * T + 16, r * T + 16, [ivar("Tipo", t), ivar("Id", "%s_Caja%d" % (M.ID, k + 1))], b=NUEVA, zOrder=4, numberProperties=dibujo("Contenedor", t)))
+    ins.append(nueva("Contenedor", c * T + 16, r * T + 16, [ivar("Tipo", t), ivar("Id", "%s_Caja%d" % (M.ID, k + 1))] + ([ivar("Fija", 1)] if (c, r) in getattr(M, "CAJAS_FIJAS", ()) else []), b=NUEVA, zOrder=4, numberProperties=dibujo("Contenedor", t)))
 for k, (a, c, r, *ll) in enumerate(getattr(M, "PUERTAS", [])):
     ins.append(nueva("Puerta", c * T, r * T, [ivar("Id", "%s_Puerta%d" % (M.ID, k + 1))] + [ivar("Llave", q) for q in ll], b=NUEVA, zOrder=4, numberProperties=dibujo("Puerta", a)))
 for n, c, r, m, *extra in M.GUARDIAS:

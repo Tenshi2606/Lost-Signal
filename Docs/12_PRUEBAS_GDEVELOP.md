@@ -38,6 +38,21 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fases 293 a 296: embestida, equipo rápido, tiempo, final y colinas (unos 20 minutos)
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Embiste (V) con pistola, rifle y arma cuerpo a cuerpo. | El arma empuja hacia delante; la casilla se vacía y se rellena. | |
+| 2 | Agáchate (C) y levántate apuntando a los lados. | El arma baja y sube con el cuerpo. | |
+| 3 | Pelea con un robot de élite: recarga o cúrate cerca de él. | Embiste entonces, con aviso, y no a cada momento. Si choca con un muro, queda aturdido. | |
+| 4 | Vacía tu equipo e intenta salir. | Aviso con lo que falta y panel para equiparte. | |
+| 5 | «Equipar rápido» desde el inventario, el selector y una tienda; en ordenador y en móvil. | Dice de dónde sale cada cosa y su precio; «Equipar todo» pide confirmar antes de gastar. | |
+| 6 | Entra a un mapa, abre el inventario y luego la pausa. | El contador sigue con el inventario y se para con la pausa. | |
+| 7 | Pon `Mapas.Nivel0.Tiempo` = 70 y espera. | Grietas en el último minuto; a cero mueres y pierdes el botín. Déjalo después en 900. | |
+| 8 | Muere peleando. | Un momento después el espacio se rompe y luego sale lo perdido. | |
+| 9 | Páramo: sube a las tres colinas y atrae enemigos. | Solo se sube por las rampas; ellos también llegan arriba. | |
+| 10 | Con un amigo: salid juntos, uno con carga más lenta. | Túnel hasta estar los dos; el tiempo empieza igual para ambos. | |
+
 ## Fases 285 a 289: mapas por sectores (unos 30 minutos)
 
 Rama `claude/project-thread-yps30g` (PR #115). Los tres mapas están en el selector de expedición, pestaña Pruebas. Para repetir un plano: en GDevelop, variables globales > `ConfigGame` > `Debug` > `Semilla`, pon el número y previsualiza; al acabar, déjala en 0.

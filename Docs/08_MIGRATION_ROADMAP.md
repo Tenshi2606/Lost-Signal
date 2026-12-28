@@ -313,6 +313,16 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-124 | Grupos de enemigos por sector (ADR-171) | **Hecho y simulado;** falta jugarlo |
 | ◐ EST-125 | Altura simulada: pasarela y loma (ADR-172) | **Prototipo;** falta probar la persecución a mano |
 
+#### Embestida, tiempo, final y equipo rápido (28-dic, fases 293 a 296, `Docs/41`)
+
+| Tarea | Qué | Estado |
+|---|---|---|
+| ◐ EST-126 | Embestida con el arma, enfriamiento, élite que embiste, arma más baja al agacharse (ADR-173) | **Hecho;** falta jugarlo |
+| ◐ EST-127 | Tiempo por mapa y túnel de espera con amigos (ADR-174 y 175) | **Hecho;** faltan los minutos definitivos y dos aparatos |
+| ◐ EST-128 | Final al morir: el espacio se rompe (ADR-175) | **Hecho;** falta verlo a mano |
+| ◐ EST-129 | Equipo mínimo y equipar rápido (ADR-176) | **Hecho;** falta un móvil real |
+| ◐ EST-130 | Colinas de dos alturas en el Páramo (ADR-177) | **Prototipo** para probar |
+
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
 2. Primera expedición guiada y un motivo para volver (EST-43).
