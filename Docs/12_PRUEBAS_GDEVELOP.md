@@ -38,6 +38,23 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 300 (Director de Expedición, `Docs/42`; unos 15 minutos)
+
+Preparar: en GDevelop, variables globales > `ConfigGame` > `Debug` > `Director` = 1. **Al terminar, vuelve a dejarlo en 0** y `Acontecimiento` vacío. Para ver uno concreto, escribe su nombre en `Debug` > `Acontecimiento` antes de lanzar el juego: sale a los pocos segundos de entrar en un mapa.
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Entra en el Nivel 0 y juega normal 8 o 10 minutos. | Panel verde arriba a la izquierda. Los primeros 35 s, nada. Luego algo cada minuto o minuto y medio, no siempre lo mismo. | |
+| 2 | `Acontecimiento` = `Fallo_Electrico`, en el Nivel 1. | «Se ha ido la luz en esta zona». Se apagan las lámparas cercanas y vuelven en 35 s. | |
+| 3 | `Escape_Vapor`, en el Nivel 1. Búscalo por el sonido. | Vapor saliendo de un rincón. No hace daño. | |
+| 4 | `Restos_Expedicion`. Abre el mapa (M) y ve a la señal. | Aviso con la dirección, aro «Rastro» en el mapa y un petate que se abre. Al abrirlo se acaba. | |
+| 5 | `Disparos_Lejos`, en el Búnker. Acércate. | Disparos a lo lejos; al llegar, dos bandos de robots peleando. **Nunca aparecen delante de ti.** | |
+| 6 | `Emboscada`. | Sin aviso, solo ruidos. Los Skorn están cerca de una caja, no encima de ti. | |
+| 7 | `Puerta_Trabada`, en el Nivel 1. | Una puerta no se abre durante 25 s y luego sí. Nunca te deja encerrado. | |
+| 8 | Con algo en marcha, extrae. Otra vez, muere. Otra, cruza un portal y vuelve. | Nada se queda sonando ni apagado. Al volver no hay enemigos ni cajas repetidos. | |
+| 9 | Enlaza una salida. | No empieza nada nuevo mientras sales. | |
+| 10 | Juega en el Bosque o el Páramo. | Pasa menos que en interiores, sin repetir siempre el mismo ruido. | |
+
 ## Fase 299 (plantillas, comparar y salidas con un amigo)
 
 | # | Qué hacer | Qué debe pasar | Resultado |

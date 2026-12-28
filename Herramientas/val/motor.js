@@ -10,7 +10,7 @@ if (!fs.existsSync(path.join(DE, "node_modules/gdcore-tools"))) { console.error(
 let pw; try { pw = createRequire(DE + "/x.js")("playwright"); } catch (e) { pw = require("playwright"); }
 const JUGABLES = ["Santuario"].concat(JSON.parse(fs.readFileSync(json, "utf8")).layouts.map(l => l.name).filter(n => n.startsWith("Mapa_")));
 const ESCENAS = pide.length ? pide : JUGABLES, N = +(op.fotogramas || 2000), SEMILLA = +(op.semilla || 1), OBJ = ["Contenedor", "PuntoExtraccion", "Portal", "Skorn", "Interruptor", "Terminal", "Cuerpo", "Puerta", "Vendedor", "MesaTrabajo", "Instalacion", "TV_MapaSelector"];
-const RUIDO = /gdevelop-app|GPU stall|ERR_FAILED|resource ""|No path was found/; // avisos del motor que no son del juego
+const RUIDO = /gdevelop-app|GPU stall|Driver Message \(OpenGL, Performance|ERR_FAILED|resource ""|No path was found/; // avisos del motor que no son del juego
 
 // Dentro de la pagina: reloj falso, paso a mano y ayudas
 const dentro = semilla => {
@@ -19,7 +19,7 @@ const dentro = semilla => {
   Math.random = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   window.requestAnimationFrame = f => cola.push(f); window.cancelAnimationFrame = () => {};
   window.paso = (n, dibuja) => { // solo se dibuja el ultimo fotograma, si se pide: dibujar es lo lento
-    const R = window.juego && window.juego.getRenderer().getPIXIRenderer(); if (R && !R.lsRender) { R.lsRender = R.render; R.render = function () { if (window.dibuja) return R.lsRender.apply(R, arguments); }; }
+    const R = window.juego && window.juego.getRenderer().getPIXIRenderer(); if (R && !R.lsRender) { R.lsRender = R.render; R.render = function (o, q) { if (window.dibuja || q && q.renderTexture) return R.lsRender.apply(R, arguments); }; }
     for (let i = 0; i < n; i++) { window.dibuja = dibuja && i === n - 1; T += 17; const c = cola; cola = []; c.forEach(f => f(T)); }
   };
   window.V = r => r.split(".").reduce((v, k, i) => i ? v.getChild(k) : v.get(k), window.juego.getVariables());

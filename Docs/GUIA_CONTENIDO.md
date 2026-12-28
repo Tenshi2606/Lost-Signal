@@ -139,6 +139,7 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Mapa por sectores, papel, regla, estructura, cobertura u otro plano de un mapa (fases 285 a 289, ADR-167 a 169) | la tabla de `Docs/39` §2 | `sectores.py`, `lsReparto` pieza Sectores, `lsDatos.escena` |
 | Estructura, variante, contenedor o tile del catálogo (ADR-170) | `Docs/40` §1 | `estructuras.py`, `arte_props.py` |
 | Grupo de enemigos, ronda o emboscada (ADR-171) | `DatosGame.Grupos` y `Mapas.<Id>.Reparto.Enemigos.Grupos` (`Docs/40` §3) | `lsReparto` pieza Grupos |
+| Algo que pasa durante la expedición: apagón, disparos lejos, un hallazgo (fase 300, ADR-182) | `DatosGame.Acontecimientos.<Id>` y, si avisa, `Textos.Director.<Id>` (es y en). Cuánto pasa: `Config.Director` y `Mapas.<Id>.Director` (`Docs/42` §3) | `lsDirectorExpedicion` |
 | Plataforma, loma, rampa o escalera (ADR-172) | letras `^ , = / | %` en una estructura (`Docs/40` §4) | `val/planos.py` |
 | Colina, segunda altura (`;`) o estructura al aire libre (`Abierta` 1, ADR-177) | `Docs/41` §6 | `estructuras.py`, `backrooms.py` |
 | Tiempo máximo de un mapa (ADR-174) | `Mapas.<Id>.Tiempo` (segundos; 0 = sin límite); avisos y contador, `Config.Tiempo` | `lsTiempo` |

@@ -37,6 +37,7 @@ Empieza por `CLAUDE.md` (reglas) y luego solo lo que toque la tarea.
 | Mapas por sectores, papeles, estructuras y varios planos por mapa | `39_GENERADOR_POR_SECTORES.md` |
 | Estructuras, geometría, grupos de enemigos y altura | `40_ESTRUCTURAS_GEOMETRIA_GRUPOS_Y_ALTURA.md` |
 | Embestida, tiempo del mapa, túnel, final al morir, plantillas de equipar rápido y colinas | `41_EMBESTIDA_EQUIPO_TIEMPO_Y_FINAL.md` |
+| Director de Expedición, acontecimientos y qué hacer con cada mapa | `42_DIRECTOR_DE_EXPEDICION.md` |
 | Auditoría del generador de la que salió lo anterior (aprobada y hecha en las fases 285 a 289) | `38_AUDITORIA_GENERADOR_DE_MAPAS.md` |
 
 `historico/`: auditorías, planes y propuestas ya hechos o superados. Dentro de ellos, los nombres de otros documentos se refieren a cómo estaban entonces.

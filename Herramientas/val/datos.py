@@ -898,6 +898,41 @@ for k, v in D.get("Vendedores", {}).items():
 for k, d in I.items():
     if d.get("Tipo") == "mejora" and k not in SUST and MODS: avisos.append(f"Items.{k}: mejora sin modulo que la sustituya")
 usadas |= {t for x in D["PuntosInteres"].values() for t in [x.get("Suelto")] + [c.get("Tabla") for c in x["Cajas"]]}
+# Director de Expedicion (ADR-182, Docs/42)
+_CD, _CATS, _PERF = D["Config"]["Director"], {"Enemigos", "Ambiente", "Descubrimiento", "Especial"}, {"Cerrado", "Abierto", "Hibrido"}
+_CAMPOS = {"Luz": {"Modo", "Radio"}, "Sonido": {"Sonido", "Cada"}, "Visual": {"VFX", "Cada"}, "Ruido": {"Alcance"}, "Puerta": set(), "Ronda": {"Puntos", "Radio"}, "Grupo": set(), "Caja": {"Tipo", "Tabla"}, "Mapa": {"Dura"}}
+if any(not isinstance(_CD.get(c), (int, float)) or _CD[c] <= 0 for c in ("Paso", "Evalua", "Decide", "Inicio", "Fin", "Max", "Aviso", "Salida", "LejosSalida", "Entre", "Monotonia", "Repite", "Misma", "Nuevo", "Premios")) or not 0 < _CD["Espera"]["Min"] <= _CD["Espera"]["Max"]: err("Config.Director: falta un numero > 0, o Espera Min > Max")
+for k, m in _CD["Momentos"].items():
+    if set(m) != _CATS | {"Nada"} or min(m.values()) < 0 or m["Nada"] <= 0: err(f"Config.Director.Momentos.{k}: un peso por categoria y Nada > 0 (siempre puede no pasar nada)")
+for k, q in D["Acontecimientos"].items():
+    w, z = f"Acontecimientos.{k}", q.get("Donde", {}); _al = {e.get("Al", "Empieza") for e in q["Efectos"]}
+    if q.get("Categoria") not in _CATS or not q.get("Peso", 0) > 0 or not q.get("Veces", 0) >= 1 or not q.get("Dura", 0) > 0 or q.get("Espera", -1) < 0: err(f"{w}: Categoria conocida, Peso, Veces y Dura > 0 y Espera >= 0")
+    if q["Veces"] > 1 and q["Espera"] < 60: err(f"{w}: si se repite, Espera de 60 s o mas")
+    if set(z.get("Perfiles", ["?"])) - _PERF or set(z.get("Papeles", ["?"])) - set(D["Papeles"]) or z.get("Sector") not in ("", "Nuevo", "Otro") or not 0 <= z.get("Min", -1) < z.get("Max", 0): err(f"{w}.Donde: Perfiles, Papeles, Sector (Nuevo, Otro o vacio) y Min < Max")
+    if z.get("Sitio") not in {"Libre", "Rincon", "Luz", "Puerta", "Terminal", "Caja", "Buena", "Lugar"}: err(f"{w}.Donde: Sitio '{z.get('Sitio')}' no esta en SITIOS")
+    if set(q.get("Cuando", {})) - {"Desde", "Hasta", "TensionMin", "TensionMax", "ExploradoMin", "ExploradoMax", "VidaMax", "Salida"} or set(q.get("Fin", [])) - {"Llegas", "Limpio", "Abierta"} or set(q.get("Cancela", [])) - {"Combate", "Salida", "Lejos"}: err(f"{w}: Cuando, Fin o Cancela con algo que no existe")
+    if _al - {"Empieza", "Cerca", "Fin"} or ("Cerca" in _al) != (q.get("Cerca", 0) > 0): err(f"{w}: un efecto con Al = Cerca y la distancia Cerca van juntos")
+    if not any(e["Efecto"] != "Mapa" for e in q["Efectos"]) and z.get("Sitio") not in ("Buena", "Caja", "Terminal"): err(f"{w}: una marca en el mapa donde no hay nada")
+    for e in q["Efectos"]:
+        n = e.get("Efecto")
+        if n not in _CAMPOS or _CAMPOS[n] - set(e): err(f"{w}: Efecto '{n}' desconocido o le falta {sorted(_CAMPOS.get(n, set()) - set(e))}"); continue
+        if n == "Luz" and e["Modo"] not in ("Apaga", "Falla"): err(f"{w}: Luz.Modo Apaga o Falla")
+        if n == "Sonido" and (e["Sonido"] not in D["Sonidos"] or not 0 < e["Cada"]["Min"] <= e["Cada"]["Max"]): err(f"{w}: Sonido '{e['Sonido']}' no existe, o Cada mal")
+        if n == "Visual" and (e["VFX"] not in D["VFX"] or e["Cada"] < 0.25): err(f"{w}: VFX '{e['VFX']}' no existe, o Cada menor de 0,25 s")
+        if n == "Caja" and (e["Tipo"] not in D["Contenedores"] or e["Tabla"] not in TL or not q.get("Premio")): err(f"{w}: Caja con Tipo y Tabla que existan, y Premio = 1")
+        if n == "Caja": usadas.add(e["Tabla"])
+        if n == "Grupo":
+            _gs = [b.get("Encuentro") for b in e.get("Bandos") or [e]]
+            if set(_gs) - set(D["Encuentros"]): err(f"{w}: Encuentro que no existe: {_gs}")
+            elif sum(D["Encuentros"][g]["Cantidad"] for g in _gs) > _CD["Enemigos"]["Margen"]: err(f"{w}: mas enemigos que Config.Director.Enemigos.Margen: no saldria nunca")
+            if e.get("Al") != "Cerca" or q["Cerca"] < 700: err(f"{w}: un Grupo, solo Al = Cerca y a 700 px o mas (lejos no se simula y delante de ti no aparece)")
+            if z["Min"] <= q["Cerca"]: err(f"{w}: Donde.Min debe pasar de Cerca, o apareceria al momento")
+            if e.get("Viene") and not q.get("Forzoso"): err(f"{w}: un Grupo que viene a por ti necesita Forzoso = 1")
+if set(D["Textos"]["Director"]) - set(D["Acontecimientos"]) - {"Marca"}: err("Textos.Director: un texto de un acontecimiento que no existe (sin texto = no se avisa)")
+for k, m in D["Mapas"].items():
+    q = m.get("Director")
+    if q is None: avisos.append(f"Mapas.{k}: sin Director"); continue
+    if q.get("Perfil") not in _PERF or not q.get("Tope", 0) >= 1 or set(q.get("Sin", [])) - set(D["Acontecimientos"]): err(f"Mapas.{k}.Director: Perfil Cerrado/Abierto/Hibrido, Tope >= 1 y Sin con acontecimientos que existan")
 for k in TL:
     if k not in usadas: avisos.append(f"TablasLoot.{k}: ninguna fuente la usa")
 for k, d in I.items():
