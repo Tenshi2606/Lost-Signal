@@ -38,7 +38,7 @@ Una emboscada es un guardia quieto en un rincón mirando al sitio; no hay compor
 
 Un nivel más, hecho con tiles: `ELEVADO` (suelo de arriba), `UNE` (escalera o rampa) y un borde que choca pero deja ver y disparar. No hay 3D, ni ventaja de tiro desde arriba, ni pasar por debajo. La IA, las colisiones y la cartografía no cambian. `val/planos.py` falla si a lo elevado se llega sin subir.
 
-Estructuras: `Pasarela` (escaleras) y `Loma` (rampas).
+Estructuras: `Pasarela` (escaleras) y `Loma` (rampas). Con segunda altura: `Meseta` y `Cresta` (`Docs/41` §6).
 
 En el motor sin ventana, un enemigo subió la escalera del Búnker (planos B y C) y llegó a lo alto sin entrar en muro. En la loma del Páramo llegó en una prueba y en otra, con otro destino, no llegó en el tiempo dado (sin entrar en muro). **Probarlo a mano** (`Docs/12`).
 

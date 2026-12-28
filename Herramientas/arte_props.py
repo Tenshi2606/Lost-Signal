@@ -89,7 +89,11 @@ def rampa(l):
 def elevado(l):
     l.d.rectangle([0, 0, 31, 31], fill=rgb("#98925f"))
     for x, y in ((4, 6), (19, 3), (11, 17), (26, 20), (6, 27), (21, 29)): l.d.line([x, y, x + 1, y - 3], fill=rgb("#bcb67c")); l.d.line([x + 3, y, x + 3, y - 2], fill=rgb("#6e6a44"))
-TILES = {64: estanteria, 65: palet, 66: deposito, 67: maquina, 68: servidores, 69: transformador, 70: armero, 71: tuberias, 72: derruido, 73: escritorio, 74: camilla, 75: sacos, 76: cama, 77: sofa, 78: laboratorio, 79: cinta, 80: banco, 81: tanque, 82: borde, 83: rampa, 84: elevado,
+def cima(l):  # el segundo nivel: lo mismo, mas claro y seco
+    l.d.rectangle([0, 0, 31, 31], fill=rgb("#bdb685"))
+    for x, y in ((5, 9), (21, 6), (13, 20), (27, 26), (3, 29)): l.d.line([x, y, x + 1, y - 3], fill=rgb("#dcd6a6"))
+    for x, y in ((9, 27), (24, 15), (15, 4)): l.d.rectangle([x, y, x + 2, y + 1], fill=rgb("#8f8960"))
+TILES = {64: estanteria, 65: palet, 66: deposito, 67: maquina, 68: servidores, 69: transformador, 70: armero, 71: tuberias, 72: derruido, 73: escritorio, 74: camilla, 75: sacos, 76: cama, 77: sofa, 78: laboratorio, 79: cinta, 80: banco, 81: tanque, 82: borde, 83: rampa, 84: elevado, 85: cima,
          86: plataforma, 88: papeles, 89: rastro, 90: cables, 91: silla, 92: hoguera, 93: casquillos, 94: aceite, 95: franja}
 def filas(semilla="props"):
     """Las filas 8-11 del atlas (8 x 4 tiles)."""

@@ -130,6 +130,8 @@ RECETAS = {
  # ---------- Final de partida ----------
  "CuentaPaso": {"capas": [T(0, .03, .6, 1200), R(0, .01, .4, 9000)], "vol": .25, "grupo": "Interfaz", "tono": (.95, 1.1)},
  "CuentaFin": {"capas": [T(0, .1, .4, 784), T(.07, .3, .45, 1175), M(.07, .3, .2, 2350, 3520)], "eco": (.35, .25, 5000), "vol": .5, "grupo": "Interfaz"},
+ "Grieta": {"capas": [R(0, .02, .9, 12000, hp=2500), M(.01, .22, .5, 1900, 2870, 4150), R(.06, .02, .7, 12000, hp=2500), M(.07, .16, .35, 2450, 3600), R(.14, .015, .6, 12000, hp=3000), T(0, .7, .8, 74, 38), S(.1, .6, .3, 90, 400)], "eco": (.9, .45, 2600), "fuerza": 1.6, "vol": .6, "tono": (.94, 1.05), "mas": {"Prioridad": 2}},
+ "Colapso": {"capas": [T(0, 2.4, 1.2, 70, 24), R(0, 2.2, .8, 300, 2400), T(.1, 1.9, .5, 210, 40, "sierra")] + [x for i in range(14) for x in (R(i * .11, .02, .7 - i * .03, 12000, hp=2500), M(i * .11 + .01, .14, .35 - i * .015, 1500 + (i * 737) % 1900, 2600 + (i * 911) % 2300))], "eco": (1.3, .55, 1800), "fuerza": 1.9, "vol": .85, "mas": {"Prioridad": 2}},
  "Perdida": {"capas": [T(0, .5, .6, 180, 60, "sierra"), R(0, .4, .4, 2600, 300), T(.05, .7, .5, 92, 55)], "eco": (.7, .35, 1200), "fuerza": 1.4, "vol": .6},
 }
 # Bucles: (dur, capas, volumen, tono del ruido...). ("n", desde Hz, hasta Hz, vol, vaivenes por vuelta, profundidad) ruido; ("t", Hz, vol, vaivenes, profundidad, onda) tono; ("g", [tiempos], receta de capas, vol) golpes con su eco dando la vuelta

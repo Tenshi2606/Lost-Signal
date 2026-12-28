@@ -1138,3 +1138,26 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Por qué:** una altura real obliga a cambiar tiro, vista, navegación y cartografía; antes de eso se consulta.
 - **Límite:** sin pasos por debajo ni ventaja de altura.
 - **Estado:** prototipo.
+
+## ADR-173 — La embestida del élite es un patrón, no una IA aparte (EST-126)
+- **Decisión:** el élite usa el patrón `Embestida` que ya había, con dos datos nuevos: `Empuja` y `Astuta` (cuándo le conviene). El golpe con el arma y el arma baja al agacharse van en `lsArmas.sostener`, igual para todos.
+- **Estado:** implementada y simulada.
+
+## ADR-174 — Tiempo máximo por mapa (EST-127)
+- **Decisión:** `Mapas.<Id>.Tiempo`; lo gastado vive en `Expedicion.Mapas.<Id>.Reloj`. A cero, mueres sin que un amigo te pueda levantar. No corre en pausa ni en cinemáticas.
+- **Límite:** cerrar el juego a media expedición sigue la regla de siempre; el reloj no cuenta fuera del juego.
+- **Estado:** implementada; los minutos son una propuesta.
+
+## ADR-175 — Final y túnel dibujados por código (EST-127 y 128)
+- **Decisión:** `lsDimension` dibuja grietas, rotura y túnel con un Shape Painter; no captura la pantalla. `lsResumen` espera a que acabe. El túnel es una cinemática de `lsCine` con tope de espera.
+- **Estado:** implementada; vista en el motor sin ventana.
+
+## ADR-176 — Equipo mínimo con salida de emergencia (EST-129)
+- **Decisión:** sin arma, munición, curación y armadura no se sale, salvo que no haya forma de conseguirlo. «Equipar rápido» usa lo tuyo, luego el kit gratis y al final la tienda más barata; gastar pide una segunda pulsación.
+- **Por qué:** sin la excepción, una partida sin créditos quedaría bloqueada.
+- **Estado:** implementada.
+
+## ADR-177 — Dos alturas y estructuras abiertas (EST-130)
+- **Decisión:** amplía ADR-172 con una segunda altura (tile 85), con las mismas reglas de borde y rampa, y `Abierta` = 1 para que una colina no se trate como edificio.
+- **Límite:** igual que ADR-172: sin ventaja de altura.
+- **Estado:** prototipo.

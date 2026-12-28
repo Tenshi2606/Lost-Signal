@@ -35,6 +35,7 @@ def piezas(D):
         for x, y in v:
             for a, b in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
                 if 0 <= a < W and 0 <= b < H and (a, b) not in vis and f[b][a] not in CHOCA and f[b][a] not in UNE: vis.add((a, b)); v.append((a, b))
+        if any(f[y][x] in NIVELES and f[b][a] in NIVELES and NIVELES[f[y][x]] != NIVELES[f[b][a]] for y in range(H) for x in range(W) for a, b in ((x + 1, y), (x, y + 1)) if a < W and b < H): mal.append("%s: dos alturas se tocan sin subida ni borde" % n)
         if any(f[y][x] in ELEVADO for x, y in vis): mal.append("%s: a lo elevado se llega sin subir por una rampa o escalera" % n)
     return mal
 def ficha(n):

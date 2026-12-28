@@ -12,13 +12,13 @@ PROPS = {
     "D": (73, "bajo", "escritorio con pantalla"), "H": (74, "bajo", "camilla"), "S": (75, "bajo", "sacos terreros"), "B": (76, "bajo", "cama"), "F": (77, "bajo", "sofa"),
     "V": (78, "bajo", "mesa de laboratorio"), "N": (79, "bajo", "cinta transportadora"), "W": (80, "bajo", "banco de trabajo"),
     "^": (86, "suelo", "plataforma"), "=": (30, "escalera", "escalera de la plataforma"), "|": (29, "pretil", "barandilla"),
-    "%": (82, "pretil", "borde de roca"), "/": (83, "escalera", "rampa"), ",": (84, "suelo", "terreno elevado"),
+    "%": (82, "pretil", "borde de roca"), "/": (83, "escalera", "rampa"), ",": (84, "suelo", "terreno elevado"), ";": (85, "suelo", "cima: un nivel mas"),
     "1": (88, "deco", "papeles tirados"), "2": (89, "deco", "rastro oscuro"), "3": (90, "deco", "cables sueltos"), "4": (91, "deco", "silla volcada"),
     "5": (92, "deco", "hoguera apagada"), "6": (93, "deco", "casquillos"), "7": (94, "deco", "mancha de aceite"), "8": (95, "deco", "franja de peligro"),
 }
 SOLIDOS_PROPS = sorted(t for t, k, _ in PROPS.values() if k in ("alto", "bajo", "pretil"))
-# Altura (ADR-172): un nivel mas, simulado. ELEVADO = suelo de arriba; UNE = por donde se sube; su borde es un "pretil" (choca, no tapa). La navegacion no sabe de alturas: solo de bordes y subidas.
-ELEVADO, UNE = "^,", "=/"
+# Altura (ADR-172 y 177): simulada. ELEVADO = suelo de arriba; NIVELES dice a cual va cada letra (de uno a otro solo se pasa por una subida, val/planos.py lo comprueba); UNE = por donde se sube; su borde es un "pretil" (choca, no tapa). La navegacion no sabe de alturas: solo de bordes y subidas.
+ELEVADO, UNE, NIVELES = "^,;", "=/", {"^": 1, ",": 1, ";": 2}
 CHOCA = {**LETRAS, **{l: t for l, (t, k, _) in PROPS.items() if k in ("alto", "bajo", "pretil")}}  # lo que va en Colisiones
 RELLENOS = {
     # Contra las paredes: rompen el cuadrado y dan donde esconderse
@@ -40,7 +40,7 @@ RELLENOS = {
     "Ruina": [".......", ".###...", ".#.....", ".....#.", ".....#.", "...###.", "......."],
 }
 # ESTRUCTURAS, ademas: Categoria (FAMILIAS), Papeles (en que sectores puede ir), Giros (posturas de gira() permitidas; sin el, las 8), Cambia {letra: [por que letras puede salir cambiada, una a una: variantes]},
-# Guardia 0-1 (con Tropa: en que parte de los planos esta; sin el, siempre). En Cajas, una lista = una de esas al azar. En CASAS, "@Categoria" = una estructura al azar de esa familia que valga para el sector.
+# Abierta 1 = terreno, no edificio: sin paredes, techo ni zona de botin (Zona y Suelo no cuentan) y con sus cajas fijas. Guardia 0-1 (con Tropa: en que parte de los planos esta; sin el, siempre). En Cajas, una lista = una de esas al azar. En CASAS, "@Categoria" = una estructura al azar de esa familia que valga para el sector.
 FAMILIAS = ("Oficinas", "Almacenes", "Industrial", "Electrica", "Medica", "Militar", "Mantenimiento", "Residencial", "Laboratorio", "Exterior")
 ESTANTE = ["EstanteMercancia", "EstanteHerramientas", "EstanteSuministros", "EstanteSaqueado"]
 ESTRUCTURAS = {
@@ -284,7 +284,7 @@ ESTRUCTURAS = {
         "...6...........",
         "Z......ZZZ..C..",
         "ZZ...........ZZ"]},
-    "Loma": {"Categoria": "Exterior", "Papeles": ["AltoRiesgo", "Combate", "Exploracion"], "Zona": "Seguridad", "Suelo": 4, "Giros": [0, 1, 2, 3], "Cajas": ["CajaRica", "CajaArmas"], "Plano": [
+    "Loma": {"Categoria": "Exterior", "Abierta": 1, "Papeles": ["AltoRiesgo", "Combate", "Exploracion"], "Zona": "Seguridad", "Suelo": 4, "Giros": [0, 1, 2, 3], "Cajas": ["CajaRica", "CajaArmas"], "Plano": [
         "...............",
         "...............",
         "..%%%%%%%///%..",
@@ -300,4 +300,44 @@ ESTRUCTURAS = {
         "..%///%%%%%%%..",
         "...............",
         "..............."]},
+    "Meseta": {"Categoria": "Exterior", "Abierta": 1, "Papeles": ["AltoRiesgo", "Combate", "Exploracion"], "Zona": "Seguridad", "Suelo": 4, "Giros": [0, 1, 2, 3], "Cajas": ["CajaRica", "CajaArmas", "Caja"], "Plano": [  # dos niveles: la falda rodea una cima con sus propias subidas. Cada celda (8 x 8) lleva su subida al borde que la cruza: si no, la cartografia la da por partida
+        ".......................",
+        ".......................",
+        "..%%%%%%%%///%%%%///%..",
+        "../,,,,,,,,,,,,,,,,,%..",
+        "../,,,,,,,,,SS,,,,,,%..",
+        "../,,,,,,,,,,,,,,,C,%..",
+        "..%,,,,,,,,,,,,,,,,,%..",
+        "..%,,,,%%%%%///%,,,,%..",
+        "..%,,o,%;;;;;;;%,,,,%..",
+        "..%,,,,%;;;;;;;%,,,,%..",
+        "../,,,,%;;;;;;;%,,,,/..",
+        "../,,,,%;S;C;S;%,,,,/..",
+        "../,,,,%;;;;;;;%,,,,/..",
+        "..%,,,,%;;;;;;;%,,,,%..",
+        "..%,,,,%;;;;;;;%,o,,%..",
+        "..%,,,,%///%%%%%,,,,%..",
+        "..%,,,,,,,,,,,,,,,,,%..",
+        "..%,C,,,,,,,,,,,,,,,/..",
+        "..%,,,,,,SS,,,,,,,,,/..",
+        "..%,,,,,,,,,,,,,,,,,/..",
+        "..%///%%%%///%%%%%%%%..",
+        ".......................",
+        "......................."]},
+    "Cresta": {"Categoria": "Exterior", "Abierta": 1, "Papeles": ["AltoRiesgo", "Combate", "Exploracion"], "Zona": "Seguridad", "Suelo": 4, "Giros": [0, 1, 2, 3], "Cajas": ["CajaArmas", "Caja"], "Plano": [  # un lomo largo con la parte alta en medio
+        ".......................",
+        ".......................",
+        "..%%%%%%%%///%%%///%%..",
+        "../,,,,,,,,,,,,,,,,,%..",
+        "../,,,,,,,,,,,,,,,C,%..",
+        "../,,,,%%%%%///%,,,,%..",
+        "..%,,,,%;;;;;;;%,,,,%..",
+        "..%,,S,%;;;;;;;%,S,,%..",
+        "..%,,,,%;;;;;;C%,,,,%..",
+        "..%,,,,%///%%%%%,,,,/..",
+        "..%,,,,,,,,,,,,,,,,,/..",
+        "..%,,,,,,,,,,,,,,,,,/..",
+        "..%///%%%%///%%%%%%%%..",
+        ".......................",
+        "......................."]},
 }

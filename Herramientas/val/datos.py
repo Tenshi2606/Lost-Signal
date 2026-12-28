@@ -174,7 +174,7 @@ for k, c in _CIN.items():
     for n in c.get("Oculta") or []: capaok(n, f"Cinematicas.{k}.Oculta")
     for n, x in enumerate(c.get("Pasos") or []):
         q, t = f"Cinematicas.{k}.Pasos[{n}]", x.get("Tipo"); focook(x, q)
-        if t not in ("Camara", "Mover", "Espera", "Texto", "Sonido", "VFX"): err(f"{q}: Tipo '{t}' no esta en TIPOS de lsCine")
+        if t not in ("Camara", "Mover", "Espera", "Texto", "Sonido", "VFX", "Tunel"): err(f"{q}: Tipo '{t}' no esta en TIPOS de lsCine")
         if t in ("Espera", "Texto") and not x.get("Duracion", 0) > 0: err(f"{q}: Duracion > 0")
         if t == "Mover" and "X" not in x and not x.get("Distancia", 0) > 0: err(f"{q}: Mover necesita Distancia o X e Y")
         if t == "Texto" and x.get("Clave") != "@Mapa" and x.get("Clave") not in D["Textos"].get("Cinematicas", {}): err(f"{q}: Clave '{x.get('Clave')}' no esta en Textos.Cinematicas")
@@ -577,7 +577,7 @@ for k, j in [(f"Jefes.{k}", j) for k, j in D.get("Jefes", {}).items()] + [(f"Ene
         if pide is None: err(f"{quien}: tipo desconocido"); continue
         falta = [c for c in ("Aviso", "Fija", "Min", "Max", "Cada", "Cansado", "Sonido") + pide if c not in d]
         if falta: err(f"{quien}: falta {falta}"); continue
-        if d["Aviso"] < 0.8 or (d.get("Repite") and (d.get("AvisoRepite") or 0) < 0.5) or not 0 <= d["Fija"] < min(d["Aviso"], d.get("AvisoRepite") or 9): err(f"{quien}: aviso demasiado corto (0.8 s; 0.5 s la repetida) o Fija mayor que el")
+        if d["Aviso"] < (0.3 if d.get("Astuta") else 0.8) or (d.get("Repite") and (d.get("AvisoRepite") or 0) < 0.5) or not 0 <= d["Fija"] < min(d["Aviso"], d.get("AvisoRepite") or 9): err(f"{quien}: aviso demasiado corto (0.8 s; 0.3 s la astuta, que es un empujon; 0.5 s la repetida) o Fija mayor que el")
         if d["Cansado"] <= 0 and not ch.get("Aturde"): err(f"{quien}: sin hueco para responder")
         for e in (d.get("Explosion"), ch.get("Explosion")):
             if e and (e not in D["Explosiones"] or D["Explosiones"][e].get("Propios") != 0): err(f"{quien}: Explosion '{e}' no existe o hiere a los suyos (Propios 0: es un golpe con el cuerpo)")
