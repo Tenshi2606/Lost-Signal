@@ -47,6 +47,12 @@ Mueres → `Config.Muerte.Final.Espera` s → el espacio se agrieta → los troz
 - Datos: `Config.Misiones.Ventana`, `Config.Tiempo.HUD`; colores, `Config.HUD`. Lo dibuja un solo bloque de `Sis_UI_HUD`.
 - **Código de la partida:** botones «Copiar» y «Pegar». Si el sistema no da permiso, se escribe a mano como antes.
 
+## 5c. Accesorios, nombres y comparar (fase 299, ADR-180)
+- En un hueco de arma, debajo de su nombre hay una pestaña por ranura. «Como esté» = no se toca. El color de abajo dice si lo llevas, lo tienes suelto o falta.
+- Nombre: botón del panel; vacío, se ve el de su arma.
+- Comparar: en las opciones de cualquier arma, pieza, módulo o mochila. Empieza con lo que llevas en ese hueco y cambia al pulsar otro. Primero salen los números que cambian. Ancho y alto de fila: `Config.UI.Comparar`.
+- Mantener el dedo: `Config.Tactil.Inventario.Quieto` px es lo que puede temblar sin contar como arrastrar (antes, 8; en un móvil casi nunca se cumplía).
+
 ## 6. Colinas del Páramo (ADR-177)
 
 - Tres colinas en el sector Colina: `Meseta` y `Cresta` (dos alturas) y `Loma` (una). Sigue siendo la altura simulada de `Docs/40` §4: bordes y rampas, sin ventaja de tiro.

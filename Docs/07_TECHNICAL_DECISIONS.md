@@ -1173,3 +1173,14 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Rendimiento:** medido con el motor real sin ventana y sin dibujar, en Nivel 1 y Búnker: unos 3 ms de lógica por fotograma, de los 16,7 que hay. Lo más caro son las sombras del motor (0,4 ms) y separar enemigos de paredes (0,2 ms). No se toca: ganar tan poco no compensa el riesgo. Lo que cuesta dibujar en un equipo real sigue sin medir (EST-12).
 - **Límite:** no se puede poner nombre a una plantilla (se ve el de su arma); los accesorios del arma siguen sin recordarse.
 - **Estado:** implementada; vista en el motor sin ventana, sin jugar a mano.
+
+## ADR-180 — La plantilla recuerda los accesorios y tiene nombre (EST-135)
+- **Decisión (pedida por el usuario):** en un hueco de arma, `Piezas {<Ranura>: ItemId}`; una ranura sin poner se deja como esté. `P<n>.Nombre`, hasta `Config.Preparacion.LargoNombre` letras. Aditivo, sin subir versión.
+- **Cómo:** al equipar se toma primero el arma que ya los lleve; si falta alguno, se monta uno suelto. No se desmonta otra arma guardada: quitarle piezas sin avisar sería peor que decir que falta. El nombre se escribe en un campo del navegador puesto encima del botón: es la única forma de que salga el teclado del móvil, y el motor no oye las teclas mientras está activo (comprobado leyendo su código y escribiendo en el motor real).
+- **Estado:** implementada; vista en el motor sin ventana. Sin probar en un móvil real.
+
+## ADR-181 — Con un amigo, las salidas y el reloj de expedición son de todos (EST-136)
+- **Problema:** cada pantalla contaba sola. «Abre en» y «Llega en» decían tiempos distintos (quien entra más tarde, quien pausa, quien cae), y una salida llamada o encendida por un amigo seguía cerrada en la tuya.
+- **Decisión:** pieza `Salidas` de `lsRed`. Vale el reloj que más lleva y nunca baja; la corriente y la llamada más antigua valen para todos. Pagar, enlazar y extraer siguen siendo de cada uno. Las oleadas de una salida ruidosa las pone solo quien lleva los enemigos: si no, saldrían dobles.
+- **Consecuencia:** los mensajes cambian, `Config.Red.Version` 11: los dos necesitan esta versión. La duración de los resultados es la de la expedición, no la de cada uno.
+- **Estado:** implementada; simulada con la red de mentira de `red.js`. Sin probar con dos aparatos.
