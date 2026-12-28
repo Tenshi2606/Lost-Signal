@@ -38,6 +38,22 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 301 (selector, Director con un amigo y pulido; unos 10 minutos)
+
+Los dos necesitáis esta versión del juego: con otra, no os podréis juntar.
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Santuario, vendedor de expediciones. | Dos pestañas: «Sectores» y «Pruebas». Abre en Pruebas, con los diez mapas. | |
+| 2 | Pulsa «Sectores». | Vacía, con «Todavía no hay mapas aquí». Sin fallos al volver a Pruebas. | |
+| 3 | Elige Centro y sal. | Sales directo a la ciudad. Las tiendas venden lo mismo que antes. | |
+| 4 | Con un amigo, en el Nivel 1, `Debug.Acontecimiento` = `Fallo_Electrico` en el juego de quien creó la partida. | A los dos se os apagan las mismas lámparas y sale el aviso, cada uno con su dirección. | |
+| 5 | Igual con `Restos_Expedicion`. Ve a por él con el **otro** jugador y ábrelo. | El petate está en el mismo sitio para los dos; al abrirlo uno, se acaba para los dos y el botín no se repite. | |
+| 6 | Igual con `Disparos_Lejos` en el Búnker, separados. | Veis los mismos robots. No aparecen delante de ninguno de los dos. | |
+| 7 | Con algo en marcha, quien creó la partida cruza un portal. | El otro sigue jugando con lo mismo y, al rato, siguen pasando cosas. | |
+| 8 | En un móvil en inglés, juego recién instalado. | Arranca en inglés, con los botones táctiles en inglés. En un aparato en español, en español. | |
+| 9 | Abre el mapa (M) en cualquier nivel. | Igual que siempre: se ha ordenado por dentro. | |
+
 ## Fase 300 (Director de Expedición, `Docs/42`; unos 15 minutos)
 
 Preparar: en GDevelop, variables globales > `ConfigGame` > `Debug` > `Director` = 1. **Al terminar, vuelve a dejarlo en 0** y `Acontecimiento` vacío. Para ver uno concreto, escribe su nombre en `Debug` > `Acontecimiento` antes de lanzar el juego: sale a los pocos segundos de entrar en un mapa.

@@ -1189,5 +1189,19 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión (pedida por el usuario):** `lsDirectorExpedicion` decide si pasa algo, qué y dónde, y se lo pide a las librerías que ya lo hacen. Lo que puede pasar son datos (`DatosGame.Acontecimientos`). No llama a mapas ni escenas por su nombre.
 - **Cómo:** evalúa una vez por segundo; los dados salen de la semilla; su estado vive en `Expedicion.Mapas.<Id>.Director`, nada en `Perfil`. Un grupo lejano es solo un sitio y unos sonidos hasta que te acercas: así el mundo parece activo sin simular enemigos de más.
 - **Descartado:** mover a los eventos de `lsMisiones` dentro del Director. Funcionan, los usan las misiones y no estorban.
-- **Límite:** en mapas abiertos hay menos variedad de ambiente; con un amigo, sus luces y sonidos solo se ven en la pantalla de quien lleva los enemigos.
+- **Límite:** en mapas abiertos hay menos variedad de ambiente. Con un amigo: ADR-184.
 - **Estado:** implementada; simulada con `val/director.js` y vista en el motor sin ventana, sin jugar a mano. Detalle y límites: `Docs/42`.
+
+## ADR-183 — Una categoría para los mapas definitivos y otra para los de prueba (EST-141)
+- **Decisión (pedida por el usuario):** el selector tiene dos pestañas: `Sectores`, vacía, donde irán los mapas que se queden, y `Pruebas`, con los diez de ahora. Los diez salen desde el vendedor de expediciones (Centro solo se alcanzaba por el Nivel 1). El generador crea los mapas nuevos en `Sectores`. Una pestaña vacía se ve y dice que aún no hay mapas; el panel abre en la primera que tenga alguno.
+- **Problema que destapó:** las tiendas vendían hasta la calidad del mejor mapa **abierto**. Al abrir Centro habrían pasado a vender dorado desde el principio, y cualquier mapa futuro movería las tiendas sin querer.
+- **Decisión:** `Config.Expediciones.Tienda` (3, lo mismo que había con el Nivel 1 abierto) y, por encima, lo que gane el jugador al extraer (`ganado()`).
+- **Estado:** implementada; simulada y vista en el motor sin ventana.
+
+## ADR-184 — Con un amigo, el Director es de todos (EST-140)
+- **Problema:** dirigía solo el juego que mueve los enemigos, mirando solo a su jugador. El otro veía los enemigos, pero no las cajas, luces, sonidos, avisos ni señales, y algo podía nacer delante de él. `Docs/42` decía que el botín se veía en las dos pantallas: era falso.
+- **Decisión (pedida por el usuario):** sigue dirigiendo uno. Cuenta con todos los que están en pie (sectores pisados, distancias, salidas, peleas, cámara) y manda su estado entero en el mensaje de `lsRed` (`dr`). El otro pone solo lo que se ve o se oye (`Ve` en `EFECTOS`) y las cajas; los enemigos ya le llegaban. Si quien dirige se va, el otro sigue por donde iba.
+- **Descartado:** que cada pantalla decida por su cuenta con la misma semilla. Los dos juegan distinto y saldrían cosas distintas.
+- **Límite:** una puerta trabada sigue siendo solo de uno (podría encerrar al otro); si llega un amigo, se suelta. Quien mira tras morir no ve las luces del Director.
+- **Consecuencia:** `Config.Red.Version` 12: los dos necesitan esta versión.
+- **Estado:** implementada; simulada (`director.js` y `red.js`). Sin probar con dos aparatos.

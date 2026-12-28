@@ -1,7 +1,7 @@
 """Centro, la ciudad (P5.2 y fase 266, ADR-102 y 150): la plantilla Ciudad con lo suyo. Dos avenidas que dan la vuelta, manzanas y edificios de hasta tres plantas unidas por escaleras.
 Sigue siendo de prueba: lo definitivo sale de cambiar estos datos y rehacerla. En la calle robots; dentro, quien se haya quedado cada planta. La comisaria usa la zona Seguridad y la tarjeta del Nivel 0 hasta tener las suyas."""
 from plantillas import nivel, interes
-globals().update(nivel("Ciudad", ID="Centro", NOMBRE="Centro", SEMILLA=5, CATEGORIA="Ciudad", PELIGRO=3, FIJA=1,
+globals().update(nivel("Ciudad", ID="Centro", NOMBRE="Centro", SEMILLA=5, CATEGORIA="Pruebas", DESDE_SANTUARIO=1, PELIGRO=3, FIJA=1,
     DESCRIPCION="Una avenida que no termina. Fuera te ven de lejos; dentro, no sabes qué hay en la planta de arriba.",
     EN={"Nombre": "Downtown", "Descripcion": "An avenue that never ends. Outside they see you from afar; inside, you never know what is waiting upstairs."},
     LLAVES={"Seguridad": ("Acceso", "Tarjeta")}, BOTIN=[("Seguridad", 14, 6, 2, 1, 4, ["CajaArmas", "CajaArmas", "CajaRica"])],

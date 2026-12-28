@@ -16,3 +16,4 @@ globals().update(genera(dict(
         {"Encuentro": "Ronda_Skorn", "Peso": 3, "Rutas": ["Skorn_A", "Skorn_B"]}, {"Encuentro": "Ronda_SkornBruto", "Peso": 2, "Rutas": ["Skorn_A", "Skorn_B"]}, {"Encuentro": "Ronda_Explorador", "Peso": 1, "Rutas": ["Explora_A", "Explora_B"]}]},
     GUARDIAS=[("Explorador", "Explora_A"), "UnidadPesada", "RobotEscopeta", "RobotAsalto", "SkornBruto", "SkornAcechador", "Vastago", "Skorn"],
     EMBOSCADAS=[(1, 3, 10, 5, 2, 2, ["Skorn", "RobotGuardia", ""]), (2, 3, 7, 7, 2, 2, ["SkornAcechador", "Skorn", "SkornBruto"])], JEFES=[("SkornCapataz", .4, 8, 0)])))
+CATEGORIA = "Pruebas"

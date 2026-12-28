@@ -1,6 +1,6 @@
 # 39. Generador por sectores y varios planos por mapa
 
-Fases 285 a 289 (EST-116 a 121). Decisiones: ADR-167 (sectores), ADR-168 (reparto por papeles), ADR-169 (varios planos). De dónde sale: `Docs/38`. El generador de siempre (plantillas sin sectores): `Docs/37` §7.
+Fases 285 a 289 (EST-116 a 121). Decisiones: ADR-167 (sectores), ADR-168 (reparto por papeles), ADR-169 (varios planos). De dónde sale: `Docs/historico/38`. El generador de siempre (plantillas sin sectores): `Docs/37` §7.
 
 ## 1. Cómo se reparte el trabajo
 

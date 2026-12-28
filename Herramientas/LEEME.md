@@ -24,9 +24,9 @@ Trabajan sobre el JSON con GDevelop CERRADO (o recarga el proyecto despues). Esc
 | Comprobar enemigos (y por qué pasillos cabe cada uno) | `python val/enemigos.py salida.json` |
 | Laboratorio sin motor: 15 salas de navegación (`val/laboratorio.py`) un combate con cada robot, las puertas, la alarma y las patrullas en los mapas de verdad (`--semilla=N` cambia el azar) | `node val/navegacion.js salida.json` |
 
-Los guiones `fases/` ya aplicados se borraron en la fase 124: están en el historial de git. `plantilla_en.json` es la plantilla para traducir.
+Los guiones `fases/` ya aplicados se borraron en la fase 124: están en el historial de git.
 
-Un mapa nuevo necesita un portal para llegar: ponlo en `ENLACES` del generador (crea el Portal en la otra escena).
+Un mapa nuevo sale en la pestaña Sectores del selector (`CATEGORIA` para otra) y necesita cómo llegar: `DESDE_SANTUARIO=1` o un portal. El portal, ponlo en `ENLACES` del generador (crea el Portal en la otra escena).
 
 ## Objetos y armas (B4)
 - `python3 Herramientas/iconos.py Lost_Signal_Extraction.json`: icono provisional para cada objeto que no tenga (necesita Pillow; escribe en el mismo archivo).

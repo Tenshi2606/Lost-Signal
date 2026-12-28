@@ -1,4 +1,4 @@
-# 42 — Director de Expedición (fase 300, ADR-182)
+# 42 — Director de Expedición (fases 300 y 301, ADR-182 y 184)
 
 `lsDirectorExpedicion` da ritmo a cada expedición: mira cómo va y decide si pasa algo, qué y dónde. No sube la dificultad ni persigue al jugador. Muchas veces decide que no pase nada.
 
@@ -29,7 +29,7 @@ El PR 116 (estructuras, altura, grupos) está entero en `main` y se usa tal cual
   - De este momento: `scene.lsDirectorE`. **Nada va al `Perfil`.**
 - **Dados**: salen de la semilla (`lsDatos.azar`). La misma semilla jugada igual da lo mismo; jugada de otra forma, no.
 
-Seis piezas en `Sis_Director` (detrás de `Sis_Enemigos`): Núcleo, Ritmo, Seleccion, Efectos, Vista, Paso.
+Siete piezas en `Sis_Director` (detrás de `Sis_Enemigos`): Núcleo, Ritmo, Seleccion, Efectos, Vista, Amigos, Paso.
 
 ### Actividad lejana
 Un grupo lejano no existe mientras está lejos: es un sitio, unos sonidos y quizá una señal en el mapa. Al acercarte a menos de `Cerca` (1000 px) se crean los enemigos, siempre fuera de cámara; si justo está a la vista, se anula. Desde ahí son enemigos normales, los guarda `lsMapa` y no se duplican al volver. La patrulla que cambia de ruta ya existe y va andando.
@@ -74,7 +74,7 @@ Medido con `val/director.js` (simulación, 12 planos, 4 formas de jugar, el juga
 
 En los mapas abiertos pasa menos: no hay lámparas ni puertas, así que casi todo lo de ambiente no encaja. Se arregla con acontecimientos de exterior cuando haya mapas definitivos.
 
-**Con un amigo** lo lleva solo quien mueve los enemigos. Enemigos y botín se ven en las dos pantallas como siempre; las luces, sonidos, avisos y señales del Director solo en la suya. Pendiente: EST-140.
+**Con un amigo** (ADR-184) dirige quien mueve los enemigos, contando con los dos: nada nace delante de ninguno, y lo que pisa uno ya está visto. El otro ve y oye lo mismo: enemigos, cajas, luces, sonidos, señales y avisos, cada uno con su dirección. Si quien dirige se va, sigue el otro tras un respiro de 35 s. Un efecto nuevo que se vea o se oiga lleva `Ve: 1` en `EFECTOS`; el que cambie el mundo, no. Las puertas trabadas son solo para uno.
 
 ## 5. Ver qué piensa
 
@@ -87,7 +87,7 @@ Fuera del motor: `node Herramientas/val/director.js Lost_Signal_Extraction.json 
 
 ## 6. Mapas: qué hacer con cada uno
 
-**Propuesta para decidir más adelante. No se ha borrado ni migrado nada.** Todos dependen además de su escena, su entrada en `Mapas`, su botón en `Config.Expediciones.Salidas` (menos Centro), `Cartografia.<Id>`, `Textos` e `Idiomas`, y del enlace `Escena_Mapa`.
+**Los mapas definitivos irán en la categoría `Sectores` del selector (ADR-183); los de ahora están todos en `Pruebas`.** Propuesta para decidir más adelante. **No se ha borrado ni migrado nada.** Todos dependen además de su escena, su entrada en `Mapas`, su botón en `Config.Expediciones.Salidas`, `Cartografia.<Id>`, `Textos` e `Idiomas`, y del enlace `Escena_Mapa`.
 
 | Mapa | Propuesta | Por qué | De qué depende o quién depende de él |
 |---|---|---|---|
