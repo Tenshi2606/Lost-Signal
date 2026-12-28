@@ -30,6 +30,7 @@ Cada librería vive en `runtimeScene.getGame().ls<Dominio>`, la crea **un solo b
 | `lsPatrullas` | Sis_Enemigos (tras el spawn por zona) | 6 | grupos que recorren rutas y se reponen (fase 131, ADR-066) | `estado juntar avanzar sacar paso` | `Expedicion.Mapas.<Id>.Patrullas {N, T}`; `e.lsPatrulla` |
 | `lsPuertas` | Sis_Puertas (solo mapas) | 8 | puertas por datos (fase 130, ADR-063, `Docs/27`) | `lista abrir cerrar golpear corta(scene, x0, y0, x1, y1) deja cruza paso` | `Expedicion.Mapas.<Id>.Puertas`; `scene.lsPuertasLista` |
 | `lsExtraccion` | Sis_Expedicion | 4 | salidas por tipos y enlace para extraer (ADR-089 y 100, `Docs/34` §1) | `def estado coste llamar encender info abierta total enlazar golpe color oleada filas paso` | `Expedicion.Mapas.<Id>.Salidas`, `Expedicion.Tiempo`, `Expedicion.Extraccion {Progreso, Punto}` |
+| `lsDirectorExpedicion` | Sis_Director (detrás de `Sis_Enemigos`) | 1 | ritmo de la expedición y acontecimientos por datos (ADR-182, `Docs/42`) | `contexto ritmo motivo peso sitio decide empieza lleva acaba para informe` | `Expedicion.Mapas.<Id>.Director`, `scene.lsDirectorE` |
 | `lsInvPartes` | Sis_Inventario (un bloque por parte; el núcleo, el último) | 1 o 2 | partes de la interfaz del inventario (ADR-105): `Robot Tienda Almacen Lista Menu Ficha` | los pasos `abrir cerrar armar firma destino soltar rapido opciones pulsar clic pintar textos encima pie nota ayuda`; contrato en la cabecera del núcleo | `runtimeScene.lsInvUI` |
 | `lsResumen` | Sis_Resumen (penúltimo de toda escena jugable) | 1 | la única pantalla de resultados (fase 155, ADR-092, `Docs/34` §6) | `cuentas causa historia abierto reparte abrir dibuja paso continuar` | lee `Expedicion.Resultado`; viaja al Santuario |
 | `lsCine` | Sis_Cinematicas | 2 | gestor de cinemáticas por datos (fase 115, ADR-050) | `jugar terminar activa entrada paso` (`entrada` la llama Sis_Input) | `Input.*` mientras dura, `Temporal.Cinematica`, `Expedicion.Cinematicas`; `scene.lsCineE` |
@@ -65,6 +66,7 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 | `lsArmas` | núcleo (sostener, disparar) · Balas · Mira · Jugador · Paso |
 | `lsNivel` | núcleo (montar, salas, tiles) · Muros · Luz · Botin · Paso |
 | `lsExtraccion` | núcleo (tipos, progreso) · Vista · Oleada · Paso |
+| `lsDirectorExpedicion` | Núcleo · Ritmo · Seleccion · Efectos · Vista · Paso |
 | Inventario | paneles · Raton · Dibujo, más las partes `lsInvPartes` (ADR-105) |
 | Saqueo | panel abierto · Cajas · Selector |
 
@@ -211,3 +213,4 @@ Fase 297 (ADR-178): `lsInv` v49, pieza **Plantillas** (`plantillas.una cual elig
 Fase 298 (ADR-179): `lsInv` v50, `plantillas` con listas de consumibles (`varios lleva borra arma peso`; `pon` cambia uno sin tocar los demás); parte **Plantilla** v2; `lsMisiones.lineas()` da `[{titulo, lista, hecha}]`; `lsTiempo` v2 solo cuenta (`scene.lsTiempoE {ver, s, poco}`) y lo dibuja el bloque «Ventanas del HUD» de Sis_UI_HUD; `lsRed` v13 (copiar y pegar el código; los mensajes no cambian).
 
 Fase 299 (ADR-180 y 181): `lsInv` v51, `plantillas` con `Piezas` y `Nombre` (`esArma ranuras monta renombra titulo nombre`); `lsComercio` v28 (`plan().E.<Arma>.piezas`, `opciones(hueco, arma, ranura)`); `lsRobot.comparar(e, raiz, con)` y `parejo(a, b)`; partes de inventario **Comparar** v1 (en el bloque de `Ficha` v3), `Menu` v9 y `Plantilla` v3; `lsExtraccion` v5; `lsRed` v14, pieza **Salidas** (`salidasMio`, `salidasRevisa`, `salidas`; deja `scene.lsEnlaces`).
+Fase 300 (ADR-182): **`lsDirectorExpedicion` v1**; `lsPatrullas` v7 `desvia(scene, ruta, x, y)`; `lsPuertas` v9 `traba(scene, q, si)` y `q.trabada`; `lsNivel` v20 lámparas con `q.director` ("Apaga" o "Falla"); `lsFx` v3 `VFX.<Id>.Tamano` (partículas grandes con su `Flujo`); `lsMisiones.dentro.ACCIONES`.

@@ -329,6 +329,9 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-135 | Plantillas con los accesorios del arma y nombre propio (ADR-180) | **Hecho (fase 299);** falta jugarlo a mano |
 | ◐ EST-136 | Con un amigo, un solo reloj y las mismas salidas (ADR-181) | **Hecho (fase 299);** faltan dos aparatos |
 | ◐ EST-137 | Comparar el objeto que elijas; en móvil, mantener abre las opciones aunque el dedo tiemble | **Hecho (fase 299);** falta un móvil real |
+| ◐ EST-138 | Director de Expedición: ritmo y 20 acontecimientos por datos (ADR-182, `Docs/42`) | **Hecho (fase 300);** falta jugarlo a mano |
+| ☐ EST-139 | Decidir la renovación de mapas con la clasificación de `Docs/42` §6 | Espera a que el usuario juegue y elija. No borrar nada antes |
+| ☐ EST-140 | Que las luces, sonidos y avisos del Director se vean también en la pantalla del amigo | Solo si se retoma el multijugador (ADR-120) |
 
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.

@@ -1184,3 +1184,10 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Decisión:** pieza `Salidas` de `lsRed`. Vale el reloj que más lleva y nunca baja; la corriente y la llamada más antigua valen para todos. Pagar, enlazar y extraer siguen siendo de cada uno. Las oleadas de una salida ruidosa las pone solo quien lleva los enemigos: si no, saldrían dobles.
 - **Consecuencia:** los mensajes cambian, `Config.Red.Version` 11: los dos necesitan esta versión. La duración de los resultados es la de la expedición, no la de cada uno.
 - **Estado:** implementada; simulada con la red de mentira de `red.js`. Sin probar con dos aparatos.
+
+## ADR-182 — Un Director que coordina, no un sistema nuevo (EST-138)
+- **Decisión (pedida por el usuario):** `lsDirectorExpedicion` decide si pasa algo, qué y dónde, y se lo pide a las librerías que ya lo hacen. Lo que puede pasar son datos (`DatosGame.Acontecimientos`). No llama a mapas ni escenas por su nombre.
+- **Cómo:** evalúa una vez por segundo; los dados salen de la semilla; su estado vive en `Expedicion.Mapas.<Id>.Director`, nada en `Perfil`. Un grupo lejano es solo un sitio y unos sonidos hasta que te acercas: así el mundo parece activo sin simular enemigos de más.
+- **Descartado:** mover a los eventos de `lsMisiones` dentro del Director. Funcionan, los usan las misiones y no estorban.
+- **Límite:** en mapas abiertos hay menos variedad de ambiente; con un amigo, sus luces y sonidos solo se ven en la pantalla de quien lleva los enemigos.
+- **Estado:** implementada; simulada con `val/director.js` y vista en el motor sin ventana, sin jugar a mano. Detalle y límites: `Docs/42`.
