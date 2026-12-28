@@ -20,7 +20,7 @@ M_MONTE = muebles(12, TroncoHueco=6, Petate=5, Barril=3, CajaHerramientas=2, Caj
 M_CASAS = muebles(12, Barril=4, Petate=4, Buzon=4, TroncoHueco=3, CajaHerramientas=2, Congelador=1, ArmarioPared=1, BotiquinPared=1)
 M_CALLE = muebles(16, ContenedorBasura=4, Buzon=3, Expendedora=3, CuadroElectrico=3, Papelera=2, Carrito=2, Taquilla=2, BotiquinPared=1)
 COMUN = dict(
-    CELDAS=(14, 10), HUECOS=.5, LUZ=.7, OSCURAS=3, SALAS=6, PUERTAS={"": 1}, PUERTA_BOTIN="Madera", PELIGRO=1, FIJA=1, CATEGORIA="Estratos", SONIDO="AmbienteNivel", TRANSICION="Glitch", INTERIOR="Edificio",
+    CELDAS=(14, 10), HUECOS=.5, LUZ=.7, OSCURAS=3, SALAS=6, PUERTAS={"": 1}, PUERTA_BOTIN="Madera", PELIGRO=1, FIJA=1, CATEGORIA="Sectores", SONIDO="AmbienteNivel", TRANSICION="Glitch", INTERIOR="Edificio",
     BOTIN=[], CAJAS=["Caja"] * 7 + ["CajaArmas"] * 2 + ["CajaRica"], PORTALES=[], EXTRACCION=[("Salida norte", 8, None, None), ("Salida sur", 7, None, None), ("Salida vieja", 6, None, None, "Tardia")], ENTRADAS=4, EMBOSCADAS=[], JEFES=[],
     RUTAS={"Skorn_A": (5, 3, 0), "Skorn_B": (5, 3, 0), "Robots_A": (6, 3, 1)}, PATRULLAS={"Inicio": 2, "Max": 3, "Cada": 60, "Distancia": 800, "Grupos": ronda(Skorn=3, Robots=2)},
     GUARDIAS=["Vastago", "Skorn", "SkornAcechador", "RobotGuardia", "Skorn"],

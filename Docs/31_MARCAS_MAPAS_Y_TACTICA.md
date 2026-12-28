@@ -13,7 +13,7 @@ Nada de esto se ha probado en GDevelop. Qué probar: `Docs/12`.
 - **Misión:** `Misiones.<Id>.Desbloquea ["<Mapa>"]` da la ubicación al aceptarla y abre el mapa aunque no sea fijo ni tenga portales.
 - `Mapas.<Id>.Requiere` sigue mandando: un nivel con `Requiere` sin cumplir sale «Bloqueado». Hoy ninguno lo lleva (ADR-132).
 - Un nivel sin descubrir sale como «???» solo si un portal de uno conocido lleva allí. El resto no aparece.
-- **Categorías:** una pestaña por `Mapas.<Id>.Categoria`, con descubiertos / total. Hoy solo «Estratos». Otra = ponerla en un mapa y su nombre en `Textos.Expediciones.Categorias` (es y en).
+- **Categorías:** una pestaña por `Mapas.<Id>.Categoria`, con descubiertos / total. Desde la fase 301: «Sectores» (mapas definitivos) y «Pruebas» (ADR-183). Otra = ponerla en un mapa y su nombre en `Textos.Expediciones.Categorias` (es y en).
 - **Se guarda** en `Perfil.Mapas {<Id>: 1 llegado, 2 ubicación dada}`. Partidas viejas: se recuperan los mapas de sus misiones; los demás se descubren al volver a llegar.
 
 | Ejemplo | Datos |

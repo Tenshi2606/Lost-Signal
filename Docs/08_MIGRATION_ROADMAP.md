@@ -308,7 +308,7 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-119 | F4: reparto por papeles (ADR-168) | **Hecho y simulado:** `reparto.js` |
 | ◐ EST-120 | F5: Búnker, Páramo y Base militar (pestaña Pruebas) | **Hecho;** corre en el motor sin ventana. **Falta que el usuario los juegue y los apruebe** (`Docs/12`) |
 | ◐ EST-121 | F6: varios planos por mapa (ADR-169), el Búnker con tres | **Hecho;** falta con dos aparatos |
-| ☐ EST-122 | Niveles 0 y 1 por sectores | **Bloqueada** hasta aprobar EST-120: tienen retoques a mano (`Docs/38` §2) |
+| ☐ EST-122 | Niveles 0 y 1 por sectores | **Bloqueada** hasta aprobar EST-120: tienen retoques a mano (`Docs/historico/38` §2) |
 | ◐ EST-123 | Catálogo de estructuras, tiles y contenedores propios, alas y pasillos (ADR-170, `Docs/40`) | **Hecho;** arte provisional, falta jugarlo |
 | ◐ EST-124 | Grupos de enemigos por sector (ADR-171) | **Hecho y simulado;** falta jugarlo |
 | ◐ EST-125 | Altura simulada: pasarela y loma (ADR-172) | **Prototipo;** falta probar la persecución a mano |
@@ -331,7 +331,9 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-137 | Comparar el objeto que elijas; en móvil, mantener abre las opciones aunque el dedo tiemble | **Hecho (fase 299);** falta un móvil real |
 | ◐ EST-138 | Director de Expedición: ritmo y 20 acontecimientos por datos (ADR-182, `Docs/42`) | **Hecho (fase 300);** falta jugarlo a mano |
 | ☐ EST-139 | Decidir la renovación de mapas con la clasificación de `Docs/42` §6 | Espera a que el usuario juegue y elija. No borrar nada antes |
-| ☐ EST-140 | Que las luces, sonidos y avisos del Director se vean también en la pantalla del amigo | Solo si se retoma el multijugador (ADR-120) |
+| ◐ EST-140 | Que lo que decide el Director se vea también en la pantalla del amigo (ADR-184) | **Hecho (fase 301):** luces, sonidos, avisos, señales y cajas. Falta probarlo con dos aparatos |
+| ◐ EST-141 | Selector con «Sectores» (vacía, para los mapas definitivos) y «Pruebas» (los diez de ahora); tiendas sin depender de qué mapas están abiertos (ADR-183) | **Hecho (fase 301);** falta verlo a mano |
+| ◐ EST-142 | Pulido: idioma del aparato la primera vez, botones táctiles y avisos de fuga sin traducir, `lsMapaPanel` en piezas, documentos cerrados al histórico | **Hecho (fase 301)** |
 
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
