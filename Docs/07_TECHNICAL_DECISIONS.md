@@ -1155,9 +1155,15 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 ## ADR-176 — Equipo mínimo con salida de emergencia (EST-129)
 - **Decisión:** sin arma, munición, curación y armadura no se sale, salvo que no haya forma de conseguirlo. «Equipar rápido» usa lo tuyo, luego el kit gratis y al final la tienda más barata; gastar pide una segunda pulsación.
 - **Por qué:** sin la excepción, una partida sin créditos quedaría bloqueada.
-- **Estado:** implementada.
+- **Estado:** sustituida por ADR-178 (fase 297).
 
 ## ADR-177 — Dos alturas y estructuras abiertas (EST-130)
 - **Decisión:** amplía ADR-172 con una segunda altura (tile 85), con las mismas reglas de borde y rampa, y `Abierta` = 1 para que una colina no se trate como edificio.
 - **Límite:** igual que ADR-172: sin ventaja de altura.
 - **Estado:** prototipo.
+
+## ADR-178 — Equipar rápido con plantillas; salir sin lo recomendado es solo un aviso (EST-131)
+- **Decisión (pedida por el usuario):** el jugador monta tres plantillas y «Equipar» pone lo que tenga de la elegida, sin elegir por él ni gastar. Comprar lo que falta es otro botón. Salir a un mapa nunca se impide: avisa una vez.
+- **Cómo:** `Perfil.Plantillas` es aditivo (sin subir versión; se sanea al cargar). Se guarda qué objeto es, no una pieza concreta: al equipar se toma la que esté más entera y con más accesorios. La pantalla es una parte propia del inventario (`Config.UI.Paneles.equipar.Propio`), porque el panel de filas no sirve para una rejilla.
+- **Límite:** la plantilla no recuerda los accesorios montados en un arma.
+- **Estado:** implementada; vista en el motor sin ventana, sin jugar a mano.

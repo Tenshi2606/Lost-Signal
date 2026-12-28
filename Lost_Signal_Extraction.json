@@ -72783,9 +72783,9 @@
                           "value": "lsComercio"
                         },
                         {
-                          "name": "Filas",
+                          "name": "Propio",
                           "type": "string",
-                          "value": "filasEquipar"
+                          "value": "Plantilla"
                         },
                         {
                           "name": "Vacio",
@@ -72796,22 +72796,6 @@
                           "name": "Ayuda",
                           "type": "string",
                           "value": "Preparar.Ayuda"
-                        },
-                        {
-                          "name": "Fila",
-                          "type": "structure",
-                          "children": [
-                            {
-                              "name": "Alto",
-                              "type": "number",
-                              "value": 60
-                            },
-                            {
-                              "name": "Max",
-                              "type": "number",
-                              "value": 8
-                            }
-                          ]
                         }
                       ]
                     }
@@ -77385,9 +77369,76 @@
                   "value": 1
                 },
                 {
-                  "name": "Trae",
+                  "name": "Huecos",
+                  "type": "array",
+                  "children": [
+                    {
+                      "type": "string",
+                      "value": "Arma1"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Arma2"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Cabeza"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Torso"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Brazos"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Piernas"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Mochila"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Acc1"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Acc2"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Acc3"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Municion"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Curar"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Tratar"
+                    },
+                    {
+                      "type": "string",
+                      "value": "Granada"
+                    }
+                  ]
+                },
+                {
+                  "name": "Cuantas",
                   "type": "number",
-                  "value": 2
+                  "value": 3
+                },
+                {
+                  "name": "Tope",
+                  "type": "number",
+                  "value": 20
                 },
                 {
                   "name": "Refresca",
@@ -77395,18 +77446,43 @@
                   "value": 0.5
                 },
                 {
+                  "name": "Dura",
+                  "type": "number",
+                  "value": 6
+                },
+                {
                   "name": "Color",
                   "type": "structure",
                   "children": [
                     {
-                      "name": "Bien",
+                      "name": "Puesto",
                       "type": "string",
-                      "value": "70;150;90"
+                      "value": "70;190;100"
                     },
                     {
-                      "name": "Falta",
+                      "name": "Tienes",
                       "type": "string",
-                      "value": "200;80;70"
+                      "value": "120;200;140"
+                    },
+                    {
+                      "name": "Gratis",
+                      "type": "string",
+                      "value": "120;200;140"
+                    },
+                    {
+                      "name": "Compra",
+                      "type": "string",
+                      "value": "235;190;90"
+                    },
+                    {
+                      "name": "Caro",
+                      "type": "string",
+                      "value": "225;95;80"
+                    },
+                    {
+                      "name": "NoHay",
+                      "type": "string",
+                      "value": "225;95;80"
                     }
                   ]
                 }
@@ -77454,7 +77530,7 @@
                   "name": "Nombre",
                   "persistentUuid": "94952160-a235-4733-81fb-7e22f4f6eaed",
                   "type": "string",
-                  "value": "Terminal de almacen"
+                  "value": "Terminal de almacén"
                 },
                 {
                   "name": "TablaLoot",
@@ -85426,7 +85502,7 @@
                       "name": "Nombre",
                       "persistentUuid": "aa605c24-c0f5-434b-82cb-be4fef11f8fc",
                       "type": "string",
-                      "value": "Vastago"
+                      "value": "Vástago"
                     },
                     {
                       "name": "Voz",
@@ -90034,8 +90110,7 @@
                 {
                   "name": "Corto",
                   "type": "string",
-                  "value": "TOXICO",
-                  "persistentUuid": "c5a14c23-3730-4541-90f4-9d1fcf248a1d"
+                  "value": "TÓXICO"
                 },
                 {
                   "name": "DanoTick",
@@ -91371,6 +91446,11 @@
                               "persistentUuid": "b2a17f9f-5a1d-4d49-be46-732a629129ca",
                               "type": "string",
                               "value": "Precision actuators"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Actuat."
                             }
                           ]
                         },
@@ -91389,6 +91469,11 @@
                             {
                               "name": "Nombre",
                               "persistentUuid": "29a738c7-c9a7-4d0b-9a8b-cd24bda22504",
+                              "type": "string",
+                              "value": "Shotgun"
+                            },
+                            {
+                              "name": "Corto",
                               "type": "string",
                               "value": "Shotgun"
                             }
@@ -91435,6 +91520,11 @@
                             {
                               "name": "Nombre",
                               "persistentUuid": "78668492-25a4-4421-b8c5-4bd4080f5069",
+                              "type": "string",
+                              "value": "Pistol"
+                            },
+                            {
+                              "name": "Corto",
                               "type": "string",
                               "value": "Pistol"
                             }
@@ -91519,6 +91609,11 @@
                               "persistentUuid": "26c6d134-2a51-4a1f-9e5a-4586319076a3",
                               "type": "string",
                               "value": "Battery"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Battery"
                             }
                           ]
                         },
@@ -91559,6 +91654,11 @@
                               "persistentUuid": "0a25a1ef-68cd-43f2-97db-c84b68af5870",
                               "type": "string",
                               "value": "Reinforced arms"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Arms+"
                             }
                           ]
                         },
@@ -91579,6 +91679,11 @@
                               "persistentUuid": "ac6eb838-a5b9-482d-8c10-c6df9a33af8a",
                               "type": "string",
                               "value": "Extended magazine"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Mag+"
                             }
                           ]
                         },
@@ -91599,6 +91704,11 @@
                               "persistentUuid": "6c087ff1-a34c-425e-9565-85c20951fe0d",
                               "type": "string",
                               "value": "Quick magazine"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "FastMag"
                             }
                           ]
                         },
@@ -91619,6 +91729,11 @@
                               "persistentUuid": "82e4b221-844f-4b1e-b66f-28c88c08fb82",
                               "type": "string",
                               "value": "Standard vest"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Standard"
                             }
                           ]
                         },
@@ -91639,6 +91754,11 @@
                               "persistentUuid": "f1aa7ae1-5b6e-42aa-843a-5908bc525ab5",
                               "type": "string",
                               "value": "Light vest"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Light"
                             }
                           ]
                         },
@@ -91659,6 +91779,11 @@
                               "persistentUuid": "e7a992e3-b4b3-439d-968b-3b0fdd24944e",
                               "type": "string",
                               "value": "Heavy vest"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Heavy"
                             }
                           ]
                         },
@@ -91679,6 +91804,11 @@
                               "persistentUuid": "cfcc1de3-0c1a-4147-a5f2-f5119e773645",
                               "type": "string",
                               "value": "Reinforced chassis"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Chassis"
                             }
                           ]
                         },
@@ -91697,6 +91827,11 @@
                             {
                               "name": "Nombre",
                               "persistentUuid": "28b8652a-8aed-4caa-861d-aacfec0df8c6",
+                              "type": "string",
+                              "value": "Scrap"
+                            },
+                            {
+                              "name": "Corto",
                               "type": "string",
                               "value": "Scrap"
                             }
@@ -91719,6 +91854,11 @@
                               "persistentUuid": "381b3038-4145-410f-b95c-d3b2a9a5f5a9",
                               "type": "string",
                               "value": "Sealing tape"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Sealant"
                             }
                           ]
                         },
@@ -91739,6 +91879,11 @@
                               "persistentUuid": "dda5bd51-1576-44f7-99a2-a22714837c18",
                               "type": "string",
                               "value": "Compensator"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Brake"
                             }
                           ]
                         },
@@ -91759,6 +91904,11 @@
                               "persistentUuid": "cb29a063-81e4-4029-b5a5-2d1c633f4a8e",
                               "type": "string",
                               "value": "Components"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Parts"
                             }
                           ]
                         },
@@ -91779,6 +91929,11 @@
                               "persistentUuid": "b97698b5-d101-43a7-a964-671c1ff6ff95",
                               "type": "string",
                               "value": "Tactical stock"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Stock"
                             }
                           ]
                         },
@@ -91799,6 +91954,11 @@
                               "persistentUuid": "018971c5-ba84-4104-8643-35fdbabd8d85",
                               "type": "string",
                               "value": "Data disk"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Disk"
                             }
                           ]
                         },
@@ -91819,6 +91979,11 @@
                               "persistentUuid": "09087856-f1f8-4f6f-8a85-7beff61be665",
                               "type": "string",
                               "value": "Impact dissipator"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Dissip."
                             }
                           ]
                         },
@@ -91839,6 +92004,11 @@
                               "persistentUuid": "82355209-634b-46a4-bc43-b71126d64dc5",
                               "type": "string",
                               "value": "Sealing filter"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Filter"
                             }
                           ]
                         },
@@ -91885,6 +92055,11 @@
                               "persistentUuid": "c1497c59-98b4-4998-a5a6-d9391f9008ff",
                               "type": "string",
                               "value": "Repair kit"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Kit"
                             }
                           ]
                         },
@@ -91905,6 +92080,11 @@
                               "persistentUuid": "939eb27b-a595-4086-a4bc-b4b862f3c81d",
                               "type": "string",
                               "value": "Level 1 permit"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Level 1"
                             }
                           ]
                         },
@@ -91925,6 +92105,11 @@
                               "persistentUuid": "cdd07b14-e205-4435-b8fb-045f2ddff550",
                               "type": "string",
                               "value": "Bigger stash I"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Stash I"
                             }
                           ]
                         },
@@ -91945,6 +92130,11 @@
                               "persistentUuid": "9336ab65-0671-43f6-b6b6-662a59b29f2d",
                               "type": "string",
                               "value": "Bigger stash II"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Stash II"
                             }
                           ]
                         },
@@ -91965,6 +92155,11 @@
                               "persistentUuid": "fd760a88-d7f1-4ad5-9847-6efd732c25db",
                               "type": "string",
                               "value": "Supplier contract"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Contract"
                             }
                           ]
                         },
@@ -91985,6 +92180,11 @@
                               "persistentUuid": "8b374e80-0bbe-480a-b560-d0ecc25d51ba",
                               "type": "string",
                               "value": "Extraction beacon"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Beacon"
                             }
                           ]
                         },
@@ -92005,6 +92205,11 @@
                               "persistentUuid": "f85e8e45-154d-48d9-a1f9-47bfbec5f754",
                               "type": "string",
                               "value": "Gunsmith license"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "License"
                             }
                           ]
                         },
@@ -92045,6 +92250,11 @@
                               "persistentUuid": "67597b18-ea51-4adf-a5e5-1bea5c74db46",
                               "type": "string",
                               "value": "Large backpack"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Large"
                             }
                           ]
                         },
@@ -92065,6 +92275,11 @@
                               "persistentUuid": "8ba9f949-dcd2-496b-a737-25799745ccc8",
                               "type": "string",
                               "value": "Medium backpack"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Medium"
                             }
                           ]
                         },
@@ -92085,6 +92300,11 @@
                               "persistentUuid": "ced2a322-da88-458d-bc71-7bc47b3f2fb5",
                               "type": "string",
                               "value": "Small backpack"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Small"
                             }
                           ]
                         },
@@ -92211,6 +92431,11 @@
                               "persistentUuid": "90e509b3-51fe-400a-9733-04032e55c578",
                               "type": "string",
                               "value": "Light core"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Core"
                             }
                           ]
                         },
@@ -92231,6 +92456,11 @@
                               "persistentUuid": "0cd60c54-0422-4d4a-acfe-0ae16c58ad6a",
                               "type": "string",
                               "value": "Advanced kit"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Adv. kit"
                             }
                           ]
                         },
@@ -92251,6 +92481,11 @@
                               "persistentUuid": "bca076ed-a348-414b-b6c6-1e2a624b6d9c",
                               "type": "string",
                               "value": "Structural kit"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Struct."
                             }
                           ]
                         },
@@ -92271,6 +92506,11 @@
                               "persistentUuid": "eb40a10d-c43f-4836-b45e-df45ef36f718",
                               "type": "string",
                               "value": "Titanium plate"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Titanium"
                             }
                           ]
                         },
@@ -92291,6 +92531,11 @@
                               "persistentUuid": "63fd247d-4b30-4f7e-a228-c194c9ffd516",
                               "type": "string",
                               "value": "Load servos"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Servos"
                             }
                           ]
                         },
@@ -92311,6 +92556,11 @@
                               "persistentUuid": "6c02632e-bf07-48ab-8658-83a31608bd2d",
                               "type": "string",
                               "value": "Suppressor"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Suppr."
                             }
                           ]
                         },
@@ -92331,6 +92581,11 @@
                               "type": "string",
                               "value": "Opens the security post in Level 0. Used up when you use it.",
                               "persistentUuid": "e990ffbd-5217-4e6c-abfe-75984668c395"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Access card"
                             }
                           ]
                         },
@@ -93910,6 +94165,11 @@
                               "type": "string",
                               "value": "Archive key",
                               "persistentUuid": "b0c71a04-3383-433f-b981-c0c7c9ba3c68"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Archive key"
                             }
                           ],
                           "persistentUuid": "65db9567-716f-4c0e-9e21-dacd0136d06a"
@@ -93930,6 +94190,11 @@
                               "type": "string",
                               "value": "Depot key",
                               "persistentUuid": "459a8680-855d-4c9b-93c1-8673d4e61dbf"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Depot key"
                             }
                           ],
                           "persistentUuid": "5b5d6e55-e1c0-4c3d-b0e3-f91db03cab4c"
@@ -93950,6 +94215,11 @@
                               "type": "string",
                               "value": "Red card",
                               "persistentUuid": "4b3d5d87-15c6-4141-86e6-4f838d657425"
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Red card"
                             }
                           ],
                           "persistentUuid": "6c21d9fc-6997-4011-8742-c8a10c2ef2e4"
@@ -95149,6 +95419,27 @@
                             }
                           ],
                           "persistentUuid": "b36665da-d003-4166-9600-a9a87b0d80c4"
+                        },
+                        {
+                          "name": "FragmentoOrbe",
+                          "type": "structure",
+                          "children": [
+                            {
+                              "name": "Nombre",
+                              "type": "string",
+                              "value": "Orb fragment"
+                            },
+                            {
+                              "name": "Descripcion",
+                              "type": "string",
+                              "value": "Currency: it turns into credits on its own when you extract."
+                            },
+                            {
+                              "name": "Corto",
+                              "type": "string",
+                              "value": "Orb"
+                            }
+                          ]
                         }
                       ]
                     },
@@ -101152,7 +101443,7 @@
                             {
                               "name": "SinEquipo",
                               "type": "string",
-                              "value": "You are missing gear to leave: get ready and have them ask again."
+                              "value": "You leave without recommended gear: {lista}"
                             }
                           ],
                           "persistentUuid": "316e9d69-4569-4070-ab15-c96e9e99bc70"
@@ -101327,94 +101618,161 @@
                               "value": "Armor"
                             },
                             {
-                              "name": "Todo",
+                              "name": "Plantilla",
                               "type": "string",
-                              "value": "You are missing gear to leave"
+                              "value": "Loadout"
                             },
                             {
-                              "name": "Listo",
-                              "type": "string",
-                              "value": "Ready to leave"
+                              "name": "Huecos",
+                              "type": "structure",
+                              "children": [
+                                {
+                                  "name": "Arma1",
+                                  "type": "string",
+                                  "value": "Weapon 1"
+                                },
+                                {
+                                  "name": "Arma2",
+                                  "type": "string",
+                                  "value": "Weapon 2"
+                                },
+                                {
+                                  "name": "Cabeza",
+                                  "type": "string",
+                                  "value": "Head"
+                                },
+                                {
+                                  "name": "Torso",
+                                  "type": "string",
+                                  "value": "Torso"
+                                },
+                                {
+                                  "name": "Brazos",
+                                  "type": "string",
+                                  "value": "Arms"
+                                },
+                                {
+                                  "name": "Piernas",
+                                  "type": "string",
+                                  "value": "Legs"
+                                },
+                                {
+                                  "name": "Mochila",
+                                  "type": "string",
+                                  "value": "Backpack"
+                                },
+                                {
+                                  "name": "Acc1",
+                                  "type": "string",
+                                  "value": "Module 1"
+                                },
+                                {
+                                  "name": "Acc2",
+                                  "type": "string",
+                                  "value": "Module 2"
+                                },
+                                {
+                                  "name": "Acc3",
+                                  "type": "string",
+                                  "value": "Module 3"
+                                },
+                                {
+                                  "name": "Municion",
+                                  "type": "string",
+                                  "value": "Ammo"
+                                },
+                                {
+                                  "name": "Curar",
+                                  "type": "string",
+                                  "value": "Heal"
+                                },
+                                {
+                                  "name": "Tratar",
+                                  "type": "string",
+                                  "value": "Treat"
+                                },
+                                {
+                                  "name": "Granada",
+                                  "type": "string",
+                                  "value": "Grenade"
+                                }
+                              ]
                             },
                             {
-                              "name": "ListoLinea",
-                              "type": "string",
-                              "value": "You carry a weapon, ammo, healing and armor."
-                            },
-                            {
-                              "name": "Falta",
-                              "type": "string",
-                              "value": "Missing: {lista}"
-                            },
-                            {
-                              "name": "Gastas",
-                              "type": "string",
-                              "value": "You will spend {n} of your {hay}"
-                            },
-                            {
-                              "name": "SinGasto",
-                              "type": "string",
-                              "value": "It costs nothing"
+                              "name": "Via",
+                              "type": "structure",
+                              "children": [
+                                {
+                                  "name": "Puesto",
+                                  "type": "string",
+                                  "value": "Already equipped."
+                                },
+                                {
+                                  "name": "Tienes",
+                                  "type": "string",
+                                  "value": "You have it: it goes on when you equip."
+                                },
+                                {
+                                  "name": "Gratis",
+                                  "type": "string",
+                                  "value": "Not yours yet: free from the Foreman when you equip."
+                                },
+                                {
+                                  "name": "Compra",
+                                  "type": "string",
+                                  "value": "Not yours: on sale for {n}."
+                                },
+                                {
+                                  "name": "Caro",
+                                  "type": "string",
+                                  "value": "Not yours and you cannot afford it: it costs {n}."
+                                },
+                                {
+                                  "name": "NoHay",
+                                  "type": "string",
+                                  "value": "Not yours and nobody sells it right now."
+                                }
+                              ]
                             },
                             {
                               "name": "Nada",
                               "type": "string",
-                              "value": "Nothing to use and no credits to buy it"
+                              "value": "Leave as is"
                             },
                             {
-                              "name": "TodoBoton",
+                              "name": "NoTengo",
                               "type": "string",
-                              "value": "Equip all"
+                              "value": "None"
                             },
                             {
-                              "name": "TodoPor",
+                              "name": "Tengo",
                               "type": "string",
-                              "value": "All for {n}"
+                              "value": "x{n}"
                             },
                             {
-                              "name": "Confirma",
+                              "name": "SinNada",
                               "type": "string",
-                              "value": "Pay {n}?"
+                              "value": "Empty: this slot stays as it is."
                             },
                             {
-                              "name": "Aviso",
+                              "name": "Vacia",
                               "type": "string",
-                              "value": "You are about to spend {n}. Press again to confirm."
+                              "value": "Empty loadout: pick something for each slot or press \"Copy my gear\"."
                             },
                             {
-                              "name": "Llevas",
+                              "name": "Balas",
                               "type": "string",
-                              "value": "You carry: {x}"
+                              "value": "Spare magazines for each weapon in the loadout. In total:"
                             },
                             {
-                              "name": "NoNecesita",
+                              "name": "Copiar",
                               "type": "string",
-                              "value": "Your weapon needs no spare ammo"
+                              "value": "Copy my gear"
                             },
                             {
-                              "name": "Tienes",
+                              "name": "Copiado",
                               "type": "string",
-                              "value": "You have it stored: {x}"
-                            },
-                            {
-                              "name": "Gratis",
-                              "type": "string",
-                              "value": "Free from the Foreman: {x}"
-                            },
-                            {
-                              "name": "Vende",
-                              "type": "string",
-                              "value": "{quien}: {x}"
-                            },
-                            {
-                              "name": "Caro",
-                              "type": "string",
-                              "value": "You cannot afford it: it costs {n}"
-                            },
-                            {
-                              "name": "NoHay",
-                              "type": "string",
-                              "value": "Nobody sells it right now"
+                              "value": "The loadout is now what you carry"
                             },
                             {
                               "name": "Equipar",
@@ -101427,9 +101785,14 @@
                               "value": "Buy {n}"
                             },
                             {
-                              "name": "Recibir",
+                              "name": "Confirma",
                               "type": "string",
-                              "value": "Receive"
+                              "value": "Pay {n}?"
+                            },
+                            {
+                              "name": "AvisoPago",
+                              "type": "string",
+                              "value": "What is missing will be bought for {n}. Press again to confirm."
                             },
                             {
                               "name": "Hecho",
@@ -101437,24 +101800,29 @@
                               "value": "Equipped"
                             },
                             {
+                              "name": "Parte",
+                              "type": "string",
+                              "value": "Equipped what you have. Missing: {lista}"
+                            },
+                            {
                               "name": "NoCabe",
                               "type": "string",
-                              "value": "No room: free some space in the backpack"
+                              "value": "Not everything fits: free some space in the backpack or stash"
                             },
                             {
-                              "name": "PuedesIr",
+                              "name": "Falta",
                               "type": "string",
-                              "value": "All set."
+                              "value": "You lack recommended gear: {lista}"
                             },
                             {
-                              "name": "NoPuedesIr",
+                              "name": "Listo",
                               "type": "string",
-                              "value": "Do not leave like this: equip what is missing."
+                              "value": "You carry the recommended gear."
                             },
                             {
-                              "name": "IrIgual",
+                              "name": "Aviso",
                               "type": "string",
-                              "value": "You cannot get it now: you leave at your own risk."
+                              "value": "You lack recommended gear: {lista}. Press again to leave like this."
                             },
                             {
                               "name": "IrAsi",
@@ -101464,7 +101832,7 @@
                             {
                               "name": "Ayuda",
                               "type": "string",
-                              "value": "What you already have is equipped; what you do not is bought from the cheapest vendor   The price is on the button before you pay   Esc: close"
+                              "value": "Pick a slot above and what you want in it below   Equip puts on what you own; buying is separate   Esc: close"
                             }
                           ]
                         }
@@ -102830,7 +103198,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "291c1587-46c4-49f6-b062-1d00cd0ecd6f",
                   "type": "string",
-                  "value": "Pieza interna de brazos: menos dispersion y recarga mas rapida en todas las armas."
+                  "value": "Pieza interna de brazos: menos dispersión y recarga más rápida en todas las armas."
                 },
                 {
                   "name": "MaxPila",
@@ -102878,7 +103246,7 @@
                   "name": "Nombre",
                   "persistentUuid": "bab69232-987b-4038-950d-f2174d0e480d",
                   "type": "string",
-                  "value": "Actuadores de precision"
+                  "value": "Actuadores de precisión"
                 },
                 {
                   "name": "Parte",
@@ -103166,7 +103534,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "44a9a8e5-9946-411d-bebd-9752aff86eb1",
                   "type": "string",
-                  "value": "Pistola semiautomatica. Calibre 9mm."
+                  "value": "Pistola semiautomática. Calibre 9mm."
                 },
                 {
                   "name": "Desgaste",
@@ -103368,7 +103736,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "95ef08a7-cf5b-4e72-933a-81a3827d0269",
                   "type": "string",
-                  "value": "Subfusil automatico. Calibre 9mm."
+                  "value": "Subfusil automático. Calibre 9mm."
                 },
                 {
                   "name": "Desgaste",
@@ -103513,7 +103881,7 @@
                 {
                   "name": "Descripcion",
                   "type": "string",
-                  "value": "Carabina semiautomatica con mira. Calibre 9mm.",
+                  "value": "Carabina semiautomática con mira. Calibre 9mm.",
                   "persistentUuid": "8bdc6008-08b7-4474-80e4-7ae958e95d48"
                 }
               ]
@@ -103564,7 +103932,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "95d16ce8-4101-4717-b665-5966271cff47",
                   "type": "string",
-                  "value": "Fusil de precision. Calibre 7.62."
+                  "value": "Fusil de precisión. Calibre 7.62."
                 },
                 {
                   "name": "Desgaste",
@@ -103656,7 +104024,7 @@
                   "name": "Corto",
                   "persistentUuid": "09fd7afb-4852-4217-9236-97bc68aaa939",
                   "type": "string",
-                  "value": "Bateria"
+                  "value": "Batería"
                 },
                 {
                   "name": "Descripcion",
@@ -103686,7 +104054,7 @@
                   "name": "Nombre",
                   "persistentUuid": "9795945c-a486-48bf-b0be-4c5f24c48877",
                   "type": "string",
-                  "value": "Bateria"
+                  "value": "Batería"
                 },
                 {
                   "folded": true,
@@ -103791,7 +104159,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "79c66a28-17a7-4bd2-9c21-dbafdccef9b6",
                   "type": "string",
-                  "value": "Pieza interna de cabeza: +10 de cabeza y 20% menos dano en ella."
+                  "value": "Pieza interna de cabeza: +10 de cabeza y 20% menos daño en ella."
                 },
                 {
                   "name": "MaxPila",
@@ -103883,7 +104251,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "bdd948f3-8959-44f0-9bbe-97fb045a7fa7",
                   "type": "string",
-                  "value": "Pieza interna de brazos: +15 de integridad y 5% menos dano."
+                  "value": "Pieza interna de brazos: +15 de integridad y 5% menos daño."
                 },
                 {
                   "name": "MaxPila",
@@ -104160,7 +104528,7 @@
                   "name": "Nombre",
                   "persistentUuid": "304d0940-a93c-4fb0-9617-ebc1e8efe3b2",
                   "type": "string",
-                  "value": "Cargador rapido"
+                  "value": "Cargador rápido"
                 },
                 {
                   "name": "Ranura",
@@ -104241,13 +104609,13 @@
                   "name": "Corto",
                   "persistentUuid": "d8848aa8-f7ea-41da-9fad-f249a63966b1",
                   "type": "string",
-                  "value": "Estandar"
+                  "value": "Estándar"
                 },
                 {
                   "name": "Descripcion",
                   "persistentUuid": "6949410b-a727-4e43-ba9e-fec829cf9f5f",
                   "type": "string",
-                  "value": "Proteccion equilibrada: 30% menos dano, algo mas lento. Se desgasta al parar golpes; en el Santuario se repara."
+                  "value": "Protección equilibrada: 30% menos daño, algo más lento. Se desgasta al parar golpes; en el Santuario se repara."
                 },
                 {
                   "name": "Desgaste",
@@ -104271,7 +104639,7 @@
                   "name": "Nombre",
                   "persistentUuid": "bf9e7ce0-879e-46f7-9127-919c001a1c29",
                   "type": "string",
-                  "value": "Chaleco estandar"
+                  "value": "Chaleco estándar"
                 },
                 {
                   "name": "Parte",
@@ -104369,7 +104737,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "e7ca5b25-652d-4ea3-b5d1-f37c919310a0",
                   "type": "string",
-                  "value": "Placas finas: 15% menos dano, no pesa. Se desgasta al parar golpes; en el Santuario se repara."
+                  "value": "Placas finas: 15% menos daño, no pesa. Se desgasta al parar golpes; en el Santuario se repara."
                 },
                 {
                   "name": "Desgaste",
@@ -104491,7 +104859,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "af6c7127-e4c6-4be5-9f94-a3ccc783b0b0",
                   "type": "string",
-                  "value": "Blindaje grueso: 45% menos dano, bastante mas lento. Se desgasta al parar golpes; en el Santuario se repara."
+                  "value": "Blindaje grueso: 45% menos daño, bastante más lento. Se desgasta al parar golpes; en el Santuario se repara."
                 },
                 {
                   "name": "Desgaste",
@@ -104625,7 +104993,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "39fc5fc1-3132-4ee5-9d74-b9bca3b4e0ef",
                   "type": "string",
-                  "value": "Pieza interna de torso: +25 de torso y 10% menos dano en el."
+                  "value": "Pieza interna de torso: +25 de torso y 10% menos daño en él."
                 },
                 {
                   "name": "MaxPila",
@@ -104723,7 +105091,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "453030d3-7971-4ce4-8269-996ebe4d94db",
                   "type": "string",
-                  "value": "Material basico."
+                  "value": "Material básico."
                 },
                 {
                   "name": "MaxPila",
@@ -104968,7 +105336,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "32528903-d6b5-4a81-a825-960ab08c3596",
                   "type": "string",
-                  "value": "Bocacha. Dispersion -3, ruido x1.1."
+                  "value": "Bocacha. Dispersión -3, ruido x1.1."
                 },
                 {
                   "name": "MaxPila",
@@ -105088,7 +105456,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "247dc33f-bd7d-47f7-b3d3-b8526b738a06",
                   "type": "string",
-                  "value": "Piezas electronicas."
+                  "value": "Piezas electrónicas."
                 },
                 {
                   "name": "MaxPila",
@@ -105181,7 +105549,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "8e94ff59-5f20-4aa3-b594-d4ad4fe7cee3",
                   "type": "string",
-                  "value": "Culata. Cadencia x0.9 (mas rapida), dispersion -1."
+                  "value": "Culata. Cadencia x0.9 (más rápida), dispersión -1."
                 },
                 {
                   "name": "MaxPila",
@@ -105207,7 +105575,7 @@
                   "name": "Nombre",
                   "persistentUuid": "9df686e0-9525-4bdf-8283-de957d651cab",
                   "type": "string",
-                  "value": "Culata tactica"
+                  "value": "Culata táctica"
                 },
                 {
                   "name": "Ranura",
@@ -105301,7 +105669,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "f565a119-26e8-4042-a86c-0cc41691d7e7",
                   "type": "string",
-                  "value": "Informacion valiosa."
+                  "value": "Información valiosa."
                 },
                 {
                   "name": "MaxPila",
@@ -105400,7 +105768,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "fdc90f74-1344-4c39-8334-a5b4e557dc31",
                   "type": "string",
-                  "value": "Complemento: +10 de integridad y 5% menos dano."
+                  "value": "Complemento: +10 de integridad y 5% menos daño."
                 },
                 {
                   "name": "MaxPila",
@@ -105638,7 +106006,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "c644c15c-92fd-4ff8-8332-9f4655a01bbb",
                   "type": "string",
-                  "value": "Moneda: al extraer se cambia sola por creditos."
+                  "value": "Moneda: al extraer se cambia sola por créditos."
                 },
                 {
                   "name": "MaxPila",
@@ -105723,7 +106091,7 @@
                 {
                   "name": "Descripcion",
                   "type": "string",
-                  "value": "El acceso Granada la lanza hacia donde apuntas. Explota a los 1,5 s; dana mucho en el centro y menos en el borde. Los muros la frenan y tapan la onda. A ti tambien te hiere.",
+                  "value": "El acceso Granada la lanza hacia donde apuntas. Explota a los 1,5 s; daña mucho en el centro y menos en el borde. Los muros la frenan y tapan la onda. A ti también te hiere.",
                   "persistentUuid": "5e6b8d0b-841a-4d69-a106-3b8ef870d499"
                 },
                 {
@@ -105786,7 +106154,7 @@
                   "name": "Nombre",
                   "persistentUuid": "13547850-7534-473f-8b74-26c1f662b20d",
                   "type": "string",
-                  "value": "Granada de fragmentacion"
+                  "value": "Granada de fragmentación"
                 },
                 {
                   "name": "Peso",
@@ -105866,7 +106234,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "d5f8b576-502e-4a05-99e7-fc027845f5cc",
                   "type": "string",
-                  "value": "Kit basico: repara 40 de integridad (3 s). No sella fugas ni dano estructural."
+                  "value": "Kit básico: repara 40 de integridad (3 s). No sella fugas ni daño estructural."
                 },
                 {
                   "name": "Energia",
@@ -105890,7 +106258,7 @@
                   "name": "Nombre",
                   "persistentUuid": "37ad4d3b-ac5e-4627-b2a3-8a2cae489e21",
                   "type": "string",
-                  "value": "Kit de reparacion"
+                  "value": "Kit de reparación"
                 },
                 {
                   "folded": true,
@@ -106176,7 +106544,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "ad1cbd1e-c410-4b09-bb84-afba10448ed0",
                   "type": "string",
-                  "value": "+1 fila en el alijo (maximo +3 en total)."
+                  "value": "+1 fila en el alijo (máximo +3 en total)."
                 },
                 {
                   "folded": true,
@@ -106376,7 +106744,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "a1a4cf5d-5703-4091-be49-d24278cba17b",
                   "type": "string",
-                  "value": "-25% del tiempo de extraccion en todos los mapas."
+                  "value": "-25% del tiempo de extracción en todos los mapas."
                 },
                 {
                   "folded": true,
@@ -106402,7 +106770,7 @@
                   "name": "Nombre",
                   "persistentUuid": "b4724504-7d7b-45c2-a7b9-85b360cf17cd",
                   "type": "string",
-                  "value": "Baliza de extraccion"
+                  "value": "Baliza de extracción"
                 },
                 {
                   "name": "Rareza",
@@ -106576,7 +106944,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "bf6bad94-a1eb-4492-a586-60254482ac61",
                   "type": "string",
-                  "value": "Mira. Dispersion -2, alcance x1.15."
+                  "value": "Mira. Dispersión -2, alcance x1.15."
                 },
                 {
                   "name": "MaxPila",
@@ -106602,7 +106970,7 @@
                   "name": "Nombre",
                   "persistentUuid": "3c891397-e9ca-4df5-a1bd-e0813d93266a",
                   "type": "string",
-                  "value": "Mira holografica"
+                  "value": "Mira holográfica"
                 },
                 {
                   "name": "Ranura",
@@ -106708,7 +107076,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "877a15b0-b4f6-4e45-88f4-d43c2e580d3e",
                   "type": "string",
-                  "value": "Mochila de expedicion. Cuadricula 8x6."
+                  "value": "Mochila de expedición. Cuadrícula 8x6."
                 },
                 {
                   "name": "MaxPila",
@@ -106838,7 +107206,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "304b282b-0d44-490c-96ee-a5085372b991",
                   "type": "string",
-                  "value": "Mochila de campo. Cuadricula 6x5."
+                  "value": "Mochila de campo. Cuadrícula 6x5."
                 },
                 {
                   "name": "MaxPila",
@@ -106957,13 +107325,13 @@
                   "name": "Corto",
                   "persistentUuid": "6a168b9f-83b9-44f5-b02c-96aa08d146fe",
                   "type": "string",
-                  "value": "Pequena"
+                  "value": "Pequeña"
                 },
                 {
                   "name": "Descripcion",
                   "persistentUuid": "cfd13002-be90-4672-9b0d-966eb8ad72d0",
                   "type": "string",
-                  "value": "Mochila de lona. Cuadricula 5x4."
+                  "value": "Mochila de lona. Cuadrícula 5x4."
                 },
                 {
                   "name": "MaxPila",
@@ -106975,7 +107343,7 @@
                   "name": "Nombre",
                   "persistentUuid": "311a259d-b43f-4221-b48f-675c99d09a79",
                   "type": "string",
-                  "value": "Mochila pequena"
+                  "value": "Mochila pequeña"
                 },
                 {
                   "name": "Rareza",
@@ -107154,7 +107522,7 @@
                   "name": "Nombre",
                   "persistentUuid": "16fb0cd3-dbe0-462d-8c80-ebae1b481164",
                   "type": "string",
-                  "value": "Municion 5.56"
+                  "value": "Munición 5.56"
                 },
                 {
                   "name": "Rareza",
@@ -107240,7 +107608,7 @@
                   "name": "Nombre",
                   "persistentUuid": "530ffa47-deb8-4ca5-b08a-e1197daaa7d4",
                   "type": "string",
-                  "value": "Municion 7.62"
+                  "value": "Munición 7.62"
                 },
                 {
                   "name": "Rareza",
@@ -107326,7 +107694,7 @@
                   "name": "Nombre",
                   "persistentUuid": "7b6cf478-fc7e-40a3-b715-4cda07f94fe5",
                   "type": "string",
-                  "value": "Municion 9mm"
+                  "value": "Munición 9mm"
                 },
                 {
                   "name": "Rareza",
@@ -107486,7 +107854,7 @@
                   "name": "Corto",
                   "persistentUuid": "f4760775-53e2-4525-928a-899d12e07818",
                   "type": "string",
-                  "value": "Nucleo"
+                  "value": "Núcleo"
                 },
                 {
                   "name": "Descripcion",
@@ -107518,7 +107886,7 @@
                   "name": "Nombre",
                   "persistentUuid": "126b1374-fa2d-4610-9f8f-3eadf6d36137",
                   "type": "string",
-                  "value": "Nucleo ligero"
+                  "value": "Núcleo ligero"
                 },
                 {
                   "name": "Peso",
@@ -107721,7 +108089,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "a6545b11-cbf5-4703-833d-1b9dde31e6bc",
                   "type": "string",
-                  "value": "Chapa soldada al chasis: recupera 15 de integridad maxima perdida (6 s)."
+                  "value": "Chapa soldada al chasis: recupera 15 de integridad máxima perdida (6 s)."
                 },
                 {
                   "name": "Energia",
@@ -107856,7 +108224,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "cfd31fff-feb9-4a91-9f71-55f8b7390087",
                   "type": "string",
-                  "value": "Pieza interna de torso: +15 de torso y 30% menos dano en el."
+                  "value": "Pieza interna de torso: +15 de torso y 30% menos daño en él."
                 },
                 {
                   "name": "MaxPila",
@@ -107966,7 +108334,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "7118a2ae-b917-4493-a0a5-b0af044af2db",
                   "type": "string",
-                  "value": "Pieza interna de piernas: +20 de piernas y 10% menos dano en ellas."
+                  "value": "Pieza interna de piernas: +20 de piernas y 10% menos daño en ellas."
                 },
                 {
                   "name": "MaxPila",
@@ -120520,7 +120888,7 @@
                   "name": "Nombre",
                   "persistentUuid": "654a4c20-f208-4331-bfed-be1746670c2a",
                   "type": "string",
-                  "value": "Vastago Alfa"
+                  "value": "Vástago Alfa"
                 },
                 {
                   "name": "Objeto",
@@ -137545,7 +137913,7 @@
                   "name": "Texto",
                   "persistentUuid": "e96c2a2a-54f8-4ec2-a394-67929057a8fd",
                   "type": "string",
-                  "value": "Trae chatarra al alijo y entregala aqui."
+                  "value": "Trae chatarra al alijo y entrégala aquí."
                 },
                 {
                   "name": "Mapa",
@@ -137638,7 +138006,7 @@
                   "name": "Texto",
                   "persistentUuid": "a7d3b317-4b5b-4fd9-9cd6-705ce545c2cc",
                   "type": "string",
-                  "value": "Hay Vastagos por los pasillos. Eliminalos."
+                  "value": "Hay Vástagos por los pasillos. Elimínalos."
                 },
                 {
                   "name": "Mapa",
@@ -138801,7 +139169,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "597ef103-ca16-433c-a32d-c63ae3afb935",
                   "type": "string",
-                  "value": "Mas filas en el alijo."
+                  "value": "Más filas en el alijo."
                 },
                 {
                   "folded": true,
@@ -138931,7 +139299,7 @@
                   "name": "Nombre",
                   "persistentUuid": "fb1f6361-8705-4cf2-98dd-826a2831e5d5",
                   "type": "string",
-                  "value": "Almacen central"
+                  "value": "Almacén central"
                 },
                 {
                   "name": "Orden",
@@ -138971,7 +139339,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "8b4f1492-dd32-4565-a20f-9ea4c1f70583",
                   "type": "string",
-                  "value": "Licencia del Armero y mas cupo de armas."
+                  "value": "Licencia del Armero y más cupo de armas."
                 },
                 {
                   "folded": true,
@@ -139111,7 +139479,7 @@
                   "name": "Nombre",
                   "persistentUuid": "6447d7a1-0297-4b1d-a1e4-ced64bd81f9b",
                   "type": "string",
-                  "value": "Armeria"
+                  "value": "Armería"
                 },
                 {
                   "name": "Orden",
@@ -139381,7 +139749,7 @@
                 {
                   "name": "Descripcion",
                   "type": "string",
-                  "value": "Descuento en tiendas y extraccion rapida.",
+                  "value": "Descuento en tiendas y extracción rápida.",
                   "persistentUuid": "053a8e02-9625-4a4d-a55d-2cef18f3a9a9"
                 }
               ]
@@ -139396,7 +139764,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "82aaa5e2-496d-4812-a253-86741cd6484b",
                   "type": "string",
-                  "value": "Mas cupo de medicina en el alijo."
+                  "value": "Más cupo de medicina en el alijo."
                 },
                 {
                   "folded": true,
@@ -139536,7 +139904,7 @@
                   "name": "Nombre",
                   "persistentUuid": "47733fb0-e10d-4d89-810a-d3dd4d1b2bbb",
                   "type": "string",
-                  "value": "Deposito medico"
+                  "value": "Depósito médico"
                 },
                 {
                   "name": "Orden",
@@ -139576,7 +139944,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "cab2c730-1e4d-4a9e-aa60-9abad778def6",
                   "type": "string",
-                  "value": "Mas cupo de municion en el alijo."
+                  "value": "Más cupo de munición en el alijo."
                 },
                 {
                   "folded": true,
@@ -139716,7 +140084,7 @@
                   "name": "Nombre",
                   "persistentUuid": "e49cf23a-e38c-458e-860a-03a421af0d1f",
                   "type": "string",
-                  "value": "Deposito de municion"
+                  "value": "Depósito de munición"
                 },
                 {
                   "name": "Orden",
@@ -139756,7 +140124,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "b2522014-c47a-4016-b25b-0371bf89df7b",
                   "type": "string",
-                  "value": "Mas energia para correr y recuperarla antes."
+                  "value": "Más energía para correr y recuperarla antes."
                 },
                 {
                   "folded": true,
@@ -140065,7 +140433,7 @@
                   "name": "Descripcion",
                   "persistentUuid": "90bb3680-6f38-47cf-934d-8d052e886802",
                   "type": "string",
-                  "value": "Abre el Taller: municion, chalecos y reparacion de chalecos."
+                  "value": "Abre el Taller: munición, chalecos y reparación de chalecos."
                 },
                 {
                   "folded": true,
@@ -140191,7 +140559,7 @@
                 {
                   "name": "Descripcion",
                   "type": "string",
-                  "value": "Refuerza el chasis: mas integridad maxima.",
+                  "value": "Refuerza el chasis: más integridad máxima.",
                   "persistentUuid": "59a2481e-ed4a-46d8-b419-0971ee6f5454"
                 },
                 {
@@ -140410,7 +140778,7 @@
                 {
                   "name": "Descripcion",
                   "type": "string",
-                  "value": "Ajusta tus motores: cargas mas y andas mas rapido.",
+                  "value": "Ajusta tus motores: cargas más y andas más rápido.",
                   "persistentUuid": "8b091840-047b-4369-9d64-679b9286181c"
                 },
                 {
@@ -140632,7 +141000,7 @@
                 {
                   "name": "Descripcion",
                   "type": "string",
-                  "value": "Una caja pequena que llevas contigo: lo que guardes dentro no se pierde al morir.",
+                  "value": "Una caja pequeña que llevas contigo: lo que guardes dentro no se pierde al morir.",
                   "persistentUuid": "fc890a3d-b097-4e4e-b2a2-34229a7ee3ca"
                 },
                 {
@@ -141685,7 +142053,7 @@
                   "name": "Nombre",
                   "persistentUuid": "507ef2dd-d59c-4b11-9d35-51588af18b7c",
                   "type": "string",
-                  "value": "Puerta metalica"
+                  "value": "Puerta metálica"
                 },
                 {
                   "name": "Robots",
@@ -176533,7 +176901,7 @@
                   "name": "CatMunicion",
                   "persistentUuid": "cf5e6cdd-b4f0-48b2-8f22-908d81660899",
                   "type": "string",
-                  "value": "Municion"
+                  "value": "Munición"
                 },
                 {
                   "name": "CatOtros",
@@ -176545,7 +176913,7 @@
                   "name": "CatReparacion",
                   "persistentUuid": "1726ae2a-0794-4fc7-9d0e-0220a00c3db2",
                   "type": "string",
-                  "value": "Reparacion"
+                  "value": "Reparación"
                 },
                 {
                   "name": "Comerciar",
@@ -176555,9 +176923,8 @@
                 },
                 {
                   "name": "Creditos",
-                  "persistentUuid": "31fbd7f8-edfc-4c4d-8493-30698036eb64",
                   "type": "string",
-                  "value": "CREDITOS:"
+                  "value": "CRÉDITOS:"
                 },
                 {
                   "name": "Hablar",
@@ -176629,7 +176996,7 @@
                   "name": "TratoMejora",
                   "persistentUuid": "e65ea83f-9871-4d2e-869c-48972eb81d4b",
                   "type": "string",
-                  "value": "Esa mejora ya la tienes o esta repetida"
+                  "value": "Esa mejora ya la tienes o está repetida"
                 },
                 {
                   "name": "TratoPagas",
@@ -176723,7 +177090,7 @@
                   "name": "AvisoAbandono",
                   "persistentUuid": "de7df532-262b-4219-ae2d-5a433ca63a29",
                   "type": "string",
-                  "value": "La expedicion anterior quedo abandonada: perdiste lo que llevabas."
+                  "value": "La expedición anterior quedó abandonada: perdiste lo que llevabas."
                 },
                 {
                   "name": "Buscando",
@@ -176779,7 +177146,7 @@
                   "name": "JefeAviso",
                   "persistentUuid": "ff321242-37e9-4a31-b558-0332f33ad59e",
                   "type": "string",
-                  "value": "Algo grande ronda por aqui..."
+                  "value": "Algo grande ronda por aquí..."
                 },
                 {
                   "name": "JefeFase",
@@ -176924,7 +177291,7 @@
                   "name": "Botin",
                   "persistentUuid": "b1eb7ead-49f3-4173-a5a5-902b4aabe545",
                   "type": "string",
-                  "value": "Botin"
+                  "value": "Botín"
                 },
                 {
                   "name": "Cajas",
@@ -176998,7 +177365,7 @@
                           "name": "Descripcion",
                           "persistentUuid": "161784f7-fe97-41fc-9397-53cbda981daa",
                           "type": "string",
-                          "value": "Almacenes de hormigon a media luz. Hay mejor botin y robots armados."
+                          "value": "Almacenes de hormigón a media luz. Hay mejor botín y robots armados."
                         },
                         {
                           "name": "Nombre",
@@ -177448,9 +177815,8 @@
               "children": [
                 {
                   "name": "Critico",
-                  "persistentUuid": "7a7d02aa-31ac-41a9-bc8f-e8c6c6d4ba6d",
                   "type": "string",
-                  "value": "!Critico!"
+                  "value": "¡Crítico!"
                 },
                 {
                   "name": "Estamina",
@@ -177514,7 +177880,7 @@
                   "name": "AlmacenLleno",
                   "persistentUuid": "6a885568-fc65-4a3c-b602-4275ca8fdee1",
                   "type": "string",
-                  "value": "No queda sitio en el almacen"
+                  "value": "No queda sitio en el almacén"
                 },
                 {
                   "name": "ArmaRota",
@@ -177604,11 +177970,10 @@
                   "name": "CatMunicion",
                   "persistentUuid": "069e51ab-58e1-443c-b034-c1c735def188",
                   "type": "string",
-                  "value": "Municion"
+                  "value": "Munición"
                 },
                 {
                   "name": "Destruido",
-                  "persistentUuid": "1f69aab0-dcea-46b4-a1b8-76f1b02c7281",
                   "type": "string",
                   "value": "DESTRUIDO"
                 },
@@ -177722,7 +178087,7 @@
                   "name": "Ordenado",
                   "persistentUuid": "c1cee8e2-5193-4459-b6a9-4a1f6e71cab4",
                   "type": "string",
-                  "value": "Almacen ordenado: {n} objetos llevados a su seccion"
+                  "value": "Almacén ordenado: {n} objetos llevados a su sección"
                 },
                 {
                   "name": "Ordenar",
@@ -177764,7 +178129,7 @@
                   "name": "StatsArma",
                   "persistentUuid": "d6f2d762-f818-46e5-bc60-7d4ee71bd40d",
                   "type": "string",
-                  "value": "Dano {Dano}  Cadencia {Cadencia}  Cargador {CapacidadCargador}  Recarga {TiempoRecarga}  Dispersion {Spread}  Ruido {Ruido}  Alcance {DistanciaMax}"
+                  "value": "Daño {Dano}  Cadencia {Cadencia}  Cargador {CapacidadCargador}  Recarga {TiempoRecarga}  Dispersión {Spread}  Ruido {Ruido}  Alcance {DistanciaMax}"
                 },
                 {
                   "name": "Todo",
@@ -177782,7 +178147,7 @@
                   "name": "VaEn",
                   "persistentUuid": "b807d889-9d6c-43b5-b926-e43003f47faf",
                   "type": "string",
-                  "value": "Va en la seccion {cat}"
+                  "value": "Va en la sección {cat}"
                 },
                 {
                   "name": "Valor",
@@ -178119,7 +178484,7 @@
                   "name": "Estructural",
                   "persistentUuid": "0a48af36-0245-4a48-85cf-2088f68fa6a9",
                   "type": "string",
-                  "value": "Dano estructural"
+                  "value": "Daño estructural"
                 },
                 {
                   "name": "Excedente",
@@ -178137,7 +178502,7 @@
                   "name": "Interrumpido",
                   "persistentUuid": "abd422b2-820e-45cf-bf68-0ce15e3b77ec",
                   "type": "string",
-                  "value": "Reparacion cortada (no se gasta)"
+                  "value": "Reparación cortada (no se gasta)"
                 },
                 {
                   "folded": true,
@@ -178185,7 +178550,7 @@
                       "name": "Proteccion",
                       "persistentUuid": "14ca4c40-2f72-4097-b820-ef14cdf6945c",
                       "type": "string",
-                      "value": "Proteccion"
+                      "value": "Protección"
                     },
                     {
                       "name": "Resiste",
@@ -179082,7 +179447,7 @@
                   "name": "Lleno",
                   "persistentUuid": "c0de860f-540d-4d10-b447-0ccee93411b5",
                   "type": "string",
-                  "value": "Ya llevas el maximo de encargos"
+                  "value": "Ya llevas el máximo de encargos"
                 },
                 {
                   "name": "Matar",
@@ -179094,7 +179459,7 @@
                   "name": "Maximo",
                   "persistentUuid": "7b18eae1-f168-4ac4-ba65-6b1b2cfb539e",
                   "type": "string",
-                  "value": "Maximo {n}"
+                  "value": "Máximo {n}"
                 },
                 {
                   "name": "Recoger",
@@ -179210,7 +179575,7 @@
                   "name": "Instalado",
                   "persistentUuid": "8b062dfa-75f3-4b0f-9493-e9c0e8472de6",
                   "type": "string",
-                  "value": "Modulo instalado: {nombre} {n}"
+                  "value": "Módulo instalado: {nombre} {n}"
                 },
                 {
                   "name": "Instalar",
@@ -179222,7 +179587,7 @@
                   "name": "Maximo",
                   "persistentUuid": "23e53e13-5b59-410e-8ff5-a7b7c84d91e3",
                   "type": "string",
-                  "value": "Nivel maximo"
+                  "value": "Nivel máximo"
                 },
                 {
                   "name": "Nivel",
@@ -179239,7 +179604,7 @@
                 {
                   "name": "Titulo",
                   "type": "string",
-                  "value": "Modulos del Santuario",
+                  "value": "Módulos del Santuario",
                   "persistentUuid": "e9608f88-d888-4209-9b15-1b781eff7ee6"
                 },
                 {
@@ -179275,7 +179640,7 @@
                 {
                   "name": "Despues",
                   "type": "string",
-                  "value": "[Despues]",
+                  "value": "[Después]",
                   "persistentUuid": "695d5694-4699-43e2-b24a-306f6cf8057a"
                 },
                 {
@@ -179286,7 +179651,7 @@
                     {
                       "name": "AlijoFilas",
                       "type": "string",
-                      "value": "{n} filas mas en el almacen",
+                      "value": "{n} filas más en el almacén",
                       "persistentUuid": "de91045d-c127-4d37-8221-08cf57045137"
                     },
                     {
@@ -179298,19 +179663,19 @@
                     {
                       "name": "ExtraccionRapida",
                       "type": "string",
-                      "value": "extraes un {p}% mas rapido",
+                      "value": "extraes un {p}% más rápido",
                       "persistentUuid": "6a1e59d3-1e52-479a-8a63-a75bb545c352"
                     },
                     {
                       "name": "AlmacenCupo",
                       "type": "string",
-                      "value": "{n} huecos mas en {c}",
+                      "value": "{n} huecos más en {c}",
                       "persistentUuid": "b3dc5c81-5044-4564-bd7e-169bd357c3d5"
                     },
                     {
                       "name": "Integridad",
                       "type": "string",
-                      "value": "+{n} de integridad maxima",
+                      "value": "+{n} de integridad máxima",
                       "persistentUuid": "93c7bb76-affe-4a37-85fb-eb95cf0c2f83"
                     },
                     {
@@ -179354,37 +179719,37 @@
                     {
                       "name": "CargaMax",
                       "type": "string",
-                      "value": "carga maxima",
+                      "value": "carga máxima",
                       "persistentUuid": "f580ec3f-39c8-4bdb-b663-a336100555d9"
                     },
                     {
                       "name": "EnergiaDrenaje",
                       "type": "string",
-                      "value": "gasto de energia",
+                      "value": "gasto de energía",
                       "persistentUuid": "5854967a-f16b-41a1-ac65-3fd103ad5346"
                     },
                     {
                       "name": "EnergiaMax",
                       "type": "string",
-                      "value": "energia maxima",
+                      "value": "energía máxima",
                       "persistentUuid": "12cf3070-d6f8-4654-aa54-4bdfa5ebc3e7"
                     },
                     {
                       "name": "EnergiaRegen",
                       "type": "string",
-                      "value": "energia recuperada por segundo",
+                      "value": "energía recuperada por segundo",
                       "persistentUuid": "c9195bb9-bc1b-4fff-b49d-468e2d771fe8"
                     },
                     {
                       "name": "EnergiaRegenRetardo",
                       "type": "string",
-                      "value": "espera para recuperar energia",
+                      "value": "espera para recuperar energía",
                       "persistentUuid": "17c482f9-07cf-4162-9a95-6ca65723e229"
                     },
                     {
                       "name": "EnergiaUmbral",
                       "type": "string",
-                      "value": "energia minima para correr",
+                      "value": "energía mínima para correr",
                       "persistentUuid": "4cdf9f9a-4183-45c6-aed5-1951c2fc070a"
                     },
                     {
@@ -179934,7 +180299,7 @@
                   "name": "Falta",
                   "persistentUuid": "26cb10b0-52e2-4dea-acd4-4b40aa4b6f22",
                   "type": "string",
-                  "value": "Te faltan creditos"
+                  "value": "Te faltan créditos"
                 },
                 {
                   "name": "Hecho",
@@ -180952,7 +181317,7 @@
                 {
                   "name": "Error",
                   "type": "string",
-                  "value": "Ese objeto ya no esta",
+                  "value": "Ese objeto ya no está",
                   "persistentUuid": "e95f9920-83ca-4fb5-ba66-b3a5d9cd6595"
                 },
                 {
@@ -181284,7 +181649,7 @@
                 {
                   "name": "SinEquipo",
                   "type": "string",
-                  "value": "Te falta equipo para salir: prepárate y que te lo pida otra vez."
+                  "value": "Sales sin lo recomendado: {lista}"
                 }
               ],
               "persistentUuid": "aca40137-aa0b-44df-99f1-7a621f6aaa50"
@@ -181459,94 +181824,161 @@
                   "value": "Armadura"
                 },
                 {
-                  "name": "Todo",
+                  "name": "Plantilla",
                   "type": "string",
-                  "value": "Te falta equipo para salir"
+                  "value": "Plantilla"
                 },
                 {
-                  "name": "Listo",
-                  "type": "string",
-                  "value": "Listo para salir"
+                  "name": "Huecos",
+                  "type": "structure",
+                  "children": [
+                    {
+                      "name": "Arma1",
+                      "type": "string",
+                      "value": "Arma 1"
+                    },
+                    {
+                      "name": "Arma2",
+                      "type": "string",
+                      "value": "Arma 2"
+                    },
+                    {
+                      "name": "Cabeza",
+                      "type": "string",
+                      "value": "Cabeza"
+                    },
+                    {
+                      "name": "Torso",
+                      "type": "string",
+                      "value": "Torso"
+                    },
+                    {
+                      "name": "Brazos",
+                      "type": "string",
+                      "value": "Brazos"
+                    },
+                    {
+                      "name": "Piernas",
+                      "type": "string",
+                      "value": "Piernas"
+                    },
+                    {
+                      "name": "Mochila",
+                      "type": "string",
+                      "value": "Mochila"
+                    },
+                    {
+                      "name": "Acc1",
+                      "type": "string",
+                      "value": "Módulo 1"
+                    },
+                    {
+                      "name": "Acc2",
+                      "type": "string",
+                      "value": "Módulo 2"
+                    },
+                    {
+                      "name": "Acc3",
+                      "type": "string",
+                      "value": "Módulo 3"
+                    },
+                    {
+                      "name": "Municion",
+                      "type": "string",
+                      "value": "Munición"
+                    },
+                    {
+                      "name": "Curar",
+                      "type": "string",
+                      "value": "Curar"
+                    },
+                    {
+                      "name": "Tratar",
+                      "type": "string",
+                      "value": "Tratar"
+                    },
+                    {
+                      "name": "Granada",
+                      "type": "string",
+                      "value": "Granada"
+                    }
+                  ]
                 },
                 {
-                  "name": "ListoLinea",
-                  "type": "string",
-                  "value": "Llevas arma, balas, curación y armadura."
-                },
-                {
-                  "name": "Falta",
-                  "type": "string",
-                  "value": "Falta: {lista}"
-                },
-                {
-                  "name": "Gastas",
-                  "type": "string",
-                  "value": "Gastarás {n} de tus {hay}"
-                },
-                {
-                  "name": "SinGasto",
-                  "type": "string",
-                  "value": "No gastas nada"
+                  "name": "Via",
+                  "type": "structure",
+                  "children": [
+                    {
+                      "name": "Puesto",
+                      "type": "string",
+                      "value": "Ya lo llevas."
+                    },
+                    {
+                      "name": "Tienes",
+                      "type": "string",
+                      "value": "Lo tienes: se pone al equipar."
+                    },
+                    {
+                      "name": "Gratis",
+                      "type": "string",
+                      "value": "No lo tienes: gratis del Encargado al equipar."
+                    },
+                    {
+                      "name": "Compra",
+                      "type": "string",
+                      "value": "No lo tienes: en venta por {n}."
+                    },
+                    {
+                      "name": "Caro",
+                      "type": "string",
+                      "value": "No lo tienes y no te llega: cuesta {n}."
+                    },
+                    {
+                      "name": "NoHay",
+                      "type": "string",
+                      "value": "No lo tienes y nadie lo vende ahora."
+                    }
+                  ]
                 },
                 {
                   "name": "Nada",
                   "type": "string",
-                  "value": "No tienes con qué ni créditos para comprarlo"
+                  "value": "No tocar"
                 },
                 {
-                  "name": "TodoBoton",
+                  "name": "NoTengo",
                   "type": "string",
-                  "value": "Equipar todo"
+                  "value": "No tienes"
                 },
                 {
-                  "name": "TodoPor",
+                  "name": "Tengo",
                   "type": "string",
-                  "value": "Todo por {n}"
+                  "value": "x{n}"
                 },
                 {
-                  "name": "Confirma",
+                  "name": "SinNada",
                   "type": "string",
-                  "value": "¿Pagar {n}?"
+                  "value": "Vacío: este hueco se queda como esté."
                 },
                 {
-                  "name": "Aviso",
+                  "name": "Vacia",
                   "type": "string",
-                  "value": "Vas a gastar {n}. Pulsa otra vez para confirmar."
+                  "value": "Plantilla vacía: elige algo en cada hueco o pulsa «Copiar lo que llevo»."
                 },
                 {
-                  "name": "Llevas",
+                  "name": "Balas",
                   "type": "string",
-                  "value": "Llevas: {x}"
+                  "value": "Cargadores de reserva para cada arma de la plantilla. En total:"
                 },
                 {
-                  "name": "NoNecesita",
+                  "name": "Copiar",
                   "type": "string",
-                  "value": "Tu arma no usa balas de reserva"
+                  "value": "Copiar lo que llevo"
                 },
                 {
-                  "name": "Tienes",
+                  "name": "Copiado",
                   "type": "string",
-                  "value": "Lo tienes guardado: {x}"
-                },
-                {
-                  "name": "Gratis",
-                  "type": "string",
-                  "value": "Gratis del Encargado: {x}"
-                },
-                {
-                  "name": "Vende",
-                  "type": "string",
-                  "value": "{quien}: {x}"
-                },
-                {
-                  "name": "Caro",
-                  "type": "string",
-                  "value": "No te llega: cuesta {n}"
-                },
-                {
-                  "name": "NoHay",
-                  "type": "string",
-                  "value": "Nadie lo vende ahora"
+                  "value": "La plantilla es ahora lo que llevas"
                 },
                 {
                   "name": "Equipar",
@@ -181559,9 +181991,14 @@
                   "value": "Comprar {n}"
                 },
                 {
-                  "name": "Recibir",
+                  "name": "Confirma",
                   "type": "string",
-                  "value": "Recibir"
+                  "value": "¿Pagar {n}?"
+                },
+                {
+                  "name": "AvisoPago",
+                  "type": "string",
+                  "value": "Se comprará lo que falta por {n}. Pulsa otra vez para confirmar."
                 },
                 {
                   "name": "Hecho",
@@ -181569,24 +182006,29 @@
                   "value": "Equipado"
                 },
                 {
+                  "name": "Parte",
+                  "type": "string",
+                  "value": "Equipado lo que tienes. Falta: {lista}"
+                },
+                {
                   "name": "NoCabe",
                   "type": "string",
-                  "value": "No cabe: haz sitio en la mochila"
+                  "value": "No cabe todo: haz sitio en la mochila o el almacén"
                 },
                 {
-                  "name": "PuedesIr",
+                  "name": "Falta",
                   "type": "string",
-                  "value": "Todo listo."
+                  "value": "Vas sin lo recomendado: {lista}"
                 },
                 {
-                  "name": "NoPuedesIr",
+                  "name": "Listo",
                   "type": "string",
-                  "value": "No salgas así: equipa lo que falta."
+                  "value": "Llevas lo recomendado para salir."
                 },
                 {
-                  "name": "IrIgual",
+                  "name": "Aviso",
                   "type": "string",
-                  "value": "No puedes conseguirlo ahora: sales bajo tu riesgo."
+                  "value": "Vas sin lo recomendado: {lista}. Pulsa otra vez para salir así."
                 },
                 {
                   "name": "IrAsi",
@@ -181596,7 +182038,7 @@
                 {
                   "name": "Ayuda",
                   "type": "string",
-                  "value": "Lo que ya tienes se equipa; lo que no, se compra al vendedor más barato   El precio sale en el botón antes de pagar   Esc: cerrar"
+                  "value": "Elige un hueco arriba y abajo lo que quieres en él   Equipar pone lo que tengas; comprar es aparte   Esc: cerrar"
                 }
               ]
             }
@@ -185423,7 +185865,7 @@
                   "name": "Nombre",
                   "persistentUuid": "88999878-226a-4f7f-b78e-a866deeef2db",
                   "type": "string",
-                  "value": "Mecanico"
+                  "value": "Mecánico"
                 },
                 {
                   "folded": true,
@@ -197191,6 +197633,17 @@
             }
           ],
           "persistentUuid": "f09c548a-970c-4ad3-ae64-f4c3e1112a40"
+        },
+        {
+          "name": "Plantillas",
+          "type": "structure",
+          "children": [
+            {
+              "name": "Cual",
+              "type": "number",
+              "value": 1
+            }
+          ]
         }
       ]
     },
@@ -254496,6 +254949,7 @@
                         "      perfil.getChild(\"Creditos\").setNumber(num(c.Creditos, g.get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber()));",
                         "      // Accesos rapidos (ADR-159): de las tres ranuras de antes (Rapido) solo pasa la granada; curar y tratar empiezan en automatico, que era lo que se hacia a mano",
                         "      { const A = L.accesos, gr = Array.isArray(c.Rapido) ? c.Rapido.find(function (x) { return typeof x === \"string\" && A.compat(\"Granada\", L.def(x)); }) : \"\"; perfil.getChild(\"Accesos\").fromJSObject(A.sanea(c.Accesos && typeof c.Accesos === \"object\" ? c.Accesos : { Granada: gr || \"\" })); }",
+                        "      L.plantillas.guarda(c.Plantillas); // equipos de Equipar rapido (ADR-178); las partidas de antes, vacios",
                         "      if (typeof c.ExpedicionEnCurso === \"string\") perfil.getChild(\"ExpedicionEnCurso\").setString(c.ExpedicionEnCurso);",
                         "      if (c.Kit) perfil.getChild(\"Kit\").fromJSObject({ Entregas: num(c.Kit.Entregas, 0), Marca: num(c.Kit.Marca, -1), Id: typeof c.Kit.Id === \"string\" ? c.Kit.Id : \"\" }); // un kit que ya no existe = el de Defecto",
                         "      const est = perfil.getChild(\"Estadisticas\");",
@@ -261008,7 +261462,7 @@
                 "// Inventario, parte Almacen (contrato: bloque Nucleo): pestañas del almacen y botones Ordenar, Guardar todo y Tomar todo (fase 89).",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
-                "  if (PT.Almacen && PT.Almacen.version === 8) return;",
+                "  if (PT.Almacen && PT.Almacen.version === 9) return;",
                 "  // Lo que hace cada boton (la clave es su texto en Textos.Inventario). b = { k, p: su panel, x, y, w, h }",
                 "  const ACCION = {",
                 "    Ordenar: function (K, b, pAl) { // mochila; en el almacen, todas las secciones a la vez",
@@ -261034,7 +261488,7 @@
                 "    }",
                 "  };",
                 "  PT.Almacen = {",
-                "    version: 8,",
+                "    version: 9,",
                 "    clic: function (K) { // el clic actua antes de dibujar",
                 "      const U = K.U, L = K.L, C = K.C, m = K.mochilaP, o = K.otroP;",
                 "      const p = K.paneles.find(function (q) { return q.tipo === \"Alijo\" && !q.tienda && !q.slot; });",
@@ -261048,7 +261502,7 @@
                 "      }",
                 "      U.botInv = [{ k: \"Ordenar\", p: m, x: m.x + m.w * C + 14, y: K.carga.y - 2, w: 86, h: K.alto(26) }];",
                 "      if (K.scene.lsCartoE && !U.saqueo) U.botInv.push({ k: \"Mapa\", p: m, x: K.xPartes + 3 * (2 * C + 14) - 92, y: K.fila(0) - 8 - K.alto(24), w: 78, h: K.alto(24) });",
-                "      if (!K.enExp && game.lsComercio && game.lsComercio.pidePreparar && !(U.menu && U.menu.tipo === \"equipar\")) U.botInv.push({ k: \"EquiparRapido\", p: m, x: K.xPartes + 3 * (2 * C + 14) - 14 - 130, y: K.fila(0) - 8 - K.alto(24), w: 130, h: K.alto(24), falta: game.lsComercio.preparar().falta.length });",
+                "      if (!K.enExp && game.lsComercio && game.lsComercio.pidePreparar && !(U.menu && U.menu.tipo === \"equipar\")) U.botInv.push({ k: \"EquiparRapido\", p: m, x: K.xPartes + 3 * (2 * C + 14) - 14 - 130, y: K.fila(0) - 8 - K.alto(24), w: 130, h: K.alto(24), falta: game.lsComercio.faltas().length });",
                 "      if (p) U.botInv.push({ k: \"Ordenar\", p: p, x: K.der - 78, y: K.tactil ? p.y - 88 : p.y - 52, w: 78, h: K.alto(22) });",
                 "      if (p && !U.menu) U.botInv.push({ k: \"GuardarTodo\", p: m, x: K.der - 200, y: K.tactil ? p.y - 88 : p.y - 52, w: 114, h: K.alto(22) });",
                 "      if (p && p.filas) { // en el margen de la derecha",
@@ -261061,7 +261515,7 @@
                 "      if (b) { ACCION[b.k](K, b, p); U.sucio = true; }",
                 "    },",
                 "    pintar: function (K) {",
-                "      K.U.botInv.forEach(function (b) { K.boton(b, b.falta || K.dentro(b, b.w, b.h)); }); // Equipar rapido queda marcado mientras te falte algo",
+                "      K.U.botInv.forEach(function (b) { K.boton(b, b.falta || K.dentro(b, b.w, b.h)); }); // Equipar rapido queda marcado mientras vayas sin lo recomendado",
                 "      K.U.pest.forEach(function (k) { K.boton(k, k.cat === K.U.cat, !k.ok); });",
                 "    },",
                 "    textos: function (K) {",
@@ -261160,6 +261614,101 @@
                 "      U.botones.forEach(function (k) { K.textoEn(k.pagina ? (k.pagina < 0 ? \"<\" : \">\") : k.fila.boton, k, 14, k.w - 8, k.h - 4).setTextAlignment(\"center\"); });",
                 "    },",
                 "    ayuda: function (K) { const Z = K.lista; return Z ? dato(((Z.PNL.Pestanas || []).find(function (q) { return q.Lib === K.U.menu.cat; }) || {}).Ayuda || Z.PNL.Ayuda) : undefined; }",
+                "  };",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
+                "// Inventario, parte Plantilla (contrato: bloque Nucleo): panel \"equipar\" (fase 297, ADR-178). Arriba, las plantillas; debajo, sus huecos; luego, todo lo que se puede poner en el hueco elegido; al pie, copiar lo que llevas, equipar, comprar lo que falta y, si vienes del selector, partir.",
+                "// Que se pone, de donde sale y cuanto cuesta lo dice lsComercio (pieza Preparar): aqui solo se dibuja y se pulsa. U.menu = { tipo, id (mapa o \"\"), hueco (elegido), pago (hasta cuando vale la segunda pulsacion de comprar) }; U.pag = pagina de opciones.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
+                "  if (PT.Plantilla && PT.Plantilla.version === 1) return;",
+                "  const leer = game.lsDatos.leer, t = function () { return leer(\"Textos.Preparar\"); };",
+                "  const dinero = function (n) { return n + \" \" + leer(\"Economia\").Moneda; };",
+                "  const dice = function (K) { const M = K.U.menu; return M.dice && performance.now() < M.diceT ? M.dice : \"\"; }; // lo que ha pasado, en el propio panel: un aviso grande lo taparia",
+                "  const HACE = {",
+                "    cual: function (K, b) { K.L.plantillas.elige(b.n); },",
+                "    hueco: function (K, b) { K.U.menu.hueco = b.id; K.U.pag = 0; },",
+                "    opcion: function (K, b) { const Z = K.plantilla, q = K.L.plantillas; q.pon(Z.k, b.id, b.id ? Math.max(1, Z.p[Z.k].N) : 0); },",
+                "    menos: function (K) { const Z = K.plantilla, s = Z.p[Z.k]; K.L.plantillas.pon(Z.k, s.Id, s.N - 1); },",
+                "    mas: function (K) { const Z = K.plantilla, s = Z.p[Z.k]; K.L.plantillas.pon(Z.k, s.Id, s.N + 1); },",
+                "    pagina: function (K, b) { K.U.pag += b.n; },",
+                "    copiar: function (K) { K.L.plantillas.copia(); return t().Copiado; },",
+                "    equipar: function () { return game.lsComercio.equipa(false); },",
+                "    comprar: function (K) { const M = K.U.menu, n = K.plantilla.R.total; if (!(M.pago > performance.now())) { M.pago = performance.now() + leer(\"Config.Preparacion\").Dura * 1000; return t().AvisoPago.replace(\"{n}\", dinero(n)); } M.pago = 0; return game.lsComercio.equipa(true); },",
+                "    partir: function (K) { const C = game.lsComercio, id = K.U.menu.id, a = C.avisaSalida(id); if (a) return a; game.lsExpediciones.partirA = leer(\"Mapas\")[id].Escena; return \"@cerrar\"; }",
+                "  };",
+                "  PT.Plantilla = {",
+                "    version: 1,",
+                "    armar: function (K) {",
+                "      const U = K.U, C = game.lsComercio; K.plantilla = K.U.plantilla = null; if (!U.menu || U.menu.tipo !== \"equipar\" || !C || !C.plan) return;",
+                "      const CF = leer(\"Config.Preparacion\"), M = U.menu, R = C.plan(), w = leer(\"Config.UI\").Lista.Ancho, x = K.der - w, y = K.oy + 70, a = K.alto(28), k = M.hueco || (M.hueco = CF.Huecos[0]);",
+                "      const col = Math.ceil(CF.Huecos.length / 2), ha = 62, y1 = y + a + 8, y2 = y1 + 2 * (ha + 6) + 6, y3 = y2 + K.alto(26) + 6, yb = K.oy + K.H - 46 - K.alto(34), yi = yb - 62;",
+                "      const Z = K.plantilla = U.plantilla = { CF: CF, R: R, p: R.p, k: k, E: R.E[k], x: x, y: y, w: w, y2: y2, y3: y3, yi: yi, yb: yb, bot: [], ops: k === \"Municion\" ? [] : [{ id: \"\", tengo: 0, precio: -1 }].concat(C.opciones(k)) };",
+                "      const cual = K.L.plantillas.cual(), wt = (w + 4) / CF.Cuantas; for (let i = 1; i <= CF.Cuantas; i++) Z.bot.push({ k: \"cual\", n: i, x: x + (i - 1) * wt, y: y, w: wt - 4, h: a, t: t().Plantilla + \" \" + i, activo: i === cual });",
+                "      const wh = (w + 5) / col; CF.Huecos.forEach(function (id, i) { Z.bot.push({ k: \"hueco\", id: id, x: x + (i % col) * wh, y: y1 + Math.floor(i / col) * (ha + 6), w: wh - 5, h: ha }); });",
+                "      const nc = 5, wo = (w + 5) / nc, ho = 66, nf = Math.max(1, Math.floor((yi - 6 - y3) / (ho + 5))), por = nc * nf, pags = Math.max(1, Math.ceil(Z.ops.length / por)); U.pag = Math.max(0, Math.min(U.pag || 0, pags - 1)); Z.pags = pags;",
+                "      Z.ops.slice(U.pag * por, (U.pag + 1) * por).forEach(function (o, i) { Z.bot.push(Object.assign({ k: \"opcion\", x: x + (i % nc) * wo, y: y3 + Math.floor(i / nc) * (ho + 5), w: wo - 5, h: ho }, o)); });",
+                "      const hb = K.alto(26), pon = function (b, dx, ww) { Z.bot.push(Object.assign(b, { x: x + w - dx, y: y2, w: ww, h: hb })); };",
+                "      if (pags > 1) { pon({ k: \"pagina\", n: 1, t: \">\", no: U.pag >= pags - 1 }, 40, 40); pon({ k: \"pagina\", n: -1, t: \"<\", no: U.pag <= 0 }, 124, 40); }",
+                "      if (!Z.E.equipa && (k === \"Municion\" || Z.p[k].Id)) { const d = pags > 1 ? 134 : 0; pon({ k: \"mas\", t: \"+\", no: Z.p[k].N >= CF.Tope }, d + 40, 40); pon({ k: \"menos\", t: \"-\", no: Z.p[k].N <= (k === \"Municion\" ? 0 : 1) }, d + 124, 40); }",
+                "      const vacia = K.L.plantillas.vacia(Z.p), pie = [{ k: \"copiar\", t: t().Copiar }, { k: \"equipar\", t: t().Equipar, activo: true, no: vacia }]; if (R.total > 0) pie.push({ k: \"comprar\", t: (M.pago > performance.now() ? t().Confirma : t().Comprar).replace(\"{n}\", dinero(R.total)) }); if (M.id && game.lsExpediciones) pie.push({ k: \"partir\", t: C.avisado(M.id) ? t().IrAsi : leer(\"Textos.Expediciones\").Partir });",
+                "      const wp = (w + 6) / pie.length; pie.forEach(function (b, i) { Z.bot.push(Object.assign(b, { x: x + i * wp, y: yb, w: wp - 6, h: K.alto(34) })); });",
+                "    },",
+                "    firma: function (K) { const Z = K.plantilla; return Z ? JSON.stringify([Z.k, K.U.pag, Z.p, Z.R.E, Z.R.total, Z.bot.map(function (b) { return [b.t, b.id, b.tengo, b.precio, b.no]; }), game.lsComercio.faltas(), dice(K)]) : \"\"; },",
+                "    clic: function (K) {",
+                "      const Z = K.plantilla, U = K.U; if (!Z) return undefined;",
+                "      const ru = game.getVariables().get(\"Input\").getChild(\"Rueda\").getAsNumber(); if (ru && K.dentro({ x: Z.x, y: Z.y3 }, Z.w, Z.yi - Z.y3)) { const pg = Math.max(0, Math.min(U.pag - ru, Z.pags - 1)); if (pg !== U.pag) { U.pag = pg; U.sucio = true; this.armar(K); } }",
+                "      const b = K.pulsado(K.plantilla.bot); if (!b || b.no) return undefined;",
+                "      const msg = HACE[b.k](K, b); if (msg === \"@cerrar\") return \"cerrar\"; if (b.k !== \"comprar\") U.menu.pago = 0; U.menu.dice = msg || \"\"; U.menu.diceT = performance.now() + 5000;",
+                "      game.lsComercio.plan(true); U.sucio = true; this.armar(K); K.suena(\"MenuMover\"); return undefined; // el clic se ve ya en este fotograma",
+                "    },",
+                "    pintar: function (K) {",
+                "      const Z = K.plantilla; if (!Z) return; const U = K.U, L = K.L, CA = leer(\"Config.UI\").Casilla, CO = Z.CF.Color;",
+                "      K.cabecera(Z.x, Z.y - 38, Z.w); K.marco(Z.x, Z.y, Z.w, Z.yb + K.alto(34) - Z.y); K.rect(Z.x, Z.y2 - 4, Z.w, 1, CA.Linea, 255, null); K.rect(Z.x, Z.yi - 2, Z.w, 1, CA.Linea, 255, null);",
+                "      Z.bot.forEach(function (b) {",
+                "        const sobre = K.dentro(b, b.w, b.h);",
+                "        if (b.k !== \"hueco\" && b.k !== \"opcion\") { K.boton(b, !b.no && (b.activo || sobre), b.no); return; }",
+                "        const id = b.k === \"opcion\" ? b.id : Z.p[b.id].Id, mio = b.k === \"opcion\" ? b.id === Z.p[Z.k].Id : b.id === Z.k, E = Z.R.E[b.id];",
+                "        K.rect(b.x, b.y, b.w, b.h, CA.Fondo, 255, CA.Linea); if (id) L.casilla(K.lienzo(\"dib\", 1000), b.x, b.y, b.w, b.h, id, null);",
+                "        if (b.k === \"opcion\" && b.id && !b.tengo) K.rect(b.x + 1, b.y + 1, b.w - 2, b.h - 2, \"0;0;0\", b.precio >= 0 ? 60 : 130, null); // lo que no tienes, apagado",
+                "        if (b.k === \"hueco\" && E.via) K.rect(b.x + 1, b.y + b.h - 4, b.w - 2, 3, CO[E.via], 255, null);",
+                "        if (mio || sobre) [[0, 0, b.w, 2], [0, b.h - 2, b.w, 2], [0, 0, 2, b.h], [b.w - 2, 0, 2, b.h]].forEach(function (q) { K.rect(b.x + q[0], b.y + q[1], q[2], q[3], mio ? \"255;255;255\" : \"130;135;150\", 255, null); });",
+                "      });",
+                "    },",
+                "    textos: function (K) {",
+                "      const Z = K.plantilla; if (!Z) return; const U = K.U, L = K.L, tt = t(), CA = leer(\"Config.UI\").Casilla, CO = Z.CF.Color, IC = L.huecos(), mun = Z.R.E.Municion;",
+                "      K.texto(U.otroTitulo || tt.Titulo, Z.x + 3, Z.y - 34, 15).setColor(leer(\"Config.UI\").Marco.Titulo);",
+                "      const pie = function (s, b, c) { const q = K.texto(s, 0, 0, 10); q.setPosition(b.x + b.w - q.getWidth() - 4, b.y + b.h - q.getHeight() - 5); q.setZOrder(1003); if (c) q.setColor(c); };",
+                "      Z.bot.forEach(function (b) {",
+                "        if (b.t) { K.textoEn(b.t, b, 13, b.w - 6, b.h - 2).setTextAlignment(\"center\"); return; }",
+                "        if (b.k === \"hueco\") {",
+                "          const s = Z.p[b.id], E = Z.R.E[b.id], id = s.Id || (b.id === \"Municion\" && mun.partes[0] ? mun.partes[0].id : \"\"), ico = id ? L.def(id).Icono : (IC[b.id] || {}).Icono;",
+                "          if (ico) { const o = K.icono(ico, b.x + b.w / 2, b.y + b.h / 2 + 2, b.w - 12, b.h - 26); if (!id) o.setOpacity(110); }",
+                "          K.texto(tt.Huecos[b.id], b.x + 4, b.y + 2, 9, b.w - 6, 14).setColor(CA.Nombre);",
+                "          if (!E.equipa && s.N) pie(\"x\" + s.N, b); else if (E.falta && E.precio) pie(String(E.precio), b, CO[E.via]);",
+                "          return;",
+                "        }",
+                "        if (!b.id) { K.textoEn(tt.Nada, b, 11, b.w - 8, b.h - 6).setTextAlignment(\"center\"); return; }",
+                "        const d = L.def(b.id); if (d.Icono) K.icono(d.Icono, b.x + b.w / 2, b.y + b.h / 2 + 2, b.w - 14, b.h - 30); K.texto(d.Corto || d.Nombre, b.x + 7, b.y + 2, 10, b.w - 10, 14).setColor(CA.Nombre);",
+                "        pie(b.tengo ? tt.Tengo.replace(\"{n}\", b.tengo) : b.precio >= 0 ? dinero(b.precio) : tt.NoTengo, b, b.tengo ? CO.Tienes : b.precio >= 0 ? CO.Compra : CO.NoHay);",
+                "      });",
+                "      const s = Z.p[Z.k], E = Z.E, yt = Z.y2 + (K.alto(26) - 14) / 2; K.texto(tt.Huecos[Z.k], Z.x + 4, yt, 14);",
+                "      if (Z.pags > 1) K.textoEn((U.pag + 1) + \"/\" + Z.pags, { x: Z.x + Z.w - 84, y: Z.y2, w: 44, h: K.alto(26) }, 13);",
+                "      if (!E.equipa && (Z.k === \"Municion\" || s.Id)) K.textoEn(String(s.N), { x: Z.x + Z.w - (Z.pags > 1 ? 134 : 0) - 84, y: Z.y2, w: 44, h: K.alto(26) }, 14);",
+                "      if (Z.k === \"Municion\") { K.apila([tt.Balas].concat(E.partes.map(function (q) { return L.nombre(q.id) + \": \" + q.n; })), Z.x + 6, Z.y3 + 4, 13, Z.w - 12, Z.yi - 4); }",
+                "      const f = game.lsComercio.faltas(), RO = game.lsRobot, d = s.Id ? L.def(s.Id) : null, st = d && d.Tipo === \"arma\" ? L.statsArma(L.nueva(s.Id, 1), null) : null;",
+                "      const que = d ? L.nombre(s.Id) + (st ? \": \" + K.tx(\"StatsArma\").replace(/\\{(\\w+)\\}/g, function (_, k) { return typeof st[k] === \"number\" ? String(Math.round(st[k] * 100) / 100) : \"-\"; }) : (RO ? RO.resumen(d) : []).length ? \": \" + RO.resumen(d).join(\"  \") : \". \" + (d.Descripcion || \"\")) : \"\";",
+                "      const m = dice(K), vacia = K.L.plantillas.vacia(Z.p); if (m) K.texto(m, Z.x + 4, Z.yi + 3, 13, Z.w - 8, 40).setColor(CO.Compra);",
+                "      else { const y = K.apila([E.via ? tt.Via[E.via].replace(\"{n}\", dinero(E.precio)) : vacia ? tt.Vacia : tt.SinNada], Z.x + 4, Z.yi + 3, 12, Z.w - 8, Z.yi + (vacia ? 45 : 20)); K.apila([que], Z.x + 4, y, 11, Z.w - 8, Z.yi + 45); }",
+                "      const fin = K.texto(f.length ? tt.Falta.replace(\"{lista}\", game.lsComercio.faltaTexto(f)) : tt.Listo, Z.x + 4, Z.yi + 45, 12, Z.w - 8, 15); fin.setColor(f.length ? CO.Compra : CO.Puesto);",
+                "    }",
                 "  };",
                 "})(runtimeScene);"
               ],
@@ -262857,6 +263406,7 @@
                 "    runtimeScene.lsJefes = [];",
                 "    runtimeScene.lsJefeNuevo = function (id, jid, x, y) {",
                 "      const M = LM.estado(), hueco = M.getChild(\"Jefe\"); if (hueco.getAsString() && hueco.getAsString() !== id) return;",
+                "      runtimeScene.lsJefes = runtimeScene.lsJefes.filter(function (j) { return runtimeScene.getObjects(j.J.Objeto).indexOf(j.o) >= 0; }); if (runtimeScene.lsJefes.length) return; // el que se acaba de borrar (un espejo que cambia de dueño) no cuenta; uno en pie, si",
                 "      if (M.getChild(\"Muertos\").hasChild(id) || !DJ.hasChild(jid)) return;",
                 "      hueco.setString(id); // el de una mision que se pone en marcha a mitad de expedicion",
                 "      const J = DJ.getChild(jid).toJSObject(), o = runtimeScene.createObject(J.Objeto);",
@@ -262967,14 +263517,14 @@
                 "//      raiz (Perfil en el Santuario / Expedicion en un mapa), contenedor, perfilDefecto, kitBasico, aviso,",
                 "//      huecos/encaja/equipoDe (huecos de equipo = DatosGame.Jugador.Equipo: armas y piezas internas por parte),",
                 "//      vaCon (un arma con sus balas y sus accesorios), statsArma/encajaPieza (armado: accesorios en Estado.Piezas.<Ranura> de cada arma; ranuras en DatosGame.Armas.<X>.Ranuras).",
-                "// PIEZAS (ADR-130), en los bloques siguientes: Bolsas, Almacen, Botin, Armas, Accesos, Kit.",
+                "// PIEZAS (ADR-130), en los bloques siguientes: Bolsas, Almacen, Botin, Armas, Accesos, Plantillas, Kit.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 48) return;",
+                "  if (game.lsInv && game.lsInv.version === 49) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 48,",
+                "    version: 49,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -263572,6 +264122,55 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
+                "// [pieza de lsInv] Plantillas: los equipos que el jugador se monta para Equipar rapido (fase 297, ADR-178). Aqui, que hay en cada una; quien la pone y compra lo que falta es lsComercio (pieza Preparar).",
+                "//   Perfil.Plantillas { Cual (la elegida, 1..), P1, P2, P3: { <Hueco>: { Id, N } } }. Hueco = uno de Config.Preparacion.Huecos: los del equipo (Jugador.Equipo), una categoria de accesos (Curar, Tratar, Granada) o Municion (Id \"\", N = cargadores para cada arma).",
+                "//   Un hueco sin nada (Id \"\" o N 0) no se toca al equipar. Es una preferencia, como Perfil.Accesos.",
+                "(function (runtimeScene) {",
+                "  const game = runtimeScene.getGame(), L = game.lsInv; if (!L || L.piezas.Plantillas) return;",
+                "  const { G } = L.dentro, cfg = function () { return game.lsDatos.leer(\"Config.Preparacion\"); }, V = function () { return G().get(\"Perfil\").getChild(\"Plantillas\"); };",
+                "  const Q = L.plantillas = {",
+                "    equipo: function (k) { return !!L.huecos()[k]; }, // va puesto (si no, son unidades en la mochila)",
+                "    vale: function (k, id) { const d = L.def(id); return !!d && (Q.equipo(k) ? L.encaja(d, k) : L.accesos.compat(k, d)); },",
+                "    // De lo guardado (o de nada) a plantillas completas y validas: un objeto que ya no existe o no va ahi deja el hueco vacio",
+                "    sanea: function (c) {",
+                "      const ok = function (x) { return x && typeof x === \"object\" ? x : {}; }, C = cfg(), v = ok(c), r = { Cual: Math.max(1, Math.min(C.Cuantas, Math.floor(Number(v.Cual)) || 1)) };",
+                "      for (let i = 1; i <= C.Cuantas; i++) { const p = ok(v[\"P\" + i]), q = r[\"P\" + i] = {}; C.Huecos.forEach(function (k) {",
+                "        const s = ok(p[k]), id = typeof s.Id === \"string\" && Q.vale(k, s.Id) ? s.Id : \"\", n = Math.max(0, Math.min(C.Tope, Math.floor(Number(s.N)) || 0));",
+                "        q[k] = { Id: id, N: Q.equipo(k) ? (id ? 1 : 0) : id || k === \"Municion\" ? n : 0 };",
+                "      }); }",
+                "      return r;",
+                "    },",
+                "    todas: function () { return Q.sanea(V().toJSObject()); },",
+                "    cual: function () { return Q.todas().Cual; },",
+                "    una: function () { const t = Q.todas(); return t[\"P\" + t.Cual]; },",
+                "    guarda: function (t) { V().fromJSObject(Q.sanea(t)); },",
+                "    elige: function (n) { const t = Q.todas(); t.Cual = n; Q.guarda(t); },",
+                "    pon: function (k, id, n) { const t = Q.todas(); t[\"P\" + t.Cual][k] = { Id: id, N: n === undefined ? 1 : n }; Q.guarda(t); },",
+                "    vacia: function (p) { return cfg().Huecos.every(function (k) { return !p[k].N; }); },",
+                "    // La elegida pasa a ser lo que llevas ahora: lo puesto, un consumible de cada categoria (del que mas lleves) y los cargadores enteros de reserva",
+                "    copia: function () {",
+                "      const P = G().get(\"Perfil\"), eq = P.getChild(\"Equipo\").toJSObject() || {}, m = P.getChild(\"Mochila\").toJSObject() || [], t = Q.todas(), p = t[\"P\" + t.Cual] = {}, usado = {};",
+                "      const cuantas = function (id) { return m.reduce(function (s, e) { return s + (e.ItemId === id ? e.Cantidad : 0); }, 0); };",
+                "      cfg().Huecos.forEach(function (k) {",
+                "        if (Q.equipo(k)) { const id = (eq[k] || {}).ItemId || \"\"; p[k] = { Id: id, N: id ? 1 : 0 }; return; }",
+                "        if (k === \"Municion\") { const n = [\"Arma1\", \"Arma2\"].map(function (a) { return L.cargador(L.armaId(eq[a])); }).filter(Boolean).map(function (c) { return Math.floor(cuantas(c.Id) / c.N); }); p[k] = { Id: \"\", N: n.length ? Math.max.apply(null, n) : 0 }; return; }",
+                "        const id = m.map(function (e) { return e.ItemId; }).filter(function (x) { return !usado[x] && Q.vale(k, x); }).sort(function (a, b) { return cuantas(b) - cuantas(a); })[0] || \"\"; if (id) usado[id] = 1; p[k] = { Id: id, N: id ? cuantas(id) : 0 };",
+                "      });",
+                "      Q.guarda(t);",
+                "    }",
+                "  };",
+                "  // Que balas y cuantas son un cargador de esa arma; null = no usa",
+                "  L.cargador = function (armaId) { const a = armaId && game.lsDatos.leer(\"Armas\")[armaId], id = a ? L.municionDe(a.Calibre) : \"\"; return id && a.CapacidadCargador > 0 ? { Id: id, N: a.CapacidadCargador } : null; };",
+                "  L.piezas.Plantillas = true;",
+                "})(runtimeScene);"
+              ],
+              "parameterObjects": "",
+              "useStrict": true,
+              "eventsSheetExpanded": false
+            },
+            {
+              "type": "BuiltinCommonInstructions::JsCode",
+              "inlineCode": [
                 "// [pieza de lsInv] Kit: partida nueva y equipo gratis del Encargado.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), L = game.lsInv; if (!L || L.piezas.Kit) return;",
@@ -263580,7 +264179,7 @@
                 "    perfilDefecto: function () {",
                 "      return { Version: 3, Posicion: { X: 400, Y: 400, Guardada: 0 }, Equipo: L.equipoDe({}), Mochila: [], CajaFuerte: [], Alijo: [], Contenedores: {}, Migraciones: { CajasSantuario: 0, AlijoSecciones: 0, SantuarioHabitacion: 1, Bolsas: 1 }, Santuario: { Modulos: {} }, Kit: { Entregas: 0, Marca: -1, Id: \"\" }, Robot: { Actual: -1, Estructural: 0 },",
                 "        Creditos: G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"CreditosIniciales\").getAsNumber(),",
-                "        ExpedicionEnCurso: \"\", Excedente: [], Accesos: { Curar: \"\", Tratar: \"\", Granada: \"\" }, Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Marcadores: {}, Extraidos: {}, Tandas: {}, Vuelta: { Semilla: 0, Salio: 0, Lista: [] }, Reconexion: { Codigo: \"\", Ficha: \"\", Escena: \"\", X: 0, Y: 0, Exp: \"\" }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
+                "        ExpedicionEnCurso: \"\", Excedente: [], Accesos: { Curar: \"\", Tratar: \"\", Granada: \"\" }, Plantillas: L.plantillas.sanea(), Progreso: { Mejoras: {} }, Misiones: { Activas: {}, Hechas: {} }, Mapas: {}, Planos: {}, Marcadores: {}, Extraidos: {}, Tandas: {}, Vuelta: { Semilla: 0, Salio: 0, Lista: [] }, Reconexion: { Codigo: \"\", Ficha: \"\", Escena: \"\", X: 0, Y: 0, Exp: \"\" }, Estadisticas: { Expediciones: 0, Extracciones: 0, Muertes: 0, Abandonos: 0, MejorBotin: 0 } };",
                 "    },",
                 "    // Si el jugador no tiene ningun arma (equipo, mochila ni alijo) recibe el kit basico. Devuelve true si lo dio.",
                 "    kitBasico: function (equipoVar, mochilaVar, alijoVar) {",
@@ -264235,10 +264834,10 @@
                 "// v9 (fase 192): orden de la lista: pestañas como en Config.Expediciones.Categorias; dentro, a los que puedes ir, bloqueados, solo por portal y sin descubrir, y en cada grupo de menos a mas Peligro.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsExpediciones && game.lsExpediciones.version === 12) return;",
+                "  if (game.lsExpediciones && game.lsExpediciones.version === 13) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const X = game.lsExpediciones = {",
-                "    version: 12,",
+                "    version: 13,",
                 "    partirA: \"\",",
                 "    // { IdMapa: { desde: \"\" (sale el Santuario) | IdMapa del portal } } en orden de recorrido (salidas primero)",
                 "    rutas: function () {",
@@ -264276,11 +264875,11 @@
                 "        const m = Mp[id], f = m.Ficha || {}, x = Tm[id] || {}, cat = { cat: m.Categoria, catNombre: cuenta(m.Categoria) };",
                 "        if (!E[id]) return Object.assign(cat, { id: id, titulo: t(\"Oculto\"), lineas: [t(\"SinDescubrir\"), t(\"Pista\").replace(\"{mapa}\", X.nombre(R[id].desde))], boton: \"\", ok: false, hacer: null });",
                 "        const jefe = (m.Jefes || []).reduce(function (s, j) { return Math.max(s, j.Chance); }, 0);",
-                "        const fila = Object.assign(cat, { id: id, titulo: (x.Nombre || id) + \"   \" + t(\"Peligro\") + \" \" + (m.Peligro || 1) + \"/3\", lineas: [x.Descripcion || \"\", \"\"], boton: t(\"Partir\"), ok: true, hacer: null });",
+                "        const fila = Object.assign(cat, { id: id, titulo: (x.Nombre || id) + \"   \" + t(\"Peligro\") + \" \" + (m.Peligro || 1) + \"/3\", lineas: [x.Descripcion || \"\", \"\"], boton: game.lsComercio && game.lsComercio.avisado && game.lsComercio.avisado(id) ? game.lsDatos.leer(\"Textos.Preparar\").IrAsi : t(\"Partir\"), ok: true, hacer: null });",
                 "        if (E[id] === \"visto\") { fila.ok = false; fila.boton = t(\"PorPortal\"); fila.lineas[1] = t(\"Desde\").replace(\"{mapa}\", X.nombre(R[id].desde)); return fila; }",
                 "        if (game.lsProgreso && !game.lsProgreso.cumple(m.Requiere)) { fila.ok = false; fila.boton = t(\"Bloqueada\"); fila.lineas[1] = t(\"Requiere\") + \" \" + (m.Requiere || []).map(game.lsProgreso.nombre).join(\", \"); return fila; }",
                 "        fila.lineas[1] = t(\"Enemigos\") + \" \" + (suma(f.Enemigos) + (f.Zonas || []).reduce(function (s, z) { return s + z.Cantidad; }, 0)) + \"  \" + t(\"Cajas\") + \" \" + suma(f.Cajas) + \"  \" + t(\"Salidas\") + \" \" + (f.Extracciones || []).length + (jefe ? \"  \" + t(\"Jefe\") + \" \" + Math.round(jefe * 100) + \"%\" : \"\") + (m.Tiempo ? \"  \" + t(\"Tiempo\") + \" \" + Math.round(m.Tiempo / 60) + \" min\" : \"\");",
-                "        fila.hacer = function () { const C = game.lsComercio; if (!C || !C.listoPara || C.listoPara(id)) game.lsExpediciones.partirA = m.Escena; return \"@cerrar\"; }; // sin lo minimo se abre Equipar rapido (ADR-176)",
+                "        fila.hacer = function () { const C = game.lsComercio, a = C && C.avisaSalida ? C.avisaSalida(id) : \"\"; if (a) return a; game.lsExpediciones.partirA = m.Escena; return \"@cerrar\"; }; // sin lo recomendado avisa una vez; la segunda pulsacion sale (ADR-178)",
                 "        return fila;",
                 "      });",
                 "    },",
@@ -264307,6 +264906,7 @@
                 "      if ((f.ZonasBotin || []).length) l.push(t(\"ZonasBotin\") + \": \" + f.ZonasBotin.map(function (z) { return DGv.getChild(\"Textos\").getChild(\"Zonas\").getChild(z).getAsString(); }).join(\", \"));",
                 "      l.push(t(\"Salidas\") + \": \" + (f.Extracciones || []).map(function (e) { const q = e.Tipo && e.Tipo !== \"Libre\" ? \" (\" + G().get(\"DatosGame\").getChild(\"Textos\").getChild(\"Salidas\").getChild(\"Tipos\").getChild(e.Tipo).getAsString() + \")\" : \"\"; return e.Nombre + \" \" + e.Tiempo + \" s\" + q; }).join(\", \"));",
                 "      if ((f.Portales || []).length) l.push(t(\"Portales\") + \": \" + f.Portales.map(function (pt) { return X.nombre(pt.Destino); }).join(\", \"));",
+                "      const fa = est === \"abierto\" && game.lsComercio && game.lsComercio.faltas ? game.lsComercio.faltas() : []; if (fa.length) l.splice(1, 0, game.lsDatos.leer(\"Textos.Preparar\").Falta.replace(\"{lista}\", game.lsComercio.faltaTexto(fa)));",
                 "      return { titulo: X.nombre(id) + \"   \" + t(\"Peligro\") + \" \" + (m.Peligro || 1) + \"/3\", lineas: l, imagen: m.Imagen || \"\", sinImagen: t(\"SinImagen\") };",
                 "    }",
                 "  };",
@@ -270649,9 +271249,9 @@
                 "  const L = game.lsInv;",
                 "  if (!L) return;",
                 "  const G = function () { return game.getVariables(); };",
-                "  if (!game.lsComercio || game.lsComercio.version !== 26) {",
+                "  if (!game.lsComercio || game.lsComercio.version !== 27) {",
                 "    const C = game.lsComercio = {",
-                "      version: 26,",
+                "      version: 27,",
                 "      vendedor: function (id) {",
                 "        const v = G().get(\"DatosGame\").getChild(\"Vendedores\");",
                 "        const d = id && v.hasChild(id) ? v.getChild(id).toJSObject() : null; if (d && d.Azar && C.tanda) d.Vende = C.tanda(id); return d;",
@@ -271090,98 +271690,106 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// [pieza de lsComercio] Preparar: lo minimo para salir y equiparse rapido (fase 295, ADR-176).",
-                "//   Config.Preparacion {Orden [los que se piden: Arma, Municion, Curacion, Armadura], Reserva (balas fuera del arma: un cargador, y no mas de estas), Curas (minimo), Trae (del almacen coge hasta tantas veces lo minimo)}. Cuenta lo equipado y lo de la mochila; lo inutilizado, no.",
-                "//   preparar() -> { filas: {<Req>: { ok, icono, texto, via: \"\" | Tienes | Gratis | Compra | Caro, precio, hacer() }}, falta [Req], total (creditos), puede (lo que falta se consigue), vias }. Se rehace cada Config.Preparacion.Refresca s y tras cada accion.",
-                "//     Tienes = esta en la mochila o el almacen; Gratis = el kit del Encargado (lsInv.kitFalta); Compra = la tienda que lo vende mas barato (por trato(), como si lo compraras alli); Caro = se vende y no te llega.",
-                "//   pidePreparar(mapa, falta) abre el panel \"equipar\" (Config.UI.Paneles): lo usan el boton Equipar rapido del inventario (parte Almacen), el selector de expediciones y aceptar la salida de un amigo. Con mapa, su ultima fila es salir.",
-                "//   Sin lo minimo no se sale, salvo que no haya forma de conseguirlo (puede = false): nadie se queda encerrado.",
+                "// [pieza de lsComercio] Preparar: Equipar rapido con las plantillas del jugador y el aviso de salir sin lo recomendado (fases 295 y 297, ADR-176 y 178).",
+                "//   Config.Preparacion {Orden [lo recomendado: Arma, Municion, Curacion, Armadura], Reserva y Curas (cuanto basta), Huecos, Cuantas y Tope de las plantillas (lsInv.plantillas), Refresca s, Dura s (lo que espera la segunda pulsacion), Color}.",
+                "//   faltas() -> [lo recomendado que no llevas]; faltaTexto(l) lo escribe; avisaSalida(mapa) -> \"\" (adelante) o el aviso: la segunda pulsacion sale siempre. avisado(mapa) = ya se ha avisado. Nunca impide salir.",
+                "//   plan() -> { p (la plantilla), E: {<Hueco>: { via, equipa, n, falta, precio, uid, de (Mochila o Alijo; con eq, un hueco del equipo), partes [{ id, n, mueve, compra }] }}, faltan [Hueco], total (lo que cuesta comprar lo que falta y te llega), compras [{ id, n }], op (opciones ya calculadas) }. Se rehace cada Refresca s y tras cada accion.",
+                "//     via: \"\" = hueco sin nada; Puesto = ya lo llevas; Tienes = esta en la mochila o el almacen; Gratis = lo da el kit del Encargado; Compra = la tienda que lo vende mas barato; Caro = no te llega; NoHay = nadie lo vende.",
+                "//   equipa(compra) pone lo que tengas de la plantilla; con compra, ademas compra lo que falte y te llegue (por trato(), como si lo compraras alli) sin pasar del total anunciado. Lo que te quita va al almacen.",
+                "//   opciones(hueco) -> [{ id, tengo, precio (-1 = nadie lo vende) }]: todo lo que existe para ese hueco; primero lo tuyo, luego lo que se vende.",
+                "//   pidePreparar(mapa) abre el panel \"equipar\", que dibuja la parte Plantilla del inventario.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), C = game.lsComercio; if (!C || C.piezas.Preparar) return;",
                 "  const { L, G } = C.dentro, P = function () { return G().get(\"Perfil\"); }, T = function () { return game.lsDatos.leer(\"Textos.Preparar\"); }, cfg = function () { return game.lsDatos.leer(\"Config.Preparacion\"); };",
-                "  let plan = null, hasta = 0, confirma = 0, aviso = \"\";",
-                "  const lista = function (k) { return P().getChild(k).toJSObject() || []; }, util = function (e) { const u = L.dur(e); return !u || u.dur > 0; };",
-                "  const puesto = function (f) { const q = P().getChild(\"Equipo\").toJSObject() || {}; return Object.keys(q).map(function (k) { return q[k]; }).filter(function (e) { return e && e.ItemId && L.def(e.ItemId) && util(e) && f(L.def(e.ItemId), e); }); };",
-                "  const mia = function (f) { // lo mejor que tienes sin poner: mas calidad y, a igual calidad, mas entero",
-                "    const r = []; [\"Mochila\", \"Alijo\"].forEach(function (k) { lista(k).forEach(function (e) { const d = L.def(e.ItemId); if (d && util(e) && !L.oculto(e) && f(d, e)) r.push({ e: e, de: k, d: d }); }); });",
-                "    const f2 = function (q) { const u = L.dur(q.e); return (q.d.Rareza || 0) * 10 + (u ? u.frac : 1); }; return r.sort(function (a, b) { return f2(b) - f2(a); })[0] || null;",
-                "  };",
-                "  const tienda = function (f, n) { // la forma mas barata de comprar n unidades de algo que cumpla f: { id, e (mercancia), veces, precio }",
-                "    let m = null; Object.keys(game.lsDatos.leer(\"Vendedores\")).forEach(function (id) { ofertas(id).forEach(function (e) { const d = L.def(e.ItemId); if (!f(d, e)) return; const v = Math.ceil(n / e.Cantidad); if (v > 1 && e.Tienda.Unico) return; const c = {}; Object.keys(e.Tienda.Coste).forEach(function (k) { c[k] = e.Tienda.Coste[k] * v; }); if (!Object.keys(c).every(function (k) { return C.materiales(k) >= c[k]; })) return; const p = e.Tienda.Precio * v; if (!m || p < m.precio) m = { id: id, e: e, veces: v, precio: p }; }); });",
+                "  let hecho = null, hasta = 0, faltan = null, hastaF = 0, aviso = { clave: \"\", t: 0 }, stock = {};",
+                "  const lista = function (k) { return P().getChild(k).toJSObject() || []; }, util = function (e) { const u = L.dur(e); return !u || u.dur > 0; }, equipo = function () { return P().getChild(\"Equipo\").toJSObject() || {}; };",
+                "  const ofertas = function (id) { return stock[id] || (stock[id] = C.stock(id)); };",
+                "  const tienda = function (itemId, n) { // la forma mas barata de comprar n unidades: { id, e (mercancia), veces, precio }",
+                "    let m = null; Object.keys(game.lsDatos.leer(\"Vendedores\")).forEach(function (id) { ofertas(id).forEach(function (e) { if (e.ItemId !== itemId) return; const v = Math.ceil(n / e.Cantidad), c = e.Tienda.Coste || {}; if ((v > 1 && e.Tienda.Unico) || !Object.keys(c).every(function (k) { return C.materiales(k) >= c[k] * v; })) return; const p = e.Tienda.Precio * v; if (!m || p < m.precio) m = { id: id, e: e, veces: v, precio: p }; }); });",
                 "    return m;",
                 "  };",
-                "  let stock = {}; const ofertas = function (id) { return stock[id] || (stock[id] = C.stock(id)); };",
-                "  const saca = function (de, uid) { const l = lista(de), i = l.findIndex(function (e) { return e.uid === uid; }); if (i < 0) return null; const e = l.splice(i, 1)[0]; P().getChild(de).fromJSObject(l); delete e.Seccion; return e; };",
-                "  const pon = function (de, uid) { // a un hueco libre o en lugar de algo inutilizado, que vuelve a tus cosas",
-                "    const e = lista(de).find(function (x) { return x.uid === uid; }), d = e && L.def(e.ItemId), Q = P().getChild(\"Equipo\"), son = d ? Object.keys(L.huecos()).filter(function (k) { return L.encaja(d, k); }) : [];",
-                "    const hay = function (k) { return Q.getChild(k).toJSObject() || {}; }, k = son.find(function (k) { return !hay(k).ItemId; }) || son.find(function (k) { return !util(hay(k)); }) || son[0]; if (!k) return false;",
-                "    const antes = hay(k); Q.getChild(k).fromJSObject(saca(de, uid)); if (antes.ItemId) C.tratoDevolver([antes]); return true;",
-                "  };",
-                "  const trae = function (f, n) { // del almacen a la mochila, de cada pila lo que haga falta",
-                "    let q = n; lista(\"Alijo\").forEach(function (e) { if (q <= 0 || !f(L.def(e.ItemId) || {}, e)) return; const c = JSON.parse(JSON.stringify(e)); c.uid = L.uid(); c.Cantidad = Math.min(q, e.Cantidad); delete c.Seccion; const va = c.Cantidad - L.meter(P().getChild(\"Mochila\"), c, \"Mochila\"); if (va > 0) { L.quitar(P().getChild(\"Alijo\"), function (z) { return z.uid === e.uid; }, va); q -= va; } }); return q < n;",
-                "  };",
-                "  const cuantas = function (k, f) { return L.contar(P().getChild(k), function (e) { return f(L.def(e.ItemId) || {}, e); }); };",
-                "  const blinda = function (d) { return d.Tipo === \"pieza\" && d.Proteccion > 0; }, cura = function (d) { return L.accesos.compat(\"Curar\", d); };",
-                "  // Cada requisito: f (que objeto vale), equipa 1 (va puesto) o n (unidades en la mochila) y tiene (lo que ya llevas)",
-                "  const REQ = {",
-                "    Arma: function () { return { equipa: 1, f: function (d) { return d.Tipo === \"arma\"; }, tiene: puesto(function (d) { return d.Tipo === \"arma\"; }) }; },",
-                "    Municion: function (arma) { // de cualquiera de las armas puestas; si aun no hay, de la que se va a poner",
-                "      const A = game.lsDatos.leer(\"Armas\"), son = puesto(function (d) { return d.Tipo === \"arma\"; }).map(function (e) { return L.armaId(e); }), ids = (son.length ? son : arma ? [arma] : []).filter(function (a) { return L.municionDe(A[a].Calibre); }), r = cfg().Reserva;",
-                "      const uno = function (a) { const c = A[a].Calibre; return { n: Math.min(A[a].CapacidadCargador, r), f: function (d) { return d.Tipo === \"municion\" && d.Calibre === c; } }; };",
-                "      const l = ids.map(uno), hay = l.find(function (q) { return cuantas(\"Mochila\", q.f) >= q.n; }); if (!ids.length) return son.length ? { nada: true } : { equipa: 0, n: r, f: function () { return false; }, hay: 0 };",
-                "      return Object.assign({ equipa: 0 }, hay || l.find(function (q) { return cuantas(\"Alijo\", q.f) > 0; }) || l[0]);",
-                "    },",
-                "    Curacion: function () { return { equipa: 0, n: cfg().Curas, f: cura }; },",
-                "    Armadura: function () { return { equipa: 1, f: blinda, tiene: puesto(blinda) }; }",
+                "  const cuantas = function (k, id) { return L.contar(P().getChild(k), function (e) { return e.ItemId === id; }); };",
+                "  const saca = function (de, uid) { const l = lista(de), i = l.findIndex(function (e) { return e.uid === uid; }); if (i < 0) return null; const e = l.splice(i, 1)[0]; P().getChild(de).fromJSObject(l); return e; };",
+                "  const trae = function (id, n) { // del almacen a la mochila, de cada pila lo que haga falta",
+                "    let q = n; lista(\"Alijo\").forEach(function (e) { if (q <= 0 || e.ItemId !== id) return; const c = JSON.parse(JSON.stringify(e)); c.uid = L.uid(); c.Cantidad = Math.min(q, e.Cantidad); delete c.Seccion; const va = c.Cantidad - L.meter(P().getChild(\"Mochila\"), c, \"Mochila\"); if (va > 0) { L.quitar(P().getChild(\"Alijo\"), function (z) { return z.uid === e.uid; }, va); q -= va; } });",
                 "  };",
                 "  const calcula = function () {",
-                "    const r = { filas: {}, falta: [], total: 0, puede: true, todo: false }, t = T(), free = L.kitCumple(P()) ? [] : L.kitFalta(P()); let queda = C.creditos().getAsNumber(), arma = \"\"; stock = {};",
-                "    cfg().Orden.forEach(function (id) {",
-                "      const q = REQ[id](arma), F = { id: id, ok: false, via: \"\", precio: 0, icono: \"\", texto: \"\", hacer: null }; r.filas[id] = F;",
-                "      const dib = function (itemId, n) { F.icono = (L.def(itemId) || {}).Icono || \"\"; F.texto = L.nombre(itemId) + (n > 1 ? \" x\" + n : \"\"); };",
-                "      if (q.nada) { F.ok = true; return; }",
-                "      const hay = q.equipa ? q.tiene.length : cuantas(\"Mochila\", q.f); if (hay >= (q.equipa || q.n)) { F.ok = true; const e = q.equipa ? q.tiene[0] : lista(\"Mochila\").find(function (e) { return q.f(L.def(e.ItemId) || {}, e); }); dib(e.ItemId, q.equipa ? 1 : hay); return; }",
-                "      r.falta.push(id); const n = q.equipa ? 1 : q.n - hay;",
-                "      const m = q.equipa ? mia(q.f) : null, al = q.equipa ? 0 : cuantas(\"Alijo\", q.f), g = free.find(function (o) { return q.f(L.def(o.ItemId)); }) || (id === \"Municion\" && free.find(function (o) { return L.def(o.ItemId).Tipo === \"municion\"; }));",
-                "      if (m) { F.via = \"Tienes\"; dib(m.e.ItemId, 1); if (id === \"Arma\") arma = L.def(m.e.ItemId).ArmaId; F.hacer = function () { return pon(m.de, m.e.uid); }; return; }",
-                "      if (al >= n) { F.via = \"Tienes\"; const e = lista(\"Alijo\").find(function (e) { return q.f(L.def(e.ItemId) || {}, e); }), v = Math.min(al, n + q.n * (cfg().Trae - 1)); dib(e.ItemId, v); F.hacer = function () { return trae(q.f, v); }; return; }",
-                "      if (g) { F.via = \"Gratis\"; dib(g.ItemId, g.Cantidad); if (id === \"Arma\") arma = L.def(g.ItemId).ArmaId; F.hacer = function () { return L.kitEntregar(P()); }; return; }",
-                "      const c = tienda(q.f, n); if (!c) { r.puede = false; F.texto = t.NoHay; return; }",
-                "      dib(c.e.ItemId, c.e.Cantidad * c.veces); F.precio = c.precio; F.tienda = C.vendedor(c.id).Nombre; if (id === \"Arma\") arma = L.def(c.e.ItemId).ArmaId;",
-                "      if (c.precio > queda) { F.via = \"Caro\"; r.puede = false; return; }",
-                "      F.via = \"Compra\"; queda -= c.precio; r.total += c.precio;",
-                "      F.hacer = function () {",
-                "        const l = Array.from({ length: c.veces }, function () { const e = JSON.parse(JSON.stringify(c.e)); e.uid = L.uid(); return e; }), s = C.trato(c.id, l, []); if (!s.ok) { aviso = game.lsDatos.leer(\"Textos.Comercio\")[s.motivo]; return false; }",
-                "        if (q.equipa && !REQ[id]().tiene.length) { const e = mia(q.f); return !!e && pon(e.de, e.e.uid); } return true; // con el hueco ocupado por algo roto, o sin EquiparSolo, se queda en la mochila: se pone aqui",
-                "      };",
+                "    const Q = L.plantillas, p = Q.una(), eq = equipo(), r = { p: p, E: {}, faltan: [], total: 0, compras: [], op: {} }, HU = cfg().Huecos, usado = {}, llevo = {}, guardo = {}; stock = {};",
+                "    const libre = L.kitCumple(P()) ? [] : L.kitFalta(P()).map(function (o) { return { id: o.ItemId, n: o.Cantidad }; }); let queda = C.creditos().getAsNumber();",
+                "    const cosas = []; [\"Mochila\", \"Alijo\"].forEach(function (k) { lista(k).forEach(function (e) { if (L.def(e.ItemId) && util(e) && !L.oculto(e)) cosas.push({ e: e, de: k }); }); });",
+                "    Object.keys(eq).forEach(function (k) { if (eq[k] && L.def(eq[k].ItemId) && util(eq[k])) cosas.push({ e: eq[k], de: k, eq: true }); });",
+                "    const nota = function (q) { const u = L.dur(q.e), z = q.e.Estado && q.e.Estado.Piezas || {}; return Object.keys(z).filter(function (k) { return z[k] && z[k].ItemId; }).length * 2 + (u ? u.frac : 1); }; // con mas accesorios y mas entero",
+                "    const compra = function (E, id, n) { // apunta de donde sale lo que falta; devuelve su via",
+                "      const g = libre.find(function (o) { return o.id === id && o.n >= n; }); if (g) { g.n -= n; return \"Gratis\"; }",
+                "      const m = tienda(id, n); if (!m) return \"NoHay\"; E.precio += m.precio; if (m.precio > queda) return \"Caro\"; queda -= m.precio; r.total += m.precio; r.compras.push({ id: id, n: n }); return \"Compra\";",
+                "    };",
+                "    HU.forEach(function (k) { const E = r.E[k] = { via: \"\", equipa: Q.equipo(k), n: p[k].N, falta: 0, precio: 0, partes: [] }; if (E.equipa && p[k].Id && eq[k] && eq[k].ItemId === p[k].Id && util(eq[k])) { E.via = \"Puesto\"; usado[eq[k].uid] = 1; } });",
+                "    HU.filter(function (k) { return r.E[k].equipa && p[k].Id && !r.E[k].via; }).forEach(function (k) {",
+                "      const E = r.E[k], q = cosas.filter(function (c) { return c.e.ItemId === p[k].Id && !usado[c.e.uid]; }).sort(function (a, b) { return nota(b) - nota(a); })[0];",
+                "      if (q) { usado[q.e.uid] = 1; E.via = \"Tienes\"; E.uid = q.e.uid; E.de = q.de; E.eq = q.eq; } else { E.falta = 1; E.via = compra(E, p[k].Id, 1); }",
                 "    });",
-                "    return r;",
-                "  };",
-                "  const cambia = function () { plan = null; confirma = 0; };",
-                "  Object.assign(C, {",
-                "    preparar: function () { const t = performance.now(); if (!plan || t > hasta) { plan = calcula(); hasta = t + cfg().Refresca * 1000; } return plan; },",
-                "    frescoPreparar: function () { plan = null; return C.preparar(); },",
-                "    preparaTodo: function () { // de uno en uno, rehaciendo el plan: lo que da el kit o el arma nueva cambia lo que falta. No gasta mas que el total anunciado",
-                "      let gasta = C.frescoPreparar().total, bien = true; cfg().Orden.forEach(function (id) { const F = C.frescoPreparar().filas[id]; if (F.ok) return; if (!F.hacer || F.precio > gasta || !F.hacer()) { bien = false; return; } gasta -= F.precio; }); cambia(); return bien;",
-                "    },",
-                "    pidePreparar: function (mapa, falta) { aviso = \"\"; confirma = 0; C.frescoPreparar(); C.pedido = { titulo: T().Titulo, menu: { tipo: \"equipar\", id: mapa || \"\", falta: falta ? 1 : 0 } }; },",
-                "    filasEquipar: function (mapa) {",
-                "      const p = C.preparar(), t = T(), mo = G().get(\"DatosGame\").getChild(\"Economia\").getChild(\"Moneda\").getAsString(), precio = function (n) { return n + \" \" + mo; }, UI = game.lsDatos.leer(\"Config.Preparacion.Color\");",
-                "      const son = cfg().Orden.map(function (id) { return p.filas[id]; }), nombres = p.falta.map(function (id) { return t[id].toLowerCase(); }).join(\", \"), dilo = function (ok) { cambia(); const a = ok ? t.Hecho : aviso || t.NoCabe; aviso = \"\"; if (game.lsSonido) game.lsSonido.pide(ok ? \"Trato\" : \"Denegado\"); return a; };",
-                "      const hay = son.filter(function (F) { return F.hacer; }), filas = [];",
-                "      filas.push({ id: \"todo\", titulo: p.falta.length ? t.Todo : t.Listo, color: p.falta.length ? UI.Falta : UI.Bien, lineas: [p.falta.length ? t.Falta.replace(\"{lista}\", nombres) : t.ListoLinea, hay.length ? (p.total ? t.Gastas.replace(\"{n}\", precio(p.total)).replace(\"{hay}\", precio(C.creditos().getAsNumber())) : t.SinGasto) : p.falta.length ? t.Nada : \"\"],",
-                "        boton: p.falta.length ? (confirma ? t.Confirma.replace(\"{n}\", precio(p.total)) : p.total ? t.TodoPor.replace(\"{n}\", precio(p.total)) : t.TodoBoton) : \"\", ok: hay.length > 0,",
-                "        hacer: function () { if (p.total && !confirma) { confirma = 1; return t.Aviso.replace(\"{n}\", precio(p.total)); } return dilo(C.preparaTodo()); } });",
-                "      son.forEach(function (F) {",
-                "        const como = F.ok ? (F.texto ? t.Llevas.replace(\"{x}\", F.texto) : t.NoNecesita) : F.via === \"Tienes\" ? t.Tienes.replace(\"{x}\", F.texto) : F.via === \"Gratis\" ? t.Gratis.replace(\"{x}\", F.texto) : F.via ? t.Vende.replace(\"{quien}\", F.tienda).replace(\"{x}\", F.texto) : F.texto;",
-                "        filas.push({ id: F.id, icono: F.icono, titulo: t[F.id], color: F.ok ? UI.Bien : UI.Falta, lineas: [como, F.via === \"Caro\" ? t.Caro.replace(\"{n}\", precio(F.precio)) : \"\"],",
-                "          boton: F.ok ? \"\" : F.via === \"Compra\" ? t.Comprar.replace(\"{n}\", precio(F.precio)) : F.via === \"Caro\" ? precio(F.precio) : F.via === \"Gratis\" ? t.Recibir : F.via === \"Tienes\" ? t.Equipar : \"\", ok: !!F.hacer, hacer: F.hacer ? function () { return dilo(F.hacer()); } : null });",
+                "    const balas = {}; // con las armas de la plantilla; si no pone ninguna, las que llevas",
+                "    if (p.Municion.N > 0) { const deP = [\"Arma1\", \"Arma2\"].map(function (k) { return p[k].Id && L.def(p[k].Id).ArmaId; }).filter(Boolean); (deP.length ? deP : [\"Arma1\", \"Arma2\"].map(function (k) { return L.armaId(eq[k]); })).forEach(function (a) { const c = L.cargador(a); if (c) balas[c.Id] = (balas[c.Id] || 0) + c.N * p.Municion.N; }); }",
+                "    HU.filter(function (k) { return !r.E[k].equipa && p[k].N > 0; }).forEach(function (k) {",
+                "      const E = r.E[k], vias = []; (k === \"Municion\" ? Object.keys(balas).map(function (id) { return { id: id, n: balas[id] }; }) : [{ id: p[k].Id, n: p[k].N }]).forEach(function (q) {",
+                "        const a = llevo[q.id] === undefined ? cuantas(\"Mochila\", q.id) : llevo[q.id], ya = Math.min(a, q.n), b = guardo[q.id] === undefined ? cuantas(\"Alijo\", q.id) : guardo[q.id];",
+                "        q.mueve = Math.min(b, q.n - ya); q.compra = q.n - ya - q.mueve; llevo[q.id] = a - ya; guardo[q.id] = b - q.mueve; E.partes.push(q); E.falta += q.compra; vias.push(q.compra ? compra(E, q.id, q.compra) : q.mueve ? \"Tienes\" : \"Puesto\");",
                 "      });",
-                "      const X = game.lsExpediciones, m = mapa && game.lsDatos.leer(\"Mapas\")[mapa]; if (m && X) { const va = !p.falta.length || !p.puede; filas.push({ id: \"ir\", titulo: X.nombre(mapa), color: va ? UI.Bien : UI.Falta, lineas: [!p.falta.length ? t.PuedesIr : p.puede ? t.NoPuedesIr : t.IrIgual], boton: p.falta.length && va ? t.IrAsi : game.lsDatos.leer(\"Textos.Expediciones\").Partir, ok: va, hacer: function () { X.partirA = m.Escena; return \"@cerrar\"; } }); }",
-                "      return filas;",
+                "      E.via = [\"NoHay\", \"Caro\", \"Compra\", \"Gratis\", \"Tienes\", \"Puesto\"].find(function (v) { return vias.indexOf(v) >= 0; }) || \"Puesto\"; // manda lo peor",
+                "    });",
+                "    r.faltan = HU.filter(function (k) { return r.E[k].falta > 0; }); return r;",
+                "  };",
+                "  // Pone en su sitio lo que ya es tuyo. La mochila primero: da casillas. false = algo no ha cabido",
+                "  const coloca = function () {",
+                "    let r = C.plan(true), bien = true; const A = P().getChild(\"Alijo\"), EQ = P().getChild(\"Equipo\");",
+                "    if (r.E.Mochila.via === \"Tienes\") {",
+                "      const q = r.E.Mochila, e = saca(q.de, q.uid), copia = JSON.parse(JSON.stringify(e)), v = L.mochilaVar(P()), vieja = v.toJSObject(); delete e.Seccion;",
+                "      if (!vieja || !vieja.ItemId) v.fromJSObject(e); else if (!L.cambiaMochila(P(), e, vieja, function (x) { return L.meter(A, x, \"Alijo\") <= 0; }, null)) { const l = lista(q.de); l.push(copia); P().getChild(q.de).fromJSObject(l); bien = false; }",
+                "      r = C.plan(true); // lo que no cabe en la nueva ha pasado al almacen",
+                "    }",
+                "    const pone = Object.keys(r.E).filter(function (k) { return k !== \"Mochila\" && r.E[k].equipa && r.E[k].via === \"Tienes\"; }).map(function (k) { const q = r.E[k]; let e; if (q.eq) { e = EQ.getChild(q.de).toJSObject(); EQ.getChild(q.de).fromJSObject(L.vacio()); } else e = saca(q.de, q.uid); delete e.Seccion; return { k: k, e: e, de: q.eq ? q.de : \"\" }; });",
+                "    pone.map(function (q) { const antes = EQ.getChild(q.k).toJSObject(); EQ.getChild(q.k).fromJSObject(q.e); return { x: antes, de: q.de }; }).forEach(function (q) { // lo que habia ahi: si el nuevo viene de otro hueco que ha quedado libre, se cambian; si no, al almacen",
+                "      const x = q.x; if (!x || !x.ItemId) return; if (q.de && !(EQ.getChild(q.de).toJSObject() || {}).ItemId && L.encaja(L.def(x.ItemId), q.de)) { EQ.getChild(q.de).fromJSObject(x); return; }",
+                "      if (!C.guardar(x, [\"Alijo\", \"Mochila\"])) C.tratoDevolver([x]); });",
+                "    Object.keys(r.E).forEach(function (k) { r.E[k].partes.forEach(function (q) { if (q.mueve > 0) trae(q.id, q.mueve); }); });",
+                "    return bien && Object.keys(C.plan(true).E).every(function (k) { return hecho.E[k].via !== \"Tienes\" && !hecho.E[k].partes.some(function (q) { return q.mueve > 0; }); });",
+                "  };",
+                "  Object.assign(C, {",
+                "    plan: function (ya) { const t = performance.now(); if (ya || !hecho || t > hasta) { hecho = calcula(); hasta = t + cfg().Refresca * 1000; faltan = null; } return hecho; },",
+                "    equipa: function (compra) { // -> texto de lo que ha pasado",
+                "      const t = T(), p0 = C.plan(true); if (L.plantillas.vacia(p0.p)) return t.Vacia; let gasta = p0.total, motivo = \"\";",
+                "      if (p0.faltan.some(function (k) { return p0.E[k].via === \"Gratis\"; }) && L.kitEntregar(P())) C.plan(true);",
+                "      let bien = coloca();",
+                "      if (compra) {",
+                "        C.plan().compras.slice().forEach(function (q) { stock = {}; const m = tienda(q.id, q.n); if (!m || m.precio > gasta) return; const s = C.trato(m.id, Array.from({ length: m.veces }, function () { const e = JSON.parse(JSON.stringify(m.e)); e.uid = L.uid(); return e; }), []); if (s.ok) gasta -= m.precio; else motivo = game.lsDatos.leer(\"Textos.Comercio\")[s.motivo]; });",
+                "        bien = coloca() && bien;",
+                "      }",
+                "      const f = C.plan(true).faltan; if (game.lsSonido && !(compra && p0.total)) game.lsSonido.pide(bien ? \"Trato\" : \"Denegado\");",
+                "      return motivo || (!bien ? t.NoCabe : f.length ? t.Parte.replace(\"{lista}\", C.faltaTexto(f)) : t.Hecho);",
                 "    },",
-                "    // Antes de salir a un mapa: true = adelante. Si no, abre el panel con lo que falta",
-                "    listoPara: function (mapa) { const p = C.frescoPreparar(); if (!p.falta.length || (!mapa && !p.puede)) return true; C.pidePreparar(mapa, true); return false; }",
+                "    opciones: function (k) {",
+                "      const op = C.plan().op; if (op[k]) return op[k]; const Q = L.plantillas, I = game.lsDatos.leer(\"Items\"), eq = equipo(), l = lista(\"Mochila\").concat(lista(\"Alijo\"), Object.keys(eq).map(function (z) { return eq[z]; })), n = {}; l.forEach(function (e) { if (e && e.ItemId && util(e)) n[e.ItemId] = (n[e.ItemId] || 0) + e.Cantidad; });",
+                "      const grupo = function (o) { return o.tengo ? 0 : o.precio >= 0 ? 1 : 2; };",
+                "      return op[k] = Object.keys(I).filter(function (id) { return Q.vale(k, id); }).map(function (id) { const m = n[id] ? null : tienda(id, 1); return { id: id, tengo: n[id] || 0, precio: m ? m.precio : -1 }; }).sort(function (a, b) { return grupo(a) - grupo(b) || (grupo(a) ? 1 : -1) * ((I[a.id].Rareza || 0) - (I[b.id].Rareza || 0)) || (L.nombre(a.id) < L.nombre(b.id) ? -1 : 1); }); // de lo tuyo, lo mejor primero",
+                "    },",
+                "    // ---------- Lo recomendado para salir ----------",
+                "    faltas: function (ya) {",
+                "      const t = performance.now(); if (!ya && faltan && t < hastaF) return faltan; const c = cfg(), q = equipo(), eq = Object.keys(q).map(function (k) { return q[k]; }).filter(function (e) { return e && L.def(e.ItemId) && util(e); }), armas = eq.filter(function (e) { return L.armaId(e); });",
+                "      const LLEVA = {",
+                "        Arma: function () { return armas.length > 0; },",
+                "        Municion: function () { const l = armas.map(function (e) { return L.cargador(L.armaId(e)); }); return armas.length > 0 && (l.indexOf(null) >= 0 || l.some(function (b) { return cuantas(\"Mochila\", b.Id) >= Math.min(b.N, c.Reserva); })); }, // basta con una de las que llevas; la que no usa balas, tambien",
+                "        Curacion: function () { return L.contar(P().getChild(\"Mochila\"), function (e) { return L.accesos.compat(\"Curar\", L.def(e.ItemId)); }) >= c.Curas; },",
+                "        Armadura: function () { return eq.some(function (e) { const d = L.def(e.ItemId); return d.Tipo === \"pieza\" && d.Proteccion > 0; }); }",
+                "      };",
+                "      hastaF = t + c.Refresca * 1000; return (faltan = c.Orden.filter(function (k) { return !LLEVA[k](); }));",
+                "    },",
+                "    faltaTexto: function (l) { const t = T(); return l.map(function (k) { return (t.Huecos[k] || t[k]).toLowerCase(); }).join(\", \"); },",
+                "    avisado: function (mapa) { return aviso.clave === mapa + C.faltas().join() && performance.now() < aviso.t; },",
+                "    avisaSalida: function (mapa) {",
+                "      const f = C.faltas(true); if (!f.length || C.avisado(mapa)) { aviso.clave = \"\"; return \"\"; }",
+                "      aviso = { clave: mapa + f.join(), t: performance.now() + cfg().Dura * 1000 }; if (game.lsSonido) game.lsSonido.pide(\"Denegado\"); return T().Aviso.replace(\"{lista}\", C.faltaTexto(f));",
+                "    },",
+                "    pidePreparar: function (mapa) { hecho = null; C.pedido = { titulo: T().Titulo, menu: { tipo: \"equipar\", id: mapa || \"\" } }; }",
                 "  });",
                 "  C.piezas.Preparar = true;",
                 "})(runtimeScene);"
@@ -274662,7 +275270,7 @@
                 "      if (!R.rol || R.pacto || !Object.keys(R.presentes(scene)).length) return false;",
                 "      if (R.trato) return true; R.trato = { mio: true, num: ++R.nTrato, e: e, s: 1 + Math.floor(Math.random() * 999999) }; R.dice = null; return true;",
                 "    },",
-                "    contesta: function (scene, si) { const Q = R.trato, C = game.lsComercio; if (!Q || Q.mio) return; if (si && C && C.listoPara && !C.listoPara(\"\")) { si = false; di(scene, T(\"SinEquipo\")); } R.dice = [Q.de, Q.num, si ? 1 : 0]; if (si) { Q.si = true; di(scene, T(\"Esperando\")); } else R.trato = null; R.cierra(scene); },",
+                "    contesta: function (scene, si) { const Q = R.trato, C = game.lsComercio; if (!Q || Q.mio) return; const f = si && C ? C.faltas(true) : []; R.dice = [Q.de, Q.num, si ? 1 : 0]; if (si) { Q.si = true; di(scene, f.length ? T(\"SinEquipo\").replace(\"{lista}\", C.faltaTexto(f)) : T(\"Esperando\")); } else R.trato = null; R.cierra(scene); },",
                 "    cierra: function (scene) { const F = scene.getVariables().get(\"EstadosGame\").getChild(\"Flujo\"); if (F.getChild(\"Estado\").getAsString() === \"Pausa\") F.getChild(\"Solicitud\").setString(\"Continuar\"); },",
                 "    deja: function (scene, texto) { const Q = R.trato; R.trato = null; if (texto) di(scene, T(texto)); if (Q && Q.visto) R.cierra(scene); },",
                 "    // Los que salieron conmigo, o siguen en pie en mi expedicion, y aun no estan en este mapa",

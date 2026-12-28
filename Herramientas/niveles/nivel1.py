@@ -4,7 +4,7 @@ from backrooms import genera
 globals().update(genera(dict(
     ID="Nivel1", ESCENA="Mapa_Nivel1", NOMBRE="Nivel 1", FIJA=1, TEMA="Hormigon", SEMILLA=21, CELDAS=(15, 10), HUECOS=.5, LUZ=.7, OSCURAS=7, SALAS=9,
     PUERTAS={"Madera": 1, "Metal": 4, "": 4}, PUERTA_BOTIN="Blindada",
-    DESCRIPCION="Almacenes de hormigon a media luz. Hay mejor botin y robots armados.", PELIGRO=2, DESDE_SANTUARIO=0, SONIDO="AmbienteNivel", TRANSICION="Glitch",
+    DESCRIPCION="Almacenes de hormigón a media luz. Hay mejor botín y robots armados.", PELIGRO=2, DESDE_SANTUARIO=0, SONIDO="AmbienteNivel", TRANSICION="Glitch",
     EN={"Nombre": "Level 1", "Descripcion": "Dim concrete warehouses. Better loot and armed robots."},
     BOTIN=[("Armeria", 12, 1, 2, 2, 4, ["CajaArmas", "CajaArmas", "Caja", "Caja"]), ("Taller", 3, 6, 3, 1, 6, ["Caja", "Caja", "Caja", "Caja"])],
     CAJAS=["Caja"] * 5 + ["CajaRica"] + ["Caja"] * 3 + ["CajaArmas"],

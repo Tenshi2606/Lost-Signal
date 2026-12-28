@@ -320,8 +320,10 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-126 | Embestida con el arma, enfriamiento, élite que embiste, arma más baja al agacharse (ADR-173) | **Hecho;** falta jugarlo |
 | ◐ EST-127 | Tiempo por mapa y túnel de espera con amigos (ADR-174 y 175) | **Hecho;** faltan los minutos definitivos y dos aparatos |
 | ◐ EST-128 | Final al morir: el espacio se rompe (ADR-175) | **Hecho;** falta verlo a mano |
-| ◐ EST-129 | Equipo mínimo y equipar rápido (ADR-176) | **Hecho;** falta un móvil real |
+| ✓ EST-129 | Equipo mínimo y equipar rápido (ADR-176) | Sustituido por EST-131 |
 | ◐ EST-130 | Colinas de dos alturas en el Páramo (ADR-177) | **Prototipo** para probar |
+| ◐ EST-131 | Plantillas de equipar rápido y aviso al salir (ADR-178) | **Hecho (fase 297);** falta jugarlo a mano y un móvil real |
+| ✓ EST-132 | Tildes de los textos antiguos y nombres cortos en inglés | **Hecho (fase 297)** |
 
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
