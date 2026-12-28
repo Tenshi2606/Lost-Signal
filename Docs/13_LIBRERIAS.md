@@ -60,7 +60,7 @@ Santuario: igual sin Sis_Expedicion/Sis_Enemigos y con **Sis_Comercio** (`lsCome
 | `lsComercio` | núcleo (catálogo, precios, pagar) · Taller · Personas · Trato · Tanda (mercancía al azar) · Paso (vendedores) |
 | `lsMisiones` | núcleo (progreso) · Eventos · Tablon |
 | `lsReparto` | núcleo (terreno, sitios, validar) · Sectores · Salidas · Lugares · Enemigos · Grupos |
-| `lsRed` | núcleo (conexión, mensajes, `revisa`) · Acuerdo · Ayuda · Botin · Regalo · Suelo · Explosiones · Mapa · Volver (reconexión) · Vuelta (esperar, mirar, recuperar) · Vista · Paso |
+| `lsRed` | núcleo (conexión, mensajes, `revisa`) · Acuerdo · Ayuda · Botin · Regalo · Suelo · Explosiones · Mapa · Salidas · Volver (reconexión) · Vuelta (esperar, mirar, recuperar) · Vista · Paso |
 | `lsMapaPanel` | núcleo (panel) · Guia (la marca en el mundo) |
 | `lsArmas` | núcleo (sostener, disparar) · Balas · Mira · Jugador · Paso |
 | `lsNivel` | núcleo (montar, salas, tiles) · Muros · Luz · Botin · Paso |
@@ -209,3 +209,5 @@ Fases 293-296 (ADR-173 a 177, `Docs/41`): **`lsTiempo` v1** (Sis_Expedicion; rel
 Fase 297 (ADR-178): `lsInv` v49, pieza **Plantillas** (`plantillas.una cual elige pon copia sanea guarda vale equipo`, `cargador(armaId)`); `lsComercio` v27, pieza Preparar rehecha (`plan equipa opciones faltas faltaTexto avisaSalida avisado pidePreparar`; ya no hay `listoPara` ni `filasEquipar`); parte **Plantilla** v1 del inventario; `lsExpediciones` v13. Un panel con `Propio` en `Config.UI.Paneles` lo dibuja su parte, no la lista.
 
 Fase 298 (ADR-179): `lsInv` v50, `plantillas` con listas de consumibles (`varios lleva borra arma peso`; `pon` cambia uno sin tocar los demás); parte **Plantilla** v2; `lsMisiones.lineas()` da `[{titulo, lista, hecha}]`; `lsTiempo` v2 solo cuenta (`scene.lsTiempoE {ver, s, poco}`) y lo dibuja el bloque «Ventanas del HUD» de Sis_UI_HUD; `lsRed` v13 (copiar y pegar el código; los mensajes no cambian).
+
+Fase 299 (ADR-180 y 181): `lsInv` v51, `plantillas` con `Piezas` y `Nombre` (`esArma ranuras monta renombra titulo nombre`); `lsComercio` v28 (`plan().E.<Arma>.piezas`, `opciones(hueco, arma, ranura)`); `lsRobot.comparar(e, raiz, con)` y `parejo(a, b)`; partes de inventario **Comparar** v1 (en el bloque de `Ficha` v3), `Menu` v9 y `Plantilla` v3; `lsExtraccion` v5; `lsRed` v14, pieza **Salidas** (`salidasMio`, `salidasRevisa`, `salidas`; deja `scene.lsEnlaces`).

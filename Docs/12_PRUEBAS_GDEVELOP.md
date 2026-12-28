@@ -38,6 +38,17 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 299 (plantillas, comparar y salidas con un amigo)
+
+| # | Qué hacer | Qué debe pasar | Resultado |
+|---|---|---|---|
+| 1 | Con un arma con mira puesta, Equipar rápido > Guardar lo que llevo. Quita la mira, pulsa Equipar. | La mira vuelve al arma. Debajo del arma hay una pestaña por ranura para elegir otro accesorio. | |
+| 2 | Pulsa Nombre, escribe y dale a Intro. Cierra el juego y vuelve. | La pestaña lleva tu nombre. Escribiendo, el robot no se mueve ni se cierra el panel. En el móvil sale el teclado. | |
+| 3 | Clic derecho en un arma > Comparar; pulsa otra arma. Igual con dos chalecos. | Tabla con los dos números, una barra de cada uno y en verde el que gana. Los que se pueden comparar se iluminan. Nada se mueve de sitio. | |
+| 4 | En el móvil, deja el dedo sobre un objeto medio segundo. | Salen sus opciones y siguen ahí al levantar el dedo; tocas la que quieras. | |
+| 5 | Dos aparatos: uno llama una salida que tarda. | Los dos ven la misma cuenta. Con el Túnel, el mismo «Abre en». Si uno enciende el generador, abre para los dos. | |
+| 6 | Dos aparatos: uno enlaza la salida, el otro mira el cartel. | «Tu amigo: N s». | |
+
 ## Fase 298: plantillas, ventanas del HUD y código (unos 10 minutos)
 
 | # | Qué hacer | Qué debe pasar | Resultado |
