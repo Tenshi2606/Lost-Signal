@@ -80,7 +80,7 @@ for b_, ks_ in {"Casilla": ("Fondo", "Linea", "Encaja", "Objeto", "Nombre"), "Ma
 for k, pn in (UIc.get("Paneles") or {}).items():
     ps_ = pn.get("Pestanas") or [pn]
     for x in ps_:
-        if not re.fullmatch(r"ls[A-Z]\w+", str(x.get("Lib", ""))) or not x.get("Filas"): err(f"Config.UI.Paneles.{k}: Lib (lsXxx) y Filas obligatorios")
+        if not re.fullmatch(r"ls[A-Z]\w+", str(x.get("Lib", ""))) or not (x.get("Filas") or x.get("Propio")): err(f"Config.UI.Paneles.{k}: Lib (lsXxx) y Filas (o Propio = la parte que lo dibuja) obligatorios")
     for c_, v_ in [("Vacio", pn.get("Vacio")), ("Ayuda", pn.get("Ayuda"))] + [("Pestanas.Texto", x.get("Texto")) for x in ps_ if x is not pn]:
         a_, _, b_ = str(v_).partition(".")
         if not D.get("Textos", {}).get(a_, {}).get(b_): err(f"Config.UI.Paneles.{k}: {c_} '{v_}' no esta en DatosGame.Textos")

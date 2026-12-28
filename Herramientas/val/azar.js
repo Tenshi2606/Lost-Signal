@@ -26,10 +26,10 @@ const CASO={ santuario:function(){
  const cnt={}; const pl=hub.getObjects('Player')[0]; let T=performance.now(); const pn=performance.now.bind(performance); performance.now=()=>T;
  for(let t=0;t<4000;t++){ T+=60; hub.tm.t+=60; const U=hub.lsInvUI||{}; let q='';
   const r=R(100);
-  if(!U.abierto && r<50){ const m=R(3); if(m===0){ inp('Inventario',1); q='tab'; } else { const g2=hub.lsInvUI, id=vend[R(vend.length)], ps=[['npc',id],['npc',id],['fabricar',mesas[R(mesas.length)]],['misiones',id],['modulos',id],['medico',id],['kit',id],['expediciones',''],['equipo',id]], q2=ps[R(ps.length)]; g.lsComercio&&(g.lsComercio.npcResp[id]=''); if(R(3)===0&&g.lsComercio&&(D.getChild('Vendedores').getChild(id).toJSObject().Ancho)) g.lsComercio.pedido={tienda:id}; else g2.pedir={lista:null,tipo:'',titulo:'x',menu:{tipo:q2[0],id:q2[1]}}; q=JSON.stringify(g2.pedir||id); } }
+  if(!U.abierto && r<50){ const m=R(3); if(m===0){ inp('Inventario',1); q='tab'; } else { const g2=hub.lsInvUI, id=vend[R(vend.length)], ps=[['npc',id],['npc',id],['fabricar',mesas[R(mesas.length)]],['misiones',id],['modulos',id],['medico',id],['kit',id],['expediciones',''],['equipo',id],['equipar',''],['equipar','Nivel0']], q2=ps[R(ps.length)]; g.lsComercio&&(g.lsComercio.npcResp[id]=''); if(R(3)===0&&g.lsComercio&&(D.getChild('Vendedores').getChild(id).toJSObject().Ancho)) g.lsComercio.pedido={tienda:id}; else g2.pedir={lista:null,tipo:'',titulo:'x',menu:{tipo:q2[0],id:q2[1]}}; q=JSON.stringify(g2.pedir||id); } }
   const im=hub.inputM; 
   if(r<70){ // apunta a algo interesante
-    const z=[].concat((U.botones||[]),(U.paneles||[]),(U.ctx&&U.ctx.ops)||[],(U.pestL||[])); const b=z.length&&R(5)?z[R(z.length)]:null;
+    const z=[].concat((U.botones||[]),(U.paneles||[]),(U.ctx&&U.ctx.ops)||[],(U.pestL||[]),(U.abierto&&U.plantilla&&U.plantilla.bot)||[]); const b=z.length&&R(5)?z[R(z.length)]:null;
     if(b&&b.x!==undefined&&!R(3)){ im.cx=b.x+3+rnd()*((b.w||30)-4); im.cy=b.y+3+rnd()*((b.h||20)-4); } else { im.cx=R(1280); im.cy=R(720); } }
   if((U.botones||[]).length&&R(4)===0){ const b=U.botones[R(U.botones.length)]; im.cx=b.x+3; im.cy=b.y+3; }
   if(U.tienda&&R(3)===0){ im.cx=500+R(760); im.cy=60+R(620); }

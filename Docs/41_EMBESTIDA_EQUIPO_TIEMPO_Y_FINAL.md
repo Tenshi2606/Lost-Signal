@@ -1,4 +1,4 @@
-# 41. Embestida, equipo rápido, tiempo del mapa, final y colinas (fases 293 a 296)
+# 41. Embestida, equipo rápido, tiempo del mapa, final y colinas (fases 293 a 297)
 
 ## 1. Embestida (ADR-173)
 
@@ -29,14 +29,14 @@ Al entrar a un mapa con amigos se ve un túnel sin fin hasta que todos han carga
 
 Mueres → `Config.Muerte.Final.Espera` s → el espacio se agrieta → los trozos caen → negro → pantalla de lo perdido. Lo dibuja `lsDimension.rompe` y `lsResumen` espera a que acabe. Si un amigo sigue en pie, primero ves su partida como hasta ahora. Tiempos y colores: `Config.Muerte.Final`.
 
-## 5. Equipar rápido y equipo mínimo (ADR-176)
+## 5. Equipar rápido: plantillas y aviso (ADR-178)
 
-- **Mínimo para salir:** arma, munición, una curación y una pieza de armadura (`Config.Preparacion`). Si falta algo, el selector avisa y abre el panel.
-- **Botón «Equipar rápido»** en el inventario, el selector de niveles y las tiendas. Se marca mientras te falte algo.
-- Cada fila dice de dónde sale: lo que ya tienes (gratis), el kit del Encargado (gratis) o el vendedor más barato con su precio. «Equipar todo» enseña el total y pide una segunda pulsación antes de gastar.
-- **Salida de emergencia:** si no lo tienes y tampoco lo puedes pagar, sale «Salir así». Sin esto, quedarse sin créditos dejaría la partida bloqueada.
-- Con amigos, no se puede aceptar una salida sin el mínimo.
-- Es la pieza `Preparar` de `lsComercio`; las filas pasan por el panel de lista de siempre.
+- **Tres plantillas** que monta el jugador (`Perfil.Plantillas`, se guardan). Cada una tiene 14 huecos: las dos armas, cabeza, torso, brazos, piernas, mochila, tres módulos, munición (cargadores para cada arma), curar, tratar y granada.
+- **La pantalla** enseña los huecos y, para el elegido, todo lo que existe para él: primero lo tuyo, luego lo que se vende con su precio y al final lo que no puedes conseguir ahora. «No tocar» deja el hueco como esté. «Copiar lo que llevo» rellena la plantilla con tu equipo de ahora.
+- **«Equipar»** pone lo que tengas de la plantilla y nada más; nunca gasta. Dice qué falta. Lo que te quita va al almacén (o a la mochila si no cabe). Si algo que falta lo da gratis el kit del Encargado, lo pide.
+- **«Comprar N»** es aparte: compra lo que falta al vendedor más barato, con el total en el botón y segunda pulsación para confirmar.
+- **Salir a un mapa:** si vas sin lo recomendado (arma, munición, una curación y armadura; `Config.Preparacion.Orden`), la primera pulsación avisa y el botón pasa a «Salir así» unos segundos; la segunda sale. Nunca lo impide. Con un amigo, aceptar la salida solo muestra el aviso.
+- Código: qué hay en cada plantilla, pieza `Plantillas` de `lsInv`; ponerla, comprar y avisar, pieza `Preparar` de `lsComercio`; la pantalla, parte `Plantilla` del inventario.
 
 ## 6. Colinas del Páramo (ADR-177)
 
