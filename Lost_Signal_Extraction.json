@@ -67947,34 +67947,10 @@
               "type": "structure",
               "children": [
                 {
-                  "name": "Linea",
-                  "persistentUuid": "e581e5af-be64-4d08-acbd-cda4a3928a1d",
-                  "type": "number",
-                  "value": 20
-                },
-                {
                   "name": "MaxActivas",
                   "persistentUuid": "29cc479d-afda-495d-aa1e-bacd60f8e8b6",
                   "type": "number",
                   "value": 3
-                },
-                {
-                  "name": "Tam",
-                  "persistentUuid": "69973c82-8e69-4848-8e58-0de0d1d22c1f",
-                  "type": "number",
-                  "value": 14
-                },
-                {
-                  "name": "X",
-                  "persistentUuid": "d0e9e8d5-3f33-4e4e-8b4c-b831a262be6f",
-                  "type": "number",
-                  "value": 24
-                },
-                {
-                  "name": "Y",
-                  "persistentUuid": "e25fd8d6-367a-4f5f-90a1-610d814ebafc",
-                  "type": "number",
-                  "value": 20
                 },
                 {
                   "name": "Lejos",
@@ -68160,6 +68136,67 @@
                     }
                   ],
                   "persistentUuid": "e5472010-f9c9-4c7f-a93a-d28283f9d619"
+                },
+                {
+                  "name": "Ventana",
+                  "type": "structure",
+                  "children": [
+                    {
+                      "name": "X",
+                      "type": "number",
+                      "value": 24
+                    },
+                    {
+                      "name": "Y",
+                      "type": "number",
+                      "value": 20
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 290
+                    },
+                    {
+                      "name": "Cabecera",
+                      "type": "number",
+                      "value": 24
+                    },
+                    {
+                      "name": "Tam",
+                      "type": "number",
+                      "value": 13
+                    },
+                    {
+                      "name": "Opacidad",
+                      "type": "number",
+                      "value": 130
+                    },
+                    {
+                      "name": "Objetivos",
+                      "type": "number",
+                      "value": 3
+                    },
+                    {
+                      "name": "Objetivo",
+                      "type": "string",
+                      "value": "176;180;190"
+                    },
+                    {
+                      "name": "Hecha",
+                      "type": "string",
+                      "value": "120;200;140"
+                    },
+                    {
+                      "name": "Fila",
+                      "type": "number",
+                      "value": 22
+                    },
+                    {
+                      "name": "Barra",
+                      "type": "number",
+                      "value": 80
+                    }
+                  ]
                 }
               ]
             },
@@ -70091,6 +70128,68 @@
                         }
                       ],
                       "persistentUuid": "bd590054-1651-4696-8662-93fa3cc39d55"
+                    },
+                    {
+                      "name": "Misiones",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Cat",
+                          "type": "string",
+                          "value": "Controles"
+                        },
+                        {
+                          "name": "Etiqueta",
+                          "type": "string",
+                          "value": "EtiquetaMisiones"
+                        },
+                        {
+                          "name": "Guarda",
+                          "type": "string",
+                          "value": "Controles/Misiones"
+                        },
+                        {
+                          "name": "Orden",
+                          "type": "number",
+                          "value": 16.5
+                        },
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "tecla"
+                        },
+                        {
+                          "name": "Var",
+                          "type": "string",
+                          "value": "Input.Misiones"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "VentanaMisiones",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Cat",
+                          "type": "string",
+                          "value": "General"
+                        },
+                        {
+                          "name": "Orden",
+                          "type": "number",
+                          "value": 11
+                        },
+                        {
+                          "name": "Tipo",
+                          "type": "string",
+                          "value": "interruptor"
+                        },
+                        {
+                          "name": "Var",
+                          "type": "string",
+                          "value": "Juego.VentanaMisiones"
+                        }
+                      ]
                     }
                   ]
                 }
@@ -72091,6 +72190,57 @@
                         }
                       ],
                       "persistentUuid": "ccad484a-3ff9-4845-88e5-4873d1e72aaa"
+                    },
+                    {
+                      "name": "Misiones",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "Accion",
+                          "type": "string",
+                          "value": "Misiones"
+                        },
+                        {
+                          "name": "AccionMantener",
+                          "type": "string",
+                          "value": ""
+                        },
+                        {
+                          "name": "EnPausa",
+                          "type": "number",
+                          "value": 0
+                        },
+                        {
+                          "name": "Expedicion",
+                          "type": "number",
+                          "value": 1
+                        },
+                        {
+                          "name": "Mantener",
+                          "type": "number",
+                          "value": 0
+                        },
+                        {
+                          "name": "R",
+                          "type": "number",
+                          "value": 30
+                        },
+                        {
+                          "name": "Texto",
+                          "type": "string",
+                          "value": "MIS"
+                        },
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 356
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 42
+                        }
+                      ]
                     }
                   ]
                 },
@@ -77132,6 +77282,11 @@
                           "name": "Color",
                           "type": "string",
                           "value": "236;186;64"
+                        },
+                        {
+                          "name": "Aparte",
+                          "type": "number",
+                          "value": 14
                         }
                       ]
                     }
@@ -77265,12 +77420,22 @@
                     {
                       "name": "Y",
                       "type": "number",
-                      "value": 10
+                      "value": 4
+                    },
+                    {
+                      "name": "Ancho",
+                      "type": "number",
+                      "value": 88
+                    },
+                    {
+                      "name": "Alto",
+                      "type": "number",
+                      "value": 28
                     },
                     {
                       "name": "Tam",
                       "type": "number",
-                      "value": 20
+                      "value": 18
                     },
                     {
                       "name": "Color",
@@ -77281,6 +77446,22 @@
                       "name": "Poco",
                       "type": "string",
                       "value": "255;95;80"
+                    },
+                    {
+                      "name": "Tactil",
+                      "type": "structure",
+                      "children": [
+                        {
+                          "name": "X",
+                          "type": "number",
+                          "value": 440
+                        },
+                        {
+                          "name": "Y",
+                          "type": "number",
+                          "value": 20
+                        }
+                      ]
                     }
                   ]
                 },
@@ -97652,6 +97833,36 @@
                               "type": "string",
                               "value": "{nombre}: {n} steps",
                               "persistentUuid": "3d4f3f14-b8dc-4feb-81b0-5192cbce51d7"
+                            },
+                            {
+                              "name": "Mas",
+                              "type": "string",
+                              "value": "and {n} more"
+                            },
+                            {
+                              "name": "Pasos",
+                              "type": "string",
+                              "value": "{n} steps"
+                            },
+                            {
+                              "name": "Caido",
+                              "type": "string",
+                              "value": "Down"
+                            },
+                            {
+                              "name": "Base",
+                              "type": "string",
+                              "value": "At the Sanctuary"
+                            },
+                            {
+                              "name": "SinSenal",
+                              "type": "string",
+                              "value": "No signal"
+                            },
+                            {
+                              "name": "Misiones",
+                              "type": "string",
+                              "value": "MISSIONS"
                             }
                           ]
                         },
@@ -100000,6 +100211,16 @@
                               "type": "string",
                               "value": "Charge",
                               "persistentUuid": "c8ca4105-7602-436a-939b-41b7297c753c"
+                            },
+                            {
+                              "name": "Misiones",
+                              "type": "string",
+                              "value": "Show or hide missions"
+                            },
+                            {
+                              "name": "VentanaMisiones",
+                              "type": "string",
+                              "value": "Missions window"
                             }
                           ]
                         },
@@ -101444,6 +101665,26 @@
                               "name": "SinEquipo",
                               "type": "string",
                               "value": "You leave without recommended gear: {lista}"
+                            },
+                            {
+                              "name": "Copiar",
+                              "type": "string",
+                              "value": "Copy"
+                            },
+                            {
+                              "name": "Copiado",
+                              "type": "string",
+                              "value": "Copied"
+                            },
+                            {
+                              "name": "Pegar",
+                              "type": "string",
+                              "value": "Paste"
+                            },
+                            {
+                              "name": "sinCopia",
+                              "type": "string",
+                              "value": "There is no copied code."
                             }
                           ],
                           "persistentUuid": "316e9d69-4569-4070-ab15-c96e9e99bc70"
@@ -101715,22 +101956,22 @@
                                 {
                                   "name": "Gratis",
                                   "type": "string",
-                                  "value": "Not yours yet: free from the Foreman when you equip."
+                                  "value": "Missing: free from the Foreman when you equip."
                                 },
                                 {
                                   "name": "Compra",
                                   "type": "string",
-                                  "value": "Not yours: on sale for {n}."
+                                  "value": "Missing: on sale for {n}."
                                 },
                                 {
                                   "name": "Caro",
                                   "type": "string",
-                                  "value": "Not yours and you cannot afford it: it costs {n}."
+                                  "value": "Missing and you cannot afford it: it costs {n}."
                                 },
                                 {
                                   "name": "NoHay",
                                   "type": "string",
-                                  "value": "Not yours and nobody sells it right now."
+                                  "value": "Missing and nobody sells it right now."
                                 }
                               ]
                             },
@@ -101757,7 +101998,7 @@
                             {
                               "name": "Vacia",
                               "type": "string",
-                              "value": "Empty loadout: pick something for each slot or press \"Copy my gear\"."
+                              "value": "Empty loadout: pick something for each slot or press \"Save my gear\"."
                             },
                             {
                               "name": "Balas",
@@ -101767,7 +102008,7 @@
                             {
                               "name": "Copiar",
                               "type": "string",
-                              "value": "Copy my gear"
+                              "value": "Save my gear"
                             },
                             {
                               "name": "Copiado",
@@ -101832,7 +102073,37 @@
                             {
                               "name": "Ayuda",
                               "type": "string",
-                              "value": "Pick a slot above and what you want in it below   Equip puts on what you own; buying is separate   Esc: close"
+                              "value": "Pick a slot and what you want in it below; in Heal, Treat and Grenade, several with - and +   Equip does not buy   Esc: close"
+                            },
+                            {
+                              "name": "AvisoCopiar",
+                              "type": "string",
+                              "value": "Your gear will replace this loadout. Press again to confirm."
+                            },
+                            {
+                              "name": "Vaciar",
+                              "type": "string",
+                              "value": "Clear"
+                            },
+                            {
+                              "name": "AvisoVaciar",
+                              "type": "string",
+                              "value": "This loadout will be cleared. Press again to confirm."
+                            },
+                            {
+                              "name": "Seguro",
+                              "type": "string",
+                              "value": "Sure?"
+                            },
+                            {
+                              "name": "Guardando",
+                              "type": "string",
+                              "value": "Saving..."
+                            },
+                            {
+                              "name": "Guardada",
+                              "type": "string",
+                              "value": "Saved"
                             }
                           ]
                         }
@@ -177841,6 +178112,36 @@
                   "type": "string",
                   "value": "{nombre}: {n} pasos",
                   "persistentUuid": "9e7b16c1-2220-4844-a9ab-e169a36b3042"
+                },
+                {
+                  "name": "Mas",
+                  "type": "string",
+                  "value": "y {n} más"
+                },
+                {
+                  "name": "Pasos",
+                  "type": "string",
+                  "value": "{n} pasos"
+                },
+                {
+                  "name": "Caido",
+                  "type": "string",
+                  "value": "Caído"
+                },
+                {
+                  "name": "Base",
+                  "type": "string",
+                  "value": "En el Santuario"
+                },
+                {
+                  "name": "SinSenal",
+                  "type": "string",
+                  "value": "Sin señal"
+                },
+                {
+                  "name": "Misiones",
+                  "type": "string",
+                  "value": "MISIONES"
                 }
               ]
             },
@@ -180200,6 +180501,16 @@
                   "type": "string",
                   "value": "Embestir",
                   "persistentUuid": "94edfbed-5ccb-4d10-9381-05cec47aac32"
+                },
+                {
+                  "name": "Misiones",
+                  "type": "string",
+                  "value": "Mostrar u ocultar misiones"
+                },
+                {
+                  "name": "VentanaMisiones",
+                  "type": "string",
+                  "value": "Ventana de misiones"
                 }
               ]
             },
@@ -181650,6 +181961,26 @@
                   "name": "SinEquipo",
                   "type": "string",
                   "value": "Sales sin lo recomendado: {lista}"
+                },
+                {
+                  "name": "Copiar",
+                  "type": "string",
+                  "value": "Copiar"
+                },
+                {
+                  "name": "Copiado",
+                  "type": "string",
+                  "value": "Copiado"
+                },
+                {
+                  "name": "Pegar",
+                  "type": "string",
+                  "value": "Pegar"
+                },
+                {
+                  "name": "sinCopia",
+                  "type": "string",
+                  "value": "No hay ningún código copiado."
                 }
               ],
               "persistentUuid": "aca40137-aa0b-44df-99f1-7a621f6aaa50"
@@ -181921,22 +182252,22 @@
                     {
                       "name": "Gratis",
                       "type": "string",
-                      "value": "No lo tienes: gratis del Encargado al equipar."
+                      "value": "Falta: gratis del Encargado al equipar."
                     },
                     {
                       "name": "Compra",
                       "type": "string",
-                      "value": "No lo tienes: en venta por {n}."
+                      "value": "Falta: en venta por {n}."
                     },
                     {
                       "name": "Caro",
                       "type": "string",
-                      "value": "No lo tienes y no te llega: cuesta {n}."
+                      "value": "Falta y no te llega: cuesta {n}."
                     },
                     {
                       "name": "NoHay",
                       "type": "string",
-                      "value": "No lo tienes y nadie lo vende ahora."
+                      "value": "Falta y nadie lo vende ahora."
                     }
                   ]
                 },
@@ -181963,7 +182294,7 @@
                 {
                   "name": "Vacia",
                   "type": "string",
-                  "value": "Plantilla vacía: elige algo en cada hueco o pulsa «Copiar lo que llevo»."
+                  "value": "Plantilla vacía: elige algo en cada hueco o pulsa «Guardar lo que llevo»."
                 },
                 {
                   "name": "Balas",
@@ -181973,7 +182304,7 @@
                 {
                   "name": "Copiar",
                   "type": "string",
-                  "value": "Copiar lo que llevo"
+                  "value": "Guardar lo que llevo"
                 },
                 {
                   "name": "Copiado",
@@ -182038,7 +182369,37 @@
                 {
                   "name": "Ayuda",
                   "type": "string",
-                  "value": "Elige un hueco arriba y abajo lo que quieres en él   Equipar pone lo que tengas; comprar es aparte   Esc: cerrar"
+                  "value": "Elige un hueco y debajo lo que quieres en él; en Curar, Tratar y Granada, varios con - y +   Equipar no compra   Esc: cerrar"
+                },
+                {
+                  "name": "AvisoCopiar",
+                  "type": "string",
+                  "value": "Lo que llevas sustituirá a esta plantilla. Pulsa otra vez para confirmar."
+                },
+                {
+                  "name": "Vaciar",
+                  "type": "string",
+                  "value": "Vaciar"
+                },
+                {
+                  "name": "AvisoVaciar",
+                  "type": "string",
+                  "value": "Se vaciará esta plantilla. Pulsa otra vez para confirmar."
+                },
+                {
+                  "name": "Seguro",
+                  "type": "string",
+                  "value": "¿Seguro?"
+                },
+                {
+                  "name": "Guardando",
+                  "type": "string",
+                  "value": "Guardando..."
+                },
+                {
+                  "name": "Guardada",
+                  "type": "string",
+                  "value": "Guardada"
                 }
               ]
             }
@@ -197004,6 +197365,16 @@
               "type": "string",
               "value": "v",
               "persistentUuid": "7123f3e3-67a7-474c-9cd7-8199514ba046"
+            },
+            {
+              "name": "Misiones",
+              "type": "string",
+              "value": "j"
+            },
+            {
+              "name": "EtiquetaMisiones",
+              "type": "string",
+              "value": "J"
             }
           ]
         },
@@ -197048,6 +197419,11 @@
               "type": "number",
               "value": 1,
               "persistentUuid": "024fe66d-ffb9-4fb9-b806-9977f1e83d12"
+            },
+            {
+              "name": "VentanaMisiones",
+              "type": "number",
+              "value": 1
             }
           ]
         },
@@ -197904,6 +198280,11 @@
           "type": "number",
           "value": 0,
           "persistentUuid": "8017c0f8-694a-49b2-b01e-53d8c61e5bd5"
+        },
+        {
+          "name": "Misiones",
+          "type": "number",
+          "value": 0
         }
       ]
     },
@@ -256646,7 +257027,7 @@
                 "      else { D.setFillOpacity(0); D.setOutlineSize(3); D.setOutlineColor(floja ? c.Borde : c.Seleccion); D.drawCircle(OX + s.X, OY + s.Y, s.R + 2); }",
                 "      return;",
                 "    }",
-                "    const w = HB.Lado, x = c.X + A.lista().length * (c.Lado + c.Separacion) + i * (w + c.Separacion), y = c.Y + c.Lado - w; caja(x, y, w, w, c.Fondo, 215, f > 0 || floja ? c.Borde : c.Seleccion, va ? 3 : 1);",
+                "    const w = HB.Lado, x = c.X + A.lista().length * (c.Lado + c.Separacion) + HB.Aparte + i * (w + c.Separacion), y = c.Y + c.Lado - w; caja(x, y, w, w, c.Fondo, 215, f > 0 || floja ? c.Borde : c.Seleccion, va ? 3 : 1);",
                 "    D.setOutlineSize(0); D.setFillColor(HB.Color); D.setFillOpacity(f > 0 || floja ? 80 : 255); // un empujon: dos puntas hacia delante",
                 "    [0, 9].forEach(function (q) { const a = x + w / 2 - 9 + q, b = y + w / 2 + 3; D.beginFillPath(a, b - 7); D.drawPathLineTo(a + 4, b - 7); D.drawPathLineTo(a + 10, b); D.drawPathLineTo(a + 4, b + 7); D.drawPathLineTo(a, b + 7); D.drawPathLineTo(a + 6, b); D.endFillPath(); });",
                 "    if (f > 0) caja(x, y + w * (1 - f), w, w * f, \"0;0;0\", 150);",
@@ -256672,23 +257053,64 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Misiones en el HUD (Sis_UI_HUD). Config: DatosGame.Config.Misiones { MaxActivas, X, Y, Tam, Linea }. Una linea de texto por mision activa, solo dentro de una expedicion.",
+                "// Ventanas del HUD (Sis_UI_HUD, fase 298, ADR-179): encargos, amigos y tiempo del mapa, con los colores de Config.HUD y algo transparentes. Solo dibuja: los encargos los da lsMisiones.lineas(); el tiempo, lsTiempo (scene.lsTiempoE); los amigos, lsRed.",
+                "//   Config.Misiones.Ventana {X, Y, Ancho, Cabecera (alto), Tam, Opacidad 0-255, Objetivos (los que se escriben de cada encargo), Fila (alto de la de un amigo), Barra (ancho de su vida)}; Config.Tiempo.HUD {X (centro), Y, Ancho, Alto, Tam, Color, Poco, Tactil}.",
+                "//   Input.Misiones (tecla en Opciones, boton tactil) la pliega y la despliega; plegada queda solo la cabecera. Es una opcion (Juego.VentanaMisiones): se recuerda.",
+                "//   Encargos y amigos se funden con el resto del HUD (Texto_Vida); el tiempo sigue a la vista con un panel abierto, porque no se para.",
                 "(function (runtimeScene) {",
-                "  const game = runtimeScene.getGame(), g = game.getVariables(), M = game.lsMisiones;",
-                "  const H = runtimeScene.lsHudMisiones || (runtimeScene.lsHudMisiones = { t: [], n: 0, lineas: [] });",
-                "  const mostrar = !!M && !!runtimeScene.lsExpedicion && runtimeScene.hasLayer(\"Interfaz\") && g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\";",
-                "  if (!mostrar) { H.t.forEach(function (o) { o.hide(true); }); return; }",
-                "  if (H.n++ % 20 === 0) H.lineas = M.lineas(); // la lista cambia pocas veces: no se reconstruye cada fotograma",
-                "  const c = game.lsDatos.leer(\"Config.Misiones\");",
-                "  const ui = runtimeScene.getLayer(\"Interfaz\"), X = ui.getCameraX() - game.getGameResolutionWidth() / 2 + c.X, Y = ui.getCameraY() - game.getGameResolutionHeight() / 2 + c.Y;",
-                "  H.t.forEach(function (o, i) { if (i >= H.lineas.length) o.hide(true); });",
-                "  H.lineas.forEach(function (s, i) {",
-                "    let o = H.t[i];",
-                "    if (!o) { o = H.t[i] = runtimeScene.createObject(\"UI_Inv_Texto\"); if (!o) return; o.setLayer(\"Interfaz\"); o.setZOrder(52); o.setCharacterSize(c.Tam); }",
-                "    o.hide(false);",
-                "    if (o.lsS !== s) { o.lsS = s; o.setText(s); }",
-                "    o.setPosition(X, Y + i * c.Linea);",
-                "  });",
+                "  const game = runtimeScene.getGame(), g = game.getVariables(), M = game.lsMisiones, R = game.lsRed, O = game.lsOpciones, vida = runtimeScene.getObjects(\"Texto_Vida\")[0], pl = runtimeScene.getObjects(\"Player\")[0];",
+                "  if (!vida || !pl || !runtimeScene.hasLayer(\"Interfaz\")) return;",
+                "  const S = runtimeScene.lsVentanas || (runtimeScene.lsVentanas = { t: {}, n: 0, lineas: [] }), H = game.lsDatos.leer(\"Config.HUD\"), c = game.lsDatos.leer(\"Config.Misiones.Ventana\"), TX = game.lsDatos.leer(\"Textos.HUD\"), INP = g.get(\"ConfigGame\").getChild(\"Input\");",
+                "  if (!S.dib) { S.dib = runtimeScene.createObject(\"UI_Inv_Dibujo\"); S.dib.setLayer(\"Interfaz\"); S.dib.setZOrder(48); }",
+                "  const D = S.dib, ui = runtimeScene.getLayer(\"Interfaz\"), X0 = ui.getCameraX() - game.getGameResolutionWidth() / 2, Y0 = ui.getCameraY() - game.getGameResolutionHeight() / 2, a = vida.isHidden() ? 0 : vida.getOpacity() / 255, exp = !!runtimeScene.lsExpedicion && g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\", usados = {};",
+                "  const caja = function (x, y, w, h, color, o) { D.setFillColor(color); D.setFillOpacity(o); D.drawRectangle(x, y, x + w, y + h); };",
+                "  const panel = function (x, y, w, h, o, k) { D.setOutlineSize(0); caja(x, y, w, h, H.Fondo, o * k); caja(x, y, 3, h, H.Borde, 255 * k); };",
+                "  const texto = function (id, s, x, y, tam, color, ancho, k) {",
+                "    let o = S.t[id]; if (!o) { o = S.t[id] = runtimeScene.createObject(\"UI_Inv_Texto\"); o.setLayer(\"Interfaz\"); o.setZOrder(52); o.setCharacterSize(tam); }",
+                "    if (o.lsS !== s) { o.lsS = s; o.setText(s); if (ancho) { o.setWrapping(true); o.setWrappingWidth(ancho); } } if (o.lsC !== color) { o.lsC = color; o.setColor(color); }",
+                "    usados[id] = 1; o.hide(false); o.setOpacity(255 * k); o.setPosition(x, y); return o;",
+                "  };",
+                "  // ---------- Encargos ----------",
+                "  let x = X0 + game.lsDatos.sitio(c).X, y = Y0 + game.lsDatos.sitio(c).Y;",
+                "  if (exp && M && a > 0) {",
+                "    if (S.n++ % 20 === 0) S.lineas = M.lineas(); // cambia pocas veces",
+                "    if (g.get(\"Input\").getChild(\"Misiones\").getAsNumber() === 1 && O) { O.poner(runtimeScene, \"VentanaMisiones\", 1 - O.valor(\"VentanaMisiones\")); if (game.lsSonido) game.lsSonido.pide(\"MenuMover\"); }",
+                "    const abierta = !O || O.valor(\"VentanaMisiones\") === 1, l = S.lineas;",
+                "    if (l.length) {",
+                "      const y1 = y; y += c.Cabecera; const dentro = [];",
+                "      texto(\"cab\", TX.Misiones + \"  \" + l.length, x + 12, y1 + (c.Cabecera - c.Tam) / 2 - 1, c.Tam, H.Borde, 0, a);",
+                "      if (INP.getChild(\"Tactil\").getAsNumber() !== 1) { const q = texto(\"tecla\", \"[\" + INP.getChild(\"EtiquetaMisiones\").getAsString() + \"]\", 0, 0, c.Tam - 2, H.Texto, 0, a * 0.7); q.setPosition(x + c.Ancho - q.getWidth() - 8, y1 + (c.Cabecera - c.Tam) / 2); }",
+                "      if (abierta) {",
+                "        y += 5; l.forEach(function (m, i) {",
+                "          y += texto(\"m\" + i, m.titulo, x + 12, y, c.Tam, H.Texto, c.Ancho - 20, a).getHeight() + 1;",
+                "          m.lista.slice(0, c.Objetivos).concat(m.lista.length > c.Objetivos ? [TX.Mas.replace(\"{n}\", m.lista.length - c.Objetivos)] : []).forEach(function (s, j) { y += texto(\"m\" + i + \"_\" + j, \"- \" + s, x + 16, y, c.Tam - 1, m.hecha ? c.Hecha : c.Objetivo, c.Ancho - 26, a).getHeight() + 1; });",
+                "          y += 5; if (i < l.length - 1) dentro.push(y - 3);",
+                "        });",
+                "      }",
+                "      panel(x, y1, c.Ancho, y - y1, abierta ? c.Opacidad : c.Opacidad * 0.7, a); dentro.forEach(function (q) { caja(x + 12, q, c.Ancho - 22, 1, H.Texto, 40 * a); }); y += 6;",
+                "    }",
+                "  }",
+                "  // ---------- Amigos: su figura, su vida y donde estan ----------",
+                "  const ns = (R ? R.rol : \"\") && a > 0 ? Object.keys(R.otros) : [];",
+                "  if (ns.length) {",
+                "    const N = game.lsDatos.leer(\"Config.Red\"), hay = R.presentes(runtimeScene), ahora = performance.now() / 1000; panel(x, y, c.Ancho, ns.length * c.Fila + 4, c.Opacidad, a);",
+                "    ns.forEach(function (n, i) {",
+                "      const o = R.otros[n], e = o.e, yy = y + 2 + i * c.Fila, m = yy + c.Fila / 2, cae = hay[n] && e.cae, mudo = ahora - o.t > N.Olvida;",
+                "      D.setFillOpacity(255 * a); D.setFillColor(N.Marcas.Colores[n % N.Marcas.Colores.length]); R.figura(D, x + 16, m, Number(n), 5);",
+                "      caja(x + 30, m - 3, c.Barra, 6, \"34;36;43\", 255 * a); if (e.v > 0) caja(x + 30, m - 3, c.Barra * e.v, 6, e.v < N.Marcas.Vida.Baja ? N.Marcas.Caido : N.Marcas.Levanta, 255 * a);",
+                "      const p = hay[n] && (game.lsBucle ? game.lsBucle.cerca(runtimeScene, e.x, e.y, pl.getX(), pl.getY()) : [e.x, e.y]);",
+                "      const s = mudo ? TX.SinSenal : cae ? TX.Caido : p ? TX.Pasos.replace(\"{n}\", Math.round(Math.hypot(p[0] - pl.getX(), p[1] - pl.getY()) / game.lsDatos.leer(\"Config.Salidas.Paso\"))) : R.nombreEscena(e.e) || TX.Base;",
+                "      texto(\"a\" + n, s, x + 38 + c.Barra, m - c.Tam / 2 - 1, c.Tam - 1, mudo || cae ? N.Marcas.Caido : H.Texto, 0, a);",
+                "    });",
+                "  }",
+                "  // ---------- Tiempo del mapa ----------",
+                "  const T = runtimeScene.lsTiempoE;",
+                "  if (T && T.ver) {",
+                "    const h = game.lsDatos.leer(\"Config.Tiempo.HUD\"), p = game.lsDatos.sitio(h), tx = X0 + p.X - h.Ancho / 2, ty = Y0 + p.Y, color = T.poco ? h.Poco : h.Color;",
+                "    D.setOutlineSize(0); caja(tx, ty, h.Ancho, h.Alto, H.Fondo, c.Opacidad); caja(tx, ty, 3, h.Alto, T.poco ? h.Poco : H.Borde, 255);",
+                "    const o = texto(\"tiempo\", T.s, 0, 0, h.Tam, color, 0, 1); o.setPosition(tx + (h.Ancho - o.getWidth()) / 2 + 1, ty + (h.Alto - o.getHeight()) / 2);",
+                "  }",
+                "  Object.keys(S.t).forEach(function (id) { if (!usados[id]) S.t[id].hide(true); });",
                 "})(runtimeScene);"
               ],
               "parameterObjects": "",
@@ -259313,6 +259735,16 @@
                     "value": "SetNumberVariable"
                   },
                   "parameters": [
+                    "Input.Misiones",
+                    "=",
+                    "0"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
                     "Input.Disparo",
                     "=",
                     "0"
@@ -259824,6 +260256,32 @@
                   },
                   "parameters": [
                     "Input.Mapa",
+                    "=",
+                    "1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "KeyFromTextJustPressed"
+                  },
+                  "parameters": [
+                    "",
+                    "GlobalVariableString(ConfigGame.Input.Misiones)"
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Input.Misiones",
                     "=",
                     "1"
                   ]
@@ -261624,49 +262082,58 @@
             {
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
-                "// Inventario, parte Plantilla (contrato: bloque Nucleo): panel \"equipar\" (fase 297, ADR-178). Arriba, las plantillas; debajo, sus huecos; luego, todo lo que se puede poner en el hueco elegido; al pie, copiar lo que llevas, equipar, comprar lo que falta y, si vienes del selector, partir.",
-                "// Que se pone, de donde sale y cuanto cuesta lo dice lsComercio (pieza Preparar): aqui solo se dibuja y se pulsa. U.menu = { tipo, id (mapa o \"\"), hueco (elegido), pago (hasta cuando vale la segunda pulsacion de comprar) }; U.pag = pagina de opciones.",
+                "// Inventario, parte Plantilla (contrato: bloque Nucleo): panel \"equipar\" (fases 297 y 298, ADR-178 y 179). Arriba, las plantillas; debajo, si esta guardada, guardar en ella lo que llevas y vaciarla; sus huecos; todo lo que se puede poner en el hueco elegido (los consumibles, varios a la vez, cada uno con su - y +); al pie, equipar, comprar lo que falta y, si vienes del selector, partir.",
+                "// Cada cambio se guarda solo en el Perfil de esta partida (Guardado.Pedir, un segundo despues del ultimo): con un amigo, cada uno tiene las suyas.",
+                "// Que se pone, de donde sale y cuanto cuesta lo dice lsComercio (pieza Preparar): aqui solo se dibuja y se pulsa. U.menu = { tipo, id (mapa o \"\"), hueco (elegido), conf { k, t } (boton que espera la segunda pulsacion y hasta cuando), guarda (cuando toca guardar) }; U.pag = pagina de opciones.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), PT = game.lsInvPartes || (game.lsInvPartes = {});",
-                "  if (PT.Plantilla && PT.Plantilla.version === 1) return;",
+                "  if (PT.Plantilla && PT.Plantilla.version === 2) return;",
                 "  const leer = game.lsDatos.leer, t = function () { return leer(\"Textos.Preparar\"); };",
                 "  const dinero = function (n) { return n + \" \" + leer(\"Economia\").Moneda; };",
                 "  const dice = function (K) { const M = K.U.menu; return M.dice && performance.now() < M.diceT ? M.dice : \"\"; }; // lo que ha pasado, en el propio panel: un aviso grande lo taparia",
+                "  const espera = function (K, k) { const c = K.U.menu.conf; return !!c && c.k === k && c.t > performance.now(); };",
+                "  const segura = function (K, k) { if (espera(K, k)) { K.U.menu.conf = null; return true; } K.U.menu.conf = { k: k, t: performance.now() + leer(\"Config.Preparacion\").Dura * 1000 }; return false; }; // lo que gasta o borra pide dos pulsaciones",
+                "  const toca = function (K) { K.U.menu.guarda = performance.now() + 1000; };",
+                "  const cambia = function (K, k, id, n) { K.L.plantillas.pon(k, id, n); toca(K); };",
                 "  const HACE = {",
-                "    cual: function (K, b) { K.L.plantillas.elige(b.n); },",
+                "    cual: function (K, b) { K.L.plantillas.elige(b.n); toca(K); },",
                 "    hueco: function (K, b) { K.U.menu.hueco = b.id; K.U.pag = 0; },",
-                "    opcion: function (K, b) { const Z = K.plantilla, q = K.L.plantillas; q.pon(Z.k, b.id, b.id ? Math.max(1, Z.p[Z.k].N) : 0); },",
-                "    menos: function (K) { const Z = K.plantilla, s = Z.p[Z.k]; K.L.plantillas.pon(Z.k, s.Id, s.N - 1); },",
-                "    mas: function (K) { const Z = K.plantilla, s = Z.p[Z.k]; K.L.plantillas.pon(Z.k, s.Id, s.N + 1); },",
+                "    opcion: function (K, b) { const Z = K.plantilla; cambia(K, Z.k, b.id, !b.id ? 0 : Z.varios ? Math.min(Z.CF.Tope, b.n + 1) : 1); },",
+                "    menos: function (K, b) { cambia(K, K.plantilla.k, b.id, b.n - 1); },",
+                "    mas: function (K, b) { cambia(K, K.plantilla.k, b.id, b.n + 1); },",
                 "    pagina: function (K, b) { K.U.pag += b.n; },",
-                "    copiar: function (K) { K.L.plantillas.copia(); return t().Copiado; },",
+                "    copiar: function (K) { const q = K.L.plantillas; if (!q.vacia(q.una()) && !segura(K, \"copiar\")) return t().AvisoCopiar; q.copia(); toca(K); return t().Copiado; }, // encima de una vacia no hay nada que perder",
+                "    vaciar: function (K) { if (!segura(K, \"vaciar\")) return t().AvisoVaciar; K.L.plantillas.borra(); toca(K); },",
                 "    equipar: function () { return game.lsComercio.equipa(false); },",
-                "    comprar: function (K) { const M = K.U.menu, n = K.plantilla.R.total; if (!(M.pago > performance.now())) { M.pago = performance.now() + leer(\"Config.Preparacion\").Dura * 1000; return t().AvisoPago.replace(\"{n}\", dinero(n)); } M.pago = 0; return game.lsComercio.equipa(true); },",
+                "    comprar: function (K) { if (!segura(K, \"comprar\")) return t().AvisoPago.replace(\"{n}\", dinero(K.plantilla.R.total)); return game.lsComercio.equipa(true); },",
                 "    partir: function (K) { const C = game.lsComercio, id = K.U.menu.id, a = C.avisaSalida(id); if (a) return a; game.lsExpediciones.partirA = leer(\"Mapas\")[id].Escena; return \"@cerrar\"; }",
                 "  };",
                 "  PT.Plantilla = {",
-                "    version: 1,",
+                "    version: 2,",
                 "    armar: function (K) {",
                 "      const U = K.U, C = game.lsComercio; K.plantilla = K.U.plantilla = null; if (!U.menu || U.menu.tipo !== \"equipar\" || !C || !C.plan) return;",
                 "      const CF = leer(\"Config.Preparacion\"), M = U.menu, R = C.plan(), w = leer(\"Config.UI\").Lista.Ancho, x = K.der - w, y = K.oy + 70, a = K.alto(28), k = M.hueco || (M.hueco = CF.Huecos[0]);",
-                "      const col = Math.ceil(CF.Huecos.length / 2), ha = 62, y1 = y + a + 8, y2 = y1 + 2 * (ha + 6) + 6, y3 = y2 + K.alto(26) + 6, yb = K.oy + K.H - 46 - K.alto(34), yi = yb - 62;",
-                "      const Z = K.plantilla = U.plantilla = { CF: CF, R: R, p: R.p, k: k, E: R.E[k], x: x, y: y, w: w, y2: y2, y3: y3, yi: yi, yb: yb, bot: [], ops: k === \"Municion\" ? [] : [{ id: \"\", tengo: 0, precio: -1 }].concat(C.opciones(k)) };",
-                "      const cual = K.L.plantillas.cual(), wt = (w + 4) / CF.Cuantas; for (let i = 1; i <= CF.Cuantas; i++) Z.bot.push({ k: \"cual\", n: i, x: x + (i - 1) * wt, y: y, w: wt - 4, h: a, t: t().Plantilla + \" \" + i, activo: i === cual });",
+                "      const col = Math.ceil(CF.Huecos.length / 2), ha = 62, Q = K.L.plantillas, hf = K.alto(24), yf = y + a + 5, y1 = yf + hf + 6, y2 = y1 + 2 * (ha + 6) + 6, y3 = y2 + K.alto(26) + 6, yb = K.oy + K.H - 46 - K.alto(34), yi = yb - 62;",
+                "      const Z = K.plantilla = U.plantilla = { CF: CF, R: R, p: R.p, k: k, varios: Q.varios(k), yf: yf, hf: hf, peso: Q.peso(R.p, R.E.Municion.partes), E: R.E[k], x: x, y: y, w: w, y2: y2, y3: y3, yi: yi, yb: yb, bot: [], ops: k === \"Municion\" ? [] : [{ id: \"\", tengo: 0, precio: -1 }].concat(C.opciones(k)) };",
+                "      const todas = Q.todas(), cual = todas.Cual, wt = (w + 4) / CF.Cuantas; for (let i = 1; i <= CF.Cuantas; i++) Z.bot.push({ k: \"cual\", n: i, x: x + (i - 1) * wt, y: y, w: wt - 4, h: a, t: Q.arma(todas[\"P\" + i]) ? i + \". \" + Q.arma(todas[\"P\" + i]) : t().Plantilla + \" \" + i, activo: i === cual });",
                 "      const wh = (w + 5) / col; CF.Huecos.forEach(function (id, i) { Z.bot.push({ k: \"hueco\", id: id, x: x + (i % col) * wh, y: y1 + Math.floor(i / col) * (ha + 6), w: wh - 5, h: ha }); });",
-                "      const nc = 5, wo = (w + 5) / nc, ho = 66, nf = Math.max(1, Math.floor((yi - 6 - y3) / (ho + 5))), por = nc * nf, pags = Math.max(1, Math.ceil(Z.ops.length / por)); U.pag = Math.max(0, Math.min(U.pag || 0, pags - 1)); Z.pags = pags;",
-                "      Z.ops.slice(U.pag * por, (U.pag + 1) * por).forEach(function (o, i) { Z.bot.push(Object.assign({ k: \"opcion\", x: x + (i % nc) * wo, y: y3 + Math.floor(i / nc) * (ho + 5), w: wo - 5, h: ho }, o)); });",
+                "      const nc = 5, wo = (w + 5) / nc, ho = 66, hc = Z.varios ? K.alto(22) + 2 : 0, alto = ho + hc + 5, nf = Math.max(1, Math.floor((yi - 6 - y3) / alto)), por = nc * nf, pags = Math.max(1, Math.ceil(Z.ops.length / por)); U.pag = Math.max(0, Math.min(U.pag || 0, pags - 1)); Z.pags = pags;",
+                "      Z.ops.slice(U.pag * por, (U.pag + 1) * por).forEach(function (o, i) { const n = o.id ? Q.lleva(Z.p, k, o.id) : 0, b = Object.assign({ k: \"opcion\", n: n, x: x + (i % nc) * wo, y: y3 + Math.floor(i / nc) * alto, w: wo - 5, h: ho }, o); Z.bot.push(b);",
+                "        if (hc && o.id) { const c = { y: b.y + ho + 2, w: 28, h: hc - 2, id: o.id, n: n }; Z.bot.push(Object.assign({ k: \"menos\", t: \"-\", no: n <= 0, x: b.x }, c), Object.assign({ k: \"mas\", t: \"+\", no: n >= CF.Tope, x: b.x + b.w - 28 }, c)); } });",
                 "      const hb = K.alto(26), pon = function (b, dx, ww) { Z.bot.push(Object.assign(b, { x: x + w - dx, y: y2, w: ww, h: hb })); };",
                 "      if (pags > 1) { pon({ k: \"pagina\", n: 1, t: \">\", no: U.pag >= pags - 1 }, 40, 40); pon({ k: \"pagina\", n: -1, t: \"<\", no: U.pag <= 0 }, 124, 40); }",
-                "      if (!Z.E.equipa && (k === \"Municion\" || Z.p[k].Id)) { const d = pags > 1 ? 134 : 0; pon({ k: \"mas\", t: \"+\", no: Z.p[k].N >= CF.Tope }, d + 40, 40); pon({ k: \"menos\", t: \"-\", no: Z.p[k].N <= (k === \"Municion\" ? 0 : 1) }, d + 124, 40); }",
-                "      const vacia = K.L.plantillas.vacia(Z.p), pie = [{ k: \"copiar\", t: t().Copiar }, { k: \"equipar\", t: t().Equipar, activo: true, no: vacia }]; if (R.total > 0) pie.push({ k: \"comprar\", t: (M.pago > performance.now() ? t().Confirma : t().Comprar).replace(\"{n}\", dinero(R.total)) }); if (M.id && game.lsExpediciones) pie.push({ k: \"partir\", t: C.avisado(M.id) ? t().IrAsi : leer(\"Textos.Expediciones\").Partir });",
+                "      if (k === \"Municion\") { const n = Z.p[k].N; pon({ k: \"mas\", id: \"\", n: n, t: \"+\", no: n >= CF.Tope }, 40, 40); pon({ k: \"menos\", id: \"\", n: n, t: \"-\", no: n <= 0 }, 124, 40); }",
+                "      const vacia = Q.vacia(Z.p); [[\"vaciar\", \"Vaciar\", 80, 0], [\"copiar\", \"Copiar\", 170, 85]].forEach(function (q) { Z.bot.push({ k: q[0], t: espera(K, q[0]) ? t().Seguro : t()[q[1]], no: q[0] === \"vaciar\" && vacia, x: x + w - q[2] - q[3], y: yf, w: q[2], h: hf }); });",
+                "      const pie = [{ k: \"equipar\", t: t().Equipar, activo: true, no: vacia }]; if (R.total > 0) pie.push({ k: \"comprar\", t: (espera(K, \"comprar\") ? t().Confirma : t().Comprar).replace(\"{n}\", dinero(R.total)) }); if (M.id && game.lsExpediciones) pie.push({ k: \"partir\", t: C.avisado(M.id) ? t().IrAsi : leer(\"Textos.Expediciones\").Partir });",
                 "      const wp = (w + 6) / pie.length; pie.forEach(function (b, i) { Z.bot.push(Object.assign(b, { x: x + i * wp, y: yb, w: wp - 6, h: K.alto(34) })); });",
                 "    },",
-                "    firma: function (K) { const Z = K.plantilla; return Z ? JSON.stringify([Z.k, K.U.pag, Z.p, Z.R.E, Z.R.total, Z.bot.map(function (b) { return [b.t, b.id, b.tengo, b.precio, b.no]; }), game.lsComercio.faltas(), dice(K)]) : \"\"; },",
+                "    firma: function (K) { const Z = K.plantilla; return Z ? JSON.stringify([Z.k, K.U.pag, Z.p, Z.R.E, Z.R.total, Z.bot.map(function (b) { return [b.t, b.id, b.tengo, b.precio, b.no]; }), game.lsComercio.faltas(), dice(K), !!K.U.menu.guarda]) : \"\"; },",
                 "    clic: function (K) {",
                 "      const Z = K.plantilla, U = K.U; if (!Z) return undefined;",
+                "      if (U.menu.guarda && performance.now() > U.menu.guarda) { U.menu.guarda = 0; K.scene.getVariables().get(\"Guardado\").getChild(\"Pedir\").setNumber(1); }",
                 "      const ru = game.getVariables().get(\"Input\").getChild(\"Rueda\").getAsNumber(); if (ru && K.dentro({ x: Z.x, y: Z.y3 }, Z.w, Z.yi - Z.y3)) { const pg = Math.max(0, Math.min(U.pag - ru, Z.pags - 1)); if (pg !== U.pag) { U.pag = pg; U.sucio = true; this.armar(K); } }",
                 "      const b = K.pulsado(K.plantilla.bot); if (!b || b.no) return undefined;",
-                "      const msg = HACE[b.k](K, b); if (msg === \"@cerrar\") return \"cerrar\"; if (b.k !== \"comprar\") U.menu.pago = 0; U.menu.dice = msg || \"\"; U.menu.diceT = performance.now() + 5000;",
+                "      const msg = HACE[b.k](K, b); if (msg === \"@cerrar\") return \"cerrar\"; if (U.menu.conf && U.menu.conf.k !== b.k) U.menu.conf = null; U.menu.dice = msg || \"\"; U.menu.diceT = performance.now() + 5000;",
                 "      game.lsComercio.plan(true); U.sucio = true; this.armar(K); K.suena(\"MenuMover\"); return undefined; // el clic se ve ya en este fotograma",
                 "    },",
                 "    pintar: function (K) {",
@@ -261675,7 +262142,7 @@
                 "      Z.bot.forEach(function (b) {",
                 "        const sobre = K.dentro(b, b.w, b.h);",
                 "        if (b.k !== \"hueco\" && b.k !== \"opcion\") { K.boton(b, !b.no && (b.activo || sobre), b.no); return; }",
-                "        const id = b.k === \"opcion\" ? b.id : Z.p[b.id].Id, mio = b.k === \"opcion\" ? b.id === Z.p[Z.k].Id : b.id === Z.k, E = Z.R.E[b.id];",
+                "        const id = b.k === \"opcion\" ? b.id : (L.plantillas.varios(b.id) ? Z.p[b.id][0] || {} : Z.p[b.id]).Id, mio = b.k === \"opcion\" ? (b.id ? b.n > 0 : Z.varios ? !Z.p[Z.k].length : !Z.p[Z.k].Id) : b.id === Z.k, E = Z.R.E[b.id];",
                 "        K.rect(b.x, b.y, b.w, b.h, CA.Fondo, 255, CA.Linea); if (id) L.casilla(K.lienzo(\"dib\", 1000), b.x, b.y, b.w, b.h, id, null);",
                 "        if (b.k === \"opcion\" && b.id && !b.tengo) K.rect(b.x + 1, b.y + 1, b.w - 2, b.h - 2, \"0;0;0\", b.precio >= 0 ? 60 : 130, null); // lo que no tienes, apagado",
                 "        if (b.k === \"hueco\" && E.via) K.rect(b.x + 1, b.y + b.h - 4, b.w - 2, 3, CO[E.via], 255, null);",
@@ -261689,9 +262156,10 @@
                 "      Z.bot.forEach(function (b) {",
                 "        if (b.t) { K.textoEn(b.t, b, 13, b.w - 6, b.h - 2).setTextAlignment(\"center\"); return; }",
                 "        if (b.k === \"hueco\") {",
-                "          const s = Z.p[b.id], E = Z.R.E[b.id], id = s.Id || (b.id === \"Municion\" && mun.partes[0] ? mun.partes[0].id : \"\"), ico = id ? L.def(id).Icono : (IC[b.id] || {}).Icono;",
+                "          const l = L.plantillas.varios(b.id) ? Z.p[b.id] : null, s = l ? { Id: (l[0] || {}).Id, N: l.reduce(function (n, q) { return n + q.N; }, 0) } : Z.p[b.id], E = Z.R.E[b.id], id = s.Id || (b.id === \"Municion\" && mun.partes[0] ? mun.partes[0].id : \"\"), ico = id ? L.def(id).Icono : (IC[b.id] || {}).Icono;",
                 "          if (ico) { const o = K.icono(ico, b.x + b.w / 2, b.y + b.h / 2 + 2, b.w - 12, b.h - 26); if (!id) o.setOpacity(110); }",
                 "          K.texto(tt.Huecos[b.id], b.x + 4, b.y + 2, 9, b.w - 6, 14).setColor(CA.Nombre);",
+                "          if (l && l.length > 1) K.texto(\"+\" + (l.length - 1), b.x + b.w - 22, b.y + 15, 11).setColor(CA.Nombre); // hay mas tipos",
                 "          if (!E.equipa && s.N) pie(\"x\" + s.N, b); else if (E.falta && E.precio) pie(String(E.precio), b, CO[E.via]);",
                 "          return;",
                 "        }",
@@ -261699,12 +262167,14 @@
                 "        const d = L.def(b.id); if (d.Icono) K.icono(d.Icono, b.x + b.w / 2, b.y + b.h / 2 + 2, b.w - 14, b.h - 30); K.texto(d.Corto || d.Nombre, b.x + 7, b.y + 2, 10, b.w - 10, 14).setColor(CA.Nombre);",
                 "        pie(b.tengo ? tt.Tengo.replace(\"{n}\", b.tengo) : b.precio >= 0 ? dinero(b.precio) : tt.NoTengo, b, b.tengo ? CO.Tienes : b.precio >= 0 ? CO.Compra : CO.NoHay);",
                 "      });",
-                "      const s = Z.p[Z.k], E = Z.E, yt = Z.y2 + (K.alto(26) - 14) / 2; K.texto(tt.Huecos[Z.k], Z.x + 4, yt, 14);",
+                "      const guardada = K.texto(U.menu.guarda ? tt.Guardando : tt.Guardada, Z.x + 4, Z.yf + (Z.hf - 12) / 2, 12); guardada.setColor(U.menu.guarda ? CO.Compra : CO.Puesto); K.texto(Math.round(Z.peso * 10) / 10 + \" kg\", Z.x + 14 + guardada.getWidth(), Z.yf + (Z.hf - 12) / 2, 12).setColor(CA.Nombre);",
+                "      if (Z.varios) Z.bot.forEach(function (b) { if (b.k === \"mas\") K.textoEn(String(b.n), { x: b.x - 30, y: b.y, w: 28, h: b.h }, 13).setTextAlignment(\"center\"); });",
+                "      const s = Z.varios ? {} : Z.p[Z.k], E = Z.E, yt = Z.y2 + (K.alto(26) - 14) / 2; K.texto(tt.Huecos[Z.k], Z.x + 4, yt, 14);",
                 "      if (Z.pags > 1) K.textoEn((U.pag + 1) + \"/\" + Z.pags, { x: Z.x + Z.w - 84, y: Z.y2, w: 44, h: K.alto(26) }, 13);",
-                "      if (!E.equipa && (Z.k === \"Municion\" || s.Id)) K.textoEn(String(s.N), { x: Z.x + Z.w - (Z.pags > 1 ? 134 : 0) - 84, y: Z.y2, w: 44, h: K.alto(26) }, 14);",
+                "      if (Z.k === \"Municion\") K.textoEn(String(s.N), { x: Z.x + Z.w - 84, y: Z.y2, w: 44, h: K.alto(26) }, 14);",
                 "      if (Z.k === \"Municion\") { K.apila([tt.Balas].concat(E.partes.map(function (q) { return L.nombre(q.id) + \": \" + q.n; })), Z.x + 6, Z.y3 + 4, 13, Z.w - 12, Z.yi - 4); }",
                 "      const f = game.lsComercio.faltas(), RO = game.lsRobot, d = s.Id ? L.def(s.Id) : null, st = d && d.Tipo === \"arma\" ? L.statsArma(L.nueva(s.Id, 1), null) : null;",
-                "      const que = d ? L.nombre(s.Id) + (st ? \": \" + K.tx(\"StatsArma\").replace(/\\{(\\w+)\\}/g, function (_, k) { return typeof st[k] === \"number\" ? String(Math.round(st[k] * 100) / 100) : \"-\"; }) : (RO ? RO.resumen(d) : []).length ? \": \" + RO.resumen(d).join(\"  \") : \". \" + (d.Descripcion || \"\")) : \"\";",
+                "      const que = d ? L.nombre(s.Id) + (st ? \": \" + K.tx(\"StatsArma\").replace(/\\{(\\w+)\\}/g, function (_, k) { return typeof st[k] === \"number\" ? String(Math.round(st[k] * 100) / 100) : \"-\"; }) : (RO ? RO.resumen(d) : []).length ? \": \" + RO.resumen(d).join(\"  \") : \". \" + (d.Descripcion || \"\")) : Z.varios ? Z.p[Z.k].map(function (q) { return L.nombre(q.Id) + \" x\" + q.N; }).join(\", \") : \"\";",
                 "      const m = dice(K), vacia = K.L.plantillas.vacia(Z.p); if (m) K.texto(m, Z.x + 4, Z.yi + 3, 13, Z.w - 8, 40).setColor(CO.Compra);",
                 "      else { const y = K.apila([E.via ? tt.Via[E.via].replace(\"{n}\", dinero(E.precio)) : vacia ? tt.Vacia : tt.SinNada], Z.x + 4, Z.yi + 3, 12, Z.w - 8, Z.yi + (vacia ? 45 : 20)); K.apila([que], Z.x + 4, y, 11, Z.w - 8, Z.yi + 45); }",
                 "      const fin = K.texto(f.length ? tt.Falta.replace(\"{lista}\", game.lsComercio.faltaTexto(f)) : tt.Listo, Z.x + 4, Z.yi + 45, 12, Z.w - 8, 15); fin.setColor(f.length ? CO.Compra : CO.Puesto);",
@@ -263192,18 +263662,18 @@
                 "//   Lo gastado vive en Expedicion.Mapas.<Id>.Reloj: al pasar por un portal empieza el del mapa nuevo. No corre en pausa, en una cinematica ni en el tunel de espera.",
                 "//   Con un amigo es el mismo para todos: va en el estado de lsRed (rj) y vale el que mas lleva; empieza cuando han llegado todos (cinematica Espera).",
                 "//   A 0, scene.lsSinTiempo = 1: supervivencia.js te tira (Causa \"Tiempo\", sin rodar ni gracia que valga) y ya nadie puede levantarte.",
-                "//   Config.Tiempo {Avisos [s que quedan, de mas a menos], Grietas s (desde ahi se agrieta la pantalla), Cuenta s (suena cada segundo), HUD {X, Y (centro), Tam, Color, Poco}, Tunel {...} (lsDimension)}",
+                "//   Config.Tiempo {Avisos [s que quedan, de mas a menos], Grietas s (desde ahi se agrieta la pantalla), Cuenta s (suena cada segundo), HUD (la ventana del HUD, que lo dibuja con scene.lsTiempoE {ver, s, poco}), Tunel {...} (lsDimension)}",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), g = game.getVariables(); if (!game.lsMapa || !runtimeScene.lsExpedicion) return;",
-                "  if (!game.lsTiempo || game.lsTiempo.version !== 1) {",
+                "  if (!game.lsTiempo || game.lsTiempo.version !== 2) {",
                 "    const L = game.lsTiempo = {",
-                "      version: 1,",
+                "      version: 2,",
                 "      max: function (id) { const m = game.lsDatos.leer(\"Mapas\")[id]; return (m && m.Tiempo) || 0; },",
                 "      gastado: function () { const M = game.lsMapa.estado(); return M.hasChild(\"Reloj\") ? M.getChild(\"Reloj\").getAsNumber() : 0; },",
                 "      texto: function (s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + \":\" + (s % 60 < 10 ? \"0\" : \"\") + s % 60; },",
                 "      paso: function (scene) {",
-                "        const S = scene.lsTiempoE || (scene.lsTiempoE = { t: null, antes: null }), est = scene.getVariables().get(\"EstadosGame\"), max = L.max(g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()), enCurso = g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\";",
-                "        if (!(max > 0) || !enCurso) { if (S.t) S.t.hide(true); return; }",
+                "        const S = scene.lsTiempoE || (scene.lsTiempoE = { ver: false, antes: null }), est = scene.getVariables().get(\"EstadosGame\"), max = L.max(g.get(\"Expedicion\").getChild(\"MapaActual\").getAsString()), enCurso = g.get(\"Expedicion\").getChild(\"Estado\").getAsString() === \"EnCurso\";",
+                "        if (!(max > 0) || !enCurso) { S.ver = false; return; }",
                 "        const c = game.lsDatos.leer(\"Config.Tiempo\"), R = game.lsRed, V = game.lsMapa.estado().getChild(\"Reloj\"), para = est.getChild(\"Pausa\").getAsNumber() === 1 || !!scene.lsCineE || !!scene.lsTransicion;",
                 "        let t = V.getAsNumber(); if (!para) t += scene.getTimeManager().getElapsedTime() / 1000;",
                 "        const h = R ? R.presentes(scene) : {}; Object.keys(h).forEach(function (n) { t = Math.max(t, Math.min(max, h[n].e.rj)); });",
@@ -263214,10 +263684,7 @@
                 "          if (q <= c.Cuenta && Math.ceil(q) !== Math.ceil(a) && game.lsSonido) game.lsSonido.tocar(scene, \"EnlaceTono\");",
                 "        }",
                 "        if (q < c.Grietas && game.lsDimension && !scene.lsCineE) game.lsDimension.grietas(scene, 1 - Math.max(0, q) / c.Grietas);",
-                "        if (!S.t) { S.t = scene.createObject(\"UI_Inv_Texto\"); S.t.setLayer(\"Interfaz\"); S.t.setZOrder(50); S.t.setCharacterSize(c.HUD.Tam); }",
-                "        const s = L.texto(q), poco = q <= c.Grietas, ui = scene.getLayer(\"Interfaz\"), P = game.lsDatos.sitio(c.HUD); S.t.hide(est.getChild(\"Muerte\").getAsNumber() !== 0);",
-                "        if (S.s !== s) { S.s = s; S.t.setText(s); S.t.setColor(poco ? c.HUD.Poco : c.HUD.Color); }",
-                "        S.t.setPosition(ui.getCameraX() - game.getGameResolutionWidth() / 2 + P.X - S.t.getWidth() / 2, ui.getCameraY() - game.getGameResolutionHeight() / 2 + P.Y);",
+                "        S.s = L.texto(q); S.poco = q <= c.Grietas; S.ver = est.getChild(\"Muerte\").getAsNumber() === 0;",
                 "      }",
                 "    };",
                 "  }",
@@ -263520,11 +263987,11 @@
                 "// PIEZAS (ADR-130), en los bloques siguientes: Bolsas, Almacen, Botin, Armas, Accesos, Plantillas, Kit.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (game.lsInv && game.lsInv.version === 49) return;",
+                "  if (game.lsInv && game.lsInv.version === 50) return;",
                 "  const G = function () { return game.getVariables(); };",
                 "  const arr = function (v) { const a = v.toJSObject(); return Array.isArray(a) ? a : []; };",
                 "  const L = {",
-                "    version: 49,",
+                "    version: 50,",
                 "    uid: function () {",
                 "      return \"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx\".replace(/[xy]/g, function (c) {",
                 "        const r = Math.random() * 16 | 0; return (c === \"x\" ? r : (r & 3 | 8)).toString(16);",
@@ -264123,20 +264590,23 @@
               "type": "BuiltinCommonInstructions::JsCode",
               "inlineCode": [
                 "// [pieza de lsInv] Plantillas: los equipos que el jugador se monta para Equipar rapido (fase 297, ADR-178). Aqui, que hay en cada una; quien la pone y compra lo que falta es lsComercio (pieza Preparar).",
-                "//   Perfil.Plantillas { Cual (la elegida, 1..), P1, P2, P3: { <Hueco>: { Id, N } } }. Hueco = uno de Config.Preparacion.Huecos: los del equipo (Jugador.Equipo), una categoria de accesos (Curar, Tratar, Granada) o Municion (Id \"\", N = cargadores para cada arma).",
+                "//   Perfil.Plantillas { Cual (la elegida, 1..), P1, P2, P3: { <Hueco>: { Id, N } } }. Hueco = uno de Config.Preparacion.Huecos: los del equipo (Jugador.Equipo), Municion (Id \"\", N = cargadores para cada arma) o una categoria de accesos (Curar, Tratar, Granada), que es una lista [{ Id, N }]: varios objetos, cada uno con su cantidad (fase 298; antes, uno solo { Id, N }, que se lee igual).",
                 "//   Un hueco sin nada (Id \"\" o N 0) no se toca al equipar. Es una preferencia, como Perfil.Accesos.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame(), L = game.lsInv; if (!L || L.piezas.Plantillas) return;",
                 "  const { G } = L.dentro, cfg = function () { return game.lsDatos.leer(\"Config.Preparacion\"); }, V = function () { return G().get(\"Perfil\").getChild(\"Plantillas\"); };",
+                "  const entero = function (n) { return Math.max(0, Math.min(cfg().Tope, Math.floor(Number(n)) || 0)); };",
                 "  const Q = L.plantillas = {",
+                "    varios: function (k) { return !Q.equipo(k) && k !== \"Municion\"; }, // una lista de consumibles",
                 "    equipo: function (k) { return !!L.huecos()[k]; }, // va puesto (si no, son unidades en la mochila)",
                 "    vale: function (k, id) { const d = L.def(id); return !!d && (Q.equipo(k) ? L.encaja(d, k) : L.accesos.compat(k, d)); },",
                 "    // De lo guardado (o de nada) a plantillas completas y validas: un objeto que ya no existe o no va ahi deja el hueco vacio",
                 "    sanea: function (c) {",
                 "      const ok = function (x) { return x && typeof x === \"object\" ? x : {}; }, C = cfg(), v = ok(c), r = { Cual: Math.max(1, Math.min(C.Cuantas, Math.floor(Number(v.Cual)) || 1)) };",
                 "      for (let i = 1; i <= C.Cuantas; i++) { const p = ok(v[\"P\" + i]), q = r[\"P\" + i] = {}; C.Huecos.forEach(function (k) {",
-                "        const s = ok(p[k]), id = typeof s.Id === \"string\" && Q.vale(k, s.Id) ? s.Id : \"\", n = Math.max(0, Math.min(C.Tope, Math.floor(Number(s.N)) || 0));",
-                "        q[k] = { Id: id, N: Q.equipo(k) ? (id ? 1 : 0) : id || k === \"Municion\" ? n : 0 };",
+                "        const s = ok(p[k]), bueno = function (x) { return typeof x.Id === \"string\" && Q.vale(k, x.Id) ? x.Id : \"\"; };",
+                "        if (Q.varios(k)) { const visto = {}; q[k] = (Array.isArray(s) ? s : [s]).map(ok).map(function (x) { return { Id: bueno(x), N: entero(x.N) }; }).filter(function (x) { const v = x.Id && x.N && !visto[x.Id]; visto[x.Id] = 1; return v; }); return; }",
+                "        const id = bueno(s); q[k] = { Id: id, N: Q.equipo(k) ? (id ? 1 : 0) : k === \"Municion\" ? entero(s.N) : 0 };",
                 "      }); }",
                 "      return r;",
                 "    },",
@@ -264145,16 +264615,24 @@
                 "    una: function () { const t = Q.todas(); return t[\"P\" + t.Cual]; },",
                 "    guarda: function (t) { V().fromJSObject(Q.sanea(t)); },",
                 "    elige: function (n) { const t = Q.todas(); t.Cual = n; Q.guarda(t); },",
-                "    pon: function (k, id, n) { const t = Q.todas(); t[\"P\" + t.Cual][k] = { Id: id, N: n === undefined ? 1 : n }; Q.guarda(t); },",
-                "    vacia: function (p) { return cfg().Huecos.every(function (k) { return !p[k].N; }); },",
-                "    // La elegida pasa a ser lo que llevas ahora: lo puesto, un consumible de cada categoria (del que mas lleves) y los cargadores enteros de reserva",
+                "    // En un hueco de varios, cambia la cantidad de ese objeto (0 = fuera) y no toca los demas; con id \"\" los quita todos",
+                "    pon: function (k, id, n) {",
+                "      const t = Q.todas(), p = t[\"P\" + t.Cual], q = { Id: id, N: n === undefined ? 1 : n };",
+                "      if (!Q.varios(k)) p[k] = q; else if (!id) p[k] = []; else { const i = p[k].findIndex(function (x) { return x.Id === id; }); if (i < 0) p[k].push(q); else p[k][i] = q; } Q.guarda(t);",
+                "    },",
+                "    lleva: function (p, k, id) { const q = Q.varios(k) ? p[k].find(function (x) { return x.Id === id; }) : p[k].Id === id ? p[k] : null; return q ? q.N : 0; }, // cuantos pide de ese objeto",
+                "    vacia: function (p) { return cfg().Huecos.every(function (k) { return Q.varios(k) ? !p[k].length : !p[k].N; }); },",
+                "    borra: function () { const t = Q.todas(); t[\"P\" + t.Cual] = {}; Q.guarda(t); },",
+                "    arma: function (p) { const id = p.Arma1.Id || p.Arma2.Id; return id ? L.def(id).Corto || L.nombre(id) : \"\"; }, // su arma, para reconocerla de un vistazo",
+                "    peso: function (p, balas) { let l = (balas || []).map(function (q) { return { Id: q.id, N: q.n }; }); cfg().Huecos.forEach(function (k) { if (k !== \"Municion\") l = l.concat(p[k]); }); return l.reduce(function (s, q) { return s + (q.Id ? L.pesoDe(L.nueva(q.Id, q.N)) : 0); }, 0); },",
+                "    // La elegida pasa a ser lo que llevas ahora: lo puesto, todos tus consumibles y los cargadores enteros de reserva",
                 "    copia: function () {",
                 "      const P = G().get(\"Perfil\"), eq = P.getChild(\"Equipo\").toJSObject() || {}, m = P.getChild(\"Mochila\").toJSObject() || [], t = Q.todas(), p = t[\"P\" + t.Cual] = {}, usado = {};",
                 "      const cuantas = function (id) { return m.reduce(function (s, e) { return s + (e.ItemId === id ? e.Cantidad : 0); }, 0); };",
                 "      cfg().Huecos.forEach(function (k) {",
                 "        if (Q.equipo(k)) { const id = (eq[k] || {}).ItemId || \"\"; p[k] = { Id: id, N: id ? 1 : 0 }; return; }",
                 "        if (k === \"Municion\") { const n = [\"Arma1\", \"Arma2\"].map(function (a) { return L.cargador(L.armaId(eq[a])); }).filter(Boolean).map(function (c) { return Math.floor(cuantas(c.Id) / c.N); }); p[k] = { Id: \"\", N: n.length ? Math.max.apply(null, n) : 0 }; return; }",
-                "        const id = m.map(function (e) { return e.ItemId; }).filter(function (x) { return !usado[x] && Q.vale(k, x); }).sort(function (a, b) { return cuantas(b) - cuantas(a); })[0] || \"\"; if (id) usado[id] = 1; p[k] = { Id: id, N: id ? cuantas(id) : 0 };",
+                "        p[k] = m.map(function (e) { return e.ItemId; }).filter(function (x) { const v = !usado[x] && Q.vale(k, x); if (v) usado[x] = 1; return v; }).map(function (x) { return { Id: x, N: cuantas(x) }; });",
                 "      });",
                 "      Q.guarda(t);",
                 "    }",
@@ -264643,12 +265121,12 @@
                 "      const k = Object.keys(v).find(function (k) { return (v[k].Misiones || []).indexOf(id) >= 0; });",
                 "      return k ? v[k].Nombre : \"\";",
                 "    },",
-                "    // Una linea por mision activa para el HUD",
+                "    // Los encargos activos para la ventana del HUD: [{ titulo, lista [objetivos que faltan], hecha }]",
                 "    lineas: function () {",
                 "      const T = D().getChild(\"Textos\").getChild(\"Misiones\");",
                 "      return M.activas().filter(function (id) { return M.def(id); }).map(function (id) {",
-                "        const m = M.def(id);",
-                "        return m.Nombre + \": \" + (M.completa(id) ? T.getChild(\"Completa\").getAsString().replace(\"{npc}\", M.npcDe(id)) : (m.Secuencial === 1 ? M.pendientes(id) : m.Objetivos.map(function (o, i) { return i; })).map(function (i) { return M.texto(id, i); }).join(\", \"));",
+                "        const m = M.def(id), hecha = M.completa(id);",
+                "        return { titulo: m.Nombre, hecha: hecha, lista: hecha ? [T.getChild(\"Completa\").getAsString().replace(\"{npc}\", M.npcDe(id))] : M.pendientes(id).map(function (i) { return M.texto(id, i); }) };",
                 "      });",
                 "    },",
                 "    // Lista de encargos de un NPC para el panel de lista del inventario: { id, titulo, lineas[], boton, ok, hacer() -> aviso }",
@@ -271693,7 +272171,7 @@
                 "// [pieza de lsComercio] Preparar: Equipar rapido con las plantillas del jugador y el aviso de salir sin lo recomendado (fases 295 y 297, ADR-176 y 178).",
                 "//   Config.Preparacion {Orden [lo recomendado: Arma, Municion, Curacion, Armadura], Reserva y Curas (cuanto basta), Huecos, Cuantas y Tope de las plantillas (lsInv.plantillas), Refresca s, Dura s (lo que espera la segunda pulsacion), Color}.",
                 "//   faltas() -> [lo recomendado que no llevas]; faltaTexto(l) lo escribe; avisaSalida(mapa) -> \"\" (adelante) o el aviso: la segunda pulsacion sale siempre. avisado(mapa) = ya se ha avisado. Nunca impide salir.",
-                "//   plan() -> { p (la plantilla), E: {<Hueco>: { via, equipa, n, falta, precio, uid, de (Mochila o Alijo; con eq, un hueco del equipo), partes [{ id, n, mueve, compra }] }}, faltan [Hueco], total (lo que cuesta comprar lo que falta y te llega), compras [{ id, n }], op (opciones ya calculadas) }. Se rehace cada Refresca s y tras cada accion.",
+                "//   plan() -> { p (la plantilla), E: {<Hueco>: { via, equipa, falta, precio, uid, de (Mochila o Alijo; con eq, un hueco del equipo), partes [{ id, n, mueve, compra }] }}, faltan [Hueco], total (lo que cuesta comprar lo que falta y te llega), compras [{ id, n }], op (opciones ya calculadas) }. Se rehace cada Refresca s y tras cada accion.",
                 "//     via: \"\" = hueco sin nada; Puesto = ya lo llevas; Tienes = esta en la mochila o el almacen; Gratis = lo da el kit del Encargado; Compra = la tienda que lo vende mas barato; Caro = no te llega; NoHay = nadie lo vende.",
                 "//   equipa(compra) pone lo que tengas de la plantilla; con compra, ademas compra lo que falte y te llegue (por trato(), como si lo compraras alli) sin pasar del total anunciado. Lo que te quita va al almacen.",
                 "//   opciones(hueco) -> [{ id, tengo, precio (-1 = nadie lo vende) }]: todo lo que existe para ese hueco; primero lo tuyo, luego lo que se vende.",
@@ -271723,15 +272201,15 @@
                 "      const g = libre.find(function (o) { return o.id === id && o.n >= n; }); if (g) { g.n -= n; return \"Gratis\"; }",
                 "      const m = tienda(id, n); if (!m) return \"NoHay\"; E.precio += m.precio; if (m.precio > queda) return \"Caro\"; queda -= m.precio; r.total += m.precio; r.compras.push({ id: id, n: n }); return \"Compra\";",
                 "    };",
-                "    HU.forEach(function (k) { const E = r.E[k] = { via: \"\", equipa: Q.equipo(k), n: p[k].N, falta: 0, precio: 0, partes: [] }; if (E.equipa && p[k].Id && eq[k] && eq[k].ItemId === p[k].Id && util(eq[k])) { E.via = \"Puesto\"; usado[eq[k].uid] = 1; } });",
+                "    HU.forEach(function (k) { const E = r.E[k] = { via: \"\", equipa: Q.equipo(k), falta: 0, precio: 0, partes: [] }; if (E.equipa && p[k].Id && eq[k] && eq[k].ItemId === p[k].Id && util(eq[k])) { E.via = \"Puesto\"; usado[eq[k].uid] = 1; } });",
                 "    HU.filter(function (k) { return r.E[k].equipa && p[k].Id && !r.E[k].via; }).forEach(function (k) {",
                 "      const E = r.E[k], q = cosas.filter(function (c) { return c.e.ItemId === p[k].Id && !usado[c.e.uid]; }).sort(function (a, b) { return nota(b) - nota(a); })[0];",
                 "      if (q) { usado[q.e.uid] = 1; E.via = \"Tienes\"; E.uid = q.e.uid; E.de = q.de; E.eq = q.eq; } else { E.falta = 1; E.via = compra(E, p[k].Id, 1); }",
                 "    });",
                 "    const balas = {}; // con las armas de la plantilla; si no pone ninguna, las que llevas",
                 "    if (p.Municion.N > 0) { const deP = [\"Arma1\", \"Arma2\"].map(function (k) { return p[k].Id && L.def(p[k].Id).ArmaId; }).filter(Boolean); (deP.length ? deP : [\"Arma1\", \"Arma2\"].map(function (k) { return L.armaId(eq[k]); })).forEach(function (a) { const c = L.cargador(a); if (c) balas[c.Id] = (balas[c.Id] || 0) + c.N * p.Municion.N; }); }",
-                "    HU.filter(function (k) { return !r.E[k].equipa && p[k].N > 0; }).forEach(function (k) {",
-                "      const E = r.E[k], vias = []; (k === \"Municion\" ? Object.keys(balas).map(function (id) { return { id: id, n: balas[id] }; }) : [{ id: p[k].Id, n: p[k].N }]).forEach(function (q) {",
+                "    HU.filter(function (k) { return Q.varios(k) ? p[k].length > 0 : !r.E[k].equipa && p[k].N > 0; }).forEach(function (k) {",
+                "      const E = r.E[k], vias = []; (k === \"Municion\" ? Object.keys(balas).map(function (id) { return { id: id, n: balas[id] }; }) : p[k].map(function (s) { return { id: s.Id, n: s.N }; })).forEach(function (q) {",
                 "        const a = llevo[q.id] === undefined ? cuantas(\"Mochila\", q.id) : llevo[q.id], ya = Math.min(a, q.n), b = guardo[q.id] === undefined ? cuantas(\"Alijo\", q.id) : guardo[q.id];",
                 "        q.mueve = Math.min(b, q.n - ya); q.compra = q.n - ya - q.mueve; llevo[q.id] = a - ya; guardo[q.id] = b - q.mueve; E.partes.push(q); E.falta += q.compra; vias.push(q.compra ? compra(E, q.id, q.compra) : q.mueve ? \"Tienes\" : \"Puesto\");",
                 "      });",
@@ -275129,7 +275607,7 @@
                 "// PIEZAS (ADR-130), en los bloques siguientes: Acuerdo, Ayuda, Botin, Regalo, Suelo, Mapa, Vuelta (esperar, mirar y recuperar lo tuyo), Volver (reconexion), Vista.",
                 "(function (runtimeScene) {",
                 "  const game = runtimeScene.getGame();",
-                "  if (!game.lsRed || game.lsRed.version !== 12) {",
+                "  if (!game.lsRed || game.lsRed.version !== 13) {",
                 "    const LARGO = 8, TOPE = 48000, MENU = \"Menu_Principal\", CANAL = \"lsRed\", g = game.getVariables();",
                 "    const C = function () { return game.lsDatos.leer(\"Config.Red\"); }, T = function (k) { return game.lsDatos.leer(\"Textos.Red\")[k]; };",
                 "    const net = function () { return gdjs.evtTools.p2p; }, ahora = function () { return performance.now() / 1000; };",
@@ -275149,7 +275627,7 @@
                 "        cae: Array.isArray(d.cae) && num(d.cae[0], 1, 1e9) && num(d.cae[1], 0, 1) ? [d.cae[0], d.cae[1]] : 0, lev: Array.isArray(d.lev) && num(d.lev[0], 0, 99) && num(d.lev[1], 1, 1e9) && num(d.lev[2], 0, 1) ? [d.lev[0], d.lev[1], d.lev[2]] : 0 });",
                 "    };",
                 "    const R = game.lsRed = {",
-                "      version: 12, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
+                "      version: 13, rol: \"\", estado: \"\", codigo: \"\", escrito: \"\", tiros: 0, yo: 0, trato: null, pacto: null, dice: null, nTrato: 0,",
                 "      otros: {},  // n -> { e: ultimo estado, t: cuando llego, d: disparos vistos }",
                 "      gente: Object.create(null),  // anfitrion: id de la conexion -> { n, q: ultimo mensaje, f: ficha }",
                 "      sitios: Object.create(null), // anfitrion: ficha del que se ha caido -> { n, t }",
@@ -275758,6 +276236,12 @@
                 "  const game = runtimeScene.getGame(), R = game.lsRed; if (!R || R.piezas.Vista) return;",
                 "  const { LARGO, g, C, T, net } = R.dentro;",
                 "  const legible = function (c) { return c.slice(0, 4) + \" \" + c.slice(4); };",
+                "  // El portapapeles puede no estar o no dar permiso: entonces queda como antes, a mano",
+                "  const copiaCodigo = function (S) { const n = typeof navigator !== \"undefined\" && navigator.clipboard; if (n && n.writeText) n.writeText(R.codigo).then(function () { R.copiado = R.codigo; S.v++; }, function () {}); };",
+                "  const pegaCodigo = function (S) {",
+                "    const mal = function () { if (R.rol) return; R.estado = \"sinCopia\"; S.v++; }, n = typeof navigator !== \"undefined\" && navigator.clipboard; if (!n || !n.readText) return mal();",
+                "    n.readText().then(function (t) { const c = String(t).replace(/\\D/g, \"\"); if (c.length !== LARGO) return mal(); if (R.rol) return; R.estado = \"\"; R.escrito = c; S.v++; }, mal);",
+                "  };",
                 "  Object.assign(R, {",
                 "    // ---------- Los robots de los demas en esta pantalla ----------",
                 "    robots: function (scene, pl) {",
@@ -275826,13 +276310,14 @@
                 "        if (R.estado === \"volviendo\") { linea(T(\"volviendo\"), 90, 18); boton(\"Desactivar\", 206, pasa(function () { R.salir(); }), { peligro: true }); return; }",
                 "        if (!R.rol && R.con && R.fuera(scene)) { linea(T(R.estado || \"cortada\"), 90, 16); boton(\"Volver\", 146, pasa(R.otraVez)); return; }",
                 "        if (!R.rol) { linea(T(\"Explica\").replace(\"{max}\", C().Maximo), 80, 16); boton(\"Activar\", 200, pasa(R.activar)); return; }",
-                "        linea(R.rol === \"invitado\" ? T(\"dentro\") : !net().isReady() ? T(\"Abriendo\") : T(\"Codigo\"), 80, 16); if (R.rol === \"anfitrion\" && net().isReady()) linea(legible(R.codigo), 112, 40, E.Acento);",
+                "        linea(R.rol === \"invitado\" ? T(\"dentro\") : !net().isReady() ? T(\"Abriendo\") : T(\"Codigo\"), 80, 16); if (R.rol === \"anfitrion\" && net().isReady()) { linea(legible(R.codigo), 112, 40, E.Acento); h.item(\"copiar\", b.x + b.w - 134, b.y + 118, 110, 36, h.TX(\"Red\", R.copiado === R.codigo ? \"Copiado\" : \"Copiar\"), function () { copiaCodigo(S); }, { al: \"center\" }); }",
                 "        linea(T(\"Conectados\").replace(\"{n}\", R.cuantos() + 1).replace(\"{max}\", C().Maximo), 172, 16, E.Apagado); boton(\"Desactivar\", 206, pasa(function () { R.salir(); }), { peligro: true }); return;",
                 "      }",
                 "      const s = R.escrito, busca = R.estado === \"buscando\"; linea(legible((s + \"--------\").slice(0, LARGO)), 74, 36, E.Acento); linea(R.estado && R.estado !== \"abierta\" ? T(R.estado) : T(\"Escribe\"), 122, 15, E.Apagado);",
                 "      const pon = function (t) { return pasa(function () { if (busca) return; R.estado = \"\"; R.escrito = t === \"<\" ? s.slice(0, -1) : (s + t).slice(0, LARGO); }); };",
                 "      [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"<\", \"0\"].forEach(function (t, i) { h.item(\"n\" + t, b.x + 130 + (i % 3) * 102, b.y + 160 + Math.floor(i / 3) * 54, 96, 46, t, pon(t), { al: \"center\" }); });",
                 "      h.item(\"unir\", b.x + 334, b.y + 322, 96, 46, h.TX(\"Red\", busca ? \"Cancelar\" : \"Unir\"), pasa(function () { if (busca) R.salir(); else if (s.length === LARGO) R.unir(s); }), { al: \"center\", activo: s.length === LARGO });",
+                "      h.item(\"pegar\", b.x + b.w - 118, b.y + 160, 96, 46, h.TX(\"Red\", \"Pegar\"), function () { if (!busca) pegaCodigo(S); }, { al: \"center\" });",
                 "      linea(T(\"Explica\").replace(\"{max}\", C().Maximo), 384, 13, E.Apagado);",
                 "      const k = g.get(\"Input\").getChild(\"TeclaNueva\"); S.tecleo = function () { const q = /^(?:Num|Numpad)([0-9])$/.exec(k.getAsString()); if (q) pon(q[1])(); else if (k.getAsString() === \"Back\") pon(\"<\")(); };",
                 "    }",

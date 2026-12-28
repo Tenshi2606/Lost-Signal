@@ -142,6 +142,7 @@ Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas gené
 | Plataforma, loma, rampa o escalera (ADR-172) | letras `^ , = / | %` en una estructura (`Docs/40` §4) | `val/planos.py` |
 | Colina, segunda altura (`;`) o estructura al aire libre (`Abierta` 1, ADR-177) | `Docs/41` §6 | `estructuras.py`, `backrooms.py` |
 | Tiempo máximo de un mapa (ADR-174) | `Mapas.<Id>.Tiempo` (segundos; 0 = sin límite); avisos y contador, `Config.Tiempo` | `lsTiempo` |
+| Ventana de misiones, de amigos y del tiempo (ADR-179) | `Config.Misiones.Ventana` (sitio, tamaño, `Opacidad`, `Objetivos` por encargo), `Config.Tiempo.HUD`; colores, `Config.HUD` | bloque «Ventanas del HUD» de `Sis_UI_HUD` |
 | Final al morir y túnel de espera (ADR-175) | `Config.Muerte.Final`, `Config.Tiempo.Tunel` | `lsDimension` |
 | Lo recomendado para salir (solo avisa) y plantillas de «Equipar rápido» (ADR-178) | `Config.Preparacion` {Orden, Reserva balas, Curas; Huecos, Cuantas, Tope} | `lsComercio` pieza Preparar, `lsInv` pieza Plantillas |
 | Embestida de un enemigo (ADR-173) | un patrón `Embestida` en `Enemigos.<X>.IA.Patrones`; con `Astuta`, solo cuando le conviene | `lsPatrones`, `lsIA.embiste` |

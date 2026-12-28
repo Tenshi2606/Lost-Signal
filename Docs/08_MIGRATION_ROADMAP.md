@@ -324,6 +324,8 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-130 | Colinas de dos alturas en el Páramo (ADR-177) | **Prototipo** para probar |
 | ◐ EST-131 | Plantillas de equipar rápido y aviso al salir (ADR-178) | **Hecho (fase 297);** falta jugarlo a mano y un móvil real |
 | ✓ EST-132 | Tildes de los textos antiguos y nombres cortos en inglés | **Hecho (fase 297)** |
+| ◐ EST-133 | Plantillas: guardado al momento, varios consumibles con su cantidad, guardar lo que llevas y vaciar (ADR-179) | **Hecho (fase 298);** falta jugarlo a mano |
+| ◐ EST-134 | Ventanas del HUD: misiones (se pliega), amigos y tiempo; copiar y pegar el código (ADR-179) | **Hecho (fase 298);** falta jugarlo a mano, un móvil real y dos aparatos |
 
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.

@@ -31,12 +31,21 @@ Mueres → `Config.Muerte.Final.Espera` s → el espacio se agrieta → los troz
 
 ## 5. Equipar rápido: plantillas y aviso (ADR-178)
 
-- **Tres plantillas** que monta el jugador (`Perfil.Plantillas`, se guardan). Cada una tiene 14 huecos: las dos armas, cabeza, torso, brazos, piernas, mochila, tres módulos, munición (cargadores para cada arma), curar, tratar y granada.
-- **La pantalla** enseña los huecos y, para el elegido, todo lo que existe para él: primero lo tuyo, luego lo que se vende con su precio y al final lo que no puedes conseguir ahora. «No tocar» deja el hueco como esté. «Copiar lo que llevo» rellena la plantilla con tu equipo de ahora.
+- **Tres plantillas** que monta el jugador (`Perfil.Plantillas`). Se guardan solas en la partida elegida, un segundo después de cada cambio, y la pantalla lo dice («Guardada»). Con un amigo, cada uno tiene las suyas: la red no toca el `Perfil`. Cada una tiene 14 huecos: las dos armas, cabeza, torso, brazos, piernas, mochila, tres módulos, munición (cargadores para cada arma), curar, tratar y granada.
+- **Varios consumibles a la vez** (fase 298): en curar, tratar y granada eliges los objetos que quieras, cada uno con su cantidad (hasta 20, `Config.Preparacion.Tope`) con sus botones - y +. La pestaña lleva el nombre del arma y arriba sale lo que pesa todo.
+- **La pantalla** enseña los huecos y, para el elegido, todo lo que existe para él: primero lo tuyo, luego lo que se vende con su precio y al final lo que no puedes conseguir ahora. «No tocar» deja el hueco como esté. «Guardar lo que llevo» rellena la plantilla con tu equipo de ahora y «Vaciar» la deja en blanco; las dos piden confirmar si había algo.
 - **«Equipar»** pone lo que tengas de la plantilla y nada más; nunca gasta. Dice qué falta. Lo que te quita va al almacén (o a la mochila si no cabe). Si algo que falta lo da gratis el kit del Encargado, lo pide.
 - **«Comprar N»** es aparte: compra lo que falta al vendedor más barato, con el total en el botón y segunda pulsación para confirmar.
 - **Salir a un mapa:** si vas sin lo recomendado (arma, munición, una curación y armadura; `Config.Preparacion.Orden`), la primera pulsación avisa y el botón pasa a «Salir así» unos segundos; la segunda sale. Nunca lo impide. Con un amigo, aceptar la salida solo muestra el aviso.
 - Código: qué hay en cada plantilla, pieza `Plantillas` de `lsInv`; ponerla, comprar y avisar, pieza `Preparar` de `lsComercio`; la pantalla, parte `Plantilla` del inventario.
+
+## 5b. Ventanas del HUD (fase 298, ADR-179)
+
+- **Misiones:** ventana semitransparente arriba a la izquierda con cada encargo y lo que falta. Se pliega con J (se cambia en Opciones), con el botón MIS en móvil o en Opciones > General; plegada queda solo la cabecera, y se recuerda.
+- **Tiempo del mapa:** su propia ventana pequeña, arriba en el centro. En móvil, a la izquierda de la del arma.
+- **Amigos:** debajo de las misiones, una fila por amigo con su figura, su vida y a cuántos pasos está, en qué mapa, si ha caído o si no llega su señal.
+- Datos: `Config.Misiones.Ventana`, `Config.Tiempo.HUD`; colores, `Config.HUD`. Lo dibuja un solo bloque de `Sis_UI_HUD`.
+- **Código de la partida:** botones «Copiar» y «Pegar». Si el sistema no da permiso, se escribe a mano como antes.
 
 ## 6. Colinas del Páramo (ADR-177)
 
