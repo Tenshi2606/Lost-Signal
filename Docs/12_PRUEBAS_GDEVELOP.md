@@ -38,6 +38,14 @@ En «Resultado» escribe **bien**, o qué pasó. Un error rojo en la consola se 
 
 # Detalle por fases
 
+## Fase 302: editor de contenido
+| # | Prueba | Esperado |
+|---|---|---|
+| 1 | Con GDevelop cerrado, doble clic en `Herramientas/editor.html` y abrir el proyecto | Salen las tablas, sin errores abajo |
+| 2 | Objetos > Cinta > Duplicar, ponerle nombre y Guardar | «Guardado» |
+| 3 | Botín > Contenedor_Basico > Añadir ese objeto con Peso 500, Guardar, y abrir cajas en una expedición | Sale casi siempre, con su nombre |
+| 4 | «Volver al original» en la misma sesión | El proyecto queda como estaba |
+
 ## Fase 301 (selector, Director con un amigo y pulido; unos 10 minutos)
 
 Los dos necesitáis esta versión del juego: con otra, no os podréis juntar.

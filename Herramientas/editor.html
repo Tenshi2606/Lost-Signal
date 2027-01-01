@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost Signal: editor de contenido</title>
+<!-- Abre Lost_Signal_Extraction.json y edita DatosGame (fase 302, EST-144, ADR-186). Sin instalar nada: doble clic, en Chrome o Edge.
+Que es valido se aprende del propio proyecto al abrirlo (funcion aprende): un campo cuyos valores son todos Ids de Items es una referencia a Items.
+No hay lista de campos que mantener: si cambia la forma de los datos, el editor la sigue. Prueba: Herramientas/val/editor.js -->
+<style>
+:root { color-scheme: dark; --f: #14161a; --p: #1c1f25; --b: #343a44; --t: #e6e6e6; --s: #a3abb8; --m: #f2c14e; --e: #ff8a80; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; background: var(--f); color: var(--t); font: 14px/1.4 system-ui, sans-serif; }
+header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; background: var(--p); border-bottom: 1px solid var(--b); }
+h1 { font-size: 16px; margin: 0 12px 0 0; color: var(--m); }
+h2 { font-size: 16px; margin: 0; }
+button, input, select { font: inherit; color: inherit; background: #262a32; border: 1px solid var(--b); border-radius: 4px; padding: 4px 8px; }
+button { cursor: pointer; }
+button:hover:enabled { border-color: var(--m); }
+button:disabled { opacity: .45; cursor: default; }
+button.si { background: var(--m); color: #14161a; border-color: var(--m); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--m); outline-offset: 1px; }
+#estado { color: var(--s); }
+nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 14px 0; }
+nav button[aria-pressed=true] { border-color: var(--m); color: var(--m); }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 3fr) minmax(360px, 2fr); gap: 12px; padding: 10px 14px; }
+section { min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.caja { flex: 1; min-height: 0; overflow: auto; background: var(--p); border: 1px solid var(--b); border-radius: 6px; }
+#ficha { padding: 12px; }
+.fila { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+table { border-collapse: collapse; width: 100%; }
+th { position: sticky; top: 0; background: #262a32; text-align: left; font-weight: 600; z-index: 1; }
+th, td { padding: 3px 6px; border-bottom: 1px solid #262a32; white-space: nowrap; }
+#tabla td input { width: 100%; min-width: 150px; }
+#tabla td input[type=number] { min-width: 76px; width: 76px; }
+tr.sel td { background: #2d2b20; }
+td button.id { background: none; border: 0; padding: 2px; color: var(--t); text-align: left; text-decoration: underline; text-decoration-color: var(--b); }
+.campo { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 6px; align-items: center; margin: 4px 0; }
+.campo > label { color: var(--s); overflow-wrap: anywhere; }
+.campo input { width: 100%; }
+details { border-left: 2px solid var(--b); padding-left: 10px; margin: 6px 0; }
+summary { cursor: pointer; color: var(--m); }
+.linea { padding: 4px 0; border-bottom: 1px solid #262a32; }
+.linea label { color: var(--s); }
+.linea input { width: 140px; color: var(--t); }
+.linea input[type=number] { width: 52px; padding: 4px; appearance: textfield; }
+.en input { border-style: dashed; }
+.mal { border-color: var(--e) !important; background: #3a2222; }
+#avisos { max-height: 130px; overflow: auto; margin: 0 14px 10px; }
+#avisos button { display: block; width: 100%; text-align: left; margin: 2px 0; background: none; color: var(--s); }
+#avisos button.error { color: var(--e); }
+#inicio { padding: 30px; max-width: 680px; }
+.nota { color: var(--s); }
+@media (max-width: 900px) { body { height: auto; } main { grid-template-columns: minmax(0, 1fr); } .caja { max-height: 70vh; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lost Signal: contenido</h1>
+  <button id="abrir" class="si">Abrir proyecto…</button>
+  <button id="guardar" disabled>Guardar</button>
+  <button id="original" disabled title="Deja el archivo como estaba cuando lo abriste">Volver al original</button>
+  <span id="estado" role="status"></span>
+</header>
+<div id="inicio">
+  <p>Abre <b>Lost_Signal_Extraction.json</b>, en la carpeta del juego. Nada cambia hasta que pulses Guardar.</p>
+  <ul>
+    <li><b>Cierra GDevelop antes de guardar aquí.</b> Si lo tienes abierto y guardas luego desde él, pisa lo que hagas.</li>
+    <li>Para añadir algo, elige lo que más se parezca y pulsa «Duplicar».</li>
+    <li>Lo rojo es un error y no deja guardar. Lo gris solo avisa.</li>
+  </ul>
+</div>
+<nav id="pestanas" hidden aria-label="Tipos de contenido"></nav>
+<main id="cuerpo" hidden>
+  <section aria-label="Lista">
+    <div class="fila"><input id="busca" type="search" placeholder="Buscar…" aria-label="Buscar"><span id="cuantos" class="nota"></span></div>
+    <div class="caja"><table id="tabla"></table></div>
+  </section>
+  <section aria-label="Ficha"><div class="caja" id="ficha"></div></section>
+</main>
+<div id="avisos" hidden aria-label="Errores y avisos"></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const el = (t, p, ...h) => { const e = Object.assign(document.createElement(t), p); e.append(...h); return e; };
+// Pestañas y columnas de la tabla. Todo lo demas sale del proyecto
+const RAMAS = {
+  Items: ["Objetos", ["Nombre", "Tipo", "Rareza", "Valor", "MaxPila", "Ancho", "Alto"]],
+  Armas: ["Armas", ["Dano", "Cadencia", "CapacidadCargador", "TiempoRecarga", "Spread", "DistanciaMax", "Calibre"]],
+  Enemigos: ["Enemigos", ["Config.Nombre", "Stats.Vida", "Stats.Velocidad", "Combate.Dano", "Combate.Cadencia", "Equipo.Arma1", "Loot.Tabla"]],
+  TablasLoot: ["Botín", []],
+  Recetas: ["Recetas", ["Resultado", "Cantidad", "Banco", "Categoria"]],
+  Encuentros: ["Grupos de enemigos", ["Cantidad"]],
+  Vendedores: ["Vendedores", ["Nombre", "FactorCompra"]],
+};
+// Con pocos valores distintos no se puede adivinar a que se refiere un campo: aqui lo dice su nombre (solo vale si lo que ya hay encaja)
+const PISTAS = [[/^Armas\.\*\.Dibujo$/, "dibujos de Arma"], [/ItemId$|\.Equipo\./, "Items"], [/\.Explosion$/, "Explosiones"], [/Proyectil$/, "Proyectiles"], [/Sonido$/, "Sonidos"], [/\.VFX(\.|$)|Casquillo$/, "VFX"]];
+let P, DG, EN, mano, fecha, texto0, sucio = false, rama = "Items", sel = null, S, fallos = [], nuevos = {};
+
+// ---------- Arbol de variables de GDevelop ----------
+const hijo = (v, k) => v && (v.children || []).find(c => c.name === k);
+const baja = (v, ruta) => ruta.split(".").reduce(hijo, v);
+const claves = v => (v.children || []).map(c => c.name);
+const copia = (v, nombre) => { const r = JSON.parse(JSON.stringify(v)); (function w(x) { if (x && typeof x === "object") { if ("persistentUuid" in x) x.persistentUuid = crypto.randomUUID(); Object.values(x).forEach(w); } })(r); if (nombre !== undefined) r.name = nombre; return r; };
+const hoja = (nombre, value) => ({ name: nombre, type: "string", value: value, persistentUuid: crypto.randomUUID() });
+const estruct = nombre => ({ name: nombre, type: "structure", folded: true, children: [], persistentUuid: crypto.randomUUID() });
+const legible = k => k.replace(/([a-z])([A-Z0-9])/g, "$1 $2");
+
+// ---------- Aprender que es valido del propio proyecto ----------
+// Un patron es la ruta sin Ids: "Items.*.Coste.{}" (estructura cuyas claves son Ids), "TablasLoot.*.Entradas.[].ItemId"
+function aprende() {
+  S = { dominios: [], pat: {} };
+  for (const r of DG.children) if (r.type === "structure" && r.children.length > 2) S.dominios.push({ n: r.name, ids: () => claves(r), firme: true });
+  for (const o of P.objects) { const a = (o.animations || []).map(x => x.name).filter(Boolean); if (a.length > 2) S.dominios.push({ n: "dibujos de " + o.name, ids: () => (o.animations || []).map(x => x.name), firme: true }); }
+  for (const r of DG.children) for (const s of r.children || []) if (s.type === "structure" && s.children.length > 2 && s.children.every(c => c.type === "structure")) S.dominios.push({ n: r.name + "." + s.name, ids: () => claves(s), firme: false });
+  S.dominios.forEach(d => { d.set = new Set(d.ids()); });
+  const dom = (vals, min) => vals.length >= min ? S.dominios.find(d => vals.every(v => d.set.has(v))) : null;
+  for (const r in RAMAS) {
+    (function nivel(pat, nodos) { // todos los nodos de un patron a la vez
+      const q = S.pat[pat] = { n: nodos.length, tipo: nodos[0].type, nodos: nodos.slice() };
+      if (q.tipo === "structure") {
+        const k = [...new Set(nodos.flatMap(claves))], m = pat !== r + ".*" && !k.some(x => nodos.length > 2 && nodos.every(v => hijo(v, x))) ? S.dominios.find(d => d.firme && k.length && k.filter(x => d.set.has(x)).length >= k.length * 0.8) : null; // alguna clave especial: Creditos en un Coste
+        if (m) { q.mapa = { n: m.n, ids: () => m.ids().concat(k.filter(x => !m.set.has(x))) }; nivel(pat + ".{}", nodos.flatMap(v => v.children)); }
+        else k.forEach(x => nivel(pat + "." + x, nodos.map(v => hijo(v, x)).filter(Boolean)));
+      } else if (q.tipo === "array") { const h = nodos.flatMap(v => v.children || []); if (h.length) nivel(pat + ".[]", h); }
+      else if (q.tipo === "number") { const v = nodos.map(x => x.value); q.min = Math.min(...v); q.max = Math.max(...v); q.entero = v.every(Number.isInteger); }
+      else if (q.tipo === "string") {
+        const v = nodos.map(x => x.value), d = [...new Set(v)].filter(Boolean); q.vacio = v.includes("");
+        const pista = PISTAS.find(x => x[0].test(pat)), pd = pista && S.dominios.find(x => x.n === pista[1]);
+        if (pd && d.length && d.every(x => pd.set.has(x))) { q.ref = pd; return; }
+        q.ref = dom(d, 1); if (q.ref && (!q.ref.firme || d.length < 3)) { q.duda = q.ref; q.ref = null; }
+        q.lista = !q.ref && d.length && d.length <= 30 && v.filter(Boolean).length >= d.length * 2 ? d.sort() : null;
+      }
+    })(r + ".*", hijo(DG, r).children);
+  }
+}
+const sub = (pat, v, q) => q && q.mapa ? pat + ".{}" : pat + "." + v.name;
+function recorre(v, pat, f, ruta) { // f(nodo, patron, ruta que se lee)
+  f(v, pat, ruta); const q = S.pat[pat];
+  if (v.type === "structure") v.children.forEach(c => recorre(c, sub(pat, c, q), f, ruta.concat(c.name)));
+  else if (v.type === "array") (v.children || []).forEach((c, i) => recorre(c, pat + ".[]", f, ruta.concat(i + 1)));
+}
+
+// ---------- Comprobar ----------
+function mira(v, pat) { // "" o [grave, texto]
+  const q = S.pat[pat]; if (!q) return "";
+  if (v.type === "number") {
+    if (typeof v.value !== "number" || !Number.isFinite(v.value)) return [1, "falta el número"];
+    if (v.value < 0 && q.min >= 0) return [1, "no puede ser negativo"];
+    if (q.entero && !Number.isInteger(v.value)) return [0, "todos los demás son números enteros"];
+    if (q.n > 3 && q.max > 0 && v.value > q.max * 10) return [0, "es más de 10 veces el mayor de los demás (" + q.max + ")"];
+  } else if (v.type === "string") {
+    if (!v.value) return q.vacio ? "" : [1, "no puede quedar vacío"];
+    if (q.ref && !q.ref.ids().includes(v.value)) return [1, "«" + v.value + "» no existe en " + q.ref.n];
+    if (q.duda && !q.duda.ids().includes(v.value)) return [0, "«" + v.value + "» no está en " + q.duda.n + ": ¿errata?"];
+    if (q.lista && !q.lista.includes(v.value)) return [0, "«" + v.value + "» no lo usa nadie más: ¿errata?"];
+  } else if (v.type === "structure") {
+    if (q.mapa) { const m = claves(v).find(k => !q.mapa.ids().includes(k)); if (m) return [1, "«" + m + "» no existe en " + q.mapa.n]; }
+    const a = hijo(v, "Min"), b = hijo(v, "Max"); if (a && b && a.type === "number" && b.type === "number" && a.value > b.value) return [1, "el mínimo es mayor que el máximo"];
+  }
+  return "";
+}
+function comprueba() {
+  fallos = [];
+  for (const r in RAMAS) for (const e of hijo(DG, r).children) {
+    recorre(e, r + ".*", (v, pat, ruta) => { const m = mira(v, pat); if (m) fallos.push({ r: r, id: e.name, grave: m[0], t: ruta.join(" › ") + ": " + m[1] }); }, [e.name]);
+    if (nuevos[r + "." + e.name] && r !== "Recetas" && r !== "Armas" && r !== "Vendedores" && !usos(r, e.name).length) fallos.push({ r: r, id: e.name, grave: 0, t: e.name + ": todavía no sale en ningún sitio" });
+  }
+  fallos.sort((a, b) => b.grave - a.grave);
+  const graves = fallos.filter(f => f.grave).length, A = $("avisos");
+  A.hidden = !fallos.length; A.replaceChildren(...fallos.slice(0, 60).map(f => el("button", { className: f.grave ? "error" : "", textContent: (f.grave ? "Error · " : "Aviso · ") + RAMAS[f.r][0] + " · " + f.t, onclick: () => ir(f.r, f.id) })));
+  $("guardar").disabled = !sucio || graves > 0; $("guardar").className = sucio && !graves ? "si" : "";
+  $("estado").textContent = graves ? graves + (graves > 1 ? " errores: corrígelos" : " error: corrígelo") + " para poder guardar" : sucio ? "Cambios sin guardar" : $("estado").textContent;
+}
+function usos(r, id) { // donde se nombra esa entrada dentro de DatosGame
+  const s = new Set();
+  for (const b of DG.children) if (b.name !== "Idiomas" && b.name !== "Textos") (function w(v, ruta) {
+    if (v.value === id || ruta.length > 1 && v.name === id && !(b.name === r && ruta.length === 2)) { const propia = b.name === r && ruta[1] === id; if (!propia) s.add(ruta.slice(0, 2).join(" › ")); }
+    (v.children || []).forEach(c => w(c, c.name ? ruta.concat(c.name) : ruta));
+  })(b, [b.name]);
+  return [...s];
+}
+function cambio(f) { f(); sucio = true; comprueba(); }
+function refresca() { document.querySelectorAll("#tabla input, #tabla td, #ficha input, #ficha b").forEach(x => x.pon && x.pon()); } // lo mismo sale en la tabla y en la ficha: se pone al dia sin rehacerlo, para no perder el cursor
+
+// ---------- Pintar ----------
+function campo(v, pat, etiqueta) { // el control de un valor suelto
+  const q = S.pat[pat] || {}, num = v.type === "number";
+  if (v.type === "boolean") return el("input", { type: "checkbox", checked: !!v.value, ariaLabel: etiqueta, onchange: e => cambio(() => { v.value = e.target.checked; }) });
+  const i = el("input", { type: num ? "number" : "text", step: "any", value: v.value, ariaLabel: etiqueta, placeholder: /ItemId$|Conjunto$/.test(pat) ? "(nada)" : "" });
+  const marca = () => { const m = mira(v, pat); i.classList.toggle("mal", !!(m && m[0])); i.title = m ? m[1] : ""; };
+  if (!num) {
+    const o = q.ref || q.duda ? (q.ref || q.duda).ids() : q.lista;
+    if (o) { const n = "l_" + pat; if (!$(n)) { const d = el("datalist", { id: n }); document.body.append(d); } $(n).replaceChildren(...o.slice().sort().map(x => el("option", { value: x }))); i.setAttribute("list", n); }
+  }
+  i.oninput = () => { cambio(() => { v.value = num ? (i.value === "" ? null : Number(i.value)) : i.value; }); marca(); };
+  i.pon = () => { if (i !== document.activeElement) i.value = v.value; marca(); };
+  i.onchange = refresca; marca(); return i;
+}
+function traduce(ruta) { // nodo del texto en ingles, si en ese sitio se traducen
+  const pat = [ruta[0], ...ruta.slice(2)].join("."), R = hijo(EN, ruta[0]);
+  if (!R || !R.children.some(e => baja(e, ruta.slice(2).join(".")))) return null;
+  const v = baja(EN, ruta.join("."));
+  return el("input", { value: v ? v.value : "", placeholder: "en inglés", ariaLabel: pat + " en inglés", oninput: e => cambio(() => {
+    let n = EN; ruta.forEach((k, i) => { let h = hijo(n, k); if (!h) n.children.push(h = i === ruta.length - 1 ? hoja(k, "") : estruct(k)); n = h; }); n.value = e.target.value;
+    if (!n.value) for (let i = ruta.length; i > 1; i--) { const pa = baja(EN, ruta.slice(0, i - 1).join(".")), h = hijo(pa, ruta[i - 1]); if (i === ruta.length || !h.children.length) pa.children.splice(pa.children.indexOf(h), 1); else break; }
+  }) });
+}
+function opcional(pat, v, pa, patPa) { // ¿hay otra entrada parecida sin ese campo?
+  const q = S.pat[patPa]; return q && q.nodos.some(x => x !== pa && igualTipo(x, pa) && !hijo(x, v.name));
+}
+const igualTipo = (a, b) => { const x = hijo(a, "Tipo"), y = hijo(b, "Tipo"); return !x || !y || x.value === y.value; };
+const quita = (pa, v) => el("button", { textContent: "×", title: "Quitar " + (v.name || ""), ariaLabel: "Quitar " + (v.name || ""), onclick: () => { cambio(() => pa.children.splice(pa.children.indexOf(v), 1)); tabla(); ficha(); } });
+function anade(pa, ops, pon) { // desplegable «Añadir…»
+  const s = el("select", { ariaLabel: "Añadir", onchange: () => { if (!s.value) return; cambio(() => pon(s.value)); tabla(); ficha(); } }, el("option", { value: "", textContent: "+ Añadir…" }), ...ops.sort().map(k => el("option", { value: k, textContent: k })));
+  return ops.length ? s : "";
+}
+const abiertos = {}; // lo que has abierto o cerrado a mano
+function otros(v, pat) { // campos que tienen otras entradas parecidas y esta no
+  const q = S.pat[pat], de = {}; if (!q) return "";
+  q.nodos.forEach(x => { if (igualTipo(x, v)) x.children.forEach(c => { if (!hijo(v, c.name)) de[c.name] = c; }); });
+  return anade(v, Object.keys(de), k => v.children.push(copia(de[k], k)));
+}
+function suelta(v, c, p, r, i) { // un elemento de lista con solo valores: en una linea
+  const t = el("b"), id = hijo(c, "ItemId") || hijo(c, "Tipo") || hijo(c, "Conjunto"), pe = hijo(c, "Peso");
+  if (pe) { t.title = "Probabilidad"; t.pon = () => { const s = v.children.reduce((a, x) => a + ((hijo(x, "Peso") || {}).value || 0), 0); t.textContent = s ? (100 * pe.value / s).toFixed(1) + " %" : ""; }; t.pon(); } else if (!id) t.textContent = i + 1;
+  return el("div", { className: "fila linea" }, ...c.children.slice().sort((a, b) => (b === id) - (a === id)).map(x => el("label", {}, x === id ? "" : legible(x.name) + " ", campo(x, p + "." + x.name, r.slice(1).join(" ") + " " + x.name), opcional(p + "." + x.name, x, c, p) ? quita(c, x) : "")), t, otros(c, p), quita(v, c));
+}
+function pinta(v, pat, ruta) { // hijos de una estructura o lista
+  const q = S.pat[pat] || {}, caja = el("div");
+  const pega = (c, p, r, nombre, quitar) => {
+    if (c.type === "structure" || c.type === "array") {
+      const k = r.join("."), n = (c.children || []).length, d = el("details", { open: k in abiertos ? abiertos[k] : n <= 4 || r.length === 3 && c.type === "array" }, el("summary", { textContent: nombre + (c.type === "array" ? " (" + n + ")" : "") }), pinta(c, p, r));
+      d.ontoggle = () => { abiertos[k] = d.open; }; if (quitar) { quitar.textContent = "Quitar " + nombre; d.append(quitar); } caja.append(d); return;
+    }
+    const t = c.type === "string" && !r.some(x => typeof x === "number") ? traduce(r) : null;
+    caja.append(el("div", { className: "campo" }, el("label", { textContent: nombre, title: r.slice(2).join(".") }), campo(c, p, r.slice(1).join(" ")), quitar || ""));
+    if (t) caja.append(el("div", { className: "campo en" }, el("label", { textContent: "· en inglés" }), t));
+  };
+  if (v.type === "array") {
+    (v.children || []).forEach((c, i) => {
+      const r = ruta.concat(i), id = hijo(c, "ItemId");
+      if (c.type === "structure" && c.children.every(x => !["structure", "array"].includes(x.type))) caja.append(suelta(v, c, pat + ".[]", r, i));
+      else pega(c, pat + ".[]", r, id ? id.value : String(i + 1), quita(v, c));
+    });
+    const m = (v.children || []).at(-1) || ((S.pat[pat + ".[]"] || {}).nodos || [])[0];
+    if (m) caja.append(el("button", { textContent: "+ Añadir", onclick: () => { cambio(() => (v.children || (v.children = [])).push(copia(m))); ficha(); } }));
+  } else {
+    v.children.forEach(c => pega(c, sub(pat, c, q), ruta.concat(c.name), q.mapa ? c.name : legible(c.name), q.mapa || opcional(pat, c, v, pat) ? quita(v, c) : null));
+    if (q.mapa) { const m = ((S.pat[pat + ".{}"] || {}).nodos || [])[0]; if (m) caja.append(anade(v, q.mapa.ids().filter(k => !hijo(v, k)), k => v.children.push(copia(m, k)))); }
+    else caja.append(otros(v, pat));
+  }
+  return caja;
+}
+function tabla() {
+  const [, cols] = RAMAS[rama], q = $("busca").value.trim().toLowerCase(), todas = hijo(DG, rama).children;
+  const filas = todas.filter(e => !q || (e.name + " " + cols.map(c => (baja(e, c) || {}).value || "").join(" ")).toLowerCase().includes(q));
+  $("cuantos").textContent = filas.length + " de " + todas.length;
+  const extra = rama === "TablasLoot" ? ["Entradas"] : rama === "Encuentros" ? ["Tipos"] : rama === "Vendedores" ? ["Vende"] : rama === "Recetas" ? ["Coste"] : [];
+  const resume = v => v.type === "array" ? v.children.map(c => (hijo(c, "ItemId") || hijo(c, "Tipo") || {}).value).filter(Boolean).join(", ") : v.children.map(c => c.name + " " + c.value).join(", ");
+  const corta = s => s.length > 90 ? s.slice(0, 90) + "…" : s;
+  $("tabla").replaceChildren(el("thead", {}, el("tr", {}, ...["Id", ...cols.map(c => legible(c.split(".").pop())), ...extra.map(legible)].map(t => el("th", { scope: "col", textContent: t })))),
+    el("tbody", {}, ...filas.map(e => el("tr", { className: e.name === sel ? "sel" : "" }, el("td", {}, el("button", { className: "id", textContent: e.name, onclick: () => ir(rama, e.name) })),
+      ...cols.map(c => { const v = baja(e, c); return el("td", {}, v ? campo(v, rama + ".*." + c, e.name + " " + c) : ""); }),
+      ...extra.map(c => { const v = hijo(e, c); const d = el("td", { className: "nota" }); d.pon = () => { d.textContent = v ? corta(resume(v)) : ""; }; d.pon(); return d; })))));
+}
+function ficha() {
+  const F = $("ficha"), e = sel && hijo(hijo(DG, rama), sel); if (!e) { F.replaceChildren(el("p", { className: "nota", textContent: "Elige algo de la lista." })); return; }
+  const u = usos(rama, sel), arriba = F.scrollTop, n = nuevos[rama + "." + sel];
+  F.replaceChildren(el("div", { className: "fila" }, el("h2", { textContent: sel }), rama === "Vendedores" ? "" : el("button", { id: "duplicar", textContent: "Duplicar…", onclick: () => duplica() }), n ? el("button", { textContent: "Borrar", onclick: () => { n.forEach(f => f()); delete nuevos[rama + "." + sel]; sel = null; cambio(() => {}); pintaTodo(); } }) : ""),
+    el("p", { className: "nota", textContent: u.length ? "Se usa en: " + u.join(", ") : "No se nombra en ningún otro dato." }), pinta(e, rama + ".*", [rama, sel]));
+  F.scrollTop = arriba;
+}
+function pintaTodo() {
+  $("pestanas").replaceChildren(...Object.keys(RAMAS).map(r => el("button", { textContent: RAMAS[r][0], ariaPressed: String(r === rama), onclick: () => { $("busca").value = ""; ir(r, null); } })));
+  tabla(); ficha();
+}
+function ir(r, id) { if (r !== rama) $("busca").value = ""; if (id !== sel) $("ficha").scrollTop = 0; rama = r; sel = id; pintaTodo(); }
+
+// ---------- Duplicar: lo mismo que nuevo_item.py, nuevo_arma.py y nuevo_enemigo.py ----------
+function mete(lista, x) { lista.push(x); return () => { const i = lista.indexOf(x); if (i >= 0) lista.splice(i, 1); }; }
+function crea(r, base, id) { // "" o por que no
+  if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(id)) return "El Id va sin espacios, tildes ni eñes, y empieza por una letra.";
+  const R = hijo(DG, r), it = hijo(DG, "Items"), b = hijo(R, base), pon = (v, k, x) => { const c = hijo(v, k); if (c) c.value = x; };
+  if (r === "Items" && hijo(b, "Tipo").value === "arma") return "Un arma se duplica desde la pestaña Armas: crea también su objeto.";
+  if (hijo(R, id) || r === "Armas" && hijo(it, "Arma_" + id)) return "Ya existe " + id + ".";
+  const c = copia(b, id), fuera = [];
+  if (r === "Items") { pon(c, "Nombre", id); pon(c, "Corto", id.slice(0, 10)); }
+  if (r === "Armas") {
+    const o = it.children.find(x => (hijo(x, "ArmaId") || {}).value === base); if (!o) return "Ningún objeto lleva el arma " + base + ".";
+    const d = hijo(c, "Dibujo"); if (!d) c.children.push(hoja("Dibujo", base)); else if (!d.value) d.value = base; // el mismo dibujo hasta que tenga el suyo
+    const n = copia(o, "Arma_" + id); pon(n, "Nombre", id); pon(n, "Corto", id.slice(0, 10)); pon(n, "ArmaId", id); fuera.push(mete(it.children, n)); nuevos["Items.Arma_" + id] = []; fuera.push(() => delete nuevos["Items.Arma_" + id]);
+  }
+  if (r === "Enemigos") {
+    const o = P.objects.find(x => x.name === base), g = P.objectsGroups.find(x => x.name === "Enemys"), cu = P.objects.find(x => x.name === "Cuerpo");
+    if (!o || !g) return "No encuentro el objeto " + base + " o el grupo Enemys en el proyecto.";
+    if (P.objects.some(x => x.name === id) || P.layouts.some(l => l.objects.some(x => x.name === id))) return "Ya existe un objeto " + id + ".";
+    const carpeta = function (n) { for (const h of n.children || []) { if (h.objectName === base) return n; const s = carpeta(h); if (s) return s; } };
+    fuera.push(mete(P.objects, copia(o, id)), mete(g.objects, { name: id }), mete((carpeta(P.objectsFolderStructure) || P.objectsFolderStructure).children, { objectName: id }));
+    if (cu) fuera.push(mete(cu.animations, copia(cu.animations.find(a => a.name === base) || cu.animations.find(a => a.name === "Skorn"), id)));
+    if ((baja(c, "Config.Etiqueta") || {}).value) pon(hijo(c, "Config"), "Nombre", id);
+  }
+  fuera.push(mete(R.children, c), () => { const R2 = hijo(EN, r), t = hijo(R2, id); if (t) R2.children.splice(R2.children.indexOf(t), 1); });
+  nuevos[r + "." + id] = fuera; return "";
+}
+function duplica() {
+  const i = el("input", { ariaLabel: "Id nuevo", placeholder: "Id nuevo, sin espacios ni tildes" }), m = el("span", { className: "nota", role: "alert" });
+  const f = el("form", { className: "fila" }, i, el("button", { className: "si", textContent: "Crear" }), m), r = rama, base = sel;
+  f.onsubmit = e => { e.preventDefault(); const id = i.value.trim(), no = crea(r, base, id); if (no) { m.textContent = no; return; } cambio(() => {}); $("busca").value = ""; ir(r, id); const t = document.querySelector("#tabla tr.sel"); if (t) t.scrollIntoView({ block: "center" }); };
+  $("duplicar").replaceWith(f); i.focus();
+}
+
+// ---------- Archivo ----------
+const TIPOS = { types: [{ description: "Proyecto de GDevelop", accept: { "application/json": [".json"] } }] };
+function carga(texto) {
+  const p = JSON.parse(texto), dg = (p.variables || []).find(v => v.name === "DatosGame");
+  if (!dg || !Object.keys(RAMAS).every(r => hijo(dg, r))) throw new Error("No es el proyecto de Lost Signal: falta DatosGame.");
+  P = p; DG = dg; EN = baja(DG, "Idiomas.Traducciones.en"); nuevos = {}; sel = null; sucio = false; aprende();
+}
+async function abre() {
+  if (!window.showOpenFilePicker) { $("estado").textContent = "Este navegador no puede guardar archivos: abre esta página con Chrome o Edge."; return; }
+  if (sucio && !confirm("Hay cambios sin guardar. ¿Los descartas?")) return;
+  let m; try { [m] = await window.showOpenFilePicker(TIPOS); } catch (e) { return; } // ha cancelado
+  try {
+    const f = await m.getFile(), t = await f.text(); carga(t); mano = m; fecha = f.lastModified; texto0 = t;
+    $("inicio").hidden = true; $("pestanas").hidden = $("cuerpo").hidden = false; $("original").disabled = true; $("estado").textContent = f.name + " abierto"; pintaTodo(); comprueba();
+  } catch (e) { $("estado").textContent = "No se ha podido abrir: " + e.message; }
+}
+async function escribe(t, dicho) {
+  try {
+    if ((await mano.getFile()).lastModified !== fecha) { $("estado").textContent = "No se ha guardado: el archivo ha cambiado desde que lo abriste (¿GDevelop?). Vuelve a abrirlo."; return false; }
+    const w = await mano.createWritable(); await w.write(t); await w.close(); // el navegador escribe en una copia y la cambia al cerrar: nunca queda a medias
+    const f = await mano.getFile(); fecha = f.lastModified; if (await f.text() !== t) throw new Error("lo escrito no coincide");
+    sucio = false; $("estado").textContent = dicho; return true;
+  } catch (e) { $("estado").textContent = "No se ha guardado: " + e.message; return false; }
+}
+$("abrir").onclick = abre;
+$("guardar").onclick = async () => { if (await escribe(JSON.stringify(P, null, 2), "Guardado. Ya puedes abrir GDevelop.")) { $("original").disabled = false; comprueba(); } };
+$("original").onclick = async () => { if (!confirm("El archivo quedará como cuando lo abriste. Pierdes todo lo que has guardado desde entonces.")) return; if (await escribe(texto0, "El archivo está como cuando lo abriste.")) { carga(texto0); $("original").disabled = true; pintaTodo(); comprueba(); } };
+$("busca").oninput = tabla;
+addEventListener("beforeunload", e => { if (sucio) e.preventDefault(); });
+</script>
+</body>
+</html>

@@ -342,7 +342,7 @@ Medido en el motor real sin ventana: toda la lógica cuesta 2-5 ms por fotograma
 | Tarea | Qué | Estado |
 |---|---|---|
 | ✓ EST-143 | Limpieza: fondo del menú de 2,4 a 0,5 MB, logos sin pérdida, `10` al histórico, `09` al día, todas las pruebas con una orden (`val/todo.py`) y ADR-185 | **Hecho** |
-| ☐ EST-144 | Editor de contenido: una página que abre el proyecto y enseña objetos, armas, enemigos, botín y recetas como tablas, con avisos si algo no cuadra. En el PC del usuario no hay Python ni Node, así que los `nuevo_*` no los puede usar él | Propuesta, decide el usuario |
+| ◐ EST-144 | Editor de contenido: `Herramientas/editor.html`, una página que abre el proyecto y enseña objetos, armas, enemigos, botín, recetas, grupos y vendedores como tablas, con avisos (ADR-186) | **Hecho;** lo guardado pasa los validadores y corre en el motor. Falta usarlo en el PC del usuario |
 | ☐ EST-145 | Antes de publicar: quitar la tecla T del Santuario (10 000 créditos **por fotograma**), nombre de paquete `com.example.gamename`, versión, iconos, `playableDevices` y sonidos comprimidos (bucles sin corte: probar de oído) | Antes de la alfa |
 | ☐ EST-146 | Retirar los mapas de Pruebas que no sigan cuando haya definitivos: cada escena son unos 2 MB de código exportado | Espera a los mapas de Sectores |
 
