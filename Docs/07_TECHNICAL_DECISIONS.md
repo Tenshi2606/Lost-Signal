@@ -1213,3 +1213,10 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Para llevar un sistema a otro juego** ya está `Herramientas/piezas.py`. Las cuatro extensiones de la tienda (Health, AdvancedProjectile, Flash y CameraShake) se usan y se quedan.
 - **Revisar si** el juego final pasa de diez escenas de mapa.
 - **Estado:** aceptada; medida, sin cambios en el juego.
+
+## ADR-186 — El editor de contenido aprende las reglas del propio proyecto (EST-144)
+- **Problema:** en el PC del usuario no hay Python ni Node: los `nuevo_*.py` no los puede usar él, y el árbol de variables de GDevelop no avisa de una errata.
+- **Decisión (pedida por el usuario):** una página suelta, sin instalar ni dependencias, que lee y escribe el archivo desde Chrome o Edge. Qué es válido no está escrito en ella: al abrir mira los valores que ya hay (si todos los de un campo son Ids de `Items`, es una referencia a `Items`). Un campo nuevo sale solo. Lo poco que no se puede adivinar va en `PISTAS`.
+- **Seguridad:** no guarda con errores, ni si el archivo ha cambiado desde que se abrió; relee lo escrito; «Volver al original» lo deja como al abrirlo.
+- **Límite:** comprueba referencias, números y rangos, no todo lo que mira `val/datos.py`. No borra lo que ya existía ni cambia Ids: eso puede romper guardados y mapas.
+- **Estado:** implementada; probada en Chromium (`val/editor.js`). Sin probar en el PC del usuario.

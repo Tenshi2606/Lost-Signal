@@ -2,6 +2,8 @@
 
 Todo lo que se añade a menudo es un dato de `DatosGame` que leen sistemas genéricos: **no se tocan eventos ni JS**. Con GDevelop cerrado, o a mano en el editor. Tras cada cambio, los validadores (`CLAUDE.md` §2b).
 
+**Lo más cómodo:** `Herramientas/editor.html` (doble clic, en Chrome o Edge; no hay que instalar nada). Con GDevelop cerrado: «Abrir proyecto…», elige `Lost_Signal_Extraction.json`, pulsa lo que más se parezca a lo que quieres, «Duplicar…», cambia los valores y «Guardar». Objetos, armas, enemigos, botín, recetas, grupos de enemigos y vendedores. Un arma crea también su objeto y un enemigo, todo lo que pide GDevelop. Para que salga en el juego: un objeto o un arma, en una tabla de Botín, un Vendedor o una Receta; un enemigo, en un Grupo de enemigos que ya use algún mapa. Un dibujo propio se pone después en GDevelop.
+
 | Quiero añadir… | Dónde | Lo usa |
 |---|---|---|
 | Objeto (item) | `python3 Herramientas/nuevo_item.py` (copia uno del mismo tipo; `--loot Tabla=Peso`) o `DatosGame.Items.<Id>` a mano (Tipo: arma, municion, reparacion, pieza, material, valor…) | `lsInv` (Sis_Objetos) |
