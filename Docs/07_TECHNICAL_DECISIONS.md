@@ -1205,3 +1205,11 @@ Decisiones D1–D12 ya resueltas por el usuario (ver `Docs/historico/16` §A). C
 - **Límite:** una puerta trabada sigue siendo solo de uno (podría encerrar al otro); si llega un amigo, se suelta. Quien mira tras morir no ve las luces del Director.
 - **Consecuencia:** `Config.Red.Version` 12: los dos necesitan esta versión.
 - **Estado:** implementada; simulada (`director.js` y `red.js`). Sin probar con dos aparatos.
+
+## ADR-185 — Las librerías `ls*` no pasan a una extensión (EST-143)
+- **Problema:** GDevelop copia el código de los externos en cada escena que los enlaza. Con 14 escenas, el juego exportado lleva 26 MB de código (6 MB comprimidos) cuando distinto hay unos 3.
+- **Medido (1-ene, motor 5.7.290, Chromium sin ventana):** con los 176 bloques JS en una extensión, 13 MB (2 comprimidos). El arranque no mejora: 0,5-0,6 s en las dos y, con el procesador frenado 4 veces, 1,0 s ahora y 1,1 con la extensión. Memoria, 25 y 21 MB.
+- **Decisión:** se queda como está. Solo se ganarían unos 4 MB de descarga y habría que rehacer las herramientas y pruebas que leen los externos. Retirar mapas de Pruebas da lo mismo sin tocar nada (unos 2 MB de código por escena).
+- **Para llevar un sistema a otro juego** ya está `Herramientas/piezas.py`. Las cuatro extensiones de la tienda (Health, AdvancedProjectile, Flash y CameraShake) se usan y se quedan.
+- **Revisar si** el juego final pasa de diez escenas de mapa.
+- **Estado:** aceptada; medida, sin cambios en el juego.

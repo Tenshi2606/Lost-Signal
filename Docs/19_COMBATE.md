@@ -25,7 +25,7 @@ Revisión del combate tras J0-J2 (`Docs/historico/18`). No se reconstruye nada q
 
 - **Fase 94:** `lsEnemigos` v8 `despejado(scene, x0, y0, x1, y1, paso)` = la prueba de línea sin muros que tenía la IA. ia_enemigos la llama igual que antes; las explosiones la usan para que un muro tape.
 - **Fase 95:** `lsExplosivos` (Sis_Armas) + granada de fragmentación. Ver §3.
-- **Fase 96:** limpieza (restos de perks, variables de enemigo que solo se escribían, selector de mapas viejo) y bala con explosión por datos. Detalle en `Docs/10`.
+- **Fase 96:** limpieza (restos de perks, variables de enemigo que solo se escribían, selector de mapas viejo) y bala con explosión por datos. Detalle en `Docs/historico/10`.
 
 ## 3. Explosiones y granadas (`lsExplosivos`, fase 95)
 

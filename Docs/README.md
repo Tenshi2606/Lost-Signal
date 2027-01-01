@@ -11,7 +11,7 @@ Empieza por `CLAUDE.md` (reglas) y luego solo lo que toque la tarea.
 | Saber qué viene después (lista única de tareas EST, por prioridad) | `08_MIGRATION_ROADMAP.md` |
 | La idea del juego y los principios | `00_PROJECT_OVERVIEW.md`, `05_TARGET_ARCHITECTURE.md` |
 | Cómo se trabaja en una sesión | `09_WORKFLOW.md` |
-| Diario de cambios hasta la fase 96 | `10_BASE_EXTRACCION.md` |
+| Diario de cambios hasta la fase 96 | `historico/10_BASE_EXTRACCION.md` |
 
 | Tema | Documento |
 |---|---|

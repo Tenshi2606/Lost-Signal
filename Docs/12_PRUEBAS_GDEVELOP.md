@@ -1389,7 +1389,7 @@ Nada de esto se ha visto aún en el motor.
 ## Fase 85: carpetas de objetos
 | # | Prueba | Esperado |
 |---|---|---|
-| 1 | Abrir el panel de objetos de cada escena | Carpetas numeradas como en `Docs/10` fase 85; nada suelto en la raíz |
+| 1 | Abrir el panel de objetos de cada escena | Carpetas numeradas como en `Docs/historico/10` fase 85; nada suelto en la raíz |
 
 ## Fase 86-87: tienda con categorías, casillas Comprar/Vender y una opción «Comerciar»
 | # | Prueba | Esperado |
