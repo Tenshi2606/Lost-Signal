@@ -8,6 +8,7 @@ Trabajan sobre el JSON con GDevelop CERRADO (o recarga el proyecto despues). Esc
 | Mapa nuevo | copia `niveles/nivel0.py` y cambia los datos, luego `python nuevo_mapa.py ../Lost_Signal_Extraction.json salida.json mi_mapa.py`. Un mapa que ya existe NO se rehace (ADR-021): se edita en GDevelop. `--rehacer` lo fuerza y pierde los retoques a mano |
 | Nivel backrooms nuevo, sin fin (`Docs/26` y `29`) | copia `niveles/nivel0.py`, cambia sus datos y `python nuevo_mapa.py ../Lost_Signal_Extraction.json salida.json niveles/mi_nivel.py` |
 | Mapa desde una plantilla (`Docs/37` §7) | copia `niveles/comercio.py`, cambia plantilla, ID, NOMBRE y SEMILLA, y lo mismo. Las plantillas están en `niveles/plantillas.py` |
+| Pasar todas las pruebas, o unas cuantas | `python3 val/todo.py` o `python3 val/todo.py datos sim` |
 | Ver, medir y comparar planos (`Docs/39` §6) | `python3 planos.py Bunker --fotos=carpeta` (un mapa, una ficha o una plantilla; `--semillas=60` las compara) |
 | Comprobar el generador | `python3 -I val/planos.py ../Lost_Signal_Extraction.json [semillas]` |
 | Saber qué copiar para usar un sistema en otro juego | `python3 piezas.py` (todas) o `python3 piezas.py lsSonido` (ficha) |

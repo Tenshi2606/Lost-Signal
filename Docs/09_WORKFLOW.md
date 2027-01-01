@@ -23,15 +23,9 @@ Claude debe:
 
 Ver `README.md` de esta carpeta.
 
-## Herramientas de auditoría (Fase 0)
+## Pruebas
 
-Los análisis se hicieron con scripts Python de solo lectura (stdlib `json`) que:
-- listan escenas, externos, diseños externos, extensiones, variables (árbol) y objetos con comportamientos;
-- construyen el grafo de `Link` y detectan enlaces rotos/externos sin incluir;
-- comprueban que los objetos usados por cada externo existen en las escenas que lo incluyen;
-- cuentan tipos de instrucción y extraen los bloques JS;
-- comparan recursos declarados con ficheros en disco.
-Fase 1 · tarea 2 los convierte en `Tools/validar.py` reutilizable. Hasta entonces, pedir a Claude "ejecuta la validación estática de CLAUDE.md §7".
+`python3 Herramientas/val/todo.py` (todas) o con los nombres que toquen: `CLAUDE.md` §2b.
 
 ## Ahorro de tokens
 
@@ -44,11 +38,4 @@ Fase 1 · tarea 2 los convierte en `Tools/validar.py` reutilizable. Hasta entonc
 
 - Cerrar GDevelop (o no guardar desde él) mientras Claude escribe el JSON; si el editor guarda después, sobrescribe el cambio.
 - Tras un cambio de Claude: abrir el proyecto, revisar que carga sin avisos, previsualizar la escena afectada.
-- Si el usuario edita en GDevelop entre sesiones, decirlo al empezar: el hash cambiará y Claude auditará solo el diff.
-
-## Registro de sesiones
-
-| Fecha | Sesión | Resultado |
-|---|---|---|
-| 11-dic-2026 | Fase 0: auditoría y documentación | CLAUDE.md + Docs 00–09 creados. JSON intacto. |
-| 13-dic-2026 | Fase 0 (auditoría técnica y de diseño) | Solo documentación: `11` nuevo, `08` y `07` ampliados, banners en `01`–`06`. JSON sin cambios (hash `1ee10ea1…` verificado). `sim.js`, `val/mapa.py` y `val/enemigos.py` ejecutados: OK. Nada probado en el motor. |
+- Si el usuario edita en GDevelop entre sesiones, decirlo al empezar: Claude mirará solo lo que cambió (`git diff`).

@@ -335,6 +335,17 @@ el plan de evolución EST-75 a 92 (25-dic), en ese orden; antes, lo que salga de
 | ◐ EST-141 | Selector con «Sectores» (vacía, para los mapas definitivos) y «Pruebas» (los diez de ahora); tiendas sin depender de qué mapas están abiertos (ADR-183) | **Hecho (fase 301);** falta verlo a mano |
 | ◐ EST-142 | Pulido: idioma del aparato la primera vez, botones táctiles y avisos de fuga sin traducir, `lsMapaPanel` en piezas, documentos cerrados al histórico | **Hecho (fase 301)** |
 
+#### Auditoría general (1-ene)
+
+Medido en el motor real sin ventana: toda la lógica cuesta 2-5 ms por fotograma (hay 16), el inventario abierto incluido. No hay nada que optimizar ahí; falta la tarjeta gráfica y un móvil real (EST-12). Ningún recurso suelto, objeto sin uso ni bloque apagado. Descarga: 15 MB de sonidos sin comprimir de los 20 de recursos.
+
+| Tarea | Qué | Estado |
+|---|---|---|
+| ✓ EST-143 | Limpieza: fondo del menú de 2,4 a 0,5 MB, logos sin pérdida, `10` al histórico, `09` al día, todas las pruebas con una orden (`val/todo.py`) y ADR-185 | **Hecho** |
+| ☐ EST-144 | Editor de contenido: una página que abre el proyecto y enseña objetos, armas, enemigos, botín y recetas como tablas, con avisos si algo no cuadra. En el PC del usuario no hay Python ni Node, así que los `nuevo_*` no los puede usar él | Propuesta, decide el usuario |
+| ☐ EST-145 | Antes de publicar: quitar la tecla T del Santuario (10 000 créditos **por fotograma**), nombre de paquete `com.example.gamename`, versión, iconos, `playableDevices` y sonidos comprimidos (bucles sin corte: probar de oído) | Antes de la alfa |
+| ☐ EST-146 | Retirar los mapas de Pruebas que no sigan cuando haya definitivos: cada escena son unos 2 MB de código exportado | Espera a los mapas de Sectores |
+
 #### Qué falta (propuesta, fase 240)
 1. Medir en GDevelop (EST-12): sin eso no se optimiza más.
 2. Primera expedición guiada y un motivo para volver (EST-43).
